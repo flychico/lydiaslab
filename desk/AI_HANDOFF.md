@@ -36,6 +36,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-11-29 (Sun) Week Ahead — Week of Nov 30, 2026
+- Regime: chop. SPX 7,297.49 is 0.8% under its 200-day (7,354); 14-day under the 30-day, so no new calls. Ceiling 7,352–7,364; 7,250–7,261 reclaimed; 7,081 and 6,900–7,002 below.
+- Desk ideas: XOM Dec 18 $160 put and BAC Dec 18 $49 put added (watching); OXY $55 put in its zone. JPM $305 put kept as a legacy idea (no new entry). Dropped before entry: XOM $155 put, BAC $48 put, IWM $265 put. PLTR $150 put closed at its stop.
+- Desk docs changed: play-scorecard, desk-rules (PLTR post-mortem, Edge Registry), themes (Banks row). Desk rules v1.6 applied for the first time.
+- Market Desk page: https://ndhorizon.com/research/2026-11-29-week-ahead/
+- No update requests applied.
+
 ### 2026-11-29 (Sun) setup
 - Desk docs copied to Drive Wealth / Desk as a read-only copy for Gemini. The Nightly refreshes changed docs every evening.
 - Gemini handoff written (gemini-handoff.md in the Drive copy). Change requests go to Claude, and Claude applies them only on Lynold's word.
