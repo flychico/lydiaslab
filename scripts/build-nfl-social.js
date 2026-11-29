@@ -141,6 +141,14 @@ function picksHook(date, games, n, nTeams, nGames, nMl) {
   if (nMl === n) return `Leo likes ${n === 2 ? "both" : "all " + EX.word(n)} to win ${when}.`;
   return `${EX.Word(n)} calls across ${EX.word(nGames)} games ${when}.`;
 }
+/** The touchdown hub link with the week in it (?w=12). X keeps the preview card it first saw for an address for days,
+ * so a bare /nfl/anytime-touchdowns/ link showed the old plain Leo card after the hub got its own weekly card
+ * (Lynold, Nov 29: "Why"). A new address each week makes X read the week's card. Same page either way. */
+function tdHub(date) {
+  const picks = readJson(path.join(DIR, `picks-${date}.json`));
+  const week = Array.isArray(picks) && picks[0] && picks[0].week;
+  return `${SITE}/nfl/anytime-touchdowns/${week ? `?w=${week}` : ""}`;
+}
 /** Leo's top anytime touchdown chances as their own post (moved out of the cheat sheet, Nov 26). Reads, not picks. */
 function tdPost(date) {
   const picks = readJson(path.join(DIR, `picks-${date}.json`));
@@ -151,7 +159,7 @@ function tdPost(date) {
   if (td.length < 2) return null;
   const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN WATCH ${slateEmoji(date)}`;
   const lines = td.map(r => `${r.player} ${pct(r.chance)}%`);
-  const link = utm(`${SITE}/nfl/anytime-touchdowns/`, "td", date);   // the touchdown page (Lynold, 2026-11-27)
+  const link = tdHub(date);   // the touchdown page (Lynold, 2026-11-27)
   return { id: "td", kind: "reads", hero: "Most likely to score", note: "Anytime touchdown chances, not picks", created_at: new Date(NOW()).toISOString(),
     tip_utc: first, header: title, lines, record: "", facts: [], hashtags: [], reply_lead: "Leo's odds for every anytime touchdown scorer this week:",
     text: EX.tail([title, "", "Leo's top anytime touchdown chances today.", "", ...lines.map(l => `🏈 ${l}`)], link, []), link };
@@ -182,7 +190,7 @@ function tdPicksPost(date, existing) {
   const nickOf = a => TEAMS.nick(a);
   const lines = top.map(p => `${p.player} TD ${fmtPrice(p.price) || `${pct(p.chance)}%`}`);   // the graphic
   const full = top.map(p => `🏈 ${p.player} (${nickOf(p.team)}) anytime TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`);
-  const link = utm(`${SITE}/nfl/anytime-touchdowns/`, "td", date);
+  const link = tdHub(date);
   return { id: "td", kind: "picks", hero: "Leo's touchdown picks", note: "Anytime touchdown picks, 1 unit each", created_at: new Date(NOW()).toISOString(),
     tip_utc: first, header: title, lines, record: "", facts: [], hashtags: [], pages: [], players: top.map(p => `${nickOf(p.team)}: ${p.player}`),
     update_key: top.map(p => p.player).sort().join("|"),   // "(updated)" email only when the three players change
@@ -208,7 +216,7 @@ function tdResultsPost(date) {
   const header = `${cheatTitle(date, picks[0].week)} TOUCHDOWN PICKS ${slateEmoji(date)}`, open = EX.opener(day.won, day.lost, "DAY");
   const since = `${P.won}-${P.lost}, ${signedU(P.units)} since Dec 3`;
   const record = `${day.won}-${day.lost}${day.void ? `, ${day.void} void` : ""}, ${signedU(day.units)} on the day. ${since}`;
-  const link = utm(`${SITE}/nfl/anytime-touchdowns/`, "tdres", date);
+  const link = tdHub(date);
   return { id: "tdres", kind: "results", created_at: new Date(NOW()).toISOString(), header, lines, record, facts: [], hashtags: [],
     reply_lead: "Every touchdown pick and its record:", text: EX.tail([header, "", open, "", ...lines, "", record], link, []), link };
 }

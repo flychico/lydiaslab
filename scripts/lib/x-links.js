@@ -38,7 +38,12 @@ function stable(sport, id, dest) {
   return /^https:\/\/ndhorizon\.com\//.test(d) && !/\/x\//.test(d) ? d.replace(/\?.*$/, "") : `${SITE}/${sport}/previews/`;
 }
 function short(sport, date, id, dest) {
-  return stable(sport, id, dest);
+  const u = stable(sport, id, dest);
+  // /nba/previews/ carries a new share card every night (nba-night-<date>.png), but X keeps the card it first saw for
+  // an address for days, so the bare link showed an old card. The date in the link makes X read tonight's card; the
+  // page is the same (Lynold, Nov 29: "Why", on the touchdown post's plain card).
+  if (u === `${SITE}/nba/previews/` && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return `${u}?d=${date.slice(5).replace("-", "")}`;
+  return u;
 }
 function shortOld(sport, date, id, dest) {
   const slug = slugFor(sport, date, id);
