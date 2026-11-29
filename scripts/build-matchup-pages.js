@@ -22,6 +22,7 @@ const fs = require("fs");
 const path = require("path");
 const SEO = require("./lib/game-page-seo");
 
+const { staticNav, staticFooter } = require("./lib/static-chrome");
 const ROOT = path.join(__dirname, "..");
 const ORIGIN = "https://ndhorizon.com";
 const SEASON_FROM = { nfl: "2026-08-01", nba: "2026-10-01" };
@@ -40,7 +41,7 @@ const matchupUrl = (sport, nickA, nickB) => `/${sport}/matchups/${pairSlug(nickA
 function shell({ sport, url, title, desc, h1, body, crumbs, index }) {
   const ld = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", "@id": ORIGIN + url + "#page", url: ORIGIN + url, name: title.replace(/\s*\|.*$/, ""), description: desc,
-      publisher: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "New Dawn Horizon" }, dateModified: new Date().toISOString() },
+      publisher: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "New Dawn Horizon", alternateName: "ND Horizon", url: `${ORIGIN}/` }, dateModified: new Date().toISOString() },
     { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGIN + href })) }] };
   return `<!DOCTYPE html>
 <html lang="en">
@@ -77,13 +78,13 @@ ${require("./lib/ga").GA_HEAD}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
-<nav id="nav"></nav>
+${staticNav(sport)}
 <main class="mx">
   <p class="eyebrow"><a href="/${sport}/scoreboard/">${sport.toUpperCase()}</a> &middot; Matchup</p>
   <h1>${esc(h1)}</h1>
 ${body}
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/${sport}/scoreboard/"); renderFooter();</script>
+${staticFooter()}<script src="/js/app.js"></script><script>renderNav("/${sport}/scoreboard/"); renderFooter();</script>
 </body>
 </html>
 `;
@@ -95,10 +96,11 @@ function write(sport, url, html) {
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
 
-/* ---------------- NFL ---------------- */
+/* ---------------- NFL (Option A: Full Evergreen Canonical Matchup Pages) ---------------- */
 function nfl() {
   const TEAMS = require("./lib/nfl-teams");
-  const EX = require("./lib/nfl-page-extras");
+  const CALLS = require("./lib/nfl-calls");
+  const { page: renderGamePage, applyManual } = require("./render-nfl-matchup-pages");
   const dir = path.join(ROOT, "data/nfl/matchups");
   const review = readJson(path.join(ROOT, "data/nfl/results-review.json")) || {};
   const graded = {};
@@ -107,7 +109,7 @@ function nfl() {
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(n => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort() : []) {
     if (f.slice(0, 10) < SEASON_FROM.nfl) continue;
     for (const m of readJson(path.join(dir, f)) || []) {
-      if (!m.url || !fs.existsSync(path.join(ROOT, m.url.replace(/^\//, ""), "index.html"))) continue;
+      if (!m.url || !m.sides) continue;
       games.push(m);
     }
   }
@@ -120,50 +122,40 @@ function nfl() {
   for (const list of Object.values(pairs)) {
     list.sort((a, b) => a.date.localeCompare(b.date));
     const [t1, t2] = [list[0].away, list[0].home].sort((a, b) => TEAMS.nick(a).localeCompare(TEAMS.nick(b)));
-    const N1 = TEAMS.nick(t1), N2 = TEAMS.nick(t2), F1 = TEAMS.full(t1), F2 = TEAMS.full(t2);
+    const N1 = TEAMS.nick(t1), N2 = TEAMS.nick(t2);
     const url = matchupUrl("nfl", N1, N2);
+    // Focus game: next upcoming unplayed game, otherwise the most recent completed game so the
+    // evergreen URL always carries full matchup analysis + graded results and compounds SEO authority.
     const next = list.find(m => m.date >= now && !(m.final_report && m.final_report.away_score != null));
-    const nextBox = next ? (() => {
-      const g = next.leo && next.leo.game, C = g && g.calls;
-      const calls = C ? [C.ml && C.ml.call ? `${C.ml.label} moneyline` : "", C.spread && C.spread.call ? `${C.spread.label} spread` : ""].filter(Boolean) : [];
-      return `<a class="next" href="${next.url}"><span class="when">Next meeting &middot; ${esc(longDate(next.date))}${next.week ? ` &middot; Week ${esc(next.week)}` : ""}</span>
-        <span class="big">${esc(TEAMS.nick(next.away))} at ${esc(TEAMS.nick(next.home))}</span>
-        ${g && g.pick ? `<span>Leo gives the ${esc(TEAMS.nick(g.pick))} a ${pct(g.prob)} chance to win. ${calls.length ? `Leo&rsquo;s calls: ${esc(calls.join(", "))}.` : "No call yet."}${next.leo.early ? " Early read; it updates until kickoff." : ""}</span>` : ""}
-        <span class="go">${esc(TEAMS.nick(next.away))} vs ${esc(TEAMS.nick(next.home))} prediction &rarr;</span></a>`;
-    })() : `<p>The next ${esc(N1)} and ${esc(N2)} game is not on Leo&rsquo;s schedule yet. Leo&rsquo;s read goes up about a week before kickoff.</p>`;
-    const reads = list.slice().reverse().map(m => {
-      const g = m.leo && m.leo.game, F = m.final_report, R = graded[`${m.date}|${m.away}|${m.home}`];
-      const score = F && F.away_score != null ? `${TEAMS.nick(m.away)} ${F.away_score}, ${TEAMS.nick(m.home)} ${F.home_score}` : "";
-      const right = F && F.away_score != null && g && g.pick ? ((F.home_score > F.away_score ? m.home : m.away) === g.pick) : null;
+    const focus = next || list[list.length - 1];
+    // Clone so rule normalization / manual calls never mutate shared state.
+    const m = JSON.parse(JSON.stringify(focus));
+    if (m.leo && m.leo.game && m.leo.game.calls) m.leo.game.calls = CALLS.current(m.leo.game.calls, m.leo.game);
+    applyManual(m);
+
+    const reads = list.slice().reverse().map(x => {
+      const g = x.leo && x.leo.game, F = x.final_report, R = graded[`${x.date}|${x.away}|${x.home}`];
+      const score = F && F.away_score != null ? `${TEAMS.nick(x.away)} ${F.away_score}, ${TEAMS.nick(x.home)} ${F.home_score}` : "";
+      const right = F && F.away_score != null && g && g.pick ? ((F.home_score > F.away_score ? x.home : x.away) === g.pick) : null;
       const calls = R && R.calls && R.calls.length ? " " + R.calls.map(c => `${esc(String(c.text).split(",")[0])} <span class="${c.result === "W" ? "ok" : c.result === "L" ? "no" : ""}">${c.result === "W" ? "won" : c.result === "L" ? "lost" : "push"}</span>`).join(", ") + "." : "";
-      return `<li><a href="${m.url}"><b>${esc(shortDate(m.date))}: ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}</b></a><br>
-        ${g && g.pick ? `Leo had the ${esc(TEAMS.nick(g.pick))} at ${pct(g.prob)}.` : ""} ${score ? `Final: ${esc(score)}${right == null ? "" : right ? ` <span class="ok">right winner</span>` : ` <span class="no">wrong winner</span>`}.` : `<span class="dim">Not played yet.</span>`}${calls}</li>`;
+      const isCurrent = x.date === m.date && x.game_id === m.game_id;
+      return `<li><a href="${esc(x.url)}"><b>${esc(shortDate(x.date))}: ${esc(TEAMS.nick(x.away))} at ${esc(TEAMS.nick(x.home))}</b></a>${isCurrent ? ` <span class="rl">Shown above</span>` : ""}<br>
+        ${g && g.pick ? `Leo had the ${esc(TEAMS.nick(g.pick))} at ${pct(g.prob)}.` : ""} ${score ? `Final: ${esc(score)}${right == null ? "" : right ? ` <span class="td-hit">right winner</span>` : ` <span class="td-miss">wrong winner</span>`}.` : `<span class="mut">Upcoming read.</span>`}${calls}</li>`;
     }).join("");
-    const series = EX.meetings({ away: t1, home: t2, date: "9999-12-31" });
-    const w = g => g.as === g.hs ? null : (g.as > g.hs ? g.away : g.home);
-    const fr = t => ({ OAK: "LV", SD: "LAC", STL: "LA" }[t] || t);
-    const w1 = series.filter(g => fr(w(g)) === t1).length, w2 = series.filter(g => fr(w(g)) === t2).length, ties = series.length - w1 - w2;
-    const lead = w1 === w2 ? `Even, ${w1}-${w2}` : `${w1 > w2 ? N1 : N2} lead ${Math.max(w1, w2)}-${Math.min(w1, w2)}`;
-    const line = g => { const a = g.as, h = g.hs, W = w(g); const tag = g.type && g.type !== "REG" ? ` <span class="tag">Playoffs</span>` : "";
-      return `<li><span class="dim">${esc(shortDate(g.date))}</span> ${W ? `${esc(TEAMS.nick(fr(W)))} beat the ${esc(TEAMS.nick(fr(W === g.home ? g.away : g.home)))} ${Math.max(a, h)}-${Math.min(a, h)}${g.ot ? " in overtime" : ""}` : `Tie, ${a}-${h}`}${tag}</li>`; };
-    const team = t => `/nfl/teams/${require("./build-nfl-team-pages").teamSlug(t)}/`;
-    const title = `${N1} vs ${N2} Prediction, Odds and Head to Head | Leo by ND Horizon`;
-    const desc = next && next.leo && next.leo.game && next.leo.game.pick
-      ? `${N1} vs ${N2}: Leo gives the ${TEAMS.nick(next.leo.game.pick)} a ${pct(next.leo.game.prob)} chance on ${shortDate(next.date)}. Every Leo read on the matchup and the series since 2016.`
-      : `${N1} vs ${N2}: every Leo prediction on the matchup, how each one went, and the series since 2016 (${lead}).`;
-    const body = `
-  <p class="dim">Every ${esc(F1)} and ${esc(F2)} game Leo has read, the next one first. Leo&rsquo;s numbers are frozen before kickoff and graded after. <a href="/nfl/how-leo-works/">How Leo works</a></p>
-  <h2 id="next">Next ${esc(N1)} vs ${esc(N2)} game</h2>
-  ${nextBox}
-  <h2 id="reads">Leo&rsquo;s ${esc(N1)} vs ${esc(N2)} predictions</h2>
-  <ul class="reads">${reads}</ul>
-  <h2 id="series">${esc(N1)} vs ${esc(N2)} head to head since 2016</h2>
-  <p>${series.length ? `<b>${esc(lead)}</b>${ties ? `, ${ties} tied` : ""}, ${series.length} ${series.length === 1 ? "game" : "games"}, playoffs included.` : "No meetings since 2016."}</p>
-  ${series.length ? `<ul class="series">${series.map(line).join("")}</ul>` : ""}
-  <h2>More</h2>
-  <p class="links"><a href="${team(t1)}">${esc(F1)} predictions</a> <a href="${team(t2)}">${esc(F2)} predictions</a> <a href="/nfl/week/">This week&rsquo;s NFL card</a> <a href="/nfl/results/">Leo&rsquo;s NFL record</a> <a href="/membership/#free">Free NFL card by email</a></p>`;
-    write("nfl", url, shell({ sport: "nfl", url, title, desc, h1: `${N1} vs ${N2}: Prediction, Odds and Head to Head`, body, index: !!next,
-      crumbs: [["Leo", "/"], ["NFL", "/nfl/scoreboard/"], [`${N1} vs ${N2}`, url]] }));
+
+    const historyHtml = `
+  <h2 class="sec" id="archive">Leo&rsquo;s ${esc(N1)} vs ${esc(N2)} matchup archive</h2>
+  <p class="sub">Permanent address for every ${esc(N1)} and ${esc(N2)} meeting. Each dated snapshot stays archived and graded in public.</p>
+  <ul class="mx-reads">${reads}</ul>
+  <style>.mx-reads{list-style:none;margin:0;padding:0}.mx-reads li{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin:0 0 8px;font-size:.9rem;line-height:1.5}</style>`;
+
+    const html = SEO.withReadTime(renderGamePage(m, {
+      evergreen: true,
+      canonicalPath: url,
+      noindex: false,
+      historyHtml
+    }));
+    write("nfl", url, html);
     n++;
   }
   return n;
@@ -242,7 +234,7 @@ function nba() {
 }
 let _pks; const PKS = () => _pks || (_pks = require("./lib/nba-picks"));
 
-module.exports = { matchupUrl, pairSlug };
+module.exports = { matchupUrl, pairSlug, nfl, nba };
 
 if (require.main === module) {
   const which = process.argv[2];

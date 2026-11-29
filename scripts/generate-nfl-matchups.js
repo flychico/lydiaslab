@@ -190,6 +190,18 @@ function teamProfile(rows, team, active, starter){
     EARLY_GAMES=(Array.isArray(EARLY_GAMES)?EARLY_GAMES:[]).map(x=>({...x, captured_at:x.generated_at||at, minutes_before_kickoff:null, early:true}));
   }
   const FROZEN_PROPS=frozenProps(path.join(DATA,"prop-prediction-history.csv"), target);
+  // Early-read player props & TD chances (Tue/Wed onward, never graded until frozen at kickoff).
+  let EARLY_PROPS=[];
+  try{
+    const pe=JSON.parse(fs.readFileSync(path.join(DATA,"props-early",`${target}.json`),"utf8"));
+    if(pe && Array.isArray(pe.props)) EARLY_PROPS=pe.props;
+  }catch(e){}
+  if(!EARLY_PROPS.length){
+    try{
+      const te=JSON.parse(fs.readFileSync(path.join(DATA,"td-early",`${target}.json`),"utf8"));
+      if(te && Array.isArray(te.props)) EARLY_PROPS=te.props;
+    }catch(e){}
+  }
   const readLedger=f=>{
     const fp=path.join(DATA,f); if(!fs.existsSync(fp)) return [];
     const L=fs.readFileSync(fp,"utf8").split(/\r?\n/).filter(Boolean); if(L.length<2) return [];
@@ -203,10 +215,14 @@ function teamProfile(rows, team, active, starter){
 
   const leoRead=(g,matchup)=>{
     const fg=FROZEN_GAMES.find(x=>x.game_id===g.game_id) || EARLY_GAMES.find(x=>x.game_id===g.game_id);
-    const fp=FROZEN_PROPS.filter(x=>x.matchup===matchup && x.market!=="ANYTIME_TD");
+    const frozenYards=FROZEN_PROPS.filter(x=>x.matchup===matchup && x.market!=="ANYTIME_TD");
+    const earlyYards=frozenYards.length ? [] : EARLY_PROPS.filter(x=>x.matchup===matchup && x.market!=="ANYTIME_TD");
+    const fp=frozenYards.length ? frozenYards : earlyYards;
+    const propsEarly=!frozenYards.length && earlyYards.length>0;
     if(!fg && !fp.length) return null;
     return {
       early: !!(fg && fg.early),
+      props_early: propsEarly,
       captured_at: fg?fg.captured_at:(fp[0]&&fp[0].captured_at)||null,
       minutes_before_kickoff: fg?fg.minutes_before_kickoff:null,
       game: fg ? { pick:fg.pick, prob:fg.model_prob, market_prob:fg.market_prob, price:fg.price,
@@ -258,18 +274,24 @@ function teamProfile(rows, team, active, starter){
 
   /*
     TOUCHDOWN PROPS, not touchdown leaders: who Leo gives the best chance of
-    scoring IN THIS GAME. Read from the frozen pre-kickoff capture, so the
-    page never quietly re-prices itself after kickoff.
+    scoring IN THIS GAME. Read from the frozen pre-kickoff capture when present,
+    falling back to early-read TD projections (Tue/Wed onward) before game day.
   */
   const tdProps=(matchup, teams)=>{
-    const rows=FROZEN_PROPS.filter(x=>x.matchup===matchup && x.market==="ANYTIME_TD");
+    const frozen=FROZEN_PROPS.filter(x=>x.matchup===matchup && x.market==="ANYTIME_TD");
+    const rows=frozen.length ? frozen : EARLY_PROPS.filter(x=>x.matchup===matchup && x.market==="ANYTIME_TD");
     if(!rows.length) return null;
     const bySide={};
     for(const t of teams) bySide[t]=rows.filter(x=>x.team===t)
       .map(x=>({player:x.player, team:x.team, depth:x.depth, prob:num(x.projection)}))
       .filter(x=>x.prob!=null)
       .sort((a,b)=>b.prob-a.prob).slice(0,3);
-    return (bySide[teams[0]].length||bySide[teams[1]].length) ? bySide : null;
+    if(!(bySide[teams[0]].length||bySide[teams[1]].length)) return null;
+    return bySide;
+  };
+  const tdPropsIsEarly=(matchup)=>{
+    const frozen=FROZEN_PROPS.filter(x=>x.matchup===matchup && x.market==="ANYTIME_TD");
+    return !frozen.length && EARLY_PROPS.some(x=>x.matchup===matchup && x.market==="ANYTIME_TD");
   };
 
   // Only once the game is actually over -- nflverse fills `result` on completion.
@@ -396,6 +418,7 @@ function teamProfile(rows, team, active, starter){
       leo: leoRead(g, `${g.away_team} @ ${g.home_team}`),
       final_report: finalReport(g, `${g.away_team} @ ${g.home_team}`),
       td_props: tdProps(`${g.away_team} @ ${g.home_team}`, [g.away_team, g.home_team]),
+      td_props_early: tdPropsIsEarly(`${g.away_team} @ ${g.home_team}`),
       injuries: injuryReport(g),
       ratings:{
         this_season:{ away: RTG[g.away_team]||null, home: RTG[g.home_team]||null },

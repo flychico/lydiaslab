@@ -12,7 +12,8 @@
 const fs=require("fs"), path=require("path");
 const ROOT=path.join(__dirname,"..");
 const TEAMS=require("./lib/nfl-teams");
-const URLS=require("./lib/nfl-urls");   // SEO-09
+const URLS=require("./lib/nfl-urls");   // SEO-09 + Option A evergreen matchupUrl
+const { staticNav, staticFooter }=require("./lib/static-chrome");
 // A page that moved: tells browsers and search engines where it lives now.
 // scripts/lib/sitemap.js leaves meta refresh pages out of the sitemap.
 const redirectStub=m=>`<!doctype html>
@@ -296,7 +297,7 @@ function leoSection(m){
   </div>`:"";
   const byMk={};
   for(const p of (L.props||[])) (byMk[p.market]=byMk[p.market]||[]).push(p);
-  const props=Object.keys(MK).filter(k=>byMk[k]).map(k=>{
+  const propTables=Object.keys(MK).filter(k=>byMk[k]).map(k=>{
     const [label,ru,vu]=MK[k];
     return `<h3 class="sec3">${label}</h3>
     <div class="fxw"><table class="fx"><thead><tr><th>Player</th><th>${ru}</th><th>${vu}</th><th>opp adj</th><th>games</th><th>Leo</th></tr></thead><tbody>`+
@@ -305,6 +306,10 @@ function leoSection(m){
       <td>${r1(p.rate)}</td><td>${r1(p.volume)}</td><td>${r1(p.adj)}</td><td>${v(p.games_played)}</td>
       <td><b>${v(p.projection)}</b></td></tr>`).join("")+`</tbody></table></div>`;
   }).join("");
+  const props=propTables?`
+  <h2 class="sec" id="props">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} player prop projections</h2>
+  <p class="sub">${L.props_early?"Early projection — updates with Friday injury statuses and game-day market lines. ":"Pre-kickoff player yardage projections, opponent adjusted. "}Information only, not official picks. <a href="/nfl/tools/player-props/">Open Fair Odds &amp; Prop Research Workbench &rarr;</a></p>
+  ${propTables}`:"";
   return `
   <h2 class="sec" id="read">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} prediction: Leo&rsquo;s numbers</h2>
   <p class="sub">${L.early?`Early read on ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}${when?", "+esc(when):""}. It updates until kickoff.`:`Leo&rsquo;s last read on ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}${when?", "+esc(when):""}.`} <a href="/nfl/how-leo-works/">How Leo works</a></p>
@@ -429,15 +434,15 @@ function tdSection(m){
   const T=m.td_props;
   if(!T) return `
   <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} touchdown leaders</h2>
-  <p class="sub">Top three scrimmage touchdown scorers on each side this season, rushing and receiving.</p>
+  <p class="sub">Top three scrimmage touchdown scorers on each side this season, rushing and receiving. <a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} anytime touchdown odds &rarr;</a></p>
   <div class="tdgrid">${scorers(m.sides.away,m.date.slice(0,4))}${scorers(m.sides.home,m.date.slice(0,4))}</div>`;
   const a=T[m.away]||[], h=T[m.home]||[];
   if(!a.length && !h.length) return "";
   const top=topScorers(m);
   const topLine=top.length?`<div class="top2">Most likely to score: ${top.map(x=>`<b>${esc(x.player)}</b> (${esc(x.team)}, ${Math.round(x.prob*100)}%)`).join(" and ")}.</div>`:"";
   return `
-  <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} touchdown scorers</h2>
-  <p class="sub">Top three on each side. <a href="/nfl/how-leo-works/">How Leo works</a></p>
+  <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} anytime touchdown scorers</h2>
+  <p class="sub">${(m.td_props_early || (m.leo && m.leo.early))?"Early projection — updates with Friday injury report and game-day odds. ":"Top three on each side from Leo&rsquo;s pre-kickoff model. "}<a href="/nfl/anytime-touchdowns/">Full Week ${v(m.week,"")} TD workbench &amp; EV calc &rarr;</a></p>
   ${topLine}
   <div class="tdgrid">${tdCard(m,m.away,a)}${tdCard(m,m.home,h)}</div>`;
 }
@@ -588,7 +593,7 @@ function reasonLines(m){
     return [`${lead} the ${T} defense${a!=null&&b!=null?`, rated ${a} out of 100 in Leo's model against a ${ON} offense at ${b}`:""}. ${cap(unitLine(m,opp))}`, `On the other side, ${unitLine(m,K.team)}.`]; }
   if(K.k==="qb_diff"){
     const q=t=>{const sd=m.sides[t===m.home?"home":"away"], Q=sd.this_season&&sd.this_season.qb, nm=t===m.home?m.home_qb_name:m.away_qb_name;
-      return Q&&Q.name===nm?`${nm}: ${Q.pass_yds.toLocaleString("en-US")} yards, ${Q.pass_td} ${Q.pass_td===1?"touchdown":"touchdowns"} and ${Q.ints} ${Q.ints===1?"interception":"interceptions"} in ${Q.games} games`:nm?`${nm}: no full season line yet`:"";};
+      return Q&&Q.name===nm&&Q.pass_yds!=null?`${nm}: ${Q.pass_yds.toLocaleString("en-US")} yards, ${Q.pass_td} ${Q.pass_td===1?"touchdown":"touchdowns"} and ${Q.ints} ${Q.ints===1?"interception":"interceptions"} in ${Q.games} games`:nm?`${nm}: no full season line yet`:"";};
     return [`${lead} the quarterbacks. ${q(K.team)}. ${q(K.team===m.home?m.away:m.home)}.`, cap(unitLine(m,fav))];
   }
   return [`The teams rate close, so home field ${K.team===fav?`tips it to the ${T}`:`helps the ${T}`}.`, cap(unitLine(m,fav))];
@@ -604,19 +609,22 @@ function lineVsLeo(m){
 
 const nickLabel=(m,t)=>String(t||"").replace(new RegExp(`\\b(${m.away}|${m.home})\\b`,"g"),a=>TEAMS.nick(a));
 
-function page(m){
+function page(m, opts = {}){
+  const evergreen = !!opts.evergreen;
+  const canonicalPath = opts.canonicalPath || URLS.matchupUrl(m.away, m.home);
+  const pageUrl = evergreen ? canonicalPath : m.url;
+  const noindex = opts.noindex != null ? !!opts.noindex : !evergreen;
   const A=m.sides.away, H=m.sides.home;
   const cur=(m.ratings&&m.ratings.this_season)||null;
   const pri=(m.ratings&&m.ratings.last_season)||null;
   // Nicknames in the title: people search "Bears vs Packers prediction".
-  // SEO-14: "Touchdown Scorers" is its own search; the description leads
-  // with Leo's actual numbers so the search snippet says something.
+  // SEO-14 + Option A: evergreen matchup URLs target prediction, odds, player props & touchdown scorers.
   const OCC=SEO.occasion("NFL",m.date,m.kickoff);   // "Thanksgiving", "Monday Night Football" (competitor review, 2026-11-25)
-  const title=`${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} Prediction, Odds and Touchdown Scorers${OCC?": "+OCC+",":","} Week ${v(m.week,"")} ${m.date.slice(0,4)} | Leo by ND Horizon`;  // brand (Lynold, 2026-11-25)
+  const title=`${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} Prediction, Odds, Props & Touchdown Scorers${OCC?": "+OCC+",":","} Week ${v(m.week,"")} ${m.date.slice(0,4)} | Leo by ND Horizon`;
   const G0=m.leo&&m.leo.game;
   const desc=G0&&G0.pick&&G0.prob!=null
-    ?`Leo gives the ${TEAMS.nick(G0.pick)} a ${Math.round(G0.prob*100)}% chance against the ${TEAMS.nick(G0.pick===m.home?m.away:m.home)} (${niceDate(m.date)}). Projected total${G0.proj_total!=null?" "+G0.proj_total:""}, ${G0.calls?"moneyline and spread calls":"expected margin"}, most likely touchdown scorers and the injury report, graded after the game.`
-    :`Leo's prediction for the ${TEAMS.full(m.away)} at the ${TEAMS.full(m.home)}, ${niceDate(m.date)}: win probability, projected total, most likely touchdown scorers, injury report and player props, graded after the game.`;
+    ?`Leo gives the ${TEAMS.nick(G0.pick)} a ${Math.round(G0.prob*100)}% chance against the ${TEAMS.nick(G0.pick===m.home?m.away:m.home)} (${niceDate(m.date)}). Projected total${G0.proj_total!=null?" "+G0.proj_total:""}, player prop projections, anytime touchdown scorers and injury report, graded after the game.`
+    :`Leo's prediction for the ${TEAMS.full(m.away)} at the ${TEAMS.full(m.home)}, ${niceDate(m.date)}: win probability, projected total, player props, anytime touchdown scorers and injury report, graded after the game.`;
   const spread = m.spread_line==null?"—":(m.spread_line>0?`${m.home} -${m.spread_line}`:(m.spread_line<0?`${m.away} -${Math.abs(m.spread_line)}`:"PK"));
   const cmp=(label,a,h,fmt=x=>v(x))=>{
     const lead = (a==null||h==null||a===h) ? "" : (Number(a)>Number(h) ? "a" : "h");
@@ -632,12 +640,12 @@ ${require("./lib/ga").GA_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="https://ndhorizon.com${m.url}">
+<link rel="canonical" href="https://ndhorizon.com${canonicalPath}">${noindex ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Leo">
+<meta property="og:site_name" content="New Dawn Horizon">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="https://ndhorizon.com${m.url}">
+<meta property="og:url" content="https://ndhorizon.com${canonicalPath}">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
@@ -788,10 +796,10 @@ table.bx tr:last-child td{border-bottom:0}
 .final-score{display:flex;align-items:center;gap:8px;font-size:1.25rem;font-weight:700;flex-wrap:wrap;margin:4px 0 8px}
 .final-score img{width:34px;height:34px;object-fit:contain}
 </style>
-${SEO.jsonLd({sport:"NFL",url:m.url,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:EX.faqItems(m,topScorers)})}
+${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:EX.faqItems(m,topScorers)})}
 </head>
 <body>
-<nav id="nav"></nav>
+${staticNav("nfl")}
 <main class="scoreboard-shell">
   <section class="score-hero">
     <p class="eyebrow">Week ${v(m.week)} &middot; ${esc(heroWhen(m))}</p>
@@ -811,9 +819,9 @@ ${SEO.jsonLd({sport:"NFL",url:m.url,title,description:desc,startIso:SEO.easternT
   </section>
   <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${OCC?`<span style="display:block;font-size:.62em;color:var(--text-dim);font-weight:600;margin-top:2px">${esc(OCC)} prediction</span>`:""}</h1>
   ${SEO.byline(m.leo&&m.leo.captured_at)}
-  <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a></p>
+  <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
   ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo?["read","Leo's numbers"]:null,m.injuries?["injuries","Injuries"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo?["read","Leo's numbers"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player props"]:null,m.injuries?["injuries","Injuries"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${COPY.summary(m,{short:true})}
 
   ${COPY.whatHappened(m)}
@@ -869,12 +877,14 @@ ${SEO.jsonLd({sport:"NFL",url:m.url,title,description:desc,startIso:SEO.easternT
 
   ${finalReport(m)}
 
+  ${opts.historyHtml || ""}
+
   ${SEO.faqHtml(EX.faqItems(m,topScorers))}
 
   <p class="data-note">Stats: nflverse. <a href="/nfl/how-leo-works/">How Leo works</a></p>
-${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL predictions","Every Week "+v(m.week,"")+" game"],hubs:[["/nfl/games/","Every NFL game"],["/nfl/teams/","NFL team predictions"],["/nfl/results/","Leo\u2019s NFL record"],["/nfl/tools/injury-tracker/","Injury tracker"],["/membership/#free","Free NFL card by email"]]})}
+${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL predictions","Every Week "+v(m.week,"")+" game"],hubs:[["/nfl/tools/player-props/","NFL player props"],["/nfl/anytime-touchdowns/","Anytime touchdowns"],["/nfl/games/","Every NFL game"],["/nfl/teams/","NFL team predictions"],["/nfl/results/","Leo\u2019s NFL record"],["/nfl/tools/injury-tracker/","Injury tracker"],["/membership/#free","Free NFL card by email"]]})}
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script>
+${staticFooter()}<script src="/js/app.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();</script>
 </body>
 </html>`;
@@ -893,7 +903,7 @@ function applyManual(m){
   }
 }
 
-(async function main(){
+async function main(){
   const target=process.argv[2]||new Date(Date.now()+864e5).toISOString().slice(0,10);
   const src=path.join(ROOT,"data/nfl/matchups",`${target}.json`);
   if(!fs.existsSync(src)){ console.log(`No matchup data for ${target}. Run generate-nfl-matchups.js first.`); return; }
@@ -907,7 +917,7 @@ function applyManual(m){
     if(process.env.ONLY_GAME&&m.game_id!==process.env.ONLY_GAME) continue;   // re-render one page by hand
     const dir=path.join(ROOT,"nfl",m.slug);
     fs.mkdirSync(dir,{recursive:true});
-    fs.writeFileSync(path.join(dir,"index.html"), SEO.withReadTime(page(m)));
+    fs.writeFileSync(path.join(dir,"index.html"), SEO.withReadTime(page(m, { evergreen: false })));
     wrote++;
     // SEO-09 (DEC-20261107-50): a game first published at its abbreviation
     // address (WAS @ NYG, Nov 12) keeps that address as a redirect to the
@@ -918,15 +928,17 @@ function applyManual(m){
       console.log(`  redirect: /nfl/${old}/ -> ${m.url}`);
     }
   }
-  console.log(`rendered ${wrote} matchup pages for ${target}`);
-  // The weekly card reads the same matchup data, so it refreshes whenever
-  // any page of its week is rendered (prepare, publish and grade runs).
-  // Early reads (DEC-20261102-52) leave the week card to the game-day runs,
-  // so /nfl/week/ keeps the week still being played.
-  // SEO-18 (DEC-20261107-51): early reads also build the new week's own page,
-  // /nfl/week/<season>-week-N/, but never /nfl/week/ itself.
+  console.log(`rendered ${wrote} dated matchup archives for ${target}`);
   try { require("./generate-nfl-week-card").build(target, { permalinkOnly: process.argv.includes("--early") }); }
   catch (e) { console.warn(`  week card NOT written: ${e.message}`); }
+  // Option A: refresh evergreen canonical /nfl/matchups/<pair>/ pages right after dated renders.
+  try {
+    const BM = require("./build-matchup-pages");
+    if (typeof BM.nfl === "function") console.log(`evergreen NFL matchups: ${BM.nfl()}`);
+  } catch (e) { console.warn(`  evergreen matchups NOT written: ${e.message}`); }
   console.log(`sitemap.xml: ${require("./lib/sitemap").writeSitemap(ROOT)} pages`);
-  data.slice(0,3).forEach(m=>console.log(`  ${m.url}`));
-})();
+  data.slice(0,3).forEach(m=>console.log(`  ${URLS.matchupUrl(m.away,m.home)} (archive: ${m.url})`));
+}
+
+module.exports = { page, applyManual };
+if (require.main === module) main();

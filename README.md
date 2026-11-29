@@ -1,12 +1,14 @@
-# Leo
+# Leo by New Dawn Horizon (ND Horizon)
 
-**Website: [ndhorizon.com](https://ndhorizon.com)**
+**Website: [ndhorizon.com](https://ndhorizon.com)** &middot; **[About New Dawn Horizon](https://ndhorizon.com/about/)**
 
-Leo is a sports prediction model for the NFL, NBA and MLB. Every game gets a written read before it starts, and every read is graded in public afterwards, wins and losses alike.
+Leo is the sports prediction and player prop research model published by **New Dawn Horizon (ND Horizon)** for the NFL, NBA and MLB. Every game gets a written read before it starts, and every official call is graded in public afterwards, wins and losses alike.
 
 ## On the site
 
 - [NFL predictions this week](https://ndhorizon.com/nfl/week/): win chance, spread, total and anytime touchdown scorer chances for every game
+- [NFL Player Props: Fair Odds & Prop Research Workbench](https://ndhorizon.com/nfl/tools/player-props/): opponent-adjusted passing, rushing, receiving yards and anytime TD fair odds
+- [NFL anytime touchdown odds](https://ndhorizon.com/nfl/anytime-touchdowns/): red-zone usage, fair odds and EV calculator
 - [NFL team predictions](https://ndhorizon.com/nfl/teams/): every game Leo analyzed for each of the 32 teams
 - [NBA scoreboard](https://ndhorizon.com/nba/scoreboard/) and [NBA predictions by night](https://ndhorizon.com/nba/predictions/)
 - [MLB teams](https://ndhorizon.com/mlb/teams/): every 2026 game Leo analyzed, by team

@@ -136,23 +136,22 @@
 </style>
 </head>
 <body>
-<nav id="nav"></nav>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport" data-sport="NFL">NFL</button><button class="nav-sport active" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nba/previews/">Tonight’s picks</a><a href="/nba/predictions/">Predictions by night</a><a href="/nba/games/">Every game</a></span></span><a class="navlink active" href="/nba/tools/player-props/">Props</a><a class="navlink" href="/nba/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nba/tools/player-props/">Player Props Workbench</a><a href="/nba/tools/model-tuner/">Model Tuner</a><a href="/nba/member-brief/">Daily Member Brief</a><a href="/nba/tools/injury-tracker/">Injury Tracker</a><a href="/nba/players/">Player Scoring</a><a href="/nba/stats/">Team Ratings</a></span></span><a class="navlink" href="/nba/stats/">Stats</a><a class="navlink" href="/nba/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/#more">More ▾</a><span class="nav-drop-menu"><a href="/gym/">Free workout planner</a><a href="/articles/">MLB game analysis</a><a href="/data-feed/">Data feed</a><a href="/parlay/">Leo Parlay</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="pp-shell">
-  <section class="score-hero">
-    <p class="eyebrow">The NBA Lab &middot; Player Props Research</p>
+<!-- prerendered 2026-11-29T14:56:17.626Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<section class="score-hero">
+    <p class="eyebrow">The NBA Lab · Player Props Research</p>
     <h1>NBA Player Props Research Workbench</h1>
-    <p class="subtitle">Compare Leo&rsquo;s independent minutes-and-rate projections against DraftKings lines, inspect game-by-game logs, and test your own custom lines and sportsbook odds before deciding a bet.</p>
-    <div class="score-hero-chips" id="hero-chips">
-      <span class="hero-chip">Loading slate&hellip;</span>
-    </div>
+    <p class="subtitle">Compare Leo’s independent minutes-and-rate projections against DraftKings lines, inspect game-by-game logs, and test your own custom lines and sportsbook odds before deciding a bet.</p>
+    <div class="score-hero-chips" id="hero-chips"><span class="hero-chip">📅 2026-11-28</span><span class="hero-chip">🏀 5 games</span><span class="hero-chip">📊 66 players (60 with DK lines)</span><span class="hero-chip">🧪 Custom line &amp; EV calculator</span></div>
   </section>
 
-  <section class="pp-banner" id="grade-banner" style="display:none">
+  <section class="pp-banner" id="grade-banner" style="display: flex;">
     <div>
-      <p class="pp-banner-title">Transparent Public Tracking &middot; Leo MAE vs DraftKings Line MAE</p>
-      <p class="pp-banner-sub" id="grade-sub">Graded against box scores. Lower MAE is closer to the final box score. Sportsbook lines are never used as model inputs.</p>
+      <p class="pp-banner-title">Transparent Public Tracking · Leo MAE vs DraftKings Line MAE</p>
+      <p class="pp-banner-sub" id="grade-sub">Graded 2026-11-27 to 2026-11-28 (2 nights) against official box scores. Lower MAE = closer to actual result.</p>
     </div>
-    <div class="pp-grade-pills" id="grade-pills"></div>
+    <div class="pp-grade-pills" id="grade-pills"><div class="pp-grade-pill"><strong>PTS (190 lined)</strong>Leo 4.71 vs DK 4.64 <br><span style="opacity:.75">Closer 96-88</span></div><div class="pp-grade-pill"><strong>REB (181 lined)</strong>Leo 2.03 vs DK 2.08 ✅<br><span style="opacity:.75">Closer 95-71</span></div><div class="pp-grade-pill"><strong>AST (163 lined)</strong>Leo 1.60 vs DK 1.57 <br><span style="opacity:.75">Closer 81-72</span></div><div class="pp-grade-pill"><strong>PRA (175 lined)</strong>Leo 5.98 vs DK 5.82 <br><span style="opacity:.75">Closer 81-90</span></div></div>
   </section>
 
   <section class="pp-controls">
@@ -169,12 +168,12 @@
       </div>
       <div class="pp-field">
         <label for="f-game">Game</label>
-        <select id="f-game"><option value="">All games tonight</option></select>
+        <select id="f-game"><option value="" selected="">All games (5)</option><option value="401910046">ORL @ WSH (5:00 PM ET)</option><option value="401910047">BKN @ CHA (6:00 PM ET)</option><option value="401910048">IND @ CHI (8:00 PM ET)</option><option value="401910049">OKC @ MIL (8:00 PM ET)</option><option value="401910050">PHI @ HOU (8:30 PM ET)</option></select>
       </div>
       <div class="pp-field">
         <label for="f-dir">Leo vs Line</label>
         <select id="f-dir">
-          <option value="all">All players</option>
+          <option value="all" selected="">All players</option>
           <option value="lined">With DraftKings line</option>
           <option value="over">Leo Over (Proj &gt; Line)</option>
           <option value="under">Leo Under (Proj &lt; Line)</option>
@@ -183,14 +182,14 @@
       <div class="pp-field">
         <label for="f-edge">Min diff</label>
         <select id="f-edge">
-          <option value="0">Any diff</option>
+          <option value="0" selected="">Any diff</option>
           <option value="0.5">0.5+ diff</option>
           <option value="1">1.0+ diff</option>
           <option value="2">2.0+ diff</option>
           <option value="3">3.0+ diff</option>
         </select>
       </div>
-      <div class="pp-count" id="row-count"></div>
+      <div class="pp-count" id="row-count">66 players</div>
     </div>
   </section>
 
@@ -210,14 +209,1710 @@
           <th class="num">Workbench</th>
         </tr>
       </thead>
-      <tbody id="props-body">
-        <tr><td colspan="10" class="pp-empty">Loading tonight&rsquo;s NBA player projections&hellip;</td></tr>
-      </tbody>
+      <tbody id="props-body"><tr data-pid="5164559">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Nate Ament</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>7.5</strong><div style="font-size:.72rem;color:var(--text-dim)">18.7 min</div></td>
+        <td class="num"><strong>12.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-101</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-127</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -5.0</span></td>
+        <td class="num pp-hide-sm">7.0</td>
+        <td class="num pp-hide-sm">6.5</td>
+        <td class="num"><strong>10%</strong><span class="pp-hitbar"><span style="width:10%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4591725">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Ryan Rollins</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>10.7</strong><div style="font-size:.72rem;color:var(--text-dim)">24.3 min</div></td>
+        <td class="num"><strong>15.5</strong><span class="pp-move up">↑ open 10.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-108</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-118</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -4.8</span></td>
+        <td class="num pp-hide-sm">8.6</td>
+        <td class="num pp-hide-sm">10.0</td>
+        <td class="num"><strong>0%</strong><span class="pp-hitbar"><span style="width:0%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5105623">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kel'el Ware</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.0</strong><div style="font-size:.72rem;color:var(--text-dim)">19.7 min</div></td>
+        <td class="num"><strong>13.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-101</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-127</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -4.5</span></td>
+        <td class="num pp-hide-sm">9.2</td>
+        <td class="num pp-hide-sm">8.9</td>
+        <td class="num"><strong>0%</strong><span class="pp-hitbar"><span style="width:0%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4351851">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Anfernee Simons</div>
+              <div class="pp-meta">
+                <span>PHI @ HOU</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.9</strong><div style="font-size:.72rem;color:var(--text-dim)">25.2 min</div></td>
+        <td class="num"><strong>16.5</strong><span class="pp-move up">↑ open 14.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-115</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-111</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -3.6</span></td>
+        <td class="num pp-hide-sm">12.8</td>
+        <td class="num pp-hide-sm">10.9</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #11<div style="font-size:.72rem;color:var(--text-dim)">Pace #27 (99.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5082206">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Brayden Burries</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>11.9</strong><div style="font-size:.72rem;color:var(--text-dim)">24.2 min</div></td>
+        <td class="num"><strong>15.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-125</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-102</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -3.6</span></td>
+        <td class="num pp-hide-sm">16.0</td>
+        <td class="num pp-hide-sm">11.6</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5142718">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">AJ Dybantsa</div>
+              <div class="pp-meta">
+                <span>WSH vs ORL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>17.0</strong><div style="font-size:.72rem;color:var(--text-dim)">35.4 min</div></td>
+        <td class="num"><strong>20.5</strong><span class="pp-move up">↑ open 15.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-102</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-125</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -3.5</span></td>
+        <td class="num pp-hide-sm">20.0</td>
+        <td class="num pp-hide-sm">16.7</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #17<div style="font-size:.72rem;color:var(--text-dim)">Pace #26 (100)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4711272">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Reed Sheppard</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.4</strong><div style="font-size:.72rem;color:var(--text-dim)">20.4 min</div></td>
+        <td class="num"><strong>6.5</strong><span class="pp-move dn">↓ open 7.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-121</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +2.9</span></td>
+        <td class="num pp-hide-sm">7.4</td>
+        <td class="num pp-hide-sm">7.7</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4278073">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Shai Gilgeous-Alexander</div>
+              <div class="pp-meta">
+                <span>OKC @ MIL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>33.8</strong><div style="font-size:.72rem;color:var(--text-dim)">34.4 min</div></td>
+        <td class="num"><strong>31.5</strong><span class="pp-move dn">↓ open 32.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +2.3</span></td>
+        <td class="num pp-hide-sm">36.2</td>
+        <td class="num pp-hide-sm">32.1</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #28<div style="font-size:.72rem;color:var(--text-dim)">Pace #9 (102.3)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4712849">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Anthony Black</div>
+              <div class="pp-meta">
+                <span>ORL @ WSH</span>
+                
+                <span class="pp-pill dtd">day-to-day</span>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>15.7</strong><div style="font-size:.72rem;color:var(--text-dim)">33.2 min</div></td>
+        <td class="num"><strong>13.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-128</span></span>
+             <span class="pp-odd-pill plus"><span class="side">U</span><span>+101</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +2.2</span></td>
+        <td class="num pp-hide-sm">13.4</td>
+        <td class="num pp-hide-sm">15.3</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #21<div style="font-size:.72rem;color:var(--text-dim)">Pace #12 (102.1)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3133628">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Myles Turner</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>8.5</strong><div style="font-size:.72rem;color:var(--text-dim)">25.6 min</div></td>
+        <td class="num"><strong>10.5</strong><span class="pp-move up">↑ open 8.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-109</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-116</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -2.0</span></td>
+        <td class="num pp-hide-sm">9.2</td>
+        <td class="num pp-hide-sm">7.9</td>
+        <td class="num"><strong>20%</strong><span class="pp-hitbar"><span style="width:20%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4017837">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Ivica Zubac</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>11.6</strong><div style="font-size:.72rem;color:var(--text-dim)">25.2 min</div></td>
+        <td class="num"><strong>13.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-119</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-107</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.9</span></td>
+        <td class="num pp-hide-sm">10.8</td>
+        <td class="num pp-hide-sm">7.8</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4278067">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Nic Claxton</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>10.4</strong><div style="font-size:.72rem;color:var(--text-dim)">24.9 min</div></td>
+        <td class="num"><strong>8.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.9</span></td>
+        <td class="num pp-hide-sm">9.8</td>
+        <td class="num pp-hide-sm">9.0</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4432165">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Jalen Suggs</div>
+              <div class="pp-meta">
+                <span>ORL @ WSH</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>10.8</strong><div style="font-size:.72rem;color:var(--text-dim)">28.8 min</div></td>
+        <td class="num"><strong>12.5</strong><span class="pp-move up">↑ open 11.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill plus"><span class="side">O</span><span>+100</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-127</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.7</span></td>
+        <td class="num pp-hide-sm">10.2</td>
+        <td class="num pp-hide-sm">8.7</td>
+        <td class="num"><strong>22%</strong><span class="pp-hitbar"><span style="width:22%"></span></span></td>
+        <td class="num pp-hide-sm">Def #21<div style="font-size:.72rem;color:var(--text-dim)">Pace #12 (102.1)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3202">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kevin Durant</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>22.1</strong><div style="font-size:.72rem;color:var(--text-dim)">33.7 min</div></td>
+        <td class="num"><strong>20.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-109</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-117</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.6</span></td>
+        <td class="num pp-hide-sm">22.2</td>
+        <td class="num pp-hide-sm">21.5</td>
+        <td class="num"><strong>70%</strong><span class="pp-hitbar"><span style="width:70%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4711294">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Matas Buzelis</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>16.9</strong><div style="font-size:.72rem;color:var(--text-dim)">29.9 min</div></td>
+        <td class="num"><strong>18.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-104</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-123</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.6</span></td>
+        <td class="num pp-hide-sm">18.8</td>
+        <td class="num pp-hide-sm">15.6</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="2990992">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Marcus Smart</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>7.1</strong><div style="font-size:.72rem;color:var(--text-dim)">22.6 min</div></td>
+        <td class="num"><strong>5.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-129</span></span>
+             <span class="pp-odd-pill plus"><span class="side">U</span><span>+101</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.6</span></td>
+        <td class="num pp-hide-sm">3.0</td>
+        <td class="num pp-hide-sm">5.0</td>
+        <td class="num"><strong>10%</strong><span class="pp-hitbar"><span style="width:10%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="2991230">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Fred VanVleet</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>14.0</strong><div style="font-size:.72rem;color:var(--text-dim)">30.7 min</div></td>
+        <td class="num"><strong>12.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-121</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.5</span></td>
+        <td class="num pp-hide-sm">13.4</td>
+        <td class="num pp-hide-sm">12.3</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5107173">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Danny Wolf</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>8.9</strong><div style="font-size:.72rem;color:var(--text-dim)">21.5 min</div></td>
+        <td class="num"><strong>7.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-111</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-115</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.4</span></td>
+        <td class="num pp-hide-sm">9.4</td>
+        <td class="num pp-hide-sm">6.8</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="6583">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Anthony Davis</div>
+              <div class="pp-meta">
+                <span>WSH vs ORL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>24.8</strong><div style="font-size:.72rem;color:var(--text-dim)">33.9 min</div></td>
+        <td class="num"><strong>23.5</strong><span class="pp-move up">↑ open 22.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-108</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-118</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.3</span></td>
+        <td class="num pp-hide-sm">27.8</td>
+        <td class="num pp-hide-sm">25.6</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #17<div style="font-size:.72rem;color:var(--text-dim)">Pace #26 (100)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4432639">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Jabari Smith Jr.</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>14.8</strong><div style="font-size:.72rem;color:var(--text-dim)">32.2 min</div></td>
+        <td class="num"><strong>13.5</strong><span class="pp-move up">↑ open 12.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-123</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-103</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.3</span></td>
+        <td class="num pp-hide-sm">15.2</td>
+        <td class="num pp-hide-sm">15.4</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3149673">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Pascal Siakam</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>22.3</strong><div style="font-size:.72rem;color:var(--text-dim)">30.7 min</div></td>
+        <td class="num"><strong>23.5</strong><span class="pp-move dn">↓ open 24.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-111</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-115</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.2</span></td>
+        <td class="num pp-hide-sm">20.2</td>
+        <td class="num pp-hide-sm">21.1</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4684740">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Amen Thompson</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>16.7</strong><div style="font-size:.72rem;color:var(--text-dim)">33.0 min</div></td>
+        <td class="num"><strong>15.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-119</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-107</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.2</span></td>
+        <td class="num pp-hide-sm">15.0</td>
+        <td class="num pp-hide-sm">15.6</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4871145">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Josh Giddey</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.4</strong><div style="font-size:.72rem;color:var(--text-dim)">30.1 min</div></td>
+        <td class="num"><strong>13.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-103</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-124</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.1</span></td>
+        <td class="num pp-hide-sm">11.8</td>
+        <td class="num pp-hide-sm">10.4</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4432822">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Isaac Okoro</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.4</strong><div style="font-size:.72rem;color:var(--text-dim)">28.2 min</div></td>
+        <td class="num"><strong>10.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-121</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.1</span></td>
+        <td class="num pp-hide-sm">10.8</td>
+        <td class="num pp-hide-sm">7.9</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="2581018">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kentavious Caldwell-Pope</div>
+              <div class="pp-meta">
+                <span>PHI @ HOU</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>7.4</strong><div style="font-size:.72rem;color:var(--text-dim)">26.4 min</div></td>
+        <td class="num"><strong>8.5</strong><span class="pp-move up">↑ open 7.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-106</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-120</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.1</span></td>
+        <td class="num pp-hide-sm">6.8</td>
+        <td class="num pp-hide-sm">5.9</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #11<div style="font-size:.72rem;color:var(--text-dim)">Pace #27 (99.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4431678">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Tyrese Maxey</div>
+              <div class="pp-meta">
+                <span>PHI @ HOU</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>27.5</strong><div style="font-size:.72rem;color:var(--text-dim)">39.4 min</div></td>
+        <td class="num"><strong>26.5</strong><span class="pp-move dn">↓ open 27.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.0</span></td>
+        <td class="num pp-hide-sm">16.6</td>
+        <td class="num pp-hide-sm">24.1</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #11<div style="font-size:.72rem;color:var(--text-dim)">Pace #27 (99.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4566434">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Franz Wagner</div>
+              <div class="pp-meta">
+                <span>ORL @ WSH</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>24.5</strong><div style="font-size:.72rem;color:var(--text-dim)">35.9 min</div></td>
+        <td class="num"><strong>25.5</strong><span class="pp-move up">↑ open 24.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-110</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-116</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.0</span></td>
+        <td class="num pp-hide-sm">23.8</td>
+        <td class="num pp-hide-sm">24.2</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #21<div style="font-size:.72rem;color:var(--text-dim)">Pace #12 (102.1)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4702382">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Tristan da Silva</div>
+              <div class="pp-meta">
+                <span>ORL @ WSH</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>13.5</strong><div style="font-size:.72rem;color:var(--text-dim)">29.1 min</div></td>
+        <td class="num"><strong>12.5</strong><span class="pp-move up">↑ open 11.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-124</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-103</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.0</span></td>
+        <td class="num pp-hide-sm">13.0</td>
+        <td class="num pp-hide-sm">13.3</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #21<div style="font-size:.72rem;color:var(--text-dim)">Pace #12 (102.1)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4277847">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Wendell Carter Jr.</div>
+              <div class="pp-meta">
+                <span>ORL @ WSH</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.5</strong><div style="font-size:.72rem;color:var(--text-dim)">32.3 min</div></td>
+        <td class="num"><strong>11.5</strong><span class="pp-move up">↑ open 10.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-106</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-120</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +1.0</span></td>
+        <td class="num pp-hide-sm">10.2</td>
+        <td class="num pp-hide-sm">12.5</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #21<div style="font-size:.72rem;color:var(--text-dim)">Pace #12 (102.1)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3134907">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kyle Kuzma</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.5</strong><div style="font-size:.72rem;color:var(--text-dim)">27.3 min</div></td>
+        <td class="num"><strong>13.5</strong><span class="pp-move up">↑ open 12.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-105</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-121</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -1.0</span></td>
+        <td class="num pp-hide-sm">15.4</td>
+        <td class="num pp-hide-sm">12.4</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4395651">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Coby White</div>
+              <div class="pp-meta">
+                <span>CHA vs BKN</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>15.6</strong><div style="font-size:.72rem;color:var(--text-dim)">23.4 min</div></td>
+        <td class="num"><strong>16.5</strong><span class="pp-move dn">↓ open 17.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-118</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-108</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.9</span></td>
+        <td class="num pp-hide-sm">16.6</td>
+        <td class="num pp-hide-sm">13.2</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #29<div style="font-size:.72rem;color:var(--text-dim)">Pace #15 (101.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3133626">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kenrich Williams</div>
+              <div class="pp-meta">
+                <span>OKC @ MIL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.4</strong><div style="font-size:.72rem;color:var(--text-dim)">22.5 min</div></td>
+        <td class="num"><strong>8.5</strong><span class="pp-move dn">↓ open 9.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-107</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.9</span></td>
+        <td class="num pp-hide-sm">12.2</td>
+        <td class="num pp-hide-sm">8.5</td>
+        <td class="num"><strong>70%</strong><span class="pp-hitbar"><span style="width:70%"></span></span></td>
+        <td class="num pp-hide-sm">Def #28<div style="font-size:.72rem;color:var(--text-dim)">Pace #9 (102.3)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4712896">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Noah Clowney</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>8.4</strong><div style="font-size:.72rem;color:var(--text-dim)">22.3 min</div></td>
+        <td class="num"><strong>7.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.9</span></td>
+        <td class="num pp-hide-sm">8.6</td>
+        <td class="num pp-hide-sm">7.4</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4395725">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Tyler Herro</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>21.3</strong><div style="font-size:.72rem;color:var(--text-dim)">31.1 min</div></td>
+        <td class="num"><strong>20.5</strong><span class="pp-move dn">↓ open 21.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-106</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-120</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.8</span></td>
+        <td class="num pp-hide-sm">29.8</td>
+        <td class="num pp-hide-sm">22.2</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4066320">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/orl.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Desmond Bane</div>
+              <div class="pp-meta">
+                <span>ORL @ WSH</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>19.7</strong><div style="font-size:.72rem;color:var(--text-dim)">35.0 min</div></td>
+        <td class="num"><strong>20.5</strong><span class="pp-move up">↑ open 19.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-110</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-116</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.8</span></td>
+        <td class="num pp-hide-sm">19.6</td>
+        <td class="num pp-hide-sm">18.7</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #21<div style="font-size:.72rem;color:var(--text-dim)">Pace #12 (102.1)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4278104">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Michael Porter Jr.</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>18.7</strong><div style="font-size:.72rem;color:var(--text-dim)">31.2 min</div></td>
+        <td class="num"><strong>19.5</strong><span class="pp-move up">↑ open 18.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-109</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-117</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.8</span></td>
+        <td class="num pp-hide-sm">12.2</td>
+        <td class="num pp-hide-sm">17.9</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5124612">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">VJ Edgecombe</div>
+              <div class="pp-meta">
+                <span>PHI @ HOU</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>15.7</strong><div style="font-size:.72rem;color:var(--text-dim)">38.7 min</div></td>
+        <td class="num"><strong>16.5</strong><span class="pp-move up">↑ open 15.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-127</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-101</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.8</span></td>
+        <td class="num pp-hide-sm">15.8</td>
+        <td class="num pp-hide-sm">13.0</td>
+        <td class="num"><strong>20%</strong><span class="pp-hitbar"><span style="width:20%"></span></span></td>
+        <td class="num pp-hide-sm">Def #11<div style="font-size:.72rem;color:var(--text-dim)">Pace #27 (99.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3133603">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kelly Oubre Jr.</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.8</strong><div style="font-size:.72rem;color:var(--text-dim)">24.7 min</div></td>
+        <td class="num"><strong>13.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-105</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-122</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.7</span></td>
+        <td class="num pp-hide-sm">15.4</td>
+        <td class="num pp-hide-sm">10.8</td>
+        <td class="num"><strong>80%</strong><span class="pp-hitbar"><span style="width:80%"></span></span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5101761">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Mikel Brown Jr.</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>11.8</strong><div style="font-size:.72rem;color:var(--text-dim)">23.0 min</div></td>
+        <td class="num"><strong>12.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-112</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-114</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.7</span></td>
+        <td class="num pp-hide-sm">15.4</td>
+        <td class="num pp-hide-sm">12.6</td>
+        <td class="num"><strong>70%</strong><span class="pp-hitbar"><span style="width:70%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5175643">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Egor Demin</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>10.2</strong><div style="font-size:.72rem;color:var(--text-dim)">22.8 min</div></td>
+        <td class="num"><strong>9.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-119</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-107</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.7</span></td>
+        <td class="num pp-hide-sm">12.0</td>
+        <td class="num pp-hide-sm">11.1</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5174563">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Kyshawn George</div>
+              <div class="pp-meta">
+                <span>WSH vs ORL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>17.9</strong><div style="font-size:.72rem;color:var(--text-dim)">34.0 min</div></td>
+        <td class="num"><strong>18.5</strong><span class="pp-move up">↑ open 15.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-102</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-126</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.6</span></td>
+        <td class="num pp-hide-sm">19.4</td>
+        <td class="num pp-hide-sm">18.1</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #17<div style="font-size:.72rem;color:var(--text-dim)">Pace #26 (100)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4433249">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Moussa Diabate</div>
+              <div class="pp-meta">
+                <span>CHA vs BKN</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>10.1</strong><div style="font-size:.72rem;color:var(--text-dim)">30.5 min</div></td>
+        <td class="num"><strong>9.5</strong><span class="pp-move dn">↓ open 10.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-116</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-110</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.6</span></td>
+        <td class="num pp-hide-sm">12.4</td>
+        <td class="num pp-hide-sm">9.9</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #29<div style="font-size:.72rem;color:var(--text-dim)">Pace #15 (101.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4602025">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Sion James</div>
+              <div class="pp-meta">
+                <span>CHA vs BKN</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>6.1</strong><div style="font-size:.72rem;color:var(--text-dim)">27.2 min</div></td>
+        <td class="num"><strong>5.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-101</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-126</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.6</span></td>
+        <td class="num pp-hide-sm">5.0</td>
+        <td class="num pp-hide-sm">5.7</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #29<div style="font-size:.72rem;color:var(--text-dim)">Pace #15 (101.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4871144">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Alperen Sengun</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>21.0</strong><div style="font-size:.72rem;color:var(--text-dim)">32.0 min</div></td>
+        <td class="num"><strong>20.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-108</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-119</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.5</span></td>
+        <td class="num pp-hide-sm">20.2</td>
+        <td class="num pp-hide-sm">19.7</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4396971">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Naz Reid</div>
+              <div class="pp-meta">
+                <span>CHA vs BKN</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>18.0</strong><div style="font-size:.72rem;color:var(--text-dim)">32.1 min</div></td>
+        <td class="num"><strong>17.5</strong><span class="pp-move dn">↓ open 19.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-124</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-103</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.5</span></td>
+        <td class="num pp-hide-sm">18.8</td>
+        <td class="num pp-hide-sm">17.7</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #29<div style="font-size:.72rem;color:var(--text-dim)">Pace #15 (101.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4277905">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Trae Young</div>
+              <div class="pp-meta">
+                <span>WSH vs ORL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>17.0</strong><div style="font-size:.72rem;color:var(--text-dim)">32.3 min</div></td>
+        <td class="num"><strong>17.5</strong><span class="pp-move up">↑ open 14.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-106</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.5</span></td>
+        <td class="num pp-hide-sm">13.6</td>
+        <td class="num pp-hide-sm">17.1</td>
+        <td class="num"><strong>20%</strong><span class="pp-hitbar"><span style="width:20%"></span></span></td>
+        <td class="num pp-hide-sm">Def #17<div style="font-size:.72rem;color:var(--text-dim)">Pace #26 (100)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4395712">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Andrew Nembhard</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>16.0</strong><div style="font-size:.72rem;color:var(--text-dim)">30.7 min</div></td>
+        <td class="num"><strong>16.5</strong><span class="pp-move up">↑ open 15.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-104</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-123</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.5</span></td>
+        <td class="num pp-hide-sm">13.8</td>
+        <td class="num pp-hide-sm">14.1</td>
+        <td class="num"><strong>20%</strong><span class="pp-hitbar"><span style="width:20%"></span></span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4683778">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Jared McCain</div>
+              <div class="pp-meta">
+                <span>OKC @ MIL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>14.0</strong><div style="font-size:.72rem;color:var(--text-dim)">27.4 min</div></td>
+        <td class="num"><strong>14.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-110</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-115</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.5</span></td>
+        <td class="num pp-hide-sm">15.6</td>
+        <td class="num pp-hide-sm">13.9</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #28<div style="font-size:.72rem;color:var(--text-dim)">Pace #9 (102.3)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4433192">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/hou.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Tari Eason</div>
+              <div class="pp-meta">
+                <span>HOU vs PHI</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>10.0</strong><div style="font-size:.72rem;color:var(--text-dim)">24.1 min</div></td>
+        <td class="num"><strong>9.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill plus"><span class="side">O</span><span>+103</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-131</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge over">O +0.5</span></td>
+        <td class="num pp-hide-sm">8.4</td>
+        <td class="num pp-hide-sm">10.2</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #13<div style="font-size:.72rem;color:var(--text-dim)">Pace #21 (101.2)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5104155">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Bilal Coulibaly</div>
+              <div class="pp-meta">
+                <span>WSH vs ORL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>8.0</strong><div style="font-size:.72rem;color:var(--text-dim)">24.4 min</div></td>
+        <td class="num"><strong>8.5</strong><span class="pp-move up">↑ open 7.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-104</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-123</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge under">U -0.5</span></td>
+        <td class="num pp-hide-sm">7.6</td>
+        <td class="num pp-hide-sm">7.1</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #17<div style="font-size:.72rem;color:var(--text-dim)">Pace #26 (100)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3064514">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Julius Randle</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>20.9</strong><div style="font-size:.72rem;color:var(--text-dim)">32.0 min</div></td>
+        <td class="num"><strong>20.5</strong><span class="pp-move up">↑ open 19.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-107</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-119</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">O +0.4</span></td>
+        <td class="num pp-hide-sm">24.4</td>
+        <td class="num pp-hide-sm">21.9</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4900671">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Ajay Mitchell</div>
+              <div class="pp-meta">
+                <span>OKC @ MIL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>17.1</strong><div style="font-size:.72rem;color:var(--text-dim)">28.5 min</div></td>
+        <td class="num"><strong>17.5</strong><span class="pp-move dn">↓ open 18.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-123</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-103</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">U -0.4</span></td>
+        <td class="num pp-hide-sm">15.0</td>
+        <td class="num pp-hide-sm">17.2</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #28<div style="font-size:.72rem;color:var(--text-dim)">Pace #9 (102.3)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4397189">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Jalen Smith</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                <span class="pp-pill dtd">day-to-day</span>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>13.9</strong><div style="font-size:.72rem;color:var(--text-dim)">25.3 min</div></td>
+        <td class="num"><strong>13.5</strong><span class="pp-move dn">↓ open 15.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-119</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-107</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">O +0.4</span></td>
+        <td class="num pp-hide-sm">16.6</td>
+        <td class="num pp-hide-sm">14.1</td>
+        <td class="num"><strong>60%</strong><span class="pp-hitbar"><span style="width:60%"></span></span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4396909">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Aaron Nesmith</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>11.1</strong><div style="font-size:.72rem;color:var(--text-dim)">27.4 min</div></td>
+        <td class="num"><strong>11.5</strong><span class="pp-move dn">↓ open 13.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-120</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-107</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">U -0.4</span></td>
+        <td class="num pp-hide-sm">3.8</td>
+        <td class="num pp-hide-sm">9.2</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4222252">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Isaiah Hartenstein</div>
+              <div class="pp-meta">
+                <span>OKC @ MIL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.1</strong><div style="font-size:.72rem;color:var(--text-dim)">26.2 min</div></td>
+        <td class="num"><strong>9.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-106</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-121</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">U -0.4</span></td>
+        <td class="num pp-hide-sm">7.8</td>
+        <td class="num pp-hide-sm">8.4</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #28<div style="font-size:.72rem;color:var(--text-dim)">Pace #9 (102.3)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4433287">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Brandon Miller</div>
+              <div class="pp-meta">
+                <span>CHA vs BKN</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>21.2</strong><div style="font-size:.72rem;color:var(--text-dim)">30.8 min</div></td>
+        <td class="num"><strong>21.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-104</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-123</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">U -0.3</span></td>
+        <td class="num pp-hide-sm">21.4</td>
+        <td class="num pp-hide-sm">20.9</td>
+        <td class="num"><strong>30%</strong><span class="pp-hitbar"><span style="width:30%"></span></span></td>
+        <td class="num pp-hide-sm">Def #29<div style="font-size:.72rem;color:var(--text-dim)">Pace #15 (101.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4432848">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/mil.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Jaime Jaquez Jr.</div>
+              <div class="pp-meta">
+                <span>MIL vs OKC</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>13.8</strong><div style="font-size:.72rem;color:var(--text-dim)">27.1 min</div></td>
+        <td class="num"><strong>13.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-118</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-108</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">O +0.3</span></td>
+        <td class="num pp-hide-sm">12.2</td>
+        <td class="num pp-hide-sm">14.6</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #8<div style="font-size:.72rem;color:var(--text-dim)">Pace #13 (101.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5160992">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/wsh.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Alex Sarr</div>
+              <div class="pp-meta">
+                <span>WSH vs ORL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.2</strong><div style="font-size:.72rem;color:var(--text-dim)">26.5 min</div></td>
+        <td class="num"><strong>12.5</strong><span class="pp-move up">↑ open 9.5</span></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-113</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-113</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">U -0.3</span></td>
+        <td class="num pp-hide-sm">7.8</td>
+        <td class="num pp-hide-sm">11.0</td>
+        <td class="num"><strong>40%</strong><span class="pp-hitbar"><span style="width:40%"></span></span></td>
+        <td class="num pp-hide-sm">Def #17<div style="font-size:.72rem;color:var(--text-dim)">Pace #26 (100)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4278355">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Obi Toppin</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>11.2</strong><div style="font-size:.72rem;color:var(--text-dim)">18.6 min</div></td>
+        <td class="num"><strong>11.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-111</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-115</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">U -0.3</span></td>
+        <td class="num pp-hide-sm">10.2</td>
+        <td class="num pp-hide-sm">9.5</td>
+        <td class="num"><strong>20%</strong><span class="pp-hitbar"><span style="width:20%"></span></span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4432194">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/bkn.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Day'Ron Sharpe</div>
+              <div class="pp-meta">
+                <span>BKN @ CHA</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>8.8</strong><div style="font-size:.72rem;color:var(--text-dim)">22.5 min</div></td>
+        <td class="num"><strong>8.5</strong></td>
+        <td class="num"><div class="pp-odds-stack">
+             <span class="pp-odd-pill"><span class="side">O</span><span>-106</span></span>
+             <span class="pp-odd-pill"><span class="side">U</span><span>-120</span></span>
+           </div></td>
+        <td class="num"><span class="pp-edge flat">O +0.3</span></td>
+        <td class="num pp-hide-sm">9.4</td>
+        <td class="num pp-hide-sm">8.9</td>
+        <td class="num"><strong>50%</strong><span class="pp-hitbar"><span style="width:50%"></span></span></td>
+        <td class="num pp-hide-sm">Def #22<div style="font-size:.72rem;color:var(--text-dim)">Pace #30 (98.4)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4395626">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Tre Jones</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>12.1</strong><div style="font-size:.72rem;color:var(--text-dim)">21.6 min</div></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span class="pp-edge flat">No line</span></td>
+        <td class="num pp-hide-sm">11.4</td>
+        <td class="num pp-hide-sm">11.1</td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="2990984">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Buddy Hield</div>
+              <div class="pp-meta">
+                <span>CHI vs IND</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>11.2</strong><div style="font-size:.72rem;color:var(--text-dim)">21.1 min</div></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span class="pp-edge flat">No line</span></td>
+        <td class="num pp-hide-sm">17.0</td>
+        <td class="num pp-hide-sm">9.1</td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num pp-hide-sm">Def #16<div style="font-size:.72rem;color:var(--text-dim)">Pace #6 (102.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="5241364">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/okc.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Bennett Stirtz</div>
+              <div class="pp-meta">
+                <span>OKC @ MIL</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.6</strong><div style="font-size:.72rem;color:var(--text-dim)">21.3 min</div></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span class="pp-edge flat">No line</span></td>
+        <td class="num pp-hide-sm">11.2</td>
+        <td class="num pp-hide-sm">8.2</td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num pp-hide-sm">Def #28<div style="font-size:.72rem;color:var(--text-dim)">Pace #9 (102.3)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="4592829">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/ind.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Quenton Jackson</div>
+              <div class="pp-meta">
+                <span>IND @ CHI</span>
+                <span class="pp-pill b2b">B2B</span>
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>9.1</strong><div style="font-size:.72rem;color:var(--text-dim)">20.2 min</div></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span class="pp-edge flat">No line</span></td>
+        <td class="num pp-hide-sm">7.6</td>
+        <td class="num pp-hide-sm">8.9</td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num pp-hide-sm">Def #26<div style="font-size:.72rem;color:var(--text-dim)">Pace #1 (105.9)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="2583632">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Royce O'Neale</div>
+              <div class="pp-meta">
+                <span>CHA vs BKN</span>
+                
+                
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>6.5</strong><div style="font-size:.72rem;color:var(--text-dim)">22.5 min</div></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span class="pp-edge flat">No line</span></td>
+        <td class="num pp-hide-sm">5.0</td>
+        <td class="num pp-hide-sm">5.2</td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num pp-hide-sm">Def #29<div style="font-size:.72rem;color:var(--text-dim)">Pace #15 (101.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr><tr data-pid="3912848">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="https://a.espncdn.com/i/teamlogos/nba/500/phi.png" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">Dean Wade</div>
+              <div class="pp-meta">
+                <span>PHI @ HOU</span>
+                <span class="pp-pill b2b">B2B</span>
+                <span class="pp-pill dtd">day-to-day</span>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>5.8</strong><div style="font-size:.72rem;color:var(--text-dim)">29.2 min</div></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num"><span class="pp-edge flat">No line</span></td>
+        <td class="num pp-hide-sm">5.4</td>
+        <td class="num pp-hide-sm">4.1</td>
+        <td class="num"><span style="color:var(--text-dim)">—</span></td>
+        <td class="num pp-hide-sm">Def #11<div style="font-size:.72rem;color:var(--text-dim)">Pace #27 (99.8)</div></td>
+        <td class="num"><button type="button" class="pp-btn">Research →</button></td>
+      </tr></tbody>
     </table>
   </section>
 
   <div class="notice warn" style="margin-top:22px">
-    For research, entertainment, and informational purposes. Leo&rsquo;s NBA player projections are an open research test tracked transparently against DraftKings lines; they are not guaranteed picks or betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.
+    For research, entertainment, and informational purposes. Leo’s NBA player projections are an open research test tracked transparently against DraftKings lines; they are not guaranteed picks or betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.
   </div>
 </main>
 
@@ -288,7 +1983,7 @@
   </aside>
 </div>
 
-<footer id="footer"></footer>
+<footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
 <script>
 renderNav("/nba/tools/player-props/");

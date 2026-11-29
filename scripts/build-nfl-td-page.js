@@ -24,8 +24,10 @@
 const fs = require("fs");
 const path = require("path");
 const TEAMS = require("./lib/nfl-teams");
+const URLS = require("./lib/nfl-urls");
 const SEO = require("./lib/game-page-seo");
 const { GA_HEAD } = require("./lib/ga");
+const { staticNav, staticFooter } = require("./lib/static-chrome");
 const SIGNUP = require("./lib/nba-signup-box");
 
 const ROOT = path.join(__dirname, "..");
@@ -187,7 +189,7 @@ ${hasRz ? `<td class="num hide-sm">${st.rz_pg != null ? `<strong>${Number(st.rz_
   }).join("\n");
   return `<section class="td-game" id="${esc(m.slug || m.game_id)}">
 <h2>${esc(away)} vs ${esc(home)} anytime touchdown odds</h2>
-<p class="dim">${esc(whenText(g.date, m.kickoff))}${g.source === "early" ? " · early read, updated on game day" : ""} · <a href="/nfl/${esc(m.slug)}/">full ${esc(away)} vs ${esc(home)} prediction</a></p>
+<p class="dim">${esc(whenText(g.date, m.kickoff))}${g.source === "early" ? " · early read, updated on game day" : ""} · <a href="${esc(URLS.matchupUrl(m.away, m.home))}">full ${esc(away)} vs ${esc(home)} matchup &amp; props</a></p>
 ${avg ? whyText(g, avg) : ""}
 <div class="table-wrap"><table class="td-table">
 <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th>${hasStats ? `<th class="num">Season TDs</th><th class="hide-sm">Last 5</th>${hasRz ? '<th class="num hide-sm">Red zone / g</th>' : ""}<th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp. allows</th>` : ""}</tr></thead>
@@ -746,6 +748,7 @@ ${played.length ? `<h2 id="played">Already played in Week ${W.week}</h2>\n<p cla
 </section>
 ${SEO.faqHtml(faq, `Questions about Week ${W.week} touchdowns`)}
 <section class="td-more"><h2>More Week ${W.week} NFL from Leo</h2><ul>
+<li><a href="/nfl/tools/player-props/">NFL Player Props: Fair Odds &amp; Prop Research Workbench</a></li>
 <li><a href="/nfl/week/">Every Week ${W.week} game: win chances, spreads and totals</a></li>
 <li><a href="/nfl/previews/">Leo's moneyline and spread calls this week</a></li>
 <li><a href="/nfl/scoreboard/">Live scores and Leo's read on each game</a></li>
@@ -753,7 +756,7 @@ ${SEO.faqHtml(faq, `Questions about Week ${W.week} touchdowns`)}
 </ul></section>
 ${CARD_LINE}
 <p class="dim">${prev ? `<a href="${prev}">Previous week</a>` : ""}${prev && next ? " · " : ""}${next ? `<a href="${next}">Next week</a>` : ""}${prev || next ? " · " : ""}<a href="/nfl/previews/">This week's picks</a> · <a href="/nfl/results/">Leo's record</a></p>`;
-  const pub = { "@type": "Organization", name: "New Dawn Horizon", url: ORIGIN + "/" };
+  const pub = { "@type": "Organization", "@id": ORIGIN + "/#organization", name: "New Dawn Horizon", alternateName: "ND Horizon", url: ORIGIN + "/" };
   const jsonld = { "@context": "https://schema.org", "@graph": [
     { "@type": "Article", headline: title.replace(/\s*\|.*$/, ""), description: desc, url: ORIGIN + url, mainEntityOfPage: ORIGIN + url, author: pub, publisher: pub, dateModified: updated, isAccessibleForFree: true },
     { "@type": "FAQPage", mainEntity: faq.map(x => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
@@ -890,12 +893,12 @@ ${GA_HEAD}
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
-<nav id="nav"></nav>
+${staticNav("nfl")}
 <main>
 ${body}
 <div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo&rsquo;s touchdown chances are information, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
+${staticFooter()}<script src="/js/app.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
 </body>
 </html>
 `;

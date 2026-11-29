@@ -30,7 +30,9 @@ const TG_BOX = {
 };
 const ROOT = path.join(__dirname, "..");
 const TEAMS = require("./lib/nfl-teams");
+const URLS = require("./lib/nfl-urls");
 const { GA_HEAD } = require("./lib/ga");
+const { staticNav, staticFooter } = require("./lib/static-chrome");
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct = p => p == null ? "" : `${Math.round(p * 100)}%`;
@@ -154,7 +156,7 @@ function gameCard(m) {
     ${ensLine(m)}
     ${C ? `<div class="wc-boxes">${box("ml")}${box("spread")}${box("total")}</div>` : ""}
     ${why || miss ? `<p class="wc-why">${esc(why)}${esc(miss)}</p>` : ""}
-    <a class="btn wc-btn" href="${esc(m.url)}">Full game page &rarr;</a>
+    <a class="btn wc-btn" href="${esc(URLS.matchupUrl(m.away, m.home))}">Full matchup &amp; props &rarr;</a>
   </article>`;
 }
 
@@ -270,7 +272,7 @@ function glance(games) {
   if (read.length) {
     const top = [...read].sort((a, b) => b.leo.game.prob - a.leo.game.prob)[0], tg = top.leo.game;
     const opp = tg.pick === top.home ? top.away : top.home;
-    cells.push(`<div class="gl-cell"><span class="gl-k">Highest win chance</span><b>${pct(tg.prob)}</b><span><a href="${esc(top.url)}">${esc(TEAMS.nick(tg.pick))} ${tg.pick === top.home ? "vs" : "at"} ${esc(TEAMS.nick(opp))}</a></span></div>`);
+    cells.push(`<div class="gl-cell"><span class="gl-k">Highest win chance</span><b>${pct(tg.prob)}</b><span><a href="${esc(URLS.matchupUrl(top.away, top.home))}">${esc(TEAMS.nick(tg.pick))} ${tg.pick === top.home ? "vs" : "at"} ${esc(TEAMS.nick(opp))}</a></span></div>`);
   }
   if (games.some(m => callsOf(m))) {
     let ml = 0, sp = 0;
@@ -287,8 +289,8 @@ function slateLine(games) {
   return `${games.length} game${games.length === 1 ? "" : "s"}${days.length > 1 ? `, ${dayLabel(days[0])} to ${dayLabel(days[days.length - 1])}` : `, ${dayLabel(days[0])}`}. First kickoff ${dayLabel(f.date)} at ${clock(f.kickoff)}.`;
 }
 function page({ week, season, games, prev, early }, rec, canonical) {
-  const title = `NFL Week ${week} Predictions ${season}: Win Chances, Spreads and Graded Calls | Leo`;
-  const desc = `Leo's full Week ${week} NFL card: win chances, spreads, totals and the likeliest touchdown scorers for all ${games.length} games, plus the graded record. Every number frozen before kickoff.`;
+  const title = `NFL Week ${week} Predictions ${season}: Win Chances, Spreads and Props | Leo by ND Horizon`;
+  const desc = `Leo's full Week ${week} NFL card: win chances, spreads, totals, player props and anytime touchdown scorers for all ${games.length} games, plus the graded record. Every number frozen before kickoff.`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -299,7 +301,7 @@ ${GA_HEAD}
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="https://ndhorizon.com${canonical}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Leo">
+<meta property="og:site_name" content="New Dawn Horizon">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="https://ndhorizon.com${canonical}">
@@ -351,7 +353,7 @@ ${CTA.CSS}
 </style>
 </head>
 <body>
-<nav id="nav"></nav>
+${staticNav("nfl")}
 <main class="scoreboard-shell">
   <section class="score-hero">
     <p class="eyebrow">NFL ${esc(season)} &middot; Week ${esc(week)}</p>
@@ -385,10 +387,10 @@ ${games.map(gameCard).join("\n")}
 ${tdTable({ week, games })}
 
   ${CTA.html()}
-  <p class="small dim" style="margin-top:14px"><a href="/nfl/how-leo-works/">How Leo works</a>: what each number means, when it freezes and how calls are graded.</p>
+  <p class="small dim" style="margin-top:14px"><a href="/nfl/how-leo-works/">How Leo works</a> &middot; <a href="/nfl/tools/player-props/">NFL Player Props Workbench</a> &middot; <a href="/nfl/anytime-touchdowns/">Anytime Touchdowns</a></p>
   <p class="data-note">Player and team statistics from the open nflverse dataset. For entertainment and information only. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script>
+${staticFooter()}<script src="/js/app.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();</script>
 </body>
 </html>`;
@@ -413,15 +415,15 @@ function build(targetDate, opts = {}) {
     console.log(`  week card: Week ${wk.week} is a past week, left as published`);
     return slug;
   }
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), page(wk, rec, `/nfl/week/${slug}/`));
-  // /nfl/week/ is the same page as this week's permalink, so it points search
-  // engines at the permalink (one URL per week ranks; no duplicate).
-  // Early runs (opts.permalinkOnly) write /nfl/week/ only when their week is
-  // the current week under SEO-19, i.e. the week before is fully graded.
+  // Evergreen /nfl/week/ is the canonical URL to rank week after week (mirroring /nfl/anytime-touchdowns/).
+  // While a week is current (wk.isLatest), its dated permalink canonicalizes to /nfl/week/; once finished,
+  // the dated permalink canonicalizes to itself.
   const main = wk.isLatest;
-  if (main) fs.writeFileSync(path.join(ROOT, "nfl/week/index.html"), page(wk, rec, `/nfl/week/${slug}/`));
-  console.log(`  week card: Week ${wk.week} (${wk.games.length} games) -> /nfl/week/${slug}/${main ? " and /nfl/week/" : ""}`);
+  const permalinkCanon = main ? "/nfl/week/" : `/nfl/week/${slug}/`;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), page(wk, rec, permalinkCanon));
+  if (main) fs.writeFileSync(path.join(ROOT, "nfl/week/index.html"), page(wk, rec, "/nfl/week/"));
+  console.log(`  week card: Week ${wk.week} (${wk.games.length} games) -> /nfl/week/${slug}/${main ? " and /nfl/week/ (canonical)" : ""}`);
   // The grade run that finishes a week re-renders that week, not the next:
   // write the current week's card too, so /nfl/week/ switches right then.
   if (!main && !opts.nested && wk.currentDate && Number(wk.currentWeek) > Number(wk.week)) build(wk.currentDate, { nested: true });

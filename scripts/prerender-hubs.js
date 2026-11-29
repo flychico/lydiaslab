@@ -27,8 +27,8 @@ const http = require("http");
 const ROOT = path.join(__dirname, "..");
 const PAGES = [
   "/",
-  "/nfl/scoreboard/", "/nfl/previews/", "/nfl/results/", "/nfl/stats/", "/nfl/tools/injury-tracker/",
-  "/nba/scoreboard/", "/nba/previews/", "/nba/results/", "/nba/stats/", "/nba/tools/injury-tracker/",
+  "/nfl/scoreboard/", "/nfl/previews/", "/nfl/results/", "/nfl/stats/", "/nfl/tools/injury-tracker/", "/nfl/tools/player-props/",
+  "/nba/scoreboard/", "/nba/previews/", "/nba/results/", "/nba/stats/", "/nba/tools/injury-tracker/", "/nba/tools/player-props/",
 ];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".csv": "text/csv", ".xml": "application/xml" };
@@ -93,8 +93,8 @@ async function main() {
         // choice (the date picker showed its first day otherwise).
         document.querySelectorAll("main select option").forEach(o => o.toggleAttribute("selected", o.selected));
         document.querySelectorAll("main input").forEach(i => { if (i.type === "checkbox" || i.type === "radio") i.toggleAttribute("checked", i.checked); else if (i.value) i.setAttribute("value", i.value); });
-        const m = document.querySelector("main"), n = document.getElementById("nav");
-        return { main: m ? m.innerHTML : null, nav: n ? n.innerHTML : null, text: m ? m.innerText : "" };
+        const m = document.querySelector("main"), n = document.getElementById("nav"), f = document.getElementById("footer");
+        return { main: m ? m.innerHTML : null, nav: n ? n.innerHTML : null, footer: f ? f.innerHTML : null, text: m ? m.innerText : "" };
       });
       if (!out.main) { console.log(`skip ${p}: no <main>`); skipped++; continue; }
       if (/Loading/i.test(out.text)) { console.log(`skip ${p}: still loading after the wait`); skipped++; continue; }
@@ -104,6 +104,7 @@ async function main() {
       const inner = stamp + out.main.replace(/<!--\s*prerendered [^>]*-->\s*/g, "").trim() + "\n";
       let next = spliceElement(src, "main", null, inner);
       if (next && out.nav) next = spliceElement(next, "nav", "nav", out.nav) || next;
+      if (next && out.footer) next = spliceElement(next, "footer", "footer", out.footer) || next;
       if (!next) { console.log(`skip ${p}: could not find <main> in the file`); skipped++; continue; }
       const words = out.text.split(/\s+/).filter(Boolean).length;
       if (next !== src) { fs.writeFileSync(file, next); written++; }

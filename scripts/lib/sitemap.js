@@ -35,10 +35,16 @@ function leftOut(root, page) {
   return Number(m[1]) < new Date().getUTCFullYear();
 }
 
-function isIndexable(file) {
-  const head = fs.readFileSync(file, "utf8").slice(0, 6000).toLowerCase();
-  if (/<meta[^>]+name=["']robots["'][^>]*noindex/.test(head)) return false;
-  if (/<meta[^>]+http-equiv=["']refresh["']/.test(head)) return false;
+function isIndexable(file, pageUrl) {
+  const head = fs.readFileSync(file, "utf8").slice(0, 6000);
+  const low = head.toLowerCase();
+  if (/<meta[^>]+name=["']robots["'][^>]*noindex/.test(low)) return false;
+  if (/<meta[^>]+http-equiv=["']refresh["']/.test(low)) return false;
+  // Never list a URL in sitemap.xml whose canonical points to a different URL
+  // (e.g., current-week /nfl/week/2026-week-12/ or /nfl/anytime-touchdowns/2026-week-12/,
+  // or dated NFL game archive pages canonicalized to evergreen /nfl/matchups/<pair>/).
+  const cm = head.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+  if (cm && pageUrl && cm[1] !== ORIGIN + pageUrl) return false;
   return true;
 }
 
@@ -49,9 +55,9 @@ function listPages(root) {
     for (const e of entries) {
       if (!e.isFile() || !e.name.endsWith(".html") || e.name === "404.html") continue;
       const file = path.join(dir, e.name);
-      if (!isIndexable(file)) continue;
-      if (e.name === "index.html") out.push(rel ? `/${rel}/` : "/");
-      else out.push(`/${rel ? rel + "/" : ""}${e.name}`);   // dated cards: /previews/2026-08-01.html
+      const pageUrl = e.name === "index.html" ? (rel ? `/${rel}/` : "/") : `/${rel ? rel + "/" : ""}${e.name}`;
+      if (!isIndexable(file, pageUrl)) continue;
+      out.push(pageUrl);
     }
     for (const e of entries) {
       if (!e.isDirectory() || e.name.startsWith(".") || (rel === "" && SKIP.has(e.name))) continue;

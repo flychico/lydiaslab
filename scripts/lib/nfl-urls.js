@@ -35,7 +35,15 @@ function gameSlug(away, home, date) { return `${teamPart(away, date)}-vs-${teamP
 /** Site path of the game page, with slashes. */
 function gameUrl(away, home, date) { return `/nfl/${gameSlug(away, home, date)}/`; }
 
-const api = { NICK_FROM, NICK, gameSlug, gameUrl, oldSlug };
+/** Permanent evergreen matchup slug (alphabetical team nicknames, same regardless of host). */
+function pairSlug(away, home) {
+  const n = a => clean(NICK[String(a).toUpperCase()] || a);
+  return [n(away), n(home)].sort().join("-vs-");
+}
+/** Permanent evergreen matchup URL (/nfl/matchups/<team>-vs-<team>/). */
+function matchupUrl(away, home) { return `/nfl/matchups/${pairSlug(away, home)}/`; }
+
+const api = { NICK_FROM, NICK, gameSlug, gameUrl, oldSlug, pairSlug, matchupUrl };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NFL_URLS = api;
 })();

@@ -380,12 +380,64 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
     }
   }
 
+  // Rolling weekly workbench feed: combines game-day frozen props (preferred) and
+  // early-read props across the active NFL window (today - 1 day through today + 8 days)
+  // so /nfl/tools/player-props/ always shows the full upcoming week's slate (Tue-Mon).
+  function writeWorkbenchFeed() {
+    try {
+      const etNow = new Date(Date.now() - 5 * 3600e3);
+      const dates = [];
+      for (let off = -1; off <= 8; off++) {
+        const d = new Date(etNow.getTime() + off * 864e5).toISOString().slice(0, 10);
+        dates.push(d);
+      }
+      const rows = [];
+      const seen = new Set();
+      for (const d of dates) {
+        const gameDayFile = path.join(ROOT, `data/nfl/props-${d}.json`);
+        const earlyFile = path.join(ROOT, `data/nfl/props-early/${d}.json`);
+        const tdEarlyFile = path.join(ROOT, `data/nfl/td-early/${d}.json`);
+        let list = null, isEarly = false;
+        if (fs.existsSync(gameDayFile)) {
+          try { const j = JSON.parse(fs.readFileSync(gameDayFile, "utf8")); if (Array.isArray(j) && j.length) list = j; } catch (e) {}
+        }
+        if (!list && fs.existsSync(earlyFile)) {
+          try { const j = JSON.parse(fs.readFileSync(earlyFile, "utf8")); if (j && Array.isArray(j.props) && j.props.length) { list = j.props; isEarly = true; } } catch (e) {}
+        }
+        if (!list && fs.existsSync(tdEarlyFile)) {
+          try { const j = JSON.parse(fs.readFileSync(tdEarlyFile, "utf8")); if (j && Array.isArray(j.props) && j.props.length) { list = j.props; isEarly = true; } } catch (e) {}
+        }
+        if (!list) continue;
+        for (const p of list) {
+          const k = `${p.date}|${p.matchup}|${p.market}|${p.player}`;
+          if (seen.has(k)) continue;
+          seen.add(k);
+          rows.push(isEarly ? { ...p, early: true } : p);
+        }
+      }
+      if (rows.length) {
+        fs.writeFileSync(path.join(ROOT, "data/nfl/props-workbench.json"), JSON.stringify({
+          built_at: new Date().toISOString(),
+          dates: [...new Set(rows.map(r => r.date))].sort(),
+          count: rows.length,
+          props: rows
+        }));
+      }
+    } catch (e) {
+      console.warn(`  props-workbench.json NOT written: ${e.message}`);
+    }
+  }
+
   if (EARLY) {
     const td = props.filter(p => p.market === "ANYTIME_TD");
-    const dir = path.join(ROOT, "data/nfl/td-early");
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, `${targetDate}.json`), JSON.stringify({ date: targetDate, built_at: new Date().toISOString(), early: true, props: td }, null, 1) + "\n");
-    console.log(`  early: ${td.length} touchdown chances -> data/nfl/td-early/${targetDate}.json (no history, not graded)`);
+    const tdDir = path.join(ROOT, "data/nfl/td-early");
+    fs.mkdirSync(tdDir, { recursive: true });
+    fs.writeFileSync(path.join(tdDir, `${targetDate}.json`), JSON.stringify({ date: targetDate, built_at: new Date().toISOString(), early: true, props: td }, null, 1) + "\n");
+    const allDir = path.join(ROOT, "data/nfl/props-early");
+    fs.mkdirSync(allDir, { recursive: true });
+    fs.writeFileSync(path.join(allDir, `${targetDate}.json`), JSON.stringify({ date: targetDate, built_at: new Date().toISOString(), early: true, props }, null, 1) + "\n");
+    writeWorkbenchFeed();
+    console.log(`  early: ${props.length} projections (${td.length} TD) -> data/nfl/props-early/${targetDate}.json & td-early/${targetDate}.json (no history, not graded)`);
     return;
   }
 
@@ -398,6 +450,7 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   } else {
     console.log("  props: empty for this date, leaving props-today.json untouched");
   }
+  writeWorkbenchFeed();
 
   /*
     FREEZE THE PROJECTION AND ITS FACTORS before anything can revise them.

@@ -142,6 +142,7 @@ function renderNav(active) {
         [prefix + "tools/totals-projections/", "Totals Projections"]
       ]
     : [
+        [prefix + "tools/player-props/", "Player Props Workbench"],
         [prefix + "tools/model-tuner/", "Model Tuner"],
         [prefix + "member-brief/", "Daily Member Brief"],
         [prefix + "tools/injury-tracker/", "Injury Tracker"]
@@ -441,12 +442,13 @@ function renderFooter() {
     + '</form>'
     + '<div class="dim small" style="margin-top:5px">Leo&rsquo;s game-day card and model reads, free by email. Unsubscribe anytime.</div>'
     + '</div>'
+    + '<div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) &middot; Leo Sports Predictions &amp; Analytics</div>'
     + "Leo provides analysis and education only, not betting advice. "
     + "Odds and stats can change quickly; always verify with your sportsbook. "
     // 1-800-GAMBLER moved to a New Jersey operator in Jan 2026; NCPG's national
     // helpline is now 1-800-MY-RESET (1-800-697-3738).
     + "21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738)."
-    + '<div style="margin-top:8px"><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
+    + '<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
   wireAllSignupForms(el);
   scheduleSignupPopup();
 }
