@@ -238,6 +238,14 @@ jobs:
           node scripts/build-leo-parlay.js || true
           node scripts/send-x-posts.js parlay "$(TZ=America/New_York date -d yesterday +%F)" "$(TZ=America/New_York date +%F)" || true
 
+      # One X play a day and its grade reply, emailed to Lynold to post (Grok handoff, DEC-20261129-01).
+      - name: X play (email the play and its grade)
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
+        run: node scripts/x-play.js nfl ${{ steps.dates.outputs.list }} || true
+
       - name: Prediction files for trackers
         continue-on-error: true
         run: |
