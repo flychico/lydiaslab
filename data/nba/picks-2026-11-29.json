@@ -1,11 +1,10 @@
 {
  "date": "2026-11-29",
- "early": true,
- "generated_at": "2026-11-29T02:49:06.735Z",
+ "generated_at": "2026-11-29T17:48:06.451Z",
  "model_version": "leo-nba-v2",
- "injuries_as_of": "2026-11-29T02:49:03Z",
+ "injuries_as_of": "2026-11-29T17:48:01Z",
  "data_through": "2026-11-28",
- "games_rated": 283,
+ "games_rated": 286,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -26,12 +25,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -1.5,
-    "home_ml": -119,
-    "away_ml": 101,
-    "total": 238.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.5220323446605121
+    "home_ml": -112,
+    "away_ml": -105,
+    "total": 241.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -115,
+    "p_home": 0.5077399380804954
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -300,12 +299,12 @@
    "leo": {
     "home_margin": -1.5,
     "home_spread": 1,
-    "p_home": 0.457,
-    "p_away": 0.543,
+    "p_home": 0.458,
+    "p_away": 0.542,
     "rating": {
-     "home": 1,
+     "home": 0.9,
      "away": 2.4,
-     "home_court": 1.1
+     "home_court": 1.3
     },
     "rest": {
      "home": 4,
@@ -340,18 +339,36 @@
      "ratings": -1.5,
      "back_to_back": 0,
      "rest": 0.3,
-     "missing_players": -2
+     "missing_players": -1.9
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -1.5,
+      "p_home": 0.458
+     },
+     "elo": {
+      "home_margin": -1.7,
+      "p_home": 0.45
+     },
+     "eff": {
+      "home_margin": -0.1,
+      "p_home": 0.498
+     },
+     "ensemble": {
+      "home_margin": -1.1,
+      "p_home": 0.469,
+      "pick": null
+     }
     },
     "projected": {
      "total": 244,
      "home": 121,
      "away": 123
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/heat-vs-cavaliers-prediction-odds-2026-11-29/"
   },
   {
@@ -371,13 +388,13 @@
    "venue": "FedExForum",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 3.5,
-    "home_ml": 146,
-    "away_ml": -174,
-    "total": 229.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.390291151501339
+    "home_spread": 4.5,
+    "home_ml": 169,
+    "away_ml": -203,
+    "total": 230.5,
+    "home_spread_odds": -109,
+    "away_spread_odds": -111,
+    "p_home": 0.3568610361925401
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -506,14 +523,14 @@
      ],
      "injuries": [
       {
+       "name": "Zach Edey",
+       "status": "out",
+       "detail": "Ankle Soreness"
+      },
+      {
        "name": "Isaiah Stewart",
        "status": "day-to-day",
        "detail": "Hip Soreness"
-      },
-      {
-       "name": "Zach Edey",
-       "status": "day-to-day",
-       "detail": "Ankle Soreness"
       },
       {
        "name": "Scotty Pippen Jr.",
@@ -669,14 +686,14 @@
     }
    },
    "leo": {
-    "home_margin": -3.6,
-    "home_spread": 3.5,
-    "p_home": 0.398,
-    "p_away": 0.602,
+    "home_margin": -4,
+    "home_spread": 4.5,
+    "p_home": 0.386,
+    "p_away": 0.614,
     "rating": {
      "home": 2.5,
-     "away": 3.4,
-     "home_court": 1.1
+     "away": 3.5,
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -698,6 +715,15 @@
        "detail": "Ankle Sprain"
       },
       {
+       "name": "Zach Edey",
+       "id": "4600663",
+       "mpg": 19.7,
+       "value": 5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Soreness"
+      },
+      {
        "name": "Jerami Grant",
        "id": "2991070",
        "mpg": 20.9,
@@ -716,24 +742,6 @@
        "detail": "Hip Soreness"
       },
       {
-       "name": "Zach Edey",
-       "id": "4600663",
-       "mpg": 17.2,
-       "value": 4.3,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Ankle Soreness"
-      },
-      {
-       "name": "GG Jackson",
-       "id": "5105550",
-       "mpg": 13.6,
-       "value": 1.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot Surgery"
-      },
-      {
        "name": "Scotty Pippen Jr.",
        "id": "4431785",
        "mpg": 16.2,
@@ -741,33 +749,74 @@
        "weight": 1,
        "status": "out",
        "detail": "Back Soreness"
+      },
+      {
+       "name": "GG Jackson",
+       "id": "5105550",
+       "mpg": 14.6,
+       "value": 1.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Surgery"
       }
      ],
      "away": []
     },
     "lost": {
-     "home": 19.1,
+     "home": 22.1,
      "away": 0
     },
-    "edge_pts": -0.1,
+    "edge_pts": 0.5,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": -1,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -4.3
+     "missing_players": -4.7
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -4,
+      "p_home": 0.386
+     },
+     "elo": {
+      "home_margin": -5.3,
+      "p_home": 0.351
+     },
+     "eff": {
+      "home_margin": -5,
+      "p_home": 0.357
+     },
+     "ensemble": {
+      "home_margin": -4.8,
+      "p_home": 0.365,
+      "pick": {
+       "side": "away",
+       "team": "LAL",
+       "p": 0.635,
+       "price": -203,
+       "ok": true,
+       "why": ""
+      }
+     }
     },
     "projected": {
      "total": 233,
      "home": 115,
-     "away": 118
+     "away": 119
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "LAL",
+     "p": 0.614,
+     "price": -203,
+     "ok": true,
+     "why": ""
     }
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/lakers-vs-grizzlies-prediction-odds-2026-11-29/"
   },
   {
@@ -788,12 +837,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -4.5,
-    "home_ml": -199,
-    "away_ml": 166,
-    "total": 213.5,
-    "home_spread_odds": -115,
-    "away_spread_odds": -105,
-    "p_home": 0.639037110365309
+    "home_ml": -190,
+    "away_ml": 159,
+    "total": 214.5,
+    "home_spread_odds": -107,
+    "away_spread_odds": -113,
+    "p_home": 0.6292034266717812
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -1071,14 +1120,14 @@
     }
    },
    "leo": {
-    "home_margin": 6.6,
-    "home_spread": -6.5,
-    "p_home": 0.684,
-    "p_away": 0.316,
+    "home_margin": 6.3,
+    "home_spread": -6,
+    "p_home": 0.677,
+    "p_away": 0.323,
     "rating": {
      "home": 9.1,
      "away": 4.9,
-     "home_court": 1.1
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -1116,14 +1165,41 @@
      "home": 1.2,
      "away": 2.7
     },
-    "edge_pts": 2.1,
+    "edge_pts": 1.8,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 4.5,
+     "ratings": 4.3,
      "back_to_back": 0,
      "rest": 0,
      "missing_players": 0.3
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 6.3,
+      "p_home": 0.677
+     },
+     "elo": {
+      "home_margin": 4,
+      "p_home": 0.616
+     },
+     "eff": {
+      "home_margin": 3.1,
+      "p_home": 0.591
+     },
+     "ensemble": {
+      "home_margin": 4.5,
+      "p_home": 0.628,
+      "pick": {
+       "side": "home",
+       "team": "SA",
+       "p": 0.628,
+       "price": -190,
+       "ok": true,
+       "why": ""
+      }
+     }
     },
     "projected": {
      "total": 212,
@@ -1131,10 +1207,15 @@
      "away": 103
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "SA",
+     "p": 0.677,
+     "price": -190,
+     "ok": true,
+     "why": ""
     }
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/celtics-vs-spurs-prediction-odds-2026-11-29/"
   },
   {
@@ -1155,12 +1236,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 4.5,
-    "home_ml": 171,
-    "away_ml": -205,
-    "total": 223.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.35442449596188486
+    "home_ml": 164,
+    "away_ml": -197,
+    "total": 221.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.3634894991922456
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -1443,14 +1524,14 @@
     }
    },
    "leo": {
-    "home_margin": -6.2,
-    "home_spread": 6,
-    "p_home": 0.328,
-    "p_away": 0.672,
+    "home_margin": -5.9,
+    "home_spread": 5.5,
+    "p_home": 0.335,
+    "p_away": 0.665,
     "rating": {
      "home": -4.9,
      "away": -0.5,
-     "home_court": 1.1
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -1505,14 +1586,41 @@
      "home": 14.4,
      "away": 0
     },
-    "edge_pts": -1.7,
+    "edge_pts": -1.4,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": -4.7,
+     "ratings": -4.5,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -3.2
+     "missing_players": -3.1
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -5.9,
+      "p_home": 0.335
+     },
+     "elo": {
+      "home_margin": -7.9,
+      "p_home": 0.284
+     },
+     "eff": {
+      "home_margin": -7.1,
+      "p_home": 0.303
+     },
+     "ensemble": {
+      "home_margin": -6.9,
+      "p_home": 0.307,
+      "pick": {
+       "side": "away",
+       "team": "PHX",
+       "p": 0.693,
+       "price": -197,
+       "ok": true,
+       "why": ""
+      }
+     }
     },
     "projected": {
      "total": 226,
@@ -1520,10 +1628,15 @@
      "away": 116
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "PHX",
+     "p": 0.665,
+     "price": -197,
+     "ok": true,
+     "why": ""
     }
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/suns-vs-jazz-prediction-odds-2026-11-29/"
   },
   {
@@ -1543,13 +1656,13 @@
    "venue": "Little Caesars Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -5.5,
-    "home_ml": -195,
-    "away_ml": 163,
-    "total": 208.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.6348331992325309
+    "home_spread": -4.5,
+    "home_ml": -197,
+    "away_ml": 164,
+    "total": 204.5,
+    "home_spread_odds": -115,
+    "away_spread_odds": -106,
+    "p_home": 0.6365105008077545
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -1678,6 +1791,11 @@
      ],
      "injuries": [
       {
+       "name": "Jalen Duren",
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
        "name": "Duncan Robinson",
        "status": "out",
        "detail": "Quadriceps Strain"
@@ -1686,11 +1804,6 @@
        "name": "Cade Cunningham",
        "status": "out",
        "detail": "Knee"
-      },
-      {
-       "name": "Jalen Duren",
-       "status": "out",
-       "detail": "Hamstring Strain"
       },
       {
        "name": "Ebuka Okorie",
@@ -1756,20 +1869,20 @@
      "players": [
       {
        "name": "Franz Wagner",
-       "gp": 17,
-       "mpg": 36.5,
+       "gp": 18,
+       "mpg": 36.2,
        "ppg": 24.2,
-       "rpg": 7,
-       "apg": 8.1,
+       "rpg": 6.8,
+       "apg": 8,
        "status": ""
       },
       {
        "name": "Desmond Bane",
-       "gp": 16,
-       "mpg": 34.8,
-       "ppg": 18.7,
-       "rpg": 3.8,
-       "apg": 3,
+       "gp": 17,
+       "mpg": 34.4,
+       "ppg": 18,
+       "rpg": 3.7,
+       "apg": 3.1,
        "status": ""
       },
       {
@@ -1792,38 +1905,38 @@
       },
       {
        "name": "Wendell Carter Jr.",
-       "gp": 17,
-       "mpg": 32.4,
-       "ppg": 12.5,
-       "rpg": 8.8,
-       "apg": 1.4,
+       "gp": 18,
+       "mpg": 32.1,
+       "ppg": 12.8,
+       "rpg": 8.7,
+       "apg": 1.6,
        "status": ""
       },
       {
        "name": "Tristan da Silva",
-       "gp": 15,
-       "mpg": 29.8,
-       "ppg": 14.2,
+       "gp": 16,
+       "mpg": 29.6,
+       "ppg": 14.7,
        "rpg": 3.6,
-       "apg": 1.5,
+       "apg": 1.6,
        "status": ""
       },
       {
        "name": "Jalen Suggs",
-       "gp": 9,
-       "mpg": 29.1,
-       "ppg": 8.7,
-       "rpg": 4.9,
-       "apg": 4.1,
+       "gp": 10,
+       "mpg": 29,
+       "ppg": 8.9,
+       "rpg": 5.2,
+       "apg": 4.8,
        "status": ""
       },
       {
        "name": "Jase Richardson",
-       "gp": 13,
-       "mpg": 18.8,
-       "ppg": 5.2,
-       "rpg": 1.7,
-       "apg": 2.2,
+       "gp": 14,
+       "mpg": 17.8,
+       "ppg": 4.8,
+       "rpg": 1.6,
+       "apg": 2,
        "status": ""
       }
      ],
@@ -1862,14 +1975,14 @@
     }
    },
    "leo": {
-    "home_margin": 5.6,
-    "home_spread": -5.5,
-    "p_home": 0.657,
-    "p_away": 0.343,
+    "home_margin": 4.2,
+    "home_spread": -4.5,
+    "p_home": 0.62,
+    "p_away": 0.38,
     "rating": {
      "home": 3.5,
-     "away": -1.4,
-     "home_court": 1.1
+     "away": -1.6,
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -1884,11 +1997,20 @@
       {
        "name": "Cade Cunningham",
        "id": "4432166",
-       "mpg": 29.6,
-       "value": 10.3,
+       "mpg": 35.1,
+       "value": 13.5,
        "weight": 1,
        "status": "out",
        "detail": "Knee"
+      },
+      {
+       "name": "Jalen Duren",
+       "id": "4433621",
+       "mpg": 19,
+       "value": 10,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
       },
       {
        "name": "Duncan Robinson",
@@ -1902,6 +2024,15 @@
      ],
      "away": [
       {
+       "name": "Paolo Banchero",
+       "id": "4432573",
+       "mpg": 33.5,
+       "value": 5.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
        "name": "Anthony Black",
        "id": "4712849",
        "mpg": 34.8,
@@ -1913,28 +2044,68 @@
      ]
     },
     "lost": {
-     "home": 16.8,
-     "away": 1.7
+     "home": 30.1,
+     "away": 7.1
     },
-    "edge_pts": 0.1,
+    "edge_pts": -0.3,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 5.2,
+     "ratings": 5.3,
      "back_to_back": 2,
      "rest": 0.1,
-     "missing_players": -3.4
+     "missing_players": -4.9
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 4.2,
+      "p_home": 0.62
+     },
+     "elo": {
+      "home_margin": 2.3,
+      "p_home": 0.566
+     },
+     "eff": {
+      "home_margin": 4.4,
+      "p_home": 0.625
+     },
+     "ensemble": {
+      "home_margin": 3.6,
+      "p_home": 0.604,
+      "pick": {
+       "side": "home",
+       "team": "DET",
+       "p": 0.604,
+       "price": -197,
+       "ok": true,
+       "why": ""
+      }
+     }
     },
     "projected": {
      "total": 218,
-     "home": 112,
-     "away": 106
+     "home": 111,
+     "away": 107
     },
     "pick": {
-     "early": true
-    }
+     "side": "home",
+     "team": "DET",
+     "p": 0.62,
+     "price": -197,
+     "ok": false,
+     "why": "pick safety gate: Jalen Duren is out (a top two player last season, under 3 games this season)",
+     "gate": true
+    },
+    "gate": [
+     {
+      "name": "Jalen Duren",
+      "prior_value": 14.3,
+      "games": 2
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/magic-vs-pistons-prediction-odds-2026-11-29/"
   },
   {
@@ -1954,13 +2125,13 @@
    "venue": "Madison Square Garden",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -7.5,
-    "home_ml": -246,
-    "away_ml": 203,
-    "total": 218.5,
+    "home_spread": -5.5,
+    "home_ml": -223,
+    "away_ml": 185,
+    "total": 217.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
-    "p_home": 0.6829701845370082
+    "p_home": 0.6630327056491576
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -2089,6 +2260,16 @@
      ],
      "injuries": [
       {
+       "name": "Miles McBride",
+       "status": "out",
+       "detail": "Groin Soreness"
+      },
+      {
+       "name": "OG Anunoby",
+       "status": "out",
+       "detail": "Calf Strain"
+      },
+      {
        "name": "Andre Drummond",
        "status": "out",
        "detail": "Concussion Not Specified"
@@ -2102,16 +2283,6 @@
        "name": "Josh Hart",
        "status": "day-to-day",
        "detail": "Calf"
-      },
-      {
-       "name": "Miles McBride",
-       "status": "out",
-       "detail": "Groin Soreness"
-      },
-      {
-       "name": "OG Anunoby",
-       "status": "out",
-       "detail": "Calf Soreness"
       }
      ]
     },
@@ -2268,14 +2439,14 @@
     }
    },
    "leo": {
-    "home_margin": 3.6,
-    "home_spread": -4,
-    "p_home": 0.602,
-    "p_away": 0.398,
+    "home_margin": 3.4,
+    "home_spread": -3.5,
+    "p_home": 0.598,
+    "p_away": 0.402,
     "rating": {
-     "home": 3.6,
-     "away": 1.6,
-     "home_court": 1.1
+     "home": 3.5,
+     "away": 1.7,
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -2294,16 +2465,25 @@
        "value": 4.5,
        "weight": 1,
        "status": "out",
-       "detail": "Calf Soreness"
+       "detail": "Calf Strain"
       },
       {
        "name": "Miles McBride",
        "id": "4431823",
-       "mpg": 14.6,
-       "value": 1.6,
+       "mpg": 16.3,
+       "value": 1.9,
        "weight": 1,
        "status": "out",
        "detail": "Groin Soreness"
+      },
+      {
+       "name": "Jordan Clarkson",
+       "id": "2528426",
+       "mpg": 10.7,
+       "value": 1.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Plantar Fasciitis"
       },
       {
        "name": "Andre Drummond",
@@ -2337,26 +2517,55 @@
       {
        "name": "Jock Landale",
        "id": "3146557",
-       "mpg": 10.2,
-       "value": 0.8,
+       "mpg": 15.4,
+       "value": 2.3,
        "weight": 1,
        "status": "out",
        "detail": "Toe Sprain"
+      },
+      {
+       "name": "Asa Newell",
+       "id": "4873201",
+       "mpg": 11,
+       "value": 0.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe"
       }
      ]
     },
     "lost": {
-     "home": 7,
-     "away": 5.6
+     "home": 8.6,
+     "away": 7.7
     },
-    "edge_pts": -3.9,
+    "edge_pts": -2.1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 2.2,
+     "ratings": 1.9,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.3
+     "missing_players": -0.2
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.4,
+      "p_home": 0.598
+     },
+     "elo": {
+      "home_margin": 2.6,
+      "p_home": 0.576
+     },
+     "eff": {
+      "home_margin": 3.6,
+      "p_home": 0.603
+     },
+     "ensemble": {
+      "home_margin": 3.2,
+      "p_home": 0.592,
+      "pick": null
+     }
     },
     "projected": {
      "total": 216,
@@ -2364,10 +2573,16 @@
      "away": 106
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "NY",
+     "p": 0.598,
+     "price": -223,
+     "ok": false,
+     "why": "just under 60%",
+     "under": true
     }
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/hawks-vs-knicks-prediction-odds-2026-11-29/"
   },
   {
@@ -2387,13 +2602,13 @@
    "venue": "Scotiabank Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 3.5,
-    "home_ml": 142,
-    "away_ml": -169,
+    "home_spread": 2.5,
+    "home_ml": 125,
+    "away_ml": -148,
     "total": 223.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.39676686627924124
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.4268502581755593
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -2675,14 +2890,14 @@
     }
    },
    "leo": {
-    "home_margin": -0.5,
-    "home_spread": 1,
-    "p_home": 0.485,
-    "p_away": 0.515,
+    "home_margin": -2.7,
+    "home_spread": 2.5,
+    "p_home": 0.423,
+    "p_away": 0.577,
     "rating": {
      "home": 1.7,
      "away": 1.5,
-     "home_court": 1.1
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -2695,6 +2910,15 @@
     "missing": {
      "home": [
       {
+       "name": "Kawhi Leonard",
+       "id": "6450",
+       "mpg": 26,
+       "value": 9.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Inflammation"
+      },
+      {
        "name": "RJ Barrett",
        "id": "4395625",
        "mpg": 35.3,
@@ -2706,8 +2930,8 @@
       {
        "name": "Immanuel Quickley",
        "id": "4395724",
-       "mpg": 29.7,
-       "value": 7.2,
+       "mpg": 33.5,
+       "value": 8.6,
        "weight": 0.4,
        "status": "day-to-day",
        "detail": "Foot Soreness"
@@ -2715,8 +2939,8 @@
       {
        "name": "Collin Murray-Boyles",
        "id": "5093267",
-       "mpg": 23.6,
-       "value": 2.9,
+       "mpg": 26.4,
+       "value": 3.4,
        "weight": 0.4,
        "status": "day-to-day",
        "detail": "Knee Bruise"
@@ -2734,28 +2958,84 @@
      "away": []
     },
     "lost": {
-     "home": 11,
+     "home": 21.5,
      "away": 0
     },
-    "edge_pts": 3,
+    "edge_pts": -0.2,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": 0.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -2.5
+     "missing_players": -4.6
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -2.7,
+      "p_home": 0.423
+     },
+     "elo": {
+      "home_margin": -6.2,
+      "p_home": 0.326
+     },
+     "eff": {
+      "home_margin": -3.8,
+      "p_home": 0.391
+     },
+     "ensemble": {
+      "home_margin": -4.2,
+      "p_home": 0.38,
+      "pick": {
+       "side": "away",
+       "team": "DEN",
+       "p": 0.62,
+       "price": -148,
+       "ok": true,
+       "why": ""
+      }
+     }
     },
     "projected": {
      "total": 228,
-     "home": 114,
-     "away": 114
+     "home": 113,
+     "away": 116
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null,
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "TOR",
+      "players": [
+       {
+        "name": "Immanuel Quickley",
+        "status": "day-to-day",
+        "detail": "Foot Soreness",
+        "value": 8.6,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.608,
+       "price": -148,
+       "p_team": 0.608
+      },
+      "home_margin": -3.8,
+      "text": "Depends on Immanuel Quickley (day-to-day, foot). If he sits, Leo moves to 61% on the Nuggets at -148 and this is a Leo Pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/nuggets-vs-raptors-prediction-odds-2026-11-29/"
   },
   {
@@ -2775,13 +3055,13 @@
    "venue": "Moda Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -9.5,
-    "home_ml": -423,
-    "away_ml": 331,
+    "home_spread": -10.5,
+    "home_ml": -452,
+    "away_ml": 351,
     "total": 228.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.7770797014658183
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.7869153683430353
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -3084,14 +3364,14 @@
     }
    },
    "leo": {
-    "home_margin": 11.7,
-    "home_spread": -11.5,
-    "p_home": 0.8,
-    "p_away": 0.2,
+    "home_margin": 10.4,
+    "home_spread": -10.5,
+    "p_home": 0.774,
+    "p_away": 0.226,
     "rating": {
      "home": 5.4,
      "away": -5.8,
-     "home_court": 1.1
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -3106,8 +3386,8 @@
       {
        "name": "Damian Lillard",
        "id": "6606",
-       "mpg": 27.5,
-       "value": 8.3,
+       "mpg": 29.5,
+       "value": 8.8,
        "weight": 1,
        "status": "out",
        "detail": "Calf Soreness"
@@ -3115,8 +3395,8 @@
       {
        "name": "Ja Morant",
        "id": "4279888",
-       "mpg": 13,
-       "value": 4.3,
+       "mpg": 26,
+       "value": 8.5,
        "weight": 1,
        "status": "out",
        "detail": "Hamstring Not Specified"
@@ -3162,28 +3442,60 @@
      ]
     },
     "lost": {
-     "home": 13.4,
+     "home": 18.1,
      "away": 4.6
     },
-    "edge_pts": 2.2,
+    "edge_pts": -0.1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 11.9,
+     "ratings": 11.6,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -2
+     "missing_players": -2.9
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 10.4,
+      "p_home": 0.774
+     },
+     "elo": {
+      "home_margin": 7.6,
+      "p_home": 0.709
+     },
+     "eff": {
+      "home_margin": 7.2,
+      "p_home": 0.699
+     },
+     "ensemble": {
+      "home_margin": 8.4,
+      "p_home": 0.728,
+      "pick": {
+       "side": "home",
+       "team": "POR",
+       "p": 0.728,
+       "price": -452,
+       "ok": false,
+       "why": "priced -452, -230 or dearer"
+      }
+     }
     },
     "projected": {
      "total": 234,
-     "home": 123,
-     "away": 111
+     "home": 122,
+     "away": 112
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "POR",
+     "p": 0.774,
+     "price": -452,
+     "ok": false,
+     "why": "priced -452, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/pelicans-vs-trail-blazers-prediction-odds-2026-11-29/"
   },
   {
@@ -3203,13 +3515,13 @@
    "venue": "Chase Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -2.5,
-    "home_ml": -155,
+    "home_spread": -3.5,
+    "home_ml": -154,
     "away_ml": 130,
     "total": 215.5,
-    "home_spread_odds": -118,
-    "away_spread_odds": -102,
-    "p_home": 0.5829926410466066
+    "home_spread_odds": -101,
+    "away_spread_odds": -119,
+    "p_home": 0.5823742190069057
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -3507,14 +3819,14 @@
     }
    },
    "leo": {
-    "home_margin": 1.5,
+    "home_margin": 1.6,
     "home_spread": -2,
-    "p_home": 0.544,
-    "p_away": 0.456,
+    "p_home": 0.547,
+    "p_away": 0.453,
     "rating": {
      "home": -0.8,
      "away": -4.5,
-     "home_court": 1.1
+     "home_court": 1.3
     },
     "rest": {
      "home": 2,
@@ -3561,25 +3873,43 @@
      "home": 18.3,
      "away": 0
     },
-    "edge_pts": -1,
+    "edge_pts": -1.9,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 3.9,
+     "ratings": 3.8,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -4.1
+     "missing_players": -3.9
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 1.6,
+      "p_home": 0.547
+     },
+     "elo": {
+      "home_margin": 0.1,
+      "p_home": 0.504
+     },
+     "eff": {
+      "home_margin": -1.5,
+      "p_home": 0.457
+     },
+     "ensemble": {
+      "home_margin": 0.1,
+      "p_home": 0.503,
+      "pick": null
+     }
     },
     "projected": {
      "total": 222,
      "home": 112,
      "away": 110
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/clippers-vs-warriors-prediction-odds-2026-11-29/"
   },
   {
@@ -3599,13 +3929,13 @@
    "venue": "Golden 1 Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 7.5,
-    "home_ml": 284,
-    "away_ml": -356,
+    "home_spread": 9.5,
+    "home_ml": 296,
+    "away_ml": -373,
     "total": 220.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.25013164823591366
+    "home_spread_odds": -115,
+    "away_spread_odds": -105,
+    "p_home": 0.24255415162454871
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -3875,6 +4205,11 @@
      ],
      "injuries": [
       {
+       "name": "Rocco Zikarsky",
+       "status": "day-to-day",
+       "detail": "Ankle Sprain"
+      },
+      {
        "name": "Rudy Gobert",
        "status": "day-to-day",
        "detail": "Foot Soreness"
@@ -3903,14 +4238,14 @@
     }
    },
    "leo": {
-    "home_margin": -7.5,
+    "home_margin": -7.4,
     "home_spread": 7.5,
-    "p_home": 0.294,
-    "p_away": 0.706,
+    "p_home": 0.296,
+    "p_away": 0.704,
     "rating": {
-     "home": -7.6,
-     "away": 5.7,
-     "home_court": 1.1
+     "home": -7.7,
+     "away": 5.6,
+     "home_court": 1.3
     },
     "rest": {
      "home": 4,
@@ -3925,8 +4260,8 @@
       {
        "name": "Zach LaVine",
        "id": "3064440",
-       "mpg": 29.5,
-       "value": 5.6,
+       "mpg": 32.3,
+       "value": 6.6,
        "weight": 0.4,
        "status": "day-to-day",
        "detail": "Knee Soreness"
@@ -3963,8 +4298,8 @@
       {
        "name": "Jaylen Clark",
        "id": "4432247",
-       "mpg": 15.2,
-       "value": 1.1,
+       "mpg": 15.7,
+       "value": 1.2,
        "weight": 1,
        "status": "out",
        "detail": "Hamstring Not Specified"
@@ -3972,17 +4307,44 @@
      ]
     },
     "lost": {
-     "home": 2.2,
-     "away": 22.8
+     "home": 2.6,
+     "away": 23
     },
-    "edge_pts": 0,
+    "edge_pts": 2.1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": -14.2,
+     "ratings": -13.7,
      "back_to_back": 0,
      "rest": 0.3,
-     "missing_players": 4.6
+     "missing_players": 4.3
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -7.4,
+      "p_home": 0.296
+     },
+     "elo": {
+      "home_margin": -5,
+      "p_home": 0.357
+     },
+     "eff": {
+      "home_margin": -5.7,
+      "p_home": 0.338
+     },
+     "ensemble": {
+      "home_margin": -6.1,
+      "p_home": 0.331,
+      "pick": {
+       "side": "away",
+       "team": "MIN",
+       "p": 0.669,
+       "price": -373,
+       "ok": false,
+       "why": "priced -373, -230 or dearer"
+      }
+     }
     },
     "projected": {
      "total": 223,
@@ -3990,12 +4352,24 @@
      "away": 115
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "MIN",
+     "p": 0.704,
+     "price": -373,
+     "ok": false,
+     "why": "priced -373, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-11-29T17:48:06.451Z",
    "url": "/nba/timberwolves-vs-kings-prediction-odds-2026-11-29/"
   }
  ],
- "rechecks": []
+ "rechecks": [
+  {
+   "game_id": "401910057",
+   "tip_utc": "2026-11-29T23:00:00.000Z",
+   "recheck_utc": "2026-11-29T22:20:00.000Z",
+   "player": "Immanuel Quickley"
+  }
+ ]
 }
