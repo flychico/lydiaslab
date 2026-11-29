@@ -288,7 +288,13 @@ for (const f of ["css/style.css","css/scoreboard.css"]) {
     // Game calls can be graded on game day (waves, HO-0076) before props are,
     // so the tracker is current when it reaches the newest date in either ledger.
     const gf = P("data/nfl/nfl-results-log.csv");
-    if (fs.existsSync(gf)) for (const l of fs.readFileSync(gf, "utf8").split(/\r?\n/).slice(1)) if (l) ledgerDates.add(l.split(",")[0]);
+    // Only dates with a graded call count: a slate with no calls (every game too close or priced out, as
+    // Sunday Nov 29's 1pm games) has ledger rows but nothing for the tracker, and failed every publish after.
+    if (fs.existsSync(gf)) {
+      const [gh, ...gl] = fs.readFileSync(gf, "utf8").split(/\r?\n/).filter(Boolean);
+      const ri = gh.split(",").indexOf("result");
+      for (const l of gl) { const c = l.split(","); if (ri < 0 || c[ri]) ledgerDates.add(c[0]); }
+    }
     const newest = [...ledgerDates].sort().pop();
     if (t.through !== newest) {
       fail("TRACKER", `tracker covers through ${t.through} but the ledger has ${newest} — rebuild it`);
