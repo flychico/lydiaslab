@@ -66,11 +66,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add index.html nfl/scoreboard nfl/previews nfl/results nfl/recaps nfl/stats nfl/tools/injury-tracker \
                   nba/scoreboard nba/previews nba/results nba/recaps nba/stats nba/tools/injury-tracker \
-                  nba/predictions img/share
+                  nba/predictions img/share \
+                  nfl/tools/player-props nba/tools/player-props
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Prerender hub pages"
           for i in 1 2 3; do
-            git pull --rebase && git push && exit 0
+            git pull --rebase --autostash && git push && exit 0
             sleep 5
           done
           exit 1
