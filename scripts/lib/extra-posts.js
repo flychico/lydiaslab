@@ -49,8 +49,16 @@ function readsPost({ sport, emoji, titleEmoji, dayTitle, games, link, tags, now 
 function upsetPost({ emoji, dayTitle, games, link, tags, now }) {
   const dogs = games.filter(isDog), flips = games.filter(g => !isDog(g) && fav(g).p < 0.53);
   if (!dogs.length && !flips.length) return null;
-  const lines = [...dogs, ...flips].map(g => { const f = fav(g); return `${f.team} ${f.at} ${f.opp} (${pct(f.p)})`; });
-  const short = [...dogs, ...flips].map(g => { const f = fav(g); return `${f.team} ${f.at} ${f.opp}, ${pct(f.p)}`; });
+  // Every line names the underdog (Lynold, Nov 29: "This doesn't tell us who the under dog is bro").
+  const mktDog = g => { const h = +g.mlHome, a = +g.mlAway; if (g.mlHome === "" || g.mlAway === "" || !Number.isFinite(h) || !Number.isFinite(a)) return null; return h > 0 && a < 0 ? g.home : a > 0 && h < 0 ? g.away : null; };
+  const lineOf = (g, isDogGame) => {
+    const f = fav(g), d = mktDog(g);
+    if (isDogGame) return { short: `${f.team} (underdog) over the ${f.opp}, ${pct(f.p)}`, card: `${f.team} over ${f.opp} (${pct(f.p)}), underdog` };
+    const game = `${g.away} at ${g.home}`;
+    return { short: `${game}, coin flip: ${f.team} ${pct(f.p)}${d ? `, ${d} the underdog` : ""}`, card: `${game}: coin flip (${f.team} ${pct(f.p)})${d ? `, ${d} underdog` : ""}` };
+  };
+  const all = [...dogs.map(g => lineOf(g, true)), ...flips.map(g => lineOf(g, false))];
+  const lines = all.map(x => x.card), short = all.map(x => x.short);
   const sub = dogs.length && flips.length ? "Leo likes the underdog, or calls it a coin flip"
     : dogs.length ? (dogs.length === 1 ? "Leo has the underdog winning" : "Leo has the underdogs winning") : "Too close to call";
   const title = `UPSET WATCH 🚨`;
