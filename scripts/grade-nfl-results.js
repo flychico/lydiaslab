@@ -210,12 +210,13 @@ function main() {
     // Brier is computed on Leo's probability for the HOME side so it is
     // directly comparable to the market's home probability. Lower is better.
     if (p.model_prob != null && !done("moneyline")) {
-      const homeOutcome = margin > 0 ? 1 : 0;
+      const isTie = winner === "TIE";
+      const homeOutcome = isTie ? null : (margin > 0 ? 1 : 0);
       const leoHome = p.pick === p.home ? p.model_prob : 1 - p.model_prob;
       const mktHome = p.market_prob == null ? null
                     : (p.pick === p.home ? p.market_prob : 1 - p.market_prob);
-      const leoBrier = Math.pow(leoHome - homeOutcome, 2);
-      const mktBrier = mktHome == null ? null : Math.pow(mktHome - homeOutcome, 2);
+      const leoBrier = isTie ? null : Math.pow(leoHome - homeOutcome, 2);
+      const mktBrier = (isTie || mktHome == null) ? null : Math.pow(mktHome - homeOutcome, 2);
       // leo-nflml-v2: only a Leo Pick (favoured side strictly above 60%)
       // counts toward the record. Too Close to Call keeps its row and Brier,
       // with an empty result, the same way no-lean spreads and totals do.
@@ -224,21 +225,21 @@ function main() {
       // those rows keep their Brier for learning but are not graded as
       // picks. From 2026-11-01 (DEC-20261101-01) a Leo Pick is graded again.
       const retired = DATE >= ML_PICKS_PAUSED[0] && DATE <= ML_PICKS_PAUSED[1];
-      let res = (tooClose || retired) ? "" : winner === "TIE" ? "P" : (p.pick === winner ? "W" : "L");
+      let res = (tooClose || retired) ? "" : isTie ? "P" : (p.pick === winner ? "W" : "L");
       // DEC-20261102-01: from 2026-11-05 a moneyline call also needs a price
       // better than -230; a dearer favourite is a PASS, kept ungraded.
       const mlCall = H ? H.ml : null;
-      if (mlCall) res = mlCall.call ? (winner === "TIE" ? "P" : (mlCall.call === winner ? "W" : "L")) : "";
+      if (mlCall) res = mlCall.call ? (isTie ? "P" : (mlCall.call === winner ? "W" : "L")) : "";
       const mlRow = mlCall && mlCall.row ? mlCall.row : p;
       rows.push({ ...base, market: "moneyline",
         status: retired ? "win_probability" : tooClose ? "too_close_to_call" : (mlCall && !mlCall.call) ? "pass_price" : p.status,
         leo_side: mlRow.pick, leo_value: r3(p.model_prob), market_value: r3(p.market_prob),
         market_price: mlRow.price ?? "",
         edge: r3(p.edge), actual_value: winner, result: res,
-        market_result: mktHome == null ? "" : (mktHome >= 0.5) === (homeOutcome === 1) ? "W" : "L",
-        beat_market: mktBrier == null ? "" : (leoBrier < mktBrier ? "Y" : "N"),
-        abs_error: "", brier: r3(leoBrier),
-        variance_class: varianceClass(res, Math.abs(leoHome - homeOutcome), 0.35, 0.65) });
+        market_result: (isTie || mktHome == null) ? "" : (mktHome >= 0.5) === (homeOutcome === 1) ? "W" : "L",
+        beat_market: (leoBrier == null || mktBrier == null) ? "" : (leoBrier < mktBrier ? "Y" : "N"),
+        abs_error: "", brier: leoBrier == null ? "" : r3(leoBrier),
+        variance_class: isTie ? "" : varianceClass(res, Math.abs(leoHome - homeOutcome), 0.35, 0.65) });
     }
 
     /*
@@ -268,9 +269,10 @@ function main() {
                 : ((total > line) === (side === "Over") ? "W" : "L");
       const leoErr = Math.abs(tRow.proj_total - total);
       const mktErr = line == null ? null : Math.abs(line - total);
-      rows.push({ ...base, market: "total", status: H && H.total.held ? "held_earlier_read" : p.total_status,
+      const totEdge = p.total_edge != null ? p.total_edge : (line == null ? null : tRow.proj_total - line);
+      rows.push({ ...base, model_version: p.total_model || base.model_version, market: "total", status: H && H.total.held ? "held_earlier_read" : p.total_status,
         leo_side: side, leo_value: tRow.proj_total, market_value: line,
-        edge: r3(p.total_edge), actual_value: total, result: res,
+        edge: totEdge == null ? "" : r3(totEdge), actual_value: total, result: res,
         market_result: "", beat_market: mktErr == null ? "" : (leoErr < mktErr ? "Y" : "N"),
         abs_error: r3(leoErr), brier: "",
         variance_class: varianceClass(res, leoErr, 7, 14) });
@@ -302,9 +304,10 @@ function main() {
       }
       const leoErr = Math.abs(sRow.proj_spread - margin);
       const mktErr = line == null ? null : Math.abs(line - margin);
-      rows.push({ ...base, market: "spread", status: man ? "manual_lynold" : H && H.spread.lineValue != null ? "tuesday_lock" : H && H.spread.held ? "held_earlier_read" : p.spread_status,
+      const spEdge = p.spread_edge != null ? p.spread_edge : (line == null ? null : sRow.proj_spread - line);
+      rows.push({ ...base, model_version: p.margin_model || base.model_version, market: "spread", status: man ? "manual_lynold" : H && H.spread.lineValue != null ? "tuesday_lock" : H && H.spread.held ? "held_earlier_read" : p.spread_status,
         leo_side: side, leo_value: sRow.proj_spread, market_value: line,
-        edge: r3(p.spread_edge), actual_value: margin, result: res,
+        edge: spEdge == null ? "" : r3(spEdge), actual_value: margin, result: res,
         market_result: "", beat_market: mktErr == null ? "" : (leoErr < mktErr ? "Y" : "N"),
         abs_error: r3(leoErr), brier: "",
         variance_class: varianceClass(res, leoErr, 7, 14) });

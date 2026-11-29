@@ -166,7 +166,8 @@ async function seasonRows(season, root, { current = false } = {}) {
     pts: p.pts, reb: p.reb, ast: p.ast, played: !!p.played && p.minutes > 0 }));
   if (current) {
     const have = new Set(games.map(g => g.game_id)), dir = path.join(root, "data/nba/boxscores");
-    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)) : [];
+    const minDate = `${season - 1}-09-01`, maxDate = `${season}-08-31`;
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) >= minDate && f.slice(0, 10) <= maxDate) : [];
     for (const f of files) {
       let day; try { day = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { continue; }
       for (const g of day.games || []) {

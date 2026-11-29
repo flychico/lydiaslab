@@ -103,12 +103,14 @@ async function gradeDay() {
 
     if (p.strikeouts.length) {
       const box = await getBox(p.gamePk);
+      const normName = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
       for (const k of p.strikeouts) {
         let actual = null;
+        const wantName = normName(k.pitcher);
         if (box) for (const side of ["away", "home"]) {
           const players = (box.teams && box.teams[side] && box.teams[side].players) || {};
           for (const player of Object.values(players)) {
-            if (player.person && player.person.fullName === k.pitcher && player.stats && player.stats.pitching && player.stats.pitching.inningsPitched !== undefined) {
+            if (player.person && (player.person.fullName === k.pitcher || normName(player.person.fullName) === wantName) && player.stats && player.stats.pitching && player.stats.pitching.inningsPitched !== undefined) {
               actual = Number(player.stats.pitching.strikeOuts) || 0;
             }
           }

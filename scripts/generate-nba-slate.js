@@ -149,6 +149,7 @@ function readHistory() {
       if (g.completed && !known.has(g.game_id) && g.hs != null) { games.push({ game_id: g.game_id, date: g.date, home: g.home, away: g.away, hs: g.hs, as: g.as, margin: g.hs - g.as }); known.add(g.game_id); }
     }
   }
+  games.sort((a, b) => a.date.localeCompare(b.date) || String(a.game_id).localeCompare(String(b.game_id)));
   const prev = games.filter(g => g.date < DATE);
   const teams = [...new Set([...Object.keys(model.prior_ratings), ...prev.flatMap(g => [g.home, g.away]), ...slate.flatMap(g => [g.home, g.away])])].sort();
   const { r, hca } = M.ratings(prev, teams, model.prior_ratings);

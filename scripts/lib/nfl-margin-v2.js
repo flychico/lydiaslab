@@ -54,7 +54,7 @@ function sosRatings(history, teams, prior) {
   const w = solve(A, b);
   return { r: Object.fromEntries(teams.map((t, i) => [t, w[i]])), hca: w[N] };
 }
-const finished = (games, season) => games.filter(g => +g.season === season && ["REG", "POST"].includes(g.game_type) && g.home_score !== "" && g.away_score !== "");
+const finished = (games, season) => games.filter(g => +g.season === season && ["REG", "WC", "DIV", "CON", "SB"].includes(g.game_type) && g.home_score !== "" && g.away_score !== "");
 /** Final ratings of `season`, chained from `from` (each season's prior is the one before). */
 function finalRatings(games, season, from = 2018) {
   let prior = {};

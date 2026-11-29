@@ -120,8 +120,8 @@ function v1Prob(home, away, R) {
 function buildRows(allGames, statsBySeason) {
   const out = [];
   for (let season = START; season <= THROUGH; season++) {
-    const games = allGames.filter(g => Number(g.season) === season && ['REG', 'POST'].includes(g.game_type));
-    const priorGames = allGames.filter(g => Number(g.season) === season - 1 && ['REG', 'POST'].includes(g.game_type)
+    const games = allGames.filter(g => Number(g.season) === season && ['REG', 'POST', 'WC', 'DIV', 'CON', 'SB'].includes(g.game_type));
+    const priorGames = allGames.filter(g => Number(g.season) === season - 1 && ['REG', 'POST', 'WC', 'DIV', 'CON', 'SB'].includes(g.game_type)
       && g.away_score !== '' && g.home_score !== '');
     const curStats = statsBySeason[season] || [];
     const priorStats = statsBySeason[season - 1] || [];

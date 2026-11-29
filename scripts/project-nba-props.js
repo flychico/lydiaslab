@@ -74,7 +74,7 @@ async function main() {
 
   const at = now.toISOString(), out = [];
   for (const g of games) {
-    const missing = (g.leo && g.leo.missing) || {};
+    const missing = (g.latest && g.latest.missing) || (g.leo && g.leo.missing) || {};
     for (const side of ["home", "away"]) {
       const team = g[side], opp = side === "home" ? g.away : g.home;
       const miss = new Map((missing[side] || []).map(m => [String(m.id), m]));
@@ -83,13 +83,20 @@ async function main() {
       // Candidates: this team's players who played in one of its last three games, or have a line saved.
       const cands = [...T.pl.entries()].filter(([id, p]) => p.team === team && (recent.has(p.games[p.games.length - 1].date) || lineIds.has(id)));
       const outIds = new Set([...miss.values()].filter(m => +m.weight >= 1).map(m => String(m.id)));
-      const absent = T.rotation(team).reduce((s, r) => { const m = miss.get(r.id); return s + (m ? r.mpg * Math.min(1, +m.weight || 0) : 0); }, 0);
+      const selfAbsentById = new Map();
+      const absent = T.rotation(team).reduce((s, r) => {
+        const m = miss.get(r.id);
+        const contrib = m ? r.mpg * Math.min(1, +m.weight || 0) : 0;
+        if (contrib > 0) selfAbsentById.set(r.id, contrib);
+        return s + contrib;
+      }, 0);
       const b2b = T.isB2B(team, DATE);
       const playing = cands.filter(([id]) => !outIds.has(id));
       const base = playing.map(([id]) => ({ id, p: T.project(id, team, opp, DATE, { b2b }) })).filter(x => x.p);
       const present = base.reduce((s, x) => s + x.p.min, 0);
       for (const { id } of base) {
-        const p = T.project(id, team, opp, DATE, { b2b, absentMinutes: absent, teamMinutesPresent: present });
+        const selfAbsent = selfAbsentById.get(id) || 0;
+        const p = T.project(id, team, opp, DATE, { b2b, absentMinutes: Math.max(0, absent - selfAbsent), teamMinutesPresent: present });
         if (!p) continue;
         const keep = lineIds.has(id) || (p.games >= 5 && p.min >= 20);
         if (!keep) continue;

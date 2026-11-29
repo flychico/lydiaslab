@@ -805,11 +805,11 @@ function buildCalibration() {
   const parsed = [];
   for (const line of lines) {
     const cols = splitCsvLine(line);
-    if (cols.length < 12) continue;
+    if (cols.length < 11) continue;
     const prob = parseFloat(cols[6]);
     const result = cols[10];
     if (!isFinite(prob) || (result !== "W" && result !== "L")) continue;
-    parsed.push({ date: cols[0], game_pk: cols[1], model_version: cols[2], matchup: cols[3], side: cols[4], status: cols[5], prob, mkt: parseFloat(cols[7]), lab: parseFloat(cols[8]), price: parseFloat(cols[9]), won: result === "W", result, final_score: cols[11] });
+    parsed.push({ date: cols[0], game_pk: cols[1], model_version: cols[2], matchup: cols[3], side: cols[4], status: cols[5], prob, mkt: parseFloat(cols[7]), lab: parseFloat(cols[8]), price: parseFloat(cols[9]), won: result === "W", result, final_score: cols[11] || "" });
   }
   const latestModelVersion = parsed.length ? parsed[parsed.length - 1].model_version : null;
   const rows = parsed.filter(r => r.model_version === latestModelVersion);
@@ -838,8 +838,8 @@ function buildCalibration() {
   for (const r of rows) {
     const b = byStatus[r.status] || (byStatus[r.status] = { games: 0, wins: 0, units: 0 });
     b.games++;
-    if (r.won) { b.wins++; b.units += isFinite(r.price) ? (r.price > 0 ? r.price / 100 : 100 / Math.abs(r.price)) : 0; }
-    else b.units -= 1;
+    if (r.won) { b.wins++; if (isFinite(r.price)) b.units += r.price > 0 ? r.price / 100 : 100 / Math.abs(r.price); }
+    else if (isFinite(r.price)) b.units -= 1;
   }
   for (const k of Object.keys(byStatus)) byStatus[k].units = Number(byStatus[k].units.toFixed(2));
 

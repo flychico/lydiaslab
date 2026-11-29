@@ -51,7 +51,9 @@ function normCdf(z) {
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
   return z > 0 ? 1 - p : p;
 }
-const done = g => ["REG", "POST"].includes(g.game_type) && g.home_score !== "" && g.away_score !== "" && n(g.home_score) != null;
+const TEAM_ALIAS = { STL: "LA", SD: "LAC", OAK: "LV" };
+const normTeam = t => TEAM_ALIAS[t] || t;
+const done = g => ["REG", "WC", "DIV", "CON", "SB"].includes(g.game_type) && g.home_score !== "" && g.away_score !== "" && n(g.home_score) != null;
 const byDate = (a, b) => (a.gameday || "").localeCompare(b.gameday || "") || (a.gametime || "").localeCompare(b.gametime || "") || a.game_id.localeCompare(b.game_id);
 
 // ---------------------------------------------------------------- Elo model
@@ -68,11 +70,11 @@ function eloRun(games, cutoff, opts = {}) {
     if (+g.season !== season) {
       if (season != null) {
         for (const t in team) team[t] = ELO.START + (team[t] - ELO.START) * (1 - ELO.TEAM_REVERT);
-        for (const q in qb) qb[q] = ELO.START + (qb[q] - ELO.START) * (1 - ELO.QB_REVERT);
+        for (const q in qb) qb[q] = ELO.QB_NEW + (qb[q] - ELO.QB_NEW) * (1 - ELO.QB_REVERT);
       }
       season = +g.season;
     }
-    const h = g.home_team, a = g.away_team;
+    const h = normTeam(g.home_team), a = normTeam(g.away_team);
     const qh = qbKey(g.home_qb_name), qa = qbKey(g.away_qb_name);
     const D = eloGap({ team, qb }, h, a, g.home_qb_name, g.away_qb_name, g.location === "Neutral");
     const m = n(g.home_score) - n(g.away_score);
@@ -90,7 +92,7 @@ function eloRun(games, cutoff, opts = {}) {
 }
 /** Pregame strength gap, home minus away, in Elo points. */
 function eloGap(state, home, away, homeQb, awayQb, neutral) {
-  const t = x => state.team[x] ?? ELO.START;
+  const t = x => state.team[normTeam(x)] ?? ELO.START;
   const q = x => { const k = qbKey(x); return k ? (state.qb[k] ?? ELO.QB_NEW) : ELO.QB_NEW; };
   return (t(home) - t(away)) + (q(homeQb) - q(awayQb)) + (neutral ? 0 : ELO.HFA);
 }

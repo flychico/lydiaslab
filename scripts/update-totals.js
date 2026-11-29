@@ -102,7 +102,7 @@ const TOTALS_POLICY = Object.freeze({
   official_totals_enabled: false,
   team_totals_official_enabled: false
 });
-const PARKS = {"Colorado Rockies": 1.18, "Cincinnati Reds": 1.07, "Boston Red Sox": 1.06, "Philadelphia Phillies": 1.06, "Atlanta Braves": 1.05, "New York Yankees": 1.05, "Chicago White Sox": 1.04, "Toronto Blue Jays": 1.03, "Arizona Diamondbacks": 1.02, "Chicago Cubs": 1.02, "Texas Rangers": 1.0, "Baltimore Orioles": 1.0, "Milwaukee Brewers": 1.0, "Los Angeles Angels": 1.0, "Cleveland Guardians": 0.99, "Minnesota Twins": 0.99, "Houston Astros": 0.99, "Washington Nationals": 0.98, "Tampa Bay Rays": 0.98, "Pittsburgh Pirates": 0.97, "St. Louis Cardinals": 0.97, "Kansas City Royals": 0.96, "New York Mets": 0.96, "Detroit Tigers": 0.95, "Los Angeles Dodgers": 0.94, "Miami Marlins": 0.93, "San Diego Padres": 0.93, "Seattle Mariners": 0.92, "San Francisco Giants": 0.91};
+const PARKS = {"Colorado Rockies": 1.18, "Cincinnati Reds": 1.07, "Boston Red Sox": 1.06, "Philadelphia Phillies": 1.06, "Atlanta Braves": 1.05, "New York Yankees": 1.05, "Athletics": 1.04, "Chicago White Sox": 1.04, "Toronto Blue Jays": 1.03, "Arizona Diamondbacks": 1.02, "Chicago Cubs": 1.02, "Texas Rangers": 1.0, "Baltimore Orioles": 1.0, "Milwaukee Brewers": 1.0, "Los Angeles Angels": 1.0, "Cleveland Guardians": 0.99, "Minnesota Twins": 0.99, "Houston Astros": 0.99, "Washington Nationals": 0.98, "Tampa Bay Rays": 0.98, "Pittsburgh Pirates": 0.97, "St. Louis Cardinals": 0.97, "Kansas City Royals": 0.96, "New York Mets": 0.96, "Detroit Tigers": 0.95, "Los Angeles Dodgers": 0.94, "Miami Marlins": 0.93, "San Diego Padres": 0.93, "Seattle Mariners": 0.92, "San Francisco Giants": 0.91};
 
 async function j(u) { const r = await fetch(u); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
 const clampEra = e => Math.min(6, Math.max(2.75, e));
@@ -248,7 +248,7 @@ async function main() {
   // scales DOWN with sample size (3 games of 7-6-2 is a whisper, not a shout).
   const off15 = {}, off7 = {}, g15 = {}, g7 = {};
   const f = d => d.toISOString().slice(0, 10);
-  const end = new Date(DATE + "T12:00:00Z");
+  const end = new Date(new Date(DATE + "T12:00:00Z").getTime() - 864e5);
   const windowFetch = async (days, store, gstore) => {
     const start = new Date(end.getTime() - days * 864e5);
     const win = await j(`https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=hitting&season=${yr}&stats=byDateRange&startDate=${f(start)}&endDate=${f(end)}`);
@@ -371,7 +371,10 @@ async function main() {
       }
     }
     if (odds) {
+      const nowMs = Date.now();
       for (const ev of odds || []) {
+        const kickMs = Date.parse(ev.commence_time);
+        if (Number.isFinite(kickMs) && kickMs <= nowMs) continue;
         eventIds[`${ev.away_team} @ ${ev.home_team}`] = ev.id;
         const rows = [];
         for (const bk of ev.bookmakers || []) {
@@ -499,7 +502,7 @@ async function main() {
   // --- projection per game ---
   const out = {};
   for (const g of games) {
-    if (!g.status || !["Preview", "Live"].includes(g.status.abstractGameState)) continue;
+    if (!g.status || g.status.abstractGameState !== "Preview") continue;
     const aT = g.teams.away.team, hT = g.teams.home.team;
     const park = PARKS[hT.name] ?? 1.0;
     const parkKnown = Object.prototype.hasOwnProperty.call(PARKS, hT.name);

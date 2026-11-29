@@ -102,7 +102,10 @@ function effAll(seasons) {
   const st = {}, ends = {}; let prevEnd = null;
   for (const s of FILES) {
     const S = seasons[s], start = E.effStart(prevEnd, S.teams);
-    prevEnd = E.effRun(S.games, start, S.poss, (g, H, A) => { st[g.game_id] = E.effFeatures(H, A, 0, 0); });
+    prevEnd = E.effRun(S.games, start, S.poss, (g, H, A) => {
+      const { rest_d, b2b_d, ...effOnly } = E.effFeatures(H, A, 0, 0);
+      st[g.game_id] = effOnly;
+    });
     ends[s] = { start, end: prevEnd };
   }
   return { st, ends };

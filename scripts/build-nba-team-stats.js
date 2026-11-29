@@ -28,11 +28,12 @@ const DIV_OF = Object.fromEntries(Object.entries(DIVS).flatMap(([d, ts]) => ts.m
 (async () => {
   const model = JSON.parse(fs.readFileSync(path.join(DIR, "model.json"), "utf8"));
   const season = model.season;
-  const games = await P.loadTeamGames(season);
+  const [games, seasonData] = await Promise.all([P.loadTeamGames(season), M.loadSeason(season)]);
   const teams = Object.keys(DIV_OF).sort();
   if (!games.length) { console.log("NBA team stats: no games yet; nothing written."); return; }
-  const flat = games.map(g => ({ game_id: g.game_id, date: g.date, home: g.home.team, away: g.away.team, margin: g.home.pts - g.away.pts }));
-  const { r, hca } = M.ratings(flat, [...new Set([...teams, ...flat.flatMap(g => [g.home, g.away])])].sort(), model.prior_ratings);
+  const ratedGames = seasonData.games && seasonData.games.length ? seasonData.games
+    : games.map(g => ({ game_id: g.game_id, date: g.date, home: g.home.team, away: g.away.team, margin: g.home.pts - g.away.pts }));
+  const { r, hca } = M.ratings(ratedGames, [...new Set([...teams, ...ratedGames.flatMap(g => [g.home, g.away])])].sort(), model.prior_ratings);
   const out = teams.map(t => {
     const mine = games.filter(g => g.home.team === t || g.away.team === t).map(g => {
       const home = g.home.team === t, me = home ? g.home : g.away, op = home ? g.away : g.home;

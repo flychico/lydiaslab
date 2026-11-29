@@ -90,7 +90,7 @@ async function main() {
   const state = readJsonSafe(statePath) || { season: SEASON, ratings: C.eloNewSeason(seed.elo_end || {}), applied: [] };
   const applied = new Set(state.applied.map(String));
 
-  const sched = await fetchJson(`https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=R&season=${SEASON}&startDate=${SEASON}-03-01&endDate=${TODAY}`);
+  const sched = await fetchJson(`https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=R,F,D,L,W&season=${SEASON}&startDate=${SEASON}-03-01&endDate=${TODAY}`);
   const finals = [];
   for (const d of sched.dates || []) for (const g of d.games || []) {
     const st = g.status || {};

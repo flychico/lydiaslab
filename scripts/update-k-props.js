@@ -543,7 +543,7 @@ async function main() {
         try {
           const d = await j(`https://statsapi.mlb.com/api/v1/people/${id}/stats?stats=gameLog&group=pitching&season=${yr}`);
           const splits = (((d.stats || [])[0] || {}).splits || [])
-            .filter(s => s && s.stat && Number(s.stat.gamesStarted) > 0 && s.date)
+            .filter(s => s && s.stat && Number(s.stat.gamesStarted) > 0 && s.date && String(s.date).slice(0, 10) < DATE)
             .sort((a, b) => String(b.date).localeCompare(String(a.date)))
             .slice(0, FORM_STARTS);
           let so = 0, bf = 0, ip = 0;
@@ -697,7 +697,7 @@ async function main() {
             const postedPlayers = ((g.lineups || {})[oppSide + "Players"] || []);
             const postedLu = postedPlayers.map(p => p.id).filter(Boolean);
             let luIds = postedLu, luConf = 1, luSource = "posted";
-            if (luIds.length < 5) {
+            if (luIds.length < 9) {
               const code = teamCodes[oppId];
               luIds = ((arsenalData.byTeam && arsenalData.byTeam[code]) || []).slice(0, 9).map(x => x.id);
               luConf = 0.5; luSource = luIds.length ? "projected_regulars" : "none";
@@ -768,6 +768,7 @@ async function main() {
             rec.whiff_lineup_source = lev.applied ? luSource : (lev.note || "n/a");
             rec.whiff_detail = lev.per_pitch || null;
             rec.game_pk = g.gamePk;
+            rec.game_start_iso = g.gameDate || null;
             rec.pitcher_role = candidate.role || inferredRole.key;
             rec.pitcher_role_label = candidate.role === "bulk" ? "Bulk pitcher" : candidate.role === "opener" ? "Opener" : inferredRole.label;
             rec.expected_innings = Number(expIP.toFixed(1));
@@ -779,42 +780,24 @@ async function main() {
       }
     }
   } catch (e) { console.warn("projection compute skipped:", e.message); }
-  // MERGE with any existing capture — started games keep their morning lines/projections.
-  //
-  // 2026-08-06, Lynold: this comment was already a lie before today (flagged in
-  // HANDOFF's "Also open" as "the k-props merge lies"), and today gave a concrete
-  // case -- Dylan Cease and others had a real captured line (7.5, real odds) this
-  // morning, and by evening, once their games had started and the sportsbook
-  // pulled the pregame market, the line came back null on a later run and this
-  // merge did NOT restore it. Root cause: the projection-compute loop above
-  // (~line 500) unconditionally creates a `pitchers[key]` entry -- with
-  // `line: null` -- for EVERY probable pitcher, whether or not odds exist for
-  // them this run. So by the time this merge runs, the key is never actually
-  // "absent" for any pitcher still on today's slate -- `if (!pitchers[k])` can
-  // only ever fire for a pitcher dropped from the probables list entirely
-  // (scratched), never for one who simply lost market coverage. His instruction:
-  // "before all those games went live we had their info -- we had pitcher, line,
-  // projected -- that's what needs to be logged." Once real market data
-  // (line/over/under/books) is captured, it must persist for the day even after
-  // the book pulls the market -- everything else (projection, lineup, expected
-  // innings) should keep updating fresh, since those get MORE accurate later in
-  // the day (real posted lineup vs. this morning's projected regulars).
+  // MERGE with any existing capture — started games keep their full pregame
+  // record (projection, lineup, and market line) so live/post-game StatsAPI
+  // boxscores can never leak into a started game's projection.
   try {
     const prevPath = path.join(ROOT, "data", "k-props", `${DATE}.json`);
     if (fs.existsSync(prevPath)) {
       const prev = JSON.parse(fs.readFileSync(prevPath, "utf8"));
       if (prev && prev.date === DATE && prev.pitchers) {
+        const nowMs = Date.now();
         for (const [k, v] of Object.entries(prev.pitchers)) {
-          if (!pitchers[k]) {
-            // Pitcher isn't in today's fresh probables/projection pass at all
-            // (e.g. scratched) -- restore the whole prior record, as before.
+          const startIso = (pitchers[k] && pitchers[k].game_start_iso) || v.game_start_iso || null;
+          const startMs = startIso ? Date.parse(startIso) : NaN;
+          const gameStarted = Number.isFinite(startMs) && nowMs >= startMs;
+          if (!pitchers[k] || gameStarted) {
+            // Pitcher dropped from fresh pass or game already started: freeze
+            // the entire prior pregame record so live stats cannot leak in.
             pitchers[k] = v;
           } else if (pitchers[k].line === null && Number.isFinite(v.line)) {
-            // Still on today's slate and this run recomputed a fresh
-            // projection/lineup for them, but the market line came back empty
-            // (the book pulled it, almost always because the game started).
-            // Keep the last real captured market data; leave the fresh
-            // projection/lineup/etc. this run just computed untouched.
             pitchers[k].line = v.line;
             pitchers[k].over = v.over;
             pitchers[k].under = v.under;

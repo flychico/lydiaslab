@@ -135,20 +135,25 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   if (!slate.length) { console.log("No games on that date. Nothing written."); return; }
   console.log(`  slate: ${slate.length} games`);
 
-  const active = new Set(roster.filter(r => r.status === "ACT").map(r => r.full_name));
+  const activeIds = new Set(roster.filter(r => r.status === "ACT" && r.gsis_id).map(r => r.gsis_id));
+  const activeNames = new Set(roster.filter(r => r.status === "ACT").map(r => r.full_name));
+  const rosterTeamById = new Map(roster.filter(r => r.status === "ACT" && r.gsis_id && r.team).map(r => [r.gsis_id, r.team]));
+  const isActive = (name, e) => (e.id && activeIds.has(e.id)) || activeNames.has(name);
   const slateWeek = Math.max(...slate.map(g => n(g.week)));
+  const wk26Pre = wk26.filter(r => n(r.week) < slateWeek && (!r.season_type || r.season_type === "REG"));
   const sidelinedIds = new Set(injuries
     .filter(r => n(r.week) === slateWeek && (!r.game_type || r.game_type === "REG") && PROPS.SIDELINED.test(r.report_status || ""))
     .map(r => r.gsis_id));
   console.log(`  injury report week ${slateWeek}: ${sidelinedIds.size} players Out or Doubtful`);
 
   // ---- per-player game logs -------------------------------------------------
-  const logs = new Map();  // key -> {pos, team, cur:[], prior:[]}
+  const logs = new Map();  // player_id (or display name fallback) -> {id, name, pos, team, cur:[], prior:[]}
   const add = (bucket, r) => {
-    const k = r.player_display_name;
-    if (!logs.has(k)) logs.set(k, { id: r.player_id, pos: r.position, team: r.team, cur: [], prior: [] });
+    const k = r.player_id || r.player_display_name;
+    if (!logs.has(k)) logs.set(k, { id: r.player_id, name: r.player_display_name, pos: r.position, team: r.team, cur: [], prior: [] });
     const e = logs.get(k);
-    if (bucket === "cur") e.team = r.team;
+    if (r.player_display_name) e.name = r.player_display_name;
+    if (bucket === "cur") { e.team = r.team; if (r.position) e.pos = r.position; }
     e[bucket].push({
       att: n(r.attempts), pyds: n(r.passing_yards), ptd: n(r.passing_tds),
       car: n(r.carries), ryds: n(r.rushing_yards), rtd: n(r.rushing_tds),
@@ -156,21 +161,25 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       wk: n(r.week), tm: r.team, opp: r.opponent_team || ""
     });
   };
-  wk26.forEach(r => add("cur", r));
+  wk26Pre.forEach(r => add("cur", r));
   // Regular season only: a playoff game is not part of "last season".
   wk25.filter(r => !r.season_type || r.season_type === "REG").forEach(r => add("prior", r));
+  for (const e of logs.values()) {
+    e.cur.sort((a, b) => a.wk - b.wk);
+    e.prior.sort((a, b) => a.wk - b.wk);
+    if (e.id && rosterTeamById.has(e.id)) e.team = rosterTeamById.get(e.id);
+  }
   // Touchdown page stats (Lynold, 2026-11-27, a sportsbook stats page as the model): this season's touchdowns,
   // games with one, the last five games, usage, and what the opponent allows to the position. Display only.
   const POSG = p => p === "FB" ? "RB" : p;
   const allowed = new Map();   // "<opp team>|<pos>" -> {tds, games:Set}
-  for (const r of wk26) {
-    if (r.season_type && r.season_type !== "REG") continue;
+  for (const r of wk26Pre) {
     const k = `${r.opponent_team}|${POSG(r.position)}`;
     const a = allowed.get(k) || allowed.set(k, { tds: 0, games: new Set() }).get(k);
     a.tds += n(r.rushing_tds) + n(r.receiving_tds); a.games.add(n(r.week));
   }
   const oppGames = new Map();
-  for (const r of wk26) if (!r.season_type || r.season_type === "REG") (oppGames.get(r.opponent_team) || oppGames.set(r.opponent_team, new Set()).get(r.opponent_team)).add(n(r.week));
+  for (const r of wk26Pre) (oppGames.get(r.opponent_team) || oppGames.set(r.opponent_team, new Set()).get(r.opponent_team)).add(n(r.week));
   function tdStats(c, opp) {
     const g = [...c.cur].sort((a, b) => b.wk - a.wk), tds = x => (x.rtd || 0) + (x.rectd || 0);
     const pr = c.prior || [], a = allowed.get(`${opp}|${POSG(c.pos)}`), og = (oppGames.get(opp) || new Set()).size;
@@ -186,11 +195,11 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   // Team targets per game, both seasons, attached to every player-game so a
   // receiver's share is his targets over his team's targets in his games.
   const teamTgt = rows => { const m = new Map(); rows.forEach(r => { const k = `${r.team}|${n(r.week)}`; m.set(k, (m.get(k) || 0) + n(r.targets)); }); return m; };
-  const TC = teamTgt(wk26), TP = teamTgt(wk25.filter(r => !r.season_type || r.season_type === "REG"));
+  const TC = teamTgt(wk26Pre), TP = teamTgt(wk25.filter(r => !r.season_type || r.season_type === "REG"));
   // Same for carries: a back's share of the backfield is the stable number,
   // not his raw carry count (DEC-20261003-01).
   const teamCar = rows => { const m = new Map(); rows.forEach(r => { const k = `${r.team}|${n(r.week)}`; m.set(k, (m.get(k) || 0) + n(r.carries)); }); return m; };
-  const CC = teamCar(wk26), CP = teamCar(wk25.filter(r => !r.season_type || r.season_type === "REG"));
+  const CC = teamCar(wk26Pre), CP = teamCar(wk25.filter(r => !r.season_type || r.season_type === "REG"));
   for (const e of logs.values()) {
     e.cur.forEach(x => { x.team_tgt = TC.get(`${x.tm}|${x.wk}`) || 0; x.team_car = CC.get(`${x.tm}|${x.wk}`) || 0; });
     e.prior.forEach(x => { x.team_tgt = TP.get(`${x.tm}|${x.wk}`) || 0; x.team_car = CP.get(`${x.tm}|${x.wk}`) || 0; });
@@ -208,16 +217,16 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
     [...logs.values()].filter(e => e.pos === "QB").flatMap(e => e.prior));
 
   // ---- team defense: yards allowed per game --------------------------------
-  const def = new Map(); // team -> {pass:[], rush:[]} per week
+  const def = new Map(); // team -> {pass:[], rush:[]} per week (sorted by week)
   const byOppWeek = new Map();
-  wk26.forEach(r => {
-    const k = `${r.opponent_team}|${r.week}`;
-    if (!byOppWeek.has(k)) byOppWeek.set(k, { pass: 0, rush: 0 });
+  wk26Pre.forEach(r => {
+    const k = `${r.opponent_team}|${n(r.week)}`;
+    if (!byOppWeek.has(k)) byOppWeek.set(k, { team: r.opponent_team, wk: n(r.week), pass: 0, rush: 0 });
     const d = byOppWeek.get(k);
     d.pass += n(r.passing_yards); d.rush += n(r.rushing_yards);
   });
-  byOppWeek.forEach((v, k) => {
-    const team = k.split("|")[0];
+  [...byOppWeek.values()].sort((a, b) => a.wk - b.wk).forEach(v => {
+    const team = v.team;
     if (!def.has(team)) def.set(team, { pass: [], rush: [] });
     def.get(team).pass.push(v.pass); def.get(team).rush.push(v.rush);
   });
@@ -235,7 +244,7 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   let depthQb = [];
   try { depthQb = STARTERS.qbRowsOnly(await get(`${REL}/depth_charts/depth_charts_${SEASON}.csv`)); }
   catch (e) { console.log(`  depth chart unavailable (${e.message}); QB by usage`); }
-  const logById = new Map([...logs.entries()].map(([name, e]) => [e.id, [name, e]]));
+  const logById = new Map([...logs.values()].filter(e => e.id).map(e => [e.id, [e.name, e]]));
   const qbSourceLog = [];
   function namedQb(team, g) {
     if (!depthQb.length) return null;
@@ -249,11 +258,11 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
 
   // ---- pick real starters by actual usage ----------------------------------
   function starters(team, g) {
-    const onTeam = [...logs.entries()]
-      .filter(([name, e]) => e.team === team && e.cur.length && active.has(name) && !sidelinedIds.has(e.id));
+    const onTeam = [...logs.values()]
+      .filter(e => e.team === team && e.cur.length && isActive(e.name, e) && !sidelinedIds.has(e.id));
     const top = (pos, field, count) => onTeam
-      .filter(([, e]) => e.pos === pos)
-      .map(([name, e]) => ({ name, e, use: mean(e.cur.map(g => g[field])) }))
+      .filter(e => e.pos === pos)
+      .map(e => ({ name: e.name, e, use: mean(e.cur.map(g => g[field])) }))
       .filter(x => x.use > 0)
       .sort((a, b) => b.use - a.use)
       .slice(0, count);
@@ -292,13 +301,13 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
              "QB_PASS_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypa), expected_volume: r1(att), model_version: "leo-nflprop-v2" });
       }
       // Backfield shares: who is out, and who is left to absorb the carries.
-      const rbRoom = [...logs.entries()].filter(([nm, x]) => x.team === team && x.pos === "RB" && x.cur.length);
-      const teamLastWk = Math.max(0, ...rbRoom.flatMap(([, x]) => x.cur.filter(g => g.tm === team).map(g => g.wk)));
+      const rbRoom = [...logs.values()].filter(x => x.team === team && x.pos === "RB" && x.cur.length && isActive(x.name, x));
+      const teamLastWk = Math.max(0, ...rbRoom.flatMap(x => x.cur.filter(g => g.tm === team).map(g => g.wk)));
       const rbPriorAvg = priorTeamCar.has(team) ? mean(priorTeamCar.get(team)) : lgTeamCar;
       const shareOf = x => PROPS.rbCarries(x.cur.filter(g => g.tm === team), x.prior,
                                            teamCarGames.get(team) || [], rbPriorAvg, rbLeagueRate).share;
       let shareOut = 0, shareAvailable = 0;
-      for (const [nm, x] of rbRoom) {
+      for (const x of rbRoom) {
         const sidelined = sidelinedIds.has(x.id);
         // "Newly out" only: a back who was already out last week has had his
         // carries absorbed in the numbers above, and counting him again
@@ -330,9 +339,11 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       // ---- anytime TD: RB1-3, WR1-4, TE1-2, QB1 (leo-nfltd-v2) -------------
       // Same candidate rule and features as the backtest (lib/nfl-td-model.js):
       // usage, TD rate, team points scored, opponent points allowed, home, rank.
-      const tdPool = [...logs.entries()]
-        .filter(([nm, x]) => x.team === team && x.cur.length && active.has(nm) && !sidelinedIds.has(x.id))
-        .map(([nm, x]) => ({ name: nm, pos: x.pos, cur: x.cur, prior: x.prior }));
+      const starterQbId = s.qb_source === "depth_chart" && s.qb[0] ? s.qb[0].e.id : null;
+      const tdPool = [...logs.values()]
+        .filter(x => x.team === team && x.cur.length && isActive(x.name, x) && !sidelinedIds.has(x.id)
+          && (x.pos !== "QB" || !starterQbId || x.id === starterQbId))
+        .map(x => ({ name: x.name, pos: x.pos, cur: x.cur, prior: x.prior }));
       for (const c of TDM.candidates(tdPool)) {
         const row = TDM.featureRow({ pos: c.pos, cur: c.cur, prior: c.prior, team, opp,
                                      home: team === g.home_team, scoring: tdScoring, depth: c.depth });

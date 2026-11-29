@@ -41,7 +41,7 @@ for(const G of games){ if(G.d<"2026-11-02") continue;
   const g=G.g, chk=S.check(g,model), L=g.leo, wasPick=!!(L.pick&&L.pick.ok);
   if(chk.flags.length) out.flagged.push({date:G.d,game:`${URLS.nick(g.away,g.away_name)} at ${URLS.nick(g.home,g.home_name)}`,pick:wasPick?`${URLS.nick(L.pick.team)} ${PK.fmtPrice(L.pick.price)}`:"no pick",result:G.led.pick_result||"",units:G.led.pick_units||"",text:chk.flags[0].text,flags:chk.flags.length});
   if(!G.opens.length) continue;
-  const m=marginWith(G,o=>o.sat?1:0), ph=M.normCdf(m/sd), real=PK.pick({p_home:ph,home_ml:(g.market||{}).home_ml,away_ml:(g.market||{}).away_ml,home:g.home,away:g.away});
+  const m=marginWith(G,o=>o.sat?1:0), ph=M.normCdf(m/sd), real=PK.pick({p_home:ph,home_ml:(g.market||{}).home_ml,away_ml:(g.market||{}).away_ml,home:g.home,away:g.away,date:G.d});
   const realKey=real&&real.ok?real.side:"none", wasKey=wasPick?L.pick.side:"none";
   if(realKey!==wasKey){ const fin={hs:+G.led.home_score,as:+G.led.away_score};
     let newRes="",newU="";

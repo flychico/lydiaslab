@@ -149,11 +149,12 @@ function main() {
   if (fs.existsSync(LEDGER) && !FORCE) {
     const lines = fs.readFileSync(LEDGER, "utf8").split(/\r?\n/);
     const head = splitCsv(lines[0] || "");
-    const iM = head.indexOf("matchup"), iP = head.indexOf("player"), iK = head.indexOf("market");
+    const iG = head.indexOf("game_id"), iM = head.indexOf("matchup"), iP = head.indexOf("player"), iK = head.indexOf("market");
     for (const l of lines.slice(1)) {
       if (!l) continue;
       const c = splitCsv(l);
-      if (c[0] === DATE) alreadyGraded.add(`${c[iM]}|${c[iK]}|${c[iP]}`);
+      const gid = iG >= 0 && c[iG] ? c[iG] : `${c[0]}|${c[iM]}`;
+      alreadyGraded.add(`${gid}|${c[iK]}|${c[iP]}`);
     }
   }
 
@@ -195,7 +196,8 @@ function main() {
 
   let skipped = 0;
   for (const p of props) {
-    if (alreadyGraded.has(`${p.matchup}|${p.market}|${p.player}`)) { skipped++; continue; }
+    const gKey = p.game_id || `${DATE}|${p.matchup}`;
+    if (alreadyGraded.has(`${gKey}|${p.market}|${p.player}`)) { skipped++; continue; }
     const stat = byKey.get(`${p.team}|${keyFull(p.player)}`)
               || byKey.get(`${p.team}|${keyInitialLast(p.player)}`);
 

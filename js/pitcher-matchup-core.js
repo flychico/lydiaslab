@@ -211,7 +211,7 @@
       };
     }
 
-    const era = stat.era || LEAGUE_ERA;
+    const era = Number.isFinite(stat.era) ? stat.era : LEAGUE_ERA;
     const whip = Number.isFinite(stat.whip) ? stat.whip : LEAGUE_WHIP;
     const ip = stat.ip || 0;
     const k9 = ip ? (stat.so / ip) * 9 : null;

@@ -24,7 +24,7 @@ async function loadTeamGames(season, opts) {
     "field_goals_attempted", "offensive_rebounds", "total_turnovers", "turnovers", "free_throws_attempted"]);
   const g = new Map();
   for (const r of t) {
-    if (r.season_type !== "2") continue;
+    if (r.season_type !== "2" || !M.isNbaTeam(r.team_abbreviation)) continue;
     const o = g.get(r.game_id) || { game_id: r.game_id, date: r.game_date };
     const poss = +r.field_goals_attempted - +r.offensive_rebounds + (+r.total_turnovers || +r.turnovers) + 0.44 * +r.free_throws_attempted;
     o[r.team_home_away] = { team: r.team_abbreviation, pts: +r.team_score, poss };
