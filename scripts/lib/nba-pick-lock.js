@@ -39,8 +39,9 @@ function apply(date, gameId, pk, opt = {}) {
   // Pick Safety Gate (Lynold, 2026-11-23): the last read before tip found a top two player of the favoured team out
   // with under 3 games this season. Applies to locked picks too; the read that clears it brings the pick back.
   const G = (load(date).gates || {})[String(gameId)];
-  if (!opt.ignoreGate && pk.ok && G && G.side === pk.side) return { ...pk, ok: false, gate: true, why: G.why };
-  if (!L || L.side !== pk.side || pk.p < 0.6) return pk;
+  const lockedOk = !!(L && L.side === pk.side && pk.p >= 0.6);
+  if (!opt.ignoreGate && (pk.ok || lockedOk) && G && G.side === pk.side) return { ...pk, ok: false, gate: true, why: G.why };
+  if (!lockedOk) return pk;
   return { ...pk, price: L.price, ok: true, why: "", locked: true };
 }
 /** Lock the price the first time a game is a Leo Pick (or when Leo flips to a new Leo Pick). Returns true if a lock was written. */

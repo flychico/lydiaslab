@@ -35,7 +35,8 @@ const n = v => { const x = parseFloat(String(v ?? "").replace(/^\+/, "")); retur
     }
   } catch (e) { console.log("Release file not read: " + e.message); }
   let espnGames = 0;
-  if (fs.existsSync(BOX)) for (const f of fs.readdirSync(BOX).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
+  const minDate = `${season - 1}-09-01`, maxDate = `${season}-08-31`;
+  if (fs.existsSync(BOX)) for (const f of fs.readdirSync(BOX).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) >= minDate && f.slice(0, 10) <= maxDate).sort()) {
     const day = JSON.parse(fs.readFileSync(path.join(BOX, f), "utf8"));
     for (const g of day.games || []) {
       espnGames++;

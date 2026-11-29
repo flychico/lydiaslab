@@ -121,7 +121,7 @@ const props = read("data/nfl/props-today.json");
 if (props) {
   const neg=props.filter(p=>p.market.endsWith("YARDS") && p.projection<0);
   const hotTD=props.filter(p=>p.market==="ANYTIME_TD" && p.projection>0.75);
-  const adj=props.map(p=>p.opp_adjustment).filter(x=>x!=null);
+  const adj=props.filter(p=>p.market.endsWith("YARDS")).map(p=>p.opp_adjustment).filter(x=>x!=null);
   const pegged=adj.filter(a=>a<=0.85||a>=1.15).length;
   neg.length   ? fail("PROP-RANGE",`${neg.length} negative yardage projections`)
                : ok("PROP-RANGE","no negative yardage projections");

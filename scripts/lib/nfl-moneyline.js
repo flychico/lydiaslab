@@ -348,7 +348,7 @@ function h2hRecord(allGames, away, home, gameday, years = 3) {
   for (const g of allGames) {
     const gd = parseDate(g.gameday);
     if (!gd || gd >= target || gd < cutoff) continue;
-    if (g.game_type && !['REG', 'POST'].includes(g.game_type)) continue;
+    if (g.game_type && !['REG', 'POST', 'WC', 'DIV', 'CON', 'SB'].includes(g.game_type)) continue;
     const same = (g.home_team === home && g.away_team === away) || (g.home_team === away && g.away_team === home);
     if (!same || g.home_score === '' || g.away_score === '') continue;
     const hs = num(g.home_score), as = num(g.away_score);

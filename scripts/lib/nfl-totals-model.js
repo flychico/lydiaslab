@@ -23,15 +23,19 @@ const num = v => { const x = Number.parseFloat(v); return Number.isFinite(x) ? x
 
 function indoorOf(roof) { const r = String(roof || '').toLowerCase(); return r === 'dome' || r === 'closed' ? 1 : 0; }
 
+const DEFAULT_OUTDOOR_WIND = 8;
+
 /** Input row for one team in one game. */
 function featureRow({ team, opp, home, qb, roof, wind, scoring, qbRatings, teamRatings }) {
   const s = scoring(team), o = scoring(opp);
-  const q = qbRatings[qb], t = teamRatings[team], d = teamRatings[opp];
+  const q = qbRatings[qb] || (qb && qbRatings.__replacement__) || null;
+  const t = teamRatings[team], d = teamRatings[opp];
   const indoor = indoorOf(roof);
+  const windVal = indoor ? 0 : (wind == null || String(wind).trim() === '' ? DEFAULT_OUTDOOR_WIND : num(wind));
   return {
     off_ppg: s.ppg, opp_allowed: o.allowed,
     qb_z: q ? q.z : 0, off_z: t ? t.off_z : 0, opp_def_z: d ? d.def_z : 0,
-    home: home ? 1 : 0, indoor, wind: indoor ? 0 : num(wind)
+    home: home ? 1 : 0, indoor, wind: windVal
   };
 }
 

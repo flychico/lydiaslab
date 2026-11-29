@@ -91,7 +91,9 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
   console.log(`NFL model for ${target}${EARLY ? " (early read)" : ""}`);
 
   const games = get(FEED);
-  const played = s => games.filter(g => g.season===String(s) && g.away_score!=="" && g.home_score!=="");
+  const slatePreview = games.filter(g => g.gameday === target);
+  const slateWk = slatePreview.length ? Math.min(...slatePreview.map(g => n(g.week)).filter(Number.isFinite)) : null;
+  const played = s => games.filter(g => g.season===String(s) && g.away_score!=="" && g.home_score!=="" && String(g.result ?? "").trim() !== "" && (Number(s) !== SEASON || g.gameday < target));
 
   // ---- point-margin ratings, regressed toward the prior season -------------
   function margins(rows){
@@ -99,8 +101,9 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     rows.forEach(g=>{
       const as=n(g.away_score), hs=n(g.home_score);
       if(as==null||hs==null) return;
-      (m[g.away_team]=m[g.away_team]||[]).push(as-hs-(-HFA));
-      (m[g.home_team]=m[g.home_team]||[]).push(hs-as-HFA);
+      const hfa = g.location === "Neutral" ? 0 : HFA;
+      (m[g.away_team]=m[g.away_team]||[]).push(as-hs+hfa);
+      (m[g.home_team]=m[g.home_team]||[]).push(hs-as-hfa);
     });
     return m;
   }
@@ -118,8 +121,9 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
 
   // ---- team yardage from weekly player stats -------------------------------
   const wk = get(`${REL}/stats_player/stats_player_week_${SEASON}.csv`);
+  const wkPre = slateWk ? wk.filter(r => (n(r.week) || 0) < slateWk) : wk;
   const off={}, def={}, offW={}, defW={};
-  wk.forEach(r=>{
+  wkPre.forEach(r=>{
     const py=n(r.passing_yards)||0, ry=n(r.rushing_yards)||0;
     const k=`${r.team}|${r.week}`, o=`${r.opponent_team}|${r.week}`;
     (offW[k]=offW[k]||{p:0,r:0}); offW[k].p+=py; offW[k].r+=ry;
@@ -152,7 +156,7 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
   try{
     const wkPrior = get(`${REL}/stats_player/stats_player_week_${PRIOR}.csv`);
     WK_PRIOR = wkPrior;
-    RATINGS = buildRatings(wk, wkPrior);
+    RATINGS = buildRatings(wkPre, wkPrior);
     console.log(`  component ratings: ${Object.keys(RATINGS).length} teams (context only)`);
   }catch(e){ console.log("  component ratings unavailable: "+e.message); }
 
@@ -371,7 +375,7 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     const totScoring = TOT.teamScoring(games, SEASON, n(g.week)||1);
     const totSide = (team, opp, home, qb) => TOT.featureRow({ team, opp, home, qb, roof:g.roof, wind:g.wind,
       scoring:totScoring, qbRatings:inp.qb, teamRatings:inp.team });
-    const homePts = TOT.teamPoints(TOTALS_MODEL, totSide(g.home_team, g.away_team, true, homeQb));
+    const homePts = TOT.teamPoints(TOTALS_MODEL, totSide(g.home_team, g.away_team, !NEUTRAL, homeQb));
     const awayPts = TOT.teamPoints(TOTALS_MODEL, totSide(g.away_team, g.home_team, false, awayQb));
     const roofKey = String(g.roof||"").toLowerCase();
     const roofAdj = 0, windAdj = 0;    // now inside the fitted model (indoor, wind)
@@ -489,7 +493,10 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     const eloState = ENS.eloRun(games, target);
     let effRows = EFFP.readCsv(path.join(ROOT, "data/nfl/efficiency-games.csv")).filter(r => r.season < SEASON);
     try { effRows = effRows.concat(EFFP.fetchSeason(SEASON).filter(r => r.game_date < target)); }
-    catch (e) { console.log(`  ${SEASON} play by play unavailable (${e.message}); efficiency model uses last season only`); }
+    catch (e) {
+      if (slateWk && slateWk > 1) throw new Error(`${SEASON} play by play unavailable (${e.message}); refusing stale ${PRIOR}-only efficiency fallback`);
+      console.log(`  ${SEASON} play by play unavailable in Week 1 (${e.message}); efficiency model uses ${PRIOR} prior`);
+    }
     const effBy = ENS.indexEff(effRows), league = ENS.leagueOf(effRows.filter(r => r.season === PRIOR));
     const byGame = new Map(slate.map(g => [g.game_id, g]));
     let built = 0;
@@ -559,6 +566,7 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
   // the scoreboard showed numbers (and now calls) revised after kickoff that
   // differed from what was graded (watch list #25). Its prior entry was
   // written by the last run before kickoff and is kept as is.
+  const startedIds = new Set();
   {
     const prevFile = path.join(dir, `picks-${target}.json`);
     let prev = []; try { prev = JSON.parse(fs.readFileSync(prevFile, "utf8")); } catch (e) {}
@@ -567,7 +575,7 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     let kept = 0;
     for (let i = 0; i < picks.length; i++) {
       const k = Date.parse(kickoffUtc(picks[i].date, picks[i].kickoff));
-      if (Number.isFinite(k) && Date.now() >= k && byId.has(picks[i].game_id)) { picks[i] = byId.get(picks[i].game_id); kept++; }
+      if (Number.isFinite(k) && Date.now() >= k && byId.has(picks[i].game_id)) { picks[i] = byId.get(picks[i].game_id); startedIds.add(picks[i].game_id); kept++; }
     }
     if (kept) console.log(`  started games: ${kept} kept as read before kickoff`);
   }
@@ -576,6 +584,14 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
   try {
     const SL = require("./lib/nfl-spread-lock").apply(dir, picks);
     if (SL.weeks.length) console.log(`  spread locks: weeks ${SL.weeks.join(", ")}, ${SL.locked} locked calls${SL.changed.length ? " (updated)" : ""}`);
+    // Re-evaluate calls now that spread_lock_* fields are populated on each pick.
+    for (const p of picks) {
+      if (startedIds.has(p.game_id) || p.date < CALLS.RULES.FROM) continue;
+      const c = CALLS.calls(p);
+      p.calls = { ml: c.ml, spread: c.spread, total: c.total, count: c.count };
+      p.spread_side = c.spread.call || null;
+      p.total_side = c.total.call || null;
+    }
   } catch (e) { console.log("::warning::spread lock step failed: " + e.message); }
   for(const [name,data] of [["team-stats",teamStats],["picks",picks],["injuries",injuries],["results",results]]){
     fs.writeFileSync(path.join(dir,`${name}-${target}.json`), JSON.stringify(data,null,2));

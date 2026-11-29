@@ -123,8 +123,11 @@ async function main() {
     }
   }
 
-  const oddsEvents = await fetchOddsApi(`https://api.the-odds-api.com/v4/sports/baseball_mlb/odds/?regions=us&markets=h2h&oddsFormat=american`).catch(() => []);
-  const games = buildOddsMap(oddsEvents);
+  const nowMs = Date.now();
+  const oddsEvents = (await fetchOddsApi(`https://api.the-odds-api.com/v4/sports/baseball_mlb/odds/?regions=us&markets=h2h&oddsFormat=american`).catch(() => []))
+    .filter(ev => { const t = Date.parse(ev.commence_time); return !Number.isFinite(t) || t > nowMs; });
+  const freshGames = buildOddsMap(oddsEvents);
+  const games = { ...(existing && existing.games ? existing.games : {}), ...freshGames };
   const gameCount = Object.keys(games).length;
 
   if (!gameCount) {

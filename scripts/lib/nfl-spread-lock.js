@@ -81,7 +81,9 @@ function apply(dir, picks, opts = {}) {
         const outMoved = outKey(p.away_out_beyond_qb) !== g.away_out || outKey(p.home_out_beyond_qb) !== g.home_out;
         const m = num(p.exp_margin);
         const still = m == null ? true : (g.side === p.home ? m > g.line : m < g.line);
+        const winnerFlipped = m != null && (g.side === p.home ? m < 0 : m > 0) && (p.pick && p.pick !== g.side);
         if (outMoved && !still) why = "injury report change moved Leo to the other side of Tuesday's line";
+        else if (outMoved && winnerFlipped) why = "injury report change flipped Leo's projected winner against Tuesday's locked side";
       }
       if (why) { g.status = "removed"; g.reason = why; g.removed_at = new Date(now).toISOString(); changed.add(wk); }
     }

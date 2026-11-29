@@ -913,7 +913,7 @@ async function fetchOffenseForm(date) {
   const out = { season: {}, seasonWoba: {}, window: {}, window30: {}, vsHand: {}, windowDays: 15, window30Days: 30 };
   try {
     const yr = Number(date.slice(0, 4));
-    const end = new Date(date + "T12:00:00Z");
+    const end = new Date(new Date(date + "T12:00:00Z").getTime() - 86400000);
     const start = new Date(end.getTime() - 15 * 86400000);
     const start30 = new Date(end.getTime() - 30 * 86400000);
     const fmtD = d => d.toISOString().slice(0, 10);
@@ -1183,12 +1183,8 @@ function modelGame(g, strength, pitchers, oddsMap, bullpen, offense, runProjecti
   const homePitcher = g.teams.home.probablePitcher;
   const awayStats = awayPitcher ? pitchers[awayPitcher.id] : null;
   const homeStats = homePitcher ? pitchers[homePitcher.id] : null;
-  const awayScore = pitchingPlan && Number.isFinite(pitchingPlan.away && pitchingPlan.away.pitcher_score)
-    ? { score: pitchingPlan.away.pitcher_score }
-    : pitcherScore(awayStats);
-  const homeScore = pitchingPlan && Number.isFinite(pitchingPlan.home && pitchingPlan.home.pitcher_score)
-    ? { score: pitchingPlan.home.pitcher_score }
-    : pitcherScore(homeStats);
+  const awayScore = Number.isFinite(scoreA) ? { score: scoreA } : pitcherScore(awayStats);
+  const homeScore = Number.isFinite(scoreH) ? { score: scoreH } : pitcherScore(homeStats);
   const pitchGap = Math.abs(homeScore.score - awayScore.score);
   const pitchEdgeTeam = pitchGap < 4 ? "No clear SP edge" : (homeScore.score > awayScore.score ? hT.name : aT.name);
   const pitcherConflict = pitchEdgeTeam !== "No clear SP edge" && pitchEdgeTeam !== pickTeam && pitchGap >= 8;

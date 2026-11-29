@@ -111,6 +111,7 @@ async function fetchBulkRoleStats(data, date, getJson, leagueEra = 4.2) {
     const data = await getJson(url);
     let ip = 0, er = 0, hr = 0, bb = 0, so = 0, bf = 0;
     for (const split of (((data.stats || [])[0] || {}).splits || [])) {
+      if (split.date && String(split.date).slice(0, 10) >= String(date).slice(0, 10)) continue;
       const stat = split.stat || {};
       if (Number(stat.gamesStarted) !== 0) continue;
       ip += inningsToNumber(stat.inningsPitched);

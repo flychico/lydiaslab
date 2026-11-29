@@ -107,7 +107,9 @@ async function main() {
   const finals = {};
   for (const d of sched.dates || []) {
     for (const g of d.games || []) {
-      if ((g.status && g.status.abstractGameState) === "Final" && g.teams) {
+      const st = g.status || {};
+      if (st.abstractGameState !== "Final" || /Postponed|Cancelled|Suspended/i.test(st.detailedState || "")) continue;
+      if (g.teams && Number.isFinite(g.teams.away.score) && Number.isFinite(g.teams.home.score) && g.teams.away.score !== g.teams.home.score) {
         finals[g.gamePk] = { awayScore: g.teams.away.score, homeScore: g.teams.home.score };
       }
     }
@@ -553,11 +555,13 @@ async function main() {
         const box = await getBox(gamePk);
         if (!box) continue;
         let actual = null, pitched = false;
+        const normP = n => String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+        const wantP = normP(rec.name);
         for (const side of ["away", "home"]) {
           const tb = box.teams && box.teams[side];
           if (!tb || !tb.players) continue;
           for (const pl of Object.values(tb.players)) {
-            if (pl.person && pl.person.fullName === rec.name && pl.stats && pl.stats.pitching && pl.stats.pitching.inningsPitched !== undefined) {
+            if (pl.person && (pl.person.fullName === rec.name || normP(pl.person.fullName) === wantP) && pl.stats && pl.stats.pitching && pl.stats.pitching.inningsPitched !== undefined) {
               actual = Number(pl.stats.pitching.strikeOuts) || 0;
               pitched = true;
             }

@@ -132,8 +132,7 @@ function main() {
     // Conviction / agreement diagnostic inputs.
     const modelProb = typeof g.model_probability === "number" ? g.model_probability : null;
     const strengthProbPick = typeof g.legacy_strength_probability === "number" ? g.legacy_strength_probability : null;
-    const runProbPickRaw = typeof g.run_model_probability === "number" ? g.run_model_probability : null;
-    const runProbPick = runProbPickRaw === null ? null : (pickHome ? runProbPickRaw : 1 - runProbPickRaw);
+    const runProbPick = typeof g.run_model_probability === "number" ? g.run_model_probability : null;
 
     rows.push([
       DATE, g.game_pk, csvField(g.game), csvField(g.pick_team), csvField(oppTeam), g.status || "", "",

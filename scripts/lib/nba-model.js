@@ -203,15 +203,17 @@ function regulars(players, beforeDate, priorValues) {
   for (const p of players) { if (p.date >= beforeDate) break; if (!byPlayer.has(p.id)) byPlayer.set(p.id, []); byPlayer.get(p.id).push(p); }
   const out = [];
   for (const [id, rows] of byPlayer) {
-    const last = rows.slice(-LAST_N), groups = new Map();
-    for (const r of last) { if (!groups.has(r.team)) groups.set(r.team, []); groups.get(r.team).push(r); }
-    for (const [team, g] of groups) {
-      const mins = g.reduce((s, r) => s + r.minutes, 0), mpg = mins / g.length, n = g.reduce((s, r) => s + r.played, 0);
-      const gpm = mins > 0 ? g.reduce((s, r) => s + r.gmsc, 0) / Math.max(1, mins) : 0;
-      if (mpg >= REG_MPG && n >= REG_GAMES) out.push({ id, name: g[g.length - 1].name, team, mpg, gpm, value: Math.max(0, mpg * (gpm - REPLACEMENT_GPM)) });
-      else if (priorValues && n >= 1 && n < REG_GAMES && mins / n >= REG_MPG && priorValues[id] > 0)
-        out.push({ id, name: g[g.length - 1].name, team, mpg, gpm, value: PRIOR_VALUE_SHARE * priorValues[id], prior: true });
-    }
+    const latest = rows[rows.length - 1];
+    const team = latest.team;
+    const playedRows = rows.filter(r => r.played && r.minutes > 0 && r.team === team);
+    const g = playedRows.slice(-LAST_N);
+    const n = g.length;
+    if (!n) continue;
+    const mins = g.reduce((s, r) => s + r.minutes, 0), mpg = mins / n;
+    const gpm = mins > 0 ? g.reduce((s, r) => s + r.gmsc, 0) / Math.max(1, mins) : 0;
+    if (mpg >= REG_MPG && n >= REG_GAMES) out.push({ id, name: latest.name, team, mpg, gpm, value: Math.max(0, mpg * (gpm - REPLACEMENT_GPM)) });
+    else if (priorValues && n >= 1 && n < REG_GAMES && mpg >= REG_MPG && priorValues[id] > 0)
+      out.push({ id, name: latest.name, team, mpg, gpm, value: PRIOR_VALUE_SHARE * priorValues[id], prior: true });
   }
   return out;
 }

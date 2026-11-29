@@ -13,17 +13,21 @@ const MIN_GAMES = 3, TOP = 2;
 function check({ team, injuries, seasonPlayers, prior }) {
   if (!prior || !team) return null;
   const byName = new Map(Object.entries(prior).map(([id, v]) => [String(v.name).toLowerCase(), id]));
-  const roster = new Map(), games = new Map();
+  const latestTeam = new Map(), latestName = new Map(), games = new Map();
   for (const p of seasonPlayers) {
-    if (p.team === team) roster.set(String(p.id), p.name);
-    if (p.played) games.set(String(p.id), (games.get(String(p.id)) || 0) + 1);
+    const id = String(p.id);
+    latestTeam.set(id, p.team);
+    latestName.set(id, p.name);
+    if (p.played) games.set(id, (games.get(id) || 0) + 1);
   }
+  const roster = new Map();
+  for (const [id, t] of latestTeam) if (t === team) roster.set(id, latestName.get(id));
   const listed = (injuries || []).filter(i => i.team === team);
   const idOf = i => (i.id && prior[i.id]) ? String(i.id) : byName.get(String(i.name).toLowerCase()) || String(i.id || "");
   for (const i of listed) { const id = idOf(i); if (id && !roster.has(id)) roster.set(id, i.name); }
   const top = [...roster].map(([id, name]) => ({ id, name, v: (prior[id] || {}).value || 0 })).filter(x => x.v > 0)
     .sort((a, b) => b.v - a.v).slice(0, TOP);
-  const outIds = new Set(listed.filter(i => String(i.status).toLowerCase().includes("out")).map(idOf));
+  const outIds = new Set(listed.filter(i => { const s = String(i.status).toLowerCase(); return s.includes("out") || s.includes("suspension"); }).map(idOf));
   const hit = top.filter(t => outIds.has(t.id) && (games.get(t.id) || 0) < MIN_GAMES)
     .map(t => ({ name: t.name, prior_value: +t.v.toFixed(1), games: games.get(t.id) || 0 }));
   return hit.length ? { players: hit } : null;

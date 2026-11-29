@@ -46,12 +46,17 @@ const NOISE_FLOOR = {
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return null; } };
 
 function main() {
-  const propsFile = path.join(DIR, "props-today.json");
+  const datedFile = path.join(DIR, `props-${DATE}.json`);
+  const propsFile = fs.existsSync(datedFile) ? datedFile : path.join(DIR, "props-today.json");
   const oddsFile  = path.join(DIR, "prop-odds-today.json");
 
   const props = readJson(propsFile);
   if (!Array.isArray(props) || !props.length) {
     console.error(`No props to merge at ${propsFile}`); process.exit(1);
+  }
+  if (props[0].date && props[0].date !== DATE) {
+    console.log(`Props at ${propsFile} are for ${props[0].date}, not ${DATE}; skipping merge to avoid cloning stale dates.`);
+    return;
   }
   /*
     PREFER THE CLOSING LINE OVER THE LATEST SNAPSHOT.

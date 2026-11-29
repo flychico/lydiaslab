@@ -60,8 +60,8 @@ function parseCsv(text) {
 }
 const readCsv = f => fs.existsSync(f) ? parseCsv(fs.readFileSync(f, "utf8")) : [];
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return null; } };
-const norm = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "").replace(/(jr|sr|ii|iii|iv)$/, "");
-const american = p => !(p > 0 && p < 1) ? null : p >= 0.5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z]/g, "").replace(/(jr|sr|ii|iii|iv|v)$/, "");
+const american = p => !(p > 0 && p < 1) ? null : p > 0.5 ? Math.round(-100 * p / (1 - p)) : Math.round(100 * (1 - p) / p);
 const payout = price => price == null ? null : price > 0 ? price / 100 : 100 / -price;
 const etDate = ms => new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
@@ -88,23 +88,29 @@ function reads(date, cutoffFor) {
   return [...best.values()];
 }
 
-function priceAt(date, player, readCap, kick) {
-  let best = null;
+function priceAt(date, player, readCap, kick, gameHint) {
+  const pKey = norm(player);
+  let best = null, bestScoped = null;
   for (const o of ODDS) {
-    if (o.date !== date || norm(o.player) !== norm(player)) continue;
+    if (o.date !== date || norm(o.player) !== pKey) continue;
     const t = Date.parse(o.captured_at);
     if (!(t <= readCap + ALLOW_MS) || !(t <= kick)) continue;
     const p = +(o.implied_prob_raw || o.implied_prob);
     if (!(p > 0 && p < 1)) continue;
-    if (!best || t > best.t) best = { t, p, books: +o.books || null };
+    const cand = { t, p, books: +o.books || null };
+    if (!best || t > best.t) best = cand;
+    if (gameHint && o.game && o.game.toLowerCase().includes(gameHint)) {
+      if (!bestScoped || t > bestScoped.t) bestScoped = cand;
+    }
   }
-  return best ? { book_chance: Math.round(best.p * 1000) / 1000, price: american(best.p), books: best.books, price_at: new Date(best.t).toISOString() } : { book_chance: null, price: null, books: null, price_at: null };
+  const hit = bestScoped || best;
+  return hit ? { book_chance: Math.round(hit.p * 1000) / 1000, price: american(hit.p), books: hit.books, price_at: new Date(hit.t).toISOString() } : { book_chance: null, price: null, books: null, price_at: null };
 }
 
 const pick = (date, r) => ({
   game_id: r.game_id, matchup: r.matchup, kickoff_utc: r.kickoff_utc, player: r.player, team: r.team, position: r.position,
   chance: Math.round(r.chance * 1000) / 1000, read_at: r.captured_at, model_version: r.model_version,
-  ...priceAt(date, r.player, r._cap, r._kick),
+  ...priceAt(date, r.player, r._cap, r._kick, null),
 });
 
 function grade(p, date) {
@@ -124,7 +130,12 @@ function build(date) {
   load();
   const file = path.join(OUT, `${date}.json`);
   const old = readJson(file) || { date, rules: RULES, picks: {} };
-  const all = reads(date, kick => kick);
+  const liveProps = readJson(path.join(DIR, `props-${date}.json`));
+  const activeTdKeys = Array.isArray(liveProps) && liveProps.length
+    ? new Set(liveProps.filter(x => x.market === "ANYTIME_TD" && !x.sidelined).map(x => `${x.game_id}|${norm(x.player)}`))
+    : null;
+  const isAvailable = r => !activeTdKeys || NOW >= r._kick || activeTdKeys.has(`${r.game_id}|${norm(r.player)}`);
+  const all = reads(date, kick => kick).filter(isAvailable);
   if (!all.length && !Object.keys(old.picks || {}).length) { console.log(`td picks ${date}: no touchdown reads.`); return null; }
   const firstKick = Math.min(...PROPS.filter(r => r.date === date).map(r => Date.parse(r.kickoff_utc)).filter(Number.isFinite));
   const picks = { top3_day: old.picks.top3_day || [], leo50: old.picks.leo50 || [] };
@@ -132,7 +143,7 @@ function build(date) {
   // top3_day: frozen as a set at the first kickoff of the day.
   const top3Frozen = (old.picks.top3_day || []).length && NOW >= firstKick;
   if (!top3Frozen) {
-    const before = reads(date, () => firstKick);
+    const before = reads(date, () => firstKick).filter(isAvailable);
     picks.top3_day = before.sort((a, b) => b.chance - a.chance || a.player.localeCompare(b.player)).slice(0, 3).map(r => pick(date, r));
   }
   // leo50: each game frozen at its own kickoff; games not started yet follow the latest read.

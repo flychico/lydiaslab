@@ -86,7 +86,13 @@ async function main() {
   const out = [];
   let fetched = 0, failed = 0;
 
+  const nowMs = Date.now();
   for (const ev of todays) {
+    const kickMs = Date.parse(ev.commence_time);
+    if (Number.isFinite(kickMs) && kickMs <= nowMs - 60000) {
+      console.log(`  skipping started event ${ev.id} (${ev.away_team} @ ${ev.home_team}, kickoff ${ev.commence_time})`);
+      continue;
+    }
     let data;
     try {
       data = await fetchOddsApi(

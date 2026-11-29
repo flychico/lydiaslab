@@ -82,10 +82,15 @@ jobs:
           EARLY_IN: ${{ github.event.inputs.early }}
           PREVIEW_BEFORE: ${{ github.event.inputs.preview_unless_tip_before }}
           DATE_IN: ${{ github.event.inputs.date }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$EARLY_IN" = "true" ]; then echo "early=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$PREVIEW_BEFORE" ] && [ "$EVENT_NAME" = "schedule" ]; then
+            NOW_ET=$(TZ="America/New_York" date +%H:%M)
+            if [ "$NOW_ET" \< "17:00" ]; then PREVIEW_BEFORE="17:00"; fi
+          fi
           if [ -z "$PREVIEW_BEFORE" ]; then echo "early=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          node -e '
+          PREVIEW_BEFORE="$PREVIEW_BEFORE" node -e '
             const s = require("./data/nba/schedule.json"), before = process.env.PREVIEW_BEFORE;
             const d = process.env.DATE_IN || new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
             const day = (s.days || []).find(x => x.date === d) || { games: [] };

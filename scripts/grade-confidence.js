@@ -249,10 +249,10 @@ function collect(outcomes) {
       // the same <4-point "no clear edge" threshold pitcher-matchup-core.js
       // computes it with) rather than recomputing that threshold here.
       const oppTeam = pickHome ? g.away_team : g.home_team;
-      const strengthProbHome = num(g.legacy_strength_probability);
-      const strengthProbPick = strengthProbHome === null ? null : Number((pickHome ? strengthProbHome : 1 - strengthProbHome).toFixed(4));
-      const runProbHome = num(g.run_model_probability);
-      const runProbPick = runProbHome === null ? null : Number((pickHome ? runProbHome : 1 - runProbHome).toFixed(4));
+      const strengthProbRaw = num(g.legacy_strength_probability);
+      const strengthProbPick = strengthProbRaw === null ? null : Number(strengthProbRaw.toFixed(4));
+      const runProbRaw = num(g.run_model_probability);
+      const runProbPick = runProbRaw === null ? null : Number(runProbRaw.toFixed(4));
       const pickPitcherScore = num(pickHome ? g.model_pitcher_score_home : g.model_pitcher_score_away);
       const oppPitcherScore = num(pickHome ? g.model_pitcher_score_away : g.model_pitcher_score_home);
       const pitchEdgeSupports = Boolean(pe.team) && pe.team === g.pick_team;

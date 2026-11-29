@@ -142,10 +142,11 @@ function gameCalls() {
       && (r.date < CALLS.RULES.FROM || !!CALLS.calls(r).ml.call);
     if (isPick) {
       const res = winner === "TIE" ? "P" : winner === r.pick ? "W" : "L";
+      const closePrice = num(isHome ? g.home_moneyline : g.away_moneyline);
       out.push({ date: r.date, kind: "moneyline", market: "MONEYLINE", group: "ML", player: "", team: r.pick, matchup: r.matchup,
         side: r.pick, first_at: r.captured_at, first_line: "", first_price: price0, projection: prob,
-        close_at: "close", close_line: "", close_price: num(isHome ? g.home_moneyline : g.away_moneyline),
-        clv_pts: closeProb == null || mprob0 == null ? null : r2(100 * (closeProb - mprob0)),
+        close_at: "close", close_line: "", close_price: closePrice,
+        clv_pts: closeProb == null || mprob0 == null ? null : (price0 != null && closePrice === price0 ? 0 : r2(100 * (closeProb - mprob0))),
         minutes_before_kick_first: Math.round((Date.parse(r.kickoff_utc) - Date.parse(r.captured_at)) / 6e4),
         actual: winner, result: res, units: res === "W" ? r2(profit(price0)) : res === "L" ? -1 : 0, paused });
     }
