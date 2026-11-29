@@ -74,6 +74,7 @@ function run(test, priorRows, params) {
     "b2b cut 4%": { B2B_MIN_CUT: 0.04 },
     "teammates 1.0": { TEAMMATE_SHARE: 1.0 }, "teammates 0.6 + rate 0.03": { TEAMMATE_SHARE: 0.6, TEAMMATE_RATE: 0.03 },
     "opponent 1.0": { OPP_EXP: 1.0 }, "min prior 8 games": { MIN_PRIOR_GAMES: 8 },
+    "no median scale (1.00)": { MEDIAN_SCALE: 1.0 },
   };
   const only = process.argv[2] ? JSON.parse(process.argv[2]) : null;
   const res = {};
@@ -82,5 +83,5 @@ function run(test, priorRows, params) {
     const f = (r) => ["pts", "reb", "ast", "pra"].map(k => `${k} ${r[k].model.toFixed(3)} (avg ${r[k].avg.toFixed(3)})`).join("  ");
     console.log(`${name.padEnd(28)} 25-26 n=${res[name]["2025-26"].n}: ${f(res[name]["2025-26"])}\n${"".padEnd(28)} 26-27 n=${res[name]["2026-27"].n}: ${f(res[name]["2026-27"])}`);
   }
-  fs.writeFileSync(process.env.OUT || "/home/claude/mgr/nba-props/backtest.json", JSON.stringify(res, null, 1));
+  fs.writeFileSync(process.env.OUT || path.join(ROOT, "data/nba/backtest-props.json"), JSON.stringify(res, null, 1) + "\n");
 })();

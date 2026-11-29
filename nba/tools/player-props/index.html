@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Player Props Research Workbench | Leo</title>
+<meta name="description" content="Research NBA player props for points, rebounds, assists, and PRA. Compare Leo's projections against DraftKings lines, inspect game-by-game hit rates, and test your own custom lines and odds.">
+<link rel="canonical" href="https://ndhorizon.com/nba/tools/player-props/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leo">
+<meta property="og:title" content="NBA Player Props Research Workbench | Leo">
+<meta property="og:description" content="Compare Leo's NBA player projections against DraftKings lines, explore game logs and hit rates, and test your own custom lines and odds.">
+<meta property="og:url" content="https://ndhorizon.com/nba/tools/player-props/">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NBA Player Props Research Workbench | Leo">
+<meta name="twitter:description" content="Compare Leo's NBA player projections against DraftKings lines, explore game logs and hit rates, and test your own custom lines and odds.">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/scoreboard.css">
+<style>
+.pp-shell{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+.pp-banner{background:#1A2535;color:#F5F0E8;border-radius:16px;padding:14px 18px;margin:0 0 18px;border-top:3px solid #C9A84C;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.pp-banner-title{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C;font-weight:800;margin:0 0 3px}
+.pp-banner-sub{font-size:.82rem;color:rgba(245,240,232,.78);margin:0}
+.pp-grade-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pp-grade-pill{background:rgba(245,240,232,.08);border:1px solid rgba(201,168,76,.32);border-radius:10px;padding:7px 11px;font-size:.78rem;line-height:1.35}
+.pp-grade-pill strong{color:#E8CF86;display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.pp-controls{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
+.pp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pp-tab{border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;font-size:.88rem;padding:8px 15px;border-radius:999px;cursor:pointer;transition:all .15s}
+.pp-tab:hover{border-color:#C9A84C}
+.pp-tab.active{background:#1A2535;color:#F5F0E8;border-color:#1A2535;box-shadow:0 0 0 1.5px #C9A84C inset}
+.pp-filters{display:grid;grid-template-columns:1.3fr 1.2fr 1fr .9fr auto;gap:10px;align-items:end}
+@media (max-width:860px){.pp-filters{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pp-filters{grid-template-columns:1fr}}
+.pp-field label{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-dim);margin-bottom:4px}
+.pp-field input,.pp-field select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.88rem}
+.pp-count{font-size:.82rem;color:var(--text-dim);white-space:nowrap;padding-bottom:8px;text-align:right}
+.pp-table-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow-x:auto;box-shadow:var(--shadow-sm)}
+.pp-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.pp-table th,.pp-table td{padding:10px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.pp-table th{font-size:.69rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);white-space:nowrap;background:rgba(26,37,53,.03)}
+.pp-table th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3px;text-decoration:underline dotted;text-underline-offset:3px}
+.pp-table th.num,.pp-table td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp-table tbody tr{cursor:pointer;transition:background .12s}
+.pp-table tbody tr:hover{background:rgba(201,168,76,.09)}
+.pp-pl{display:flex;align-items:center;gap:9px;min-width:170px}
+.pp-logo{width:26px;height:26px;flex:none;object-fit:contain}
+.pp-name{font-weight:800;line-height:1.2}
+.pp-meta{font-size:.75rem;color:var(--text-dim);margin-top:2px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pp-pill{display:inline-block;font-size:.65rem;font-weight:800;padding:1px 6px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.pp-pill.b2b{background:#fef3c7;color:#92400e}
+.pp-pill.dtd{background:#fee2e2;color:#991b1b}
+.pp-edge{display:inline-block;padding:3px 8px;border-radius:999px;font-weight:800;font-size:.82rem}
+.pp-edge.over{background:rgba(47,110,74,.14);color:#1f5b39}
+.pp-edge.under{background:rgba(153,27,27,.11);color:#8f1d1d}
+.pp-edge.flat{background:rgba(26,37,53,.07);color:var(--text-dim)}
+.pp-move{font-size:.71rem;display:block;color:var(--text-dim)}
+.pp-move.up{color:#1f5b39}.pp-move.dn{color:#8f1d1d}
+.pp-hitbar{display:block;width:54px;height:4px;border-radius:2px;background:var(--border);margin:4px 0 0 auto;overflow:hidden}
+.pp-hitbar span{display:block;height:100%;background:#C9A84C}
+.pp-btn{border:1px solid #1A2535;background:#1A2535;color:#F5F0E8;font-weight:700;font-size:.76rem;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.pp-btn:hover{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+@media (max-width:740px){.pp-hide-sm{display:none}}
+
+/* Research Drawer */
+.pp-backdrop{position:fixed;inset:0;background:rgba(16,23,34,.55);z-index:900;display:none;justify-content:flex-end}
+.pp-backdrop.open{display:flex}
+.pp-drawer{width:min(660px,100vw);height:100%;overflow-y:auto;background:var(--bg);color:var(--text);box-shadow:-12px 0 40px rgba(0,0,0,.28);padding:20px 20px 40px;box-sizing:border-box}
+.pp-dr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.pp-dr-who{display:flex;align-items:center;gap:12px}
+.pp-dr-who img{width:42px;height:42px}
+.pp-dr-who h2{margin:0;font-size:1.3rem;line-height:1.15}
+.pp-dr-sub{font-size:.82rem;color:var(--text-dim);margin-top:3px}
+.pp-close{border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:10px;width:36px;height:36px;font-size:1.2rem;cursor:pointer;flex:none}
+.pp-dr-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pp-dr-tab{border:1px solid var(--border);background:var(--bg-card);color:var(--text);padding:6px 12px;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer}
+.pp-dr-tab.active{background:#1A2535;color:#F5F0E8;border-color:#1A2535}
+.pp-calc{background:#1A2535;color:#F5F0E8;border-radius:16px;padding:16px;margin-bottom:16px;border-top:3px solid #C9A84C}
+.pp-calc-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+@media (max-width:520px){.pp-calc-grid{grid-template-columns:1fr}}
+.pp-calc label{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;font-weight:800;margin-bottom:5px}
+.pp-stepper{display:flex;gap:4px;align-items:center}
+.pp-stepper button{border:1px solid rgba(245,240,232,.25);background:rgba(245,240,232,.1);color:#F5F0E8;border-radius:8px;width:32px;height:34px;font-weight:800;cursor:pointer}
+.pp-stepper input,.pp-calc input[type="number"],.pp-calc select{width:100%;box-sizing:border-box;height:34px;padding:0 9px;border-radius:8px;border:1px solid rgba(245,240,232,.25);background:rgba(255,255,255,.08);color:#F5F0E8;font-weight:800;font-size:.95rem;text-align:center}
+.pp-side-btns{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pp-side-btn{height:34px;border-radius:8px;border:1px solid rgba(245,240,232,.25);background:transparent;color:rgba(245,240,232,.75);font-weight:800;font-size:.82rem;cursor:pointer}
+.pp-side-btn.active{background:#C9A84C;color:#1A2535;border-color:#C9A84C}
+.pp-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:520px){.pp-metrics{grid-template-columns:repeat(2,1fr)}}
+.pp-metric{background:rgba(245,240,232,.07);border-radius:10px;padding:9px 10px}
+.pp-metric span{display:block;font-size:.68rem;color:rgba(245,240,232,.68);text-transform:uppercase;letter-spacing:.06em}
+.pp-metric strong{display:block;font-size:1.08rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.pp-metric small{display:block;font-size:.72rem;color:rgba(245,240,232,.72);margin-top:2px}
+.pp-metric strong.pos{color:#7ee2a8}.pp-metric strong.neg{color:#fca5a5}
+.pp-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.pp-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pp-card h3{margin:0;font-size:.95rem}
+.pp-win-btns{display:flex;gap:5px}
+.pp-win-btn{border:1px solid var(--border);background:transparent;color:var(--text-dim);padding:4px 9px;border-radius:999px;font-size:.74rem;font-weight:700;cursor:pointer}
+.pp-win-btn.active{background:#1A2535;color:#F5F0E8;border-color:#1A2535}
+.pp-chart{position:relative;padding:12px 4px 6px;border-bottom:1px solid var(--border)}
+.pp-chart-plot{position:relative;height:150px;display:flex;align-items:flex-end;gap:6px;padding-top:18px;box-sizing:border-box}
+.pp-refline{position:absolute;left:0;right:0;border-top:2px dashed #C9A84C;pointer-events:none;z-index:2}
+.pp-refline span{position:absolute;right:2px;top:-19px;background:#1A2535;color:#E8CF86;font-size:.68rem;font-weight:800;padding:1px 6px;border-radius:4px}
+.pp-bar-col{flex:1;min-width:22px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.pp-bar-val{font-size:.71rem;font-weight:800;margin-bottom:3px;font-variant-numeric:tabular-nums;line-height:1}
+.pp-bar{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;transition:height .18s,background .18s}
+.pp-bar.hit{background:#2F6E4A}
+.pp-bar.miss{background:#cbd5e1}
+.pp-bar.push{background:#C9A84C}
+.pp-chart-labels{display:flex;gap:6px;margin-top:6px}
+.pp-bar-lbl{flex:1;min-width:22px;font-size:.64rem;line-height:1.25;color:var(--text-dim);white-space:nowrap;text-align:center}
+.pp-ctx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.pp-ctx-grid{grid-template-columns:1fr}}
+.pp-kv{font-size:.83rem;line-height:1.55}
+.pp-kv div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.pp-kv div:last-child{border-bottom:0}
+.pp-kv span{color:var(--text-dim)}
+.pp-empty{padding:36px 20px;text-align:center;color:var(--text-dim)}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="pp-shell">
+  <section class="score-hero">
+    <p class="eyebrow">The NBA Lab &middot; Player Props Research</p>
+    <h1>NBA Player Props Research Workbench</h1>
+    <p class="subtitle">Compare Leo&rsquo;s independent minutes-and-rate projections against DraftKings lines, inspect game-by-game logs, and test your own custom lines and sportsbook odds before deciding a bet.</p>
+    <div class="score-hero-chips" id="hero-chips">
+      <span class="hero-chip">Loading slate&hellip;</span>
+    </div>
+  </section>
+
+  <section class="pp-banner" id="grade-banner" style="display:none">
+    <div>
+      <p class="pp-banner-title">Transparent Public Tracking &middot; Leo MAE vs DraftKings Line MAE</p>
+      <p class="pp-banner-sub" id="grade-sub">Graded against box scores. Lower MAE is closer to the final box score. Sportsbook lines are never used as model inputs.</p>
+    </div>
+    <div class="pp-grade-pills" id="grade-pills"></div>
+  </section>
+
+  <section class="pp-controls">
+    <div class="pp-tabs" role="tablist" aria-label="Prop market">
+      <button type="button" class="pp-tab active" data-market="pts">Points (PTS)</button>
+      <button type="button" class="pp-tab" data-market="reb">Rebounds (REB)</button>
+      <button type="button" class="pp-tab" data-market="ast">Assists (AST)</button>
+      <button type="button" class="pp-tab" data-market="pra">Pts + Reb + Ast (PRA)</button>
+    </div>
+    <div class="pp-filters">
+      <div class="pp-field">
+        <label for="f-search">Player or team</label>
+        <input id="f-search" type="search" placeholder="Search e.g. Doncic, Anthony Davis, LAL">
+      </div>
+      <div class="pp-field">
+        <label for="f-game">Game</label>
+        <select id="f-game"><option value="">All games tonight</option></select>
+      </div>
+      <div class="pp-field">
+        <label for="f-dir">Leo vs Line</label>
+        <select id="f-dir">
+          <option value="all">All players</option>
+          <option value="lined">With DraftKings line</option>
+          <option value="over">Leo Over (Proj &gt; Line)</option>
+          <option value="under">Leo Under (Proj &lt; Line)</option>
+        </select>
+      </div>
+      <div class="pp-field">
+        <label for="f-edge">Min diff</label>
+        <select id="f-edge">
+          <option value="0">Any diff</option>
+          <option value="0.5">0.5+ diff</option>
+          <option value="1">1.0+ diff</option>
+          <option value="2">2.0+ diff</option>
+          <option value="3">3.0+ diff</option>
+        </select>
+      </div>
+      <div class="pp-count" id="row-count"></div>
+    </div>
+  </section>
+
+  <section class="pp-table-wrap">
+    <table class="pp-table" id="props-table">
+      <thead>
+        <tr>
+          <th><button type="button" data-sort="player">Player</button></th>
+          <th class="num"><button type="button" data-sort="proj">Leo Proj</button></th>
+          <th class="num"><button type="button" data-sort="line">DK Line</button></th>
+          <th class="num"><button type="button" data-sort="edge">Diff</button></th>
+          <th class="num pp-hide-sm"><button type="button" data-sort="l5">L5 Avg</button></th>
+          <th class="num pp-hide-sm"><button type="button" data-sort="season">Season</button></th>
+          <th class="num"><button type="button" data-sort="hit">L10 Hit %</button></th>
+          <th class="num pp-hide-sm"><button type="button" data-sort="oppdef">Opp Def / Pace</button></th>
+          <th class="num">Workbench</th>
+        </tr>
+      </thead>
+      <tbody id="props-body">
+        <tr><td colspan="9" class="pp-empty">Loading tonight&rsquo;s NBA player projections&hellip;</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="notice warn" style="margin-top:22px">
+    For research, entertainment, and informational purposes. Leo&rsquo;s NBA player projections are an open research test tracked transparently against DraftKings lines; they are not guaranteed picks or betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.
+  </div>
+</main>
+
+<!-- Interactive Player Research Drawer -->
+<div class="pp-backdrop" id="drawer-backdrop" aria-hidden="true">
+  <aside class="pp-drawer" role="dialog" aria-modal="true" aria-labelledby="dr-player-name">
+    <div class="pp-dr-head">
+      <div class="pp-dr-who">
+        <img id="dr-logo" src="" alt="">
+        <div>
+          <h2 id="dr-player-name">Player</h2>
+          <div class="pp-dr-sub" id="dr-player-sub"></div>
+        </div>
+      </div>
+      <button type="button" class="pp-close" id="dr-close" aria-label="Close research drawer">&times;</button>
+    </div>
+
+    <div class="pp-dr-tabs" id="dr-market-tabs"></div>
+
+    <section class="pp-calc">
+      <div class="pp-calc-grid">
+        <div>
+          <label for="dr-line">Try Your Own Line</label>
+          <div class="pp-stepper">
+            <button type="button" id="dr-line-dec" aria-label="Decrease line by 0.5">&minus;</button>
+            <input type="number" id="dr-line" step="0.5" min="0">
+            <button type="button" id="dr-line-inc" aria-label="Increase line by 0.5">+</button>
+          </div>
+        </div>
+        <div>
+          <label>Side</label>
+          <div class="pp-side-btns">
+            <button type="button" class="pp-side-btn active" id="dr-side-over" data-side="over">Over</button>
+            <button type="button" class="pp-side-btn" id="dr-side-under" data-side="under">Under</button>
+          </div>
+        </div>
+        <div>
+          <label for="dr-odds">Your Book Odds</label>
+          <input type="number" id="dr-odds" value="-110" step="5">
+        </div>
+      </div>
+      <div class="pp-metrics" id="dr-metrics"></div>
+    </section>
+
+    <section class="pp-card">
+      <div class="pp-card-head">
+        <h3 id="dr-chart-title">Game-by-Game Log</h3>
+        <div class="pp-win-btns" id="dr-win-btns">
+          <button type="button" class="pp-win-btn" data-win="5">L5</button>
+          <button type="button" class="pp-win-btn active" data-win="10">L10</button>
+          <button type="button" class="pp-win-btn" data-win="20">Season</button>
+        </div>
+      </div>
+      <div class="pp-chart" id="dr-chart"></div>
+      <p style="font-size:.76rem;color:var(--text-dim);margin:14px 0 0" id="dr-chart-note"></p>
+    </section>
+
+    <div class="pp-ctx-grid">
+      <section class="pp-card">
+        <h3 style="margin:0 0 8px">Matchup &amp; Game Script</h3>
+        <div class="pp-kv" id="dr-matchup-kv"></div>
+      </section>
+      <section class="pp-card">
+        <h3 style="margin:0 0 8px">Line, Minutes &amp; Injuries</h3>
+        <div class="pp-kv" id="dr-inj-kv"></div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>
+renderNav("/nba/tools/player-props/");
+renderFooter();
+
+(function() {
+  const MK_LABEL = { pts: "Points", reb: "Rebounds", ast: "Assists", pra: "PTS+REB+AST" };
+  const MK_SHORT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const logo = t => "https://a.espncdn.com/i/teamlogos/nba/500/" + String(t || "").toLowerCase() + ".png";
+  const tipEt = iso => iso ? new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" : "";
+  const fmt1 = v => v == null ? "—" : Number(v).toFixed(1);
+  const fmtSigned = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(1);
+  const statVal = (row, mk) => mk === "pts" ? row[3] : mk === "reb" ? row[4] : mk === "ast" ? row[5] : (row[3] + row[4] + row[5]);
+
+  let FEED = null;
+  let GAMES = new Map();
+  let state = { market: "pts", search: "", gameId: "", dir: "all", minEdge: 0, sortKey: "edge_abs", sortAsc: false };
+  let drawer = { player: null, market: "pts", line: 0, side: "over", odds: -110, win: 10 };
+
+  function renderSummary() {
+    if (!FEED || !FEED.summary || !FEED.summary.markets) return;
+    const banner = document.getElementById("grade-banner");
+    const pills = document.getElementById("grade-pills");
+    const sub = document.getElementById("grade-sub");
+    sub.textContent = "Graded " + (FEED.summary.dates || "") + " against official box scores. Lower MAE = closer to actual result.";
+    pills.innerHTML = ["pts", "reb", "ast", "pra"].map(mk => {
+      const m = FEED.summary.markets[mk];
+      if (!m || !m.with_line) return "";
+      const better = m.leo_mae_with_line <= m.line_mae;
+      return `<div class="pp-grade-pill"><strong>${MK_SHORT[mk]} (${m.with_line} lined)</strong>Leo ${m.leo_mae_with_line.toFixed(2)} vs DK ${m.line_mae.toFixed(2)} ${better ? "&#9989;" : ""}<br><span style="opacity:.75">Closer ${m.leo_closer}-${m.line_closer}</span></div>`;
+    }).join("");
+    banner.style.display = "flex";
+  }
+
+  function populateFilters() {
+    const chips = document.getElementById("hero-chips");
+    const linedCount = FEED.players.filter(p => Object.values(p.markets).some(m => m.line != null)).length;
+    chips.innerHTML = [
+      `<span class="hero-chip">&#128197; ${esc(FEED.date)}</span>`,
+      `<span class="hero-chip">&#127936; ${FEED.games.length} games</span>`,
+      `<span class="hero-chip">&#128202; ${FEED.players.length} players (${linedCount} with DK lines)</span>`,
+      `<span class="hero-chip">&#129514; Custom line &amp; EV calculator</span>`
+    ].join("");
+    const sel = document.getElementById("f-game");
+    sel.innerHTML = '<option value="">All games (' + FEED.games.length + ')</option>' +
+      FEED.games.map(g => `<option value="${esc(g.game_id)}">${esc(g.away)} @ ${esc(g.home)} (${esc(tipEt(g.tip_utc))})</option>`).join("");
+  }
+
+  function getRows() {
+    const mk = state.market;
+    const q = state.search.trim().toLowerCase();
+    return FEED.players.map(p => {
+      const m = p.markets[mk];
+      if (!m) return null;
+      const oppT = FEED.teams[p.opp] || {};
+      return { p, m, oppT };
+    }).filter(x => {
+      if (!x) return false;
+      const { p, m } = x;
+      if (state.gameId && p.game_id !== state.gameId) return false;
+      if (q && !(p.player.toLowerCase().includes(q) || p.team.toLowerCase().includes(q) || p.opp.toLowerCase().includes(q))) return false;
+      if (state.dir === "lined" && m.line == null) return false;
+      if (state.dir === "over" && !(m.edge != null && m.edge > 0)) return false;
+      if (state.dir === "under" && !(m.edge != null && m.edge < 0)) return false;
+      if (state.minEdge > 0 && !(m.edge != null && Math.abs(m.edge) >= state.minEdge)) return false;
+      return true;
+    });
+  }
+
+  function sortRows(rows) {
+    const k = state.sortKey, asc = state.sortAsc;
+    const val = x => {
+      if (k === "player") return x.p.player;
+      if (k === "proj") return x.m.proj ?? -999;
+      if (k === "line") return x.m.line ?? -999;
+      if (k === "edge") return x.m.edge ?? -999;
+      if (k === "edge_abs") return x.m.edge != null ? Math.abs(x.m.edge) : -1;
+      if (k === "l5") return x.m.l5_avg ?? -999;
+      if (k === "season") return x.m.season_avg ?? -999;
+      if (k === "hit") return x.m.l10_hit ?? -1;
+      if (k === "oppdef") return x.oppT.def_rank ?? -1;
+      return x.m.proj ?? -999;
+    };
+    rows.sort((a, b) => {
+      const va = val(a), vb = val(b);
+      if (typeof va === "string") return asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      if (va === vb) return (b.m.proj || 0) - (a.m.proj || 0);
+      return asc ? va - vb : vb - va;
+    });
+  }
+
+  function renderTable() {
+    const body = document.getElementById("props-body");
+    const rows = getRows();
+    sortRows(rows);
+    document.getElementById("row-count").textContent = rows.length + " player" + (rows.length === 1 ? "" : "s");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="9" class="pp-empty">No players match your current filters.</td></tr>';
+      return;
+    }
+    body.innerHTML = rows.map(({ p, m, oppT }) => {
+      const edgeCls = m.edge == null ? "flat" : m.edge >= 0.5 ? "over" : m.edge <= -0.5 ? "under" : "flat";
+      const edgeTxt = m.edge == null ? "No line" : (m.edge > 0 ? "O " : m.edge < 0 ? "U " : "") + fmtSigned(m.edge);
+      const moveHtml = (m.line_move != null && m.line_move !== 0)
+        ? `<span class="pp-move ${m.line_move > 0 ? "up" : "dn"}">${m.line_move > 0 ? "&uarr;" : "&darr;"} open ${fmt1(m.open_line)}</span>`
+        : "";
+      const hitPct = m.l10_hit != null ? Math.round(m.l10_hit * 100) : null;
+      const oppCtx = oppT.def_rank
+        ? `Def #${oppT.def_rank}<div style="font-size:.72rem;color:var(--text-dim)">Pace #${oppT.pace_rank || "—"} (${oppT.pace || "—"})</div>`
+        : "—";
+      return `<tr data-pid="${esc(p.id)}">
+        <td>
+          <div class="pp-pl">
+            <img class="pp-logo" src="${logo(p.team)}" alt="" loading="lazy">
+            <div>
+              <div class="pp-name">${esc(p.player)}</div>
+              <div class="pp-meta">
+                <span>${esc(p.team)} ${p.home ? "vs" : "@"} ${esc(p.opp)}</span>
+                ${p.b2b ? '<span class="pp-pill b2b">B2B</span>' : ""}
+                ${p.status ? `<span class="pp-pill dtd">${esc(p.status)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="num"><strong>${fmt1(m.proj)}</strong><div style="font-size:.72rem;color:var(--text-dim)">${fmt1(p.minutes)} min</div></td>
+        <td class="num">${m.line != null ? `<strong>${fmt1(m.line)}</strong>${moveHtml}` : '<span style="color:var(--text-dim)">—</span>'}</td>
+        <td class="num"><span class="pp-edge ${edgeCls}">${edgeTxt}</span></td>
+        <td class="num pp-hide-sm">${fmt1(m.l5_avg)}</td>
+        <td class="num pp-hide-sm">${fmt1(m.season_avg)}</td>
+        <td class="num">${hitPct != null ? `<strong>${hitPct}%</strong><span class="pp-hitbar"><span style="width:${hitPct}%"></span></span>` : '<span style="color:var(--text-dim)">—</span>'}</td>
+        <td class="num pp-hide-sm">${oppCtx}</td>
+        <td class="num"><button type="button" class="pp-btn">Research &rarr;</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function openDrawer(pid, mk) {
+    const p = FEED.players.find(x => x.id === pid);
+    if (!p) return;
+    drawer.player = p;
+    drawer.market = mk || state.market;
+    const m = p.markets[drawer.market] || Object.values(p.markets)[0];
+    const baseLine = m.line != null ? m.line : (Math.round((m.proj || 0) * 2) / 2);
+    drawer.line = baseLine;
+    drawer.side = (m.edge != null && m.edge < 0) ? "under" : "over";
+    drawer.odds = -110;
+    document.getElementById("dr-line").value = drawer.line;
+    document.getElementById("dr-odds").value = drawer.odds;
+    renderDrawer();
+    const bd = document.getElementById("drawer-backdrop");
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+  }
+
+  function closeDrawer() {
+    const bd = document.getElementById("drawer-backdrop");
+    bd.classList.remove("open");
+    bd.setAttribute("aria-hidden", "true");
+  }
+
+  function renderDrawer() {
+    const p = drawer.player;
+    if (!p) return;
+    const mk = drawer.market;
+    const m = p.markets[mk] || {};
+    const g = GAMES.get(p.game_id) || {};
+    const oppT = FEED.teams[p.opp] || {};
+
+    document.getElementById("dr-logo").src = logo(p.team);
+    document.getElementById("dr-player-name").textContent = p.player;
+    document.getElementById("dr-player-sub").textContent =
+      `${p.team} ${p.home ? "vs" : "@"} ${p.opp} · ${tipEt(p.tip_utc)} · Leo proj ${fmt1(p.minutes)} min (${p.games} GP)` +
+      (p.b2b ? " · Back-to-back" : "") + (p.status ? " · " + p.status : "");
+
+    // Market tabs inside drawer
+    document.getElementById("dr-market-tabs").innerHTML = ["pts", "reb", "ast", "pra"].map(k => {
+      const mkObj = p.markets[k];
+      if (!mkObj) return "";
+      return `<button type="button" class="pp-dr-tab${k === mk ? " active" : ""}" data-dmk="${k}">${MK_SHORT[k]}: ${fmt1(mkObj.proj)}${mkObj.line != null ? " / " + fmt1(mkObj.line) : ""}</button>`;
+    }).join("");
+
+    // Side button active state
+    document.getElementById("dr-side-over").classList.toggle("active", drawer.side === "over");
+    document.getElementById("dr-side-under").classList.toggle("active", drawer.side === "under");
+
+    // Live hit rates + EV math on custom line
+    const line = Number(drawer.line);
+    const odds = Number(drawer.odds) || -110;
+    const vals = (p.log || []).map(row => statVal(row, mk));
+    const isHit = v => drawer.side === "over" ? v > line : v < line;
+    const hitStats = arr => {
+      const n = arr.length;
+      if (!n) return { w: 0, n: 0, pct: null };
+      const w = arr.filter(isHit).length;
+      return { w, n, pct: w / n };
+    };
+    const h5 = hitStats(vals.slice(-5));
+    const h10 = hitStats(vals.slice(-10));
+    const hAll = hitStats(vals);
+
+    // Model normal probability estimate from Leo projection + player's empirical SD (floored to avoid degenerate 0 SD)
+    const fallbackSd = { pts: 5.5, reb: 2.3, ast: 1.9, pra: 7.2 }[mk] || 4.0;
+    const sd = Math.max(1.2, m.sd || fallbackSd);
+    const z = m.proj != null ? (m.proj - line) / sd : 0;
+    const pOver = Odds.normCdf(z);
+    const modelP = Math.min(0.95, Math.max(0.05, drawer.side === "over" ? pOver : 1 - pOver));
+    const fairAm = Odds.probToAm(modelP);
+    const impP = (Math.abs(odds) >= 100) ? Odds.amToProb(odds) : 0.5238;
+    const ev100 = (Math.abs(odds) >= 100) ? Odds.ev(modelP, odds) * 100 : 0;
+    const qKelly = (Math.abs(odds) >= 100) ? Math.max(0, Odds.kelly(modelP, odds) * 25) : 0;
+
+    document.getElementById("dr-metrics").innerHTML = `
+      <div class="pp-metric">
+        <span>Leo Projection</span>
+        <strong>${fmt1(m.proj)}</strong>
+        <small>vs line ${fmt1(line)} (${fmtSigned((m.proj || 0) - line)})</small>
+      </div>
+      <div class="pp-metric">
+        <span>Est. ${drawer.side === "over" ? "Over" : "Under"} %</span>
+        <strong>${Math.round(modelP * 100)}%</strong>
+        <small>Fair ${Odds.fmtAm(fairAm)} (SD ${sd.toFixed(1)})</small>
+      </div>
+      <div class="pp-metric">
+        <span>EV per $100</span>
+        <strong class="${ev100 >= 0 ? "pos" : "neg"}">${ev100 >= 0 ? "+" : "-"}$${Math.abs(ev100).toFixed(2)}</strong>
+        <small>Implied ${(impP * 100).toFixed(1)}% &middot; 1/4K ${qKelly.toFixed(1)}%</small>
+      </div>
+      <div class="pp-metric">
+        <span>L10 Hit Rate</span>
+        <strong>${h10.n ? Math.round(h10.pct * 100) + "%" : "—"}</strong>
+        <small>L5 ${h5.w}/${h5.n} &middot; Szn ${hAll.w}/${hAll.n}</small>
+      </div>
+    `;
+
+    // Interactive Game-by-Game Bar Chart
+    const slice = (p.log || []).slice(-drawer.win);
+    document.getElementById("dr-chart-title").textContent = `${MK_LABEL[mk]} Game Log (Last ${slice.length} games)`;
+    document.querySelectorAll("#dr-win-btns .pp-win-btn").forEach(b => b.classList.toggle("active", +b.dataset.win === drawer.win));
+    const chartEl = document.getElementById("dr-chart");
+    if (!slice.length) {
+      chartEl.innerHTML = '<div class="pp-empty" style="width:100%">No regular-season game log available yet.</div>';
+    } else {
+      const nums = slice.map(r => statVal(r, mk));
+      const maxV = Math.max(line * 1.18, m.proj || 0, ...nums, 1);
+      const plotH = 132;
+      const linePx = Math.min(plotH - 2, Math.max(2, (line / maxV) * plotH));
+      const barsHtml = slice.map((r, idx) => {
+        const v = nums[idx];
+        const hPx = Math.max(4, Math.round((v / maxV) * plotH));
+        const cls = v === line ? "push" : (isHit(v) ? "hit" : "miss");
+        return `<div class="pp-bar-col" title="${r[0]} vs ${r[1]}: ${v} ${MK_SHORT[mk]} in ${r[2]} min (PTS ${r[3]} / REB ${r[4]} / AST ${r[5]})">
+          <span class="pp-bar-val">${v}</span>
+          <div class="pp-bar ${cls}" style="height:${hPx}px"></div>
+        </div>`;
+      }).join("");
+      const labelsHtml = slice.map(r => `<div class="pp-bar-lbl">${esc(r[1])}<br>${esc(r[0].slice(5))}</div>`).join("");
+      chartEl.innerHTML = `<div class="pp-chart-plot"><div class="pp-refline" style="bottom:${linePx.toFixed(0)}px"><span>Line ${fmt1(line)}</span></div>${barsHtml}</div><div class="pp-chart-labels">${labelsHtml}</div>`;
+    }
+    const avgSlice = slice.length ? (slice.reduce((s, r) => s + statVal(r, mk), 0) / slice.length).toFixed(1) : "—";
+    document.getElementById("dr-chart-note").textContent =
+      `Green bars hit ${drawer.side.toUpperCase()} ${fmt1(line)}. Average over shown ${slice.length} games: ${avgSlice} ${MK_SHORT[mk]} · Hover any bar for full box score & minutes.`;
+
+    // Matchup & Context cards
+    const leoMargin = g.leo_home_margin != null ? (p.home ? g.leo_home_margin : -g.leo_home_margin) : null;
+    const mktSpread = g.mkt_home_spread != null ? (p.home ? g.mkt_home_spread : -g.mkt_home_spread) : null;
+    document.getElementById("dr-matchup-kv").innerHTML = `
+      <div><span>Leo Team Margin</span><strong>${leoMargin != null ? fmtSigned(leoMargin) : "—"}</strong></div>
+      <div><span>DK Team Spread</span><strong>${mktSpread != null ? fmtSigned(mktSpread) : "—"}</strong></div>
+      <div><span>Leo / DK Game Total</span><strong>${g.leo_total || "—"} / ${g.mkt_total || "—"}</strong></div>
+      <div><span>${esc(p.opp)} Defense Rating</span><strong>${oppT.def_rtg ? oppT.def_rtg + " (#" + oppT.def_rank + ")" : "—"}</strong></div>
+      <div><span>${esc(p.opp)} Pace</span><strong>${oppT.pace ? oppT.pace + " (#" + oppT.pace_rank + ")" : "—"}</strong></div>
+      ${g.url ? `<div><span>Full Game Page</span><a href="${esc(g.url)}">Open matchup &rarr;</a></div>` : ""}
+    `;
+
+    const myMiss = p.home ? (g.missing_home || []) : (g.missing_away || []);
+    const oppMiss = p.home ? (g.missing_away || []) : (g.missing_home || []);
+    const fmtMiss = arr => arr.length ? arr.slice(0, 3).map(x => `${esc(x.name)} (${esc(x.status)})`).join(", ") : "None listed";
+    document.getElementById("dr-inj-kv").innerHTML = `
+      <div><span>DraftKings Current Line</span><strong>${m.line != null ? fmt1(m.line) : "No line"}</strong></div>
+      <div><span>Opening Line</span><strong>${m.open_line != null ? fmt1(m.open_line) + (m.line_move ? " (" + fmtSigned(m.line_move) + ")" : "") : "—"}</strong></div>
+      <div><span>Leo Projected Minutes</span><strong>${fmt1(p.minutes)} min</strong></div>
+      <div><span>${esc(p.team)} Out / DTD</span><strong style="text-align:right;font-weight:600">${fmtMiss(myMiss)}</strong></div>
+      <div><span>${esc(p.opp)} Out / DTD</span><strong style="text-align:right;font-weight:600">${fmtMiss(oppMiss)}</strong></div>
+    `;
+  }
+
+  // Wire UI events
+  document.querySelectorAll(".pp-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pp-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.market = btn.dataset.market;
+      renderTable();
+    });
+  });
+  document.getElementById("f-search").addEventListener("input", e => { state.search = e.target.value; renderTable(); });
+  document.getElementById("f-game").addEventListener("change", e => { state.gameId = e.target.value; renderTable(); });
+  document.getElementById("f-dir").addEventListener("change", e => { state.dir = e.target.value; renderTable(); });
+  document.getElementById("f-edge").addEventListener("change", e => { state.minEdge = Number(e.target.value) || 0; renderTable(); });
+
+  document.querySelectorAll("#props-table th button[data-sort]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.sort;
+      if (state.sortKey === k) state.sortAsc = !state.sortAsc;
+      else { state.sortKey = k; state.sortAsc = (k === "player"); }
+      renderTable();
+    });
+  });
+
+  document.getElementById("props-body").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-pid]");
+    if (tr) openDrawer(tr.dataset.pid, state.market);
+  });
+
+  document.getElementById("dr-close").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-backdrop").addEventListener("click", e => { if (e.target.id === "drawer-backdrop") closeDrawer(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+  document.getElementById("dr-market-tabs").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-dmk]");
+    if (!btn || !drawer.player) return;
+    drawer.market = btn.dataset.dmk;
+    const m = drawer.player.markets[drawer.market] || {};
+    drawer.line = m.line != null ? m.line : (Math.round((m.proj || 0) * 2) / 2);
+    drawer.side = (m.edge != null && m.edge < 0) ? "under" : "over";
+    document.getElementById("dr-line").value = drawer.line;
+    renderDrawer();
+  });
+
+  const setLine = v => {
+    drawer.line = Math.max(0, Math.round(v * 2) / 2);
+    document.getElementById("dr-line").value = drawer.line;
+    renderDrawer();
+  };
+  document.getElementById("dr-line").addEventListener("input", e => { const v = parseFloat(e.target.value); if (Number.isFinite(v) && v >= 0) { drawer.line = v; renderDrawer(); } });
+  document.getElementById("dr-line-dec").addEventListener("click", () => setLine(drawer.line - 0.5));
+  document.getElementById("dr-line-inc").addEventListener("click", () => setLine(drawer.line + 0.5));
+  document.getElementById("dr-odds").addEventListener("input", e => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) { drawer.odds = v; renderDrawer(); } });
+  document.getElementById("dr-side-over").addEventListener("click", () => { drawer.side = "over"; renderDrawer(); });
+  document.getElementById("dr-side-under").addEventListener("click", () => { drawer.side = "under"; renderDrawer(); });
+  document.getElementById("dr-win-btns").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-win]");
+    if (!btn) return;
+    drawer.win = +btn.dataset.win;
+    renderDrawer();
+  });
+
+  fetch("/data/nba/props-today.json?v=" + Date.now(), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(data => {
+      FEED = data;
+      GAMES = new Map((FEED.games || []).map(g => [String(g.game_id), g]));
+      renderSummary();
+      populateFilters();
+      renderTable();
+    })
+    .catch(err => {
+      document.getElementById("props-body").innerHTML =
+        '<tr><td colspan="9" class="pp-empty">Tonight&rsquo;s NBA player projections are not loaded yet (' + esc(err.message) + '). Check back once the daily NBA card runs.</td></tr>';
+    });
+})();
+</script>
+</body>
+</html>

@@ -158,7 +158,7 @@ function readHistory() {
   // An early read for a later day counts the games each team plays before it as already played (Lynold,
   // 2026-11-24: early pages 3 days ahead), so rest and back to backs are right. Ratings use finals only.
   for (const g of upcoming) for (const t of [g.home, g.away]) if (g.date < DATE && (!lastDate[t] || g.date > lastDate[t])) lastDate[t] = g.date;
-  const regs = M.regulars(players, DATE);
+  const regs = M.regulars(players, DATE, model.prior_player_values || PRIOR);
   // NBA-H08: projected score, display only. A failure here never blocks the card.
   let PR = null;
   try {

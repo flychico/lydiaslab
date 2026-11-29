@@ -22,12 +22,15 @@
  * which left tight ends and QB runs, about a quarter of all TDs, unpriced.
  */
 
+const MODEL_VERSION = 'leo-nfltd-v3';
 const POSITIONS = ['RB', 'WR', 'TE', 'QB'];
 const DEPTH = { RB: 3, WR: 4, TE: 2, QB: 1 };
 // Rough per-game scoring rate by position, the prior for a thin TD history.
 const POS_BASE = { RB: 0.30, WR: 0.22, TE: 0.15, QB: 0.12 };
 const PRIOR_MIN_GAMES = 4;   // a prior season counts only with 4+ games
+const USE_HALF_LIFE = 4;     // recency half-life (games) for usage and inside-10 touches
 const USE_PRIOR_GAMES = 3;   // last season's usage counts as 3 games
+const I10_PRIOR_GAMES = 4;   // last season's inside-10 touches count as 4 games
 const TD_PRIOR_GAMES = 4;    // last season's (shrunk) TD rate counts as 4 games
 const TD_BASE_GAMES = 6;     // the position baseline counts as 6 games of last season
 const TEAM_PRIOR_GAMES = 4;  // last season's points per game count as 4 games
@@ -35,10 +38,18 @@ const LEAGUE_PPG = 22.5;
 const CEILING = 0.72;        // no anytime-TD price implies more than ~72%
 
 const FEATURES = ['is_wr', 'is_te', 'is_qb', 'use_rb', 'use_wr', 'use_te', 'use_qb',
-                  'td_rate', 'team_ppg', 'opp_allowed', 'home', 'depth_n'];
+                  'td_rate', 'team_ppg', 'opp_allowed', 'home', 'depth_n',
+                  'i10_pg', 'game_script'];
 
 const num = v => { const x = Number.parseFloat(v); return Number.isFinite(x) ? x : 0; };
 const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
+function ewMean(xs, halfLife) {
+  if (!xs.length) return 0;
+  const a = Math.pow(0.5, 1 / halfLife);
+  let w = 1, s = 0, ws = 0;
+  for (let i = xs.length - 1; i >= 0; i--) { s += w * xs[i]; ws += w; w *= a; }
+  return s / ws;
+}
 
 /** Usage measure for a position from one player-game {car, tgt}. */
 function usageOf(pos, g) {
@@ -47,17 +58,22 @@ function usageOf(pos, g) {
   return num(g.tgt);
 }
 const tdsOf = g => num(g.rtd) + num(g.rectd);
+const i10Of = g => g.i10 != null ? num(g.i10) : num(g.i10_car) + num(g.i10_tgt);
 
 /**
  * Player features from his game logs.
- *   cur   = this season's games before the slate, [{car,tgt,rtd,rectd}]
+ *   cur   = this season's games before the slate (oldest first), [{car,tgt,rtd,rectd,i10}]
  *   prior = last regular season's games
  */
 function playerFeatures(pos, cur, prior) {
   const g = cur.length;
   const usePrior = prior.length >= PRIOR_MIN_GAMES ? mean(prior.map(x => usageOf(pos, x))) : null;
-  const useCur = g ? mean(cur.map(x => usageOf(pos, x))) : 0;
+  const useCur = g ? ewMean(cur.map(x => usageOf(pos, x)), USE_HALF_LIFE) : 0;
   const use = usePrior == null ? useCur : (g * useCur + USE_PRIOR_GAMES * usePrior) / (g + USE_PRIOR_GAMES);
+
+  const i10Prior = prior.length >= PRIOR_MIN_GAMES ? mean(prior.map(i10Of)) : null;
+  const i10Cur = g ? ewMean(cur.map(i10Of), USE_HALF_LIFE) : 0;
+  const i10_pg = i10Prior == null ? i10Cur : (g * i10Cur + I10_PRIOR_GAMES * i10Prior) / (g + I10_PRIOR_GAMES);
 
   const base = POS_BASE[pos];
   let tdPrior = base;
@@ -67,7 +83,7 @@ function playerFeatures(pos, cur, prior) {
   }
   const tdCur = g ? mean(cur.map(tdsOf)) : 0;
   const td = (g * tdCur + TD_PRIOR_GAMES * tdPrior) / (g + TD_PRIOR_GAMES);
-  return { use, td_rate: td, games: g };
+  return { use, i10_pg, td_rate: td, games: g };
 }
 
 /**
@@ -117,6 +133,10 @@ function featureRow({ pos, cur, prior, team, opp, home, scoring, depth }) {
     // Rank on his own team (RB1 = 1). Usage alone under-rated leads and
     // over-rated RB3/WR4; adding the rank cut 2023-25 Brier 0.1517 -> 0.1508.
     depth_n: Number(String(depth || '').replace(/\D/g, '')) || 1,
+    // v3: recency-weighted inside-the-10 touches + team vs opponent point-diff game script
+    // (walk-forward 2023-25 Brier 0.15081 -> 0.15041, LogLoss 0.46836 -> 0.46723).
+    i10_pg: f.i10_pg,
+    game_script: (t.ppg - t.allowed) - (o.ppg - o.allowed),
     _use: f.use, _games: f.games
   };
 }
@@ -150,6 +170,6 @@ function probability(model, row) {
 }
 
 module.exports = {
-  FEATURES, POSITIONS, DEPTH, POS_BASE, CEILING,
-  usageOf, tdsOf, playerFeatures, teamScoring, featureRow, candidates, probability
+  MODEL_VERSION, FEATURES, POSITIONS, DEPTH, POS_BASE, CEILING,
+  ewMean, usageOf, tdsOf, i10Of, playerFeatures, teamScoring, featureRow, candidates, probability
 };

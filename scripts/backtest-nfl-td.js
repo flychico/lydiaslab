@@ -17,13 +17,14 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const TD = require('./lib/nfl-td-model');
+const RZ = require('./lib/nfl-pbp-rz');
 const { fitLogistic } = require('./lib/nfl-moneyline');
 
 const ROOT = path.join(__dirname, '..');
 const FEED = 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv';
 const REL = 'https://github.com/nflverse/nflverse-data/releases/download';
 const FIRST = 2022, LAST = 2025, TEST = [2023, 2024, 2025];
-const LAMBDA = 1;
+const LAMBDA = 10;
 const TRAIN = process.argv.includes('--train');
 
 function parseCSV(text) {
@@ -44,25 +45,30 @@ const get = url => parseCSV(execFileSync('curl', ['-sSL', '--fail', '--max-time'
   { maxBuffer: 1024 * 1024 * 512, encoding: 'utf8' }));
 const num = v => { const x = Number.parseFloat(v); return Number.isFinite(x) ? x : 0; };
 
-function logsBySeason(rows) {
-  // player_id -> [{week, team, pos, car, tgt, rtd, rectd, name}], regular season only
+function logsBySeason(rows, season, rzIdx) {
+  // player_id -> [{week, team, pos, car, tgt, rtd, rectd, rz, i10, i5, name}], regular season only
   const m = new Map();
   for (const r of rows) {
     if (r.season_type && r.season_type !== 'REG') continue;
     if (!TD.POSITIONS.includes(r.position)) continue;
+    const wk = num(r.week);
+    const rz = rzIdx ? (rzIdx.get(`${season}|${wk}|${r.player_id}`) || null) : null;
     const e = m.get(r.player_id) || [];
-    e.push({ week: num(r.week), team: r.team, pos: r.position, name: r.player_display_name,
-             car: num(r.carries), tgt: num(r.targets), rtd: num(r.rushing_tds), rectd: num(r.receiving_tds) });
+    e.push({ week: wk, team: r.team, pos: r.position, name: r.player_display_name,
+             car: num(r.carries), tgt: num(r.targets), rtd: num(r.rushing_tds), rectd: num(r.receiving_tds),
+             rz: rz ? rz.rz_car + rz.rz_tgt : 0,
+             i10: rz ? rz.i10_car + rz.i10_tgt : 0,
+             i5: rz ? rz.i5_touch : 0 });
     m.set(r.player_id, e);
   }
   for (const e of m.values()) e.sort((a, b) => a.week - b.week);
   return m;
 }
 
-function buildRows(games, stats) {
+function buildRows(games, stats, rzIdx) {
   const out = [];
   for (let season = FIRST; season <= LAST; season++) {
-    const cur = logsBySeason(stats[season]), prior = logsBySeason(stats[season - 1]);
+    const cur = logsBySeason(stats[season], season, rzIdx), prior = logsBySeason(stats[season - 1], season - 1, rzIdx);
     const sg = games.filter(g => Number(g.season) === season && g.game_type === 'REG' && g.home_score !== '');
     const weeks = [...new Set(sg.map(g => Number(g.week)))].sort((a, b) => a - b).filter(w => w >= 2);
     for (const week of weeks) {
@@ -115,8 +121,10 @@ function main() {
   const games = get(FEED);
   const stats = {};
   for (let s = FIRST - 1; s <= LAST; s++) stats[s] = get(`${REL}/stats_player/stats_player_week_${s}.csv`);
-  const rows = buildRows(games, stats);
-  const evidence = { generated_at: new Date().toISOString(), model_version: 'leo-nfltd-v2',
+  const rzPath = path.join(ROOT, 'data/nfl/rz-player-weeks.csv');
+  const rzIdx = RZ.indexByKey(RZ.readCsv(rzPath));
+  const rows = buildRows(games, stats, rzIdx);
+  const evidence = { generated_at: new Date().toISOString(), model_version: TD.MODEL_VERSION,
                      features: TD.FEATURES, lambda: LAMBDA, folds: [] };
   const oos = [];
   for (const t of TEST) {
@@ -148,7 +156,7 @@ function main() {
 
   if (TRAIN) {
     const m = fitLogistic(rows, TD.FEATURES, { lambda: LAMBDA });
-    const model = { model_version: 'leo-nfltd-v2', trained_at: new Date().toISOString(),
+    const model = { model_version: TD.MODEL_VERSION, trained_at: new Date().toISOString(),
       trained_seasons: [FIRST, LAST], training_rows: rows.length, features: m.features, lambda: m.lambda,
       intercept: m.intercept, beta: m.beta, scaler: m.scaler, coefficients: m.coefficients,
       ceiling: TD.CEILING, evidence: 'data/nfl/backtest-td.json' };

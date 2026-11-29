@@ -125,6 +125,7 @@ function renderNav(active) {
   // Recaps tab there; MLB's daily recaps sit under its Results drop menu.
   const LAB = sport === "NBA"
     ? [
+        [prefix + "tools/player-props/", "Player Props Workbench"],
         [prefix + "tools/model-tuner/", "Model Tuner"],
         [prefix + "member-brief/", "Daily Member Brief"],
         [prefix + "tools/injury-tracker/", "Injury Tracker"],
@@ -152,6 +153,7 @@ function renderNav(active) {
       [prefix + "predictions/", "Predictions by night"],
       [prefix + "games/", "Every game"]
     ]],
+    [prefix + "tools/player-props/", "Props"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
     [prefix + "stats/", "Stats"],

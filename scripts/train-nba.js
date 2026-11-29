@@ -290,7 +290,7 @@ function pickRules(g) {
   if (!process.argv.includes("--write")) return;
   // Production fit: every completed season from TRAIN_FROM. resid_sd is the walk-forward SD (audit fix 2).
   const current = Math.max(...SEASONS);
-  const useFallback = process.argv.includes("--fallback");
+  const useFallback = !process.argv.includes("--no-fallback");
   const X = useFallback ? ["rating_diff", "b2b_d", "rest_d", "lostf_d"] : M.FEATURES;
   const train = rows.filter(r => r.season >= TRAIN_FROM && r.season < current).map(r => useFallback ? { ...r } : r);
   const fit = ols(train, X);

@@ -37,6 +37,7 @@ const P = {
   TEAMMATE_RATE: 0,       // per-minute scoring bump per 48 absent rotation minutes (tested worse, off)
   OPP_EXP: 0.5,           // opponent allowed factor exponent (1.0 tested worse)
   ROTATION_MPG: 20,       // a "rotation" player for absences: 20+ minutes a game over 5+ games
+  MEDIAN_SCALE: 0.97,     // right-skew adjustment toward median (sportsbook lines & MAE target median; beats 1.00 across all 4 stats in both 25-26 and 26-27)
 };
 const STATS = ["pts", "reb", "ast"];
 
@@ -138,7 +139,7 @@ class Tracker {
         }
       }
       if (P_.TEAMMATE_RATE && ctx.absentMinutes > 0 && k !== "reb") rate *= 1 + P_.TEAMMATE_RATE * ctx.absentMinutes / 48;
-      out[k] = rate * min;
+      out[k] = rate * min * (P_.MEDIAN_SCALE || 1);
     }
     out.pra = out.pts + out.reb + out.ast;
     out.games = games.length;

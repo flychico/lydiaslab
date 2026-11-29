@@ -28,8 +28,9 @@ const CLAMP_LO = 0.85, CLAMP_HI = 1.15;   // opponent multiplier bounds (K-props
 // Calibration and the QB method live in ONE shared file, also loaded by the
 // backtest and the public Model Tuner. Change them there, nowhere else.
 const PROPS = require("./lib/nfl-props-model");
-// Anytime TD (leo-nfltd-v2, DEC-20261017-02): its own shared file + trained model.
+// Anytime TD (leo-nfltd-v3): shared feature builder + PBP red-zone usage + trained model.
 const TDM = require("./lib/nfl-td-model");
+const RZ = require("./lib/nfl-pbp-rz");
 const TD_MODEL = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-model.json"), "utf8"));
 const CALIBRATION = PROPS.CALIBRATION;
 const CALIBRATION_BIAS = 0.0;  // retained so existing references still resolve
@@ -146,31 +147,50 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
     .map(r => r.gsis_id));
   console.log(`  injury report week ${slateWeek}: ${sidelinedIds.size} players Out or Doubtful`);
 
+  // ---- red-zone & inside-10 usage from nflverse play-by-play (leo-nfltd-v3) -
+  // Prior season (2025) comes from cached data/nfl/rz-player-weeks.csv; current
+  // season (2026) is fetched live from play_by_play_2026.csv.gz (strictly
+  // filtered to week < slateWeek via wk26Pre). Graceful fallback if unavailable.
+  const rzRows = RZ.readCsv(path.join(ROOT, "data/nfl/rz-player-weeks.csv"));
+  try {
+    const liveRz = RZ.fetchSeason(SEASON);
+    rzRows.push(...liveRz);
+    console.log(`  red-zone PBP ${SEASON}: ${liveRz.length} player-week rows`);
+  } catch (e) {
+    console.log(`  red-zone PBP ${SEASON} unavailable (${e.message}); falling back to cached CSV`);
+  }
+  const rzIdx = RZ.indexByKey(rzRows);
+
   // ---- per-player game logs -------------------------------------------------
   const logs = new Map();  // player_id (or display name fallback) -> {id, name, pos, team, cur:[], prior:[]}
-  const add = (bucket, r) => {
+  const add = (bucket, seasonYear, r) => {
     const k = r.player_id || r.player_display_name;
     if (!logs.has(k)) logs.set(k, { id: r.player_id, name: r.player_display_name, pos: r.position, team: r.team, cur: [], prior: [] });
     const e = logs.get(k);
     if (r.player_display_name) e.name = r.player_display_name;
     if (bucket === "cur") { e.team = r.team; if (r.position) e.pos = r.position; }
+    const wk = n(r.week);
+    const rz = r.player_id ? rzIdx.get(`${seasonYear}|${wk}|${r.player_id}`) : null;
     e[bucket].push({
       att: n(r.attempts), pyds: n(r.passing_yards), ptd: n(r.passing_tds),
       car: n(r.carries), ryds: n(r.rushing_yards), rtd: n(r.rushing_tds),
       tgt: n(r.targets), recy: n(r.receiving_yards), rectd: n(r.receiving_tds),
-      wk: n(r.week), tm: r.team, opp: r.opponent_team || ""
+      rz: rz ? rz.rz_car + rz.rz_tgt : 0,
+      i10: rz ? rz.i10_car + rz.i10_tgt : 0,
+      i5: rz ? rz.i5_touch : 0,
+      wk, tm: r.team, opp: r.opponent_team || ""
     });
   };
-  wk26Pre.forEach(r => add("cur", r));
+  wk26Pre.forEach(r => add("cur", SEASON, r));
   // Regular season only: a playoff game is not part of "last season".
-  wk25.filter(r => !r.season_type || r.season_type === "REG").forEach(r => add("prior", r));
+  wk25.filter(r => !r.season_type || r.season_type === "REG").forEach(r => add("prior", PRIOR, r));
   for (const e of logs.values()) {
     e.cur.sort((a, b) => a.wk - b.wk);
     e.prior.sort((a, b) => a.wk - b.wk);
     if (e.id && rosterTeamById.has(e.id)) e.team = rosterTeamById.get(e.id);
   }
   // Touchdown page stats (Lynold, 2026-11-27, a sportsbook stats page as the model): this season's touchdowns,
-  // games with one, the last five games, usage, and what the opponent allows to the position. Display only.
+  // games with one, the last five games, usage, red-zone/inside-10 touches, and what the opponent allows. Display only.
   const POSG = p => p === "FB" ? "RB" : p;
   const allowed = new Map();   // "<opp team>|<pos>" -> {tds, games:Set}
   for (const r of wk26Pre) {
@@ -188,6 +208,9 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       last5: g.slice(0, 5).map(x => ({ wk: x.wk, opp: x.opp || "", td: tds(x) })),
       car_pg: g.length ? r1(g.reduce((s, x) => s + (x.car || 0), 0) / g.length) : 0,
       tgt_pg: g.length ? r1(g.reduce((s, x) => s + (x.tgt || 0), 0) / g.length) : 0,
+      rz_pg: g.length ? r1(g.reduce((s, x) => s + (x.rz || 0), 0) / g.length) : 0,
+      i10_pg: g.length ? r1(g.reduce((s, x) => s + (x.i10 || 0), 0) / g.length) : 0,
+      i5_pg: g.length ? r1(g.reduce((s, x) => s + (x.i5 || 0), 0) / g.length) : 0,
       prior_games: pr.length, prior_tds: pr.reduce((s, x) => s + tds(x), 0),
       opp_allowed_pg: a && og ? Math.round(a.tds / og * 100) / 100 : null
     };
