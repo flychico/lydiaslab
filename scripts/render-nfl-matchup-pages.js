@@ -613,7 +613,10 @@ function page(m, opts = {}){
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(m.away, m.home);
   const pageUrl = evergreen ? canonicalPath : m.url;
-  const noindex = opts.noindex != null ? !!opts.noindex : !evergreen;
+  // Option A clean consolidation: never combine noindex + cross-URL canonical on active games.
+  // Dated pages carry rel="canonical" -> /nfl/matchups/<pair>/ and are excluded from sitemap.xml
+  // automatically by sitemap.js; markStaleGames() archives them with noindex,follow 7 days post-kickoff.
+  const noindex = !!opts.noindex;
   const A=m.sides.away, H=m.sides.home;
   const cur=(m.ratings&&m.ratings.this_season)||null;
   const pri=(m.ratings&&m.ratings.last_season)||null;
