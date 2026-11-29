@@ -236,6 +236,18 @@ details.more summary::-webkit-details-marker{display:none}
 .hkc-tip{min-height:1.3em;margin-top:2px}
 .hkc-range{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
 .hkc-range .pill{margin:0 0 0 6px}
+.timer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.timer .tbtn{background:rgba(255,255,255,.16);color:inherit;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit}
+[data-theme=dark] .timer .tbtn{background:rgba(20,29,41,.18);border-color:rgba(20,29,41,.3)}
+.exnote{width:100%;font-size:.83rem;padding:7px 10px;border-radius:8px;border:1px dashed var(--border);background:var(--bg2);color:var(--text);margin:4px 0 8px}
+.exnote:focus{outline:none;border-style:solid;border-color:var(--fill);background:var(--card)}
+.shareprev{width:100%;max-height:54vh;object-fit:contain;border-radius:12px;display:block;margin:10px auto;border:1px solid var(--border)}
+.shareprev.checker{background:repeating-conic-gradient(#d8d2c7 0% 25%,#f0ebe1 0% 50%) 50% / 18px 18px}
+[data-theme=dark] .shareprev.checker{background:repeating-conic-gradient(#263241 0% 25%,#1b2532 0% 50%) 50% / 18px 18px}
+.igbanner{border-color:var(--fill);background:linear-gradient(180deg,var(--card),var(--bg2))}
+.planctl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.planctl .act{cursor:pointer;padding:2px 5px;border-radius:6px;font-weight:700}
+.planctl .act:hover{background:var(--bg2)}
 </style>
 </head>
 <body>
@@ -661,7 +673,10 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 44; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 45; // written into the saved data so the coach can see which version a device runs before sending it something new
+const IG_HANDLE = "lift_with_lynold";
+const IG_URL = "https://instagram.com/" + IG_HANDLE;
+const GYM_URL = "https://ndhorizon.com/gym/";
 function save(){ S.updatedAt = Date.now(); S.appV = APP_V; localStorage.setItem(KEY, JSON.stringify(S)); try { scheduleSync(); } catch (e) {} }
 
 /* ============ Theme ============ */
@@ -773,12 +788,13 @@ const STRONG_SPLITS = { 1:["FullA"], 2:["FullA","FullB"], 3:["FullA","FullB","Fu
   5:["UpperS","LowerS","Push","Pull","Legs"], 6:["UpperS","LowerS","Push","Pull","Legs","Arms"] };
 // Slots that fit the session. Heavy work first, so short sessions keep it.
 const STRONG_COUNT = {20:3, 30:4, 45:5, 60:6, 75:7, 90:7};
-/* Never put lunges or split squats in a generated day. On Lynold's own device
-   (coach connected) hip thrusts stay out until January 2027 as well. */
+/* On Lynold's own device (coach connected), keep lunges/split squats out and
+   hip thrusts on hold until January 2027. Public visitors get the full catalog. */
 const NO_GEN = new Set(["bulgarian","walking-lunge","reverse-lunge","curtsy-lunge","bw-lunge"]);
 function genOk(id){
-  if (NO_GEN.has(id)) return false;
-  if (/hip-thrust/.test(id) && today() < "2027-01-01" && typeof hasCoach === "function" && hasCoach()) return false;
+  const coach = typeof hasCoach === "function" && hasCoach();
+  if (coach && NO_GEN.has(id)) return false;
+  if (coach && /hip-thrust/.test(id) && today() < "2027-01-01") return false;
   return true;
 }
 function generateStrongPlan(p){
@@ -1261,7 +1277,7 @@ function renderDash(){
         ${kpi("Sleep", y.sleep != null ? fmtSleep(y.sleep) : "—", y.sleep != null ? (y.sleep >= COACH.sleep ? '<span class="green">7h+ ✓</span>' : '<span class="gold">under 7h</span>') : "")}
         ${kpi("Resting HR", y.rhr != null ? Math.round(y.rhr) + '<small> bpm</small>' : "—", y.rhr != null ? delta(y.rhr, "rhr", "", false) : "")}
         ${kpi("HRV", y.hrv != null ? Math.round(y.hrv) + '<small> ms</small>' : "—", y.hrv != null ? delta(y.hrv, "hrv", "", true) : "")}
-        ${kpi("VO₂ max", vo2 ? vo2.v.toFixed(1) : "—", vo2 ? `goal 38${vo2.d < yd ? ` · ${vo2.d.slice(5)}` : ""}` : "")}
+        ${kpi("VO₂ max", vo2 ? vo2.v.toFixed(1) : "—", vo2 ? `${roadmap().noV ? "cardio fitness" : "goal " + roadmap().vo21}${vo2.d < yd ? ` · ${vo2.d.slice(5)}` : ""}` : "")}
       </div></div>` : "";
   V.innerHTML = `
   ${S.active ? `<div class="card" style="border-color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px"><span><b>You have a workout in progress</b> <span class="dim small">· ${esc((S.plan.days[S.active.dayIdx] || {}).name || "Workout")}, started ${new Date(S.active.start).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span></span><span style="display:flex;gap:8px"><button class="btn small-btn blue-btn" onclick="tab='today';syncTabs();render()">Resume</button><button class="btn ghost small-btn" onclick="cancelWorkout()">Discard</button></span></div>` : ""}
@@ -1326,26 +1342,57 @@ function drawAdherence(id, adh){
 }
 
 /* ---- Onboarding ---- */
-let Q = { name:"", units:"lb", goal:"strong", focus:"balanced", days:4, duration:60, equip:"gym", heightFt:"", heightInch:"", weightLb:"", goalW:"", age:"" };
-/* Instagram's and Facebook's in-app browsers throw away saved data, so a plan
-   made there is lost. Block setup there and send the person to Safari. */
+let Q = { name:"", units:"lb", goal:"strong", focus:"balanced", days:4, duration:60, equip:"gym", cardio:false, heightFt:"", heightInch:"", weightLb:"", goalW:"", age:"" };
+let iabPreview = null;
+/* Instagram's and Facebook's in-app browsers clear localStorage when closed.
+   Instead of blocking visitors at the door, let them build & preview their
+   plan right away, sync their choices into the URL, and hand off cleanly to Safari. */
 function inAppBrowser(){ return /Instagram|FBAN|FBAV/i.test(navigator.userAgent || ""); }
-function renderInAppBlock(){
+function buildOnboardingURL(autoGo){
+  const p = new URLSearchParams();
+  p.set("g", Q.goal); p.set("f", Q.focus); p.set("d", String(Q.days)); p.set("t", String(Q.duration)); p.set("e", Q.equip); p.set("u", Q.units);
+  if (Q.cardio) p.set("cg", "1");
+  if (Q.name) p.set("n", Q.name.slice(0, 30));
+  if (Q.weightLb) p.set("w", String(Q.weightLb));
+  if (Q.goalW) p.set("gw", String(Q.goalW));
+  if (Q.age) p.set("a", String(Q.age));
+  if (Q.units === "kg" && Q.heightCm) p.set("hc", String(Q.heightCm));
+  else if (Q.heightFt) { p.set("hf", String(Q.heightFt)); if (Q.heightInch) p.set("hi", String(Q.heightInch)); }
+  if (autoGo) p.set("go", "1");
+  return GYM_URL + "?" + p.toString();
+}
+function renderInAppPreview(){
+  const plan = iabPreview || generatePlan({ goal: Q.goal, focus: Q.focus, days: Q.days, duration: Q.duration, equip: Q.equip });
+  const url = pendingShare && pendingShare.url ? pendingShare.url : buildOnboardingURL(true);
+  try { history.replaceState(null, "", "?" + new URL(url).searchParams.toString()); } catch (e) {}
   V.innerHTML = `
   <h1><span class="mich">Michel</span><span class="angelo">Angelo</span></h1>
-  <div class="card" style="border-color:var(--gold)">
-    <h3 style="margin-bottom:8px">Open in Safari first.</h3>
-    <p class="small" style="line-height:1.6;margin:0 0 12px">Instagram's browser does not keep your plan.</p>
-    <button class="btn full" onclick="document.getElementById('iab-how').style.display='block';this.style.display='none'">How do I open it in Safari?</button>
-    <ol id="iab-how" class="small" style="display:none;line-height:1.7;margin:12px 0 0;padding-left:20px">
-      <li>Tap <b>Share</b> (or the <b>•••</b> menu) at the top or bottom of this screen.</li>
-      <li>Tap <b>Open in Safari</b> (it may say <b>Open in external browser</b>).</li>
-      <li>Build your plan there. To keep it one tap away, use Safari's Share button, then <b>Add to Home Screen</b>.</li>
+  <div class="card igbanner">
+    <h3 style="margin-bottom:6px">Your plan is carved — open in Safari to save it</h3>
+    <p class="small" style="line-height:1.55;margin:0 0 10px">Instagram's built-in browser erases saved data when closed. Your choices are already encoded in this page's link—open it in Safari and your plan loads ready to track.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn blue-btn small-btn" onclick="copyText('${esc(url)}','Plan link copied — paste into Safari')">Copy my plan link</button>
+      <button class="btn ghost small-btn" onclick="document.getElementById('iab-how').classList.toggle('hidden')">How to open in Safari</button>
+    </div>
+    <ol id="iab-how" class="small" style="line-height:1.7;margin:8px 0 0;padding-left:20px">
+      <li>Tap <b>•••</b> (top right) or <b>Share</b> at the bottom of Instagram.</li>
+      <li>Tap <b>Open in external browser</b> / <b>Open in Safari</b> — your plan will auto-load.</li>
+      <li>Tap Safari's <b>Share → Add to Home Screen</b> so it works like a native app.</li>
     </ol>
+  </div>
+  <div class="exhead"><h2>Plan preview</h2><span class="small blue" style="cursor:pointer;font-weight:700" onclick="iabPreview=null;renderOnboarding()">← Adjust answers</span></div>
+  ${plan.days.map(d => `<div class="card">
+    <div class="exhead"><h3>${esc(d.name)}</h3><span class="dim small">≈ ${dayMinutes(d)} min</span></div>
+    ${d.exercises.map(s => { const ex = EXBY[s.ex] || { n: s.ex }; return `<div class="exline"><span>${esc(ex.n)}${ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}</span><span class="dim">${ex.u === "time" ? s.lo + "–" + s.hi + " min" : s.sets + "×" + s.lo + "–" + s.hi}</span></div>`; }).join("")}
+  </div>`).join("")}
+  <div class="card igbanner" style="text-align:center">
+    <p class="small" style="margin-bottom:8px">Built free by <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a> · no account, no subscription.</p>
+    <button class="btn full" onclick="copyText('${esc(url)}','Plan link copied — paste into Safari')">Copy my plan link for Safari</button>
   </div>`;
 }
 function renderOnboarding(){
-  if (inAppBrowser()) return renderInAppBlock();
+  if (iabPreview && inAppBrowser()) return renderInAppPreview();
+  const inIG = inAppBrowser();
   const GOAL_DESC = {
     strong:"Strength first, muscle second. Heavy 3–5 rep main lifts plus 8–15 rep muscle work, every muscle twice a week, hard sets with an effort target. Lean, not bulky: food targets stay near maintenance. (Full gym.)",
     strength:"Heavier weight, lower reps (3–6). Best for raw strength and PRs.",
@@ -1361,11 +1408,13 @@ function renderOnboarding(){
   V.innerHTML = `
   <h1><span class="mich">Michel</span><span class="angelo">Angelo</span></h1>
   <div class="quote">"Every block of stone has a statue inside it, and it is the task of the sculptor to discover it."</div>
-  <p class="small" style="line-height:1.6;margin:0 0 12px">Free gym log. It builds the plan, then grades the day. No account. The data stays on this phone.</p>
+  <p class="small" style="line-height:1.6;margin:0 0 12px">Free gym log from <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a>. Builds your plan, tracks every lift and meal. No account, no subscription—your data stays on this phone.</p>
+  ${pendingShare ? sharedPlanBannerHTML() : ""}
+  ${inIG ? `<div class="card igbanner"><b class="small">Preview mode in Instagram</b><p class="dim small" style="margin:4px 0 0;line-height:1.5">Build and preview your plan below—then tap <b>••• → Open in Safari</b> to save it permanently on your phone.</p></div>` : ""}
   <div class="card">
     <h3>Build my plan</h3>
     <label style="margin-top:0">What should we call you? <span class="dim small">(optional)</span></label>
-    <input type="text" maxlength="30" placeholder="First name or nickname" value="${esc(Q.name)}" onchange="Q.name=this.value.trim()" autocomplete="given-name">
+    <input type="text" maxlength="30" placeholder="First name or nickname" value="${esc(Q.name)}" oninput="Q.name=this.value.trim()" autocomplete="given-name">
     <label>Units</label>
     <div class="qopt">${pills("units",[["lb","Pounds"],["kg","Kilograms"]])}</div>
     <label>Main goal</label>
@@ -1380,18 +1429,23 @@ function renderOnboarding(){
     <div class="qopt">${pills("duration",[[20,"~20m"],[30,"~30m"],[45,"~45m"],[60,"~60m"],[75,"~75m"],[90,"90m+"]])}</div>
     <label>Equipment</label>
     <div class="qopt">${pills("equip",[["gym","Full gym"],["db","Dumbbells only"],["bw","Bodyweight"]])}</div>
+    <label>Weekly cardio &amp; VO₂ max tracking <span class="dim small">(optional)</span></label>
+    <div class="qopt">
+      <span class="pill ${Q.cardio ? "" : "on"}" onclick="Q.cardio=false;renderOnboarding()">Lifting only</span>
+      <span class="pill ${Q.cardio ? "on" : ""}" onclick="Q.cardio=true;renderOnboarding()">+ 4×4 intervals &amp; walks</span>
+    </div>
     <div class="row3">
       <div><label>Height</label><div class="row2" style="gap:6px">
-        ${Q.units === "kg" ? `<input type="number" inputmode="numeric" placeholder="cm" value="${Q.heightCm || ""}" onchange="Q.heightCm=Number(this.value)" style="grid-column:1 / -1">`
-          : `<input type="number" inputmode="numeric" placeholder="ft" value="${Q.heightFt}" onchange="Q.heightFt=Number(this.value)">
-        <input type="number" inputmode="numeric" placeholder="in" value="${Q.heightInch}" onchange="Q.heightInch=Number(this.value)">`}</div></div>
-      <div><label>Weight (${Q.units})</label><input type="number" inputmode="decimal" placeholder="${Q.units}" value="${Q.weightLb}" onchange="Q.weightLb=Number(this.value)"></div>
-      <div><label>Age</label><input type="number" inputmode="numeric" placeholder="yrs" value="${Q.age}" onchange="Q.age=Number(this.value)"></div>
+        ${Q.units === "kg" ? `<input type="number" inputmode="numeric" placeholder="cm" value="${Q.heightCm || ""}" oninput="Q.heightCm=Number(this.value)" style="grid-column:1 / -1">`
+          : `<input type="number" inputmode="numeric" placeholder="ft" value="${Q.heightFt}" oninput="Q.heightFt=Number(this.value)">
+        <input type="number" inputmode="numeric" placeholder="in" value="${Q.heightInch}" oninput="Q.heightInch=Number(this.value)">`}</div></div>
+      <div><label>Weight (${Q.units})</label><input type="number" inputmode="decimal" placeholder="${Q.units}" value="${Q.weightLb}" oninput="Q.weightLb=Number(this.value)"></div>
+      <div><label>Age</label><input type="number" inputmode="numeric" placeholder="yrs" value="${Q.age}" oninput="Q.age=Number(this.value)"></div>
     </div>
     <label>Goal weight (${Q.units}) <span class="dim small">(optional)</span></label>
-    <input type="number" inputmode="decimal" placeholder="leave empty if you aren't chasing a number" value="${Q.goalW}" onchange="Q.goalW=Number(this.value)||''">
+    <input type="number" inputmode="decimal" placeholder="leave empty if you aren't chasing a number" value="${Q.goalW}" oninput="Q.goalW=Number(this.value)||''">
     <p class="dim small" style="margin-top:6px">Height, weight and age are optional. They only set your starting calorie and protein targets, which you can change any time.</p>
-    <button class="btn full" style="margin-top:16px" onclick="finishOnboarding()">Carve my plan →</button>
+    <button class="btn full" style="margin-top:16px" onclick="finishOnboarding()">${inIG ? "Preview my plan →" : "Carve my plan →"}</button>
   </div>
   <details class="card"><summary><b>Already have your data?</b> <span class="dim small">· restore a backup or sync</span></summary>
     <p class="dim small" style="margin:8px 0">Pick the backup file you saved from another device.</p>
@@ -1407,16 +1461,24 @@ function pills(key, opts){
 }
 function setQ(k, v){ Q[k] = (k==="days"||k==="duration") ? Number(v) : v; renderOnboarding(); }
 function finishOnboarding(){
-  if (inAppBrowser()) return renderInAppBlock(); // never write a plan into the in-app browser
+  if (inAppBrowser()) {
+    iabPreview = generatePlan({ goal: Q.goal, focus: Q.focus, days: Q.days, duration: Q.duration, equip: Q.equip });
+    renderInAppPreview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
   const kg = Q.units === "kg", heightIn = kg ? Math.round((Number(Q.heightCm) || 0) / 2.54) : (Number(Q.heightFt) || 0) * 12 + (Number(Q.heightInch) || 0);
   const w = Number(Q.weightLb) || null; // in the person's own unit
   S.profile = { ...(Q.keep || {}), goal:Q.goal, focus:Q.focus, days:Q.days, duration:Q.duration, equip:Q.equip, units: kg ? "kg" : "lb",
                 heightIn: heightIn > 20 ? heightIn : null, weightLb: w ? (kg ? Math.round(w * LB_PER_KG * 10) / 10 : w) : null, age: Q.age || null, started: (Q.keep && Q.keep.started) || today() };
   if (Q.name) S.profile.name = String(Q.name).slice(0, 30); else delete S.profile.name;
   if (Q.goalW) S.profile.goalW = Number(Q.goalW); else delete S.profile.goalW;
+  S.cardioGoal = !!Q.cardio;
+  if (!S.coachTone) S.coachTone = hasCoach() ? "strict" : "balanced";
   S.plan = generatePlan(S.profile); S.strongDismissed = true;
   if (!S.fresh && !(S.logs || []).length) S.fresh = today(); // a new person is graded from their first day, not before it
   if (w && !S.weights.some(x => x.date === today())) S.weights.push({ date: today(), lbs: w });
+  try { if (location.search) history.replaceState(null, "", location.pathname); } catch (e) {}
   save(); toast("Plan carved 🗿"); render();
 }
 
@@ -1444,8 +1506,10 @@ function renderToday(){
   const day = plan.days[dayIdx];
   const doneToday = trainLogs().find(l => l.date === today()), anyToday = S.logs.filter(l => l.date === today());
   const offerStrong = S.profile && S.profile.goal !== "strong" && !S.strongDismissed;
+  const showCardio = cardioGoalOn();
   V.innerHTML = `
   <h1>Today</h1>
+  ${pendingShare ? sharedPlanBannerHTML() : ""}
   ${offerStrong ? `<div class="card" style="border-color:var(--gold)"><b>New program: Strong &amp; Lean</b><div class="dim small" style="margin:5px 0 10px;line-height:1.55">Strength first, muscle second, built for getting strong without getting bulky. 5 days, about 60 minutes: Upper and Lower heavy days (3–5 reps), then Push, Pull and Legs muscle days. Every muscle twice a week, every set with an effort target. Your history and progress stay; the plan is rebuilt.</div><button class="btn small-btn" onclick="switchToStrong()">Switch my plan</button> <button class="btn ghost small-btn" onclick="S.strongDismissed=true;save();render()">Not now</button></div>` : ""}
   <p class="dim small">${S.profile && S.profile.name ? "Hi " + esc(S.profile.name) + " · " : ""}${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · ${streakText()}</p>
   ${phoneStrip()}
@@ -1461,12 +1525,17 @@ function renderToday(){
     ${(() => { const dm = dayMuscles(day); return dm.primary.length ? `<div class="dim small" style="margin-bottom:8px"><b>Targets:</b> ${dm.primary.join(", ")}${dm.secondary.length ? ` · also ${dm.secondary.join(", ")}` : ""}</div>` : ""; })()}
     ${(() => { const acc = setsByMuscle7(), hi = [...new Set(day.exercises.map(s => loadFor(s.ex, acc)).filter(x => x && x.high).map(x => `${x.mus.toLowerCase()} (${x.n} sets)`))]; return hi.length ? `<div class="small gold" style="margin-bottom:8px;line-height:1.5"><b>Already well worked in the last 7 days:</b> ${hi.join(", ")}. Exercises marked optional can be skipped today with no penalty.</div>` : ""; })()}
     ${day.exercises.map(s => { const ex = EXBY[s.ex] || { n: s.ex }; const ld = loadFor(s.ex); return `<div class="exline"><span>${esc(ex.n)}${ld && ld.high ? ' <span class="gold small" style="font-weight:700">· optional today</span>' : ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}</span><span class="dim">${ex.u === "time" ? s.lo + "–" + s.hi + " min" : s.sets + "×" + s.lo + "–" + s.hi + (s.rpe ? " @" + s.rpe : "")}</span></div>`; }).join("")}
-    ${doneToday ? `<div class="dim small" style="margin-top:10px;line-height:1.5">Already trained today. A second session (say, cardio tonight) still counts as <b>one training day</b>, and its cardio counts toward your weekly cardio.</div>` : ""}
+    ${doneToday ? `<div class="dim small" style="margin-top:10px;line-height:1.5">Already trained today. A second session (say, cardio tonight) still counts as <b>one training day</b>${showCardio ? ", and its cardio counts toward your weekly cardio" : ""}.</div>` : ""}
     <button class="btn full blue-btn" style="margin-top:12px" onclick="startWorkout(${dayIdx})">${doneToday ? "Start a second session" : "Start workout"}</button>
   </div>
-  ${(() => { const ws0 = weekStartOf(today()), c = cardioWeek(ws0, shiftDate(ws0, 6)), done = c.iv.length >= COACH.ivWeek;
-    return `<div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer${done ? "" : ";border-color:var(--blue)"}" onclick="ivSoloOpen()"><span style="font-size:1.5rem">⚡</span><div style="flex:1"><b>${done ? "4×4 done this week ✓" : "Do your 4×4 · about 30 min"}</b><div class="dim small">${done ? "Tap to log another one." : "Its own short session, any day, even a rest day. The app talks you through it. This is what raises your VO₂ max."}</div></div><span class="blue" style="font-weight:700">▶</span></div>`; })()}
-  <div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="quickWalkOpen()"><span style="font-size:1.5rem">🚶</span><div style="flex:1"><b>Log a quick walk</b><div class="dim small">Walked outside or on the treadmill? Log it in 2 taps. Counts toward your weekly cardio, not your training days.</div></div><span class="blue" style="font-weight:700">＋</span></div>
+  ${showCardio ? (() => { const ws0 = weekStartOf(today()), c = cardioWeek(ws0, shiftDate(ws0, 6)), done = c.iv.length >= COACH.ivWeek;
+    return `<div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer${done ? "" : ";border-color:var(--blue)"}" onclick="ivSoloOpen()"><span style="font-size:1.5rem">⚡</span><div style="flex:1"><b>${done ? "4×4 done this week ✓" : "Do your 4×4 · about 30 min"}</b><div class="dim small">${done ? "Tap to log another one." : "Its own short session, any day, even a rest day. The app talks you through it. This is what raises your VO₂ max."}</div></div><span class="blue" style="font-weight:700">▶</span></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="quickWalkOpen()"><span style="font-size:1.5rem">🚶</span><div style="flex:1"><b>Log a quick walk</b><div class="dim small">Walked outside or on the treadmill? Log it in 2 taps. Counts toward your weekly cardio, not your training days.</div></div><span class="blue" style="font-weight:700">＋</span></div>`; })()
+    : `<details class="card"><summary><b>Cardio &amp; quick walk</b> <span class="dim small">· guided 4×4 timer or log a walk</span></summary>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn ghost small-btn" onclick="ivSoloOpen()">⚡ Guided 4×4 intervals</button>
+          <button class="btn ghost small-btn" onclick="quickWalkOpen()">🚶 Log a quick walk</button>
+        </div></details>`}
   <h2>Or jump to another day</h2>
   ${plan.days.map((d, i) => i === dayIdx ? "" : `<div class="card daycard" onclick="startWorkout(${i})"><b>${esc(d.name)}</b> <span class="dim small">· ${d.exercises.length} exercises · tap to start</span></div>`).join("")}`;
 }
@@ -1551,6 +1620,7 @@ function renderWorkout(){
       <div class="dim small" style="margin-bottom:4px">${esc(ex.m)}</div>
       ${(() => { const ld = loadFor(en.ex); return ld && ld.high ? `<div class="small gold" style="margin-bottom:6px;line-height:1.5"><b>Optional today.</b> Your ${ld.mus.toLowerCase()} already has ${ld.n} hard sets in the last 7 days (the useful range is 10–20). Skip it, or do 1–2 easy sets.</div>` : ""; })()}
       ${CUES[en.ex] ? `<div class="small" style="font-style:italic;color:var(--dim);margin-bottom:6px">☝ ${esc(CUES[en.ex])} <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.n + " form")}" target="_blank" rel="noopener" style="color:var(--blue);font-style:normal">demo ↗</a></div>` : ""}
+      <input class="exnote" type="text" maxlength="120" placeholder="📝 Machine / setup note (saved for next time — e.g. seat #4, wide grip)" value="${esc((S.exNotes && S.exNotes[en.ex]) || "")}" oninput="setExNote('${en.ex}',this.value)">
       ${isTime
         ? (last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => s.r + " min" + (s.lv != null ? " @ " + s.lv : "") + (s.iv ? " · " + (IV_PRESETS[s.iv] ? IV_PRESETS[s.iv].name.split(" ·")[0] : s.iv) : "")).join(" · ")}${lastLevel(en.ex) != null ? `. Beat level ${lastLevel(en.ex)} on the hard parts if it felt doable.` : ""}</div>` : "")
         : last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => `${s.w || "bw"}×${s.r}`).join(" · ")}</div>` : `<div class="lastinfo">First time — pick a weight you could do ~${en.hi + 2} reps with, stop at ${en.hi}</div>`}
@@ -1560,14 +1630,14 @@ function renderWorkout(){
       ${isTime ? `<div class="small dim" style="display:grid;grid-template-columns:34px 1fr 1fr 44px;gap:8px;margin-bottom:2px"><span></span><span>minutes</span><span>level / speed on hard parts</span><span></span></div>` : ""}
       ${en.sets.map((st, si) => isTime ? `<div class="setrow" style="grid-template-columns:34px 1fr 1fr 44px">
         <div class="setnum">${si + 1}</div>
-        <input type="number" inputmode="numeric" placeholder="minutes" value="${st.r}" onchange="setVal(${ei},${si},'r',this.value)">
-        <input type="number" inputmode="decimal" step="any" placeholder="${(() => { const lv = lastLevel(en.ex); return lv != null ? "last " + lv : "e.g. 9"; })()}" value="${st.lv == null ? "" : st.lv}" onchange="setVal(${ei},${si},'lv',this.value)">
+        <input type="number" inputmode="numeric" placeholder="minutes" value="${st.r}" oninput="setVal(${ei},${si},'r',this.value)">
+        <input type="number" inputmode="decimal" step="any" placeholder="${(() => { const lv = lastLevel(en.ex); return lv != null ? "last " + lv : "e.g. 9"; })()}" value="${st.lv == null ? "" : st.lv}" oninput="setVal(${ei},${si},'lv',this.value)">
         <button class="chk ${st.done ? "done" : ""}" onclick="toggleSet(${ei},${si})">✓</button>
       </div>` : `<div class="setrow">
         <div class="setnum">${si + 1}</div>
-        <input type="number" inputmode="decimal" placeholder="lb" value="${st.w}" onchange="setVal(${ei},${si},'w',this.value)">
+        <input type="number" inputmode="decimal" placeholder="lb" value="${st.w}" oninput="setVal(${ei},${si},'w',this.value)">
         <div class="x">×</div>
-        <input type="number" inputmode="numeric" placeholder="reps" value="${st.r}" onchange="setVal(${ei},${si},'r',this.value)">
+        <input type="number" inputmode="numeric" placeholder="reps" value="${st.r}" oninput="setVal(${ei},${si},'r',this.value)">
         <button class="chk ${st.done ? "done" : ""}" onclick="toggleSet(${ei},${si})">✓</button>
       </div>`).join("")}
       ${rpeOn() && !isTime ? `<div class="small dim" style="margin:8px 0 3px">Effort — reps left in the tank on your hardest set:</div>
@@ -1576,6 +1646,7 @@ function renderWorkout(){
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
         <button class="btn ghost small-btn" onclick="addSet(${ei})">+ set</button>
         <button class="btn ghost small-btn" onclick="dropSet(${ei})">− set</button>
+        ${!isTime && en.sets.length > 1 ? `<button class="btn ghost small-btn" onclick="copySet1Weight(${ei})" title="Copy set 1 weight to all remaining sets">fill wt</button>` : ""}
         <button class="btn ghost small-btn" onclick="openSwap(${ei})">swap</button>
         <button class="btn ghost small-btn" onclick="activeRemoveEx(${ei})">remove</button>
       </div>
@@ -1607,6 +1678,21 @@ function jumpToExercise(i){
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function setVal(ei, si, k, v){ S.active.entries[ei].sets[si][k] = v === "" ? "" : Number(v); save(); }
+let exNoteTimer = null;
+function setExNote(exId, v){
+  S.exNotes = S.exNotes || {};
+  const t = String(v || "").trim().slice(0, 120);
+  if (t) S.exNotes[exId] = t; else delete S.exNotes[exId];
+  clearTimeout(exNoteTimer); exNoteTimer = setTimeout(save, 400);
+}
+function copySet1Weight(ei){
+  const sets = S.active && S.active.entries[ei] && S.active.entries[ei].sets;
+  if (!sets || !sets.length) return;
+  const w0 = sets[0].w;
+  if (w0 === "" || w0 == null) return toast("Enter Set 1 weight first");
+  sets.forEach((s, i) => { if (i > 0 && !s.done) s.w = w0; });
+  save(); render(); toast("Filled " + w0 + (isKg() ? " kg" : " lb") + " on remaining sets");
+}
 function setRpe(ei, val){ const en = S.active.entries[ei]; en.rpe = en.rpe === val ? null : val; save(); render(); }
 /* Warm-up sets: logged on the entry (en.wu), counted in pounds lifted, kept out of
    hard-set counts and progression so they never change your next target. */
@@ -1728,20 +1814,36 @@ function activeRemoveEx(ei){
 }
 
 /* ---- Rest timer ---- */
-let restIv = null, restEnd = 0;
+let restIv = null, restEnd = 0, restWake = null;
+async function setRestWake(on){ try { if (on && "wakeLock" in navigator) restWake = await navigator.wakeLock.request("screen"); else if (!on && restWake) { restWake.release(); restWake = null; } } catch (e) {} }
+function renderRestBar(left){
+  const el = document.getElementById("timer"); if (!el) return;
+  const txt = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  el.innerHTML = `<span style="font-variant-numeric:tabular-nums">Rest ${txt}</span>`
+    + `<button type="button" class="tbtn" onclick="event.stopPropagation();adjustRest(-15)">−15s</button>`
+    + `<button type="button" class="tbtn" onclick="event.stopPropagation();adjustRest(30)">+30s</button>`
+    + `<button type="button" class="tbtn" onclick="event.stopPropagation();stopRest()">Skip</button>`;
+}
+function adjustRest(delta){
+  restEnd = Math.max(Date.now() + 1000, restEnd + delta * 1000);
+  renderRestBar(Math.max(1, Math.round((restEnd - Date.now()) / 1000)));
+}
 function startRest(sec){
   restEnd = Date.now() + (sec || 120) * 1000;
   const el = document.getElementById("timer");
   el.classList.remove("hidden");
-  el.onclick = stopRest;
+  el.onclick = null;
+  setRestWake(true);
   clearInterval(restIv);
-  restIv = setInterval(() => {
+  const tick = () => {
     const left = Math.round((restEnd - Date.now()) / 1000);
-    if (left <= 0) { stopRest(); return; }
-    el.textContent = "Rest " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") + " — tap to skip";
-  }, 250);
+    if (left <= 0) { stopRest(); ivBeep(2, true); toast("Rest done — next set!"); return; }
+    renderRestBar(left);
+  };
+  tick();
+  restIv = setInterval(tick, 250);
 }
-function stopRest(){ clearInterval(restIv); const el = document.getElementById("timer"); if (el) el.classList.add("hidden"); }
+function stopRest(){ clearInterval(restIv); restIv = null; setRestWake(false); const el = document.getElementById("timer"); if (el) el.classList.add("hidden"); }
 function toast(msg){
   const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
   document.body.appendChild(t); setTimeout(() => t.remove(), 1800);
@@ -1758,15 +1860,20 @@ function planWeekCard(){
   const low = MUSCLE_ORDER.filter(m => (sets[m] || 0) < 10), high = MUSCLE_ORDER.filter(m => (sets[m] || 0) > 22);
   const ago = d => { if (!d) return "not yet"; const n = daysBetween(d, today()); return n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago"; };
   const totalMin = days.reduce((a, d) => a + dayMinutes(d), 0);
+  const showCardio = cardioGoalOn();
   return `<div class="card"><div class="exhead"><h3>Your rotation</h3><span class="dim small">${days.length} days · ${(S.profile && S.profile.days) || 5} a week · ~${Math.round(totalMin / days.length)} min each</span></div>
     <p class="dim small" style="margin-top:2px">Go in order; whatever's next comes up on Today. Missed a day? Just do the next one: the rotation keeps everything balanced.</p>
     <div class="wkstrip">${days.map((d, i) => `<div class="${i === nx ? "next" : ""}" onclick="document.getElementById('pday-${i}').scrollIntoView({behavior:'smooth',block:'start'})"><b>${esc(d.name.split(" · ")[0])}</b><span class="dim">${esc(d.name.split(" · ")[1] || "")}</span><br><span class="dim">${i === nx ? "Next up" : ago(lastDone(d))}</span></div>`).join("")}</div>
     <div class="stat3" style="margin-top:10px">
       <div><div class="dim small">LIFTING</div><b>${Math.round(Object.values(sets).reduce((a, v) => a + v, 0) / MUSCLE_ORDER.length)}</b> <span class="dim small">sets/muscle/wk</span></div>
-      <div><div class="dim small">CARDIO</div><b>${COACH.ivWeek}× 4×4</b> <span class="dim small">+ ${COACH.walkWeek} walks</span></div>
-      <div><div class="dim small">SESSION CAP</div><b>${COACH.sessionMax || 75}</b> <span class="dim small">min</span></div>
+      ${showCardio ? `<div><div class="dim small">CARDIO</div><b>${COACH.ivWeek}× 4×4</b> <span class="dim small">+ ${COACH.walkWeek} walks</span></div>`
+        : `<div><div class="dim small">DAYS / WK</div><b>${(S.profile && S.profile.days) || days.length}</b> <span class="dim small">sessions</span></div>`}
+      <div><div class="dim small">AVG SESSION</div><b>~${Math.round(totalMin / Math.max(1, days.length))}</b> <span class="dim small">min</span></div>
     </div>
     ${low.length || high.length ? `<div class="small" style="margin-top:10px;line-height:1.5">${low.length ? `<span class="gold">Under 10 sets/week: <b>${low.join(", ")}</b>.</span> ` : ""}${high.length ? `<span class="gold">Very high: <b>${high.join(", ")}</b>.</span> ` : ""}<span class="blue" style="cursor:pointer;font-weight:700" onclick="if(confirm('Auto-balance set volume toward 10–20 per muscle?')){rebalancePlan()}">Auto-balance</span></div>` : `<div class="small green" style="margin-top:10px">✓ Every muscle gets 10–22 sets a week.</div>`}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn blue-btn small-btn" onclick="openPlanShareModal()">📤 Share my split</button>
+    </div>
   </div>`;
 }
 function renderPlan(){
@@ -1779,16 +1886,69 @@ function renderPlan(){
     <div class="exhead"><h3>${esc(d.name)}${di === nx ? ' <span class="pill on" style="font-size:.7rem;padding:2px 8px;vertical-align:middle;cursor:default">Next up</span>' : ""}</h3><span class="small"><span class="blue" style="cursor:pointer" onclick="planRenameDay(${di})">rename</span> · <span class="red" style="cursor:pointer" onclick="planDeleteDay(${di})">delete</span></span></div>
     <div class="dim small" style="margin:-4px 0 6px">≈ ${dayMinutes(d)} min · last done ${(() => { const l = lastDone(d); return l ? new Date(l + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "never"; })()}</div>
     ${(() => { const dm = dayMuscles(d); return dm.primary.length ? `<div class="dim small" style="margin:-2px 0 8px"><b>Targets:</b> ${dm.primary.join(", ")}${dm.secondary.length ? ` <span style="opacity:.8">· also ${dm.secondary.join(", ")}</span>` : ""}</div>` : ""; })()}
-    ${d.exercises.length ? d.exercises.map((s, si) => { const ex = EXBY[s.ex] || { n: s.ex, u: null }; return `<div class="exline"><span>${s.ss ? '<span style="color:var(--blue);font-weight:800">⇄</span> ' : ""}${esc(ex.n)}${ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}${s.ss ? ' <span class="dim small">(superset)</span>' : ""}</span>
-      <span class="dim" style="white-space:nowrap">${ex.u === "time" ? s.lo + "–" + s.hi + "m" : s.sets + "×" + s.lo + "–" + s.hi}
-      <span class="blue" style="cursor:pointer;margin-left:8px" onclick="planSwap(${di},${si})">swap</span>
-      <span class="red" style="cursor:pointer;margin-left:8px" onclick="planRemove(${di},${si})">×</span></span></div>`; }).join("") : '<p class="dim small">No exercises yet — add some below.</p>'}
+    ${d.exercises.length ? d.exercises.map((s, si) => { const ex = EXBY[s.ex] || { n: s.ex, u: null }; return `<div class="exline" style="align-items:center;gap:8px"><span style="flex:1;min-width:0">${s.ss ? '<span style="color:var(--blue);font-weight:800">⇄</span> ' : ""}${esc(ex.n)}${ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}${s.ss ? ' <span class="dim small">(superset)</span>' : ""}</span>
+      <span class="planctl small">
+        <span class="act blue" title="Edit sets, reps, rest" onclick="planEditSlot(${di},${si})">${ex.u === "time" ? s.lo + "–" + s.hi + "m" : s.sets + "×" + s.lo + "–" + s.hi} ✎</span>
+        ${si > 0 ? `<span class="act dim" title="Move up" onclick="planMove(${di},${si},-1)">↑</span>` : ""}
+        ${si < d.exercises.length - 1 ? `<span class="act dim" title="Move down" onclick="planMove(${di},${si},1)">↓</span>` : ""}
+        <span class="act blue" onclick="planSwap(${di},${si})">swap</span>
+        <span class="act red" onclick="planRemove(${di},${si})">×</span></span></div>`; }).join("") : '<p class="dim small">No exercises yet — add some below.</p>'}
     <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost small-btn" onclick="planAdd(${di})">＋ add exercise</button>${d.exercises.length ? `<button class="btn ghost small-btn" onclick="tab='today';syncTabs();startWorkout(${di})">▶ Start this day</button>` : ""}</div>
   </div>`).join("")}
   <button class="btn full ghost" style="margin-bottom:10px" onclick="planAddDay()">＋ Add a day</button>
   <button class="btn full ghost" style="margin-bottom:10px" onclick="if(confirm('Auto-balance set volume toward 10–20 per muscle? Adjusts set counts on your existing exercises.')){rebalancePlan()}">⚖️ Auto-balance volume</button>
   <button class="btn full ghost" onclick="if(confirm('Generate a fresh plan? Your history is kept.')){S.plan=generatePlan(S.profile);save();render();toast('New plan carved')}">Regenerate plan</button>
   <div id="swapmodal"></div>`;
+}
+function planMove(di, si, delta){
+  const list = S.plan.days[di].exercises, ni = si + delta;
+  if (ni < 0 || ni >= list.length) return;
+  [list[si], list[ni]] = [list[ni], list[si]];
+  save(); render();
+}
+function planEditSlot(di, si){
+  const d = S.plan.days[di], s = d.exercises[si], ex = EXBY[s.ex] || { n: s.ex };
+  const isTime = ex.u === "time", hasNext = si < d.exercises.length - 1 && !(EXBY[d.exercises[si + 1].ex] && EXBY[d.exercises[si + 1].ex].u === "time");
+  const pairedNext = hasNext && s.ss && d.exercises[si + 1].ss === s.ss;
+  document.getElementById("swapmodal").innerHTML = `<div class="modal" onclick="if(event.target===this)this.parentNode.innerHTML=''">
+    <div class="inner">
+      <h3 style="margin-bottom:4px">${esc(ex.n)}</h3>
+      <p class="dim small" style="margin-bottom:10px">${esc(d.name)}</p>
+      ${isTime ? `<div class="row2"><div><label style="margin-top:0">Min minutes</label><input id="pe-lo" type="number" inputmode="numeric" value="${s.lo || 10}"></div><div><label style="margin-top:0">Max minutes</label><input id="pe-hi" type="number" inputmode="numeric" value="${s.hi || 20}"></div></div>`
+        : `<div class="row3"><div><label style="margin-top:0">Sets</label><input id="pe-sets" type="number" inputmode="numeric" min="1" max="10" value="${s.sets || 3}"></div>
+            <div><label style="margin-top:0">Min reps</label><input id="pe-lo" type="number" inputmode="numeric" min="1" max="50" value="${s.lo || 8}"></div>
+            <div><label style="margin-top:0">Max reps</label><input id="pe-hi" type="number" inputmode="numeric" min="1" max="50" value="${s.hi || 12}"></div></div>
+           <div class="row2"><div><label>Rest (seconds)</label><input id="pe-rest" type="number" inputmode="numeric" step="15" value="${s.rest || 120}"></div>
+            <div><label>Target RPE <span class="dim">(opt.)</span></label><input id="pe-rpe" type="number" inputmode="decimal" min="6" max="10" step="0.5" placeholder="e.g. 8" value="${s.rpe || ""}"></div></div>
+           ${hasNext ? `<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600;color:var(--text)"><input type="checkbox" id="pe-ss" style="width:auto" ${pairedNext ? "checked" : ""}> Superset with next (${esc((EXBY[d.exercises[si + 1].ex] || {}).n || "next")})</label>` : ""}`}
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn blue-btn full" onclick="savePlanSlot(${di},${si})">Save</button>
+        <button class="btn ghost full" onclick="document.getElementById('swapmodal').innerHTML=''">Cancel</button>
+      </div>
+    </div></div>`;
+}
+function savePlanSlot(di, si){
+  const d = S.plan.days[di], s = d.exercises[si], ex = EXBY[s.ex] || {};
+  const lo = Math.max(1, Number(document.getElementById("pe-lo").value) || 8);
+  const hi = Math.max(lo, Number(document.getElementById("pe-hi").value) || lo);
+  s.lo = lo; s.hi = hi;
+  if (ex.u !== "time") {
+    s.sets = Math.max(1, Math.min(10, Math.round(Number(document.getElementById("pe-sets").value) || 3)));
+    s.rest = Math.max(30, Math.min(360, Math.round(Number(document.getElementById("pe-rest").value) || 120)));
+    const rpeVal = Number(document.getElementById("pe-rpe").value);
+    if (rpeVal >= 6 && rpeVal <= 10) s.rpe = rpeVal; else delete s.rpe;
+    const ssEl = document.getElementById("pe-ss");
+    if (ssEl && d.exercises[si + 1]) {
+      if (ssEl.checked) {
+        const nextId = Math.max(0, ...d.exercises.map(x => x.ss || 0)) + 1;
+        const id = s.ss || nextId; s.ss = id; d.exercises[si + 1].ss = id;
+      } else if (s.ss && d.exercises[si + 1].ss === s.ss) {
+        delete s.ss; delete d.exercises[si + 1].ss;
+      }
+    }
+  }
+  document.getElementById("swapmodal").innerHTML = "";
+  save(); render(); toast("Updated");
 }
 function planLabel(){
   const p = S.profile;
@@ -1922,12 +2082,12 @@ function renderProgress(){
     return `<div style="margin-top:10px"><div class="small" style="display:flex;justify-content:space-between;font-weight:700"><span>${t}</span><span class="${g.train.length >= goalH ? "green" : "dim"}">${g.train.length} of ${goalH} workouts</span></div>
       ${g.train.map(hrow).join("")}${iv4.length ? `<div class="exline"><span class="dim">⚡ ${iv4.length > 1 ? iv4.length + " × " : ""}4×4 intervals</span><span class="dim small">${iv4.reduce((a, l) => a + (l.min || 0), 0)} min</span></div>` : ""}${wk.length ? `<div class="exline"><span class="dim">🚶 ${wk.length} walk${wk.length === 1 ? "" : "s"}</span><span class="dim small">${wm} min</span></div>` : ""}</div>`; };
   if (!hweeks.length || hweeks[0].k !== thisWk) hweeks.unshift({ k: thisWk, train: [], walks: [] });
-  const hrow = l => `<div class="exline" style="cursor:pointer" onclick="logEditOpen(${S.logs.indexOf(l)})"><span>${new Date(l.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} · <b>${esc(l.dayName || "Workout")}</b></span><span class="dim small">${l.entries.reduce((a, en) => a + en.sets.length, 0)} sets · ${l.min}m <span class="blue">✎</span></span></div>`;
+  const hrow = l => `<div class="exline" style="cursor:pointer" onclick="logEditOpen(${S.logs.indexOf(l)})"><span>${new Date(l.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} · <b>${esc(l.dayName || "Workout")}</b></span><span class="dim small">${l.entries.reduce((a, en) => a + en.sets.length, 0)} sets · ${l.min}m <span class="blue" style="margin-left:4px" title="Share to Story" onclick="event.stopPropagation();openWorkoutShare(${S.logs.indexOf(l)})">📤</span> <span class="blue" style="margin-left:2px">✎</span></span></div>`;
   const cHist = `<div class="card" id="pg-history"><h3>History <span class="dim small">· ${trainLogs().length} workouts</span></h3>
     ${logs.length ? hweeks.slice(0, 2).map(hweek).join("") + (hweeks.length > 2 ? `<details class="more" style="margin-top:8px"><summary class="small blue">${hweeks.length - 2} older week${hweeks.length - 2 === 1 ? "" : "s"}</summary>${hweeks.slice(2, 26).map(hweek).join("")}</details>` : "") : '<p class="dim small">No workouts yet.</p>'}</div>`;
   V.innerHTML = `
   <h1>Progress</h1>
-  <div class="jumps">${[["pg-road", "🗺 Roadmap"], ["pg-weight", "⚖️ Weight"], ...(coachCfg ? [["pg-photos", "📸 Photos"]] : []), ["pg-health", "⌚ Watch"], ...(S.labs ? [["pg-labs", "🩸 Labs"]] : []), ["pg-lifts", "🏋️ Strength"], ["pg-history", "🗓 History"]].map(([id, l]) => `<span class="pill" onclick="const e=document.getElementById('${id}');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">${l}</span>`).join("")}</div>
+  <div class="jumps">${[["pg-road", "🗺 Roadmap"], ["pg-weight", "⚖️ Weight"], ["pg-photos", "📸 Photos"], ["pg-health", "⌚ Watch"], ...(S.labs ? [["pg-labs", "🩸 Labs"]] : []), ["pg-lifts", "🏋️ Strength"], ["pg-history", "🗓 History"]].map(([id, l]) => `<span class="pill" onclick="const e=document.getElementById('${id}');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">${l}</span>`).join("")}</div>
   <div class="pcols">
     <div class="pcol">
       <div style="order:1">${roadmapCard()}</div>
@@ -2023,6 +2183,7 @@ function exChart(exId){
         <div class="card"><div class="dim small">SESSIONS</div><div class="big">${sessions}</div><div class="dim small">${totalSets} sets total</div></div>
         <div class="card"><div class="dim small">${isTime ? "BEST TIME" : "BEST SET"}</div><div class="big" style="font-size:1.25rem">${prSet}</div><div class="dim small">${pr ? pr.date.slice(5) : ""}</div></div>
       </div>
+      ${!isTime && prVal > 0 ? `<button class="btn blue-btn small-btn" style="margin-bottom:10px" onclick="openPRShare('${exId}')">📤 Share PR card</button>` : ""}
       ${sug ? `<div class="suggest" ${sug.deload ? 'style="color:var(--red)"' : ""}>▲ Next session: ${esc(sug.text)}</div>` : ""}
       ${stalled(exId) ? '<div class="small" style="color:var(--red);margin-bottom:6px">Stalled — a lighter reset is suggested next session.</div>' : ""}
       <h3 style="margin:12px 0 4px;font-size:.95rem">${isTime ? "Minutes per session" : "Estimated 1RM per session"}</h3>
@@ -2152,6 +2313,12 @@ function renderSettings(){
     <label style="margin-top:0">Effort tracking (RPE)</label>
     <div class="qopt"><span class="pill ${rpeOn()?"on":""}" onclick="S.rpe=${!rpeOn()};save();render()">${rpeOn()?"✓ On — logging reps in reserve":"Off"}</span></div>
     <p class="dim small" style="margin-top:6px">When on, you rate how many reps you had left after each exercise. The app uses it to decide when to push weight harder — sessions that felt easy earn bigger jumps.</p>
+    <label>Coach tone</label>
+    <div class="qopt">${[["strict","Strict"],["balanced","Balanced"],["chill","Chill"]].map(([k, l]) => `<span class="pill ${coachTone()===k?"on":""}" onclick="S.coachTone='${k}';save();render()">${l}</span>`).join("")}</div>
+    <p class="dim small" style="margin-top:4px">${coachTone()==="strict" ? "Direct accountability — calls out missed days bluntly." : coachTone()==="chill" ? "Encouraging check-ins focused on what's next." : "Firm, practical feedback without guilt trips."}</p>
+    <label>Weekly cardio &amp; VO₂ max goals</label>
+    <div class="qopt"><span class="pill ${cardioGoalOn()?"on":""}" onclick="S.cardioGoal=${!cardioGoalOn()};save();render()">${cardioGoalOn()?"✓ On — 4×4 intervals + outdoor walks":"Off — lifting only"}</span></div>
+    <p class="dim small" style="margin-top:4px">Turn on if you want weekly 4×4 interval &amp; outdoor walk targets pinned to Today and Coach.</p>
   </div>
   <details class="card"><summary><b>Clean up exercises</b> <span class="dim small">· ${dups.length ? dups.length + " possible duplicate" + (dups.length === 1 ? "" : "s") : "all tidy"}</span></summary>
     <p class="dim small" style="margin-bottom:8px">Merge duplicates so progress isn't split, and tidy your custom exercises.</p>
@@ -2219,13 +2386,13 @@ function renderSettings(){
   <div class="card"><h3>Danger zone</h3>
     <button class="btn danger full" onclick="if(confirm('Delete ALL workout data on this device? This cannot be undone.'+(syncCfg?'\\n\\nSync will be turned off here. Your cloud copy is kept.':''))){localStorage.removeItem(KEY);localStorage.removeItem('forge-v1');localStorage.removeItem(SYNC_KEY);location.reload()}">Erase everything</button></div>
   <p class="dim small">MichelAngelo · runs offline once loaded · optional sync through your own GitHub · no tracking, no subscription.</p>
-  <p class="dim small">A free tool from <a href="https://ndhorizon.com/">New Dawn Horizon</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>`;
+  <p class="dim small">Built by <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a> · <a href="https://ndhorizon.com/">New Dawn Horizon</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>`;
 }
 function redoQuestionnaire(){
   const p = S.profile;
   if (p) Object.assign(Q, {
     goal: p.goal || "muscle", focus: p.focus || "balanced",
-    days: p.days || 4, duration: p.duration || 60, equip: p.equip || "gym",
+    days: p.days || 4, duration: p.duration || 60, equip: p.equip || "gym", cardio: cardioGoalOn(),
     heightFt: p.heightIn ? Math.floor(p.heightIn / 12) : "",
     heightInch: p.heightIn ? p.heightIn % 12 : "", heightCm: p.heightIn ? Math.round(p.heightIn * 2.54) : "",
     weightLb: p.weightLb ? (p.units === "kg" ? Math.round(p.weightLb / LB_PER_KG * 10) / 10 : p.weightLb) : "", age: p.age || "",
@@ -2304,6 +2471,9 @@ function mergeBackup(inc){
   S.supps = uniq([...(S.supps || []), ...(inc.supps || [])], x => x.id);
   S.inboxDone = [...new Set([...(S.inboxDone || []), ...(inc.inboxDone || [])])].slice(-200);
   if (inc.rest) S.rest = { ...inc.rest, ...(S.rest || {}) };
+  if (inc.exNotes) S.exNotes = { ...inc.exNotes, ...(S.exNotes || {}) };
+  if (inc.coachTone && !S.coachTone) S.coachTone = inc.coachTone;
+  if (inc.cardioGoal != null && S.cardioGoal == null) S.cardioGoal = inc.cardioGoal;
   if (inc.coachNote && (!S.coachNote || (inc.coachNote.at || 0) > (S.coachNote.at || 0))) S.coachNote = inc.coachNote;
   if (inc.wake && !S.wake) S.wake = inc.wake;
   if (inc.hkManual) { S.hkManual = S.hkManual || {}; Object.entries(inc.hkManual).forEach(([d, v]) => { S.hkManual[d] = { ...v, ...(S.hkManual[d] || {}) }; }); }
@@ -3516,6 +3686,7 @@ function photoCompare(mine){
       : `<div class="phbox" style="position:relative;max-width:420px;margin:0 auto">${img("phc-a")}<div id="phc-clip" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)">${img("phc-b")}</div><div id="phc-line" style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.5)"></div></div>
          <input type="range" min="0" max="100" value="50" style="width:100%;margin-top:8px" oninput="document.getElementById('phc-clip').style.clipPath='inset(0 0 0 '+this.value+'%)';document.getElementById('phc-line').style.left=this.value+'%'">
          <div class="dim small" style="display:flex;justify-content:space-between"><span>◀ ${a.date}</span><span>${b.date} ▶</span></div>`}
+    <button class="btn blue-btn small-btn" style="margin-top:10px" onclick="openCompareShare('${esc(a.path)}','${esc(b.path)}','${a.date}','${b.date}')">📤 Export before/after card</button>
   </div>`;
 }
 
@@ -3537,14 +3708,14 @@ function healthSetupHTML(){
 /* ---- Coach: daily standards, streak, no-slack callouts ----
    Rule-based (no AI model): every morning it grades yesterday against fixed
    standards using your own logged data + the Health import, keeps a streak,
-   and names exactly what was missed and what to do today. Standards only
-   count when there's data to judge them; a day with no food logged FAILS the
-   food standards — what isn't logged isn't coached. */
+   and names exactly what was missed and what to do today. */
 const FV_SERVING = { leafy: 40, other: 80 }; // grams per serving (WHO/NHS 80 g portion; leafy greens count double by volume)
 const FRUITVEG = { "Banana": 1, "Apple": 1, "Orange": 1, "Blueberries": 1, "Strawberries": 1, "Grapes": 1, "Avocado": 1, "Broccoli": 1, "Spinach": 2, "Salad greens": 2, "Green beans": 1, "Carrots": 1, "Corn": 1, "Edamame": 1, "Black beans": 1, "Lentils (cooked)": 1 };
 function fvServings(food, grams){ const t = FRUITVEG[food.n]; if (!t) return 0; return grams / (t === 2 ? FV_SERVING.leafy : FV_SERVING.other); }
 function dayFV(date){ return (S.nutrition || []).filter(x => x.date === date).reduce((a, x) => a + (x.fv || 0), 0); }
 const COACH = { steps: 7500, sleep: 420, fv: 5 };
+function coachTone(){ return S.coachTone || (hasCoach() ? "strict" : "balanced"); }
+function cardioGoalOn(){ return S.cardioGoal != null ? !!S.cardioGoal : (hasCoach() || !!(S.standards && (S.standards.ivWeek || S.standards.walkWeek))); }
 function weekStartOf(date){ const d = new Date(date + "T12:00"); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toLocaleDateString("en-CA"); }
 function trainLogs(){ return (S.logs || []).filter(l => !l.quick); }
 function sessionsBetween(a, b){ return new Set(trainLogs().filter(l => l.date >= a && l.date <= b).map(l => l.date)).size; }
@@ -3569,11 +3740,12 @@ function cardioStrip(){
   const ws0 = weekStartOf(today()), ws = S.fresh && S.fresh > ws0 ? S.fresh : ws0, c = cardioWeek(ws, shiftDate(ws0, 6));
   const box = (ok, lbl) => `<span class="pill ${ok ? "on" : ""}" style="cursor:default">${ok ? "✓" : "☐"} ${lbl}</span>`;
   const days = sessionsBetween(ws, today()), wd = 7 - Math.round((new Date(ws + "T12:00") - new Date(ws0 + "T12:00")) / 864e5), tgt = Math.ceil(((S.profile && S.profile.days) || 5) * wd / 7);
+  const showC = cardioGoalOn();
   return `<div class="qopt" style="margin:6px 0 2px;flex-wrap:wrap">
     <span class="small dim" style="align-self:center;font-weight:700;margin-right:2px">THIS WEEK</span>
     ${box(days >= tgt, `${days}/${tgt} training days`)}
-    ${Array.from({ length: COACH.ivWeek }, (_, i) => box(c.iv.length > i, "4×4")).join("")}
-    ${Array.from({ length: COACH.walkWeek }, (_, i) => box(c.walk.length > i, "outdoor walk")).join("")}
+    ${showC ? Array.from({ length: COACH.ivWeek }, (_, i) => box(c.iv.length > i, "4×4")).join("") : ""}
+    ${showC ? Array.from({ length: COACH.walkWeek }, (_, i) => box(c.walk.length > i, "outdoor walk")).join("") : ""}
   </div>`;
 }
 const NA_MAX = 2300; // sodium limit, mg a day
@@ -3601,8 +3773,8 @@ function gradeDay(date){
   const trained = trainLogs().some(l => l.date === date);
   const restOk = !trained && S.rest && S.rest[date] && restsInWeek(date) <= restAllowed();
   add("train", "Training", trained || restOk || done >= needBy, trained ? "Trained" : restOk ? `Rest day (${restsInWeek(date)} of ${restAllowed()} this week)` : done >= needBy ? "Rest day, on pace" : `Skipped: ${done} of ${tgt} sessions this week, should be at ${needBy}`);
-  const n = dayNutrition(date), t = effTargets();
-  if (!n.n) add("log", "Food logged", false, "Nothing logged");
+  const n = dayNutrition(date), t = effTargets(), usesFood = hasCoach() || (S.nutrition || []).length > 0;
+  if (!n.n) { if (usesFood) add("log", "Food logged", false, "Nothing logged"); }
   else {
     add("protein", "Protein", n.p >= t.protein * 0.9, `${Math.round(n.p)} / ${t.protein} g` + (n.p < t.protein * 0.9 ? ` (${Math.round(t.protein - n.p)} g short)` : ""));
     const dc = dayCal(date), off = (n.cal - dc.cal) / dc.cal;
@@ -3617,7 +3789,8 @@ function gradeDay(date){
   if (h.sleep != null) add("sleep", "Sleep that night", h.sleep >= COACH.sleep, fmtSleep(h.sleep));
   if (h.steps != null) add("steps", "Steps", h.steps >= COACH.steps, h.steps.toLocaleString() + " / " + COACH.steps.toLocaleString());
   const core = items.filter(i => i.core), pass = core.filter(i => i.ok).length;
-  return { items, pass, total: core.length, won: core.length >= 2 && pass === core.length, notes: items.filter(i => !i.core) };
+  const minCore = usesFood ? 2 : 1;
+  return { items, pass, total: core.length, won: core.length >= minCore && pass === core.length, notes: items.filter(i => !i.core) };
 }
 function coachStreak(){
   let s = 0, d = shiftDate(today(), -1);
@@ -3637,23 +3810,22 @@ function todaysMission(){
   const weekDays = 7 - Math.round((new Date(ws + "T12:00") - new Date(ws0 + "T12:00")) / 864e5);
   const tgt = Math.ceil(tgt0 * weekDays / 7); // partial first week after a fresh start
   const need = tgt - done;
-  if (!trainedToday && isRest(today())) m.push(`<b>Rest day</b> (${restsInWeek(today())} of ${restAllowed()} this week). ${need} session${need === 1 ? "" : "s"} left in ${daysLeft - 1} day${daysLeft - 1 === 1 ? "" : "s"}. Still hit protein, steps and 7+ hours of sleep.`);
+  if (!trainedToday && isRest(today())) m.push(`<b>Rest day</b> (${restsInWeek(today())} of ${restAllowed()} this week). ${need} session${need === 1 ? "" : "s"} left in ${daysLeft - 1} day${daysLeft - 1 === 1 ? "" : "s"}. Still hit protein and sleep.`);
   else if (!trainedToday && need > 0) m.push(need > daysLeft ? `<b>Train today: not optional.</b> ${tgt} this week is already out of reach (${done} done, ${daysLeft} day${daysLeft === 1 ? "" : "s"} left). Train every remaining day to salvage it.` : need === daysLeft ? `<b>Train today: not optional.</b> ${need} session${need === 1 ? "" : "s"} left and exactly ${daysLeft} day${daysLeft === 1 ? "" : "s"} to do them.` : `Train today: ${need} of ${tgt} sessions still to do this week.`);
-  if (ws === ws0) { const c = cardioWeek(ws, today()), ivLeft = COACH.ivWeek - c.iv.length, wLeft = COACH.walkWeek - c.walk.length;
+  if (cardioGoalOn() && ws === ws0) { const c = cardioWeek(ws, today()), ivLeft = COACH.ivWeek - c.iv.length, wLeft = COACH.walkWeek - c.walk.length;
     if (ivLeft > 0 && daysLeft <= 3) { const rl = readiness(), low = rl && rl.low; m.push(`<b>Your 4×4 isn't done this week.</b> ${daysLeft === 1 ? `Today is the last chance${low ? ": recovery is low, so go one level easier, but do it" : ""}` : low ? `Recovery is low today, so do it on one of the next ${daysLeft - 1} day${daysLeft - 1 === 1 ? "" : "s"}` : `${daysLeft} days left`}. It's its own 35-minute session (Today → ⚡), fine on a rest day.`); }
-    if (wLeft > 0 && wLeft >= daysLeft - 1) m.push(`<b>${wLeft} outdoor walk${wLeft === 1 ? "" : "s"} still to do</b> this week (25–35 min, started as Outdoor Walk on your Watch so it updates VO₂ max).`); }
+    if (wLeft > 0 && wLeft >= daysLeft - 1) m.push(`<b>${wLeft} outdoor walk${wLeft === 1 ? "" : "s"} still to do</b> this week (25–35 min${hkActive() ? ", started as Outdoor Walk on your Watch so it updates VO₂ max" : ""}).`); }
   { const rt = S.labs && S.labs.retest, td = today(); if (rt && td <= rt.to && !(S.labs.draws || []).some(x => x.date >= rt.from)) {
       if (td >= rt.from) m.push(`<b>Blood work retest this week</b> (${esc(rt.tests)}): morning, fasted, well hydrated, no heavy lifting the 2–3 days before.`);
       else if (creatineOffOn(td)) m.push(`<b>Creatine paused</b> until your blood retest (${new Date(rt.from + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}) so creatinine reads clean.`); } }
-  if (n.p < t.protein) m.push(`Hit <b>${Math.round(t.protein - n.p)} g more protein</b>${n.n ? "" : ". Log breakfast now"}.`);
-  const fv = dayFV(today()); if (fv < COACH.fv) m.push(`Eat <b>${Math.ceil(COACH.fv - fv)} more fruit/veg servings</b> (a banana, a cup of berries, a handful of greens).`);
+  if (n.p < t.protein) m.push(`Hit <b>${Math.round(t.protein - n.p)} g more protein</b>${n.n ? "" : " (Food tab)"}.`);
+  const fv = dayFV(today()); if ((hasCoach() || (S.nutrition || []).length > 0) && fv < COACH.fv) m.push(`Eat <b>${Math.ceil(COACH.fv - fv)} more fruit/veg servings</b> (a banana, a cup of berries, a handful of greens).`);
   const creatineOff = creatineOffOn(today());
   const sl = dailySupps().filter(x => !suppsTaken(today()).has(x.id) && !(creatineOff && /creatine/i.test(x.n))); if (sl.length) m.push(`Take your supplements: <b>${sl.map(x => esc(x.n)).join(", ")}</b> (Food tab).`);
   const lastPhoto = (S.photos || []).map(x => x.date).sort().pop();
   if (coachCfg && (!lastPhoto || lastPhoto < shiftDate(today(), -6))) m.push(`<b>Take this week's progress photos</b> (Progress tab). Your weekly review compares them.`);
-  const lastW = (S.weights || []).map(x => x.date).sort().pop();
-  m.push(`Get to <b>${COACH.steps.toLocaleString()} steps</b>. A 20-minute walk after a meal is about 2,000.`);
-  { const b = bedtimeText(); m.push(`In bed by <b>${b.bed}</b> for 7½ hours before your ${b.wake} alarm. Phone down 20 minutes earlier.`); }
+  if (hasCoach() || hkActive() || cardioGoalOn()) m.push(`Get to <b>${COACH.steps.toLocaleString()} steps</b>. A 20-minute walk after a meal is about 2,000.`);
+  if (hasCoach() || S.wake) { const b = bedtimeText(); m.push(`In bed by <b>${b.bed}</b> for 7½ hours before your ${b.wake} alarm. Phone down 20 minutes earlier.`); }
   return m;
 }
 function freshDay(d){ return d.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }); }
@@ -3664,16 +3836,22 @@ function coachCard(compact){
     return `<div class="card coachcard"><div class="exhead"><h3>🗿 Coach</h3><span class="small"><b>Clean slate</b></span></div>
       <div class="small" style="line-height:1.6"><b>Your fresh start begins ${freshDay(start)}.</b> The missed weeks are wiped from your grade and streak. From day one, every standard counts.</div>
       <div class="dim small" style="font-weight:700;margin:10px 0 4px">BEFORE THEN</div>
-      <ul class="mission"><li>Shop and prep protein for the week: eggs, chicken, cottage cheese, Greek yogurt.</li><li>Pick your 5 training days and put them in your calendar.</li><li>First session: <b>${esc(next)}</b>.</li><li>Weigh in and take your first progress photos on day one.</li></ul></div>`;
+      <ul class="mission"><li>Shop and prep protein for the week: eggs, chicken, cottage cheese, Greek yogurt.</li><li>Pick your ${(S.profile && S.profile.days) || 4} training days and put them in your calendar.</li><li>First session: <b>${esc(next)}</b>.</li><li>Weigh in and take your first progress photos on day one.</li></ul></div>`;
   }
-  const y = gradeDay(shiftDate(today(), -1)), streak = coachStreak(), wk = weekScore();
+  const y = gradeDay(shiftDate(today(), -1)), streak = coachStreak(), wk = weekScore(), tone = coachTone();
   const misses = y.items.filter(i => i.core && !i.ok), soft = (y.notes || []).filter(i => !i.ok), softTxt = soft.map(i => i.label.toLowerCase()).join(", ");
-  const head = y.pre ? `<b>Day one.</b> Nothing to grade yet, so today sets the standard.` : y.total ? (misses.length === 0 ? `<b class="green">Yesterday: day won (${y.pass}/${y.total}).</b> ${soft.length ? `Training, protein and calories all hit. To tighten up: ${softTxt}.` : "Every standard met. Do it again."}`
-    : `<b class="red">Yesterday: ${y.pass}/${y.total} on the big three. Not good enough.</b> You missed ${misses.map(i => i.label.toLowerCase()).join(", ")}.${soft.length ? ` Also off: ${softTxt}.` : ""}`) : "No data for yesterday yet.";
+  const missList = misses.map(i => i.label.toLowerCase()).join(", ");
+  const missHead = tone === "strict"
+    ? `<b class="red">Yesterday: ${y.pass}/${y.total} on the big three. Not good enough.</b> You missed ${missList}.${soft.length ? ` Also off: ${softTxt}.` : ""}`
+    : tone === "chill"
+    ? `<b class="gold">Yesterday: ${y.pass}/${y.total} hit.</b> Fresh day today — focus on ${missList}.${soft.length ? ` Bonus: ${softTxt}.` : ""}`
+    : `<b class="gold">Yesterday: ${y.pass}/${y.total}.</b> Missed ${missList} — tighten that up today.${soft.length ? ` Also off: ${softTxt}.` : ""}`;
+  const head = y.pre ? `<b>Day one.</b> Nothing to grade yet, so today sets the standard.` : y.total ? (misses.length === 0 ? `<b class="green">Yesterday: day won (${y.pass}/${y.total}).</b> ${soft.length ? `Core targets hit. To tighten up: ${softTxt}.` : "Every standard met. Do it again."}`
+    : missHead) : "No data for yesterday yet.";
   const rowOf = i => `<div class="exline"><span>${i.ok ? '<b class="green">✓</b>' : i.core ? '<b class="red">✗</b>' : '<b class="gold">–</b>'} ${i.label}</span><span class="dim small">${esc(i.detail)}</span></div>`;
   const rows = y.items.filter(i => i.core).map(rowOf).join("") + (y.notes && y.notes.length ? `<div class="dim small" style="font-weight:700;margin:8px 0 2px">ALSO TRACKED · doesn't decide the day</div>` + y.notes.map(rowOf).join("") : "");
   const mission = todaysMission();
-  return `<div class="card coachcard ${y.total && !y.won ? "bad" : ""}">
+  return `<div class="card coachcard ${y.total && !y.won && tone === "strict" ? "bad" : ""}">
     <div class="exhead"><h3>🗿 Coach</h3><span class="small">${streak ? `<b>${streak}-day streak</b> 🔥` : '<span class="dim">streak: 0</span>'}${wk.pct != null ? ` · <span class="dim">7-day ${wk.pct}%</span>` : ""}</span></div>
     <div class="small" style="line-height:1.55;margin-bottom:6px">${head}</div>
     ${cardioStrip()}
@@ -3824,13 +4002,34 @@ function reviewCard(full){
     ${list("WHAT WORKED", r.wins)}${list("WHERE YOU SLACKED", r.misses)}${list("CHANGES I MADE", r.changes)}${list("THIS WEEK'S FOCUS", r.focus)}${list("WHAT TO EAT THIS WEEK", r.eat)}
     ${r.photos ? `<div class="dim small" style="font-weight:700;margin:10px 0 4px">PHOTOS</div><div class="small" style="line-height:1.55">${esc(r.photos)}</div>` : ""}
     <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn blue-btn small-btn" onclick="openReviewShare()">📤 Share review card</button>
       ${r.applied && r.applied.length && !r.undone ? `<button class="btn ghost small-btn" onclick="undoReview()">Undo changes</button>` : r.undone ? '<span class="dim small">Changes undone</span>' : ""}
       ${!full ? `<button class="btn ghost small-btn" onclick="S.review.dismissed=true;save();render()">Got it</button>` : ""}
     </div>
   </div>`;
 }
-/* ---- Progress photos (stored in the private repo) ---- */
-let photoPose = "front";
+/* ---- Progress photos (private repo when AI coach is connected, or local IndexedDB on this device) ---- */
+let photoPose = "front", photoDbProm = null;
+function photoDb(){
+  if (photoDbProm) return photoDbProm;
+  photoDbProm = new Promise((res, rej) => {
+    try {
+      const req = indexedDB.open("mangelo-photos", 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("photos")) req.result.createObjectStore("photos"); };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    } catch (e) { rej(e); }
+  });
+  return photoDbProm;
+}
+async function idbPutPhoto(key, dataUrl){
+  const db = await photoDb();
+  return new Promise((res, rej) => { const tx = db.transaction("photos", "readwrite"); tx.objectStore("photos").put(dataUrl, key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
+}
+async function idbGetPhoto(key){
+  const db = await photoDb();
+  return new Promise((res, rej) => { const tx = db.transaction("photos", "readonly"); const rq = tx.objectStore("photos").get(key); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error); });
+}
 function compressPhoto(file){
   return new Promise((res, rej) => {
     const url = URL.createObjectURL(file), img = new Image();
@@ -3842,32 +4041,48 @@ function compressPhoto(file){
 function pickPhoto(){ const i = document.getElementById("photopick"); if (i) { i.value = ""; i.click(); } }
 async function uploadPhoto(inp){
   const f = inp.files && inp.files[0]; if (!f) return;
-  if (!coachCfg) return toast("Connect the AI coach in Settings first");
-  toast("Uploading photo…");
+  toast(coachCfg ? "Uploading photo…" : "Saving photo…");
   try {
-    const dataUrl = await compressPhoto(f), path = `photos/${today()}-${photoPose}.jpg`;
-    await repoPut(path, dataUrl.split(",")[1], "Progress photo " + today() + " " + photoPose);
+    const dataUrl = await compressPhoto(f);
+    let path;
+    if (coachCfg) {
+      path = `photos/${today()}-${photoPose}.jpg`;
+      await repoPut(path, dataUrl.split(",")[1], "Progress photo " + today() + " " + photoPose);
+    } else {
+      path = `local:${today()}-${photoPose}`;
+      await idbPutPhoto(path, dataUrl);
+    }
     photoCache[path] = dataUrl;
-    S.photos = (S.photos || []).filter(p => p.path !== path).concat([{ date: today(), pose: photoPose, path }]).sort((a, b) => a.date.localeCompare(b.date));
-    save(); render(); toast("Photo saved privately ✓");
-  } catch (e) { toast(navigator.onLine ? "Upload failed — check the coach connection in Settings" : "You're offline — try again with a connection"); }
+    S.photos = (S.photos || []).filter(p => p.path !== path).concat([{ date: today(), pose: photoPose, path, local: !coachCfg }]).sort((a, b) => a.date.localeCompare(b.date));
+    save(); render(); toast(coachCfg ? "Photo saved privately ✓" : "Photo saved privately on this device ✓");
+  } catch (e) { toast(coachCfg ? (navigator.onLine ? "Upload failed — check the coach connection in Settings" : "You're offline — try again with a connection") : "Couldn't save photo on this browser"); }
+}
+async function fetchPhotoDataUrl(path){
+  if (photoCache[path]) return photoCache[path];
+  if (String(path).startsWith("local:")) {
+    try { const d = await idbGetPhoto(path); if (d) { photoCache[path] = d; return d; } } catch (e) {}
+    return null;
+  }
+  if (!coachCfg) return null;
+  try { const f = await repoGet(path); if (f && f.content) { photoCache[path] = "data:image/jpeg;base64," + f.content.replace(/\s/g, ""); return photoCache[path]; } } catch (e) {}
+  return null;
 }
 async function loadPhoto(path, elId){
   const el = document.getElementById(elId); if (!el) return;
-  if (photoCache[path]) { el.src = photoCache[path]; return; }
-  try { const f = await repoGet(path); if (f && f.content) { photoCache[path] = "data:image/jpeg;base64," + f.content.replace(/\s/g, ""); const e2 = document.getElementById(elId); if (e2) e2.src = photoCache[path]; } } catch (e) {}
+  const d = await fetchPhotoDataUrl(path);
+  const e2 = document.getElementById(elId);
+  if (d && e2) e2.src = d;
 }
 function photosCard(){
-  if (!coachCfg) return ""; // photos are stored in the person's own private repo
-  const ph = S.photos || [], mine = ph.filter(p => p.pose === photoPose), first = mine[0];
+  const ph = (S.photos || []).filter(p => coachCfg || p.local || String(p.path || "").startsWith("local:")), mine = ph.filter(p => p.pose === photoPose), first = mine[0];
   const lastAny = ph.length ? ph[ph.length - 1].date : null, due = !lastAny || lastAny < shiftDate(today(), -6);
   if (showPhotos && mine.length === 1) setTimeout(() => loadPhoto(first.path, "ph-first"), 0);
-  return `<div class="card"><div class="exhead"><h3>Progress photos</h3><span class="small ${due ? "red" : "green"}">${due ? "Due this week" : "✓ This week done"}</span></div>
-    <p class="dim small" style="margin:4px 0 8px;line-height:1.5">Same spot, same light, same time of day (morning, before eating). Relaxed, arms at your sides.</p>
+  return `<div class="card"><div class="exhead"><h3>Progress photos</h3><span class="small ${ph.length ? (due ? "gold" : "green") : "dim"}">${!ph.length ? (coachCfg ? "Private repo" : "Stored on this phone") : due ? "Due this week" : "✓ This week done"}</span></div>
+    <p class="dim small" style="margin:4px 0 8px;line-height:1.5">Same spot, same light, same time of day (morning, before eating). ${coachCfg ? "Saved to your private repo." : "Saved privately on this device—never uploaded anywhere."}</p>
     <div>${["front", "side", "back"].map(p => `<span class="pill ${photoPose === p ? "on" : ""}" onclick="photoPose='${p}';render()">${p[0].toUpperCase() + p.slice(1)}</span>`).join("")}</div>
     <button class="btn blue-btn small-btn" style="margin-top:6px" onclick="pickPhoto()">📸 Add ${photoPose} photo for today</button>
     <input type="file" id="photopick" accept="image/*" class="hidden" onchange="uploadPhoto(this)">
-    ${!ph.length ? `<div class="small" style="margin-top:10px;line-height:1.5"><b>Take your day-one photos this week:</b> front, side and back. In 6 months these are the ones you'll compare against.</div>` : ""}
+    ${!ph.length ? `<div class="small" style="margin-top:10px;line-height:1.5"><b>Take your day-one photos this week:</b> front, side and back. Compare them side-by-side or with a drag slider as you transform.</div>` : ""}
     ${mine.length && !showPhotos ? `<div style="margin-top:10px"><span class="pill" onclick="showPhotos=true;render()">👁 Show photos (${mine.length})</span></div>` : mine.length && showPhotos ? `<div style="margin-top:10px"><span class="pill" onclick="showPhotos=false;render()">🙈 Hide photos</span></div>` : ""}
     ${!showPhotos ? "" : mine.length === 1 ? `<div class="row2" style="margin-top:12px"><div><div class="dim small">Day one · ${first.date}</div><div class="phbox"><img id="ph-first" alt="First ${photoPose} photo" style="width:100%;height:100%;object-fit:cover"></div></div><div><div class="dim small">Next week's goes here</div><div class="phbox" style="border:1px dashed var(--border)"></div></div></div>` : photoCompare(mine)}
   </div>`;
@@ -4222,14 +4437,677 @@ function workoutSummaryCard(logsToday){
       ${f.notes.length ? `<div style="margin:10px 0 6px">${f.notes.map(([t, m]) => `<div class="small" style="display:flex;gap:8px;padding:5px 0;line-height:1.5"><span>${icon(t)}</span><span>${m}</span></div>`).join("")}</div>` : ""}
       <div class="dim small" style="font-weight:700;margin:10px 0 2px">WHAT YOU DID</div>
       ${logBreakdown(l)}
-      <button class="btn small-btn" style="margin-top:10px" onclick="logEditOpen(${S.logs.indexOf(l)})">✎ Edit this workout</button>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn blue-btn small-btn" onclick="openWorkoutShare(${S.logs.indexOf(l)})">📤 Share to Story</button>
+        <button class="btn ghost small-btn" onclick="logEditOpen(${S.logs.indexOf(l)})">✎ Edit workout</button>
+      </div>
       <details class="more" style="margin-top:8px"><summary class="small blue">Compared with last time</summary><div style="margin-top:6px">${f.rows.join("") || '<p class="dim small">Cardio only.</p>'}</div></details>
       ${S.health ? `<a class="btn ghost small-btn" style="margin-top:10px;display:inline-block;text-decoration:none" href="${healthWorkoutURL(l.min)}">❤️ Log to Apple Health</a>` : ""}
     </div>`;
   }).join("");
 }
 
+/* ---- Shareable split links, presets & Safari handoff ----
+   Supports:
+   - ?preset=lynold-4day | strong-4day | strong-5day | glutes-4day | upper-4day | db-3day
+   - ?plan=<base64url>  (any user's custom split encoded compactly)
+   - ?g=strong&f=balanced&d=4&t=60&e=gym&go=1  (Instagram -> Safari onboarding handoff) */
+let pendingShare = null;
+const PLAN_PRESETS = {
+  "lynold-4day": {
+    title: "Lynold's 4-Day Strong & Lean Split",
+    by: "@" + IG_HANDLE,
+    goal: "strong", focus: "balanced", days: 4, duration: 75, equip: "gym",
+    plan: [
+      { name: "Upper A · Strength", exercises: [
+        { ex: "bb-bench", sets: 4, lo: 3, hi: 5, rest: 180, rpe: 8 },
+        { ex: "chest-supported-row", sets: 4, lo: 6, hi: 10, rest: 150, rpe: 8 },
+        { ex: "ohp", sets: 3, lo: 5, hi: 7, rest: 150, rpe: 8 },
+        { ex: "lat-pulldown", sets: 3, lo: 8, hi: 12, rest: 120, rpe: 8 }
+      ]},
+      { name: "Lower A · Strength", exercises: [
+        { ex: "bb-squat", sets: 4, lo: 3, hi: 5, rest: 180, rpe: 8 },
+        { ex: "rdl", sets: 3, lo: 5, hi: 8, rest: 150, rpe: 8 },
+        { ex: "leg-curl", sets: 3, lo: 8, hi: 12, rest: 75, rpe: 9 },
+        { ex: "calf-raise", sets: 3, lo: 8, hi: 12, rest: 60, rpe: 9 },
+        { ex: "hanging-knee", sets: 3, lo: 10, hi: 15, rest: 60, rpe: 9 }
+      ]},
+      { name: "Upper B · Muscle", exercises: [
+        { ex: "incline-db", sets: 4, lo: 6, hi: 10, rest: 120, rpe: 8 },
+        { ex: "neutral-pulldown", sets: 3, lo: 8, hi: 12, rest: 120, rpe: 8 },
+        { ex: "db-ohp", sets: 3, lo: 8, hi: 12, rest: 120, rpe: 8 },
+        { ex: "bb-row", sets: 3, lo: 8, hi: 12, rest: 120, rpe: 8 },
+        { ex: "lateral-raise", sets: 3, lo: 12, hi: 20, rest: 60, rpe: 9, ss: 1 },
+        { ex: "face-pull", sets: 3, lo: 12, hi: 20, rest: 60, rpe: 9, ss: 1 },
+        { ex: "incline-curl", sets: 3, lo: 10, hi: 15, rest: 60, rpe: 9, ss: 2 },
+        { ex: "rope-pushdown", sets: 3, lo: 10, hi: 15, rest: 60, rpe: 9, ss: 2 }
+      ]},
+      { name: "Lower B · Muscle", exercises: [
+        { ex: "hack-squat", sets: 3, lo: 6, hi: 10, rest: 150, rpe: 8 },
+        { ex: "seated-leg-curl", sets: 3, lo: 10, hi: 15, rest: 75, rpe: 9 },
+        { ex: "leg-ext", sets: 3, lo: 10, hi: 15, rest: 60, rpe: 9 },
+        { ex: "seated-calf", sets: 3, lo: 10, hi: 15, rest: 60, rpe: 9 },
+        { ex: "cable-crunch", sets: 3, lo: 10, hi: 15, rest: 60, rpe: 9 }
+      ]}
+    ]
+  },
+  "strong-4day": { title: "Strong & Lean · 4-Day Upper/Lower", by: "@" + IG_HANDLE, goal: "strong", focus: "balanced", days: 4, duration: 60, equip: "gym" },
+  "strong-5day": { title: "Strong & Lean · 5-Day Powerbuilding", by: "@" + IG_HANDLE, goal: "strong", focus: "balanced", days: 5, duration: 60, equip: "gym" },
+  "glutes-4day": { title: "Lower Body & Glutes · 4-Day Split", by: "@" + IG_HANDLE, goal: "muscle", focus: "glutes", days: 4, duration: 60, equip: "gym" },
+  "upper-4day":  { title: "Upper Body Focus · 4-Day Split", by: "@" + IG_HANDLE, goal: "muscle", focus: "upper", days: 4, duration: 60, equip: "gym" },
+  "db-3day":     { title: "Dumbbells Only · 3-Day Full Body", by: "@" + IG_HANDLE, goal: "muscle", focus: "balanced", days: 3, duration: 45, equip: "db" }
+};
+function b64uEnc(str){ return b64(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function b64uDec(str){ const s = String(str).replace(/-/g, "+").replace(/_/g, "/"); return unb64(s + "===".slice((s.length + 3) % 4)); }
+function encodePlanURL(){
+  if (!S.plan || !S.plan.days || !S.plan.days.length) return GYM_URL;
+  const payload = {
+    t: (S.profile && S.profile.name ? S.profile.name + "'s " : "") + S.plan.days.length + "-Day Split",
+    g: (S.profile && S.profile.goal) || "strong",
+    f: (S.profile && S.profile.focus) || "balanced",
+    d: (S.profile && S.profile.days) || S.plan.days.length,
+    e: (S.profile && S.profile.equip) || "gym",
+    days: S.plan.days.slice(0, 7).map(day => [
+      String(day.name || "Day").slice(0, 30),
+      day.exercises.slice(0, 14).filter(s => EXBY[s.ex] && !String(s.ex).startsWith("custom-")).map(s => {
+        const arr = [s.ex, s.sets || 3, s.lo || 8, s.hi || 12];
+        if (s.rest || s.rpe || s.ss) arr.push(s.rest || 120);
+        if (s.rpe || s.ss) arr.push(s.rpe || 0);
+        if (s.ss) arr.push(s.ss);
+        return arr;
+      })
+    ]).filter(x => x[1].length)
+  };
+  return GYM_URL + "?plan=" + encodeURIComponent(b64uEnc(JSON.stringify(payload)));
+}
+function parseIncomingURL(){
+  try {
+    const sp = new URLSearchParams(location.search || "");
+    if (![...sp.keys()].length) return;
+    const presetKey = sp.get("preset");
+    if (presetKey && PLAN_PRESETS[presetKey]) {
+      const pr = PLAN_PRESETS[presetKey];
+      const days = pr.plan
+        ? pr.plan.map(d => ({ name: d.name, exercises: d.exercises.map(x => ({ ...x })) }))
+        : generatePlan({ goal: pr.goal, focus: pr.focus, days: pr.days, duration: pr.duration, equip: pr.equip }).days;
+      pendingShare = { title: pr.title, by: pr.by, goal: pr.goal, focus: pr.focus, daysPerWk: pr.days, duration: pr.duration, equip: pr.equip, days, url: GYM_URL + "?preset=" + encodeURIComponent(presetKey) };
+      return;
+    }
+    const rawPlan = sp.get("plan");
+    if (rawPlan) {
+      const obj = JSON.parse(b64uDec(rawPlan));
+      if (obj && Array.isArray(obj.days) && obj.days.length) {
+        const days = obj.days.map(([name, exs]) => ({
+          name: String(name || "Day").slice(0, 30),
+          exercises: (exs || []).filter(a => Array.isArray(a) && EXBY[a[0]]).map(a => {
+            const slot = { ex: a[0], sets: Math.max(1, Math.min(10, +a[1] || 3)), lo: Math.max(1, +a[2] || 8), hi: Math.max(1, +a[3] || 12), rest: +a[4] || 120 };
+            if (+a[5] >= 6 && +a[5] <= 10) slot.rpe = +a[5];
+            if (+a[6] > 0) slot.ss = +a[6];
+            return slot;
+          })
+        })).filter(d => d.exercises.length);
+        if (days.length) {
+          pendingShare = { title: String(obj.t || "Shared Workout Plan").slice(0, 48), by: "Shared via MichelAngelo", goal: obj.g || "strong", focus: obj.f || "balanced", daysPerWk: Math.max(1, Math.min(6, +obj.d || days.length)), duration: 60, equip: obj.e || "gym", days, url: location.href };
+          return;
+        }
+      }
+    }
+    // Safari onboarding handoff from Instagram preview
+    if (sp.get("g") && ["strong","strength","muscle","recomp","general"].includes(sp.get("g"))) {
+      Q.goal = sp.get("g");
+      if (["balanced","glutes","upper"].includes(sp.get("f"))) Q.focus = sp.get("f");
+      if (+sp.get("d") >= 1 && +sp.get("d") <= 6) Q.days = +sp.get("d");
+      if ([20,30,45,60,75,90].includes(+sp.get("t"))) Q.duration = +sp.get("t");
+      if (["gym","db","bw"].includes(sp.get("e"))) Q.equip = sp.get("e");
+      if (["lb","kg"].includes(sp.get("u"))) Q.units = sp.get("u");
+      if (sp.get("cg") === "1") Q.cardio = true;
+      if (sp.get("n")) Q.name = sp.get("n").slice(0, 30);
+      if (+sp.get("w")) Q.weightLb = +sp.get("w");
+      if (+sp.get("gw")) Q.goalW = +sp.get("gw");
+      if (+sp.get("a")) Q.age = +sp.get("a");
+      if (+sp.get("hc")) Q.heightCm = +sp.get("hc");
+      if (+sp.get("hf")) Q.heightFt = +sp.get("hf");
+      if (+sp.get("hi")) Q.heightInch = +sp.get("hi");
+      if (sp.get("go") === "1" && !S.profile && !inAppBrowser()) {
+        finishOnboarding();
+      } else if (sp.get("go") === "1" && inAppBrowser()) {
+        iabPreview = generatePlan({ goal: Q.goal, focus: Q.focus, days: Q.days, duration: Q.duration, equip: Q.equip });
+      }
+    }
+  } catch (e) {}
+}
+function sharedPlanBannerHTML(){
+  if (!pendingShare) return "";
+  const ps = pendingShare, inIG = inAppBrowser();
+  return `<div class="card igbanner">
+    <div class="exhead"><h3 style="margin:0">📋 ${esc(ps.title)}</h3><span class="dim small">${esc(ps.by || "")}</span></div>
+    <p class="dim small" style="margin:4px 0 8px">${ps.days.length} training days · ${ps.days.reduce((a, d) => a + d.exercises.length, 0)} exercises total.${S.profile ? " Importing keeps all your past workout history." : ""}</p>
+    ${ps.days.map(d => `<div class="exline"><span><b>${esc(d.name)}</b></span><span class="dim small">${d.exercises.map(s => (EXBY[s.ex] || { n: s.ex }).n.split(" (")[0]).slice(0, 3).join(", ")}${d.exercises.length > 3 ? " +" + (d.exercises.length - 3) : ""}</span></div>`).join("")}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      ${inIG
+        ? `<button class="btn blue-btn small-btn" onclick="iabPreview={days:pendingShare.days};renderInAppPreview()">Preview full split</button>
+           <button class="btn ghost small-btn" onclick="copyText('${esc(ps.url)}','Link copied — paste into Safari to import')">Copy link for Safari</button>`
+        : `<button class="btn blue-btn small-btn" onclick="applySharedPlan()">Use this plan →</button>`}
+      <button class="btn ghost small-btn" onclick="dismissSharedPlan()">Dismiss</button>
+    </div>
+  </div>`;
+}
+function applySharedPlan(){
+  if (!pendingShare) return;
+  const ps = pendingShare;
+  if (!S.profile) {
+    S.profile = { goal: ps.goal, focus: ps.focus, days: ps.daysPerWk, duration: ps.duration || 60, equip: ps.equip, units: "lb", started: today() };
+    S.cardioGoal = false;
+    S.coachTone = "balanced";
+    S.strongDismissed = true;
+    if (!S.fresh) S.fresh = today();
+  } else {
+    S.profile.days = ps.daysPerWk;
+  }
+  S.plan = { created: today(), days: ps.days.map(d => ({ name: d.name, exercises: d.exercises.map(x => ({ ...x })) })), nextDay: 0, shared: ps.title };
+  pendingShare = null;
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  save(); tab = "today"; syncTabs(); render(); toast("Plan loaded 🗿");
+}
+function dismissSharedPlan(){
+  pendingShare = null;
+  try { if (location.search) history.replaceState(null, "", location.pathname); } catch (e) {}
+  render();
+}
+
+/* ---- Instagram Share Card & Transparent Sticker Engine ----
+   Generates crisp editorial 1080px PNGs on-device (no server, zero upload)
+   matching MichelAngelo's cream / deep-navy / gold palette. */
+let shareState = null;
+function shareModal(html){
+  let m = document.getElementById("sharemodal");
+  if (!m) { m = document.createElement("div"); m.id = "sharemodal"; document.body.appendChild(m); }
+  m.innerHTML = html;
+}
+function closeShareModal(){ shareModal(""); shareState = null; }
+function uLabel(){ return isKg() ? "kg" : "lb"; }
+function fmtVol(v){ return v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(Math.round(v)); }
+function truncText(ctx, text, maxW){
+  let s = String(text || "").trim();
+  if (ctx.measureText(s).width <= maxW) return s;
+  while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1).trimEnd();
+  return s + "…";
+}
+function wrapLines(ctx, text, maxW, maxLines){
+  const words = String(text || "").split(/\s+/).filter(Boolean), lines = []; let cur = "";
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i], test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > maxW && cur) {
+      if (lines.length + 1 >= maxLines) { lines.push(truncText(ctx, cur + " " + words.slice(i).join(" "), maxW)); return lines; }
+      lines.push(cur); cur = w;
+    } else cur = test;
+  }
+  if (cur && lines.length < maxLines) lines.push(truncText(ctx, cur, maxW));
+  return lines;
+}
+function drawBrandMark(ctx, x, y, size, bg, fg, gold){
+  ctx.save();
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x, y, size, size, size * 0.22); ctx.fill();
+  // rising gold sun arc
+  ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(x + size * 0.5, y + size * 0.72, size * 0.21, Math.PI, 0); ctx.fill();
+  // barbell
+  ctx.fillStyle = fg;
+  const cy = y + size * 0.44, barW = size * 0.56, barH = Math.max(3, size * 0.08);
+  ctx.fillRect(x + (size - barW) / 2, cy - barH / 2, barW, barH);
+  const pw = Math.max(4, size * 0.09), ph = size * 0.28;
+  ctx.beginPath(); ctx.roundRect(x + size * 0.17, cy - ph / 2, pw, ph, 3); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x + size - size * 0.17 - pw, cy - ph / 2, pw, ph, 3); ctx.fill();
+  ctx.restore();
+}
+function drawCardBg(ctx, W, H, dark){
+  ctx.fillStyle = dark ? "#141D29" : "#F5F0E8";
+  ctx.fillRect(0, 0, W, H);
+  // subtle editorial corner rings (matches og.jpg)
+  ctx.save();
+  ctx.strokeStyle = dark ? "rgba(216,188,104,0.14)" : "rgba(201,168,76,0.22)";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(W - 80, 120, 320, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(W - 80, 120, 240, 0, Math.PI * 2); ctx.stroke();
+  // left accent spine
+  ctx.fillStyle = dark ? "#D8BC68" : "#1A2535";
+  ctx.fillRect(0, 0, 18, H);
+  ctx.restore();
+}
+function drawCardFooter(ctx, W, H, dark){
+  const ink = dark ? "#EDE6D9" : "#1A2535", dim = dark ? "#A6A192" : "#675D4F", gold = dark ? "#D8BC68" : "#C9A84C";
+  ctx.strokeStyle = dark ? "#34414F" : "#DED4C2"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(84, H - 148); ctx.lineTo(W - 84, H - 148); ctx.stroke();
+  ctx.fillStyle = ink; ctx.font = "700 32px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("ndhorizon.com/gym", 84, H - 86);
+  ctx.fillStyle = gold; ctx.font = "700 32px Onest, -apple-system, sans-serif"; ctx.textAlign = "right";
+  ctx.fillText("@" + IG_HANDLE, W - 84, H - 86);
+  ctx.fillStyle = dim; ctx.font = "500 24px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("Free workout planner & log · no account", 84, H - 46);
+}
+async function renderWorkoutCanvas(logIdx, style){
+  try { await document.fonts.ready; } catch (e) {}
+  const l = S.logs[logIdx]; if (!l) return null;
+  const f = workoutFeedback(l), ul = uLabel();
+  const isSticker = style === "sticker-light" || style === "sticker-dark";
+  const dark = style === "story-dark" || style === "sticker-light";
+  const cv = document.createElement("canvas");
+  const W = 1080, H = isSticker ? 1080 : 1920;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  const lifts = l.entries.filter(en => EXBY[en.ex] && EXBY[en.ex].u !== "time" && en.sets.length);
+  const topLifts = lifts.slice(0, isSticker ? 4 : 6).map(en => {
+    const b = bestSet(en.sets), ex = EXBY[en.ex] || { n: en.ex };
+    return { name: ex.n, best: b ? (b.w ? b.w + "×" + b.r + " " + ul : b.r + " reps") : "", sets: en.sets.length + " sets" };
+  });
+  const dateStr = new Date(l.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const streak = coachStreak();
+
+  if (isSticker) {
+    // Transparent Strava-style overlay PNG (drop straight onto a gym selfie in IG Stories)
+    ctx.clearRect(0, 0, W, H);
+    const ink = style === "sticker-light" ? "#FFFFFF" : "#1A2535";
+    const sub = style === "sticker-light" ? "rgba(255,255,255,0.82)" : "rgba(26,37,53,0.72)";
+    const gold = style === "sticker-light" ? "#E8CD7A" : "#9E7818";
+    const pillBg = style === "sticker-light" ? "rgba(20,29,41,0.55)" : "rgba(253,251,247,0.78)";
+    ctx.shadowColor = style === "sticker-light" ? "rgba(0,0,0,0.45)" : "rgba(255,255,255,0.5)";
+    ctx.shadowBlur = 14; ctx.shadowOffsetY = 3;
+
+    // Eyebrow
+    ctx.fillStyle = gold; ctx.font = "800 30px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("MICHELANGELO  ·  " + dateStr.toUpperCase(), W / 2, 130);
+    // Title
+    ctx.fillStyle = ink; ctx.font = "600 84px 'EB Garamond', Georgia, serif";
+    ctx.fillText(truncText(ctx, l.dayName || "Workout", W - 120), W / 2, 224);
+    // Gold rule
+    ctx.fillStyle = gold; ctx.fillRect(W / 2 - 70, 256, 140, 5);
+    // 3 big stats
+    const stats = [
+      [fmtVol(f.vol) + " " + ul, "LIFTED"],
+      [String(f.sets), "SETS"],
+      [l.min + " min", "DURATION"]
+    ];
+    stats.forEach(([val, lab], i) => {
+      const cx = 200 + i * 340;
+      ctx.fillStyle = ink; ctx.font = "800 68px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(val, cx, 368);
+      ctx.fillStyle = sub; ctx.font = "700 24px Onest, -apple-system, sans-serif";
+      ctx.fillText(lab, cx, 408);
+    });
+    // PR Pill
+    let y = 486;
+    if (f.prs.length) {
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = pillBg; ctx.beginPath(); ctx.roundRect(120, y - 44, W - 240, 68, 34); ctx.fill();
+      ctx.strokeStyle = gold; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = gold; ctx.font = "800 30px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(truncText(ctx, "★ NEW PR · " + f.prs[0], W - 290), W / 2, y);
+      y += 96;
+      ctx.shadowBlur = 14;
+    }
+    // Top lifts list
+    topLifts.forEach(it => {
+      ctx.textAlign = "right"; ctx.fillStyle = gold; ctx.font = "800 34px Onest, -apple-system, sans-serif";
+      const rw = ctx.measureText(it.best).width;
+      ctx.fillText(it.best, W - 110, y);
+      ctx.textAlign = "left"; ctx.fillStyle = ink; ctx.font = "700 34px Onest, -apple-system, sans-serif";
+      ctx.fillText(truncText(ctx, it.name, W - 240 - rw), 110, y);
+      y += 66;
+    });
+    // Footer watermark
+    ctx.textAlign = "center"; ctx.fillStyle = sub; ctx.font = "700 28px Onest, -apple-system, sans-serif";
+    ctx.fillText("ndhorizon.com/gym  ·  @" + IG_HANDLE, W / 2, H - 72);
+    return cv;
+  }
+
+  // Editorial 9:16 IG Story Card
+  drawCardBg(ctx, W, H, dark);
+  const ink = dark ? "#EDE6D9" : "#1A2535", dim = dark ? "#A6A192" : "#675D4F", gold = dark ? "#D8BC68" : "#C9A84C", card = dark ? "#1B2532" : "#FDFBF7", border = dark ? "#34414F" : "#DED4C2";
+  drawBrandMark(ctx, 84, 110, 76, dark ? "#EDE6D9" : "#1A2535", dark ? "#141D29" : "#FDFBF7", gold);
+  ctx.fillStyle = ink; ctx.font = "600 54px 'EB Garamond', Georgia, serif"; ctx.textAlign = "left";
+  ctx.fillText("MichelAngelo", 182, 164);
+  ctx.fillStyle = gold; ctx.font = "700 26px Onest, -apple-system, sans-serif";
+  ctx.fillText("WORKOUT COMPLETE  ·  " + dateStr.toUpperCase(), 84, 248);
+
+  ctx.fillStyle = ink; ctx.font = "600 96px 'EB Garamond', Georgia, serif";
+  const titleLines = wrapLines(ctx, l.dayName || "Workout", W - 168, 2);
+  titleLines.forEach((ln, i) => ctx.fillText(ln, 84, 360 + i * 104));
+  let y = 360 + titleLines.length * 104 + 26;
+
+  if (streak > 1) {
+    ctx.fillStyle = dark ? "#232E3D" : "#EDE6D9"; ctx.beginPath(); ctx.roundRect(84, y - 34, 340, 52, 26); ctx.fill();
+    ctx.fillStyle = gold; ctx.font = "800 26px Onest, -apple-system, sans-serif";
+    ctx.fillText("🔥 " + streak + "-DAY STREAK", 112, y);
+    y += 66;
+  }
+
+  // 2x2 stat grid
+  const boxes = [
+    [fmtVol(f.vol) + " " + ul, "VOLUME LIFTED"],
+    [String(f.sets), "TOTAL SETS"],
+    [l.min + " min", "DURATION"],
+    [String(f.prs.length), f.prs.length === 1 ? "NEW PR" : "NEW PRS"]
+  ];
+  const bw = (W - 168 - 24) / 2, bh = 168;
+  boxes.forEach(([val, lab], idx) => {
+    const bx = 84 + (idx % 2) * (bw + 24), by = y + Math.floor(idx / 2) * (bh + 24);
+    ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 22); ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = idx === 3 && f.prs.length ? gold : ink;
+    ctx.font = "800 62px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(val, bx + 32, by + 92);
+    ctx.fillStyle = dim; ctx.font = "700 22px Onest, -apple-system, sans-serif";
+    ctx.fillText(lab, bx + 32, by + 136);
+  });
+  y += bh * 2 + 78;
+
+  if (f.prs.length) {
+    ctx.fillStyle = gold; ctx.beginPath(); ctx.roundRect(84, y, W - 168, 74, 18); ctx.fill();
+    ctx.fillStyle = "#1A2535"; ctx.font = "800 30px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(truncText(ctx, "★ NEW PR: " + f.prs[0], W - 232), 116, y + 48);
+    y += 110;
+  }
+
+  // Top exercises card
+  ctx.fillStyle = dim; ctx.font = "700 24px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+  ctx.fillText("TOP LIFTS", 84, y);
+  y += 22;
+  const rowH = 88, boxH = Math.max(120, topLifts.length * rowH + 28);
+  ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(84, y, W - 168, boxH, 22); ctx.fill();
+  ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke();
+  topLifts.forEach((it, i) => {
+    const ry = y + 60 + i * rowH;
+    if (i > 0) { ctx.strokeStyle = border; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(116, ry - 44); ctx.lineTo(W - 116, ry - 44); ctx.stroke(); }
+    ctx.fillStyle = gold; ctx.font = "800 32px Onest, -apple-system, sans-serif"; ctx.textAlign = "right";
+    const rw = ctx.measureText(it.best).width;
+    ctx.fillText(it.best, W - 116, ry);
+    ctx.fillStyle = ink; ctx.font = "700 32px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(truncText(ctx, it.name, W - 260 - rw), 116, ry);
+  });
+
+  drawCardFooter(ctx, W, H, dark);
+  return cv;
+}
+async function renderPRCanvas(exId, dark){
+  try { await document.fonts.ready; } catch (e) {}
+  const ex = EXBY[exId] || { n: exId, m: "" }, hist = exerciseHistory(exId), ul = uLabel();
+  if (!hist.length) return null;
+  let pr = hist[0]; hist.forEach(h => { if (h.e1rm > pr.e1rm) pr = h; });
+  let bs = pr.sets[0]; pr.sets.forEach(s => { if (e1rm(s.w, s.r) > e1rm(bs.w, bs.r)) bs = s; });
+  const first = hist[0], gain = Math.round(pr.e1rm - first.e1rm);
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+  const ctx = cv.getContext("2d"), W = 1080, H = 1920;
+  drawCardBg(ctx, W, H, dark);
+  const ink = dark ? "#EDE6D9" : "#1A2535", dim = dark ? "#A6A192" : "#675D4F", gold = dark ? "#D8BC68" : "#C9A84C", card = dark ? "#1B2532" : "#FDFBF7", border = dark ? "#34414F" : "#DED4C2";
+  drawBrandMark(ctx, 84, 110, 76, dark ? "#EDE6D9" : "#1A2535", dark ? "#141D29" : "#FDFBF7", gold);
+  ctx.fillStyle = ink; ctx.font = "600 54px 'EB Garamond', Georgia, serif"; ctx.textAlign = "left";
+  ctx.fillText("MichelAngelo", 182, 164);
+  ctx.fillStyle = gold; ctx.font = "800 30px Onest, -apple-system, sans-serif";
+  ctx.fillText("★ PERSONAL RECORD", 84, 290);
+  ctx.fillStyle = ink; ctx.font = "600 102px 'EB Garamond', Georgia, serif";
+  const lines = wrapLines(ctx, ex.n, W - 168, 2);
+  lines.forEach((ln, i) => ctx.fillText(ln, 84, 410 + i * 112));
+  let y = 410 + lines.length * 112 + 40;
+  // Hero PR block
+  ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(84, y, W - 168, 360, 28); ctx.fill();
+  ctx.strokeStyle = gold; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = dim; ctx.font = "700 26px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+  ctx.fillText("BEST SET", W / 2, y + 84);
+  ctx.fillStyle = ink; ctx.font = "800 132px Onest, -apple-system, sans-serif";
+  ctx.fillText(`${bs.w || "bw"} × ${bs.r}`, W / 2, y + 226);
+  ctx.fillStyle = gold; ctx.font = "700 36px Onest, -apple-system, sans-serif";
+  ctx.fillText(`Est. 1RM: ${Math.round(pr.e1rm)} ${ul}  ·  ${pr.date}`, W / 2, y + 306);
+  y += 420;
+  // Progress summary
+  const tiles = [
+    [String(hist.length), "SESSIONS LOGGED"],
+    [gain > 0 ? "+" + gain + " " + ul : Math.round(pr.e1rm) + " " + ul, gain > 0 ? "e1RM GAINED" : "CURRENT e1RM"]
+  ];
+  tiles.forEach(([v, l], i) => {
+    const bx = 84 + i * 468;
+    ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(bx, y, 444, 190, 22); ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = "800 66px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(v, bx + 36, y + 104);
+    ctx.fillStyle = dim; ctx.font = "700 22px Onest, -apple-system, sans-serif";
+    ctx.fillText(l, bx + 36, y + 150);
+  });
+  drawCardFooter(ctx, W, H, dark);
+  return cv;
+}
+async function renderReviewCanvas(dark){
+  try { await document.fonts.ready; } catch (e) {}
+  const r = S.review; if (!r) return null;
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+  const ctx = cv.getContext("2d"), W = 1080, H = 1920;
+  drawCardBg(ctx, W, H, dark);
+  const ink = dark ? "#EDE6D9" : "#1A2535", dim = dark ? "#A6A192" : "#675D4F", gold = dark ? "#D8BC68" : "#C9A84C", card = dark ? "#1B2532" : "#FDFBF7", border = dark ? "#34414F" : "#DED4C2";
+  drawBrandMark(ctx, 84, 110, 76, dark ? "#EDE6D9" : "#1A2535", dark ? "#141D29" : "#FDFBF7", gold);
+  ctx.fillStyle = ink; ctx.font = "600 54px 'EB Garamond', Georgia, serif"; ctx.textAlign = "left";
+  ctx.fillText("MichelAngelo", 182, 164);
+  ctx.fillStyle = gold; ctx.font = "800 28px Onest, -apple-system, sans-serif";
+  ctx.fillText("WEEKLY COACH REVIEW  ·  " + String(r.date || today()).toUpperCase(), 84, 254);
+  // Grade badge
+  if (r.grade) {
+    ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(W - 260, 274, 176, 176, 26); ctx.fill();
+    ctx.strokeStyle = gold; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = gold; ctx.font = "800 84px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(String(r.grade).slice(0, 4), W - 172, 380);
+    ctx.fillStyle = dim; ctx.font = "700 20px Onest, -apple-system, sans-serif";
+    ctx.fillText("GRADE", W - 172, 424);
+  }
+  const titleTxt = String(r.title || "My AI Coach Graded My Week");
+  const titleSize = titleTxt.length > 36 ? 56 : 74;
+  ctx.fillStyle = ink; ctx.font = `600 ${titleSize}px 'EB Garamond', Georgia, serif`; ctx.textAlign = "left";
+  const titleLines = wrapLines(ctx, titleTxt, r.grade ? W - 384 : W - 168, 3);
+  const lh = Math.round(titleSize * 1.18);
+  titleLines.forEach((ln, i) => ctx.fillText(ln, 84, 336 + i * lh));
+  let y = Math.max(500, 336 + titleLines.length * lh + 38);
+  const drawSec = (label, items, accent) => {
+    if (!items || !items.length || y > H - 280) return;
+    ctx.fillStyle = accent; ctx.font = "800 24px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(label, 84, y); y += 22;
+    ctx.font = "500 29px Onest, -apple-system, sans-serif";
+    const rows = items.slice(0, 3).map(t => wrapLines(ctx, "• " + t, W - 232, 2));
+    const bh = rows.reduce((a, ls) => a + ls.length * 40 + 18, 36);
+    if (y + bh > H - 175) return;
+    ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(84, y, W - 168, bh, 22); ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke();
+    let ty = y + 50;
+    ctx.fillStyle = ink; ctx.font = "500 29px Onest, -apple-system, sans-serif";
+    rows.forEach(ls => { ls.forEach(ln => { ctx.fillText(ln, 116, ty); ty += 40; }); ty += 16; });
+    y += bh + 42;
+  };
+  drawSec("WHAT WORKED", r.wins, dark ? "#79C69B" : "#2F6E4A");
+  drawSec("WHERE I SLACKED", r.misses, dark ? "#E58C7E" : "#A63A2E");
+  drawSec("THIS WEEK'S FOCUS", r.focus, gold);
+  drawCardFooter(ctx, W, H, dark);
+  return cv;
+}
+async function renderPlanCanvas(dark){
+  try { await document.fonts.ready; } catch (e) {}
+  if (!S.plan || !S.plan.days.length) return null;
+  // 4:5 Instagram feed/carousel format (1080x1350)
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d"), W = 1080, H = 1350;
+  drawCardBg(ctx, W, H, dark);
+  const ink = dark ? "#EDE6D9" : "#1A2535", dim = dark ? "#A6A192" : "#675D4F", gold = dark ? "#D8BC68" : "#C9A84C", card = dark ? "#1B2532" : "#FDFBF7", border = dark ? "#34414F" : "#DED4C2";
+  drawBrandMark(ctx, 76, 68, 64, dark ? "#EDE6D9" : "#1A2535", dark ? "#141D29" : "#FDFBF7", gold);
+  ctx.fillStyle = ink; ctx.font = "600 46px 'EB Garamond', Georgia, serif"; ctx.textAlign = "left";
+  ctx.fillText("MichelAngelo", 158, 114);
+  ctx.fillStyle = gold; ctx.font = "800 24px Onest, -apple-system, sans-serif";
+  ctx.fillText("WEEKLY TRAINING SPLIT  ·  " + S.plan.days.length + " DAYS", 76, 178);
+  ctx.fillStyle = ink; ctx.font = "600 68px 'EB Garamond', Georgia, serif";
+  ctx.fillText(truncText(ctx, (S.profile && S.profile.name ? S.profile.name + "'s " : "My ") + "Training Split", W - 152), 76, 254);
+
+  const days = S.plan.days.slice(0, 6);
+  const cols = days.length <= 2 ? 1 : 2;
+  const rows = Math.ceil(days.length / cols);
+  const gap = 22, startY = 290, availH = H - startY - 178;
+  const cw = (W - 152 - (cols - 1) * gap) / cols;
+  const ch = Math.min(400, (availH - (rows - 1) * gap) / rows);
+  days.forEach((d, idx) => {
+    const col = idx % cols, row = Math.floor(idx / cols);
+    const bx = 76 + col * (cw + gap), by = startY + row * (ch + gap);
+    ctx.fillStyle = card; ctx.beginPath(); ctx.roundRect(bx, by, cw, ch, 20); ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = gold; ctx.font = "800 24px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(truncText(ctx, d.name || "Day " + (idx + 1), cw - 52), bx + 26, by + 46);
+    const maxEx = Math.max(3, Math.floor((ch - 76) / 40));
+    d.exercises.slice(0, maxEx).forEach((s, ei) => {
+      const ex = EXBY[s.ex] || { n: s.ex }, ey = by + 90 + ei * 40;
+      const repStr = ex.u === "time" ? s.lo + "–" + s.hi + "m" : s.sets + "×" + s.lo + "–" + s.hi;
+      ctx.fillStyle = dim; ctx.font = "600 21px Onest, -apple-system, sans-serif"; ctx.textAlign = "right";
+      const rw = ctx.measureText(repStr).width;
+      ctx.fillText(repStr, bx + cw - 24, ey);
+      const cleanName = cols > 1 ? ex.n.replace(/\s*\([^)]*\)/g, "") : ex.n;
+      ctx.fillStyle = ink; ctx.font = "600 22px Onest, -apple-system, sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(truncText(ctx, cleanName, cw - 68 - rw), bx + 26, ey);
+    });
+  });
+  drawCardFooter(ctx, W, H, dark);
+  return cv;
+}
+async function renderCompareCanvas(pathA, pathB, dateA, dateB, dark){
+  try { await document.fonts.ready; } catch (e) {}
+  const [urlA, urlB] = await Promise.all([fetchPhotoDataUrl(pathA), fetchPhotoDataUrl(pathB)]);
+  if (!urlA || !urlB) return null;
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const [imgA, imgB] = await Promise.all([loadImg(urlA), loadImg(urlB)]);
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
+  const ctx = cv.getContext("2d"), W = 1080, H = 1350;
+  drawCardBg(ctx, W, H, dark);
+  const ink = dark ? "#EDE6D9" : "#1A2535", dim = dark ? "#A6A192" : "#675D4F", gold = dark ? "#D8BC68" : "#C9A84C";
+  drawBrandMark(ctx, 76, 62, 60, dark ? "#EDE6D9" : "#1A2535", dark ? "#141D29" : "#FDFBF7", gold);
+  ctx.fillStyle = ink; ctx.font = "600 44px 'EB Garamond', Georgia, serif"; ctx.textAlign = "left";
+  ctx.fillText("MichelAngelo", 152, 106);
+  const gap = Math.max(0, daysBetween(dateA, dateB));
+  ctx.fillStyle = gold; ctx.font = "800 26px Onest, -apple-system, sans-serif"; ctx.textAlign = "right";
+  ctx.fillText(gap ? gap + " DAYS APART" : "PROGRESS CHECK", W - 76, 102);
+
+  // Draw cover-cropped 3:4 boxes side-by-side
+  const drawCover = (img, x, y, w, h) => {
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 20); ctx.clip();
+    const sr = img.width / img.height, dr = w / h;
+    let sw = img.width, sh = img.height, sx = 0, sy = 0;
+    if (sr > dr) { sw = img.height * dr; sx = (img.width - sw) / 2; }
+    else { sh = img.width / dr; sy = (img.height - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    ctx.restore();
+  };
+  const bw = 452, bh = 740, py = 180;
+  drawCover(imgA, 76, py, bw, bh);
+  drawCover(imgB, 76 + bw + 24, py, bw, bh);
+  ctx.fillStyle = ink; ctx.font = "700 28px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+  ctx.fillText(dateA, 76 + bw / 2, py + bh + 48);
+  ctx.fillText(dateB, 76 + bw + 24 + bw / 2, py + bh + 48);
+
+  // Weight delta & strength change if available
+  const wA = bwNear(dateA), wB = bwNear(dateB), lift = keyLiftChange(dateA);
+  const parts = [];
+  if (wA != null && wB != null && Math.abs(wB - wA) >= 0.3) parts.push(`${wA.toFixed(1)} → ${wB.toFixed(1)} ${uLabel()} (${wB > wA ? "+" : ""}${(wB - wA).toFixed(1)})`);
+  if (lift) parts.push(`Strength ${lift.pct >= 0 ? "+" : ""}${lift.pct.toFixed(0)}%`);
+  if (parts.length) {
+    ctx.fillStyle = gold; ctx.font = "800 34px Onest, -apple-system, sans-serif"; ctx.textAlign = "center";
+    ctx.fillText(parts.join("  ·  "), W / 2, py + bh + 126);
+  }
+  drawCardFooter(ctx, W, H, dark);
+  return cv;
+}
+async function openShareViewer(cfg){
+  shareState = cfg;
+  const renderNow = async () => {
+    const cv = await shareState.draw(shareState.style);
+    if (!cv) return toast("Nothing to share yet");
+    shareState.canvas = cv;
+    const dataUrl = cv.toDataURL("image/png");
+    const isSticker = String(shareState.style || "").startsWith("sticker");
+    shareModal(`<div class="modal" onclick="if(event.target===this)closeShareModal()"><div class="inner">
+      <div class="exhead"><h3 style="margin:0">${esc(shareState.title)}</h3><span class="dim small" style="cursor:pointer" onclick="closeShareModal()">✕ close</span></div>
+      ${shareState.styles && shareState.styles.length > 1 ? `<div class="qopt" style="margin:8px 0 4px">${shareState.styles.map(([k, l]) => `<span class="pill ${shareState.style === k ? "on" : ""}" onclick="setShareStyle('${k}')">${l}</span>`).join("")}</div>` : ""}
+      ${isSticker ? `<p class="dim small" style="margin:2px 0 4px">Transparent PNG — drop straight onto your gym photo in Instagram Stories.</p>` : ""}
+      <img class="shareprev ${isSticker ? "checker" : ""}" src="${dataUrl}" alt="Share preview">
+      ${shareState.extraHTML || ""}
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn blue-btn full" onclick="shareCurrentCard()">📤 Share / Save PNG</button>
+      </div>
+      <p class="dim small" style="text-align:center;margin-top:8px">Tag <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a> on your Story to get reposted.</p>
+    </div></div>`);
+  };
+  shareState.redraw = renderNow;
+  await renderNow();
+}
+function setShareStyle(k){ if (!shareState) return; shareState.style = k; shareState.redraw(); }
+async function shareCurrentCard(){
+  if (!shareState || !shareState.canvas) return;
+  const fname = (shareState.file || "michelangelo-card") + ".png";
+  const blob = await new Promise(res => shareState.canvas.toBlob(res, "image/png"));
+  if (!blob) return toast("Couldn't generate image");
+  try {
+    const file = new File([blob], fname, { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: shareState.title, text: "Built with MichelAngelo · ndhorizon.com/gym · @" + IG_HANDLE });
+      return;
+    }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast("Saved PNG — ready for Instagram Stories");
+}
+function openWorkoutShare(logIdx){
+  const l = S.logs[logIdx]; if (!l) return;
+  openShareViewer({
+    title: "Share workout",
+    file: "michelangelo-" + (l.date || today()),
+    style: "sticker-light",
+    styles: [["sticker-light", "Sticker (Light)"], ["sticker-dark", "Sticker (Dark)"], ["story-cream", "Story · Cream"], ["story-dark", "Story · Navy"]],
+    draw: st => renderWorkoutCanvas(logIdx, st)
+  });
+}
+function openPRShare(exId){
+  openShareViewer({
+    title: "Share PR card",
+    file: "michelangelo-pr-" + exId,
+    style: "cream",
+    styles: [["cream", "Story · Cream"], ["dark", "Story · Navy"]],
+    draw: st => renderPRCanvas(exId, st === "dark")
+  });
+}
+function openReviewShare(){
+  if (!S.review) return;
+  openShareViewer({
+    title: "Share weekly review",
+    file: "michelangelo-review-" + (S.review.date || today()),
+    style: "cream",
+    styles: [["cream", "Story · Cream"], ["dark", "Story · Navy"]],
+    draw: st => renderReviewCanvas(st === "dark")
+  });
+}
+function openPlanShareModal(){
+  const url = encodePlanURL();
+  openShareViewer({
+    title: "Share my split",
+    file: "michelangelo-split-" + today(),
+    style: "cream",
+    styles: [["cream", "4:5 Card · Cream"], ["dark", "4:5 Card · Navy"]],
+    extraHTML: `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn ghost full small-btn" onclick="copyText('${esc(url)}','Split link copied — anyone can import it in 1 tap')">🔗 Copy 1-tap import link</button>
+    </div>`,
+    draw: st => renderPlanCanvas(st === "dark")
+  });
+}
+function openCompareShare(pathA, pathB, dateA, dateB){
+  openShareViewer({
+    title: "Export before / after",
+    file: "michelangelo-progress-" + dateA + "-to-" + dateB,
+    style: "cream",
+    styles: [["cream", "4:5 Card · Cream"], ["dark", "4:5 Card · Navy"]],
+    draw: st => renderCompareCanvas(pathA, pathB, dateA, dateB, st === "dark")
+  });
+}
+
 /* ---- Init ---- */
+parseIncomingURL();
 applyTheme();
 syncTabs();
 render();

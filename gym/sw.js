@@ -1,10 +1,16 @@
 /* Michelangelo offline cache */
-const C = "mangelo-v44";
+const C = "mangelo-v45";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(["/gym/", "/gym/index.html", "/gym/manifest.json"])));
   self.skipWaiting();
 });
-self.addEventListener("activate", e => e.waitUntil(clients.claim()));
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== C).map(k => caches.delete(k))))
+      .then(() => clients.claim())
+  );
+});
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   // Never cache sync or food-database calls: they must always be live.
