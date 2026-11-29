@@ -1,0 +1,76 @@
+{
+  "built": "2026-11-28",
+  "fitted_on": "MLB regular seasons 2019-2025 (Retrosheet game logs and event files)",
+  "note": "Used by scripts/lib/mlb-ensemble-live.js for the 2027 pre-game read. Elo ratings are end of 2025; the 2026 season must be replayed into them before Opening Day 2027 (scripts/build-mlb-ensemble-seed.js).",
+  "elo": {
+    "k": 4,
+    "hfa": 20,
+    "c_sp": 30,
+    "m0": -0.2285,
+    "m1": 1.3799
+  },
+  "run": {
+    "beta": [
+      0.00714,
+      0.30721,
+      0.95281,
+      0.58874,
+      0.48417,
+      0.04087,
+      0.01077
+    ],
+    "features": [
+      "intercept",
+      "log_off_rpg",
+      "log_off_woba",
+      "log_opp_rapg",
+      "log_sp_fip",
+      "log_sp_era",
+      "home"
+    ],
+    "nb_r": 3.8032
+  },
+  "single_margin": {
+    "s0": 0.0528,
+    "s1": 0.7738
+  },
+  "constants": {
+    "preseason_regress": 0.3333333333333333,
+    "sp_prior_weight": 0.5,
+    "sp_regress_ip": 60,
+    "team_shrink_games": 35,
+    "prior_to_league": 0.4
+  },
+  "elo_end_2025_retrosheet_codes": {
+    "ANA": 1435.1,
+    "ARI": 1509.3,
+    "ATL": 1507.6,
+    "BAL": 1484.5,
+    "BOS": 1537.9,
+    "CHA": 1441.7,
+    "CHN": 1537.6,
+    "CIN": 1508.8,
+    "CLE": 1524.6,
+    "COL": 1371.9,
+    "DET": 1487.3,
+    "HOU": 1502.7,
+    "KCA": 1501.7,
+    "LAN": 1554.9,
+    "MIA": 1488.2,
+    "MIL": 1566.1,
+    "MIN": 1454.7,
+    "NYA": 1557.8,
+    "NYN": 1504.4,
+    "OAK": 1491.8,
+    "PHI": 1550.5,
+    "PIT": 1478.1,
+    "SDN": 1532.6,
+    "SEA": 1532,
+    "SFN": 1498.8,
+    "SLN": 1470.9,
+    "TBA": 1491.4,
+    "TEX": 1510.7,
+    "TOR": 1539.6,
+    "WAS": 1426.6
+  }
+}

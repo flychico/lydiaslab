@@ -274,6 +274,8 @@ function officialPlayCard(p) {
   if (p.ml) {
     headline = `${escapeHtml(p.ml.pick)} Money Line`;
     boxes = box("Model probability", pct(p.ml.prob)) + box("Market probability", pct(p.ml.mkt_prob)) + box("Price", odds(p.ml.best_price));
+    // 2027 onward: the ensemble's chance for the same team, beside Leo's. Absent on 2026 cards.
+    if (p.ml.ensemble && typeof p.ml.ensemble.prob === "number") boxes += box(`Ensemble (${p.ml.ensemble.label || "early read"})`, pct(p.ml.ensemble.prob));
   } else if (p.total) {
     headline = `${escapeHtml(p.total.pick)} ${escapeHtml(String(p.total.line))}`;
     boxes = box("Leo projection", p.total.projection) + box("Edge", (p.total.edge > 0 ? "+" : "") + p.total.edge + " runs") + box("Price", odds(p.total.best_price));

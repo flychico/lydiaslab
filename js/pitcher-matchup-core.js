@@ -146,6 +146,7 @@
         so: num(stat.strikeOuts, 0),
         bb: num(stat.baseOnBalls, 0),
         hr: num(stat.homeRuns, 0),
+        hbp: num(stat.hitBatsmen, 0), // 2026-11-28: read by the 2027 MLB ensemble starter rating only
         gs: gamesStarted,
         gp: gamesPitched,
         w: num(stat.wins, 0),

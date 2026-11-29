@@ -58,6 +58,12 @@ jobs:
           fi
           node scripts/dedupe-clv.js
           node scripts/inject-live-results.js
+          # MLB secondary models + ensemble (2026-11-28): grade frozen reads,
+          # keep Elo current, add the /results/ tile. Both scripts exit
+          # untouched while data/mlb-offseason.json exists or before 2027.
+          # Never fails grading.
+          node scripts/grade-mlb-ensemble.js || echo "MLB ensemble grading failed; official grading unaffected."
+          node scripts/inject-mlb-ensemble-tile.js || true
 
       - name: Verify results generated
         run: |
@@ -74,7 +80,7 @@ jobs:
         run: |
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add results/ data/results.json data/results_log.csv data/clv/ data/k-props/ data/totals/ data/feed/mlb/
+          git add results/ data/results.json data/results_log.csv data/clv/ data/k-props/ data/totals/ data/feed/mlb/ data/ensemble/
           if git diff --cached --quiet; then
             echo "No result changes to commit."
           else

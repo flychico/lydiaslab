@@ -26,6 +26,9 @@ const { OFFICIAL_MODEL_PROB, OFFICIAL_LAB_SCORE } = require("./lib/gate-constant
 const { ERA_K, PITCHER_SCORE_GAP_CLAMP } = require("./lib/pitcher-boost-constants");
 const { fetchOddsApi, loadKeys } = require("./lib/odds-api-core");
 const { isCounted } = require("./lib/mlb-game-types");
+// Secondary models + ensemble (2026-11-28). Guarded: does nothing while
+// data/mlb-offseason.json exists or for any season before 2027.
+const MlbEnsembleLive = require("./lib/mlb-ensemble-live");
 const ROOT = path.join(__dirname, "..");
 // 2026-08-14, Lynold's explicit instruction: log5 (and the flat league-wide
 // HFA it applied) removed from the moneyline model. team_strength_blend now
@@ -269,6 +272,10 @@ async function main() {
   const totalsSource = readJsonSafe(`data/totals/${DATE}.json`) || { games: {} };
   const runProjections = totalsSource.games || {};
   const freshRows = gamesToProcess.map(g => modelGame(g, strength, pitchers, oddsMap, bullpen, offense, runProjections)).filter(Boolean);
+  // Elo model, Efficiency model and their average with Leo (single), attached
+  // as row.ensemble_read. Leo's own numbers on the row are not touched. Off
+  // season and 2026: returns immediately, so these rows are byte-identical.
+  await MlbEnsembleLive.attach({ date: DATE, rows: freshRows, games: gamesToProcess, standings, pitchers, fetchJson, root: ROOT });
   const freshByPk = new Map(freshRows.map(row => [String(row.game_pk), row]));
 
   // The Member Brief is the permanent full-day record.
@@ -419,7 +426,10 @@ async function main() {
       lab_score: g.labScore,
       moneyline: g.moneyline ? {
         pick: g.moneyline.pick, prob: g.moneyline.prob,
-        mkt_prob: g.moneyline.mktProb, best_price: g.moneyline.bestAm
+        mkt_prob: g.moneyline.mktProb, best_price: g.moneyline.bestAm,
+        // Present only from 2027 (see MlbEnsembleLive). The ensemble's chance
+        // for the SAME team Leo picked, so the card can show them side by side.
+        ...ensembleForCard(rows, g.gamePk, g.moneyline.pick)
       } : null,
       total: g.total ? {
         pick: g.total.pick, line: g.total.line, best_price: g.total.bestAm,
@@ -532,6 +542,13 @@ function injectInlineData(relFile, elementId, payload, anchorHtml) {
     return;
   }
   fs.writeFileSync(file, html, "utf8");
+}
+function ensembleForCard(rows, gamePk, pickTeam) {
+  const row = rows.find(r => String(r.game_pk) === String(gamePk));
+  const e = row && row.ensemble_read;
+  if (!e || !Number.isFinite(e.ens_home_prob)) return {};
+  const pickHome = pickTeam === e.home_team;
+  return { ensemble: { prob: Math.round((pickHome ? e.ens_home_prob : 1 - e.ens_home_prob) * 1e4) / 1e4, pick_team: e.ens_pick_team, models_used: e.ens_models_used, label: e.ens_label || null } };
 }
 function writeJson(file, obj) {
   const out = path.join(ROOT, file);

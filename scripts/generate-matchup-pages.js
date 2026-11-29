@@ -24,6 +24,10 @@ const RecapReview = require("./lib/recap-review-core");
 const RecapBuild = require("./lib/recap-build-core");
 
 const { isCounted } = require("./lib/mlb-game-types");
+// Secondary models + ensemble "Models" section (2026-11-28). Renders only
+// when a frozen 2027+ ensemble read exists for the game; 2026 pages unchanged.
+const EnsembleRender = require("./lib/mlb-ensemble-render");
+const EnsembleLive = require("./lib/mlb-ensemble-live");
 const SITE = "https://ndhorizon.com";
 const AUTHOR_URL = `${SITE}/writers/lynold/`;
 const AUTHOR_ID = `${AUTHOR_URL}#person`;
@@ -228,6 +232,9 @@ async function main() {
   }
   const results = readJsonSafe(RESULTS_PATH) || { days: {} };
   const kprops = readJsonSafe(path.join(ROOT, "data", "k-props", `${DATE}.json`));
+  const ensembleOn = !EnsembleLive.guard(ROOT, DATE);
+  const ensembleReads = ensembleOn ? ((readJsonSafe(path.join(ROOT, "data", "ensemble", `mlb-${DATE.slice(0, 4)}-reads.json`)) || {}).games || {}) : {};
+  const ensembleGraded = ensembleOn ? readJsonSafe(path.join(ROOT, "data", "ensemble", `mlb-${DATE.slice(0, 4)}-graded.json`)) : null;
   // Official picks come from the locked published card, never a gate recomputed
   // at render time. Re-deriving it here invented phantom "Official pick" labels
   const publishedCard = readJsonSafe(path.join(ROOT, "data", "published-picks", `${DATE}.json`));
@@ -333,6 +340,8 @@ async function main() {
     fs.writeFileSync(outputPath, renderMatchupPage({
       brief,
       game,
+      ensembleRead: ensembleReads[String(game.game_pk)] || null,
+      ensembleGraded,
       scheduleGame,
       totalsGame,
       pitcherGame,
@@ -1342,7 +1351,7 @@ function renderTeamMap(brief, game, teamHitting) {
 }
 
 function renderMatchupPage(context) {
-  const { brief, game, scheduleGame, totalsGame, pitcherGame, resultGame, recapReview, weather, venue, quality, slug, urlPath, kprops, officialKIndex, teamHitting, venueForm, offense30, gameNumber, dayLinks } = context;
+  const { brief, game, scheduleGame, totalsGame, pitcherGame, resultGame, recapReview, weather, venue, quality, slug, urlPath, kprops, officialKIndex, teamHitting, venueForm, offense30, gameNumber, dayLinks, ensembleRead, ensembleGraded } = context;
   const dhSuffix = gameNumber ? ` (Game ${gameNumber})` : "";
   const awayShort = shortTeam(game.away_team);
   const homeShort = shortTeam(game.home_team);
@@ -1455,7 +1464,7 @@ section.card>h2{text-align:center}
     <details class="full-read"><summary>Read the full model output</summary><p>${esc(decisionExplanation(game))}</p></details>
   </section>
 
-  ${renderFinal(final, game, recapReview)}
+  ${EnsembleRender.renderModelsSection(ensembleRead, ensembleGraded)}${renderFinal(final, game, recapReview)}
 
   <section class="card">
     <h2>Game information</h2>

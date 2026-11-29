@@ -1,0 +1,457 @@
+{
+  "built": "2026-11-28",
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "games": 12148,
+  "pooled_home_win_rate": 0.5315,
+  "method": {
+    "walk_forward": "Every fitted number for season S is fitted on seasons before S (2019 from May 1 onward, 2020, and every evaluated season before S). Within a season each day is read before any of that day's results update the state.",
+    "market_inputs": "none",
+    "single": "Core reproduction of the live 2026 moneyline model: team strength blend (Pythagorean 1.83 on season-to-date runs, 25% last-10 form, half the shrunk and capped home venue edge), times exp(0.15 x clamped pitcher_score gap) using scorePitcher() on the starter's season-to-date ERA, WHIP, K and BB, then calibration toward 0.5 at K = 0.50. Not reproduced: the bullpen fatigue/efficiency adjustment (no free pitch-level bullpen history), the probable-pitcher feed (actual starters are used), bullpen-game exclusion, and statsapi's own same-day stat timing. Margin for the single is its win chance mapped to runs by a line fitted on earlier seasons.",
+    "elo": "Team Elo (K, home edge and starter weight picked by log loss on earlier seasons; margin-scaled updates; one third preseason regression) plus a starter rating: regressed runs per 9 from FIP and ERA, this season plus half of last season, 60 league-average innings pulled in.",
+    "efficiency_model": "Poisson ridge regression for each side's runs on shrunk runs per game, shrunk wOBA-style rate, opponent runs allowed per game, opposing starter regressed FIP and ERA, and home field, with league scoring as offset. Win chance from negative binomial runs (dispersion fitted on earlier seasons).",
+    "ensemble": "Simple average of the three win chances and of the three run margins."
+  },
+  "labels": {
+    "single": "Leo (single, core reproduction)",
+    "elo": "Elo model",
+    "run": "Efficiency model",
+    "ens": "Ensemble (average of the three)",
+    "avg2": "Elo + Efficiency only (diagnostic)"
+  },
+  "table": {
+    "2021": {
+      "single": {
+        "n": 2429,
+        "winner_pct": 0.546315356113627,
+        "margin_miss": 3.464768030237925,
+        "brier": 0.26451129232973014,
+        "log_loss": 0.7262861325785971
+      },
+      "elo": {
+        "n": 2429,
+        "winner_pct": 0.5821325648414986,
+        "margin_miss": 3.3985427638083388,
+        "brier": 0.24028830650896243,
+        "log_loss": 0.6732643138700083
+      },
+      "run": {
+        "n": 2429,
+        "winner_pct": 0.568546727048168,
+        "margin_miss": 3.4031782071048355,
+        "brier": 0.24201964513932842,
+        "log_loss": 0.6769067762636609
+      },
+      "ens": {
+        "n": 2429,
+        "winner_pct": 0.5607245780156443,
+        "margin_miss": 3.4097201727997124,
+        "brier": 0.2436908995056165,
+        "log_loss": 0.6803022523330444
+      },
+      "avg2": {
+        "n": 2429,
+        "winner_pct": 0.5751337999176616,
+        "margin_miss": 3.398274957589033,
+        "brier": 0.24046059637973718,
+        "log_loss": 0.6736498003462965
+      }
+    },
+    "2022": {
+      "single": {
+        "n": 2430,
+        "winner_pct": 0.5769547325102881,
+        "margin_miss": 3.3567563169156727,
+        "brier": 0.252588028615995,
+        "log_loss": 0.700818516793069
+      },
+      "elo": {
+        "n": 2430,
+        "winner_pct": 0.5925925925925926,
+        "margin_miss": 3.320776207025625,
+        "brier": 0.23937839521014187,
+        "log_loss": 0.6718219599652393
+      },
+      "run": {
+        "n": 2430,
+        "winner_pct": 0.5843621399176955,
+        "margin_miss": 3.321666132084787,
+        "brier": 0.24004260684573014,
+        "log_loss": 0.6730659956318892
+      },
+      "ens": {
+        "n": 2430,
+        "winner_pct": 0.58559670781893,
+        "margin_miss": 3.314413649111999,
+        "brier": 0.23856178438448708,
+        "log_loss": 0.6699608320524619
+      },
+      "avg2": {
+        "n": 2430,
+        "winner_pct": 0.594238683127572,
+        "margin_miss": 3.316983390301934,
+        "brier": 0.23908554386508393,
+        "log_loss": 0.6711210457102799
+      }
+    },
+    "2023": {
+      "single": {
+        "n": 2430,
+        "winner_pct": 0.5399176954732511,
+        "margin_miss": 3.488457579101374,
+        "brier": 0.2654578999451605,
+        "log_loss": 0.7282442281344472
+      },
+      "elo": {
+        "n": 2430,
+        "winner_pct": 0.5650205761316872,
+        "margin_miss": 3.438859252979512,
+        "brier": 0.24361633485641618,
+        "log_loss": 0.6802081077390163
+      },
+      "run": {
+        "n": 2430,
+        "winner_pct": 0.5748971193415637,
+        "margin_miss": 3.4432268401071067,
+        "brier": 0.24300028531562762,
+        "log_loss": 0.6789392450259636
+      },
+      "ens": {
+        "n": 2430,
+        "winner_pct": 0.5580246913580247,
+        "margin_miss": 3.446229001310961,
+        "brier": 0.24536757327957678,
+        "log_loss": 0.6838399714212181
+      },
+      "avg2": {
+        "n": 2430,
+        "winner_pct": 0.5736625514403292,
+        "margin_miss": 3.4390591210670025,
+        "brier": 0.2427583335009952,
+        "log_loss": 0.6784229551790929
+      }
+    },
+    "2024": {
+      "single": {
+        "n": 2429,
+        "winner_pct": 0.5331412103746398,
+        "margin_miss": 3.473857451346224,
+        "brier": 0.2664565245148822,
+        "log_loss": 0.7299493731659064
+      },
+      "elo": {
+        "n": 2429,
+        "winner_pct": 0.5673116508851379,
+        "margin_miss": 3.4145977398237775,
+        "brier": 0.24312700681558677,
+        "log_loss": 0.6792046801665793
+      },
+      "run": {
+        "n": 2429,
+        "winner_pct": 0.5747221078633182,
+        "margin_miss": 3.4118316598071035,
+        "brier": 0.2428050065539296,
+        "log_loss": 0.6785852435335432
+      },
+      "ens": {
+        "n": 2429,
+        "winner_pct": 0.5566076574722107,
+        "margin_miss": 3.423422238327035,
+        "brier": 0.24529162114298977,
+        "log_loss": 0.683626063920486
+      },
+      "avg2": {
+        "n": 2429,
+        "winner_pct": 0.5751337999176616,
+        "margin_miss": 3.4109853226176874,
+        "brier": 0.24260511714584823,
+        "log_loss": 0.6781486634399522
+      }
+    },
+    "2025": {
+      "single": {
+        "n": 2430,
+        "winner_pct": 0.5267489711934157,
+        "margin_miss": 3.5350906763127226,
+        "brier": 0.26804897242684306,
+        "log_loss": 0.7333617035408735
+      },
+      "elo": {
+        "n": 2430,
+        "winner_pct": 0.5584362139917696,
+        "margin_miss": 3.487821883998079,
+        "brier": 0.2427498825494925,
+        "log_loss": 0.6782152311800727
+      },
+      "run": {
+        "n": 2430,
+        "winner_pct": 0.5493827160493827,
+        "margin_miss": 3.4958288753696207,
+        "brier": 0.24468445314668927,
+        "log_loss": 0.6822830025428303
+      },
+      "ens": {
+        "n": 2430,
+        "winner_pct": 0.5366255144032922,
+        "margin_miss": 3.4963317438001003,
+        "brier": 0.2464590035961774,
+        "log_loss": 0.6858345103102412
+      },
+      "avg2": {
+        "n": 2430,
+        "winner_pct": 0.557201646090535,
+        "margin_miss": 3.4898815541908044,
+        "brier": 0.24331063196533664,
+        "log_loss": 0.6794231613295393
+      }
+    },
+    "pooled": {
+      "single": {
+        "n": 12148,
+        "winner_pct": 0.5446163977609483,
+        "margin_miss": 3.463785100883211,
+        "brier": 0.2634122025449783,
+        "log_loss": 0.7237312687875862
+      },
+      "elo": {
+        "n": 12148,
+        "winner_pct": 0.5730984524201514,
+        "margin_miss": 3.412120483145407,
+        "brier": 0.24183200565709193,
+        "log_loss": 0.6765429093516444
+      },
+      "run": {
+        "n": 12148,
+        "winner_pct": 0.5703819558775107,
+        "margin_miss": 3.4151476009469373,
+        "brier": 0.24251041554671293,
+        "log_loss": 0.6779560871801993
+      },
+      "ens": {
+        "n": 12148,
+        "winner_pct": 0.5595159697069476,
+        "margin_miss": 3.4180236001472695,
+        "brier": 0.24387407478744283,
+        "log_loss": 0.6807125199765225
+      },
+      "avg2": {
+        "n": 12148,
+        "winner_pct": 0.5750740862693448,
+        "margin_miss": 3.4110379239325153,
+        "brier": 0.24164406287693332,
+        "log_loss": 0.6761531670010507
+      }
+    },
+    "pooled_jul_on": {
+      "single": {
+        "n": 6051,
+        "winner_pct": 0.5561064286894728,
+        "margin_miss": 3.457163975819831,
+        "brier": 0.2585817101461519,
+        "log_loss": 0.7132886480224029
+      },
+      "elo": {
+        "n": 6051,
+        "winner_pct": 0.5747810279292679,
+        "margin_miss": 3.411581317925064,
+        "brier": 0.24150290862289298,
+        "log_loss": 0.6758679463566419
+      },
+      "run": {
+        "n": 6051,
+        "winner_pct": 0.573954718228392,
+        "margin_miss": 3.415924925079305,
+        "brier": 0.24209748263845257,
+        "log_loss": 0.6771188045367306
+      },
+      "ens": {
+        "n": 6051,
+        "winner_pct": 0.5633779540571806,
+        "margin_miss": 3.4144817125179725,
+        "brier": 0.2426236141888457,
+        "log_loss": 0.6781378551219475
+      },
+      "avg2": {
+        "n": 6051,
+        "winner_pct": 0.5780862667327714,
+        "margin_miss": 3.4104658173565885,
+        "brier": 0.24121933604259407,
+        "log_loss": 0.6752809475457285
+      }
+    },
+    "pooled_apr_may": {
+      "single": {
+        "n": 4107,
+        "winner_pct": 0.5271487703920137,
+        "margin_miss": 3.4651644646495945,
+        "brier": 0.2718497033578521,
+        "log_loss": 0.7419951704700722
+      },
+      "elo": {
+        "n": 4107,
+        "winner_pct": 0.5721938154370587,
+        "margin_miss": 3.397800266572123,
+        "brier": 0.24240148596013586,
+        "log_loss": 0.6776755667145117
+      },
+      "run": {
+        "n": 4107,
+        "winner_pct": 0.5646457268078889,
+        "margin_miss": 3.405995944000538,
+        "brier": 0.243661897751045,
+        "log_loss": 0.680287134400446
+      },
+      "ens": {
+        "n": 4107,
+        "winner_pct": 0.5493060628195763,
+        "margin_miss": 3.412786754568204,
+        "brier": 0.24640874533606466,
+        "log_loss": 0.6858892741530654
+      },
+      "avg2": {
+        "n": 4107,
+        "winner_pct": 0.5734112490869248,
+        "margin_miss": 3.3999008987698636,
+        "brier": 0.24256301521682788,
+        "log_loss": 0.6780175792175414
+      }
+    }
+  },
+  "fitted_by_season": {
+    "2021": {
+      "elo": {
+        "k": 5,
+        "hfa": 30,
+        "c_sp": 30,
+        "m0": -0.37413851052853164,
+        "m1": 1.390851632194705,
+        "train_log_loss": 0.6697502753570846
+      },
+      "run": {
+        "beta": [
+          0.0142,
+          0.1593,
+          1.3136,
+          0.6912,
+          0.6677,
+          -0.0814,
+          0.0093
+        ],
+        "nb_r": 3.949
+      },
+      "single": {
+        "s0": 0.05790507319763755,
+        "s1": 0.8292494347305577
+      }
+    },
+    "2022": {
+      "elo": {
+        "k": 5,
+        "hfa": 30,
+        "c_sp": 20,
+        "m0": -0.33615549514895543,
+        "m1": 1.4350125257700554,
+        "train_log_loss": 0.6713322650623349
+      },
+      "run": {
+        "beta": [
+          0.0051,
+          0.3676,
+          0.7825,
+          0.6564,
+          0.6209,
+          -0.0554,
+          0.0206
+        ],
+        "nb_r": 3.922
+      },
+      "single": {
+        "s0": 0.10236484013639076,
+        "s1": 0.8112307296146448
+      }
+    },
+    "2023": {
+      "elo": {
+        "k": 4,
+        "hfa": 30,
+        "c_sp": 30,
+        "m0": -0.35095918872658166,
+        "m1": 1.4519876215632426,
+        "train_log_loss": 0.6712788065358711
+      },
+      "run": {
+        "beta": [
+          -0.0015,
+          0.2832,
+          0.9914,
+          0.6181,
+          0.5276,
+          0.0306,
+          0.0186
+        ],
+        "nb_r": 3.838
+      },
+      "single": {
+        "s0": 0.09098728717164056,
+        "s1": 0.8894330756451114
+      }
+    },
+    "2024": {
+      "elo": {
+        "k": 4,
+        "hfa": 20,
+        "c_sp": 30,
+        "m0": -0.22790868555652208,
+        "m1": 1.4267344603492205,
+        "train_log_loss": 0.6733315621324156
+      },
+      "run": {
+        "beta": [
+          0.0091,
+          0.3689,
+          0.8424,
+          0.5912,
+          0.5423,
+          -0.0027,
+          0.0124
+        ],
+        "nb_r": 3.863
+      },
+      "single": {
+        "s0": 0.06215098782831923,
+        "s1": 0.8640738690444846
+      }
+    },
+    "2025": {
+      "elo": {
+        "k": 4,
+        "hfa": 20,
+        "c_sp": 30,
+        "m0": -0.2382117924354109,
+        "m1": 1.3905817285751765,
+        "train_log_loss": 0.6744630503704372
+      },
+      "run": {
+        "beta": [
+          0.0055,
+          0.3658,
+          0.862,
+          0.5833,
+          0.5392,
+          -0.005,
+          0.0089
+        ],
+        "nb_r": 3.879
+      },
+      "single": {
+        "s0": 0.04588528332386164,
+        "s1": 0.8170376380912765
+      }
+    }
+  }
+}
