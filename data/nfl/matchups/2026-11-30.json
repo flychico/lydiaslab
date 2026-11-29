@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": 140,
-    "home_moneyline": -166,
+    "away_moneyline": 139,
+    "home_moneyline": -165,
     "spread_line": 3,
     "total_line": 43.5,
     "away_qb_name": "Bryce Young",
@@ -1137,55 +1137,55 @@
     "pregame_through_week": 11,
     "leo": {
       "early": true,
-      "captured_at": "2026-11-29T04:45:43.458Z",
+      "captured_at": "2026-11-29T13:49:24.959Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "CAR",
         "prob": 0.509,
-        "market_prob": 0.4,
-        "price": 140,
+        "market_prob": 0.402,
+        "price": 139,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "CAR",
             "prob": 0.509,
-            "price": 140,
+            "price": 139,
             "pass": "CAR 51%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": -1.5,
+            "gap": -1,
             "pass": "No spread call from Tuesday's read: too close to the line",
             "short": "too close to the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 45.5,
+            "proj": 44,
             "line": 43.5,
-            "gap": 2,
+            "gap": 0.5,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 45.5,
+        "proj_total": 44,
         "total_line": 43.5,
         "total_side": null,
-        "proj_spread": 1.5,
+        "proj_spread": 2,
         "spread_line": 3,
         "spread_side": null,
-        "exp_margin": 1.5,
+        "exp_margin": 2,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
             "home_prob": 0.491,
-            "margin": 1.5
+            "margin": 2
           },
           "elo": {
-            "home_prob": 0.62,
+            "home_prob": 0.619,
             "margin": 3.7
           },
           "eff": {
@@ -1193,8 +1193,8 @@
             "margin": 1
           },
           "ensemble": {
-            "home_prob": 0.547,
-            "margin": 2.1
+            "home_prob": 0.546,
+            "margin": 2.2
           }
         }
       },
@@ -1204,23 +1204,53 @@
     "td_props": null,
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T04:45:43.520Z",
+      "captured_at": "2026-11-29T13:49:25.038Z",
       "away": {
         "team": "CAR",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Bobby Okereke",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Foot",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Patrick Jones II",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Jonathon Brooks",
+            "pos": "RB",
+            "status": "Questionable",
+            "injury": "Groin",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Feleipe Franks",
+            "pos": "TE",
+            "status": "Questionable",
+            "injury": "Wrist",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Thomas Incoom",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Calf",
+            "practice": "Full Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Bryce Young",
             "pos": "QB",
             "practice": "Full Participation in Practice",
             "injury": "Foot"
-          },
-          {
-            "player": "Jonathon Brooks",
-            "pos": "RB",
-            "practice": "Full Participation in Practice",
-            "injury": "Groin"
           },
           {
             "player": "Tetairoa McMillan",
@@ -1235,12 +1265,6 @@
             "injury": "Knee"
           },
           {
-            "player": "Feleipe Franks",
-            "pos": "TE",
-            "practice": "Limited Participation in Practice",
-            "injury": "Wrist"
-          },
-          {
             "player": "Mitchell Evans",
             "pos": "TE",
             "practice": "Limited Participation in Practice",
@@ -1253,15 +1277,9 @@
             "injury": "Knee"
           },
           {
-            "player": "Bobby Okereke",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Foot"
-          },
-          {
             "player": "Jackson Kuwatch",
             "pos": "LB",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Illness"
           },
           {
@@ -1269,25 +1287,63 @@
             "pos": "LB",
             "practice": "Limited Participation in Practice",
             "injury": "Ankle"
-          },
-          {
-            "player": "Patrick Jones II",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Thomas Incoom",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Calf"
           }
         ]
       },
       "home": {
         "team": "TB",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Benjamin Morrison",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Hamstring / Back",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Josh Hayes",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Antoine Winfield Jr.",
+            "pos": "S",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Jalen McMillan",
+            "pos": "WR",
+            "status": "Questionable",
+            "injury": "Knee / Calf",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Elijah Simmons",
+            "pos": "DT",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Christian Rozeboom",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Finger",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "SirVocea Dennis",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Back / Back",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Baker Mayfield",
@@ -1296,15 +1352,9 @@
             "injury": "Foot / Thumb"
           },
           {
-            "player": "Jalen McMillan",
-            "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee / Calf"
-          },
-          {
             "player": "Tez Johnson",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Illness"
           },
           {
@@ -1314,52 +1364,16 @@
             "injury": "Thumb"
           },
           {
-            "player": "Elijah Simmons",
-            "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Concussion"
-          },
-          {
-            "player": "Christian Rozeboom",
-            "pos": "LB",
-            "practice": "Full Participation in Practice",
-            "injury": "Finger"
-          },
-          {
             "player": "Josiah Trotter",
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Oblique"
           },
           {
-            "player": "SirVocea Dennis",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back / Back"
-          },
-          {
-            "player": "Benjamin Morrison",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring / Back"
-          },
-          {
             "player": "Jacob Parrish",
             "pos": "CB",
             "practice": "Full Participation in Practice",
             "injury": "Back"
-          },
-          {
-            "player": "Josh Hayes",
-            "pos": "CB",
-            "practice": "Full Participation in Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Antoine Winfield Jr.",
-            "pos": "S",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
           }
         ]
       }
