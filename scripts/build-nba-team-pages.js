@@ -234,7 +234,7 @@ function analysis(abbr, N, AN) {
   ${tiles}${shoot}
   <h2>With and without</h2>
   <p>${lead}</p>
-  <p class="dim small">The ${esc(N)}&rsquo; record and average margin in games each regular played and in games he missed. Small samples: a few games are an early read, not proof.</p>
+  <p class="dim small">The ${esc(N)}&rsquo; record and average margin in games each regular played and in games he missed. Small samples: a few games are not proof.</p>
   <div class="table-wrap"><table class="an-table"><thead><tr><th>Player</th><th>With him</th><th>Without him</th></tr></thead><tbody>${ww}</tbody></table></div>
   <h3>Duos</h3>
   <ul class="an-duos">${T.duos.map(duoLine).join("")}</ul>`;

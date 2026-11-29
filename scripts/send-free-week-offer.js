@@ -16,7 +16,7 @@
  * through personalize(); once (data/email-log/free-week-offer-<date>.json);
  * missing secrets or nobody on the list: logs and exits 0.
  * Copy rules: no promise of a record, no betting advice, numbers only from
- * the files, under 50 graded calls is an early read, no dashes or exclamation marks.
+ * the files, under 50 graded calls shows the count, no dashes or exclamation marks.
  */
 const fs = require("fs");
 const path = require("path");
@@ -41,7 +41,7 @@ const esc = E.esc;
 const u = x => (x > 0 ? "+" : "") + Number(x || 0).toFixed(2) + "u";
 const rec = r => `${r.w}-${r.l}${r.p ? `-${r.p}` : ""}`;
 const n = r => (r.w || 0) + (r.l || 0);
-const early = k => k < 50 ? `early read, ${k} of 50` : `${k} graded`;
+const early = k => k < 50 ? `${k} of 50 graded` : `${k} graded`;
 const mark = r => r === "W" ? "✅" : r === "L" ? "❌" : r === "P" ? "push" : "";
 
 /** Thanksgiving games: graded rows from results-review.json, else Leo's calls from the card. */
@@ -112,7 +112,7 @@ function build() {
 <p style="margin:0"><a href="${JOIN}" style="display:inline-block;background:${E.T.navy};color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px">Try a week for $10</a></p>`));
   text.push("Keep getting the brief", ...why.map(w => `  ${w}`), "", "$10 for a week. Cancel any time in PayPal; you keep the emails until your week runs out. Or $50 a month.", `Try a week for $10: ${JOIN}`, "");
 
-  html.push(E.footer({ links: [[`${E.SITE}/nfl/results/`, "NFL record"], [`${E.SITE}/nba/results/`, "NBA record"]], note: "You get this because you signed up for Leo's free card. Every number is frozen before the game and graded after it, wins and losses alike. Under 50 graded calls is an early read." }));
+  html.push(E.footer({ links: [[`${E.SITE}/nfl/results/`, "NFL record"], [`${E.SITE}/nba/results/`, "NBA record"]], note: "You get this because you signed up for Leo's free card. Every number is frozen before the game and graded after it, wins and losses alike." }));
   const addr = (process.env.EMAIL_POSTAL_ADDRESS || "").trim();
   text.push("Analysis and education only, not betting advice. 21+. 1-800-MY-RESET (1-800-697-3738).", ...(addr ? [addr] : []), 'Reply "unsubscribe" to stop these.');
   const subject = done.length && n(day) ? `Thanksgiving with Leo: ${rec(day)}, and a week for $10` : "That was the member brief. Try a week for $10";

@@ -44,11 +44,11 @@ const label = s => `<div style="font-family:${SANS};font-size:11px;font-weight:8
 const ul = items => `<ul style="margin:0 0 4px;padding-left:18px">${items.map(i => `<li style="font-family:${SANS};font-size:14px;line-height:1.55;color:${T.text};margin:0 0 5px">${i}</li>`).join("")}</ul>`;
 const plain = s => String(s).replace(/<[^>]+>/g, "").replace(/&rsquo;/g, "'").replace(/&middot;/g, "·").replace(/&amp;/g, "&").replace(/&mdash;/g, "-");
 
-/** "Early read, 15 of 50" while under 50 graded. */
+/** "15 of 50 graded" while under 50 graded. */
 function recordLine(r) {
   if (!r || !r.n) return "No Leo Picks graded yet.";
   const won = r.won ?? r.w, lost = r.lost ?? r.l, push = r.push ?? r.p ?? 0;
-  return `${won}-${lost}${push ? "-" + push : ""}, ${units(+r.units)} this season` + (r.n < 50 ? ` (early read, ${r.n} of 50)` : ` (${r.n} graded)`);
+  return `${won}-${lost}${push ? "-" + push : ""}, ${units(+r.units)} this season` + (r.n < 50 ? ` (${r.n} of 50 graded)` : ` (${r.n} graded)`);
 }
 
 /* ---------------- member brief ---------------- */
@@ -137,7 +137,7 @@ function brief(doc, { record } = {}) {
       : P("No team tonight is 60% or more with Leo at a price better than -230.", `color:${T.dim};margin:0`)),
     blocks.map(b => b.html).join(""),
     E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"]],
-      note: "You get this as a Leo member. Numbers are frozen at tip and graded on the site, wins and losses alike. Under 50 graded picks is an early read." })
+      note: "You get this as a Leo member. Numbers are frozen at tip and graded on the site, wins and losses alike." })
   ].join("\n");
   const html = E.shell({ title: subject, preheader: picks.length ? `Leo Picks: ${pickList.join(", ")}.` : "No Leo Picks tonight. The reasoning behind every game.", body });
   const text = [`Leo NBA member brief, ${nice}`, `Read at ${readAt}. Leo Picks so far: ${rec}.`, "",
@@ -201,7 +201,7 @@ function review(day, { season, emailLog } = {}) {
       { label: "Leo Picks last night", value: c.n ? `${c.w}-${c.l}${c.p ? "-" + c.p : ""}` : "None", sub: c.n ? esc(units(c.units)) : "no team qualified" },
       { label: "Winners right", value: `${right} of ${games.length}`, sub: "the team Leo favored won" },
       { label: "Misses", value: misses.length, sub: "each with one reason" },
-      { label: "Leo Picks so far", value: S.picks && S.picks.n ? `${S.picks.w}-${S.picks.l}` : "0-0", sub: S.picks && S.picks.n ? esc(units(S.picks.units) + (S.picks.n < 50 ? `, early read, ${S.picks.n} of 50` : "")) : "&nbsp;" }
+      { label: "Leo Picks so far", value: S.picks && S.picks.n ? `${S.picks.w}-${S.picks.l}` : "0-0", sub: S.picks && S.picks.n ? esc(units(S.picks.units) + (S.picks.n < 50 ? `, ${S.picks.n} of 50 graded` : "")) : "&nbsp;" }
     ]),
     E.panel("What Leo missed and why", misses.length ? missItems.map(m =>
       `<div style="border-top:1px solid ${T.border};padding-top:10px;margin-top:10px">${P(`<b><a href="${m.url}" style="color:${T.navy};text-decoration:none">${esc(m.head)}</a></b>`, "margin-bottom:4px")}${P(esc(m.body))}${P(esc(m.why), `color:${T.dim};font-size:14px`)}</div>`).join("").replace(/^<div style="border-top:[^"]*"/, '<div style="padding-top:2px"')

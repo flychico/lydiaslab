@@ -17,7 +17,7 @@
  * ensemble. Lines and prices only decide and grade calls; they are never an
  * input to any number.
  *
- * "Early read, N of 50" until the ensemble has 50 graded calls.
+ * "N of 50 graded" until the ensemble has 50 graded calls.
  */
 "use strict";
 const fs = require("fs");
@@ -82,7 +82,7 @@ function summarize(rows) {
   const calls = ml.w + ml.l + ml.p + spread.w + spread.l + spread.p;
   return {
     model: "leo-nfl-ens-v1", games: rows.length, graded_calls: calls,
-    early_read: calls < EARLY_UNTIL, label: calls < EARLY_UNTIL ? `early read, ${calls} of ${EARLY_UNTIL}` : `${calls} graded calls`,
+    early_read: calls < EARLY_UNTIL, label: calls < EARLY_UNTIL ? `${calls} of ${EARLY_UNTIL} graded` : `${calls} graded calls`,
     moneyline: ml, spread,
     ensemble: { winner_right: avg("ens_winner_right"), brier: avg("ens_brier"), margin_miss: avg("ens_margin_miss") },
     single_same_games: { winner_right: avg("single_winner_right"), brier: avg("single_brier"), margin_miss: avg("single_margin_miss") }

@@ -49,7 +49,7 @@ const game = (id, day, home, away, hs, as, extra = {}) => ({ game_id: id, season
   assert.strictEqual(G.gradeRow({ ...p, ens_price: -230 }, 27, 20, "t").ens_ml_call, "", "-230 is a pass");
   assert.strictEqual(G.gradeRow({ ...p, ens_margin: 5 }, 27, 20, "t").ens_spread_call, "", "1 point or more off the line: no call");
   const s = G.summarize([r]);
-  assert.strictEqual(s.label, "early read, 2 of 50"); assert.strictEqual(s.moneyline.w, 1); assert.strictEqual(s.spread.w, 1);
+  assert.strictEqual(s.label, "2 of 50 graded"); assert.strictEqual(s.moneyline.w, 1); assert.strictEqual(s.spread.w, 1);
 }
 // End to end: the frozen read carries the ensemble columns; grade() appends once and never twice.
 {

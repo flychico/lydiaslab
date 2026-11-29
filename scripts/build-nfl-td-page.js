@@ -139,7 +139,7 @@ function dayLine(d) {
 }
 function publicFoot() {
   if (!PUB || !PUB.graded) return `Leo's touchdown picks record starts with these. <a href="/nfl/results/">Every result</a>`;
-  return `Leo's touchdown picks since Dec 3: <strong>${PUB.won}-${PUB.lost}, ${su(PUB.units)}</strong>${PUB.void ? `, ${PUB.void} void` : ""}${PUB.graded < 50 ? `, early read (${PUB.graded} of 50)` : ""}. <a href="/nfl/results/">Every result</a>`;
+  return `Leo's touchdown picks since Dec 3: <strong>${PUB.won}-${PUB.lost}, ${su(PUB.units)}</strong>${PUB.void ? `, ${PUB.void} void` : ""}${PUB.graded < 50 ? `, ${PUB.graded} of 50 graded` : ""}. <a href="/nfl/results/">Every result</a>`;
 }
 /** Leo's top 3 of each game day: frozen picks when saved, else the three highest chances of that date. */
 function dayTop3(W) {

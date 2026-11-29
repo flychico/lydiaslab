@@ -14,7 +14,7 @@
 
   Grading is separate from Leo's official record: nothing here touches
   data/results_log.csv, data/results.json or any published pick. The ensemble
-  is labelled "early read, N of 50" until it has 50 graded calls. A "call" is
+  is labelled "N of 50 graded" until it has 50 graded calls. A "call" is
   one game's winner side; every frozen read is graded (no threshold), the
   same way for all four rows so they compare like for like.
 */
@@ -41,7 +41,7 @@ async function fetchJson(url) {
 }
 
 function earlyLabel(n) {
-  return n < Live.EARLY_READ_N ? `early read, ${n} of ${Live.EARLY_READ_N}` : `${n} graded`;
+  return n < Live.EARLY_READ_N ? `${n} of ${Live.EARLY_READ_N} graded` : `${n} graded`;
 }
 
 function gradeOne(read, homeRuns, awayRuns) {

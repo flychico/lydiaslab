@@ -32,10 +32,10 @@ function cardLine(g, name) {
   const f = fav(g, m.ensemble);
   return "Ensemble: " + name(f.team) + " " + pct(f.p) + (f.by >= 0.05 ? ", by " + f.by.toFixed(1) : "");
 }
-/** Record words for the ensemble: "early read, 12 of 50" until 50 graded calls. rec = results.json ensemble block. */
+/** Record words for the ensemble: "12 of 50 graded" until 50 graded calls. rec = results.json ensemble block. */
 function recordLabel(rec) {
   if (!rec || !rec.n) return "no graded calls yet";
-  return rec.n < EARLY_N ? "early read, " + rec.n + " of " + EARLY_N : rec.n + " graded";
+  return rec.n < EARLY_N ? rec.n + " of " + EARLY_N + " graded" : rec.n + " graded";
 }
 
 /**

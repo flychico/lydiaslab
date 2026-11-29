@@ -81,11 +81,11 @@ function make(nick) {
 
   function tiles(items) { return '<section class="rec-row">' + items.map(([l, b, s]) => '<div class="rec"><span class="lab">' + l + '</span><span class="big">' + b + '</span><span class="beat">' + s + "</span></div>").join("") + "</section>"; }
 
-  /* Ensemble record (Lynold, 2026-11-28): its own tiles, never mixed into Leo's record. Early read until 50 graded calls. */
+  /* Ensemble record (Lynold, 2026-11-28): its own tiles, never mixed into Leo's record. Shows "N of 50 graded" until 50 graded calls. */
   function ensemble(doc) {
     const E = doc.ensemble;
     if (!E) return "";
-    const early = E.n < 50 ? "Early read, " + E.n + " of 50." : E.n + " graded.";
+    const early = E.n < 50 ? E.n + " of 50 graded." : E.n + " graded.";
     const head = '<h2 class="sub-h" id="ensemble" style="margin:18px 0 8px">Ensemble record</h2>' +
       '<p class="sec-p">The ensemble is the simple average of three models: Leo (single), an Elo model and an Efficiency model, each read at the same time with the same injury report. It is graded on its own, on the same games as Leo. Leo (single) stays the number every Leo Pick is made from.</p>';
     if (!E.n) return head + '<p class="sec-p">No graded calls yet. The first ensemble reads are graded the morning after they go out.</p>';
@@ -126,7 +126,7 @@ function make(nick) {
     const blocks = list.map((d, i) => dayBlock(d, !!date || !!team || i === 0, team)).filter(Boolean);
     const P = S.picks;
     return tiles([
-        ["Leo Picks", P.n ? rec(P) : "0-0", P.n ? u(P.units) + " units since " + esc(dayShort(P.from).replace(/^\w+, /, "")) + (P.n < 50 ? ". Early read, " + P.n + " of 50." : ".") : "to win, 60% or more"],
+        ["Leo Picks", P.n ? rec(P) : "0-0", P.n ? u(P.units) + " units since " + esc(dayShort(P.from).replace(/^\w+, /, "")) + (P.n < 50 ? ". " + P.n + " of 50 graded." : ".") : "to win, 60% or more"],
         ["Winner right", S.games ? S.right + " of " + S.games : "0", "DraftKings favorite " + S.mkt_right + " of " + S.mkt_games]
       ]) +
       '<p class="sec-p">A <b>Leo Pick</b> is a team Leo gives 60% or more to win at a price better than -230, one unit each at the price locked when Leo makes the pick. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +

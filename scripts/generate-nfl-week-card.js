@@ -116,7 +116,7 @@ function ensLine(m) {
   if (!E || E.home_prob == null || E.margin == null) return "";
   const side = E.home_prob >= 0.5 ? m.home : m.away, mg = E.margin;
   const margin = mg === 0 ? "level" : `${TEAMS.nick(mg > 0 ? m.home : m.away)} by ${Math.abs(mg)}`;
-  return `<p class="wc-ens"><span class="wc-k">Ensemble</span> <b>${esc(TEAMS.nick(side))} ${pct(Math.max(E.home_prob, 1 - E.home_prob))}</b> &middot; ${esc(margin)} <span class="wc-ens-tag">early read</span></p>`;
+  return `<p class="wc-ens"><span class="wc-k">Ensemble</span> <b>${esc(TEAMS.nick(side))} ${pct(Math.max(E.home_prob, 1 - E.home_prob))}</b> &middot; ${esc(margin)}</p>`;
 }
 function gameCard(m) {
   const g = m.leo && m.leo.game, F = m.final_report;
@@ -177,7 +177,7 @@ function callsSummary(games) {
   const u = v => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2) + "u";
   const season = T ? CALLS.MARKETS.map(k => { const t = T[k], c = t.w + t.l + t.p; return `<div class="wc-tile"><span class="wc-k">${MK[k]}</span><b>${n[k]}</b><span>${n[k] === 1 ? "call" : "calls"}</span><span class="dim">${rec(t)}, ${u(t.units)}</span></div>`; }).join("") : "";
   const counted = T ? CALLS.MARKETS.map(k => T[k].w + T[k].l + T[k].p) : [];
-  const early = counted.some(c => c < 50) ? ` Early read: ${counted.every(c => c < 50) ? "each" : "some"} under 50 graded calls.` : "";
+  const early = counted.some(c => c < 50) ? ` ${counted.every(c => c < 50) ? "Each" : "Some"} under 50 graded calls.` : "";
   const done = so.w + so.l + so.p;
   return `<section class="card wc-sum">
     <h2 class="sec" style="margin-top:0">This week&rsquo;s calls</h2>

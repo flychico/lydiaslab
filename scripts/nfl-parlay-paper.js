@@ -52,4 +52,4 @@ console.log(`Two-leg moneyline parlays on paper, from ${FROM}`);
 console.log(out.join("\n") || "  none yet");
 console.log(`Parlays: ${won}-${n - won} of ${n}, ${units >= 0 ? "+" : ""}${units.toFixed(2)}u at 1 unit each`);
 console.log(`Same legs as singles: ${sw}-${sl}, ${su >= 0 ? "+" : ""}${su.toFixed(2)}u`);
-console.log(n < 50 ? `Early read: ${n} parlays, under 50.` : "");
+console.log(n < 50 ? `${n} parlays graded, under 50.` : "");

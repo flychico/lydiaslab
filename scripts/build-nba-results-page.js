@@ -134,7 +134,7 @@ function buildDoc(rows) {
 
   return {
     updated_at: new Date().toISOString(), through: latest, model_version: M.MODEL_VERSION,
-    note: "Leo Picks are a tracked test, not bets. One unit each at the DraftKings price saved before tip. Picks count from " + PK.TRACK_FROM + ". Under 50 graded calls is an early read.",
+    note: "Leo Picks are a tracked test, not bets. One unit each at the DraftKings price saved before tip. Picks count from " + PK.TRACK_FROM + ".",
     season: { games: rows.length, right: rows.filter(r => +r.leo_winner_correct === 1).length, mkt_games: lined.length, mkt_right: lined.filter(r => +r.mkt_winner_correct === 1).length,
       miss_leo: avg(sp.map(r => +r.leo_miss)), miss_line: avg(sp.map(r => +r.line_miss)),
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },

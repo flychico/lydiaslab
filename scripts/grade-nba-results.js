@@ -81,7 +81,7 @@ const BOX_DIR = path.join(DIR, "boxscores");
    touched. Each game is graded from the same read of record as Leo (single): the prediction-history row whose
    captured_at is on the Leo ledger row (the published read from 2026-11-24, else the last read before tip).
    The ensemble's Leo Pick uses the same rule (60%+, better than -230) at that read's price, 1 unit.
-   Under 50 graded calls it is shown as an early read. Leo (single) stays the primary number. */
+   Under 50 graded calls it shows the count ("12 of 50 graded"); "early read" only ever means a read made days before game day (Lynold, 2026-11-29). Leo (single) stays the primary number. */
 const ENS_LEDGER = path.join(DIR, "results-ensemble-ledger.csv");
 const ENS_COLS = ["date", "game_id", "away", "home", "margin", "captured_at", "ens_version",
   "leo_home_margin", "leo_p_home", "elo_home_margin", "elo_p_home", "eff_home_margin", "eff_p_home", "ens_home_margin", "ens_p_home",
@@ -118,7 +118,7 @@ function ensembleSummary() {
   const f = (v, d) => v == null ? null : +v.toFixed(d);
   const pk = rows.filter(r => r.ens_pick_result), pw = pk.filter(r => r.ens_pick_result === "win").length, pu = pk.reduce((t, r) => t + +r.ens_pick_units, 0);
   const model = k => ({ winner: f(avg(k + "_winner_correct"), 3), brier: f(avg(k + "_brier"), 4), miss: f(avg(k + "_miss"), 2) });
-  return { n, early: n < EARLY_N, label: n < EARLY_N ? `early read, ${n} of ${EARLY_N}` : `${n} graded`, from: rows.length ? rows.map(r => r.date).sort()[0] : null,
+  return { n, early: n < EARLY_N, label: n < EARLY_N ? `${n} of ${EARLY_N} graded` : `${n} graded`, from: rows.length ? rows.map(r => r.date).sort()[0] : null,
     note: "Ensemble = simple average of Leo (single), the Elo model and the Efficiency model. Graded on the same games and reads as Leo (single). Leo (single) is the primary number.",
     ensemble: model("ens"), single: model("leo"), elo: model("elo"), eff: model("eff"),
     picks: { n: pk.length, won: pw, lost: pk.length - pw, units: +pu.toFixed(2), roi: pk.length ? +(pu / pk.length).toFixed(3) : null },
@@ -197,7 +197,7 @@ function summarize() {
   const ENSUM = ensembleSummary(), ENSG = ENSUM.by_game; delete ENSUM.by_game;
   const doc = {
     updated_at: new Date().toISOString(), model_version: M.MODEL_VERSION, ensemble: ENSUM,
-    note: "Leo Picks (60%+ and priced better than -230) are a tracked test, not bets. Leans (4+ pts off the spread) ended after " + PK.LEANS_UNTIL + " and stay on the record. Units: 1 unit each at the DraftKings price stored before tip (leans at -110 where no spread price was stored). Picks are counted from " + PK.TRACK_FROM + "; earlier games are shown as a replay. Under 50 graded items is an early read.",
+    note: "Leo Picks (60%+ and priced better than -230) are a tracked test, not bets. Leans (4+ pts off the spread) ended after " + PK.LEANS_UNTIL + " and stay on the record. Units: 1 unit each at the DraftKings price stored before tip (leans at -110 where no spread price was stored). Picks are counted from " + PK.TRACK_FROM + "; earlier games are shown as a replay.",
     season: block(rows), last_7_days: block(rows.filter(r => last7.includes(r.date))),
     by_date: dates.map(d => ({ date: d, ...block(rows.filter(r => r.date === d)) })).reverse(),
     games: rows.slice().reverse().map(r => ({

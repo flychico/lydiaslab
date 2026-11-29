@@ -197,7 +197,7 @@ function analysis(g, res) {
   const bullets = nbaReasons(g, fav, P);
   const S = SEASON_PICKS, k = S ? S.w + S.l : 0;
   return SEO.analysisBox({ eyebrow: `Leo's analysis · ${nm(g.away)} vs ${nm(g.home)}`, headline, sub, chips, bullets,
-    foot: S && k ? `Leo Picks since Nov 2: ${S.w}-${S.l}${S.p ? "-" + S.p : ""} (${S.units > 0 ? "+" : ""}${(+S.units).toFixed(2)}u)${k < 50 ? `, an early read (${k} of 50)` : ""}. Every pick is graded in public. <a href="/nba/results/">The record</a>` : "" });
+    foot: S && k ? `Leo Picks since Nov 2: ${S.w}-${S.l}${S.p ? "-" + S.p : ""} (${S.units > 0 ? "+" : ""}${(+S.units).toFixed(2)}u)${k < 50 ? `, ${k} of 50 graded` : ""}. Every pick is graded in public. <a href="/nba/results/">The record</a>` : "" });
 }
 
 /* The panel's reasons in numbers people know (Lynold, 2026-11-25, "same

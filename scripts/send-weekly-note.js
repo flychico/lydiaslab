@@ -23,7 +23,7 @@
  * personalize()); once per week (the log); Tuesday 7am to 1pm ET only for a
  * scheduled send; missing secrets or no members: logs and exits 0.
  * Copy rules: no promise of a record, no betting advice, numbers only from
- * the files, under 50 graded calls is an early read, no dashes or exclamation marks.
+ * the files, under 50 graded calls shows the count, no dashes or exclamation marks.
  */
 const fs = require("fs");
 const path = require("path");
@@ -47,7 +47,7 @@ const inWeek = d => d >= START && d <= END;
 const read = p => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8")); } catch (e) { return null; } };
 const esc = E.esc;
 const u = x => (x > 0 ? "+" : "") + Number(x || 0).toFixed(2) + "u";
-const early = n => n < 50 ? `early read, ${n} of 50` : `${n} graded`;
+const early = n => n < 50 ? `${n} of 50 graded` : `${n} graded`;
 const longDay = s => new Date(s + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
 const LABELS = { injury_input: "Injury input", market_knew: "Market knew", overtime: "Overtime", blowout: "Blowout", variance: "Variance", model_error: "Model error" };
 const ORDER = ["injury_input", "market_knew", "overtime", "blowout", "variance", "model_error"];
@@ -134,7 +134,7 @@ function build() {
       prev ? (changed.length ? "What changed: " + changed.join(" ") : `Nothing in the ${p.sport} model changed this week.`) : `First weekly note: everything on the ${p.sport} list follows.`,
       ...groups.map(([name, l]) => `${name}: ` + l.map(t => `${t.title} (${t.result || t.status})`).join("; ")), `Record: ${E.SITE}${p.record}`, "");
   }
-  html.push(E.footer({ links: [[`${E.SITE}/nfl/results/`, "NFL record"], [`${E.SITE}/nba/results/`, "NBA record"]], note: "You get this as a Leo member. Every number is frozen before the game and graded after it, wins and losses alike. Under 50 graded calls is an early read." }));
+  html.push(E.footer({ links: [[`${E.SITE}/nfl/results/`, "NFL record"], [`${E.SITE}/nba/results/`, "NBA record"]], note: "You get this as a Leo member. Every number is frozen before the game and graded after it, wins and losses alike." }));
   const addr = (process.env.EMAIL_POSTAL_ADDRESS || "").trim();
   text.push("Analysis and education only, not betting advice. 21+. 1-800-MY-RESET (1-800-697-3738).", ...(addr ? [addr] : []), 'Reply "unsubscribe" to stop these.');
   const subject = `What Leo learned: the week of ${range}`;

@@ -66,13 +66,13 @@ const result = r => r === "W" ? E.pill("Won", "good") : r === "L" ? E.pill("Lost
 /* ------------------------------------------------------------ record */
 
 // The three calls since Nov 2, from results-review.json (the same numbers as
-// the tiles on /nfl/results/), "early read, N of 50 calls" while under 50.
+// the tiles on /nfl/results/), "N of 50 graded calls" while under 50 ("early read" only means a read made days before game day, Lynold 2026-11-29).
 function recordTiles(rv) {
   const T3 = rv && rv.three;
   if (!T3) return { html: "", text: "" };
   const one = (label, t) => {
     const n = t.w + t.l + t.p;
-    return { label, value: rec(t.w, t.l, t.p), sub: `${u(t.units)} &middot; ${n < 50 ? `early read, ${n} of 50 calls` : `${n} calls`}` };
+    return { label, value: rec(t.w, t.l, t.p), sub: `${u(t.units)} &middot; ${n < 50 ? `${n} of 50 graded calls` : `${n} calls`}` };
   };
   const NAME = { ml: "Moneyline", spread: "Spread", total: "Total" };
   const items = CALLS.MARKETS.filter(k => T3[k]).map(k => one(NAME[k], T3[k]));   // totals are information only (DEC-20261119-01)
@@ -314,7 +314,7 @@ function review(rv, date) {
       subtitle: "Every call graded, every miss with its reason and the evidence for it, and the upsets. The same reasons as Leo&rsquo;s public record, written for members first." }),
     E.tiles([
       { label: "Calls", value: D.w + D.l + D.p ? rec(D.w, D.l, D.p) : "none", sub: D.w + D.l + D.p ? u(D.units) : "no calls this day" },
-      { label: `Since ${esc(shortDate(rv.three ? rv.three.from : CALLS.RULES.FROM))}`, value: rec(run.w, run.l, run.p), sub: `${u(run.units)} &middot; ${run.w + run.l + run.p < 50 ? `early read, ${run.w + run.l + run.p} of 50` : "all three calls"}` },
+      { label: `Since ${esc(shortDate(rv.three ? rv.three.from : CALLS.RULES.FROM))}`, value: rec(run.w, run.l, run.p), sub: `${u(run.units)} &middot; ${run.w + run.l + run.p < 50 ? `${run.w + run.l + run.p} of 50 graded` : "all three calls"}` },
       { label: "Misses", value: misses.length, sub: `of ${gs.length} game${gs.length === 1 ? "" : "s"}` },
       { label: "Upsets", value: ups.length, sub: ups.length ? `Leo saw ${ups.filter(g => g.upset.leo_saw_it).length}` : "favorites held" }
     ]),

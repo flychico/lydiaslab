@@ -142,7 +142,7 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
     memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${MEMBER_LINE}<br><a href="${SITE}/membership/" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
     E.footer({
       links: [[`${SITE}/nba/scoreboard/`, "Live scores and every card"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"]],
-      note: "Every number is frozen before tip and graded on the site, wins and losses alike. Under 50 graded picks is an early read."
+      note: "Every number is frozen before tip and graded on the site, wins and losses alike."
     })
   ].join("\n");
   const html = E.shell({ title: subject, preheader: [picks.length ? `Leo Picks: ${pickList.join(", ")}.` : "", leans.length ? `Leans: ${leanList.join(", ")}.` : ""].filter(Boolean).join(" ") || "No Leo Picks tonight. Leo's read on every game.", body });

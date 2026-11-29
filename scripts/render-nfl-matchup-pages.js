@@ -334,7 +334,7 @@ function modelsSection(m){
     ${row("Efficiency model",M.eff)}
     ${row("Ensemble (average of the three)",M.ensemble,"ens")}
   </tbody></table></div>
-  <p class="sub mnote">Leo (single) is the number his calls come from. The Elo model rates each team and its starting quarterback from past results; the efficiency model uses recent play by play efficiency, the starting quarterback, home field and rest. The ensemble is a straight average of the three and is graded separately, as an early read until it has 50 graded calls. <a href="/nfl/results/#ensemble">Ensemble record</a></p>`;
+  <p class="sub mnote">Leo (single) is the number his calls come from. The Elo model rates each team and its starting quarterback from past results; the efficiency model uses recent play by play efficiency, the starting quarterback, home field and rest. The ensemble is a straight average of the three and is graded separately. <a href="/nfl/results/#ensemble">Ensemble record</a></p>`;
 }
 
 /*
@@ -565,7 +565,7 @@ function pickBox(m){
   const recLine=t?[rec(t.ml,"moneyline"),rec(t.spread,"spread")].filter(Boolean).join(", "):"";
   const n=t?(t.ml.w+t.ml.l+t.spread.w+t.spread.l):0;
   return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub, chips, bullets,
-    foot: recLine?`Leo&rsquo;s NFL calls since Nov 2: ${esc(recLine)}${n<50?`, an early read (${n} of 50)`:""}. Every call is graded in public. <a href="/nfl/results/">The record</a>`:"" });
+    foot: recLine?`Leo&rsquo;s NFL calls since Nov 2: ${esc(recLine)}${n<50?`, ${n} of 50 graded`:""}. Every call is graded in public. <a href="/nfl/results/">The record</a>`:"" });
 }
 /* The panel's reasons in numbers people know (Lynold, 2026-11-25: "this does
    not tell me anything about the lions offense ... talk about how many points

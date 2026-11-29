@@ -107,7 +107,7 @@ out.graded_summary = graded.length ? graded.join(" | ") : "no graded calls";
 fs.writeFileSync(path.join(ROOT, "data", "daily-recap-latest.json"), JSON.stringify(out, null, 1) + "\n");
 const md = [
   `# Leo daily recap, ${DATE}`, "",
-  "## Graded", ...(out.markets.length ? out.markets.map(m => `- ${m.sport} ${m.market}: ${m.day}, ${u(m.units)} (season ${m.season}, ${u(m.season_units)}, ${m.sample}/50 early read)`) : ["- No graded calls."]), "",
+  "## Graded", ...(out.markets.length ? out.markets.map(m => `- ${m.sport} ${m.market}: ${m.day}, ${u(m.units)} (season ${m.season}, ${u(m.season_units)}, ${m.sample} of 50 graded)`) : ["- No graded calls."]), "",
   "## Misses and why", ...(out.misses.length ? out.misses.map(m => `- ${m.sport} ${m.call} [${m.tag}]: ${m.why}`) : ["- None."]), "",
   "## Post options", ...out.posts.map(p => `### Option ${p.option} (${p.kind}, ${p.sport}, ${p.chars} characters)\n\n${p.text}\n`), "",
   "## Feeds", ...out.feeds.map(f => `- ${f.feed}: ${f.note}${f.rows != null ? `, ${f.rows} rows` : ""}`), ""

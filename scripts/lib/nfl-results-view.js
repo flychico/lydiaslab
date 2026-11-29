@@ -60,7 +60,7 @@ function oldTile(label, s, note) {
 function threeTile(label, t, rule) {
   const n = t.w + t.l + t.p;
   if (!n) return tile(label, "None yet", rule);
-  const sample = n < 50 ? "early read, " + n + " of 50 calls" : n + " calls";
+  const sample = n < 50 ? n + " of 50 graded calls" : n + " calls";
   return tile(label, rec(t.w, t.l, t.p), "<b>" + u(t.units) + "</b> &middot; " + sample);
 }
 function records(tracker, review) {

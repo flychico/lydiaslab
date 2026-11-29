@@ -124,7 +124,7 @@
   </section>
 
   <div class="section-head"><h2>Leo’s record at a glance</h2></div>
-  <div id="record-glance"><div class="glance"><div class="card"><div class="lbl">NFL · moneyline and spread calls since Nov 2</div><div class="big">22-17</div><p class="small dim">-0.03u · early read, 39 of 50. Moneyline 8-6, spread 14-11.</p><p class="small">Latest graded day, Thursday, November 26: 0-3. <a href="/nfl/results/">Every miss and why →</a></p></div><div class="card"><div class="lbl">NBA · Leo Picks since Nov 2</div><div class="big">20-14</div><p class="small dim">-3.21u · early read, 34 of 50.</p><p class="small">Latest graded night, Saturday, November 28: no Leo Picks. <a href="/nba/results/">Every miss and why →</a></p></div><div class="card"><div class="lbl">MLB · 2026 season, final</div><div class="big">45-31</div><p class="small dim">Moneyline, +1.78u. Strikeouts 223-216, -31.47u. Only picks saved before first pitch count.</p><p class="small"><a href="/results/">The full season →</a></p></div></div><p class="small dim" style="margin-top:8px">Every number is frozen before the game and graded after it, wins and losses alike. Under 50 graded calls is an early read.</p></div>
+  <div id="record-glance"><div class="glance"><div class="card"><div class="lbl">NFL · moneyline and spread calls since Nov 2</div><div class="big">22-17</div><p class="small dim">-0.03u · 39 of 50 graded. Moneyline 8-6, spread 14-11.</p><p class="small">Latest graded day, Thursday, November 26: 0-3. <a href="/nfl/results/">Every miss and why →</a></p></div><div class="card"><div class="lbl">NBA · Leo Picks since Nov 2</div><div class="big">20-14</div><p class="small dim">-3.21u · 34 of 50 graded.</p><p class="small">Latest graded night, Saturday, November 28: no Leo Picks. <a href="/nba/results/">Every miss and why →</a></p></div><div class="card"><div class="lbl">MLB · 2026 season, final</div><div class="big">45-31</div><p class="small dim">Moneyline, +1.78u. Strikeouts 223-216, -31.47u. Only picks saved before first pitch count.</p><p class="small"><a href="/results/">The full season →</a></p></div></div><p class="small dim" style="margin-top:8px">Every number is frozen before the game and graded after it, wins and losses alike.</p></div>
 
   <div class="conversion-strip">
     Free daily card by email: every game with Leo’s win chance.<br>
@@ -261,7 +261,7 @@ async function loadJson(u){ try{ const r=await fetch(`${u}?v=${Date.now()}`,{cac
 
 /* Leo's record at a glance (launch plan day 8): the official call record per
    sport from the files the record pages read, and the latest graded day.
-   Under 50 graded calls is an early read. Numbers only from the files. */
+   Numbers only from the files. */
 (async function glance(){
   const el=document.getElementById("record-glance"); if(!el) return;
   const [nfl, nba, nbaDays, mlb] = await Promise.all([
@@ -269,7 +269,7 @@ async function loadJson(u){ try{ const r=await fetch(`${u}?v=${Date.now()}`,{cac
     loadJson("/data/nba/results-days.json"), loadJson("/data/review/mlb-2026/summary.json")]);
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const u=x=>(x>0?"+":"")+Number(x).toFixed(2)+"u";
-  const early=n=>n<50?`early read, ${n} of 50`:`${n} graded`;
+  const early=n=>n<50?`${n} of 50 graded`:`${n} graded`;
   const day=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
   const cards=[];
   const t=nfl&&nfl.three;
@@ -295,7 +295,7 @@ async function loadJson(u){ try{ const r=await fetch(`${u}?v=${Date.now()}`,{cac
     const ml=op.moneyline.frozen, k=op.pitcher_strikeouts&&op.pitcher_strikeouts.frozen;
     cards.push(`<div class="card"><div class="lbl">MLB &middot; 2026 season, final</div><div class="big">${esc(ml.record)}</div><p class="small dim">Moneyline, ${u(ml.units)}.${k?` Strikeouts ${esc(k.record)}, ${u(k.units)}.`:""} Only picks saved before first pitch count.</p><p class="small"><a href="/results/">The full season &rarr;</a></p></div>`);
   }
-  el.innerHTML=cards.length?`<div class="glance">${cards.join("")}</div><p class="small dim" style="margin-top:8px">Every number is frozen before the game and graded after it, wins and losses alike. Under 50 graded calls is an early read.</p>`:`<p class="dim small"><a href="/nfl/results/">NFL record</a> &middot; <a href="/nba/results/">NBA record</a> &middot; <a href="/results/">MLB 2026</a></p>`;
+  el.innerHTML=cards.length?`<div class="glance">${cards.join("")}</div><p class="small dim" style="margin-top:8px">Every number is frozen before the game and graded after it, wins and losses alike.</p>`:`<p class="dim small"><a href="/nfl/results/">NFL record</a> &middot; <a href="/nba/results/">NBA record</a> &middot; <a href="/results/">MLB 2026</a></p>`;
 })();
 
 /* This week in the NFL: the current slate from the published NFL feed (the

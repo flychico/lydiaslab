@@ -101,7 +101,7 @@ async function attach({ date, rows, games, standings, pitchers, fetchJson, root,
     const state = readJsonSafe(statePath) || { season, ratings: C.eloNewSeason(seed.elo_end || {}), applied: [] };
     const ratings = state.ratings;
     const graded = readJsonSafe(path.join(root, "data", "ensemble", `mlb-${season}-graded.json`));
-    const ensLabel = graded && graded.ensemble_label ? graded.ensemble_label : `early read, 0 of ${EARLY_READ_N}`;
+    const ensLabel = graded && graded.ensemble_label ? graded.ensemble_label : `0 of ${EARLY_READ_N} graded`;
 
     const base = "https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&stats=season&season=" + season;
     const [hitData, pitData] = await Promise.all([fetchJson(base + "&group=hitting"), fetchJson(base + "&group=pitching")]);

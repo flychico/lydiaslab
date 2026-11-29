@@ -15,7 +15,7 @@ const pct = p => `${(p * 100).toFixed(1)}%`;
 
 function statusLine(graded) {
   const n = graded && graded.summary && graded.summary.ens ? graded.summary.ens.n || 0 : 0;
-  return n < EARLY_READ_N ? `early read, ${n} of ${EARLY_READ_N}` : `${n} graded games`;
+  return n < EARLY_READ_N ? `${n} of ${EARLY_READ_N} graded` : `${n} graded games`;
 }
 
 function modelRow(label, homeProb, homeMargin, read, strong) {
