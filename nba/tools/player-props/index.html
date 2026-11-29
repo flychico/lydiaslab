@@ -67,6 +67,11 @@
 .pp-edge.flat{background:rgba(26,37,53,.07);color:var(--text-dim)}
 .pp-move{font-size:.71rem;display:block;color:var(--text-dim)}
 .pp-move.up{color:#1f5b39}.pp-move.dn{color:#8f1d1d}
+.pp-odds-stack{display:inline-flex;flex-direction:column;gap:3px;align-items:flex-end}
+.pp-odd-pill{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(26,37,53,.06);color:var(--text);font-variant-numeric:tabular-nums;min-width:62px;justify-content:space-between}
+.pp-odd-pill .side{font-size:.64rem;font-weight:800;color:var(--text-dim);letter-spacing:.04em}
+.pp-odd-pill.plus{background:rgba(47,110,74,.13);color:#1f5b39}
+.pp-odd-pill.plus .side{color:#1f5b39}
 .pp-hitbar{display:block;width:54px;height:4px;border-radius:2px;background:var(--border);margin:4px 0 0 auto;overflow:hidden}
 .pp-hitbar span{display:block;height:100%;background:#C9A84C}
 .pp-btn{border:1px solid #1A2535;background:#1A2535;color:#F5F0E8;font-weight:700;font-size:.76rem;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -94,7 +99,7 @@
 .pp-stepper button{border:1px solid rgba(245,240,232,.25);background:rgba(245,240,232,.1);color:#F5F0E8;border-radius:8px;width:32px;height:34px;font-weight:800;cursor:pointer}
 .pp-stepper input,.pp-calc input[type="number"],.pp-calc select{width:100%;box-sizing:border-box;height:34px;padding:0 9px;border-radius:8px;border:1px solid rgba(245,240,232,.25);background:rgba(255,255,255,.08);color:#F5F0E8;font-weight:800;font-size:.95rem;text-align:center}
 .pp-side-btns{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.pp-side-btn{height:34px;border-radius:8px;border:1px solid rgba(245,240,232,.25);background:transparent;color:rgba(245,240,232,.75);font-weight:800;font-size:.82rem;cursor:pointer}
+.pp-side-btn{min-height:34px;padding:4px 6px;border-radius:8px;border:1px solid rgba(245,240,232,.25);background:transparent;color:rgba(245,240,232,.78);font-weight:800;font-size:.74rem;line-height:1.15;white-space:nowrap;cursor:pointer}
 .pp-side-btn.active{background:#C9A84C;color:#1A2535;border-color:#C9A84C}
 .pp-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:520px){.pp-metrics{grid-template-columns:repeat(2,1fr)}}
@@ -196,6 +201,7 @@
           <th><button type="button" data-sort="player">Player</button></th>
           <th class="num"><button type="button" data-sort="proj">Leo Proj</button></th>
           <th class="num"><button type="button" data-sort="line">DK Line</button></th>
+          <th class="num"><button type="button" data-sort="odds">O / U Odds</button></th>
           <th class="num"><button type="button" data-sort="edge">Diff</button></th>
           <th class="num pp-hide-sm"><button type="button" data-sort="l5">L5 Avg</button></th>
           <th class="num pp-hide-sm"><button type="button" data-sort="season">Season</button></th>
@@ -205,7 +211,7 @@
         </tr>
       </thead>
       <tbody id="props-body">
-        <tr><td colspan="9" class="pp-empty">Loading tonight&rsquo;s NBA player projections&hellip;</td></tr>
+        <tr><td colspan="10" class="pp-empty">Loading tonight&rsquo;s NBA player projections&hellip;</td></tr>
       </tbody>
     </table>
   </section>
@@ -353,12 +359,22 @@ renderFooter();
     });
   }
 
+  const overOddsOf = m => (m && m.over_odds != null ? m.over_odds : (m && m.price_1 != null ? m.price_1 : null));
+  const underOddsOf = m => (m && m.under_odds != null ? m.under_odds : (m && m.price_2 != null ? m.price_2 : null));
+  const sideOdds = (m, side) => { const v = side === "under" ? underOddsOf(m) : overOddsOf(m); return v != null ? v : -110; };
+  const fmtOdd = v => v == null ? "—" : Odds.fmtAm(v);
+
   function sortRows(rows) {
     const k = state.sortKey, asc = state.sortAsc;
     const val = x => {
       if (k === "player") return x.p.player;
       if (k === "proj") return x.m.proj ?? -999;
       if (k === "line") return x.m.line ?? -999;
+      if (k === "odds") {
+        const o = overOddsOf(x.m), u = underOddsOf(x.m);
+        if (o == null && u == null) return -9999;
+        return Math.max(o ?? -9999, u ?? -9999);
+      }
       if (k === "edge") return x.m.edge ?? -999;
       if (k === "edge_abs") return x.m.edge != null ? Math.abs(x.m.edge) : -1;
       if (k === "l5") return x.m.l5_avg ?? -999;
@@ -381,7 +397,7 @@ renderFooter();
     sortRows(rows);
     document.getElementById("row-count").textContent = rows.length + " player" + (rows.length === 1 ? "" : "s");
     if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="9" class="pp-empty">No players match your current filters.</td></tr>';
+      body.innerHTML = '<tr><td colspan="10" class="pp-empty">No players match your current filters.</td></tr>';
       return;
     }
     body.innerHTML = rows.map(({ p, m, oppT }) => {
@@ -390,6 +406,13 @@ renderFooter();
       const moveHtml = (m.line_move != null && m.line_move !== 0)
         ? `<span class="pp-move ${m.line_move > 0 ? "up" : "dn"}">${m.line_move > 0 ? "&uarr;" : "&darr;"} open ${fmt1(m.open_line)}</span>`
         : "";
+      const oPrice = overOddsOf(m), uPrice = underOddsOf(m);
+      const oddsHtml = (oPrice != null || uPrice != null)
+        ? `<div class="pp-odds-stack">
+             <span class="pp-odd-pill${oPrice > 0 ? " plus" : ""}"><span class="side">O</span><span>${fmtOdd(oPrice)}</span></span>
+             <span class="pp-odd-pill${uPrice > 0 ? " plus" : ""}"><span class="side">U</span><span>${fmtOdd(uPrice)}</span></span>
+           </div>`
+        : '<span style="color:var(--text-dim)">—</span>';
       const hitPct = m.l10_hit != null ? Math.round(m.l10_hit * 100) : null;
       const oppCtx = oppT.def_rank
         ? `Def #${oppT.def_rank}<div style="font-size:.72rem;color:var(--text-dim)">Pace #${oppT.pace_rank || "—"} (${oppT.pace || "—"})</div>`
@@ -410,6 +433,7 @@ renderFooter();
         </td>
         <td class="num"><strong>${fmt1(m.proj)}</strong><div style="font-size:.72rem;color:var(--text-dim)">${fmt1(p.minutes)} min</div></td>
         <td class="num">${m.line != null ? `<strong>${fmt1(m.line)}</strong>${moveHtml}` : '<span style="color:var(--text-dim)">—</span>'}</td>
+        <td class="num">${oddsHtml}</td>
         <td class="num"><span class="pp-edge ${edgeCls}">${edgeTxt}</span></td>
         <td class="num pp-hide-sm">${fmt1(m.l5_avg)}</td>
         <td class="num pp-hide-sm">${fmt1(m.season_avg)}</td>
@@ -429,7 +453,7 @@ renderFooter();
     const baseLine = m.line != null ? m.line : (Math.round((m.proj || 0) * 2) / 2);
     drawer.line = baseLine;
     drawer.side = (m.edge != null && m.edge < 0) ? "under" : "over";
-    drawer.odds = -110;
+    drawer.odds = sideOdds(m, drawer.side);
     document.getElementById("dr-line").value = drawer.line;
     document.getElementById("dr-odds").value = drawer.odds;
     renderDrawer();
@@ -465,9 +489,14 @@ renderFooter();
       return `<button type="button" class="pp-dr-tab${k === mk ? " active" : ""}" data-dmk="${k}">${MK_SHORT[k]}: ${fmt1(mkObj.proj)}${mkObj.line != null ? " / " + fmt1(mkObj.line) : ""}</button>`;
     }).join("");
 
-    // Side button active state
-    document.getElementById("dr-side-over").classList.toggle("active", drawer.side === "over");
-    document.getElementById("dr-side-under").classList.toggle("active", drawer.side === "under");
+    // Side button labels + active state (show live DK odds right on buttons)
+    const oPrice = overOddsOf(m), uPrice = underOddsOf(m);
+    const overBtn = document.getElementById("dr-side-over");
+    const underBtn = document.getElementById("dr-side-under");
+    overBtn.textContent = oPrice != null ? `O ${fmtOdd(oPrice)}` : "Over";
+    underBtn.textContent = uPrice != null ? `U ${fmtOdd(uPrice)}` : "Under";
+    overBtn.classList.toggle("active", drawer.side === "over");
+    underBtn.classList.toggle("active", drawer.side === "under");
 
     // Live hit rates + EV math on custom line
     const line = Number(drawer.line);
@@ -561,9 +590,13 @@ renderFooter();
     const myMiss = p.home ? (g.missing_home || []) : (g.missing_away || []);
     const oppMiss = p.home ? (g.missing_away || []) : (g.missing_home || []);
     const fmtMiss = arr => arr.length ? arr.slice(0, 3).map(x => `${esc(x.name)} (${esc(x.status)})`).join(", ") : "None listed";
+    const nv = (oPrice != null && uPrice != null) ? Odds.noVig(oPrice, uPrice) : null;
+    const dkOddsTxt = (oPrice != null || uPrice != null) ? `O ${fmtOdd(oPrice)} / U ${fmtOdd(uPrice)}` : "—";
+    const openOddsTxt = (m.open_over != null || m.open_under != null) ? `O ${fmtOdd(m.open_over)} / U ${fmtOdd(m.open_under)}` : "";
     document.getElementById("dr-inj-kv").innerHTML = `
-      <div><span>DraftKings Current Line</span><strong>${m.line != null ? fmt1(m.line) : "No line"}</strong></div>
-      <div><span>Opening Line</span><strong>${m.open_line != null ? fmt1(m.open_line) + (m.line_move ? " (" + fmtSigned(m.line_move) + ")" : "") : "—"}</strong></div>
+      <div><span>DraftKings Line &amp; Odds</span><strong>${m.line != null ? fmt1(m.line) + " (" + dkOddsTxt + ")" : "No line"}</strong></div>
+      <div><span>Opening Line</span><strong>${m.open_line != null ? fmt1(m.open_line) + (m.line_move ? " (" + fmtSigned(m.line_move) + ")" : "") + (openOddsTxt ? " · " + openOddsTxt : "") : "—"}</strong></div>
+      ${nv ? `<div><span>No-Vig Market Implied</span><strong>O ${(nv.p1 * 100).toFixed(1)}% / U ${(nv.p2 * 100).toFixed(1)}%</strong></div>` : ""}
       <div><span>Leo Projected Minutes</span><strong>${fmt1(p.minutes)} min</strong></div>
       <div><span>${esc(p.team)} Out / DTD</span><strong style="text-align:right;font-weight:600">${fmtMiss(myMiss)}</strong></div>
       <div><span>${esc(p.opp)} Out / DTD</span><strong style="text-align:right;font-weight:600">${fmtMiss(oppMiss)}</strong></div>
@@ -609,7 +642,9 @@ renderFooter();
     const m = drawer.player.markets[drawer.market] || {};
     drawer.line = m.line != null ? m.line : (Math.round((m.proj || 0) * 2) / 2);
     drawer.side = (m.edge != null && m.edge < 0) ? "under" : "over";
+    drawer.odds = sideOdds(m, drawer.side);
     document.getElementById("dr-line").value = drawer.line;
+    document.getElementById("dr-odds").value = drawer.odds;
     renderDrawer();
   });
 
@@ -622,8 +657,15 @@ renderFooter();
   document.getElementById("dr-line-dec").addEventListener("click", () => setLine(drawer.line - 0.5));
   document.getElementById("dr-line-inc").addEventListener("click", () => setLine(drawer.line + 0.5));
   document.getElementById("dr-odds").addEventListener("input", e => { const v = parseFloat(e.target.value); if (Number.isFinite(v)) { drawer.odds = v; renderDrawer(); } });
-  document.getElementById("dr-side-over").addEventListener("click", () => { drawer.side = "over"; renderDrawer(); });
-  document.getElementById("dr-side-under").addEventListener("click", () => { drawer.side = "under"; renderDrawer(); });
+  const setSide = side => {
+    drawer.side = side;
+    const m = drawer.player && drawer.player.markets[drawer.market];
+    drawer.odds = sideOdds(m, side);
+    document.getElementById("dr-odds").value = drawer.odds;
+    renderDrawer();
+  };
+  document.getElementById("dr-side-over").addEventListener("click", () => setSide("over"));
+  document.getElementById("dr-side-under").addEventListener("click", () => setSide("under"));
   document.getElementById("dr-win-btns").addEventListener("click", e => {
     const btn = e.target.closest("button[data-win]");
     if (!btn) return;
@@ -642,7 +684,7 @@ renderFooter();
     })
     .catch(err => {
       document.getElementById("props-body").innerHTML =
-        '<tr><td colspan="9" class="pp-empty">Tonight&rsquo;s NBA player projections are not loaded yet (' + esc(err.message) + '). Check back once the daily NBA card runs.</td></tr>';
+        '<tr><td colspan="10" class="pp-empty">Tonight&rsquo;s NBA player projections are not loaded yet (' + esc(err.message) + '). Check back once the daily NBA card runs.</td></tr>';
     });
 })();
 </script>

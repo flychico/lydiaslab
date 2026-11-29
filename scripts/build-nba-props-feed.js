@@ -189,14 +189,20 @@ function main() {
       const m = vals.reduce((s, x) => s + x, 0) / vals.length;
       sd = r2(Math.sqrt(vals.reduce((s, x) => s + (x - m) ** 2, 0) / (vals.length - 1)));
     }
+    const overOdds = num(L && L.price_1);
+    const underOdds = num(L && L.price_2);
     entry.markets[mk] = {
       proj,
       line,
       open_line: openLine,
       line_move: (line != null && openLine != null) ? r1(line - openLine) : null,
       edge,
-      price_1: num(L && L.price_1),
-      price_2: num(L && L.price_2),
+      over_odds: overOdds,
+      under_odds: underOdds,
+      open_over: num(L && L.open_1),
+      open_under: num(L && L.open_2),
+      price_1: overOdds,
+      price_2: underOdds,
       book_updated: L ? L.book_updated : "",
       l5_avg: avg(l5),
       l10_avg: avg(l10),
