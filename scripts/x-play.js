@@ -173,10 +173,10 @@ function sendAt(c, date) {
 function postText(c) {
   const L = [];
   if (c.market === "moneyline") {
-    const mk = implied(c.price), gap = Math.round(c.p * 100) - Math.round(mk * 100);
-    // "That is N points" only when the model is above the price; a Leo Pick can sit at or under it, and the post
-    // then shows both numbers as they are rather than a gap that is not there.
-    L.push(`The market has the ${c.name} at ${am(c.price)}, about ${pct(mk)}. The model has the ${c.name} at ${pct(c.p)}.${gap >= 1 ? ` That is ${gap} point${gap === 1 ? "" : "s"}.` : ""}`);
+    const mk = implied(c.price);
+    // Both chances as they are, no "That is N points" (Lynold, 2026-11-29: "never say this. saying points in
+    // sports is misleading"; a gap in win chance read as points scored).
+    L.push(`The market has the ${c.name} at ${am(c.price)}, about ${pct(mk)}. The model has the ${c.name} at ${pct(c.p)}.`);
     L.push(`I'm taking the ${c.name} to win.`);
   } else {
     const fav = c.line < 0 || (c.line === 0 && c.margin > 0);
