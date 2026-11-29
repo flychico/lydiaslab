@@ -164,6 +164,13 @@ function gameTable(g, avg) {
   const m = g.m, away = TEAMS.nick(m.away), home = TEAMS.nick(m.home);
   const hasStats = g.players.some(p => p.td_stats && p.td_stats.games);
   const hasRz = g.players.some(p => p.td_stats && p.td_stats.rz_pg != null);
+  const fmtUsage = st => {
+    if (!st.games) return "";
+    const c = st.car_pg || 0, t = st.tgt_pg || 0;
+    if (c >= 0.5 && t >= 0.5) return `<strong>${r1(c + t)} / g</strong><div class="dim small">${r1(c)} car &middot; ${r1(t)} tgt</div>`;
+    if (t >= 0.5) return `<strong>${r1(t)} tgt</strong><div class="dim small">per game</div>`;
+    return `<strong>${r1(c)} car</strong><div class="dim small">per game</div>`;
+  };
   const rows = g.players.slice(0, TOP_N).map(p => {
     const st = p.td_stats || {};
     const res = p.result === "W" ? '<span class="td-res w">Scored</span>' : p.result === "L" ? '<span class="td-res l">No TD</span>' : "";
@@ -173,8 +180,8 @@ function gameTable(g, avg) {
 <td class="num hide-sm">${p.market != null ? esc(fmtPrice(p.market)) : '<span class="dim">game day</span>'}</td>
 ${hasStats ? `<td class="num">${st.games ? `${st.tds}<div class="dim small">scored in ${st.td_games} of ${st.games}</div>` : ""}</td>
 <td class="hide-sm">${last5(st)}</td>
-${hasRz ? `<td class="num hide-sm">${st.rz_pg != null ? `<strong>${r1(st.rz_pg)}</strong><div class="dim small">${r1(st.i10_pg || 0)} i10</div>` : ""}</td>` : ""}
-<td class="num hide-sm">${st.games ? `${st.car_pg} car, ${st.tgt_pg} tgt` : ""}</td>
+${hasRz ? `<td class="num hide-sm">${st.rz_pg != null ? `<strong>${Number(st.rz_pg).toFixed(1)} RZ</strong><div class="dim small">${Number(st.i10_pg || 0).toFixed(1)} inside 10</div>` : ""}</td>` : ""}
+<td class="num hide-sm">${fmtUsage(st)}</td>
 <td class="num hide-sm">${st.opp_allowed_pg != null ? st.opp_allowed_pg.toFixed(2) : ""}</td>` : ""}
 </tr>`;
   }).join("\n");
@@ -183,15 +190,16 @@ ${hasRz ? `<td class="num hide-sm">${st.rz_pg != null ? `<strong>${r1(st.rz_pg)}
 <p class="dim">${esc(whenText(g.date, m.kickoff))}${g.source === "early" ? " · early read, updated on game day" : ""} · <a href="/nfl/${esc(m.slug)}/">full ${esc(away)} vs ${esc(home)} prediction</a></p>
 ${avg ? whyText(g, avg) : ""}
 <div class="table-wrap"><table class="td-table">
-<thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th>${hasStats ? `<th class="num">Season TDs</th><th class="hide-sm">Last 5</th>${hasRz ? '<th class="num hide-sm">RZ / g</th>' : ""}<th class="num hide-sm">Per game</th><th class="num hide-sm">Opp. allows</th>` : ""}</tr></thead>
+<thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th>${hasStats ? `<th class="num">Season TDs</th><th class="hide-sm">Last 5</th>${hasRz ? '<th class="num hide-sm">Red zone / g</th>' : ""}<th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp. allows</th>` : ""}</tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>
 </section>`;
 }
 
-// Interactive Touchdown Research Workbench & Bet/EV Calculator: lets visitors search, filter by position/game/RZ usage,
-// sort all projected players on the week's slate, and test their own sportsbook's American odds against Leo's fair odds.
+// Interactive Touchdown Research Workbench, Payout/EV Calculator & Social Share Card Builder:
+// Lets visitors search/filter every player, see clear win payout + profit alongside long-run edge/EV,
+// and copy a social post or download a branded 1200x675 PNG card for any player.
 function researchExplorer(all, games) {
   if (!all.length) return "";
   const payload = all.slice().sort((a, b) => b.projection - a.projection || a.player.localeCompare(b.player)).map(p => {
@@ -219,33 +227,49 @@ function researchExplorer(all, games) {
 <div class="td-lab-head">
   <div>
     <p class="td-lab-eye">Interactive Research Workbench</p>
-    <h2>Filter every player &amp; test your sportsbook&rsquo;s odds</h2>
-    <p class="dim small" style="margin:4px 0 0">Search all ${payload.length} projected players this week, filter by position or red-zone usage, and click any row to calculate fair odds, edge, EV per $100, and quarter-Kelly sizing.</p>
+    <h2>Filter every player, check payouts &amp; share player cards</h2>
+    <p class="dim small" style="margin:4px 0 0">Search all ${payload.length} projected players this week, filter by position or red-zone usage, and click any player to see your exact win payout, profit, Leo fair odds, and a one-click social share card.</p>
   </div>
 </div>
 <div class="td-calc" id="td-ev-calc" hidden>
   <div class="td-calc-top">
-    <div>
-      <strong id="td-calc-name" style="font-size:1.08rem"></strong>
-      <div id="td-calc-meta" style="font-size:.79rem;color:rgba(245,240,232,.75);margin-top:2px"></div>
+    <div class="td-calc-who">
+      <img id="td-calc-logo" class="td-calc-logo" src="" alt="" width="38" height="38">
+      <div>
+        <strong id="td-calc-name" style="font-size:1.12rem;display:block;line-height:1.2"></strong>
+        <div id="td-calc-meta" style="font-size:.8rem;color:rgba(245,240,232,.76);margin-top:2px"></div>
+      </div>
     </div>
-    <button type="button" class="td-calc-x" id="td-calc-close" aria-label="Close calculator">&times;</button>
+    <div class="td-calc-actions">
+      <button type="button" class="td-share-btn" id="td-copy-post">Copy Post</button>
+      <button type="button" class="td-share-btn gold" id="td-save-png">Save Card PNG</button>
+      <button type="button" class="td-calc-x" id="td-calc-close" aria-label="Close calculator">&times;</button>
+    </div>
   </div>
   <div class="td-calc-inputs">
     <div>
-      <label for="td-calc-odds">Your Sportsbook Odds (American)</label>
-      <input id="td-calc-odds" type="number" step="5" value="+150">
+      <label for="td-calc-odds">Your Sportsbook Odds</label>
+      <input id="td-calc-odds" type="number" step="5" value="-150">
     </div>
     <div>
       <label for="td-calc-stake">Stake ($)</label>
-      <input id="td-calc-stake" type="number" step="10" min="1" value="100">
+      <input id="td-calc-stake" type="number" step="10" min="1" value="50">
     </div>
-    <div class="td-calc-stat"><span class="lbl">Leo Chance &amp; Fair</span><strong id="td-calc-fair">—</strong></div>
-    <div class="td-calc-stat"><span class="lbl">Edge vs Book</span><strong id="td-calc-edge">—</strong></div>
-    <div class="td-calc-stat"><span class="lbl">Expected Value</span><strong id="td-calc-ev">—</strong></div>
-    <div class="td-calc-stat"><span class="lbl">1/4 Kelly Stake</span><strong id="td-calc-kelly">—</strong></div>
+    <div class="td-calc-stat hi"><span class="lbl">If He Scores</span><strong id="td-calc-payout">—</strong><small id="td-calc-profit">—</small></div>
+    <div class="td-calc-stat"><span class="lbl">Leo Fair Odds</span><strong id="td-calc-fair">—</strong><small id="td-calc-imp">—</small></div>
+    <div class="td-calc-stat"><span class="lbl">Edge &amp; Long-Run EV</span><strong id="td-calc-edge">—</strong><small id="td-calc-ev">—</small></div>
+    <div class="td-calc-stat"><span class="lbl">1/4 Kelly Size</span><strong id="td-calc-kelly">—</strong><small>Bankroll guide</small></div>
   </div>
-  <div id="td-calc-ctx" style="font-size:.78rem;color:rgba(245,240,232,.78);margin-top:10px;border-top:1px solid rgba(245,240,232,.14);padding-top:8px"></div>
+  <div class="td-calc-foot">
+    <div class="td-calc-ctx-row">
+      <span id="td-calc-l5" class="td-calc-l5"></span>
+      <span id="td-calc-ctx"></span>
+    </div>
+    <div class="td-calc-brand">
+      <img src="/brand/logos/ndh-icon-gold.svg" alt="" width="16" height="16">
+      <span>LEO BY NEW DAWN HORIZON &middot; ndhorizon.com/nfl/anytime-touchdowns</span>
+    </div>
+  </div>
 </div>
 <div class="td-controls">
   <div class="td-pos-pills" id="td-pos-pills">
@@ -279,7 +303,7 @@ function researchExplorer(all, games) {
   </div>
 </div>
 <div class="table-wrap"><table class="td-table td-research-tbl">
-<thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num">Market</th>${hasRz ? '<th class="num">RZ / I10</th>' : ""}<th class="num hide-sm">Season TDs</th><th class="num hide-sm">Usage</th><th class="num hide-sm">Opp allows</th><th class="num">EV Calc</th></tr></thead>
+<thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num">Market</th>${hasRz ? '<th class="num">Red zone / g</th>' : ""}<th class="num hide-sm">Season TDs</th><th class="hide-sm">Last 5</th><th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp allows</th><th class="num">Calculator</th></tr></thead>
 <tbody id="td-res-body"></tbody>
 </table></div>
 <script type="application/json" id="td-research-data">${JSON.stringify(payload).replace(/</g, "\\u003c")}</script>
@@ -292,33 +316,66 @@ var fmtAm=function(v){v=Math.round(v);return v>0?"+"+v:String(v);};
 var amToDec=function(am){return am>0?1+am/100:1+100/Math.abs(am);};
 var amToProb=function(am){return am>0?100/(am+100):Math.abs(am)/(Math.abs(am)+100);};
 var escH=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
+var fmtTouch=function(p){
+  if(!p.games)return "—";
+  var c=Number(p.car_pg)||0,t=Number(p.tgt_pg)||0;
+  if(c>=0.5&&t>=0.5)return '<strong>'+(c+t).toFixed(1)+' / g</strong><div class="dim small">'+c.toFixed(1)+' car · '+t.toFixed(1)+' tgt</div>';
+  if(t>=0.5)return '<strong>'+t.toFixed(1)+' tgt</strong><div class="dim small">per game</div>';
+  return '<strong>'+c.toFixed(1)+' car</strong><div class="dim small">per game</div>';
+};
+var fmtTouchPlain=function(p){
+  if(!p.games)return "";
+  var c=Number(p.car_pg)||0,t=Number(p.tgt_pg)||0;
+  if(c>=0.5&&t>=0.5)return c.toFixed(1)+" carries & "+t.toFixed(1)+" targets/g";
+  if(t>=0.5)return t.toFixed(1)+" targets/g";
+  return c.toFixed(1)+" carries/g";
+};
+var dotsHtml=function(arr,dark){
+  if(!arr||!arr.length)return "";
+  return '<span class="td-dots">'+arr.map(function(v){return '<span class="td-dot'+(v?" y":"")+(dark?" dk":"")+'" title="'+v+' TD">'+(v||"")+'</span>';}).join("")+'</span>';
+};
+function calcNumbers(p){
+  var odds=parseFloat(document.getElementById("td-calc-odds").value);
+  var stake=Math.max(1,parseFloat(document.getElementById("td-calc-stake").value)||50);
+  var valid=Number.isFinite(odds)&&Math.abs(odds)>=100;
+  if(!valid)return {valid:false,odds:odds,stake:stake};
+  var imp=amToProb(odds),dec=amToDec(odds),payout=stake*dec,profit=payout-stake;
+  var edge=(p.chance-imp)*100,ev=(p.chance*profit)-((1-p.chance)*stake),roi=(ev/stake)*100;
+  var b=dec-1,qk=Math.max(0,((p.chance*b-(1-p.chance))/b)*25);
+  return {valid:true,odds:odds,stake:stake,imp:imp,dec:dec,payout:payout,profit:profit,edge:edge,ev:ev,roi:roi,qk:qk};
+}
 function updateCalc(){
   var p=st.selected;if(!p)return;
-  var odds=parseFloat(document.getElementById("td-calc-odds").value);
-  var stake=Math.max(1,parseFloat(document.getElementById("td-calc-stake").value)||100);
-  var valid=Number.isFinite(odds)&&Math.abs(odds)>=100;
+  var r=calcNumbers(p);
+  var logoEl=document.getElementById("td-calc-logo");
+  logoEl.src="/img/nfl/"+encodeURIComponent(p.team)+".png";
   document.getElementById("td-calc-name").textContent=p.player+" ("+p.pos+", "+p.team_nick+")";
   document.getElementById("td-calc-meta").textContent=p.game_label+(p.market!=null?" · Market "+fmtAm(p.market):" · Game-day market posts before kickoff");
   document.getElementById("td-calc-fair").textContent=Math.round(p.chance*100)+"% ("+p.leo_odds+")";
-  if(valid){
-    var imp=amToProb(odds),edge=(p.chance-imp)*100,dec=amToDec(odds),ev=(p.chance*(dec-1)-(1-p.chance))*stake;
-    var b=dec-1,qk=Math.max(0,((p.chance*b-(1-p.chance))/b)*25);
+  if(r.valid){
+    document.getElementById("td-calc-payout").textContent="$"+r.payout.toFixed(2);
+    document.getElementById("td-calc-profit").textContent="+$"+r.profit.toFixed(2)+" profit on $"+r.stake.toFixed(0);
+    document.getElementById("td-calc-imp").textContent="vs "+(r.imp*100).toFixed(1)+"% book implied";
     var eEl=document.getElementById("td-calc-edge"),evEl=document.getElementById("td-calc-ev");
-    eEl.textContent=(edge>=0?"+":"")+edge.toFixed(1)+" pts";
-    eEl.style.color=edge>=0?"#7ee2a8":"#fca5a5";
-    evEl.textContent=(ev>=0?"+$":"-$")+Math.abs(ev).toFixed(2);
-    evEl.style.color=ev>=0?"#7ee2a8":"#fca5a5";
-    document.getElementById("td-calc-kelly").textContent=qk.toFixed(1)+"%";
+    eEl.textContent=(r.edge>=0?"+":"")+r.edge.toFixed(1)+" pts";
+    eEl.style.color=r.edge>=0?"#7ee2a8":"#fca5a5";
+    evEl.textContent=(r.ev>=0?"+$":"-$")+Math.abs(r.ev).toFixed(2)+" EV ("+(r.roi>=0?"+":"")+r.roi.toFixed(1)+"% ROI)";
+    document.getElementById("td-calc-kelly").textContent=r.qk.toFixed(1)+"%";
   }else{
-    document.getElementById("td-calc-edge").textContent="Enter +/-100+";
+    document.getElementById("td-calc-payout").textContent="—";
+    document.getElementById("td-calc-profit").textContent="Enter +/-100+ odds";
+    document.getElementById("td-calc-imp").textContent="—";
+    document.getElementById("td-calc-edge").textContent="—";
     document.getElementById("td-calc-ev").textContent="—";
     document.getElementById("td-calc-kelly").textContent="—";
   }
+  var l5El=document.getElementById("td-calc-l5");
+  l5El.innerHTML=p.l5&&p.l5.length?'<span style="opacity:.72;margin-right:5px">Last 5:</span>'+dotsHtml(p.l5,true):"";
   var bits=[];
-  if(p.games)bits.push(p.tds+" TDs in "+p.games+" GP (scored in "+p.td_games+")");
-  if(p.rz_pg!=null)bits.push(p.rz_pg+" RZ/g ("+(p.i10_pg||0)+" inside-10/g)");
-  if(p.car_pg!=null)bits.push(p.car_pg+" car, "+p.tgt_pg+" tgt/g");
-  if(p.opp_allowed!=null)bits.push(p.opp_nick+" allows "+p.opp_allowed.toFixed(2)+" "+p.pos+" TD/g");
+  if(p.games)bits.push(p.tds+" TDs in "+p.games+" games (scored in "+p.td_games+")");
+  if(p.rz_pg!=null)bits.push(Number(p.rz_pg).toFixed(1)+" red-zone touches/g ("+Number(p.i10_pg||0).toFixed(1)+" inside 10)");
+  var tp=fmtTouchPlain(p);if(tp)bits.push(tp);
+  if(p.opp_allowed!=null)bits.push(p.opp_nick+" allow "+p.opp_allowed.toFixed(2)+" "+p.pos+" TD/g");
   document.getElementById("td-calc-ctx").textContent=bits.join(" · ");
 }
 function openCalc(p){
@@ -329,6 +386,98 @@ function openCalc(p){
   document.getElementById("td-calc-odds").value=defOdds;
   updateCalc();
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function buildPostText(p){
+  var r=calcNumbers(p);
+  var lines=[p.player+" ("+p.team_nick+" "+p.pos+") — Anytime TD Watch ("+p.game_label+")"];
+  var oddsLine="Leo chance: "+Math.round(p.chance*100)+"% (fair "+p.leo_odds+")";
+  if(p.market!=null){var d=Math.round((p.chance-p.market_p)*100);oddsLine+=" vs market "+fmtAm(p.market)+(d>0?" (+"+d+" pts edge)":"");}
+  lines.push(oddsLine);
+  var stats=[];
+  if(p.games)stats.push(p.tds+" TDs in "+p.games+" games (scored in "+p.td_games+")");
+  if(p.rz_pg!=null)stats.push(Number(p.rz_pg).toFixed(1)+" red-zone touches/g ("+Number(p.i10_pg||0).toFixed(1)+" inside the 10)");
+  var tp=fmtTouchPlain(p);if(tp)stats.push(tp);
+  if(stats.length)lines.push(stats.join(" · "));
+  if(r.valid)lines.push("$"+r.stake.toFixed(0)+" at "+fmtAm(r.odds)+" pays $"+r.payout.toFixed(2)+" (+$"+r.profit.toFixed(2)+" profit)");
+  lines.push("Full Week slate + payout calculator: https://ndhorizon.com/nfl/anytime-touchdowns/");
+  return lines.join("\\n\\n");
+}
+function saveSharePng(p){
+  var r=calcNumbers(p);
+  var cv=document.createElement("canvas");cv.width=1200;cv.height=675;
+  var c=cv.getContext("2d");
+  // Navy editorial background + gold top bar
+  c.fillStyle="#1A2535";c.fillRect(0,0,1200,675);
+  var g=c.createLinearGradient(0,0,1200,0);g.addColorStop(0,"#9c7f33");g.addColorStop(0.5,"#C9A84C");g.addColorStop(1,"#E8CF86");
+  c.fillStyle=g;c.fillRect(0,0,1200,10);
+  // Subtle glow
+  var rg=c.createRadialGradient(1050,120,40,1050,120,460);rg.addColorStop(0,"rgba(201,168,76,0.16)");rg.addColorStop(1,"rgba(201,168,76,0)");
+  c.fillStyle=rg;c.fillRect(0,0,1200,675);
+  var rr=function(x,y,w,h,rad,fill,stroke){
+    c.beginPath();c.roundRect(x,y,w,h,rad);
+    if(fill){c.fillStyle=fill;c.fill();}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}
+  };
+  var drawContent=function(logoImg){
+    c.fillStyle="#C9A84C";c.font="800 20px system-ui,-apple-system,sans-serif";
+    c.fillText("LEO BY NEW DAWN HORIZON  ·  NFL ANYTIME TOUCHDOWN",56,64);
+    if(logoImg){
+      c.save();c.beginPath();c.arc(96,144,40,0,Math.PI*2);c.fillStyle="#F5F0E8";c.fill();c.clip();
+      c.drawImage(logoImg,62,110,68,68);c.restore();
+    }
+    var tx=logoImg?156:56;
+    c.fillStyle="#F5F0E8";c.font="800 50px Georgia,serif";c.fillText(p.player,tx,142);
+    c.fillStyle="rgba(245,240,232,0.75)";c.font="600 24px system-ui,-apple-system,sans-serif";
+    c.fillText(p.pos+" · "+p.team_nick+" · "+p.game_label,tx,180);
+    // 3 Hero Stat Cards
+    var shownOdds=r.valid?r.odds:p.market;
+    var oddsLbl=(p.market!=null&&(!r.valid||r.odds===p.market))?"MARKET PRICE":"SPORTSBOOK ODDS";
+    var cards=[
+      {lbl:"LEO TOUCHDOWN CHANCE",val:Math.round(p.chance*100)+"%",sub:"Fair odds "+p.leo_odds,hi:true},
+      {lbl:oddsLbl,val:shownOdds!=null?fmtAm(shownOdds):"Game day",sub:r.valid?("$"+r.stake.toFixed(0)+" pays $"+r.payout.toFixed(2)+" (+$"+r.profit.toFixed(2)+")"):"Updated before kickoff",hi:false},
+      {lbl:"RED-ZONE USAGE",val:p.rz_pg!=null?(Number(p.rz_pg).toFixed(1)+" / g"):"—",sub:p.i10_pg!=null?(Number(p.i10_pg).toFixed(1)+" touches inside 10 / g"):"",hi:false}
+    ];
+    cards.forEach(function(k,i){
+      var x=56+i*372,y=232,w=348,h=186;
+      rr(x,y,w,h,18,k.hi?"rgba(201,168,76,0.14)":"rgba(245,240,232,0.06)",k.hi?"#C9A84C":"rgba(245,240,232,0.15)");
+      c.fillStyle="#C9A84C";c.font="800 16px system-ui,-apple-system,sans-serif";c.fillText(k.lbl,x+24,y+40);
+      c.fillStyle="#F5F0E8";c.font="800 60px system-ui,-apple-system,sans-serif";c.fillText(k.val,x+24,y+116);
+      c.fillStyle="rgba(245,240,232,0.8)";c.font="600 20px system-ui,-apple-system,sans-serif";c.fillText(k.sub,x+24,y+156);
+    });
+    // Season & Last 5 strip
+    rr(56,448,1088,128,16,"rgba(245,240,232,0.05)","rgba(245,240,232,0.12)");
+    c.fillStyle="#F5F0E8";c.font="700 24px system-ui,-apple-system,sans-serif";
+    var s1=(p.games?(p.tds+" TDs in "+p.games+" games (scored in "+p.td_games+")"):"")+(fmtTouchPlain(p)?("  ·  "+fmtTouchPlain(p)):"");
+    c.fillText(s1,84,496);
+    c.fillStyle="rgba(245,240,232,0.75)";c.font="600 21px system-ui,-apple-system,sans-serif";
+    var s2=(p.opp_allowed!=null?(p.opp_nick+" allow "+p.opp_allowed.toFixed(2)+" "+p.pos+" TD/g"):"")+(r.valid?("  ·  Model edge "+(r.edge>=0?"+":"")+r.edge.toFixed(1)+" pts"):"");
+    c.fillText(s2,84,540);
+    // Last 5 dots on right
+    if(p.l5&&p.l5.length){
+      c.fillStyle="rgba(245,240,232,0.7)";c.font="700 16px system-ui,-apple-system,sans-serif";
+      c.fillText("LAST 5 GAMES",952,482);
+      p.l5.forEach(function(v,idx){
+        var cx=968+idx*36,cy=524;
+        c.beginPath();c.arc(cx,cy,14,0,Math.PI*2);
+        c.fillStyle=v?"#C9A84C":"rgba(245,240,232,0.12)";c.fill();
+        if(v){c.fillStyle="#1A2535";c.font="800 16px system-ui,sans-serif";c.fillText(String(v),cx-5,cy+6);}
+      });
+    }
+    // Footer URL
+    c.fillStyle="#C9A84C";c.font="700 22px system-ui,-apple-system,sans-serif";
+    c.fillText("ndhorizon.com/nfl/anytime-touchdowns/",56,634);
+    c.textAlign="right";
+    c.fillStyle="rgba(245,240,232,0.55)";c.font="500 18px system-ui,-apple-system,sans-serif";
+    c.fillText("Independent model · No sportsbook inputs · Info only (21+)",1144,634);
+    c.textAlign="left";
+    var a=document.createElement("a");
+    a.download=p.player.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-td-card.png";
+    a.href=cv.toDataURL("image/png");a.click();
+  };
+  var img=new Image();img.crossOrigin="anonymous";
+  img.onload=function(){drawContent(img);};
+  img.onerror=function(){drawContent(null);};
+  img.src="/img/nfl/"+encodeURIComponent(p.team)+".png";
 }
 function render(){
   var q=st.q.trim().toLowerCase();
@@ -352,19 +501,20 @@ function render(){
   var shown=list.slice(0,60);
   document.getElementById("td-res-count").textContent="Showing "+shown.length+" of "+list.length+" players";
   var body=document.getElementById("td-res-body");
-  if(!shown.length){body.innerHTML='<tr><td colspan="'+(hasRz?8:7)+'" class="dim" style="text-align:center;padding:22px">No players match your filters.</td></tr>';return;}
+  if(!shown.length){body.innerHTML='<tr><td colspan="'+(hasRz?9:8)+'" class="dim" style="text-align:center;padding:22px">No players match your filters.</td></tr>';return;}
   body.innerHTML=shown.map(function(p,idx){
     var diffHtml="";
     if(p.market_p!=null){var d=Math.round((p.chance-p.market_p)*100);diffHtml='<div class="small" style="font-weight:700;color:'+(d>0?"#1f5b39":d<0?"#8f1d1d":"var(--text-dim)")+'">'+(d>0?"+":"")+d+' pts</div>';}
     return '<tr data-ridx="'+idx+'">'
-      +'<td><strong>'+escH(p.player)+'</strong> <span class="dim">'+escH(p.pos)+'</span><div class="dim small">'+escH(p.team_nick)+' '+(p.home?"vs":"at")+' '+escH(p.opp_nick)+'</div></td>'
+      +'<td><span class="td-pl"><img class="td-logo" src="/img/nfl/'+encodeURIComponent(p.team)+'.png" alt="" width="24" height="24" loading="lazy"><span><strong>'+escH(p.player)+'</strong> <span class="dim">'+escH(p.pos)+'</span><div class="dim small">'+escH(p.team_nick)+' '+(p.home?"vs":"at")+' '+escH(p.opp_nick)+'</div></span></span></td>'
       +'<td class="num"><strong>'+Math.round(p.chance*100)+'%</strong> <span class="dim small">'+escH(p.leo_odds)+'</span></td>'
       +'<td class="num">'+(p.market!=null?'<strong>'+escH(fmtAm(p.market))+'</strong>'+diffHtml:'<span class="dim small">game day</span>')+'</td>'
-      +(hasRz?'<td class="num">'+(p.rz_pg!=null?'<strong>'+Number(p.rz_pg).toFixed(1)+'</strong><div class="dim small">'+Number(p.i10_pg||0).toFixed(1)+' i10</div>':'—')+'</td>':"")
-      +'<td class="num hide-sm">'+(p.games?p.tds+'<div class="dim small">'+p.td_games+'/'+p.games+' gp</div>':'—')+'</td>'
-      +'<td class="num hide-sm">'+(p.games?(Number(p.car_pg).toFixed(1)+' c / '+Number(p.tgt_pg).toFixed(1)+' t'):'—')+'</td>'
+      +(hasRz?'<td class="num">'+(p.rz_pg!=null?'<strong>'+Number(p.rz_pg).toFixed(1)+' RZ</strong><div class="dim small">'+Number(p.i10_pg||0).toFixed(1)+' inside 10</div>':'—')+'</td>':"")
+      +'<td class="num hide-sm">'+(p.games?'<strong>'+p.tds+'</strong><div class="dim small">'+p.td_games+'/'+p.games+' gp</div>':'—')+'</td>'
+      +'<td class="hide-sm">'+dotsHtml(p.l5,false)+'</td>'
+      +'<td class="num hide-sm">'+fmtTouch(p)+'</td>'
       +'<td class="num hide-sm">'+(p.opp_allowed!=null?p.opp_allowed.toFixed(2):'—')+'</td>'
-      +'<td class="num"><button type="button" class="td-calc-btn">Calc EV</button></td>'
+      +'<td class="num"><button type="button" class="td-calc-btn">Payout &amp; EV</button></td>'
       +'</tr>';
   }).join("");
   body._shown=shown;
@@ -387,6 +537,14 @@ document.getElementById("td-res-body").addEventListener("click",function(e){
 document.getElementById("td-calc-odds").addEventListener("input",updateCalc);
 document.getElementById("td-calc-stake").addEventListener("input",updateCalc);
 document.getElementById("td-calc-close").addEventListener("click",function(){document.getElementById("td-ev-calc").hidden=true;});
+document.getElementById("td-copy-post").addEventListener("click",function(){
+  if(!st.selected)return;
+  var btn=this,txt=buildPostText(st.selected);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){btn.textContent="Copied!";setTimeout(function(){btn.textContent="Copy Post";},1800);});
+  }else{prompt("Copy this post:",txt);}
+});
+document.getElementById("td-save-png").addEventListener("click",function(){if(st.selected)saveSharePng(st.selected);});
 render();
 })();</script>
 </section>`;
@@ -687,16 +845,31 @@ ${GA_HEAD}
 .td-research-tbl tbody tr{cursor:pointer}.td-research-tbl tbody tr:hover{background:rgba(201,168,76,.09)}
 .td-calc-btn{border:1px solid #1A2535;background:#1A2535;color:#F5F0E8;font-weight:700;font-size:.74rem;padding:4px 10px;border-radius:999px;cursor:pointer}
 .td-calc-btn:hover{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
-.td-calc{background:#1A2535;color:#F5F0E8;border-radius:14px;padding:15px 16px;margin:14px 0 4px;border-top:3px solid #C9A84C}
-.td-calc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.td-calc{background:#1A2535;color:#F5F0E8;border-radius:16px;padding:16px 18px 14px;margin:14px 0 6px;border-top:4px solid #C9A84C;box-shadow:0 8px 24px rgba(26,37,53,.18)}
+.td-calc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.td-calc-who{display:flex;align-items:center;gap:11px;min-width:0}
+.td-calc-logo{width:38px;height:38px;border-radius:50%;background:#F5F0E8;padding:4px;box-sizing:border-box;flex:none;object-fit:contain}
+.td-calc-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.td-share-btn{border:1px solid rgba(245,240,232,.28);background:rgba(245,240,232,.08);color:#F5F0E8;font-weight:700;font-size:.75rem;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.td-share-btn:hover{border-color:#C9A84C;color:#E8CF86}
+.td-share-btn.gold{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-share-btn.gold:hover{background:#E8CF86;border-color:#E8CF86}
 .td-calc-x{border:1px solid rgba(245,240,232,.25);background:transparent;color:#F5F0E8;border-radius:8px;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1;cursor:pointer}
-.td-calc-inputs{display:grid;grid-template-columns:1.1fr .8fr repeat(4,1fr);gap:10px;align-items:end}
-@media (max-width:760px){.td-calc-inputs{grid-template-columns:repeat(2,1fr)}}
-.td-calc-inputs label{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:#C9A84C;font-weight:800;margin-bottom:4px}
-.td-calc-inputs input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:8px;border:1px solid rgba(245,240,232,.25);background:rgba(255,255,255,.08);color:#F5F0E8;font-weight:800;font-size:.95rem}
-.td-calc-stat{background:rgba(245,240,232,.07);border-radius:10px;padding:8px 10px}
-.td-calc-stat .lbl{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(245,240,232,.68)}
-.td-calc-stat strong{display:block;font-size:1rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.td-calc-inputs{display:grid;grid-template-columns:1fr .72fr 1.15fr 1.05fr 1.25fr .85fr;gap:10px;align-items:stretch}
+@media (max-width:860px){.td-calc-inputs{grid-template-columns:repeat(2,1fr)}}
+.td-calc-inputs label{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:#C9A84C;font-weight:800;margin-bottom:5px}
+.td-calc-inputs input{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:9px;border:1px solid rgba(245,240,232,.25);background:rgba(255,255,255,.08);color:#F5F0E8;font-weight:800;font-size:1rem}
+.td-calc-stat{background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.08);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;justify-content:center}
+.td-calc-stat.hi{background:rgba(201,168,76,.15);border-color:rgba(201,168,76,.55)}
+.td-calc-stat .lbl{display:block;font-size:.64rem;text-transform:uppercase;letter-spacing:.07em;color:rgba(245,240,232,.72);font-weight:700}
+.td-calc-stat.hi .lbl{color:#E8CF86}
+.td-calc-stat strong{display:block;font-size:1.12rem;margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.2}
+.td-calc-stat.hi strong{color:#7ee2a8;font-size:1.22rem}
+.td-calc-stat small{display:block;font-size:.71rem;color:rgba(245,240,232,.72);margin-top:3px;line-height:1.25}
+.td-calc-foot{margin-top:12px;border-top:1px solid rgba(245,240,232,.14);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.td-calc-ctx-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.79rem;color:rgba(245,240,232,.82)}
+.td-calc-l5{display:inline-flex;align-items:center}
+.td-calc-brand{display:flex;align-items:center;gap:7px;font-size:.68rem;letter-spacing:.09em;color:#C9A84C;font-weight:700;opacity:.92}
 .td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
 .td-bar span{display:block;height:100%;background:#C9A84C}
 .td-pl{display:flex;gap:8px;align-items:center}.td-pl .td-logo{width:24px;height:24px;flex:none}
@@ -706,7 +879,8 @@ ${GA_HEAD}
 .td-later{font-size:.9rem;color:var(--text-dim);margin:-4px 0 18px;line-height:1.5}
 .td-dots{display:inline-flex;gap:3px}
 .td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
-.td-dot.y{background:#C9A84C;border-color:#C9A84C}
+.td-dot.dk{border-color:rgba(245,240,232,.28);color:rgba(245,240,232,.65)}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
 .td-res{font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .dim{color:var(--text-dim)}
