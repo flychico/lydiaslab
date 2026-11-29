@@ -29,7 +29,7 @@ const VIEW = require("./lib/nba-results-view");
 
 const ROOT = path.join(__dirname, ".."), DIR = path.join(ROOT, "data", "nba"), MDIR = path.join(DIR, "misses");
 const PAGE = path.join(ROOT, "nba", "results", "index.html");
-const VERSION = "20261117";
+const VERSION = "20261129";
 const nyDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
 const num = v => v === "" || v == null || !Number.isFinite(+v) ? null : +v;
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return d; } };
@@ -74,6 +74,17 @@ async function buildMisses(rows, dates) {
     fs.writeFileSync(f, JSON.stringify({ date, built_at: new Date().toISOString(), regulars_checked: !!regs, games }, null, 1) + "\n");
     console.log(`  misses ${date}: ${games.filter(g => g.miss).length} of ${games.length} games missed, ${games.filter(g => g.upset).length} upsets`);
   }
+}
+
+/* Ensemble record (Lynold, 2026-11-28): data/nba/results-ensemble-ledger.csv, graded by grade-nba-results.js on the
+   same games and reads as Leo (single). Leo (single) on the same games is shown beside it. */
+function ensembleDoc() {
+  const rs = readCsv(path.join(DIR, "results-ensemble-ledger.csv")), n = rs.length;
+  const right = k => rs.filter(r => +r[k + "_winner_correct"] === 1).length, avg = k => n ? +(rs.reduce((t, r) => t + +r[k], 0) / n).toFixed(4) : null;
+  const pk = rs.filter(r => r.ens_pick_result), w = pk.filter(r => r.ens_pick_result === "win").length;
+  return { n, from: n ? rs.map(r => r.date).sort()[0] : null, right: right("ens"), single_right: right("leo"), elo_right: right("elo"), eff_right: right("eff"),
+    brier: avg("ens_brier"), single_brier: avg("leo_brier"), miss: n ? +avg("ens_miss").toFixed(2) : null, single_miss: n ? +avg("leo_miss").toFixed(2) : null,
+    picks: { w, l: pk.length - w, p: 0, n: pk.length, units: +pk.reduce((t, r) => t + +r.ens_pick_units, 0).toFixed(2) } };
 }
 
 function buildDoc(rows) {
@@ -128,6 +139,7 @@ function buildDoc(rows) {
       miss_leo: avg(sp.map(r => +r.leo_miss)), miss_line: avg(sp.map(r => +r.line_miss)),
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },
       picks: { ...picks, from: PK.TRACK_FROM } },
+    ensemble: ensembleDoc(),
     learning: { week_of: thisW, order: MISS.ORDER, labels: MISS.LABEL, tally, trend, rule: L.rule || "", tests: L.tests || [], tests_updated: L.updated || "" },
     teams: [...new Set(rows.flatMap(r => [r.away, r.home]))].sort((a, b) => nick(a).localeCompare(nick(b))),
     days

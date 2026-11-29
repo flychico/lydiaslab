@@ -76,6 +76,54 @@ function moneyFields(p, margin, leanSide, leanResult) {
   return o;
 }
 const BOX_DIR = path.join(DIR, "boxscores");
+
+/* Ensemble grading (Lynold, 2026-11-28; lib/nba-ensemble.js). Kept in its own ledger so no graded Leo row is
+   touched. Each game is graded from the same read of record as Leo (single): the prediction-history row whose
+   captured_at is on the Leo ledger row (the published read from 2026-11-24, else the last read before tip).
+   The ensemble's Leo Pick uses the same rule (60%+, better than -230) at that read's price, 1 unit.
+   Under 50 graded calls it is shown as an early read. Leo (single) stays the primary number. */
+const ENS_LEDGER = path.join(DIR, "results-ensemble-ledger.csv");
+const ENS_COLS = ["date", "game_id", "away", "home", "margin", "captured_at", "ens_version",
+  "leo_home_margin", "leo_p_home", "elo_home_margin", "elo_p_home", "eff_home_margin", "eff_p_home", "ens_home_margin", "ens_p_home",
+  "leo_winner_correct", "elo_winner_correct", "eff_winner_correct", "ens_winner_correct",
+  "leo_brier", "elo_brier", "eff_brier", "ens_brier", "leo_miss", "elo_miss", "eff_miss", "ens_miss",
+  "ens_pick_side", "ens_pick_team", "ens_pick_price", "ens_pick_result", "ens_pick_units"];
+const EARLY_N = 50;
+function gradeEnsemble() {
+  const done = new Set(readCsv(ENS_LEDGER).map(r => r.game_id));
+  const hist = new Map(readCsv(HISTORY).map(h => [h.game_id + "|" + h.captured_at, h]));
+  const out = [];
+  for (const r of readCsv(LEDGER)) {
+    if (done.has(r.game_id)) continue;
+    const h = hist.get(r.game_id + "|" + r.captured_at);
+    if (!h || h.ens_p_home === "" || h.ens_p_home == null) continue;
+    const margin = +r.margin, y = margin > 0 ? 1 : 0, o = { date: r.date, game_id: r.game_id, away: r.away, home: r.home, margin, captured_at: r.captured_at, ens_version: h.ens_version };
+    for (const [k, m, p] of [["leo", h.leo_home_margin, h.leo_p_home], ["elo", h.elo_home_margin, h.elo_p_home], ["eff", h.eff_home_margin, h.eff_p_home], ["ens", h.ens_home_margin, h.ens_p_home]]) {
+      o[k + "_home_margin"] = m; o[k + "_p_home"] = p;
+      o[k + "_winner_correct"] = +((+p >= 0.5) === !!y); o[k + "_brier"] = ((+p - y) ** 2).toFixed(4); o[k + "_miss"] = Math.abs(+m - margin).toFixed(2);
+    }
+    if (h.ens_pick_side && h.ens_pick_price !== "") {
+      const side = h.ens_pick_side, res = side === "home" ? (margin > 0 ? "win" : "loss") : (margin < 0 ? "win" : "loss");
+      Object.assign(o, { ens_pick_side: side, ens_pick_team: r[side], ens_pick_price: h.ens_pick_price, ens_pick_result: res, ens_pick_units: PK.units(res, +h.ens_pick_price).toFixed(3) });
+    }
+    out.push(o);
+  }
+  if (!out.length) return;
+  const exists = fs.existsSync(ENS_LEDGER);
+  fs.appendFileSync(ENS_LEDGER, (exists ? "" : ENS_COLS.join(",") + "\n") + out.map(o => ENS_COLS.map(c => String(o[c] ?? "")).join(",")).join("\n") + "\n");
+  console.log(`  ensemble: ${out.length} graded`);
+}
+function ensembleSummary() {
+  const rows = readCsv(ENS_LEDGER), n = rows.length, avg = (k, rs = rows) => rs.length ? rs.reduce((s, r) => s + +r[k], 0) / rs.length : null;
+  const f = (v, d) => v == null ? null : +v.toFixed(d);
+  const pk = rows.filter(r => r.ens_pick_result), pw = pk.filter(r => r.ens_pick_result === "win").length, pu = pk.reduce((t, r) => t + +r.ens_pick_units, 0);
+  const model = k => ({ winner: f(avg(k + "_winner_correct"), 3), brier: f(avg(k + "_brier"), 4), miss: f(avg(k + "_miss"), 2) });
+  return { n, early: n < EARLY_N, label: n < EARLY_N ? `early read, ${n} of ${EARLY_N}` : `${n} graded`, from: rows.length ? rows.map(r => r.date).sort()[0] : null,
+    note: "Ensemble = simple average of Leo (single), the Elo model and the Efficiency model. Graded on the same games and reads as Leo (single). Leo (single) is the primary number.",
+    ensemble: model("ens"), single: model("leo"), elo: model("elo"), eff: model("eff"),
+    picks: { n: pk.length, won: pw, lost: pk.length - pw, units: +pu.toFixed(2), roi: pk.length ? +(pu / pk.length).toFixed(3) : null },
+    by_game: Object.fromEntries(rows.map(r => [r.game_id, { p_home: +r.ens_p_home, home_margin: +r.ens_home_margin, correct: +r.ens_winner_correct, pick_team: r.ens_pick_team || "", pick_result: r.ens_pick_result || "", pick_units: r.ens_pick_units === "" ? null : +r.ens_pick_units }])) };
+}
 const clvPts = (side, open, close) => side && open !== "" && open != null && close !== "" && close != null
   ? (side === "home" ? +open - +close : +close - +open).toFixed(1) : "";
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
@@ -146,8 +194,9 @@ function summarize() {
   };
   const dates = [...new Set(rows.map(r => r.date))].sort();
   const last7 = dates.slice(-7);
+  const ENSUM = ensembleSummary(), ENSG = ENSUM.by_game; delete ENSUM.by_game;
   const doc = {
-    updated_at: new Date().toISOString(), model_version: M.MODEL_VERSION,
+    updated_at: new Date().toISOString(), model_version: M.MODEL_VERSION, ensemble: ENSUM,
     note: "Leo Picks (60%+ and priced better than -230) are a tracked test, not bets. Leans (4+ pts off the spread) ended after " + PK.LEANS_UNTIL + " and stay on the record. Units: 1 unit each at the DraftKings price stored before tip (leans at -110 where no spread price was stored). Picks are counted from " + PK.TRACK_FROM + "; earlier games are shown as a replay. Under 50 graded items is an early read.",
     season: block(rows), last_7_days: block(rows.filter(r => last7.includes(r.date))),
     by_date: dates.map(d => ({ date: d, ...block(rows.filter(r => r.date === d)) })).reverse(),
@@ -156,7 +205,8 @@ function summarize() {
       leo_home_margin: num(r.leo_home_margin), leo_p_home: num(r.leo_p_home), mkt_home_spread: num(r.mkt_home_spread), mkt_p_home: num(r.mkt_p_home),
       leo_winner_correct: +r.leo_winner_correct, lean_side: r.lean_side, lean_line: num(r.lean_line), lean_result: r.lean_result, edge_pts: num(r.edge_pts),
       pick_team: r.pick_team || "", pick_p: num(r.pick_p), pick_price: num(r.pick_price), pick_result: r.pick_result || "", pick_units: num(r.pick_units),
-      pick_replay: !!r.pick_result && r.date < PK.TRACK_FROM, pick_close_price: num(r.pick_close_price), lean_price: num(r.lean_price), lean_units: num(r.lean_units), price_source: r.price_source || ""
+      pick_replay: !!r.pick_result && r.date < PK.TRACK_FROM, pick_close_price: num(r.pick_close_price), lean_price: num(r.lean_price), lean_units: num(r.lean_units), price_source: r.price_source || "",
+      ...(ENSG[r.game_id] ? { ensemble: ENSG[r.game_id] } : {})
     }))
   };
   fs.writeFileSync(path.join(DIR, "results.json"), JSON.stringify(doc, null, 1) + "\n");
@@ -301,6 +351,7 @@ function upgradeLedger() {
     for (const o of out) console.log(`  ${o.away} ${o.away_score} @ ${o.home} ${o.home_score}  Leo ${o.leo_pick} ${o.leo_winner_correct ? "right" : "wrong"}${o.lean_result ? "  lean " + o.lean_result : ""}`);
   }
   await backfill();
+  gradeEnsemble();
   summarize();
   catchUp({ script: __filename, historyFile: HISTORY, ledgerFile: LEDGER, today: nyDate(new Date()), label: "NBA" });
 })().catch(e => { console.error(e); process.exit(1); });

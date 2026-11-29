@@ -33,7 +33,9 @@ const DIR = path.join(ROOT, "data", "nba");
 const HISTORY = path.join(DIR, "prediction-history.csv");
 const HIST_COLS = ["captured_at", "date", "game_id", "kickoff_utc", "away", "home", "leo_home_margin", "leo_p_home",
   "mkt_home_spread", "home_ml", "away_ml", "lean_side", "lean_line", "edge_pts", "home_lost", "away_lost", "home_out", "away_out", "model_version",
-  "home_spread_odds", "away_spread_odds"];   // spread prices added 2026-11-02 for units (DEC-20261102-30)
+  "home_spread_odds", "away_spread_odds",   // spread prices added 2026-11-02 for units (DEC-20261102-30)
+  // Secondary models and the ensemble (Lynold, 2026-11-28; lib/nba-ensemble.js). Leo (single) above is unchanged.
+  "elo_home_margin", "elo_p_home", "eff_home_margin", "eff_p_home", "ens_home_margin", "ens_p_home", "ens_pick_side", "ens_pick_price", "ens_version"];
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba";
 
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
@@ -51,6 +53,7 @@ const PK = require("./lib/nba-picks");   // Leo Pick rule: 60%+ and priced bette
 const URLS = require("./lib/nba-urls");
 const SW = require("./lib/nba-swing");   // day-to-day swing check (HO-0097, NBA-H36): flags only, never picks
 const PUBLIC = require("./lib/nba-public-read");   // the published read is the graded one (Lynold, 2026-11-24)
+const ENS = require("./lib/nba-ensemble");   // Elo model, Efficiency model and the ensemble (Lynold, 2026-11-28)
 const LOCK = require("./lib/nba-pick-lock");   // one price per Leo Pick, locked at the first read that makes it (DEC-20261116-30)   // game page addresses (SEO-09, DEC-20261107-30)
 
 /* New history columns are added once at the end of the header; old rows keep every value and get blanks. */
@@ -60,7 +63,7 @@ function upgradeHistory() {
   if (HIST_COLS.every(c => head.includes(c))) return;
   const rows = lines.slice(1).map(l => { const c = l.split(","); return Object.fromEntries(head.map((k, i) => [k, c[i] ?? ""])); });
   fs.writeFileSync(HISTORY, HIST_COLS.join(",") + "\n" + rows.map(o => HIST_COLS.map(c => String(o[c] ?? "")).join(",")).join("\n") + "\n");
-  console.log("  history: spread price columns added");
+  console.log("  history: new columns added (" + HIST_COLS.filter(c => !head.includes(c)).join(", ") + ")");
 }
 
 async function getJson(url, tries = 3) {
@@ -164,6 +167,14 @@ function readHistory() {
       PR = P.rate(tg.filter(g => g.date < DATE), [...new Set([...Object.keys(pm.priors.off || {}), ...slate.flatMap(g => [g.home, g.away])])].sort(), pm.priors);
     }
   } catch (e) { console.log("Projected score skipped: " + e.message); }
+  // Secondary models (Lynold, 2026-11-28): Elo and efficiency state from this season's finals. Shown and graded
+  // beside Leo (single); never changes Leo's number or pick. A failure here never blocks the card.
+  let ENSM = null, ENS_STATE = null;
+  try {
+    ENSM = JSON.parse(fs.readFileSync(path.join(DIR, "ensemble-model.json"), "utf8"));
+    if (ENSM.season !== season) throw new Error(`ensemble-model.json is for ${ENSM.season}, card is ${season}`);
+    ENS_STATE = ENS.liveState(ENSM, games, await ENS.loadPossessions(season), DATE);
+  } catch (e) { ENSM = null; console.log("Secondary models skipped: " + e.message); }
   const inj = await injuries();
   const weight = s => model.status_weight[s] ?? (s.includes("out") ? 1 : 0.4);
   const statusOf = p => inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team);
@@ -215,6 +226,14 @@ function readHistory() {
     f.lost_d = miss.home.lost - miss.away.lost;
     const { margin, p_home } = M.predict(model, f);
     const mk = g.market && g.market.home_spread != null ? g.market : null;
+    // Leo (single), the Elo model, the Efficiency model and their average. Same injury input as Leo. The ensemble's
+    // own Leo Pick uses the same rule (60%+, better than -230, no Mondays) at this read's price; it is graded apart.
+    let models = null;
+    if (ENSM) try {
+      models = ENS.liveModels(ENSM, ENS_STATE, model.coef.lost_d, g, f, { home_margin: margin, p_home });
+      if (!EARLY) { const ep = PK.pick({ p_home: models.ensemble.p_home, home_ml: g.market && g.market.home_ml, away_ml: g.market && g.market.away_ml, home: g.home, away: g.away, date: DATE });
+        models.ensemble.pick = ep ? { side: ep.side, team: ep.team, p: +ep.p.toFixed(4), price: ep.price, ok: ep.ok, why: ep.why } : null; }
+    } catch (e) { models = null; console.log(`Secondary models skipped on ${g.game_id}: ${e.message}`); }
     const edge = mk ? margin - (-mk.home_spread) : null;
     let lean = null;
     // Leans ended after PK.LEANS_UNTIL (Lynold, 2026-11-11). The gap (edge_pts) is still saved for study.
@@ -234,7 +253,7 @@ function readHistory() {
         rating: { home: r1(r[g.home]), away: r1(r[g.away]), home_court: r1(hca) },
         rest: { home: rest.home.rest, away: rest.away.rest }, back_to_back: { home: rest.home.b2b, away: rest.away.b2b },
         missing: { home: named("home"), away: named("away") }, lost: { home: r1(miss.home.lost), away: r1(miss.away.lost) },
-        edge_pts: r1(edge), lean, parts,
+        edge_pts: r1(edge), lean, parts, ...(models ? { models } : {}),
         projected: PR ? (() => { const t = P.project(PR, g.home, g.away).total; return { total: Math.round(t), home: Math.round((t + margin) / 2), away: Math.round((t - margin) / 2) }; })() : null
       }
     };
@@ -243,7 +262,7 @@ function readHistory() {
     else if (PUB) {
       // Published read (Lynold, 2026-11-24, lib/nba-public-read.js): the card keeps the winner, chance and pick
       // that went out in the posts and emails. This read is kept as information only.
-      game.latest = { captured_at: now, p_home: game.leo.p_home, home_margin: game.leo.home_margin, home_spread: game.leo.home_spread, missing: game.leo.missing };
+      game.latest = { captured_at: now, p_home: game.leo.p_home, home_margin: game.leo.home_margin, home_spread: game.leo.home_spread, missing: game.leo.missing, ...(models ? { models } : {}) };
       game.leo = PUB.leo; game.public_at = PUB.captured_at;
     }
     else { let pk = LOCK.apply(DATE, g.game_id, PK.pickForGame(game), { ignoreHold: true, ignoreGate: true });
@@ -280,7 +299,11 @@ function readHistory() {
       home_lost: miss.home.lost.toFixed(2), away_lost: miss.away.lost.toFixed(2),
       home_out: miss.home.missing.filter(p => p.weight >= 1).length, away_out: miss.away.missing.filter(p => p.weight >= 1).length,
       model_version: model.model_version,
-      home_spread_odds: mk ? mk.home_spread_odds ?? "" : "", away_spread_odds: mk ? mk.away_spread_odds ?? "" : ""
+      home_spread_odds: mk ? mk.home_spread_odds ?? "" : "", away_spread_odds: mk ? mk.away_spread_odds ?? "" : "",
+      ...(models ? { elo_home_margin: models.elo.home_margin, elo_p_home: models.elo.p_home, eff_home_margin: models.eff.home_margin, eff_p_home: models.eff.p_home,
+        ens_home_margin: models.ensemble.home_margin, ens_p_home: models.ensemble.p_home,
+        ens_pick_side: models.ensemble.pick && models.ensemble.pick.ok ? models.ensemble.pick.side : "", ens_pick_price: models.ensemble.pick && models.ensemble.pick.ok ? models.ensemble.pick.price : "",
+        ens_version: models.version } : {})
     });
   }
 

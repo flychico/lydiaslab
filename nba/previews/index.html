@@ -49,6 +49,8 @@
 .b-flag { background:rgba(207,34,46,.12); color:var(--danger,#cf222e); }
 .wbar { height:7px; border-radius:999px; overflow:hidden; display:flex; background:var(--bg-elev); margin:9px 0 4px; }
 .wbar i { display:block; height:100%; }
+.ens-line { font-size:.78rem; font-weight:700; margin:2px 0 0; }
+.ens-line span { font-weight:400; color:var(--text-dim); }
 @media (max-width:760px){ .pick-grid{grid-template-columns:1fr;} }
 .why{border-top:1px solid var(--border);margin-top:10px;padding-top:8px;color:var(--text-dim);font-size:.82rem;line-height:1.5}
 .pick-card a.more{display:block;margin-top:10px;font-weight:700;font-size:.85rem}
@@ -104,6 +106,7 @@ details.rules p{font-size:.9rem;line-height:1.55;margin:10px 0 0;color:var(--tex
 <script src="/scripts/lib/nba-why.js?v=20261111c"></script>
 <script src="/scripts/lib/nba-picks.js?v=20261125"></script>
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>
+<script src="/scripts/lib/nba-models-view.js?v=20261129"></script>
 <script src="/scripts/lib/nba-signup-box.js?v=20261124"></script>
 <script src="/js/leo-cta.js"></script>
 <script>
@@ -190,6 +193,7 @@ let MODEL=null;
       '<span class="badges">'+(PT&&PT.ok?'<span class="badge b-pick">'+esc(PT.badge)+'</span>':'')+(!(PT&&PT.ok)&&1?'<span class="badge b-pass">No call</span>':'')+'</span></div>'+
       '<div class="pick-body">'+row("away",L.p_away)+row("home",L.p_home)+
       '<div class="wbar"><i style="width:'+(L.p_away*100).toFixed(1)+'%;background:var(--accent)"></i><i style="width:'+(L.p_home*100).toFixed(1)+'%;background:var(--accent2)"></i></div>'+
+      (window.NBA_MODELS&&NBA_MODELS.models(g)?'<div class="ens-line">'+esc(NBA_MODELS.cardLine(g))+' <span>(average of Leo and two more models)</span></div>':'')+
       '<div class="market-grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">'+
         '<div class="market-box rating"><span class="market-label">Leo spread</span><span class="market-value">'+esc(fav(g,(window.NBA_WHY&&NBA_WHY.leoLine)?NBA_WHY.leoLine(g):L.home_spread))+'</span><span class="market-sub">Leo\'s favorite, by</span></div>'+
         '<div class="market-box"><span class="market-label">DraftKings</span><span class="market-value">'+esc(fav(g,mk.home_spread))+'</span><span class="market-sub">'+(mk.p_home!=null?"market "+esc(g.home)+" "+pct(mk.p_home):"")+'</span></div>'+

@@ -101,6 +101,8 @@ function boxBlock(g, res) {
   return `<h2 id="box">${esc(URLS.nick(g.away, g.away_name))} vs ${esc(URLS.nick(g.home, g.home_name))} box score</h2><p class="dim">${eb ? "ESPN box score." : "From ESPN box score files."} <a href="${HOW}#players">Tags show who Leo counted.</a></p>${side("away")}${side("home")}`;
 }
 
+const MV = require("./lib/nba-models-view");   // Models section (Lynold, 2026-11-28)
+const ENS_REC = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, "results.json"), "utf8")).ensemble || null; } catch (e) { return null; } })();
 const MODEL = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, "model.json"), "utf8")); } catch (e) { return {}; } })();
 function whyBlock(g) {
   const w = WHY.why(g, { lostCoef: MODEL.coef && MODEL.coef.lost_d, leanPts: MODEL.lean_edge_pts });
@@ -305,6 +307,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
 .nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
 .nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+${MV.CSS}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
 ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||GEN||undefined,faq:FAQ})}
@@ -334,10 +337,11 @@ ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,titl
   ${!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : ""}
   ${lede.length ? `<p class="lede">${lede.slice(0, lede.indexOf(null)).map(esc).join(" ")}</p><p class="lede2">${lede.slice(lede.indexOf(null) + 1).map(esc).join(" ")}</p>` : ""}
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a></p>
-  ${SEO.jumpBar([["pick", "Pick"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, ["why", "Why"], ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], ["h2h", "Head to head"], ["faq", "FAQ"]])}
+  ${SEO.jumpBar([["pick", "Pick"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, ["why", "Why"], MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], ["h2h", "Head to head"], ["faq", "FAQ"]])}
   ${boxBlock(g, res)}
   ${whyBlock(g)}
   ${partsTable(g)}
+  ${MV.section(g, { name: c => URLS.nick(c, c === g.home ? g.home_name : g.away_name), record: ENS_REC, results: "/nba/results/#ensemble", how: HOW })}
 
   <h2 id="injuries">${esc(NA)} vs ${esc(NH)} injury report</h2>
   <p class="dim">As of Leo&rsquo;s read. <a href="${HOW}#injuries">How Leo counts injuries</a></p>

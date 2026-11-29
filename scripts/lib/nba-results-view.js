@@ -81,6 +81,21 @@ function make(nick) {
 
   function tiles(items) { return '<section class="rec-row">' + items.map(([l, b, s]) => '<div class="rec"><span class="lab">' + l + '</span><span class="big">' + b + '</span><span class="beat">' + s + "</span></div>").join("") + "</section>"; }
 
+  /* Ensemble record (Lynold, 2026-11-28): its own tiles, never mixed into Leo's record. Early read until 50 graded calls. */
+  function ensemble(doc) {
+    const E = doc.ensemble;
+    if (!E) return "";
+    const early = E.n < 50 ? "Early read, " + E.n + " of 50." : E.n + " graded.";
+    const head = '<h2 class="sub-h" id="ensemble" style="margin:18px 0 8px">Ensemble record</h2>' +
+      '<p class="sec-p">The ensemble is the simple average of three models: Leo (single), an Elo model and an Efficiency model, each read at the same time with the same injury report. It is graded on its own, on the same games as Leo. Leo (single) stays the number every Leo Pick is made from.</p>';
+    if (!E.n) return head + '<p class="sec-p">No graded calls yet. The first ensemble reads are graded the morning after they go out.</p>';
+    return head + tiles([
+      ["Ensemble winner right", E.right + " of " + E.n, "Leo (single) " + E.single_right + " of " + E.n + " on the same games. " + early],
+      ["Ensemble picks", E.picks.n ? rec(E.picks) : "0-0", E.picks.n ? u(E.picks.units) + " units. Same rule: 60% or more, better than -230." : "Same rule as Leo Picks: 60% or more, better than -230"],
+      ["Average miss", E.miss != null ? E.miss + " pts" : "n/a", "Leo (single) " + (E.single_miss != null ? E.single_miss + " pts" : "n/a")]
+    ]);
+  }
+
   function learning(doc) {
     const L = doc.learning, T = L.tally;
     const rows = L.order.map(r => "<tr><td><span class=\"reason r-" + r + '">' + esc(L.labels[r]) + '</span><span class="help">' + esc(REASON_HELP[r] || "") + '</span></td><td data-l="This week">' + (T.this_week[r] || 0) + '</td><td data-l="Last week">' + (T.last_week[r] || 0) + '</td><td data-l="Season">' + (T.season[r] || 0) + "</td></tr>").join("");
@@ -115,6 +130,7 @@ function make(nick) {
         ["Winner right", S.games ? S.right + " of " + S.games : "0", "DraftKings favorite " + S.mkt_right + " of " + S.mkt_games]
       ]) +
       '<p class="sec-p">A <b>Leo Pick</b> is a team Leo gives 60% or more to win at a price better than -230, one unit each at the price locked when Leo makes the pick. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +
+      (team || date ? "" : ensemble(doc)) +
       filters +
       (blocks.length ? blocks[0] + (team || date ? "" : (opts.signup || "")) + blocks.slice(1).join("") : '<div class="score-empty">No graded games for this filter.</div>') +
       (limited ? '<p class="more"><button class="chip-reset" type="button" onclick="showAll()">Show earlier days (' + (days.length - STATIC_DAYS) + " more)</button></p>" : "") +

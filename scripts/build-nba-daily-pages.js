@@ -34,6 +34,7 @@ const monthDay = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { m
 const tip = iso => iso ? new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" : "";
 const pct = p => `${Math.round(p * 100)}%`;
 const URLS = require("./lib/nba-urls");   // same address as the game page (SEO-09)
+const MV = require("./lib/nba-models-view");   // ensemble beside Leo's number (Lynold, 2026-11-28)
 const SW = require("./lib/nba-swing");   // "Depends on <player>" line (HO-0097)
 const gameUrl = g => g.url || URLS.gamePath(g);
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return null; } };
@@ -96,6 +97,7 @@ function card(g, r) {
       <h3 class="nc-h"><a href="${gameUrl(g)}">${esc(g.away_name)} at ${esc(g.home_name)}</a></h3>
       ${team("away")}${team("home")}
       <div class="nc-bar"><i style="width:${pa}%"></i></div>
+      ${MV.models(g) ? `<p class="nc-ens">${esc(MV.cardLine(g, c => nick(c === g.home ? g.home_name : g.away_name)))} <span>(average of Leo and two more models)</span></p>` : ""}
       <div class="nc-boxes">${box("Leo spread", LS == null ? "n/a" : nk(WHY.favLine(g, LS)), "Leo's favorite, by", true)}${box("DraftKings", mk.home_spread == null ? "no line" : nk(WHY.favLine(g, mk.home_spread)), mk.p_home != null ? `market ${nick(g.home_name)} ${pct(mk.p_home)}` : "")}${CB ? box("Call", nk(CB.value), nk(CB.sub)) : ""}</div>
       ${PT ? `<p class="nc-pick${isPick ? " on" : ""}">${esc(nk(PT.line))}</p>` : ""}
       ${!done && SW.line(g) ? `<p class="nc-dep">${esc(nk(SW.line(g)))}</p>` : ""}
@@ -168,6 +170,7 @@ ${GA_HEAD}
 .nc-moved{margin:10px 0 0;padding:6px 10px;border-left:3px solid var(--gold,#C9A84C);font-size:.88rem;line-height:1.45}
 .nc-dep{margin:10px 0 0;border-left:3px solid var(--gold,#C9A84C);padding:2px 0 2px 10px;font-size:.9rem}
 .nc-cmp{margin:12px 0 0;font-size:.9rem}
+.nc-ens{margin:6px 0 10px;font-size:.8rem;font-weight:700}.nc-ens span{font-weight:400;color:var(--text-dim)}
 .nc-why{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.88rem;line-height:1.55}
 .nc-final{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--bg);font-size:.9rem}
 .nc-final .ok{color:var(--good);font-weight:800}.nc-final .no{color:var(--danger);font-weight:800}

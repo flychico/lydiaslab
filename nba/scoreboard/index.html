@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/css/scoreboard.css">
 <style>
 /* Scoped here: style.css and scoreboard.css are shared with MLB and NFL. */
+.prob-line.ens-line{font-weight:700;color:var(--text);}
 .lean-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;
   background:rgba(47,110,74,.12);border:1px solid rgba(47,110,74,.4);color:var(--good);white-space:nowrap;}
 .out-list{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--border);font-size:.8rem;color:var(--text-dim);line-height:1.5;}
@@ -74,6 +75,7 @@
 <script src="/scripts/lib/nba-why.js?v=20261111c"></script>
 <script src="/scripts/lib/nba-picks.js?v=20261125"></script>
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>
+<script src="/scripts/lib/nba-models-view.js?v=20261129"></script>
 <script>
 renderNav("/nba/scoreboard/"); renderFooter();
 const pick = document.getElementById("date-pick"), gamesEl = document.getElementById("games"), statusEl = document.getElementById("status"), kpisEl = document.getElementById("kpis");
@@ -165,7 +167,9 @@ function card(g) {
     '<div class="card-top"><div class="game-meta"><span class="game-time">' + tip(g.tip_utc) + '</span><span class="game-venue">' + esc(g.venue || "") + '</span></div>' +
     '<div class="card-top-badges">' + (PT && PT.ok ? '<span class="lean-badge">' + esc(PT.badge) + "</span> " : "") + statusBadge(g, res) + "</div></div>" +
     '<div class="teams">' + teamRow(g, "away") + teamRow(g, "home") + "</div>" +
-    '<div class="prob-compare"><div class="prob-line"><span>Leo win chance</span><span>' + esc(g.away) + " " + pct(L.p_away) + " · " + esc(g.home) + " " + pct(L.p_home) + '</span></div><div class="prob-track"><div class="prob-away" style="width:' + (L.p_away * 100).toFixed(1) + '%"></div><div class="prob-home" style="width:' + (L.p_home * 100).toFixed(1) + '%"></div></div></div>' +
+    '<div class="prob-compare"><div class="prob-line"><span>Leo win chance</span><span>' + esc(g.away) + " " + pct(L.p_away) + " · " + esc(g.home) + " " + pct(L.p_home) + '</span></div><div class="prob-track"><div class="prob-away" style="width:' + (L.p_away * 100).toFixed(1) + '%"></div><div class="prob-home" style="width:' + (L.p_home * 100).toFixed(1) + '%"></div></div>' +
+      // Ensemble beside Leo's number (Lynold, 2026-11-28). Leo (single) stays the main number.
+      (window.NBA_MODELS && NBA_MODELS.models(g) ? '<div class="prob-line ens-line"><span>Ensemble</span><span>' + esc(g.away) + " " + pct(1 - L.models.ensemble.p_home) + " · " + esc(g.home) + " " + pct(L.models.ensemble.p_home) + "</span></div>" : "") + "</div>" +
     '<div class="market-grid">' +
       '<div class="market-box rating"><span class="market-label">Leo spread</span><span class="market-value">' + esc(leoLine) + '</span><span class="market-sub">Leo\'s favorite, by</span></div>' +
       '<div class="market-box"><span class="market-label">DraftKings</span><span class="market-value">' + esc(mkLine) + '</span><span class="market-sub">' + (mk.p_home != null ? "Market " + esc(g.home) + " " + pct(mk.p_home) : "") + "</span></div>" +
