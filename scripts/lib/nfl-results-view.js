@@ -85,6 +85,20 @@ function records(tracker, review) {
   return { now, older, extra };
 }
 
+/* ---- the ensemble (leo-nfl-ens-v1, Lynold Nov 28) ------------------------
+   Graded on its own (data/nfl/ensemble-record.json, scripts/lib/nfl-ensemble-grade.js)
+   from the same frozen reads; the tiles above stay Leo (single)'s record. */
+function ensemble(E) {
+  const head = '<span class="ens-h">Ensemble: the average of Leo (single), the Elo model and the efficiency model</span>';
+  if (!E || !E.games) return head + tile("Ensemble calls", "None yet", "graded from its first frozen read, under Leo&rsquo;s call rules");
+  const t = (label, o) => { const n = o.w + o.l + o.p; return tile(label, n ? rec(o.w, o.l, o.p) : "None yet", esc(E.label)); };
+  const p = x => x == null ? "n/a" : Math.round(100 * x) + "%";
+  const f = x => x == null ? "n/a" : x.toFixed(1);
+  return head + t("Ensemble moneyline", E.moneyline) + t("Ensemble spread", E.spread) +
+    tile("Ensemble winners, " + E.games + " games", p(E.ensemble.winner_right),
+      "Leo (single) <b>" + p(E.single_same_games.winner_right) + "</b> on the same games &middot; margin miss " + f(E.ensemble.margin_miss) + " vs " + f(E.single_same_games.margin_miss));
+}
+
 /* ---- What Leo is learning ---------------------------------------------- */
 function learning(review, tests) {
   const T = review.tally, weeks = review.weeks.slice().sort((a, b) => Number(a) - Number(b));
@@ -267,7 +281,7 @@ function signup() {
 }
 
 const signupBox = () => '<section class="nfl-signup" aria-label="Free card by email">' + signup() + '</section>';
-const api = { signupBox, records, learning, weekSection, weekList, main, weekSlug, longDate, signup, REASON, REASON_HELP };
+const api = { signupBox, ensemble, records, learning, weekSection, weekList, main, weekSlug, longDate, signup, REASON, REASON_HELP };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NFL_RESULTS = api;
 })();

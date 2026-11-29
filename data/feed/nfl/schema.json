@@ -152,6 +152,48 @@
    "type": "string",
    "unit": "",
    "meaning": "Version of Leo's win chance model that made the read."
+  },
+  {
+   "name": "elo_win_prob_home",
+   "type": "number",
+   "unit": "probability 0 to 1",
+   "meaning": "Elo model (team Elo plus starting quarterback Elo): the home team's chance to win."
+  },
+  {
+   "name": "elo_margin_home",
+   "type": "number",
+   "unit": "points",
+   "meaning": "Elo model's expected margin, positive means the home team."
+  },
+  {
+   "name": "eff_win_prob_home",
+   "type": "number",
+   "unit": "probability 0 to 1",
+   "meaning": "Efficiency model (recent play by play efficiency, starting quarterback, home field, rest): the home team's chance to win."
+  },
+  {
+   "name": "eff_margin_home",
+   "type": "number",
+   "unit": "points",
+   "meaning": "Efficiency model's expected margin, positive means the home team."
+  },
+  {
+   "name": "ens_win_prob_home",
+   "type": "number",
+   "unit": "probability 0 to 1",
+   "meaning": "Ensemble: the average of Leo's win chance, the Elo model and the efficiency model, for the home team."
+  },
+  {
+   "name": "ens_margin_home",
+   "type": "number",
+   "unit": "points",
+   "meaning": "Ensemble: the average of the three expected margins, positive means the home team."
+  },
+  {
+   "name": "ens_model_version",
+   "type": "string",
+   "unit": "",
+   "meaning": "Version of the ensemble that made the read. Leo's own columns above stay the primary read."
   }
  ]
 }

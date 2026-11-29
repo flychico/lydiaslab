@@ -50,13 +50,16 @@ const COLS = [
   "away_exp_points","home_exp_points","roof_adj","wind_adj","over_prob","cover_prob",
   // The Tuesday spread lock (scripts/lib/nfl-spread-lock.js, from the 2026-11-25 games). Added 2026-11-22 at the
   // end so older rows keep their layout; record() widens the header once.
-  "spread_lock_status","spread_lock_side","spread_lock_line","spread_lock_reason","spread_lock_at"
+  "spread_lock_status","spread_lock_side","spread_lock_line","spread_lock_reason","spread_lock_at",
+  // Secondary models and the ensemble (scripts/lib/nfl-ensemble.js, Lynold Nov 28). Added at the end, same
+  // widening as the lock columns. Leo (single) is still model_prob / exp_margin above; these never replace it.
+  "ens_model","elo_home_prob","elo_margin","eff_home_prob","eff_margin","ens_home_prob","ens_margin","ens_pick","ens_prob","ens_price"
 ];
 
 // The values whose change constitutes a new prediction. Anything derived from
 // these (edge, value_side) is along for the ride.
 const VALUES = ["pick","model_prob","raw_model_prob","proj_total","proj_spread","market_prob","price",
-                "away_rating","home_rating","spread_lock_status"];
+                "away_rating","home_rating","spread_lock_status","ens_home_prob","ens_margin"];
 
 /*
   gameday + a "HH:MM" Eastern gametime -> a real UTC instant.
@@ -125,7 +128,10 @@ function record(dir, picks) {
     roof_adj: g.roof_adj ?? "", wind_adj: g.wind_adj ?? "",
     over_prob: g.over_prob ?? "", cover_prob: g.cover_prob ?? "",
     spread_lock_status: g.spread_lock_status ?? "", spread_lock_side: g.spread_lock_side ?? "",
-    spread_lock_line: g.spread_lock_line ?? "", spread_lock_reason: g.spread_lock_reason ?? "", spread_lock_at: g.spread_lock_at ?? ""
+    spread_lock_line: g.spread_lock_line ?? "", spread_lock_reason: g.spread_lock_reason ?? "", spread_lock_at: g.spread_lock_at ?? "",
+    ens_model: g.ens_model ?? "", elo_home_prob: g.elo_home_prob ?? "", elo_margin: g.elo_margin ?? "",
+    eff_home_prob: g.eff_home_prob ?? "", eff_margin: g.eff_margin ?? "", ens_home_prob: g.ens_home_prob ?? "",
+    ens_margin: g.ens_margin ?? "", ens_pick: g.ens_pick ?? "", ens_prob: g.ens_prob ?? "", ens_price: g.ens_price ?? ""
   };});
   widenHeader(path.join(dir, "prediction-history.csv"));
   return appendObservations(path.join(dir, "prediction-history.csv"), COLS, rows,
@@ -195,7 +201,10 @@ function frozenPredictions(file, date) {
     exp_margin: num(r.exp_margin),
     status: "frozen", total_status: "frozen", spread_status: "frozen",
     spread_lock_status: r.spread_lock_status || "", spread_lock_side: r.spread_lock_side || "",
-    spread_lock_line: num(r.spread_lock_line), spread_lock_reason: r.spread_lock_reason || "", spread_lock_at: r.spread_lock_at || ""
+    spread_lock_line: num(r.spread_lock_line), spread_lock_reason: r.spread_lock_reason || "", spread_lock_at: r.spread_lock_at || "",
+    ens_model: r.ens_model || "", elo_home_prob: num(r.elo_home_prob), elo_margin: num(r.elo_margin),
+    eff_home_prob: num(r.eff_home_prob), eff_margin: num(r.eff_margin), ens_home_prob: num(r.ens_home_prob),
+    ens_margin: num(r.ens_margin), ens_pick: r.ens_pick || "", ens_prob: num(r.ens_prob), ens_price: num(r.ens_price)
   }));
   out._skippedAfterKickoff = afterKick;
   return out;

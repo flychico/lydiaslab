@@ -1,0 +1,68 @@
+{
+  "model_version": "leo-nfl-ens-v1",
+  "elo_version": "leo-nfl-elo-v1",
+  "eff_version": "leo-nfl-eff-v1",
+  "trained_at": "2026-11-29T04:30:39.792Z",
+  "elo": {
+    "K": 20,
+    "HFA": 48,
+    "START": 1500,
+    "TEAM_REVERT": 0.3333333333333333,
+    "QB_REVERT": 0.25,
+    "QB_NEW": 1450,
+    "FROM": 2005,
+    "a": 0.71,
+    "scale": 32.306,
+    "fitted_games": 4175,
+    "fitted_seasons": [
+      2010,
+      2025
+    ]
+  },
+  "eff": {
+    "DECAY": 0.85,
+    "LAST_SEASON_W": 0.5,
+    "MAX_GAMES": 16,
+    "SHRINK_PLAYS": 120,
+    "REST_CAP": 14,
+    "LAMBDA": 1,
+    "features": [
+      "epa_off_d",
+      "epa_def_d",
+      "sr_off_d",
+      "sr_def_d",
+      "pace_d",
+      "qb_diff",
+      "home",
+      "rest_d"
+    ],
+    "beta": [
+      10.647897622796236,
+      -28.060990465230557,
+      56.686094535041505,
+      -8.274683018068362,
+      -0.056813332813953094,
+      1.5163721600062263,
+      1.5955288030965953,
+      0.07909111381083761
+    ],
+    "coefficients": {
+      "epa_off_d": 10.647897622796236,
+      "epa_def_d": -28.060990465230557,
+      "sr_off_d": 56.686094535041505,
+      "sr_def_d": -8.274683018068362,
+      "pace_d": -0.056813332813953094,
+      "qb_diff": 1.5163721600062263,
+      "home": 1.5955288030965953,
+      "rest_d": 0.07909111381083761
+    },
+    "resid_sd": 13.134,
+    "fitted_games": 2119,
+    "fitted_seasons": [
+      2018,
+      2025
+    ]
+  },
+  "evidence": "data/nfl/backtest-ensemble.json",
+  "note": "No sportsbook number is an input. Leo (single) is unchanged and stays the primary number."
+}

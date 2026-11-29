@@ -107,6 +107,15 @@ function callsOf(m) {
   return CALLS.current(g.calls || CALLS.calls({ ...g, away: m.away, home: m.home, model_prob: g.prob }), g);
 }
 const MK = { ml: "Moneyline", spread: "Spread", total: "Total" };
+// The ensemble (leo-nfl-ens-v1) next to Leo: the average of Leo (single), the Elo
+// model and the efficiency model, from the same frozen read. Leo stays primary.
+function ensLine(m) {
+  const E = m.leo && m.leo.game && m.leo.game.models && m.leo.game.models.ensemble;
+  if (!E || E.home_prob == null || E.margin == null) return "";
+  const side = E.home_prob >= 0.5 ? m.home : m.away, mg = E.margin;
+  const margin = mg === 0 ? "level" : `${TEAMS.nick(mg > 0 ? m.home : m.away)} by ${Math.abs(mg)}`;
+  return `<p class="wc-ens"><span class="wc-k">Ensemble</span> <b>${esc(TEAMS.nick(side))} ${pct(Math.max(E.home_prob, 1 - E.home_prob))}</b> &middot; ${esc(margin)} <span class="wc-ens-tag">early read</span></p>`;
+}
 function gameCard(m) {
   const g = m.leo && m.leo.game, F = m.final_report;
   const final = F && F.away_score != null && F.home_score != null;
@@ -142,6 +151,7 @@ function gameCard(m) {
     ${side(m.away)}
     ${side(m.home)}
     ${pHome != null ? `<div class="wc-bar" role="img" aria-label="Leo win chance: ${esc(TEAMS.nick(m.away))} ${pct(1 - pHome)}, ${esc(TEAMS.nick(m.home))} ${pct(pHome)}"><i style="width:${Math.round((1 - pHome) * 100)}%;background:${ac}"></i><i style="width:${100 - Math.round((1 - pHome) * 100)}%;background:${hc}"></i></div>` : '<p class="dim small">No pre-game read yet.</p>'}
+    ${ensLine(m)}
     ${C ? `<div class="wc-boxes">${box("ml")}${box("spread")}${box("total")}</div>` : ""}
     ${why || miss ? `<p class="wc-why">${esc(why)}${esc(miss)}</p>` : ""}
     <a class="btn wc-btn" href="${esc(m.url)}">Full game page &rarr;</a>
@@ -315,6 +325,7 @@ ${GA_HEAD}
 .wc-s{color:var(--text-dim);font-size:.74rem;line-height:1.3}
 .wc-tag{font-weight:800}.wc-tag.ok{color:var(--good)}.wc-tag.no{color:var(--danger)}
 .wc-why{margin:0;font-size:.9rem;line-height:1.5}
+.wc-ens{margin:0;font-size:.82rem;color:var(--text-dim);font-variant-numeric:tabular-nums}.wc-ens b{color:var(--text)}.wc-ens .wc-k{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.62rem}.wc-ens-tag{font-size:.62rem;border:1px solid var(--border);border-radius:999px;padding:1px 7px;margin-left:4px}
 .wc-btn{align-self:stretch;text-align:center;margin-top:auto}
 .wc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .wc-tile{border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:.8rem}.wc-tile b{font-size:1.4rem}

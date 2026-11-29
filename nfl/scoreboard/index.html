@@ -41,6 +41,10 @@
 .td-top{margin:8px 0 0;color:var(--muted,#666)}
 .td-top b{color:var(--text,inherit)}
 .td-top .hit{color:var(--good,#1a7f37);font-weight:700}
+.ens-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--text-dim);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.ens-line .ens-k{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.64rem}
+.ens-line span:nth-child(2){color:var(--text);font-weight:700}
+.ens-line .ens-tag{font-size:.64rem;border:1px solid var(--border);border-radius:999px;padding:1px 7px}
 </style>
 </head>
 <body>
@@ -284,6 +288,15 @@ function callsGrid(g, leo, isFinal, as, hs){
     (C.total&&C.total.info?'<div class="market-box total"><span class="market-label">Leo total</span><span class="market-value">'+escapeHtml(String(leo.proj_total==null?"n/a":leo.proj_total))+'</span><span class="market-sub">'+(leo.total_line!=null&&leo.total_line!==""?"line "+escapeHtml(String(leo.total_line))+", ":"")+'information</span></div>':box("total","Total",C.total,"total","Leo "+leo.proj_total))+
   '</div>';
 }
+/* The ensemble (leo-nfl-ens-v1): the average of Leo (single), the Elo model and
+   the efficiency model, frozen with the same read. Shown next to Leo; Leo stays primary. */
+function ensLine(leo){
+  if(!leo||leo.ens_home_prob==null||leo.ens_margin==null) return "";
+  const h=leo.ens_home_prob, side=h>=0.5?leo.home:leo.away, m=leo.ens_margin;
+  const mg=m>0?leo.home+" by "+m:m<0?leo.away+" by "+(-m):"level";
+  return '<div class="ens-line" title="Average of Leo (single), the Elo model and the efficiency model"><span class="ens-k">Ensemble</span>'+
+    '<span>'+escapeHtml(side)+' '+Math.round(Math.max(h,1-h)*100)+'% \u00b7 '+escapeHtml(mg)+'</span><span class="ens-tag">early read</span></div>';
+}
 function stateKey(g){
   if(g.away_score!==""&&g.home_score!=="") return "final";
   const lv=liveOf(g);
@@ -423,6 +436,7 @@ function renderCards(){
           teamRow(g.home_team,scoreOf(g,"home"),g.home_moneyline,ph,showScore,isFinal&&hs>as,"home",leoHome)+
         '</div>'+
         probCompare+
+        ensLine(leo)+
         // From the 2026-11-05 slate: Leo's three calls, each a call or PASS,
         // from one rule book (scripts/lib/nfl-calls.js, DEC-20261102-01).
         // Graded after the game: right or wrong beside each call.

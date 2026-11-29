@@ -173,6 +173,12 @@ function main() {
   }
   if (live) console.log(`  ${live} game(s) have scores but no final result — in progress, not graded.`);
 
+  // The ensemble (leo-nfl-ens-v1) is graded into its own ledger, never this one.
+  try {
+    const eg = require("./lib/nfl-ensemble-grade").grade({ dir: DIR, finals: byId });
+    if (eg.summary) console.log(`  ensemble: +${eg.appended} graded games, ${eg.summary.label}`);
+  } catch (e) { console.log("::warning::ensemble grading failed, Leo single unaffected: " + e.message); }
+
   // DEC-20261115-53: a call made by any read before kickoff stays, even when a
   // later read (the line moved) would have passed. held() keeps the last read's
   // call when it has one, else the latest earlier call, graded at that read.

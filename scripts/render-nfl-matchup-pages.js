@@ -308,7 +308,28 @@ function leoSection(m){
   return `
   <h2 class="sec" id="read">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} prediction: Leo&rsquo;s numbers</h2>
   <p class="sub">${L.early?`Early read on ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}${when?", "+esc(when):""}. It updates until kickoff.`:`Leo&rsquo;s last read on ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}${when?", "+esc(when):""}.`} <a href="/nfl/how-leo-works/">How Leo works</a></p>
-  ${game}${props}`;
+  ${game}${modelsSection(m)}${props}`;
+}
+
+/*
+  MODELS (leo-nfl-ens-v1, Lynold Nov 28). Leo (single) next to two independent
+  secondary models and their simple average, all from the same frozen read.
+  Leo (single) is the number his calls come from; the ensemble is graded on its
+  own on /nfl/results/. No sportsbook number goes into any of the four.
+*/
+function modelsSection(m){
+  const M=m.leo&&m.leo.game&&m.leo.game.models; if(!M) return "";
+  const side=x=>x==null||x.home_prob==null?"\u2014":(x.home_prob>=0.5?m.home:m.away)+" "+pct(Math.max(x.home_prob,1-x.home_prob));
+  const row=(name,x,cls)=>`<tr${cls?` class="${cls}"`:""}><td><b>${name}</b></td><td>${esc(side(x))}</td><td>${esc(fav(m,x&&x.margin))}</td></tr>`;
+  return `
+  <h3 class="sec3" id="models">Models</h3>
+  <div class="fxw"><table class="fx models"><thead><tr><th>Model</th><th>Win chance</th><th>Margin</th></tr></thead><tbody>
+    ${row("Leo (single)",M.single,"lead")}
+    ${row("Elo model",M.elo)}
+    ${row("Efficiency model",M.eff)}
+    ${row("Ensemble (average of the three)",M.ensemble,"ens")}
+  </tbody></table></div>
+  <p class="sub mnote">Leo (single) is the number his calls come from. The Elo model rates each team and its starting quarterback from past results; the efficiency model uses recent play by play efficiency, the starting quarterback, home field and rest. The ensemble is a straight average of the three and is graded separately, as an early read until it has 50 graded calls. <a href="/nfl/results/#ensemble">Ensemble record</a></p>`;
 }
 
 /*
@@ -738,6 +759,10 @@ table.bx tr:last-child td{border-bottom:0}
 .leo-grid .lbl2{font-size:.74rem;color:var(--text-dim)}
 .leo-grid.calls .box.call{border-color:rgba(47,110,74,.45);background:rgba(47,110,74,.06)}
 .leo-grid.calls .box.pass .val{color:var(--text-dim)}
+.fx.models td:first-child{white-space:normal}
+.fx.models tr.lead td{font-weight:700}
+.fx.models tr.ens td{background:rgba(47,110,74,.06)}
+.mnote{font-size:.78rem;margin-top:4px}
 .sec3{font-size:.9rem;margin:16px 0 6px}
 .fxw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:4px}
 .fx{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;background:transparent}

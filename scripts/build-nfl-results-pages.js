@@ -49,6 +49,7 @@ function build() {
   // Main page.
   const R = V.records(tracker, review);
   page = fill(page, "records", R.now);
+  page = fill(page, "ensemble", V.ensemble(tryRead("data/nfl/ensemble-record.json")));
   page = fill(page, "older", R.older);
   page = fill(page, "extra", R.extra);
   page = fill(page, "learning", V.learning(review, tests));

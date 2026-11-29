@@ -476,6 +476,45 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     p.total_side = c.total.call || null;
   }
 
+  // ---- secondary models and the ensemble (leo-nfl-ens-v1, Lynold Nov 28) ------
+  // Elo model and efficiency model (scripts/lib/nfl-ensemble.js), averaged with
+  // Leo (single). Leo (single) is not changed by any of this and stays the
+  // primary number; a failure here leaves the ens_* fields empty and nothing else.
+  // No sportsbook number is an input; ens_price is the posted price of the
+  // ensemble's side, kept only so the grader can apply the -230 rule.
+  try {
+    const ENS = require("./lib/nfl-ensemble");
+    const EFFP = require("./lib/nfl-pbp-efficiency");
+    const EM = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/ensemble-model.json"), "utf8"));
+    const eloState = ENS.eloRun(games, target);
+    let effRows = EFFP.readCsv(path.join(ROOT, "data/nfl/efficiency-games.csv")).filter(r => r.season < SEASON);
+    try { effRows = effRows.concat(EFFP.fetchSeason(SEASON).filter(r => r.game_date < target)); }
+    catch (e) { console.log(`  ${SEASON} play by play unavailable (${e.message}); efficiency model uses last season only`); }
+    const effBy = ENS.indexEff(effRows), league = ENS.leagueOf(effRows.filter(r => r.season === PRIOR));
+    const byGame = new Map(slate.map(g => [g.game_id, g]));
+    let built = 0;
+    for (const p of picks) {
+      const g = byGame.get(p.game_id); if (!g || p.raw_model_prob == null) continue;
+      const neutral = g.location === "Neutral";
+      const single = { home_prob: p.raw_model_prob, margin: p.exp_margin };
+      const a = ENS.eloPredict(EM.elo, ENS.eloGap(eloState, g.home_team, g.away_team, p.home_qb, p.away_qb, neutral));
+      const b = ENS.effPredict(EM.eff, ENS.effRow(effBy, league, g, p.ml_inputs && p.ml_inputs.qb_diff));
+      const e = ENS.ensemble(single, a, b);
+      if (!e) continue;
+      const side = e.home_prob >= 0.5 ? p.home : p.away;
+      Object.assign(p, {
+        ens_model: EM.model_version,
+        elo_home_prob: r3(a.home_prob), elo_margin: r1(a.margin),
+        eff_home_prob: r3(b.home_prob), eff_margin: r1(b.margin),
+        ens_home_prob: r3(e.home_prob), ens_margin: r1(e.margin),
+        ens_pick: side, ens_prob: r3(Math.max(e.home_prob, 1 - e.home_prob)),
+        ens_price: side === p.home ? p.home_ml : p.away_ml
+      });
+      built++;
+    }
+    console.log(`  ensemble ${EM.model_version}: ${built} of ${picks.length} games (Elo, efficiency, Leo single averaged)`);
+  } catch (e) { console.log("::warning::ensemble step failed, Leo single unaffected: " + e.message); }
+
   // ---- injury report -------------------------------------------------------
   let injuries=[];
   try{

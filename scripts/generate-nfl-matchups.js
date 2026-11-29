@@ -216,7 +216,14 @@ function teamProfile(rows, team, active, starter){
                    calls: fg.date >= CALLS.RULES.FROM ? (({ml,spread,total,count})=>({ml,spread,total,count}))(CALLS.calls(fg)) : null,
                    proj_total:fg.proj_total, total_line:fg.total_line, total_side:fg.total_side,
                    proj_spread:fg.proj_spread, spread_line:fg.spread_line, spread_side:fg.spread_side,
-                   exp_margin:fg.exp_margin } : null,
+                   exp_margin:fg.exp_margin,
+                   // Secondary models and the ensemble (leo-nfl-ens-v1), frozen with the same read. Leo (single) stays primary.
+                   models: fg.ens_home_prob!=null && fg.ens_home_prob!=="" ? {
+                     ens_model: fg.ens_model||"leo-nfl-ens-v1",
+                     single: { home_prob: num(fg.raw_model_prob), margin: num(fg.exp_margin) },
+                     elo: { home_prob: num(fg.elo_home_prob), margin: num(fg.elo_margin) },
+                     eff: { home_prob: num(fg.eff_home_prob), margin: num(fg.eff_margin) },
+                     ensemble: { home_prob: num(fg.ens_home_prob), margin: num(fg.ens_margin) } } : null } : null,
       props: fp.map(x=>({ player:x.player, team:x.team, depth:x.depth, market:x.market,
                           projection:x.projection, rate:x.rate_used, volume:x.expected_volume,
                           adj:x.opp_adjustment, games_played:x.games_played }))

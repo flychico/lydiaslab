@@ -78,7 +78,16 @@ const COLS = [
   ["spread_units", "number", "units", "Units won or lost on the spread call, graded at standard -110."],
   ["leo_right_winner", "boolean", "", "True when the team Leo gave the higher win chance won. Empty for an exact 50% read or a tie."],
   ["miss_reason", "string", "", "When Leo missed (a lost call, the wrong winner, or the margin off by 14 or more), the reason as shown on ndhorizon.com/nfl/results/: Injury input, The market knew, Overtime, Blowout, Variance or Leo's error. Empty when there was no miss."],
-  ["model_version", "string", "", "Version of Leo's win chance model that made the read."]
+  ["model_version", "string", "", "Version of Leo's win chance model that made the read."],
+  // Secondary models and the ensemble (leo-nfl-ens-v1, from the 2026-11-29 reads), at the same read of record.
+  // Added at the end so the columns above keep their places. Empty for reads saved before the ensemble existed.
+  ["elo_win_prob_home", "number", "probability 0 to 1", "Elo model (team Elo plus starting quarterback Elo): the home team's chance to win."],
+  ["elo_margin_home", "number", "points", "Elo model's expected margin, positive means the home team."],
+  ["eff_win_prob_home", "number", "probability 0 to 1", "Efficiency model (recent play by play efficiency, starting quarterback, home field, rest): the home team's chance to win."],
+  ["eff_margin_home", "number", "points", "Efficiency model's expected margin, positive means the home team."],
+  ["ens_win_prob_home", "number", "probability 0 to 1", "Ensemble: the average of Leo's win chance, the Elo model and the efficiency model, for the home team."],
+  ["ens_margin_home", "number", "points", "Ensemble: the average of the three expected margins, positive means the home team."],
+  ["ens_model_version", "string", "", "Version of the ensemble that made the read. Leo's own columns above stay the primary read."]
 ];
 const NAMES = COLS.map(c => c[0]);
 
@@ -131,7 +140,11 @@ function rows() {
       spread_side: side("spread", "spread"), spread_result: res("spread"), spread_units: units("spread"),
       // total_side, total_result, total_units removed: totals are information only (DEC-20261119-01)
       leo_right_winner: right, miss_reason: g.miss ? strip(VIEW.REASON[g.miss.reason] || g.miss.reason) : "",
-      model_version: R.model_version
+      model_version: R.model_version,
+      elo_win_prob_home: r3(num(R.elo_home_prob)) ?? "", elo_margin_home: r1(num(R.elo_margin)) ?? "",
+      eff_win_prob_home: r3(num(R.eff_home_prob)) ?? "", eff_margin_home: r1(num(R.eff_margin)) ?? "",
+      ens_win_prob_home: r3(num(R.ens_home_prob)) ?? "", ens_margin_home: r1(num(R.ens_margin)) ?? "",
+      ens_model_version: R.ens_model || ""
     };
     out.push(row);
   }

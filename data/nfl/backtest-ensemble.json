@@ -1,0 +1,760 @@
+{
+  "generated_at": "2026-11-29T04:30:39.727Z",
+  "description": "Walk-forward, 2021 to 2025 regular seasons. Each season fitted only on earlier seasons; every number for a game uses only games before it. Lines and prices are used only to decide and grade calls, never as an input.",
+  "models": {
+    "single": "leo-nflml-v2.1 + leo-nflmargin-v2.1 (refitted per season from 2018)",
+    "elo": "leo-nfl-elo-v1",
+    "eff": "leo-nfl-eff-v1",
+    "ensemble": "leo-nfl-ens-v1"
+  },
+  "rules": {
+    "agreement": "spread call when Leo's margin is within 1 point of the line, on his side (in force from Week 13)",
+    "off_line_1_5": "spread call 1.5+ points off the line on the win chance's side (Nov 22 to Week 12)",
+    "moneyline": "above 60%, priced better than -230"
+  },
+  "per_season": {
+    "2021": {
+      "metrics": {
+        "single": {
+          "games": 272,
+          "winner_right": 0.6088560885608856,
+          "margin_miss": 11.137145114195462,
+          "brier": 0.22898798987387328,
+          "log_loss": 0.6497712317011107
+        },
+        "elo": {
+          "games": 272,
+          "winner_right": 0.6420664206642066,
+          "margin_miss": 11.447936137931347,
+          "brier": 0.23519158546297034,
+          "log_loss": 0.6658613013199395
+        },
+        "eff": {
+          "games": 272,
+          "winner_right": 0.6346863468634686,
+          "margin_miss": 11.09484171499318,
+          "brier": 0.22589751459831653,
+          "log_loss": 0.6432538526516747
+        },
+        "ensemble": {
+          "games": 272,
+          "winner_right": 0.6236162361623616,
+          "margin_miss": 11.151426974715605,
+          "brier": 0.2268299537090193,
+          "log_loss": 0.6454380725579958
+        }
+      },
+      "calls": {
+        "single": {
+          "agreement": {
+            "moneyline": {
+              "calls": 63,
+              "w": 30,
+              "l": 33,
+              "units": -14.35,
+              "hit": 0.476
+            },
+            "spread": {
+              "calls": 83,
+              "w": 40,
+              "l": 42,
+              "p": 1,
+              "units": -3.96,
+              "hit": 0.488
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 63,
+              "w": 30,
+              "l": 33,
+              "units": -14.35,
+              "hit": 0.476
+            },
+            "spread": {
+              "calls": 78,
+              "w": 34,
+              "l": 42,
+              "p": 2,
+              "units": -9.39,
+              "hit": 0.447
+            }
+          }
+        },
+        "ensemble": {
+          "agreement": {
+            "moneyline": {
+              "calls": 49,
+              "w": 24,
+              "l": 25,
+              "units": -9.94,
+              "hit": 0.49
+            },
+            "spread": {
+              "calls": 92,
+              "w": 41,
+              "l": 49,
+              "p": 2,
+              "units": -10.2,
+              "hit": 0.456
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 49,
+              "w": 24,
+              "l": 25,
+              "units": -9.94,
+              "hit": 0.49
+            },
+            "spread": {
+              "calls": 49,
+              "w": 23,
+              "l": 26,
+              "p": 0,
+              "units": -4.16,
+              "hit": 0.469
+            }
+          }
+        }
+      }
+    },
+    "2022": {
+      "metrics": {
+        "single": {
+          "games": 271,
+          "winner_right": 0.6505576208178439,
+          "margin_miss": 9.066869194911654,
+          "brier": 0.22007795476911388,
+          "log_loss": 0.6308897852659786
+        },
+        "elo": {
+          "games": 271,
+          "winner_right": 0.6319702602230484,
+          "margin_miss": 8.99368160311979,
+          "brier": 0.22246478440199013,
+          "log_loss": 0.6334719991457309
+        },
+        "eff": {
+          "games": 271,
+          "winner_right": 0.6617100371747212,
+          "margin_miss": 8.869606503419513,
+          "brier": 0.21903548219754843,
+          "log_loss": 0.6296515652902593
+        },
+        "ensemble": {
+          "games": 271,
+          "winner_right": 0.654275092936803,
+          "margin_miss": 8.845455359031922,
+          "brier": 0.21776354100686188,
+          "log_loss": 0.6251915844304301
+        }
+      },
+      "calls": {
+        "single": {
+          "agreement": {
+            "moneyline": {
+              "calls": 66,
+              "w": 41,
+              "l": 25,
+              "units": 0.72,
+              "hit": 0.621
+            },
+            "spread": {
+              "calls": 75,
+              "w": 35,
+              "l": 34,
+              "p": 6,
+              "units": -0.84,
+              "hit": 0.507
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 66,
+              "w": 41,
+              "l": 25,
+              "units": 0.72,
+              "hit": 0.621
+            },
+            "spread": {
+              "calls": 98,
+              "w": 39,
+              "l": 57,
+              "p": 2,
+              "units": -19.96,
+              "hit": 0.406
+            }
+          }
+        },
+        "ensemble": {
+          "agreement": {
+            "moneyline": {
+              "calls": 61,
+              "w": 38,
+              "l": 23,
+              "units": -0.95,
+              "hit": 0.623
+            },
+            "spread": {
+              "calls": 81,
+              "w": 40,
+              "l": 37,
+              "p": 4,
+              "units": 1.22,
+              "hit": 0.519
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 61,
+              "w": 38,
+              "l": 23,
+              "units": -0.95,
+              "hit": 0.623
+            },
+            "spread": {
+              "calls": 80,
+              "w": 35,
+              "l": 44,
+              "p": 1,
+              "units": -10.38,
+              "hit": 0.443
+            }
+          }
+        }
+      }
+    },
+    "2023": {
+      "metrics": {
+        "single": {
+          "games": 272,
+          "winner_right": 0.6433823529411765,
+          "margin_miss": 10.286564233188532,
+          "brier": 0.23034386848513325,
+          "log_loss": 0.6524114678926992
+        },
+        "elo": {
+          "games": 272,
+          "winner_right": 0.625,
+          "margin_miss": 10.501752785239788,
+          "brier": 0.2320417641074362,
+          "log_loss": 0.6562960374614907
+        },
+        "eff": {
+          "games": 272,
+          "winner_right": 0.6176470588235294,
+          "margin_miss": 10.50487762546975,
+          "brier": 0.23378692851387103,
+          "log_loss": 0.6593378788364175
+        },
+        "ensemble": {
+          "games": 272,
+          "winner_right": 0.6176470588235294,
+          "margin_miss": 10.339016301074542,
+          "brier": 0.22951311395896887,
+          "log_loss": 0.6503345604955599
+        }
+      },
+      "calls": {
+        "single": {
+          "agreement": {
+            "moneyline": {
+              "calls": 71,
+              "w": 43,
+              "l": 28,
+              "units": -0.13,
+              "hit": 0.606
+            },
+            "spread": {
+              "calls": 85,
+              "w": 34,
+              "l": 43,
+              "p": 8,
+              "units": -11.9,
+              "hit": 0.442
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 71,
+              "w": 43,
+              "l": 28,
+              "units": -0.13,
+              "hit": 0.606
+            },
+            "spread": {
+              "calls": 90,
+              "w": 51,
+              "l": 38,
+              "p": 1,
+              "units": 8.4,
+              "hit": 0.573
+            }
+          }
+        },
+        "ensemble": {
+          "agreement": {
+            "moneyline": {
+              "calls": 52,
+              "w": 31,
+              "l": 21,
+              "units": -2.35,
+              "hit": 0.596
+            },
+            "spread": {
+              "calls": 76,
+              "w": 32,
+              "l": 39,
+              "p": 5,
+              "units": -10.03,
+              "hit": 0.451
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 52,
+              "w": 31,
+              "l": 21,
+              "units": -2.35,
+              "hit": 0.596
+            },
+            "spread": {
+              "calls": 74,
+              "w": 31,
+              "l": 41,
+              "p": 2,
+              "units": -12.57,
+              "hit": 0.431
+            }
+          }
+        }
+      }
+    },
+    "2024": {
+      "metrics": {
+        "single": {
+          "games": 272,
+          "winner_right": 0.6801470588235294,
+          "margin_miss": 9.855092491593393,
+          "brier": 0.20778648214103504,
+          "log_loss": 0.60417611306445
+        },
+        "elo": {
+          "games": 272,
+          "winner_right": 0.6801470588235294,
+          "margin_miss": 10.098018427639387,
+          "brier": 0.21136724534319506,
+          "log_loss": 0.6105139471682443
+        },
+        "eff": {
+          "games": 272,
+          "winner_right": 0.7095588235294118,
+          "margin_miss": 9.935695232387424,
+          "brier": 0.21112421667294223,
+          "log_loss": 0.6111705784998867
+        },
+        "ensemble": {
+          "games": 272,
+          "winner_right": 0.6911764705882353,
+          "margin_miss": 9.854039724882558,
+          "brier": 0.20777126378670976,
+          "log_loss": 0.6039544157755352
+        }
+      },
+      "calls": {
+        "single": {
+          "agreement": {
+            "moneyline": {
+              "calls": 61,
+              "w": 41,
+              "l": 20,
+              "units": 6.35,
+              "hit": 0.672
+            },
+            "spread": {
+              "calls": 75,
+              "w": 36,
+              "l": 38,
+              "p": 1,
+              "units": -5.29,
+              "hit": 0.486
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 61,
+              "w": 41,
+              "l": 20,
+              "units": 6.35,
+              "hit": 0.672
+            },
+            "spread": {
+              "calls": 106,
+              "w": 56,
+              "l": 48,
+              "p": 2,
+              "units": 3.02,
+              "hit": 0.538
+            }
+          }
+        },
+        "ensemble": {
+          "agreement": {
+            "moneyline": {
+              "calls": 53,
+              "w": 35,
+              "l": 18,
+              "units": 4,
+              "hit": 0.66
+            },
+            "spread": {
+              "calls": 78,
+              "w": 39,
+              "l": 39,
+              "p": 0,
+              "units": -3.51,
+              "hit": 0.5
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 53,
+              "w": 35,
+              "l": 18,
+              "units": 4,
+              "hit": 0.66
+            },
+            "spread": {
+              "calls": 87,
+              "w": 49,
+              "l": 35,
+              "p": 3,
+              "units": 9.64,
+              "hit": 0.583
+            }
+          }
+        }
+      }
+    },
+    "2025": {
+      "metrics": {
+        "single": {
+          "games": 272,
+          "winner_right": 0.6309963099630996,
+          "margin_miss": 10.244366835368224,
+          "brier": 0.223952180127529,
+          "log_loss": 0.6375887293188464
+        },
+        "elo": {
+          "games": 272,
+          "winner_right": 0.6383763837638377,
+          "margin_miss": 10.141917412954411,
+          "brier": 0.2211010825556824,
+          "log_loss": 0.6309737442353782
+        },
+        "eff": {
+          "games": 272,
+          "winner_right": 0.6494464944649446,
+          "margin_miss": 10.026234715487774,
+          "brier": 0.21688171909615284,
+          "log_loss": 0.621538319780205
+        },
+        "ensemble": {
+          "games": 272,
+          "winner_right": 0.6309963099630996,
+          "margin_miss": 10.04465931293363,
+          "brier": 0.21831877489882523,
+          "log_loss": 0.6248628973316397
+        }
+      },
+      "calls": {
+        "single": {
+          "agreement": {
+            "moneyline": {
+              "calls": 58,
+              "w": 29,
+              "l": 29,
+              "units": -10.05,
+              "hit": 0.5
+            },
+            "spread": {
+              "calls": 95,
+              "w": 52,
+              "l": 43,
+              "p": 0,
+              "units": 4.23,
+              "hit": 0.547
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 58,
+              "w": 29,
+              "l": 29,
+              "units": -10.05,
+              "hit": 0.5
+            },
+            "spread": {
+              "calls": 86,
+              "w": 33,
+              "l": 53,
+              "p": 0,
+              "units": -22.85,
+              "hit": 0.384
+            }
+          }
+        },
+        "ensemble": {
+          "agreement": {
+            "moneyline": {
+              "calls": 40,
+              "w": 21,
+              "l": 19,
+              "units": -5.86,
+              "hit": 0.525
+            },
+            "spread": {
+              "calls": 89,
+              "w": 46,
+              "l": 43,
+              "p": 0,
+              "units": -1.3,
+              "hit": 0.517
+            }
+          },
+          "off_line_1_5": {
+            "moneyline": {
+              "calls": 40,
+              "w": 21,
+              "l": 19,
+              "units": -5.86,
+              "hit": 0.525
+            },
+            "spread": {
+              "calls": 77,
+              "w": 33,
+              "l": 44,
+              "p": 0,
+              "units": -14.24,
+              "hit": 0.429
+            }
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "metrics": {
+      "single": {
+        "games": 1359,
+        "winner_right": 0.6428044280442804,
+        "margin_miss": 10.118781038442291,
+        "brier": 0.22222820020191106,
+        "log_loss": 0.6349636337219932
+      },
+      "elo": {
+        "games": 1359,
+        "winner_right": 0.6435424354243543,
+        "margin_miss": 10.237575901537532,
+        "brier": 0.2244321701902302,
+        "log_loss": 0.6394233069630861
+      },
+      "eff": {
+        "games": 1359,
+        "winner_right": 0.6546125461254613,
+        "margin_miss": 10.087146408281589,
+        "brier": 0.22135022031967178,
+        "log_loss": 0.6329987086255322
+      },
+      "ensemble": {
+        "games": 1359,
+        "winner_right": 0.6435424354243543,
+        "margin_miss": 10.047803614127009,
+        "brier": 0.220040626369296,
+        "log_loss": 0.6299591886329261
+      }
+    },
+    "calls": {
+      "single": {
+        "agreement": {
+          "moneyline": {
+            "calls": 319,
+            "w": 184,
+            "l": 135,
+            "units": -17.46,
+            "hit": 0.577
+          },
+          "spread": {
+            "calls": 413,
+            "w": 197,
+            "l": 200,
+            "p": 16,
+            "units": -17.76,
+            "hit": 0.496
+          }
+        },
+        "off_line_1_5": {
+          "moneyline": {
+            "calls": 319,
+            "w": 184,
+            "l": 135,
+            "units": -17.46,
+            "hit": 0.577
+          },
+          "spread": {
+            "calls": 458,
+            "w": 213,
+            "l": 238,
+            "p": 7,
+            "units": -40.78,
+            "hit": 0.472
+          }
+        }
+      },
+      "ensemble": {
+        "agreement": {
+          "moneyline": {
+            "calls": 255,
+            "w": 149,
+            "l": 106,
+            "units": -15.1,
+            "hit": 0.584
+          },
+          "spread": {
+            "calls": 416,
+            "w": 198,
+            "l": 207,
+            "p": 11,
+            "units": -23.83,
+            "hit": 0.489
+          }
+        },
+        "off_line_1_5": {
+          "moneyline": {
+            "calls": 255,
+            "w": 149,
+            "l": 106,
+            "units": -15.1,
+            "hit": 0.584
+          },
+          "spread": {
+            "calls": 367,
+            "w": 171,
+            "l": 190,
+            "p": 6,
+            "units": -31.71,
+            "hit": 0.474
+          }
+        }
+      }
+    }
+  },
+  "fits": {
+    "2021": {
+      "single_lambda": 0.1,
+      "elo": {
+        "a": 0.74,
+        "scale": 32.003,
+        "n": 2816
+      },
+      "eff": {
+        "coefficients": {
+          "epa_off_d": 19.635696615844164,
+          "epa_def_d": -24.027204770279784,
+          "sr_off_d": 63.006288178453495,
+          "sr_def_d": -23.972434328345127,
+          "pace_d": -0.0758655052971786,
+          "qb_diff": 0.7438960946968665,
+          "home": 0.7151779580812495,
+          "rest_d": -0.13560378944402798
+        },
+        "resid_sd": 13.302492431123454
+      }
+    },
+    "2022": {
+      "single_lambda": 10,
+      "elo": {
+        "a": 0.72,
+        "scale": 32.082,
+        "n": 3088
+      },
+      "eff": {
+        "coefficients": {
+          "epa_off_d": 11.377232135536202,
+          "epa_def_d": -25.576258784769696,
+          "sr_off_d": 69.8108277546153,
+          "sr_def_d": -20.398836820473218,
+          "pace_d": -0.019229879809622107,
+          "qb_diff": 1.1898288047910321,
+          "home": 0.9649661830817192,
+          "rest_d": -0.11327926559550135
+        },
+        "resid_sd": 13.52608087529157
+      }
+    },
+    "2023": {
+      "single_lambda": 10,
+      "elo": {
+        "a": 0.72,
+        "scale": 32.546,
+        "n": 3359
+      },
+      "eff": {
+        "coefficients": {
+          "epa_off_d": 16.738821184048106,
+          "epa_def_d": -22.76458537251583,
+          "sr_off_d": 62.89340081805974,
+          "sr_def_d": -21.582257523180893,
+          "pace_d": -0.01617842369302642,
+          "qb_diff": 0.830515196853539,
+          "home": 1.2435579902020177,
+          "rest_d": -0.09638750372869548
+        },
+        "resid_sd": 13.15965438988362
+      }
+    },
+    "2024": {
+      "single_lambda": 10,
+      "elo": {
+        "a": 0.71,
+        "scale": 32.632,
+        "n": 3631
+      },
+      "eff": {
+        "coefficients": {
+          "epa_off_d": 11.116695518071305,
+          "epa_def_d": -26.152352637576747,
+          "sr_off_d": 62.00878153619009,
+          "sr_def_d": -11.915221845867638,
+          "pace_d": -0.023473814456257756,
+          "qb_diff": 1.1379442331444516,
+          "home": 1.4965102211296488,
+          "rest_d": 0.001882885341793489
+        },
+        "resid_sd": 13.245274568488156
+      }
+    },
+    "2025": {
+      "single_lambda": 0.1,
+      "elo": {
+        "a": 0.72,
+        "scale": 32.316,
+        "n": 3903
+      },
+      "eff": {
+        "coefficients": {
+          "epa_off_d": 14.323072455796227,
+          "epa_def_d": -25.54685333542217,
+          "sr_off_d": 54.57338859449792,
+          "sr_def_d": -11.434685180042074,
+          "pace_d": -0.04411451034364418,
+          "qb_diff": 1.3495612290976275,
+          "home": 1.5092460800676644,
+          "rest_d": 0.04050165004116992
+        },
+        "resid_sd": 13.181762913619814
+      }
+    }
+  }
+}
