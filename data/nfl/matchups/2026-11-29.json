@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": 416,
-    "home_moneyline": -547,
+    "away_moneyline": 410,
+    "home_moneyline": -542,
     "spread_line": 9.5,
     "total_line": 47.5,
     "away_qb_name": "Tyler Shough",
@@ -1135,12 +1135,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 251,
+      "game": {
+        "pick": "CIN",
+        "prob": 0.777,
+        "market_prob": 0.812,
+        "price": -542,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "CIN",
+            "prob": 0.777,
+            "price": -542,
+            "pass": "CIN -542, too expensive (limit -230)",
+            "short": "CIN -542, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 0.2,
+            "pass": "No spread call from Tuesday's read: too close to the line",
+            "short": "too close to the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 48.6,
+            "line": 47.5,
+            "gap": 1.1,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 48.6,
+        "total_line": 47.5,
+        "total_side": null,
+        "proj_spread": 10.2,
+        "spread_line": 9.5,
+        "spread_side": null,
+        "exp_margin": 10.2,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.777,
+            "margin": 10.2
+          },
+          "elo": {
+            "home_prob": 0.802,
+            "margin": 10.6
+          },
+          "eff": {
+            "home_prob": 0.8,
+            "margin": 11
+          },
+          "ensemble": {
+            "home_prob": 0.793,
+            "margin": 10.6
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Tyler Shough",
+          "team": "NO",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 219,
+          "rate": 6.4,
+          "volume": 37.5,
+          "adj": 0.9440000000000001,
+          "games_played": 10
+        },
+        {
+          "player": "Travis Etienne",
+          "team": "NO",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 54,
+          "rate": 4.3,
+          "volume": 10.8,
+          "adj": 1.131,
+          "games_played": 5
+        },
+        {
+          "player": "Audric Estime",
+          "team": "NO",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 48,
+          "rate": 4.3,
+          "volume": 9.6,
+          "adj": 1.131,
+          "games_played": 3
+        },
+        {
+          "player": "Chris Olave",
+          "team": "NO",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 78,
+          "rate": 7.8,
+          "volume": 10.1,
+          "adj": 0.9440000000000001,
+          "games_played": 10
+        },
+        {
+          "player": "Jordyn Tyson",
+          "team": "NO",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 37,
+          "rate": 5.1,
+          "volume": 6.9,
+          "adj": 0.9440000000000001,
+          "games_played": 3
+        },
+        {
+          "player": "Devaughn Vele",
+          "team": "NO",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 43,
+          "rate": 7.4,
+          "volume": 5.6,
+          "adj": 0.9440000000000001,
+          "games_played": 10
+        },
+        {
+          "player": "Joe Burrow",
+          "team": "CIN",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 290,
+          "rate": 8,
+          "volume": 37.5,
+          "adj": 0.995,
+          "games_played": 10
+        },
+        {
+          "player": "Chase Brown",
+          "team": "CIN",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 55,
+          "rate": 4.2,
+          "volume": 12.1,
+          "adj": 1.053,
+          "games_played": 10
+        },
+        {
+          "player": "Samaje Perine",
+          "team": "CIN",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 28,
+          "rate": 4.3,
+          "volume": 5.8,
+          "adj": 1.053,
+          "games_played": 10
+        },
+        {
+          "player": "Ja'Marr Chase",
+          "team": "CIN",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 104,
+          "rate": 10,
+          "volume": 10.1,
+          "adj": 0.995,
+          "games_played": 10
+        },
+        {
+          "player": "Tee Higgins",
+          "team": "CIN",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 82,
+          "rate": 10.7,
+          "volume": 7.4,
+          "adj": 0.995,
+          "games_played": 10
+        },
+        {
+          "player": "Dohnte Meyers",
+          "team": "CIN",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 28,
+          "rate": 8.4,
+          "volume": 3,
+          "adj": 0.995,
+          "games_played": 10
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "NO": [
+        {
+          "player": "Travis Etienne",
+          "team": "NO",
+          "depth": "RB1",
+          "prob": 0.331
+        },
+        {
+          "player": "Chris Olave",
+          "team": "NO",
+          "depth": "WR1",
+          "prob": 0.329
+        },
+        {
+          "player": "Audric Estime",
+          "team": "NO",
+          "depth": "RB2",
+          "prob": 0.217
+        }
+      ],
+      "CIN": [
+        {
+          "player": "Ja'Marr Chase",
+          "team": "CIN",
+          "depth": "WR1",
+          "prob": 0.527
+        },
+        {
+          "player": "Chase Brown",
+          "team": "CIN",
+          "depth": "RB1",
+          "prob": 0.474
+        },
+        {
+          "player": "Tee Higgins",
+          "team": "CIN",
+          "depth": "WR2",
+          "prob": 0.362
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.238Z",
+      "captured_at": "2026-11-29T13:48:54.269Z",
       "away": {
         "team": "NO",
         "final": true,
@@ -1411,8 +1649,8 @@
     "roof": "",
     "surface": "astroturf",
     "div_game": false,
-    "away_moneyline": 261,
-    "home_moneyline": -324,
+    "away_moneyline": 252,
+    "home_moneyline": -311,
     "spread_line": 6.5,
     "total_line": 47.5,
     "away_qb_name": "Jacoby Brissett",
@@ -2532,12 +2770,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 251,
+      "game": {
+        "pick": "HOU",
+        "prob": 0.665,
+        "market_prob": 0.727,
+        "price": -311,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "HOU",
+            "prob": 0.665,
+            "price": -311,
+            "pass": "HOU -311, too expensive (limit -230)",
+            "short": "HOU -311, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 0,
+            "pass": "No spread call from Tuesday's read: too close to the line",
+            "short": "too close to the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 46.2,
+            "line": 47.5,
+            "gap": -1.3,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 46.2,
+        "total_line": 47.5,
+        "total_side": null,
+        "proj_spread": 6.5,
+        "spread_line": 6.5,
+        "spread_side": null,
+        "exp_margin": 6.5,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.665,
+            "margin": 6.5
+          },
+          "elo": {
+            "home_prob": 0.708,
+            "margin": 6.7
+          },
+          "eff": {
+            "home_prob": 0.685,
+            "margin": 6.3
+          },
+          "ensemble": {
+            "home_prob": 0.686,
+            "margin": 6.5
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Jacoby Brissett",
+          "team": "BAL",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 235,
+          "rate": 6.1,
+          "volume": 39.3,
+          "adj": 1.002,
+          "games_played": 10
+        },
+        {
+          "player": "Derrick Henry",
+          "team": "BAL",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 76,
+          "rate": 4.7,
+          "volume": 18.1,
+          "adj": 0.882,
+          "games_played": 11
+        },
+        {
+          "player": "Justice Hill",
+          "team": "BAL",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 19,
+          "rate": 5.4,
+          "volume": 3.7,
+          "adj": 0.882,
+          "games_played": 11
+        },
+        {
+          "player": "Zay Flowers",
+          "team": "BAL",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 66,
+          "rate": 7.9,
+          "volume": 7.9,
+          "adj": 1.002,
+          "games_played": 10
+        },
+        {
+          "player": "Ja'Kobi Lane",
+          "team": "BAL",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 28,
+          "rate": 6.1,
+          "volume": 4,
+          "adj": 1.002,
+          "games_played": 6
+        },
+        {
+          "player": "Rashod Bateman",
+          "team": "BAL",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 32,
+          "rate": 7.9,
+          "volume": 3.6,
+          "adj": 1.002,
+          "games_played": 11
+        },
+        {
+          "player": "C.J. Stroud",
+          "team": "HOU",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 239,
+          "rate": 7.6,
+          "volume": 34.2,
+          "adj": 0.9490000000000001,
+          "games_played": 10
+        },
+        {
+          "player": "David Montgomery",
+          "team": "HOU",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 55,
+          "rate": 4,
+          "volume": 12.6,
+          "adj": 1.057,
+          "games_played": 6
+        },
+        {
+          "player": "Woody Marks",
+          "team": "HOU",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 52,
+          "rate": 3.8,
+          "volume": 12.6,
+          "adj": 1.057,
+          "games_played": 9
+        },
+        {
+          "player": "Nico Collins",
+          "team": "HOU",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 79,
+          "rate": 10.1,
+          "volume": 7.8,
+          "adj": 0.9490000000000001,
+          "games_played": 8
+        },
+        {
+          "player": "Xavier Hutchinson",
+          "team": "HOU",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 32,
+          "rate": 5.8,
+          "volume": 5.2,
+          "adj": 0.9490000000000001,
+          "games_played": 10
+        },
+        {
+          "player": "Tank Dell",
+          "team": "HOU",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 54,
+          "rate": 11.4,
+          "volume": 4.7,
+          "adj": 0.9490000000000001,
+          "games_played": 4
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "BAL": [
+        {
+          "player": "Derrick Henry",
+          "team": "BAL",
+          "depth": "RB1",
+          "prob": 0.529
+        },
+        {
+          "player": "Zay Flowers",
+          "team": "BAL",
+          "depth": "WR1",
+          "prob": 0.299
+        },
+        {
+          "player": "Mark Andrews",
+          "team": "BAL",
+          "depth": "TE1",
+          "prob": 0.173
+        }
+      ],
+      "HOU": [
+        {
+          "player": "Nico Collins",
+          "team": "HOU",
+          "depth": "WR1",
+          "prob": 0.444
+        },
+        {
+          "player": "David Montgomery",
+          "team": "HOU",
+          "depth": "RB1",
+          "prob": 0.414
+        },
+        {
+          "player": "Woody Marks",
+          "team": "HOU",
+          "depth": "RB2",
+          "prob": 0.306
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.250Z",
+      "captured_at": "2026-11-29T13:48:54.281Z",
       "away": {
         "team": "BAL",
         "final": true,
@@ -2880,8 +3356,8 @@
     "roof": "",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": -255,
-    "home_moneyline": 210,
+    "away_moneyline": -251,
+    "home_moneyline": 207,
     "spread_line": -4.5,
     "total_line": 41.5,
     "away_qb_name": "J.J. McCarthy",
@@ -4010,12 +4486,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 251,
+      "game": {
+        "pick": "NYG",
+        "prob": 0.51,
+        "market_prob": 0.687,
+        "price": -251,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "NYG",
+            "prob": 0.51,
+            "price": -251,
+            "pass": "NYG 51%, under 60%",
+            "short": "under 60%"
+          },
+          "spread": {
+            "call": null,
+            "gap": 5.4,
+            "pass": "Tuesday's spread call removed before kickoff: injury report change flipped Leo's projected winner against Tuesday's locked side",
+            "short": "removed before kickoff"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 42.5,
+            "line": 41.5,
+            "gap": 1,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 42.5,
+        "total_line": 41.5,
+        "total_side": null,
+        "proj_spread": -1.1,
+        "spread_line": -4.5,
+        "spread_side": null,
+        "exp_margin": -1.1,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.49,
+            "margin": -1.1
+          },
+          "elo": {
+            "home_prob": 0.407,
+            "margin": -2.9
+          },
+          "eff": {
+            "home_prob": 0.425,
+            "margin": -2.5
+          },
+          "ensemble": {
+            "home_prob": 0.441,
+            "margin": -2.1
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "J.J. McCarthy",
+          "team": "NYG",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 179,
+          "rate": 7.4,
+          "volume": 24.1,
+          "adj": 1.044,
+          "games_played": 6
+        },
+        {
+          "player": "Cam Skattebo",
+          "team": "NYG",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 77,
+          "rate": 4.2,
+          "volume": 15.6,
+          "adj": 1.15,
+          "games_played": 8
+        },
+        {
+          "player": "Devin Singletary",
+          "team": "NYG",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 29,
+          "rate": 3.9,
+          "volume": 6.1,
+          "adj": 1.15,
+          "games_played": 7
+        },
+        {
+          "player": "Malik Nabers",
+          "team": "NYG",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 65,
+          "rate": 6.2,
+          "volume": 9.4,
+          "adj": 1.044,
+          "games_played": 10
+        },
+        {
+          "player": "Malachi Fields",
+          "team": "NYG",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 46,
+          "rate": 9.5,
+          "volume": 4.3,
+          "adj": 1.044,
+          "games_played": 10
+        },
+        {
+          "player": "Darnell Mooney",
+          "team": "NYG",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 25,
+          "rate": 5.2,
+          "volume": 3.9,
+          "adj": 1.044,
+          "games_played": 10
+        },
+        {
+          "player": "Anthony Richardson",
+          "team": "IND",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 103,
+          "rate": 6.7,
+          "volume": 16.7,
+          "adj": 0.976,
+          "games_played": 2
+        },
+        {
+          "player": "Jonathan Taylor",
+          "team": "IND",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 84,
+          "rate": 4.6,
+          "volume": 19.3,
+          "adj": 0.934,
+          "games_played": 11
+        },
+        {
+          "player": "DJ Giddens",
+          "team": "IND",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 22,
+          "rate": 4.4,
+          "volume": 5,
+          "adj": 0.934,
+          "games_played": 2
+        },
+        {
+          "player": "Laquon Treadwell",
+          "team": "IND",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 14,
+          "rate": 4.6,
+          "volume": 2.4,
+          "adj": 0.976,
+          "games_played": 11
+        },
+        {
+          "player": "Quez Watkins",
+          "team": "IND",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 33,
+          "rate": 8.7,
+          "volume": 3.5,
+          "adj": 0.976,
+          "games_played": 1
+        },
+        {
+          "player": "Ashton Dulin",
+          "team": "IND",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 28,
+          "rate": 13.1,
+          "volume": 1.9,
+          "adj": 0.976,
+          "games_played": 7
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "NYG": [
+        {
+          "player": "Cam Skattebo",
+          "team": "NYG",
+          "depth": "RB1",
+          "prob": 0.446
+        },
+        {
+          "player": "Malik Nabers",
+          "team": "NYG",
+          "depth": "WR1",
+          "prob": 0.388
+        },
+        {
+          "player": "Isaiah Likely",
+          "team": "NYG",
+          "depth": "TE1",
+          "prob": 0.302
+        }
+      ],
+      "IND": [
+        {
+          "player": "Jonathan Taylor",
+          "team": "IND",
+          "depth": "RB1",
+          "prob": 0.536
+        },
+        {
+          "player": "Tyler Warren",
+          "team": "IND",
+          "depth": "TE1",
+          "prob": 0.271
+        },
+        {
+          "player": "Laquon Treadwell",
+          "team": "IND",
+          "depth": "WR1",
+          "prob": 0.21
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.261Z",
+      "captured_at": "2026-11-29T13:48:54.293Z",
       "away": {
         "team": "NYG",
         "final": true,
@@ -4026,6 +4740,20 @@
             "status": "Out",
             "injury": "Illness",
             "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Elijah Campbell",
+            "pos": "S",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": ""
+          },
+          {
+            "player": "Andru Phillips",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Neck",
+            "practice": "Limited Participation in Practice"
           }
         ],
         "practice": [
@@ -4052,12 +4780,6 @@
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Back"
-          },
-          {
-            "player": "Andru Phillips",
-            "pos": "CB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Illness"
           },
           {
             "player": "Jevon Holland",
@@ -4112,13 +4834,6 @@
             "status": "Questionable",
             "injury": "Knee",
             "practice": "Did Not Participate In Practice"
-          },
-          {
-            "player": "Cam Taylor-Britt",
-            "pos": "CB",
-            "status": "Questionable",
-            "injury": "Groin",
-            "practice": "Full Participation in Practice"
           }
         ],
         "practice": [
@@ -4139,6 +4854,12 @@
             "pos": "DT",
             "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
+          },
+          {
+            "player": "Cam Taylor-Britt",
+            "pos": "CB",
+            "practice": "Full Participation in Practice",
+            "injury": "Groin"
           },
           {
             "player": "Sauce Gardner",
@@ -4298,8 +5019,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": 600,
-    "home_moneyline": -890,
+    "away_moneyline": 660,
+    "home_moneyline": -990,
     "spread_line": 13.5,
     "total_line": 48.5,
     "away_qb_name": "Cam Ward",
@@ -5419,12 +6140,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 251,
+      "game": {
+        "pick": "JAX",
+        "prob": 0.831,
+        "market_prob": 0.873,
+        "price": -990,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "JAX",
+            "prob": 0.831,
+            "price": -990,
+            "pass": "JAX -990, too expensive (limit -230)",
+            "short": "JAX -990, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": -0.5,
+            "pass": "No spread call from Tuesday's read: too close to the line",
+            "short": "too close to the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 46.9,
+            "line": 48.5,
+            "gap": -1.6,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 46.9,
+        "total_line": 48.5,
+        "total_side": null,
+        "proj_spread": 14,
+        "spread_line": 13.5,
+        "spread_side": null,
+        "exp_margin": 14,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.831,
+            "margin": 14
+          },
+          "elo": {
+            "home_prob": 0.884,
+            "margin": 15.4
+          },
+          "eff": {
+            "home_prob": 0.846,
+            "margin": 13.4
+          },
+          "ensemble": {
+            "home_prob": 0.854,
+            "margin": 14.3
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Cam Ward",
+          "team": "TEN",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 159,
+          "rate": 6.1,
+          "volume": 32,
+          "adj": 0.85,
+          "games_played": 10
+        },
+        {
+          "player": "Tony Pollard",
+          "team": "TEN",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 71,
+          "rate": 4.5,
+          "volume": 16,
+          "adj": 0.966,
+          "games_played": 10
+        },
+        {
+          "player": "Nicholas Singleton",
+          "team": "TEN",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 13,
+          "rate": 4.2,
+          "volume": 3,
+          "adj": 0.966,
+          "games_played": 2
+        },
+        {
+          "player": "Carnell Tate",
+          "team": "TEN",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 64,
+          "rate": 9.4,
+          "volume": 7.6,
+          "adj": 0.85,
+          "games_played": 8
+        },
+        {
+          "player": "Elic Ayomanor",
+          "team": "TEN",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 34,
+          "rate": 8.4,
+          "volume": 4.3,
+          "adj": 0.85,
+          "games_played": 10
+        },
+        {
+          "player": "Calvin Ridley",
+          "team": "TEN",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 21,
+          "rate": 5.8,
+          "volume": 3.5,
+          "adj": 0.85,
+          "games_played": 7
+        },
+        {
+          "player": "Trevor Lawrence",
+          "team": "JAX",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 286,
+          "rate": 8.2,
+          "volume": 31,
+          "adj": 1.15,
+          "games_played": 10
+        },
+        {
+          "player": "Chris Rodriguez Jr.",
+          "team": "JAX",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 56,
+          "rate": 4.4,
+          "volume": 11.8,
+          "adj": 1.061,
+          "games_played": 10
+        },
+        {
+          "player": "Ameer Abdullah",
+          "team": "JAX",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 22,
+          "rate": 4.3,
+          "volume": 4.5,
+          "adj": 1.061,
+          "games_played": 9
+        },
+        {
+          "player": "Jakobi Meyers",
+          "team": "JAX",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 68,
+          "rate": 9.7,
+          "volume": 5.8,
+          "adj": 1.15,
+          "games_played": 10
+        },
+        {
+          "player": "Brian Thomas Jr.",
+          "team": "JAX",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 31,
+          "rate": 6.3,
+          "volume": 3.8,
+          "adj": 1.15,
+          "games_played": 9
+        },
+        {
+          "player": "Josh Cameron",
+          "team": "JAX",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 32,
+          "rate": 10.1,
+          "volume": 2.4,
+          "adj": 1.15,
+          "games_played": 10
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "TEN": [
+        {
+          "player": "Tony Pollard",
+          "team": "TEN",
+          "depth": "RB1",
+          "prob": 0.386
+        },
+        {
+          "player": "Carnell Tate",
+          "team": "TEN",
+          "depth": "WR1",
+          "prob": 0.232
+        },
+        {
+          "player": "Elic Ayomanor",
+          "team": "TEN",
+          "depth": "WR2",
+          "prob": 0.144
+        }
+      ],
+      "JAX": [
+        {
+          "player": "Jakobi Meyers",
+          "team": "JAX",
+          "depth": "WR1",
+          "prob": 0.412
+        },
+        {
+          "player": "Chris Rodriguez Jr.",
+          "team": "JAX",
+          "depth": "RB1",
+          "prob": 0.36
+        },
+        {
+          "player": "Brian Thomas Jr.",
+          "team": "JAX",
+          "depth": "WR2",
+          "prob": 0.284
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.271Z",
+      "captured_at": "2026-11-29T13:48:54.305Z",
       "away": {
         "team": "TEN",
         "final": true,
@@ -5750,7 +6709,7 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": -279,
+    "away_moneyline": -280,
     "home_moneyline": 228,
     "spread_line": -6,
     "total_line": 39.5,
@@ -6871,12 +7830,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 251,
+      "game": {
+        "pick": "NYJ",
+        "prob": 0.619,
+        "market_prob": 0.707,
+        "price": -280,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "NYJ",
+            "prob": 0.619,
+            "price": -280,
+            "pass": "NYJ -280, too expensive (limit -230)",
+            "short": "NYJ -280, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 1.4,
+            "pass": "No spread call from Tuesday's read: models disagree",
+            "short": "models disagree"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 42.1,
+            "line": 39.5,
+            "gap": 2.6,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 42.1,
+        "total_line": 39.5,
+        "total_side": null,
+        "proj_spread": -2.1,
+        "spread_line": -6,
+        "spread_side": null,
+        "exp_margin": -2.1,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.381,
+            "margin": -2.1
+          },
+          "elo": {
+            "home_prob": 0.61,
+            "margin": 3.4
+          },
+          "eff": {
+            "home_prob": 0.328,
+            "margin": -5.8
+          },
+          "ensemble": {
+            "home_prob": 0.44,
+            "margin": -1.5
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Geno Smith",
+          "team": "NYJ",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 195,
+          "rate": 7.5,
+          "volume": 28.7,
+          "adj": 0.938,
+          "games_played": 11
+        },
+        {
+          "player": "Breece Hall",
+          "team": "NYJ",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 68,
+          "rate": 4.2,
+          "volume": 15.1,
+          "adj": 1.053,
+          "games_played": 6
+        },
+        {
+          "player": "Braelon Allen",
+          "team": "NYJ",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 63,
+          "rate": 4.8,
+          "volume": 12.4,
+          "adj": 1.053,
+          "games_played": 11
+        },
+        {
+          "player": "Garrett Wilson",
+          "team": "NYJ",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 65,
+          "rate": 7.7,
+          "volume": 8.5,
+          "adj": 0.938,
+          "games_played": 10
+        },
+        {
+          "player": "Adonai Mitchell",
+          "team": "NYJ",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 40,
+          "rate": 6.8,
+          "volume": 5.6,
+          "adj": 0.938,
+          "games_played": 7
+        },
+        {
+          "player": "Tim Patrick",
+          "team": "NYJ",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 17,
+          "rate": 6.7,
+          "volume": 2.1,
+          "adj": 0.938,
+          "games_played": 3
+        },
+        {
+          "player": "Kyle McCord",
+          "team": "MIA",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 158,
+          "rate": 5.9,
+          "volume": 32,
+          "adj": 0.877,
+          "games_played": 2
+        },
+        {
+          "player": "Ollie Gordon II",
+          "team": "MIA",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 69,
+          "rate": 4.3,
+          "volume": 13.7,
+          "adj": 1.15,
+          "games_played": 9
+        },
+        {
+          "player": "Jaylen Wright",
+          "team": "MIA",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 18,
+          "rate": 3.6,
+          "volume": 4.1,
+          "adj": 1.15,
+          "games_played": 8
+        },
+        {
+          "player": "Caleb Douglas",
+          "team": "MIA",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 50,
+          "rate": 8.2,
+          "volume": 6.4,
+          "adj": 0.877,
+          "games_played": 7
+        },
+        {
+          "player": "Malik Washington",
+          "team": "MIA",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 46,
+          "rate": 9.1,
+          "volume": 5.3,
+          "adj": 0.877,
+          "games_played": 10
+        },
+        {
+          "player": "Chris Bell",
+          "team": "MIA",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 13,
+          "rate": 3.3,
+          "volume": 3.3,
+          "adj": 0.877,
+          "games_played": 9
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "NYJ": [
+        {
+          "player": "Breece Hall",
+          "team": "NYJ",
+          "depth": "RB1",
+          "prob": 0.387
+        },
+        {
+          "player": "Garrett Wilson",
+          "team": "NYJ",
+          "depth": "WR1",
+          "prob": 0.331
+        },
+        {
+          "player": "Braelon Allen",
+          "team": "NYJ",
+          "depth": "RB2",
+          "prob": 0.218
+        }
+      ],
+      "MIA": [
+        {
+          "player": "Ollie Gordon II",
+          "team": "MIA",
+          "depth": "RB1",
+          "prob": 0.347
+        },
+        {
+          "player": "Caleb Douglas",
+          "team": "MIA",
+          "depth": "WR1",
+          "prob": 0.336
+        },
+        {
+          "player": "Malik Washington",
+          "team": "MIA",
+          "depth": "WR2",
+          "prob": 0.198
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.282Z",
+      "captured_at": "2026-11-29T13:48:54.316Z",
       "away": {
         "team": "NYJ",
         "final": true,
@@ -6891,7 +8088,7 @@
           {
             "player": "David Onyemata",
             "pos": "DT",
-            "status": "Questionable",
+            "status": "Out",
             "injury": "Abdomen",
             "practice": "Full Participation in Practice"
           },
@@ -7159,8 +8356,8 @@
     "roof": "dome",
     "surface": "sportturf",
     "div_game": false,
-    "away_moneyline": 253,
-    "home_moneyline": -312,
+    "away_moneyline": 252,
+    "home_moneyline": -310,
     "spread_line": 6.5,
     "total_line": 41.5,
     "away_qb_name": "Michael Penix Jr.",
@@ -8280,12 +9477,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 251,
+      "game": {
+        "pick": "MIN",
+        "prob": 0.614,
+        "market_prob": 0.727,
+        "price": -310,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "MIN",
+            "prob": 0.614,
+            "price": -310,
+            "pass": "MIN -310, too expensive (limit -230)",
+            "short": "MIN -310, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": -2.7,
+            "pass": "No spread call from Tuesday's read: models disagree",
+            "short": "models disagree"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 44.5,
+            "line": 41.5,
+            "gap": 3,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 44.5,
+        "total_line": 41.5,
+        "total_side": null,
+        "proj_spread": 4.3,
+        "spread_line": 6.5,
+        "spread_side": null,
+        "exp_margin": 4.3,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.614,
+            "margin": 4.3
+          },
+          "elo": {
+            "home_prob": 0.762,
+            "margin": 8.8
+          },
+          "eff": {
+            "home_prob": 0.672,
+            "margin": 5.9
+          },
+          "ensemble": {
+            "home_prob": 0.683,
+            "margin": 6.3
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Michael Penix Jr.",
+          "team": "ATL",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 202,
+          "rate": 7.2,
+          "volume": 30.3,
+          "adj": 0.9640000000000001,
+          "games_played": 8
+        },
+        {
+          "player": "Bijan Robinson",
+          "team": "ATL",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 87,
+          "rate": 5,
+          "volume": 18.4,
+          "adj": 0.9229999999999999,
+          "games_played": 10
+        },
+        {
+          "player": "Khalil Herbert",
+          "team": "ATL",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 10,
+          "rate": 4.3,
+          "volume": 2.3,
+          "adj": 0.9229999999999999,
+          "games_played": 4
+        },
+        {
+          "player": "Drake London",
+          "team": "ATL",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 73,
+          "rate": 8.8,
+          "volume": 8.2,
+          "adj": 0.9640000000000001,
+          "games_played": 10
+        },
+        {
+          "player": "Olamide Zaccheaus",
+          "team": "ATL",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 10,
+          "rate": 2.4,
+          "volume": 2.8,
+          "adj": 0.9640000000000001,
+          "games_played": 9
+        },
+        {
+          "player": "Beaux Collins",
+          "team": "ATL",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 5,
+          "rate": 1.4,
+          "volume": 1.3,
+          "adj": 0.9640000000000001,
+          "games_played": 1
+        },
+        {
+          "player": "Kirk Cousins",
+          "team": "MIN",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 231,
+          "rate": 7.2,
+          "volume": 34.3,
+          "adj": 0.97,
+          "games_played": 11
+        },
+        {
+          "player": "Aaron Jones",
+          "team": "MIN",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 66,
+          "rate": 4.3,
+          "volume": 13.1,
+          "adj": 1.15,
+          "games_played": 10
+        },
+        {
+          "player": "Jordan Mason",
+          "team": "MIN",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 64,
+          "rate": 4.4,
+          "volume": 12.4,
+          "adj": 1.15,
+          "games_played": 6
+        },
+        {
+          "player": "Justin Jefferson",
+          "team": "MIN",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 64,
+          "rate": 7.5,
+          "volume": 8.3,
+          "adj": 0.97,
+          "games_played": 9
+        },
+        {
+          "player": "Tai Felton",
+          "team": "MIN",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 14,
+          "rate": 4.2,
+          "volume": 2.6,
+          "adj": 0.97,
+          "games_played": 6
+        },
+        {
+          "player": "Jauan Jennings",
+          "team": "MIN",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 21,
+          "rate": 5.7,
+          "volume": 3.2,
+          "adj": 0.97,
+          "games_played": 7
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "ATL": [
+        {
+          "player": "Bijan Robinson",
+          "team": "ATL",
+          "depth": "RB1",
+          "prob": 0.455
+        },
+        {
+          "player": "Drake London",
+          "team": "ATL",
+          "depth": "WR1",
+          "prob": 0.285
+        },
+        {
+          "player": "Kyle Pitts",
+          "team": "ATL",
+          "depth": "TE1",
+          "prob": 0.198
+        }
+      ],
+      "MIN": [
+        {
+          "player": "Justin Jefferson",
+          "team": "MIN",
+          "depth": "WR1",
+          "prob": 0.393
+        },
+        {
+          "player": "Aaron Jones",
+          "team": "MIN",
+          "depth": "RB1",
+          "prob": 0.344
+        },
+        {
+          "player": "T.J. Hockenson",
+          "team": "MIN",
+          "depth": "TE1",
+          "prob": 0.251
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.292Z",
+      "captured_at": "2026-11-29T13:48:54.326Z",
       "away": {
         "team": "ATL",
         "final": true,
@@ -8575,10 +10010,10 @@
     "roof": "dome",
     "surface": "matrixturf",
     "div_game": false,
-    "away_moneyline": -174,
-    "home_moneyline": 146,
+    "away_moneyline": -177,
+    "home_moneyline": 149,
     "spread_line": -3,
-    "total_line": 35.5,
+    "total_line": 36.5,
     "away_qb_name": "Tommy DeVito",
     "home_qb_name": "DJ Uiagalelei",
     "listed_qb": {
@@ -9705,12 +11140,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 436,
+      "game": {
+        "pick": "NE",
+        "prob": 0.514,
+        "market_prob": 0.614,
+        "price": -177,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "NE",
+            "prob": 0.514,
+            "price": -177,
+            "pass": "NE 51%, under 60%",
+            "short": "under 60%"
+          },
+          "spread": {
+            "call": null,
+            "gap": -2,
+            "pass": "Tuesday's spread call removed before kickoff: LAC starting quarterback changed (Justin Herbert to DJ Uiagalelei)",
+            "short": "removed before kickoff"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 43.2,
+            "line": 36.5,
+            "gap": 6.7,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 43.2,
+        "total_line": 36.5,
+        "total_side": null,
+        "proj_spread": -0.5,
+        "spread_line": -3,
+        "spread_side": null,
+        "exp_margin": -0.5,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.486,
+            "margin": -0.5
+          },
+          "elo": {
+            "home_prob": 0.438,
+            "margin": -1.9
+          },
+          "eff": {
+            "home_prob": 0.468,
+            "margin": -1
+          },
+          "ensemble": {
+            "home_prob": 0.464,
+            "margin": -1.1
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Tommy DeVito",
+          "team": "NE",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 122,
+          "rate": 6.1,
+          "volume": 19,
+          "adj": 1.126,
+          "games_played": 3
+        },
+        {
+          "player": "Rhamondre Stevenson",
+          "team": "NE",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 42,
+          "rate": 4,
+          "volume": 10.7,
+          "adj": 0.945,
+          "games_played": 10
+        },
+        {
+          "player": "Corey Kiner",
+          "team": "NE",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 26,
+          "rate": 4.4,
+          "volume": 5.9,
+          "adj": 0.945,
+          "games_played": 10
+        },
+        {
+          "player": "Mack Hollins",
+          "team": "NE",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 55,
+          "rate": 9.2,
+          "volume": 5,
+          "adj": 1.126,
+          "games_played": 6
+        },
+        {
+          "player": "DeMario Douglas",
+          "team": "NE",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 59,
+          "rate": 11.1,
+          "volume": 4.4,
+          "adj": 1.126,
+          "games_played": 10
+        },
+        {
+          "player": "Efton Chism III",
+          "team": "NE",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 18,
+          "rate": 5.7,
+          "volume": 2.3,
+          "adj": 1.126,
+          "games_played": 9
+        },
+        {
+          "player": "DJ Uiagalelei",
+          "team": "LAC",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 171,
+          "rate": 6.7,
+          "volume": 23.3,
+          "adj": 1.143,
+          "games_played": 1
+        },
+        {
+          "player": "Omarion Hampton",
+          "team": "LAC",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 71,
+          "rate": 4.3,
+          "volume": 15.5,
+          "adj": 1.0590000000000002,
+          "games_played": 10
+        },
+        {
+          "player": "Kimani Vidal",
+          "team": "LAC",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 30,
+          "rate": 4.3,
+          "volume": 6.2,
+          "adj": 1.0590000000000002,
+          "games_played": 9
+        },
+        {
+          "player": "Tre Harris",
+          "team": "LAC",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 56,
+          "rate": 10.4,
+          "volume": 4.4,
+          "adj": 1.143,
+          "games_played": 9
+        },
+        {
+          "player": "Ladd McConkey",
+          "team": "LAC",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 66,
+          "rate": 11.3,
+          "volume": 4.9,
+          "adj": 1.143,
+          "games_played": 7
+        },
+        {
+          "player": "KeAndre Lambert-Smith",
+          "team": "LAC",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 18,
+          "rate": 4.8,
+          "volume": 2.6,
+          "adj": 1.143,
+          "games_played": 3
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "NE": [
+        {
+          "player": "Rhamondre Stevenson",
+          "team": "NE",
+          "depth": "RB1",
+          "prob": 0.345
+        },
+        {
+          "player": "Mack Hollins",
+          "team": "NE",
+          "depth": "WR1",
+          "prob": 0.275
+        },
+        {
+          "player": "DeMario Douglas",
+          "team": "NE",
+          "depth": "WR2",
+          "prob": 0.22
+        }
+      ],
+      "LAC": [
+        {
+          "player": "Omarion Hampton",
+          "team": "LAC",
+          "depth": "RB1",
+          "prob": 0.375
+        },
+        {
+          "player": "Ladd McConkey",
+          "team": "LAC",
+          "depth": "WR2",
+          "prob": 0.223
+        },
+        {
+          "player": "Tre Harris",
+          "team": "LAC",
+          "depth": "WR1",
+          "prob": 0.214
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.303Z",
+      "captured_at": "2026-11-29T13:48:54.337Z",
       "away": {
         "team": "NE",
         "final": true,
@@ -10027,8 +11700,8 @@
     "roof": "",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -327,
-    "home_moneyline": 265,
+    "away_moneyline": -332,
+    "home_moneyline": 267,
     "spread_line": -6.5,
     "total_line": 41.5,
     "away_qb_name": "Jayden Daniels",
@@ -11148,12 +12821,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 456,
+      "game": {
+        "pick": "WAS",
+        "prob": 0.621,
+        "market_prob": 0.738,
+        "price": -332,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "WAS",
+            "prob": 0.621,
+            "price": -332,
+            "pass": "WAS -332, too expensive (limit -230)",
+            "short": "WAS -332, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 4.3,
+            "pass": "No spread call from Tuesday's read: models disagree",
+            "short": "models disagree"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 46.1,
+            "line": 41.5,
+            "gap": 4.6,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 46.1,
+        "total_line": 41.5,
+        "total_side": null,
+        "proj_spread": -3.2,
+        "spread_line": -6.5,
+        "spread_side": null,
+        "exp_margin": -3.2,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.379,
+            "margin": -3.2
+          },
+          "elo": {
+            "home_prob": 0.453,
+            "margin": -1.4
+          },
+          "eff": {
+            "home_prob": 0.359,
+            "margin": -4.7
+          },
+          "ensemble": {
+            "home_prob": 0.397,
+            "margin": -3.1
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Jayden Daniels",
+          "team": "WAS",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 215,
+          "rate": 7.1,
+          "volume": 30.2,
+          "adj": 1.036,
+          "games_played": 8
+        },
+        {
+          "player": "Jacory Croskey-Merritt",
+          "team": "WAS",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 61,
+          "rate": 4.3,
+          "volume": 12.1,
+          "adj": 1.15,
+          "games_played": 6
+        },
+        {
+          "player": "Rachaad White",
+          "team": "WAS",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 36,
+          "rate": 4.2,
+          "volume": 7.2,
+          "adj": 1.15,
+          "games_played": 9
+        },
+        {
+          "player": "Stefon Diggs",
+          "team": "WAS",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 58,
+          "rate": 7.9,
+          "volume": 6.6,
+          "adj": 1.036,
+          "games_played": 9
+        },
+        {
+          "player": "Antonio Williams",
+          "team": "WAS",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 61,
+          "rate": 11.1,
+          "volume": 5,
+          "adj": 1.036,
+          "games_played": 10
+        },
+        {
+          "player": "Treylon Burks",
+          "team": "WAS",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 42,
+          "rate": 10.7,
+          "volume": 3.4,
+          "adj": 1.036,
+          "games_played": 8
+        },
+        {
+          "player": "Josh Johnson",
+          "team": "ARI",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 214,
+          "rate": 6.4,
+          "volume": 31.3,
+          "adj": 1.1079999999999999,
+          "games_played": 1
+        },
+        {
+          "player": "Tyler Allgeier",
+          "team": "ARI",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 32,
+          "rate": 4,
+          "volume": 8.9,
+          "adj": 0.878,
+          "games_played": 11
+        },
+        {
+          "player": "Bam Knight",
+          "team": "ARI",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 25,
+          "rate": 4.3,
+          "volume": 6.2,
+          "adj": 0.878,
+          "games_played": 7
+        },
+        {
+          "player": "Harrison Wallace III",
+          "team": "ARI",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 59,
+          "rate": 8.6,
+          "volume": 5.8,
+          "adj": 1.1079999999999999,
+          "games_played": 2
+        },
+        {
+          "player": "Reggie Virgil",
+          "team": "ARI",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 19,
+          "rate": 4,
+          "volume": 3.4,
+          "adj": 1.1079999999999999,
+          "games_played": 3
+        },
+        {
+          "player": "Simi Fehoko",
+          "team": "ARI",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 6,
+          "rate": 3.4,
+          "volume": 0.8,
+          "adj": 1.1079999999999999,
+          "games_played": 9
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "WAS": [
+        {
+          "player": "Stefon Diggs",
+          "team": "WAS",
+          "depth": "WR1",
+          "prob": 0.377
+        },
+        {
+          "player": "Jacory Croskey-Merritt",
+          "team": "WAS",
+          "depth": "RB1",
+          "prob": 0.353
+        },
+        {
+          "player": "Jayden Daniels",
+          "team": "WAS",
+          "depth": "QB1",
+          "prob": 0.243
+        }
+      ],
+      "ARI": [
+        {
+          "player": "Trey McBride",
+          "team": "ARI",
+          "depth": "TE1",
+          "prob": 0.405
+        },
+        {
+          "player": "Tyler Allgeier",
+          "team": "ARI",
+          "depth": "RB1",
+          "prob": 0.274
+        },
+        {
+          "player": "Harrison Wallace III",
+          "team": "ARI",
+          "depth": "WR1",
+          "prob": 0.231
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.313Z",
+      "captured_at": "2026-11-29T13:48:54.348Z",
       "away": {
         "team": "WAS",
         "final": true,
@@ -11459,8 +13370,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": -123,
-    "home_moneyline": 104,
+    "away_moneyline": -126,
+    "home_moneyline": 106,
     "spread_line": -1.5,
     "total_line": 41.5,
     "away_qb_name": "Sam Darnold",
@@ -12598,12 +14509,249 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 456,
+      "game": {
+        "pick": "SF",
+        "prob": 0.664,
+        "market_prob": 0.465,
+        "price": 106,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": "SF",
+            "team": "SF",
+            "prob": 0.664,
+            "price": 106,
+            "label": "SF +106"
+          },
+          "spread": {
+            "call": null,
+            "gap": 3,
+            "pass": "Tuesday's spread call removed before kickoff: SF starting quarterback changed (Brock Purdy to Mac Jones)",
+            "short": "removed before kickoff"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 44.1,
+            "line": 41.5,
+            "gap": 2.6,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 1
+        },
+        "proj_total": 44.1,
+        "total_line": 41.5,
+        "total_side": null,
+        "proj_spread": 6,
+        "spread_line": -1.5,
+        "spread_side": null,
+        "exp_margin": 6,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.664,
+            "margin": 6
+          },
+          "elo": {
+            "home_prob": 0.433,
+            "margin": -2
+          },
+          "eff": {
+            "home_prob": 0.687,
+            "margin": 6.4
+          },
+          "ensemble": {
+            "home_prob": 0.595,
+            "margin": 3.5
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Sam Darnold",
+          "team": "SEA",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 228,
+          "rate": 7.3,
+          "volume": 29.9,
+          "adj": 1.079,
+          "games_played": 7
+        },
+        {
+          "player": "Emanuel Wilson",
+          "team": "SEA",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 52,
+          "rate": 4,
+          "volume": 14.8,
+          "adj": 0.85,
+          "games_played": 7
+        },
+        {
+          "player": "Zach Charbonnet",
+          "team": "SEA",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 48,
+          "rate": 4.1,
+          "volume": 13.5,
+          "adj": 0.85,
+          "games_played": 3
+        },
+        {
+          "player": "Jaxon Smith-Njigba",
+          "team": "SEA",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 131,
+          "rate": 11.1,
+          "volume": 10.6,
+          "adj": 1.079,
+          "games_played": 10
+        },
+        {
+          "player": "Rashid Shaheed",
+          "team": "SEA",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 23,
+          "rate": 4.4,
+          "volume": 4.2,
+          "adj": 1.079,
+          "games_played": 8
+        },
+        {
+          "player": "Cooper Kupp",
+          "team": "SEA",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 55,
+          "rate": 12.9,
+          "volume": 3.7,
+          "adj": 1.079,
+          "games_played": 10
+        },
+        {
+          "player": "Mac Jones",
+          "team": "SF",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 85,
+          "rate": 7.4,
+          "volume": 14.7,
+          "adj": 0.85,
+          "games_played": 3
+        },
+        {
+          "player": "Christian McCaffrey",
+          "team": "SF",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 47,
+          "rate": 4.1,
+          "volume": 13.2,
+          "adj": 0.85,
+          "games_played": 10
+        },
+        {
+          "player": "Kaelon Black",
+          "team": "SF",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 33,
+          "rate": 4.3,
+          "volume": 8.5,
+          "adj": 0.85,
+          "games_played": 10
+        },
+        {
+          "player": "Keenan Allen",
+          "team": "SF",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 41,
+          "rate": 7,
+          "volume": 6.3,
+          "adj": 0.85,
+          "games_played": 10
+        },
+        {
+          "player": "Mike Evans",
+          "team": "SF",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 86,
+          "rate": 14,
+          "volume": 6.9,
+          "adj": 0.85,
+          "games_played": 7
+        },
+        {
+          "player": "Deebo Samuel Sr.",
+          "team": "SF",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 33,
+          "rate": 6.8,
+          "volume": 5.1,
+          "adj": 0.85,
+          "games_played": 7
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "SEA": [
+        {
+          "player": "Jaxon Smith-Njigba",
+          "team": "SEA",
+          "depth": "WR1",
+          "prob": 0.468
+        },
+        {
+          "player": "Emanuel Wilson",
+          "team": "SEA",
+          "depth": "RB1",
+          "prob": 0.362
+        },
+        {
+          "player": "Zach Charbonnet",
+          "team": "SEA",
+          "depth": "RB2",
+          "prob": 0.274
+        }
+      ],
+      "SF": [
+        {
+          "player": "Christian McCaffrey",
+          "team": "SF",
+          "depth": "RB1",
+          "prob": 0.672
+        },
+        {
+          "player": "George Kittle",
+          "team": "SF",
+          "depth": "TE1",
+          "prob": 0.362
+        },
+        {
+          "player": "Keenan Allen",
+          "team": "SF",
+          "depth": "WR1",
+          "prob": 0.333
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.324Z",
+      "captured_at": "2026-11-29T13:48:54.360Z",
       "away": {
         "team": "SEA",
         "final": true,
@@ -12960,8 +15108,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 211,
-    "home_moneyline": -256,
+    "away_moneyline": 218,
+    "home_moneyline": -264,
     "spread_line": 6,
     "total_line": 38.5,
     "away_qb_name": "Fernando Mendoza",
@@ -14081,12 +16229,250 @@
       }
     },
     "pregame_through_week": 11,
-    "leo": null,
+    "leo": {
+      "early": false,
+      "captured_at": "2026-11-29T13:48:40.138Z",
+      "minutes_before_kickoff": 691,
+      "game": {
+        "pick": "CLE",
+        "prob": 0.645,
+        "market_prob": 0.698,
+        "price": -264,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "CLE",
+            "prob": 0.645,
+            "price": -264,
+            "pass": "CLE -264, too expensive (limit -230)",
+            "short": "CLE -264, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 0.6,
+            "pass": "No spread call from Tuesday's read: too close to the line",
+            "short": "too close to the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 40.2,
+            "line": 38.5,
+            "gap": 1.7,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 40.2,
+        "total_line": 38.5,
+        "total_side": null,
+        "proj_spread": 5.1,
+        "spread_line": 6,
+        "spread_side": null,
+        "exp_margin": 5.1,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.645,
+            "margin": 5.1
+          },
+          "elo": {
+            "home_prob": 0.669,
+            "margin": 5.3
+          },
+          "eff": {
+            "home_prob": 0.701,
+            "margin": 6.9
+          },
+          "ensemble": {
+            "home_prob": 0.672,
+            "margin": 5.8
+          }
+        }
+      },
+      "props": [
+        {
+          "player": "Fernando Mendoza",
+          "team": "LV",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 164,
+          "rate": 6.6,
+          "volume": 27.4,
+          "adj": 0.948,
+          "games_played": 3
+        },
+        {
+          "player": "Ashton Jeanty",
+          "team": "LV",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 55,
+          "rate": 3.8,
+          "volume": 12.4,
+          "adj": 1.15,
+          "games_played": 11
+        },
+        {
+          "player": "Mike Washington Jr.",
+          "team": "LV",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 39,
+          "rate": 4.1,
+          "volume": 7.9,
+          "adj": 1.15,
+          "games_played": 11
+        },
+        {
+          "player": "Tre Tucker",
+          "team": "LV",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 40,
+          "rate": 6.4,
+          "volume": 6,
+          "adj": 0.948,
+          "games_played": 11
+        },
+        {
+          "player": "Jack Bech",
+          "team": "LV",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 28,
+          "rate": 6.2,
+          "volume": 4.1,
+          "adj": 0.948,
+          "games_played": 5
+        },
+        {
+          "player": "Jalen Nailor",
+          "team": "LV",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 13,
+          "rate": 2.5,
+          "volume": 4.1,
+          "adj": 0.948,
+          "games_played": 9
+        },
+        {
+          "player": "Deshaun Watson",
+          "team": "CLE",
+          "depth": "QB1",
+          "market": "QB_PASS_YARDS",
+          "projection": 228,
+          "rate": 7.3,
+          "volume": 32,
+          "adj": 1.01,
+          "games_played": 9
+        },
+        {
+          "player": "Quinshon Judkins",
+          "team": "CLE",
+          "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 62,
+          "rate": 3.7,
+          "volume": 14.4,
+          "adj": 1.15,
+          "games_played": 9
+        },
+        {
+          "player": "Dylan Sampson",
+          "team": "CLE",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 20,
+          "rate": 3.9,
+          "volume": 4,
+          "adj": 1.15,
+          "games_played": 5
+        },
+        {
+          "player": "KC Concepcion",
+          "team": "CLE",
+          "depth": "WR1",
+          "market": "WR_REC_YARDS",
+          "projection": 55,
+          "rate": 8.1,
+          "volume": 6.3,
+          "adj": 1.01,
+          "games_played": 10
+        },
+        {
+          "player": "Denzel Boston",
+          "team": "CLE",
+          "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 57,
+          "rate": 8.7,
+          "volume": 6.2,
+          "adj": 1.01,
+          "games_played": 10
+        },
+        {
+          "player": "Jerry Jeudy",
+          "team": "CLE",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 41,
+          "rate": 8.7,
+          "volume": 4.2,
+          "adj": 1.01,
+          "games_played": 9
+        }
+      ]
+    },
     "final_report": null,
-    "td_props": null,
+    "td_props": {
+      "LV": [
+        {
+          "player": "Ashton Jeanty",
+          "team": "LV",
+          "depth": "RB1",
+          "prob": 0.38
+        },
+        {
+          "player": "Brock Bowers",
+          "team": "LV",
+          "depth": "TE1",
+          "prob": 0.34
+        },
+        {
+          "player": "Tre Tucker",
+          "team": "LV",
+          "depth": "WR1",
+          "prob": 0.282
+        }
+      ],
+      "CLE": [
+        {
+          "player": "Quinshon Judkins",
+          "team": "CLE",
+          "depth": "RB1",
+          "prob": 0.452
+        },
+        {
+          "player": "KC Concepcion",
+          "team": "CLE",
+          "depth": "WR1",
+          "prob": 0.318
+        },
+        {
+          "player": "Harold Fannin Jr.",
+          "team": "CLE",
+          "depth": "TE1",
+          "prob": 0.287
+        }
+      ]
+    },
     "injuries": {
       "week": 12,
-      "captured_at": "2026-11-29T12:48:23.336Z",
+      "captured_at": "2026-11-29T13:48:54.371Z",
       "away": {
         "team": "LV",
         "final": true,
@@ -14181,13 +16567,6 @@
             "practice": "Did Not Participate In Practice"
           },
           {
-            "player": "Raheim Sanders",
-            "pos": "RB",
-            "status": "Questionable",
-            "injury": "Hip",
-            "practice": "Limited Participation in Practice"
-          },
-          {
             "player": "Denzel Boston",
             "pos": "WR",
             "status": "Questionable",
@@ -14203,6 +16582,12 @@
           }
         ],
         "practice": [
+          {
+            "player": "Raheim Sanders",
+            "pos": "RB",
+            "practice": "Limited Participation in Practice",
+            "injury": "Hip"
+          },
           {
             "player": "Blake Whiteheart",
             "pos": "TE",
