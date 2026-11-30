@@ -369,17 +369,80 @@ function propsResultsPost() {
   };
 }
 
+function pointsCheatSheetPost(existing) {
+  const feed = readJson(path.join(DIR, `props-${DATE}.json`), null);
+  if (!feed || !Array.isArray(feed.players) || !feed.players.length) return existing || null;
+  const tips = (feed.games || []).map(g => Date.parse(g.tip_utc)).filter(Number.isFinite);
+  const earliestTip = tips.length ? Math.min(...tips) : null;
+  if (existing && earliestTip && NOW.getTime() >= earliestTip) return existing;
+  if (earliestTip && NOW.getTime() >= earliestTip) return existing || null;
+
+  const byGame = new Map();
+  for (const p of feed.players) {
+    if (PROP_CALLS.isInjuredStatus(p.status)) continue;
+    const pts = p.markets && p.markets.pts;
+    if (!pts || pts.proj == null || (p.minutes || 0) < 22 || (p.games || 0) < 5 || pts.proj < 13) continue;
+    const arr = byGame.get(String(p.game_id)) || [];
+    arr.push({ player: p.player, team: p.team, proj: pts.proj });
+    byGame.set(String(p.game_id), arr);
+  }
+  const picks = [];
+  for (const g of feed.games || []) {
+    const arr = (byGame.get(String(g.game_id)) || []).sort((a, b) => b.proj - a.proj);
+    const seenTeam = new Set();
+    for (const x of arr) {
+      if (seenTeam.has(x.team)) continue;
+      seenTeam.add(x.team);
+      const floor = Math.max(10, Math.floor(x.proj * 0.78));
+      picks.push({ ...x, floor });
+      if (seenTeam.size >= 2) break;
+    }
+    if (picks.length >= 16) break;
+  }
+  if (picks.length < 4) return existing || null;
+
+  const DAY = weekday(DATE).toUpperCase();
+  const title = `NBA ${DAY} POINTS CHEAT SHEET 🏀`;
+  const lines = picks.map(x => `${x.player} ${x.floor}+ PTS`);
+  const bullets = picks.map(x => `• ${x.player} ${x.floor}+ PTS`);
+  const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "ptssheet");
+  return {
+    id: "ptssheet",
+    kind: "reads",
+    hero: "Points Cheat Sheet",
+    note: "Leo's points floor projections",
+    created_at: NOW.toISOString(),
+    tip_utc: earliestTip ? new Date(earliestTip).toISOString() : undefined,
+    header: title,
+    lines,
+    record: "",
+    facts: [],
+    hashtags: [],
+    pages: [],
+    players: picks.slice(0, 6).map(x => `${teamNickByCode(x.team)}: ${x.player}`),
+    reply_lead: "Full NBA player prop projections, hit rates & live DraftKings odds:",
+    text: [title, "", ...bullets].join("\n"),
+    link
+  };
+}
+
 /* ---------- write ---------- */
 const changed = [];
-const ONLY = arg("only");   // replays: "picks" or "results"
+const ONLY = arg("only");   // replays: "picks", "results", or "props" (early-night Points Cheat Sheet + Official Prop Calls)
+const isPropsOnly = ONLY === "props";
 // The picks post follows the card until the LAST game tips, not the first (Nov 22: on Nov 21 the Knicks pick was
 // dropped and the Timberwolves added after the 1pm tip, and no updated post went out). Picks on games already
 // started cannot change (the price lock keeps them), so only later games can move it; send-x-posts.js emails
 // the change as "(updated)".
 const firstTip = games.length ? new Date(Math.max(...games.map(g => Date.parse(g.tip_utc)).filter(Number.isFinite))) : null;
-if (ONLY !== "results" && (!has("picks") || (firstTip && NOW < firstTip))) {
+if (!isPropsOnly && ONLY !== "results" && (!has("picks") || (firstTip && NOW < firstTip))) {
   const p = picksPost();
   if (p) { doc.posts = doc.posts.filter(x => x.id !== "picks"); doc.posts.unshift(p); changed.push("picks"); }
+}
+// Points Cheat Sheet (id: "ptssheet"): written once early (~12:35 AM ET / 9:35 PM PT) from Leo's independent projections.
+if (ONLY !== "results" && !has("ptssheet")) {
+  const ps = pointsCheatSheetPost(null);
+  if (ps) { doc.posts.push(ps); changed.push("ptssheet"); }
 }
 // Official NBA Prop Calls post (id: "props"): updates pre-tip, freezes once calls lock, emailed by send-x-posts.js.
 if (ONLY !== "results" && DATE >= PROP_CALLS.OFFICIAL_FROM) {
@@ -392,7 +455,7 @@ if (ONLY !== "results" && DATE >= PROP_CALLS.OFFICIAL_FROM) {
   }
 }
 // The night's strongest pick gets its own nuke post when there are 2+ picks; follows the picks post until the first tip.
-if (ONLY !== "results" && (!has("nuke") || (firstTip && NOW < firstTip))) {
+if (!isPropsOnly && ONLY !== "results" && (!has("nuke") || (firstTip && NOW < firstTip))) {
   const pk = doc.posts.find(p => p.id === "picks");
   const picksOnly = pk ? (pk.items || []).filter(i => i.type === "pick") : [];
   if (picksOnly.length >= 2) {
@@ -403,30 +466,30 @@ if (ONLY !== "results" && (!has("nuke") || (firstTip && NOW < firstTip))) {
     if (!old || JSON.stringify(old.lines) !== JSON.stringify(np.lines)) { doc.posts = doc.posts.filter(p => p.id !== "nuke"); doc.posts.splice(1, 0, np); changed.push("nuke"); }
   } else if (has("nuke") && firstTip && NOW < firstTip) { doc.posts = doc.posts.filter(p => p.id !== "nuke"); changed.push("nuke removed"); }
 }
-if (ONLY !== "results" && !has("reads")) {
+if (!isPropsOnly && ONLY !== "results" && !has("reads")) {
   for (const p of extraPosts()) if (!has(p.id)) { doc.posts.push(p); changed.push(p.id); }
 }
 // Waves (Nov 21): post only a wave that settles a Leo Pick and is not the last of the night; the last
 // one is the day post, and the reads are all in the one reads results post at the end (no repeats).
-for (const w of ONLY === "picks" ? [] : waves) {
+for (const w of (isPropsOnly || ONLY === "picks") ? [] : waves) {
   if (has(w.id) || !w.still_playing) continue;
   const p = resultsPost(w.id, w.games.map(g => String(g.game_id)), false);
   if (p && p.mode === "picks") { doc.posts.push(p); changed.push(w.id); }
 }
 const allGraded = games.length && games.every(g => ledger.has(String(g.game_id)));
-if (ONLY !== "picks" && !has("day") && allGraded) {
+if (!isPropsOnly && ONLY !== "picks" && !has("day") && allGraded) {
   const p = resultsPost("day", games.map(g => String(g.game_id)), true);
   if (p && p.mode === "picks") { doc.posts.push(p); changed.push("day"); }   // no-pick nights: the reads results post covers every game
 }
-if (ONLY !== "picks" && !has("propres") && DATE >= PROP_CALLS.OFFICIAL_FROM) {
+if (!isPropsOnly && ONLY !== "picks" && !has("propres") && DATE >= PROP_CALLS.OFFICIAL_FROM) {
   const pr = propsResultsPost();
   if (pr) { doc.posts.push(pr); changed.push("propres"); }
 }
-if (ONLY !== "picks" && !has("stat") && allGraded) {
+if (!isPropsOnly && ONLY !== "picks" && !has("stat") && allGraded) {
   const p = statOfNight();
   if (p) { doc.posts.push(p); changed.push("stat"); }
 }
-if (ONLY !== "picks" && !has("rday") && allGraded) {
+if (!isPropsOnly && ONLY !== "picks" && !has("rday") && allGraded) {
   const day = doc.posts.find(p => p.id === "day");
   const p = readsResults();   // always the one reads post at the end; the day post now carries picks only
   if (p) { doc.posts.push(p); changed.push("rday"); }

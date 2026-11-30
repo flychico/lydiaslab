@@ -11,13 +11,15 @@ name: NBA publish card
 #
 # Eastern times below are EDT (UTC-4). In EST (from Nov 1) each runs an hour
 # earlier in local time, which is still before tip.
-#   10:00am  first card of the day
-#    2:00pm  midday injury updates
+#   12:35am  early-night NBA Points Cheat Sheet & early Official Prop Calls (9:35pm PT)
+#   10:00am  first card of the day (9:00am EST)
+#    2:00pm  midday injury updates (1:00pm EST)
 #    5:30pm  after the 5pm official report
 #    6:40pm  last pass before the 7pm wave
 
 on:
   schedule:
+    - cron: "35 5 * * *"
     - cron: "0 14 * * *"
     - cron: "0 18 * * *"
     - cron: "30 21 * * *"
@@ -168,6 +170,19 @@ jobs:
           node scripts/project-nba-props.js || true
           node scripts/build-nba-prop-picks.js || true
           node scripts/build-nba-props-feed.js || true
+
+      # Early-night / morning props tweets (Lynold, 2026-11-29): sends the Points Cheat Sheet
+      # and any locked Official Prop Calls right after midnight ET (~9:35pm PT) so Lynold can
+      # post before his workday, while keeping moneyline picks gated until after the 5pm injury report.
+      - name: Early Points Cheat Sheet & Official Prop Calls (X posts + email)
+        if: needs.check.outputs.early == 'true' && github.event.inputs.early != 'true'
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
+        run: |
+          node scripts/build-nba-social.js "${{ steps.d.outputs.date }}" --only=props || true
+          node scripts/send-x-posts.js nba "${{ steps.d.outputs.date }}" || true
 
       - name: Matchup pages
         run: |
