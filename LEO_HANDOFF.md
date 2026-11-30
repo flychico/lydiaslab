@@ -21,7 +21,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ---
 
-## Current Live Rules Snapshot (as of 2026-11-29)
+## Current Live Rules Snapshot (as of 2026-11-30)
 
 | System | Active Rule / Version | Effective Date | Single Source of Truth | Public Ledger / Output |
 | :--- | :--- | :---: | :--- | :--- |
@@ -31,11 +31,26 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 | **NFL Anytime TD Model** | `leo-nfltd-v3` (recency EWMA usage + PBP `i10_pg` inside-10 + `game_script` + `lambda=10`, OOS Brier `0.15041`) | `2026-11-29` | `scripts/lib/nfl-td-model.js`, `scripts/generate-nfl-props.js` | `data/nfl/props-<date>.json`, `/nfl/anytime-touchdowns/` |
 | **NFL Anytime TD Official Calls** | **`official` rule** replaces raw `top3_day` publicly (`top3_day` & `leo50` kept as private benchmarks): Leo chance `≥ 35%` · positive edge `≥ +3.0` pts · priced **`-150` to `+350`** (blocks heavy chalk & demoted-backup traps) · `3+ GP`, active · red-zone confirmed (`≥ 1.0` RZ/g or `≥ 0.5` i10/g) · max **3/day** ranked by `edge × chance`, frozen pre-kickoff, flat `1u`. | `2026-11-30` | `scripts/lib/nfl-td-calls.js`, `scripts/build-nfl-td-picks.js` | `data/nfl/td-picks/record.json` (`public`), `/nfl/anytime-touchdowns/`, `/nfl/results/` |
 | **Automated Prop & TD X Posts** | Pre-game & morning-after recap tweets + `render-post-card.js` PNG cards + email via `send-x-posts.js`: NFL `td` / `tdres` (hero `TD Calls`, works on 1+ call MNF/TNF slates) & NBA `props` / `propres` (hero `Prop Calls`). | `2026-11-30` | `scripts/build-nfl-social.js`, `scripts/build-nba-social.js`, `scripts/send-x-posts.js` | `data/nfl/social/`, `data/nba/social/`, CI publish & grade workflows |
+| **Leo ensemble (secondary models)** | Leo (single) stays primary everywhere. Each sport adds an Elo model and an efficiency model; the ensemble is their plain average with Leo (win chance and margin), frozen before the start, graded in its own ledger, shown beside Leo (Models section on game pages, scoreboards, results tile). No line input, no threshold change. MLB code is off until 2027 (offseason guard). | `2026-11-28` | `scripts/lib/nfl-ensemble.js`, `scripts/lib/nba-ensemble.js`, `scripts/lib/mlb-ensemble-*.js` | `data/nfl/ensemble-*.json`, `data/nba/results-ensemble-ledger.csv`, `data/ensemble/` (MLB) |
+| **"Early read" wording** | "Early read" only means a read made days before game day. A record under 50 graded calls shows its count (`moneyline 8-6, 39 of 50 graded`), never "early read". Applies to every post, page, email and report. | `2026-11-29` | (copy rule; Lynold) | all pages and emails |
+| **X play (one post a day per sport)** | Only from Leo's official graded calls (NFL moneyline and spread calls from game-day reads; NBA Leo Picks at the locked price), largest gap of the day; plain sentence, no link, emoji or hashtags; never call a win chance gap "points". Emailed to Lynold with the time to post (NFL 2h before kickoff, 11am ET Sundays; NBA 1h before tip), grade reply emailed after the close is saved. Lynold posts by hand (no X API). | `2026-11-29` | `scripts/x-play.js` | `data/<sport>/x-play/<date>.json` |
+| **Post links and Upset Watch** | Touchdown post links carry `?w=<week>` and NBA picks links `?d=<MMDD>` so X fetches the current share card. Upset Watch names the underdog on every line. | `2026-11-29` | `scripts/build-nfl-social.js` (`tdHub`), `scripts/lib/x-links.js` (`short`), `scripts/lib/extra-posts.js` (`upsetPost`) | `data/<sport>/social/` |
+| **NFL dated game pages** | `noindex` with canonical to the evergreen `/nfl/matchups/<team>-vs-<team>/` page and out of the sitemap (Antigravity `fed1ca6c`, kept by Lynold). The indexing queue requests matchup pages, never dated NFL game pages. NBA game pages unchanged. | `2026-11-29` | `scripts/render-nfl-matchup-pages.js`, `scripts/lib/sitemap.js` | `sitemap.xml` |
+| **Prerender save list** | Any page added to `scripts/prerender-hubs.js` must also be added to the `git add` line in `.github/workflows/prerender-hubs.yml` in the same commit (the player props pages broke every run until `77e6e1b0`). | `2026-11-29` | `.github/workflows/prerender-hubs.yml` | hub pages |
 | **Leo Parlay Page** | Fixed to use proper `<nav id="nav">`, `<footer id="footer">`, `/css/scoreboard.css`, and First Light navy/gold latest parlay card | `2026-11-29` | `scripts/build-leo-parlay.js` | `/parlay/` |
 
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-11-30 (Mon, 12am) — Claude (Leo Manager) · Sync with Antigravity's Nov 29 rules, plus Claude's Nov 28 to 29 changes
+- **Synced:** Claude's private docs (ADMIN_RULES, DECISION_LOG, HANDOFF_LOG, TD_PICKS_TEST) now match the snapshot above: NBA moneyline cap `-165` from Nov 30, NFL Official TD Calls and NBA Official REB Prop Calls public from Nov 30, automated `td`/`tdres` and `props`/`propres` posts. Nothing reverted.
+- **Claude commits on `main`, Nov 28 to 29:** `8947637b` (NFL ensemble), `29a5c30e` (NBA ensemble), `5c51af97` (MLB ensemble, off until 2027), `209fa475` + `68a2eca2` (X play), `59a9b131` (post links `?w=` / `?d=`), `7713b3d2` (Upset Watch names the underdog), `77e6e1b0` (prerender saves the player props pages), `8387956a` ("early read" only for reads made days ahead, 40 files), `cf77c5c3` (NFL health check TRACKER ignores no-call dates).
+- **Not in the repo (Lynold's accounts):** GitHub profile name, company, bio and X link; repo description and topics (`new-dawn-horizon`, `nd-horizon`, `nfl-analytics`, `nba-analytics`, `player-props`, `sports-analytics`); X bio now names New Dawn Horizon (ND Horizon) and Leo.
+- **Open items for the next agent:**
+  - `scripts/x-play.js` picks only NFL moneyline and spread calls and NBA Leo Picks; it does not yet consider the new Official TD or REB prop calls. Ask Lynold before adding them.
+  - New copy must not use "early read" for small samples (see the snapshot row).
+  - NBA pick rules were frozen until 50 live graded picks (Claude HO-0138); the `-165` change ends that freeze by Lynold's call. Claude's earlier walk-forward tests (Nov 22 to 25) had every cheaper cap inside the noise and losing in 2026-27, so watch the live record against the old rule.
 
 ### 2026-11-29 (Sun) — Antigravity · Official Prop Calls, `-165` NBA Cap, `/parlay/` Fix & Automated Prop Tweets
 - **Commits pushed directly to `main`:** `ab09e570`, `f5b29b71`, `4e587b3e`, `486c3407`, `125c0623`, `a347f330`, `cd5a4ac5`
