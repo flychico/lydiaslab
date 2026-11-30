@@ -21,6 +21,10 @@
  *   bet is always false here: nothing in this script decides a wager. Lynold posting
  *   it is his decision. posted_id stays null (he posts by hand).
  *
+ * From 2026-11-30 the play can also be an NFL Official TD Call (data/nfl/td-picks/<date>.json, picks.official)
+ * or an NBA Official Prop Call (data/nba/prop-picks/<date>.json) (Lynold, 2026-11-30: "i want it to pick up the
+ * new td and prop calls"). Every candidate is ranked by the same measure, Leo's chance minus the price's chance.
+ *
  * Which call: of the day's official calls on games not yet started (NFL: moneyline
  * and spread calls held from game-day reads, the same calls the picks post and the
  * grader use; NBA: Leo Picks on the card), the largest gap, as the handoff says:
@@ -75,6 +79,8 @@ function etAt(date, hh, mm) {   // HH:MM Eastern on date -> ms
   const et = +new Date(guess).toLocaleString("en-US", { timeZone: "America/New_York", hour12: false, hour: "2-digit" }) % 24;
   return guess + ((hh - et + 24) % 24) * 36e5;
 }
+const lastName = n => { const w = String(n || "").trim().split(/\s+/); const sfx = /^(jr\.?|sr\.?|ii|iii|iv|v)$/i; return (w.length > 1 && sfx.test(w[w.length - 1]) ? w[w.length - 2] : w[w.length - 1]) || n; };
+const STAT = { reb: "rebounds", pts: "points", ast: "assists", pra: "points, rebounds and assists" };
 const modelVoice = s => String(s || "").replace(/^Leo's /, "The model's ").replace(/^Leo /, "The model ")
   .replace(/\bLeo's\b/g, "the model's").replace(/\bLeo\b/g, "the model");
 const clean = s => String(s || "").replace(/\s*[–—]\s*/g, ", ").replace(/!/g, ".").trim();
@@ -122,6 +128,16 @@ function nflCandidates(date) {
         p, start, why: team === (m && m.leo && m.leo.game && m.leo.game.pick) ? why : null });
     }
   }
+  // Official TD Calls (scripts/lib/nfl-td-calls.js), frozen before kickoff, graded at the price at Leo's read.
+  const td = readJson(path.join(DIR, "td-picks", `${date}.json`));
+  for (const t of ((td && td.picks && td.picks.official) || [])) {
+    const price = num(t.price), p = num(t.chance), start = Date.parse(t.kickoff_utc);
+    if (price == null || p == null || !Number.isFinite(start)) continue;
+    const [away, home] = String(t.matchup || "").split(" @ ");
+    const rz = num(t.rz_pg);
+    out.push({ game_id: t.game_id, market: "td", player: t.player, last: lastName(t.player), team: t.team, home, away, price, p, start,
+      why: rz != null && rz >= 1 ? `${lastName(t.player)} averages ${r1(rz)} red zone touches a game.` : null });
+  }
   return out;
 }
 
@@ -158,6 +174,15 @@ function nbaCandidates(date) {
     out.push({ game_id: String(g.game_id), market: "moneyline", team: g[side], name, opp: oname, home: g.home, away: g.away,
       price, p, start: Date.parse(g.tip_utc), why });
   }
+  // Official Prop Calls (scripts/lib/nba-prop-calls.js), frozen at tip, graded at the side's price.
+  const pp = readJson(path.join(DIR, "prop-picks", `${date}.json`));
+  for (const c of ((pp && pp.calls) || [])) {
+    const price = num(c.price), line = num(c.line), proj = num(c.proj), start = Date.parse(c.tip_utc);
+    if (price == null || line == null || proj == null || !Number.isFinite(start) || !["over", "under"].includes(c.side)) continue;
+    const edge = num(c.edge), p = edge != null ? implied(price) + edge : null;
+    out.push({ game_id: String(c.game_id || ""), market: "prop", stat: c.market, player: c.player, last: lastName(c.player), team: c.team,
+      side: c.side, line, proj, price, p, start, why: null });
+  }
   return out;
 }
 
@@ -172,7 +197,14 @@ function sendAt(c, date) {
 
 function postText(c) {
   const L = [];
-  if (c.market === "moneyline") {
+  if (c.market === "td") {
+    L.push(`The market has ${c.player} to score a touchdown at ${am(c.price)}, about ${pct(implied(c.price))}. The model has him at ${pct(c.p)}.`);
+    L.push(`I'm taking ${c.last} to score.`);
+  } else if (c.market === "prop") {
+    const st = STAT[c.stat] || c.stat;
+    L.push(`The market has ${c.player} at ${c.line} ${st}. The model has him at ${r1(c.proj)}.`);
+    L.push(`I'm taking the ${c.side} on this. ${c.last} ${c.side} ${c.line} ${st}.`);
+  } else if (c.market === "moneyline") {
     const mk = implied(c.price);
     // Both chances as they are, no "That is N points" (Lynold, 2026-11-29: "never say this. saying points in
     // sports is misleading"; a gap in win chance read as points scored).
@@ -190,6 +222,17 @@ function postText(c) {
 }
 
 function rowFor(c, date) {
+  if (c.market === "td" || c.market === "prop") {
+    const st = c.market === "prop" ? (STAT[c.stat] || c.stat) : null;
+    return {
+      game_id: c.game_id, market: c.market, stat: c.stat || null, market_side_name: c.player,
+      market_line: c.market === "prop" ? c.line : c.price, market_price: c.price, model_line: c.market === "prop" ? r1(c.proj) : r1(c.p * 1000) / 1000,
+      gap_points: c.p != null ? Math.round(c.p * 100) - Math.round(implied(c.price) * 100) : null,
+      play: c.market === "prop" ? c.side : "td", play_name: c.player, last_name: c.last, stat_word: st, team: c.team, home: c.home || null, away: c.away || null,
+      why: c.why || null, bet: false, send_at: new Date(sendAt(c, date)).toISOString(), start_utc: new Date(c.start).toISOString(),
+      post_text: postText(c), emailed_at: null, posted_id: null, close_line: null, result: null, result_text: null, grade_text: null, grade_emailed_at: null
+    };
+  }
   const mk = c.market === "moneyline";
   return {
     game_id: c.game_id, market: c.market, market_side_name: c.name,
@@ -231,6 +274,29 @@ function nbaGrade(row, date) {
   const mine = num(home ? g.home_score : g.away_score), theirs = num(home ? g.away_score : g.home_score);
   const res = { win: "W", loss: "L", push: "P" }[g.pick_result] || null;
   return res ? { result: res, mine, theirs, close: num(g.pick_close_price) } : null;
+}
+
+// TD and prop calls: the grade comes from the call files once graded. No closing price is saved for them, so the
+// reply names the price the call is graded at, never a guessed close.
+function propGrade(row, date) {
+  if (row.market === "td") {
+    const td = readJson(path.join(ROOT, "data", "nfl", "td-picks", `${date}.json`));
+    const t = ((td && td.picks && td.picks.official) || []).find(x => x.player === row.play_name && x.game_id === row.game_id);
+    if (!t || !t.result) return null;
+    const L = row.last_name || lastName(row.play_name);
+    const text = t.result === "W" ? `${L} scored. The pick won at ${am(row.market_price)}.`
+      : t.result === "L" ? `${L} did not score. The pick lost at ${am(row.market_price)}.`
+      : `${L} did not play. The pick is void.`;
+    return { result: t.result, text };
+  }
+  const pp = readJson(path.join(ROOT, "data", "nba", "prop-picks", `${date}.json`));
+  const c = ((pp && pp.calls) || []).find(x => x.player === row.play_name && String(x.game_id || "") === String(row.game_id || "") && x.market === row.stat);
+  if (!c || !c.result) return null;
+  const L = row.last_name || lastName(row.play_name), st = row.stat_word || STAT[row.stat] || row.stat;
+  const text = c.result === "void" ? `${L} did not play. The pick is void.`
+    : c.result === "P" ? `${L} had ${c.actual} ${st}, right on ${row.market_line}. A push.`
+    : `${L} had ${c.actual} ${st}. The ${row.play} ${c.result === "W" ? "hit" : "missed"} at ${row.market_line}, priced ${am(row.market_price)}.`;
+  return { result: c.result, text };
 }
 
 function gradeText(row, gr) {
@@ -275,8 +341,12 @@ const RULE_NOTE = "One post, no link, no emoji, no hashtags. When the game ends 
         // The handoff: "If several rows qualify, post the largest gap." Moneyline calls by the points of win chance
         // above the price's chance; spread calls (Leo within a point of the line by rule) only on a day with no
         // moneyline call, by points off the line.
-        const gapOf = c => c.market === "moneyline" ? c.p - implied(c.price) : Math.abs(c.margin + c.line);
-        cands.sort((a, b) => (a.market === b.market ? gapOf(b) - gapOf(a) : a.market === "moneyline" ? -1 : 1));
+        // Moneyline, TD and prop calls share one measure (Leo's chance minus the price's chance); spread calls,
+        // which carry no chance of their own, only on a day with none of the others.
+        const chanceGap = c => c.p != null ? c.p - implied(c.price) : -Infinity;
+        const spread = c => c.market === "spread";
+        cands.sort((a, b) => spread(a) !== spread(b) ? (spread(a) ? 1 : -1)
+          : spread(a) ? Math.abs(b.margin + b.line) - Math.abs(a.margin + a.line) : chanceGap(b) - chanceGap(a));
         const best = cands[0];
         if (best) {
           const next = rowFor(best, date);
@@ -294,7 +364,15 @@ const RULE_NOTE = "One post, no link, no emoji, no hashtags. When the game ends 
       }
       // 3. The grade, once graded and the close is saved.
       if (row.emailed_at && !row.grade_emailed_at && NOW > Date.parse(row.start_utc)) {
-        const gr = SPORT === "nfl" ? nflGrade(row, date) : nbaGrade(row, date);
+        if (row.market === "td" || row.market === "prop") {
+          const pg = propGrade(row, date);
+          if (pg) {
+            row.result = pg.result; row.result_text = pg.text; row.grade_text = pg.text;
+            const subj = `X play ${SPORT.toUpperCase()} result: reply under your ${row.play_name} post`;
+            if (await email(subj, `Reply to your ${row.play_name} post with this, today, win or lose. Do not quote it.`, pg.text, "The post and this reply stay up.")) row.grade_emailed_at = new Date(NOW).toISOString();
+          }
+        }
+        const gr = (row.market === "td" || row.market === "prop") ? null : SPORT === "nfl" ? nflGrade(row, date) : nbaGrade(row, date);
         if (gr && gr.close != null && gr.mine != null && gr.theirs != null) {
           row.result = gr.result; row.close_line = gr.close; row.result_text = gradeText(row, gr); row.grade_text = row.result_text;
           const subj = `X play ${SPORT.toUpperCase()} result: reply under your ${row.play_name} post`;
