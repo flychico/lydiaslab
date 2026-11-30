@@ -170,7 +170,8 @@ function tdPost(date) {
 // with Leo's chance and the price at Leo's read. It follows the latest read until the first kickoff (emailed again
 // as "(updated)" when the three change, like the picks post), then freezes with the picks file. Graded the
 // morning after (tdres post). Before Dec 3 the TOUCHDOWN WATCH chances post is unchanged.
-const TD_PUBLIC_FROM = "2026-12-03";
+const TD_CALLS = require("./lib/nfl-td-calls");
+const TD_PUBLIC_FROM = TD_CALLS.OFFICIAL_FROM;
 const fmtPrice = v => v == null || !Number.isFinite(+v) ? null : +v > 0 ? `+${Math.round(+v)}` : `${Math.round(+v)}`;
 const tdPicksFile = date => readJson(path.join(DIR, "td-picks", `${date}.json`));
 function tdPicksPost(date, existing) {
@@ -179,33 +180,32 @@ function tdPicksPost(date, existing) {
   const first = picks.map(g => kickUtc(date, g.kickoff)).filter(Boolean).sort()[0];
   if (!first || (existing && NOW() >= Date.parse(first))) return existing || null;
   if (NOW() >= Date.parse(first)) return existing || null;
-  const top = ((tdPicksFile(date) || {}).picks || {}).top3_day || [];
-  if (top.length < 2) return existing || null;
-  const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN PICKS ${slateEmoji(date)}`;
+  const top = ((tdPicksFile(date) || {}).picks || {}).official || [];
+  if (!top.length) return existing || null;
+  const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN CALLS ${slateEmoji(date)}`;
   const when = slateWhen(date, picks);
-  const likely = top.filter(p => p.chance >= 0.5).length;
-  // One hook from Leo's own numbers (the Clarky post shape, Nov 26).
-  const hook = likely === top.length ? `Leo has all ${EX.word(top.length)} more likely to score than not.`
-    : `Leo's ${EX.word(top.length)} best chances to score ${when}.`;
+  const hook = top.length === 1
+    ? `Leo's one official anytime TD call ${when} (35%+ chance, +3 pts edge, -150 to +350).`
+    : `${EX.Word(top.length)} official anytime TD calls ${when}. All ${EX.word(top.length)} clear Leo's edge, price and red-zone filters.`;
   const nickOf = a => TEAMS.nick(a);
   const lines = top.map(p => `${p.player} TD ${fmtPrice(p.price) || `${pct(p.chance)}%`}`);   // the graphic
   const full = top.map(p => `🏈 ${p.player} (${nickOf(p.team)}) anytime TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`);
   const link = tdHub(date);
-  return { id: "td", kind: "picks", hero: "Leo's touchdown picks", note: "Anytime touchdown picks, 1 unit each", created_at: new Date(NOW()).toISOString(),
+  return { id: "td", kind: "picks", hero: "TD Calls", note: "Official TD calls, 1 unit each", created_at: new Date(NOW()).toISOString(),
     tip_utc: first, header: title, lines, record: "", facts: [], hashtags: [], pages: [], players: top.map(p => `${nickOf(p.team)}: ${p.player}`),
-    update_key: top.map(p => p.player).sort().join("|"),   // "(updated)" email only when the three players change
-    reply_lead: "Leo's odds for every anytime touchdown scorer this week:",
+    update_key: top.map(p => p.player).sort().join("|"),   // "(updated)" email only when the calls change
+    reply_lead: "Leo's odds and red-zone stats for every anytime TD scorer this week:",
     text: EX.tail([title, "", hook, "", ...full, "", EX.WITH_LEO], link, []), link };
 }
-/** Public touchdown picks record from TD_PUBLIC_FROM (record.json "public", written by build-nfl-td-picks.js). */
+/** Public Official TD Calls record from TD_PUBLIC_FROM (record.json "public", written by build-nfl-td-picks.js). */
 function tdPublic() { const r = readJson(path.join(DIR, "td-picks", "record.json")); return (r && r.public) || null; }
 const signedU = u => `${u >= 0 ? "+" : ""}${Number(u).toFixed(2)}u`;
 function tdRecordLine(date) {
   const P = tdPublic(); const day = P && P.days.find(d => d.date === date);
   if (!day || !day.graded) return "";
-  return `Touchdown picks ${day.won}-${day.lost}${day.void ? `, ${day.void} void` : ""}, ${signedU(day.units)}`;
+  return `Official TD calls ${day.won}-${day.lost}${day.void ? `, ${day.void} void` : ""}, ${signedU(day.units)}`;
 }
-/** Results of the day's touchdown picks, once all three are graded (the morning after). */
+/** Results of the day's Official TD Calls, once all are graded (the morning after). */
 function tdResultsPost(date) {
   const P = tdPublic(); const day = P && P.days.find(d => d.date === date);
   if (!day || !day.graded) return null;
@@ -213,12 +213,12 @@ function tdResultsPost(date) {
   const lines = day.picks.slice().sort((a, b) => rank[a.result] - rank[b.result]).map(p =>
     p.result === "void" ? `${p.player} did not play, void` : `${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} ${MARK[p.result]}`);
   const picks = readJson(path.join(DIR, `picks-${date}.json`)) || [{}];
-  const header = `${cheatTitle(date, picks[0].week)} TOUCHDOWN PICKS ${slateEmoji(date)}`, open = EX.opener(day.won, day.lost, "DAY");
-  const since = `${P.won}-${P.lost}, ${signedU(P.units)} since Dec 3`;
+  const header = `${cheatTitle(date, picks[0].week)} TOUCHDOWN CALLS ${slateEmoji(date)}`, open = EX.opener(day.won, day.lost, "DAY");
+  const since = `${P.won}-${P.lost}, ${signedU(P.units)} since Nov 30`;
   const record = `${day.won}-${day.lost}${day.void ? `, ${day.void} void` : ""}, ${signedU(day.units)} on the day. ${since}`;
   const link = tdHub(date);
   return { id: "tdres", kind: "results", created_at: new Date(NOW()).toISOString(), header, lines, record, facts: [], hashtags: [],
-    reply_lead: "Every touchdown pick and its record:", text: EX.tail([header, "", open, "", ...lines, "", record], link, []), link };
+    reply_lead: "Every official touchdown call and its record:", text: EX.tail([header, "", open, "", ...lines, "", record], link, []), link };
 }
 // Lynold, 2026-11-18: no "21+", no "Every call graded, misses included", more human, less bot.
 const bare = link => String(link).replace(/^https?:\/\//, "");

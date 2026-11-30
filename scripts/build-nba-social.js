@@ -286,6 +286,89 @@ function statOfNight() {
   return EXV.statPost({ headline, stats, result, link: tagged(g.url || `https://ndhorizon.com/nba/predictions/${DATE}/`, "stat"), tags: hashtags([g[side]]), now: NOW.toISOString(), player: p.name, team: nick(g, side) });
 }
 
+/* ---------- Official NBA Player Prop Calls (id: "props" & "propres") ---------- */
+const PROP_CALLS = require("./lib/nba-prop-calls");
+const PROP_MK = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
+const PROP_MARK = { W: "✅", L: "❌", P: "➖" };
+const teamNickByCode = codeStr => {
+  const g = games.find(x => x.home === codeStr || x.away === codeStr);
+  if (!g) return codeStr;
+  return g.home === codeStr ? nick(g, "home") : nick(g, "away");
+};
+
+function propsPicksPost(existing) {
+  if (DATE < PROP_CALLS.OFFICIAL_FROM) return existing || null;
+  const docP = readJson(path.join(DIR, "prop-picks", `${DATE}.json`), null);
+  const calls = (docP && docP.calls) || [];
+  if (!calls.length) return existing || null;
+  const tips = calls.map(c => Date.parse(c.tip_utc)).filter(Number.isFinite);
+  const firstPropTip = tips.length ? Math.min(...tips) : null;
+  if (existing && firstPropTip && NOW.getTime() >= firstPropTip) return existing;
+  if (firstPropTip && NOW.getTime() >= firstPropTip) return existing || null;
+
+  const DAY = weekday(DATE).toUpperCase();
+  const title = `NBA ${DAY} PROP CALLS 🏀`;
+  const hook = calls.length === 1
+    ? "Leo's one official NBA prop call tonight (-135 or better, +5 pts edge)."
+    : `${EXV.Word(calls.length)} official NBA prop calls tonight. All ${EXV.word(calls.length)} clear Leo's edge, price and steam filters.`;
+  const lines = calls.map(c => `${c.player} ${c.side === "over" ? "O" : "U"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}`);
+  const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}, Leo ${c.proj}`);
+  const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "props");
+  const tags = hashtags(calls.map(c => c.team));
+  return {
+    id: "props",
+    kind: "picks",
+    hero: "Prop Calls",
+    note: "Official NBA prop calls, 1 unit each",
+    created_at: NOW.toISOString(),
+    tip_utc: firstPropTip ? new Date(firstPropTip).toISOString() : undefined,
+    header: title,
+    lines,
+    record: "",
+    facts: [],
+    hashtags: tags,
+    pages: [],
+    players: calls.map(c => `${teamNickByCode(c.team)}: ${c.player}`),
+    update_key: calls.map(c => `${c.player}|${c.market}|${c.side}|${c.line}`).sort().join("||"),
+    reply_lead: "Full NBA player prop projections and live DraftKings odds:",
+    text: EXV.tail([title, "", hook, "", ...full, "", EXV.WITH_LEO], link, []),
+    link
+  };
+}
+
+function propsResultsPost() {
+  if (DATE < PROP_CALLS.OFFICIAL_FROM) return null;
+  const R = readJson(path.join(DIR, "prop-picks", "record.json"), null);
+  const day = R && Array.isArray(R.days) ? R.days.find(d => d.date === DATE) : null;
+  if (!day || !day.graded || !(day.calls && day.calls.length)) return null;
+  const rank = { W: 0, P: 1, void: 2, L: 3 };
+  const lines = day.calls.slice().sort((a, b) => (rank[a.result] ?? 9) - (rank[b.result] ?? 9)).map(c => {
+    const mk = PROP_MK[c.market] || c.market.toUpperCase();
+    const sd = c.side === "over" ? "O" : "U";
+    if (c.result === "void") return `${c.player} ${sd} ${c.line} ${mk} void (DNP)`;
+    return `${c.player} ${sd} ${c.line} ${mk} ${fmtPrice(c.price)} ${PROP_MARK[c.result] || ""}${c.actual != null ? ` (${c.actual})` : ""}`;
+  });
+  const DAY = weekday(DATE).toUpperCase();
+  const header = `NBA ${DAY} PROP CALLS 🏀`;
+  const open = EXV.opener(day.won, day.lost, "NIGHT");
+  const since = `${R.won}-${R.lost}${R.push ? `-${R.push}` : ""}, ${fmtU(R.units)} since Nov 30`;
+  const record = `${day.won}-${day.lost}${day.push ? `-${day.push}` : ""}${day.void ? `, ${day.void} void` : ""}, ${fmtU(day.units)} tonight. ${since}`;
+  const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "propres");
+  return {
+    id: "propres",
+    kind: "results",
+    created_at: NOW.toISOString(),
+    header,
+    lines,
+    record,
+    facts: [],
+    hashtags: [],
+    reply_lead: "Every official NBA prop call and public record:",
+    text: EXV.tail([header, "", open, "", ...lines, "", record], link, []),
+    link
+  };
+}
+
 /* ---------- write ---------- */
 const changed = [];
 const ONLY = arg("only");   // replays: "picks" or "results"
@@ -297,6 +380,16 @@ const firstTip = games.length ? new Date(Math.max(...games.map(g => Date.parse(g
 if (ONLY !== "results" && (!has("picks") || (firstTip && NOW < firstTip))) {
   const p = picksPost();
   if (p) { doc.posts = doc.posts.filter(x => x.id !== "picks"); doc.posts.unshift(p); changed.push("picks"); }
+}
+// Official NBA Prop Calls post (id: "props"): updates pre-tip, freezes once calls lock, emailed by send-x-posts.js.
+if (ONLY !== "results" && DATE >= PROP_CALLS.OFFICIAL_FROM) {
+  const oldP = doc.posts.find(x => x.id === "props");
+  const pp = propsPicksPost(oldP);
+  if (pp && pp !== oldP && JSON.stringify(pp.lines) !== JSON.stringify(oldP && oldP.lines)) {
+    doc.posts = doc.posts.filter(x => x.id !== "props");
+    doc.posts.push(pp);
+    changed.push("props");
+  }
 }
 // The night's strongest pick gets its own nuke post when there are 2+ picks; follows the picks post until the first tip.
 if (ONLY !== "results" && (!has("nuke") || (firstTip && NOW < firstTip))) {
@@ -324,6 +417,10 @@ const allGraded = games.length && games.every(g => ledger.has(String(g.game_id))
 if (ONLY !== "picks" && !has("day") && allGraded) {
   const p = resultsPost("day", games.map(g => String(g.game_id)), true);
   if (p && p.mode === "picks") { doc.posts.push(p); changed.push("day"); }   // no-pick nights: the reads results post covers every game
+}
+if (ONLY !== "picks" && !has("propres") && DATE >= PROP_CALLS.OFFICIAL_FROM) {
+  const pr = propsResultsPost();
+  if (pr) { doc.posts.push(pr); changed.push("propres"); }
 }
 if (ONLY !== "picks" && !has("stat") && allGraded) {
   const p = statOfNight();
