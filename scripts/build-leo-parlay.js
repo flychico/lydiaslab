@@ -173,28 +173,129 @@ function posts(date, p, rec) {
 }
 
 function page(rec) {
-  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const { GA_HEAD } = require("./lib/ga");
+  const SU = require("./lib/nba-signup-box");
+  const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
-  const mark = r => (r === "W" ? '<span class="won">Won</span>' : r === "L" ? '<span class="lost">Lost</span>' : r === "P" || r === "VOID" ? '<span class="dim">Void</span>' : '<span class="dim">Not final</span>');
-  const rows = rec.parlays.slice().reverse().map(p => `<article class="card"><h3 style="margin:0 0 6px">${esc(day(p.date))} &middot; ${esc(p.price)}${p.status === "graded" ? " &middot; " + (p.result === "W" ? '<span class="won">Hit, +' + p.units.toFixed(2) + "u</span>" : p.result === "L" ? '<span class="lost">Missed, -1.00u</span>' : "Void") : p.status === "open" ? ' &middot; <span class="dim">open until the first game starts</span>' : ' &middot; <span class="dim">games in progress</span>'}</h3>
-<ul style="margin:0;padding-left:18px">${p.legs.map(l => `<li>${l.sport.toUpperCase()} &middot; ${esc(l.team)} moneyline ${esc(fmtPrice(l.price))} &middot; ${mark(l.result)}</li>`).join("")}</ul></article>`).join("\n");
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  const decOf = p => { const a = parseFloat(String(p || "").replace("+", "")); return Number.isFinite(a) ? (a > 0 ? 1 + a / 100 : 1 + 100 / Math.abs(a)) : null; };
+  const legBadge = r => r === "W" ? '<span class="pl-badge w">Won</span>' : r === "L" ? '<span class="pl-badge l">Lost</span>' : (r === "P" || r === "VOID") ? '<span class="pl-badge p">Void</span>' : '<span class="pl-badge open">Live</span>';
+  const parlayStatus = p => {
+    if (p.status === "graded") {
+      if (p.result === "W") return `<span class="pl-badge w">Hit · +${p.units.toFixed(2)}u</span>`;
+      if (p.result === "L") return `<span class="pl-badge l">Missed · -1.00u</span>`;
+      return `<span class="pl-badge p">Void</span>`;
+    }
+    return p.status === "open" ? `<span class="pl-badge open">Open until first start</span>` : `<span class="pl-badge open">In progress</span>`;
+  };
+  const renderCard = (p, featured) => {
+    const d = decOf(p.price);
+    const pay50 = d ? `\$50 pays \$${(50 * d).toFixed(2)} (+\$${(50 * (d - 1)).toFixed(2)} profit)` : "";
+    const legsHtml = p.legs.map(l => `<li class="pl-leg"><span class="pl-sport">${esc(l.sport.toUpperCase())}</span><span class="pl-team"><strong>${esc(l.team)}</strong> <span class="pl-ml">ML ${esc(fmtPrice(l.price))}</span></span>${legBadge(l.result)}</li>`).join("");
+    return `<article class="${featured ? "pl-hero-card" : "pl-card"}">
+      <div class="pl-card-top">
+        <div>
+          <div class="pl-date">${esc(day(p.date))}</div>
+          <div class="pl-price-row"><span class="pl-odds">${esc(p.price)}</span><span class="pl-legs-n">${p.legs.length}-leg parlay${pay50 ? " · " + esc(pay50) : ""}</span></div>
+        </div>
+        <div>${parlayStatus(p)}</div>
+      </div>
+      <ul class="pl-legs">${legsHtml}</ul>
+    </article>`;
+  };
+  const ordered = rec.parlays.slice().reverse();
+  const latest = ordered[0] ? renderCard(ordered[0], true) : '<div class="pl-card"><p class="dim" style="margin:0">The first Leo Parlay goes up on the first day with two or more Leo moneyline picks.</p></div>';
+  const older = ordered.slice(1).map(p => renderCard(p, false)).join("\n");
+  const uStr = `${rec.units >= 0 ? "+" : ""}${rec.units.toFixed(2)}u`;
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${GA_HEAD}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo Parlay: Every Daily Parlay Graded | Leo</title>
 <meta name="description" content="Leo's daily parlay, built only from Leo's own NFL and NBA moneyline picks, with every result graded and the running record since November 20, 2026.">
 <link rel="canonical" href="https://ndhorizon.com/parlay/">
-<meta property="og:title" content="Leo Parlay: Every Daily Parlay Graded | Leo"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leo">
+<meta property="og:title" content="Leo Parlay: Every Daily Parlay Graded | Leo">
+<meta property="og:description" content="Leo's daily parlay built from Leo's own NFL and NBA moneyline picks, graded transparently since November 20, 2026.">
+<meta property="og:url" content="https://ndhorizon.com/parlay/">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leo Parlay: Every Daily Parlay Graded | Leo">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
-<style>.won{color:#2e7d4f;font-weight:700}.lost{color:#b23b3b;font-weight:700}.dim{color:#7a7368}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}</style>
-</head><body><div id="nav"></div><main class="wrap">
-<p class="eyebrow">Leo &middot; NFL and NBA</p>
-<h1>Leo Parlay</h1>
-<p class="lead">On any day with two or more Leo moneyline picks across the NFL and NBA, Leo combines them into one parlay. The legs are Leo&rsquo;s own picks at the prices they were graded at, locked when the first game starts. Graded at 1 unit, kept apart from Leo&rsquo;s moneyline and spread record.</p>
-<div class="tiles"><div class="card"><div class="small dim">Record since Nov 20</div><div class="big">${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""}</div></div><div class="card"><div class="small dim">Units</div><div class="big">${rec.units >= 0 ? "+" : ""}${rec.units.toFixed(2)}u</div></div><div class="card"><div class="small dim">Parlays</div><div class="big">${rec.parlays.length}</div><div class="small dim">${rec.n < 50 ? rec.n + " of 50 graded" : ""}</div></div></div>
-<p class="small dim">A leg whose pick is gone before its game (Leo dropped it) or that pushes drops out, and the price is worked out from the rest. A parlay multiplies the bookmaker&rsquo;s margin, so it swings harder than single picks. Analysis only, not betting advice. <a href="/nfl/results/">NFL record</a> &middot; <a href="/nba/results/">NBA record</a></p>
-${(() => { const SU = require("./lib/nba-signup-box"), i = rows.indexOf("</article>");
-  // Free card box after the newest parlay (OD-08, Lynold 2026-11-24): the page every parlay post links.
-  return i >= 0 ? rows.slice(0, i + 10) + "\n" + SU.box("night") + rows.slice(i + 10) : '<p class="dim">The first Leo Parlay goes up on the first day with two or more Leo moneyline picks.</p>\n' + SU.box("night"); })()}
-</main><div id="footer"></div><script src="/js/app.js"></script><script>if(window.renderNav)renderNav("/parlay/");if(window.renderFooter)renderFooter();</script></body></html>
+<link rel="stylesheet" href="/css/scoreboard.css">
+<style>
+.pl-shell{max-width:960px;margin:0 auto;padding:0 16px 48px}
+.pl-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+@media (max-width:560px){.pl-kpis{grid-template-columns:1fr}}
+.pl-kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.pl-kpi .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:800}
+.pl-kpi .val{font-size:1.55rem;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.pl-kpi .sub{font-size:.78rem;color:var(--text-dim);margin-top:2px}
+.pl-hero-card{background:#1A2535;color:#F5F0E8;border-radius:18px;padding:20px 20px 16px;margin:0 0 18px;border-top:4px solid #C9A84C;box-shadow:var(--shadow-sm)}
+.pl-hero-card .pl-date{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:#C9A84C;font-weight:800}
+.pl-hero-card .pl-odds{font-family:Georgia,serif;font-size:1.85rem;font-weight:700;color:#F5F0E8}
+.pl-hero-card .pl-legs-n{font-size:.84rem;color:rgba(245,240,232,.75)}
+.pl-hero-card .pl-leg{border-bottom:1px solid rgba(245,240,232,.11)}
+.pl-hero-card .pl-sport{background:rgba(201,168,76,.18);color:#E8CF86}
+.pl-hero-card .pl-ml{color:rgba(245,240,232,.75)}
+.pl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px 12px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.pl-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.pl-date{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);font-weight:800}
+.pl-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
+.pl-odds{font-family:Georgia,serif;font-size:1.35rem;font-weight:700}
+.pl-legs-n{font-size:.82rem;color:var(--text-dim)}
+.pl-legs{list-style:none;margin:0;padding:0}
+.pl-leg{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:.92rem}
+.pl-leg:last-child{border-bottom:0}
+.pl-sport{font-size:.66rem;font-weight:800;letter-spacing:.07em;padding:3px 7px;border-radius:6px;background:rgba(26,37,53,.08);color:#1A2535;flex:none}
+.pl-team{flex:1;min-width:0}
+.pl-ml{color:var(--text-dim);font-variant-numeric:tabular-nums;margin-left:4px}
+.pl-badge{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pl-badge.w{background:#2F6E4A;color:#fff}
+.pl-badge.l{background:#991b1b;color:#fff}
+.pl-badge.p{background:#e9e4da;color:#5b5446}
+.pl-badge.open{background:rgba(201,168,76,.22);color:#9c7f33}
+.pl-hero-card .pl-badge.open{color:#E8CF86}
+.pl-h2{margin:24px 0 12px;font-size:1.15rem}
+.dim{color:var(--text-dim)}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="pl-shell">
+  <section class="score-hero">
+    <p class="eyebrow">Leo &middot; NFL and NBA</p>
+    <h1>Leo Parlay</h1>
+    <p class="subtitle">On any day with two or more Leo moneyline picks across the NFL and NBA, Leo combines them into one parlay, locked at first start and graded transparently at 1 unit.</p>
+    <div class="score-hero-chips">
+      <span class="hero-chip">&#127919; ${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""} record</span>
+      <span class="hero-chip">&#128200; ${uStr} since Nov 20</span>
+      <span class="hero-chip">&#128203; ${rec.parlays.length} parlays tracked</span>
+    </div>
+  </section>
+
+  <section class="pl-kpis">
+    <div class="pl-kpi"><div class="lbl">Record since Nov 20</div><div class="val">${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""}</div><div class="sub">${rec.n} graded${rec.n < 50 ? " (of 50 early sample)" : ""}</div></div>
+    <div class="pl-kpi"><div class="lbl">Units (1u flat)</div><div class="val" style="color:${rec.units >= 0 ? "#2F6E4A" : "#991b1b"}">${uStr}</div><div class="sub">Kept apart from straight picks</div></div>
+    <div class="pl-kpi"><div class="lbl">Straight Records</div><div class="val" style="font-size:1rem;margin-top:8px"><a href="/nfl/results/">NFL &rarr;</a> &nbsp;&middot;&nbsp; <a href="/nba/results/">NBA &rarr;</a></div><div class="sub">Single-game graded ledgers</div></div>
+  </section>
+
+  <h2 class="pl-h2">Latest Leo Parlay</h2>
+  ${latest}
+  ${SU.box("night")}
+  ${older ? `<h2 class="pl-h2">Previous Parlays</h2>\n${older}` : ""}
+
+  <div class="notice warn" style="margin-top:24px">A leg whose pick is dropped before start or pushes is voided and the parlay reprices from the remaining legs. Parlays multiply sportsbook margin and carry higher variance than single plays. Informational use only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/parlay/"); renderFooter();</script>
+</body>
+</html>
 `;
   fs.mkdirSync(path.join(ROOT, "parlay"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "parlay", "index.html"), html);

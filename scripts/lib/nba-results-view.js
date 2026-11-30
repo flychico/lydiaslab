@@ -91,7 +91,7 @@ function make(nick) {
     if (!E.n) return head + '<p class="sec-p">No graded calls yet. The first ensemble reads are graded the morning after they go out.</p>';
     return head + tiles([
       ["Ensemble winner right", E.right + " of " + E.n, "Leo (single) " + E.single_right + " of " + E.n + " on the same games. " + early],
-      ["Ensemble picks", E.picks.n ? rec(E.picks) : "0-0", E.picks.n ? u(E.picks.units) + " units. Same rule: 60% or more, better than -230." : "Same rule as Leo Picks: 60% or more, better than -230"],
+      ["Ensemble picks", E.picks.n ? rec(E.picks) : "0-0", E.picks.n ? u(E.picks.units) + " units. Same rule: 60% or more, better than -165." : "Same rule as Leo Picks: 60% or more, better than -165"],
       ["Average miss", E.miss != null ? E.miss + " pts" : "n/a", "Leo (single) " + (E.single_miss != null ? E.single_miss + " pts" : "n/a")]
     ]);
   }
@@ -129,7 +129,7 @@ function make(nick) {
         ["Leo Picks", P.n ? rec(P) : "0-0", P.n ? u(P.units) + " units since " + esc(dayShort(P.from).replace(/^\w+, /, "")) + (P.n < 50 ? ". " + P.n + " of 50 graded." : ".") : "to win, 60% or more"],
         ["Winner right", S.games ? S.right + " of " + S.games : "0", "DraftKings favorite " + S.mkt_right + " of " + S.mkt_games]
       ]) +
-      '<p class="sec-p">A <b>Leo Pick</b> is a team Leo gives 60% or more to win at a price better than -230, one unit each at the price locked when Leo makes the pick. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +
+      '<p class="sec-p">A <b>Leo Pick</b> is a team Leo gives 60% or more to win at a price better than -165 (tightened from -230 on Nov 30), one unit each at the price locked when Leo makes the pick. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +
       (team || date ? "" : ensemble(doc)) +
       filters +
       (blocks.length ? blocks[0] + (team || date ? "" : (opts.signup || "")) + blocks.slice(1).join("") : '<div class="score-empty">No graded games for this filter.</div>') +

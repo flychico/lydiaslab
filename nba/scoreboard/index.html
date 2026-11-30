@@ -73,7 +73,7 @@
 </main>
 <footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script>
 <script src="/scripts/lib/nba-why.js?v=20261111c"></script>
-<script src="/scripts/lib/nba-picks.js?v=20261125"></script>
+<script src="/scripts/lib/nba-picks.js?v=20261130"></script>
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>
 <script src="/scripts/lib/nba-models-view.js?v=20261129"></script>
 <script>
@@ -249,7 +249,7 @@ function renderKpis(d) {
   const inj = d.injuries_as_of ? new Date(d.injuries_as_of).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : null;
   kpisEl.innerHTML =
     '<article class="kpi"><div class="label">Games</div><div class="value">' + games.length + '</div><div class="sub">' + (games[0] ? "first tip " + tip(games[0].tip_utc) : "") + (inj ? " · injuries " + inj : "") + "</div></article>" +
-    '<article class="kpi"><div class="label">Leo Picks tonight</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : "60%+, better than -230") + "</div></article>" +
+    '<article class="kpi"><div class="label">Leo Picks tonight</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : "60%+, better than " + (window.NBA_PICKS && NBA_PICKS.priceLimitFor ? NBA_PICKS.priceLimitFor(d.date) : -165)) + "</div></article>" +
     '<article class="kpi"><div class="label">Leo Picks so far</div><div class="value">' + (S && S.n ? S.won + "-" + S.lost : "0-0") + '</div><div class="sub">' + (S && S.n ? u(S.units) + " units since " + new Date(S.from + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "first picks graded tomorrow") + "</div></article>";
 }
 async function load() {

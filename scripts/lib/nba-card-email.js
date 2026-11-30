@@ -115,7 +115,7 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
   const pickRows = picks.length
     ? tbl(picks.map(g => `<tr><td style="padding:6px 0;font-family:${SANS};font-size:16px;font-weight:800;color:${T.text};white-space:nowrap">${esc(PKS.pickText(g).badge.replace(/^Pick /, ""))}</td>
         <td align="right" style="padding:6px 0;font-family:${SANS};font-size:13px;color:${T.dim}">${esc(g.away)} at ${esc(g.home)} &middot; ${esc(tip(g.tip_utc))}<br>Leo ${Math.round(g.leo.pick ? g.leo.pick.p * 100 : Math.max(g.leo.p_home, g.leo.p_away) * 100)}% to win</td></tr>`).join(`<tr><td colspan="2" style="border-top:1px solid ${T.border};font-size:0;line-height:0;height:1px">&nbsp;</td></tr>`))
-    : `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No team tonight is 60%+ with Leo at a price better than -230, so there is no Leo Pick.</div>`;
+    : `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No team tonight is 60%+ with Leo at a price better than -165, so there is no Leo Pick.</div>`;
   const leanRows = leans.length
     ? tbl(leans.map(g => `<tr><td style="padding:6px 0;font-family:${SANS};font-size:16px;font-weight:800;color:${T.text};white-space:nowrap">${esc(g.leo.lean.team)} ${sgn(g.leo.lean.line)}</td>
         <td align="right" style="padding:6px 0;font-family:${SANS};font-size:13px;color:${T.dim}">${esc(g.away)} at ${esc(g.home)} &middot; ${esc(tip(g.tip_utc))}<br>Leo ${esc(byTxt(-NW.leoLine(g), g.home, g.away))}, DraftKings ${esc(byTxt(-g.market.home_spread, g.home, g.away))}</td></tr>`).join(`<tr><td colspan="2" style="border-top:1px solid ${T.border};font-size:0;line-height:0;height:1px">&nbsp;</td></tr>`))
@@ -125,12 +125,12 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
     E.hero({
       eyebrow: `Leo NBA &middot; ${esc(nice)}`,
       title: `Tonight&rsquo;s card: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: "Leo&rsquo;s win chance and spread for every game, with DraftKings beside it. A Leo Pick is a team Leo gives 60% or more at a price better than -230. Picks are a public test, graded every morning in units, not bets.",
+      subtitle: "Leo&rsquo;s win chance and spread for every game, with DraftKings beside it. A Leo Pick is a team Leo gives 60% or more at a price better than -165. Picks are a public test, graded every morning in units, not bets.",
       chips: ["&#127936; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before tip"]
     }),
     E.tiles([
       { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
-      { label: "Leo Picks tonight", value: picks.length, sub: "60%+, better than -230" },
+      { label: "Leo Picks tonight", value: picks.length, sub: "60%+, better than -165" },
       // Running record from results.json season.picks (DEC-20261102-33)
       { label: "Leo Picks so far", value: record && record.n ? `${record.won}-${record.lost}` : "0-0",
         sub: record && record.n ? `${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)} units since ${new Date(record.from + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}` : "first picks graded tomorrow" }

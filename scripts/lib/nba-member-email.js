@@ -86,14 +86,14 @@ function inputs(g, readAt) {
 
 function callText(g) {
   const pt = PK.pickText(g), cb = PK.callBox(g), pk = g.leo.pick;
-  if (pt && pt.ok) return { on: true, head: `Leo Pick: ${N(pk.team)} ${money(pk.price)}`, why: `Leo gives the ${N(pk.team)} ${pct(pk.p)} to win, and the price is better than -230.` };
+  if (pt && pt.ok) return { on: true, head: `Leo Pick: ${N(pk.team)} ${money(pk.price)}`, why: `Leo gives the ${N(pk.team)} ${pct(pk.p)} to win, and the price is better than -165.` };
   const t = pk ? N(pk.team) : null;
   let why = "Neither team reaches 60% with Leo.";
   if (pk && pk.held) why = `Leo has the ${t} at ${pct(pk.p)}, but it rests on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so no Leo Pick on this game.`;
   else if (pk && pk.monday) why = `Leo has the ${t} at ${pct(pk.p)}. Leo makes no picks on Mondays.`;
   else if (pk && (pk.under || pk.p < PK.PICK_P)) why = `Leo has the ${t} at ${(pk.p * 100).toFixed(1)}%, under the 60% bar.`;
   else if (pk && pk.price == null) why = "There is no moneyline yet.";
-  else if (pk) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past -230.`;
+  else if (pk) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past -165.`;
   return { on: false, head: "No call", why, sub: cb.sub };
 }
 
@@ -134,7 +134,7 @@ function brief(doc, { record } = {}) {
     E.panel("Tonight&rsquo;s Leo Picks", picks.length
       ? ul(picks.map(g => `<b>${esc(N(g.leo.pick.team))} ${esc(money(g.leo.pick.price))}</b>, ${esc(N(g.away))} at ${esc(N(g.home))}, ${esc(tip(g.tip_utc))}. Leo ${pct(g.leo.pick.p)} to win.`))
       + P("Graded at this price. It locks when Leo first makes the pick.", `color:${T.dim};font-size:13px;margin:6px 0 0`)
-      : P("No team tonight is 60% or more with Leo at a price better than -230.", `color:${T.dim};margin:0`)),
+      : P("No team tonight is 60% or more with Leo at a price better than -165.", `color:${T.dim};margin:0`)),
     blocks.map(b => b.html).join(""),
     E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"]],
       note: "You get this as a Leo member. Numbers are frozen at tip and graded on the site, wins and losses alike." })

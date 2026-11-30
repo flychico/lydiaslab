@@ -26,7 +26,8 @@
 (function () {
 'use strict';
 
-const PICK_P = 0.60, PRICE_LIMIT = -230, TRACK_FROM = "2026-11-02", LEANS_UNTIL = "2026-11-10";
+const PICK_P = 0.60, PRICE_LIMIT = -165, LEGACY_PRICE_LIMIT = -230, PRICE_LIMIT_FROM = "2026-11-30", TRACK_FROM = "2026-11-02", LEANS_UNTIL = "2026-11-10";
+const priceLimitFor = date => (date && String(date).slice(0, 10) < PRICE_LIMIT_FROM) ? LEGACY_PRICE_LIMIT : PRICE_LIMIT;
 /** No Leo Picks on Mondays (Lynold, 2026-11-16), from this date on; earlier Mondays keep their graded picks. */
 const NO_MONDAY_FROM = "2026-11-17";
 const noPickDay = date => !!date && String(date).slice(0, 10) >= NO_MONDAY_FROM && new Date(String(date).slice(0, 10) + "T12:00:00Z").getUTCDay() === 1;
@@ -42,7 +43,7 @@ function units(result, price) {
 }
 
 /**
- * pick({ p_home, home_ml, away_ml, home, away })
+ * pick({ p_home, home_ml, away_ml, home, away, date })
  *   -> null when no side reaches 60%
  *   -> { side, team, p, price, ok, why }   ok = a tracked Leo Pick
  */
@@ -54,8 +55,9 @@ function pick(x) {
   if (p < PICK_P) return Math.round(p * 100) >= PICK_P * 100
     ? { side, team: x[side], p, price: num(side === "home" ? x.home_ml : x.away_ml), ok: false, why: "just under 60%", under: true } : null;
   const price = num(side === "home" ? x.home_ml : x.away_ml), team = x[side];
+  const limit = priceLimitFor(x.date);
   if (price == null) return { side, team, p, price: null, ok: false, why: "no moneyline yet" };
-  if (price <= PRICE_LIMIT) return { side, team, p, price, ok: false, why: `priced ${price}, -230 or dearer` };
+  if (price <= limit) return { side, team, p, price, ok: false, why: `priced ${price}, ${limit} or dearer` };
   if (noPickDay(x.date)) return { side, team, p, price, ok: false, why: "no Leo Picks on Mondays", monday: true };
   return { side, team, p, price, ok: true, why: "" };
 }
@@ -74,13 +76,14 @@ function pickText(g) {
   if (!pk) return null;
   if (pk.early) return { ok: false, badge: "", line: "Early read: Leo's numbers can still move with the injury report. Leo Picks come with the graded card, after the 5pm ET injury report on game day." };
   const pct = Math.round(pk.p * 100) + "%";
+  const limit = priceLimitFor(g && g.date);
   if (pk.under || pk.p < PICK_P) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${(pk.p * 100).toFixed(1)}%, just under the 60% bar.` };
   if (pk.monday) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but Leo makes no picks on Mondays.` };
   if (pk.gate) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${String(pk.why || "").replace(/^pick safety gate: /, "")}, which Leo's number may not count. Leo skips it.` };
   if (pk.held) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but it depends on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so Leo skips it.` };
   if (pk.ok) return { ok: true, badge: `Pick ${pk.team} ${fmtPrice(pk.price)}`,
     line: `Leo Pick: ${pk.team} to win at ${fmtPrice(pk.price)} (Leo ${pct}). Tracked in units, not a bet.` };
-  return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${pk.price == null ? "there is no moneyline yet" : `the price is ${fmtPrice(pk.price)}, -230 or dearer`}.` };
+  return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${pk.price == null ? "there is no moneyline yet" : `the price is ${fmtPrice(pk.price)}, ${limit} or dearer`}.` };
 }
 
 /**
@@ -89,7 +92,7 @@ function pickText(g) {
  */
 function callBox(g) {
   const L = g.leo || {}, pk = (L.pick !== undefined) ? L.pick : pickForGame(g);
-  const sg = v => (v > 0 ? "+" : "") + v;
+  const limit = priceLimitFor(g && g.date);
   if (pk && pk.ok) return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: "Leo Pick, to win" };
   let why = "Under 60%, close to DraftKings";
   if (pk && pk.early) return { on: false, value: "Early read", sub: "Picks after the 5pm injury report" };
@@ -98,7 +101,7 @@ function callBox(g) {
   else if (pk && pk.monday) why = "No Leo Picks on Mondays";
   else if (pk && (pk.under || pk.p < PICK_P)) why = `${pk.team} ${(pk.p * 100).toFixed(1)}%, under 60%`;
   else if (pk && pk.price == null) why = "No moneyline yet";
-  else if (pk) why = `${fmtPrice(pk.price)} is past -230`;
+  else if (pk) why = `${fmtPrice(pk.price)} is past ${limit}`;
   return { on: false, value: "No call", sub: why };
 }
 
@@ -148,7 +151,7 @@ function priceMove(g, nowMl) {
     text: `Price: ${fmtPrice(pk.price)} at Leo's read, ${fmtPrice(to)} now${toward === true ? " (moved toward Leo)" : toward === false ? " (moved against Leo)" : " (no real move)"}` };
 }
 
-const api = { PICK_P, PRICE_LIMIT, TRACK_FROM, LEANS_UNTIL, NO_MONDAY_FROM, noPickDay, leansOn, payout, units, pick, pickForGame, fmtPrice, pickText, callBox, settle, espnMoneyline, priceMove, imp };
+const api = { PICK_P, PRICE_LIMIT, LEGACY_PRICE_LIMIT, PRICE_LIMIT_FROM, priceLimitFor, TRACK_FROM, LEANS_UNTIL, NO_MONDAY_FROM, noPickDay, leansOn, payout, units, pick, pickForGame, fmtPrice, pickText, callBox, settle, espnMoneyline, priceMove, imp };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NBA_PICKS = api;
 })();
