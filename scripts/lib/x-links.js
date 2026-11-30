@@ -42,7 +42,9 @@ function short(sport, date, id, dest) {
   // /nba/previews/ carries a new share card every night (nba-night-<date>.png), but X keeps the card it first saw for
   // an address for days, so the bare link showed an old card. The date in the link makes X read tonight's card; the
   // page is the same (Lynold, Nov 29: "Why", on the touchdown post's plain card).
-  if (u === `${SITE}/nba/previews/` && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return `${u}?d=${date.slice(5).replace("-", "")}`;
+  // Same for /nfl/previews/ from Nov 30 (Lynold, "Why" on the QB matchups post's plain card): its card is drawn daily
+  // by scripts/render-nfl-share.js.
+  if ((u === `${SITE}/nba/previews/` || u === `${SITE}/nfl/previews/`) && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return `${u}?d=${date.slice(5).replace("-", "")}`;
   return u;
 }
 function shortOld(sport, date, id, dest) {

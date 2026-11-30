@@ -59,6 +59,12 @@ jobs:
         continue-on-error: true
         run: node scripts/render-nba-share.js
 
+      # The NFL picks page (/nfl/previews/) gets the same (Lynold, Nov 30: the QB matchups post showed the plain
+      # default card): the top five Leo win chances among the NFL games still to play, a new image each day.
+      - name: NFL picks share card
+        continue-on-error: true
+        run: node scripts/render-nfl-share.js
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail

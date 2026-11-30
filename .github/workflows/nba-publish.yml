@@ -87,6 +87,11 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           if [ "$EARLY_IN" = "true" ]; then echo "early=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The overnight props run (12:35am cron, and the Leo runner's 12:47am start) is never the graded card,
+          # even on a day with an afternoon tip: ML picks wait for the injury reports (Lynold, 2026-11-30: post the
+          # props early at 1am). Any undated run before 5am ET is the props-only early read.
+          NOW_ET=$(TZ="America/New_York" date +%H:%M)
+          if [ -z "$DATE_IN" ] && [ "$NOW_ET" \< "05:00" ]; then echo "overnight props run ($NOW_ET ET)"; echo "early=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -z "$PREVIEW_BEFORE" ] && [ "$EVENT_NAME" = "schedule" ]; then
             NOW_ET=$(TZ="America/New_York" date +%H:%M)
             if [ "$NOW_ET" \< "17:00" ]; then PREVIEW_BEFORE="17:00"; fi
