@@ -1,14 +1,15 @@
 market,title,read
-QB passing,Where the error lives,Volume is the larger source of error (51.75 yds from volume vs 45.78 from rate). Fix the volume model first; tuning the other half cannot recover this.
-QB passing,Volume bias,"We OVER-project attempts by 0.03 per player (projected 31.78, actual 31.75)."
-QB passing,Rate bias,"yards per attempt is over-projected by 0.01 (projected 7.2, actual 7.19)."
-QB passing,Opponent adjustment is costing accuracy,"Error with the adjustment 63.14, without it 62.26. Removing it would be more accurate on this sample."
-QB passing,Against the closing line,Beat the line on 108/285 (37.89%). Our MAE 62.52 vs the line's 56.95. The book is the better projection.
-RB rushing,Where the error lives,Volume is the larger source of error (17.48 yds from volume vs 14.39 from rate). Fix the volume model first; tuning the other half cannot recover this.
-RB rushing,Volume bias,"We under-project carries by 0.48 per player (projected 10.75, actual 11.24)."
-RB rushing,Rate bias,"yards per carry is over-projected by 0.33 (projected 4.29, actual 3.97)."
-RB rushing,Against the closing line,Beat the line on 216/507 (42.6%). Our MAE 25.29 vs the line's 21.65. The book is the better projection.
-WR receiving,Where the error lives,Rate is the larger source of error (18.76 yds from volume vs 21.64 from rate). Fix the rate model first; tuning the other half cannot recover this.
-WR receiving,Volume bias,"We under-project targets by 0.35 per player (projected 5.41, actual 5.76)."
-WR receiving,Rate bias,"yards per target is under-projected by 0.21 (projected 7.88, actual 8.09)."
-WR receiving,Against the closing line,Beat the line on 341/769 (44.34%). Our MAE 28.36 vs the line's 26.28. The book is the better projection.
+QB passing,Where the error lives,Volume is the larger source of error (51.84 yds from volume vs 45.27 from rate). Fix the volume model first; tuning the other half cannot recover this.
+QB passing,Volume bias,"We OVER-project attempts by 0.08 per player (projected 31.62, actual 31.53)."
+QB passing,Rate bias,"yards per attempt is under-projected by 0.04 (projected 7.18, actual 7.22)."
+QB passing,Opponent adjustment is costing accuracy,"Error with the adjustment 63.15, without it 61.94. Removing it would be more accurate on this sample."
+QB passing,Against the closing line,Beat the line on 112/305 (36.72%). Our MAE 62.57 vs the line's 56.05. The book is the better projection.
+RB rushing,Where the error lives,Volume is the larger source of error (17.21 yds from volume vs 14.14 from rate). Fix the volume model first; tuning the other half cannot recover this.
+RB rushing,Volume bias,"We under-project carries by 0.51 per player (projected 10.74, actual 11.25)."
+RB rushing,Rate bias,"yards per carry is over-projected by 0.34 (projected 4.29, actual 3.95)."
+RB rushing,Opponent adjustment is costing accuracy,"Error with the adjustment 24.78, without it 24.61. Removing it would be more accurate on this sample."
+RB rushing,Against the closing line,Beat the line on 229/542 (42.25%). Our MAE 25.16 vs the line's 21.67. The book is the better projection.
+WR receiving,Where the error lives,Rate is the larger source of error (18.63 yds from volume vs 21.46 from rate). Fix the rate model first; tuning the other half cannot recover this.
+WR receiving,Volume bias,"We under-project targets by 0.31 per player (projected 5.4, actual 5.71)."
+WR receiving,Rate bias,"yards per target is under-projected by 0.18 (projected 7.88, actual 8.06)."
+WR receiving,Against the closing line,Beat the line on 367/820 (44.76%). Our MAE 28.15 vs the line's 26.11. The book is the better projection.
