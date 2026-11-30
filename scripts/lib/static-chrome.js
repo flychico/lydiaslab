@@ -11,6 +11,7 @@ const NAV_LINKS = {
     ["/nfl/scoreboard/", "Scoreboard"],
     ["/nfl/previews/", "Picks"],
     ["/nfl/week/", "Week card"],
+    ["/nfl/matchups/", "Matchups"],
     ["/nfl/anytime-touchdowns/", "Touchdowns"],
     ["/nfl/tools/player-props/", "Props"],
     ["/nfl/teams/", "Teams"],

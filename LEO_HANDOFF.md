@@ -44,6 +44,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-11-30 (Mon, 8:50am ET) — Antigravity · Closed OD-13: `/nfl/matchups/` Hub Linked from `/nfl/games/` & NFL Menu
+- **Why (Manager chat OD-13):** Since dated NFL game pages canonicalized to evergreen `/nfl/matchups/<pair>/` pages, 122 of the 164 matchup pages sat in `sitemap.xml` with no link from any visitor-reachable page.
+- **Changes:**
+  - `scripts/build-matchup-pages.js`: `nfl()` now generates a plain First Light hub at `/nfl/matchups/index.html` (`index: true`, CollectionPage + BreadcrumbList JSON-LD) with Upcoming NFL matchups (15), All 2026 NFL matchups A–Z (164), and a lightweight client-side team filter (`0` orphaned matchup pages remaining in `sitemap.xml`).
+  - `scripts/build-game-archives.js`: Linked `/nfl/matchups/` ("Every NFL matchup") from `/nfl/games/`.
+  - `js/app.js` & `scripts/lib/static-chrome.js`: Added `/nfl/matchups/` ("Matchups") to the NFL `Picks` dropdown menu, active-tab alias, and static nav bar.
+  - Rebuilt `nfl/matchups/index.html`, `nfl/games/index.html`, and `sitemap.xml`.
+- **Notes for Claude:** `OD-13` is implemented and live on `main` (verified 164/164 matchup pages linked from `/nfl/matchups/` and `/nfl/matchups/` present in `sitemap.xml`). Please mark `OD-13` closed in Manager docs.
+
 ### 2026-11-30 (Mon, 8:45am ET) — Claude (Leo Manager) · NBA upset test (private) and early-tip graded cards
 - **Why (Lynold):** "is the issue that most favorites are heavily juiced ? Are most the ML greater than -230? I would like us to start looking at games where the money line is great than -230 and look for a potential upset." This season about half of NBA games have a favorite at `-230` or heavier, and 101 of the 146 games where Leo had a team at 60%+ were priced past `-230`. On those games the market's chance is more accurate than Leo's (Brier `.159` vs `.165`, 2025-26). Lynold chose "Track privately".
 - **Changes:** new `scripts/build-nba-upset-test.js`, step "Upset test (private)" in `.github/workflows/nba-grade.yml`, output `data/nba/upset-test/`. Rule and bar in the snapshot row; do not change them mid-test.

@@ -119,6 +119,7 @@ function nfl() {
     (pairs[key] = pairs[key] || []).push(m);
   }
   const now = today(); let n = 0;
+  const hubItems = [];
   for (const list of Object.values(pairs)) {
     list.sort((a, b) => a.date.localeCompare(b.date));
     const [t1, t2] = [list[0].away, list[0].home].sort((a, b) => TEAMS.nick(a).localeCompare(TEAMS.nick(b)));
@@ -132,6 +133,21 @@ function nfl() {
     const m = JSON.parse(JSON.stringify(focus));
     if (m.leo && m.leo.game && m.leo.game.calls) m.leo.game.calls = CALLS.current(m.leo.game.calls, m.leo.game);
     applyManual(m);
+
+    const gFocus = focus.leo && focus.leo.game;
+    const fRep = focus.final_report;
+    const scoreTxt = fRep && fRep.away_score != null ? `${TEAMS.nick(focus.away)} ${fRep.away_score}, ${TEAMS.nick(focus.home)} ${fRep.home_score}` : "";
+    hubItems.push({
+      label: `${N1} vs ${N2}`,
+      url,
+      t1, t2, N1, N2,
+      upcoming: !!next,
+      date: focus.date,
+      week: focus.week || null,
+      pick: gFocus && gFocus.pick ? `${TEAMS.nick(gFocus.pick)} ${pct(gFocus.prob)}` : "",
+      scoreTxt,
+      meetings: list.length
+    });
 
     const reads = list.slice().reverse().map(x => {
       const g = x.leo && x.leo.game, F = x.final_report, R = graded[`${x.date}|${x.away}|${x.home}`];
@@ -158,6 +174,43 @@ function nfl() {
     write("nfl", url, html);
     n++;
   }
+
+  // Plain /nfl/matchups/ hub (OD-13): links every evergreen /nfl/matchups/<pair>/ page so none sit orphaned in the sitemap.
+  const upcoming = hubItems.filter(x => x.upcoming).sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
+  const alpha = hubItems.slice().sort((a, b) => a.label.localeCompare(b.label));
+  const upHtml = upcoming.length
+    ? `<h2>Upcoming NFL matchups (${upcoming.length})</h2>
+  <ul class="hub-grid" id="mx-up">${upcoming.map(x => `<li data-q="${esc((x.label + " " + x.t1 + " " + x.t2).toLowerCase())}"><a href="${esc(x.url)}"><b>${esc(x.label)}</b><span>${x.week ? `Week ${x.week} &middot; ` : ""}${esc(shortDate(x.date))}${x.pick ? ` &middot; Leo ${esc(x.pick)}` : ""}</span></a></li>`).join("")}</ul>`
+    : "";
+  const allHtml = `<h2>All 2026 NFL matchups (${alpha.length})</h2>
+  <ul class="hub-grid" id="mx-all">${alpha.map(x => `<li data-q="${esc((x.label + " " + x.t1 + " " + x.t2).toLowerCase())}"><a href="${esc(x.url)}"><b>${esc(x.label)}</b><span>${x.upcoming ? (x.week ? `Week ${x.week} &middot; ` : "") + esc(shortDate(x.date)) : x.scoreTxt ? esc(x.scoreTxt) : esc(shortDate(x.date))}${x.meetings > 1 ? ` &middot; ${x.meetings} games` : ""}</span></a></li>`).join("")}</ul>`;
+  const hubBody = `
+  <p class="dim">Permanent matchup pages for all ${alpha.length} NFL pairings Leo has covered in 2026. Each page keeps the next meeting up top and the full graded archive underneath.</p>
+  <p class="links"><a href="/nfl/week/">This week&rsquo;s card</a> <a href="/nfl/games/">Every NFL game</a> <a href="/nfl/teams/">NFL teams</a> <a href="/nfl/anytime-touchdowns/">Anytime touchdowns</a> <a href="/nfl/results/">Leo&rsquo;s NFL record</a></p>
+  <div class="hub-search"><input type="search" id="mx-q" placeholder="Filter by team (e.g. Bills, 49ers, KC)..." aria-label="Filter NFL matchups by team"><span class="dim" id="mx-cnt"></span></div>
+  ${upHtml}
+  ${allHtml}
+  <style>
+  .hub-search{display:flex;align-items:center;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+  .hub-search input{flex:1;min-width:220px;max-width:380px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.92rem}
+  .hub-grid{list-style:none;margin:10px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .hub-grid li a{display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;transition:border-color .15s}
+  .hub-grid li a:hover{border-color:#C9A84C}
+  .hub-grid li b{display:block;font-size:.94rem;line-height:1.25}
+  .hub-grid li span{display:block;font-size:.78rem;color:var(--text-dim);margin-top:3px}
+  </style>
+  <script>(function(){var q=document.getElementById("mx-q"),cnt=document.getElementById("mx-cnt");if(!q)return;q.addEventListener("input",function(){var s=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll("#mx-all li").forEach(function(li){var ok=!s||li.getAttribute("data-q").indexOf(s)>=0;li.style.display=ok?"":"none";if(ok)shown++;});document.querySelectorAll("#mx-up li").forEach(function(li){li.style.display=(!s||li.getAttribute("data-q").indexOf(s)>=0)?"":"none";});cnt.textContent=s?(shown+" matching matchups"):"";});})();</script>`;
+  const hubHtml = shell({
+    sport: "nfl",
+    url: "/nfl/matchups/",
+    title: "NFL Matchups 2026: Every Head-to-Head Prediction & Archive | Leo by ND Horizon",
+    desc: `All ${alpha.length} evergreen NFL matchup pages from Leo in 2026: win chances, spreads, totals, injuries and graded history for every pairing.`,
+    h1: "NFL Matchups: Every 2026 Pairing",
+    body: hubBody,
+    index: true,
+    crumbs: [["Leo", "/"], ["NFL", "/nfl/scoreboard/"], ["Matchups", "/nfl/matchups/"]]
+  }).replace('renderNav("/nfl/scoreboard/")', 'renderNav("/nfl/matchups/")');
+  write("nfl", "/nfl/matchups/", hubHtml);
   return n;
 }
 

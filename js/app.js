@@ -178,6 +178,7 @@ function renderNav(active) {
     [prefix + "previews/", "Picks", [
       [prefix + "previews/", "This week\u2019s picks"],
       [prefix + "week/", "Week card"],
+      [prefix + "matchups/", "Matchups"],
       [prefix + "games/", "Every game"]
     ]],
     // Props left the NFL menu (Lynold, 2026-11-23: ungraded since DEC-20261119-02); the page stays under /nfl/tools/.
@@ -203,7 +204,7 @@ function renderNav(active) {
   const ALIASES = {};
   ALIASES[prefix + "picks/"] = prefix + "previews/";
   // Pages that live under a tab's drop menu light that tab.
-  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; }
+  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; }
   if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; }
   if (sport === "MLB") { ALIASES["/mlb/matchups/"] = "/previews/"; ALIASES["/recaps/"] = "/results/"; }
   ALIASES["/articles/"] = null;
