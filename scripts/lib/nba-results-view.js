@@ -125,11 +125,33 @@ function make(nick) {
 
     const blocks = list.map((d, i) => dayBlock(d, !!date || !!team || i === 0, team)).filter(Boolean);
     const P = S.picks;
+    const PC = doc.prop_calls || null;
+    const pcRec = PC && PC.graded ? (PC.won + "-" + PC.lost + (PC.push ? "-" + PC.push : "")) : "0-0";
+    const pcBeat = PC
+      ? (PC.graded
+        ? u(PC.units) + " units since Nov 30" + (PC.graded < 50 ? ". " + PC.graded + " of 50 graded." : ".")
+        : (PC.picks ? PC.picks + " pending grade · since Nov 30" : "Starts Nov 30 · REB (-135 cap)"))
+      : "";
+    const propSection = (() => {
+      if (!PC || team || date) return "";
+      const rows = (PC.days || []).slice().reverse().flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c })));
+      const head = '<p class="sec-p" id="prop-calls"><b>Official NBA Prop Calls</b> (' + esc(PC.rule || "Rebounds · -135 cap · +5 pts edge · up to 3/night") + ', 1 unit each at captured DraftKings odds, kept apart from moneyline picks). <a href="/nba/tools/player-props/">Every player prop projection</a></p>';
+      if (!rows.length) return head;
+      const body = rows.map(c => {
+        const mk = String(c.market || "").toUpperCase();
+        const sd = c.side === "over" ? "Over" : "Under";
+        const res = c.result === "W" ? '<span class="ok">Won &#10004;</span>' : c.result === "L" ? '<span class="no">Lost &#10008;</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void (DNP)" : "Pending";
+        return '<tr><td>' + esc(c.date) + '</td><td><b>' + esc(c.player) + '</b> <span style="color:var(--text-dim)">' + esc(c.team || "") + '</span> &middot; ' + sd + ' ' + esc(c.line) + ' ' + esc(mk) + '</td><td>' + sgn(c.price) + '</td><td>' + esc(c.proj) + '</td><td>' + (c.actual != null ? esc(c.actual) : "&mdash;") + '</td><td>' + res + '</td><td>' + (c.units != null ? u(c.units) + 'u' : "&mdash;") + '</td></tr>';
+      }).join("");
+      return head + '<details class="day" style="margin-bottom:14px"><summary><span class="day-date">Official NBA Prop Calls log</span><span class="day-sum">' + pcRec + ', ' + u(PC.units || 0) + 'u &middot; ' + rows.length + (rows.length === 1 ? ' call' : ' calls') + '</span></summary><div class="day-body"><section class="card tbl-card"><table class="calls"><thead><tr><th>Date</th><th>Player &amp; Prop</th><th>Odds</th><th>Leo</th><th>Actual</th><th>Result</th><th>Units</th></tr></thead><tbody>' + body + '</tbody></table></section></div></details>';
+    })();
     return tiles([
         ["Leo Picks", P.n ? rec(P) : "0-0", P.n ? u(P.units) + " units since " + esc(dayShort(P.from).replace(/^\w+, /, "")) + (P.n < 50 ? ". " + P.n + " of 50 graded." : ".") : "to win, 60% or more"],
+        ...(PC ? [["Official Prop Calls", pcRec, pcBeat]] : []),
         ["Winner right", S.games ? S.right + " of " + S.games : "0", "DraftKings favorite " + S.mkt_right + " of " + S.mkt_games]
       ]) +
       '<p class="sec-p">A <b>Leo Pick</b> is a team Leo gives 60% or more to win at a price better than -165 (tightened from -230 on Nov 30), one unit each at the price locked when Leo makes the pick. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +
+      propSection +
       (team || date ? "" : ensemble(doc)) +
       filters +
       (blocks.length ? blocks[0] + (team || date ? "" : (opts.signup || "")) + blocks.slice(1).join("") : '<div class="score-empty">No graded games for this filter.</div>') +

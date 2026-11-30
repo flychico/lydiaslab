@@ -29,7 +29,7 @@ const VIEW = require("./lib/nba-results-view");
 
 const ROOT = path.join(__dirname, ".."), DIR = path.join(ROOT, "data", "nba"), MDIR = path.join(DIR, "misses");
 const PAGE = path.join(ROOT, "nba", "results", "index.html");
-const VERSION = "20261129";
+const VERSION = "20261130";
 const nyDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
 const num = v => v === "" || v == null || !Number.isFinite(+v) ? null : +v;
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return d; } };
@@ -132,6 +132,11 @@ function buildDoc(rows) {
   const trend = !tot(tally.season) ? "No misses graded yet."
     : `${tot(tally.season)} misses so far this season, most often ${low(top[0])} (${top[1]}). ${me("model_error")} ${me("injury_input")}`;
 
+  const propCalls = readJson(path.join(DIR, "prop-picks", "record.json"), {
+    since: "2026-11-30", rule: "Rebounds (REB) · gap ≥ 0.8 · +5 pts edge · -135 or better · 5+ GP, 20+ min · steam guard · up to 3/night",
+    picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
+  });
+
   return {
     updated_at: new Date().toISOString(), through: latest, model_version: M.MODEL_VERSION,
     note: "Leo Picks are a tracked test, not bets. One unit each at the DraftKings price saved before tip. Picks count from " + PK.TRACK_FROM + ".",
@@ -139,6 +144,7 @@ function buildDoc(rows) {
       miss_leo: avg(sp.map(r => +r.leo_miss)), miss_line: avg(sp.map(r => +r.line_miss)),
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },
       picks: { ...picks, from: PK.TRACK_FROM } },
+    prop_calls: propCalls,
     ensemble: ensembleDoc(),
     learning: { week_of: thisW, order: MISS.ORDER, labels: MISS.LABEL, tally, trend, rule: L.rule || "", tests: L.tests || [], tests_updated: L.updated || "" },
     teams: [...new Set(rows.flatMap(r => [r.away, r.home]))].sort((a, b) => nick(a).localeCompare(nick(b))),

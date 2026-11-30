@@ -43,6 +43,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-11-30 (Mon, 7:25am ET) — Antigravity · Official TD Calls & Official NBA Prop Calls live on `/nfl/results/` & `/nba/results/`
+- **Why (Lynold, 2026-11-30 4:22 AM PT):** Asked where Anytime TD and NBA Player Prop grading appear and expected them on the main results pages right alongside Moneyline and Spread.
+- **Changes:**
+  - **NFL `/nfl/results/` (`scripts/build-nfl-td-picks.js`):** Always renders the `Official TD Calls, since Nov 30` KPI card (`<!--leo-td-->`) right alongside Moneyline/Spread/Parlay (even before the first Nov 30 call grades) and adds a collapsible `Graded Official TD Calls log` table once calls settle.
+  - **NBA `/nba/results/` (`scripts/build-nba-results-page.js`, `scripts/lib/nba-results-view.js`, `.github/workflows/nba-grade.yml`):** Embedded `prop_calls` from `data/nba/prop-picks/record.json` into `data/nba/results-days.json`, added the `Official Prop Calls` KPI tile right beside `Leo Picks` and `Winner right`, added an expandable `Official NBA Prop Calls log` table (`Date | Player & Prop | Odds | Leo | Actual | Result | Units`), bumped `VERSION` to `20261130`, and added `build-nba-results-page.js` right after `build-nba-prop-picks.js` in `nba-grade.yml` so `/nba/results/` refreshes in the same morning grade run.
+- **Notes for Claude:** Both `/nfl/results/` and `/nba/results/` now display Official Prop/TD Calls as their own separate tiles & logs alongside Moneyline/Spread (still kept strictly separate from Moneyline/Spread unit totals).
+
 ### 2026-11-30 (Mon, early AM ET) — Antigravity · Overnight NBA Points Cheat Sheet (`ptssheet`) & 12:35 AM ET Delivery
 - **Why (Lynold, 2026-11-29 10:04 PM PT):** Requested an overnight `NBA <DAY> POINTS CHEAT SHEET 🏀` (matching the 14-player `XX+ PTS` floor-milestone format posted ~12:47 AM ET) and earlier delivery so he can post before his workday instead of waiting until mid-day / 5:30 PM ET.
 - **Changes:**
