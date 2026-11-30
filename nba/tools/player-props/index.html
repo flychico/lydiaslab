@@ -54,8 +54,9 @@
 
 /* Jump bar */
 .pp-jump{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 18px}
-.pp-jump a{font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);text-decoration:none}
-.pp-jump a:hover{border-color:#C9A84C;color:#9c7f33}
+.pp-jump a,.pp-jump button{font-size:.78rem;font-weight:700;font-family:inherit;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--border);color:var(--text);text-decoration:none;cursor:pointer;transition:all .15s}
+.pp-jump a:hover,.pp-jump button:hover{border-color:#C9A84C;color:#9c7f33}
+.pp-jump button.active{background:#1A2535;color:#F5F0E8;border-color:#C9A84C;box-shadow:0 0 0 1px #C9A84C inset}
 
 /* Top 3 Prop Watch Analysis Box (matches NFL Top 3 box) */
 .pp-top3{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:16px;padding:18px;margin:0 0 22px;box-shadow:var(--shadow-sm)}
@@ -279,7 +280,7 @@
   </section>
 
   <div class="pp-jump" role="navigation" aria-label="Jump to section">
-    <a href="#top3-box">Official Prop Calls</a>
+    <button type="button" id="btn-official-filter" aria-pressed="false">Official Prop Calls</button>
     <a href="#research">Research &amp; Payout Calc</a>
     <a href="#every-game">Every Game</a>
     <a href="#tracking">Official Record &amp; MAE</a>
@@ -4141,6 +4142,8 @@ renderFooter();
       : `Public Official Prop Calls ledger starts <strong>Nov 30</strong> &middot; frozen pre-tip, graded flat 1u at DraftKings odds.`;
     document.getElementById("top3-foot").innerHTML = `<span>${recText}</span><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE &rarr;</a>`;
     box.style.display = "block";
+    const offBtnInit = document.getElementById("btn-official-filter");
+    if (offBtnInit && !state.officialOnly) offBtnInit.textContent = offList.length ? `Official Prop Calls (${offList.length})` : "Official Prop Calls";
 
     // Every Game table (1 strongest play per matchup)
     const byGame = new Map();
@@ -4561,8 +4564,19 @@ renderFooter();
   document.getElementById("f-game").addEventListener("change", e => { state.gameId = e.target.value; renderTable(); });
   document.getElementById("f-dir").addEventListener("change", e => { state.dir = e.target.value; renderTable(); });
   document.getElementById("f-edge").addEventListener("change", e => { state.minEdge = Number(e.target.value) || 0; renderTable(); });
-  document.getElementById("f-official-only").addEventListener("change", e => {
-    state.officialOnly = e.target.checked;
+  function setOfficialFilter(on) {
+    state.officialOnly = !!on;
+    const cb = document.getElementById("f-official-only");
+    if (cb) cb.checked = state.officialOnly;
+    const btn = document.getElementById("btn-official-filter");
+    const count = (FEED && Array.isArray(FEED.official_calls)) ? FEED.official_calls.length : 0;
+    if (btn) {
+      btn.classList.toggle("active", state.officialOnly);
+      btn.setAttribute("aria-pressed", state.officialOnly ? "true" : "false");
+      btn.textContent = state.officialOnly
+        ? `Official Prop Calls (${count}) · Show All ✕`
+        : (count ? `Official Prop Calls (${count})` : "Official Prop Calls");
+    }
     if (state.officialOnly && FEED && Array.isArray(FEED.official_calls) && FEED.official_calls.length) {
       const hasInCur = FEED.official_calls.some(c => c.market === state.market);
       if (!hasInCur) {
@@ -4570,8 +4584,21 @@ renderFooter();
         document.querySelectorAll(".pp-tab").forEach(b => b.classList.toggle("active", b.dataset.market === state.market));
       }
     }
+    const eg = document.getElementById("every-game");
+    if (eg && eg.dataset.hasRows !== "0") {
+      eg.style.display = state.officialOnly ? "none" : (document.getElementById("every-game-body").children.length ? "block" : "none");
+    }
     renderTable();
+  }
+  const offBtn = document.getElementById("btn-official-filter");
+  if (offBtn) offBtn.addEventListener("click", () => {
+    setOfficialFilter(!state.officialOnly);
+    if (state.officialOnly) {
+      const box = document.getElementById("top3-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
+  document.getElementById("f-official-only").addEventListener("change", e => setOfficialFilter(e.target.checked));
   document.getElementById("f-price-cap").addEventListener("change", e => { state.priceCap = e.target.checked; renderTable(); });
 
   document.querySelectorAll("#props-table th button[data-sort]").forEach(btn => {

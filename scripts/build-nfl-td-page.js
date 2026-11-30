@@ -339,7 +339,7 @@ function researchExplorer(all, games) {
     </select>
   </div>
   <div class="td-toggles">
-    ${hasOff ? '<label><input type="checkbox" id="td-off-only"> Official Calls only</label>' : ""}
+    <label><input type="checkbox" id="td-off-only"> Official Calls only</label>
     ${hasRz ? '<label><input type="checkbox" id="td-rz-only"> High red-zone (1.5+ RZ/g)</label>' : ""}
     ${hasMkt ? '<label><input type="checkbox" id="td-edge-only"> Leo above market price</label>' : ""}
     <span class="dim small" id="td-res-count" style="margin-left:auto"></span>
@@ -545,7 +545,11 @@ function render(){
   var shown=list.slice(0,60);
   document.getElementById("td-res-count").textContent="Showing "+shown.length+" of "+list.length+" players";
   var body=document.getElementById("td-res-body");
-  if(!shown.length){body.innerHTML='<tr><td colspan="'+(hasRz?9:8)+'" class="dim" style="text-align:center;padding:22px">No players match your filters.</td></tr>';return;}
+  if(!shown.length){
+    var emptyMsg=st.offOnly?"0 Official TD Calls locked yet for upcoming games — Official Calls lock on game day once sportsbook odds post (35%+ chance, +3 pts edge, -150 to +350, red-zone confirmed).":"No players match your filters.";
+    body.innerHTML='<tr><td colspan="'+(hasRz?9:8)+'" class="dim" style="text-align:center;padding:22px">'+emptyMsg+'</td></tr>';
+    return;
+  }
   body.innerHTML=shown.map(function(p,idx){
     var diffHtml="";
     if(p.market_p!=null){var d=Math.round((p.chance-p.market_p)*100);diffHtml='<div class="small" style="font-weight:700;color:'+(d>0?"#1f5b39":d<0?"#8f1d1d":"var(--text-dim)")+'">'+(d>0?"+":"")+d+' pts</div>';}
@@ -564,6 +568,51 @@ function render(){
   }).join("");
   body._shown=shown;
 }
+function setOfficialOnly(on){
+  st.offOnly=!!on;
+  var offCb=document.getElementById("td-off-only");
+  if(offCb)offCb.checked=st.offOnly;
+  var offCount=DATA.filter(function(p){return p.official_call;}).length;
+  var jBtn=document.querySelector('.jump a[href^="#top-"]');
+  if(jBtn){
+    jBtn.textContent=st.offOnly?("Official TD Calls ("+offCount+") · Show All ✕"):(offCount?"Official TD Calls ("+offCount+")":"Official TD Calls");
+    jBtn.style.background=st.offOnly?"#1A2535":"var(--bg-card)";
+    jBtn.style.color=st.offOnly?"#F5F0E8":"var(--text)";
+    jBtn.style.borderColor=st.offOnly?"#C9A84C":"var(--border)";
+  }
+  ["every-game","top20","market"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.style.display=st.offOnly?"none":"";
+  });
+  document.querySelectorAll("section.td-game").forEach(function(sec){
+    if(!st.offOnly){
+      sec.style.display="";
+      sec.querySelectorAll("tbody tr").forEach(function(tr){tr.style.display="";});
+      return;
+    }
+    var kept=0;
+    sec.querySelectorAll("tbody tr").forEach(function(tr){
+      var has=!!tr.querySelector(".td-off-badge");
+      tr.style.display=has?"":"none";
+      if(has)kept++;
+    });
+    sec.style.display=kept?"":"none";
+  });
+  render();
+}
+var jumpOff=document.querySelector('.jump a[href^="#top-"]');
+if(jumpOff){
+  var initOffCount=DATA.filter(function(p){return p.official_call;}).length;
+  if(initOffCount)jumpOff.textContent="Official TD Calls ("+initOffCount+")";
+  jumpOff.addEventListener("click",function(e){
+    e.preventDefault();
+    setOfficialOnly(!st.offOnly);
+    if(st.offOnly){
+      var target=document.getElementById("research");
+      if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  });
+}
 document.getElementById("td-pos-pills").addEventListener("click",function(e){
   var b=e.target.closest("button[data-pos]");if(!b)return;
   document.querySelectorAll("#td-pos-pills .td-pill").forEach(function(x){x.classList.remove("active");});
@@ -573,7 +622,7 @@ document.getElementById("td-q").addEventListener("input",function(e){st.q=e.targ
 document.getElementById("td-game").addEventListener("change",function(e){st.game=e.target.value;render();});
 document.getElementById("td-minp").addEventListener("change",function(e){st.minp=parseFloat(e.target.value)||0;render();});
 document.getElementById("td-sort").addEventListener("change",function(e){st.sort=e.target.value;render();});
-var offEl=document.getElementById("td-off-only");if(offEl)offEl.addEventListener("change",function(e){st.offOnly=e.target.checked;render();});
+var offEl=document.getElementById("td-off-only");if(offEl)offEl.addEventListener("change",function(e){setOfficialOnly(e.target.checked);});
 var rzEl=document.getElementById("td-rz-only");if(rzEl)rzEl.addEventListener("change",function(e){st.rzOnly=e.target.checked;render();});
 var edEl=document.getElementById("td-edge-only");if(edEl)edEl.addEventListener("change",function(e){st.edgeOnly=e.target.checked;render();});
 document.getElementById("td-res-body").addEventListener("click",function(e){
