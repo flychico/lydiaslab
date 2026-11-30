@@ -31,13 +31,16 @@
 const fs = require("fs");
 const path = require("path");
 
+const TD_CALLS = require("./lib/nfl-td-calls");
+
 const ROOT = path.join(__dirname, "..");
 const DIR = path.join(ROOT, "data/nfl");
 const OUT = path.join(DIR, "td-picks");
 const TRACK_FROM = "2026-11-26";
-const PUBLIC_FROM = "2026-12-03";   // first Week 13 game (DEC-20261126-08)
+const PUBLIC_FROM = TD_CALLS.OFFICIAL_FROM;   // "2026-11-30": Official TD Calls launch publicly
 const RESULTS_PAGE = path.join(ROOT, "nfl/results/index.html");
 const RULES = {
+  official: `Leo's Official TD Calls: ${TD_CALLS.RULE_SUMMARY}`,
   top3_day: "Leo's top 3 anytime touchdown chances of the game day (read before the first kickoff)",
   leo50: "Every player Leo gives 50% or more (read before his kickoff)",
 };
@@ -131,6 +134,16 @@ function build(date) {
   const file = path.join(OUT, `${date}.json`);
   const old = readJson(file) || { date, rules: RULES, picks: {} };
   const liveProps = readJson(path.join(DIR, `props-${date}.json`));
+  const earlyProps = readJson(path.join(DIR, "td-early", `${date}.json`));
+  const statsByKey = new Map();
+  for (const src of [earlyProps && earlyProps.props, liveProps]) {
+    if (!Array.isArray(src)) continue;
+    for (const x of src) {
+      if (x.market === "ANYTIME_TD" && x.td_stats) {
+        statsByKey.set(`${x.game_id}|${norm(x.player)}`, x.td_stats);
+      }
+    }
+  }
   const activeTdKeys = Array.isArray(liveProps) && liveProps.length
     ? new Set(liveProps.filter(x => x.market === "ANYTIME_TD" && !x.sidelined).map(x => `${x.game_id}|${norm(x.player)}`))
     : null;
@@ -138,7 +151,28 @@ function build(date) {
   const all = reads(date, kick => kick).filter(isAvailable);
   if (!all.length && !Object.keys(old.picks || {}).length) { console.log(`td picks ${date}: no touchdown reads.`); return null; }
   const firstKick = Math.min(...PROPS.filter(r => r.date === date).map(r => Date.parse(r.kickoff_utc)).filter(Number.isFinite));
-  const picks = { top3_day: old.picks.top3_day || [], leo50: old.picks.leo50 || [] };
+  const picks = {
+    official: old.picks.official || [],
+    top3_day: old.picks.top3_day || [],
+    leo50: old.picks.leo50 || [],
+  };
+
+  // official: frozen as a set at the first kickoff of the day (35%+ chance, +3 pts edge, -150 to +350, RZ confirmed, max 3/day).
+  const officialFrozen = (old.picks.official || []).length && NOW >= firstKick;
+  if (!officialFrozen) {
+    const before = reads(date, () => firstKick).filter(isAvailable);
+    const enriched = before.map(r => {
+      const base = pick(date, r);
+      const st = statsByKey.get(`${r.game_id}|${norm(r.player)}`) || null;
+      return { ...base, td_stats: st };
+    });
+    picks.official = TD_CALLS.selectDay(enriched).map(({ td_stats, ...rest }) => ({
+      ...rest,
+      edge: rest.edge != null ? Math.round(rest.edge * 1000) / 1000 : null,
+      rz_pg: td_stats && td_stats.rz_pg != null ? td_stats.rz_pg : null,
+      i10_pg: td_stats && td_stats.i10_pg != null ? td_stats.i10_pg : null,
+    }));
+  }
 
   // top3_day: frozen as a set at the first kickoff of the day.
   const top3Frozen = (old.picks.top3_day || []).length && NOW >= firstKick;
@@ -154,17 +188,17 @@ function build(date) {
   picks.leo50 = [...kept, ...fresh].sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || b.chance - a.chance);
 
   for (const k of Object.keys(picks)) picks[k] = picks[k].map(p => grade(p, date));
-  const doc = { date, built_at: new Date(NOW).toISOString(), tracking: date >= PUBLIC_FROM ? "top3_day public (Leo's touchdown picks); leo50 private" : "private test, not on the site", rules: RULES, first_kickoff_utc: new Date(firstKick).toISOString(), picks };
+  const doc = { date, built_at: new Date(NOW).toISOString(), tracking: date >= PUBLIC_FROM ? "official public (Leo's Official TD Calls); top3_day & leo50 private benchmarks" : "private test, not on the site", rules: RULES, first_kickoff_utc: new Date(firstKick).toISOString(), picks };
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
-  console.log(`td picks ${date}: top3_day ${picks.top3_day.map(p => `${p.player} ${Math.round(p.chance * 100)}% ${p.price ?? "no price"}${p.result ? " " + p.result : ""}`).join(", ")}; leo50 ${picks.leo50.length}`);
+  console.log(`td picks ${date}: official ${picks.official.map(p => `${p.player} ${Math.round(p.chance * 100)}% ${TD_CALLS.fmtPrice(p.price)}${p.result ? " " + p.result : ""}`).join(", ") || "none"}; top3_day ${picks.top3_day.length}; leo50 ${picks.leo50.length}`);
   return doc;
 }
 
 function record() {
   if (!fs.existsSync(OUT)) return;
   const out = { since: TRACK_FROM, built_at: new Date(NOW).toISOString(),
-    tracking: "rules: the private test, Nov 26 to Dec 2, never shown on the site (leo50 stays private after it). public: Leo's touchdown picks, the public record from Dec 3 (top3_day only)", rules: {} };
+    tracking: "rules: private benchmark tracking since Nov 26 (top3_day, leo50, official). public: Leo's Official TD Calls public record from Nov 30 (official rule only)", rules: {} };
   for (const k of Object.keys(RULES)) out.rules[k] = { label: RULES[k], picks: 0, graded: 0, won: 0, lost: 0, void: 0, priced: 0, units: 0, avg_chance: null, avg_book_chance: null };
   for (const f of fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
     const d = readJson(path.join(OUT, f)); if (!d) continue;
@@ -191,16 +225,16 @@ function record() {
   for (const [k, R] of Object.entries(out.rules)) console.log(`  ${k}: ${R.won}-${R.lost}${R.void ? `, ${R.void} void` : ""}, ${R.units >= 0 ? "+" : ""}${R.units}u on ${R.priced} priced`);
 }
 
-/** Leo's touchdown picks, public from PUBLIC_FROM: top3_day only, 1 unit at the price at Leo's read. */
+/** Leo's Official TD Calls, public from PUBLIC_FROM: official rule only, 1 unit at the price at Leo's read. */
 function publicRecord() {
-  const R = { since: PUBLIC_FROM, rule: "top3_day", label: "Leo's touchdown picks: his top 3 anytime touchdown chances of each game day, read before the first kickoff, 1 unit each at the market price at Leo's read",
+  const R = { since: PUBLIC_FROM, rule: "official", label: `Leo's Official TD Calls (${TD_CALLS.RULE_SUMMARY}), frozen before kickoff, 1 unit each at captured market odds`,
     picks: 0, graded: 0, won: 0, lost: 0, void: 0, priced: 0, units: 0, days: [] };
   if (!fs.existsSync(OUT)) return R;
   for (const f of fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
     const date = f.slice(0, 10); if (date < PUBLIC_FROM) continue;
-    const d = readJson(path.join(OUT, f)); const ps = (d && d.picks && d.picks.top3_day) || [];
+    const d = readJson(path.join(OUT, f)); const ps = (d && d.picks && d.picks.official) || [];
     if (!ps.length) continue;
-    const day = { date, won: 0, lost: 0, void: 0, units: 0, graded: ps.every(p => p.result), picks: ps.map(p => ({ player: p.player, team: p.team, position: p.position, game_id: p.game_id, chance: p.chance, price: p.price, result: p.result, units: p.units })) };
+    const day = { date, won: 0, lost: 0, void: 0, units: 0, graded: ps.every(p => p.result), picks: ps.map(p => ({ player: p.player, team: p.team, position: p.position, game_id: p.game_id, chance: p.chance, price: p.price, edge: p.edge ?? null, result: p.result, units: p.units })) };
     for (const p of ps) {
       R.picks++;
       if (p.result === "void") { R.void++; day.void++; continue; }
@@ -214,21 +248,21 @@ function publicRecord() {
 }
 const signed = u => `${u >= 0 ? "+" : ""}${Number(u).toFixed(2)}u`;
 const lastName = n => String(n || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/i, "").split(" ").pop();
-/** The touchdown picks tile on /nfl/results/ (between <!--leo-td--> markers, after the Leo Parlay line). */
+/** The Official TD Calls tile on /nfl/results/ (between <!--leo-td--> markers, after the Leo Parlay line). */
 function writeResultsTile(P) {
   if (!fs.existsSync(RESULTS_PAGE)) return;
   const last = P.days.filter(d => d.graded).pop();
   const day = last ? new Date(last.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) : "";
   const mark = r => r === "W" ? " ✅" : r === "L" ? " ❌" : r === "void" ? " (did not play, void)" : "";
-  const lastLine = last ? ` Last: ${day}, ${last.picks.map(p => `${lastName(p.player)}${mark(p.result)}`).join(", ")}.` : " First picks are being graded.";
+  const lastLine = last ? ` Last: ${day}, ${last.picks.map(p => `${lastName(p.player)}${mark(p.result)}`).join(", ")}.` : " First official calls are pending grade.";
   const rec = P.graded ? `${P.won}-${P.lost}` : "0-0";
-  const tile = `<!--leo-td--><section class="rec-row" id="td-picks" aria-label="Touchdown picks" style="margin:6px 0 4px"><article class="rec"><span class="lab">Touchdown picks, since Dec 3</span><span class="big">${rec}</span><span class="beat"><b>${signed(P.units)}</b> · ${P.graded < 50 ? `${P.graded} of 50 graded picks` : `${P.graded} picks`}${P.void ? ` · ${P.void} void` : ""}</span></article></section><p class="small" id="td-picks-line" style="margin:6px 0 14px"><b>Touchdown picks</b> (Leo's top 3 anytime touchdown chances of each game day, 1 unit each at the market price at Leo's read, kept apart from this record).${lastLine} <a href="/nfl/anytime-touchdowns/">Every touchdown pick</a></p><!--/leo-td-->`;
+  const tile = `<!--leo-td--><section class="rec-row" id="td-picks" aria-label="Official Touchdown Calls" style="margin:6px 0 4px"><article class="rec"><span class="lab">Official TD Calls, since Nov 30</span><span class="big">${rec}</span><span class="beat"><b>${signed(P.units)}</b> · ${P.graded < 50 ? `${P.graded} of 50 graded calls` : `${P.graded} calls`}${P.void ? ` · ${P.void} void` : ""}</span></article></section><p class="small" id="td-picks-line" style="margin:6px 0 14px"><b>Official TD Calls</b> (${TD_CALLS.RULE_SUMMARY}, 1 unit each at captured market odds, kept apart from this record).${lastLine} <a href="/nfl/anytime-touchdowns/">Every touchdown projection</a></p><!--/leo-td-->`;
   let html = fs.readFileSync(RESULTS_PAGE, "utf8");
   if (/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/.test(html)) html = html.replace(/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/, tile);
   else if (html.includes("<!--/leo-parlay-->")) html = html.replace("<!--/leo-parlay-->", "<!--/leo-parlay-->\n  " + tile);
   else return;
   // One line in the "How Leo is graded" box, before the early read line.
-  const how = `<!--leo-td-how--><li><b>Touchdown picks</b> from December 3: Leo's top 3 anytime touchdown chances of each game day, read before the first kickoff, 1 unit each at the market price at Leo's read. A player who does not play is void. Kept apart from the moneyline and spread record.</li><!--/leo-td-how-->`;
+  const how = `<!--leo-td-how--><li><b>Official TD Calls</b> from November 30: ${TD_CALLS.RULE_SUMMARY}, frozen before kickoff, 1 unit each at captured market odds. A player who does not play is void. Kept apart from the moneyline and spread record.</li><!--/leo-td-how-->`;
   if (/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/.test(html)) html = html.replace(/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/, how);
   else if (html.includes("<li>Under 50 graded calls")) html = html.replace("<li>Under 50 graded calls", how + "\n      <li>Under 50 graded calls");
   fs.writeFileSync(RESULTS_PAGE, html);

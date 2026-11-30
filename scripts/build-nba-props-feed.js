@@ -214,15 +214,38 @@ function main() {
     };
   }
 
+  const CALLS = require("./lib/nba-prop-calls");
   const playersOut = [...playersMap.values()]
     .filter(p => p.player && Object.keys(p.markets).length)
     .sort((a, b) => (b.minutes || 0) - (a.minutes || 0) || a.player.localeCompare(b.player));
+
+  // Official NBA Prop Calls: prefer frozen day file from data/nba/prop-picks/<date>.json, else live evaluator
+  const savedPicks = readJson(path.join(NBA, "prop-picks", `${date}.json`));
+  const officialCalls = (savedPicks && Array.isArray(savedPicks.calls) && savedPicks.calls.length)
+    ? savedPicks.calls
+    : CALLS.selectSlate(playersOut);
+  const offKeySet = new Set(officialCalls.map(c => `${c.player_id}|${c.market}`));
+  for (const p of playersOut) {
+    for (const mk of Object.keys(p.markets)) {
+      p.markets[mk].official_call = offKeySet.has(`${p.id}|${mk}`);
+    }
+  }
+  const officialRecord = readJson(path.join(NBA, "prop-picks", "record.json")) || {
+    since: CALLS.OFFICIAL_FROM,
+    rule: CALLS.RULE_SUMMARY,
+    eligible_markets: CALLS.ELIGIBLE_MARKETS,
+    picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, by_market: {}, days: []
+  };
 
   const summary = readJson(path.join(PROJ_DIR, "summary.json"));
   const feed = {
     date,
     built_at: new Date().toISOString(),
     model_version: "leo-nbaprop-v1.1",
+    official_rule: CALLS.RULE_SUMMARY,
+    official_from: CALLS.OFFICIAL_FROM,
+    official_calls: officialCalls,
+    official_record: officialRecord,
     games: gamesOut,
     teams: teamsOut,
     players: playersOut,
@@ -235,7 +258,7 @@ function main() {
   fs.writeFileSync(datedFile, JSON.stringify(feed) + "\n");
   fs.writeFileSync(todayFile, JSON.stringify(feed) + "\n");
   const lined = playersOut.filter(p => MARKETS.some(m => p.markets[m] && p.markets[m].line != null)).length;
-  console.log(`NBA props feed ${date}: ${gamesOut.length} games, ${playersOut.length} players (${lined} with DraftKings lines) -> data/nba/props-today.json`);
+  console.log(`NBA props feed ${date}: ${gamesOut.length} games, ${playersOut.length} players (${lined} with DraftKings lines, ${officialCalls.length} Official Calls) -> data/nba/props-today.json`);
 }
 
 if (require.main === module) main();

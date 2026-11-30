@@ -71,6 +71,10 @@
 .pp-chip-lbl{font-weight:800;font-size:.9rem;line-height:1.2;color:#1A2535}
 .pp-chip-val{font-size:1.05rem;font-weight:800;color:#1A2535;margin-bottom:3px}
 .pp-chip-note{font-size:.75rem;color:var(--text-dim);line-height:1.35}
+.pp-top3-foot{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border);font-size:.8rem;color:var(--text-dim);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.pp-top3-foot strong{color:#1A2535}
+.pp-off-badge{display:inline-block;font-size:.63rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px}
+.pp-off-badge.dk{background:rgba(201,168,76,.22);color:#F3D98B;border:1px solid rgba(201,168,76,.55)}
 
 /* Workbench Section */
 .pp-lab{margin:20px 0 26px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm)}
@@ -275,37 +279,26 @@
   </section>
 
   <div class="pp-jump" role="navigation" aria-label="Jump to section">
-    <a href="#top3-box">Top 3 Prop Watch</a>
+    <a href="#top3-box">Official Prop Calls</a>
     <a href="#research">Research &amp; Payout Calc</a>
     <a href="#every-game">Every Game</a>
-    <a href="#tracking">Graded Accuracy</a>
+    <a href="#tracking">Official Record &amp; MAE</a>
   </div>
 
-  <!-- Top 3 Prop Watch Box (mirrors NFL TD Top 3 box) -->
-  <section class="pp-top3" id="top3-box" style="display: block;">
-    <p class="pp-top3-eye" id="top3-eye">Leo's NBA Prop Watch · Sunday, Nov 29</p>
-    <h2 id="top3-head">Shannon, Johnson, Anunoby</h2>
-    <p class="pp-top3-sub" id="top3-sub">Highest-conviction model edges priced at -135 or better (5+ GP, 20+ proj min). Click any card to inspect game logs, payouts, and share.</p>
-    <div class="pp-chips" id="top3-chips"><button type="button" class="pp-chip-card" data-pid="4432847" data-mk="pra">
-          <div class="pp-chip-top"><img src="https://a.espncdn.com/i/teamlogos/nba/500/min.png" alt=""><span class="pp-chip-lbl">Terrence Shannon Jr. (MIN)</span></div>
-          <div class="pp-chip-val">Under 25.5 PRA · -122</div>
-          <div class="pp-chip-note">Leo proj 17.6 (84%, fair -516) · $50 pays $90.98</div>
-        </button><button type="button" class="pp-chip-card" data-pid="4395723" data-mk="reb">
-          <div class="pp-chip-top"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt=""><span class="pp-chip-lbl">Keldon Johnson (SA)</span></div>
-          <div class="pp-chip-val">Over 4.5 REB · +121</div>
-          <div class="pp-chip-note">Leo proj 5.5 (67%, fair -206) · $50 pays $110.50</div>
-        </button><button type="button" class="pp-chip-card" data-pid="3934719" data-mk="pts">
-          <div class="pp-chip-top"><img src="https://a.espncdn.com/i/teamlogos/nba/500/ny.png" alt=""><span class="pp-chip-lbl">OG Anunoby (NY)</span></div>
-          <div class="pp-chip-val">Over 13.5 PTS · -119</div>
-          <div class="pp-chip-note">Leo proj 16.6 (76%, fair -318) · $50 pays $92.02</div>
-        </button></div>
+  <!-- Official NBA Prop Calls Box (mirrors NFL Official TD Calls box) -->
+  <section class="pp-top3" id="top3-box" style="display:none">
+    <p class="pp-top3-eye" id="top3-eye">Leo&rsquo;s Official NBA Prop Calls</p>
+    <h2 id="top3-head">Official Calls tonight</h2>
+    <p class="pp-top3-sub" id="top3-sub">Rebounds (REB) &middot; gap &ge; 0.8 &middot; +5 pts edge &middot; -135 or better &middot; 5+ GP, 20+ proj min &middot; steam guard &middot; up to 3/night, 1u flat.</p>
+    <div class="pp-chips" id="top3-chips"></div>
+    <p class="pp-top3-foot" id="top3-foot"></p>
   </section>
 
   <!-- Interactive Research Workbench -->
   <section class="pp-lab" id="research">
     <p class="pp-lab-eye">Interactive Research Workbench</p>
     <h2>Filter every player, check payouts &amp; share player cards</h2>
-    <p style="color:var(--text-dim);font-size:.84rem;margin:4px 0 0" id="lab-sub">Search all 141 projected players across 10 games tonight. Click any row for exact payout, profit, game log bar chart, and a one-click PNG share card.</p>
+    <p style="color:var(--text-dim);font-size:.84rem;margin:4px 0 0" id="lab-sub">Compare Leo projections against DraftKings lines and O/U odds. Click any row to test custom lines, calculate exact payout &amp; profit, or download a PNG share card.</p>
 
     <div class="pp-tabs" role="tablist" aria-label="Prop market">
       <button type="button" class="pp-tab active" data-market="pts">Points (PTS)</button>
@@ -316,7 +309,7 @@
 
     <div class="pp-filters">
       <input id="f-search" type="search" placeholder="Search player or team (e.g. Wembanyama, LAL)...">
-      <select id="f-game"><option value="" selected="">All games (10)</option><option value="401910054">MIA @ CLE (3:30 PM ET)</option><option value="401910051">LAL @ MEM (4:00 PM ET)</option><option value="401910052">BOS @ SA (4:00 PM ET)</option><option value="401910053">PHX @ UTAH (5:00 PM ET)</option><option value="401910055">ORL @ DET (6:00 PM ET)</option><option value="401910056">ATL @ NY (6:00 PM ET)</option><option value="401910057">DEN @ TOR (6:00 PM ET)</option><option value="401910058">NO @ POR (6:00 PM ET)</option><option value="401910059">LAC @ GS (8:30 PM ET)</option><option value="401910060">MIN @ SAC (9:00 PM ET)</option></select>
+      <select id="f-game"><option value="" selected="">All games tonight</option></select>
       <select id="f-dir">
         <option value="all" selected="">All players</option>
         <option value="lined">With DraftKings line</option>
@@ -333,8 +326,9 @@
     </div>
 
     <div class="pp-toggles">
-      <label><input type="checkbox" id="f-price-cap"> Better than -135 odds on Leo’s side</label>
-      <span style="color:var(--text-dim);font-size:.8rem;margin-left:auto" id="row-count">141 players</span>
+      <label><input type="checkbox" id="f-official-only"> Official Calls only</label>
+      <label><input type="checkbox" id="f-price-cap"> Better than -135 odds on Leo&rsquo;s side</label>
+      <span style="color:var(--text-dim);font-size:.8rem;margin-left:auto" id="row-count"></span>
     </div>
 
     <div class="pp-table-wrap">
@@ -4029,8 +4023,21 @@ renderFooter();
 
   let FEED = null;
   let GAMES = new Map();
-  let state = { market: "pts", search: "", gameId: "", dir: "all", minEdge: 0, priceCap: false, sortKey: "edge_abs", sortAsc: false };
+  let state = { market: "pts", search: "", gameId: "", dir: "all", minEdge: 0, officialOnly: false, priceCap: false, sortKey: "edge_abs", sortAsc: false };
   let drawer = { player: null, market: "pts", line: 0, side: "over", odds: -110, stake: 50, win: 10 };
+
+  function isSteamBlocked(p, mk, side) {
+    const m = p.markets && p.markets[mk];
+    const lm = m && m.line_move != null ? Number(m.line_move) : 0;
+    if ((side === "under" && lm >= 1.5) || (side === "over" && lm <= -1.5)) return true;
+    for (const o of ["pts", "pra"]) {
+      const om = p.markets && p.markets[o];
+      if (!om || om.line_move == null) continue;
+      const olm = Number(om.line_move);
+      if ((side === "under" && olm >= 2.0) || (side === "over" && olm <= -2.0)) return true;
+    }
+    return false;
+  }
 
   function evalProp(p, mk, m) {
     if (!m || m.proj == null || m.line == null) return null;
@@ -4044,7 +4051,7 @@ renderFooter();
     const impP = odds != null ? Odds.amToProb(odds) : 0.5238;
     const edgePts = (modelP - impP) * 100;
     const ev100 = odds != null ? Odds.ev(modelP, odds) * 100 : 0;
-    return { p, mk, m, side, diff, odds, sd, modelP, impP, edgePts, ev100, fairAm: Odds.probToAm(modelP) };
+    return { p, mk, m, side, diff, odds, sd, modelP, impP, edgePts, ev100, fairAm: Odds.probToAm(modelP), official: !!m.official_call, steamBlocked: isSteamBlocked(p, mk, side) };
   }
 
   function allScoredProps() {
@@ -4060,25 +4067,26 @@ renderFooter();
 
   function renderHeroAndLeaderboard() {
     const linedCount = FEED.players.filter(p => Object.values(p.markets).some(m => m.line != null)).length;
+    const offList = Array.isArray(FEED.official_calls) ? FEED.official_calls : [];
     document.getElementById("page-h1").textContent = "NBA player prop projections, " + niceDate(FEED.date);
     document.getElementById("page-byline").innerHTML =
-      `By <a href="/nba/tools/">Leo</a>, the New Dawn Horizon sports model &middot; ${FEED.games.length} games &middot; ${FEED.players.length} players (${linedCount} with DraftKings lines)`;
+      `By <a href="/nba/tools/">Leo</a>, the New Dawn Horizon sports model &middot; ${FEED.games.length} games &middot; ${FEED.players.length} players (${linedCount} with DraftKings lines &middot; ${offList.length} Official Call${offList.length === 1 ? "" : "s"})`;
     document.getElementById("lab-sub").textContent =
       `Search all ${FEED.players.length} projected players across ${FEED.games.length} games tonight. Click any row for exact payout, profit, game log bar chart, and a one-click PNG share card.`;
 
     const scored = allScoredProps();
-    // Qualified plays: 5+ GP, 20+ proj min, odds >= -135, clear projection gap, positive EV
+    // Qualified plays: 5+ GP, 20+ proj min, not injured, odds >= -135, clear projection gap, not steam-blocked, positive EV
     const qualified = scored
-      .filter(x => x.p.games >= 5 && (x.p.minutes || 0) >= 20 && x.odds != null && x.odds >= -135 && Math.abs(x.diff) >= (MIN_EDGE[x.mk] || 0.8) && x.edgePts > 0)
-      .sort((a, b) => b.edgePts - a.edgePts || b.modelP - a.modelP);
+      .filter(x => !x.steamBlocked && !/out|day-to-day|dtd|questionable|doubtful/i.test(x.p.status || "") && x.p.games >= 5 && (x.p.minutes || 0) >= 20 && x.odds != null && x.odds >= -135 && Math.abs(x.diff) >= (MIN_EDGE[x.mk] || 0.8) && x.edgePts > 0)
+      .sort((a, b) => (b.official - a.official) || (b.edgePts - a.edgePts) || (b.modelP - a.modelP));
 
-    // One best market per player for Top 5 & Top 3
+    // One best market per player for Top 5
     const dedup = arr => {
       const seen = new Set(), out = [];
       for (const x of arr) { if (seen.has(x.p.id)) continue; seen.add(x.p.id); out.push(x); }
       return out;
     };
-    const top5 = dedup(qualified.length >= 5 ? qualified : scored.filter(x => x.odds != null && x.odds >= -145).sort((a, b) => b.edgePts - a.edgePts)).slice(0, 5);
+    const top5 = dedup(qualified.length >= 5 ? qualified : scored.filter(x => !x.steamBlocked && x.odds != null && x.odds >= -145).sort((a, b) => (b.official - a.official) || (b.edgePts - a.edgePts))).slice(0, 5);
     document.getElementById("ldr-eye").textContent = niceDate(FEED.date) + " · Strongest Prop Edges Tonight";
     const listEl = document.getElementById("ldr-list");
     if (!top5.length) {
@@ -4086,11 +4094,12 @@ renderFooter();
     } else {
       listEl.innerHTML = top5.map((x, i) => {
         const sideLabel = x.side === "over" ? "Over" : "Under";
+        const badge = x.official ? ' <span class="pp-off-badge dk">Official Call</span>' : "";
         return `<li class="ldr-row" data-pid="${esc(x.p.id)}" data-mk="${esc(x.mk)}">
           <span class="ldr-rank">${i + 1}</span>
           <img class="ldr-logo" src="${logo(x.p.team)}" alt="" width="34" height="34">
           <span class="ldr-who">
-            <span class="ldr-name">${esc(x.p.player)} &middot; ${sideLabel} ${fmt1(x.m.line)} ${MK_SHORT[x.mk]}</span>
+            <span class="ldr-name">${esc(x.p.player)} &middot; ${sideLabel} ${fmt1(x.m.line)} ${MK_SHORT[x.mk]}${badge}</span>
             <span class="ldr-meta">${esc(x.p.team)} ${x.p.home ? "vs" : "@"} ${esc(x.p.opp)} &middot; Leo ${fmt1(x.m.proj)} vs DK ${fmt1(x.m.line)} (${fmtOdd(x.odds)}) &middot; Edge +${x.edgePts.toFixed(1)} pts</span>
           </span>
           <span class="ldr-num">
@@ -4102,38 +4111,52 @@ renderFooter();
       }).join("");
     }
 
-    // Top 3 Prop Watch box
-    const top3 = top5.slice(0, 3);
-    if (top3.length) {
-      document.getElementById("top3-eye").textContent = "Leo's NBA Prop Watch · " + niceDate(FEED.date);
-      document.getElementById("top3-head").textContent = top3.map(x => x.p.player.replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").split(" ").pop()).join(", ");
-      document.getElementById("top3-chips").innerHTML = top3.map(x => {
-        const sideLabel = x.side === "over" ? "Over" : "Under";
-        const dec = Odds.amToDec(x.odds || -110);
+    // Official NBA Prop Calls Box (mirrors NFL Official TD Calls box)
+    const box = document.getElementById("top3-box");
+    const rec = FEED.official_record || null;
+    const lastNm = n => String(n || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").split(" ").pop();
+    const isOfficialEra = FEED.date >= (FEED.official_from || "2026-11-30");
+    document.getElementById("top3-eye").textContent = (isOfficialEra ? "Leo's Official NBA Prop Calls · " : "Leo's Official NBA Prop Calls Preview · ") + niceDate(FEED.date);
+    document.getElementById("top3-sub").textContent = (FEED.official_rule || "Rebounds (REB) · gap ≥ 0.8 · +5 pts edge · -135 or better · 5+ GP, 20+ min · steam guard") + " · Flat 1u at captured DraftKings odds.";
+    if (offList.length) {
+      document.getElementById("top3-head").textContent = offList.map(c => lastNm(c.player)).join(", ");
+      document.getElementById("top3-chips").innerHTML = offList.map(c => {
+        const sideLabel = c.side === "over" ? "Over" : "Under";
+        const dec = Odds.amToDec(c.price || -110);
         const pay50 = (50 * dec).toFixed(2);
-        return `<button type="button" class="pp-chip-card" data-pid="${esc(x.p.id)}" data-mk="${esc(x.mk)}">
-          <div class="pp-chip-top"><img src="${logo(x.p.team)}" alt=""><span class="pp-chip-lbl">${esc(x.p.player)} (${esc(x.p.team)})</span></div>
-          <div class="pp-chip-val">${sideLabel} ${fmt1(x.m.line)} ${MK_SHORT[x.mk]} &middot; ${fmtOdd(x.odds)}</div>
-          <div class="pp-chip-note">Leo proj ${fmt1(x.m.proj)} (${Math.round(x.modelP * 100)}%, fair ${Odds.fmtAm(x.fairAm)}) &middot; $50 pays $${pay50}</div>
+        const edgePct = c.edge != null ? `+${(c.edge * 100).toFixed(1)} pts` : "";
+        const resTag = c.result === "W" ? ` · Won (+${Number(c.units || 0).toFixed(2)}u)` : c.result === "L" ? " · Lost (-1.00u)" : c.result === "P" ? " · Push (0.00u)" : c.result === "void" ? " · Void (DNP)" : "";
+        return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}">
+          <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="pp-off-badge" style="margin-left:auto">Official</span></div>
+          <div class="pp-chip-val">${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.market] || c.market.toUpperCase()} &middot; ${fmtOdd(c.price)}</div>
+          <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} (${Math.round((c.model_p || 0.5) * 100)}%, ${edgePct}) &middot; $50 pays $${pay50}${esc(resTag)}</div>
         </button>`;
       }).join("");
-      document.getElementById("top3-box").style.display = "block";
+    } else {
+      document.getElementById("top3-head").textContent = "No Official Prop Calls tonight";
+      document.getElementById("top3-chips").innerHTML = '<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop cleared every Official Call filter tonight. Leo skips marginal spots rather than paying heavy juice or stepping into injury steam.</div>';
     }
+    const recText = (rec && rec.graded > 0)
+      ? `Official Prop Calls since Nov 30: <strong>${rec.won}-${rec.lost}${rec.push ? `-${rec.push}` : ""}, ${rec.units >= 0 ? "+" : ""}${Number(rec.units).toFixed(2)}u</strong>${rec.roi != null ? ` (${rec.roi >= 0 ? "+" : ""}${rec.roi}% ROI)` : ""}${rec.void ? ` &middot; ${rec.void} void` : ""}`
+      : `Public Official Prop Calls ledger starts <strong>Nov 30</strong> &middot; frozen pre-tip, graded flat 1u at DraftKings odds.`;
+    document.getElementById("top3-foot").innerHTML = `<span>${recText}</span><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE &rarr;</a>`;
+    box.style.display = "block";
 
     // Every Game table (1 strongest play per matchup)
     const byGame = new Map();
     for (const x of scored) {
-      if (x.odds == null || x.odds < -145) continue;
+      if (x.steamBlocked || x.odds == null || x.odds < -145) continue;
       const cur = byGame.get(x.p.game_id);
-      if (!cur || x.edgePts > cur.edgePts) byGame.set(x.p.game_id, x);
+      if (!cur || (x.official && !cur.official) || (x.official === cur.official && x.edgePts > cur.edgePts)) byGame.set(x.p.game_id, x);
     }
     const gameRows = (FEED.games || []).map(g => {
       const x = byGame.get(String(g.game_id));
       if (!x) return "";
       const sideLabel = x.side === "over" ? "Over" : "Under";
+      const offBadge = x.official ? ' <span class="pp-off-badge">Official</span>' : "";
       return `<tr data-pid="${esc(x.p.id)}" data-mk="${esc(x.mk)}">
         <td><span class="pp-pair"><img src="${logo(g.away)}" alt=""><img src="${logo(g.home)}" alt=""><span style="margin-left:4px"><strong>${esc(g.away)} @ ${esc(g.home)}</strong><div style="font-size:.73rem;color:var(--text-dim)">${esc(tipEt(g.tip_utc))}</div></span></span></td>
-        <td><span class="pp-pl"><img class="pp-logo" src="${logo(x.p.team)}" alt=""><span><strong>${esc(x.p.player)}</strong> <span class="pp-pill mk">${MK_SHORT[x.mk]}</span><div style="font-size:.73rem;color:var(--text-dim)">${sideLabel} ${fmt1(x.m.line)}</div></span></span></td>
+        <td><span class="pp-pl"><img class="pp-logo" src="${logo(x.p.team)}" alt=""><span><strong>${esc(x.p.player)}</strong> <span class="pp-pill mk">${MK_SHORT[x.mk]}</span>${offBadge}<div style="font-size:.73rem;color:var(--text-dim)">${sideLabel} ${fmt1(x.m.line)}</div></span></span></td>
         <td class="num"><strong>${fmt1(x.m.proj)}</strong><div style="font-size:.72rem;color:var(--text-dim)">${Math.round(x.modelP * 100)}% est.</div></td>
         <td class="num"><strong>${fmt1(x.m.line)}</strong><div style="font-size:.73rem;color:var(--text-dim)">${sideLabel[0]} ${fmtOdd(x.odds)}</div></td>
         <td class="num"><span class="pp-edge ${x.edgePts >= 0 ? "over" : "under"}">${x.edgePts >= 0 ? "+" : ""}${x.edgePts.toFixed(1)} pts</span></td>
@@ -4146,18 +4169,30 @@ renderFooter();
   }
 
   function renderSummary() {
-    if (!FEED || !FEED.summary || !FEED.summary.markets) return;
+    if (!FEED) return;
     const banner = document.getElementById("tracking");
     const pills = document.getElementById("grade-pills");
     const sub = document.getElementById("grade-sub");
-    sub.textContent = "Graded " + (FEED.summary.dates || "") + " against official box scores. Lower MAE = closer to actual result.";
-    pills.innerHTML = ["pts", "reb", "ast", "pra"].map(mk => {
-      const m = FEED.summary.markets[mk];
-      if (!m || !m.with_line) return "";
-      const better = m.leo_mae_with_line <= m.line_mae;
-      return `<div class="pp-grade-pill"><strong>${MK_SHORT[mk]} (${m.with_line} lined)</strong>Leo ${m.leo_mae_with_line.toFixed(2)} vs DK ${m.line_mae.toFixed(2)} ${better ? "&#9989;" : ""}<br><span style="opacity:.75">Closer ${m.leo_closer}-${m.line_closer}</span></div>`;
-    }).join("");
-    banner.style.display = "flex";
+    const rec = FEED.official_record || null;
+    const parts = [];
+    if (rec) {
+      const recVal = rec.graded ? `${rec.won}-${rec.lost}${rec.push ? `-${rec.push}` : ""} (${rec.units >= 0 ? "+" : ""}${Number(rec.units).toFixed(2)}u)` : "Starts Nov 30 (0-0)";
+      const recSub = rec.graded && rec.roi != null ? `ROI ${rec.roi >= 0 ? "+" : ""}${rec.roi}% · flat 1u` : "REB · -135 cap · +5 pts edge";
+      parts.push(`<div class="pp-grade-pill" style="border-color:rgba(201,168,76,.65);background:rgba(201,168,76,.14)"><strong style="color:#F3D98B">Official Calls</strong>${recVal}<br><span style="opacity:.82">${recSub}</span></div>`);
+    }
+    if (FEED.summary && FEED.summary.markets) {
+      sub.textContent = "Graded " + (FEED.summary.dates || "") + " against official box scores. Lower MAE = closer to actual result. Official Prop Calls track flat 1u at captured DraftKings odds.";
+      for (const mk of ["pts", "reb", "ast", "pra"]) {
+        const m = FEED.summary.markets[mk];
+        if (!m || !m.with_line) continue;
+        const better = m.leo_mae_with_line <= m.line_mae;
+        parts.push(`<div class="pp-grade-pill"><strong>${MK_SHORT[mk]} (${m.with_line} lined)</strong>Leo ${m.leo_mae_with_line.toFixed(2)} vs DK ${m.line_mae.toFixed(2)} ${better ? "&#9989;" : ""}<br><span style="opacity:.75">Closer ${m.leo_closer}-${m.line_closer}</span></div>`);
+      }
+    }
+    if (parts.length) {
+      pills.innerHTML = parts.join("");
+      banner.style.display = "flex";
+    }
   }
 
   function populateFilters() {
@@ -4177,6 +4212,7 @@ renderFooter();
     }).filter(x => {
       if (!x) return false;
       const { p, m } = x;
+      if (state.officialOnly && !m.official_call) return false;
       if (state.gameId && p.game_id !== state.gameId) return false;
       if (q && !(p.player.toLowerCase().includes(q) || p.team.toLowerCase().includes(q) || p.opp.toLowerCase().includes(q))) return false;
       if (state.dir === "lined" && m.line == null) return false;
@@ -4255,12 +4291,13 @@ renderFooter();
       const oppCtx = oppT.def_rank
         ? `Def #${oppT.def_rank}<div style="font-size:.72rem;color:var(--text-dim)">Pace #${oppT.pace_rank || "—"} (${oppT.pace || "—"})</div>`
         : "—";
+      const offBadge = m.official_call ? ' <span class="pp-off-badge">Official Call</span>' : "";
       return `<tr data-pid="${esc(p.id)}">
         <td>
           <div class="pp-pl">
             <img class="pp-logo" src="${logo(p.team)}" alt="" loading="lazy">
             <div>
-              <div class="pp-name">${esc(p.player)}</div>
+              <div class="pp-name">${esc(p.player)}${offBadge}</div>
               <div class="pp-meta">
                 <span>${esc(p.team)} ${p.home ? "vs" : "@"} ${esc(p.opp)}</span>
                 ${p.b2b ? '<span class="pp-pill b2b">B2B</span>' : ""}
@@ -4333,7 +4370,7 @@ renderFooter();
     const oppT = FEED.teams[p.opp] || {};
 
     document.getElementById("dr-logo").src = logo(p.team);
-    document.getElementById("dr-player-name").textContent = p.player;
+    document.getElementById("dr-player-name").innerHTML = esc(p.player) + (m && m.official_call ? ' <span class="pp-off-badge dk">Official Call</span>' : "");
     document.getElementById("dr-player-sub").textContent =
       `${p.team} ${p.home ? "vs" : "@"} ${p.opp} · ${tipEt(p.tip_utc)} · Leo proj ${fmt1(p.minutes)} min (${p.games} GP)` +
       (p.b2b ? " · Back-to-back" : "") + (p.status ? " · " + p.status : "");
@@ -4524,6 +4561,17 @@ renderFooter();
   document.getElementById("f-game").addEventListener("change", e => { state.gameId = e.target.value; renderTable(); });
   document.getElementById("f-dir").addEventListener("change", e => { state.dir = e.target.value; renderTable(); });
   document.getElementById("f-edge").addEventListener("change", e => { state.minEdge = Number(e.target.value) || 0; renderTable(); });
+  document.getElementById("f-official-only").addEventListener("change", e => {
+    state.officialOnly = e.target.checked;
+    if (state.officialOnly && FEED && Array.isArray(FEED.official_calls) && FEED.official_calls.length) {
+      const hasInCur = FEED.official_calls.some(c => c.market === state.market);
+      if (!hasInCur) {
+        state.market = FEED.official_calls[0].market;
+        document.querySelectorAll(".pp-tab").forEach(b => b.classList.toggle("active", b.dataset.market === state.market));
+      }
+    }
+    renderTable();
+  });
   document.getElementById("f-price-cap").addEventListener("change", e => { state.priceCap = e.target.checked; renderTable(); });
 
   document.querySelectorAll("#props-table th button[data-sort]").forEach(btn => {

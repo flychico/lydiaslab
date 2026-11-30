@@ -166,6 +166,7 @@ jobs:
         continue-on-error: true
         run: |
           node scripts/project-nba-props.js || true
+          node scripts/build-nba-prop-picks.js || true
           node scripts/build-nba-props-feed.js || true
 
       - name: Matchup pages
