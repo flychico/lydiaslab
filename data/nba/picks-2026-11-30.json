@@ -1,8 +1,8 @@
 {
  "date": "2026-11-30",
- "generated_at": "2026-11-30T22:48:42.889Z",
+ "generated_at": "2026-11-30T23:48:32.799Z",
  "model_version": "leo-nba-v2",
- "injuries_as_of": "2026-11-30T22:48:42Z",
+ "injuries_as_of": "2026-11-30T23:48:21Z",
  "data_through": "2026-11-29",
  "games_rated": 296,
  "lean_edge_pts": 4,
@@ -25,12 +25,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -3.5,
-    "home_ml": -161,
-    "away_ml": 136,
+    "home_ml": -155,
+    "away_ml": 131,
     "total": 213.5,
     "home_spread_odds": -112,
     "away_spread_odds": -108,
-    "p_home": 0.5927983025461807
+    "p_home": 0.5840469782236358
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -414,6 +414,63 @@
      "monday": true
     }
    },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.66,
+    "home_margin": 5.7,
+    "home_spread": -5.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Dennis Schroder",
+       "id": "3032979",
+       "mpg": 30,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      }
+     ],
+     "away": [
+      {
+       "name": "Justin Champagnie",
+       "id": "4432907",
+       "mpg": 18.5,
+       "value": 5.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Not Specified"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 5.7,
+      "p_home": 0.66
+     },
+     "elo": {
+      "home_margin": 5.4,
+      "p_home": 0.652
+     },
+     "eff": {
+      "home_margin": 7.7,
+      "p_home": 0.712
+     },
+     "ensemble": {
+      "home_margin": 6.3,
+      "p_home": 0.675,
+      "pick": {
+       "side": "home",
+       "team": "CHA",
+       "p": 0.675,
+       "price": -155,
+       "ok": false,
+       "why": "no Leo Picks on Mondays"
+      }
+     }
+    }
+   },
    "public_at": "2026-11-30T22:48:42.889Z",
    "url": "/nba/wizards-vs-hornets-prediction-odds-2026-11-30/"
   },
@@ -434,13 +491,13 @@
    "venue": "Little Caesars Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -1.5,
-    "home_ml": -121,
-    "away_ml": 102,
-    "total": 219.5,
-    "home_spread_odds": -114,
-    "away_spread_odds": -106,
-    "p_home": 0.5251600704739805
+    "home_spread": -4.5,
+    "home_ml": -191,
+    "away_ml": 160,
+    "total": 218.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.6305231081767394
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -680,7 +737,7 @@
        "ppg": 14,
        "rpg": 4.7,
        "apg": 2.7,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Aaron Gordon",
@@ -689,7 +746,7 @@
        "ppg": 11.3,
        "rpg": 4.9,
        "apg": 2.2,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Cameron Johnson",
@@ -707,7 +764,7 @@
        "ppg": 9.6,
        "rpg": 2.1,
        "apg": 2.2,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Spencer Jones",
@@ -730,6 +787,21 @@
      ],
      "injuries": [
       {
+       "name": "DeMar DeRozan",
+       "status": "out",
+       "detail": "Back Spasms"
+      },
+      {
+       "name": "Aaron Gordon",
+       "status": "out",
+       "detail": "Rest"
+      },
+      {
+       "name": "Christian Braun",
+       "status": "out",
+       "detail": "Illness"
+      },
+      {
        "name": "Jamal Murray",
        "status": "out",
        "detail": "Rest"
@@ -738,21 +810,6 @@
        "name": "Spencer Jones",
        "status": "out",
        "detail": "Thumb Sprain"
-      },
-      {
-       "name": "Aaron Gordon",
-       "status": "day-to-day",
-       "detail": "Rest"
-      },
-      {
-       "name": "DeMar DeRozan",
-       "status": "day-to-day",
-       "detail": "Back Spasms"
-      },
-      {
-       "name": "Christian Braun",
-       "status": "day-to-day",
-       "detail": "Illness"
       }
      ]
     }
@@ -910,6 +967,128 @@
      "away": 112
     },
     "pick": null
+   },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.556,
+    "home_margin": 2,
+    "home_spread": -2,
+    "missing": {
+     "home": [
+      {
+       "name": "Cade Cunningham",
+       "id": "4432166",
+       "mpg": 35.1,
+       "value": 13.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
+       "name": "Jalen Duren",
+       "id": "4433621",
+       "mpg": 19,
+       "value": 10,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Duncan Robinson",
+       "id": "3157465",
+       "mpg": 31.1,
+       "value": 6.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Quadriceps Strain"
+      },
+      {
+       "name": "Paul Reed",
+       "id": "4278562",
+       "mpg": 25.4,
+       "value": 7.1,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Wrist Sprain"
+      },
+      {
+       "name": "Kevin Huerter",
+       "id": "4066372",
+       "mpg": 31.6,
+       "value": 1.3,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Calf Bruise"
+      }
+     ],
+     "away": [
+      {
+       "name": "Jamal Murray",
+       "id": "3936299",
+       "mpg": 36.8,
+       "value": 14.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Rest"
+      },
+      {
+       "name": "Christian Braun",
+       "id": "4431767",
+       "mpg": 32.6,
+       "value": 7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Illness"
+      },
+      {
+       "name": "Aaron Gordon",
+       "id": "3064290",
+       "mpg": 29.2,
+       "value": 2.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Rest"
+      },
+      {
+       "name": "DeMar DeRozan",
+       "id": "3978",
+       "mpg": 20.2,
+       "value": 1.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back Spasms"
+      },
+      {
+       "name": "Spencer Jones",
+       "id": "4592427",
+       "mpg": 17.4,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Thumb Sprain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 2,
+      "p_home": 0.556
+     },
+     "elo": {
+      "home_margin": 2,
+      "p_home": 0.559
+     },
+     "eff": {
+      "home_margin": 2.9,
+      "p_home": 0.584
+     },
+     "ensemble": {
+      "home_margin": 2.3,
+      "p_home": 0.566,
+      "pick": null
+     }
+    }
    },
    "public_at": "2026-11-30T22:48:42.889Z",
    "url": "/nba/nuggets-vs-pistons-prediction-odds-2026-11-30/"
@@ -1389,6 +1568,117 @@
      "why": "priced -336, -165 or dearer"
     }
    },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.29,
+    "home_margin": -7.7,
+    "home_spread": 8,
+    "missing": {
+     "home": [
+      {
+       "name": "Nolan Traore",
+       "id": "5279130",
+       "mpg": 24.2,
+       "value": 5.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Moritz Wagner",
+       "id": "3150844",
+       "mpg": 15.9,
+       "value": 3.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Aday Mara",
+       "id": "5174983",
+       "mpg": 25.1,
+       "value": 7.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Lower Leg Bruise"
+      },
+      {
+       "name": "Chet Holmgren",
+       "id": "4433255",
+       "mpg": 30,
+       "value": 7.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
+       "name": "Jalen Williams",
+       "id": "4593803",
+       "mpg": 31.7,
+       "value": 2.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Leg Fracture"
+      },
+      {
+       "name": "Cason Wallace",
+       "id": "4683692",
+       "mpg": 16.3,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Shoulder Surgery"
+      },
+      {
+       "name": "Jaylin Williams",
+       "id": "4432823",
+       "mpg": 17.1,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back Spasms"
+      },
+      {
+       "name": "Nikola Topic",
+       "id": "5159925",
+       "mpg": 11.3,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hip Strain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -7.7,
+      "p_home": 0.29
+     },
+     "elo": {
+      "home_margin": -4,
+      "p_home": 0.385
+     },
+     "eff": {
+      "home_margin": -6.2,
+      "p_home": 0.324
+     },
+     "ensemble": {
+      "home_margin": -6,
+      "p_home": 0.333,
+      "pick": {
+       "side": "away",
+       "team": "OKC",
+       "p": 0.667,
+       "price": -336,
+       "ok": false,
+       "why": "priced -336, -165 or dearer"
+      }
+     }
+    }
+   },
    "public_at": "2026-11-30T22:48:42.889Z",
    "url": "/nba/thunder-vs-nets-prediction-odds-2026-11-30/"
   },
@@ -1752,6 +2042,43 @@
      "why": "priced -205, -165 or dearer"
     }
    },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.659,
+    "home_margin": 5.7,
+    "home_spread": -5.5,
+    "missing": {
+     "home": [],
+     "away": []
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 5.7,
+      "p_home": 0.659
+     },
+     "elo": {
+      "home_margin": 2.7,
+      "p_home": 0.579
+     },
+     "eff": {
+      "home_margin": 6,
+      "p_home": 0.668
+     },
+     "ensemble": {
+      "home_margin": 4.8,
+      "p_home": 0.635,
+      "pick": {
+       "side": "home",
+       "team": "HOU",
+       "p": 0.635,
+       "price": -205,
+       "ok": false,
+       "why": "priced -205, -165 or dearer"
+      }
+     }
+    }
+   },
    "public_at": "2026-11-30T22:48:42.889Z",
    "url": "/nba/lakers-vs-rockets-prediction-odds-2026-11-30/"
   },
@@ -1772,13 +2099,13 @@
    "venue": "American Airlines Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 1.5,
-    "home_ml": 110,
-    "away_ml": -130,
+    "home_spread": 2.5,
+    "home_ml": 114,
+    "away_ml": -135,
     "total": 218.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.4572564612326044
+    "home_spread_odds": -112,
+    "away_spread_odds": -108,
+    "p_home": 0.448558885283451
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -1884,7 +2211,7 @@
        "ppg": 8.9,
        "rpg": 5.5,
        "apg": 2.1,
-       "status": "day-to-day"
+       "status": ""
       },
       {
        "name": "Caleb Martin",
@@ -1893,7 +2220,7 @@
        "ppg": 6.5,
        "rpg": 3.5,
        "apg": 2.7,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Walter Clayton Jr.",
@@ -1907,13 +2234,8 @@
      ],
      "injuries": [
       {
-       "name": "Daniel Gafford",
-       "status": "day-to-day",
-       "detail": "Shoulder Stinger"
-      },
-      {
        "name": "Caleb Martin",
-       "status": "day-to-day",
+       "status": "out",
        "detail": "Ankle Sprain"
       },
       {
@@ -2184,6 +2506,74 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.511,
+    "home_margin": 0.4,
+    "home_spread": 0,
+    "missing": {
+     "home": [
+      {
+       "name": "Caleb Martin",
+       "id": "3138160",
+       "mpg": 23.9,
+       "value": 4.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Sergio de Larrea",
+       "id": "5279129",
+       "mpg": 11.8,
+       "value": 1,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Strain"
+      }
+     ],
+     "away": [
+      {
+       "name": "Paul George",
+       "id": "4251",
+       "mpg": 28.9,
+       "value": 6.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Rest"
+      },
+      {
+       "name": "Mitchell Robinson",
+       "id": "4351852",
+       "mpg": 16.4,
+       "value": 2.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Illness"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 0.4,
+      "p_home": 0.511
+     },
+     "elo": {
+      "home_margin": -1.4,
+      "p_home": 0.46
+     },
+     "eff": {
+      "home_margin": -2.2,
+      "p_home": 0.436
+     },
+     "ensemble": {
+      "home_margin": -1.1,
+      "p_home": 0.469,
+      "pick": null
+     }
+    }
+   },
    "public_at": "2026-11-30T22:48:42.889Z",
    "url": "/nba/celtics-vs-mavericks-prediction-odds-2026-11-30/"
   },
@@ -2204,12 +2594,12 @@
    "venue": "Fiserv Forum",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 8.5,
+    "home_spread": 7.5,
     "home_ml": 290,
     "away_ml": -364,
-    "total": 227.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
+    "total": 228.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
     "p_home": 0.24633680186876197
    },
    "model_version": "leo-nba-v2",
@@ -2637,6 +3027,99 @@
      "price": -364,
      "ok": false,
      "why": "priced -364, -165 or dearer"
+    }
+   },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.284,
+    "home_margin": -7.9,
+    "home_spread": 7.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Kasparas Jakucionis",
+       "id": "5214640",
+       "mpg": 14.7,
+       "value": 4.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle"
+      },
+      {
+       "name": "Myles Turner",
+       "id": "3133628",
+       "mpg": 25,
+       "value": 2.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Sprain"
+      },
+      {
+       "name": "Jaime Jaquez Jr.",
+       "id": "4432848",
+       "mpg": 27.8,
+       "value": 4.3,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Ankle"
+      }
+     ],
+     "away": [
+      {
+       "name": "Victor Wembanyama",
+       "id": "5104157",
+       "mpg": 31.3,
+       "value": 23.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back"
+      },
+      {
+       "name": "Dylan Harper",
+       "id": "5037871",
+       "mpg": 29.9,
+       "value": 9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hip"
+      },
+      {
+       "name": "Keldon Johnson",
+       "id": "4395723",
+       "mpg": 24.6,
+       "value": 3.3,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Knee Soreness"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -7.9,
+      "p_home": 0.284
+     },
+     "elo": {
+      "home_margin": -6.5,
+      "p_home": 0.318
+     },
+     "eff": {
+      "home_margin": -5.4,
+      "p_home": 0.345
+     },
+     "ensemble": {
+      "home_margin": -6.6,
+      "p_home": 0.316,
+      "pick": {
+       "side": "away",
+       "team": "SA",
+       "p": 0.684,
+       "price": -364,
+       "ok": false,
+       "why": "priced -364, -165 or dearer"
+      }
+     }
     }
    },
    "public_at": "2026-11-30T22:48:42.889Z",
@@ -3084,6 +3567,92 @@
      "away": 116
     },
     "pick": null
+   },
+   "latest": {
+    "captured_at": "2026-11-30T23:48:32.799Z",
+    "p_home": 0.54,
+    "home_margin": 1.4,
+    "home_spread": -1,
+    "missing": {
+     "home": [
+      {
+       "name": "Zach LaVine",
+       "id": "3064440",
+       "mpg": 32.3,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Trey Murphy III",
+       "id": "4397688",
+       "mpg": 32.8,
+       "value": 8.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
+       "name": "Dejounte Murray",
+       "id": "3907497",
+       "mpg": 31.4,
+       "value": 4.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle"
+      },
+      {
+       "name": "Yves Missi",
+       "id": "5061589",
+       "mpg": 22.4,
+       "value": 2.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      },
+      {
+       "name": "Herbert Jones",
+       "id": "4277813",
+       "mpg": 28.5,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Tendinitis"
+      },
+      {
+       "name": "Bennedict Mathurin",
+       "id": "4683634",
+       "mpg": 15,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Plantar Fasciitis"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 1.4,
+      "p_home": 0.54
+     },
+     "elo": {
+      "home_margin": 1.2,
+      "p_home": 0.535
+     },
+     "eff": {
+      "home_margin": 0.3,
+      "p_home": 0.508
+     },
+     "ensemble": {
+      "home_margin": 1,
+      "p_home": 0.528,
+      "pick": null
+     }
+    }
    },
    "public_at": "2026-11-30T22:48:42.889Z",
    "url": "/nba/pelicans-vs-kings-prediction-odds-2026-11-30/"
