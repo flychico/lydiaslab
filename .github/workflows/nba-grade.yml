@@ -104,6 +104,12 @@ jobs:
         continue-on-error: true
         run: node scripts/build-nba-early-clv.js || true
 
+      # Private test (Lynold, 2026-11-30, DEC-20261130-08): underdogs Leo gives 30%+ when the favorite is -230 or
+      # heavier, 1u at the dog's price at the read of record. Not on the site, not a Leo Pick; public only at the bar.
+      - name: Upset test (private)
+        continue-on-error: true
+        run: node scripts/build-nba-upset-test.js || true
+
       # Private test (DEC-20261126-03 step 2): Leo's player projections against the box score and the closing
       # prop line. Not on the site. Leans are not graded until the over side is confirmed and bar 2 holds.
       - name: Prop projection grades & Official Prop Calls settlement
