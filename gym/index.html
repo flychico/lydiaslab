@@ -37,11 +37,12 @@
 <meta name="theme-color" content="#F5F0E8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="manifest" href="/gym/manifest.json">
-<link rel="apple-touch-icon" href="/gym/icon-192.png">
+<link rel="manifest" href="/gym/manifest.json?v=47">
+<link rel="apple-touch-icon" sizes="180x180" href="/gym/icon-192.png?v=47">
+<link rel="apple-touch-icon" href="/gym/icon-512.png?v=47">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" href="/gym/icon-192.png?v=47">
 <style>
 /* Leo palette (matches ndhorizon.com css/style.css): cream ground, deep navy
    for text and primary actions, gold as fill only. Variable names are kept so
@@ -673,7 +674,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 46; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 47; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -1597,12 +1598,29 @@ function nextIncomplete(a){
 }
 
 /* ---- Active workout ---- */
+function activeElapsedMs(a){
+  if (!a) return 0;
+  return Math.max(0, (a.pauseAt || Date.now()) - a.start - (a.paused || 0));
+}
+function toggleWorkoutPause(){
+  const a = S.active; if (!a) return;
+  if (a.pauseAt) {
+    a.paused = (a.paused || 0) + Math.max(0, Date.now() - a.pauseAt);
+    a.pauseAt = null;
+    save(); render(); toast("Workout resumed");
+  } else {
+    a.pauseAt = Date.now();
+    stopRest();
+    save(); render(); toast("Workout paused — clock stopped");
+  }
+}
 function renderWorkout(){
   const a = S.active;
   const day = S.plan.days[a.dayIdx];
   if (a.cur === undefined || a.cur === null) a.cur = 0;
   if (entryDone(a.entries[a.cur] || { sets: [] }) ) { const n = nextIncomplete(a); if (n >= 0) a.cur = n; }
-  const mins = Math.floor((Date.now() - a.start) / 60000);
+  const mins = Math.floor(activeElapsedMs(a) / 60000);
+  const isPaused = !!a.pauseAt;
   const doneCount = a.entries.filter(entryDone).length;
   const group = groupOf(a, a.cur);
   const isSS = group.length > 1;
@@ -1659,7 +1677,14 @@ function renderWorkout(){
   const missing = missingMuscleTargets(a.entries);
 
   V.innerHTML = `
-  <div class="exhead"><h1>${esc(day.name)}</h1><span class="dim small">${mins}m · ${doneCount}/${a.entries.length} done</span></div>
+  <div class="exhead" style="align-items:center">
+    <h1>${esc(day.name)}</h1>
+    <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">
+      <span class="dim small">${mins}m · ${doneCount}/${a.entries.length}</span>
+      <span class="pill ${isPaused ? "on" : ""}" style="margin:0;padding:4px 10px;font-size:.76rem" onclick="toggleWorkoutPause()">${isPaused ? "▶ Resume" : "❚❚ Pause"}</span>
+    </span>
+  </div>
+  ${isPaused ? `<div class="card igbanner" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>Workout paused</b><div class="dim small">Clock stopped at ${mins}m. Tap Resume or check off a set when you're back.</div></div><button class="btn blue-btn small-btn" onclick="toggleWorkoutPause()">▶ Resume</button></div>` : ""}
   ${isSS ? `<p class="dim small" style="margin-bottom:8px">Superset: alternate — one set of each, then rest. No rest between the pair.</p>` : ""}
   ${group.map((gi, k) => exCard(gi, isSS ? "⇄ SUPERSET " + String.fromCharCode(65 + k) : null)).join("")}
   ${queue.length ? `<h2>Up next <span class="dim small" style="font-weight:400">· machine taken? tap any exercise to do it now</span></h2>` : ""}
@@ -1704,6 +1729,10 @@ function toggleSet(ei, si){
   const st = en.sets[si];
   const isTime = EXBY[en.ex] && EXBY[en.ex].u === "time";
   st.done = !st.done;
+  if (st.done && a.pauseAt) {
+    a.paused = (a.paused || 0) + Math.max(0, Date.now() - a.pauseAt);
+    a.pauseAt = null;
+  }
   if (st.done && st.r === "") st.r = isTime ? en.lo : en.hi;
 
   let advanced = false;
@@ -1742,7 +1771,7 @@ function finishWorkout(){
   const a = S.active;
   const logged = a.entries.filter(en => en.sets.some(s => s.done));
   if (!logged.length) return toast("Check off at least one set");
-  S.logs.push({ date: a.date, dayIdx: a.dayIdx, dayName: S.plan.days[a.dayIdx].name, min: Math.max(1, Math.round((Date.now() - a.start) / 60000)), entries: a.entries.map(en => { const o = { ex: en.ex, rpe: en.rpe || null, sets: en.sets.filter(s => s.done).map(s => { const o = { w: Number(s.w) || 0, r: Number(s.r) || 0, done: true }; if (s.lv !== "" && s.lv != null && isFinite(+s.lv)) o.lv = +s.lv; if (s.iv) o.iv = s.iv; return o; }) }; if (en.wu && en.wu.length) o.wu = en.wu.map(x => ({ w: x.w, r: x.r })); return o; }).filter(en => en.sets.length) });
+  S.logs.push({ id: "log-" + Date.now(), date: a.date, dayIdx: a.dayIdx, dayName: S.plan.days[a.dayIdx].name, min: Math.max(1, Math.round(activeElapsedMs(a) / 60000)), entries: a.entries.map(en => { const o = { ex: en.ex, rpe: en.rpe || null, sets: en.sets.filter(s => s.done).map(s => { const o = { w: Number(s.w) || 0, r: Number(s.r) || 0, done: true }; if (s.lv !== "" && s.lv != null && isFinite(+s.lv)) o.lv = +s.lv; if (s.iv) o.iv = s.iv; return o; }) }; if (en.wu && en.wu.length) o.wu = en.wu.map(x => ({ w: x.w, r: x.r })); return o; }).filter(en => en.sets.length) });
   const trained = new Set(S.logs[S.logs.length - 1].entries.map(e => e.ex));
   const tune = autoProgress(a.dayIdx, trained);
   if (tune.length) S.tune = { date: today(), msgs: tune };
@@ -2460,8 +2489,13 @@ function applyBackup(d, replace){
 }
 function mergeBackup(inc){
   const uniq = (arr, key) => { const m = {}; arr.forEach(x => { m[key(x)] = x; }); return Object.values(m); };
-  const logSig = l => JSON.stringify([l.date, l.dayName, l.min, l.entries]);
-  S.logs = uniq([...(S.logs || []), ...(inc.logs || [])], logSig).sort((a, b) => a.date.localeCompare(b.date));
+  const logKey = l => l.id ? "id|" + l.id : l.quick ? "q|" + JSON.stringify([l.date, l.dayName, l.min, l.entries]) : "t|" + l.date + "|" + (l.dayName || "");
+  const logMap = {};
+  for (const l of [...(S.logs || []), ...(inc.logs || [])]) {
+    const k = logKey(l), cur = logMap[k];
+    if (!cur || (l.editedAt || 0) >= (cur.editedAt || 0)) logMap[k] = l;
+  }
+  S.logs = Object.values(logMap).sort((a, b) => a.date.localeCompare(b.date));
   S.weights = uniq([...(S.weights || []), ...(inc.weights || [])], w => w.date).sort((a, b) => a.date.localeCompare(b.date));
   S.activity = uniq([...(S.activity || []), ...(inc.activity || [])], a => a.date).sort((a, b) => a.date.localeCompare(b.date));
   S.customEx = uniq([...(S.customEx || []), ...(inc.customEx || [])], c => c.id);
@@ -3955,10 +3989,10 @@ async function coachInbox(){
     }
     if (it.type === "logmin" && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") && +it.min >= 1 && +it.min <= 300) {
       const l = S.logs.find(x => x.date === it.date && !x.quick && (!it.dayName || x.dayName === it.dayName));
-      if (l) { l.min = Math.round(+it.min); got.push((it.label || "Workout time") + ": " + l.min + " min"); }
+      if (l) { l.min = Math.round(+it.min); l.editedAt = Date.now(); got.push((it.label || "Workout time") + ": " + l.min + " min"); }
     }
     if (it.type === "relabel" && EXBY[it.to] && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "")) {
-      let n = 0; S.logs.filter(l => l.date === it.date).forEach(l => l.entries.forEach(en => { if (en.ex === it.from) { en.ex = it.to; n++; } }));
+      let n = 0; S.logs.filter(l => l.date === it.date).forEach(l => { let hit = false; l.entries.forEach(en => { if (en.ex === it.from) { en.ex = it.to; n++; hit = true; } }); if (hit) l.editedAt = Date.now(); });
       if (n) got.push((EXBY[it.to].n) + " " + it.date.slice(5));
     }
     if (it.type === "hk" && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "")) {
@@ -4360,8 +4394,10 @@ function logEditSave(){
   const l = S.logs[logEd.i]; if (!l) return;
   const d = logEd.d.map(en => ({ ...en, sets: en.sets.filter(s => (+s.r || 0) > 0) })).filter(en => EXBY[en.ex] && en.sets.length);
   if (!d.length) return toast("Keep at least one set, or cancel");
+  if (!l.quick && !(logEd.min >= 1 && logEd.min <= 300)) return toast("Enter minutes between 1 and 300");
   l.entries = d; if (l.quick) l.min = d.reduce((a, en) => a + cardioMin(en), 0) || l.min;
-  else if (logEd.min >= 1 && logEd.min <= 300) l.min = Math.round(logEd.min);
+  else l.min = Math.round(logEd.min);
+  l.editedAt = Date.now();
   logEd = null; save(); logEditDraw(); render(); toast("Workout updated");
 }
 /* ---- Workout summary + feedback (Today tab) ----
