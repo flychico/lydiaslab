@@ -4118,7 +4118,10 @@ function photosCard(){
   return `<div class="card"><div class="exhead"><h3>Progress photos</h3><span class="small ${ph.length ? (due ? "gold" : "green") : "dim"}">${!ph.length ? (coachCfg ? "Private repo" : "Stored on this phone") : due ? "Due this week" : "✓ This week done"}</span></div>
     <p class="dim small" style="margin:4px 0 8px;line-height:1.5">Same spot, same light, same time of day (morning, before eating). ${coachCfg ? "Saved to your private repo." : "Saved privately on this device—never uploaded anywhere."}</p>
     <div>${["front", "side", "back"].map(p => `<span class="pill ${photoPose === p ? "on" : ""}" onclick="photoPose='${p}';render()">${p[0].toUpperCase() + p.slice(1)}</span>`).join("")}</div>
-    <button class="btn blue-btn small-btn" style="margin-top:6px" onclick="pickPhoto()">📸 Add ${photoPose} photo for today</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+      <button class="btn blue-btn small-btn" onclick="pickPhoto()">📸 Add ${photoPose} photo for today</button>
+      <button class="btn ghost small-btn" onclick="openEditorialStudio()">🎞 Editorial photo</button>
+    </div>
     <input type="file" id="photopick" accept="image/*" class="hidden" onchange="uploadPhoto(this)">
     ${!ph.length ? `<div class="small" style="margin-top:10px;line-height:1.5"><b>Take your day-one photos this week:</b> front, side and back. Compare them side-by-side or with a drag slider as you transform.</div>` : ""}
     ${mine.length && !showPhotos ? `<div style="margin-top:10px"><span class="pill" onclick="showPhotos=true;render()">👁 Show photos (${mine.length})</span></div>` : mine.length && showPhotos ? `<div style="margin-top:10px"><span class="pill" onclick="showPhotos=false;render()">🙈 Hide photos</span></div>` : ""}
@@ -4666,7 +4669,10 @@ function shareModal(html){
   if (!m) { m = document.createElement("div"); m.id = "sharemodal"; document.body.appendChild(m); }
   m.innerHTML = html;
 }
-function closeShareModal(){ shareModal(""); shareState = null; }
+function closeShareModal(){
+  if (shareState && shareState.ed && shareState.ed.url) { try { URL.revokeObjectURL(shareState.ed.url); } catch (e) {} }
+  shareModal(""); shareState = null;
+}
 function uLabel(){ return isKg() ? "kg" : "lb"; }
 function fmtVol(v){ return v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(Math.round(v)); }
 function truncText(ctx, text, maxW){
@@ -4674,6 +4680,283 @@ function truncText(ctx, text, maxW){
   if (ctx.measureText(s).width <= maxW) return s;
   while (s.length > 1 && ctx.measureText(s + "…").width > maxW) s = s.slice(0, -1).trimEnd();
   return s + "…";
+}
+function drawTracked(ctx, text, x, y, tracking, align){
+  const chars = Array.from(String(text || ""));
+  if (!chars.length) return;
+  let total = 0;
+  for (let i = 0; i < chars.length; i++) total += ctx.measureText(chars[i]).width + (i < chars.length - 1 ? tracking : 0);
+  let cx = align === "right" ? x - total : align === "center" ? x - total / 2 : x;
+  ctx.save();
+  ctx.textAlign = "left";
+  for (let i = 0; i < chars.length; i++) {
+    ctx.fillText(chars[i], cx, y);
+    cx += ctx.measureText(chars[i]).width + tracking;
+  }
+  ctx.restore();
+}
+function applyEditorialGrade(ctx, W, H, mode){
+  if (!mode || mode === "orig") return;
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  // Precomputed film S-curve LUT (soft highlight roll-off, rich shadows, matte black floor)
+  const lut = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    let x = i / 255;
+    if (mode === "moody") {
+      x = Math.max(0, Math.min(1, x * 0.94));
+      const s = x * x * (3 - 2 * x);
+      x = x * 0.56 + s * 0.44;
+      if (x > 0.78) x = 0.78 + (x - 0.78) * 0.72; // soft overhead highlight compression
+      lut[i] = Math.min(255, Math.max(0, Math.round(6 + x * 241)));
+    } else {
+      x = Math.max(0, Math.min(1, x * 0.96));
+      const s = x * x * (3 - 2 * x);
+      x = x * 0.34 + s * 0.66;
+      lut[i] = Math.min(255, Math.max(0, Math.round(8 + x * 240)));
+    }
+  }
+  let seed = 2463534242;
+  const len = d.length;
+  if (mode === "moody") {
+    for (let i = 0; i < len; i += 4) {
+      const r0 = lut[d[i]], g0 = lut[d[i + 1]], b0 = lut[d[i + 2]];
+      const lum = 0.299 * r0 + 0.587 * g0 + 0.114 * b0;
+      // Keep warm skin/bronze tones rich while muting cool/colored gym clutter
+      const warm = (r0 > b0 && r0 > g0 * 0.92) ? Math.min(1, (r0 - b0) / 58) : 0;
+      const sat = 0.62 + 0.28 * warm;
+      let r = lum + (r0 - lum) * sat;
+      let g = lum + (g0 - lum) * sat;
+      let b = lum + (b0 - lum) * sat;
+      const sh = lum < 115 ? (1 - lum / 115) : 0;
+      r += warm * 5 - sh * 3;
+      g += warm * 1.5;
+      b -= warm * 4 - sh * 3;
+      // Subtle 35mm monochrome grain
+      seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+      const mid = Math.max(0.15, 1 - Math.abs(lum - 128) / 145);
+      const gn = (((seed & 255) - 128) / 128) * 7.5 * mid;
+      d[i] = r + gn < 0 ? 0 : r + gn > 255 ? 255 : r + gn;
+      d[i + 1] = g + gn < 0 ? 0 : g + gn > 255 ? 255 : g + gn;
+      d[i + 2] = b + gn < 0 ? 0 : b + gn > 255 ? 255 : b + gn;
+    }
+  } else {
+    for (let i = 0; i < len; i += 4) {
+      const lum = 0.34 * d[i] + 0.54 * d[i + 1] + 0.12 * d[i + 2];
+      const v = lut[lum < 0 ? 0 : lum > 255 ? 255 : (lum + 0.5) | 0];
+      seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5;
+      const mid = Math.max(0.18, 1 - Math.abs(v - 128) / 145);
+      const gn = (((seed & 255) - 128) / 128) * 9.5 * mid;
+      const out = v + gn < 0 ? 0 : v + gn > 255 ? 255 : v + gn;
+      d[i] = out; d[i + 1] = out; d[i + 2] = out;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  // Subtle optical vignette
+  const vg = ctx.createRadialGradient(W * 0.5, H * 0.44, W * 0.36, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.62);
+  vg.addColorStop(0, "rgba(0,0,0,0)");
+  vg.addColorStop(1, "rgba(8,10,14,0.34)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0, 0, W, H);
+}
+function renderFilmStampCanvas(logIdx){
+  const l = logIdx != null ? S.logs[logIdx] : null;
+  if (!l) return null;
+  const f = workoutFeedback(l), ul = uLabel();
+  const cv = document.createElement("canvas");
+  const W = 1080, H = 1080;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  const lifts = l.entries.filter(en => (!EXBY[en.ex] || EXBY[en.ex].u !== "time") && en.sets.length);
+  const topLifts = lifts.slice(0, 4).map(en => {
+    const b = bestSet(en.sets), ex = EXBY[en.ex] || { n: en.ex };
+    return { name: ex.n.replace(/\s*\([^)]*\)/g, ""), best: b ? (b.w ? b.w + " × " + b.r + " " + ul : b.r + " reps") : "" };
+  });
+  const shortDate = new Date(l.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase();
+  const M = 96;
+  const blockH = 270 + topLifts.length * 64 + (topLifts.length ? 36 : 0);
+  let y = Math.round((H - blockH) / 2);
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.48)";
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 2;
+
+  // Top hairline
+  ctx.strokeStyle = "rgba(246,244,240,0.36)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke();
+  y += 74;
+
+  // Session title + short date
+  ctx.fillStyle = "#F6F4F0";
+  ctx.font = "400 64px 'EB Garamond', Georgia, serif";
+  ctx.textAlign = "left";
+  ctx.fillText(truncText(ctx, l.dayName || "Workout", W - M * 2 - 210), M, y);
+  ctx.fillStyle = "rgba(246,244,240,0.68)";
+  ctx.font = "500 22px Onest, -apple-system, sans-serif";
+  drawTracked(ctx, shortDate, W - M, y - 10, 4, "right");
+  y += 46;
+
+  // Quiet stat strip
+  const metaParts = [l.min + " MIN", fmtVol(f.vol).toUpperCase() + " " + ul.toUpperCase(), f.sets + " SETS"];
+  if (f.prs.length) metaParts.push(f.prs.length + (f.prs.length === 1 ? " PR" : " PRS"));
+  ctx.fillStyle = "rgba(246,244,240,0.78)";
+  ctx.font = "500 23px Onest, -apple-system, sans-serif";
+  drawTracked(ctx, metaParts.join("  ·  "), M, y, 3.2, "left");
+  y += 48;
+
+  // Top lifts (ultra-clean tabular rows)
+  if (topLifts.length) {
+    ctx.strokeStyle = "rgba(246,244,240,0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke();
+    y += 52;
+    topLifts.forEach(it => {
+      ctx.fillStyle = "#F6F4F0";
+      ctx.font = "600 28px Onest, -apple-system, sans-serif";
+      ctx.textAlign = "right";
+      const rw = ctx.measureText(it.best).width;
+      ctx.fillText(it.best, W - M, y);
+      ctx.fillStyle = "rgba(246,244,240,0.84)";
+      ctx.font = "400 28px Onest, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(truncText(ctx, it.name, W - M * 2 - rw - 36), M, y);
+      y += 64;
+    });
+    y -= 10;
+  }
+
+  // Bottom hairline + quiet handle
+  ctx.strokeStyle = "rgba(246,244,240,0.36)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(M, y); ctx.lineTo(W - M, y); ctx.stroke();
+  y += 46;
+  ctx.fillStyle = "rgba(246,244,240,0.62)";
+  ctx.font = "500 21px Onest, -apple-system, sans-serif";
+  drawTracked(ctx, "NDHORIZON.COM/GYM", M, y, 2.5, "left");
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(246,244,240,0.82)";
+  ctx.font = "500 23px Onest, -apple-system, sans-serif";
+  ctx.fillText("@" + IG_HANDLE, W - M, y);
+  ctx.restore();
+  return cv;
+}
+async function renderEditorialPhotoCanvas(logIdx, ed){
+  try { await document.fonts.ready; } catch (e) {}
+  const opt = ed || { img: null, ratio: "4:5", grade: "moody", stamp: "whisper" };
+  const l = logIdx != null ? S.logs[logIdx] : null;
+  const W = 1080, H = opt.ratio === "9:16" ? 1920 : 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+
+  if (opt.img) {
+    // Cover-crop with slight upward bias so faces/shoulders stay cleanly framed
+    const sr = opt.img.width / opt.img.height, dr = W / H;
+    let sw = opt.img.width, sh = opt.img.height, sx = 0, sy = 0;
+    if (sr > dr) { sw = opt.img.height * dr; sx = (opt.img.width - sw) / 2; }
+    else { sh = opt.img.width / dr; sy = (opt.img.height - sh) * 0.35; }
+    ctx.drawImage(opt.img, sx, sy, sw, sh, 0, 0, W, H);
+    applyEditorialGrade(ctx, W, H, opt.grade);
+  } else {
+    // Sleek dark concrete studio preview canvas until user picks a photo
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#1A1D21");
+    bg.addColorStop(0.55, "#14171A");
+    bg.addColorStop(1, "#0F1114");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    applyEditorialGrade(ctx, W, H, opt.grade === "orig" ? "moody" : opt.grade);
+    ctx.save();
+    ctx.strokeStyle = "rgba(243,240,235,0.12)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(48, 48, W - 96, H - 96);
+    ctx.fillStyle = "rgba(243,240,235,0.42)";
+    ctx.font = "500 22px Onest, -apple-system, sans-serif";
+    drawTracked(ctx, "TAP PICK PHOTO BELOW", W / 2, H * 0.44, 4.5, "center");
+    ctx.fillStyle = "rgba(243,240,235,0.26)";
+    ctx.font = "400 24px 'EB Garamond', Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText(opt.ratio === "9:16" ? "9:16 Story · 1080 × 1920" : "4:5 Editorial Feed · 1080 × 1350", W / 2, H * 0.44 + 44);
+    ctx.restore();
+  }
+
+  if (opt.stamp === "clean") return cv;
+
+  const ul = uLabel();
+  const f = l ? workoutFeedback(l) : null;
+  const lifts = l ? l.entries.filter(en => (!EXBY[en.ex] || EXBY[en.ex].u !== "time") && en.sets.length) : [];
+  const topLifts = opt.stamp === "lifts" ? lifts.slice(0, 4).map(en => {
+    const b = bestSet(en.sets), ex = EXBY[en.ex] || { n: en.ex };
+    return { name: ex.n.replace(/\s*\([^)]*\)/g, ""), best: b ? (b.w ? b.w + " × " + b.r + " " + ul : b.r + " reps") : "" };
+  }) : [];
+
+  // Whisper-soft bottom gradient scrim so typography reads cleanly without any box
+  const scrimH = topLifts.length ? Math.min(H * 0.5, 340 + topLifts.length * 52) : 320;
+  const sc = ctx.createLinearGradient(0, H - scrimH, 0, H);
+  sc.addColorStop(0, "rgba(10,12,15,0)");
+  sc.addColorStop(0.55, "rgba(10,12,15,0.38)");
+  sc.addColorStop(1, "rgba(10,12,15,0.72)");
+  ctx.fillStyle = sc;
+  ctx.fillRect(0, H - scrimH, W, scrimH);
+
+  const M = 68;
+  const baseY = H - (H > 1500 ? 114 : 68);
+  const shortDate = new Date((l ? l.date : today()) + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }).toUpperCase();
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.4)";
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+
+  // Optional quiet lifts list directly above hairline (Slide 2 / Story breakdown)
+  let lineY = baseY - 86;
+  if (topLifts.length) {
+    let ly = lineY - 26 - (topLifts.length - 1) * 46;
+    topLifts.forEach(it => {
+      ctx.fillStyle = "#F3F0EB";
+      ctx.font = "600 24px Onest, -apple-system, sans-serif";
+      ctx.textAlign = "right";
+      const rw = ctx.measureText(it.best).width;
+      ctx.fillText(it.best, W - M, ly);
+      ctx.fillStyle = "rgba(243,240,235,0.82)";
+      ctx.font = "400 24px Onest, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(truncText(ctx, it.name, W - M * 2 - rw - 32), M, ly);
+      ly += 46;
+    });
+  }
+
+  // Thin editorial hairline
+  ctx.strokeStyle = "rgba(243,240,235,0.32)";
+  ctx.lineWidth = 1.25;
+  ctx.beginPath(); ctx.moveTo(M, lineY); ctx.lineTo(W - M, lineY); ctx.stroke();
+
+  // Left: calm serif workout title + tracked micro stats
+  ctx.fillStyle = "#F3F0EB";
+  ctx.font = "400 46px 'EB Garamond', Georgia, serif";
+  ctx.textAlign = "left";
+  const titleText = l ? (l.dayName || "Workout") : "Strong & Lean";
+  ctx.fillText(truncText(ctx, titleText, W - M * 2 - 240), M, baseY - 28);
+
+  const subText = l && f
+    ? [l.min + " MIN", fmtVol(f.vol).toUpperCase() + " " + ul.toUpperCase(), f.sets + " SETS", ...(f.prs.length ? [f.prs.length + (f.prs.length === 1 ? " PR" : " PRS")] : [])].join("  ·  ")
+    : (((S.profile && S.profile.days) || 4) + "X / WK  ·  NDHORIZON.COM/GYM");
+  ctx.fillStyle = "rgba(243,240,235,0.68)";
+  ctx.font = "500 19px Onest, -apple-system, sans-serif";
+  drawTracked(ctx, subText, M, baseY + 6, 2.6, "left");
+
+  // Right: date + quiet handle
+  ctx.fillStyle = "rgba(243,240,235,0.62)";
+  ctx.font = "500 18px Onest, -apple-system, sans-serif";
+  drawTracked(ctx, shortDate, W - M, baseY - 30, 3.4, "right");
+  ctx.fillStyle = "rgba(243,240,235,0.86)";
+  ctx.font = "500 21px Onest, -apple-system, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("@" + IG_HANDLE, W - M, baseY + 6);
+  ctx.restore();
+  return cv;
 }
 function wrapLines(ctx, text, maxW, maxLines){
   const words = String(text || "").split(/\s+/).filter(Boolean), lines = []; let cur = "";
@@ -4728,6 +5011,8 @@ function drawCardFooter(ctx, W, H, dark){
 }
 async function renderWorkoutCanvas(logIdx, style){
   try { await document.fonts.ready; } catch (e) {}
+  if (style === "editorial-photo") return renderEditorialPhotoCanvas(logIdx, shareState && shareState.ed);
+  if (style === "sticker-raw") return renderFilmStampCanvas(logIdx);
   const l = S.logs[logIdx]; if (!l) return null;
   const f = workoutFeedback(l), ul = uLabel();
   const isSticker = style === "sticker-light" || style === "sticker-dark";
@@ -5055,24 +5340,64 @@ async function renderCompareCanvas(pathA, pathB, dateA, dateB, dark){
   drawCardFooter(ctx, W, H, dark);
   return cv;
 }
+function editorialControlsHTML(ed, hasLog){
+  const pill = (key, val, label) => `<span class="pill ${ed[key] === val ? "on" : ""}" style="margin:0" onclick="setEditorialOpt('${key}','${val}')">${label}</span>`;
+  return `<div style="margin:6px 0 2px;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <button class="btn ${ed.img ? "ghost" : "blue-btn"} small-btn" onclick="document.getElementById('ed-photo-in').click()">📷 ${ed.img ? "Change photo" : "Pick photo"}</button>
+      <input type="file" id="ed-photo-in" accept="image/*" class="hidden" onchange="onEditorialPhotoPick(this)">
+      ${pill("ratio", "4:5", "4:5 Feed")}${pill("ratio", "9:16", "9:16 Story")}
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">${pill("grade", "moody", "Moody Film")}${pill("grade", "bw", "B&W Film")}${pill("grade", "orig", "Original")}</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap">${pill("stamp", "whisper", "Whisper")}${hasLog ? pill("stamp", "lifts", "With Lifts") : ""}${pill("stamp", "clean", "Clean (Slide 1)")}</div>
+  </div>`;
+}
+function setEditorialOpt(k, v){
+  if (!shareState || !shareState.ed) return;
+  shareState.ed[k] = v;
+  shareState.redraw();
+}
+function onEditorialPhotoPick(inp){
+  const f = inp && inp.files && inp.files[0];
+  if (!f || !shareState || !shareState.ed) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    if (shareState && shareState.ed) {
+      if (shareState.ed.url) { try { URL.revokeObjectURL(shareState.ed.url); } catch (e) {} }
+      shareState.ed.url = url;
+      shareState.ed.img = img;
+      shareState.redraw();
+    } else {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }
+  };
+  img.onerror = () => { try { URL.revokeObjectURL(url); } catch (e) {} toast("Couldn't read that photo"); };
+  img.src = url;
+}
 async function openShareViewer(cfg){
+  if (shareState && shareState.ed && shareState.ed.url) { try { URL.revokeObjectURL(shareState.ed.url); } catch (e) {} }
   shareState = cfg;
   const renderNow = async () => {
     const cv = await shareState.draw(shareState.style);
     if (!cv) return toast("Nothing to share yet");
     shareState.canvas = cv;
-    const dataUrl = cv.toDataURL("image/png");
     const isSticker = String(shareState.style || "").startsWith("sticker");
+    const isEditorial = shareState.style === "editorial-photo";
+    const dataUrl = isSticker ? cv.toDataURL("image/png") : cv.toDataURL("image/jpeg", 0.92);
+    const controls = isEditorial && shareState.ed ? editorialControlsHTML(shareState.ed, shareState.hasLog) : "";
+    const extra = typeof shareState.extraHTML === "function" ? shareState.extraHTML(shareState) : (shareState.extraHTML || "");
     shareModal(`<div class="modal" onclick="if(event.target===this)closeShareModal()"><div class="inner">
       <div class="exhead"><h3 style="margin:0">${esc(shareState.title)}</h3><span class="dim small" style="cursor:pointer" onclick="closeShareModal()">✕ close</span></div>
-      ${shareState.styles && shareState.styles.length > 1 ? `<div class="qopt" style="margin:8px 0 4px">${shareState.styles.map(([k, l]) => `<span class="pill ${shareState.style === k ? "on" : ""}" onclick="setShareStyle('${k}')">${l}</span>`).join("")}</div>` : ""}
+      ${shareState.styles && shareState.styles.length > 1 ? `<div class="qopt" style="margin:6px 0 2px">${shareState.styles.map(([k, l]) => `<span class="pill ${shareState.style === k ? "on" : ""}" onclick="setShareStyle('${k}')">${l}</span>`).join("")}</div>` : ""}
       ${isSticker ? `<p class="dim small" style="margin:2px 0 4px">Transparent PNG — drop straight onto your gym photo in Instagram Stories.</p>` : ""}
-      <img class="shareprev ${isSticker ? "checker" : ""}" src="${dataUrl}" alt="Share preview">
-      ${shareState.extraHTML || ""}
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      ${controls}
+      <img class="shareprev ${isSticker ? "checker" : ""}" ${isEditorial ? 'style="max-height:38vh;margin:8px auto"' : ""} src="${dataUrl}" alt="Share preview">
+      ${extra}
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
         <button class="btn blue-btn full" onclick="shareCurrentCard()">📤 Share / Save PNG</button>
       </div>
-      <p class="dim small" style="text-align:center;margin-top:8px">Tag <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a> on your Story to get reposted.</p>
+      <p class="dim small" style="text-align:center;margin-top:6px">Tag <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a> on your Story to get reposted.</p>
     </div></div>`);
   };
   shareState.redraw = renderNow;
@@ -5081,7 +5406,10 @@ async function openShareViewer(cfg){
 function setShareStyle(k){ if (!shareState) return; shareState.style = k; shareState.redraw(); }
 async function shareCurrentCard(){
   if (!shareState || !shareState.canvas) return;
-  const fname = (shareState.file || "michelangelo-card") + ".png";
+  const suf = shareState.style === "editorial-photo" && shareState.ed
+    ? "-" + (shareState.ed.ratio === "9:16" ? "story" : "feed")
+    : shareState.style === "sticker-raw" ? "-film-stamp" : "";
+  const fname = (shareState.file || "michelangelo-card") + suf + ".png";
   const blob = await new Promise(res => shareState.canvas.toBlob(res, "image/png"));
   if (!blob) return toast("Couldn't generate image");
   try {
@@ -5094,16 +5422,39 @@ async function shareCurrentCard(){
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = fname; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  toast("Saved PNG — ready for Instagram Stories");
+  toast("Saved PNG — ready for Instagram");
 }
-function openWorkoutShare(logIdx){
+function openWorkoutShare(logIdx, initialStyle){
   const l = S.logs[logIdx]; if (!l) return;
   openShareViewer({
     title: "Share workout",
     file: "michelangelo-" + (l.date || today()),
-    style: "sticker-light",
-    styles: [["sticker-light", "Sticker (Light)"], ["sticker-dark", "Sticker (Dark)"], ["story-cream", "Story · Cream"], ["story-dark", "Story · Navy"]],
+    style: initialStyle || "editorial-photo",
+    hasLog: true,
+    ed: { img: null, url: null, ratio: "4:5", grade: "moody", stamp: "whisper" },
+    styles: [
+      ["editorial-photo", "Editorial Photo"],
+      ["sticker-raw", "Film Stamp"],
+      ["sticker-light", "Sticker (Light)"],
+      ["sticker-dark", "Sticker (Dark)"],
+      ["story-cream", "Story · Cream"],
+      ["story-dark", "Story · Navy"]
+    ],
     draw: st => renderWorkoutCanvas(logIdx, st)
+  });
+}
+function openEditorialStudio(){
+  let idx = -1;
+  for (let i = S.logs.length - 1; i >= 0; i--) { if (!S.logs[i].quick) { idx = i; break; } }
+  if (idx >= 0) return openWorkoutShare(idx, "editorial-photo");
+  openShareViewer({
+    title: "Editorial photo studio",
+    file: "michelangelo-editorial-" + today(),
+    style: "editorial-photo",
+    hasLog: false,
+    ed: { img: null, url: null, ratio: "4:5", grade: "moody", stamp: "clean" },
+    styles: [["editorial-photo", "Editorial Photo"]],
+    draw: () => renderEditorialPhotoCanvas(null, shareState && shareState.ed)
   });
 }
 function openPRShare(exId){
