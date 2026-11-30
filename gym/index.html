@@ -673,7 +673,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 45; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 46; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -3953,6 +3953,10 @@ async function coachInbox(){
       if (typeof it.set.wake === "string") S.wake = it.set.wake;
       got.push(it.label || "Settings restored");
     }
+    if (it.type === "logmin" && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") && +it.min >= 1 && +it.min <= 300) {
+      const l = S.logs.find(x => x.date === it.date && !x.quick && (!it.dayName || x.dayName === it.dayName));
+      if (l) { l.min = Math.round(+it.min); got.push((it.label || "Workout time") + ": " + l.min + " min"); }
+    }
     if (it.type === "relabel" && EXBY[it.to] && /^\d{4}-\d{2}-\d{2}$/.test(it.date || "")) {
       let n = 0; S.logs.filter(l => l.date === it.date).forEach(l => l.entries.forEach(en => { if (en.ex === it.from) { en.ex = it.to; n++; } }));
       if (n) got.push((EXBY[it.to].n) + " " + it.date.slice(5));
@@ -3963,7 +3967,7 @@ async function coachInbox(){
       S.hkManual = S.hkManual || {}; S.hkManual[it.date] = { ...(S.hkManual[it.date] || {}), ...v }; hkApplyManual();
       got.push("Health fix " + it.date.slice(5));
     }
-    if (!["food", "setup", "hk", "relabel", "state"].includes(it.type)) return; // unknown to this version: leave it for a newer copy
+    if (!["food", "setup", "hk", "relabel", "state", "logmin"].includes(it.type)) return; // unknown to this version: leave it for a newer copy
     S.inboxDone.push(it.id);
   });
   S.inboxDone = S.inboxDone.slice(-200);
@@ -4331,7 +4335,7 @@ function logBreakdown(l){
 }
 /* Edit a logged workout yourself: change an exercise, fix a weight or reps, add or delete sets. */
 let logEd = null;
-function logEditOpen(i){ const l = S.logs[i]; if (!l) return; logEd = { i, d: JSON.parse(JSON.stringify(l.entries)) }; logEditDraw(); }
+function logEditOpen(i){ const l = S.logs[i]; if (!l) return; logEd = { i, d: JSON.parse(JSON.stringify(l.entries)), min: l.min }; logEditDraw(); }
 function logEditDraw(){
   let m = document.getElementById("qwmodal"); if (!m) { m = document.createElement("div"); m.id = "qwmodal"; document.body.appendChild(m); }
   if (!logEd) { m.innerHTML = ""; return; }
@@ -4339,6 +4343,7 @@ function logEditDraw(){
   m.innerHTML = `<div class="modal"><div class="inner" style="max-height:88vh;overflow:auto">
     <h3>Edit ${esc(l.dayName || "workout")} <span class="dim small">· ${new Date(l.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span></h3>
     <p class="dim small" style="margin:4px 0 10px">Pick the right exercise, fix any weight or reps, add or remove sets. Nothing changes until you tap Save.</p>
+    ${l.quick ? "" : `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="small" style="flex:1"><b>Minutes in the gym</b> <span class="dim">· fix it if you took a break</span></span><input type="number" inputmode="numeric" min="1" max="300" value="${logEd.min || ""}" style="width:90px" oninput="logEd.min=+this.value||0"></div>`}
     ${logEd.d.map((en, ei) => { const t = EXBY[en.ex] && EXBY[en.ex].u === "time"; return `<div class="card" style="margin-bottom:10px">
       <select onchange="logEd.d[${ei}].ex=this.value;logEditDraw()" style="font-weight:600">${opts(en.ex)}</select>
       ${en.sets.map((st, si) => `<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><span class="dim small" style="width:16px">${si + 1}</span>
@@ -4356,6 +4361,7 @@ function logEditSave(){
   const d = logEd.d.map(en => ({ ...en, sets: en.sets.filter(s => (+s.r || 0) > 0) })).filter(en => EXBY[en.ex] && en.sets.length);
   if (!d.length) return toast("Keep at least one set, or cancel");
   l.entries = d; if (l.quick) l.min = d.reduce((a, en) => a + cardioMin(en), 0) || l.min;
+  else if (logEd.min >= 1 && logEd.min <= 300) l.min = Math.round(logEd.min);
   logEd = null; save(); logEditDraw(); render(); toast("Workout updated");
 }
 /* ---- Workout summary + feedback (Today tab) ----
