@@ -58,18 +58,32 @@ const rising = TD.playerFeatures("RB", [{ car: 5, tgt: 0, rtd: 0, rectd: 0 }, { 
 const falling = TD.playerFeatures("RB", [{ car: 20, tgt: 0, rtd: 0, rectd: 0 }, { car: 5, tgt: 0, rtd: 0, rectd: 0 }], []);
 assert.ok(rising.use > falling.use, "EWMA usage must weight recent games higher");
 
-// 3. NBA Props MEDIAN_SCALE
+// 3. NBA Props v2 (MEDIAN_SCALE_BY_STAT, MIN_CAP, BOOST_CAP, BLOWOUT_CUT)
+assert.strictEqual(PM.P.MODEL_VERSION, "leo-nbaprop-v2");
 assert.strictEqual(PM.P.MEDIAN_SCALE, 0.97);
+assert.strictEqual(PM.P.MIN_CAP, 38.5);
+assert.strictEqual(PM.P.BOOST_CAP, 4.0);
 const T1 = new PM.Tracker(new Map(), { MEDIAN_SCALE: 1.0 });
 const T2 = new PM.Tracker(new Map(), { MEDIAN_SCALE: 0.97 });
-for (const T of [T1, T2]) {
+const T3 = new PM.Tracker(new Map());
+for (const T of [T1, T2, T3]) {
   T.setLeaguePrior({ pts: 0.5, reb: 0.2, ast: 0.1 });
-  T.addGame("2026-11-01", "LAL", "BOS", [{ id: "1", team: "LAL", min: 34, pts: 28, reb: 8, ast: 7, played: true }]);
+  T.addGame("2026-11-01", "LAL", "BOS", [{ id: "1", team: "LAL", min: 36, pts: 28, reb: 10, ast: 8, played: true }]);
 }
 const pUnscaled = T1.project("1", "LAL", "BOS", "2026-11-03");
 const pScaled = T2.project("1", "LAL", "BOS", "2026-11-03");
+const pDefault = T3.project("1", "LAL", "BOS", "2026-11-03");
 assert.ok(Math.abs(pScaled.pts / pUnscaled.pts - 0.97) < 1e-9);
+assert.ok(Math.abs(pDefault.reb / pUnscaled.reb - 0.94) < 1e-9, "default reb uses 0.94 median scale");
+assert.ok(Math.abs(pDefault.ast / pUnscaled.ast - 0.93) < 1e-9, "default ast uses 0.93 median scale");
 assert.ok(Math.abs(pScaled.pra - (pScaled.pts + pScaled.reb + pScaled.ast)) < 1e-9);
+// Extreme absent minutes must never push a starter past MIN_CAP (fixes 44-min Jokic blowup)
+const pHeavyAbs = T3.project("1", "LAL", "BOS", "2026-11-03", { absentMinutes: 90, teamMinutesPresent: 140 });
+assert.ok(pHeavyAbs.min <= PM.P.MIN_CAP, `projected minutes ${pHeavyAbs.min} must not exceed MIN_CAP ${PM.P.MIN_CAP}`);
+// Blowout margin (>= 10 pts) trims starter minutes
+const pClose = T3.project("1", "LAL", "BOS", "2026-11-03", { expMargin: 2 });
+const pBlow = T3.project("1", "LAL", "BOS", "2026-11-03", { expMargin: 18 });
+assert.ok(pBlow.min < pClose.min, "projected blowout must trim starter minutes");
 
 // 4. NBA Props Research feed sanity
 const feed = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/nba/props-today.json"), "utf8"));

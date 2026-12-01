@@ -28,16 +28,21 @@
 "use strict";
 
 const P = {
+  MODEL_VERSION: "leo-nbaprop-v2",
   MIN_HALF_LIFE: 6,       // games
   MIN_PRIOR_GAMES: 4,     // last season's minutes are worth this many games early in the season
   RATE_HALF_LIFE: 20,     // games
   RATE_PRIOR_MIN: 120,    // minutes of last season's (or the league's) rate (250 and 500 tested worse, 60 mixed)
   B2B_MIN_CUT: 0.04,      // share of minutes cut on the second night of a back to back (small gain in all 8 cells)
   TEAMMATE_SHARE: 0.3,    // share of new absent rotation minutes handed to the players who play (0.6 and 1.0 worse)
+  BOOST_CAP: 4.0,         // max extra minutes any single player gets from absent teammates (prevents 44-min star blowups)
+  MIN_CAP: 38.5,          // realistic regular-season starter minute ceiling (was 44, caused Jokic 44-min blowup)
+  BLOWOUT_CUT: 0.04,      // starter minutes cut when Leo's own game margin >= 10 pts (zero sportsbook lines used)
   TEAMMATE_RATE: 0,       // per-minute scoring bump per 48 absent rotation minutes (tested worse, off)
   OPP_EXP: 0.5,           // opponent allowed factor exponent (1.0 tested worse)
   ROTATION_MPG: 20,       // a "rotation" player for absences: 20+ minutes a game over 5+ games
-  MEDIAN_SCALE: 0.97,     // right-skew adjustment toward median (sportsbook lines & MAE target median; beats 1.00 across all 4 stats in both 25-26 and 26-27)
+  MEDIAN_SCALE: 0.97,     // default fallback right-skew adjustment toward median
+  MEDIAN_SCALE_BY_STAT: { pts: 0.97, reb: 0.94, ast: 0.93 }, // walk-forward tuned per stat (REB/AST have stronger right-skew than PTS)
 };
 const STATS = ["pts", "reb", "ast"];
 
@@ -56,6 +61,7 @@ function ewMean(xs, h) {
 class Tracker {
   constructor(prior, params = {}) {
     this.P = { ...P, ...params };
+    this._explicitMedianScale = params && params.MEDIAN_SCALE != null;
     this.prior = prior || new Map();
     this.pl = new Map();            // id -> { team, games: [{ date, min, pts, reb, ast }] } played games this season
     this.teamDates = new Map();     // team -> sorted dates played
@@ -107,7 +113,7 @@ class Tracker {
   }
   /**
    * Projection for player id on `date` against `opp`.
-   * ctx: { b2b, absentMinutes (rotation minutes per game missing for his team), teamMinutesPresent }
+   * ctx: { b2b, absentMinutes, teamMinutesPresent, expMargin (Leo's own projected margin, never a sportsbook line) }
    */
   project(id, team, opp, date, ctx = {}) {
     const P_ = this.P, p = this.pl.get(id), pr = this.prior.get(id);
@@ -121,10 +127,17 @@ class Tracker {
     else if (priorMin == null) min = recent;
     else min = (recent * games.length + priorMin * P_.MIN_PRIOR_GAMES) / (games.length + P_.MIN_PRIOR_GAMES);
     if (ctx.b2b) min *= 1 - P_.B2B_MIN_CUT;
-    if (ctx.absentMinutes > 0 && ctx.teamMinutesPresent > 0) min += P_.TEAMMATE_SHARE * ctx.absentMinutes * (min / ctx.teamMinutesPresent);
-    min = Math.max(0, Math.min(44, min));
+    if (ctx.absentMinutes > 0 && ctx.teamMinutesPresent > 0) {
+      const rawBoost = P_.TEAMMATE_SHARE * ctx.absentMinutes * (min / ctx.teamMinutesPresent);
+      min += P_.BOOST_CAP > 0 ? Math.min(P_.BOOST_CAP, rawBoost) : rawBoost;
+    }
+    const absMargin = ctx.expMargin != null && Number.isFinite(+ctx.expMargin) ? Math.abs(+ctx.expMargin) : 0;
+    if (P_.BLOWOUT_CUT > 0 && absMargin >= 10 && min >= 28) {
+      min *= 1 - P_.BLOWOUT_CUT * Math.min(1, (absMargin - 10) / 10);
+    }
+    min = Math.max(0, Math.min(P_.MIN_CAP || 38.5, min));
     // Rates
-    const out = { min };
+    const out = { min }, raw = {};
     const a = Math.pow(0.5, 1 / P_.RATE_HALF_LIFE);
     for (const k of STATS) {
       let s = 0, m = 0, w = 1;
@@ -139,9 +152,16 @@ class Tracker {
         }
       }
       if (P_.TEAMMATE_RATE && ctx.absentMinutes > 0 && k !== "reb") rate *= 1 + P_.TEAMMATE_RATE * ctx.absentMinutes / 48;
-      out[k] = rate * min * (P_.MEDIAN_SCALE || 1);
+      raw[k] = rate * min;
+      const scale = this._explicitMedianScale
+        ? (P_.MEDIAN_SCALE || 1)
+        : ((P_.MEDIAN_SCALE_BY_STAT && P_.MEDIAN_SCALE_BY_STAT[k]) || P_.MEDIAN_SCALE || 1);
+      out[k] = raw[k] * scale;
     }
-    out.pra = out.pts + out.reb + out.ast;
+    const praScale = this._explicitMedianScale
+      ? (P_.MEDIAN_SCALE || 1)
+      : ((P_.MEDIAN_SCALE_BY_STAT && P_.MEDIAN_SCALE_BY_STAT.pra) || P_.MEDIAN_SCALE || 1);
+    out.pra = (raw.pts + raw.reb + raw.ast) * praScale;
     out.games = games.length;
     return out;
   }

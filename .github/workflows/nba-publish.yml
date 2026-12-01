@@ -9,21 +9,30 @@ name: NBA publish card
 # GitHub can start scheduled runs hours late, hence several waves. Dispatch
 # by hand for an early tip (weekend afternoons).
 #
-# Eastern times below are EDT (UTC-4). In EST (from Nov 1) each runs an hour
-# earlier in local time, which is still before tip.
+# Eastern times below are EST (UTC-5, standard NBA regular season):
 #   12:35am  early-night NBA Points Cheat Sheet & early Official Prop Calls (9:35pm PT)
-#   10:00am  first card of the day (9:00am EST)
-#    2:00pm  midday injury updates (1:00pm EST)
-#    5:30pm  after the 5pm official report
-#    6:40pm  last pass before the 7pm wave
+#    9:00am  first morning card & early DraftKings prop lines
+#   10:35am  mid-morning prop line capture (catches soft opening lines before sharps move them)
+#    1:00pm  midday injury & prop updates
+#    4:30pm  pre-report refresh
+#    5:40pm  after the 5pm official injury report (graded card + East wave)
+#    6:35pm  hourly pre-tip wave (7pm East tips & late scratches)
+#    7:35pm  hourly pre-tip wave (8pm Central tips & late scratches)
+#    8:35pm  hourly pre-tip wave (9pm Mountain tips & late scratches)
+#    9:35pm  hourly pre-tip wave (10pm West Coast tips & late scratches)
 
 on:
   schedule:
     - cron: "35 5 * * *"
     - cron: "0 14 * * *"
+    - cron: "35 15 * * *"
     - cron: "0 18 * * *"
     - cron: "30 21 * * *"
     - cron: "40 22 * * *"
+    - cron: "35 23 * * *"
+    - cron: "35 0 * * *"
+    - cron: "35 1 * * *"
+    - cron: "35 2 * * *"
   workflow_dispatch:
     inputs:
       date:
