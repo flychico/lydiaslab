@@ -45,6 +45,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-01 (Tue, 7:30am ET) — Antigravity · Upgraded `/nba/previews/` with Official Player Prop Calls + Dynamic 65%+ ML Copy
+- **Why (Lynold, 2026-12-01):** Asked why `/nba/previews/` only showed moneylines and spreads (hiding tonight's 5 morning-locked Official Prop Calls before 5 PM ET) and approved wiring Official Prop Calls directly onto `/nba/previews/`.
+- **Changes (`nba/previews/index.html`, prerendered via `scripts/prerender-hubs.js /nba/previews/`):**
+  - Fetches `/data/nba/prop-picks/<date>.json` and `/data/nba/prop-picks/record.json` alongside the daily slate.
+  - Added full-width **Official Player Prop Calls** card at the top of `#top-board` (team logo, market badge `PTS/REB/AST`, locked line & odds, Leo projection + edge, live `Now <close_line> (+CLV)` green badge when the market moves favorably, settled W/L result, and link to `/nba/tools/player-props/`).
+  - Added **Official Prop Calls** KPI card to `#kpis` and fixed stale hardcoded `60%+, better than -230` copy everywhere on the page to dynamically use `NBA_PICKS.pickProbFor(d.date)` (`65%+`) and `NBA_PICKS.priceLimitFor(d.date)` (`-230`), with cache-bust `?v=20261201`.
+  - Added gold `Prop Call` badge(s) and an in-card **Official Prop Calls in this game** strip to matching game cards (`MEM at PHI`, `IND at CLE`, `LAC at PHX` tonight), floating games with prop calls right behind ML picks, plus `Player props →` quick link.
+  - Updated `#rules` accordion to document both Official Player Prop Calls (`PTS/REB/AST`, morning-locked) and Moneyline Leo Picks (`65%+ / -230`, 5pm ET).
+  - Verified in Playwright desktop (`1280×900`) and mobile (`390×844`): zero horizontal overflow, zero JS errors, `5` prop board items + `5` in-card prop rows + `2` live CLV badges, share card `nba-night-2026-12-01.png` preserved.
+- **Open:** none. Display-only upgrade; zero changes to models, rules, or graded records.
+
 ### 2026-12-01 (Tue, 6:05am ET) — Antigravity · Verified Top-3 TD Switch on Full 2026 Data + Rebuilt TD Pages & Tests
 - **Sync:** Pulled Claude's `c2f40439` (`TOP3_FROM = "2026-12-03"` — Leo's top 3 anytime TD chances per game day, any price). Kept it intact and verified independently across all 34 priced 2026 game days (`n = 2,160` player-games): **Pure Top 3 by chance went `62-36` (`63.3%`), `+31.69u` (`+32.3%` ROI)** and won in BOTH halves of 2026 (H1 `< Oct 25`: `24-18, +9.10u`; H2 `>= Oct 25`: `38-18, +22.59u`), crushing the legacy `35%+ / +3 pts` gap rule (`18-33, -6.41u`).
 - **Changes (polish + rebuild on top of `c2f40439`, zero rule or graded-pick changes):**
