@@ -14,8 +14,8 @@
     "roof": "",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": -265,
-    "home_moneyline": 217,
+    "away_moneyline": -258,
+    "home_moneyline": 212,
     "spread_line": -5.5,
     "total_line": 52.5,
     "away_qb_name": "Jared Goff",
@@ -59,7 +59,7 @@
             "total_td": 22,
             "scrim_td": 1,
             "epa": 64.7,
-            "leo_rating": 75.2
+            "leo_rating": 75.1
           },
           "rb1": {
             "name": "Jahmyr Gibbs",
@@ -1138,46 +1138,49 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "DET",
         "prob": 0.669,
-        "market_prob": 0.697,
-        "price": -265,
+        "market_prob": 0.692,
+        "price": -258,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "DET",
             "prob": 0.669,
-            "price": -265,
-            "pass": "DET -265, too expensive (limit -230)",
-            "short": "DET -265, past -230"
+            "price": -258,
+            "pass": "DET -258, too expensive (limit -230)",
+            "short": "DET -258, past -230"
           },
           "spread": {
-            "call": null,
+            "call": "ATL",
             "gap": 0.4,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "line": "+5.5",
+            "lineValue": -5.5,
+            "locked": true,
+            "lockedAt": "2026-12-01T10:54:55.263Z",
+            "label": "ATL +5.5"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 49.2,
+            "proj": 49.1,
             "line": 52.5,
-            "gap": -3.3,
+            "gap": -3.4,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 0
+          "count": 1
         },
-        "proj_total": 49.2,
+        "proj_total": 49.1,
         "total_line": 52.5,
         "total_side": null,
         "proj_spread": -5.1,
         "spread_line": -5.5,
-        "spread_side": null,
+        "spread_side": "ATL",
         "exp_margin": -5.1,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
@@ -1190,7 +1193,7 @@
             "margin": -6.9
           },
           "eff": {
-            "home_prob": 0.269,
+            "home_prob": 0.27,
             "margin": -8.1
           },
           "ensemble": {
@@ -1205,10 +1208,10 @@
           "team": "DET",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 290,
-          "rate": 8.2,
-          "volume": 33.5,
-          "adj": 1.084,
+          "projection": 276,
+          "rate": 8.1,
+          "volume": 33.6,
+          "adj": 1.026,
           "games_played": 11
         },
         {
@@ -1216,7 +1219,7 @@
           "team": "DET",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 114,
+          "projection": 112,
           "rate": 5.1,
           "volume": 21.2,
           "adj": 1.032,
@@ -1227,7 +1230,7 @@
           "team": "DET",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 17,
+          "projection": 16,
           "rate": 4.3,
           "volume": 3.5,
           "adj": 1.032,
@@ -1238,10 +1241,10 @@
           "team": "DET",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 128,
-          "rate": 11.7,
+          "projection": 84,
+          "rate": 8.3,
           "volume": 9.8,
-          "adj": 1.084,
+          "adj": 1.026,
           "games_played": 11
         },
         {
@@ -1249,10 +1252,10 @@
           "team": "DET",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 83,
-          "rate": 12.1,
+          "projection": 61,
+          "rate": 9.9,
           "volume": 6,
-          "adj": 1.084,
+          "adj": 1.026,
           "games_played": 11
         },
         {
@@ -1260,10 +1263,10 @@
           "team": "DET",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 12,
-          "rate": 2.9,
+          "projection": 23,
+          "rate": 7.7,
           "volume": 2.8,
-          "adj": 1.084,
+          "adj": 1.026,
           "games_played": 10
         },
         {
@@ -1271,10 +1274,10 @@
           "team": "ATL",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 210,
+          "projection": 224,
           "rate": 7.2,
-          "volume": 29.5,
-          "adj": 1.018,
+          "volume": 29.7,
+          "adj": 1.067,
           "games_played": 9
         },
         {
@@ -1282,10 +1285,10 @@
           "team": "ATL",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 93,
-          "rate": 5.1,
+          "projection": 95,
+          "rate": 5,
           "volume": 19,
-          "adj": 0.948,
+          "adj": 0.997,
           "games_played": 11
         },
         {
@@ -1293,10 +1296,10 @@
           "team": "ATL",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 14,
+          "projection": 20,
           "rate": 4.4,
-          "volume": 3,
-          "adj": 0.948,
+          "volume": 4.6,
+          "adj": 0.997,
           "games_played": 1
         },
         {
@@ -1304,10 +1307,10 @@
           "team": "ATL",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 95,
-          "rate": 10.7,
+          "projection": 81,
+          "rate": 9.1,
           "volume": 8.3,
-          "adj": 1.018,
+          "adj": 1.067,
           "games_played": 11
         },
         {
@@ -1315,10 +1318,10 @@
           "team": "ATL",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 9,
-          "rate": 1.9,
+          "projection": 15,
+          "rate": 5.5,
           "volume": 2.7,
-          "adj": 1.018,
+          "adj": 1.067,
           "games_played": 10
         },
         {
@@ -1326,10 +1329,10 @@
           "team": "ATL",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 7,
-          "rate": 2.9,
+          "projection": 10,
+          "rate": 7.4,
           "volume": 1.3,
-          "adj": 1.018,
+          "adj": 1.067,
           "games_played": 2
         }
       ]
@@ -1384,9 +1387,9 @@
         "away": {
           "team": "DET",
           "games": 11,
-          "qb_rating": 66.3,
-          "off_rating": 69.8,
-          "def_rating": 49.5,
+          "qb_rating": 66.2,
+          "off_rating": 69.6,
+          "def_rating": 49.7,
           "overall": 59.6,
           "ints_thrown_pg": 0.45,
           "ints_caught_pg": 0.64,
@@ -1406,18 +1409,18 @@
           "def_int_rate": 0.01,
           "def_yards_per_play": 5.62,
           "_z": {
-            "qb": 1.0861000175822009,
-            "off": 1.3179015618888255,
-            "def": -0.03281375698396306
+            "qb": 1.0805790508970872,
+            "off": 1.305895535611243,
+            "def": -0.02296691735331418
           }
         },
         "home": {
           "team": "ATL",
           "games": 11,
-          "qb_rating": 28.7,
-          "off_rating": 41.3,
+          "qb_rating": 28.6,
+          "off_rating": 41.1,
           "def_rating": 44.8,
-          "overall": 43.1,
+          "overall": 43,
           "ints_thrown_pg": 1.45,
           "ints_caught_pg": 0.36,
           "fum_lost_pg": 0.45,
@@ -1436,9 +1439,9 @@
           "def_int_rate": 0.008,
           "def_yards_per_play": 5.69,
           "_z": {
-            "qb": -1.4221474262669043,
-            "off": -0.5796172302184113,
-            "def": -0.34532356985285984
+            "qb": -1.4254452970527085,
+            "off": -0.5909659222713427,
+            "def": -0.3448049722550145
           }
         }
       },
@@ -1505,11 +1508,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.273,
-        "away_attack": 0.832,
-        "qb_edge_home": -2.508,
+        "home_attack": -0.284,
+        "away_attack": 0.825,
+        "qb_edge_home": -2.506,
         "turnover_edge_home": -1.28,
-        "net_home": -1.466
+        "net_home": -1.468
       }
     }
   },
@@ -1528,8 +1531,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 164,
-    "home_moneyline": -196,
+    "away_moneyline": 160,
+    "home_moneyline": -191,
     "spread_line": 3.5,
     "total_line": 47.5,
     "away_qb_name": "Trevor Lawrence",
@@ -1573,7 +1576,7 @@
             "total_td": 23,
             "scrim_td": 1,
             "epa": 86.2,
-            "leo_rating": 76.7
+            "leo_rating": 76.6
           },
           "rb1": {
             "name": "Bhayshul Tuten",
@@ -2126,7 +2129,7 @@
             "total_td": 14,
             "scrim_td": 2,
             "epa": 38.9,
-            "leo_rating": 68.8
+            "leo_rating": 68.7
           },
           "rb1": {
             "name": "D'Andre Swift",
@@ -2652,41 +2655,41 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "JAX",
         "prob": 0.594,
-        "market_prob": 0.364,
-        "price": 164,
+        "market_prob": 0.369,
+        "price": 160,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "JAX",
             "prob": 0.594,
-            "price": 164,
+            "price": 160,
             "pass": "JAX 59%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
             "gap": -5.9,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 48.9,
+            "proj": 48.8,
             "line": 47.5,
-            "gap": 1.4,
+            "gap": 1.3,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 48.9,
+        "proj_total": 48.8,
         "total_line": 47.5,
         "total_side": null,
         "proj_spread": -2.4,
@@ -2719,10 +2722,10 @@
           "team": "JAX",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 263,
-          "rate": 8.2,
-          "volume": 31,
-          "adj": 1.061,
+          "projection": 252,
+          "rate": 8.1,
+          "volume": 31.3,
+          "adj": 1.016,
           "games_played": 11
         },
         {
@@ -2730,10 +2733,10 @@
           "team": "JAX",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 36,
+          "projection": 34,
           "rate": 4.3,
           "volume": 7,
-          "adj": 1.15,
+          "adj": 1.12,
           "games_played": 11
         },
         {
@@ -2741,10 +2744,10 @@
           "team": "JAX",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 16,
-          "rate": 4.3,
+          "projection": 15,
+          "rate": 4.4,
           "volume": 3,
-          "adj": 1.15,
+          "adj": 1.12,
           "games_played": 10
         },
         {
@@ -2752,10 +2755,10 @@
           "team": "JAX",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 59,
-          "rate": 8.9,
+          "projection": 49,
+          "rate": 8.2,
           "volume": 5.9,
-          "adj": 1.061,
+          "adj": 1.016,
           "games_played": 11
         },
         {
@@ -2763,10 +2766,10 @@
           "team": "JAX",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 26,
-          "rate": 5.7,
+          "projection": 28,
+          "rate": 7.4,
           "volume": 3.7,
-          "adj": 1.061,
+          "adj": 1.016,
           "games_played": 10
         },
         {
@@ -2774,10 +2777,10 @@
           "team": "JAX",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 36,
-          "rate": 10.9,
-          "volume": 2.8,
-          "adj": 1.061,
+          "projection": 25,
+          "rate": 8.5,
+          "volume": 2.9,
+          "adj": 1.016,
           "games_played": 11
         },
         {
@@ -2785,10 +2788,10 @@
           "team": "CHI",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 240,
-          "rate": 7.7,
-          "volume": 32.9,
-          "adj": 0.9740000000000001,
+          "projection": 245,
+          "rate": 7.6,
+          "volume": 33,
+          "adj": 1,
           "games_played": 8
         },
         {
@@ -2796,10 +2799,10 @@
           "team": "CHI",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 65,
+          "projection": 66,
           "rate": 4.4,
           "volume": 15.8,
-          "adj": 0.904,
+          "adj": 0.938,
           "games_played": 11
         },
         {
@@ -2808,9 +2811,9 @@
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
           "projection": 50,
-          "rate": 4.8,
+          "rate": 4.7,
           "volume": 11.3,
-          "adj": 0.904,
+          "adj": 0.938,
           "games_played": 6
         },
         {
@@ -2818,10 +2821,10 @@
           "team": "CHI",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 52,
-          "rate": 7.9,
+          "projection": 57,
+          "rate": 9,
           "volume": 6.3,
-          "adj": 0.9740000000000001,
+          "adj": 1,
           "games_played": 11
         },
         {
@@ -2829,10 +2832,10 @@
           "team": "CHI",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 65,
-          "rate": 10.3,
+          "projection": 55,
+          "rate": 8.9,
           "volume": 6.2,
-          "adj": 0.9740000000000001,
+          "adj": 1,
           "games_played": 11
         },
         {
@@ -2840,10 +2843,10 @@
           "team": "CHI",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 21,
-          "rate": 4.6,
+          "projection": 29,
+          "rate": 7.3,
           "volume": 4,
-          "adj": 0.9740000000000001,
+          "adj": 1,
           "games_played": 11
         }
       ]
@@ -2898,9 +2901,9 @@
         "away": {
           "team": "JAX",
           "games": 11,
-          "qb_rating": 65.5,
-          "off_rating": 67.2,
-          "def_rating": 63.1,
+          "qb_rating": 65.4,
+          "off_rating": 67,
+          "def_rating": 63.4,
           "overall": 65.2,
           "ints_thrown_pg": 0.64,
           "ints_caught_pg": 1.09,
@@ -2920,17 +2923,17 @@
           "def_int_rate": 0.019,
           "def_yards_per_play": 5.37,
           "_z": {
-            "qb": 1.0312364270135945,
-            "off": 1.1478535083150498,
-            "def": 0.875836110808605
+            "qb": 1.026509396316022,
+            "off": 1.1362593373913505,
+            "def": 0.8948369965030418
           }
         },
         "home": {
           "team": "CHI",
           "games": 11,
-          "qb_rating": 54.7,
-          "off_rating": 55.1,
-          "def_rating": 52,
+          "qb_rating": 54.6,
+          "off_rating": 55,
+          "def_rating": 52.3,
           "overall": 53.6,
           "ints_thrown_pg": 0.91,
           "ints_caught_pg": 0.82,
@@ -2950,9 +2953,9 @@
           "def_int_rate": 0.016,
           "def_yards_per_play": 6.24,
           "_z": {
-            "qb": 0.3107738434563931,
-            "off": 0.342461325777863,
-            "def": 0.13510741439907384
+            "qb": 0.3068948959745315,
+            "off": 0.3321892534287809,
+            "def": 0.15408810603786274
           }
         }
       },
@@ -3019,11 +3022,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.267,
-        "away_attack": 0.506,
+        "home_attack": -0.281,
+        "away_attack": 0.491,
         "qb_edge_home": -0.72,
         "turnover_edge_home": -1.09,
-        "net_home": -0.805
+        "net_home": -0.804
       }
     }
   },
@@ -3042,12 +3045,12 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": -343,
-    "home_moneyline": 276,
+    "away_moneyline": -362,
+    "home_moneyline": 289,
     "spread_line": -7,
-    "total_line": 42.5,
+    "total_line": 43.5,
     "away_qb_name": "Joe Burrow",
-    "home_qb_name": "Deshaun Watson",
+    "home_qb_name": "Shedeur Sanders",
     "listed_qb": {
       "away": "Joe Burrow",
       "home": "Shedeur Sanders"
@@ -3087,7 +3090,7 @@
             "total_td": 34,
             "scrim_td": 4,
             "epa": 99.6,
-            "leo_rating": 87.4
+            "leo_rating": 87.3
           },
           "rb1": {
             "name": "Chase Brown",
@@ -3612,24 +3615,24 @@
         "team": "CLE",
         "this_season": {
           "qb": {
-            "name": "Deshaun Watson",
+            "name": "Shedeur Sanders",
             "pos": "QB",
-            "games": 10,
-            "att": 326,
-            "cmp": 212,
-            "comp_pct": 65,
-            "pass_yds": 2388,
-            "pass_ypg": 238.8,
-            "pass_td": 8,
-            "ints": 4,
-            "ypa": 7.3,
-            "sacks": 40,
-            "td_int": 2,
-            "car": 63,
-            "rush_yds": 292,
-            "rush_ypg": 29.2,
-            "rush_td": 2,
-            "ypc": 4.6,
+            "games": 4,
+            "att": 35,
+            "cmp": 22,
+            "comp_pct": 62.9,
+            "pass_yds": 299,
+            "pass_ypg": 74.8,
+            "pass_td": 2,
+            "ints": 0,
+            "ypa": 8.5,
+            "sacks": 5,
+            "td_int": null,
+            "car": 10,
+            "rush_yds": 28,
+            "rush_ypg": 7,
+            "rush_td": 0,
+            "ypc": 2.8,
             "tgt": 0,
             "rec": 0,
             "rec_yds": 0,
@@ -3637,10 +3640,10 @@
             "rec_td": 0,
             "ypr": null,
             "catch_pct": null,
-            "total_td": 10,
-            "scrim_td": 2,
-            "epa": 2,
-            "leo_rating": 50.8
+            "total_td": 2,
+            "scrim_td": 0,
+            "epa": 0.9,
+            "leo_rating": 42
           },
           "rb1": {
             "name": "Quinshon Judkins",
@@ -3847,7 +3850,16 @@
             "epa": 29.6
           }
         },
-        "qb_change": null,
+        "qb_change": {
+          "starter": "Shedeur Sanders",
+          "last_starter": "Deshaun Watson",
+          "earlier": [
+            {
+              "name": "Deshaun Watson",
+              "starts": 10
+            }
+          ]
+        },
         "last_season": {
           "qb": {
             "name": "Shedeur Sanders",
@@ -4166,64 +4178,67 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "CIN",
-        "prob": 0.709,
-        "market_prob": 0.744,
-        "price": -343,
+        "prob": 0.744,
+        "market_prob": 0.753,
+        "price": -362,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "CIN",
-            "prob": 0.709,
-            "price": -343,
-            "pass": "CIN -343, too expensive (limit -230)",
-            "short": "CIN -343, past -230"
+            "prob": 0.744,
+            "price": -362,
+            "pass": "CIN -362, too expensive (limit -230)",
+            "short": "CIN -362, past -230"
           },
           "spread": {
-            "call": null,
-            "gap": 0.7,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "call": "CIN",
+            "gap": -0.4,
+            "line": "-7",
+            "lineValue": -7,
+            "locked": true,
+            "lockedAt": "2026-12-01T10:54:55.263Z",
+            "label": "CIN -7"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 45.6,
-            "line": 42.5,
-            "gap": 3.1,
+            "proj": 44.6,
+            "line": 43.5,
+            "gap": 1.1,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 0
+          "count": 1
         },
-        "proj_total": 45.6,
-        "total_line": 42.5,
+        "proj_total": 44.6,
+        "total_line": 43.5,
         "total_side": null,
-        "proj_spread": -6.3,
+        "proj_spread": -7.4,
         "spread_line": -7,
-        "spread_side": null,
-        "exp_margin": -6.3,
+        "spread_side": "CIN",
+        "exp_margin": -7.4,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.291,
-            "margin": -6.3
+            "home_prob": 0.256,
+            "margin": -7.4
           },
           "elo": {
-            "home_prob": 0.293,
-            "margin": -6.7
+            "home_prob": 0.314,
+            "margin": -5.9
           },
           "eff": {
-            "home_prob": 0.308,
-            "margin": -6.6
+            "home_prob": 0.284,
+            "margin": -7.5
           },
           "ensemble": {
-            "home_prob": 0.297,
-            "margin": -6.5
+            "home_prob": 0.285,
+            "margin": -6.9
           }
         }
       },
@@ -4233,10 +4248,10 @@
           "team": "CIN",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 265,
-          "rate": 8,
-          "volume": 36.1,
-          "adj": 0.9470000000000001,
+          "projection": 266,
+          "rate": 7.8,
+          "volume": 36,
+          "adj": 0.963,
           "games_played": 11
         },
         {
@@ -4247,7 +4262,7 @@
           "projection": 52,
           "rate": 4.2,
           "volume": 12.1,
-          "adj": 1,
+          "adj": 1.0290000000000001,
           "games_played": 11
         },
         {
@@ -4258,7 +4273,7 @@
           "projection": 29,
           "rate": 4.3,
           "volume": 6.5,
-          "adj": 1,
+          "adj": 1.0290000000000001,
           "games_played": 11
         },
         {
@@ -4266,10 +4281,10 @@
           "team": "CIN",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 76,
-          "rate": 7.9,
+          "projection": 77,
+          "rate": 8.3,
           "volume": 9.7,
-          "adj": 0.9470000000000001,
+          "adj": 0.963,
           "games_played": 11
         },
         {
@@ -4277,10 +4292,10 @@
           "team": "CIN",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 20,
-          "rate": 5.9,
+          "projection": 21,
+          "rate": 7.3,
           "volume": 3,
-          "adj": 0.9470000000000001,
+          "adj": 0.963,
           "games_played": 3
         },
         {
@@ -4288,32 +4303,32 @@
           "team": "CIN",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 25,
-          "rate": 8.1,
-          "volume": 2.8,
-          "adj": 0.9470000000000001,
+          "projection": 23,
+          "rate": 7.8,
+          "volume": 3,
+          "adj": 0.963,
           "games_played": 11
         },
         {
-          "player": "Deshaun Watson",
+          "player": "Shedeur Sanders",
           "team": "CLE",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 228,
-          "rate": 7.3,
-          "volume": 32.4,
-          "adj": 0.995,
-          "games_played": 10
+          "projection": 122,
+          "rate": 7.1,
+          "volume": 17.6,
+          "adj": 1.018,
+          "games_played": 4
         },
         {
           "player": "Quinshon Judkins",
           "team": "CLE",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 55,
+          "projection": 59,
           "rate": 3.7,
           "volume": 14.2,
-          "adj": 1.0270000000000001,
+          "adj": 1.12,
           "games_played": 10
         },
         {
@@ -4321,10 +4336,10 @@
           "team": "CLE",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 17,
-          "rate": 3.9,
+          "projection": 18,
+          "rate": 4,
           "volume": 3.9,
-          "adj": 1.0270000000000001,
+          "adj": 1.12,
           "games_played": 6
         },
         {
@@ -4332,10 +4347,10 @@
           "team": "CLE",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 53,
-          "rate": 7.8,
-          "volume": 6.4,
-          "adj": 0.995,
+          "projection": 45,
+          "rate": 7.5,
+          "volume": 6,
+          "adj": 1.018,
           "games_played": 11
         },
         {
@@ -4343,10 +4358,10 @@
           "team": "CLE",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 51,
-          "rate": 10.5,
+          "projection": 34,
+          "rate": 7.4,
           "volume": 4.5,
-          "adj": 0.995,
+          "adj": 1.018,
           "games_played": 10
         },
         {
@@ -4354,10 +4369,10 @@
           "team": "CLE",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 12,
-          "rate": 5.7,
+          "projection": 11,
+          "rate": 7.4,
           "volume": 1.5,
-          "adj": 0.995,
+          "adj": 1.018,
           "games_played": 6
         }
       ]
@@ -4412,10 +4427,10 @@
         "away": {
           "team": "CIN",
           "games": 11,
-          "qb_rating": 74.2,
-          "off_rating": 62.2,
-          "def_rating": 44.9,
-          "overall": 53.6,
+          "qb_rating": 74.1,
+          "off_rating": 62.1,
+          "def_rating": 45,
+          "overall": 53.5,
           "ints_thrown_pg": 0.55,
           "ints_caught_pg": 0.55,
           "fum_lost_pg": 0.27,
@@ -4434,17 +4449,17 @@
           "def_int_rate": 0.01,
           "def_yards_per_play": 5.99,
           "_z": {
-            "qb": 1.6140439398655604,
-            "off": 0.8155216143320655,
-            "def": -0.3392684211333699
+            "qb": 1.6090891813822052,
+            "off": 0.8062244916518508,
+            "def": -0.3344608421787655
           }
         },
         "home": {
           "team": "CLE",
           "games": 11,
-          "qb_rating": 38.1,
-          "off_rating": 38.6,
-          "def_rating": 59.3,
+          "qb_rating": 38,
+          "off_rating": 38.5,
+          "def_rating": 59.6,
           "overall": 49,
           "ints_thrown_pg": 0.36,
           "ints_caught_pg": 0.64,
@@ -4464,9 +4479,9 @@
           "def_int_rate": 0.01,
           "def_yards_per_play": 5.31,
           "_z": {
-            "qb": -0.7951288273041096,
-            "off": -0.7581155373660672,
-            "def": 0.622931179855768
+            "qb": -0.7997571089989681,
+            "off": -0.7661504783202069,
+            "def": 0.6379723225514611
           }
         }
       },
@@ -4533,11 +4548,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.209,
-        "away_attack": 0.096,
+        "home_attack": -0.216,
+        "away_attack": 0.084,
         "qb_edge_home": -2.409,
         "turnover_edge_home": -0.09,
-        "net_home": -0.78
+        "net_home": -0.777
       }
     }
   },
@@ -4556,8 +4571,8 @@
     "roof": "dome",
     "surface": "sportturf",
     "div_game": false,
-    "away_moneyline": -329,
-    "home_moneyline": 266,
+    "away_moneyline": -331,
+    "home_moneyline": 267,
     "spread_line": -7,
     "total_line": 44.5,
     "away_qb_name": "Jordan Love",
@@ -5680,28 +5695,28 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "GB",
-        "prob": 0.603,
-        "market_prob": 0.737,
-        "price": -329,
+        "prob": 0.604,
+        "market_prob": 0.738,
+        "price": -331,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "GB",
-            "prob": 0.603,
-            "price": -329,
-            "pass": "GB -329, too expensive (limit -230)",
-            "short": "GB -329, past -230"
+            "prob": 0.604,
+            "price": -331,
+            "pass": "GB -331, too expensive (limit -230)",
+            "short": "GB -331, past -230"
           },
           "spread": {
             "call": null,
             "gap": 4.3,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
@@ -5724,7 +5739,7 @@
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.397,
+            "home_prob": 0.396,
             "margin": -2.7
           },
           "elo": {
@@ -5747,10 +5762,10 @@
           "team": "GB",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 233,
+          "projection": 260,
           "rate": 7.7,
-          "volume": 35.2,
-          "adj": 0.889,
+          "volume": 34.6,
+          "adj": 1,
           "games_played": 11
         },
         {
@@ -5758,10 +5773,10 @@
           "team": "GB",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 31,
-          "rate": 4.1,
+          "projection": 28,
+          "rate": 4.2,
           "volume": 6.7,
-          "adj": 1.087,
+          "adj": 1.015,
           "games_played": 9
         },
         {
@@ -5769,10 +5784,10 @@
           "team": "GB",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 29,
-          "rate": 3.7,
-          "volume": 6.9,
-          "adj": 1.087,
+          "projection": 26,
+          "rate": 3.8,
+          "volume": 6.7,
+          "adj": 1.015,
           "games_played": 10
         },
         {
@@ -5780,10 +5795,10 @@
           "team": "GB",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 74,
-          "rate": 9.9,
+          "projection": 67,
+          "rate": 8.3,
           "volume": 8,
-          "adj": 0.889,
+          "adj": 1,
           "games_played": 11
         },
         {
@@ -5791,10 +5806,10 @@
           "team": "GB",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 91,
-          "rate": 14,
+          "projection": 75,
+          "rate": 10.7,
           "volume": 7,
-          "adj": 0.889,
+          "adj": 1,
           "games_played": 11
         },
         {
@@ -5802,10 +5817,10 @@
           "team": "GB",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 18,
-          "rate": 7.3,
+          "projection": 17,
+          "rate": 7.6,
           "volume": 2.3,
-          "adj": 0.889,
+          "adj": 1,
           "games_played": 6
         },
         {
@@ -5813,10 +5828,10 @@
           "team": "NO",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 224,
-          "rate": 6.4,
-          "volume": 37.5,
-          "adj": 0.966,
+          "projection": 228,
+          "rate": 6.5,
+          "volume": 36.9,
+          "adj": 0.975,
           "games_played": 11
         },
         {
@@ -5824,10 +5839,10 @@
           "team": "NO",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 57,
+          "projection": 48,
           "rate": 4.2,
           "volume": 11.4,
-          "adj": 1.15,
+          "adj": 0.998,
           "games_played": 6
         },
         {
@@ -5835,10 +5850,10 @@
           "team": "NO",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 44,
-          "rate": 4.2,
+          "projection": 37,
+          "rate": 4.3,
           "volume": 8.7,
-          "adj": 1.15,
+          "adj": 0.998,
           "games_played": 4
         },
         {
@@ -5846,10 +5861,10 @@
           "team": "NO",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 88,
-          "rate": 8.6,
+          "projection": 82,
+          "rate": 8.2,
           "volume": 10.2,
-          "adj": 0.966,
+          "adj": 0.975,
           "games_played": 11
         },
         {
@@ -5857,10 +5872,10 @@
           "team": "NO",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 37,
-          "rate": 5,
-          "volume": 6.9,
-          "adj": 0.966,
+          "projection": 39,
+          "rate": 6.9,
+          "volume": 5.9,
+          "adj": 0.975,
           "games_played": 4
         },
         {
@@ -5868,10 +5883,10 @@
           "team": "NO",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 43,
-          "rate": 7,
+          "projection": 41,
+          "rate": 7.3,
           "volume": 5.8,
-          "adj": 0.966,
+          "adj": 0.975,
           "games_played": 11
         }
       ]
@@ -5926,9 +5941,9 @@
         "away": {
           "team": "GB",
           "games": 11,
-          "qb_rating": 61.1,
+          "qb_rating": 61,
           "off_rating": 53.6,
-          "def_rating": 56.1,
+          "def_rating": 56.3,
           "overall": 54.9,
           "ints_thrown_pg": 0.82,
           "ints_caught_pg": 1.36,
@@ -5948,16 +5963,16 @@
           "def_int_rate": 0.017,
           "def_yards_per_play": 5.2,
           "_z": {
-            "qb": 0.7390541159739008,
-            "off": 0.24231896872770012,
-            "def": 0.40613299496745964
+            "qb": 0.7343328163499305,
+            "off": 0.2375324916770491,
+            "def": 0.41910822857618724
           }
         },
         "home": {
           "team": "NO",
           "games": 11,
-          "qb_rating": 46.6,
-          "off_rating": 37.7,
+          "qb_rating": 46.5,
+          "off_rating": 37.6,
           "def_rating": 48.2,
           "overall": 42.9,
           "ints_thrown_pg": 0.82,
@@ -5978,9 +5993,9 @@
           "def_int_rate": 0.008,
           "def_yards_per_play": 5.57,
           "_z": {
-            "qb": -0.22748583293789107,
-            "off": -0.817966804242914,
-            "def": -0.12275718469961186
+            "qb": -0.2321015031548876,
+            "off": -0.8256292708756076,
+            "def": -0.11889113613348937
           }
         }
       },
@@ -6047,11 +6062,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.612,
-        "away_attack": 0.183,
-        "qb_edge_home": -0.967,
+        "home_attack": -0.622,
+        "away_attack": 0.178,
+        "qb_edge_home": -0.966,
         "turnover_edge_home": -0.91,
-        "net_home": -0.852
+        "net_home": -0.856
       }
     }
   },
@@ -6115,7 +6130,7 @@
             "total_td": 25,
             "scrim_td": 2,
             "epa": 115.3,
-            "leo_rating": 88.8
+            "leo_rating": 88.7
           },
           "rb1": {
             "name": "Christian McCaffrey",
@@ -7203,11 +7218,11 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "SF",
-        "prob": 0.77,
+        "prob": 0.769,
         "market_prob": 0.71,
         "price": -283,
         "call": "leo_pick",
@@ -7215,7 +7230,7 @@
           "ml": {
             "call": null,
             "team": "SF",
-            "prob": 0.77,
+            "prob": 0.769,
             "price": -283,
             "pass": "SF -283, too expensive (limit -230)",
             "short": "SF -283, past -230"
@@ -7223,8 +7238,8 @@
           "spread": {
             "call": null,
             "gap": -2.3,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
@@ -7247,7 +7262,7 @@
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.23,
+            "home_prob": 0.231,
             "margin": -8.3
           },
           "elo": {
@@ -7255,7 +7270,7 @@
             "margin": -5.5
           },
           "eff": {
-            "home_prob": 0.267,
+            "home_prob": 0.268,
             "margin": -8.1
           },
           "ensemble": {
@@ -7270,10 +7285,10 @@
           "team": "SF",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 251,
-          "rate": 8.8,
-          "volume": 29.4,
-          "adj": 0.997,
+          "projection": 237,
+          "rate": 8.6,
+          "volume": 29.7,
+          "adj": 0.943,
           "games_played": 10
         },
         {
@@ -7281,10 +7296,10 @@
           "team": "SF",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 59,
+          "projection": 58,
           "rate": 4.1,
           "volume": 13.2,
-          "adj": 1.069,
+          "adj": 1.0659999999999998,
           "games_played": 11
         },
         {
@@ -7292,10 +7307,10 @@
           "team": "SF",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 38,
+          "projection": 36,
           "rate": 4.3,
-          "volume": 8,
-          "adj": 1.069,
+          "volume": 7.9,
+          "adj": 1.0659999999999998,
           "games_played": 11
         },
         {
@@ -7303,10 +7318,10 @@
           "team": "SF",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 90,
-          "rate": 12.4,
+          "projection": 57,
+          "rate": 8.6,
           "volume": 7,
-          "adj": 0.997,
+          "adj": 0.943,
           "games_played": 8
         },
         {
@@ -7314,10 +7329,10 @@
           "team": "SF",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 43,
-          "rate": 7.1,
+          "projection": 36,
+          "rate": 6.7,
           "volume": 5.6,
-          "adj": 0.997,
+          "adj": 0.943,
           "games_played": 11
         },
         {
@@ -7325,10 +7340,10 @@
           "team": "SF",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 45,
-          "rate": 7.8,
+          "projection": 40,
+          "rate": 7.9,
           "volume": 5.3,
-          "adj": 0.997,
+          "adj": 0.943,
           "games_played": 8
         },
         {
@@ -7336,10 +7351,10 @@
           "team": "NYG",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 196,
-          "rate": 7.9,
-          "volume": 23.9,
-          "adj": 1.08,
+          "projection": 181,
+          "rate": 7.7,
+          "volume": 24.2,
+          "adj": 1.006,
           "games_played": 7
         },
         {
@@ -7347,10 +7362,10 @@
           "team": "NYG",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 56,
+          "projection": 57,
           "rate": 4.2,
           "volume": 15.4,
-          "adj": 0.85,
+          "adj": 0.88,
           "games_played": 9
         },
         {
@@ -7359,9 +7374,9 @@
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
           "projection": 22,
-          "rate": 3.9,
+          "rate": 4,
           "volume": 6.3,
-          "adj": 0.85,
+          "adj": 0.88,
           "games_played": 8
         },
         {
@@ -7369,10 +7384,10 @@
           "team": "NYG",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 82,
-          "rate": 7.9,
+          "projection": 74,
+          "rate": 8,
           "volume": 9.2,
-          "adj": 1.08,
+          "adj": 1.006,
           "games_played": 11
         },
         {
@@ -7380,10 +7395,10 @@
           "team": "NYG",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 62,
-          "rate": 11.7,
-          "volume": 4.6,
-          "adj": 1.08,
+          "projection": 41,
+          "rate": 9.2,
+          "volume": 4.5,
+          "adj": 1.006,
           "games_played": 11
         },
         {
@@ -7391,10 +7406,10 @@
           "team": "NYG",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 11,
-          "rate": 1.8,
+          "projection": 24,
+          "rate": 6.5,
           "volume": 3.7,
-          "adj": 1.08,
+          "adj": 1.006,
           "games_played": 11
         }
       ]
@@ -7449,9 +7464,9 @@
         "away": {
           "team": "SF",
           "games": 11,
-          "qb_rating": 75.1,
-          "off_rating": 73.9,
-          "def_rating": 50.1,
+          "qb_rating": 75,
+          "off_rating": 73.7,
+          "def_rating": 50.2,
           "overall": 62,
           "ints_thrown_pg": 0.55,
           "ints_caught_pg": 0.91,
@@ -7471,18 +7486,18 @@
           "def_int_rate": 0.012,
           "def_yards_per_play": 5.25,
           "_z": {
-            "qb": 1.6719429530699033,
-            "off": 1.5940887817896368,
-            "def": 0.009897277680741251
+            "qb": 1.6672512819555168,
+            "off": 1.5817120715955357,
+            "def": 0.01287341060864057
           }
         },
         "home": {
           "team": "NYG",
           "games": 11,
-          "qb_rating": 46.4,
-          "off_rating": 50,
-          "def_rating": 49.3,
-          "overall": 49.7,
+          "qb_rating": 46.3,
+          "off_rating": 49.8,
+          "def_rating": 49.4,
+          "overall": 49.6,
           "ints_thrown_pg": 0.73,
           "ints_caught_pg": 1,
           "fum_lost_pg": 0.55,
@@ -7501,9 +7516,9 @@
           "def_int_rate": 0.014,
           "def_yards_per_play": 5.55,
           "_z": {
-            "qb": -0.2389864981852892,
-            "off": -0.0014312438533203992,
-            "def": -0.04364206562760432
+            "qb": -0.24350028458542597,
+            "off": -0.011113703210797386,
+            "def": -0.038274592111619286
           }
         }
       },
@@ -7570,11 +7585,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.006,
-        "away_attack": 0.819,
+        "home_attack": -0.012,
+        "away_attack": 0.81,
         "qb_edge_home": -1.911,
         "turnover_edge_home": -1,
-        "net_home": -1.11
+        "net_home": -1.108
       }
     }
   },
@@ -7593,10 +7608,10 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": null,
-    "home_moneyline": null,
-    "spread_line": null,
-    "total_line": null,
+    "away_moneyline": 299,
+    "home_moneyline": -376,
+    "spread_line": 7,
+    "total_line": 40.5,
     "away_qb_name": "Justin Herbert",
     "home_qb_name": "Baker Mayfield",
     "listed_qb": {
@@ -8174,22 +8189,22 @@
           "qb": {
             "name": "Baker Mayfield",
             "pos": "QB",
-            "games": 7,
-            "att": 175,
-            "cmp": 106,
-            "comp_pct": 60.6,
-            "pass_yds": 1109,
-            "pass_ypg": 158.4,
-            "pass_td": 5,
-            "ints": 4,
-            "ypa": 6.3,
-            "sacks": 22,
-            "td_int": 1.25,
-            "car": 23,
-            "rush_yds": 116,
-            "rush_ypg": 16.6,
+            "games": 8,
+            "att": 221,
+            "cmp": 137,
+            "comp_pct": 62,
+            "pass_yds": 1432,
+            "pass_ypg": 179,
+            "pass_td": 6,
+            "ints": 6,
+            "ypa": 6.5,
+            "sacks": 28,
+            "td_int": 1,
+            "car": 25,
+            "rush_yds": 136,
+            "rush_ypg": 17,
             "rush_td": 1,
-            "ypc": 5,
+            "ypc": 5.4,
             "tgt": 0,
             "rec": 0,
             "rec_yds": 0,
@@ -8197,15 +8212,15 @@
             "rec_td": 0,
             "ypr": null,
             "catch_pct": null,
-            "total_td": 6,
+            "total_td": 7,
             "scrim_td": 1,
-            "epa": -30.1,
-            "leo_rating": 43.7
+            "epa": -35.9,
+            "leo_rating": 42.9
           },
           "rb1": {
             "name": "Bucky Irving",
             "pos": "RB",
-            "games": 10,
+            "games": 11,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -8216,26 +8231,26 @@
             "ypa": null,
             "sacks": 0,
             "td_int": 0,
-            "car": 185,
-            "rush_yds": 893,
-            "rush_ypg": 89.3,
-            "rush_td": 8,
-            "ypc": 4.8,
-            "tgt": 32,
-            "rec": 25,
-            "rec_yds": 138,
-            "rec_ypg": 13.8,
+            "car": 200,
+            "rush_yds": 1037,
+            "rush_ypg": 94.3,
+            "rush_td": 10,
+            "ypc": 5.2,
+            "tgt": 34,
+            "rec": 27,
+            "rec_yds": 151,
+            "rec_ypg": 13.7,
             "rec_td": 1,
-            "ypr": 5.5,
-            "catch_pct": 78.1,
-            "total_td": 9,
-            "scrim_td": 9,
-            "epa": 1.4
+            "ypr": 5.6,
+            "catch_pct": 79.4,
+            "total_td": 11,
+            "scrim_td": 11,
+            "epa": 10.4
           },
           "rb2": {
             "name": "Kenny Gainwell",
             "pos": "RB",
-            "games": 10,
+            "games": 11,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -8248,24 +8263,24 @@
             "td_int": 0,
             "car": 67,
             "rush_yds": 321,
-            "rush_ypg": 32.1,
+            "rush_ypg": 29.2,
             "rush_td": 0,
             "ypc": 4.8,
-            "tgt": 26,
-            "rec": 19,
-            "rec_yds": 164,
-            "rec_ypg": 16.4,
+            "tgt": 30,
+            "rec": 23,
+            "rec_yds": 187,
+            "rec_ypg": 17,
             "rec_td": 1,
-            "ypr": 8.6,
-            "catch_pct": 73.1,
+            "ypr": 8.1,
+            "catch_pct": 76.7,
             "total_td": 1,
             "scrim_td": 1,
-            "epa": -1.6
+            "epa": -1
           },
           "wr1": {
             "name": "Emeka Egbuka",
             "pos": "WR",
-            "games": 8,
+            "games": 9,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -8278,24 +8293,24 @@
             "td_int": 0,
             "car": 3,
             "rush_yds": 12,
-            "rush_ypg": 1.5,
+            "rush_ypg": 1.3,
             "rush_td": 1,
             "ypc": 4,
-            "tgt": 59,
-            "rec": 33,
-            "rec_yds": 296,
-            "rec_ypg": 37,
-            "rec_td": 2,
-            "ypr": 9,
-            "catch_pct": 55.9,
-            "total_td": 3,
-            "scrim_td": 3,
-            "epa": -10
+            "tgt": 68,
+            "rec": 40,
+            "rec_yds": 370,
+            "rec_ypg": 41.1,
+            "rec_td": 3,
+            "ypr": 9.3,
+            "catch_pct": 58.8,
+            "total_td": 4,
+            "scrim_td": 4,
+            "epa": -4
           },
           "wr2": {
             "name": "Chris Godwin Jr.",
             "pos": "WR",
-            "games": 10,
+            "games": 11,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -8308,24 +8323,24 @@
             "td_int": 0,
             "car": 4,
             "rush_yds": 30,
-            "rush_ypg": 3,
+            "rush_ypg": 2.7,
             "rush_td": 0,
             "ypc": 7.5,
-            "tgt": 41,
-            "rec": 32,
-            "rec_yds": 272,
-            "rec_ypg": 27.2,
+            "tgt": 49,
+            "rec": 37,
+            "rec_yds": 311,
+            "rec_ypg": 28.3,
             "rec_td": 0,
-            "ypr": 8.5,
-            "catch_pct": 78,
+            "ypr": 8.4,
+            "catch_pct": 75.5,
             "total_td": 0,
             "scrim_td": 0,
-            "epa": 6.8
+            "epa": 0.8
           },
           "te": {
             "name": "Cade Otton",
             "pos": "TE",
-            "games": 9,
+            "games": 10,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -8341,33 +8356,33 @@
             "rush_ypg": 0,
             "rush_td": 0,
             "ypc": null,
-            "tgt": 41,
-            "rec": 24,
-            "rec_yds": 219,
-            "rec_ypg": 24.3,
+            "tgt": 49,
+            "rec": 29,
+            "rec_yds": 279,
+            "rec_ypg": 27.9,
             "rec_td": 0,
-            "ypr": 9.1,
-            "catch_pct": 58.5,
+            "ypr": 9.6,
+            "catch_pct": 59.2,
             "total_td": 0,
             "scrim_td": 0,
-            "epa": -3
+            "epa": -2.9
           },
           "top_scorers": [
             {
               "name": "Bucky Irving",
               "pos": "RB",
-              "tds": 9,
-              "rush_td": 8,
+              "tds": 11,
+              "rush_td": 10,
               "rec_td": 1,
-              "games": 10
+              "games": 11
             },
             {
               "name": "Emeka Egbuka",
               "pos": "WR",
-              "tds": 3,
+              "tds": 4,
               "rush_td": 1,
-              "rec_td": 2,
-              "games": 8
+              "rec_td": 3,
+              "games": 9
             },
             {
               "name": "Ted Hurst III",
@@ -8375,36 +8390,36 @@
               "tds": 3,
               "rush_td": 0,
               "rec_td": 3,
-              "games": 9
+              "games": 10
             }
           ],
           "team_totals": {
-            "games": 336,
-            "att": 273,
-            "cmp": 166,
-            "comp_pct": 60.8,
-            "pass_yds": 1610,
-            "pass_ypg": 4.8,
-            "pass_td": 8,
-            "ints": 9,
-            "ypa": 5.9,
-            "sacks": 31,
-            "td_int": 0.89,
-            "car": 322,
-            "rush_yds": 1595,
+            "games": 372,
+            "att": 319,
+            "cmp": 197,
+            "comp_pct": 61.8,
+            "pass_yds": 1933,
+            "pass_ypg": 5.2,
+            "pass_td": 9,
+            "ints": 11,
+            "ypa": 6.1,
+            "sacks": 37,
+            "td_int": 0.82,
+            "car": 339,
+            "rush_yds": 1759,
             "rush_ypg": 4.7,
-            "rush_td": 12,
-            "ypc": 5,
-            "tgt": 262,
-            "rec": 166,
-            "rec_yds": 1610,
-            "rec_ypg": 4.8,
-            "rec_td": 8,
-            "ypr": 9.7,
-            "catch_pct": 63.4,
-            "total_td": 28,
-            "scrim_td": 20,
-            "epa": -43.3
+            "rush_td": 14,
+            "ypc": 5.2,
+            "tgt": 307,
+            "rec": 197,
+            "rec_yds": 1933,
+            "rec_ypg": 5.2,
+            "rec_td": 9,
+            "ypr": 9.8,
+            "catch_pct": 64.2,
+            "total_td": 32,
+            "scrim_td": 23,
+            "epa": -39.8
           }
         },
         "qb_change": null,
@@ -8646,32 +8661,32 @@
         },
         "team_offense": {
           "this_season": {
-            "games": 10,
-            "att": 273,
-            "cmp": 166,
-            "comp_pct": 60.8,
-            "pass_yds": 1610,
-            "pass_ypg": 161,
-            "pass_td": 8,
-            "ints": 9,
-            "ypa": 5.9,
-            "sacks": 31,
-            "td_int": 0.89,
-            "car": 322,
-            "rush_yds": 1595,
-            "rush_ypg": 159.5,
-            "rush_td": 12,
-            "ypc": 5,
-            "tgt": 262,
-            "rec": 166,
-            "rec_yds": 1610,
-            "rec_ypg": 161,
-            "rec_td": 8,
-            "ypr": 9.7,
-            "catch_pct": 63.4,
-            "total_td": 28,
-            "scrim_td": 20,
-            "epa": -43.3
+            "games": 11,
+            "att": 319,
+            "cmp": 197,
+            "comp_pct": 61.8,
+            "pass_yds": 1933,
+            "pass_ypg": 175.7,
+            "pass_td": 9,
+            "ints": 11,
+            "ypa": 6.1,
+            "sacks": 37,
+            "td_int": 0.82,
+            "car": 339,
+            "rush_yds": 1759,
+            "rush_ypg": 159.9,
+            "rush_td": 14,
+            "ypc": 5.2,
+            "tgt": 307,
+            "rec": 197,
+            "rec_yds": 1933,
+            "rec_ypg": 175.7,
+            "rec_td": 9,
+            "ypr": 9.8,
+            "catch_pct": 64.2,
+            "total_td": 32,
+            "scrim_td": 23,
+            "epa": -39.8
           },
           "last_season": {
             "games": 17,
@@ -8704,11 +8719,11 @@
         },
         "team_defense": {
           "this_season": {
-            "games": 10,
-            "pass_ypg": 231.9,
-            "rush_ypg": 82.1,
-            "pass_td": 14,
-            "rush_td": 5,
+            "games": 11,
+            "pass_ypg": 238.5,
+            "rush_ypg": 92.4,
+            "pass_td": 16,
+            "rush_td": 8,
             "ints_forced": 16
           },
           "last_season": {
@@ -8726,64 +8741,67 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "TB",
-        "prob": 0.696,
-        "market_prob": null,
-        "price": null,
+        "prob": 0.691,
+        "market_prob": 0.759,
+        "price": -376,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "TB",
-            "prob": 0.696,
-            "price": null,
-            "pass": "TB 70%, no price yet",
-            "short": "no price yet"
+            "prob": 0.691,
+            "price": -376,
+            "pass": "TB -376, too expensive (limit -230)",
+            "short": "TB -376, past -230"
           },
           "spread": {
-            "call": null,
-            "gap": null,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "call": "TB",
+            "gap": 0.5,
+            "line": "-7",
+            "lineValue": 7,
+            "locked": true,
+            "lockedAt": "2026-12-01T10:54:55.263Z",
+            "label": "TB -7"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 38.7,
-            "line": null,
-            "gap": null,
+            "proj": 39.2,
+            "line": 40.5,
+            "gap": -1.3,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 0
+          "count": 1
         },
-        "proj_total": 38.7,
-        "total_line": null,
+        "proj_total": 39.2,
+        "total_line": 40.5,
         "total_side": null,
-        "proj_spread": 7.9,
-        "spread_line": null,
-        "spread_side": null,
-        "exp_margin": 7.9,
+        "proj_spread": 7.5,
+        "spread_line": 7,
+        "spread_side": "TB",
+        "exp_margin": 7.5,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.696,
-            "margin": 7.9
+            "home_prob": 0.691,
+            "margin": 7.5
           },
           "elo": {
-            "home_prob": 0.76,
-            "margin": 8.7
+            "home_prob": 0.693,
+            "margin": 6.2
           },
           "eff": {
-            "home_prob": 0.736,
-            "margin": 8.3
+            "home_prob": 0.713,
+            "margin": 7.4
           },
           "ensemble": {
-            "home_prob": 0.731,
-            "margin": 8.3
+            "home_prob": 0.699,
+            "margin": 7
           }
         }
       },
@@ -8793,10 +8811,10 @@
           "team": "LAC",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 184,
+          "projection": 196,
           "rate": 6.9,
-          "volume": 28.2,
-          "adj": 0.9890000000000001,
+          "volume": 28.7,
+          "adj": 1.01,
           "games_played": 10
         },
         {
@@ -8804,10 +8822,10 @@
           "team": "LAC",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 54,
+          "projection": 59,
           "rate": 4.3,
           "volume": 14.4,
-          "adj": 0.85,
+          "adj": 0.9570000000000001,
           "games_played": 11
         },
         {
@@ -8815,10 +8833,10 @@
           "team": "LAC",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 22,
+          "projection": 23,
           "rate": 4.3,
           "volume": 5.5,
-          "adj": 0.85,
+          "adj": 0.9570000000000001,
           "games_played": 10
         },
         {
@@ -8826,10 +8844,10 @@
           "team": "LAC",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 57,
-          "rate": 11.6,
+          "projection": 38,
+          "rate": 8.1,
           "volume": 4.6,
-          "adj": 0.9890000000000001,
+          "adj": 1.01,
           "games_played": 10
         },
         {
@@ -8837,10 +8855,10 @@
           "team": "LAC",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 48,
-          "rate": 9,
+          "projection": 41,
+          "rate": 8.2,
           "volume": 5,
-          "adj": 0.9890000000000001,
+          "adj": 1.01,
           "games_played": 8
         },
         {
@@ -8848,10 +8866,10 @@
           "team": "LAC",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 18,
-          "rate": 5.7,
+          "projection": 19,
+          "rate": 7.4,
           "volume": 2.6,
-          "adj": 0.9890000000000001,
+          "adj": 1.01,
           "games_played": 4
         },
         {
@@ -8859,66 +8877,66 @@
           "team": "TB",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 165,
-          "rate": 6.5,
-          "volume": 26.5,
-          "adj": 1.002,
-          "games_played": 7
+          "projection": 186,
+          "rate": 6.6,
+          "volume": 29.1,
+          "adj": 0.997,
+          "games_played": 8
         },
         {
           "player": "Bucky Irving",
           "team": "TB",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 78,
-          "rate": 4.2,
-          "volume": 18.1,
-          "adj": 1.01,
-          "games_played": 10
+          "projection": 76,
+          "rate": 4.4,
+          "volume": 17.9,
+          "adj": 0.968,
+          "games_played": 11
         },
         {
           "player": "Kenny Gainwell",
           "team": "TB",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 35,
-          "rate": 4.9,
-          "volume": 6.8,
-          "adj": 1.01,
-          "games_played": 10
+          "projection": 29,
+          "rate": 4.8,
+          "volume": 6.2,
+          "adj": 0.968,
+          "games_played": 11
         },
         {
           "player": "Emeka Egbuka",
           "team": "TB",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 36,
-          "rate": 5,
-          "volume": 6.5,
-          "adj": 1.002,
-          "games_played": 8
+          "projection": 45,
+          "rate": 6.8,
+          "volume": 6.7,
+          "adj": 0.997,
+          "games_played": 9
         },
         {
           "player": "Chris Godwin Jr.",
           "team": "TB",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 24,
-          "rate": 4.7,
-          "volume": 4.5,
-          "adj": 1.002,
-          "games_played": 10
+          "projection": 32,
+          "rate": 6.8,
+          "volume": 4.7,
+          "adj": 0.997,
+          "games_played": 11
         },
         {
           "player": "Ted Hurst III",
           "team": "TB",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 18,
-          "rate": 3.9,
-          "volume": 3.7,
-          "adj": 1.002,
-          "games_played": 9
+          "projection": 29,
+          "rate": 7.7,
+          "volume": 3.8,
+          "adj": 0.997,
+          "games_played": 10
         }
       ]
     },
@@ -8929,19 +8947,19 @@
           "player": "Omarion Hampton",
           "team": "LAC",
           "depth": "RB1",
-          "prob": 0.37
+          "prob": 0.376
         },
         {
           "player": "Tre Harris",
           "team": "LAC",
           "depth": "WR1",
-          "prob": 0.194
+          "prob": 0.197
         },
         {
           "player": "Ladd McConkey",
           "team": "LAC",
           "depth": "WR2",
-          "prob": 0.192
+          "prob": 0.195
         }
       ],
       "TB": [
@@ -8949,19 +8967,19 @@
           "player": "Bucky Irving",
           "team": "TB",
           "depth": "RB1",
-          "prob": 0.608
+          "prob": 0.606
         },
         {
           "player": "Emeka Egbuka",
           "team": "TB",
           "depth": "WR1",
-          "prob": 0.379
+          "prob": 0.393
         },
         {
-          "player": "Kenny Gainwell",
+          "player": "Cade Otton",
           "team": "TB",
-          "depth": "RB2",
-          "prob": 0.225
+          "depth": "TE1",
+          "prob": 0.22
         }
       ]
     },
@@ -8972,9 +8990,9 @@
         "away": {
           "team": "LAC",
           "games": 11,
-          "qb_rating": 26.7,
-          "off_rating": 29.2,
-          "def_rating": 47.6,
+          "qb_rating": 26.6,
+          "off_rating": 29,
+          "def_rating": 47.7,
           "overall": 38.4,
           "ints_thrown_pg": 1.09,
           "ints_caught_pg": 0.82,
@@ -8994,39 +9012,39 @@
           "def_int_rate": 0.015,
           "def_yards_per_play": 5.66,
           "_z": {
-            "qb": -1.554179816707371,
-            "off": -1.3898289056837516,
-            "def": -0.15798886479127028
+            "qb": -1.557210384752565,
+            "off": -1.3978429497888623,
+            "def": -0.15220293158297152
           }
         },
         "home": {
           "team": "TB",
-          "games": 10,
-          "qb_rating": 31.8,
-          "off_rating": 39.9,
-          "def_rating": 62,
-          "overall": 51,
-          "ints_thrown_pg": 0.9,
-          "ints_caught_pg": 1.6,
-          "fum_lost_pg": 0.5,
-          "fum_forced_pg": 0.5,
-          "takeaways_pg": 2.1,
-          "giveaways_pg": 1.4,
-          "turnover_diff_pg": 0.7,
-          "epa_per_dropback": -0.117,
-          "cpoe": -3.7,
-          "int_rate": 0.029,
-          "sack_rate_taken": 0.091,
-          "rush_epa_per_carry": 0.018,
-          "explosive_rate": 0.05,
-          "def_epa_per_play": -0.052,
+          "games": 11,
+          "qb_rating": 31.6,
+          "off_rating": 41.3,
+          "def_rating": 57.4,
+          "overall": 49.3,
+          "ints_thrown_pg": 1,
+          "ints_caught_pg": 1.45,
+          "fum_lost_pg": 0.45,
+          "fum_forced_pg": 0.55,
+          "takeaways_pg": 2,
+          "giveaways_pg": 1.45,
+          "turnover_diff_pg": 0.55,
+          "epa_per_dropback": -0.114,
+          "cpoe": -3.3,
+          "int_rate": 0.031,
+          "sack_rate_taken": 0.093,
+          "rush_epa_per_carry": 0.035,
+          "explosive_rate": 0.052,
+          "def_epa_per_play": -0.03,
           "def_sack_rate": 0.033,
-          "def_int_rate": 0.023,
-          "def_yards_per_play": 5.56,
+          "def_int_rate": 0.022,
+          "def_yards_per_play": 5.77,
           "_z": {
-            "qb": -1.2155630673629194,
-            "off": -0.6704336297148408,
-            "def": 0.7982677419974075
+            "qb": -1.2274549535085408,
+            "off": -0.5806727571588952,
+            "def": 0.4932155126700431
           }
         }
       },
@@ -9093,11 +9111,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.256,
-        "away_attack": -1.094,
-        "qb_edge_home": 0.339,
-        "turnover_edge_home": 0.79,
-        "net_home": 0.711
+        "home_attack": -0.214,
+        "away_attack": -0.946,
+        "qb_edge_home": 0.33,
+        "turnover_edge_home": 0.64,
+        "net_home": 0.622
       }
     }
   },
@@ -10240,11 +10258,11 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "WAS",
-        "prob": 0.585,
+        "prob": 0.586,
         "market_prob": 0.7,
         "price": -268,
         "call": "too_close_to_call",
@@ -10252,7 +10270,7 @@
           "ml": {
             "call": null,
             "team": "WAS",
-            "prob": 0.585,
+            "prob": 0.586,
             "price": -268,
             "pass": "WAS 59%, under 60%",
             "short": "under 60%"
@@ -10260,8 +10278,8 @@
           "spread": {
             "call": null,
             "gap": 2.8,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
@@ -10284,7 +10302,7 @@
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.415,
+            "home_prob": 0.414,
             "margin": -2.7
           },
           "elo": {
@@ -10307,10 +10325,10 @@
           "team": "WAS",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 234,
-          "rate": 7,
-          "volume": 30.2,
-          "adj": 1.15,
+          "projection": 221,
+          "rate": 6.9,
+          "volume": 29.6,
+          "adj": 1.1,
           "games_played": 9
         },
         {
@@ -10318,10 +10336,10 @@
           "team": "WAS",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 55,
-          "rate": 4.1,
+          "projection": 50,
+          "rate": 4.2,
           "volume": 12.1,
-          "adj": 1.07,
+          "adj": 0.9890000000000001,
           "games_played": 7
         },
         {
@@ -10329,10 +10347,10 @@
           "team": "WAS",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 32,
+          "projection": 29,
           "rate": 4.2,
           "volume": 6.9,
-          "adj": 1.07,
+          "adj": 0.9890000000000001,
           "games_played": 10
         },
         {
@@ -10340,10 +10358,10 @@
           "team": "WAS",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 64,
-          "rate": 7.9,
+          "projection": 58,
+          "rate": 8,
           "volume": 6.6,
-          "adj": 1.15,
+          "adj": 1.1,
           "games_played": 10
         },
         {
@@ -10351,10 +10369,10 @@
           "team": "WAS",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 70,
-          "rate": 11.8,
-          "volume": 4.9,
-          "adj": 1.15,
+          "projection": 42,
+          "rate": 8.2,
+          "volume": 4.6,
+          "adj": 1.1,
           "games_played": 11
         },
         {
@@ -10362,10 +10380,10 @@
           "team": "WAS",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 39,
-          "rate": 9.3,
+          "projection": 32,
+          "rate": 8.7,
           "volume": 3.3,
-          "adj": 1.15,
+          "adj": 1.1,
           "games_played": 9
         },
         {
@@ -10373,10 +10391,10 @@
           "team": "TEN",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 206,
-          "rate": 6.2,
-          "volume": 32.3,
-          "adj": 1.065,
+          "projection": 203,
+          "rate": 6.1,
+          "volume": 32.5,
+          "adj": 1.044,
           "games_played": 11
         },
         {
@@ -10384,10 +10402,10 @@
           "team": "TEN",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 68,
+          "projection": 69,
           "rate": 4.5,
           "volume": 16.3,
-          "adj": 0.9179999999999999,
+          "adj": 0.9520000000000001,
           "games_played": 11
         },
         {
@@ -10395,10 +10413,10 @@
           "team": "TEN",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 10,
+          "projection": 12,
           "rate": 4.2,
-          "volume": 2.3,
-          "adj": 0.9179999999999999,
+          "volume": 3,
+          "adj": 0.9520000000000001,
           "games_played": 3
         },
         {
@@ -10406,10 +10424,10 @@
           "team": "TEN",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 93,
-          "rate": 10.9,
-          "volume": 7.7,
-          "adj": 1.065,
+          "projection": 63,
+          "rate": 8.8,
+          "volume": 6.9,
+          "adj": 1.044,
           "games_played": 9
         },
         {
@@ -10417,10 +10435,10 @@
           "team": "TEN",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 42,
-          "rate": 8.4,
+          "projection": 32,
+          "rate": 7.2,
           "volume": 4.3,
-          "adj": 1.065,
+          "adj": 1.044,
           "games_played": 11
         },
         {
@@ -10428,10 +10446,10 @@
           "team": "TEN",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 24,
-          "rate": 6,
+          "projection": 23,
+          "rate": 7,
           "volume": 3.1,
-          "adj": 1.065,
+          "adj": 1.044,
           "games_played": 11
         }
       ]
@@ -10486,10 +10504,10 @@
         "away": {
           "team": "WAS",
           "games": 11,
-          "qb_rating": 51,
-          "off_rating": 51.2,
+          "qb_rating": 50.9,
+          "off_rating": 51,
           "def_rating": 42.4,
-          "overall": 46.8,
+          "overall": 46.7,
           "ints_thrown_pg": 0.36,
           "ints_caught_pg": 0.91,
           "fum_lost_pg": 0.27,
@@ -10508,18 +10526,18 @@
           "def_int_rate": 0.012,
           "def_yards_per_play": 5.74,
           "_z": {
-            "qb": 0.0644529580862043,
-            "off": 0.08155732374819677,
-            "def": -0.5097292830890067
+            "qb": 0.05903772590539853,
+            "off": 0.06968147379055525,
+            "def": -0.5096860155031926
           }
         },
         "home": {
           "team": "TEN",
           "games": 11,
-          "qb_rating": 41.3,
-          "off_rating": 40.1,
-          "def_rating": 29,
-          "overall": 34.5,
+          "qb_rating": 41.2,
+          "off_rating": 39.9,
+          "def_rating": 28.9,
+          "overall": 34.4,
           "ints_thrown_pg": 0.55,
           "ints_caught_pg": 0.82,
           "fum_lost_pg": 0.55,
@@ -10538,9 +10556,9 @@
           "def_int_rate": 0.011,
           "def_yards_per_play": 6.18,
           "_z": {
-            "qb": -0.5806322003456889,
-            "off": -0.6613503855153374,
-            "def": -1.3996233985820563
+            "qb": -0.5860206680195079,
+            "off": -0.6729035483744641,
+            "def": -1.4085854557070092
           }
         }
       },
@@ -10607,11 +10625,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.076,
-        "away_attack": 0.741,
+        "home_attack": -0.082,
+        "away_attack": 0.739,
         "qb_edge_home": -0.645,
         "turnover_edge_home": -1.18,
-        "net_home": -0.826
+        "net_home": -0.829
       }
     }
   },
@@ -11771,7 +11789,7 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "PHI",
@@ -11790,33 +11808,33 @@
           },
           "spread": {
             "call": null,
-            "gap": 4.2,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "gap": 4.1,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 40.1,
+            "proj": 40,
             "line": 38.5,
-            "gap": 1.6,
+            "gap": 1.5,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 40.1,
+        "proj_total": 40,
         "total_line": 38.5,
         "total_side": null,
-        "proj_spread": -0.3,
+        "proj_spread": -0.4,
         "spread_line": -4.5,
         "spread_side": null,
-        "exp_margin": -0.3,
+        "exp_margin": -0.4,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
             "home_prob": 0.48,
-            "margin": -0.3
+            "margin": -0.4
           },
           "elo": {
             "home_prob": 0.511,
@@ -11838,10 +11856,10 @@
           "team": "PHI",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 215,
-          "rate": 7.3,
-          "volume": 29.8,
-          "adj": 1.024,
+          "projection": 214,
+          "rate": 7.2,
+          "volume": 30.3,
+          "adj": 1.002,
           "games_played": 3
         },
         {
@@ -11849,10 +11867,10 @@
           "team": "PHI",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 48,
-          "rate": 4.1,
+          "projection": 41,
+          "rate": 4.2,
           "volume": 10.2,
-          "adj": 1.114,
+          "adj": 0.972,
           "games_played": 9
         },
         {
@@ -11860,10 +11878,10 @@
           "team": "PHI",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 22,
-          "rate": 4.1,
+          "projection": 18,
+          "rate": 4.2,
           "volume": 4.5,
-          "adj": 1.114,
+          "adj": 0.972,
           "games_played": 7
         },
         {
@@ -11872,9 +11890,9 @@
           "depth": "WR1",
           "market": "WR_REC_YARDS",
           "projection": 84,
-          "rate": 7.9,
+          "rate": 8.4,
           "volume": 10,
-          "adj": 1.024,
+          "adj": 1.002,
           "games_played": 6
         },
         {
@@ -11882,10 +11900,10 @@
           "team": "PHI",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 36,
-          "rate": 5.6,
-          "volume": 5.6,
-          "adj": 1.024,
+          "projection": 34,
+          "rate": 6.5,
+          "volume": 5.2,
+          "adj": 1.002,
           "games_played": 11
         },
         {
@@ -11893,10 +11911,10 @@
           "team": "PHI",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 26,
-          "rate": 7,
+          "projection": 24,
+          "rate": 7.6,
           "volume": 3.1,
-          "adj": 1.024,
+          "adj": 1.002,
           "games_played": 11
         },
         {
@@ -11904,10 +11922,10 @@
           "team": "ARI",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 181,
-          "rate": 6.8,
-          "volume": 27,
-          "adj": 1.023,
+          "projection": 198,
+          "rate": 6.9,
+          "volume": 28.8,
+          "adj": 1.0190000000000001,
           "games_played": 1
         },
         {
@@ -11915,10 +11933,10 @@
           "team": "ARI",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 40,
+          "projection": 38,
           "rate": 4,
           "volume": 9.8,
-          "adj": 0.9840000000000001,
+          "adj": 0.977,
           "games_played": 12
         },
         {
@@ -11926,10 +11944,10 @@
           "team": "ARI",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 29,
+          "projection": 27,
           "rate": 4.4,
           "volume": 6.3,
-          "adj": 0.9840000000000001,
+          "adj": 0.977,
           "games_played": 8
         },
         {
@@ -11937,10 +11955,10 @@
           "team": "ARI",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 51,
-          "rate": 7.6,
-          "volume": 6,
-          "adj": 1.023,
+          "projection": 38,
+          "rate": 7.5,
+          "volume": 5,
+          "adj": 1.0190000000000001,
           "games_played": 3
         },
         {
@@ -11948,10 +11966,10 @@
           "team": "ARI",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 17,
-          "rate": 4,
-          "volume": 3.3,
-          "adj": 1.023,
+          "projection": 27,
+          "rate": 7.5,
+          "volume": 3.5,
+          "adj": 1.0190000000000001,
           "games_played": 3
         },
         {
@@ -11959,10 +11977,10 @@
           "team": "ARI",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 18,
-          "rate": 5.3,
+          "projection": 22,
+          "rate": 8.1,
           "volume": 2.7,
-          "adj": 1.023,
+          "adj": 1.0190000000000001,
           "games_played": 3
         }
       ]
@@ -12017,10 +12035,10 @@
         "away": {
           "team": "PHI",
           "games": 11,
-          "qb_rating": 42,
-          "off_rating": 38.6,
-          "def_rating": 44.5,
-          "overall": 41.5,
+          "qb_rating": 41.9,
+          "off_rating": 38.5,
+          "def_rating": 44.4,
+          "overall": 41.4,
           "ints_thrown_pg": 0.64,
           "ints_caught_pg": 0.36,
           "fum_lost_pg": 0.27,
@@ -12039,18 +12057,18 @@
           "def_int_rate": 0.007,
           "def_yards_per_play": 5.45,
           "_z": {
-            "qb": -0.5331989782557522,
-            "off": -0.7597933699275315,
-            "def": -0.36814264310763223
+            "qb": -0.5383876491058612,
+            "off": -0.7695964728476766,
+            "def": -0.3713940564077177
           }
         },
         "home": {
           "team": "ARI",
           "games": 12,
-          "qb_rating": 41.7,
-          "off_rating": 38.9,
-          "def_rating": 32.9,
-          "overall": 35.9,
+          "qb_rating": 41.6,
+          "off_rating": 38.7,
+          "def_rating": 32.7,
+          "overall": 35.7,
           "ints_thrown_pg": 1.08,
           "ints_caught_pg": 0.42,
           "fum_lost_pg": 0.17,
@@ -12069,9 +12087,9 @@
           "def_int_rate": 0.007,
           "def_yards_per_play": 5.77,
           "_z": {
-            "qb": -0.5545937737239262,
-            "off": -0.7427049080686016,
-            "def": -1.1433237500214146
+            "qb": -0.55874586107609,
+            "off": -0.7528431653776361,
+            "def": -1.1558457068187986
           }
         }
       },
@@ -12138,11 +12156,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.187,
-        "away_attack": 0.192,
-        "qb_edge_home": -0.021,
+        "home_attack": -0.191,
+        "away_attack": 0.193,
+        "qb_edge_home": -0.02,
         "turnover_edge_home": -0.35,
-        "net_home": -0.289
+        "net_home": -0.292
       }
     }
   },
@@ -12161,8 +12179,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 820,
-    "home_moneyline": -1380,
+    "away_moneyline": 810,
+    "home_moneyline": -1340,
     "spread_line": 14.5,
     "total_line": 35.5,
     "away_qb_name": "Kyle McCord",
@@ -12206,7 +12224,7 @@
             "total_td": 2,
             "scrim_td": 1,
             "epa": -37.6,
-            "leo_rating": 29
+            "leo_rating": 29.1
           },
           "rb1": {
             "name": "Ollie Gordon II",
@@ -13285,28 +13303,28 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "DEN",
         "prob": 0.74,
-        "market_prob": 0.896,
-        "price": -1380,
+        "market_prob": 0.894,
+        "price": -1340,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "DEN",
             "prob": 0.74,
-            "price": -1380,
-            "pass": "DEN -1380, too expensive (limit -230)",
-            "short": "DEN -1380, past -230"
+            "price": -1340,
+            "pass": "DEN -1340, too expensive (limit -230)",
+            "short": "DEN -1340, past -230"
           },
           "spread": {
             "call": null,
-            "gap": -5.5,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "gap": -5.4,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
@@ -13322,15 +13340,15 @@
         "proj_total": 38.8,
         "total_line": 35.5,
         "total_side": null,
-        "proj_spread": 9,
+        "proj_spread": 9.1,
         "spread_line": 14.5,
         "spread_side": null,
-        "exp_margin": 9,
+        "exp_margin": 9.1,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
             "home_prob": 0.74,
-            "margin": 9
+            "margin": 9.1
           },
           "elo": {
             "home_prob": 0.815,
@@ -13342,7 +13360,7 @@
           },
           "ensemble": {
             "home_prob": 0.766,
-            "margin": 9.6
+            "margin": 9.7
           }
         }
       },
@@ -13352,10 +13370,10 @@
           "team": "MIA",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 188,
-          "rate": 5.8,
-          "volume": 33.6,
-          "adj": 1.003,
+          "projection": 201,
+          "rate": 6.1,
+          "volume": 33,
+          "adj": 1.0170000000000001,
           "games_played": 3
         },
         {
@@ -13363,10 +13381,10 @@
           "team": "MIA",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 65,
+          "projection": 64,
           "rate": 4.3,
           "volume": 14,
-          "adj": 1.056,
+          "adj": 1.062,
           "games_played": 10
         },
         {
@@ -13374,10 +13392,10 @@
           "team": "MIA",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 16,
-          "rate": 3.6,
+          "projection": 15,
+          "rate": 3.7,
           "volume": 3.9,
-          "adj": 1.056,
+          "adj": 1.062,
           "games_played": 9
         },
         {
@@ -13385,10 +13403,10 @@
           "team": "MIA",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 52,
-          "rate": 7.3,
-          "volume": 6.6,
-          "adj": 1.003,
+          "projection": 49,
+          "rate": 8.2,
+          "volume": 5.9,
+          "adj": 1.0170000000000001,
           "games_played": 8
         },
         {
@@ -13396,10 +13414,10 @@
           "team": "MIA",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 49,
-          "rate": 8.9,
+          "projection": 35,
+          "rate": 6.9,
           "volume": 5,
-          "adj": 1.003,
+          "adj": 1.0170000000000001,
           "games_played": 11
         },
         {
@@ -13407,10 +13425,10 @@
           "team": "MIA",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 14,
-          "rate": 3,
+          "projection": 24,
+          "rate": 6.9,
           "volume": 3.4,
-          "adj": 1.003,
+          "adj": 1.0170000000000001,
           "games_played": 10
         },
         {
@@ -13418,10 +13436,10 @@
           "team": "DEN",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 188,
+          "projection": 195,
           "rate": 6,
-          "volume": 33.4,
-          "adj": 0.982,
+          "volume": 33.7,
+          "adj": 0.9840000000000001,
           "games_played": 11
         },
         {
@@ -13429,10 +13447,10 @@
           "team": "DEN",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 53,
-          "rate": 4.1,
-          "volume": 12.4,
-          "adj": 1.004,
+          "projection": 45,
+          "rate": 4.2,
+          "volume": 11.6,
+          "adj": 0.925,
           "games_played": 7
         },
         {
@@ -13440,10 +13458,10 @@
           "team": "DEN",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 10,
-          "rate": 4.3,
-          "volume": 1.9,
-          "adj": 1.004,
+          "projection": 11,
+          "rate": 4.4,
+          "volume": 2.7,
+          "adj": 0.925,
           "games_played": 4
         },
         {
@@ -13451,10 +13469,10 @@
           "team": "DEN",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 71,
-          "rate": 10.7,
+          "projection": 49,
+          "rate": 7.9,
           "volume": 6.4,
-          "adj": 0.982,
+          "adj": 0.9840000000000001,
           "games_played": 11
         },
         {
@@ -13462,10 +13480,10 @@
           "team": "DEN",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 21,
-          "rate": 3.1,
+          "projection": 38,
+          "rate": 7,
           "volume": 5.5,
-          "adj": 0.982,
+          "adj": 0.9840000000000001,
           "games_played": 11
         },
         {
@@ -13473,10 +13491,10 @@
           "team": "DEN",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 36,
-          "rate": 9,
+          "projection": 29,
+          "rate": 8.1,
           "volume": 3.6,
-          "adj": 0.982,
+          "adj": 0.9840000000000001,
           "games_played": 7
         }
       ]
@@ -13532,9 +13550,9 @@
           "team": "MIA",
           "games": 11,
           "qb_rating": 31.1,
-          "off_rating": 37.2,
-          "def_rating": 37.8,
-          "overall": 37.5,
+          "off_rating": 37,
+          "def_rating": 37.7,
+          "overall": 37.4,
           "ints_thrown_pg": 0.82,
           "ints_caught_pg": 0.82,
           "fum_lost_pg": 0.45,
@@ -13553,18 +13571,18 @@
           "def_int_rate": 0.012,
           "def_yards_per_play": 5.77,
           "_z": {
-            "qb": -1.2584946806347066,
-            "off": -0.856512681976539,
-            "def": -0.8146699034558675
+            "qb": -1.2620621550533313,
+            "off": -0.8664856770735767,
+            "def": -0.8186444450588798
           }
         },
         "home": {
           "team": "DEN",
           "games": 11,
-          "qb_rating": 46.1,
-          "off_rating": 44,
-          "def_rating": 59.3,
-          "overall": 51.6,
+          "qb_rating": 46,
+          "off_rating": 43.8,
+          "def_rating": 59.5,
+          "overall": 51.7,
           "ints_thrown_pg": 0.64,
           "ints_caught_pg": 0.82,
           "fum_lost_pg": 0.27,
@@ -13583,9 +13601,9 @@
           "def_int_rate": 0.012,
           "def_yards_per_play": 5.35,
           "_z": {
-            "qb": -0.26274241464473636,
-            "off": -0.4025995838083371,
-            "def": 0.6177310514671391
+            "qb": -0.2683738369128531,
+            "off": -0.41339305780232494,
+            "def": 0.6337136305324307
           }
         }
       },
@@ -13652,11 +13670,11 @@
         }
       },
       "h2h": {
-        "home_attack": 0.206,
-        "away_attack": -0.737,
-        "qb_edge_home": 0.996,
+        "home_attack": 0.203,
+        "away_attack": -0.75,
+        "qb_edge_home": 0.994,
         "turnover_edge_home": 0.64,
-        "net_home": 0.913
+        "net_home": 0.919
       }
     }
   },
@@ -13675,10 +13693,10 @@
     "roof": "dome",
     "surface": "sportturf",
     "div_game": false,
-    "away_moneyline": null,
-    "home_moneyline": null,
-    "spread_line": null,
-    "total_line": null,
+    "away_moneyline": 252,
+    "home_moneyline": -311,
+    "spread_line": 6.5,
+    "total_line": 43.5,
     "away_qb_name": "Bryce Young",
     "home_qb_name": "Kirk Cousins",
     "listed_qb": {
@@ -13694,20 +13712,20 @@
           "qb": {
             "name": "Bryce Young",
             "pos": "QB",
-            "games": 10,
-            "att": 368,
-            "cmp": 225,
-            "comp_pct": 61.1,
-            "pass_yds": 2651,
-            "pass_ypg": 265.1,
-            "pass_td": 18,
+            "games": 11,
+            "att": 397,
+            "cmp": 247,
+            "comp_pct": 62.2,
+            "pass_yds": 2955,
+            "pass_ypg": 268.6,
+            "pass_td": 20,
             "ints": 7,
-            "ypa": 7.2,
-            "sacks": 32,
-            "td_int": 2.57,
+            "ypa": 7.4,
+            "sacks": 34,
+            "td_int": 2.86,
             "car": 14,
             "rush_yds": 46,
-            "rush_ypg": 4.6,
+            "rush_ypg": 4.2,
             "rush_td": 1,
             "ypc": 3.3,
             "tgt": 0,
@@ -13717,15 +13735,15 @@
             "rec_td": 0,
             "ypr": null,
             "catch_pct": null,
-            "total_td": 19,
+            "total_td": 21,
             "scrim_td": 1,
-            "epa": 11.2,
-            "leo_rating": 60.1
+            "epa": 19.7,
+            "leo_rating": 62.7
           },
           "rb1": {
             "name": "Chuba Hubbard",
             "pos": "RB",
-            "games": 10,
+            "games": 11,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -13736,26 +13754,26 @@
             "ypa": null,
             "sacks": 0,
             "td_int": 0,
-            "car": 188,
-            "rush_yds": 831,
-            "rush_ypg": 83.1,
-            "rush_td": 9,
-            "ypc": 4.4,
-            "tgt": 36,
-            "rec": 31,
-            "rec_yds": 247,
-            "rec_ypg": 24.7,
+            "car": 213,
+            "rush_yds": 1029,
+            "rush_ypg": 93.5,
+            "rush_td": 12,
+            "ypc": 4.8,
+            "tgt": 41,
+            "rec": 35,
+            "rec_yds": 269,
+            "rec_ypg": 24.5,
             "rec_td": 2,
-            "ypr": 8,
-            "catch_pct": 86.1,
-            "total_td": 11,
-            "scrim_td": 11,
-            "epa": 30.5
+            "ypr": 7.7,
+            "catch_pct": 85.4,
+            "total_td": 14,
+            "scrim_td": 14,
+            "epa": 39.6
           },
           "rb2": {
             "name": "Trevor Etienne",
             "pos": "RB",
-            "games": 6,
+            "games": 7,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -13766,26 +13784,26 @@
             "ypa": null,
             "sacks": 0,
             "td_int": 0,
-            "car": 19,
-            "rush_yds": 45,
-            "rush_ypg": 7.5,
+            "car": 21,
+            "rush_yds": 42,
+            "rush_ypg": 6,
             "rush_td": 0,
-            "ypc": 2.4,
+            "ypc": 2,
             "tgt": 5,
             "rec": 5,
             "rec_yds": 33,
-            "rec_ypg": 5.5,
+            "rec_ypg": 4.7,
             "rec_td": 0,
             "ypr": 6.6,
             "catch_pct": 100,
             "total_td": 0,
             "scrim_td": 0,
-            "epa": -4.4
+            "epa": -5.5
           },
           "wr1": {
             "name": "Tetairoa McMillan",
             "pos": "WR",
-            "games": 10,
+            "games": 11,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -13801,21 +13819,21 @@
             "rush_ypg": 0,
             "rush_td": 0,
             "ypc": null,
-            "tgt": 87,
-            "rec": 55,
-            "rec_yds": 731,
-            "rec_ypg": 73.1,
+            "tgt": 93,
+            "rec": 61,
+            "rec_yds": 808,
+            "rec_ypg": 73.5,
             "rec_td": 4,
-            "ypr": 13.3,
-            "catch_pct": 63.2,
+            "ypr": 13.2,
+            "catch_pct": 65.6,
             "total_td": 4,
             "scrim_td": 4,
-            "epa": 20.4
+            "epa": 25.9
           },
           "wr2": {
             "name": "Jalen Coker",
             "pos": "WR",
-            "games": 9,
+            "games": 10,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -13831,21 +13849,21 @@
             "rush_ypg": 0,
             "rush_td": 0,
             "ypc": 0,
-            "tgt": 60,
-            "rec": 35,
-            "rec_yds": 440,
-            "rec_ypg": 48.9,
-            "rec_td": 3,
-            "ypr": 12.6,
-            "catch_pct": 58.3,
-            "total_td": 3,
-            "scrim_td": 3,
-            "epa": 0.8
+            "tgt": 67,
+            "rec": 41,
+            "rec_yds": 602,
+            "rec_ypg": 60.2,
+            "rec_td": 4,
+            "ypr": 14.7,
+            "catch_pct": 61.2,
+            "total_td": 4,
+            "scrim_td": 4,
+            "epa": 7.7
           },
           "te": {
             "name": "Darren Waller",
             "pos": "TE",
-            "games": 10,
+            "games": 11,
             "att": 0,
             "cmp": 0,
             "comp_pct": null,
@@ -13861,25 +13879,25 @@
             "rush_ypg": 0,
             "rush_td": 0,
             "ypc": null,
-            "tgt": 42,
-            "rec": 28,
-            "rec_yds": 365,
-            "rec_ypg": 36.5,
+            "tgt": 45,
+            "rec": 29,
+            "rec_yds": 379,
+            "rec_ypg": 34.5,
             "rec_td": 4,
-            "ypr": 13,
-            "catch_pct": 66.7,
+            "ypr": 13.1,
+            "catch_pct": 64.4,
             "total_td": 4,
             "scrim_td": 4,
-            "epa": 15.6
+            "epa": 14.5
           },
           "top_scorers": [
             {
               "name": "Chuba Hubbard",
               "pos": "RB",
-              "tds": 11,
-              "rush_td": 9,
+              "tds": 14,
+              "rush_td": 12,
               "rec_td": 2,
-              "games": 10
+              "games": 11
             },
             {
               "name": "Darren Waller",
@@ -13887,10 +13905,10 @@
               "tds": 4,
               "rush_td": 0,
               "rec_td": 4,
-              "games": 10
+              "games": 11
             },
             {
-              "name": "Tetairoa McMillan",
+              "name": "Jalen Coker",
               "pos": "WR",
               "tds": 4,
               "rush_td": 0,
@@ -13899,32 +13917,32 @@
             }
           ],
           "team_totals": {
-            "games": 376,
-            "att": 373,
-            "cmp": 228,
-            "comp_pct": 61.1,
-            "pass_yds": 2698,
-            "pass_ypg": 7.2,
-            "pass_td": 18,
+            "games": 412,
+            "att": 402,
+            "cmp": 250,
+            "comp_pct": 62.2,
+            "pass_yds": 3002,
+            "pass_ypg": 7.3,
+            "pass_td": 20,
             "ints": 7,
-            "ypa": 7.2,
-            "sacks": 32,
-            "td_int": 2.57,
-            "car": 256,
-            "rush_yds": 1054,
-            "rush_ypg": 2.8,
-            "rush_td": 11,
-            "ypc": 4.1,
-            "tgt": 342,
-            "rec": 228,
-            "rec_yds": 2698,
-            "rec_ypg": 7.2,
-            "rec_td": 18,
-            "ypr": 11.8,
-            "catch_pct": 66.7,
-            "total_td": 47,
-            "scrim_td": 29,
-            "epa": 90.7
+            "ypa": 7.5,
+            "sacks": 34,
+            "td_int": 2.86,
+            "car": 283,
+            "rush_yds": 1249,
+            "rush_ypg": 3,
+            "rush_td": 14,
+            "ypc": 4.4,
+            "tgt": 370,
+            "rec": 250,
+            "rec_yds": 3002,
+            "rec_ypg": 7.3,
+            "rec_td": 20,
+            "ypr": 12,
+            "catch_pct": 67.6,
+            "total_td": 54,
+            "scrim_td": 34,
+            "epa": 118.4
           }
         },
         "qb_change": null,
@@ -14166,32 +14184,32 @@
         },
         "team_offense": {
           "this_season": {
-            "games": 10,
-            "att": 373,
-            "cmp": 228,
-            "comp_pct": 61.1,
-            "pass_yds": 2698,
-            "pass_ypg": 269.8,
-            "pass_td": 18,
+            "games": 11,
+            "att": 402,
+            "cmp": 250,
+            "comp_pct": 62.2,
+            "pass_yds": 3002,
+            "pass_ypg": 272.9,
+            "pass_td": 20,
             "ints": 7,
-            "ypa": 7.2,
-            "sacks": 32,
-            "td_int": 2.57,
-            "car": 256,
-            "rush_yds": 1054,
-            "rush_ypg": 105.4,
-            "rush_td": 11,
-            "ypc": 4.1,
-            "tgt": 342,
-            "rec": 228,
-            "rec_yds": 2698,
-            "rec_ypg": 269.8,
-            "rec_td": 18,
-            "ypr": 11.8,
-            "catch_pct": 66.7,
-            "total_td": 47,
-            "scrim_td": 29,
-            "epa": 90.7
+            "ypa": 7.5,
+            "sacks": 34,
+            "td_int": 2.86,
+            "car": 283,
+            "rush_yds": 1249,
+            "rush_ypg": 113.5,
+            "rush_td": 14,
+            "ypc": 4.4,
+            "tgt": 370,
+            "rec": 250,
+            "rec_yds": 3002,
+            "rec_ypg": 272.9,
+            "rec_td": 20,
+            "ypr": 12,
+            "catch_pct": 67.6,
+            "total_td": 54,
+            "scrim_td": 34,
+            "epa": 118.4
           },
           "last_season": {
             "games": 18,
@@ -14224,12 +14242,12 @@
         },
         "team_defense": {
           "this_season": {
-            "games": 10,
-            "pass_ypg": 223.7,
-            "rush_ypg": 127.3,
-            "pass_td": 14,
-            "rush_td": 16,
-            "ints_forced": 7
+            "games": 11,
+            "pass_ypg": 232.7,
+            "rush_ypg": 130.6,
+            "pass_td": 15,
+            "rush_td": 18,
+            "ints_forced": 9
           },
           "last_season": {
             "games": 18,
@@ -14799,64 +14817,64 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "MIN",
-        "prob": 0.587,
-        "market_prob": null,
-        "price": null,
+        "prob": 0.549,
+        "market_prob": 0.727,
+        "price": -311,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "MIN",
-            "prob": 0.587,
-            "price": null,
-            "pass": "MIN 59%, under 60%",
+            "prob": 0.549,
+            "price": -311,
+            "pass": "MIN 55%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": null,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "gap": -3.6,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 46.3,
-            "line": null,
-            "gap": null,
+            "proj": 46.9,
+            "line": 43.5,
+            "gap": 3.4,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 46.3,
-        "total_line": null,
+        "proj_total": 46.9,
+        "total_line": 43.5,
         "total_side": null,
-        "proj_spread": 4.1,
-        "spread_line": null,
+        "proj_spread": 2.9,
+        "spread_line": 6.5,
         "spread_side": null,
-        "exp_margin": 4.1,
+        "exp_margin": 2.9,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.587,
-            "margin": 4.1
+            "home_prob": 0.549,
+            "margin": 2.9
           },
           "elo": {
-            "home_prob": 0.757,
-            "margin": 8.6
+            "home_prob": 0.69,
+            "margin": 6.1
           },
           "eff": {
-            "home_prob": 0.601,
-            "margin": 3.3
+            "home_prob": 0.584,
+            "margin": 2.8
           },
           "ensemble": {
-            "home_prob": 0.648,
-            "margin": 5.4
+            "home_prob": 0.608,
+            "margin": 3.9
           }
         }
       },
@@ -14866,66 +14884,66 @@
           "team": "CAR",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 227,
-          "rate": 7.1,
-          "volume": 35.6,
-          "adj": 0.9279999999999999,
-          "games_played": 10
+          "projection": 223,
+          "rate": 7.2,
+          "volume": 34.4,
+          "adj": 0.9229999999999999,
+          "games_played": 11
         },
         {
           "player": "Chuba Hubbard",
           "team": "CAR",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 79,
-          "rate": 4.2,
-          "volume": 18.1,
-          "adj": 1.0190000000000001,
-          "games_played": 10
+          "projection": 84,
+          "rate": 4.5,
+          "volume": 18.6,
+          "adj": 1.0090000000000001,
+          "games_played": 11
         },
         {
-          "player": "AJ Dillon",
+          "player": "Trevor Etienne",
           "team": "CAR",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 18,
-          "rate": 4.1,
-          "volume": 4.1,
-          "adj": 1.0190000000000001,
-          "games_played": 4
+          "projection": 11,
+          "rate": 4,
+          "volume": 2.7,
+          "adj": 1.0090000000000001,
+          "games_played": 7
         },
         {
           "player": "Tetairoa McMillan",
           "team": "CAR",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 62,
-          "rate": 7.6,
-          "volume": 8.3,
-          "adj": 0.9279999999999999,
-          "games_played": 10
+          "projection": 63,
+          "rate": 8.4,
+          "volume": 8.2,
+          "adj": 0.9229999999999999,
+          "games_played": 11
         },
         {
           "player": "Jalen Coker",
           "team": "CAR",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 32,
-          "rate": 5,
-          "volume": 6.1,
-          "adj": 0.9279999999999999,
-          "games_played": 9
+          "projection": 49,
+          "rate": 8.6,
+          "volume": 6.2,
+          "adj": 0.9229999999999999,
+          "games_played": 10
         },
         {
-          "player": "Xavier Legette",
+          "player": "John Metchie III",
           "team": "CAR",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 29,
-          "rate": 6.6,
-          "volume": 4.2,
-          "adj": 0.9279999999999999,
-          "games_played": 2
+          "projection": 19,
+          "rate": 6.8,
+          "volume": 3.1,
+          "adj": 0.9229999999999999,
+          "games_played": 10
         },
         {
           "player": "Kirk Cousins",
@@ -14934,8 +14952,8 @@
           "market": "QB_PASS_YARDS",
           "projection": 232,
           "rate": 7.1,
-          "volume": 33.9,
-          "adj": 0.99,
+          "volume": 33.6,
+          "adj": 0.9990000000000001,
           "games_played": 12
         },
         {
@@ -14943,10 +14961,10 @@
           "team": "MIN",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 55,
+          "projection": 61,
           "rate": 4.3,
           "volume": 12.8,
-          "adj": 0.973,
+          "adj": 1.12,
           "games_played": 11
         },
         {
@@ -14954,10 +14972,10 @@
           "team": "MIN",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 54,
+          "projection": 61,
           "rate": 4.4,
           "volume": 12.3,
-          "adj": 0.973,
+          "adj": 1.12,
           "games_played": 7
         },
         {
@@ -14965,10 +14983,10 @@
           "team": "MIN",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 68,
-          "rate": 7.5,
+          "projection": 64,
+          "rate": 7.4,
           "volume": 8.6,
-          "adj": 0.99,
+          "adj": 0.9990000000000001,
           "games_played": 10
         },
         {
@@ -14976,10 +14994,10 @@
           "team": "MIN",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 13,
-          "rate": 3.9,
+          "projection": 16,
+          "rate": 6.6,
           "volume": 2.4,
-          "adj": 0.99,
+          "adj": 0.9990000000000001,
           "games_played": 7
         },
         {
@@ -14987,10 +15005,10 @@
           "team": "MIN",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 20,
-          "rate": 5.7,
+          "projection": 21,
+          "rate": 7.1,
           "volume": 3,
-          "adj": 0.99,
+          "adj": 0.9990000000000001,
           "games_played": 8
         }
       ]
@@ -15002,19 +15020,19 @@
           "player": "Chuba Hubbard",
           "team": "CAR",
           "depth": "RB1",
-          "prob": 0.546
+          "prob": 0.624
         },
         {
           "player": "Tetairoa McMillan",
           "team": "CAR",
           "depth": "WR1",
-          "prob": 0.34
+          "prob": 0.331
         },
         {
           "player": "Jalen Coker",
           "team": "CAR",
           "depth": "WR2",
-          "prob": 0.213
+          "prob": 0.223
         }
       ],
       "MIN": [
@@ -15022,19 +15040,19 @@
           "player": "Justin Jefferson",
           "team": "MIN",
           "depth": "WR1",
-          "prob": 0.405
+          "prob": 0.401
         },
         {
           "player": "Aaron Jones",
           "team": "MIN",
           "depth": "RB1",
-          "prob": 0.362
+          "prob": 0.359
         },
         {
           "player": "T.J. Hockenson",
           "team": "MIN",
           "depth": "TE1",
-          "prob": 0.268
+          "prob": 0.265
         }
       ]
     },
@@ -15044,41 +15062,41 @@
       "this_season": {
         "away": {
           "team": "CAR",
-          "games": 10,
-          "qb_rating": 50.7,
-          "off_rating": 51.6,
-          "def_rating": 43,
-          "overall": 47.3,
-          "ints_thrown_pg": 0.7,
-          "ints_caught_pg": 0.7,
-          "fum_lost_pg": 0.3,
-          "fum_forced_pg": 0.8,
-          "takeaways_pg": 1.5,
-          "giveaways_pg": 1,
-          "turnover_diff_pg": 0.5,
-          "epa_per_dropback": 0.019,
-          "cpoe": 0.7,
-          "int_rate": 0.02,
+          "games": 11,
+          "qb_rating": 52.9,
+          "off_rating": 54.8,
+          "def_rating": 44.6,
+          "overall": 49.7,
+          "ints_thrown_pg": 0.64,
+          "ints_caught_pg": 0.82,
+          "fum_lost_pg": 0.27,
+          "fum_forced_pg": 0.91,
+          "takeaways_pg": 1.73,
+          "giveaways_pg": 0.91,
+          "turnover_diff_pg": 0.82,
+          "epa_per_dropback": 0.032,
+          "cpoe": 1.6,
+          "int_rate": 0.019,
           "sack_rate_taken": 0.074,
-          "rush_epa_per_carry": -0.012,
-          "explosive_rate": 0.059,
+          "rush_epa_per_carry": 0.009,
+          "explosive_rate": 0.061,
           "def_epa_per_play": 0.035,
-          "def_sack_rate": 0.026,
-          "def_int_rate": 0.012,
-          "def_yards_per_play": 5.52,
+          "def_sack_rate": 0.03,
+          "def_int_rate": 0.013,
+          "def_yards_per_play": 5.63,
           "_z": {
-            "qb": 0.04883767974500926,
-            "off": 0.10932791796078259,
-            "def": -0.46535669651535966
+            "qb": 0.1959583969203797,
+            "off": 0.32136573189444834,
+            "def": -0.3590645014682085
           }
         },
         "home": {
           "team": "MIN",
           "games": 11,
-          "qb_rating": 36.1,
-          "off_rating": 35.8,
-          "def_rating": 71.6,
-          "overall": 53.7,
+          "qb_rating": 36,
+          "off_rating": 35.7,
+          "def_rating": 72,
+          "overall": 53.9,
           "ints_thrown_pg": 0.73,
           "ints_caught_pg": 1.18,
           "fum_lost_pg": 0.36,
@@ -15097,9 +15115,9 @@
           "def_int_rate": 0.017,
           "def_yards_per_play": 5.19,
           "_z": {
-            "qb": -0.9299503697395658,
-            "off": -0.9454994127111352,
-            "def": 1.4373531793496095
+            "qb": -0.9335541711141432,
+            "off": -0.9543532401514443,
+            "def": 1.4691910868051687
           }
         }
       },
@@ -15166,11 +15184,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.24,
-        "away_attack": -0.664,
-        "qb_edge_home": -0.979,
-        "turnover_edge_home": 0.32,
-        "net_home": 0.073
+        "home_attack": -0.298,
+        "away_attack": -0.574,
+        "qb_edge_home": -1.13,
+        "turnover_edge_home": 0,
+        "net_home": -0.1
       }
     }
   },
@@ -15189,8 +15207,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": true,
-    "away_moneyline": -516,
-    "home_moneyline": 394,
+    "away_moneyline": -480,
+    "home_moneyline": 370,
     "spread_line": -9.5,
     "total_line": 42.5,
     "away_qb_name": "Josh Allen",
@@ -15234,7 +15252,7 @@
             "total_td": 25,
             "scrim_td": 11,
             "epa": 63.9,
-            "leo_rating": 64.1
+            "leo_rating": 64
           },
           "rb1": {
             "name": "James Cook",
@@ -16313,41 +16331,41 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "BUF",
-        "prob": 0.646,
-        "market_prob": 0.805,
-        "price": -516,
+        "prob": 0.645,
+        "market_prob": 0.795,
+        "price": -480,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "BUF",
-            "prob": 0.646,
-            "price": -516,
-            "pass": "BUF -516, too expensive (limit -230)",
-            "short": "BUF -516, past -230"
+            "prob": 0.645,
+            "price": -480,
+            "pass": "BUF -480, too expensive (limit -230)",
+            "short": "BUF -480, past -230"
           },
           "spread": {
             "call": null,
             "gap": 5.4,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 46,
+            "proj": 45.9,
             "line": 42.5,
-            "gap": 3.5,
+            "gap": 3.4,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 46,
+        "proj_total": 45.9,
         "total_line": 42.5,
         "total_side": null,
         "proj_spread": -4.1,
@@ -16357,7 +16375,7 @@
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.354,
+            "home_prob": 0.355,
             "margin": -4.1
           },
           "elo": {
@@ -16369,7 +16387,7 @@
             "margin": -3.7
           },
           "ensemble": {
-            "home_prob": 0.329,
+            "home_prob": 0.33,
             "margin": -5.4
           }
         }
@@ -16380,10 +16398,10 @@
           "team": "BUF",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 258,
-          "rate": 8.1,
-          "volume": 29.3,
-          "adj": 1.124,
+          "projection": 238,
+          "rate": 8,
+          "volume": 29.2,
+          "adj": 1.033,
           "games_played": 11
         },
         {
@@ -16391,10 +16409,10 @@
           "team": "BUF",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 125,
+          "projection": 105,
           "rate": 5,
           "volume": 21.6,
-          "adj": 1.15,
+          "adj": 0.9840000000000001,
           "games_played": 11
         },
         {
@@ -16402,10 +16420,10 @@
           "team": "BUF",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 13,
+          "projection": 10,
           "rate": 4.5,
           "volume": 2.2,
-          "adj": 1.15,
+          "adj": 0.9840000000000001,
           "games_played": 10
         },
         {
@@ -16413,10 +16431,10 @@
           "team": "BUF",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 55,
-          "rate": 8.3,
+          "projection": 48,
+          "rate": 8.4,
           "volume": 5.5,
-          "adj": 1.124,
+          "adj": 1.033,
           "games_played": 9
         },
         {
@@ -16424,10 +16442,10 @@
           "team": "BUF",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 60,
-          "rate": 9.1,
+          "projection": 47,
+          "rate": 8.2,
           "volume": 5.6,
-          "adj": 1.124,
+          "adj": 1.033,
           "games_played": 11
         },
         {
@@ -16435,10 +16453,10 @@
           "team": "BUF",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 22,
-          "rate": 4.2,
+          "projection": 32,
+          "rate": 7.8,
           "volume": 4,
-          "adj": 1.124,
+          "adj": 1.033,
           "games_played": 11
         },
         {
@@ -16446,10 +16464,10 @@
           "team": "NE",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 109,
-          "rate": 6.5,
-          "volume": 19.5,
-          "adj": 0.9159999999999999,
+          "projection": 146,
+          "rate": 6.7,
+          "volume": 22.5,
+          "adj": 1.003,
           "games_played": 4
         },
         {
@@ -16457,10 +16475,10 @@
           "team": "NE",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 42,
-          "rate": 4.1,
+          "projection": 46,
+          "rate": 4.2,
           "volume": 11.3,
-          "adj": 0.8740000000000001,
+          "adj": 0.97,
           "games_played": 11
         },
         {
@@ -16468,10 +16486,10 @@
           "team": "NE",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 25,
+          "projection": 26,
           "rate": 4.4,
           "volume": 6,
-          "adj": 0.8740000000000001,
+          "adj": 0.97,
           "games_played": 11
         },
         {
@@ -16479,10 +16497,10 @@
           "team": "NE",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 42,
-          "rate": 8.7,
+          "projection": 41,
+          "rate": 8.6,
           "volume": 4.8,
-          "adj": 0.9159999999999999,
+          "adj": 1.003,
           "games_played": 7
         },
         {
@@ -16490,10 +16508,10 @@
           "team": "NE",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 32,
-          "rate": 7.1,
+          "projection": 37,
+          "rate": 8.6,
           "volume": 4.3,
-          "adj": 0.9159999999999999,
+          "adj": 1.003,
           "games_played": 11
         },
         {
@@ -16501,10 +16519,10 @@
           "team": "NE",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 15,
-          "rate": 5.7,
+          "projection": 18,
+          "rate": 8,
           "volume": 2.2,
-          "adj": 0.9159999999999999,
+          "adj": 1.003,
           "games_played": 9
         }
       ]
@@ -16560,8 +16578,8 @@
           "team": "BUF",
           "games": 11,
           "qb_rating": 56.3,
-          "off_rating": 66.4,
-          "def_rating": 54.9,
+          "off_rating": 66.2,
+          "def_rating": 55,
           "overall": 60.6,
           "ints_thrown_pg": 1,
           "ints_caught_pg": 0.73,
@@ -16581,17 +16599,17 @@
           "def_int_rate": 0.013,
           "def_yards_per_play": 5.36,
           "_z": {
-            "qb": 0.42161581792793823,
-            "off": 1.0927333500666425,
-            "def": 0.3248507224449954
+            "qb": 0.418690934335441,
+            "off": 1.0792224721415427,
+            "def": 0.3335222607719009
           }
         },
         "home": {
           "team": "NE",
           "games": 11,
           "qb_rating": 60.5,
-          "off_rating": 56.3,
-          "def_rating": 50.4,
+          "off_rating": 56.2,
+          "def_rating": 50.5,
           "overall": 53.4,
           "ints_thrown_pg": 1.18,
           "ints_caught_pg": 0.73,
@@ -16611,9 +16629,9 @@
           "def_int_rate": 0.012,
           "def_yards_per_play": 5.66,
           "_z": {
-            "qb": 0.6998969151391803,
-            "off": 0.4230060358371465,
-            "def": 0.02758608160317174
+            "qb": 0.6974343790321097,
+            "off": 0.4144260133456563,
+            "def": 0.036551427099277556
           }
         }
       },
@@ -16680,11 +16698,11 @@
         }
       },
       "h2h": {
-        "home_attack": 0.049,
-        "away_attack": 0.533,
-        "qb_edge_home": 0.278,
+        "home_attack": 0.04,
+        "away_attack": 0.521,
+        "qb_edge_home": 0.279,
         "turnover_edge_home": -0.27,
-        "net_home": -0.271
+        "net_home": -0.269
       }
     }
   },
@@ -16703,9 +16721,9 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -151,
-    "home_moneyline": 128,
-    "spread_line": -3,
+    "away_moneyline": -147,
+    "home_moneyline": 125,
+    "spread_line": -2.5,
     "total_line": 40.5,
     "away_qb_name": "C.J. Stroud",
     "home_qb_name": "Mason Rudolph",
@@ -17301,7 +17319,7 @@
             "total_td": 1,
             "scrim_td": 0,
             "epa": -2.7,
-            "leo_rating": 51.8
+            "leo_rating": 51.7
           },
           "rb1": {
             "name": "Jaylen Warren",
@@ -17827,28 +17845,28 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-01T03:17:57.560Z",
+      "captured_at": "2026-12-01T10:55:06.360Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "HOU",
         "prob": 0.532,
-        "market_prob": 0.578,
-        "price": -151,
+        "market_prob": 0.572,
+        "price": -147,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "HOU",
             "prob": 0.532,
-            "price": -151,
+            "price": -147,
             "pass": "HOU 53%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": 3,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "gap": 2.4,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
           },
           "total": {
             "call": null,
@@ -17864,15 +17882,15 @@
         "proj_total": 43.2,
         "total_line": 40.5,
         "total_side": null,
-        "proj_spread": 0,
-        "spread_line": -3,
+        "proj_spread": -0.1,
+        "spread_line": -2.5,
         "spread_side": null,
-        "exp_margin": 0,
+        "exp_margin": -0.1,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
             "home_prob": 0.468,
-            "margin": 0
+            "margin": -0.1
           },
           "elo": {
             "home_prob": 0.594,
@@ -17884,7 +17902,7 @@
           },
           "ensemble": {
             "home_prob": 0.509,
-            "margin": 0.6
+            "margin": 0.5
           }
         }
       },
@@ -17894,10 +17912,10 @@
           "team": "HOU",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 265,
+          "projection": 260,
           "rate": 7.6,
-          "volume": 34.8,
-          "adj": 1.024,
+          "volume": 34.4,
+          "adj": 1.016,
           "games_played": 11
         },
         {
@@ -17905,10 +17923,10 @@
           "team": "HOU",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 44,
-          "rate": 3.9,
+          "projection": 45,
+          "rate": 4,
           "volume": 12.7,
-          "adj": 0.85,
+          "adj": 0.888,
           "games_played": 7
         },
         {
@@ -17916,10 +17934,10 @@
           "team": "HOU",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 40,
-          "rate": 3.7,
+          "projection": 41,
+          "rate": 3.8,
           "volume": 12,
-          "adj": 0.85,
+          "adj": 0.888,
           "games_played": 10
         },
         {
@@ -17927,10 +17945,10 @@
           "team": "HOU",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 84,
-          "rate": 10.1,
+          "projection": 72,
+          "rate": 9,
           "volume": 7.8,
-          "adj": 1.024,
+          "adj": 1.016,
           "games_played": 9
         },
         {
@@ -17938,10 +17956,10 @@
           "team": "HOU",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 31,
-          "rate": 5.3,
+          "projection": 36,
+          "rate": 7,
           "volume": 5.1,
-          "adj": 1.024,
+          "adj": 1.016,
           "games_played": 11
         },
         {
@@ -17949,10 +17967,10 @@
           "team": "HOU",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 57,
-          "rate": 10.7,
-          "volume": 4.8,
-          "adj": 1.024,
+          "projection": 41,
+          "rate": 8.9,
+          "volume": 4.5,
+          "adj": 1.016,
           "games_played": 5
         },
         {
@@ -17960,10 +17978,10 @@
           "team": "PIT",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 94,
-          "rate": 7.2,
-          "volume": 13.7,
-          "adj": 1.028,
+          "projection": 129,
+          "rate": 7.1,
+          "volume": 18.1,
+          "adj": 1.037,
           "games_played": 4
         },
         {
@@ -17971,10 +17989,10 @@
           "team": "PIT",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 59,
+          "projection": 62,
           "rate": 4.7,
           "volume": 14,
-          "adj": 0.8690000000000001,
+          "adj": 0.937,
           "games_played": 11
         },
         {
@@ -17982,10 +18000,10 @@
           "team": "PIT",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 35,
-          "rate": 4.6,
+          "projection": 36,
+          "rate": 4.5,
           "volume": 8.5,
-          "adj": 0.8690000000000001,
+          "adj": 0.937,
           "games_played": 8
         },
         {
@@ -17993,10 +18011,10 @@
           "team": "PIT",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 47,
-          "rate": 6,
+          "projection": 53,
+          "rate": 7.3,
           "volume": 7,
-          "adj": 1.028,
+          "adj": 1.037,
           "games_played": 11
         },
         {
@@ -18004,10 +18022,10 @@
           "team": "PIT",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 62,
-          "rate": 10,
-          "volume": 5.7,
-          "adj": 1.028,
+          "projection": 39,
+          "rate": 7,
+          "volume": 5.4,
+          "adj": 1.037,
           "games_played": 10
         },
         {
@@ -18015,10 +18033,10 @@
           "team": "PIT",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 56,
-          "rate": 13.1,
+          "projection": 33,
+          "rate": 8.3,
           "volume": 3.8,
-          "adj": 1.028,
+          "adj": 1.037,
           "games_played": 7
         }
       ]
@@ -18073,10 +18091,10 @@
         "away": {
           "team": "HOU",
           "games": 11,
-          "qb_rating": 58.8,
-          "off_rating": 53.8,
-          "def_rating": 61.5,
-          "overall": 57.6,
+          "qb_rating": 58.7,
+          "off_rating": 53.7,
+          "def_rating": 61.7,
+          "overall": 57.7,
           "ints_thrown_pg": 0.36,
           "ints_caught_pg": 0.55,
           "fum_lost_pg": 0.18,
@@ -18095,18 +18113,18 @@
           "def_int_rate": 0.011,
           "def_yards_per_play": 5.44,
           "_z": {
-            "qb": 0.5876849058109357,
-            "off": 0.2528553299696084,
-            "def": 0.7641477968648593
+            "qb": 0.5816040925151691,
+            "off": 0.2442553547413544,
+            "def": 0.7831347547048276
           }
         },
         "home": {
           "team": "PIT",
           "games": 11,
           "qb_rating": 45.5,
-          "off_rating": 47.7,
-          "def_rating": 61.5,
-          "overall": 54.6,
+          "off_rating": 47.6,
+          "def_rating": 61.8,
+          "overall": 54.7,
           "ints_thrown_pg": 0.55,
           "ints_caught_pg": 0.82,
           "fum_lost_pg": 0.27,
@@ -18125,9 +18143,9 @@
           "def_int_rate": 0.013,
           "def_yards_per_play": 5.41,
           "_z": {
-            "qb": -0.2973096058205527,
-            "off": -0.15106873657584682,
-            "def": 0.7669340786720719
+            "qb": -0.3031249931495197,
+            "off": -0.1631540304086525,
+            "def": 0.7853966314571653
           }
         }
       },
@@ -18194,11 +18212,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.458,
-        "away_attack": -0.257,
+        "home_attack": -0.473,
+        "away_attack": -0.271,
         "qb_edge_home": -0.885,
         "turnover_edge_home": 0.54,
-        "net_home": -0.261
+        "net_home": -0.262
       }
     }
   }
