@@ -331,9 +331,24 @@ function propsPicksPost(existing) {
     players: calls.map(c => `${teamNickByCode(c.team)}: ${c.player}`),
     update_key: calls.map(c => `${c.player}|${c.market}|${c.side}|${c.line}`).sort().join("||"),
     reply_lead: "Full NBA player prop projections and live DraftKings odds:",
-    text: EXV.tail([title, "", hook, "", ...full, "", EXV.WITH_LEO], link, []),
+    text: propsText(title, hook, calls),
     link
   };
+}
+// Every call stays in the post; the wording gets shorter until it fits 280 (EXV.fitAll).
+function propsText(title, hook, calls) {
+  const mk = c => PROP_MK[c.market] || c.market.toUpperCase();
+  const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)}, Leo ${c.proj}`);
+  const mid = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)}, Leo ${c.proj}`);
+  const short = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "O" : "U"}${c.line} ${mk(c)} ${fmtPrice(c.price)} (Leo ${c.proj})`);
+  const bare = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "O" : "U"}${c.line} ${mk(c)} ${fmtPrice(c.price)}`);
+  return EXV.fitAll([
+    [title, "", hook, "", ...full, "", EXV.WITH_LEO],
+    [title, "", ...full, "", EXV.WITH_LEO],
+    [title, "", ...mid, "", EXV.WITH_LEO],
+    [title, "", ...short, "", EXV.WITH_LEO],
+    [title, "", ...short],
+    [title, "", ...bare]]);
 }
 
 function propsResultsPost() {
@@ -364,7 +379,7 @@ function propsResultsPost() {
     facts: [],
     hashtags: [],
     reply_lead: "Every official NBA prop call and public record:",
-    text: EXV.tail([header, "", open, "", ...lines, "", record], link, []),
+    text: EXV.fitAll([[header, "", open, "", ...lines, "", record], [header, "", ...lines, "", record], [header, "", ...lines]]),
     link
   };
 }

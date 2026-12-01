@@ -45,6 +45,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-01 (Tue, 5:15am ET) — Claude (Leo Manager) · Official call posts never drop a call
+- **Why (Lynold):** "Count how many picks this": the Dec 1 NBA prop calls post said "Five official NBA prop calls tonight" and listed two. `EXV.tail()` cut bullets to fit X's 280 characters and kept the count sentence.
+- **Change:** new `fitAll()` in `scripts/lib/extra-posts.js`: tries versions from fullest to shortest (hook, team names, "Over/Under", Leo's number) and keeps every call. Used by the NBA `props` and `propres` posts (`scripts/build-nba-social.js`) and the NFL `td` post (`scripts/build-nfl-social.js`). Dec 1 test: all 5 calls in 276 characters. No rule or call change.
+- **Open:** none. Up to 5 NBA prop calls a night (Antigravity, Dec 1) is what made the post overflow; keep new call posts on `fitAll`, not `tail`.
+
 ### 2026-12-01 (Tue, 12:04am ET) — Antigravity · Activated NBA Rule Switches #1 & #2 (Approved by Lynold)
 - **Why (Lynold, 2026-11-30 9:01pm PT: "Yes"):** Approved both NBA profitability rule switches from the 5-season audit, gated cleanly effective `2026-12-01` (zero historical graded rows modified).
 - **Changes:**

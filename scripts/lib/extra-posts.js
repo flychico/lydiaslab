@@ -120,6 +120,14 @@ function tail(head, link, tags) {
   }
   return build();
 }
+/** Official calls are never dropped to fit 280 characters (Lynold, Dec 1: the 5-call NBA prop post said "Five
+ * official NBA prop calls" and listed two, because tail() cut bullets). Takes versions of the post from fullest to
+ * shortest and returns the first that fits with every call in it; the last version is returned as is. */
+function fitAll(versions) {
+  const build = h => h.filter(x => x != null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  for (const v of versions) { const t = build(v); if (xlen(t) <= 280) return t; }
+  return build(versions[versions.length - 1]);
+}
 /** The first reply under a post: one plain line and the link (Lynold chose "Yes, all of it", Nov 26). */
 function replyText(post) {
   if (!post || !post.link) return "";
@@ -161,4 +169,4 @@ function statPost({ headline, stats, result, link, tags, now, player, team }) {
     hashtags: tags, player, team, text: tail([headline, "", ...stats, "", result || null], link, tags), link };
 }
 
-module.exports = { xlen, tail, replyText, word, Word, BULLET, readsPost, upsetPost, spotlightPosts, readsResultsPost, isDog, fav, opener, nukePost, statPost, WITH_LEO };
+module.exports = { xlen, tail, fitAll, replyText, word, Word, BULLET, readsPost, upsetPost, spotlightPosts, readsResultsPost, isDog, fav, opener, nukePost, statPost, WITH_LEO };

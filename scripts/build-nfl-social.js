@@ -195,7 +195,9 @@ function tdPicksPost(date, existing) {
     tip_utc: first, header: title, lines, record: "", facts: [], hashtags: [], pages: [], players: top.map(p => `${nickOf(p.team)}: ${p.player}`),
     update_key: top.map(p => p.player).sort().join("|"),   // "(updated)" email only when the calls change
     reply_lead: "Leo's odds and red-zone stats for every anytime TD scorer this week:",
-    text: EX.tail([title, "", hook, "", ...full, "", EX.WITH_LEO], link, []), link };
+    text: EX.fitAll([[title, "", hook, "", ...full, "", EX.WITH_LEO], [title, "", ...full, "", EX.WITH_LEO],
+      [title, "", ...top.map(p => `🏈 ${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`), "", EX.WITH_LEO],
+      [title, "", ...top.map(p => `🏈 ${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`)]]), link };
 }
 /** Public Official TD Calls record from TD_PUBLIC_FROM (record.json "public", written by build-nfl-td-picks.js). */
 function tdPublic() { const r = readJson(path.join(DIR, "td-picks", "record.json")); return (r && r.public) || null; }
