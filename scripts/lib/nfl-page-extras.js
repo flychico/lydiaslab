@@ -23,7 +23,7 @@ const longD = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { week
 const final = g => g.as != null && g.hs != null;
 const TYPE = { WC: "Wild Card", DIV: "Divisional round", CON: "Conference title game", SB: "Super Bowl" };
 // Home-stated spread: positive = home favoured by that much.
-const fav = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : +s === 0 ? "Pick'em" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} by ${Math.abs(+s)}`;
+const fav = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : Math.abs(+s) < 0.5 ? "Pick'em" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} by ${Math.abs(+s)}`;
 const favMk = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : +s === 0 ? "Pick'em" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} -${Math.abs(+s)}`;
 
 function meetings(m) {
@@ -92,7 +92,17 @@ function faqItems(m, topScorers) {
     out.push({ q: `Who won ${A} vs ${H}?`, a: tie ? `They tied, ${F.away_score}-${F.home_score}.` : `The ${hw ? H : A} won, ${Math.max(F.home_score, F.away_score)} to ${Math.min(F.home_score, F.away_score)}.${g && g.pick && g.prob != null ? ` Leo had given the ${TEAMS.nick(g.pick)} a ${Math.round(g.prob * 100)}% chance before kickoff.` : ""}` });
   } else if (g && g.pick && g.prob != null) {
     const p = Math.round(g.prob * 100);
-    out.push({ q: `Who will win ${A} vs ${H}?`, a: `Leo gives the ${TEAMS.nick(g.pick)} a ${p}% chance to win${fav(m, g.proj_spread) ? `, by about ${Math.abs(+g.proj_spread).toFixed(1)} points` : ""}. ${p < 55 ? "That is close to a coin flip." : p >= 70 ? `A clear favorite, but about 1 in ${Math.round(100 / (100 - p))} games like this goes the other way.` : "A lean, not a sure thing."}${m.leo.early ? " This is an early read; it updates until kickoff." : ""}` });
+    const rawS = g.proj_spread != null && g.proj_spread !== "" && Number.isFinite(+g.proj_spread) ? +g.proj_spread : null;
+    const absS = rawS != null ? Math.abs(rawS) : null;
+    const marginTeam = absS != null && absS >= 0.5 ? (rawS > 0 ? m.home : m.away) : null;
+    const marginClause = marginTeam === g.pick
+      ? `, by about ${absS.toFixed(1)} points`
+      : marginTeam
+        ? `, though Leo's separate spread model leans ${TEAMS.nick(marginTeam)} by ${absS.toFixed(1)}`
+        : absS != null
+          ? `, with the spread model projecting it even`
+          : "";
+    out.push({ q: `Who will win ${A} vs ${H}?`, a: `Leo gives the ${TEAMS.nick(g.pick)} a ${p}% chance to win${marginClause}. ${p < 55 ? "That is close to a coin flip." : p >= 70 ? `A clear favorite, but about 1 in ${Math.round(100 / (100 - p))} games like this goes the other way.` : "A lean, not a sure thing."}${m.leo.early ? " This is an early read; it updates until kickoff." : ""}` });
   }
   const mk = favMk(m, m.spread_line), lm = g ? fav(m, g.proj_spread) : null;
   if (mk || lm) out.push({ q: `What is the spread for ${A} vs ${H}?`, a: `${mk ? `The market has ${mk}.` : "No market spread yet."}${lm ? ` Leo's own expected margin is ${lm}, built from team ratings, the quarterbacks and injuries, never from the market.` : ""}` });

@@ -197,8 +197,8 @@ table.bx tr:last-child td{border-bottom:0}
   <p class="lx-eye">Leo&#39;s analysis · Vikings vs Buccaneers</p>
   <h2 class="lx-h">Final: Vikings 23, Buccaneers 16</h2>
   <p class="lx-sub">Leo had the Buccaneers at 52%: wrong winner.</p>
-  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Buccaneers 52%</span><span class="lx-n">by about 4.7 points</span></div></div>
-  <p class="lx-why">Why</p><ul class="lx-list"><li>What keeps it close: the Vikings defense, rated 66 out of 100 in Leo&#39;s model against a Buccaneers offense at 43. The Buccaneers score 23 points and gain 312 yards a game, and the Vikings allow 12.5 points and 390 yards.</li><li>On the other side, the Vikings score 24 points and gain 260 yards a game, and the Buccaneers allow 28 points and 321 yards.</li><li>Leo expects the Vikings to win by 4.7. The betting line has them favored by 1.5.</li></ul>
+  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Buccaneers 52%</span><span class="lx-n">spread model: Vikings by 4.7</span></div></div>
+  <p class="lx-why">Why</p><ul class="lx-list"><li>What keeps it close: the Vikings defense, rated 66 out of 100 in Leo&#39;s model against a Buccaneers offense at 43. The Buccaneers score 23 points and gain 312 yards a game, and the Vikings allow 12.5 points and 390 yards.</li><li>On the other side, the Vikings score 24 points and gain 260 yards a game, and the Buccaneers allow 28 points and 321 yards.</li><li>Leo&#39;s spread model leans Vikings by 4.7 (while the win-chance model edges the Buccaneers). The betting line has them favored by 1.5.</li></ul>
   <p class="lx-foot">Leo&rsquo;s NFL calls since Nov 2: moneyline 9-6 (-0.79u), spread 14-11 (+1.74u), 40 of 50 graded. Every call is graded in public. <a href="/nfl/results/">The record</a></p>
 </section>
 <style>
@@ -207,6 +207,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
 .lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}

@@ -44,6 +44,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-11-30 (Mon, 10:05pm ET) — Antigravity · Fixed NFL Split-Model Contradiction & Mobile 3-Chip Layout on Matchup Pages
+- **Why (Lynold screenshot of Panthers vs Buccaneers):** On games where Leo's QB-driven win-chance model and separate margin/spread model disagree (`CAR @ TB`: Panthers 51% win chance, Buccaneers by 2 margin; `DAL @ SEA`: Cowboys 57%, Seahawks by 0.3; `HOU @ PIT`: Texans 53%, margin 0), the `LEO WIN CHANCE` chip and the `"Who will win"` FAQ slapped `by about X points` onto the win-chance winner without checking sign — directly contradicting bullet #3 and the `"What is the spread"` FAQ (and saying `"win by 0"` on `HOU @ PIT`). Also on mobile (`<= 520px`), the 3rd chip (`SPREAD`) sat half-width alone on row 2.
+- **Changes:**
+  - `scripts/render-nfl-matchup-pages.js`: `pickBox` now checks `marginTeam === g.pick` (with `absSpread < 0.5` treated as even). When the two models disagree, the `LEO WIN CHANCE` chip shows `spread model: <Team> by X` (or `projected even`), and `lineVsLeo` explains the split explicitly (`"Leo's spread model leans <Team> by X (while the win-chance model edges the <Pick>)."` or `"projects this game even"`).
+  - `scripts/lib/nfl-page-extras.js`: Applied the same sign & near-even (`< 0.5`) check to `faqItems` (`"Who will win"` & `fav()` `"Pick'em"`), eliminating the FAQ contradiction too.
+  - `scripts/lib/game-page-seo.js`: Added `@media (max-width:520px)` rule in `analysisBox` so 3-chip grids span the 3rd chip (`SPREAD`) full-width cleanly on mobile.
+  - Re-rendered Week 12 (`2026-11-30`) and Week 13 (`2026-12-03`, `2026-12-06`, `2026-12-07` with `--early`) dated pages plus all 164 evergreen `/nfl/matchups/` pages.
+- **Notes for Claude:** Display/copy & CSS fix only — zero changes to model math, lines, or grading.
+
 ### 2026-11-30 (Mon, 10:00pm ET) — Claude (Leo Manager) · NBA data download retries
 - **Why:** the 9:47pm `nba-publish` run failed in 14 seconds: GitHub's release download for `team_box_2027.csv` answered HTTP 618 once (a run started 2 seconds later got the file fine). It was the only failed run in the last 60.
 - **Change:** `scripts/lib/nba-model.js` `download()` tries up to 4 times (2, 5, 10 seconds apart) before failing. No model, rule or data change.

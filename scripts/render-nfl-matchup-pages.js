@@ -544,7 +544,14 @@ function pickBox(m){
     const l=c.home_line!=null?+c.home_line:+g.spread_line,mg=hs-as; return mg===l?"P":((c.call===m.home)===(mg>l)?"W":"L");
   };
   const anyCall=C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call));
-  const margin=g.proj_spread!=null?n1(Math.abs(+g.proj_spread)):null;
+  const rawSpread=g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?+g.proj_spread:null;
+  const absSpread=rawSpread!=null?Math.abs(rawSpread):null;
+  const marginTeam=rawSpread==null||absSpread<0.5?null:(rawSpread>0?m.home:m.away);
+  const margin=absSpread!=null&&absSpread>=0.5?n1(absSpread):null;
+  const marginAgrees=marginTeam!=null&&marginTeam===g.pick;
+  const marginNote=marginAgrees&&margin?`by about ${margin} points`
+    :marginTeam&&margin?`spread model: ${TEAMS.nick(marginTeam)} by ${margin}`
+    :rawSpread!=null&&absSpread<0.5?"projected even":"";
   let headline, sub;
   if(done){
     const W=F.home_score>F.away_score?m.home:F.away_score>F.home_score?m.away:null;
@@ -552,13 +559,13 @@ function pickBox(m){
     sub=`Leo had the ${P} at ${pct(g.prob)}${W?(W===g.pick?": right winner.":": wrong winner."):"."}`;
   } else if(anyCall){
     headline=`Leo likes the ${P}`;
-    sub=`${pct(g.prob)} to win${margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
+    sub=`${pct(g.prob)} to win${marginAgrees&&margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pct(g.prob)}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   }
   const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":""):String(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
-  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:margin?`by about ${margin} points`:"",on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread")].filter(Boolean);
+  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread")].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   const t=REVIEW&&REVIEW.three, rec=(x,lab)=>x&&(x.w+x.l)?`${lab} ${x.w}-${x.l}${x.p?"-"+x.p:""} (${x.units>0?"+":""}${(+x.units).toFixed(2)}u)`:"";
@@ -600,11 +607,20 @@ function reasonLines(m){
 }
 function lineVsLeo(m){
   const g=m.leo.game; if(g.proj_spread==null||m.spread_line==null||m.spread_line==="") return "";
-  const L=TEAMS.nick(+g.proj_spread>=0?m.home:m.away), lm=n1(Math.abs(+g.proj_spread)), sl=+m.spread_line;
-  if(sl===0) return `Leo expects the ${L} to win by ${lm}. The betting line calls it even.`;
-  const M=TEAMS.nick(sl>0?m.home:m.away), x=n1(Math.abs(sl));
-  return M===L?`Leo expects the ${L} to win by ${lm}. The betting line has them favored by ${x}.`
-    :`Leo expects the ${L} to win by ${lm}, but the betting line makes the ${M} ${x} point favorites.`;
+  const raw=+g.proj_spread, abs=Math.abs(raw), sl=+m.spread_line, x=n1(Math.abs(sl));
+  const M=TEAMS.nick(sl>0?m.home:m.away);
+  if(abs<0.5){
+    return sl===0?"Leo's spread model projects this game even, matching the betting line."
+      :`Leo's spread model projects this game even, while the betting line favors the ${M} by ${x}.`;
+  }
+  const Lcode=raw>0?m.home:m.away, L=TEAMS.nick(Lcode), lm=n1(abs);
+  const split=g.pick&&Lcode!==g.pick;
+  const leoLead=split
+    ?`Leo's spread model leans ${L} by ${lm} (while the win-chance model edges the ${TEAMS.nick(g.pick)}).`
+    :`Leo expects the ${L} to win by ${lm}.`;
+  if(sl===0) return `${leoLead} The betting line calls it even.`;
+  return M===L?`${leoLead} The betting line has them favored by ${x}.`
+    :`${leoLead} The betting line makes the ${M} ${x} point favorites.`;
 }
 
 const nickLabel=(m,t)=>String(t||"").replace(new RegExp(`\\b(${m.away}|${m.home})\\b`,"g"),a=>TEAMS.nick(a));
