@@ -79,6 +79,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
 .lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
@@ -140,7 +141,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Missing players</td><td class="num"><b>-4.7</b></td><td class="dim">Value out: Grizzlies 22.1, Lakers 0</td></tr>
     <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-4</b></td><td class="dim">Lakers by 4</td></tr>
   </table></div>
-  <h2 id="models">Models</h2><p class="dim">Leo (single) is Leo&rsquo;s number and the one every pick is made from. Two more models read the same game with the same injury report: an Elo model built on results and margins, and an Efficiency model built on recent offensive rating, defensive rating, pace and rest. The ensemble is the simple average of the three. No betting line goes into any of them.</p><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Lakers</th><th class="num">Grizzlies</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">61%</td><td class="num">39%</td><td class="num">Lakers by 4.0</td></tr><tr><th scope="row">Elo model</th><td class="num">65%</td><td class="num">35%</td><td class="num">Lakers by 5.3</td></tr><tr><th scope="row">Efficiency model</th><td class="num">64%</td><td class="num">36%</td><td class="num">Lakers by 5.0</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">64%</td><td class="num">37%</td><td class="num">Lakers by 4.8</td></tr></tbody></table></div><p class="dim">Ensemble record: 6 of 10 winners right, 10 of 50 graded. <a href="/nba/results/#ensemble">Graded record</a> &middot; <a href="/nba/how-leo-works/">How Leo works</a></p>
+  <h2 id="models">Models</h2><p class="dim">Leo (single) is Leo&rsquo;s number and the one every pick is made from. Two more models read the same game with the same injury report: an Elo model built on results and margins, and an Efficiency model built on recent offensive rating, defensive rating, pace and rest. The ensemble is the simple average of the three. No betting line goes into any of them.</p><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Lakers</th><th class="num">Grizzlies</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">61%</td><td class="num">39%</td><td class="num">Lakers by 4.0</td></tr><tr><th scope="row">Elo model</th><td class="num">65%</td><td class="num">35%</td><td class="num">Lakers by 5.3</td></tr><tr><th scope="row">Efficiency model</th><td class="num">64%</td><td class="num">36%</td><td class="num">Lakers by 5.0</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">64%</td><td class="num">37%</td><td class="num">Lakers by 4.8</td></tr></tbody></table></div><p class="dim">Ensemble record: 11 of 17 winners right, 17 of 50 graded. <a href="/nba/results/#ensemble">Graded record</a> &middot; <a href="/nba/how-leo-works/">How Leo works</a></p>
 
   <h2 id="injuries">Lakers vs Grizzlies injury report</h2>
   <p class="dim">As of Leo&rsquo;s read. <a href="/nba/how-leo-works/#injuries">How Leo counts injuries</a></p>
@@ -161,13 +162,13 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td class="lead">108.6</td><th>Defensive rating<span>8th and 11th, lower is better</span></th><td class="">109.7</td></tr>
     <tr><td>101.9</td><th>Pace<span>possessions per 48 minutes</span></th><td>101.3</td></tr>
     
-    <tr><td class="lead">48.0%</td><th>Field goal %</th><td class="">47.6%</td></tr>
+    <tr><td class="lead">47.7%</td><th>Field goal %</th><td class="">47.6%</td></tr>
     <tr><td class="">36.2%</td><th>Three point %</th><td class="lead">37.5%</td></tr>
-    <tr><td class="">13.7</td><th>Threes made per game</th><td class="lead">14.7</td></tr>
-    <tr><td class="">78.7%</td><th>Free throw %</th><td class="lead">84.6%</td></tr>
-    <tr><td class="">41.8</td><th>Rebounds per game</th><td class="lead">45.0</td></tr>
+    <tr><td class="">13.8</td><th>Threes made per game</th><td class="lead">14.7</td></tr>
+    <tr><td class="">79.1%</td><th>Free throw %</th><td class="lead">84.6%</td></tr>
+    <tr><td class="">41.7</td><th>Rebounds per game</th><td class="lead">45.0</td></tr>
     <tr><td class="">23.9</td><th>Assists per game</th><td class="lead">27.0</td></tr>
-    <tr><td class="">15.6</td><th>Turnovers per game</th><td class="lead">14.6</td></tr>
+    <tr><td class="">15.5</td><th>Turnovers per game</th><td class="lead">14.6</td></tr>
     <tr><td>+3.5 <span class="dim">(7th)</span></td><th>Leo rating<span>points better than an average team</span></th><td>+2.5 <span class="dim">(10th)</span></td></tr>
   </tbody></table></div>
   <p class="dim">The Lakers offense ranks 3rd and meets the 11th ranked Grizzlies defense. <a href="/nba/stats/">Every team&rsquo;s stats</a></p>

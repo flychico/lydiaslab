@@ -79,6 +79,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
 .lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+@media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
@@ -140,7 +141,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Missing players</td><td class="num"><b>+0.3</b></td><td class="dim">Value out: Spurs 1.2, Celtics 2.7</td></tr>
     <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+6.3</b></td><td class="dim">Spurs by 6.3</td></tr>
   </table></div>
-  <h2 id="models">Models</h2><p class="dim">Leo (single) is Leo&rsquo;s number and the one every pick is made from. Two more models read the same game with the same injury report: an Elo model built on results and margins, and an Efficiency model built on recent offensive rating, defensive rating, pace and rest. The ensemble is the simple average of the three. No betting line goes into any of them.</p><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Celtics</th><th class="num">Spurs</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">32%</td><td class="num">68%</td><td class="num">Spurs by 6.3</td></tr><tr><th scope="row">Elo model</th><td class="num">38%</td><td class="num">62%</td><td class="num">Spurs by 4.0</td></tr><tr><th scope="row">Efficiency model</th><td class="num">41%</td><td class="num">59%</td><td class="num">Spurs by 3.1</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">37%</td><td class="num">63%</td><td class="num">Spurs by 4.5</td></tr></tbody></table></div><p class="dim">Ensemble record: 6 of 10 winners right, 10 of 50 graded. <a href="/nba/results/#ensemble">Graded record</a> &middot; <a href="/nba/how-leo-works/">How Leo works</a></p>
+  <h2 id="models">Models</h2><p class="dim">Leo (single) is Leo&rsquo;s number and the one every pick is made from. Two more models read the same game with the same injury report: an Elo model built on results and margins, and an Efficiency model built on recent offensive rating, defensive rating, pace and rest. The ensemble is the simple average of the three. No betting line goes into any of them.</p><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Celtics</th><th class="num">Spurs</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">32%</td><td class="num">68%</td><td class="num">Spurs by 6.3</td></tr><tr><th scope="row">Elo model</th><td class="num">38%</td><td class="num">62%</td><td class="num">Spurs by 4.0</td></tr><tr><th scope="row">Efficiency model</th><td class="num">41%</td><td class="num">59%</td><td class="num">Spurs by 3.1</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">37%</td><td class="num">63%</td><td class="num">Spurs by 4.5</td></tr></tbody></table></div><p class="dim">Ensemble record: 11 of 17 winners right, 17 of 50 graded. <a href="/nba/results/#ensemble">Graded record</a> &middot; <a href="/nba/how-leo-works/">How Leo works</a></p>
 
   <h2 id="injuries">Celtics vs Spurs injury report</h2>
   <p class="dim">As of Leo&rsquo;s read. <a href="/nba/how-leo-works/#injuries">How Leo counts injuries</a></p>
@@ -161,13 +162,13 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td class="">104.9</td><th>Defensive rating<span>3rd and 2nd, lower is better</span></th><td class="lead">104.6</td></tr>
     <tr><td>99.0</td><th>Pace<span>possessions per 48 minutes</span></th><td>101.3</td></tr>
     
-    <tr><td class="">44.1%</td><th>Field goal %</th><td class="lead">46.6%</td></tr>
-    <tr><td class="lead">35.8%</td><th>Three point %</th><td class="">33.9%</td></tr>
-    <tr><td class="lead">16.1</td><th>Threes made per game</th><td class="">12.6</td></tr>
-    <tr><td class="">76.0%</td><th>Free throw %</th><td class="lead">80.6%</td></tr>
-    <tr><td class="">45.1</td><th>Rebounds per game</th><td class="lead">48.2</td></tr>
-    <tr><td class="">26.2</td><th>Assists per game</th><td class="lead">28.3</td></tr>
-    <tr><td class="">14.1</td><th>Turnovers per game</th><td class="lead">12.4</td></tr>
+    <tr><td class="">44.6%</td><th>Field goal %</th><td class="lead">46.5%</td></tr>
+    <tr><td class="lead">36.3%</td><th>Three point %</th><td class="">34.5%</td></tr>
+    <tr><td class="lead">16.1</td><th>Threes made per game</th><td class="">13.1</td></tr>
+    <tr><td class="">74.7%</td><th>Free throw %</th><td class="lead">80.3%</td></tr>
+    <tr><td class="">45.0</td><th>Rebounds per game</th><td class="lead">48.0</td></tr>
+    <tr><td class="">26.7</td><th>Assists per game</th><td class="lead">28.5</td></tr>
+    <tr><td class="">14.2</td><th>Turnovers per game</th><td class="lead">12.3</td></tr>
     <tr><td>+4.5 <span class="dim">(5th)</span></td><th>Leo rating<span>points better than an average team</span></th><td>+9.5 <span class="dim">(1st)</span></td></tr>
   </tbody></table></div>
   <p class="dim">The Celtics offense ranks 14th and meets the 2nd ranked Spurs defense. The Spurs play faster, by 2.3 possessions a game, so watch who sets the tempo. <a href="/nba/stats/">Every team&rsquo;s stats</a></p>
