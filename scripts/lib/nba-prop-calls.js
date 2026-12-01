@@ -21,8 +21,10 @@
   "use strict";
 
   const OFFICIAL_FROM = "2026-11-30";
-  const ELIGIBLE_MARKETS = ["reb"];
-  const MIN_GAP = { reb: 0.8, pts: 1.5, pra: 2.0, ast: 0.8 };
+  const MULTI_MARKET_FROM = "2026-12-01";
+  const ELIGIBLE_MARKETS = ["pts", "reb", "ast"];
+  const LEGACY_MARKETS = ["reb"];
+  const MIN_GAP = { pts: 2.0, reb: 0.8, ast: 0.8, pra: 2.5 };
   const SD_FALLBACK = { pts: 6.2, reb: 2.8, ast: 2.3, pra: 8.5 };
   const MIN_EDGE = 0.05;
   const MIN_PRICE = -135;
@@ -31,9 +33,13 @@
   const MIN_MINUTES = 20;
   const STEAM_LIMIT = 1.5;
   const CROSS_STEAM_LIMIT = 2.0;
-  const MAX_PER_DAY = 3;
+  const MAX_PER_DAY = 5;
+  const LEGACY_MAX_PER_DAY = 3;
 
-  const RULE_SUMMARY = "Rebounds (REB) · gap ≥ 0.8 · +5 pts edge · -135 or better · 5+ GP, 20+ min · steam guard · up to 3/night";
+  const eligibleMarketsFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MARKETS : ELIGIBLE_MARKETS;
+  const maxPerDayFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MAX_PER_DAY : MAX_PER_DAY;
+
+  const RULE_SUMMARY = "Points, Rebounds & Assists (PTS/REB/AST) · gap ≥ 2.0/0.8/0.8 · +5 pts edge · -135 or better · locked on morning lines · steam guard · up to 5/night";
 
   function erf(x) {
     const s = x < 0 ? -1 : 1;
@@ -208,9 +214,10 @@
   }
 
   const api = {
-    OFFICIAL_FROM, ELIGIBLE_MARKETS, MIN_GAP, SD_FALLBACK,
+    OFFICIAL_FROM, MULTI_MARKET_FROM, ELIGIBLE_MARKETS, LEGACY_MARKETS, MIN_GAP, SD_FALLBACK,
     MIN_EDGE, MIN_PRICE, MAX_PRICE, MIN_GAMES, MIN_MINUTES,
-    STEAM_LIMIT, CROSS_STEAM_LIMIT, MAX_PER_DAY, RULE_SUMMARY,
+    STEAM_LIMIT, CROSS_STEAM_LIMIT, MAX_PER_DAY, LEGACY_MAX_PER_DAY, RULE_SUMMARY,
+    eligibleMarketsFor, maxPerDayFor,
     normCdf, impliedProb, probToAm, payout, fmtPrice, isInjuredStatus,
     evaluate, selectSlate
   };

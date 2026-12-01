@@ -60,11 +60,16 @@ const basePlayer = {
   }
 };
 
-// 1. Accepts clean REB call
+// 1. Accepts clean REB, PTS, and AST calls (effective 2026-12-01)
 assert.strictEqual(NBA.evaluate(basePlayer, "reb").ok, true, "clean REB call should pass");
+assert.strictEqual(NBA.evaluate(basePlayer, "pts").ok, true, "clean PTS call (gap 3.5 >= 2.0) should pass");
 
-// 2. Rejects non-eligible research-only market (PTS/AST)
-assert.strictEqual(NBA.evaluate(basePlayer, "pts").ok, false, "PTS is research-only by default");
+// 2. Rejects non-eligible research-only market (PRA) and small PTS gap (< 2.0)
+assert.strictEqual(NBA.evaluate(basePlayer, "pra").ok, false, "PRA is research-only by default");
+const smallPts = { ...basePlayer, markets: { pts: { proj: 24.0, line: 22.5, line_move: 0, over_odds: -110, under_odds: -110, sd: 6.2 } } };
+assert.strictEqual(NBA.evaluate(smallPts, "pts").ok, false, "PTS gap 1.5 must be rejected (< 2.0)");
+assert.deepStrictEqual(NBA.eligibleMarketsFor("2026-11-30"), ["reb"], "Nov 30 keeps legacy REB-only rule");
+assert.deepStrictEqual(NBA.eligibleMarketsFor("2026-12-01"), ["pts", "reb", "ast"], "Dec 1+ enables PTS/REB/AST");
 
 // 3. Rejects heavy juice past -135 cap
 const juiced = { ...basePlayer, markets: { reb: { ...basePlayer.markets.reb, over_odds: -145 } } };
@@ -94,15 +99,32 @@ assert.strictEqual(NBA.evaluate({ ...basePlayer, status: "Day-To-Day" }, "reb").
 assert.strictEqual(NBA.evaluate({ ...basePlayer, minutes: 18 }, "reb").ok, false);
 assert.strictEqual(NBA.evaluate({ ...basePlayer, games: 4 }, "reb").ok, false);
 
-// 7. selectSlate caps at Top 3 per night and max 1 per player
-const slate = [1, 2, 3, 4].map(i => ({
+// 7. selectSlate caps at Top 5 per night and max 1 per player
+const slate = [1, 2, 3, 4, 5, 6].map(i => ({
   ...basePlayer,
   id: String(i),
   player: `Player ${i}`,
-  markets: { reb: { proj: 11.5 + i * 0.6, line: 10.5, line_move: 0, over_odds: -115, under_odds: -115, sd: 2.5 } }
+  markets: { reb: { proj: 11.5 + i * 0.4, line: 10.5, line_move: 0, over_odds: -115, under_odds: -115, sd: 2.5 } }
 }));
 const nbaSelected = NBA.selectSlate(slate);
-assert.strictEqual(nbaSelected.length, 3, "NBA props must cap at 3 per night");
-assert.strictEqual(nbaSelected[0].player, "Player 4", "largest model edge ranks #1");
+assert.strictEqual(nbaSelected.length, 5, "NBA props must cap at 5 per night");
+assert.strictEqual(nbaSelected[0].player, "Player 6", "largest model edge ranks #1");
+
+// --- NBA Moneyline Picks (effective 2026-12-01: 65%+ / better than -230 / all days) ---
+const ML = require("../lib/nba-picks");
+assert.strictEqual(ML.pickProbFor("2026-11-30"), 0.60);
+assert.strictEqual(ML.pickProbFor("2026-12-01"), 0.65);
+assert.strictEqual(ML.priceLimitFor("2026-11-30"), -165);
+assert.strictEqual(ML.priceLimitFor("2026-12-01"), -230);
+assert.strictEqual(ML.noPickDay("2026-11-30"), true, "Nov 30 Monday stays paused historically");
+assert.strictEqual(ML.noPickDay("2026-12-07"), false, "Dec 7 Monday is active (Monday ban lifted)");
+// 63% is now a pass from Dec 1
+assert.strictEqual(ML.pick({ p_home: 0.63, home_ml: -150, away_ml: 130, home: "CHA", away: "WSH", date: "2026-12-01" }), null);
+// 66% at -195 on a Monday from Dec 1+ is a valid Leo Pick!
+const monPick = ML.pick({ p_home: 0.66, home_ml: -195, away_ml: 165, home: "CHA", away: "WSH", date: "2026-12-07" });
+assert.strictEqual(monPick && monPick.ok, true, "66% at -195 on Dec 7 Monday must qualify");
+// 68% at -235 is still blocked by -230 cap
+const chalk = ML.pick({ p_home: 0.68, home_ml: -235, away_ml: 195, home: "BOS", away: "WSH", date: "2026-12-01" });
+assert.strictEqual(chalk && chalk.ok, false, "-235 must be blocked by -230 cap");
 
 console.log("test-prop-official-calls: all assertions passed");

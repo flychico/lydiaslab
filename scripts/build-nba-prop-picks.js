@@ -176,13 +176,36 @@ function build(date) {
     return null;
   }
 
-  // Keep locked calls whose game has already tipped (never rewrite post-tip!)
-  const locked = (old.calls || []).filter(c => {
+  const allowedMarkets = CALLS.eligibleMarketsFor ? CALLS.eligibleMarketsFor(date) : CALLS.ELIGIBLE_MARKETS;
+  const dailyCap = CALLS.maxPerDayFor ? CALLS.maxPerDayFor(date) : CALLS.MAX_PER_DAY;
+  const earlyLock = date >= (CALLS.MULTI_MARKET_FROM || "2026-12-01");
+  const playerById = new Map(players.map(p => [String(p.id), p]));
+
+  // Keep locked calls:
+  // - Post-tip calls are ALWAYS frozen forever (never rewrite after tip).
+  // - From 2026-12-01 (early-line locking), pre-tip calls ALSO stay locked at their
+  //   captured morning line/odds to preserve CLV, unless the player himself lands on
+  //   the injury report before tip. On subsequent pre-tip runs we update close_line & clv.
+  const locked = [];
+  for (const c of (old.calls || [])) {
     const t = Date.parse(c.tip_utc);
-    return Number.isFinite(t) && NOW >= t;
-  });
+    const tipped = Number.isFinite(t) && NOW >= t;
+    if (tipped) {
+      locked.push(c);
+      continue;
+    }
+    if (!earlyLock) continue;
+    const cur = playerById.get(String(c.player_id));
+    if (cur && CALLS.isInjuredStatus(cur.status)) continue; // release pre-tip if player becomes Out/DTD/Questionable
+    const curMk = cur && cur.markets && cur.markets[c.market];
+    const closeLine = (curMk && curMk.line != null) ? curMk.line : (c.close_line ?? c.line);
+    const clv = (closeLine != null && c.line != null)
+      ? r1(c.side === "over" ? (closeLine - c.line) : (c.line - closeLine))
+      : (c.clv ?? null);
+    locked.push({ ...c, close_line: closeLine, clv });
+  }
   const lockedPlayers = new Set(locked.map(c => String(c.player_id)));
-  const remainingSlots = Math.max(0, CALLS.MAX_PER_DAY - locked.length);
+  const remainingSlots = Math.max(0, dailyCap - locked.length);
 
   let fresh = [];
   if (remainingSlots > 0 && players.length) {
@@ -191,8 +214,10 @@ function build(date) {
       const t = Date.parse(p.tip_utc);
       return !Number.isFinite(t) || NOW < t;
     });
-    fresh = CALLS.selectSlate(preTipPlayers, { maxCount: remainingSlots }).map(c => ({
+    fresh = CALLS.selectSlate(preTipPlayers, { maxCount: remainingSlots, eligibleMarkets: allowedMarkets }).map(c => ({
       ...c,
+      close_line: c.line,
+      clv: 0,
       locked_at: new Date(NOW).toISOString()
     }));
   }
@@ -205,7 +230,7 @@ function build(date) {
     date,
     built_at: new Date(NOW).toISOString(),
     rule: CALLS.RULE_SUMMARY,
-    eligible_markets: CALLS.ELIGIBLE_MARKETS,
+    eligible_markets: allowedMarkets,
     calls
   };
   fs.mkdirSync(OUT, { recursive: true });

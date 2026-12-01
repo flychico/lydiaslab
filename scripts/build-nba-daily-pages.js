@@ -55,9 +55,10 @@ function intro(date, games, res) {
     const picks = read.filter(g => g.date >= PKS.TRACK_FROM && (PKS.pickText(g) || {}).ok);
     if (read.length && read[0].date >= PKS.TRACK_FROM) {
       const lim = PKS.priceLimitFor(read[0].date);
+      const barPct = Math.round((PKS.pickProbFor ? PKS.pickProbFor(read[0].date) : PKS.PICK_P) * 100);
       out.push(picks.length
-        ? `Leo Picks, teams Leo gives 60% or more at a price better than ${lim}: ${picks.map(g => PKS.pickText(g).badge.replace(/^Pick /, "")).join(", ")}. Tracked in units, not bets.`
-        : `No team tonight is 60% or more with Leo at a price better than ${lim}, so there is no Leo Pick.`);
+        ? `Leo Picks, teams Leo gives ${barPct}% or more at a price better than ${lim}: ${picks.map(g => PKS.pickText(g).badge.replace(/^Pick /, "")).join(", ")}. Tracked in units, not bets.`
+        : `No team tonight is ${barPct}% or more with Leo at a price better than ${lim}, so there is no Leo Pick.`);
     }
   }
   if (res.length) {
@@ -124,11 +125,12 @@ function topPanels(date, games, res) {
   // "At a glance" (as the NFL week page, Nov 27): the night's highest Leo win chance beside the counts.
   const top = games.filter(g => g.leo && g.leo.p_home != null).map(g => { const h = g.leo.p_home >= 0.5; return { t: h ? g.home_name : g.away_name, o: h ? g.away_name : g.home_name, p: h ? g.leo.p_home : 1 - g.leo.p_home }; }).sort((a, b) => b.p - a.p)[0];
   const lim = PKS.priceLimitFor(date);
-  const tiles = `<section class="nc-tiles">${tile("Games", games.length, first ? "first tip " + esc(tip(first)) : "")}${top ? tile("Highest win chance", pct(top.p), `${esc(nick(top.t))} over the ${esc(nick(top.o))}`) : ""}${tracked ? tile("Leo Picks tonight", picks.length, `60%+, better than ${lim}`) : ""}${P && P.n ? tile("Leo Picks so far", `${P.won}-${P.lost}`, `${P.units > 0 ? "+" : ""}${(+P.units).toFixed(2)} units since Nov 2`) : ""}</section>`;
+  const barPct = Math.round((PKS.pickProbFor ? PKS.pickProbFor(date) : PKS.PICK_P) * 100);
+  const tiles = `<section class="nc-tiles">${tile("Games", games.length, first ? "first tip " + esc(tip(first)) : "")}${top ? tile("Highest win chance", pct(top.p), `${esc(nick(top.t))} over the ${esc(nick(top.o))}`) : ""}${tracked ? tile("Leo Picks tonight", picks.length, `${barPct}%+, better than ${lim}`) : ""}${P && P.n ? tile("Leo Picks so far", `${P.won}-${P.lost}`, `${P.units > 0 ? "+" : ""}${(+P.units).toFixed(2)} units since Nov 2`) : ""}</section>`;
   if (!tracked) return tiles;
   const rows = picks.length ? picks.map(g => { const nk = nickFor(g), pk = g.leo.pick || {};
       return `<div class="nc-prow"><b>${esc(nk(PKS.pickText(g).badge.replace(/^Pick /, "")))}</b><span>${esc(nick(g.away_name))} at ${esc(nick(g.home_name))} &middot; ${esc(tip(g.tip_utc))}<br>Leo ${Math.round((pk.p || Math.max(g.leo.p_home, 1 - g.leo.p_home)) * 100)}% to win</span></div>`; }).join("")
-    : `<p class="nc-dim" style="margin:0">No team tonight is 60%+ with Leo at a price better than ${lim}, so there is no Leo Pick.</p>`;
+    : `<p class="nc-dim" style="margin:0">No team tonight is ${barPct}%+ with Leo at a price better than ${lim}, so there is no Leo Pick.</p>`;
   return tiles + `<section class="nc-panel"><h2>Tonight&rsquo;s Leo Picks (moneyline)</h2>${rows}${picks.length ? `<p class="nc-dim" style="margin:8px 0 0">Graded at this price. It locks when Leo first makes the pick.</p>` : ""}</section>`;
 }
 

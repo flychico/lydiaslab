@@ -86,14 +86,17 @@ function inputs(g, readAt) {
 
 function callText(g) {
   const pt = PK.pickText(g), cb = PK.callBox(g), pk = g.leo.pick;
-  if (pt && pt.ok) return { on: true, head: `Leo Pick: ${N(pk.team)} ${money(pk.price)}`, why: `Leo gives the ${N(pk.team)} ${pct(pk.p)} to win, and the price is better than -165.` };
+  const minP = PK.pickProbFor ? PK.pickProbFor(g.date) : PK.PICK_P;
+  const barPct = Math.round(minP * 100);
+  const lim = PK.priceLimitFor ? PK.priceLimitFor(g.date) : PK.PRICE_LIMIT;
+  if (pt && pt.ok) return { on: true, head: `Leo Pick: ${N(pk.team)} ${money(pk.price)}`, why: `Leo gives the ${N(pk.team)} ${pct(pk.p)} to win, and the price is better than ${lim}.` };
   const t = pk ? N(pk.team) : null;
-  let why = "Neither team reaches 60% with Leo.";
+  let why = `Neither team reaches ${barPct}% with Leo.`;
   if (pk && pk.held) why = `Leo has the ${t} at ${pct(pk.p)}, but it rests on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so no Leo Pick on this game.`;
   else if (pk && pk.monday) why = `Leo has the ${t} at ${pct(pk.p)}. Leo makes no picks on Mondays.`;
-  else if (pk && (pk.under || pk.p < PK.PICK_P)) why = `Leo has the ${t} at ${(pk.p * 100).toFixed(1)}%, under the 60% bar.`;
+  else if (pk && (pk.under || pk.p < minP)) why = `Leo has the ${t} at ${(pk.p * 100).toFixed(1)}%, under the ${barPct}% bar.`;
   else if (pk && pk.price == null) why = "There is no moneyline yet.";
-  else if (pk) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past -165.`;
+  else if (pk) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past ${lim}.`;
   return { on: false, head: "No call", why, sub: cb.sub };
 }
 
