@@ -27,8 +27,48 @@ const redirectStub=m=>`<!doctype html>
 const SEO=require("./lib/game-page-seo");
 const COPY=require("./lib/nfl-page-copy");
 const CALLS=require("./lib/nfl-calls");
+const TD_CALLS=require("./lib/nfl-td-calls");
 const EX=require("./lib/nfl-page-extras");   // head to head, rest, FAQ (Lynold, 2026-11-24)   // DEC-20261119-01: saved calls shown under today's rules
 const niceDate=d=>new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const normTdName=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"").replace(/(jr|sr|ii|iii|iv|v)$/,"");
+const _tdDayCache=new Map();
+function officialTdCallsForDate(date){
+  if(!date || date < TD_CALLS.OFFICIAL_FROM) return [];
+  if(_tdDayCache.has(date)) return _tdDayCache.get(date);
+  let out=[];
+  try{
+    const frozenPath=path.join(ROOT,"data/nfl/td-picks",`${date}.json`);
+    if(fs.existsSync(frozenPath)){
+      const doc=JSON.parse(fs.readFileSync(frozenPath,"utf8"));
+      if(doc&&doc.picks&&Array.isArray(doc.picks.official)&&doc.picks.official.length){
+        out=doc.picks.official.map(x=>({...x,frozen:true}));
+      }
+    }
+    if(!out.length){
+      const gdPath=path.join(ROOT,"data/nfl",`props-${date}.json`);
+      const earlyPath=path.join(ROOT,"data/nfl/td-early",`${date}.json`);
+      let rows=[];
+      if(fs.existsSync(gdPath)){
+        const arr=JSON.parse(fs.readFileSync(gdPath,"utf8"));
+        if(Array.isArray(arr)) rows=arr.filter(p=>p.market==="ANYTIME_TD");
+      }
+      if(!rows.length && fs.existsSync(earlyPath)){
+        const doc=JSON.parse(fs.readFileSync(earlyPath,"utf8"));
+        if(doc&&Array.isArray(doc.props)) rows=doc.props.filter(p=>p.market==="ANYTIME_TD");
+      }
+      if(rows.length){
+        const cands=rows.map(p=>({game_id:p.game_id,player:p.player,team:p.team,position:p.position,chance:p.projection,price:p.price??null,book_chance:p.book_chance??null,sidelined:p.sidelined,td_stats:p.td_stats}));
+        out=TD_CALLS.selectDay(cands,3,date).map(x=>({...x,frozen:false}));
+      }
+    }
+  }catch(e){}
+  _tdDayCache.set(date,out);
+  return out;
+}
+function officialTdCallsForGame(m){
+  if(!m||!m.date||!m.game_id) return [];
+  return officialTdCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
+}
 
 /* Leo's two most likely scorers in the game, from the frozen TD props.
    2023-25 backtest (data/nfl/backtest-td.json): the top pick scored 47% of the
@@ -382,14 +422,16 @@ function why(p){
 */
 function tdCard(m, team, rows){
   const F=m.final_report, scored=F&&F.td_scored||null;
+  const offSet=new Set(officialTdCallsForGame(m).map(c=>normTdName(c.player)));
   return `<div class="tdcard"><div class="td-head"><img src="/img/nfl/${encodeURIComponent(team)}.png" alt=""><b>${esc(team)}</b>
       <span class="sc-season">Leo&rsquo;s chance</span></div>
     <ol class="tdlist tdprops">${rows.map(x=>{
       const n = scored ? (scored[x.player]||0) : null;
-      const tag = n==null ? "" : (n>0
+      const isOff = offSet.has(normTdName(x.player));
+      const tag = n==null ? (isOff ? `<span class="td-off-pill">Official TD Call</span>` : "") : (n>0
         ? `<span class="td-hit">scored${n>1?` ${n}`:""}</span>`
         : `<span class="td-miss">no TD</span>`);
-      return `<li><span class="tdn">${esc(x.player)}</span>
+      return `<li><span class="tdn">${esc(x.player)}${isOff&&n!=null?' <span class="td-off-pill">Official</span>':""}</span>
         <span class="tdp">${esc(x.depth||"")}</span>
         <span class="tdc">${Math.round(x.prob*100)}%</span>
         <span class="tdd">${tag}</span></li>`;
@@ -543,7 +585,8 @@ function pickBox(m){
     if(key==="ml") return hs===as?"P":((hs>as?m.home:m.away)===c.call?"W":"L");
     const l=c.home_line!=null?+c.home_line:+g.spread_line,mg=hs-as; return mg===l?"P":((c.call===m.home)===(mg>l)?"W":"L");
   };
-  const anyCall=C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call));
+  const tdCalls=officialTdCallsForGame(m);
+  const anyCall=(C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call)))||tdCalls.length>0;
   const rawSpread=g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?+g.proj_spread:null;
   const absSpread=rawSpread!=null?Math.abs(rawSpread):null;
   const marginTeam=rawSpread==null||absSpread<0.5?null:(rawSpread>0?m.home:m.away);
@@ -552,20 +595,31 @@ function pickBox(m){
   const marginNote=marginAgrees&&margin?`by about ${margin} points`
     :marginTeam&&margin?`spread model: ${TEAMS.nick(marginTeam)} by ${margin}`
     :rawSpread!=null&&absSpread<0.5?"projected even":"";
+  const hasSideCall=C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call));
   let headline, sub;
   if(done){
     const W=F.home_score>F.away_score?m.home:F.away_score>F.home_score?m.away:null;
     headline=`Final: ${A} ${F.away_score}, ${H} ${F.home_score}`;
     sub=`Leo had the ${P} at ${pct(g.prob)}${W?(W===g.pick?": right winner.":": wrong winner."):"."}`;
-  } else if(anyCall){
+  } else if(hasSideCall){
     headline=`Leo likes the ${P}`;
     sub=`${pct(g.prob)} to win${marginAgrees&&margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
+  } else if(tdCalls.length){
+    headline=`Official TD Call: ${tdCalls.map(c=>c.player).join(", ")}`;
+    sub=`Leo has the ${P} at ${pct(g.prob)} to win.${m.leo.early?" Early read; TD calls lock at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pct(g.prob)}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   }
   const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":""):String(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
-  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread")].filter(Boolean);
+  const tdChips=tdCalls.map(c=>({
+    label:c.frozen?"Official TD Call":"Official TD Call (Early)",
+    value:c.player,
+    note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · locks at kickoff")].filter(Boolean).join(" · "),
+    on:true,
+    result:c.result==="W"?"W":c.result==="L"?"L":""
+  }));
+  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   const t=REVIEW&&REVIEW.three, rec=(x,lab)=>x&&(x.w+x.l)?`${lab} ${x.w}-${x.l}${x.p?"-"+x.p:""} (${x.units>0?"+":""}${(+x.units).toFixed(2)}u)`:"";
@@ -753,6 +807,7 @@ table.bx tr:last-child td{border-bottom:0}
 .tdprops .tdc{color:var(--accent2);font-weight:800}
 .td-hit{color:var(--good);font-weight:800}
 .td-miss{color:var(--text-dim)}
+.td-off-pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;white-space:nowrap}
 .rprior{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid var(--border);background:var(--bg-elev);font-size:.76rem;color:var(--text-dim)}
 .rprior .rpv{text-align:left}
 .rprior .rpv.rr{text-align:right}

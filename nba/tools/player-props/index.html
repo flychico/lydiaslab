@@ -206,7 +206,7 @@
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport" data-sport="NFL">NFL</button><button class="nav-sport active" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nba/previews/">Tonight’s picks</a><a href="/nba/predictions/">Predictions by night</a><a href="/nba/games/">Every game</a></span></span><a class="navlink active" href="/nba/tools/player-props/">Props</a><a class="navlink" href="/nba/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nba/tools/player-props/">Player Props Workbench</a><a href="/nba/tools/model-tuner/">Model Tuner</a><a href="/nba/member-brief/">Daily Member Brief</a><a href="/nba/tools/injury-tracker/">Injury Tracker</a><a href="/nba/players/">Player Scoring</a><a href="/nba/stats/">Team Ratings</a></span></span><a class="navlink" href="/nba/stats/">Stats</a><a class="navlink" href="/nba/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/#more">More ▾</a><span class="nav-drop-menu"><a href="/gym/">Free workout planner</a><a href="/articles/">MLB game analysis</a><a href="/data-feed/">Data feed</a><a href="/parlay/">Leo Parlay</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="pp-main">
-<!-- prerendered 2026-12-01T11:11:36.733Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<!-- prerendered 2026-12-01T12:45:00.957Z by scripts/prerender-hubs.js; replaced by the page script on load -->
 <p class="pp-eyebrow"><a href="/nba/scoreboard/">NBA</a> · Player props</p>
   <h1 class="pp-h1" id="page-h1">NBA player prop projections, Tuesday, Dec 1</h1>
   <p class="pp-dek">Leo’s independent points, rebounds, assists and PRA projections set before tip, side-by-side with DraftKings lines and live Over/Under odds.</p>
@@ -290,7 +290,6 @@
   <section class="pp-top3" id="top3-box" style="display: block;">
     <p class="pp-top3-eye" id="top3-eye">Leo's Official NBA Prop Calls · Tuesday, Dec 1</p>
     <h2 id="top3-head">Jones, Thomas, Embiid, Lopez, Brooks</h2>
-    <p class="pp-top3-sub" id="top3-sub">Points, Rebounds &amp; Assists (PTS/REB/AST) · gap ≥ 2.0/0.8/0.8 · +5 pts edge · -135 or better · locked on morning lines · steam guard · up to 5/night · Flat 1u at captured DraftKings odds.</p>
     <div class="pp-chips" id="top3-chips"><button type="button" class="pp-chip-card" data-pid="3936099" data-mk="pts">
           <div class="pp-chip-top"><img src="https://a.espncdn.com/i/teamlogos/nba/500/lac.png" alt=""><span class="pp-chip-lbl">Derrick Jones Jr. (LAC)</span><span class="pp-off-badge" style="margin-left:auto">Official</span></div>
           <div class="pp-chip-val">Over 7.5 PTS · -130</div>
@@ -3242,7 +3241,8 @@ renderFooter();
     const lastNm = n => String(n || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").split(" ").pop();
     const isOfficialEra = FEED.date >= (FEED.official_from || "2026-11-30");
     document.getElementById("top3-eye").textContent = (isOfficialEra ? "Leo's Official NBA Prop Calls · " : "Leo's Official NBA Prop Calls Preview · ") + niceDate(FEED.date);
-    document.getElementById("top3-sub").textContent = (FEED.official_rule || "Rebounds (REB) · gap ≥ 0.8 · +5 pts edge · -135 or better · 5+ GP, 20+ min · steam guard") + " · Flat 1u at captured DraftKings odds.";
+    const subEl = document.getElementById("top3-sub");
+    if (subEl) subEl.remove();
     if (offList.length) {
       document.getElementById("top3-head").textContent = offList.map(c => lastNm(c.player)).join(", ");
       document.getElementById("top3-chips").innerHTML = offList.map(c => {

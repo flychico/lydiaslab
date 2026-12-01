@@ -11,7 +11,9 @@ name: NBA publish card
 #
 # Eastern times below are EST (UTC-5, standard NBA regular season):
 #   12:35am  early-night NBA Points Cheat Sheet & early Official Prop Calls (9:35pm PT)
-#    9:00am  first morning card & early DraftKings prop lines
+#    5:00am  pre-6am ET full morning card, prop projections & Official Prop Calls (2:00am PT)
+#    8:15am  pre-6am PT morning DraftKings prop lines & injury refresh (5:15am PT)
+#    9:00am  morning refresh
 #   10:35am  mid-morning prop line capture (catches soft opening lines before sharps move them)
 #    1:00pm  midday injury & prop updates
 #    4:30pm  pre-report refresh
@@ -24,6 +26,8 @@ name: NBA publish card
 on:
   schedule:
     - cron: "35 5 * * *"
+    - cron: "0 10 * * *"
+    - cron: "15 13 * * *"
     - cron: "0 14 * * *"
     - cron: "35 15 * * *"
     - cron: "0 18 * * *"

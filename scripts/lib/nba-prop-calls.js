@@ -39,7 +39,7 @@
   const eligibleMarketsFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MARKETS : ELIGIBLE_MARKETS;
   const maxPerDayFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MAX_PER_DAY : MAX_PER_DAY;
 
-  const RULE_SUMMARY = "Points, Rebounds & Assists (PTS/REB/AST) · gap ≥ 2.0/0.8/0.8 · +5 pts edge · -135 or better · locked on morning lines · steam guard · up to 5/night";
+  const RULE_SUMMARY = "Points, Rebounds & Assists, locked on morning DraftKings odds (up to 5/night)";
 
   function erf(x) {
     const s = x < 0 ? -1 : 1;
