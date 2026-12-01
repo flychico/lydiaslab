@@ -184,7 +184,8 @@ function tdPicksPost(date, existing) {
   if (!top.length) return existing || null;
   const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN CALLS ${slateEmoji(date)}`;
   const when = slateWhen(date, picks);
-  const hook = top.length === 1
+  const hook = date >= TD_CALLS.TOP3_FROM ? (top.length === 1 ? `Leo's likeliest touchdown scorer ${when}.` : `Leo's ${EX.word(top.length)} likeliest touchdown scorers ${when}.`)
+    : top.length === 1
     ? `Leo's one official anytime TD call ${when} (35%+ chance, +3 pts edge, -150 to +350).`
     : `${EX.Word(top.length)} official anytime TD calls ${when}. All ${EX.word(top.length)} clear Leo's edge, price and red-zone filters.`;
   const nickOf = a => TEAMS.nick(a);

@@ -40,7 +40,7 @@ const TRACK_FROM = "2026-11-26";
 const PUBLIC_FROM = TD_CALLS.OFFICIAL_FROM;   // "2026-11-30": Official TD Calls launch publicly
 const RESULTS_PAGE = path.join(ROOT, "nfl/results/index.html");
 const RULES = {
-  official: `Leo's Official TD Calls: ${TD_CALLS.RULE_SUMMARY}`,
+  official: `Leo's Official TD Calls: ${TD_CALLS.RULE_SUMMARY} (Nov 30 to Dec 2: ${TD_CALLS.RULE_SUMMARY_GAP})`,
   top3_day: "Leo's top 3 anytime touchdown chances of the game day (read before the first kickoff)",
   leo50: "Every player Leo gives 50% or more (read before his kickoff)",
 };
@@ -166,7 +166,7 @@ function build(date) {
       const st = statsByKey.get(`${r.game_id}|${norm(r.player)}`) || null;
       return { ...base, td_stats: st };
     });
-    picks.official = TD_CALLS.selectDay(enriched).map(({ td_stats, ...rest }) => ({
+    picks.official = TD_CALLS.selectDay(enriched, null, date).map(({ td_stats, ...rest }) => ({
       ...rest,
       edge: rest.edge != null ? Math.round(rest.edge * 1000) / 1000 : null,
       rz_pg: td_stats && td_stats.rz_pg != null ? td_stats.rz_pg : null,
@@ -227,7 +227,7 @@ function record() {
 
 /** Leo's Official TD Calls, public from PUBLIC_FROM: official rule only, 1 unit at the price at Leo's read. */
 function publicRecord() {
-  const R = { since: PUBLIC_FROM, rule: "official", label: `Leo's Official TD Calls (${TD_CALLS.RULE_SUMMARY}), frozen before kickoff, 1 unit each at captured market odds`,
+  const R = { since: PUBLIC_FROM, rule: "official", label: `Leo's Official TD Calls (${TD_CALLS.RULE_SUMMARY}; Nov 30 to Dec 2: ${TD_CALLS.RULE_SUMMARY_GAP}), 1 unit each at captured market odds`,
     picks: 0, graded: 0, won: 0, lost: 0, void: 0, priced: 0, units: 0, days: [] };
   if (!fs.existsSync(OUT)) return R;
   for (const f of fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
@@ -263,7 +263,7 @@ function writeResultsTile(P) {
   const logHtml = allRows.length
     ? `<details style="margin:0 0 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:700;font-size:.86rem">Graded Official TD Calls log (${allRows.length})</summary><div style="overflow-x:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:.84rem"><thead><tr style="border-bottom:1px solid var(--border);text-align:left;color:var(--text-dim);font-size:.7rem;text-transform:uppercase"><th>Date</th><th>Player</th><th style="text-align:right">Odds</th><th style="text-align:right">Leo %</th><th style="text-align:right">Result</th><th style="text-align:right">Units</th></tr></thead><tbody>${allRows.map(r => `<tr style="border-bottom:1px solid var(--border)"><td>${escHtml(r.date)}</td><td><b>${escHtml(r.player)}</b> <span style="color:var(--text-dim)">${escHtml(r.team || "")}</span></td><td style="text-align:right">${r.price != null ? escHtml(TD_CALLS.fmtPrice(r.price)) : "—"}</td><td style="text-align:right">${Math.round((r.chance || 0) * 100)}%</td><td style="text-align:right">${r.result === "W" ? "Won ✅" : r.result === "L" ? "Lost ❌" : r.result === "void" ? "Void" : "Pending"}</td><td style="text-align:right">${r.units != null ? escHtml(signed(r.units)) : "—"}</td></tr>`).join("")}</tbody></table></div></details>`
     : "";
-  const tile = `<!--leo-td--><section class="rec-row" id="td-picks" aria-label="Official Touchdown Calls" style="margin:6px 0 4px"><article class="rec"><span class="lab">Official TD Calls, since Nov 30</span><span class="big">${rec}</span><span class="beat"><b>${signed(P.units)}</b> · ${P.graded < 50 ? `${P.graded} of 50 graded calls` : `${P.graded} calls`}${P.void ? ` · ${P.void} void` : ""}</span></article></section><p class="small" id="td-picks-line" style="margin:6px 0 10px"><b>Official TD Calls</b> (${TD_CALLS.RULE_SUMMARY}, 1 unit each at captured market odds, kept apart from moneyline &amp; spread).${lastLine} <a href="/nfl/anytime-touchdowns/">Every touchdown projection</a></p>${logHtml}<!--/leo-td-->`;
+  const tile = `<!--leo-td--><section class="rec-row" id="td-picks" aria-label="Official Touchdown Calls" style="margin:6px 0 4px"><article class="rec"><span class="lab">Official TD Calls, since Nov 30</span><span class="big">${rec}</span><span class="beat"><b>${signed(P.units)}</b> · ${P.graded < 50 ? `${P.graded} of 50 graded calls` : `${P.graded} calls`}${P.void ? ` · ${P.void} void` : ""}</span></article></section><p class="small" id="td-picks-line" style="margin:6px 0 10px"><b>Official TD Calls</b> (${TD_CALLS.RULE_SUMMARY}; Nov 30 to Dec 2 used a price-gap rule; 1 unit each at captured market odds, kept apart from moneyline &amp; spread).${lastLine} <a href="/nfl/anytime-touchdowns/">Every touchdown projection</a></p>${logHtml}<!--/leo-td-->`;
   let html = fs.readFileSync(RESULTS_PAGE, "utf8");
   if (/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/.test(html)) html = html.replace(/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/, tile);
   else if (html.includes("<!--/leo-parlay-->")) html = html.replace("<!--/leo-parlay-->", "<!--/leo-parlay-->\n  " + tile);

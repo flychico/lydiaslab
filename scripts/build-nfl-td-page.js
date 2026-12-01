@@ -127,7 +127,7 @@ function collect(from, to) {
     // Tag Official TD Calls for this date (frozen picks.official if saved, else live TD_CALLS.selectDay)
     const frozenOff = picks && picks.picks && Array.isArray(picks.picks.official) && picks.picks.official.length ? picks.picks.official : null;
     const liveOff = frozenOff ? null : TD_CALLS.selectDay(
-      dayGames.flatMap(g => g.players.map(p => ({ game_id: g.m.game_id, player: p.player, team: p.team, position: p.position, chance: p.projection, price: p.market, book_chance: p.market_p, sidelined: p.sidelined, td_stats: p.td_stats })))
+      dayGames.flatMap(g => g.players.map(p => ({ game_id: g.m.game_id, player: p.player, team: p.team, position: p.position, chance: p.projection, price: p.market, book_chance: p.market_p, sidelined: p.sidelined, td_stats: p.td_stats }))), null, d
     );
     const offKeys = new Set((frozenOff || liveOff || []).map(x => `${x.game_id}|${norm(x.player)}`));
     for (const g of dayGames) {
@@ -823,7 +823,7 @@ function page(W, { hub, prev, next, current }) {
         id: `top-${d.date}`,
         eyebrow: `Leo's Official TD Calls · ${dayStr}`,
         headline: "No Official TD Call today",
-        sub: `No player cleared every Official Call filter today (${TD_CALLS.RULE_SUMMARY}). Leo skips marginal spots rather than forcing action.`,
+        sub: `No player cleared every Official Call filter today (${TD_CALLS.summaryFor(d.date)}). Leo skips marginal spots rather than forcing action.`,
         chips: [],
         foot: publicFoot()
       });
@@ -833,7 +833,7 @@ function page(W, { hub, prev, next, current }) {
         id: `top-${d.date}`,
         eyebrow: `Official TD Calls Preview · ${dayStr}`,
         headline: d.top.map(p => lastNm(p.player)).join(", "),
-        sub: `Early preview before sportsbook odds post. Official TD Calls lock on game day (${TD_CALLS.RULE_SUMMARY}).`,
+        sub: `Early preview before sportsbook odds post. Official TD Calls lock on game day (${TD_CALLS.summaryFor(d.date)}).`,
         chips: d.top.map(p => ({ label: `${p.player} (${TEAMS.nick(p.team)})`, value: `${pct(p.projection)} · ${p.leo_odds}`, on: false, note: "Waiting on game-day market odds" })),
         foot: publicFoot()
       });
@@ -851,7 +851,7 @@ function page(W, { hub, prev, next, current }) {
   }).join("\n");
   const faq = [
     { q: `Who is most likely to score a touchdown in Week ${W.week}?`, a: `In Leo's read, ${best.slice(0, 3).map(p => `${p.player} (${pct(p.projection)})`).join(", ")}.` },
-    { q: "What makes a player an Official TD Call?", a: `Starting Nov 30, Leo flags up to 3 Official TD Calls per game day: ${TD_CALLS.RULE_SUMMARY}. Every call locks before kickoff and is graded flat 1 unit at captured market odds.` },
+    { q: "What makes a player an Official TD Call?", a: `From Dec 3, Leo's Official TD Calls are his 3 likeliest scorers of each game day, at any price, frozen at the first kickoff and graded 1 unit at captured market odds. Nov 30 to Dec 2 used a price-gap rule (${TD_CALLS.RULE_SUMMARY_GAP}); those grades stand.` },
     { q: "What are Leo's odds?", a: "Leo's chance turned into a fair American price with no bookmaker margin. A 60% chance is -150; a 25% chance is +300. When the market's price is longer than Leo's odds, Leo rates the player above the market." },
     { q: "How does Leo work out a touchdown chance?", a: "From each player's recency-weighted carries and targets, inside-the-10 red-zone usage, his touchdown rate this season and last, his team's scoring and game script, the opponent's points allowed, home field and his place on the depth chart. Players listed out or doubtful are left out." },
     { q: "When does this page update?", a: "It goes up days before the games from Leo's early read and updates on game day with the final read and the market prices. After the games, each player shows whether he scored." }

@@ -11,6 +11,12 @@
  *   - Red-zone confirmation: >= 1.0 RZ touches/g OR >= 0.5 inside-10 touches/g (when stats available)
  *   - Capped at Top 3 Official Calls per game day, ranked by (edge * chance)
  *
+ * From TOP3_FROM = "2026-12-03" (Week 13) the Official TD Calls are Leo's 3 likeliest scorers of the game day, at
+ * any price, frozen at the day's first kickoff (the top3_day rule). Lynold, 2026-12-01, after Nov 30 went 1-1 while
+ * Leo's top 3 scored all three: chose "Leo's top 3". Evidence shown: top 3 9-3 +8.53u since Nov 26 and +23.9u on 90
+ * in Weeks 2 to 12; the price-gap rule 4-1 +5.37u since Nov 29, and backing Leo 10+ points over the books lost 41.7u
+ * on 79 in Weeks 2 to 12. Nov 30 to Dec 2 keep the price-gap rule above; their grades never change.
+ *
  * Sportsbook prices are strictly for edge filtering and unit grading — never a model input.
  */
 (function () {
@@ -26,7 +32,10 @@
   const MIN_I10_PG = 0.5;
   const MAX_PER_DAY = 3;
 
-  const RULE_SUMMARY = "35%+ chance, +3 pts edge, priced -150 to +350, red-zone confirmed, up to 3/day";
+  const TOP3_FROM = "2026-12-03";
+  const RULE_SUMMARY_GAP = "35%+ chance, +3 pts edge, priced -150 to +350, red-zone confirmed, up to 3/day";
+  const RULE_SUMMARY = "Leo's 3 likeliest scorers of the game day, at any price, frozen at the first kickoff";
+  const summaryFor = date => (date && date < TOP3_FROM ? RULE_SUMMARY_GAP : RULE_SUMMARY);
 
   function impliedProb(am) {
     if (am == null || !Number.isFinite(+am) || +am === 0) return null;
@@ -95,8 +104,27 @@
   /**
    * Select up to MAX_PER_DAY Official Calls from a list of candidates for one game day.
    */
-  function selectDay(candidates, maxCount) {
+  function selectDay(candidates, maxCount, date) {
     const cap = maxCount == null ? MAX_PER_DAY : maxCount;
+    if (!date || date >= TOP3_FROM) return selectTop3(candidates, cap);
+    return selectGap(candidates, cap);
+  }
+  /** From TOP3_FROM: Leo's 3 highest chances of the day, one per player, sidelined players out, any price. */
+  function selectTop3(candidates, cap) {
+    const seen = new Set(), out = [];
+    const list = (candidates || []).filter(c => c && !c.sidelined && Number.isFinite(Number(c.chance)))
+      .sort((a, b) => Number(b.chance) - Number(a.chance) || String(a.player || "").localeCompare(String(b.player || "")));
+    for (const c of list) {
+      const key = String(c.player || "").toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const bookP = c.book_chance != null && Number.isFinite(Number(c.book_chance)) ? Number(c.book_chance) : impliedProb(c.price);
+      out.push({ ...c, edge: bookP == null ? null : Math.round((Number(c.chance) - bookP) * 10000) / 10000, score: Number(c.chance) });
+      if (out.length >= cap) break;
+    }
+    return out;
+  }
+  function selectGap(candidates, cap) {
     const ranked = [];
     for (const c of candidates || []) {
       const ev = evaluate(c);
@@ -122,8 +150,8 @@
 
   const api = {
     OFFICIAL_FROM, MIN_CHANCE, MIN_EDGE, MIN_PRICE, MAX_PRICE,
-    MIN_GAMES, MIN_RZ_PG, MIN_I10_PG, MAX_PER_DAY, RULE_SUMMARY,
-    impliedProb, payout, fmtPrice, evaluate, selectDay
+    MIN_GAMES, MIN_RZ_PG, MIN_I10_PG, MAX_PER_DAY, RULE_SUMMARY, RULE_SUMMARY_GAP, TOP3_FROM, summaryFor,
+    impliedProb, payout, fmtPrice, evaluate, selectDay, selectTop3, selectGap
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else if (typeof window !== "undefined") window.NFL_TD_CALLS = api;
