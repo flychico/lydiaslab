@@ -1,9 +1,8 @@
 {
  "date": "2026-12-01",
- "early": true,
- "generated_at": "2026-12-01T17:49:41.693Z",
+ "generated_at": "2026-12-01T22:48:09.157Z",
  "model_version": "leo-nba-v2",
- "injuries_as_of": "2026-12-01T17:49:34Z",
+ "injuries_as_of": "2026-12-01T22:48:07Z",
  "data_through": "2026-11-30",
  "games_rated": 303,
  "lean_edge_pts": 4,
@@ -25,13 +24,13 @@
    "venue": "Rocket Arena",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": -3.5,
-    "home_ml": -155,
-    "away_ml": 131,
-    "total": 238.5,
-    "home_spread_odds": -109,
-    "away_spread_odds": -111,
-    "p_home": 0.5840469782236358
+    "home_spread": -2.5,
+    "home_ml": -141,
+    "away_ml": 119,
+    "total": 235.5,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.5616508121282673
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -92,7 +91,7 @@
        "ppg": 19.1,
        "rpg": 4.6,
        "apg": 6.3,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Donovan Mitchell",
@@ -159,6 +158,16 @@
       }
      ],
      "injuries": [
+      {
+       "name": "James Harden",
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
+       "name": "Norchad Omier",
+       "status": "out",
+       "detail": "Foot Surgery"
+      },
       {
        "name": "Nae'Qwan Tomlin",
        "status": "out",
@@ -319,10 +328,10 @@
     }
    },
    "leo": {
-    "home_margin": 7.3,
-    "home_spread": -7,
-    "p_home": 0.701,
-    "p_away": 0.299,
+    "home_margin": 5.9,
+    "home_spread": -5.5,
+    "p_home": 0.664,
+    "p_away": 0.336,
     "rating": {
      "home": 0.9,
      "away": -2.7,
@@ -346,6 +355,24 @@
        "weight": 1,
        "status": "out",
        "detail": "Toe Sprain"
+      },
+      {
+       "name": "James Harden",
+       "id": "3992",
+       "mpg": 34.4,
+       "value": 10.1,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
+       "name": "Norchad Omier",
+       "id": "4702134",
+       "mpg": 12.1,
+       "value": 2.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Surgery"
       }
      ],
      "away": [
@@ -379,47 +406,92 @@
      ]
     },
     "lost": {
-     "home": 8.8,
+     "home": 15.6,
      "away": 18.4
     },
-    "edge_pts": 3.8,
+    "edge_pts": 3.4,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": 3.7,
      "back_to_back": 0,
      "rest": -0.1,
-     "missing_players": 2
+     "missing_players": 0.6
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 7.3,
-      "p_home": 0.701
+      "home_margin": 5.9,
+      "p_home": 0.664
      },
      "elo": {
-      "home_margin": 8.9,
-      "p_home": 0.742
+      "home_margin": 7.5,
+      "p_home": 0.707
      },
      "eff": {
-      "home_margin": 8.1,
-      "p_home": 0.724
+      "home_margin": 6.7,
+      "p_home": 0.688
      },
      "ensemble": {
-      "home_margin": 8.1,
-      "p_home": 0.722
+      "home_margin": 6.7,
+      "p_home": 0.686,
+      "pick": {
+       "side": "home",
+       "team": "CLE",
+       "p": 0.686,
+       "price": -141,
+       "ok": true,
+       "why": ""
+      }
      }
     },
     "projected": {
      "total": 232,
-     "home": 120,
+     "home": 119,
      "away": 113
     },
     "pick": {
-     "early": true
-    }
+     "side": "home",
+     "team": "CLE",
+     "p": 0.664,
+     "price": -141,
+     "ok": false,
+     "why": "too close to call: rested on James Harden (day-to-day)",
+     "held": true
+    },
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "CLE",
+      "players": [
+       {
+        "name": "James Harden",
+        "status": "day-to-day",
+        "detail": "Illness",
+        "value": 10.1,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "home",
+       "p": 0.664,
+       "price": -141
+      },
+      "after": {
+       "ok": false,
+       "side": "home",
+       "p": 0.6304,
+       "price": null,
+       "p_team": 0.6304
+      },
+      "home_margin": 4.61,
+      "text": "Depends on James Harden (day-to-day, illness). If he sits, Leo drops to 63% on the Cavaliers. Too close to call: no Leo Pick on this game."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/pacers-vs-cavaliers-prediction-odds-2026-12-01/"
   },
   {
@@ -440,12 +512,12 @@
    "market": {
     "provider": "Draft Kings",
     "home_spread": -3.5,
-    "home_ml": -179,
-    "away_ml": 150,
-    "total": 225.5,
-    "home_spread_odds": -118,
-    "away_spread_odds": -102,
-    "p_home": 0.6159669649002064
+    "home_ml": -173,
+    "away_ml": 145,
+    "total": 224.5,
+    "home_spread_odds": -114,
+    "away_spread_odds": -106,
+    "p_home": 0.6082370668006027
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -891,7 +963,8 @@
      },
      "ensemble": {
       "home_margin": 2.5,
-      "p_home": 0.571
+      "p_home": 0.571,
+      "pick": null
      }
     },
     "projected": {
@@ -899,11 +972,9 @@
      "home": 116,
      "away": 114
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/grizzlies-vs-76ers-prediction-odds-2026-12-01/"
   },
   {
@@ -923,13 +994,13 @@
    "venue": "Kaseya Center",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": -1.5,
-    "home_ml": -119,
-    "away_ml": 100,
-    "total": 233.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.5207877461706784
+    "home_spread": -3.5,
+    "home_ml": -170,
+    "away_ml": 143,
+    "total": 235.5,
+    "home_spread_odds": -118,
+    "away_spread_odds": -103,
+    "p_home": 0.6047430830039525
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -1058,14 +1129,14 @@
      ],
      "injuries": [
       {
-       "name": "Pelle Larsson",
-       "status": "day-to-day",
-       "detail": "Hip Inflammation"
-      },
-      {
        "name": "Giannis Antetokounmpo",
        "status": "day-to-day",
        "detail": "Lower Leg Not Specified"
+      },
+      {
+       "name": "Pelle Larsson",
+       "status": "day-to-day",
+       "detail": "Hip Inflammation"
       }
      ]
     },
@@ -1144,7 +1215,7 @@
        "ppg": 21.1,
        "rpg": 3.5,
        "apg": 2.8,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Onyeka Okongwu",
@@ -1194,6 +1265,11 @@
      ],
      "injuries": [
       {
+       "name": "Nickeil Alexander-Walker",
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
        "name": "Jock Landale",
        "status": "out",
        "detail": "Toe Sprain"
@@ -1222,10 +1298,10 @@
     }
    },
    "leo": {
-    "home_margin": 1.7,
-    "home_spread": -1.5,
-    "p_home": 0.549,
-    "p_away": 0.451,
+    "home_margin": 2.3,
+    "home_spread": -2.5,
+    "p_home": 0.565,
+    "p_away": 0.435,
     "rating": {
      "home": 2.5,
      "away": 2.3,
@@ -1271,6 +1347,15 @@
        "detail": "Calf Strain"
       },
       {
+       "name": "Nickeil Alexander-Walker",
+       "id": "4278039",
+       "mpg": 32.3,
+       "value": 6.6,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
        "name": "Jock Landale",
        "id": "3146557",
        "mpg": 15.4,
@@ -1292,46 +1377,45 @@
     },
     "lost": {
      "home": 8.6,
-     "away": 7.7
+     "away": 10.3
     },
-    "edge_pts": 0.2,
+    "edge_pts": -1.2,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": 0.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.2
+     "missing_players": 0.4
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 1.7,
-      "p_home": 0.549
+      "home_margin": 2.3,
+      "p_home": 0.565
      },
      "elo": {
-      "home_margin": 0.2,
-      "p_home": 0.507
+      "home_margin": 0.8,
+      "p_home": 0.523
      },
      "eff": {
-      "home_margin": -0.5,
-      "p_home": 0.486
+      "home_margin": 0.1,
+      "p_home": 0.502
      },
      "ensemble": {
-      "home_margin": 0.5,
-      "p_home": 0.514
+      "home_margin": 1.1,
+      "p_home": 0.53,
+      "pick": null
      }
     },
     "projected": {
      "total": 239,
-     "home": 120,
-     "away": 119
+     "home": 121,
+     "away": 118
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/hawks-vs-heat-prediction-odds-2026-12-01/"
   },
   {
@@ -1586,7 +1670,7 @@
        "ppg": 7.1,
        "rpg": 6.9,
        "apg": 4.7,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Landry Shamet",
@@ -1627,28 +1711,28 @@
      ],
      "injuries": [
       {
+       "name": "Josh Hart",
+       "status": "out",
+       "detail": "Calf"
+      },
+      {
        "name": "Jordan Clarkson",
-       "status": "day-to-day",
+       "status": "out",
        "detail": "Foot"
       },
       {
        "name": "Andre Drummond",
        "status": "out",
        "detail": "Concussion Not Specified"
-      },
-      {
-       "name": "Josh Hart",
-       "status": "day-to-day",
-       "detail": "Calf"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": -7.8,
+    "home_margin": -7.5,
     "home_spread": 8,
-    "p_home": 0.286,
-    "p_away": 0.714,
+    "p_home": 0.293,
+    "p_away": 0.707,
     "rating": {
      "home": -3.6,
      "away": 3,
@@ -1694,6 +1778,15 @@
      ],
      "away": [
       {
+       "name": "Jordan Clarkson",
+       "id": "2528426",
+       "mpg": 10.9,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
        "name": "Andre Drummond",
        "id": "6585",
        "mpg": 14.2,
@@ -1703,55 +1796,54 @@
        "detail": "Concussion Not Specified"
       },
       {
-       "name": "Jordan Clarkson",
-       "id": "2528426",
-       "mpg": 10.9,
-       "value": 1.7,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Foot"
-      },
-      {
        "name": "Josh Hart",
        "id": "3062679",
        "mpg": 30.3,
        "value": 0.3,
-       "weight": 0.4,
-       "status": "day-to-day",
+       "weight": 1,
+       "status": "out",
        "detail": "Calf"
       }
      ]
     },
     "lost": {
      "home": 14.7,
-     "away": 1.5
+     "away": 2.7
     },
-    "edge_pts": 0.7,
+    "edge_pts": 1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": -6.9,
      "back_to_back": 0,
      "rest": 0.1,
-     "missing_players": -2.8
+     "missing_players": -2.5
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -7.8,
-      "p_home": 0.286
+      "home_margin": -7.5,
+      "p_home": 0.293
      },
      "elo": {
-      "home_margin": -6.8,
-      "p_home": 0.31
+      "home_margin": -6.5,
+      "p_home": 0.317
      },
      "eff": {
-      "home_margin": -8.2,
-      "p_home": 0.274
+      "home_margin": -8,
+      "p_home": 0.281
      },
      "ensemble": {
-      "home_margin": -7.6,
-      "p_home": 0.29
+      "home_margin": -7.3,
+      "p_home": 0.297,
+      "pick": {
+       "side": "away",
+       "team": "NY",
+       "p": 0.703,
+       "price": -324,
+       "ok": false,
+       "why": "priced -324, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -1760,10 +1852,15 @@
      "away": 117
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "NY",
+     "p": 0.707,
+     "price": -324,
+     "ok": false,
+     "why": "priced -324, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/knicks-vs-bulls-prediction-odds-2026-12-01/"
   },
   {
@@ -1783,13 +1880,13 @@
    "venue": "Toyota Center (Houston)",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": -5.5,
-    "home_ml": -217,
-    "away_ml": 180,
+    "home_spread": -6.5,
+    "home_ml": -228,
+    "away_ml": 189,
     "total": 214.5,
-    "home_spread_odds": -115,
-    "away_spread_odds": -105,
-    "p_home": 0.6571490374215877
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.6676528999310988
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -1886,7 +1983,7 @@
        "ppg": 13.5,
        "rpg": 2.7,
        "apg": 5.7,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Tari Eason",
@@ -1918,14 +2015,14 @@
      ],
      "injuries": [
       {
-       "name": "Fred VanVleet",
-       "status": "day-to-day",
-       "detail": "Rest"
+       "name": "Isaiah Crawford",
+       "status": "out",
+       "detail": "Knee Not Specified"
       },
       {
-       "name": "Isaiah Crawford",
-       "status": "day-to-day",
-       "detail": "Knee Not Specified"
+       "name": "Fred VanVleet",
+       "status": "out",
+       "detail": "Rest"
       }
      ]
     },
@@ -2072,10 +2169,10 @@
     }
    },
    "leo": {
-    "home_margin": 6.3,
-    "home_spread": -6,
-    "p_home": 0.674,
-    "p_away": 0.326,
+    "home_margin": 5.5,
+    "home_spread": -5.5,
+    "p_home": 0.654,
+    "p_away": 0.346,
     "rating": {
      "home": 5.2,
      "away": 1.9,
@@ -2096,8 +2193,8 @@
        "id": "2991230",
        "mpg": 30,
        "value": 6,
-       "weight": 0.4,
-       "status": "day-to-day",
+       "weight": 1,
+       "status": "out",
        "detail": "Rest"
       }
      ],
@@ -2132,35 +2229,43 @@
      ]
     },
     "lost": {
-     "home": 2.4,
+     "home": 6,
      "away": 17.4
     },
-    "edge_pts": 0.8,
+    "edge_pts": -1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": 3.5,
      "back_to_back": -2,
      "rest": -0.1,
-     "missing_players": 3.2
+     "missing_players": 2.4
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 6.3,
-      "p_home": 0.674
+      "home_margin": 5.5,
+      "p_home": 0.654
      },
      "elo": {
-      "home_margin": 10.5,
-      "p_home": 0.779
+      "home_margin": 9.8,
+      "p_home": 0.762
      },
      "eff": {
-      "home_margin": 7.3,
-      "p_home": 0.704
+      "home_margin": 6.6,
+      "p_home": 0.684
      },
      "ensemble": {
-      "home_margin": 8,
-      "p_home": 0.719
+      "home_margin": 7.3,
+      "p_home": 0.7,
+      "pick": {
+       "side": "home",
+       "team": "HOU",
+       "p": 0.7,
+       "price": -228,
+       "ok": true,
+       "why": ""
+      }
      }
     },
     "projected": {
@@ -2169,10 +2274,47 @@
      "away": 109
     },
     "pick": {
-     "early": true
-    }
+     "side": "home",
+     "team": "HOU",
+     "p": 0.654,
+     "price": -228,
+     "ok": false,
+     "why": "too close to call: rested on Allen Graves (day-to-day)",
+     "held": true
+    },
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "TOR",
+      "players": [
+       {
+        "name": "Allen Graves",
+        "status": "day-to-day",
+        "detail": "Hip",
+        "value": 2.3,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "home",
+       "p": 0.654,
+       "price": -228
+      },
+      "after": {
+       "ok": false,
+       "side": "home",
+       "p": 0.6491,
+       "price": -228,
+       "p_team": 0.6491
+      },
+      "home_margin": 5.3,
+      "text": "Depends on Allen Graves (day-to-day, hip). If he plays, Leo drops to 65% on the Rockets. Too close to call: no Leo Pick on this game."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/raptors-vs-rockets-prediction-odds-2026-12-01/"
   },
   {
@@ -2194,11 +2336,11 @@
     "provider": "Draft Kings",
     "home_spread": -6.5,
     "home_ml": -249,
-    "away_ml": 206,
+    "away_ml": 205,
     "total": 222.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.685851621149657
+    "home_spread_odds": -109,
+    "away_spread_odds": -111,
+    "p_home": 0.6851459244891515
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -2459,7 +2601,7 @@
      "injuries": [
       {
        "name": "Yanic Konan Niederhauser",
-       "status": "day-to-day",
+       "status": "out",
        "detail": "Toe Soreness"
       },
       {
@@ -2501,8 +2643,8 @@
        "id": "5108024",
        "mpg": 12.6,
        "value": 0,
-       "weight": 0.4,
-       "status": "day-to-day",
+       "weight": 1,
+       "status": "out",
        "detail": "Toe Soreness"
       }
      ]
@@ -2536,7 +2678,8 @@
      },
      "ensemble": {
       "home_margin": 5,
-      "p_home": 0.643
+      "p_home": 0.643,
+      "pick": null
      }
     },
     "projected": {
@@ -2545,10 +2688,15 @@
      "away": 110
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "PHX",
+     "p": 0.659,
+     "price": -249,
+     "ok": false,
+     "why": "priced -249, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/clippers-vs-suns-prediction-odds-2026-12-01/"
   },
   {
@@ -2571,7 +2719,7 @@
     "home_spread": -4.5,
     "home_ml": -185,
     "away_ml": 155,
-    "total": 215.5,
+    "total": 216.5,
     "home_spread_odds": -104,
     "away_spread_odds": -116,
     "p_home": 0.6233894945490586
@@ -2997,7 +3145,8 @@
      },
      "ensemble": {
       "home_margin": 4.1,
-      "p_home": 0.618
+      "p_home": 0.618,
+      "pick": null
      }
     },
     "projected": {
@@ -3005,11 +3154,54 @@
      "home": 113,
      "away": 109
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null,
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "team",
+      "team": "GS",
+      "players": [
+       {
+        "name": "Brandin Podziemski",
+        "status": "day-to-day",
+        "detail": "Knee Bruise",
+        "value": 5.5,
+        "weight": 0.4
+       },
+       {
+        "name": "Gui Santos",
+        "status": "day-to-day",
+        "detail": "Knee Soreness",
+        "value": 3,
+        "weight": 0.4
+       },
+       {
+        "name": "De'Anthony Melton",
+        "status": "day-to-day",
+        "detail": "Ankle Soreness",
+        "value": 2.7,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
+      },
+      "after": {
+       "ok": true,
+       "side": "home",
+       "p": 0.6504,
+       "price": -185,
+       "p_team": 0.6504
+      },
+      "home_margin": 5.35,
+      "text": "Depends on Brandin Podziemski and Gui Santos and De'Anthony Melton. If they all play, Leo moves to 65% on the Warriors at -185 and this is a Leo Pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/jazz-vs-warriors-prediction-odds-2026-12-01/"
   },
   {
@@ -3032,8 +3224,8 @@
     "home_spread": -2.5,
     "home_ml": -135,
     "away_ml": 114,
-    "total": 215.5,
-    "home_spread_odds": -106,
+    "total": 216.5,
+    "home_spread_odds": -105,
     "away_spread_odds": -115,
     "p_home": 0.551441114716549
    },
@@ -3164,14 +3356,14 @@
      ],
      "injuries": [
       {
+       "name": "Robert Williams III",
+       "status": "out",
+       "detail": "Illness"
+      },
+      {
        "name": "Chris Youngblood",
        "status": "out",
        "detail": "Heel Bruise"
-      },
-      {
-       "name": "Robert Williams III",
-       "status": "day-to-day",
-       "detail": "Illness"
       },
       {
        "name": "Yang Hansen",
@@ -3348,10 +3540,10 @@
     }
    },
    "leo": {
-    "home_margin": 2.1,
-    "home_spread": -2.5,
-    "p_home": 0.56,
-    "p_away": 0.44,
+    "home_margin": 1.5,
+    "home_spread": -1.5,
+    "p_home": 0.543,
+    "p_away": 0.457,
     "rating": {
      "home": 5.1,
      "away": 5.8,
@@ -3390,8 +3582,8 @@
        "id": "4066211",
        "mpg": 16.6,
        "value": 4.8,
-       "weight": 0.4,
-       "status": "day-to-day",
+       "weight": 1,
+       "status": "out",
        "detail": "Illness"
       },
       {
@@ -3444,49 +3636,67 @@
      ]
     },
     "lost": {
-     "home": 16.7,
+     "home": 19.6,
      "away": 21.7
     },
-    "edge_pts": -0.4,
+    "edge_pts": -1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": -0.7,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 1.1
+     "missing_players": 0.4
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2.1,
-      "p_home": 0.56
+      "home_margin": 1.5,
+      "p_home": 0.543
      },
      "elo": {
-      "home_margin": 2.7,
-      "p_home": 0.577
+      "home_margin": 2,
+      "p_home": 0.559
      },
      "eff": {
-      "home_margin": 1.6,
-      "p_home": 0.548
+      "home_margin": 1,
+      "p_home": 0.53
      },
      "ensemble": {
-      "home_margin": 2.1,
-      "p_home": 0.562
+      "home_margin": 1.5,
+      "p_home": 0.544,
+      "pick": null
      }
     },
     "projected": {
      "total": 223,
      "home": 112,
-     "away": 110
+     "away": 111
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-01T22:48:09.157Z",
    "url": "/nba/timberwolves-vs-trail-blazers-prediction-odds-2026-12-01/"
   }
  ],
- "rechecks": []
+ "rechecks": [
+  {
+   "game_id": "401910068",
+   "tip_utc": "2026-12-02T00:00:00.000Z",
+   "recheck_utc": "2026-12-01T23:20:00.000Z",
+   "player": "James Harden"
+  },
+  {
+   "game_id": "401910072",
+   "tip_utc": "2026-12-02T01:30:00.000Z",
+   "recheck_utc": "2026-12-02T00:50:00.000Z",
+   "player": "Allen Graves"
+  },
+  {
+   "game_id": "401910075",
+   "tip_utc": "2026-12-02T03:00:00.000Z",
+   "recheck_utc": "2026-12-02T02:20:00.000Z",
+   "player": "Brandin Podziemski, Gui Santos, De'Anthony Melton"
+  }
+ ]
 }

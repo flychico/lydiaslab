@@ -1,0 +1,1121 @@
+{
+ "date": "2026-12-01",
+ "games": {
+  "401910068": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 5.9,
+    "home_spread": -5.5,
+    "p_home": 0.664,
+    "p_away": 0.336,
+    "rating": {
+     "home": 0.9,
+     "away": -2.7,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 3
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Evan Mobley",
+       "id": "4432158",
+       "mpg": 31.6,
+       "value": 8.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe Sprain"
+      },
+      {
+       "name": "James Harden",
+       "id": "3992",
+       "mpg": 34.4,
+       "value": 10.1,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
+       "name": "Norchad Omier",
+       "id": "4702134",
+       "mpg": 12.1,
+       "value": 2.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Surgery"
+      }
+     ],
+     "away": [
+      {
+       "name": "Tyrese Haliburton",
+       "id": "4396993",
+       "mpg": 33,
+       "value": 14.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "T.J. McConnell",
+       "id": "2530530",
+       "mpg": 13.5,
+       "value": 4.3,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Ben Sheppard",
+       "id": "4433076",
+       "mpg": 12,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    },
+    "lost": {
+     "home": 15.6,
+     "away": 18.4
+    },
+    "edge_pts": 3.4,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 3.7,
+     "back_to_back": 0,
+     "rest": -0.1,
+     "missing_players": 0.6
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 5.9,
+      "p_home": 0.664
+     },
+     "elo": {
+      "home_margin": 7.5,
+      "p_home": 0.707
+     },
+     "eff": {
+      "home_margin": 6.7,
+      "p_home": 0.688
+     },
+     "ensemble": {
+      "home_margin": 6.7,
+      "p_home": 0.686,
+      "pick": {
+       "side": "home",
+       "team": "CLE",
+       "p": 0.686,
+       "price": -141,
+       "ok": true,
+       "why": ""
+      }
+     }
+    },
+    "projected": {
+     "total": 232,
+     "home": 119,
+     "away": 113
+    },
+    "pick": {
+     "side": "home",
+     "team": "CLE",
+     "p": 0.664,
+     "price": -141,
+     "ok": false,
+     "why": "too close to call: rested on James Harden (day-to-day)",
+     "held": true
+    },
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "CLE",
+      "players": [
+       {
+        "name": "James Harden",
+        "status": "day-to-day",
+        "detail": "Illness",
+        "value": 10.1,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "home",
+       "p": 0.664,
+       "price": -141
+      },
+      "after": {
+       "ok": false,
+       "side": "home",
+       "p": 0.6304,
+       "price": null,
+       "p_team": 0.6304
+      },
+      "home_margin": 4.61,
+      "text": "Depends on James Harden (day-to-day, illness). If he sits, Leo drops to 63% on the Cavaliers. Too close to call: no Leo Pick on this game."
+     }
+    ]
+   }
+  },
+  "401910069": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 1.3,
+    "home_spread": -1.5,
+    "p_home": 0.538,
+    "p_away": 0.462,
+    "rating": {
+     "home": 0.4,
+     "away": 2.4,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 3,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Jaylen Brown",
+       "id": "3917376",
+       "mpg": 31.2,
+       "value": 10.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Dominick Barlow",
+       "id": "4870562",
+       "mpg": 15.3,
+       "value": 7.8,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Back"
+      },
+      {
+       "name": "Dean Wade",
+       "id": "3912848",
+       "mpg": 26.2,
+       "value": 0.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring"
+      }
+     ],
+     "away": [
+      {
+       "name": "Cameron Boozer",
+       "id": "5041935",
+       "mpg": 30.6,
+       "value": 7.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Zach Edey",
+       "id": "4600663",
+       "mpg": 19.7,
+       "value": 5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Soreness"
+      },
+      {
+       "name": "Jerami Grant",
+       "id": "2991070",
+       "mpg": 20.9,
+       "value": 4.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf Not Specified"
+      },
+      {
+       "name": "Scotty Pippen Jr.",
+       "id": "4431785",
+       "mpg": 16.2,
+       "value": 1.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back Soreness"
+      },
+      {
+       "name": "GG Jackson",
+       "id": "5105550",
+       "mpg": 14.6,
+       "value": 1.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Surgery"
+      },
+      {
+       "name": "Isaiah Stewart",
+       "id": "4432810",
+       "mpg": 18.4,
+       "value": 3.4,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Hip"
+      }
+     ]
+    },
+    "lost": {
+     "home": 14.3,
+     "away": 21.6
+    },
+    "edge_pts": -2.2,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": -2.1,
+     "back_to_back": 0,
+     "rest": 0.1,
+     "missing_players": 1.6
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 1.3,
+      "p_home": 0.538
+     },
+     "elo": {
+      "home_margin": 3.7,
+      "p_home": 0.607
+     },
+     "eff": {
+      "home_margin": 2.3,
+      "p_home": 0.568
+     },
+     "ensemble": {
+      "home_margin": 2.5,
+      "p_home": 0.571,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 230,
+     "home": 116,
+     "away": 114
+    },
+    "pick": null
+   }
+  },
+  "401910070": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 2.3,
+    "home_spread": -2.5,
+    "p_home": 0.565,
+    "p_away": 0.435,
+    "rating": {
+     "home": 2.5,
+     "away": 2.3,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Giannis Antetokounmpo",
+       "id": "3032977",
+       "mpg": 31.9,
+       "value": 19.1,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Lower Leg Not Specified"
+      },
+      {
+       "name": "Pelle Larsson",
+       "id": "4601025",
+       "mpg": 28,
+       "value": 2.4,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Hip Inflammation"
+      }
+     ],
+     "away": [
+      {
+       "name": "CJ McCollum",
+       "id": "2490149",
+       "mpg": 26.2,
+       "value": 4.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf Strain"
+      },
+      {
+       "name": "Nickeil Alexander-Walker",
+       "id": "4278039",
+       "mpg": 32.3,
+       "value": 6.6,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
+       "name": "Jock Landale",
+       "id": "3146557",
+       "mpg": 15.4,
+       "value": 2.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe Sprain"
+      },
+      {
+       "name": "Asa Newell",
+       "id": "4873201",
+       "mpg": 11,
+       "value": 0.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe"
+      }
+     ]
+    },
+    "lost": {
+     "home": 8.6,
+     "away": 10.3
+    },
+    "edge_pts": -1.2,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 0.2,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": 0.4
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 2.3,
+      "p_home": 0.565
+     },
+     "elo": {
+      "home_margin": 0.8,
+      "p_home": 0.523
+     },
+     "eff": {
+      "home_margin": 0.1,
+      "p_home": 0.502
+     },
+     "ensemble": {
+      "home_margin": 1.1,
+      "p_home": 0.53,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 239,
+     "home": 121,
+     "away": 118
+    },
+    "pick": null
+   }
+  },
+  "401910071": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": -7.5,
+    "home_spread": 8,
+    "p_home": 0.293,
+    "p_away": 0.707,
+    "rating": {
+     "home": -3.6,
+     "away": 3,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 3,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Norman Powell",
+       "id": "2595516",
+       "mpg": 29.6,
+       "value": 7.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Caleb Wilson",
+       "id": "5095151",
+       "mpg": 30.7,
+       "value": 6.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hand"
+      },
+      {
+       "name": "Leonard Miller",
+       "id": "5044385",
+       "mpg": 11.8,
+       "value": 1.2,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Hamstring Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Jordan Clarkson",
+       "id": "2528426",
+       "mpg": 10.9,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Andre Drummond",
+       "id": "6585",
+       "mpg": 14.2,
+       "value": 0.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Concussion Not Specified"
+      },
+      {
+       "name": "Josh Hart",
+       "id": "3062679",
+       "mpg": 30.3,
+       "value": 0.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf"
+      }
+     ]
+    },
+    "lost": {
+     "home": 14.7,
+     "away": 2.7
+    },
+    "edge_pts": 1,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": -6.9,
+     "back_to_back": 0,
+     "rest": 0.1,
+     "missing_players": -2.5
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -7.5,
+      "p_home": 0.293
+     },
+     "elo": {
+      "home_margin": -6.5,
+      "p_home": 0.317
+     },
+     "eff": {
+      "home_margin": -8,
+      "p_home": 0.281
+     },
+     "ensemble": {
+      "home_margin": -7.3,
+      "p_home": 0.297,
+      "pick": {
+       "side": "away",
+       "team": "NY",
+       "p": 0.703,
+       "price": -324,
+       "ok": false,
+       "why": "priced -324, -230 or dearer"
+      }
+     }
+    },
+    "projected": {
+     "total": 226,
+     "home": 109,
+     "away": 117
+    },
+    "pick": {
+     "side": "away",
+     "team": "NY",
+     "p": 0.707,
+     "price": -324,
+     "ok": false,
+     "why": "priced -324, -230 or dearer"
+    }
+   }
+  },
+  "401910072": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 5.5,
+    "home_spread": -5.5,
+    "p_home": 0.654,
+    "p_away": 0.346,
+    "rating": {
+     "home": 5.2,
+     "away": 1.9,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 1,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 1,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Fred VanVleet",
+       "id": "2991230",
+       "mpg": 30,
+       "value": 6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Rest"
+      }
+     ],
+     "away": [
+      {
+       "name": "Kawhi Leonard",
+       "id": "6450",
+       "mpg": 26,
+       "value": 9.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Inflammation"
+      },
+      {
+       "name": "RJ Barrett",
+       "id": "4395625",
+       "mpg": 35.3,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Allen Graves",
+       "id": "5149115",
+       "mpg": 22.4,
+       "value": 2.3,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Hip"
+      }
+     ]
+    },
+    "lost": {
+     "home": 6,
+     "away": 17.4
+    },
+    "edge_pts": -1,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 3.5,
+     "back_to_back": -2,
+     "rest": -0.1,
+     "missing_players": 2.4
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 5.5,
+      "p_home": 0.654
+     },
+     "elo": {
+      "home_margin": 9.8,
+      "p_home": 0.762
+     },
+     "eff": {
+      "home_margin": 6.6,
+      "p_home": 0.684
+     },
+     "ensemble": {
+      "home_margin": 7.3,
+      "p_home": 0.7,
+      "pick": {
+       "side": "home",
+       "team": "HOU",
+       "p": 0.7,
+       "price": -228,
+       "ok": true,
+       "why": ""
+      }
+     }
+    },
+    "projected": {
+     "total": 224,
+     "home": 115,
+     "away": 109
+    },
+    "pick": {
+     "side": "home",
+     "team": "HOU",
+     "p": 0.654,
+     "price": -228,
+     "ok": false,
+     "why": "too close to call: rested on Allen Graves (day-to-day)",
+     "held": true
+    },
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "TOR",
+      "players": [
+       {
+        "name": "Allen Graves",
+        "status": "day-to-day",
+        "detail": "Hip",
+        "value": 2.3,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "home",
+       "p": 0.654,
+       "price": -228
+      },
+      "after": {
+       "ok": false,
+       "side": "home",
+       "p": 0.6491,
+       "price": -228,
+       "p_team": 0.6491
+      },
+      "home_margin": 5.3,
+      "text": "Depends on Allen Graves (day-to-day, hip). If he plays, Leo drops to 65% on the Rockets. Too close to call: no Leo Pick on this game."
+     }
+    ]
+   }
+  },
+  "401910073": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 5.7,
+    "home_spread": -6,
+    "p_home": 0.659,
+    "p_away": 0.341,
+    "rating": {
+     "home": -0.6,
+     "away": -4.4,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [],
+     "away": [
+      {
+       "name": "Yanic Konan Niederhauser",
+       "id": "5108024",
+       "mpg": 12.6,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe Soreness"
+      }
+     ]
+    },
+    "lost": {
+     "home": 0,
+     "away": 0
+    },
+    "edge_pts": -0.8,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 3.9,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": 0
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 5.7,
+      "p_home": 0.659
+     },
+     "elo": {
+      "home_margin": 5.6,
+      "p_home": 0.659
+     },
+     "eff": {
+      "home_margin": 3.8,
+      "p_home": 0.61
+     },
+     "ensemble": {
+      "home_margin": 5,
+      "p_home": 0.643,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 225,
+     "home": 116,
+     "away": 110
+    },
+    "pick": {
+     "side": "home",
+     "team": "PHX",
+     "p": 0.659,
+     "price": -249,
+     "ok": false,
+     "why": "priced -249, -230 or dearer"
+    }
+   }
+  },
+  "401910074": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 1.5,
+    "home_spread": -1.5,
+    "p_home": 0.543,
+    "p_away": 0.457,
+    "rating": {
+     "home": 5.1,
+     "away": 5.8,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Damian Lillard",
+       "id": "6606",
+       "mpg": 29.5,
+       "value": 8.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf Soreness"
+      },
+      {
+       "name": "Deni Avdija",
+       "id": "4683021",
+       "mpg": 31.2,
+       "value": 12.7,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Quadriceps Bruise"
+      },
+      {
+       "name": "Robert Williams III",
+       "id": "4066211",
+       "mpg": 16.6,
+       "value": 4.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Illness"
+      },
+      {
+       "name": "Chris Youngblood",
+       "id": "4706557",
+       "mpg": 13.5,
+       "value": 0.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Heel Bruise"
+      },
+      {
+       "name": "Vit Krejci",
+       "id": "4578893",
+       "mpg": 10.3,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle"
+      }
+     ],
+     "away": [
+      {
+       "name": "Anthony Edwards",
+       "id": "4594268",
+       "mpg": 33.8,
+       "value": 15.1,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Surgery"
+      },
+      {
+       "name": "LaMelo Ball",
+       "id": "4432816",
+       "mpg": 30.1,
+       "value": 5.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle"
+      },
+      {
+       "name": "Jaylen Clark",
+       "id": "4432247",
+       "mpg": 15.7,
+       "value": 1.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      }
+     ]
+    },
+    "lost": {
+     "home": 19.6,
+     "away": 21.7
+    },
+    "edge_pts": -1,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": -0.7,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": 0.4
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 1.5,
+      "p_home": 0.543
+     },
+     "elo": {
+      "home_margin": 2,
+      "p_home": 0.559
+     },
+     "eff": {
+      "home_margin": 1,
+      "p_home": 0.53
+     },
+     "ensemble": {
+      "home_margin": 1.5,
+      "p_home": 0.544,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 223,
+     "home": 112,
+     "away": 111
+    },
+    "pick": null
+   }
+  },
+  "401910075": {
+   "captured_at": "2026-12-01T22:48:09.157Z",
+   "leo": {
+    "home_margin": 4.4,
+    "home_spread": -4.5,
+    "p_home": 0.624,
+    "p_away": 0.376,
+    "rating": {
+     "home": -0.9,
+     "away": -4.9,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Stephen Curry",
+       "id": "3975",
+       "mpg": 26.5,
+       "value": 17.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Abdomen"
+      },
+      {
+       "name": "Brandin Podziemski",
+       "id": "4709138",
+       "mpg": 31.5,
+       "value": 5.5,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Knee Bruise"
+      },
+      {
+       "name": "Gui Santos",
+       "id": "4997536",
+       "mpg": 18.5,
+       "value": 3,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Knee Soreness"
+      },
+      {
+       "name": "De'Anthony Melton",
+       "id": "4066436",
+       "mpg": 24.5,
+       "value": 2.7,
+       "weight": 0.4,
+       "status": "day-to-day",
+       "detail": "Ankle Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Lauri Markkanen",
+       "id": "4066336",
+       "mpg": 30.9,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hand Fracture"
+      },
+      {
+       "name": "Jaren Jackson Jr.",
+       "id": "4277961",
+       "mpg": 26,
+       "value": 4.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Not Specified"
+      },
+      {
+       "name": "Svi Mykhailiuk",
+       "id": "3133602",
+       "mpg": 24.9,
+       "value": 2.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf Strain"
+      }
+     ]
+    },
+    "lost": {
+     "home": 21.6,
+     "away": 14.4
+    },
+    "edge_pts": -0.1,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 4.2,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": -1.5
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 4.4,
+      "p_home": 0.624
+     },
+     "elo": {
+      "home_margin": 4.2,
+      "p_home": 0.621
+     },
+     "eff": {
+      "home_margin": 3.8,
+      "p_home": 0.61
+     },
+     "ensemble": {
+      "home_margin": 4.1,
+      "p_home": 0.618,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 222,
+     "home": 113,
+     "away": 109
+    },
+    "pick": null,
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "team",
+      "team": "GS",
+      "players": [
+       {
+        "name": "Brandin Podziemski",
+        "status": "day-to-day",
+        "detail": "Knee Bruise",
+        "value": 5.5,
+        "weight": 0.4
+       },
+       {
+        "name": "Gui Santos",
+        "status": "day-to-day",
+        "detail": "Knee Soreness",
+        "value": 3,
+        "weight": 0.4
+       },
+       {
+        "name": "De'Anthony Melton",
+        "status": "day-to-day",
+        "detail": "Ankle Soreness",
+        "value": 2.7,
+        "weight": 0.4
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
+      },
+      "after": {
+       "ok": true,
+       "side": "home",
+       "p": 0.6504,
+       "price": -185,
+       "p_team": 0.6504
+      },
+      "home_margin": 5.35,
+      "text": "Depends on Brandin Podziemski and Gui Santos and De'Anthony Melton. If they all play, Leo moves to 65% on the Warriors at -185 and this is a Leo Pick."
+     }
+    ]
+   }
+  }
+ }
+}
