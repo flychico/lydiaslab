@@ -61,8 +61,9 @@ function loadWeek(targetDate) {
       // SEO-18 (DEC-20261107-51): early reads for next week do not make it
       // "the latest week", so /nfl/week/ keeps the week still being played.
       if (!(m.leo && m.leo.early)) latestWeek = Math.max(latestWeek, Number(m.week) || 0);
-      const w = Number(m.week) || 0, e = byWeek.get(w) || { dates: new Set(), all: 0, graded: 0 };
+      const w = Number(m.week) || 0, e = byWeek.get(w) || { dates: new Set(), all: 0, graded: 0, early: false };
       e.dates.add(m.date); e.all++; if (m.final_report && m.final_report.home_score != null) e.graded++;
+      if (m.leo && m.leo.early) e.early = true;
       byWeek.set(w, e);
       if (String(m.week) === week) games.push(m);
       if (Number(m.week) === Number(week) - 1) prev.push(m);
@@ -79,7 +80,19 @@ function loadWeek(targetDate) {
   const currentWeek = latestWeek && lw && lw.graded === lw.all && nx ? latestWeek + 1 : latestWeek;
   const cur = byWeek.get(currentWeek);
   const currentDate = cur ? [...cur.dates].sort()[0] : null;
-  return { week, season: seasonYear, games, prev, latestWeek, currentWeek, currentDate, early, isLatest: Number(week) === Number(currentWeek) };
+  const allWeeks = [...byWeek.entries()]
+    .filter(([w]) => w > 0)
+    .sort((a, b) => a[0] - b[0])
+    .map(([w, info]) => ({
+      week: w,
+      slug: `${seasonYear}-week-${w}`,
+      url: Number(w) === Number(currentWeek) ? "/nfl/week/" : `/nfl/week/${seasonYear}-week-${w}/`,
+      early: !!info.early,
+      games: info.all,
+      graded: info.graded,
+      isCurrent: Number(w) === Number(currentWeek)
+    }));
+  return { week, season: seasonYear, games, prev, latestWeek, currentWeek, currentDate, early, isLatest: Number(week) === Number(currentWeek), allWeeks };
 }
 
 function record() {
@@ -288,7 +301,32 @@ function slateLine(games) {
   const days = [...new Set(games.map(m => m.date))].sort(), f = games[0];
   return `${games.length} game${games.length === 1 ? "" : "s"}${days.length > 1 ? `, ${dayLabel(days[0])} to ${dayLabel(days[days.length - 1])}` : `, ${dayLabel(days[0])}`}. First kickoff ${dayLabel(f.date)} at ${clock(f.kickoff)}.`;
 }
-function page({ week, season, games, prev, early }, rec, canonical) {
+function weekNav(week, season, allWeeks) {
+  const list = Array.isArray(allWeeks) ? allWeeks : [];
+  if (!list.length) return "";
+  const wNum = Number(week);
+  const idx = list.findIndex(x => Number(x.week) === wNum);
+  const prevW = idx > 0 ? list[idx - 1] : null;
+  const nextW = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+  const pills = list.map(x => {
+    const active = Number(x.week) === wNum;
+    const tag = x.early ? " &middot; Early" : "";
+    return `<a class="wk-pill${active ? " on" : ""}" href="${esc(x.url)}"${active ? ' aria-current="page"' : ""}>Wk ${x.week}${x.early ? '<span class="wk-dot" title="Early read"></span>' : ""}</a>`;
+  }).join("");
+  const opts = list.map(x => {
+    const active = Number(x.week) === wNum;
+    const suffix = x.isCurrent ? " (Current)" : x.early ? " (Early read)" : "";
+    return `<option value="${esc(x.url)}"${active ? " selected" : ""}>Week ${x.week}${suffix}</option>`;
+  }).join("");
+  return `<nav class="wk-nav" id="wk-nav" data-week="${wNum}" data-season="${esc(season)}" aria-label="Switch NFL week">
+    ${prevW ? `<a class="wk-arrow" href="${esc(prevW.url)}">&larr; Wk ${prevW.week}</a>` : `<span class="wk-arrow off" aria-disabled="true">&larr; Prev</span>`}
+    <div class="wk-pills" role="list">${pills}</div>
+    <label class="wk-select-wrap"><span class="sr-only">Choose NFL week</span><select class="wk-select" aria-label="Choose NFL week">${opts}</select></label>
+    ${nextW ? `<a class="wk-arrow" href="${esc(nextW.url)}">Wk ${nextW.week} &rarr;</a>` : `<span class="wk-arrow off" aria-disabled="true">Next &rarr;</span>`}
+  </nav>`;
+}
+
+function page({ week, season, games, prev, early, allWeeks }, rec, canonical) {
   const title = `NFL Week ${week} Predictions ${season}: Win Chances, Spreads and Props | Leo by ND Horizon`;
   const desc = `Leo's full Week ${week} NFL card: win chances, spreads, totals, player props and anytime touchdown scorers for all ${games.length} games, plus the graded record. Every number frozen before kickoff.`;
   return `<!DOCTYPE html>
@@ -310,6 +348,20 @@ ${GA_HEAD}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <style>
+.wk-nav{display:flex;align-items:center;gap:8px;margin:0 0 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow-sm)}
+.wk-arrow{flex:none;font-size:.8rem;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--border);color:var(--text);text-decoration:none;white-space:nowrap}
+.wk-arrow:hover{border-color:#C9A84C;background:rgba(201,168,76,.1)}
+.wk-arrow.off{opacity:.4;pointer-events:none}
+.wk-pills{display:flex;flex:1;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.wk-pills::-webkit-scrollbar{display:none}
+.wk-pill{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;font-size:.8rem;font-weight:700;color:var(--text-dim);border:1px solid transparent;text-decoration:none;white-space:nowrap}
+.wk-pill:hover{color:var(--text);border-color:var(--border);background:rgba(26,37,53,.05)}
+.wk-pill.on{background:#1A2535;color:#F5F0E8;border-color:#C9A84C}
+.wk-dot{width:6px;height:6px;border-radius:999px;background:#C9A84C;display:inline-block}
+.wk-select-wrap{display:none;flex:1;min-width:0}
+.wk-select{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-weight:700;font-size:.86rem;font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:640px){.wk-pills{display:none}.wk-select-wrap{display:block}}
 .wc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:16px}
 .wc{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
 .wc-stripe{height:5px;margin:0 -16px}
@@ -361,6 +413,7 @@ ${staticNav("nfl")}
     <p class="subtitle">${esc(slateLine(games))}</p>
     ${early ? `<p class="wk-rec small">Games marked Early read update every morning; the last read before kickoff is the one graded.</p>` : ""}
   </section>
+  ${weekNav(week, season, allWeeks)}
   ${CTA.html()}
   ${glance(games)}
 
@@ -391,7 +444,32 @@ ${tdTable({ week, games })}
   <p class="data-note">Player and team statistics from the open nflverse dataset. For entertainment and information only. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
-<script>renderNav("/nfl/scoreboard/"); renderFooter();</script>
+<script>renderNav("/nfl/scoreboard/"); renderFooter();
+(function(){
+  const nav=document.getElementById("wk-nav"); if(!nav) return;
+  const sel=nav.querySelector(".wk-select");
+  if(sel) sel.addEventListener("change",()=>{ if(sel.value) location.href=sel.value; });
+  const wNum=Number(nav.dataset.week);
+  fetch("/data/nfl/weeks-index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(idx=>{
+    if(!idx||!Array.isArray(idx.weeks)||!idx.weeks.length) return;
+    const list=idx.weeks, i=list.findIndex(x=>Number(x.week)===wNum);
+    const prev=i>0?list[i-1]:null, next=i>=0&&i<list.length-1?list[i+1]:null;
+    const pills=nav.querySelector(".wk-pills"), arrows=nav.querySelectorAll(".wk-arrow");
+    if(pills){
+      pills.innerHTML=list.map(x=>{const on=Number(x.week)===wNum;return '<a class="wk-pill'+(on?' on':'')+'" href="'+x.url+'"'+(on?' aria-current="page"':'')+'>Wk '+x.week+(x.early?'<span class="wk-dot" title="Early read"></span>':'')+'</a>';}).join("");
+      const act=pills.querySelector(".wk-pill.on"); if(act&&act.scrollIntoView) act.scrollIntoView({inline:"center",block:"nearest"});
+    }
+    if(sel){
+      sel.innerHTML=list.map(x=>{const on=Number(x.week)===wNum, suf=x.isCurrent?" (Current)":x.early?" (Early read)":"";return '<option value="'+x.url+'"'+(on?" selected":"")+'>Week '+x.week+suf+'</option>';}).join("");
+    }
+    if(arrows[0]){
+      if(prev){const a=document.createElement("a");a.className="wk-arrow";a.href=prev.url;a.innerHTML="&larr; Wk "+prev.week;arrows[0].replaceWith(a);}
+    }
+    if(arrows[1]){
+      if(next){const a=document.createElement("a");a.className="wk-arrow";a.href=next.url;a.innerHTML="Wk "+next.week+" &rarr;";arrows[1].replaceWith(a);}
+    }
+  }).catch(()=>{});
+})();</script>
 </body>
 </html>`;
 }
@@ -404,6 +482,16 @@ function build(targetDate, opts = {}) {
   const rec = record();
   const slug = `${wk.season}-week-${wk.week}`;
   const dir = path.join(ROOT, "nfl/week", slug);
+  // Always keep data/nfl/weeks-index.json fresh so every archived week switcher
+  // knows about newly added weeks without rewriting archived week HTML.
+  if (wk.allWeeks && wk.allWeeks.length) {
+    fs.mkdirSync(path.join(ROOT, "data/nfl"), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, "data/nfl/weeks-index.json"), JSON.stringify({
+      season: wk.season,
+      currentWeek: wk.currentWeek,
+      weeks: wk.allWeeks
+    }, null, 2) + "\n");
+  }
   // SEO-12 (2026-11-02): only the current week and the week just finished
   // are ever rewritten, the finished one only while it has ungraded games.
   // Rerunning an old date rewrote that week with today's
@@ -431,6 +519,19 @@ function build(targetDate, opts = {}) {
 }
 
 if (require.main === module) {
-  build(process.argv[2] || new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), { force: process.argv.includes("--force") });
+  const force = process.argv.includes("--force");
+  if (process.argv.includes("--all")) {
+    const dir = path.join(ROOT, "data/nfl/matchups");
+    const byWk = new Map();
+    for (const f of fs.readdirSync(dir).filter(x => /^\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort()) {
+      try {
+        const arr = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+        if (arr.length && !byWk.has(Number(arr[0].week))) byWk.set(Number(arr[0].week), f.slice(0, 10));
+      } catch (e) {}
+    }
+    for (const [, date] of [...byWk.entries()].sort((a, b) => a[0] - b[0])) build(date, { force });
+  } else {
+    build(process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" }), { force });
+  }
 }
 module.exports = { build };

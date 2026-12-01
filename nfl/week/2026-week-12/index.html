@@ -24,6 +24,20 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <style>
+.wk-nav{display:flex;align-items:center;gap:8px;margin:0 0 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow-sm)}
+.wk-arrow{flex:none;font-size:.8rem;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--border);color:var(--text);text-decoration:none;white-space:nowrap}
+.wk-arrow:hover{border-color:#C9A84C;background:rgba(201,168,76,.1)}
+.wk-arrow.off{opacity:.4;pointer-events:none}
+.wk-pills{display:flex;flex:1;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.wk-pills::-webkit-scrollbar{display:none}
+.wk-pill{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;font-size:.8rem;font-weight:700;color:var(--text-dim);border:1px solid transparent;text-decoration:none;white-space:nowrap}
+.wk-pill:hover{color:var(--text);border-color:var(--border);background:rgba(26,37,53,.05)}
+.wk-pill.on{background:#1A2535;color:#F5F0E8;border-color:#C9A84C}
+.wk-dot{width:6px;height:6px;border-radius:999px;background:#C9A84C;display:inline-block}
+.wk-select-wrap{display:none;flex:1;min-width:0}
+.wk-select{width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-weight:700;font-size:.86rem;font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:640px){.wk-pills{display:none}.wk-select-wrap{display:block}}
 .wc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:16px}
 .wc{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:0 16px 16px}
 .wc-stripe{height:5px;margin:0 -16px}
@@ -75,6 +89,12 @@ details.wk-more{margin-top:24px}details.wk-more summary{cursor:pointer;font-weig
     <p class="subtitle">16 games, Wed, Nov 25 to Mon, Nov 30. First kickoff Wed, Nov 25 at 8:00pm ET.</p>
     
   </section>
+  <nav class="wk-nav" id="wk-nav" data-week="12" data-season="2026" aria-label="Switch NFL week">
+    <a class="wk-arrow" href="/nfl/week/2026-week-11/">&larr; Wk 11</a>
+    <div class="wk-pills" role="list"><a class="wk-pill" href="/nfl/week/2026-week-2/">Wk 2</a><a class="wk-pill" href="/nfl/week/2026-week-3/">Wk 3</a><a class="wk-pill" href="/nfl/week/2026-week-4/">Wk 4</a><a class="wk-pill" href="/nfl/week/2026-week-5/">Wk 5</a><a class="wk-pill" href="/nfl/week/2026-week-6/">Wk 6</a><a class="wk-pill" href="/nfl/week/2026-week-7/">Wk 7</a><a class="wk-pill" href="/nfl/week/2026-week-8/">Wk 8</a><a class="wk-pill" href="/nfl/week/2026-week-9/">Wk 9</a><a class="wk-pill" href="/nfl/week/2026-week-10/">Wk 10</a><a class="wk-pill" href="/nfl/week/2026-week-11/">Wk 11</a><a class="wk-pill on" href="/nfl/week/" aria-current="page">Wk 12</a><a class="wk-pill" href="/nfl/week/2026-week-13/">Wk 13<span class="wk-dot" title="Early read"></span></a></div>
+    <label class="wk-select-wrap"><span class="sr-only">Choose NFL week</span><select class="wk-select" aria-label="Choose NFL week"><option value="/nfl/week/2026-week-2/">Week 2</option><option value="/nfl/week/2026-week-3/">Week 3</option><option value="/nfl/week/2026-week-4/">Week 4</option><option value="/nfl/week/2026-week-5/">Week 5</option><option value="/nfl/week/2026-week-6/">Week 6</option><option value="/nfl/week/2026-week-7/">Week 7</option><option value="/nfl/week/2026-week-8/">Week 8</option><option value="/nfl/week/2026-week-9/">Week 9</option><option value="/nfl/week/2026-week-10/">Week 10</option><option value="/nfl/week/2026-week-11/">Week 11</option><option value="/nfl/week/" selected>Week 12 (Current)</option><option value="/nfl/week/2026-week-13/">Week 13 (Early read)</option></select></label>
+    <a class="wk-arrow" href="/nfl/week/2026-week-13/">Wk 13 &rarr;</a>
+  </nav>
   <p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p>
   <section class="gl" aria-label="Week at a glance"><div class="gl-cell"><span class="gl-k">Highest win chance</span><b>83%</b><span><a href="/nfl/matchups/jaguars-vs-titans/">Jaguars vs Titans</a></span></div><div class="gl-cell"><span class="gl-k">Calls this week</span><b>5</b><span>3 moneyline, 2 spread</span></div><div class="gl-cell gl-td"><span class="gl-k">Top touchdown chances</span><ol><li><b>72%</b> Jahmyr Gibbs <span class="dim">Lions</span></li><li><b>67%</b> Christian McCaffrey <span class="dim">49ers</span></li><li><b>65%</b> James Cook <span class="dim">Bills</span></li></ol><a href="/nfl/anytime-touchdowns/">Every player&rsquo;s chance &rarr;</a></div></section>
 
@@ -152,7 +172,7 @@ details.wk-more{margin-top:24px}details.wk-more summary{cursor:pointer;font-weig
     <div class="wc-bar" role="img" aria-label="Leo win chance: Chiefs 46%, Bills 54%"><i style="width:46%;background:#E31837"></i><i style="width:54%;background:#00338D"></i></div>
     
     <div class="wc-boxes"><div class="wc-box"><span class="wc-k">Moneyline</span><b>No call</b><span class="wc-s">under 60%</span></div><div class="wc-box"><span class="wc-k">Spread</span><b>No call</b><span class="wc-s">too close to the line</span></div><div class="wc-box"><span class="wc-k">Leo&rsquo;s total</span><b>50.4</b><span class="wc-s">line 46.5, information</span></div></div>
-    <p class="wc-why">The teams rate close, so home field is the biggest reason Leo has the Bills at 54%.</p>
+    <p class="wc-why">Take away home field and this is close to even. Playing at home puts the Bills at 54%.</p>
     <a class="btn wc-btn" href="/nfl/matchups/bills-vs-chiefs/">Full matchup &amp; props &rarr;</a>
   </article>
 <article class="wc">
@@ -167,7 +187,7 @@ details.wk-more{margin-top:24px}details.wk-more summary{cursor:pointer;font-weig
     <div class="wc-bar" role="img" aria-label="Leo win chance: Broncos 45%, Steelers 55%"><i style="width:45%;background:#FB4F14"></i><i style="width:55%;background:#FFB612"></i></div>
     
     <div class="wc-boxes"><div class="wc-box"><span class="wc-k">Moneyline</span><b>No call</b><span class="wc-s">under 60%</span></div><div class="wc-box"><span class="wc-k">Spread</span><b>No call</b><span class="wc-s">removed before kickoff</span></div><div class="wc-box"><span class="wc-k">Leo&rsquo;s total</span><b>43</b><span class="wc-s">line 37.5, information</span></div></div>
-    <p class="wc-why">Take away home field and this is close to even. Playing at home puts the Steelers at 55%. Why Leo missed: blowout.</p>
+    <p class="wc-why">Leo&#39;s 55% on the Steelers leans on home field; otherwise these teams rate about the same. Why Leo missed: blowout.</p>
     <a class="btn wc-btn" href="/nfl/matchups/broncos-vs-steelers/">Full matchup &amp; props &rarr;</a>
   </article>
 <article class="wc">
@@ -365,6 +385,31 @@ details.wk-more{margin-top:24px}details.wk-more summary{cursor:pointer;font-weig
   <p class="data-note">Player and team statistics from the open nflverse dataset. For entertainment and information only. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script>
-<script>renderNav("/nfl/scoreboard/"); renderFooter();</script>
+<script>renderNav("/nfl/scoreboard/"); renderFooter();
+(function(){
+  const nav=document.getElementById("wk-nav"); if(!nav) return;
+  const sel=nav.querySelector(".wk-select");
+  if(sel) sel.addEventListener("change",()=>{ if(sel.value) location.href=sel.value; });
+  const wNum=Number(nav.dataset.week);
+  fetch("/data/nfl/weeks-index.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(idx=>{
+    if(!idx||!Array.isArray(idx.weeks)||!idx.weeks.length) return;
+    const list=idx.weeks, i=list.findIndex(x=>Number(x.week)===wNum);
+    const prev=i>0?list[i-1]:null, next=i>=0&&i<list.length-1?list[i+1]:null;
+    const pills=nav.querySelector(".wk-pills"), arrows=nav.querySelectorAll(".wk-arrow");
+    if(pills){
+      pills.innerHTML=list.map(x=>{const on=Number(x.week)===wNum;return '<a class="wk-pill'+(on?' on':'')+'" href="'+x.url+'"'+(on?' aria-current="page"':'')+'>Wk '+x.week+(x.early?'<span class="wk-dot" title="Early read"></span>':'')+'</a>';}).join("");
+      const act=pills.querySelector(".wk-pill.on"); if(act&&act.scrollIntoView) act.scrollIntoView({inline:"center",block:"nearest"});
+    }
+    if(sel){
+      sel.innerHTML=list.map(x=>{const on=Number(x.week)===wNum, suf=x.isCurrent?" (Current)":x.early?" (Early read)":"";return '<option value="'+x.url+'"'+(on?" selected":"")+'>Week '+x.week+suf+'</option>';}).join("");
+    }
+    if(arrows[0]){
+      if(prev){const a=document.createElement("a");a.className="wk-arrow";a.href=prev.url;a.innerHTML="&larr; Wk "+prev.week;arrows[0].replaceWith(a);}
+    }
+    if(arrows[1]){
+      if(next){const a=document.createElement("a");a.className="wk-arrow";a.href=next.url;a.innerHTML="Wk "+next.week+" &rarr;";arrows[1].replaceWith(a);}
+    }
+  }).catch(()=>{});
+})();</script>
 </body>
 </html>

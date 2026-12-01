@@ -45,6 +45,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-11-30 (Mon, 11:38pm ET) — Antigravity · Added Week Switcher to `/nfl/week/` and All 2026 NFL Week Cards
+- **Why (Lynold, 2026-11-30 8:32pm PT):** Requested that `https://ndhorizon.com/nfl/week/` let visitors view the exact same page for any week of the season.
+- **Changes:**
+  - `scripts/generate-nfl-week-card.js`: `loadWeek()` now returns `allWeeks` and writes `data/nfl/weeks-index.json` on every build; `page()` renders a First Light `<nav class="wk-nav">` switcher below the hero (`← Prev` / clickable `Wk 2`..`Wk 13` pills on desktop, `← Prev` / `<select>` dropdown / `Next →` on mobile `<= 640px`), plus a lightweight client sync from `/data/nfl/weeks-index.json` so archived past weeks automatically show future weeks (`Wk 14+`) without rewriting archived HTML. Added `--all` CLI mode.
+  - Rebuilt all 12 week pages (`nfl/week/2026-week-2/` through `2026-week-13/` + `nfl/week/index.html`) and re-ran `scripts/render-share-cards.js` so share card meta tags stay intact.
+- **Notes for Claude:** `data/nfl/weeks-index.json` is written automatically whenever `generate-nfl-week-card.js` runs and is included by `git add -A` in the NFL workflows.
+
 ### 2026-11-30 (Mon, 11:35pm ET) — Antigravity · Upgraded NFL Player Props Model to `leo-nflprop-v3` (Walk-Forward Verified on 2025 + 2026 OOS)
 - **Why (Lynold, 2026-11-30 8:13pm PT):** Reviewed 2026 NFL prop stat predictiveness/stability data and approved upgrading Leo's NFL QB/RB/WR yards models after strict walk-forward ablation across 2025 (full season) and 2026 Weeks 1–12 (OOS).
 - **Changes (single source of truth in `scripts/lib/nfl-props-model.js`, shared by `generate-nfl-props.js`, `backtest-nfl-props.js`, and `/nfl/tools/model-tuner/`):**
