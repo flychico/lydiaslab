@@ -37,6 +37,8 @@ function stable(sport, id, dest) {
   const d = /^\//.test(String(dest || "")) ? SITE + dest : String(dest || "");   // game pages can come as /nba/... paths
   return /^https:\/\/ndhorizon\.com\//.test(d) && !/\/x\//.test(d) ? d.replace(/\?.*$/, "") : `${SITE}/${sport}/previews/`;
 }
+const DATED = new Set(["nba/previews/", "nfl/previews/", "nba/results/", "nfl/results/", "parlay/", "nba/tools/player-props/",
+  "nfl/tools/player-props/", "nfl/week/"].map(p => `${SITE}/${p}`));
 function short(sport, date, id, dest) {
   const u = stable(sport, id, dest);
   // /nba/previews/ carries a new share card every night (nba-night-<date>.png), but X keeps the card it first saw for
@@ -44,7 +46,9 @@ function short(sport, date, id, dest) {
   // page is the same (Lynold, Nov 29: "Why", on the touchdown post's plain card).
   // Same for /nfl/previews/ from Nov 30 (Lynold, "Why" on the QB matchups post's plain card): its card is drawn daily
   // by scripts/render-nfl-share.js.
-  if ((u === `${SITE}/nba/previews/` || u === `${SITE}/nfl/previews/`) && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return `${u}?d=${date.slice(5).replace("-", "")}`;
+  // From Nov 30 11pm every page whose card changes day to day gets the date (Lynold: "I never want to see this same
+  // error again"): results, the parlay and the player props pages now have their own cards (render-share-cards.js).
+  if (DATED.has(u) && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return `${u}?d=${date.slice(5).replace("-", "")}`;
   return u;
 }
 function shortOld(sport, date, id, dest) {

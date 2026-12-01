@@ -165,12 +165,18 @@ jobs:
           node scripts/build-rating-files.js nba || true   # team ratings for aggregators (Lynold, 2026-11-25)
           node scripts/build-prediction-files.js nfl || true   # keeps the NFL file's open/frozen status current between NFL runs
 
+      # Share cards for the pages this run rebuilt, before the save, so a link never shows the plain Leo card
+      # (Lynold, 2026-11-30: "I never want to see this same error again"). Display only.
+      - name: Share cards
+        continue-on-error: true
+        run: node scripts/render-share-cards.js || true
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/feed/nba nba sitemap.xml data/email-log data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/feed/nba nba sitemap.xml data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA grade results ${{ steps.g.outputs.date }}${{ github.event.inputs.wave == 'true' && ' (wave)' || '' }}"
           # Retry: on busy days other workflows push between our checkout and our push (Nov 15 12:41pm card lost).

@@ -65,6 +65,12 @@ jobs:
         continue-on-error: true
         run: node scripts/render-nfl-share.js
 
+      # Every other page a post links gets its own card too (Lynold, Nov 30: "I never want to see this same error
+      # again"): props, results, parlay, NBA and NFL game pages; /nfl/week/ and the NFL props page reuse cards.
+      - name: Share cards for every posted page
+        continue-on-error: true
+        run: node scripts/render-share-cards.js
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
@@ -73,7 +79,8 @@ jobs:
           git add index.html nfl/scoreboard nfl/previews nfl/results nfl/recaps nfl/stats nfl/tools/injury-tracker \
                   nba/scoreboard nba/previews nba/results nba/recaps nba/stats nba/tools/injury-tracker \
                   nba/predictions img/share \
-                  nfl/tools/player-props nba/tools/player-props
+                  nfl/tools/player-props nba/tools/player-props \
+                  parlay nfl/week data/share-cards.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Prerender hub pages"
           for i in 1 2 3; do
