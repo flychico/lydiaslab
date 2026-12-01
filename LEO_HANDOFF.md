@@ -45,6 +45,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-01 (Tue, 6:05am ET) — Antigravity · Verified Top-3 TD Switch on Full 2026 Data + Rebuilt TD Pages & Tests
+- **Sync:** Pulled Claude's `c2f40439` (`TOP3_FROM = "2026-12-03"` — Leo's top 3 anytime TD chances per game day, any price). Kept it intact and verified independently across all 34 priced 2026 game days (`n = 2,160` player-games): **Pure Top 3 by chance went `62-36` (`63.3%`), `+31.69u` (`+32.3%` ROI)** and won in BOTH halves of 2026 (H1 `< Oct 25`: `24-18, +9.10u`; H2 `>= Oct 25`: `38-18, +22.59u`), crushing the legacy `35%+ / +3 pts` gap rule (`18-33, -6.41u`).
+- **Changes (polish + rebuild on top of `c2f40439`, zero rule or graded-pick changes):**
+  - `scripts/build-nfl-td-page.js`: Fixed remaining stale `35%+ / +3 pts` copy in the live Official TD Calls hero subtitle (`TD_CALLS.summaryFor(d.date)`), research workbench empty state, and pre-Nov-30 watch subtitle; fixed signed `vs market` chip formatting (avoids `+-2 pts`); sorted live Dec 3+ calls by Leo chance (`b.projection - a.projection`) instead of `edge * projection`.
+  - Rebuilt `nfl/anytime-touchdowns/index.html`, `2026-week-12/index.html`, and `2026-week-13/index.html` so the live Week 13 page immediately shows the Top 3 rule (share card `nfl-td-2026-w13.png` preserved).
+  - `scripts/test/test-prop-official-calls.js`: Added explicit date-gated assertions verifying `2026-11-30` keeps the legacy gap rule (`Chuba Hubbard`, `Tetairoa McMillan`) while `2026-12-03+` selects the top 3 active scorers by chance at any price (`Bucky Irving`, `Chuba Hubbard`, `Emeka Egbuka`; sidelined excluded).
+- **Open:** none.
+
 ### 2026-12-01 (Tue, 6:00am ET) — Claude (Leo Manager) · Official TD Calls become Leo's top 3 from Week 13
 - **Why (Lynold):** "this grade is incorret. Tetairoa McMillan was not even a top 3 for monday night ... we should be 3 for 3." The Nov 30 grade is correct under the price-gap rule (McMillan 35.7% at +210 cleared +3 pts; Irving 60% at -135 was +2.5, Egbuka 37% at +185 was +1.9) and stays 1-1. Shown the comparison, Lynold chose "Leo's top 3".
 - **Change:** `TOP3_FROM = "2026-12-03"` in `scripts/lib/nfl-td-calls.js`; `selectDay(candidates, cap, date)` returns the top 3 by chance from that date and the price-gap rule before it; `build-nfl-td-picks.js` and `build-nfl-td-page.js` pass the date; rule text on `/nfl/results/`, the TD page FAQ and `record.json` labels updated; the NFL `td` post hook reads "Leo's three likeliest touchdown scorers ..." from Dec 3. No graded row changed.

@@ -171,7 +171,9 @@ function dayTop3(W) {
         });
       } else if (hasOdds) {
         calls = gs.flatMap(g => g.players.filter(p => p.official_call).map(p => ({ ...p, g })))
-          .sort((a, b) => ((b.projection - (b.market_p || 0)) * b.projection) - ((a.projection - (a.market_p || 0)) * a.projection));
+          .sort((a, b) => d >= TD_CALLS.TOP3_FROM
+            ? (b.projection - a.projection) || String(a.player || "").localeCompare(String(b.player || ""))
+            : ((b.projection - (b.market_p || 0)) * b.projection) - ((a.projection - (a.market_p || 0)) * a.projection));
       }
       if (calls.length) {
         out.push({ date: d, top: calls, picks: true, mode: "official" });
@@ -546,7 +548,7 @@ function render(){
   document.getElementById("td-res-count").textContent="Showing "+shown.length+" of "+list.length+" players";
   var body=document.getElementById("td-res-body");
   if(!shown.length){
-    var emptyMsg=st.offOnly?"0 Official TD Calls locked yet for upcoming games — Official Calls lock on game day once sportsbook odds post (35%+ chance, +3 pts edge, -150 to +350, red-zone confirmed).":"No players match your filters.";
+    var emptyMsg=st.offOnly?"0 Official TD Calls locked yet for upcoming games — Official Calls lock at each game day's first kickoff (Leo's 3 likeliest scorers of the day).":"No players match your filters.";
     body.innerHTML='<tr><td colspan="'+(hasRz?9:8)+'" class="dim" style="text-align:center;padding:22px">'+emptyMsg+'</td></tr>';
     return;
   }
@@ -803,7 +805,7 @@ function page(W, { hub, prev, next, current }) {
         id: `top-${d.date}`,
         eyebrow: `Leo's Official TD Calls · ${dayStr}`,
         headline: d.top.map(p => lastNm(p.player)).join(", "),
-        sub: `35%+ chance · +3 pts edge · -150 to +350 · RZ confirmed · 1u flat at captured market odds.${dayLine(d)}`,
+        sub: `${TD_CALLS.summaryFor(d.date)} · 1u flat at captured market odds.${dayLine(d)}`,
         chips: d.top.map(p => {
           const edgePts = p.edge != null ? Math.round(p.edge * 100) : (p.market_p != null ? Math.round((p.projection - p.market_p) * 100) : null);
           const pay50 = p.market != null ? (50 * (1 + TD_CALLS.payout(p.market))).toFixed(2) : null;
@@ -811,7 +813,7 @@ function page(W, { hub, prev, next, current }) {
             label: `${p.player} (${TEAMS.nick(p.team)})`,
             value: p.market != null ? `${fmtPrice(p.market)} · Leo ${pct(p.projection)}` : `${pct(p.projection)} · ${p.leo_odds}`,
             on: true,
-            note: [edgePts != null ? `+${edgePts} pts edge` : null, pay50 ? `$50 pays $${pay50}` : null, p.result === "void" ? "did not play, void" : null, p.units != null && /^[WL]$/.test(p.result || "") ? `${p.units >= 0 ? "+" : ""}${p.units.toFixed(2)}u` : null].filter(Boolean).join(" · "),
+            note: [edgePts != null ? `${edgePts > 0 ? "+" : ""}${edgePts} pts vs market` : null, pay50 ? `$50 pays $${pay50}` : null, p.result === "void" ? "did not play, void" : null, p.units != null && /^[WL]$/.test(p.result || "") ? `${p.units >= 0 ? "+" : ""}${p.units.toFixed(2)}u` : null].filter(Boolean).join(" · "),
             result: /^[WL]$/.test(p.result || "") ? p.result : null
           };
         }),
@@ -842,7 +844,7 @@ function page(W, { hub, prev, next, current }) {
       id: `top-${d.date}`,
       eyebrow: `Leo's top 3 · ${dayStr}`,
       headline: d.top.map(p => lastNm(p.player)).join(", "),
-      sub: "The three players Leo gave the best chance to score. Official TD Calls (35%+ chance, +3 pts edge, -150 to +350, RZ confirmed) are tracked publicly starting Nov 30.",
+      sub: "The three players Leo gave the best chance to score. Official TD Calls are tracked publicly starting Nov 30 (Leo's top 3 per game day from Dec 3).",
       chips: d.top.map(p => ({ label: `${p.player} (${TEAMS.nick(p.team)})`, value: `${pct(p.projection)} · ${p.leo_odds}`, on: true,
         note: [p.market != null ? `market ${fmtPrice(p.market)}` : "market price on game day", p.official_call ? "Official Call criteria met" : null].filter(Boolean).join(" · "),
         result: /^[WL]$/.test(p.result || "") ? p.result : null })),

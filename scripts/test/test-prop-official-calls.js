@@ -39,15 +39,30 @@ assert.strictEqual(
   false, "< 3 GP must be rejected"
 );
 
-// 6. selectDay caps at Top 3 ranked by edge * chance
-const tdSelected = TD.selectDay([
-  { player: "A", chance: 0.38, price: 200, td_stats: { games: 10, rz_pg: 3.0, i10_pg: 1.0 } },
-  { player: "B", chance: 0.67, price: -125, td_stats: { games: 10, rz_pg: 4.0, i10_pg: 2.0 } },
-  { player: "C", chance: 0.41, price: 200, td_stats: { games: 10, rz_pg: 2.0, i10_pg: 1.2 } },
-  { player: "D", chance: 0.37, price: 270, td_stats: { games: 10, rz_pg: 1.4, i10_pg: 0.8 } },
-]);
-assert.strictEqual(tdSelected.length, 3, "NFL TD must cap at 3 per day");
-assert.strictEqual(tdSelected[0].player, "B", "highest edge*chance should rank #1");
+// 6. selectDay date-gating: Nov 30 keeps legacy price-gap rule; Dec 3+ (TOP3_FROM) picks Leo's top 3 by chance at any price
+const tdSample = [
+  { player: "Tetairoa McMillan", chance: 0.357, price: 210, td_stats: { games: 10, rz_pg: 1.5, i10_pg: 0.7 } },
+  { player: "Bucky Irving", chance: 0.599, price: -135, td_stats: { games: 10, rz_pg: 3.0, i10_pg: 1.5 } },
+  { player: "Chuba Hubbard", chance: 0.565, price: 100, td_stats: { games: 10, rz_pg: 2.5, i10_pg: 1.2 } },
+  { player: "Emeka Egbuka", chance: 0.370, price: 185, td_stats: { games: 10, rz_pg: 1.4, i10_pg: 0.6 } },
+  { player: "Sidelined Star", chance: 0.800, price: -200, sidelined: true, td_stats: { games: 10, rz_pg: 4.0, i10_pg: 2.0 } },
+];
+const tdLegacy = TD.selectDay(tdSample, 3, "2026-11-30");
+assert.deepStrictEqual(tdLegacy.map(x => x.player), ["Chuba Hubbard", "Tetairoa McMillan"], "Nov 30 keeps legacy price-gap rule");
+
+const tdTop3 = TD.selectDay(tdSample, 3, "2026-12-03");
+assert.deepStrictEqual(tdTop3.map(x => x.player), ["Bucky Irving", "Chuba Hubbard", "Emeka Egbuka"], "Dec 3+ selects Leo's top 3 active scorers by chance");
+
+const tdChalk = TD.selectDay([
+  { player: "Heavy Chalk", chance: 0.72, price: -210 },
+  { player: "Second", chance: 0.61, price: -140 },
+  { player: "Third", chance: 0.55, price: 110 },
+  { player: "Fourth", chance: 0.48, price: 145 },
+], 3, "2026-12-03");
+assert.strictEqual(tdChalk.length, 3, "NFL TD must cap at 3 per day");
+assert.strictEqual(tdChalk[0].player, "Heavy Chalk", "Dec 3+ allows any price and ranks by chance");
+assert.strictEqual(TD.summaryFor("2026-11-30"), TD.RULE_SUMMARY_GAP);
+assert.strictEqual(TD.summaryFor("2026-12-03"), TD.RULE_SUMMARY);
 
 // --- NBA Player Prop Official Calls ---
 const basePlayer = {
