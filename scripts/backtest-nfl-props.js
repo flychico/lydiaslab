@@ -70,7 +70,7 @@ const MARKETS=[
 
   const norm=r=>({id:r.player_id,player:r.player_display_name,pos:r.position,team:r.team,opp:r.opponent_team,
     week:n(r.week),att:n(r.attempts),pyds:n(r.passing_yards),car:n(r.carries),ryds:n(r.rushing_yards),
-    tgt:n(r.targets),recy:n(r.receiving_yards)});
+    tgt:n(r.targets),recy:n(r.receiving_yards),rair:n(r.receiving_air_yards)});
   // Regular season only: a playoff game is not part of "last season" for the
   // live model either, and post-season weeks are not projected.
   const REG=r=>!r.season_type||r.season_type==="REG";
@@ -85,26 +85,32 @@ const MARKETS=[
   const priorTeamCarAvg={}; { const acc={}; Object.entries(CP).forEach(([k,v])=>{const t=k.split("|")[0];(acc[t]=acc[t]||[]).push(v);});
     Object.entries(acc).forEach(([t,a])=>priorTeamCarAvg[t]=mean(a)); }
   const lgTeamCar=mean(Object.values(CP));
-  const rbLeagueRate=PROPS.rbLeagueRate(P.filter(r=>r.pos==="RB"));
+  const rbPrior=P.filter(r=>r.pos==="RB");
+  const rbLeagueRate=PROPS.rbLeagueRate(rbPrior);
+  const rbRookieShare=PROPS.rbRookieShare(rbPrior);
   C.forEach(r=>r.team_tgt=TC[r.team+"|"+r.week]||0); P.forEach(r=>r.team_tgt=TP[r.team+"|"+r.week]||0);
+  const wrLeague=PROPS.wrLeagueBaseline(P.filter(r=>r.pos==="WR"));
   const priorTeamAvg={}; { const acc={}; Object.entries(TP).forEach(([k,v])=>{const t=k.split("|")[0];(acc[t]=acc[t]||[]).push(v);});
     Object.entries(acc).forEach(([t,a])=>priorTeamAvg[t]=mean(a)); }
   const lgTeamTgt=mean(Object.values(TP));
   const priorBy={}; P.forEach(r=>{(priorBy[r.player]=priorBy[r.player]||[]).push(r);});
   const weeks=[...new Set(C.map(r=>r.week))].filter(w=>w>0).sort((a,b)=>a-b);
 
-  const res={}; MARKETS.forEach(m=>res[m.key]={err:[],errSeason:[],errLast3:[],bias:[],act:[]});
+  const res={}; MARKETS.forEach(m=>res[m.key]={err:[],errRaw:[],errSeason:[],errLast3:[],bias:[],biasRaw:[],act:[]});
 
   for(const wk of weeks){
     const hist=C.filter(r=>r.week<wk);
     const slate=C.filter(r=>r.week===wk);
     if(!hist.length) continue;
-    // defensive yards allowed, per week, from history only
-    const dw={}; hist.forEach(r=>{const k=r.opp+"|"+r.week;(dw[k]=dw[k]||{pass:0,rush:0});dw[k].pass+=r.pyds;dw[k].rush+=r.ryds;});
-    const def={}; Object.entries(dw).forEach(([k,v])=>{const t=k.split("|")[0];(def[t]=def[t]||{pass:[],rush:[]});def[t].pass.push(v.pass);def[t].rush.push(v.rush);});
+    // defensive yards & rush YPC allowed, per week, from history only
+    const dw={}; hist.forEach(r=>{const k=r.opp+"|"+r.week;(dw[k]=dw[k]||{opp:r.opp,wk:r.week,pass:0,rush:0,car:0});dw[k].pass+=r.pyds;dw[k].rush+=r.ryds;dw[k].car+=r.car;});
+    const def={}; Object.values(dw).sort((a,b)=>a.wk-b.wk).forEach(v=>{const d=def[v.opp]||(def[v.opp]={pass:[],rush:[],totRush:0,totCar:0});d.pass.push(v.pass);d.rush.push(v.rush);d.totRush+=v.rush;d.totCar+=v.car;});
     const lgPass=mean(Object.values(def).map(d=>mean(d.pass)));
-    const lgRush=mean(Object.values(def).map(d=>mean(d.rush)));
+    const totDefRush=Object.values(def).reduce((s,d)=>s+d.totRush,0);
+    const totDefCar=Object.values(def).reduce((s,d)=>s+d.totCar,0);
+    const lgYpc=totDefCar>0?totDefRush/totDefCar:4.3;
     const histBy={}; hist.forEach(r=>{(histBy[r.player]=histBy[r.player]||[]).push(r);});
+    Object.values(histBy).forEach(a=>a.sort((x,y)=>x.week-y.week));
     // Starters exactly as the live model picks them: by usage on his current
     // team so far, skipping anyone listed Out or Doubtful for this week.
     const qbStarter={}, wrStarters={}, rbStarters={}; { const cand={QB:{},WR:{},RB:{}};
@@ -128,7 +134,7 @@ const MARKETS=[
         let out=0, avail=0;
         for(const [pl,gs,last] of list){
           const own=gs.filter(x=>x.team===t);
-          const sh=PROPS.rbCarries(own,(priorBy[pl]||[]),teamCarGames[t]||[],priorTeamCarAvg[t]||lgTeamCar,rbLeagueRate).share;
+          const sh=PROPS.rbCarries(own,(priorBy[pl]||[]),teamCarGames[t]||[],priorTeamCarAvg[t]||lgTeamCar,rbLeagueRate,0,0,rbRookieShare).share;
           const sidelinedNow=sidelined.has(t+"|"+wk+"|"+last.id);
           const playedLast=own.some(x=>x.week===lastWk);
           if(sidelinedNow && playedLast) out+=sh; else if(!sidelinedNow) avail+=sh;
@@ -147,31 +153,31 @@ const MARKETS=[
         if(m.key==="WR_REC_YARDS" && !(wrStarters[g.team]&&wrStarters[g.team].has(g.player))) continue;
         if(m.key==="RB_RUSH_YARDS" && !(rbStarters[g.team]&&rbStarters[g.team].has(g.player))) continue;
         if(m.vol(g)<=0) continue;                       // did not participate in that market
-        const d=def[g.opp]||{pass:[],rush:[]};
-        const lg=m.def==="pass"?lgPass:lgRush;
-        const arr=m.def==="pass"?d.pass:d.rush;
-        const blended=(0.6*(mean(arr.slice(-3))||mean(arr)))+(0.4*mean(arr));
-        const adj=lg?Math.max(CLAMP_LO,Math.min(CLAMP_HI,shrink(blended,arr.length,lg)/lg)):1;
+        const d=def[g.opp]||{pass:[],rush:[],totRush:0,totCar:0};
+        const adj=m.def==="pass"?PROPS.oppPassAdj(mean(d.pass),lgPass,d.pass.length):PROPS.oppRushAdj(d.totRush,d.totCar,lgYpc);
         const pr=priorBy[g.player]||[];
         let rate, vol;
-        if(m.key==="QB_PASS_YARDS"){            // v2: shared with the live model
+        if(m.key==="QB_PASS_YARDS"){            // v3: shared with the live model
           const q=PROPS.qbProjection(h,pr,qbLeague); rate=q.rate; vol=q.att;
-        } else if(m.key==="WR_REC_YARDS"){      // v2 volume: share of team targets
-          rate=blend(h.map(m.rate), pr.map(m.rate));
-          vol=PROPS.wrTargets(h.filter(x=>x.team===g.team),pr,teamGames[g.team]||[],priorTeamAvg[g.team]||lgTeamTgt).targets;
-        } else if(m.key==="RB_RUSH_YARDS"){      // v2: share of the backfield
+        } else if(m.key==="WR_REC_YARDS"){      // v3: shrunk YPT + aDOT prior + target share w/ rookie shrinkage
+          rate=PROPS.wrRate(h,pr,wrLeague);
+          vol=PROPS.wrTargets(h.filter(x=>x.team===g.team),pr,teamGames[g.team]||[],priorTeamAvg[g.team]||lgTeamTgt,wrLeague.rookieShare).targets;
+        } else if(m.key==="RB_RUSH_YARDS"){      // v3: backfield share w/ rookie shrinkage + heavier YPC shrinkage
           const sh=rbShares[g.team]||{out:0,avail:0};
           const q=PROPS.rbCarries(h.filter(x=>x.team===g.team),pr,teamCarGames[g.team]||[],
-                                  priorTeamCarAvg[g.team]||lgTeamCar,rbLeagueRate,sh.out,sh.avail);
+                                  priorTeamCarAvg[g.team]||lgTeamCar,rbLeagueRate,sh.out,sh.avail,rbRookieShare);
           rate=q.rate; vol=q.carries;
         } else {
           rate=blend(h.map(m.rate), pr.map(m.rate));
           vol =blend(h.map(m.vol),  pr.map(m.vol));
         }
-        const proj=Math.max(0, rate*vol*adj);
+        const rawProj=Math.max(0, rate*vol*adj);
+        const proj=Math.max(0, rawProj + (PROPS.CALIBRATION[m.key]||0));
         const actual=m.act(g);
         res[m.key].err.push(Math.abs(proj-actual));
+        res[m.key].errRaw.push(Math.abs(rawProj-actual));
         res[m.key].bias.push(proj-actual);
+        res[m.key].biasRaw.push(rawProj-actual);
         res[m.key].act.push(actual);
         res[m.key].errSeason.push(Math.abs(mean(h.map(m.act))-actual));
         res[m.key].errLast3.push(Math.abs(mean(h.slice(-3).map(m.act))-actual));
@@ -179,21 +185,21 @@ const MARKETS=[
     }
   }
 
-  console.log(`\n${"MARKET".padEnd(16)}${"n".padStart(6)}${"MAE".padStart(8)}${"season".padStart(9)}${"last3".padStart(8)}${"bias".padStart(8)}   VERDICT`);
+  console.log(`\n${"MARKET".padEnd(16)}${"n".padStart(6)}${"MAE".padStart(8)}${"season".padStart(9)}${"last3".padStart(8)}${"bias".padStart(8)}   VERDICT (${PROPS.MODEL_VERSION})`);
   const summary={};
   for(const m of MARKETS){
     const r=res[m.key]; if(!r.err.length) continue;
-    const mae=mean(r.err), ms=mean(r.errSeason), m3=mean(r.errLast3), b=mean(r.bias);
+    const mae=mean(r.err), maeRaw=mean(r.errRaw), ms=mean(r.errSeason), m3=mean(r.errLast3), b=mean(r.bias), bRaw=mean(r.biasRaw);
     const beatsBoth = mae<ms && mae<m3;
     const v = beatsBoth ? "beats both baselines"
             : (mae<ms||mae<m3) ? "beats one baseline only"
             : "BEATS NEITHER — adds nothing";
     console.log(`${m.key.padEnd(16)}${String(r.err.length).padStart(6)}${mae.toFixed(1).padStart(8)}${ms.toFixed(1).padStart(9)}${m3.toFixed(1).padStart(8)}${(b>=0?"+":"")+b.toFixed(1).padStart(7)}   ${v}`);
-    summary[m.key]={n:r.err.length,mae,mae_season_baseline:ms,mae_last3_baseline:m3,bias:b,
+    summary[m.key]={n:r.err.length,mae,mae_raw:maeRaw,mae_season_baseline:ms,mae_last3_baseline:m3,bias:b,bias_raw:bRaw,
                     mean_actual:mean(r.act),beats_both:beatsBoth};
   }
   fs.mkdirSync(path.join(__dirname,"..","data/nfl"),{recursive:true});
   fs.writeFileSync(path.join(__dirname,"..","data/nfl",`backtest-props-${SEASON}.json`),
-    JSON.stringify({season:SEASON,summary},null,2));
+    JSON.stringify({season:SEASON,model_version:PROPS.MODEL_VERSION,summary},null,2));
   console.log(`\nwrote data/nfl/backtest-props-${SEASON}.json`);
 })();

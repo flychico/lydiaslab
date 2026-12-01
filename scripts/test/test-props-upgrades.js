@@ -80,4 +80,22 @@ for (const p of feed.players) {
   }
 }
 
+// 5. NFL Props v3 (oppPassAdj, oppRushAdj, wrRate air-yards aDOT prior, rookie shrinkage)
+const NP = require("../lib/nfl-props-model");
+assert.strictEqual(NP.MODEL_VERSION, "leo-nflprop-v3");
+assert.strictEqual(NP.QB_PRIOR_GAMES, 4);
+assert.strictEqual(NP.RB_RATE_PRIOR_CARRIES, 120);
+assert.ok(NP.oppPassAdj(280, 220, 10) > 1.0 && NP.oppPassAdj(280, 220, 10) <= NP.OPP_PASS_HI);
+assert.ok(NP.oppPassAdj(150, 220, 10) < 1.0 && NP.oppPassAdj(150, 220, 10) >= NP.OPP_PASS_LO);
+assert.ok(NP.oppRushAdj(600, 100, 4.3) > 1.0 && NP.oppRushAdj(600, 100, 4.3) <= NP.OPP_RUSH_HI);
+assert.ok(NP.oppRushAdj(300, 100, 4.3) < 1.0 && NP.oppRushAdj(300, 100, 4.3) >= NP.OPP_RUSH_LO);
+const wrLg = { ypt: 8.2, adot: 11.0, rookieShare: 0.14 };
+const deepWr = NP.wrRate([{ tgt: 5, recy: 40, rair: 90 }], [], wrLg);
+const slotWr = NP.wrRate([{ tgt: 5, recy: 40, rair: 25 }], [], wrLg);
+assert.ok(deepWr > slotWr, "higher air yards per target must raise shrunk WR YPT prior");
+const rookieWr = NP.wrTargets([{ tgt: 12, team_tgt: 30 }], [], [30], 30, 0.14);
+assert.ok(rookieWr.share < 0.40 && rookieWr.share > 0.14, "rookie WR target share must shrink toward rookieShare");
+const rookieRb = NP.rbCarries([{ car: 18, ryds: 90, team_car: 25 }], [], [25], 25, 4.3, 0, 0, 0.25);
+assert.ok(rookieRb.share < 0.72 && rookieRb.share > 0.25, "rookie RB carry share must shrink toward rookieShare");
+
 console.log("test-props-upgrades: all assertions passed");

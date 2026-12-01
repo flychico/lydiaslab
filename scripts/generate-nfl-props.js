@@ -172,9 +172,11 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
     const wk = n(r.week);
     const rz = r.player_id ? rzIdx.get(`${seasonYear}|${wk}|${r.player_id}`) : null;
     e[bucket].push({
+      id: r.player_id, player: r.player_display_name,
       att: n(r.attempts), pyds: n(r.passing_yards), ptd: n(r.passing_tds),
       car: n(r.carries), ryds: n(r.rushing_yards), rtd: n(r.rushing_tds),
       tgt: n(r.targets), recy: n(r.receiving_yards), rectd: n(r.receiving_tds),
+      rair: n(r.receiving_air_yards),
       rz: rz ? rz.rz_car + rz.rz_tgt : 0,
       i10: rz ? rz.i10_car + rz.i10_tgt : 0,
       i5: rz ? rz.i5_touch : 0,
@@ -231,7 +233,10 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   CC.forEach((v, k) => { const t = k.split("|")[0]; (teamCarGames.get(t) || teamCarGames.set(t, []).get(t)).push(v); });
   CP.forEach((v, k) => { const t = k.split("|")[0]; (priorTeamCar.get(t) || priorTeamCar.set(t, []).get(t)).push(v); });
   const lgTeamCar = mean([...CP.values()]);
-  const rbLeagueRate = PROPS.rbLeagueRate([...logs.values()].filter(e => e.pos === "RB").flatMap(e => e.prior));
+  const rbPriorLogs = [...logs.values()].filter(e => e.pos === "RB").flatMap(e => e.prior);
+  const rbLeagueRate = PROPS.rbLeagueRate(rbPriorLogs);
+  const rbRookieShare = PROPS.rbRookieShare(rbPriorLogs);
+  const wrLeague = PROPS.wrLeagueBaseline([...logs.values()].filter(e => e.pos === "WR").flatMap(e => e.prior));
   const teamGames = new Map(), priorTeam = new Map();
   TC.forEach((v, k) => { const t = k.split("|")[0]; (teamGames.get(t) || teamGames.set(t, []).get(t)).push(v); });
   TP.forEach((v, k) => { const t = k.split("|")[0]; (priorTeam.get(t) || priorTeam.set(t, []).get(t)).push(v); });
@@ -239,23 +244,28 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   const qbLeague = PROPS.qbLeagueBaseline(
     [...logs.values()].filter(e => e.pos === "QB").flatMap(e => e.prior));
 
-  // ---- team defense: yards allowed per game --------------------------------
-  const def = new Map(); // team -> {pass:[], rush:[]} per week (sorted by week)
+  // ---- team defense: pass yards/g & rush YPC allowed (v3) ------------------
+  const def = new Map(); // team -> {pass:[], rush:[], totRush, totCar}
   const byOppWeek = new Map();
   wk26Pre.forEach(r => {
     const k = `${r.opponent_team}|${n(r.week)}`;
-    if (!byOppWeek.has(k)) byOppWeek.set(k, { team: r.opponent_team, wk: n(r.week), pass: 0, rush: 0 });
+    if (!byOppWeek.has(k)) byOppWeek.set(k, { team: r.opponent_team, wk: n(r.week), pass: 0, rush: 0, car: 0 });
     const d = byOppWeek.get(k);
-    d.pass += n(r.passing_yards); d.rush += n(r.rushing_yards);
+    d.pass += n(r.passing_yards); d.rush += n(r.rushing_yards); d.car += n(r.carries);
   });
   [...byOppWeek.values()].sort((a, b) => a.wk - b.wk).forEach(v => {
     const team = v.team;
-    if (!def.has(team)) def.set(team, { pass: [], rush: [] });
-    def.get(team).pass.push(v.pass); def.get(team).rush.push(v.rush);
+    if (!def.has(team)) def.set(team, { pass: [], rush: [], totRush: 0, totCar: 0 });
+    const dt = def.get(team);
+    dt.pass.push(v.pass); dt.rush.push(v.rush);
+    dt.totRush += v.rush; dt.totCar += v.car;
   });
   const leaguePass = mean([...def.values()].map(d => mean(d.pass)));
   const leagueRush = mean([...def.values()].map(d => mean(d.rush)));
-  console.log(`  league baseline: ${r1(leaguePass)} pass yds/g, ${r1(leagueRush)} rush yds/g allowed`);
+  const totDefRush = [...def.values()].reduce((s, d) => s + d.totRush, 0);
+  const totDefCar = [...def.values()].reduce((s, d) => s + d.totCar, 0);
+  const leagueYpc = totDefCar > 0 ? totDefRush / totDefCar : 4.3;
+  console.log(`  league baseline: ${r1(leaguePass)} pass yds/g, ${r1(leagueRush)} rush yds/g (${r1(leagueYpc)} YPC) allowed`);
 
   // ---- named starting QB (DEC-20261031-08) --------------------------------
   // The latest depth chart before kickoff names the QB; usage alone projected
@@ -310,25 +320,25 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   for (const g of slate) {
     for (const [team, opp] of [[g.away_team, g.home_team], [g.home_team, g.away_team]]) {
       const s = starters(team, g);
-      const d = def.get(opp) || { pass: [], rush: [] };
-      const adjPass = oppAdjustment(mean(d.pass.slice(-3)), mean(d.pass), leaguePass, d.pass.length);
-      const adjRush = oppAdjustment(mean(d.rush.slice(-3)), mean(d.rush), leagueRush, d.rush.length);
+      const d = def.get(opp) || { pass: [], rush: [], totRush: 0, totCar: 0 };
+      const adjPass = PROPS.oppPassAdj(mean(d.pass), leaguePass, d.pass.length);
+      const adjRush = PROPS.oppRushAdj(d.totRush, d.totCar, leagueYpc);
 
       for (const [i, { name, e }] of s.qb.entries()) {
-        // v2 (DEC-20260921-12): last season counts as 2 games, so one game
-        // this season is 1/3 of the projection, not 1/2.
+        // v3 (2026-11-30): QB_PRIOR_GAMES=4 + season-only shrunk oppPassAdj.
         const q = PROPS.qbProjection(e.cur, e.prior, qbLeague);
         const ypa = q.rate, att = q.att;
         const proj = (ypa * att * adjPass) + CALIBRATION.QB_PASS_YARDS;
         push(g, { name, pos: "QB", depth: `QB${i + 1}`, team, opp, gp: e.cur.length, adj: adjPass },
-             "QB_PASS_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypa), expected_volume: r1(att), model_version: "leo-nflprop-v2" });
+             "QB_PASS_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypa), expected_volume: r1(att), model_version: PROPS.MODEL_VERSION });
       }
       // Backfield shares: who is out, and who is left to absorb the carries.
       const rbRoom = [...logs.values()].filter(x => x.team === team && x.pos === "RB" && x.cur.length && isActive(x.name, x));
       const teamLastWk = Math.max(0, ...rbRoom.flatMap(x => x.cur.filter(g => g.tm === team).map(g => g.wk)));
       const rbPriorAvg = priorTeamCar.has(team) ? mean(priorTeamCar.get(team)) : lgTeamCar;
       const shareOf = x => PROPS.rbCarries(x.cur.filter(g => g.tm === team), x.prior,
-                                           teamCarGames.get(team) || [], rbPriorAvg, rbLeagueRate).share;
+                                           teamCarGames.get(team) || [], rbPriorAvg, rbLeagueRate,
+                                           0, 0, rbRookieShare).share;
       let shareOut = 0, shareAvailable = 0;
       for (const x of rbRoom) {
         const sidelined = sidelinedIds.has(x.id);
@@ -343,20 +353,22 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       for (const [i, { name, e }] of s.rb.entries()) {
         const q = PROPS.rbCarries(e.cur.filter(x => x.tm === team), e.prior,
                                   teamCarGames.get(team) || [], rbPriorAvg, rbLeagueRate,
-                                  shareOut, shareAvailable);
+                                  shareOut, shareAvailable, rbRookieShare);
         const ypc = q.rate, car = q.carries;
         const proj = (ypc * car * adjRush) + CALIBRATION.RB_RUSH_YARDS;
         push(g, { name, pos: "RB", depth: `RB${i + 1}`, team, opp, gp: e.cur.length, adj: adjRush },
-             "RB_RUSH_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypc), expected_volume: r1(car), model_version: "leo-nflprop-v2" });
+             "RB_RUSH_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypc), expected_volume: r1(car), model_version: PROPS.MODEL_VERSION });
       }
       for (const [i, { name, e }] of s.wr.entries()) {
-        const ypt = blend(e.cur.map(x => x.tgt ? x.recy / x.tgt : 0), e.cur.map(x => x.tgt ? x.recy / x.tgt : 0), e.prior.map(x => x.tgt ? x.recy / x.tgt : 0));
-        // v2 volume (DEC-20260921-13): share of team targets x expected team targets.
+        // v3 (2026-11-30): volume-weighted EB-shrunk YPT with air-yards aDOT prior
+        // + rookie target-share shrinkage + season-only oppPassAdj.
+        const ypt = PROPS.wrRate(e.cur, e.prior, wrLeague);
         const tgt = PROPS.wrTargets(e.cur.filter(x => x.tm === team), e.prior, teamGames.get(team) || [],
-                                    priorTeam.has(team) ? mean(priorTeam.get(team)) : lgTeamTgt).targets;
+                                    priorTeam.has(team) ? mean(priorTeam.get(team)) : lgTeamTgt,
+                                    wrLeague.rookieShare).targets;
         const proj = (ypt * tgt * adjPass) + CALIBRATION.WR_REC_YARDS;
         push(g, { name, pos: "WR", depth: `WR${i + 1}`, team, opp, gp: e.cur.length, adj: adjPass },
-             "WR_REC_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypt), expected_volume: r1(tgt), model_version: "leo-nflprop-v2" });
+             "WR_REC_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypt), expected_volume: r1(tgt), model_version: PROPS.MODEL_VERSION });
       }
 
       // ---- anytime TD: RB1-3, WR1-4, TE1-2, QB1 (leo-nfltd-v2) -------------
