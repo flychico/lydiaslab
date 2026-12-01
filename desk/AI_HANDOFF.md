@@ -36,6 +36,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-01 (Tue) Daily Debrief
+- Regime: risk-on (SPX 7,404.20 closed over its 200-day 7,359.67 and over the 50% retracement 7,363.59 of the Oct 6 → Nov 20 drop; VIX 19.26). S&P 14/30 direction: none. Next ceiling 7,477–7,490 (61.8% + 30-day).
+- Ideas: XOM Dec 18 $160 put in the entry zone (level failure put; out over $164.40, target $156.70); BAC Dec 18 $49 put waiting (trigger $49.41 then a 15-minute close under $49.30); AMZN Dec 18 $265 call triggered intraday at $260.30, too late for new entries (target $266.59).
+- Cancelled: SPY Dec 18 $705 put (thesis line 7,400 crossed on the close before any trigger).
+- Docs changed: play-scorecard (Dec 1 marks, SPY put to NO TRADE), desk-rules (Edge Registry counts, log), themes (evidence for all themes), fib-curriculum (concept 7 revisit on SPX), growth-log (mid-week note).
+- Market Desk page: https://ndhorizon.com/research/ (Daily Debrief — Tuesday, December 1, 2026).
+
 ### 2026-11-29 (Sun) Week Ahead — Week of Nov 30, 2026
 - Regime: chop. SPX 7,297.49 is 0.8% under its 200-day (7,354); 14-day under the 30-day, so no new calls. Ceiling 7,352–7,364; 7,250–7,261 reclaimed; 7,081 and 6,900–7,002 below.
 - Desk ideas: XOM Dec 18 $160 put and BAC Dec 18 $49 put added (watching); OXY $55 put in its zone. JPM $305 put kept as a legacy idea (no new entry). Dropped before entry: XOM $155 put, BAC $48 put, IWM $265 put. PLTR $150 put closed at its stop.
