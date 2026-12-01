@@ -44,6 +44,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-11-30 (Mon, 10:00pm ET) — Claude (Leo Manager) · NBA data download retries
+- **Why:** the 9:47pm `nba-publish` run failed in 14 seconds: GitHub's release download for `team_box_2027.csv` answered HTTP 618 once (a run started 2 seconds later got the file fine). It was the only failed run in the last 60.
+- **Change:** `scripts/lib/nba-model.js` `download()` tries up to 4 times (2, 5, 10 seconds apart) before failing. No model, rule or data change.
+- **Open:** none.
+
 ### 2026-11-30 (Mon, 8:50am ET) — Antigravity · Closed OD-13: `/nfl/matchups/` Hub Linked from `/nfl/games/` & NFL Menu
 - **Why (Manager chat OD-13):** Since dated NFL game pages canonicalized to evergreen `/nfl/matchups/<pair>/` pages, 122 of the 164 matchup pages sat in `sitemap.xml` with no link from any visitor-reachable page.
 - **Changes:**

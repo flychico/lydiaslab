@@ -84,8 +84,15 @@ async function download(kind, season, { maxAgeHours = 3 } = {}) {
   const file = path.join(CACHE, `${stem}_${season}.csv`);
   const fresh = fs.existsSync(file) && (Date.now() - fs.statSync(file).mtimeMs) < maxAgeHours * 36e5;
   if (!fresh) {
-    const res = await fetch(`${RELEASE}/${tag}/${stem}_${season}.csv`);
-    if (!res.ok) throw new Error(`${stem}_${season}.csv: HTTP ${res.status}`);
+    // Up to 4 tries (2, 5, 10 seconds apart): GitHub's release download answers with a stray error now and then
+    // (HTTP 618 on Nov 30 9:47pm failed that NBA publish run; a run 2 seconds later got the same file fine).
+    let res, err;
+    for (const wait of [0, 2, 5, 10]) {
+      if (wait) await new Promise(r => setTimeout(r, wait * 1000));
+      try { res = await fetch(`${RELEASE}/${tag}/${stem}_${season}.csv`); if (res.ok) break; err = `HTTP ${res.status}`; }
+      catch (e) { res = null; err = e.message; }
+    }
+    if (!res || !res.ok) throw new Error(`${stem}_${season}.csv: ${err} after 4 tries`);
     fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
   }
   return fs.readFileSync(file, "utf8");
