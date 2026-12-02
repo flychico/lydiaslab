@@ -366,7 +366,9 @@ function propsResultsPost() {
   const DAY = weekday(DATE).toUpperCase();
   const header = `NBA ${DAY} PROP CALLS 🏀`;
   const open = EXV.opener(day.won, day.lost, "NIGHT");
-  const since = `${R.won}-${R.lost}${R.push ? `-${R.push}` : ""}, ${fmtU(R.units)} since Nov 30`;
+  const gradedN = Number(R.graded) || (R.won + R.lost + (R.push || 0));
+  const sampleNote = gradedN < 50 ? `${gradedN} of 50 graded` : `${gradedN} graded`;
+  const since = `${R.won}-${R.lost}${R.push ? `-${R.push}` : ""}, ${fmtU(R.units)}, ${sampleNote}`;
   const record = `${day.won}-${day.lost}${day.push ? `-${day.push}` : ""}${day.void ? `, ${day.void} void` : ""}, ${fmtU(day.units)} tonight. ${since}`;
   const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "propres");
   return {

@@ -46,24 +46,24 @@ function lastThree(g, side, finals) {
     return `${us > them ? "beat" : "lost to"} the ${opp} ${Math.max(us, them)} to ${Math.min(us, them)}${home ? " at home" : " on the road"}`;
   });
   const wins = gs.filter(x => (x.home === t ? x.hs > x.as : x.as > x.hs)).length;
-  return `The ${name} are ${wins} and ${gs.length - wins} in their last ${["", "game", "two", "three"][gs.length]}${gs.length > 1 ? ", most recent first" : ""}: they ${w.length > 1 ? w.slice(0, -1).join(", ") + " and " + w[w.length - 1] : w[0]}.`;
+  return `${name} (${wins}-${gs.length - wins} last ${gs.length}): ${w.join("; ")}.`;
 }
 
 function lastMeeting(g, finals) {
   const m = finals.filter(x => (x.home === g.home && x.away === g.away) || (x.home === g.away && x.away === g.home)).pop();
-  if (!m) return `This is the first meeting between the ${nk(g, "away")} and the ${nk(g, "home")} this season.`;
+  if (!m) return `First meeting between ${nk(g, "away")} and ${nk(g, "home")} this season.`;
   const win = m.hs > m.as ? m.home : m.away, hi = Math.max(m.hs, m.as), lo = Math.min(m.hs, m.as);
   const wName = win === g.home ? nk(g, "home") : nk(g, "away"), lName = win === g.home ? nk(g, "away") : nk(g, "home");
   const where = m.home === win ? "at home" : "on the road";
-  return `They last met on ${shortDate(m.date)}, when the ${wName} beat the ${lName} ${hi} to ${lo} ${where}.`;
+  return `Last meeting (${shortDate(m.date)}): ${wName} ${hi}-${lo} over ${lName} ${where}.`;
 }
 
 const DRIVER = {
-  ratings: (g, d, fav, dog) => `the ${fav} rate ${f1(d.pts)} points better than the ${dog} on results so far`,
-  home_court: (g, d) => `home court, worth ${f1(d.pts)} points to the ${nk(g, "home")}`,
-  missing_players: (g, d) => `injuries: the ${d.pts > 0 ? nk(g, "away") : nk(g, "home")} are missing more, worth ${f1(d.pts)} points to the ${d.pts > 0 ? nk(g, "home") : nk(g, "away")}`,
-  back_to_back: (g, d) => `the back to back, worth ${f1(d.pts)} points to the ${d.pts > 0 ? nk(g, "home") : nk(g, "away")}`,
-  rest: (g, d) => `rest, worth ${f1(d.pts)} points to the ${d.pts > 0 ? nk(g, "home") : nk(g, "away")}`
+  ratings: (g, d, fav, dog) => `${fav} rate ${f1(d.pts)} pts better than ${dog}`,
+  home_court: (g, d) => `home court (${f1(d.pts)} pts to ${nk(g, "home")})`,
+  missing_players: (g, d) => `injuries (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`,
+  back_to_back: (g, d) => `back to back fatigue (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`,
+  rest: (g, d) => `rest edge (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`
 };
 
 /** The one counted player whose absence moves Leo's number most, or null. */
@@ -83,7 +83,7 @@ function opening(g, o = {}) {
   const fav = nk(g, fs), dog = nk(g, ds), chance = homeFav ? L.p_home : L.p_away;
   const shown = WHY.leoLine(g), m = Math.abs(shown == null ? L.home_margin : shown);   // the number the page shows
   const out = [];
-  const where = fs === "home" ? `at home against the ${dog}` : `on the road at the ${dog}`;
+  const where = fs === "home" ? `at home vs ${dog}` : `at ${dog}`;
   // Biggest driver of Leo's number, by size, with the team it helps.
   const drivers = Object.entries(P).filter(([k, v]) => DRIVER[k] && v != null && Math.abs(v) >= 0.5)
     .map(([key, pts]) => ({ key, pts })).sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
@@ -91,16 +91,16 @@ function opening(g, o = {}) {
   const dTxt = d ? DRIVER[d.key](g, d, d.pts > 0 ? nk(g, "home") : nk(g, "away"), d.pts > 0 ? nk(g, "away") : nk(g, "home")) : "";
   const helps = d && ((d.pts > 0) === (fs === "home"));
   out.push(m === 0
-    ? `Leo sees the ${nk(g, "away")} at the ${nk(g, "home")} as close to even, ${pct(L.p_home)} for the ${nk(g, "home")}.`
-    : `Leo gives the ${fav} ${/^(8|11|18)/.test(pct(chance)) ? "an" : "a"} ${pct(chance)} chance ${where} and has them winning by ${m % 1 ? m.toFixed(1) : m} ${m === 1 ? "point" : "points"}.`);
+    ? `Leo projects ${nk(g, "away")} at ${nk(g, "home")} near even (${pct(L.p_home)} ${nk(g, "home")}).`
+    : `Leo favors ${fav} (${pct(chance)}) ${where} by ${m % 1 ? m.toFixed(1) : m}.`);
   if (d) out.push(helps || m === 0
-    ? `The biggest reason${d.key === "ratings" ? " is that" : " is"} ${dTxt}.`
-    : `The biggest single factor, ${dTxt}, points the other way, and the rest of Leo's inputs outweigh it.`);
+    ? `Key driver: ${dTxt}.`
+    : `Counterweight: ${dTxt}, outweighed by other factors.`);
   const ti = topInjury(g, lostCoef);
   if (ti) {
-    const p = ti.p, st = p.status === "day-to-day" ? `day to day, counted at ${Math.round((p.weight ?? 1) * 100)}%` : p.status || "out";
-    out.push(`The injury that moves Leo's number most is ${p.name} of the ${nk(g, ti.side)} (${st}${p.detail ? ", " + String(p.detail).toLowerCase() : ""}), worth about ${f1(ti.pts)} points.`);
-  } else out.push(`Neither the ${nk(g, "away")} nor the ${nk(g, "home")} had a regular on the injury report when Leo made the read.`);
+    const p = ti.p, st = p.status === "day-to-day" ? `DTD, ${Math.round((p.weight ?? 1) * 100)}%` : p.status || "out";
+    out.push(`Biggest injury swing: ${p.name} (${nk(g, ti.side)}, ${st}${p.detail ? ", " + String(p.detail).toLowerCase() : ""}), ~${f1(ti.pts)} pts.`);
+  } else out.push(`Clean injury report for ${nk(g, "away")} and ${nk(g, "home")} at read time.`);
   out.push(null);   // the render splits here: the read first, then form and the last meeting
   const finals = finalsBefore(o.sched, g.date);
   for (const side of ["away", "home"]) { const s = lastThree(g, side, finals); if (s) out.push(s); }

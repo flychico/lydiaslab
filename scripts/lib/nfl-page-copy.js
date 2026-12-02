@@ -99,10 +99,10 @@ function shortSummary(m) {
   const lm = lastMeeting(m); if (lm) out.push(lm);
   const ab = biggestAbsence(m); if (ab) out.push(ab);
   const rest = [];
-  if (g && g.proj_total != null) rest.push(`Leo projects ${g.proj_total} total points${m.total_line != null ? ` against a posted total of ${m.total_line}` : ""}; the total is shown for information, not called.`);
+  if (g && g.proj_total != null) rest.push(`Projected total: ${g.proj_total}${m.total_line != null ? ` (market ${m.total_line})` : ""}.`);
   const td = topTd(m, 2);
-  if (td.length) rest.push(`The players Leo thinks are most likely to score a touchdown: ${list(td.map(p => `${p.player} (${pct(p.prob)})`))}.`);
-  if (m.away_qb_name && m.home_qb_name) rest.push(`Starting quarterbacks: ${m.away_qb_name} for the ${city(m.away)} and ${m.home_qb_name} for the ${city(m.home)}.`);
+  if (td.length) rest.push(`Top TD chances: ${list(td.map(p => `${p.player} (${pct(p.prob)})`))}.`);
+  if (m.away_qb_name && m.home_qb_name) rest.push(`Starting QBs: ${m.away_qb_name} (${city(m.away)}) vs ${m.home_qb_name} (${city(m.home)}).`);
   for (const side of ["away", "home"]) { const q = qbChangeLine(m, side); if (q) rest.push(q); }
   if (!out.length && !rest.length) return "";
   return `<section class="card summary">${out.length ? `

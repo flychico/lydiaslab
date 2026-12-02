@@ -87,7 +87,7 @@ const etStamp = iso => {
 /** Byline with a reading-time placeholder; withReadTime(html) fills it from the page's own words. */
 function byline(updatedIso, how = "/nfl/how-leo-works/") {
   const when = updatedIso ? etStamp(updatedIso) : "";
-  return `<p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0">By <a href="${how}">Leo</a>, the New Dawn Horizon sports model${when ? ` &middot; Updated ${escHtml(when)}` : ""} &middot; __READMIN__ min read</p>`;
+  return `<p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="${how}">Leo</a>${when ? ` &middot; ${escHtml(when)}` : ""} &middot; __READMIN__ min read</p>`;
 }
 function withReadTime(html) {
   const body = (html.split("<main")[1] || html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");

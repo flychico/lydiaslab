@@ -61,30 +61,29 @@ function statTable(g) {
   const rk = (ab, key, hb) => { const r = rank(ab, key, hb); return r ? ord(r) : "&mdash;"; };
   const through = STATS.data_through ? short(STATS.data_through) : "";
   return `<h2 id="stats">${NA} vs ${NH} team stats</h2>
-  <p class="dim">${NA} left, ${NH} right. This season through ${esc(through)}; the better number is in bold. Ratings are points per 100 possessions.</p>
   <div class="card tbl"><table class="cmp">
-    <thead><tr><th>${NA}</th><th></th><th>${NH}</th></tr></thead><tbody>
+    <thead><tr><th>${NA}</th><th>${through ? esc(through) : ""}</th><th>${NH}</th></tr></thead><tbody>
     ${txt(`<b>${rec(A)}</b>`, `<b>${rec(H)}</b>`, "Record")}
-    ${txt(rec(A.away), rec(H.home), `Road / home<span>${NA} on the road, ${NH} at home</span>`)}
+    ${txt(rec(A.away), rec(H.home), `Road / home`)}
     ${txt(rec(A.last10), rec(H.last10), "Last 10")}
     ${txt(esc(A.streak || ""), esc(H.streak || ""), "Streak")}
     ${row("Points scored", A.ppg, H.ppg, f1)}
     ${row("Points allowed", A.opp_ppg, H.opp_ppg, f1, false)}
     ${row("Average margin", A.margin, H.margin, sg)}
-    ${row("Offensive rating", A.off_rtg, H.off_rtg, f1, true, `${rk(g.away, "off_rtg", true)} and ${rk(g.home, "off_rtg", true)} in the league`)}
-    ${row("Defensive rating", A.def_rtg, H.def_rtg, f1, false, `${rk(g.away, "def_rtg", false)} and ${rk(g.home, "def_rtg", false)}, lower is better`)}
-    ${txt(f1(A.pace), f1(H.pace), `Pace<span>possessions per 48 minutes</span>`)}
+    ${row("Offensive rating", A.off_rtg, H.off_rtg, f1, true, `${rk(g.away, "off_rtg", true)} / ${rk(g.home, "off_rtg", true)}`)}
+    ${row("Defensive rating", A.def_rtg, H.def_rtg, f1, false, `${rk(g.away, "def_rtg", false)} / ${rk(g.home, "def_rtg", false)}`)}
+    ${txt(f1(A.pace), f1(H.pace), `Pace`)}
     ${As && Hs ? `
     ${row("Field goal %", As.fg, Hs.fg, pc)}
     ${row("Three point %", As.three, Hs.three, pc)}
-    ${row("Threes made per game", As.threes, Hs.threes, f1)}
+    ${row("Threes made / g", As.threes, Hs.threes, f1)}
     ${row("Free throw %", As.ft, Hs.ft, pc)}
-    ${row("Rebounds per game", As.reb, Hs.reb, f1)}
-    ${row("Assists per game", As.ast, Hs.ast, f1)}
-    ${row("Turnovers per game", As.tov, Hs.tov, f1, false)}` : ""}
-    ${txt(sg(A.leo_rating) + (A.leo_rank ? ` <span class="dim">(${ord(A.leo_rank)})</span>` : ""), sg(H.leo_rating) + (H.leo_rank ? ` <span class="dim">(${ord(H.leo_rank)})</span>` : ""), `Leo rating<span>points better than an average team</span>`)}
+    ${row("Rebounds / g", As.reb, Hs.reb, f1)}
+    ${row("Assists / g", As.ast, Hs.ast, f1)}
+    ${row("Turnovers / g", As.tov, Hs.tov, f1, false)}` : ""}
+    ${txt(sg(A.leo_rating) + (A.leo_rank ? ` <span class="dim">(${ord(A.leo_rank)})</span>` : ""), sg(H.leo_rating) + (H.leo_rank ? ` <span class="dim">(${ord(H.leo_rank)})</span>` : ""), `Leo rating`)}
   </tbody></table></div>
-  <p class="dim">${statLine(g, A, H)} <a href="/nba/stats/">Every team&rsquo;s stats</a></p>`;
+  <p class="dim">${statLine(g, A, H)} <a href="/nba/stats/">Team stats</a></p>`;
 }
 
 /** One plain sentence on where the matchup tilts, from the table. */
@@ -93,10 +92,10 @@ function statLine(g, A, H) {
   const bits = [];
   if (A.off_rtg != null && H.def_rtg != null) {
     const ro = rank(g.away, "off_rtg", true), rd = rank(g.home, "def_rtg", false);
-    if (ro && rd) bits.push(`The ${NA} offense ranks ${ord(ro)} and meets the ${ord(rd)} ranked ${NH} defense.`);
+    if (ro && rd) bits.push(`The ${NA} offense (${ord(ro)}) faces the ${NH} defense (${ord(rd)}).`);
   }
   if (A.pace != null && H.pace != null && Math.abs(A.pace - H.pace) >= 2)
-    bits.push(`The ${A.pace > H.pace ? NA : NH} play faster, by ${Math.abs(A.pace - H.pace).toFixed(1)} possessions a game, so watch who sets the tempo.`);
+    bits.push(`${A.pace > H.pace ? NA : NH} play faster by ${Math.abs(A.pace - H.pace).toFixed(1)} possessions.`);
   return esc(bits.join(" "));
 }
 
@@ -144,18 +143,17 @@ function h2hRest(g) {
   };
   const side = ab => {
     const R = restOf(ab, g.date), nm = esc(URLS.nick(ab));
-    if (!R.prev) return `<p class="dim">First game of the season.</p>`;
+    if (!R.prev) return `<p class="dim">Season opener.</p>`;
     const p = R.prev, home = p.home === ab, opp = URLS.nick(home ? p.away : p.home);
-    const res = p.final && p.hs != null ? (() => { const us = home ? p.hs : p.as, them = home ? p.as : p.hs; return `, ${us > them ? "won" : "lost"} ${Math.max(us, them)}-${Math.min(us, them)}`; })() : "";
-    const restTxt = R.rest === 0 ? "<b>Second night of a back to back.</b>" : `<b>${R.rest} ${R.rest === 1 ? "day" : "days"} of rest.</b>`;
-    const nx = R.next ? `Next: ${R.next.home === ab ? "vs" : "at"} ${esc(URLS.nick(R.next.home === ab ? R.next.away : R.next.home))}, ${esc(short(R.next.date))}${R.b2bNext ? " (back to back)" : ""}.` : "";
-    return `<p>${restTxt}</p><p class="dim">Last game: ${home ? "vs" : "at"} ${esc(opp)}, ${esc(short(p.date))}${esc(res)}. ${R.week} ${R.week === 1 ? "game" : "games"} in the last 7 days. ${nx}</p>`;
+    const res = p.final && p.hs != null ? (() => { const us = home ? p.hs : p.as, them = home ? p.as : p.hs; return `, ${us > them ? "W" : "L"} ${Math.max(us, them)}-${Math.min(us, them)}`; })() : "";
+    const restTxt = R.rest === 0 ? "<b>Back-to-back (2nd night).</b>" : `<b>${R.rest} ${R.rest === 1 ? "day" : "days"} rest.</b>`;
+    const nx = R.next ? `Next: ${R.next.home === ab ? "vs" : "at"} ${esc(URLS.nick(R.next.home === ab ? R.next.away : R.next.home))} (${esc(short(R.next.date))}${R.b2bNext ? ", B2B" : ""}).` : "";
+    return `<p>${restTxt}</p><p class="dim">Prev: ${home ? "vs" : "at"} ${esc(opp)} ${esc(short(p.date))}${esc(res)} &middot; ${R.week} in 7d. ${nx}</p>`;
   };
-  return `<h2 id="h2h">${esc(URLS.nick(g.away, g.away_name))} vs ${esc(URLS.nick(g.home, g.home_name))} head to head</h2>
-  <p class="dim" style="margin:0 0 8px"><a href="${require("../build-matchup-pages").matchupUrl("nba", URLS.nick(g.away, g.away_name), URLS.nick(g.home, g.home_name))}">Every ${esc(URLS.nick(g.away, g.away_name))} vs ${esc(URLS.nick(g.home, g.home_name))} game Leo has read &rarr;</a></p>
+  return `<h2 id="h2h">${esc(NA)} vs ${esc(NH)} head to head</h2>
+  <p class="dim" style="margin:0 0 8px"><a href="${require("../build-matchup-pages").matchupUrl("nba", NA, NH)}">${esc(NA)} vs ${esc(NH)} history &rarr;</a></p>
   <div class="two"><div><b>This season</b>${sum(M.now, "this season")}</div><div><b>Last season</b>${M.lastSeason ? sum(M.last, "last season") : `<p class="dim">Not loaded.</p>`}</div></div>
-  <h2 id="rest">${esc(URLS.nick(g.away, g.away_name))} and ${esc(URLS.nick(g.home, g.home_name))} rest and schedule</h2>
-  <p class="dim">Days off before this game. Leo counts rest and back to backs in its number (see What moves Leo&rsquo;s number).</p>
+  <h2 id="rest">${esc(NA)} and ${esc(NH)} rest</h2>
   <div class="two"><div><b>${esc(g.away_name)}</b>${side(g.away)}</div><div><b>${esc(g.home_name)}</b>${side(g.home)}</div></div>`;
 }
 
@@ -172,26 +170,26 @@ function faqItems(g, res) {
   const out = [];
   if (res) {
     const hw = res.home_score > res.away_score;
-    out.push({ q: `Who won ${NA} vs ${NH}?`, a: `The ${hw ? NH : NA} won, ${Math.max(res.home_score, res.away_score)} to ${Math.min(res.home_score, res.away_score)}, on ${longD(g.date)}. Leo had given the ${fav} a ${fp}% chance before the game.` });
+    out.push({ q: `Who won ${NA} vs ${NH}?`, a: `${hw ? NH : NA} won ${Math.max(res.home_score, res.away_score)}-${Math.min(res.home_score, res.away_score)} on ${longD(g.date)} (pregame Leo: ${fav} ${fp}%).` });
   } else if (L.p_home != null) {
-    out.push({ q: `Who will win ${NA} vs ${NH}?`, a: `Leo gives the ${fav} a ${fp}% chance to win${P ? `, with a projected score of ${NA} ${P.away}, ${NH} ${P.home}` : ""}. ${fp < 55 ? "That is close to a coin flip." : fp >= 70 ? "That is a clear favorite, but about 1 in " + Math.round(100 / (100 - fp)) + " games like this goes the other way." : "A lean, not a sure thing."}` });
+    out.push({ q: `Who is favored in ${NA} vs ${NH}?`, a: `Leo gives the ${fav} a ${fp}% win chance${P ? `, projecting ${NA} ${P.away}, ${NH} ${P.home}` : ""}.` });
   }
   if (mk.home_spread != null || LS != null) {
     const m = mk.home_spread != null ? WHY.favLine(g, mk.home_spread, lbl) : null, l = LS != null ? WHY.favLine(g, LS, lbl) : null;
-    out.push({ q: `What is the spread for ${NA} vs ${NH}?`, a: `${m ? `DraftKings has ${m}.` : "No market spread yet."} ${l ? `Leo's own number is ${l}, worked out from team ratings, home court, rest and injuries, never from the market.` : ""}`.trim() });
+    out.push({ q: `What is the ${NA} vs ${NH} spread?`, a: `${m ? `DraftKings: ${m}.` : "No market line posted."} ${l ? `Leo fair line: ${l}.` : ""}`.trim() });
   }
-  if (mk.total != null || (P && P.total)) out.push({ q: `What is the over/under for ${NA} vs ${NH}?`, a: `${mk.total != null ? `The DraftKings total is ${mk.total}.` : ""} ${P && P.total ? `Leo projects ${P.total} points. Leo's total is for information only; Leo does not make total picks.` : ""}`.trim() });
+  if (mk.total != null || (P && P.total)) out.push({ q: `What is the ${NA} vs ${NH} over/under?`, a: `${mk.total != null ? `DraftKings total: ${mk.total}.` : ""} ${P && P.total ? `Leo projects ${P.total} (${NA} ${P.away}, ${NH} ${P.home}).` : ""}`.trim() });
   const outList = side => ((g.context && g.context[side] && g.context[side].injuries) || []).filter(p => p.status === "out").map(p => p.name);
   const ao = outList("away"), ho = outList("home");
-  out.push({ q: `Who is injured for ${NA} vs ${NH}?`, a: `As of Leo's read: ${ao.length ? `the ${NA} are without ${ao.join(", ")}` : `the ${NA} list nobody out`}; ${ho.length ? `the ${NH} are without ${ho.join(", ")}` : `the ${NH} list nobody out`}. Day to day players are on the injury report above.` });
+  out.push({ q: `Who is out for ${NA} vs ${NH}?`, a: `${NA}: ${ao.length ? ao.join(", ") : "none ruled out"}. ${NH}: ${ho.length ? ho.join(", ") : "none ruled out"}.` });
   const M = meetings(g), w = (list, ab) => list.filter(x => (x.home === ab ? x.hs > x.as : x.as > x.hs)).length;
   if (M.now.length || M.last.length) {
     const parts = [];
     if (M.now.length) parts.push(`This season: ${NA} ${w(M.now, g.away)}, ${NH} ${w(M.now, g.home)}.`);
     if (M.last.length) parts.push(`Last season: ${NA} ${w(M.last, g.away)}, ${NH} ${w(M.last, g.home)}.`);
-    out.push({ q: `How have the ${NA} and ${NH} done against each other?`, a: parts.join(" ") });
+    out.push({ q: `How have ${NA} and ${NH} matched up?`, a: parts.join(" ") });
   }
-  if (g.tip_utc) out.push({ q: `When and where is ${NA} vs ${NH}?`, a: `${longD(g.date)}, ${tipTxt(g.tip_utc)}${g.venue ? `, at ${g.venue}` : ""}.` });
+  if (g.tip_utc) out.push({ q: `When is ${NA} vs ${NH}?`, a: `${longD(g.date)}, ${tipTxt(g.tip_utc)}${g.venue ? ` at ${g.venue}` : ""}.` });
   const PT = PKS.pickText(g);
   if (PT) out.push({ q: `Does Leo have a pick on ${NA} vs ${NH}?`, a: require("./nba-game-copy").names(g)(PT.line) });
   return out;

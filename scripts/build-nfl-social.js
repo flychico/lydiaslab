@@ -217,7 +217,9 @@ function tdResultsPost(date) {
     p.result === "void" ? `${p.player} did not play, void` : `${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} ${MARK[p.result]}`);
   const picks = readJson(path.join(DIR, `picks-${date}.json`)) || [{}];
   const header = `${cheatTitle(date, picks[0].week)} TOUCHDOWN CALLS ${slateEmoji(date)}`, open = EX.opener(day.won, day.lost, "DAY");
-  const since = `${P.won}-${P.lost}, ${signedU(P.units)} since Nov 30`;
+  const gradedN = Number(P.graded) || (P.won + P.lost);
+  const sampleNote = gradedN < 50 ? `${gradedN} of 50 graded` : `${gradedN} graded`;
+  const since = `${P.won}-${P.lost}, ${signedU(P.units)}, ${sampleNote}`;
   const record = `${day.won}-${day.lost}${day.void ? `, ${day.void} void` : ""}, ${signedU(day.units)} on the day. ${since}`;
   const link = tdHub(date);
   return { id: "tdres", kind: "results", created_at: new Date(NOW()).toISOString(), header, lines, record, facts: [], hashtags: [],

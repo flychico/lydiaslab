@@ -98,7 +98,7 @@ function boxBlock(g, res) {
     <tr class="tot"><td>Team</td><td></td><td><b>${tot}</b></td><td colspan="${full ? 6 : 2}"></td></tr>
     </tbody></table></div>`;
   };
-  return `<h2 id="box">${esc(URLS.nick(g.away, g.away_name))} vs ${esc(URLS.nick(g.home, g.home_name))} box score</h2><p class="dim">${eb ? "ESPN box score." : "From ESPN box score files."} <a href="${HOW}#players">Tags show who Leo counted.</a></p>${side("away")}${side("home")}`;
+  return `<h2 id="box">${esc(URLS.nick(g.away, g.away_name))} vs ${esc(URLS.nick(g.home, g.home_name))} box score</h2>${side("away")}${side("home")}`;
 }
 
 const MV = require("./lib/nba-models-view");   // Models section (Lynold, 2026-11-28)
@@ -111,22 +111,20 @@ function whyBlock(g) {
   return `<h2 id="why">Why Leo has ${esc(nm(w.leo))}</h2>
   <div class="card why">
   ${w.drivers.length ? `<ol>${w.drivers.map(d => `<li>${esc(nm(d.text))}.</li>`).join("")}</ol>` : ""}
-  ${w.swing.length ? `<p class="dim"><b>What could still move it.</b> ${w.swing.map(x => esc(nm(x))).join(" ")}</p>` : ""}
-  <p class="dim"><a href="${HOW}#knows">What Leo knows and does not</a></p></div>`;
+  ${w.swing.length ? `<p class="dim"><b>Swing factor:</b> ${w.swing.map(x => esc(nm(x))).join(" ")}</p>` : ""}</div>`;
 }
 
 function partsTable(g) {
   const p = g.leo.parts; if (!p) return "";
   const H = esc(URLS.nick(g.home, g.home_name)), AW = esc(URLS.nick(g.away, g.away_name)), row = (label, v, note) => `<tr><td>${label}</td><td class="num"><b>${v == null ? "&mdash;" : (v > 0 ? "+" : "") + v.toFixed(1)}</b></td><td class="dim">${note}</td></tr>`;
   const L = g.leo;
-  return `<h2>What moves Leo&rsquo;s number</h2>
-  <p class="dim">Points added to ${H}&rsquo;s expected margin. Positive helps the ${H}, negative helps the ${AW}.</p>
+  return `<h2>${AW} vs ${H}: margin breakdown</h2>
   <div class="card tbl"><table>
-    ${row("Home court", p.home_court, `Average home edge`)}
-    ${row("Team ratings", p.ratings, `${H} ${sgn(L.rating && L.rating.home)}, ${AW} ${sgn(L.rating && L.rating.away)} against an average team`)}
-    ${row("Back to back", p.back_to_back, L.back_to_back ? [L.back_to_back.home ? H + " played last night" : "", L.back_to_back.away ? AW + " played last night" : ""].filter(Boolean).join(", ") || "Neither team played last night" : "")}
-    ${row("Rest", p.rest, L.rest ? `${H} ${L.rest.home}, ${AW} ${L.rest.away} ${L.rest.away === 1 ? "day" : "days"}` : "")}
-    ${row("Missing players", p.missing_players, `Value out: ${H} ${L.lost.home}, ${AW} ${L.lost.away}`)}
+    ${row("Home court", p.home_court, H)}
+    ${row("Team ratings", p.ratings, `${H} ${sgn(L.rating && L.rating.home)}, ${AW} ${sgn(L.rating && L.rating.away)}`)}
+    ${row("Back to back", p.back_to_back, L.back_to_back ? [L.back_to_back.home ? H + " B2B" : "", L.back_to_back.away ? AW + " B2B" : ""].filter(Boolean).join(", ") || "None" : "")}
+    ${row("Rest", p.rest, L.rest ? `${H} ${L.rest.home}d, ${AW} ${L.rest.away}d` : "")}
+    ${row("Missing players", p.missing_players, `${H} ${L.lost.home}, ${AW} ${L.lost.away}`)}
     <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>${(L.home_margin > 0 ? "+" : "") + L.home_margin}</b></td><td class="dim">${L.home_margin < 0 ? AW : H} by ${Math.abs(L.home_margin)}</td></tr>
   </table></div>`;
 }
@@ -195,9 +193,8 @@ function analysis(g, res) {
     { label: "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr }
   ];
   const bullets = nbaReasons(g, fav, P);
-  const S = SEASON_PICKS, k = S ? S.w + S.l : 0;
   return SEO.analysisBox({ eyebrow: `Leo's analysis · ${nm(g.away)} vs ${nm(g.home)}`, headline, sub, chips, bullets,
-    foot: S && k ? `Leo Picks since Nov 2: ${S.w}-${S.l}${S.p ? "-" + S.p : ""} (${S.units > 0 ? "+" : ""}${(+S.units).toFixed(2)}u)${k < 50 ? `, ${k} of 50 graded` : ""}. Every pick is graded in public. <a href="/nba/results/">The record</a>` : "" });
+    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a>` });
 }
 
 /* The panel's reasons in numbers people know (Lynold, 2026-11-25, "same
@@ -343,8 +340,7 @@ ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,titl
   ${partsTable(g)}
   ${MV.section(g, { name: c => URLS.nick(c, c === g.home ? g.home_name : g.away_name), record: ENS_REC, results: "/nba/results/#ensemble", how: HOW })}
 
-  <h2 id="injuries">${esc(NA)} vs ${esc(NH)} injury report</h2>
-  <p class="dim">As of Leo&rsquo;s read. <a href="${HOW}#injuries">How Leo counts injuries</a></p>
+  <h2 id="injuries">${esc(NA)} vs ${esc(NH)} injuries</h2>
   <div class="two"><div><b>${esc(g.away_name)}</b>${injuries(g, "away")}</div><div><b>${esc(g.home_name)}</b>${injuries(g, "home")}</div></div>
 
   ${EX.statTable(g)}
@@ -352,24 +348,22 @@ ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,titl
   <h2 id="form">${esc(NA)} and ${esc(NH)} form</h2>
   <div class="two"><div><b>${esc(g.away_name)}</b>${formBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${formBlock(g, "home")}</div></div>
 
-  <h2 id="players">${esc(NA)} and ${esc(NH)} key players this season</h2>
-  <p class="dim">Last 5: the prior five games. <a href="/nba/players/">Player Scoring</a></p>
+  <h2 id="players">${esc(NA)} and ${esc(NH)} key players</h2>
   <div class="two"><div><b>${esc(g.away_name)}</b>${playersBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${playersBlock(g, "home")}</div></div>
 
   ${EX.h2hRest(g)}
 
-  ${require("./lib/game-page-seo").faqHtml(FAQ)}
+  ${require("./lib/game-page-seo").faqHtml(FAQ, `${NA} vs ${NH} FAQ`)}
 
   <div class="nfl-signup">
-    <div><b>Get Leo&rsquo;s card by email</b><p>Free, before every game day.</p></div>
+    <div><b>${esc(NA)} at ${esc(NH)} &middot; Daily NBA card</b><p>Sent before tipoff.</p></div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list.">
       <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address">
       <input type="hidden" name="bot-field">
-      <button class="btn blue" type="submit">Send me the card</button>
+      <button class="btn blue" type="submit">Join free</button>
     </form>
   </div>
-  <p class="dim" style="margin-top:18px">Not betting advice. <a href="${HOW}">How Leo works</a> &middot; <a href="/nba/results/">Results</a></p>
-${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`NBA predictions, ${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})}`,"Win chance, spread and picks"],hubs:[["/nba/scoreboard/","Tonight\u2019s NBA predictions"],["/nba/games/","Every NBA game"],["/nba/teams/","NBA team predictions"],["/nba/results/","Leo\u2019s NBA record"],["/nba/tools/injury-tracker/","NBA injury tracker"],["/nba/stats/","NBA team stats"],["/membership/#free","Free card by email"]]})}
+${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
 </main>
 <footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();</script>
 </body>

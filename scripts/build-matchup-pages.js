@@ -160,8 +160,7 @@ function nfl() {
     }).join("");
 
     const historyHtml = `
-  <h2 class="sec" id="archive">Leo&rsquo;s ${esc(N1)} vs ${esc(N2)} matchup archive</h2>
-  <p class="sub">Permanent address for every ${esc(N1)} and ${esc(N2)} meeting. Each dated snapshot stays archived and graded in public.</p>
+  <h2 class="sec" id="archive">${esc(N1)} vs ${esc(N2)} matchup archive</h2>
   <ul class="mx-reads">${reads}</ul>
   <style>.mx-reads{list-style:none;margin:0;padding:0}.mx-reads li{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin:0 0 8px;font-size:.9rem;line-height:1.5}</style>`;
 

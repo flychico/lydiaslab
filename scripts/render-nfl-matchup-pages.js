@@ -107,12 +107,12 @@ function signupBox(m){
   </div>`;
   return `
   <div class="nfl-signup">
-    <div><b>Free NFL card by email</b>
-    <p>${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))} and every other game, before kickoff. Free.</p></div>
-    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next NFL card goes to that inbox.">
+    <div><b>${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))} &middot; NFL card</b>
+    <p>Delivered before kickoff.</p></div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list.">
       <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address">
       <input type="hidden" name="bot-field">
-      <button class="btn blue" type="submit">Send me the card</button>
+      <button class="btn blue" type="submit">Join free</button>
     </form>
   </div>`;
 }
@@ -164,15 +164,15 @@ function sideBlock(side, seasonKey, seasonLabel, rating){
       <span class="sc-season">${esc(seasonLabel)}</span></div>
     <div class="sc-body">
       <h4>Quarterback ${qbBadge}</h4>
-      <div class="tw"><table><thead><tr><th>Player</th><th>G</th><th>C/ATT</th><th>Comp%</th><th>Yards</th><th>Y/G</th><th>TD/INT</th><th>Y/A</th></tr></thead>
+      <div class="tw"><table><thead><tr><th>${esc(side.team)} QB</th><th>G</th><th>C/A</th><th>CMP%</th><th>YDS</th><th>YPG</th><th>TD/INT</th><th>YPA</th></tr></thead>
       <tbody>${qbRow(p.qb)}</tbody></table></div>
 
       <h4>Running back</h4>
-      <div class="tw"><table><thead><tr><th>Player</th><th>G</th><th>Car</th><th>Yards</th><th>Y/C</th><th>TD</th></tr></thead>
+      <div class="tw"><table><thead><tr><th>${esc(side.team)} RB</th><th>G</th><th>CAR</th><th>YDS</th><th>YPC</th><th>TD</th></tr></thead>
       <tbody>${rbRow(p.rb1)}${p.rb2?rbRow(p.rb2):""}</tbody></table></div>
 
       <h4>Receivers</h4>
-      <div class="tw"><table><thead><tr><th>Player</th><th>G</th><th>Rec/Tgt</th><th>Catch%</th><th>Yards</th><th>Y/G</th><th>TD</th></tr></thead>
+      <div class="tw"><table><thead><tr><th>${esc(side.team)} REC</th><th>G</th><th>R/T</th><th>CTCH%</th><th>YDS</th><th>YPG</th><th>TD</th></tr></thead>
       <tbody>${wrRow(p.wr1,"WR1")}${wrRow(p.wr2,"WR2")}${p.te?wrRow(p.te,"TE"):""}</tbody></table></div>
     </div>
   </div>`;
@@ -232,7 +232,7 @@ function ratingsSection(m){
   const sg=x=>x==null?"—":(x>0?"+":"")+x;
   return `
   <h2 class="sec" id="ratings">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} ratings</h2>
-  <p class="sub">Team ratings, 0 to 100, 50 is average. The Leo QB number beside each passer further down is that player's own rating, so the two can differ. <a href="/nfl/how-leo-works/">How Leo works</a></p>
+  <p class="sub">0–100 scale (50 = average).</p>
 
   <div class="rcard">
     <div class="rhead">
@@ -241,9 +241,9 @@ function ratingsSection(m){
       <span class="rt rr"><b>${esc(m.home)}</b><img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt=""></span>
     </div>
     <div class="rbody">
-      ${ratingRow("Quarterback", A.qb_rating, H.qb_rating, "EPA, accuracy, giveaways")}
-      ${ratingRow("Offense", A.off_rating, H.off_rating, "efficiency, explosives, ball security")}
-      ${ratingRow("Defense", A.def_rating, H.def_rating, "EPA allowed, pressure, takeaways")}
+      ${ratingRow("Quarterback", A.qb_rating, H.qb_rating)}
+      ${ratingRow("Offense", A.off_rating, H.off_rating)}
+      ${ratingRow("Defense", A.def_rating, H.def_rating)}
       ${ratingRow("Overall", A.overall, H.overall)}
     </div>
     ${Ap&&Hp?`<div class="rprior">
@@ -253,34 +253,32 @@ function ratingsSection(m){
     </div>`:""}
   </div>
 
-  <h2 class="sec">The turnover battle</h2>
-  <p class="sub">Bold is the better side.</p>
+  <h2 class="sec">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} turnovers</h2>
   <table class="vs">
-    ${vsHead(m, "Per game, this season")}
-    ${statRow("Interceptions thrown", A.ints_thrown_pg, H.ints_thrown_pg, d2, true)}
-    ${statRow("Interceptions caught", A.ints_caught_pg, H.ints_caught_pg, d2)}
+    ${vsHead(m, "Per game")}
+    ${statRow("INT thrown", A.ints_thrown_pg, H.ints_thrown_pg, d2, true)}
+    ${statRow("INT caught", A.ints_caught_pg, H.ints_caught_pg, d2)}
     ${statRow("Fumbles lost", A.fum_lost_pg, H.fum_lost_pg, d2, true)}
     ${statRow("Fumbles forced", A.fum_forced_pg, H.fum_forced_pg, d2)}
     ${statRow("Takeaways", A.takeaways_pg, H.takeaways_pg, d2)}
     ${statRow("Giveaways", A.giveaways_pg, H.giveaways_pg, d2, true)}
-    ${statRow("Net turnover margin", A.turnover_diff_pg, H.turnover_diff_pg, sg)}
+    ${statRow("Turnover margin", A.turnover_diff_pg, H.turnover_diff_pg, sg)}
   </table>
 
-  <h2 class="sec">Efficiency detail</h2>
-  <p class="sub">The raw inputs behind the ratings.</p>
+  <h2 class="sec">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} efficiency</h2>
   <table class="vs">
     ${vsHead(m, "Offense")}
-    ${statRow("EPA per dropback", A.epa_per_dropback, H.epa_per_dropback, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
-    ${statRow("Completion % over expected", A.cpoe, H.cpoe, x=>x==null?"—":(x>0?"+":"")+x.toFixed(1))}
-    ${statRow("Interception rate", A.int_rate, H.int_rate, pc, true)}
-    ${statRow("Sack rate taken", A.sack_rate_taken, H.sack_rate_taken, pc, true)}
-    ${statRow("Rush EPA per carry", A.rush_epa_per_carry, H.rush_epa_per_carry, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
-    ${statRow("Explosive play rate", A.explosive_rate, H.explosive_rate, pc)}
+    ${statRow("EPA / dropback", A.epa_per_dropback, H.epa_per_dropback, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
+    ${statRow("CPOE", A.cpoe, H.cpoe, x=>x==null?"—":(x>0?"+":"")+x.toFixed(1))}
+    ${statRow("INT%", A.int_rate, H.int_rate, pc, true)}
+    ${statRow("Sack% taken", A.sack_rate_taken, H.sack_rate_taken, pc, true)}
+    ${statRow("Rush EPA / car", A.rush_epa_per_carry, H.rush_epa_per_carry, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
+    ${statRow("Explosive%", A.explosive_rate, H.explosive_rate, pc)}
     ${vsHead(m, "Defense")}
-    ${statRow("EPA allowed per play", A.def_epa_per_play, H.def_epa_per_play, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3), true)}
-    ${statRow("Yards allowed per play", A.def_yards_per_play, H.def_yards_per_play, v, true)}
-    ${statRow("Sack rate", A.def_sack_rate, H.def_sack_rate, pc)}
-    ${statRow("Interception rate forced", A.def_int_rate, H.def_int_rate, pc)}
+    ${statRow("Def EPA / play", A.def_epa_per_play, H.def_epa_per_play, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3), true)}
+    ${statRow("Yds / play allowed", A.def_yards_per_play, H.def_yards_per_play, v, true)}
+    ${statRow("Def Sack%", A.def_sack_rate, H.def_sack_rate, pc)}
+    ${statRow("Def INT%", A.def_int_rate, H.def_int_rate, pc)}
   </table>`;
 }
 
@@ -347,12 +345,11 @@ function leoSection(m){
       <td><b>${v(p.projection)}</b></td></tr>`).join("")+`</tbody></table></div>`;
   }).join("");
   const props=propTables?`
-  <h2 class="sec" id="props">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} player prop projections</h2>
-  <p class="sub">${L.props_early?"Early projection — updates with Friday injury statuses and game-day market lines. ":"Pre-kickoff player yardage projections, opponent adjusted. "}Information only, not official picks. <a href="/nfl/tools/player-props/">Open Fair Odds &amp; Prop Research Workbench &rarr;</a></p>
+  <h2 class="sec" id="props">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} player props</h2>
+  <p class="sub"><a href="/nfl/tools/player-props/">NFL Prop Workbench &rarr;</a></p>
   ${propTables}`:"";
   return `
-  <h2 class="sec" id="read">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} prediction: Leo&rsquo;s numbers</h2>
-  <p class="sub">${L.early?`Early read on ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}${when?", "+esc(when):""}. It updates until kickoff.`:`Leo&rsquo;s last read on ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}${when?", "+esc(when):""}.`} <a href="/nfl/how-leo-works/">How Leo works</a></p>
+  <h2 class="sec" id="read">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))}: Leo&rsquo;s numbers</h2>
   ${game}${modelsSection(m)}${props}`;
 }
 
@@ -367,14 +364,14 @@ function modelsSection(m){
   const side=x=>x==null||x.home_prob==null?"\u2014":(x.home_prob>=0.5?m.home:m.away)+" "+pct(Math.max(x.home_prob,1-x.home_prob));
   const row=(name,x,cls)=>`<tr${cls?` class="${cls}"`:""}><td><b>${name}</b></td><td>${esc(side(x))}</td><td>${esc(fav(m,x&&x.margin))}</td></tr>`;
   return `
-  <h3 class="sec3" id="models">Models</h3>
+  <h3 class="sec3" id="models">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))}: Models</h3>
   <div class="fxw"><table class="fx models"><thead><tr><th>Model</th><th>Win chance</th><th>Margin</th></tr></thead><tbody>
     ${row("Leo (single)",M.single,"lead")}
     ${row("Elo model",M.elo)}
     ${row("Efficiency model",M.eff)}
     ${row("Ensemble (average of the three)",M.ensemble,"ens")}
   </tbody></table></div>
-  <p class="sub mnote">Leo (single) is the number his calls come from. The Elo model rates each team and its starting quarterback from past results; the efficiency model uses recent play by play efficiency, the starting quarterback, home field and rest. The ensemble is a straight average of the three and is graded separately. <a href="/nfl/results/#ensemble">Ensemble record</a></p>`;
+  <p class="sub mnote"><a href="/nfl/results/#ensemble">Ensemble record</a> &middot; <a href="/nfl/how-leo-works/">Methodology</a></p>`;
 }
 
 /*
@@ -476,15 +473,15 @@ function tdSection(m){
   const T=m.td_props;
   if(!T) return `
   <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} touchdown leaders</h2>
-  <p class="sub">Top three scrimmage touchdown scorers on each side this season, rushing and receiving. <a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} anytime touchdown odds &rarr;</a></p>
+  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} TD board &rarr;</a></p>
   <div class="tdgrid">${scorers(m.sides.away,m.date.slice(0,4))}${scorers(m.sides.home,m.date.slice(0,4))}</div>`;
   const a=T[m.away]||[], h=T[m.home]||[];
   if(!a.length && !h.length) return "";
   const top=topScorers(m);
-  const topLine=top.length?`<div class="top2">Most likely to score: ${top.map(x=>`<b>${esc(x.player)}</b> (${esc(x.team)}, ${Math.round(x.prob*100)}%)`).join(" and ")}.</div>`:"";
+  const topLine=top.length?`<div class="top2">Most likely: ${top.map(x=>`<b>${esc(x.player)}</b> (${esc(x.team)}, ${Math.round(x.prob*100)}%)`).join(" &middot; ")}</div>`:"";
   return `
-  <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} anytime touchdown scorers</h2>
-  <p class="sub">${(m.td_props_early || (m.leo && m.leo.early))?"Early projection — updates with Friday injury report and game-day odds. ":"Top three on each side from Leo&rsquo;s pre-kickoff model. "}<a href="/nfl/anytime-touchdowns/">Full Week ${v(m.week,"")} TD workbench &amp; EV calc &rarr;</a></p>
+  <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} anytime touchdowns</h2>
+  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} TD board &rarr;</a></p>
   ${topLine}
   <div class="tdgrid">${tdCard(m,m.away,a)}${tdCard(m,m.home,h)}</div>`;
 }
@@ -509,7 +506,7 @@ function boxScore(F){
   if(!F||!F.box) return "";
   const a=boxTable(F.box.away), h=boxTable(F.box.home);
   if(!a && !h) return "";
-  return `<h3 class="sec3">How the game was played</h3>
+  return `<h3 class="sec3">Box score</h3>
   
   <div class="bxgrid">${a}${h}</div>`;
 }
@@ -522,19 +519,19 @@ function finalReport(m){
   const rows=[
     ml?row("Winner", esc(ml.side)+" "+pct(ml.leo), "&mdash;", esc(ml.actual)+" won",
            ml.result===""?'<span class="vd p">NO PICK</span>':verdict(ml.result)):"",
-    tp?row("Total points", v(tp.leo), v(tp.market), v(tp.actual),
-           '<span class="mut">information only, not a call</span>'):"",
+    tp?row("Total", v(tp.leo), v(tp.market), v(tp.actual),
+           '<span class="mut">Info only</span>'):"",
     sp?row("Margin", esc(fav(m,sp.leo)), esc(lineTxt(m,sp.market)), esc(fav(m,Number(sp.actual))),
-           sp.side?`${esc(sideLine(m,sp.side,sp.market))} &middot; ${verdict(sp.result)}`:'<span class="mut">no side &middot; within 1 pt</span>'):""
+           sp.side?`${esc(sideLine(m,sp.side,sp.market))} &middot; ${verdict(sp.result)}`:'<span class="mut">No side</span>'):""
   ].join("");
-  const games=`<div class="fxw"><table class="fx"><thead><tr><th>Market</th><th>Leo expected</th><th>Line</th><th>Actual</th><th>Leo&rsquo;s side and result</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const games=`<div class="fxw"><table class="fx"><thead><tr><th>Market</th><th>Leo</th><th>Line</th><th>Actual</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 
   const byMk={};
   for(const p of (F.props||[])) (byMk[p.market]=byMk[p.market]||[]).push(p);
   const props=Object.keys(MK).filter(k=>byMk[k]).map(k=>{
     const [label]=MK[k];
     return `<h3 class="sec3">${label}</h3>
-    <div class="fxw"><table class="fx"><thead><tr><th>Player</th><th>Line</th><th>Leo</th><th>Actual</th><th>Off by</th><th>Main reason</th></tr></thead><tbody>`+
+    <div class="fxw"><table class="fx"><thead><tr><th>Player</th><th>Line</th><th>Leo</th><th>Actual</th><th>Diff</th><th>Note</th></tr></thead><tbody>`+
     byMk[k].sort((a,b)=>Math.abs(b.actual-b.projection)-Math.abs(a.actual-a.projection)).map(p=>`<tr>
       <td><b>${esc(p.player)}</b> <span class="mut">${esc(p.team)}</span></td>
       <td>${v(p.line)}</td><td>${v(p.projection)}</td>
@@ -549,10 +546,9 @@ function finalReport(m){
     <p class="final-score"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt=""> ${esc(m.away)} <b>${F.away_score}</b>
       &ndash; <b>${F.home_score}</b> ${esc(m.home)} <img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt="">${F.overtime?' <span class="mut">(OT)</span>':""}</p>
     ${boxScore(F)}
-    <h3 class="sec3">How Leo&rsquo;s read held up</h3>
-    <p class="sub">Leo before kickoff, the line, the result.</p>
-    ${F.graded?games:'<p class="sub">Grading runs the morning after the game; the comparison appears once it has.</p>'}
-    ${props?`<p class="sub" style="margin-top:14px"><a href="/nfl/how-leo-works/#props">How player projections work</a></p>`+props:""}
+    <h3 class="sec3">Grade</h3>
+    ${F.graded?games:'<p class="sub">Grades post the morning after kickoff.</p>'}
+    ${props}
   </section>`;
 }
 // Hero wording (Lynold, 2026-11-25, Gemini's page review): "Wednesday, Nov 25 · 8:00 PM ET"
@@ -622,11 +618,8 @@ function pickBox(m){
   const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
-  const t=REVIEW&&REVIEW.three, rec=(x,lab)=>x&&(x.w+x.l)?`${lab} ${x.w}-${x.l}${x.p?"-"+x.p:""} (${x.units>0?"+":""}${(+x.units).toFixed(2)}u)`:"";
-  const recLine=t?[rec(t.ml,"moneyline"),rec(t.spread,"spread")].filter(Boolean).join(", "):"";
-  const n=t?(t.ml.w+t.ml.l+t.spread.w+t.spread.l):0;
   return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub, chips, bullets,
-    foot: recLine?`Leo&rsquo;s NFL calls since Nov 2: ${esc(recLine)}${n<50?`, ${n} of 50 graded`:""}. Every call is graded in public. <a href="/nfl/results/">The record</a>`:"" });
+    foot: `<a href="/nfl/results/">Graded NFL record &rarr;</a>` });
 }
 /* The panel's reasons in numbers people know (Lynold, 2026-11-25: "this does
    not tell me anything about the lions offense ... talk about how many points
@@ -902,8 +895,6 @@ ${staticNav("nfl")}
 
   ${isThanksgivingWeek(m.season || 2026, m.week) ? signupBox(m) : ""}
 
-  <p class="dim" style="text-align:center;margin:6px 0 0">${m.leo&&m.leo.early?"Early read, frozen at kickoff.":"Frozen before kickoff."} <a href="/nfl/how-leo-works/">How Leo works</a></p>
-
   ${leoSection(m)}
 
   ${COPY.why(m)}
@@ -917,7 +908,6 @@ ${staticNav("nfl")}
   ${ratingsSection(m)}
 
   <h2 class="sec" id="stats">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} stats</h2>
-  <p class="sub">${esc(TEAMS.nick(m.away))} left, ${esc(TEAMS.nick(m.home))} right.</p>
   <table class="vs">
     ${vsHead(m, "This season")}
     ${cmp("Games", ao.this_season.games, ho.this_season.games)}
@@ -937,12 +927,10 @@ ${staticNav("nfl")}
     ${cmp("Rush yards allowed/g", ad.last_season.rush_ypg, hd.last_season.rush_ypg)}
   </table>
 
-  <h2 class="sec" id="leaders">${esc(TEAMS.nick(m.away))} and ${esc(TEAMS.nick(m.home))} leaders this season</h2>
-  <p class="sub">Leaders by usage, before this game.</p>
+  <h2 class="sec" id="leaders">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${m.date.slice(0,4)} leaders</h2>
   <div class="grid2">${sideBlock(A,"this_season",m.date.slice(0,4),cur&&cur.away)}${sideBlock(H,"this_season",m.date.slice(0,4),cur&&cur.home)}</div>
 
-  <h2 class="sec">${esc(TEAMS.nick(m.away))} and ${esc(TEAMS.nick(m.home))} leaders last season</h2>
-  <p class="sub">Last season's leaders for each team, regular season and playoffs.</p>
+  <h2 class="sec">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${String(Number(m.date.slice(0,4))-1)} leaders</h2>
   <div class="grid2">${sideBlock(A,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.away)}${sideBlock(H,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.home)}</div>
 
   ${EX.h2hRest(m)}
@@ -953,10 +941,9 @@ ${staticNav("nfl")}
 
   ${opts.historyHtml || ""}
 
-  ${SEO.faqHtml(EX.faqItems(m,topScorers))}
+  ${SEO.faqHtml(EX.faqItems(m,topScorers), `${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} FAQ`)}
 
-  <p class="data-note">Stats: nflverse. <a href="/nfl/how-leo-works/">How Leo works</a></p>
-${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL predictions","Every Week "+v(m.week,"")+" game"],hubs:[["/nfl/tools/player-props/","NFL player props"],["/nfl/anytime-touchdowns/","Anytime touchdowns"],["/nfl/games/","Every NFL game"],["/nfl/teams/","NFL team predictions"],["/nfl/results/","Leo\u2019s NFL record"],["/nfl/tools/injury-tracker/","Injury tracker"],["/membership/#free","Free NFL card by email"]]})}
+${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();</script>

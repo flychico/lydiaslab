@@ -72,8 +72,7 @@ function h2hRest(m) {
   <p class="sub">${list.length ? `${esc(A)} and ${esc(H)} since 2016, playoffs included: <b>${esc(lead)}</b>${R.t ? `, ${R.t} tied` : ""}, ${list.length} ${list.length === 1 ? "game" : "games"}.${m.div_game === "True" || m.div_game === "1" ? " Division rivals, so they meet twice a season." : ""}` : `No meetings since 2016.`}</p>
   <p class="sub" style="margin:6px 0 0"><a href="${require("../build-matchup-pages").matchupUrl("nfl", A, H)}">Every ${esc(A)} vs ${esc(H)} game Leo has read &rarr;</a></p>
   ${last5.length ? `<p class="sub" style="margin-top:8px">${list.length > 5 ? "The last 5 meetings:" : list.length === 1 ? "The meeting:" : "Every meeting:"}</p><ul class="h2h">${last5.map(meetLine).join("")}</ul>` : ""}
-  <h2 class="sec" id="rest">${esc(A)} and ${esc(H)} rest and schedule</h2>
-  <p class="sub">Days between games. A short week is five days or fewer; ten or more is extra rest.</p>
+  <h2 class="sec" id="rest">${esc(A)} and ${esc(H)} rest</h2>
   <div class="grid2"><div class="restbox"><b>${esc(TEAMS.full(m.away))}</b>${side("away")}</div><div class="restbox"><b>${esc(TEAMS.full(m.home))}</b>${side("home")}</div></div>
   <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>`;
 }
@@ -89,40 +88,40 @@ function faqItems(m, topScorers) {
   const A = TEAMS.nick(m.away), H = TEAMS.nick(m.home), g = m.leo && m.leo.game, F = m.final_report, out = [];
   if (F && F.away_score != null) {
     const hw = F.home_score > F.away_score, tie = F.home_score === F.away_score;
-    out.push({ q: `Who won ${A} vs ${H}?`, a: tie ? `They tied, ${F.away_score}-${F.home_score}.` : `The ${hw ? H : A} won, ${Math.max(F.home_score, F.away_score)} to ${Math.min(F.home_score, F.away_score)}.${g && g.pick && g.prob != null ? ` Leo had given the ${TEAMS.nick(g.pick)} a ${Math.round(g.prob * 100)}% chance before kickoff.` : ""}` });
+    out.push({ q: `Who won ${A} vs ${H}?`, a: tie ? `Tied ${F.away_score}-${F.home_score}.` : `${hw ? H : A} won ${Math.max(F.home_score, F.away_score)}-${Math.min(F.home_score, F.away_score)}${g && g.pick && g.prob != null ? ` (pregame Leo: ${TEAMS.nick(g.pick)} ${Math.round(g.prob * 100)}%)` : ""}.` });
   } else if (g && g.pick && g.prob != null) {
     const p = Math.round(g.prob * 100);
     const rawS = g.proj_spread != null && g.proj_spread !== "" && Number.isFinite(+g.proj_spread) ? +g.proj_spread : null;
     const absS = rawS != null ? Math.abs(rawS) : null;
     const marginTeam = absS != null && absS >= 0.5 ? (rawS > 0 ? m.home : m.away) : null;
     const marginClause = marginTeam === g.pick
-      ? `, by about ${absS.toFixed(1)} points`
+      ? ` by ${absS.toFixed(1)}`
       : marginTeam
-        ? `, though Leo's separate spread model leans ${TEAMS.nick(marginTeam)} by ${absS.toFixed(1)}`
+        ? ` (spread model: ${TEAMS.nick(marginTeam)} by ${absS.toFixed(1)})`
         : absS != null
-          ? `, with the spread model projecting it even`
+          ? ` (spread model: even)`
           : "";
-    out.push({ q: `Who will win ${A} vs ${H}?`, a: `Leo gives the ${TEAMS.nick(g.pick)} a ${p}% chance to win${marginClause}. ${p < 55 ? "That is close to a coin flip." : p >= 70 ? `A clear favorite, but about 1 in ${Math.round(100 / (100 - p))} games like this goes the other way.` : "A lean, not a sure thing."}${m.leo.early ? " This is an early read; it updates until kickoff." : ""}` });
+    out.push({ q: `Who is favored in ${A} vs ${H}?`, a: `Leo gives the ${TEAMS.nick(g.pick)} a ${p}% win chance${marginClause}.` });
   }
   const mk = favMk(m, m.spread_line), lm = g ? fav(m, g.proj_spread) : null;
-  if (mk || lm) out.push({ q: `What is the spread for ${A} vs ${H}?`, a: `${mk ? `The market has ${mk}.` : "No market spread yet."}${lm ? ` Leo's own expected margin is ${lm}, built from team ratings, the quarterbacks and injuries, never from the market.` : ""}` });
+  if (mk || lm) out.push({ q: `What is the ${A} vs ${H} spread?`, a: `${mk ? `Market: ${mk}.` : "No market line posted."}${lm ? ` Leo projection: ${lm}.` : ""}` });
   const tl = m.total_line !== "" && m.total_line != null ? m.total_line : null;
-  if (tl != null || (g && g.proj_total != null)) out.push({ q: `What is the over/under for ${A} vs ${H}?`, a: `${tl != null ? `The market total is ${tl}.` : ""}${g && g.proj_total != null ? ` Leo projects ${g.proj_total} points.` : ""}${g && g.calls && g.calls.total && g.calls.total.info ? " Leo's total is shown for information; Leo does not call totals." : ""}`.trim() });
-  if (m.away_qb_name || m.home_qb_name) out.push({ q: `Who are the starting quarterbacks for ${A} vs ${H}?`, a: `${m.away_qb_name ? `${m.away_qb_name} for the ${A}` : `The ${A} starter is not listed yet`} and ${m.home_qb_name ? `${m.home_qb_name} for the ${H}` : `the ${H} starter is not listed yet`}, as of Leo's read.` });
+  if (tl != null || (g && g.proj_total != null)) out.push({ q: `What is the ${A} vs ${H} over/under?`, a: `${tl != null ? `Market total: ${tl}.` : ""}${g && g.proj_total != null ? ` Leo projection: ${g.proj_total}.` : ""}`.trim() });
+  if (m.away_qb_name || m.home_qb_name) out.push({ q: `Who are the starting QBs for ${A} vs ${H}?`, a: `${A}: ${m.away_qb_name || "TBD"}. ${H}: ${m.home_qb_name || "TBD"}.` });
   const I = m.injuries;
   if (I) {
     const outs = s => s.final ? s.listed.filter(x => x.status === "Out").map(x => `${x.player} (${x.pos})`) : [];
     const ao = outs(I.away), ho = outs(I.home);
-    if (I.away.final || I.home.final) out.push({ q: `Who is out for ${A} vs ${H}?`, a: `${ao.length ? `${A}: ${ao.join(", ")}.` : `${A}: nobody ruled out.`} ${ho.length ? `${H}: ${ho.join(", ")}.` : `${H}: nobody ruled out.`} Doubtful and questionable players are on the injury report above.` });
+    if (I.away.final || I.home.final) out.push({ q: `Who is out for ${A} vs ${H}?`, a: `${A}: ${ao.length ? ao.join(", ") : "none"}. ${H}: ${ho.length ? ho.join(", ") : "none"}.` });
   }
   const ts = typeof topScorers === "function" ? topScorers(m) : [];
-  if (ts.length) out.push({ q: `Who will score a touchdown in ${A} vs ${H}?`, a: `Leo's two most likely scorers: ${ts.map(x => `${x.player} (${TEAMS.nick(x.team)}, ${Math.round(x.prob * 100)}%)`).join(" and ")}. Even the top name misses about half the time.` });
+  if (ts.length) out.push({ q: `Top anytime TD scorers in ${A} vs ${H}?`, a: `${ts.map(x => `${x.player} (${TEAMS.nick(x.team)}, ${Math.round(x.prob * 100)}%)`).join(" and ")}.` });
   const list = meetings(m);
   if (list.length) {
     const R = record(list, m), last = list[0], lw = last.as === last.hs ? null : nick(last.as > last.hs ? last.away : last.home);
-    out.push({ q: `What is the ${A} vs ${H} head to head record?`, a: `Since 2016: ${A} ${R.a}, ${H} ${R.h}${R.t ? `, ${R.t} tied` : ""}. Last meeting: ${short(last.date)}, ${lw ? `${lw} won ${Math.max(last.as, last.hs)}-${Math.min(last.as, last.hs)}` : `a ${last.as}-${last.hs} tie`}.` });
+    out.push({ q: `What is the ${A} vs ${H} series record?`, a: `Since 2016: ${A} ${R.a}, ${H} ${R.h}${R.t ? `, ${R.t} tied` : ""}. Last: ${short(last.date)}, ${lw ? `${lw} ${Math.max(last.as, last.hs)}-${Math.min(last.as, last.hs)}` : `tie ${last.as}-${last.hs}`}.` });
   }
-  out.push({ q: `When and where is ${A} vs ${H}?`, a: `${longD(m.date)}${kick(m) ? `, ${kick(m)}` : ""}${m.stadium ? `, at ${m.stadium}` : ""}. Week ${m.week}.` });
+  out.push({ q: `When is ${A} vs ${H}?`, a: `${longD(m.date)}${kick(m) ? `, ${kick(m)}` : ""}${m.stadium ? ` at ${m.stadium}` : ""} (Week ${m.week}).` });
   return out;
 }
 
