@@ -16,8 +16,7 @@ name: NBA publish card
 #    9:00am  morning refresh
 #   10:35am  mid-morning prop line capture (catches soft opening lines before sharps move them)
 #    1:00pm  midday injury & prop updates
-#    4:30pm  pre-report refresh
-#    5:40pm  after the 5pm official injury report (graded card + East wave)
+#   (5:47pm graded card is owned by the Leo runner via workflow_dispatch; schedule runs before 5:55pm ET stay early-only)
 #    6:35pm  hourly pre-tip wave (7pm East tips & late scratches)
 #    7:35pm  hourly pre-tip wave (8pm Central tips & late scratches)
 #    8:35pm  hourly pre-tip wave (9pm Mountain tips & late scratches)
@@ -31,8 +30,6 @@ on:
     - cron: "0 14 * * *"
     - cron: "35 15 * * *"
     - cron: "0 18 * * *"
-    - cron: "30 21 * * *"
-    - cron: "40 22 * * *"
     - cron: "35 23 * * *"
     - cron: "35 0 * * *"
     - cron: "35 1 * * *"
@@ -107,7 +104,8 @@ jobs:
           if [ -z "$DATE_IN" ] && [ "$NOW_ET" \< "05:00" ]; then echo "overnight props run ($NOW_ET ET)"; echo "early=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -z "$PREVIEW_BEFORE" ] && [ "$EVENT_NAME" = "schedule" ]; then
             NOW_ET=$(TZ="America/New_York" date +%H:%M)
-            if [ "$NOW_ET" \< "17:00" ]; then PREVIEW_BEFORE="17:00"; fi
+            # Delayed morning/afternoon GitHub crons must never preempt the 5:47pm ET Leo runner graded card.
+            if [ "$NOW_ET" \< "17:55" ]; then PREVIEW_BEFORE="17:00"; fi
           fi
           if [ -z "$PREVIEW_BEFORE" ]; then echo "early=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           PREVIEW_BEFORE="$PREVIEW_BEFORE" node -e '

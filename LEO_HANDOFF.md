@@ -45,6 +45,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-01 (Tue, 10:30pm ET) — Antigravity · Hardened `nba-publish.yml` Against Delayed Crons + Backtested NBA-H43
+- **Why (Lynold pasted Claude's daily audit):** (1) Delayed GitHub `schedule` runs could land between 5:00–5:47pm ET and prematurely become the graded card, (2) Nov 30 had no reads saved after 6:48pm ET, and (3) requested testing **NBA-H43** (day-to-day weight from recent minutes + back-to-back term).
+- **Workflow Forensics & Fix (`.github/workflows/nba-publish.yml`):**
+  - Verified via `gh run list`: Nov 30's 9:47pm ET graded refresh (`46563784873`) failed on HTTP 618 (already fixed by Claude's `680bd73b` download retries); tonight's Dec 1 card ran cleanly (`5:47pm`, `6:48pm`, `7:12pm`, and `9:48pm ET` West Coast refresh all succeeded; zero cron hijacking).
+  - Hardened `.github/workflows/nba-publish.yml`: raised the `schedule` early-only guard from `17:00` → **`17:55` ET** and removed the redundant `4:30pm` (`30 21`) and `5:40pm` (`40 22`) EST crons so a delayed morning/afternoon GitHub cron can **never** preempt the 5:47pm ET Leo runner graded card, while evening hourly crons (`6:35–9:35pm ET`) still catch late scratches.
+- **NBA-H43 Backtest Findings (read-only test, NOT yet live in `nba-model.js` pending Lynold's go-ahead):**
+  - Across `n = 130` day-to-day listings (`76` affected graded games, Oct 31–Nov 30, strict pre-game boxscores): overall sit rate **`42.3%`** (`55/130`).
+  - **Strong B2B + played-yesterday signal:** Not B2B **`37.3%`** (`38/102`); B2B overall **`60.7%`** (`17/28`); **B2B + played yesterday `75.0%`** (`12/16`, and **`8/9 = 88.9%`** when `minYest >= 25`!); B2B + did not play yesterday **`41.7%`** (`5/12`).
+  - **OOS accuracy:** Shrunk 3-tier rule (`0.37` rest / `0.45` B2B+rested / `0.70` B2B+played yesterday) cuts LODO sit-Brier **`0.2446 → 0.2293` (`-6.3%`)**, H2 OOS sit-Brier **`0.2424 → 0.2231` (`-8.0%`)**, nudges H2 OOS game Brier `0.2475 → 0.2471`, and saves **`+1.00u` to `+1.74u`** on Leo Picks since Nov 2 (`24-18 -4.98u → 24-17 -3.98u` / `25-17 -3.24u`). Game margin MAE on `n=76` is flat within noise (`12.48` vs `12.50`; even oracle `sat` is `12.65`).
+- **Open:** Awaiting Lynold's OK to ship conservative shrunk NBA-H43 weights (`0.37` rest / `0.45` B2B+sat yest / `0.65` B2B+played yest) into `scripts/lib/nba-model.js` & `scripts/generate-nba-slate.js`.
+
 ### 2026-12-01 (Tue, 7:45am ET) — Antigravity · Unified NBA & NFL Page Disconnects + Pre-6am Morning Crons
 - **Why (Lynold, 2026-12-01):** Flagged 5 disconnects across NBA & NFL: (1) verbose filter-math subtitle (`gap ≥ 2.0/0.8/0.8 · steam guard...`) on `/nba/tools/player-props/`, (2) `/nba/previews/` needed ALL players' props inside their respective games (not just official calls), (3) `/nba/scoreboard/` showed `"Schedule only"` even though `picks-2026-12-01.json` already existed, (4) everything needs to be run & pushed by 6:00 AM latest, and (5) `/nfl/matchups/falcons-vs-lions/` didn't show Jahmyr Gibbs (`72%`) as an Official TD Call.
 - **Changes:**
