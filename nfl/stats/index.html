@@ -16,247 +16,444 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="NFL Standings, Power Ratings and Team Stats | Leo">
-<meta property="og:description" content="NFL standings by division, Leo power ratings, scoring pace and a two-axis team map of offense against defense.">
+<meta property="og:description" content="NFL power ratings, offense and defense efficiency, interactive team map, and division standings for all 32 teams.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/stats/">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NFL Standings, Power Ratings and Team Stats | Leo">
-<meta name="twitter:description" content="NFL standings by division, Leo power ratings, scoring pace and a two-axis team map of offense against defense.">
+<meta name="twitter:description" content="NFL power ratings, offense and defense efficiency, interactive team map, and division standings for all 32 teams.">
 <meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
-
-<meta name="description" content="NFL standings by division, Leo power ratings, scoring pace and a two-axis team map of offense against defense.">
+<meta name="description" content="NFL power ratings, offense and defense efficiency, interactive team map, and division standings for all 32 teams.">
 <link rel="canonical" href="https://ndhorizon.com/nfl/stats/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
-<style>
-h2.sec{font-size:1.3rem;margin:30px 0 6px;}
-p.sec-sub{color:var(--text-dim);font-size:.88rem;margin:0 0 14px;}
-.div-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:15px;}
-.div-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.div-head{padding:10px 15px;background:var(--bg-elev);border-bottom:1px solid var(--border);font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.09em;color:var(--text-dim);}
-table.t{width:100%;border-collapse:collapse;font-size:.88rem;}
-table.t th,table.t td{padding:8px 11px;text-align:right;white-space:nowrap;}
-table.t th{background:var(--bg-elev);color:var(--text-dim);font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;}
-table.t td:first-child,table.t th:first-child{text-align:left;}
-table.t tbody tr{border-top:1px solid var(--border);}
-table.t tbody tr:hover{background:var(--bg-elev);}
-.tm{display:flex;align-items:center;gap:8px;}
-.tm img{width:24px;height:24px;object-fit:contain;flex:none;}
-.pos{color:var(--good);font-weight:700;}.neg{color:var(--danger);font-weight:700;}
-.scroller{overflow-x:auto;}
-.map-wrap{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);}
-.map{position:relative;width:100%;aspect-ratio:16/10;min-height:340px;}
-.map svg{width:100%;height:100%;overflow:visible;}
-.qd{font-size:.63rem;fill:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.07em;}
-.axl{font-size:.72rem;fill:var(--text-dim);font-weight:700;}
-.legend{margin-top:12px;}
-.fpill{display:inline-block;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);font-size:.8rem;font-weight:700;cursor:pointer;margin:0 6px 6px 0;color:var(--text-dim);}
-.fpill.on{background:var(--accent2);border-color:var(--accent2);color:#fff;}
-@media(max-width:760px){.div-grid{grid-template-columns:1fr;}}
-.week-context{font-size:.95rem;line-height:1.55;margin:0 0 16px}
-</style>
+<link rel="stylesheet" href="/css/stats.css">
 </head>
 <body>
-<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport active" data-sport="NFL">NFL</button><button class="nav-sport" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nfl/previews/">This week’s picks</a><a href="/nfl/week/">Week card</a><a href="/nfl/matchups/">Matchups</a><a href="/nfl/games/">Every game</a></span></span><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nfl/tools/player-props/">Player Props Workbench</a><a href="/nfl/tools/model-tuner/">Model Tuner</a><a href="/nfl/member-brief/">Daily Member Brief</a><a href="/nfl/tools/injury-tracker/">Injury Tracker</a></span></span><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/#more">More ▾</a><span class="nav-drop-menu"><a href="/gym/">Free workout planner</a><a href="/articles/">MLB game analysis</a><a href="/data-feed/">Data feed</a><a href="/parlay/">Leo Parlay</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
-<main class="scoreboard-shell">
-<!-- prerendered 2026-12-02T02:54:43.497Z by scripts/prerender-hubs.js; replaced by the page script on load -->
-<section class="score-hero">
-    <p class="eyebrow">All 32 teams. Every angle.</p>
-    <h1>NFL Standings, Ratings and Team Stats</h1>
-    <p class="subtitle">Standings by division, Leo power ratings regressed toward a prior-season baseline, scoring pace on both sides of the ball, and a two-axis map of every team's offense against its defense.</p>
-    <div class="score-hero-chips">
-      <span class="hero-chip">🏈 Eight divisions</span>
-      <span class="hero-chip">📊 Power ratings</span>
-      <span class="hero-chip">🗺 Team map</span>
-      <span class="hero-chip">🧪 Scoring pace</span>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport active" data-sport="NFL">NFL</button><button class="nav-sport" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nfl/previews/">This week’s picks</a><a href="/nfl/week/">Week card</a><a href="/nfl/matchups/">Matchups</a><a href="/nfl/games/">Every game</a></span></span><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nfl/tools/player-props/">Player Props Workbench</a><a href="/nfl/tools/model-tuner/">Model Tuner</a><a href="/nfl/member-brief/">Daily Member Brief</a><a href="/nfl/tools/injury-tracker/">Injury Tracker</a></span></span><a class="navlink active" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/#more">More ▾</a><span class="nav-drop-menu"><a href="/gym/">Free workout planner</a><a href="/articles/">MLB game analysis</a><a href="/data-feed/">Data feed</a><a href="/parlay/">Leo Parlay</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
+<main class="scoreboard-shell stats-shell">
+<!-- prerendered 2026-12-02T03:45:03.264Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<section class="stats-hero">
+    <div class="stats-hero-top">
+      <div>
+        <p class="eyebrow">NFL · All 32 Teams</p>
+        <h1>NFL Power Ratings &amp; Team Stats</h1>
+        <p class="subtitle">Leo power ratings, passing and rushing efficiency, defensive EPA, an interactive team map, and division standings.</p>
+      </div>
+      <div class="stats-context-pill" id="week-pill"><span class="dot"></span><span>Week 13 · 14 games (Dec 3–Dec 7)</span></div>
+    </div>
+    <div class="stats-hero-foot">
+      <div class="jump-tabs">
+        <a class="jump-tab" href="#rankings">Power Rankings</a>
+        <a class="jump-tab" href="#team-map">Team Map</a>
+        <a class="jump-tab" href="#standings">Division Standings</a>
+      </div>
+      <div class="context-links" id="week-context">Feeds Leo’s Week 13 win chances &amp; spreads on <a href="/nfl/previews/">Picks</a>, <a href="/nfl/week/">Week card</a>, and <a href="/nfl/anytime-touchdowns/">Touchdowns</a>.</div>
     </div>
   </section>
-  <div data-leo-cta="" data-filled="1"><p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p></div>
-  <p class="week-context" id="week-context"><strong>Week 13 context.</strong> 14 games still to play, Thursday, Dec 3 to Monday, Dec 7. The ratings below feed Leo’s win chance, spread and total for each one on <a href="/nfl/week/">the week card</a>; every player’s touchdown chance is on <a href="/nfl/anytime-touchdowns/">the anytime touchdown board</a>.</p>
 
-  <section class="kpis" id="kpis" aria-label="League summary"><article class="kpi"><div class="label">Top rated</div><div class="value">JAX</div><div class="sub">10.7 margin</div></article><article class="kpi"><div class="label">Best offense</div><div class="value">DAL</div><div class="sub">31.3 pts/g</div></article><article class="kpi"><div class="label">Best defense</div><div class="value">MIN</div><div class="sub">15.9 allowed</div></article><article class="kpi"><div class="label">League scoring</div><div class="value">23.1</div><div class="sub">11 games played</div></article></section>
+  <section class="stats-kpis" id="kpis" aria-label="NFL league leaders"><a class="stat-kpi" href="/nfl/teams/jaguars/"><span class="stat-kpi-logo"><img src="/img/nfl/JAX.png" alt=""></span><span class="stat-kpi-body"><span class="k-label">Top Leo Rating</span><span class="k-val">Jaguars</span><span class="k-sub">+10.7 pts · 8-3</span></span></a><a class="stat-kpi" href="/nfl/teams/cowboys/"><span class="stat-kpi-logo"><img src="/img/nfl/DAL.png" alt=""></span><span class="stat-kpi-body"><span class="k-label">Best Offense</span><span class="k-val">Cowboys</span><span class="k-sub">31.3 PF/G</span></span></a><a class="stat-kpi" href="/nfl/teams/vikings/"><span class="stat-kpi-logo"><img src="/img/nfl/MIN.png" alt=""></span><span class="stat-kpi-body"><span class="k-label">Best Defense</span><span class="k-val">Vikings</span><span class="k-sub">15.9 PA/G</span></span></a><div class="stat-kpi"><span class="stat-kpi-logo"><span class="mono-badge">NFL</span></span><span class="stat-kpi-body"><span class="k-label">League Scoring</span><span class="k-val">23.1 PPG</span><span class="k-sub">~11 games played</span></span></div></section>
   <div id="status" class="loading" style="display: none;">Loading NFL team data…</div>
 
-  <h2 class="sec">Standings by division</h2>
-  <p class="sec-sub">Record, point differential and Leo rating for all eight divisions. Rating is point margin per game adjusted for home field and regressed, so one blowout does not move a team.</p>
-  <div class="div-grid" id="divs"><div class="div-card"><div class="div-head">AFC East</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/BUF.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>BUF</b></span></td><td>10-1</td><td>29.6</td><td>19.8</td><td class="pos">+9.8</td><td class="pos">+8.3</td></tr><tr><td><span class="tm"><img src="/img/nfl/NE.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NE</b></span></td><td>6-5</td><td>23.3</td><td>22.9</td><td class="pos">+0.4</td><td class="pos">+2.3</td></tr><tr><td><span class="tm"><img src="/img/nfl/NYJ.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NYJ</b></span></td><td>4-8</td><td>20.3</td><td>24.2</td><td class="neg">-3.8</td><td class="neg">-4.8</td></tr><tr><td><span class="tm"><img src="/img/nfl/MIA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>MIA</b></span></td><td>1-10</td><td>15.4</td><td>24.8</td><td class="neg">-9.5</td><td class="neg">-7.7</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">AFC North</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/CIN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CIN</b></span></td><td>8-3</td><td>28.8</td><td>20.4</td><td class="pos">+8.5</td><td class="pos">+5.3</td></tr><tr><td><span class="tm"><img src="/img/nfl/PIT.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>PIT</b></span></td><td>7-4</td><td>21.9</td><td>18.7</td><td class="pos">+3.2</td><td class="pos">+2.2</td></tr><tr><td><span class="tm"><img src="/img/nfl/CLE.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CLE</b></span></td><td>6-5</td><td>18.3</td><td>21.5</td><td class="neg">-3.2</td><td class="neg">-3.4</td></tr><tr><td><span class="tm"><img src="/img/nfl/BAL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>BAL</b></span></td><td>4-8</td><td>22.1</td><td>26.7</td><td class="neg">-4.6</td><td class="neg">-3.1</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">AFC South</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/JAX.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>JAX</b></span></td><td>8-3</td><td>29.5</td><td>17</td><td class="pos">+12.5</td><td class="pos">+10.7</td></tr><tr><td><span class="tm"><img src="/img/nfl/HOU.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>HOU</b></span></td><td>5-6</td><td>25.9</td><td>22.3</td><td class="pos">+3.6</td><td class="pos">+3.7</td></tr><tr><td><span class="tm"><img src="/img/nfl/IND.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>IND</b></span></td><td>3-9</td><td>20.1</td><td>27.6</td><td class="neg">-7.5</td><td class="neg">-5.2</td></tr><tr><td><span class="tm"><img src="/img/nfl/TEN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>TEN</b></span></td><td>1-10</td><td>19.7</td><td>29.7</td><td class="neg">-10</td><td class="neg">-9.5</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">AFC West</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/KC.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>KC</b></span></td><td>8-3</td><td>25.5</td><td>16</td><td class="pos">+9.5</td><td class="pos">+7.5</td></tr><tr><td><span class="tm"><img src="/img/nfl/DEN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>DEN</b></span></td><td>8-3</td><td>21.9</td><td>21.5</td><td class="pos">+0.4</td><td class="pos">+1.3</td></tr><tr><td><span class="tm"><img src="/img/nfl/LV.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>LV</b></span></td><td>5-7</td><td>24.3</td><td>28.3</td><td class="neg">-4.1</td><td class="neg">-4.9</td></tr><tr><td><span class="tm"><img src="/img/nfl/LAC.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>LAC</b></span></td><td>1-10</td><td>16.2</td><td>27.4</td><td class="neg">-11.2</td><td class="neg">-8.1</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">NFC East</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/NYG.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NYG</b></span></td><td>7-3-1</td><td>23.6</td><td>22.2</td><td class="pos">+1.5</td><td class="pos">+0.3</td></tr><tr><td><span class="tm"><img src="/img/nfl/DAL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>DAL</b></span></td><td>5-7</td><td>31.3</td><td>29.3</td><td class="pos">+2</td><td class="pos">+1.0</td></tr><tr><td><span class="tm"><img src="/img/nfl/WAS.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>WAS</b></span></td><td>5-5-1</td><td>22.3</td><td>23.6</td><td class="neg">-1.4</td><td class="neg">-2.1</td></tr><tr><td><span class="tm"><img src="/img/nfl/PHI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>PHI</b></span></td><td>4-7</td><td>18.7</td><td>25</td><td class="neg">-6.3</td><td class="neg">-4.3</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">NFC North</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/CHI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CHI</b></span></td><td>9-2</td><td>27.4</td><td>21.1</td><td class="pos">+6.3</td><td class="pos">+4.7</td></tr><tr><td><span class="tm"><img src="/img/nfl/DET.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>DET</b></span></td><td>8-3</td><td>29.4</td><td>23.5</td><td class="pos">+5.8</td><td class="pos">+4.8</td></tr><tr><td><span class="tm"><img src="/img/nfl/MIN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>MIN</b></span></td><td>8-3</td><td>19.5</td><td>15.9</td><td class="pos">+3.5</td><td class="pos">+2.7</td></tr><tr><td><span class="tm"><img src="/img/nfl/GB.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>GB</b></span></td><td>6-5</td><td>21.7</td><td>22.5</td><td class="neg">-0.7</td><td class="neg">-0.1</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">NFC South</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/CAR.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CAR</b></span></td><td>5-5</td><td>25.4</td><td>26.9</td><td class="neg">-1.5</td><td class="neg">-1.9</td></tr><tr><td><span class="tm"><img src="/img/nfl/TB.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>TB</b></span></td><td>3-7</td><td>22.3</td><td>20.9</td><td class="pos">+1.4</td><td class="pos">+0.6</td></tr><tr><td><span class="tm"><img src="/img/nfl/NO.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NO</b></span></td><td>3-8</td><td>20.4</td><td>25.1</td><td class="neg">-4.7</td><td class="neg">-4.3</td></tr><tr><td><span class="tm"><img src="/img/nfl/ATL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>ATL</b></span></td><td>3-8</td><td>19.5</td><td>26</td><td class="neg">-6.5</td><td class="neg">-5.3</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head">NFC West</div><div class="scroller"><table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody><tr><td><span class="tm"><img src="/img/nfl/SF.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>SF</b></span></td><td>10-1</td><td>30.5</td><td>20.3</td><td class="pos">+10.3</td><td class="pos">+7.6</td></tr><tr><td><span class="tm"><img src="/img/nfl/LA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>LA</b></span></td><td>7-4</td><td>24.9</td><td>18.2</td><td class="pos">+6.7</td><td class="pos">+6.8</td></tr><tr><td><span class="tm"><img src="/img/nfl/SEA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>SEA</b></span></td><td>6-5</td><td>21.8</td><td>17.7</td><td class="pos">+4.1</td><td class="pos">+5.4</td></tr><tr><td><span class="tm"><img src="/img/nfl/ARI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>ARI</b></span></td><td>3-9</td><td>17.3</td><td>29.2</td><td class="neg">-11.8</td><td class="neg">-10.0</td></tr></tbody></table></div></div></div>
+  <!-- Power Rankings & Efficiency Board -->
+  <section id="rankings">
+    <div class="sec-head">
+      <div>
+        <h2>Power Rankings &amp; Team Board</h2>
+        <p class="sec-sub">Switch between Overview, Offense, and Defense. Click any column header to sort or any team to view its full profile.</p>
+      </div>
+    </div>
+    <div class="stats-toolbar">
+      <div class="seg-tabs" id="view-tabs" role="tablist" aria-label="Stat view">
+        <button class="seg-btn active" type="button" data-view="overview">Overview</button>
+        <button class="seg-btn" type="button" data-view="offense">Offense</button>
+        <button class="seg-btn" type="button" data-view="defense">Defense</button>
+      </div>
+      <div class="toolbar-right">
+        <div class="pill-group" id="conf-pills" aria-label="Conference filter">
+          <button class="filter-pill active" type="button" data-conf="ALL">All</button>
+          <button class="filter-pill" type="button" data-conf="AFC">AFC</button>
+          <button class="filter-pill" type="button" data-conf="NFC">NFC</button>
+        </div>
+        <input class="stats-search" id="team-search" type="search" placeholder="Search team…" aria-label="Search NFL team">
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="table-scroll">
+        <table class="st has-sticky" id="board"><thead><tr><th class="col-rank sortable" data-k="rank" data-def="1">#</th><th class="col-team sortable" data-k="name" data-def="1">Team</th><th class=" sortable" data-k="record" data-def="-1">Rec</th><th class=" sortable sorted" data-k="rating" data-def="-1">Leo Rating ▾</th><th class=" sortable" data-k="points_for" data-def="-1">PF/G</th><th class=" sortable" data-k="points_against" data-def="1">PA/G</th><th class=" sortable" data-k="point_diff" data-def="-1">Diff</th><th class=" sortable" data-k="turnover_diff_pg" data-def="-1">TO/G</th></tr></thead><tbody><tr><td class="col-rank"><span class="rk top3">1</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/jaguars/"><img src="/img/nfl/JAX.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Jacksonville Jaguars</span><span class="t-sub">JAX · AFC South</span></span></a></td><td class=""><span class="val-bold">8-3</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:50%"></span></span><span class="bar-num val-pos">+10.7</span></span></td><td class="">29.5</td><td class="">17.0</td><td class=""><span class="val-pos">+12.5</span></td><td class=""><span class="val-pos">+0.9</span></td></tr><tr><td class="col-rank"><span class="rk top3">2</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/bills/"><img src="/img/nfl/BUF.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Buffalo Bills</span><span class="t-sub">BUF · AFC East</span></span></a></td><td class=""><span class="val-bold">10-1</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:39%"></span></span><span class="bar-num val-pos">+8.3</span></span></td><td class="">29.6</td><td class="">19.8</td><td class=""><span class="val-pos">+9.8</span></td><td class=""><span class="val-dim">0.0</span></td></tr><tr><td class="col-rank"><span class="rk top3">3</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/49ers/"><img src="/img/nfl/SF.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">San Francisco 49ers</span><span class="t-sub">SF · NFC West</span></span></a></td><td class=""><span class="val-bold">10-1</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:36%"></span></span><span class="bar-num val-pos">+7.6</span></span></td><td class="">30.5</td><td class="">20.3</td><td class=""><span class="val-pos">+10.3</span></td><td class=""><span class="val-pos">+1.3</span></td></tr><tr><td class="col-rank"><span class="rk">4</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/chiefs/"><img src="/img/nfl/KC.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Kansas City Chiefs</span><span class="t-sub">KC · AFC West</span></span></a></td><td class=""><span class="val-bold">8-3</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:35%"></span></span><span class="bar-num val-pos">+7.5</span></span></td><td class="">25.5</td><td class="">16.0</td><td class=""><span class="val-pos">+9.5</span></td><td class=""><span class="val-pos">+0.9</span></td></tr><tr><td class="col-rank"><span class="rk">5</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/rams/"><img src="/img/nfl/LA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Los Angeles Rams</span><span class="t-sub">LA · NFC West</span></span></a></td><td class=""><span class="val-bold">7-4</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:32%"></span></span><span class="bar-num val-pos">+6.8</span></span></td><td class="">24.9</td><td class="">18.2</td><td class=""><span class="val-pos">+6.7</span></td><td class=""><span class="val-pos">+0.6</span></td></tr><tr><td class="col-rank"><span class="rk">6</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/seahawks/"><img src="/img/nfl/SEA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Seattle Seahawks</span><span class="t-sub">SEA · NFC West</span></span></a></td><td class=""><span class="val-bold">6-5</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:25%"></span></span><span class="bar-num val-pos">+5.4</span></span></td><td class="">21.8</td><td class="">17.7</td><td class=""><span class="val-pos">+4.1</span></td><td class=""><span class="val-neg">-0.2</span></td></tr><tr><td class="col-rank"><span class="rk">7</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/bengals/"><img src="/img/nfl/CIN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Cincinnati Bengals</span><span class="t-sub">CIN · AFC North</span></span></a></td><td class=""><span class="val-bold">8-3</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:25%"></span></span><span class="bar-num val-pos">+5.3</span></span></td><td class="">28.8</td><td class="">20.4</td><td class=""><span class="val-pos">+8.5</span></td><td class=""><span class="val-pos">+0.8</span></td></tr><tr><td class="col-rank"><span class="rk">8</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/lions/"><img src="/img/nfl/DET.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Detroit Lions</span><span class="t-sub">DET · NFC North</span></span></a></td><td class=""><span class="val-bold">8-3</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:22%"></span></span><span class="bar-num val-pos">+4.8</span></span></td><td class="">29.4</td><td class="">23.5</td><td class=""><span class="val-pos">+5.8</span></td><td class=""><span class="val-pos">+0.6</span></td></tr><tr><td class="col-rank"><span class="rk">9</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/bears/"><img src="/img/nfl/CHI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Chicago Bears</span><span class="t-sub">CHI · NFC North</span></span></a></td><td class=""><span class="val-bold">9-2</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:22%"></span></span><span class="bar-num val-pos">+4.7</span></span></td><td class="">27.4</td><td class="">21.1</td><td class=""><span class="val-pos">+6.3</span></td><td class=""><span class="val-neg">-0.3</span></td></tr><tr><td class="col-rank"><span class="rk">10</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/texans/"><img src="/img/nfl/HOU.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Houston Texans</span><span class="t-sub">HOU · AFC South</span></span></a></td><td class=""><span class="val-bold">5-6</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:17%"></span></span><span class="bar-num val-pos">+3.7</span></span></td><td class="">25.9</td><td class="">22.3</td><td class=""><span class="val-pos">+3.6</span></td><td class=""><span class="val-pos">+0.6</span></td></tr><tr><td class="col-rank"><span class="rk">11</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/vikings/"><img src="/img/nfl/MIN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Minnesota Vikings</span><span class="t-sub">MIN · NFC North</span></span></a></td><td class=""><span class="val-bold">8-3</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:13%"></span></span><span class="bar-num val-pos">+2.7</span></span></td><td class="">19.5</td><td class="">15.9</td><td class=""><span class="val-pos">+3.5</span></td><td class=""><span class="val-pos">+0.6</span></td></tr><tr><td class="col-rank"><span class="rk">12</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/patriots/"><img src="/img/nfl/NE.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">New England Patriots</span><span class="t-sub">NE · AFC East</span></span></a></td><td class=""><span class="val-bold">6-5</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:11%"></span></span><span class="bar-num val-pos">+2.3</span></span></td><td class="">23.3</td><td class="">22.9</td><td class=""><span class="val-pos">+0.4</span></td><td class=""><span class="val-neg">-0.7</span></td></tr><tr><td class="col-rank"><span class="rk">13</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/steelers/"><img src="/img/nfl/PIT.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Pittsburgh Steelers</span><span class="t-sub">PIT · AFC North</span></span></a></td><td class=""><span class="val-bold">7-4</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:10%"></span></span><span class="bar-num val-pos">+2.2</span></span></td><td class="">21.9</td><td class="">18.7</td><td class=""><span class="val-pos">+3.2</span></td><td class=""><span class="val-pos">+1.2</span></td></tr><tr><td class="col-rank"><span class="rk">14</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/broncos/"><img src="/img/nfl/DEN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Denver Broncos</span><span class="t-sub">DEN · AFC West</span></span></a></td><td class=""><span class="val-bold">8-3</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:6%"></span></span><span class="bar-num val-pos">+1.3</span></span></td><td class="">21.9</td><td class="">21.5</td><td class=""><span class="val-pos">+0.4</span></td><td class=""><span class="val-pos">+1.1</span></td></tr><tr><td class="col-rank"><span class="rk">15</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/cowboys/"><img src="/img/nfl/DAL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Dallas Cowboys</span><span class="t-sub">DAL · NFC East</span></span></a></td><td class=""><span class="val-bold">5-7</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:5%"></span></span><span class="bar-num val-pos">+1.0</span></span></td><td class="">31.3</td><td class="">29.3</td><td class=""><span class="val-pos">+2.0</span></td><td class=""><span class="val-pos">+0.6</span></td></tr><tr><td class="col-rank"><span class="rk">16</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/buccaneers/"><img src="/img/nfl/TB.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Tampa Bay Buccaneers</span><span class="t-sub">TB · NFC South</span></span></a></td><td class=""><span class="val-bold">3-7</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:3%"></span></span><span class="bar-num val-pos">+0.6</span></span></td><td class="">22.3</td><td class="">20.9</td><td class=""><span class="val-pos">+1.4</span></td><td class=""><span class="val-pos">+0.7</span></td></tr><tr><td class="col-rank"><span class="rk">17</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/giants/"><img src="/img/nfl/NYG.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">New York Giants</span><span class="t-sub">NYG · NFC East</span></span></a></td><td class=""><span class="val-bold">7-3-1</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:1%"></span></span><span class="bar-num val-pos">+0.3</span></span></td><td class="">23.6</td><td class="">22.2</td><td class=""><span class="val-pos">+1.5</span></td><td class=""><span class="val-pos">+0.3</span></td></tr><tr><td class="col-rank"><span class="rk">18</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/packers/"><img src="/img/nfl/GB.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Green Bay Packers</span><span class="t-sub">GB · NFC North</span></span></a></td><td class=""><span class="val-bold">6-5</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span></span><span class="bar-num val-neg">-0.1</span></span></td><td class="">21.7</td><td class="">22.5</td><td class=""><span class="val-neg">-0.7</span></td><td class=""><span class="val-pos">+0.8</span></td></tr><tr><td class="col-rank"><span class="rk">19</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/panthers/"><img src="/img/nfl/CAR.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Carolina Panthers</span><span class="t-sub">CAR · NFC South</span></span></a></td><td class=""><span class="val-bold">5-5</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:9%"></span></span><span class="bar-num val-neg">-1.9</span></span></td><td class="">25.4</td><td class="">26.9</td><td class=""><span class="val-neg">-1.5</span></td><td class=""><span class="val-pos">+0.5</span></td></tr><tr><td class="col-rank"><span class="rk">20</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/commanders/"><img src="/img/nfl/WAS.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Washington Commanders</span><span class="t-sub">WAS · NFC East</span></span></a></td><td class=""><span class="val-bold">5-5-1</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:10%"></span></span><span class="bar-num val-neg">-2.1</span></span></td><td class="">22.3</td><td class="">23.6</td><td class=""><span class="val-neg">-1.4</span></td><td class=""><span class="val-pos">+1.1</span></td></tr><tr><td class="col-rank"><span class="rk">21</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/ravens/"><img src="/img/nfl/BAL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Baltimore Ravens</span><span class="t-sub">BAL · AFC North</span></span></a></td><td class=""><span class="val-bold">4-8</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:14%"></span></span><span class="bar-num val-neg">-3.1</span></span></td><td class="">22.1</td><td class="">26.7</td><td class=""><span class="val-neg">-4.6</span></td><td class=""><span class="val-dim">0.0</span></td></tr><tr><td class="col-rank"><span class="rk">22</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/browns/"><img src="/img/nfl/CLE.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Cleveland Browns</span><span class="t-sub">CLE · AFC North</span></span></a></td><td class=""><span class="val-bold">6-5</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:16%"></span></span><span class="bar-num val-neg">-3.4</span></span></td><td class="">18.3</td><td class="">21.5</td><td class=""><span class="val-neg">-3.2</span></td><td class=""><span class="val-pos">+0.8</span></td></tr><tr><td class="col-rank"><span class="rk">23</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/saints/"><img src="/img/nfl/NO.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">New Orleans Saints</span><span class="t-sub">NO · NFC South</span></span></a></td><td class=""><span class="val-bold">3-8</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:20%"></span></span><span class="bar-num val-neg">-4.3</span></span></td><td class="">20.4</td><td class="">25.1</td><td class=""><span class="val-neg">-4.7</span></td><td class=""><span class="val-neg">-0.3</span></td></tr><tr><td class="col-rank"><span class="rk">24</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/eagles/"><img src="/img/nfl/PHI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Philadelphia Eagles</span><span class="t-sub">PHI · NFC East</span></span></a></td><td class=""><span class="val-bold">4-7</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:20%"></span></span><span class="bar-num val-neg">-4.3</span></span></td><td class="">18.7</td><td class="">25.0</td><td class=""><span class="val-neg">-6.3</span></td><td class=""><span class="val-pos">+0.3</span></td></tr><tr><td class="col-rank"><span class="rk">25</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/jets/"><img src="/img/nfl/NYJ.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">New York Jets</span><span class="t-sub">NYJ · AFC East</span></span></a></td><td class=""><span class="val-bold">4-8</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:22%"></span></span><span class="bar-num val-neg">-4.8</span></span></td><td class="">20.3</td><td class="">24.2</td><td class=""><span class="val-neg">-3.8</span></td><td class=""><span class="val-pos">+0.8</span></td></tr><tr><td class="col-rank"><span class="rk">26</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/raiders/"><img src="/img/nfl/LV.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Las Vegas Raiders</span><span class="t-sub">LV · AFC West</span></span></a></td><td class=""><span class="val-bold">5-7</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:23%"></span></span><span class="bar-num val-neg">-4.9</span></span></td><td class="">24.3</td><td class="">28.3</td><td class=""><span class="val-neg">-4.1</span></td><td class=""><span class="val-pos">+0.8</span></td></tr><tr><td class="col-rank"><span class="rk">27</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/colts/"><img src="/img/nfl/IND.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Indianapolis Colts</span><span class="t-sub">IND · AFC South</span></span></a></td><td class=""><span class="val-bold">3-9</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:24%"></span></span><span class="bar-num val-neg">-5.2</span></span></td><td class="">20.1</td><td class="">27.6</td><td class=""><span class="val-neg">-7.5</span></td><td class=""><span class="val-neg">-0.8</span></td></tr><tr><td class="col-rank"><span class="rk">28</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/falcons/"><img src="/img/nfl/ATL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Atlanta Falcons</span><span class="t-sub">ATL · NFC South</span></span></a></td><td class=""><span class="val-bold">3-8</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:25%"></span></span><span class="bar-num val-neg">-5.3</span></span></td><td class="">19.5</td><td class="">26.0</td><td class=""><span class="val-neg">-6.5</span></td><td class=""><span class="val-neg">-0.4</span></td></tr><tr><td class="col-rank"><span class="rk">29</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/dolphins/"><img src="/img/nfl/MIA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Miami Dolphins</span><span class="t-sub">MIA · AFC East</span></span></a></td><td class=""><span class="val-bold">1-10</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:36%"></span></span><span class="bar-num val-neg">-7.7</span></span></td><td class="">15.4</td><td class="">24.8</td><td class=""><span class="val-neg">-9.5</span></td><td class=""><span class="val-pos">+0.3</span></td></tr><tr><td class="col-rank"><span class="rk">30</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/chargers/"><img src="/img/nfl/LAC.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Los Angeles Chargers</span><span class="t-sub">LAC · AFC West</span></span></a></td><td class=""><span class="val-bold">1-10</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:38%"></span></span><span class="bar-num val-neg">-8.1</span></span></td><td class="">16.2</td><td class="">27.4</td><td class=""><span class="val-neg">-11.2</span></td><td class=""><span class="val-dim">0.0</span></td></tr><tr><td class="col-rank"><span class="rk">31</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/titans/"><img src="/img/nfl/TEN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Tennessee Titans</span><span class="t-sub">TEN · AFC South</span></span></a></td><td class=""><span class="val-bold">1-10</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:44%"></span></span><span class="bar-num val-neg">-9.5</span></span></td><td class="">19.7</td><td class="">29.7</td><td class=""><span class="val-neg">-10.0</span></td><td class=""><span class="val-pos">+0.2</span></td></tr><tr><td class="col-rank"><span class="rk">32</span></td><td class="col-team"><a class="team-link" href="/nfl/teams/cardinals/"><img src="/img/nfl/ARI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Arizona Cardinals</span><span class="t-sub">ARI · NFC West</span></span></a></td><td class=""><span class="val-bold">3-9</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:47%"></span></span><span class="bar-num val-neg">-10.0</span></span></td><td class="">17.3</td><td class="">29.2</td><td class=""><span class="val-neg">-11.8</span></td><td class=""><span class="val-pos">+0.3</span></td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
 
-  <h2 class="sec">The map: every team, two axes</h2>
-  <p class="sec-sub">Points scored against points allowed, both regressed. Up and to the right is a team scoring well and defending well. Pick either axis to re-cut it.</p>
-  <div class="map-wrap">
-    <div id="axpick"><div style="margin-bottom:6px"><b style="font-size:.74rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em">Horizontal</b><br><span class="fpill" data-ax="x" data-k="rating">Leo rating</span><span class="fpill on" data-ax="x" data-k="points_for">Points scored</span><span class="fpill" data-ax="x" data-k="points_against">Points allowed</span><span class="fpill" data-ax="x" data-k="pace_for">Scoring pace</span><span class="fpill" data-ax="x" data-k="pace_against">Pace allowed</span><span class="fpill" data-ax="x" data-k="pass_yards_for">Pass yards</span><span class="fpill" data-ax="x" data-k="rush_yards_for">Rush yards</span></div><div style="margin-bottom:12px"><b style="font-size:.74rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em">Vertical</b><br><span class="fpill" data-ax="y" data-k="rating">Leo rating</span><span class="fpill" data-ax="y" data-k="points_for">Points scored</span><span class="fpill on" data-ax="y" data-k="points_against">Points allowed</span><span class="fpill" data-ax="y" data-k="pace_for">Scoring pace</span><span class="fpill" data-ax="y" data-k="pace_against">Pace allowed</span><span class="fpill" data-ax="y" data-k="pass_yards_for">Pass yards</span><span class="fpill" data-ax="y" data-k="rush_yards_for">Rush yards</span></div></div>
-    <div class="map" id="map"><svg viewBox="0 0 1142 620" width="100%" role="img" aria-label="Team map" style="display:block;max-width:100%;height:auto"><line x1="580.0000000000001" y1="28" x2="580.0000000000001" y2="580" stroke="var(--border)" stroke-dasharray="5 5"></line><line x1="46" y1="303.99999999999994" x2="1114" y2="303.99999999999994" stroke="var(--border)" stroke-dasharray="5 5"></line><text class="axl" x="580" y="610" text-anchor="middle">Points scored →</text><text class="axl" x="14" y="304" text-anchor="middle" transform="rotate(-90 14 304)">Points allowed →</text><image href="/img/nfl/JAX.png" x="973.1" y="516.0" width="40" height="40"><title>JAX · Points scored 29.5 · Points allowed 17</title></image><image href="/img/nfl/BUF.png" x="979.8" y="404.0" width="40" height="40"><title>BUF · Points scored 29.6 · Points allowed 19.8</title></image><image href="/img/nfl/SF.png" x="1040.3" y="384.0" width="40" height="40"><title>SF · Points scored 30.5 · Points allowed 20.3</title></image><image href="/img/nfl/KC.png" x="704.4" y="556.0" width="40" height="40"><title>KC · Points scored 25.5 · Points allowed 16</title></image><image href="/img/nfl/LA.png" x="664.1" y="468.0" width="40" height="40"><title>LA · Points scored 24.9 · Points allowed 18.2</title></image><image href="/img/nfl/SEA.png" x="455.9" y="488.0" width="40" height="40"><title>SEA · Points scored 21.8 · Points allowed 17.7</title></image><image href="/img/nfl/CIN.png" x="926.1" y="380.0" width="40" height="40"><title>CIN · Points scored 28.8 · Points allowed 20.4</title></image><image href="/img/nfl/DET.png" x="966.4" y="256.0" width="40" height="40"><title>DET · Points scored 29.4 · Points allowed 23.5</title></image><image href="/img/nfl/CHI.png" x="832.0" y="352.0" width="40" height="40"><title>CHI · Points scored 27.4 · Points allowed 21.1</title></image><image href="/img/nfl/HOU.png" x="731.3" y="304.0" width="40" height="40"><title>HOU · Points scored 25.9 · Points allowed 22.3</title></image><image href="/img/nfl/MIN.png" x="301.4" y="560.0" width="40" height="40"><title>MIN · Points scored 19.5 · Points allowed 15.9</title></image><image href="/img/nfl/NE.png" x="556.6" y="280.0" width="40" height="40"><title>NE · Points scored 23.3 · Points allowed 22.9</title></image><image href="/img/nfl/PIT.png" x="462.6" y="448.0" width="40" height="40"><title>PIT · Points scored 21.9 · Points allowed 18.7</title></image><image href="/img/nfl/DEN.png" x="462.6" y="336.0" width="40" height="40"><title>DEN · Points scored 21.9 · Points allowed 21.5</title></image><image href="/img/nfl/DAL.png" x="1094.0" y="24.0" width="40" height="40"><title>DAL · Points scored 31.3 · Points allowed 29.3</title></image><image href="/img/nfl/TB.png" x="489.5" y="360.0" width="40" height="40"><title>TB · Points scored 22.3 · Points allowed 20.9</title></image><image href="/img/nfl/NYG.png" x="576.8" y="308.0" width="40" height="40"><title>NYG · Points scored 23.6 · Points allowed 22.2</title></image><image href="/img/nfl/GB.png" x="449.2" y="296.0" width="40" height="40"><title>GB · Points scored 21.7 · Points allowed 22.5</title></image><image href="/img/nfl/CAR.png" x="697.7" y="120.0" width="40" height="40"><title>CAR · Points scored 25.4 · Points allowed 26.9</title></image><image href="/img/nfl/WAS.png" x="489.5" y="252.0" width="40" height="40"><title>WAS · Points scored 22.3 · Points allowed 23.6</title></image><image href="/img/nfl/BAL.png" x="476.0" y="128.0" width="40" height="40"><title>BAL · Points scored 22.1 · Points allowed 26.7</title></image><image href="/img/nfl/CLE.png" x="220.8" y="336.0" width="40" height="40"><title>CLE · Points scored 18.3 · Points allowed 21.5</title></image><image href="/img/nfl/NO.png" x="361.8" y="192.0" width="40" height="40"><title>NO · Points scored 20.4 · Points allowed 25.1</title></image><image href="/img/nfl/PHI.png" x="247.7" y="196.0" width="40" height="40"><title>PHI · Points scored 18.7 · Points allowed 25</title></image><image href="/img/nfl/NYJ.png" x="355.1" y="228.0" width="40" height="40"><title>NYJ · Points scored 20.3 · Points allowed 24.2</title></image><image href="/img/nfl/LV.png" x="623.8" y="64.0" width="40" height="40"><title>LV · Points scored 24.3 · Points allowed 28.3</title></image><image href="/img/nfl/IND.png" x="341.7" y="92.0" width="40" height="40"><title>IND · Points scored 20.1 · Points allowed 27.6</title></image><image href="/img/nfl/ATL.png" x="301.4" y="156.0" width="40" height="40"><title>ATL · Points scored 19.5 · Points allowed 26</title></image><image href="/img/nfl/MIA.png" x="26.0" y="204.0" width="40" height="40"><title>MIA · Points scored 15.4 · Points allowed 24.8</title></image><image href="/img/nfl/LAC.png" x="79.7" y="100.0" width="40" height="40"><title>LAC · Points scored 16.2 · Points allowed 27.4</title></image><image href="/img/nfl/TEN.png" x="314.8" y="8.0" width="40" height="40"><title>TEN · Points scored 19.7 · Points allowed 29.7</title></image><image href="/img/nfl/ARI.png" x="153.6" y="28.0" width="40" height="40"><title>ARI · Points scored 17.3 · Points allowed 29.2</title></image></svg></div>
-    <div class="notice legend" id="mapnote">Horizontal: Points scored (15.4 to 31.3). Vertical: Points allowed (15.9 to 29.7). Dashed lines mark the league midpoint on each axis.</div>
-  </div>
+  <!-- Interactive Two-Axis Team Map -->
+  <section id="team-map">
+    <div class="sec-head">
+      <div>
+        <h2>Team Map</h2>
+        <p class="sec-sub">Compare all 32 teams across any two metrics. Lower points allowed and defensive EPA plot higher so the top-right corner is always elite.</p>
+      </div>
+    </div>
+    <div class="map-card">
+      <div class="map-controls">
+        <div class="map-presets" id="map-presets"><button type="button" class="filter-pill active" data-preset="offdef">Offense vs Defense</button><button type="button" class="filter-pill" data-preset="epa">EPA Efficiency</button><button type="button" class="filter-pill" data-preset="passru">Pass vs Rush</button><button type="button" class="filter-pill" data-preset="to">Rating vs Turnovers</button></div>
+        <div class="map-selects">
+          <label class="axis-field"><span>X</span><select id="ax-x" aria-label="Horizontal axis"><option value="points_for" selected="">Points scored / g</option><option value="points_against">Points allowed / g</option><option value="rating">Leo power rating</option><option value="epa_per_dropback">Off EPA / dropback</option><option value="def_epa_per_play">Def EPA / play</option><option value="pass_yards_for">Pass yards / g</option><option value="rush_yards_for">Rush yards / g</option><option value="def_yards_per_play">Def yards / play</option><option value="turnover_diff_pg">Turnover diff / g</option><option value="pace_for">Regressed scoring</option><option value="pace_against">Regressed allowed</option></select></label>
+          <label class="axis-field"><span>Y</span><select id="ax-y" aria-label="Vertical axis"><option value="points_for">Points scored / g</option><option value="points_against" selected="">Points allowed / g</option><option value="rating">Leo power rating</option><option value="epa_per_dropback">Off EPA / dropback</option><option value="def_epa_per_play">Def EPA / play</option><option value="pass_yards_for">Pass yards / g</option><option value="rush_yards_for">Rush yards / g</option><option value="def_yards_per_play">Def yards / play</option><option value="turnover_diff_pg">Turnover diff / g</option><option value="pace_for">Regressed scoring</option><option value="pace_against">Regressed allowed</option></select></label>
+        </div>
+      </div>
+      <div class="map-stage" id="map"><svg viewBox="0 0 1138 540" width="100%" role="img" aria-label="Points scored / g vs Points allowed / g team scatter map"><rect x="62" y="40" width="1042" height="448" rx="10" fill="rgba(245,240,232,.46)" stroke="rgba(222,212,194,.9)"></rect><rect x="568.2" y="40" width="535.8" height="229.6" fill="rgba(47,110,74,.055)"></rect><line x1="62.0" y1="40" x2="62.0" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="40.0" x2="1104" y2="40.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="62.0" y="504" text-anchor="middle">14.1</text><text class="map-tick" x="54" y="43.5" text-anchor="end">14.5</text><line x1="322.5" y1="40" x2="322.5" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="152.0" x2="1104" y2="152.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="322.5" y="504" text-anchor="middle">18.7</text><text class="map-tick" x="54" y="155.5" text-anchor="end">18.7</text><line x1="583.0" y1="40" x2="583.0" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="264.0" x2="1104" y2="264.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="583.0" y="504" text-anchor="middle">23.4</text><text class="map-tick" x="54" y="267.5" text-anchor="end">22.8</text><line x1="843.5" y1="40" x2="843.5" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="376.0" x2="1104" y2="376.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="843.5" y="504" text-anchor="middle">28.0</text><text class="map-tick" x="54" y="379.5" text-anchor="end">26.9</text><line x1="1104.0" y1="40" x2="1104.0" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="488.0" x2="1104" y2="488.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="1104.0" y="504" text-anchor="middle">32.6</text><text class="map-tick" x="54" y="491.5" text-anchor="end">31.1</text><line x1="568.2" y1="40" x2="568.2" y2="488" stroke="rgba(26,37,53,.28)" stroke-dasharray="4 4"></line><line x1="62" y1="269.6" x2="1104" y2="269.6" stroke="rgba(26,37,53,.28)" stroke-dasharray="4 4"></line><text class="map-qd elite" x="1094" y="57" text-anchor="end">Elite · Score &amp; Stop</text><text class="map-qd" x="72" y="57" text-anchor="start">Lockdown Defense</text><text class="map-qd" x="1094" y="479" text-anchor="end">High-Octane Offense</text><text class="map-qd" x="72" y="479" text-anchor="start">Rebuilding</text><text class="map-axl" x="583.0" y="530" text-anchor="middle">Points scored / g →</text><text class="map-axl" x="14" y="264.0" text-anchor="middle" transform="rotate(-90 14 264.0)">Points allowed / g (lower ↑)</text><g class="map-node" data-idx="0" tabindex="0" role="button" aria-label="Jacksonville Jaguars"><circle class="node-ring" cx="930.4" cy="107.1" r="19.0"></circle><image href="/img/nfl/JAX.png" x="916.4" y="93.1" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="1" tabindex="0" role="button" aria-label="Buffalo Bills"><circle class="node-ring" cx="936.1" cy="182.8" r="19.0"></circle><image href="/img/nfl/BUF.png" x="922.1" y="168.8" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="2" tabindex="0" role="button" aria-label="San Francisco 49ers"><circle class="node-ring" cx="986.9" cy="196.4" r="19.0"></circle><image href="/img/nfl/SF.png" x="972.9" y="182.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="3" tabindex="0" role="button" aria-label="Kansas City Chiefs"><circle class="node-ring" cx="704.5" cy="80.0" r="19.0"></circle><image href="/img/nfl/KC.png" x="690.5" y="66.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="4" tabindex="0" role="button" aria-label="Los Angeles Rams"><circle class="node-ring" cx="670.6" cy="139.6" r="19.0"></circle><image href="/img/nfl/LA.png" x="656.6" y="125.6" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="5" tabindex="0" role="button" aria-label="Seattle Seahawks"><circle class="node-ring" cx="494.8" cy="123.2" r="19.0"></circle><image href="/img/nfl/SEA.png" x="480.8" y="109.2" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="6" tabindex="0" role="button" aria-label="Cincinnati Bengals"><circle class="node-ring" cx="890.9" cy="199.1" r="19.0"></circle><image href="/img/nfl/CIN.png" x="876.9" y="185.1" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="7" tabindex="0" role="button" aria-label="Detroit Lions"><circle class="node-ring" cx="924.8" cy="282.9" r="19.0"></circle><image href="/img/nfl/DET.png" x="910.8" y="268.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="8" tabindex="0" role="button" aria-label="Chicago Bears"><circle class="node-ring" cx="811.8" cy="218.0" r="19.0"></circle><image href="/img/nfl/CHI.png" x="797.8" y="204.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="9" tabindex="0" role="button" aria-label="Houston Texans"><circle class="node-ring" cx="727.1" cy="250.5" r="19.0"></circle><image href="/img/nfl/HOU.png" x="713.1" y="236.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="10" tabindex="0" role="button" aria-label="Minnesota Vikings"><circle class="node-ring" cx="365.5" cy="77.3" r="19.0"></circle><image href="/img/nfl/MIN.png" x="351.5" y="63.3" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="11" tabindex="0" role="button" aria-label="New England Patriots"><circle class="node-ring" cx="577.6" cy="269.6" r="19.0"></circle><image href="/img/nfl/NE.png" x="563.6" y="255.6" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="12" tabindex="0" role="button" aria-label="Pittsburgh Steelers"><circle class="node-ring" cx="501.7" cy="155.9" r="19.0"></circle><image href="/img/nfl/PIT.png" x="487.7" y="141.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="13" tabindex="0" role="button" aria-label="Denver Broncos"><circle class="node-ring" cx="498.7" cy="227.4" r="19.0"></circle><image href="/img/nfl/DEN.png" x="484.7" y="213.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="14" tabindex="0" role="button" aria-label="Dallas Cowboys"><circle class="node-ring" cx="1032.1" cy="439.8" r="19.0"></circle><image href="/img/nfl/DAL.png" x="1018.1" y="425.8" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="15" tabindex="0" role="button" aria-label="Tampa Bay Buccaneers"><circle class="node-ring" cx="527.2" cy="210.5" r="19.0"></circle><image href="/img/nfl/TB.png" x="513.2" y="196.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="16" tabindex="0" role="button" aria-label="New York Giants"><circle class="node-ring" cx="599.7" cy="244.9" r="19.0"></circle><image href="/img/nfl/NYG.png" x="585.7" y="230.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="17" tabindex="0" role="button" aria-label="Green Bay Packers"><circle class="node-ring" cx="488.7" cy="259.4" r="19.0"></circle><image href="/img/nfl/GB.png" x="474.7" y="245.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="18" tabindex="0" role="button" aria-label="Carolina Panthers"><circle class="node-ring" cx="698.8" cy="374.9" r="19.0"></circle><image href="/img/nfl/CAR.png" x="684.8" y="360.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="19" tabindex="0" role="button" aria-label="Washington Commanders"><circle class="node-ring" cx="523.7" cy="285.6" r="19.0"></circle><image href="/img/nfl/WAS.png" x="509.7" y="271.6" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="20" tabindex="0" role="button" aria-label="Baltimore Ravens"><circle class="node-ring" cx="512.4" cy="369.5" r="19.0"></circle><image href="/img/nfl/BAL.png" x="498.4" y="355.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="21" tabindex="0" role="button" aria-label="Cleveland Browns"><circle class="node-ring" cx="297.7" cy="228.8" r="19.0"></circle><image href="/img/nfl/CLE.png" x="283.7" y="214.8" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="22" tabindex="0" role="button" aria-label="New Orleans Saints"><circle class="node-ring" cx="417.3" cy="330.2" r="19.0"></circle><image href="/img/nfl/NO.png" x="403.3" y="316.2" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="23" tabindex="0" role="button" aria-label="Philadelphia Eagles"><circle class="node-ring" cx="320.3" cy="323.5" r="19.0"></circle><image href="/img/nfl/PHI.png" x="306.3" y="309.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="24" tabindex="0" role="button" aria-label="New York Jets"><circle class="node-ring" cx="409.8" cy="297.9" r="19.0"></circle><image href="/img/nfl/NYJ.png" x="395.8" y="283.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="25" tabindex="0" role="button" aria-label="Las Vegas Raiders"><circle class="node-ring" cx="636.7" cy="412.8" r="19.0"></circle><image href="/img/nfl/LV.png" x="622.7" y="398.8" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="26" tabindex="0" role="button" aria-label="Indianapolis Colts"><circle class="node-ring" cx="399.4" cy="393.9" r="19.0"></circle><image href="/img/nfl/IND.png" x="385.4" y="379.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="27" tabindex="0" role="button" aria-label="Atlanta Falcons"><circle class="node-ring" cx="365.5" cy="350.6" r="19.0"></circle><image href="/img/nfl/ATL.png" x="351.5" y="336.6" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="28" tabindex="0" role="button" aria-label="Miami Dolphins"><circle class="node-ring" cx="133.9" cy="318.1" r="19.0"></circle><image href="/img/nfl/MIA.png" x="119.9" y="304.1" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="29" tabindex="0" role="button" aria-label="Los Angeles Chargers"><circle class="node-ring" cx="179.1" cy="388.4" r="19.0"></circle><image href="/img/nfl/LAC.png" x="165.1" y="374.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="30" tabindex="0" role="button" aria-label="Tennessee Titans"><circle class="node-ring" cx="376.8" cy="450.7" r="19.0"></circle><image href="/img/nfl/TEN.png" x="362.8" y="436.7" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="31" tabindex="0" role="button" aria-label="Arizona Cardinals"><circle class="node-ring" cx="241.2" cy="437.1" r="19.0"></circle><image href="/img/nfl/ARI.png" x="227.2" y="423.1" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g></svg><div class="map-tip" aria-live="polite"></div></div>
+      <div class="map-caption" id="map-caption"><span>Dashed lines mark the league average (<b>23.1</b> · <b>23.0</b>). Top-right shaded corner = best on both axes.</span><span>Hover or tap any logo for exact stats · click to open team page</span></div>
+    </div>
+  </section>
 
-  <h2 class="sec">Power ratings: full board</h2>
-  <p class="sec-sub">Every team ranked, sortable. Pace figures are per game and already regressed toward the prior season.</p>
-  <div class="div-card"><div class="scroller"><table class="t" id="board"><thead><tr><th data-k="rank" style="cursor:pointer">#</th><th data-k="team" style="cursor:pointer">Team</th><th data-k="conf" style="cursor:pointer">Conf</th><th data-k="division" style="cursor:pointer">Division</th><th data-k="record" style="cursor:pointer">Rec</th><th data-k="rating" style="cursor:pointer">Rating ↓</th><th data-k="points_for" style="cursor:pointer">PF/G</th><th data-k="points_against" style="cursor:pointer">PA/G</th><th data-k="point_diff" style="cursor:pointer">Diff</th><th data-k="pace_for" style="cursor:pointer">Pace</th><th data-k="pace_against" style="cursor:pointer">Pace A</th><th data-k="pass_yards_for" style="cursor:pointer">Pass Y</th><th data-k="rush_yards_for" style="cursor:pointer">Rush Y</th><th data-k="pass_yards_against" style="cursor:pointer">Pass YA</th><th data-k="rush_yards_against" style="cursor:pointer">Rush YA</th></tr></thead><tbody><tr><td>1</td><td><span class="tm"><img src="/img/nfl/JAX.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>JAX</b></span></td><td>AFC</td><td>South</td><td>8-3</td><td class="pos">+10.7</td><td>29.5</td><td>17</td><td class="pos">+12.5</td><td>28.7</td><td>18</td><td>259.3</td><td>113.7</td><td>231.1</td><td>89.6</td></tr><tr><td>2</td><td><span class="tm"><img src="/img/nfl/BUF.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>BUF</b></span></td><td>AFC</td><td>East</td><td>10-1</td><td class="pos">+8.3</td><td>29.6</td><td>19.8</td><td class="pos">+9.8</td><td>28.9</td><td>20.5</td><td>255.7</td><td>146.9</td><td>240.9</td><td>94.1</td></tr><tr><td>3</td><td><span class="tm"><img src="/img/nfl/SF.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>SF</b></span></td><td>NFC</td><td>West</td><td>10-1</td><td class="pos">+7.6</td><td>30.5</td><td>20.3</td><td class="pos">+10.3</td><td>28.8</td><td>20.9</td><td>262.9</td><td>138.6</td><td>239</td><td>81.2</td></tr><tr><td>4</td><td><span class="tm"><img src="/img/nfl/KC.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>KC</b></span></td><td>AFC</td><td>West</td><td>8-3</td><td class="pos">+7.5</td><td>25.5</td><td>16</td><td class="pos">+9.5</td><td>24.5</td><td>17.1</td><td>270.9</td><td>134.2</td><td>220.5</td><td>95.5</td></tr><tr><td>5</td><td><span class="tm"><img src="/img/nfl/LA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>LA</b></span></td><td>NFC</td><td>West</td><td>7-4</td><td class="pos">+6.8</td><td>24.9</td><td>18.2</td><td class="pos">+6.7</td><td>25.8</td><td>19.1</td><td>263.6</td><td>133</td><td>199</td><td>96.8</td></tr><tr><td>6</td><td><span class="tm"><img src="/img/nfl/SEA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>SEA</b></span></td><td>NFC</td><td>West</td><td>6-5</td><td class="pos">+5.4</td><td>21.8</td><td>17.7</td><td class="pos">+4.1</td><td>23.4</td><td>17.9</td><td>232.9</td><td>114.7</td><td>166.2</td><td>86.7</td></tr><tr><td>7</td><td><span class="tm"><img src="/img/nfl/CIN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CIN</b></span></td><td>AFC</td><td>North</td><td>8-3</td><td class="pos">+5.3</td><td>28.8</td><td>20.4</td><td class="pos">+8.5</td><td>27.5</td><td>22.2</td><td>309.5</td><td>79.4</td><td>242.3</td><td>126.5</td></tr><tr><td>8</td><td><span class="tm"><img src="/img/nfl/DET.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>DET</b></span></td><td>NFC</td><td>North</td><td>8-3</td><td class="pos">+4.8</td><td>29.4</td><td>23.5</td><td class="pos">+5.8</td><td>28.7</td><td>23.7</td><td>273.4</td><td>132.2</td><td>258.1</td><td>93.4</td></tr><tr><td>9</td><td><span class="tm"><img src="/img/nfl/CHI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CHI</b></span></td><td>NFC</td><td>North</td><td>9-2</td><td class="pos">+4.7</td><td>27.4</td><td>21.1</td><td class="pos">+6.3</td><td>26.8</td><td>21.9</td><td>249.1</td><td>142.4</td><td>234.2</td><td>94</td></tr><tr><td>10</td><td><span class="tm"><img src="/img/nfl/HOU.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>HOU</b></span></td><td>AFC</td><td>South</td><td>5-6</td><td class="pos">+3.7</td><td>25.9</td><td>22.3</td><td class="pos">+3.6</td><td>25.3</td><td>21.3</td><td>266.3</td><td>95.2</td><td>251.2</td><td>96.1</td></tr><tr><td>11</td><td><span class="tm"><img src="/img/nfl/MIN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>MIN</b></span></td><td>NFC</td><td>North</td><td>8-3</td><td class="pos">+2.7</td><td>19.5</td><td>15.9</td><td class="pos">+3.5</td><td>19.9</td><td>17.1</td><td>190.8</td><td>104.6</td><td>197.8</td><td>109.7</td></tr><tr><td>12</td><td><span class="tm"><img src="/img/nfl/NE.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NE</b></span></td><td>AFC</td><td>East</td><td>6-5</td><td class="pos">+2.3</td><td>23.3</td><td>22.9</td><td class="pos">+0.4</td><td>23.9</td><td>21.9</td><td>247.8</td><td>114</td><td>256.6</td><td>106.1</td></tr><tr><td>13</td><td><span class="tm"><img src="/img/nfl/PIT.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>PIT</b></span></td><td>AFC</td><td>North</td><td>7-4</td><td class="pos">+2.2</td><td>21.9</td><td>18.7</td><td class="pos">+3.2</td><td>22.1</td><td>19.9</td><td>224.3</td><td>111.8</td><td>248.6</td><td>84</td></tr><tr><td>14</td><td><span class="tm"><img src="/img/nfl/DEN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>DEN</b></span></td><td>AFC</td><td>West</td><td>8-3</td><td class="pos">+1.3</td><td>21.9</td><td>21.5</td><td class="pos">+0.4</td><td>22.2</td><td>21</td><td>195.5</td><td>95.6</td><td>251.6</td><td>126.2</td></tr><tr><td>15</td><td><span class="tm"><img src="/img/nfl/DAL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>DAL</b></span></td><td>NFC</td><td>East</td><td>5-7</td><td class="pos">+1.0</td><td>31.3</td><td>29.3</td><td class="pos">+2</td><td>30.1</td><td>29</td><td>277.2</td><td>107.5</td><td>251.8</td><td>151.5</td></tr><tr><td>16</td><td><span class="tm"><img src="/img/nfl/TB.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>TB</b></span></td><td>NFC</td><td>South</td><td>3-7</td><td class="pos">+0.6</td><td>22.3</td><td>20.9</td><td class="pos">+1.4</td><td>22.4</td><td>21.8</td><td>161</td><td>159.5</td><td>231.9</td><td>82.1</td></tr><tr><td>17</td><td><span class="tm"><img src="/img/nfl/NYG.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NYG</b></span></td><td>NFC</td><td>East</td><td>7-3-1</td><td class="pos">+0.3</td><td>23.6</td><td>22.2</td><td class="pos">+1.5</td><td>23.4</td><td>23</td><td>236.6</td><td>109</td><td>206.4</td><td>117.1</td></tr><tr><td>18</td><td><span class="tm"><img src="/img/nfl/GB.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>GB</b></span></td><td>NFC</td><td>North</td><td>6-5</td><td class="neg">-0.1</td><td>21.7</td><td>22.5</td><td class="neg">-0.7</td><td>22.1</td><td>22.3</td><td>284.1</td><td>67</td><td>229.4</td><td>111</td></tr><tr><td>19</td><td><span class="tm"><img src="/img/nfl/CAR.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CAR</b></span></td><td>NFC</td><td>South</td><td>5-5</td><td class="neg">-1.9</td><td>25.4</td><td>26.9</td><td class="neg">-1.5</td><td>23.9</td><td>25.8</td><td>269.8</td><td>105.4</td><td>223.7</td><td>127.3</td></tr><tr><td>20</td><td><span class="tm"><img src="/img/nfl/WAS.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>WAS</b></span></td><td>NFC</td><td>East</td><td>5-5-1</td><td class="neg">-2.1</td><td>22.3</td><td>23.6</td><td class="neg">-1.4</td><td>22.1</td><td>24.2</td><td>231.4</td><td>120.1</td><td>264.1</td><td>96.5</td></tr><tr><td>21</td><td><span class="tm"><img src="/img/nfl/BAL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>BAL</b></span></td><td>AFC</td><td>North</td><td>4-8</td><td class="neg">-3.1</td><td>22.1</td><td>26.7</td><td class="neg">-4.6</td><td>22.7</td><td>25.8</td><td>223.5</td><td>128.5</td><td>232.7</td><td>109.6</td></tr><tr><td>22</td><td><span class="tm"><img src="/img/nfl/CLE.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>CLE</b></span></td><td>AFC</td><td>North</td><td>6-5</td><td class="neg">-3.4</td><td>18.3</td><td>21.5</td><td class="neg">-3.2</td><td>18.2</td><td>21.7</td><td>241.7</td><td>97.5</td><td>219.3</td><td>126.3</td></tr><tr><td>23</td><td><span class="tm"><img src="/img/nfl/NO.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NO</b></span></td><td>NFC</td><td>South</td><td>3-8</td><td class="neg">-4.3</td><td>20.4</td><td>25.1</td><td class="neg">-4.7</td><td>20.1</td><td>24.4</td><td>239.5</td><td>93.1</td><td>242.6</td><td>131.4</td></tr><tr><td>24</td><td><span class="tm"><img src="/img/nfl/PHI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>PHI</b></span></td><td>NFC</td><td>East</td><td>4-7</td><td class="neg">-4.3</td><td>18.7</td><td>25</td><td class="neg">-6.3</td><td>19.7</td><td>23.7</td><td>188.1</td><td>88.8</td><td>237.7</td><td>120.8</td></tr><tr><td>25</td><td><span class="tm"><img src="/img/nfl/NYJ.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>NYJ</b></span></td><td>AFC</td><td>East</td><td>4-8</td><td class="neg">-4.8</td><td>20.3</td><td>24.2</td><td class="neg">-3.8</td><td>20</td><td>25.1</td><td>230.8</td><td>111</td><td>203.3</td><td>137.4</td></tr><tr><td>26</td><td><span class="tm"><img src="/img/nfl/LV.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>LV</b></span></td><td>AFC</td><td>West</td><td>5-7</td><td class="neg">-4.9</td><td>24.3</td><td>28.3</td><td class="neg">-4.1</td><td>22.3</td><td>27.5</td><td>255.5</td><td>77.3</td><td>245.7</td><td>149.5</td></tr><tr><td>27</td><td><span class="tm"><img src="/img/nfl/IND.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>IND</b></span></td><td>AFC</td><td>South</td><td>3-9</td><td class="neg">-5.2</td><td>20.1</td><td>27.6</td><td class="neg">-7.5</td><td>21.6</td><td>26.7</td><td>180.2</td><td>113.4</td><td>234.7</td><td>134.4</td></tr><tr><td>28</td><td><span class="tm"><img src="/img/nfl/ATL.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>ATL</b></span></td><td>NFC</td><td>South</td><td>3-8</td><td class="neg">-5.3</td><td>19.5</td><td>26</td><td class="neg">-6.5</td><td>20</td><td>25.3</td><td>205.2</td><td>133.5</td><td>251.9</td><td>119.1</td></tr><tr><td>29</td><td><span class="tm"><img src="/img/nfl/MIA.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>MIA</b></span></td><td>AFC</td><td>East</td><td>1-10</td><td class="neg">-7.7</td><td>15.4</td><td>24.8</td><td class="neg">-9.5</td><td>16.9</td><td>24.7</td><td>178.7</td><td>111.7</td><td>223.9</td><td>116.1</td></tr><tr><td>30</td><td><span class="tm"><img src="/img/nfl/LAC.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>LAC</b></span></td><td>AFC</td><td>West</td><td>1-10</td><td class="neg">-8.1</td><td>16.2</td><td>27.4</td><td class="neg">-11.2</td><td>17.5</td><td>25.6</td><td>187.5</td><td>123.4</td><td>236.1</td><td>115.7</td></tr><tr><td>31</td><td><span class="tm"><img src="/img/nfl/TEN.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>TEN</b></span></td><td>AFC</td><td>South</td><td>1-10</td><td class="neg">-9.5</td><td>19.7</td><td>29.7</td><td class="neg">-10</td><td>19.4</td><td>28.9</td><td>196.2</td><td>102.7</td><td>285.9</td><td>127.1</td></tr><tr><td>32</td><td><span class="tm"><img src="/img/nfl/ARI.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><b>ARI</b></span></td><td>NFC</td><td>West</td><td>3-9</td><td class="neg">-10.0</td><td>17.3</td><td>29.2</td><td class="neg">-11.8</td><td>18.4</td><td>28.7</td><td>213</td><td>93.9</td><td>240.8</td><td>128.8</td></tr></tbody></table></div></div>
+  <!-- Division Standings -->
+  <section id="standings">
+    <div class="sec-head">
+      <div>
+        <h2>Division Standings</h2>
+        <p class="sec-sub">Sorted by division record, with scoring differential and Leo neutral-field power rating.</p>
+      </div>
+    </div>
+    <div class="div-grid" id="divs"><div class="div-card"><div class="div-head"><span class="div-title">AFC East</span><span class="div-conf">AFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/bills/"><img src="/img/nfl/BUF.png" alt="" loading="lazy"><span class="t-name">Bills</span></a></td><td class="val-bold">10-1</td><td>29.6</td><td>19.8</td><td class="val-pos">+9.8</td><td class="val-pos">+8.3</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/patriots/"><img src="/img/nfl/NE.png" alt="" loading="lazy"><span class="t-name">Patriots</span></a></td><td class="val-bold">6-5</td><td>23.3</td><td>22.9</td><td class="val-pos">+0.4</td><td class="val-pos">+2.3</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/jets/"><img src="/img/nfl/NYJ.png" alt="" loading="lazy"><span class="t-name">Jets</span></a></td><td class="val-bold">4-8</td><td>20.3</td><td>24.2</td><td class="val-neg">-3.8</td><td class="val-neg">-4.8</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/dolphins/"><img src="/img/nfl/MIA.png" alt="" loading="lazy"><span class="t-name">Dolphins</span></a></td><td class="val-bold">1-10</td><td>15.4</td><td>24.8</td><td class="val-neg">-9.5</td><td class="val-neg">-7.7</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">AFC North</span><span class="div-conf">AFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/bengals/"><img src="/img/nfl/CIN.png" alt="" loading="lazy"><span class="t-name">Bengals</span></a></td><td class="val-bold">8-3</td><td>28.8</td><td>20.4</td><td class="val-pos">+8.5</td><td class="val-pos">+5.3</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/steelers/"><img src="/img/nfl/PIT.png" alt="" loading="lazy"><span class="t-name">Steelers</span></a></td><td class="val-bold">7-4</td><td>21.9</td><td>18.7</td><td class="val-pos">+3.2</td><td class="val-pos">+2.2</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/browns/"><img src="/img/nfl/CLE.png" alt="" loading="lazy"><span class="t-name">Browns</span></a></td><td class="val-bold">6-5</td><td>18.3</td><td>21.5</td><td class="val-neg">-3.2</td><td class="val-neg">-3.4</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/ravens/"><img src="/img/nfl/BAL.png" alt="" loading="lazy"><span class="t-name">Ravens</span></a></td><td class="val-bold">4-8</td><td>22.1</td><td>26.7</td><td class="val-neg">-4.6</td><td class="val-neg">-3.1</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">AFC South</span><span class="div-conf">AFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/jaguars/"><img src="/img/nfl/JAX.png" alt="" loading="lazy"><span class="t-name">Jaguars</span></a></td><td class="val-bold">8-3</td><td>29.5</td><td>17.0</td><td class="val-pos">+12.5</td><td class="val-pos">+10.7</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/texans/"><img src="/img/nfl/HOU.png" alt="" loading="lazy"><span class="t-name">Texans</span></a></td><td class="val-bold">5-6</td><td>25.9</td><td>22.3</td><td class="val-pos">+3.6</td><td class="val-pos">+3.7</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/colts/"><img src="/img/nfl/IND.png" alt="" loading="lazy"><span class="t-name">Colts</span></a></td><td class="val-bold">3-9</td><td>20.1</td><td>27.6</td><td class="val-neg">-7.5</td><td class="val-neg">-5.2</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/titans/"><img src="/img/nfl/TEN.png" alt="" loading="lazy"><span class="t-name">Titans</span></a></td><td class="val-bold">1-10</td><td>19.7</td><td>29.7</td><td class="val-neg">-10.0</td><td class="val-neg">-9.5</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">AFC West</span><span class="div-conf">AFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/chiefs/"><img src="/img/nfl/KC.png" alt="" loading="lazy"><span class="t-name">Chiefs</span></a></td><td class="val-bold">8-3</td><td>25.5</td><td>16.0</td><td class="val-pos">+9.5</td><td class="val-pos">+7.5</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/broncos/"><img src="/img/nfl/DEN.png" alt="" loading="lazy"><span class="t-name">Broncos</span></a></td><td class="val-bold">8-3</td><td>21.9</td><td>21.5</td><td class="val-pos">+0.4</td><td class="val-pos">+1.3</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/raiders/"><img src="/img/nfl/LV.png" alt="" loading="lazy"><span class="t-name">Raiders</span></a></td><td class="val-bold">5-7</td><td>24.3</td><td>28.3</td><td class="val-neg">-4.1</td><td class="val-neg">-4.9</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/chargers/"><img src="/img/nfl/LAC.png" alt="" loading="lazy"><span class="t-name">Chargers</span></a></td><td class="val-bold">1-10</td><td>16.2</td><td>27.4</td><td class="val-neg">-11.2</td><td class="val-neg">-8.1</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NFC East</span><span class="div-conf">NFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/giants/"><img src="/img/nfl/NYG.png" alt="" loading="lazy"><span class="t-name">Giants</span></a></td><td class="val-bold">7-3-1</td><td>23.6</td><td>22.2</td><td class="val-pos">+1.5</td><td class="val-pos">+0.3</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/commanders/"><img src="/img/nfl/WAS.png" alt="" loading="lazy"><span class="t-name">Commanders</span></a></td><td class="val-bold">5-5-1</td><td>22.3</td><td>23.6</td><td class="val-neg">-1.4</td><td class="val-neg">-2.1</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/cowboys/"><img src="/img/nfl/DAL.png" alt="" loading="lazy"><span class="t-name">Cowboys</span></a></td><td class="val-bold">5-7</td><td>31.3</td><td>29.3</td><td class="val-pos">+2.0</td><td class="val-pos">+1.0</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/eagles/"><img src="/img/nfl/PHI.png" alt="" loading="lazy"><span class="t-name">Eagles</span></a></td><td class="val-bold">4-7</td><td>18.7</td><td>25.0</td><td class="val-neg">-6.3</td><td class="val-neg">-4.3</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NFC North</span><span class="div-conf">NFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/bears/"><img src="/img/nfl/CHI.png" alt="" loading="lazy"><span class="t-name">Bears</span></a></td><td class="val-bold">9-2</td><td>27.4</td><td>21.1</td><td class="val-pos">+6.3</td><td class="val-pos">+4.7</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/lions/"><img src="/img/nfl/DET.png" alt="" loading="lazy"><span class="t-name">Lions</span></a></td><td class="val-bold">8-3</td><td>29.4</td><td>23.5</td><td class="val-pos">+5.8</td><td class="val-pos">+4.8</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/vikings/"><img src="/img/nfl/MIN.png" alt="" loading="lazy"><span class="t-name">Vikings</span></a></td><td class="val-bold">8-3</td><td>19.5</td><td>15.9</td><td class="val-pos">+3.5</td><td class="val-pos">+2.7</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/packers/"><img src="/img/nfl/GB.png" alt="" loading="lazy"><span class="t-name">Packers</span></a></td><td class="val-bold">6-5</td><td>21.7</td><td>22.5</td><td class="val-neg">-0.7</td><td class="val-neg">-0.1</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NFC South</span><span class="div-conf">NFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/panthers/"><img src="/img/nfl/CAR.png" alt="" loading="lazy"><span class="t-name">Panthers</span></a></td><td class="val-bold">5-5</td><td>25.4</td><td>26.9</td><td class="val-neg">-1.5</td><td class="val-neg">-1.9</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/buccaneers/"><img src="/img/nfl/TB.png" alt="" loading="lazy"><span class="t-name">Buccaneers</span></a></td><td class="val-bold">3-7</td><td>22.3</td><td>20.9</td><td class="val-pos">+1.4</td><td class="val-pos">+0.6</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/saints/"><img src="/img/nfl/NO.png" alt="" loading="lazy"><span class="t-name">Saints</span></a></td><td class="val-bold">3-8</td><td>20.4</td><td>25.1</td><td class="val-neg">-4.7</td><td class="val-neg">-4.3</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/falcons/"><img src="/img/nfl/ATL.png" alt="" loading="lazy"><span class="t-name">Falcons</span></a></td><td class="val-bold">3-8</td><td>19.5</td><td>26.0</td><td class="val-neg">-6.5</td><td class="val-neg">-5.3</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NFC West</span><span class="div-conf">NFC</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/nfl/teams/49ers/"><img src="/img/nfl/SF.png" alt="" loading="lazy"><span class="t-name">49ers</span></a></td><td class="val-bold">10-1</td><td>30.5</td><td>20.3</td><td class="val-pos">+10.3</td><td class="val-pos">+7.6</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/rams/"><img src="/img/nfl/LA.png" alt="" loading="lazy"><span class="t-name">Rams</span></a></td><td class="val-bold">7-4</td><td>24.9</td><td>18.2</td><td class="val-pos">+6.7</td><td class="val-pos">+6.8</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/seahawks/"><img src="/img/nfl/SEA.png" alt="" loading="lazy"><span class="t-name">Seahawks</span></a></td><td class="val-bold">6-5</td><td>21.8</td><td>17.7</td><td class="val-pos">+4.1</td><td class="val-pos">+5.4</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/nfl/teams/cardinals/"><img src="/img/nfl/ARI.png" alt="" loading="lazy"><span class="t-name">Cardinals</span></a></td><td class="val-bold">3-9</td><td>17.3</td><td>29.2</td><td class="val-neg">-11.8</td><td class="val-neg">-10.0</td></tr></tbody></table></div></div></div>
+  </section>
 
   <div data-leo-cta="" data-filled="1"><p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p></div>
-  <p class="data-note">Records and scores from the open nflverse dataset. Ratings, pace and the map are Leo model output. Click any column header on the full board to sort.</p>
+  <p class="data-note">Records, box-score totals, and play-by-play EPA from the open nflverse dataset. Leo ratings reflect neutral-field point margin per game regressed toward prior-season strength.</p>
 </main>
 
-<footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script>
+<footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
+<script src="/js/app.js"></script>
 <script src="/js/leo-cta.js"></script>
+<script src="/js/stats-kit.js"></script>
 <script>
-// Week context (Lynold, 2026-11-27 five-page rewrite): the current week and its games still to play, from the
-// saved picks files the picks page reads. "This week" when nothing can be read.
-(async function(){
-  const el=document.getElementById("week-context"); if(!el) return;
-  const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const get=async u=>{try{const r=await fetch(u,{cache:"no-store"});return r.ok?await r.json():null;}catch(e){return null;}};
-  const files=await Promise.all([0,1,2,3,4,5,6,7].map(k=>get("/data/nfl/picks-"+iso(new Date(Date.now()+k*864e5))+".json")));
-  const kick=x=>{const m=+String(x.date).slice(5,7),off=(m>=11||m<=2)?"-05:00":"-04:00";return Date.parse(x.date+"T"+(x.kickoff||"13:00")+":00"+off);};
-  const seen=new Set(),g=[];
-  for(const f of files) if(Array.isArray(f)) for(const x of f){const id=x.game_id||x.matchup+x.date; if(seen.has(id)) continue; seen.add(id); if(kick(x)+4*36e5>=Date.now()) g.push(x);}
-  if(!g.length) return;
-  const wk=Math.min(...g.map(x=>+x.week||99)); const w=g.filter(x=>(+x.week||99)===wk);
-  const ds=[...new Set(w.map(x=>x.date))].sort(), day=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"});
-  const span=ds.length>1?day(ds[0])+" to "+day(ds[ds.length-1]):day(ds[0]);
-  const head=wk<99?"Week "+wk:"This week";
-  el.innerHTML="<strong>"+head+" context.</strong> "+w.length+" game"+(w.length===1?"":"s")+" still to play, "+span+". The ratings below feed Leo&rsquo;s win chance, spread and total for each one on <a href=\"/nfl/week/\">the week card</a>; every player&rsquo;s touchdown chance is on <a href=\"/nfl/anytime-touchdowns/\">the anytime touchdown board</a>.";
-})();
-renderNav("/articles/"); renderFooter();
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+renderNav("/nfl/stats/");
+renderFooter();
+
+const { esc, ratingBar, signed, renderTeamMap } = window.LeoStats;
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 async function tryJson(u){try{const r=await fetch(u,{cache:"no-store"});return r.ok?await r.json():null;}catch(e){return null;}}
-function logo(t){return '<img src="/img/nfl/'+encodeURIComponent(t)+'.png" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';}
 
-const AX={rating:["Leo rating","rating"],points_for:["Points scored","points_for"],
-          points_against:["Points allowed","points_against"],pace_for:["Scoring pace","pace_for"],
-          pace_against:["Pace allowed","pace_against"],pass_yards_for:["Pass yards","pass_yards_for"],
-          rush_yards_for:["Rush yards","rush_yards_for"]};
-let D=[], AXX="points_for", AXY="points_against", sortKey="rating", asc=false;
+const teamSlug = t => String(t.name || t.team).trim().split(/\s+/).pop().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const teamUrl = t => "/nfl/teams/" + teamSlug(t) + "/";
+const teamLogo = abbr => "/img/nfl/" + encodeURIComponent(abbr) + ".png";
+const teamNick = t => String(t.name || t.team).trim().split(/\s+/).pop();
 
+// Dynamic Week Context pill
 (async function(){
-  for(const u of ["/data/nfl/team-stats-"+iso(new Date())+".json",
-                  "/data/nfl/team-stats-"+iso(new Date(Date.now()+864e5))+".json",
-                  "/data/nfl/team-stats-today.json"]){
-    const j=await tryJson(u); if(Array.isArray(j)&&j.length){D=j;break;}
+  const pill = document.getElementById("week-pill");
+  const ctx = document.getElementById("week-context");
+  const files = await Promise.all([0,1,2,3,4,5,6,7].map(k => tryJson("/data/nfl/picks-" + iso(new Date(Date.now() + k*864e5)) + ".json")));
+  const kick = x => { const m = +String(x.date).slice(5,7), off = (m>=11||m<=2) ? "-05:00" : "-04:00"; return Date.parse(x.date+"T"+(x.kickoff||"13:00")+":00"+off); };
+  const seen = new Set(), g = [];
+  for (const f of files) if (Array.isArray(f)) for (const x of f) {
+    const id = x.game_id || x.matchup + x.date;
+    if (seen.has(id)) continue; seen.add(id);
+    if (kick(x) + 4*36e5 >= Date.now()) g.push(x);
   }
-  const st=document.getElementById("status");
-  if(!D.length){st.innerHTML='<div class="score-empty">No team data published right now.</div>';return;}
-  st.style.display="none";
-  kpis(); divisions(); axpick(); drawMap(); board();
+  if (!g.length) return;
+  const wk = Math.min(...g.map(x => +x.week || 99));
+  const w = g.filter(x => (+x.week || 99) === wk);
+  const ds = [...new Set(w.map(x => x.date))].sort();
+  const day = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const span = ds.length > 1 ? day(ds[0]) + "–" + day(ds[ds.length - 1]) : day(ds[0]);
+  if (pill) pill.innerHTML = `<span class="dot"></span><span>${wk < 99 ? "Week " + wk : "This Week"} · ${w.length} game${w.length === 1 ? "" : "s"} (${span})</span>`;
+  if (ctx) ctx.innerHTML = `Feeds Leo’s Week ${wk < 99 ? wk : ""} win chances &amp; spreads on <a href="/nfl/previews/">Picks</a>, <a href="/nfl/week/">Week card</a>, and <a href="/nfl/anytime-touchdowns/">Touchdowns</a>.`;
 })();
 
-function kpis(){
-  const gp=D[0].games||0;
-  const best=D.slice().sort((a,b)=>b.rating-a.rating)[0];
-  const off=D.slice().sort((a,b)=>b.points_for-a.points_for)[0];
-  const def=D.slice().sort((a,b)=>a.points_against-b.points_against)[0];
-  const avg=(D.reduce((s,x)=>s+(x.points_for||0),0)/D.length).toFixed(1);
-  document.getElementById("kpis").innerHTML=
-    '<article class="kpi"><div class="label">Top rated</div><div class="value">'+esc(best.team)+'</div><div class="sub">'+best.rating.toFixed(1)+' margin</div></article>'+
-    '<article class="kpi"><div class="label">Best offense</div><div class="value">'+esc(off.team)+'</div><div class="sub">'+off.points_for+' pts/g</div></article>'+
-    '<article class="kpi"><div class="label">Best defense</div><div class="value">'+esc(def.team)+'</div><div class="sub">'+def.points_against+' allowed</div></article>'+
-    '<article class="kpi"><div class="label">League scoring</div><div class="value">'+avg+'</div><div class="sub">'+gp+' game'+(gp===1?"":"s")+' played</div></article>';
+const AXES = {
+  points_for:        { key: "points_for",        label: "Points scored / g",   fmt: v => v.toFixed(1), invert: false },
+  points_against:    { key: "points_against",    label: "Points allowed / g",  fmt: v => v.toFixed(1), invert: true  },
+  rating:            { key: "rating",            label: "Leo power rating",    fmt: v => signed(v, 1), invert: false },
+  epa_per_dropback:  { key: "epa_per_dropback",  label: "Off EPA / dropback",  fmt: v => signed(v, 2), invert: false },
+  def_epa_per_play:  { key: "def_epa_per_play",  label: "Def EPA / play",      fmt: v => signed(v, 2), invert: true  },
+  pass_yards_for:    { key: "pass_yards_for",    label: "Pass yards / g",      fmt: v => v.toFixed(0), invert: false },
+  rush_yards_for:    { key: "rush_yards_for",    label: "Rush yards / g",      fmt: v => v.toFixed(0), invert: false },
+  def_yards_per_play:{ key: "def_yards_per_play",label: "Def yards / play",    fmt: v => v.toFixed(2), invert: true  },
+  turnover_diff_pg:  { key: "turnover_diff_pg",  label: "Turnover diff / g",   fmt: v => signed(v, 1), invert: false },
+  pace_for:          { key: "pace_for",          label: "Regressed scoring",   fmt: v => v.toFixed(1), invert: false },
+  pace_against:      { key: "pace_against",      label: "Regressed allowed",   fmt: v => v.toFixed(1), invert: true  }
+};
+
+const PRESETS = [
+  { id: "offdef", label: "Offense vs Defense",  x: "points_for",       y: "points_against",  q: ["Elite · Score & Stop", "Lockdown Defense", "High-Octane Offense", "Rebuilding"] },
+  { id: "epa",    label: "EPA Efficiency",      x: "epa_per_dropback", y: "def_epa_per_play",q: ["Elite Efficiency", "Defense-First", "Pass-Driven", "Struggling"] },
+  { id: "passru", label: "Pass vs Rush",        x: "pass_yards_for",   y: "rush_yards_for",  q: ["Balanced Attack", "Run-Heavy", "Air Raid", "Low Volume"] },
+  { id: "to",     label: "Rating vs Turnovers", x: "rating",           y: "turnover_diff_pg",q: ["Strong & Opportunistic", "Turnover-Aided", "Strong Despite TOs", "Leaky"] }
+];
+
+const VIEWS = {
+  overview: {
+    defaultSort: { key: "rating", dir: -1 },
+    cols: [
+      { k: "rank",             label: "#",          cls: "col-rank", defaultDir: 1 },
+      { k: "name",             label: "Team",       cls: "col-team", defaultDir: 1 },
+      { k: "record",           label: "Rec",        defaultDir: -1 },
+      { k: "rating",           label: "Leo Rating", defaultDir: -1 },
+      { k: "points_for",       label: "PF/G",       defaultDir: -1 },
+      { k: "points_against",   label: "PA/G",       defaultDir: 1  },
+      { k: "point_diff",       label: "Diff",       defaultDir: -1 },
+      { k: "turnover_diff_pg", label: "TO/G",       defaultDir: -1 }
+    ]
+  },
+  offense: {
+    defaultSort: { key: "points_for", dir: -1 },
+    cols: [
+      { k: "rank",             label: "#",         cls: "col-rank", defaultDir: 1 },
+      { k: "name",             label: "Team",      cls: "col-team", defaultDir: 1 },
+      { k: "points_for",       label: "PF/G",      defaultDir: -1 },
+      { k: "pace_for",         label: "Pace",      defaultDir: -1 },
+      { k: "pass_yards_for",   label: "Pass Y/G",  defaultDir: -1 },
+      { k: "rush_yards_for",   label: "Rush Y/G",  defaultDir: -1 },
+      { k: "epa_per_dropback", label: "EPA/DB",    defaultDir: -1 },
+      { k: "cpoe",             label: "CPOE",      defaultDir: -1 },
+      { k: "qb_rating",        label: "QB Rtg",    defaultDir: -1 }
+    ]
+  },
+  defense: {
+    defaultSort: { key: "points_against", dir: 1 },
+    cols: [
+      { k: "rank",               label: "#",         cls: "col-rank", defaultDir: 1 },
+      { k: "name",               label: "Team",      cls: "col-team", defaultDir: 1 },
+      { k: "points_against",     label: "PA/G",      defaultDir: 1  },
+      { k: "pace_against",       label: "Pace A",    defaultDir: 1  },
+      { k: "pass_yards_against", label: "Pass YA",   defaultDir: 1  },
+      { k: "rush_yards_against", label: "Rush YA",   defaultDir: 1  },
+      { k: "def_epa_per_play",   label: "Def EPA",   defaultDir: 1  },
+      { k: "def_yards_per_play", label: "Yds/Play",  defaultDir: 1  },
+      { k: "def_sack_rate",      label: "Sack%",     defaultDir: -1 },
+      { k: "takeaways_pg",       label: "TO Forced", defaultDir: -1 }
+    ]
+  }
+};
+
+let D = [], activeView = "overview", activeConf = "ALL", searchQuery = "";
+let sortState = { key: "rating", dir: -1 };
+let axX = "points_for", axY = "points_against", activePreset = "offdef";
+
+function winPctOf(rec) {
+  const p = String(rec || "").split("-").map(Number);
+  const w = p[0] || 0, l = p[1] || 0, t = p[2] || 0, g = w + l + t;
+  return g ? (w + 0.5 * t) / g : 0;
 }
 
-function divisions(){
-  const groups={};
-  D.forEach(t=>{const k=(t.conf||"?")+"|"+(t.division||"?");(groups[k]=groups[k]||[]).push(t);});
-  const order=Object.keys(groups).sort();
-  document.getElementById("divs").innerHTML=order.map(k=>{
-    const [conf,div]=k.split("|");
-    const rows=groups[k].slice().sort((a,b)=>{
-      const wa=+String(a.record).split("-")[0], wb=+String(b.record).split("-")[0];
-      return wb-wa || b.rating-a.rating;
+(async function init(){
+  for (const u of [
+    "/data/nfl/team-stats-" + iso(new Date()) + ".json",
+    "/data/nfl/team-stats-" + iso(new Date(Date.now() + 864e5)) + ".json",
+    "/data/nfl/team-stats-today.json"
+  ]) {
+    const j = await tryJson(u);
+    if (Array.isArray(j) && j.length) { D = j; break; }
+  }
+  const st = document.getElementById("status");
+  if (!D.length) { st.innerHTML = '<div class="stats-empty">No NFL team data published right now.</div>'; return; }
+  st.style.display = "none";
+
+  D.sort((a, b) => b.rating - a.rating);
+  D.forEach((t, i) => { t.rank = i + 1; t._wp = winPctOf(t.record); });
+
+  renderKpis();
+  initControls();
+  renderBoard();
+  renderMap();
+  renderDivisions();
+
+  let rtimer;
+  window.addEventListener("resize", () => { clearTimeout(rtimer); rtimer = setTimeout(renderMap, 120); });
+})();
+
+function renderKpis(){
+  const best = D.slice().sort((a, b) => b.rating - a.rating)[0];
+  const off  = D.slice().sort((a, b) => b.points_for - a.points_for)[0];
+  const def  = D.slice().sort((a, b) => a.points_against - b.points_against)[0];
+  const avg  = (D.reduce((s, x) => s + (x.points_for || 0), 0) / D.length).toFixed(1);
+  const gp   = Math.round(D.reduce((s, x) => s + (x.games || 0), 0) / D.length);
+
+  document.getElementById("kpis").innerHTML =
+    `<a class="stat-kpi" href="${teamUrl(best)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(best.team)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Top Leo Rating</span><span class="k-val">${esc(teamNick(best))}</span><span class="k-sub">${signed(best.rating, 1)} pts · ${esc(best.record)}</span></span>` +
+    `</a>` +
+    `<a class="stat-kpi" href="${teamUrl(off)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(off.team)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Best Offense</span><span class="k-val">${esc(teamNick(off))}</span><span class="k-sub">${off.points_for.toFixed(1)} PF/G</span></span>` +
+    `</a>` +
+    `<a class="stat-kpi" href="${teamUrl(def)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(def.team)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Best Defense</span><span class="k-val">${esc(teamNick(def))}</span><span class="k-sub">${def.points_against.toFixed(1)} PA/G</span></span>` +
+    `</a>` +
+    `<div class="stat-kpi">` +
+      `<span class="stat-kpi-logo"><span class="mono-badge">NFL</span></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">League Scoring</span><span class="k-val">${avg} PPG</span><span class="k-sub">~${gp} games played</span></span>` +
+    `</div>`;
+}
+
+function initControls(){
+  document.querySelectorAll("#view-tabs .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeView = btn.dataset.view;
+      document.querySelectorAll("#view-tabs .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      sortState = { ...VIEWS[activeView].defaultSort };
+      renderBoard();
     });
-    return '<div class="div-card"><div class="div-head">'+esc(div||conf)+'</div><div class="scroller">'+
-      '<table class="t"><thead><tr><th>Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Rating</th></tr></thead><tbody>'+
-      rows.map(t=>'<tr><td><span class="tm">'+logo(t.team)+'<b>'+esc(t.team)+'</b></span></td>'+
-        '<td>'+esc(t.record)+'</td><td>'+(t.points_for??"—")+'</td><td>'+(t.points_against??"—")+'</td>'+
-        '<td class="'+(t.point_diff>0?"pos":(t.point_diff<0?"neg":""))+'">'+(t.point_diff==null?"—":(t.point_diff>0?"+":"")+t.point_diff)+'</td>'+
-        '<td class="'+(t.rating>0?"pos":(t.rating<0?"neg":""))+'">'+(t.rating>0?"+":"")+t.rating.toFixed(1)+'</td></tr>').join("")+
-      '</tbody></table></div></div>';
-  }).join("");
-}
-
-function axpick(){
-  const mk=(cur,which)=>Object.entries(AX).map(([k,v])=>
-    '<span class="fpill'+(k===cur?" on":"")+'" data-ax="'+which+'" data-k="'+k+'">'+v[0]+'</span>').join("");
-  document.getElementById("axpick").innerHTML=
-    '<div style="margin-bottom:6px"><b style="font-size:.74rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em">Horizontal</b><br>'+mk(AXX,"x")+'</div>'+
-    '<div style="margin-bottom:12px"><b style="font-size:.74rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em">Vertical</b><br>'+mk(AXY,"y")+'</div>';
-  document.querySelectorAll("[data-ax]").forEach(el=>el.addEventListener("click",()=>{
-    if(el.dataset.ax==="x") AXX=el.dataset.k; else AXY=el.dataset.k;
-    axpick(); drawMap();
-  }));
-}
-
-/*
-  Drawn at the chart's real on-screen width, not a fixed 1000-unit canvas.
-  The old viewBox was 1000 wide with 26-unit logos, so on a phone the whole
-  drawing scaled to about a third and every logo rendered near 9px. Working
-  in true pixels keeps logos a legible size at every width, and the chart
-  redraws when the width changes.
-*/
-function drawMap(){
-  const host=document.getElementById("map");
-  const xs=D.map(t=>t[AXX]).filter(v=>v!=null), ys=D.map(t=>t[AXY]).filter(v=>v!=null);
-  if(!xs.length||!ys.length){host.innerHTML="";return;}
-  const W=Math.max(300, Math.round(host.clientWidth||1000));
-  const narrow=W<560;
-  const H=Math.round(narrow ? W*0.95 : Math.min(620, W*0.56));
-  const L=narrow ? 30 : 40;                         // logo edge, in real px
-  const padL=narrow?30:46, padR=L/2+8, padT=L/2+8, padB=narrow?34:40;
-  const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
-  const px=v=>padL+((v-xmin)/((xmax-xmin)||1))*(W-padL-padR);
-  const py=v=>padT+(1-((v-ymin)/((ymax-ymin)||1)))*(H-padT-padB);
-  const xmid=px((xmin+xmax)/2), ymid=py((ymin+ymax)/2);
-  const pts=D.filter(t=>t[AXX]!=null&&t[AXY]!=null).map(t=>
-    '<image href="/img/nfl/'+encodeURIComponent(t.team)+'.png" x="'+(px(t[AXX])-L/2).toFixed(1)+'" y="'+(py(t[AXY])-L/2).toFixed(1)+
-    '" width="'+L+'" height="'+L+'"><title>'+esc(t.team)+" · "+AX[AXX][0]+" "+t[AXX]+" · "+AX[AXY][0]+" "+t[AXY]+'</title></image>').join("");
-  host.innerHTML=
-    '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Team map" style="display:block;max-width:100%;height:auto">'+
-    '<line x1="'+xmid+'" y1="'+padT+'" x2="'+xmid+'" y2="'+(H-padB)+'" stroke="var(--border)" stroke-dasharray="5 5"/>'+
-    '<line x1="'+padL+'" y1="'+ymid+'" x2="'+(W-padR)+'" y2="'+ymid+'" stroke="var(--border)" stroke-dasharray="5 5"/>'+
-    '<text class="axl" x="'+((padL+W-padR)/2)+'" y="'+(H-10)+'" text-anchor="middle">'+esc(AX[AXX][0])+' &#8594;</text>'+
-    '<text class="axl" x="14" y="'+((padT+H-padB)/2)+'" text-anchor="middle" transform="rotate(-90 14 '+((padT+H-padB)/2)+')">'+esc(AX[AXY][0])+' &#8594;</text>'+
-    pts+'</svg>';
-  document.getElementById("mapnote").textContent=
-    "Horizontal: "+AX[AXX][0]+" ("+xmin+" to "+xmax+"). Vertical: "+AX[AXY][0]+" ("+ymin+" to "+ymax+"). Dashed lines mark the league midpoint on each axis.";
-}
-// Redraw at the new true size when the chart's width changes (rotation, resize).
-(function(){
-  let last=0,tm=null;
-  window.addEventListener("resize",()=>{clearTimeout(tm);tm=setTimeout(()=>{
-    const w=(document.getElementById("map")||{}).clientWidth||0;
-    if(Math.abs(w-last)>20){last=w; if(typeof D!=="undefined"&&D&&D.length) drawMap();}
-  },150);});
-})();
-
-const COLS=[["rank","#"],["team","Team"],["conf","Conf"],["division","Division"],["record","Rec"],
- ["rating","Rating"],["points_for","PF/G"],["points_against","PA/G"],["point_diff","Diff"],
- ["pace_for","Pace"],["pace_against","Pace A"],["pass_yards_for","Pass Y"],["rush_yards_for","Rush Y"],
- ["pass_yards_against","Pass YA"],["rush_yards_against","Rush YA"]];
-function board(){
-  const rows=D.slice().sort((a,b)=>{
-    const x=a[sortKey],y=b[sortKey];
-    if(typeof x==="number"&&typeof y==="number") return asc?x-y:y-x;
-    return asc?String(x).localeCompare(String(y)):String(y).localeCompare(String(x));
   });
-  document.getElementById("board").innerHTML=
-    "<thead><tr>"+COLS.map(([k,l])=>'<th data-k="'+k+'" style="cursor:pointer">'+l+(k===sortKey?(asc?" ↑":" ↓"):"")+"</th>").join("")+"</tr></thead><tbody>"+
-    rows.map(t=>"<tr><td>"+t.rank+"</td>"+
-      '<td><span class="tm">'+logo(t.team)+"<b>"+esc(t.team)+"</b></span></td>"+
-      "<td>"+esc(t.conf)+"</td><td>"+esc(String(t.division).replace(/^(AFC|NFC)\s*/,""))+"</td>"+
-      "<td>"+esc(t.record)+"</td>"+
-      '<td class="'+(t.rating>0?"pos":(t.rating<0?"neg":""))+'">'+(t.rating>0?"+":"")+t.rating.toFixed(1)+"</td>"+
-      "<td>"+(t.points_for??"—")+"</td><td>"+(t.points_against??"—")+"</td>"+
-      '<td class="'+(t.point_diff>0?"pos":(t.point_diff<0?"neg":""))+'">'+(t.point_diff==null?"—":(t.point_diff>0?"+":"")+t.point_diff)+"</td>"+
-      "<td>"+(t.pace_for??"—")+"</td><td>"+(t.pace_against??"—")+"</td>"+
-      "<td>"+(t.pass_yards_for??"—")+"</td><td>"+(t.rush_yards_for??"—")+"</td>"+
-      "<td>"+(t.pass_yards_against??"—")+"</td><td>"+(t.rush_yards_against??"—")+"</td></tr>").join("")+
-    "</tbody>";
-  document.querySelectorAll("#board th").forEach(th=>th.addEventListener("click",()=>{
-    const k=th.dataset.k;
-    if(k===sortKey) asc=!asc; else {sortKey=k; asc=["team","conf","division","record","rank"].includes(k);}
-    board();
+
+  document.querySelectorAll("#conf-pills .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeConf = btn.dataset.conf;
+      document.querySelectorAll("#conf-pills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderBoard();
+      renderMap();
+      renderDivisions();
+    });
+  });
+
+  document.getElementById("team-search").addEventListener("input", e => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderBoard();
+  });
+
+  // Map selects + presets
+  const sx = document.getElementById("ax-x"), sy = document.getElementById("ax-y");
+  const opts = Object.entries(AXES).map(([k, a]) => `<option value="${k}">${esc(a.label)}</option>`).join("");
+  sx.innerHTML = opts; sy.innerHTML = opts;
+  sx.value = axX; sy.value = axY;
+
+  const renderPresets = () => {
+    document.getElementById("map-presets").innerHTML = PRESETS.map(p =>
+      `<button type="button" class="filter-pill${p.id === activePreset ? " active" : ""}" data-preset="${p.id}">${esc(p.label)}</button>`
+    ).join("");
+    document.querySelectorAll("#map-presets .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS.find(x => x.id === btn.dataset.preset);
+        if (!p) return;
+        activePreset = p.id; axX = p.x; axY = p.y;
+        sx.value = axX; sy.value = axY;
+        renderPresets(); renderMap();
+      });
+    });
+  };
+  renderPresets();
+
+  sx.addEventListener("change", () => { axX = sx.value; activePreset = ""; renderPresets(); renderMap(); });
+  sy.addEventListener("change", () => { axY = sy.value; activePreset = ""; renderPresets(); renderMap(); });
+}
+
+function fmtCell(t, k, maxRating) {
+  const v = t[k];
+  if (k === "rank") return `<span class="rk${v <= 3 ? " top3" : ""}">${v}</span>`;
+  if (k === "name") {
+    return `<a class="team-link" href="${teamUrl(t)}">` +
+      `<img src="${teamLogo(t.team)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` +
+      `<span class="t-meta"><span class="t-name">${esc(t.name)}</span><span class="t-sub">${esc(t.team)} · ${esc(t.division)}</span></span>` +
+    `</a>`;
+  }
+  if (k === "record") return `<span class="val-bold">${esc(v)}</span>`;
+  if (k === "rating") return ratingBar(v, maxRating, signed(v, 1));
+  if (k === "point_diff") return `<span class="${v > 0 ? "val-pos" : v < 0 ? "val-neg" : "val-dim"}">${signed(v, 1)}</span>`;
+  if (k === "turnover_diff_pg") return `<span class="${v > 0 ? "val-pos" : v < 0 ? "val-neg" : "val-dim"}">${signed(v, 1)}</span>`;
+  if (k === "epa_per_dropback") return v == null ? "—" : `<span class="${v >= 0.08 ? "val-pos" : v <= -0.05 ? "val-neg" : ""}">${signed(v, 3)}</span>`;
+  if (k === "def_epa_per_play") return v == null ? "—" : `<span class="${v <= -0.04 ? "val-pos" : v >= 0.05 ? "val-neg" : ""}">${signed(v, 3)}</span>`;
+  if (k === "cpoe") return v == null ? "—" : `<span class="${v > 1.5 ? "val-pos" : v < -1.5 ? "val-neg" : ""}">${signed(v, 1)}%</span>`;
+  if (k === "def_sack_rate") return v == null ? "—" : (v * 100).toFixed(1) + "%";
+  if (k === "def_yards_per_play") return v == null ? "—" : v.toFixed(2);
+  if (v == null) return "—";
+  return typeof v === "number" ? v.toFixed(1) : esc(v);
+}
+
+function renderBoard(){
+  const view = VIEWS[activeView];
+  const maxRating = Math.max(10, ...D.map(t => Math.abs(t.rating || 0)));
+
+  let rows = D.filter(t => {
+    if (activeConf !== "ALL" && t.conf !== activeConf) return false;
+    if (searchQuery) {
+      const hay = (t.name + " " + t.team + " " + t.division).toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a, b) => {
+    const k = sortState.key;
+    if (k === "record") return (a._wp - b._wp) * sortState.dir || (b.rating - a.rating);
+    const va = a[k], vb = b[k];
+    if (typeof va === "string" || typeof vb === "string") return String(va || "").localeCompare(String(vb || "")) * sortState.dir;
+    return ((va ?? -999) - (vb ?? -999)) * sortState.dir;
+  });
+
+  const thead = `<thead><tr>` + view.cols.map(c => {
+    const isSorted = sortState.key === c.k;
+    const arrow = isSorted ? (sortState.dir === -1 ? " ▾" : " ▴") : "";
+    return `<th class="${c.cls || ""} sortable${isSorted ? " sorted" : ""}" data-k="${c.k}" data-def="${c.defaultDir}">${esc(c.label)}${arrow}</th>`;
+  }).join("") + `</tr></thead>`;
+
+  const tbody = rows.length
+    ? `<tbody>` + rows.map(t =>
+        `<tr>` + view.cols.map(c => `<td class="${c.cls || ""}">${fmtCell(t, c.k, maxRating)}</td>`).join("") + `</tr>`
+      ).join("") + `</tbody>`
+    : `<tbody><tr><td colspan="${view.cols.length}" class="stats-empty">No teams match “${esc(searchQuery)}”.</td></tr></tbody>`;
+
+  const tbl = document.getElementById("board");
+  tbl.innerHTML = thead + tbody;
+  tbl.querySelectorAll("th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.k;
+      const def = Number(th.dataset.def) || -1;
+      sortState = sortState.key === k ? { key: k, dir: -sortState.dir } : { key: k, dir: def };
+      renderBoard();
+    });
+  });
+}
+
+function renderMap(){
+  const preset = PRESETS.find(p => p.id === activePreset);
+  const mapped = D.map(t => ({
+    ...t,
+    logo: teamLogo(t.team),
+    url: teamUrl(t),
+    group: t.conf,
+    extraLabel: "Leo Rating",
+    extraVal: signed(t.rating, 1) + " pts"
   }));
+  renderTeamMap({
+    host: document.getElementById("map"),
+    captionEl: document.getElementById("map-caption"),
+    teams: mapped,
+    xAxis: AXES[axX],
+    yAxis: AXES[axY],
+    activeGroup: activeConf,
+    quadrants: preset ? preset.q : ["Elite · Both Axes", "Strong Vertical", "Strong Horizontal", "Below Average"]
+  });
+}
+
+function renderDivisions(){
+  const groups = {};
+  D.forEach(t => {
+    if (activeConf !== "ALL" && t.conf !== activeConf) return;
+    const k = t.division || t.conf;
+    (groups[k] = groups[k] || []).push(t);
+  });
+  const order = Object.keys(groups).sort();
+  document.getElementById("divs").innerHTML = order.map(div => {
+    const rows = groups[div].slice().sort((a, b) => b._wp - a._wp || b.rating - a.rating);
+    const conf = rows[0].conf || "";
+    return `<div class="div-card">` +
+      `<div class="div-head"><span class="div-title">${esc(div)}</span><span class="div-conf">${esc(conf)}</span></div>` +
+      `<div class="table-scroll"><table class="st compact">` +
+        `<thead><tr><th class="col-team">Team</th><th>Rec</th><th>PF</th><th>PA</th><th>Diff</th><th>Leo</th></tr></thead>` +
+        `<tbody>` + rows.map((t, i) =>
+          `<tr class="${i === 0 ? "leader" : ""}">` +
+            `<td class="col-team"><a class="team-link" href="${teamUrl(t)}"><img src="${teamLogo(t.team)}" alt="" loading="lazy"><span class="t-name">${esc(teamNick(t))}</span></a></td>` +
+            `<td class="val-bold">${esc(t.record)}</td>` +
+            `<td>${t.points_for.toFixed(1)}</td>` +
+            `<td>${t.points_against.toFixed(1)}</td>` +
+            `<td class="${t.point_diff > 0 ? "val-pos" : t.point_diff < 0 ? "val-neg" : "val-dim"}">${signed(t.point_diff, 1)}</td>` +
+            `<td class="${t.rating > 0 ? "val-pos" : t.rating < 0 ? "val-neg" : "val-dim"}">${signed(t.rating, 1)}</td>` +
+          `</tr>`
+        ).join("") + `</tbody></table></div></div>`;
+  }).join("");
 }
 </script>
 </body>

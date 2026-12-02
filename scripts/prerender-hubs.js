@@ -27,6 +27,7 @@ const http = require("http");
 const ROOT = path.join(__dirname, "..");
 const PAGES = [
   "/",
+  "/stats/",
   "/nfl/scoreboard/", "/nfl/previews/", "/nfl/results/", "/nfl/stats/", "/nfl/tools/injury-tracker/", "/nfl/tools/player-props/",
   "/nba/scoreboard/", "/nba/previews/", "/nba/results/", "/nba/stats/", "/nba/tools/injury-tracker/", "/nba/tools/player-props/",
 ];

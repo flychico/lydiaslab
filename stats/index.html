@@ -7,1170 +7,524 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-XVWTMDNBJK');
 </script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MLB Team Stats: Offense Trends and Standings | Leo</title>
+<title>MLB Standings, Team Stats &amp; Run Differential | Leo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
-<meta property="og:title" content="MLB Team Stats — Offense Trends &amp; Standings | Leo">
-<meta property="og:description" content="MLB team stats that matter for betting: offense and defense per game, run differential, expected record from run differential, and last-10 form.">
+<meta property="og:title" content="MLB Standings, Team Stats &amp; Run Differential | Leo">
+<meta property="og:description" content="MLB standings, Pythagorean expected wins, offense OPS and wOBA, pitching ERA and WHIP, and an interactive team map for all 30 MLB teams.">
 <meta property="og:url" content="https://ndhorizon.com/stats/">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MLB Team Stats — Offense Trends &amp; Standings | Leo">
-<meta name="twitter:description" content="MLB team stats that matter for betting: offense and defense per game, run differential, expected record from run differential, and last-10 form.">
+<meta name="twitter:title" content="MLB Standings, Team Stats &amp; Run Differential | Leo">
+<meta name="twitter:description" content="MLB standings, Pythagorean expected wins, offense OPS and wOBA, pitching ERA and WHIP, and an interactive team map for all 30 MLB teams.">
 <meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
-
-<meta name="description" content="MLB team stats that matter for betting: offense and defense per game, run differential, expected record from run differential, and last-10 form.">
+<meta name="description" content="MLB standings, Pythagorean expected wins, offense OPS and wOBA, pitching ERA and WHIP, and an interactive team map for all 30 MLB teams.">
 <link rel="canonical" href="https://ndhorizon.com/stats/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
-<style>
-.legend { font-size: .88rem; }
-.legend b { color: var(--text); }
-th.sortable { cursor: default; }
-td.team-cell { font-weight: 600; white-space: nowrap; }
-.card.game-card{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.card.game-card table{min-width:640px}
-.tier{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1px 7px;margin-left:5px;white-space:nowrap}
-.fpill{border:1px solid var(--border);background:var(--bg-card);border-radius:16px;padding:3px 10px;font-size:.76rem;font-weight:700;cursor:pointer;color:var(--text-dim);white-space:nowrap}
-.fpill.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
-.modal { position:fixed; inset:0; background:rgba(15,20,30,.55); z-index:80; display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:30px 10px; }
-.modal > .inner { background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:20px 18px; width:100%; max-width:680px; box-shadow:0 18px 50px rgba(0,0,0,.3); }
-.team-cell, .clickable-team { cursor:pointer; color:var(--accent2); font-weight:600; }
-.team-cell:hover, .clickable-team:hover { text-decoration:underline; }
-.win-cell { background:rgba(30,142,62,.10); font-weight:700; }
-.cmp-btn { background:var(--accent); color:#fff; border:none; border-radius:16px; padding:5px 14px; font-weight:700; cursor:pointer; font-size:.8rem; margin-left:6px; }
-.panel-links a { display:inline-block; margin:4px 8px 0 0; font-weight:600; }
-</style>
+<link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/stats.css">
 </head>
 <body>
-<nav id="nav"></nav>
-<main>
-  <h1>Team Stats & Standings</h1>
-  <p class="subtitle">The numbers that actually predict games: who is hitting right now, scoring, run prevention, and whether a record is earned.</p>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport" data-sport="NFL">NFL</button><button class="nav-sport" data-sport="NBA">NBA</button><button class="nav-sport active" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/previews/">Daily previews</a><a href="/mlb/matchups/">Every game</a></span></span><a class="navlink" href="/tools/strikeout-projections/">Pitchers</a><a class="navlink" href="/mlb/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/member-brief/">Daily Member Brief</a><a href="/tools/offense-matchups/">Offense Matchup</a><a href="/tools/pitcher-matchups/">Pitcher Matchup</a><a href="/tools/bullpen-fatigue/">Bullpen Fatigue</a><a href="/tools/strikeout-projections/">Strikeout Projections</a><a href="/tools/totals-projections/">Totals Projections</a></span></span><a class="navlink active" href="/stats/">Stats</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/results/">Results ▾</a><span class="nav-drop-menu"><a href="/results/">Season results</a><a href="/recaps/">Daily recaps</a></span></span><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/#more">More ▾</a><span class="nav-drop-menu"><a href="/gym/">Free workout planner</a><a href="/articles/">MLB game analysis</a><a href="/data-feed/">Data feed</a><a href="/parlay/">Leo Parlay</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
+<main class="scoreboard-shell stats-shell">
+<!-- prerendered 2026-12-02T03:45:06.276Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<section class="stats-hero">
+    <div class="stats-hero-top">
+      <div>
+        <p class="eyebrow">MLB · All 30 Teams</p>
+        <h1>MLB Standings &amp; Team Stats</h1>
+        <p class="subtitle">Run differential, Pythagorean expected record, team offense (OPS &amp; wOBA), staff pitching (ERA &amp; WHIP), an interactive team map, and division standings.</p>
+      </div>
+      <div class="stats-context-pill offseason" id="season-pill"><span class="dot"></span><span>2026 Final Season · Offseason</span></div>
+    </div>
+    <div class="stats-hero-foot">
+      <div class="jump-tabs">
+        <a class="jump-tab" href="#rankings">Power Rankings</a>
+        <a class="jump-tab" href="#team-map">Team Map</a>
+        <a class="jump-tab" href="#standings">Division Standings</a>
+      </div>
+      <div class="context-links" id="season-context">2026 regular season final (162 games) · <a href="/results/">2026 Season Results</a> · <a href="/mlb/teams/">All 30 Team Pages</a>.</div>
+    </div>
+  </section>
 
-  <div id="stories"></div>
+  <section class="stats-kpis" id="kpis" aria-label="MLB league leaders"><a class="stat-kpi" href="/mlb/teams/brewers/"><span class="stat-kpi-logo"><img src="https://www.mlbstatic.com/team-logos/158.svg" alt=""></span><span class="stat-kpi-body"><span class="k-label">Best Record</span><span class="k-val">Brewers</span><span class="k-sub">103-59 · +214 runs</span></span></a><a class="stat-kpi" href="/mlb/teams/cubs/"><span class="stat-kpi-logo"><img src="https://www.mlbstatic.com/team-logos/112.svg" alt=""></span><span class="stat-kpi-body"><span class="k-label">Top Offense</span><span class="k-val">Cubs</span><span class="k-sub">.767 OPS · 5.25 R/G</span></span></a><a class="stat-kpi" href="/mlb/teams/yankees/"><span class="stat-kpi-logo"><img src="https://www.mlbstatic.com/team-logos/147.svg" alt=""></span><span class="stat-kpi-body"><span class="k-label">Best Pitching</span><span class="k-val">Yankees</span><span class="k-sub">3.23 ERA · 1.17 WHIP</span></span></a><a class="stat-kpi" href="/mlb/teams/tigers/"><span class="stat-kpi-logo"><img src="https://www.mlbstatic.com/team-logos/116.svg" alt=""></span><span class="stat-kpi-body"><span class="k-label">Most Unlucky</span><span class="k-val">Tigers</span><span class="k-sub">-12.6 W vs Pythag (89-73)</span></span></a></section>
+  <div id="status" class="loading" style="display: none;">Loading MLB team data…</div>
 
-  <h2 style="margin-top:18px">Leo's Own Record</h2>
-  <div class="notice legend">
-    <b>How to read this:</b> every graded model lean gets a row in Leo's own ledger, win or lose — this is that
-    ledger, not a highlight reel. <b>Official picks only</b> is what actually went out on the card; <b>every graded
-    model lean</b> includes passes and watchlist reads the model evaluated but didn't publish. Tap a team for its
-    full breakdown.
-  </div>
-  <div id="own-filter" style="margin-bottom:8px"></div>
-  <div id="own-status" class="loading">Loading Leo's record…</div>
-  <div id="own-record"></div>
-
-  <h2 style="margin-top:18px">The Map — every team, two axes, your call</h2>
-  <div class="card">
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:8px">
-      <div><label class="dim small" for="ax-x">Horizontal</label><select id="ax-x" onchange="drawMap()"></select></div>
-      <div><label class="dim small" for="ax-y">Vertical</label><select id="ax-y" onchange="drawMap()"></select></div>
-      <div><label class="dim small">Window</label><div style="display:flex;gap:6px">
-        <span class="fpill mapwin on" data-w="0" onclick="setMapWin(0)">Season</span>
-        <span class="fpill mapwin" data-w="15" onclick="setMapWin(15)">Last 15</span>
-        <span class="fpill mapwin" data-w="7" onclick="setMapWin(7)">Last 7</span>
-      </div></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <span class="fpill" onclick="preset('rsg','rag')">Offense vs Defense</span>
-        <span class="fpill" onclick="preset('luck','pyth')">Luck Map</span>
-        <span class="fpill" onclick="preset('kPct','slg')">Whiffs vs Power</span>
+  <!-- Power Rankings, Offense & Pitching Board -->
+  <section id="rankings">
+    <div class="sec-head">
+      <div>
+        <h2>Team Rankings, Offense &amp; Pitching</h2>
+        <p class="sec-sub">Ranked by Pythagorean true strength. Switch tabs for full Offense and Pitching leaderboards, or click any team to open its page.</p>
       </div>
     </div>
-    <canvas id="teammap" width="860" height="520" style="width:100%;height:auto;cursor:pointer"></canvas>
-    <p class="dim small" style="margin:6px 0 0" id="map-hint"></p>
-    <div id="map-explain" style="margin-top:10px"></div>
-  </div>
+    <div class="stats-toolbar">
+      <div class="seg-tabs" id="view-tabs" role="tablist" aria-label="Stat view">
+        <button class="seg-btn active" type="button" data-view="overview">Overview</button>
+        <button class="seg-btn" type="button" data-view="offense">Offense</button>
+        <button class="seg-btn" type="button" data-view="pitching">Pitching</button>
+      </div>
+      <div class="toolbar-right">
+        <div class="pill-group" id="league-pills" aria-label="League filter">
+          <button class="filter-pill active" type="button" data-lg="ALL">All</button>
+          <button class="filter-pill" type="button" data-lg="AL">AL</button>
+          <button class="filter-pill" type="button" data-lg="NL">NL</button>
+        </div>
+        <input class="stats-search" id="team-search" type="search" placeholder="Search team…" aria-label="Search MLB team">
+      </div>
+    </div>
+    <div class="board-card">
+      <div class="table-scroll">
+        <table class="st has-sticky" id="board"><thead><tr><th class="col-rank sortable sorted" data-k="rank" data-def="1"># ▴</th><th class="col-team sortable" data-k="name" data-def="1">Team</th><th class=" sortable" data-k="win_pct" data-def="-1">W-L</th><th class=" sortable" data-k="rsg" data-def="-1">RS/G</th><th class=" sortable" data-k="rag" data-def="1">RA/G</th><th class=" sortable" data-k="diff" data-def="-1">Run Diff</th><th class=" sortable" data-k="pyth" data-def="-1">Pythag W-L</th><th class=" sortable" data-k="luck" data-def="1">Luck ±W</th></tr></thead><tbody><tr><td class="col-rank"><span class="rk top3">1</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/brewers/"><img src="https://www.mlbstatic.com/team-logos/158.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Milwaukee Brewers</span><span class="t-sub">NL Central</span></span></a></td><td class=""><span class="val-bold">103-59</span> <span class="val-dim">(.636)</span></td><td class=""><span class="val-pos">5.14</span></td><td class=""><span class="val-pos">3.81</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:45%"></span></span><span class="bar-num val-pos">+214</span></span></td><td class=""><span class="val-bold">103-59</span> <span class="val-dim">(.633)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">+0.5</span></td></tr><tr><td class="col-rank"><span class="rk top3">2</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/dodgers/"><img src="https://www.mlbstatic.com/team-logos/119.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Los Angeles Dodgers</span><span class="t-sub">NL West</span></span></a></td><td class=""><span class="val-bold">100-62</span> <span class="val-dim">(.617)</span></td><td class=""><span class="val-pos">4.94</span></td><td class=""><span class="val-pos">3.70</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:42%"></span></span><span class="bar-num val-pos">+201</span></span></td><td class=""><span class="val-bold">102-60</span> <span class="val-dim">(.629)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">-1.9</span></td></tr><tr><td class="col-rank"><span class="rk top3">3</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/yankees/"><img src="https://www.mlbstatic.com/team-logos/147.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">New York Yankees</span><span class="t-sub">AL East</span></span></a></td><td class=""><span class="val-bold">93-68</span> <span class="val-dim">(.578)</span></td><td class=""><span class="val-pos">4.59</span></td><td class=""><span class="val-pos">3.73</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:29%"></span></span><span class="bar-num val-pos">+138</span></span></td><td class=""><span class="val-bold">96-65</span> <span class="val-dim">(.593)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-2.5</span></td></tr><tr><td class="col-rank"><span class="rk">4</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/cubs/"><img src="https://www.mlbstatic.com/team-logos/112.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Chicago Cubs</span><span class="t-sub">NL Central</span></span></a></td><td class=""><span class="val-bold">89-73</span> <span class="val-dim">(.549)</span></td><td class=""><span class="val-pos">5.25</span></td><td class=""><span class="">4.34</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:31%"></span></span><span class="bar-num val-pos">+147</span></span></td><td class=""><span class="val-bold">95-67</span> <span class="val-dim">(.586)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-5.9</span></td></tr><tr><td class="col-rank"><span class="rk">5</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/braves/"><img src="https://www.mlbstatic.com/team-logos/144.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Atlanta Braves</span><span class="t-sub">NL East</span></span></a></td><td class=""><span class="val-bold">94-68</span> <span class="val-dim">(.580)</span></td><td class=""><span class="">4.58</span></td><td class=""><span class="val-pos">3.86</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:24%"></span></span><span class="bar-num val-pos">+116</span></span></td><td class=""><span class="val-bold">93-69</span> <span class="val-dim">(.577)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">+0.5</span></td></tr><tr><td class="col-rank"><span class="rk">6</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/rays/"><img src="https://www.mlbstatic.com/team-logos/139.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Tampa Bay Rays</span><span class="t-sub">AL East</span></span></a></td><td class=""><span class="val-bold">98-64</span> <span class="val-dim">(.605)</span></td><td class=""><span class="">4.54</span></td><td class=""><span class="val-pos">4.01</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:18%"></span></span><span class="bar-num val-pos">+86</span></span></td><td class=""><span class="val-bold">90-72</span> <span class="val-dim">(.557)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+7.8</span></td></tr><tr><td class="col-rank"><span class="rk">7</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/red-sox/"><img src="https://www.mlbstatic.com/team-logos/111.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Boston Red Sox</span><span class="t-sub">AL East</span></span></a></td><td class=""><span class="val-bold">87-75</span> <span class="val-dim">(.537)</span></td><td class=""><span class="val-neg">4.25</span></td><td class=""><span class="val-pos">3.77</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:16%"></span></span><span class="bar-num val-pos">+78</span></span></td><td class=""><span class="val-bold">90-72</span> <span class="val-dim">(.555)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-2.9</span></td></tr><tr><td class="col-rank"><span class="rk">8</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/tigers/"><img src="https://www.mlbstatic.com/team-logos/116.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Detroit Tigers</span><span class="t-sub">AL Central</span></span></a></td><td class=""><span class="val-bold">76-86</span> <span class="val-dim">(.469)</span></td><td class=""><span class="">4.46</span></td><td class=""><span class="val-pos">4.02</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:15%"></span></span><span class="bar-num val-pos">+71</span></span></td><td class=""><span class="val-bold">89-73</span> <span class="val-dim">(.547)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-12.6</span></td></tr><tr><td class="col-rank"><span class="rk">9</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/white-sox/"><img src="https://www.mlbstatic.com/team-logos/145.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Chicago White Sox</span><span class="t-sub">AL Central</span></span></a></td><td class=""><span class="val-bold">84-78</span> <span class="val-dim">(.519)</span></td><td class=""><span class="val-pos">4.79</span></td><td class=""><span class="">4.44</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:12%"></span></span><span class="bar-num val-pos">+56</span></span></td><td class=""><span class="val-bold">87-75</span> <span class="val-dim">(.534)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-2.5</span></td></tr><tr><td class="col-rank"><span class="rk">10</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/padres/"><img src="https://www.mlbstatic.com/team-logos/135.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">San Diego Padres</span><span class="t-sub">NL West</span></span></a></td><td class=""><span class="val-bold">91-71</span> <span class="val-dim">(.562)</span></td><td class=""><span class="">4.46</span></td><td class=""><span class="">4.20</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:9%"></span></span><span class="bar-num val-pos">+41</span></span></td><td class=""><span class="val-bold">85-77</span> <span class="val-dim">(.527)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+5.7</span></td></tr><tr><td class="col-rank"><span class="rk">11</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/pirates/"><img src="https://www.mlbstatic.com/team-logos/134.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Pittsburgh Pirates</span><span class="t-sub">NL Central</span></span></a></td><td class=""><span class="val-bold">82-80</span> <span class="val-dim">(.506)</span></td><td class=""><span class="val-pos">4.73</span></td><td class=""><span class="">4.56</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:6%"></span></span><span class="bar-num val-pos">+28</span></span></td><td class=""><span class="val-bold">84-78</span> <span class="val-dim">(.517)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">-1.8</span></td></tr><tr><td class="col-rank"><span class="rk">12</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/phillies/"><img src="https://www.mlbstatic.com/team-logos/143.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Philadelphia Phillies</span><span class="t-sub">NL East</span></span></a></td><td class=""><span class="val-bold">88-74</span> <span class="val-dim">(.543)</span></td><td class=""><span class="">4.40</span></td><td class=""><span class="">4.31</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:3%"></span></span><span class="bar-num val-pos">+15</span></span></td><td class=""><span class="val-bold">83-79</span> <span class="val-dim">(.510)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+5.4</span></td></tr><tr><td class="col-rank"><span class="rk">13</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/guardians/"><img src="https://www.mlbstatic.com/team-logos/114.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Cleveland Guardians</span><span class="t-sub">AL Central</span></span></a></td><td class=""><span class="val-bold">85-77</span> <span class="val-dim">(.525)</span></td><td class=""><span class="val-neg">4.19</span></td><td class=""><span class="val-pos">4.12</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:2%"></span></span><span class="bar-num val-pos">+11</span></span></td><td class=""><span class="val-bold">82-80</span> <span class="val-dim">(.507)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+2.8</span></td></tr><tr><td class="col-rank"><span class="rk">14</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/diamondbacks/"><img src="https://www.mlbstatic.com/team-logos/109.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Arizona Diamondbacks</span><span class="t-sub">NL West</span></span></a></td><td class=""><span class="val-bold">86-76</span> <span class="val-dim">(.531)</span></td><td class=""><span class="">4.56</span></td><td class=""><span class="">4.51</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:2%"></span></span><span class="bar-num val-pos">+9</span></span></td><td class=""><span class="val-bold">82-80</span> <span class="val-dim">(.506)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+4.1</span></td></tr><tr><td class="col-rank"><span class="rk">15</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/nationals/"><img src="https://www.mlbstatic.com/team-logos/120.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Washington Nationals</span><span class="t-sub">NL East</span></span></a></td><td class=""><span class="val-bold">77-85</span> <span class="val-dim">(.475)</span></td><td class=""><span class="val-pos">5.07</span></td><td class=""><span class="val-neg">5.03</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:1%"></span></span><span class="bar-num val-pos">+6</span></span></td><td class=""><span class="val-bold">82-80</span> <span class="val-dim">(.503)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-4.5</span></td></tr><tr><td class="col-rank"><span class="rk">16</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/marlins/"><img src="https://www.mlbstatic.com/team-logos/146.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Miami Marlins</span><span class="t-sub">NL East</span></span></a></td><td class=""><span class="val-bold">80-82</span> <span class="val-dim">(.494)</span></td><td class=""><span class="">4.41</span></td><td class=""><span class="">4.40</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill pos" style="width:1%"></span></span><span class="bar-num val-pos">+3</span></span></td><td class=""><span class="val-bold">81-81</span> <span class="val-dim">(.502)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">-1.3</span></td></tr><tr><td class="col-rank"><span class="rk">17</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/orioles/"><img src="https://www.mlbstatic.com/team-logos/110.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Baltimore Orioles</span><span class="t-sub">AL East</span></span></a></td><td class=""><span class="val-bold">79-82</span> <span class="val-dim">(.491)</span></td><td class=""><span class="">4.46</span></td><td class=""><span class="">4.59</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:4%"></span></span><span class="bar-num val-neg">-21</span></span></td><td class=""><span class="val-bold">78-83</span> <span class="val-dim">(.487)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">+0.6</span></td></tr><tr><td class="col-rank"><span class="rk">18</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/cardinals/"><img src="https://www.mlbstatic.com/team-logos/138.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">St. Louis Cardinals</span><span class="t-sub">NL Central</span></span></a></td><td class=""><span class="val-bold">77-85</span> <span class="val-dim">(.475)</span></td><td class=""><span class="">4.44</span></td><td class=""><span class="">4.62</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:6%"></span></span><span class="bar-num val-neg">-29</span></span></td><td class=""><span class="val-bold">78-84</span> <span class="val-dim">(.482)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">-1.1</span></td></tr><tr><td class="col-rank"><span class="rk">19</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/astros/"><img src="https://www.mlbstatic.com/team-logos/117.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Houston Astros</span><span class="t-sub">AL West</span></span></a></td><td class=""><span class="val-bold">81-81</span> <span class="val-dim">(.500)</span></td><td class=""><span class="">4.53</span></td><td class=""><span class="val-neg">4.73</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:7%"></span></span><span class="bar-num val-neg">-32</span></span></td><td class=""><span class="val-bold">78-84</span> <span class="val-dim">(.480)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+3.2</span></td></tr><tr><td class="col-rank"><span class="rk">20</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/mets/"><img src="https://www.mlbstatic.com/team-logos/121.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">New York Mets</span><span class="t-sub">NL East</span></span></a></td><td class=""><span class="val-bold">74-88</span> <span class="val-dim">(.457)</span></td><td class=""><span class="">4.31</span></td><td class=""><span class="">4.51</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:7%"></span></span><span class="bar-num val-neg">-32</span></span></td><td class=""><span class="val-bold">78-84</span> <span class="val-dim">(.480)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-3.7</span></td></tr><tr><td class="col-rank"><span class="rk">21</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/rangers/"><img src="https://www.mlbstatic.com/team-logos/140.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Texas Rangers</span><span class="t-sub">AL West</span></span></a></td><td class=""><span class="val-bold">80-82</span> <span class="val-dim">(.494)</span></td><td class=""><span class="val-neg">4.15</span></td><td class=""><span class="">4.44</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:10%"></span></span><span class="bar-num val-neg">-46</span></span></td><td class=""><span class="val-bold">76-86</span> <span class="val-dim">(.470)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+3.9</span></td></tr><tr><td class="col-rank"><span class="rk">22</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/blue-jays/"><img src="https://www.mlbstatic.com/team-logos/141.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Toronto Blue Jays</span><span class="t-sub">AL East</span></span></a></td><td class=""><span class="val-bold">79-83</span> <span class="val-dim">(.488)</span></td><td class=""><span class="val-neg">4.00</span></td><td class=""><span class="">4.28</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:10%"></span></span><span class="bar-num val-neg">-46</span></span></td><td class=""><span class="val-bold">76-86</span> <span class="val-dim">(.469)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+3.1</span></td></tr><tr><td class="col-rank"><span class="rk">23</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/twins/"><img src="https://www.mlbstatic.com/team-logos/142.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Minnesota Twins</span><span class="t-sub">AL Central</span></span></a></td><td class=""><span class="val-bold">77-85</span> <span class="val-dim">(.475)</span></td><td class=""><span class="">4.56</span></td><td class=""><span class="val-neg">4.92</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:12%"></span></span><span class="bar-num val-neg">-58</span></span></td><td class=""><span class="val-bold">75-87</span> <span class="val-dim">(.465)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">+1.6</span></td></tr><tr><td class="col-rank"><span class="rk">24</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/mariners/"><img src="https://www.mlbstatic.com/team-logos/136.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Seattle Mariners</span><span class="t-sub">AL West</span></span></a></td><td class=""><span class="val-bold">76-86</span> <span class="val-dim">(.469)</span></td><td class=""><span class="val-neg">4.10</span></td><td class=""><span class="">4.46</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:12%"></span></span><span class="bar-num val-neg">-58</span></span></td><td class=""><span class="val-bold">75-87</span> <span class="val-dim">(.462)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">+1.2</span></td></tr><tr><td class="col-rank"><span class="rk">25</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/giants/"><img src="https://www.mlbstatic.com/team-logos/137.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">San Francisco Giants</span><span class="t-sub">NL West</span></span></a></td><td class=""><span class="val-bold">65-97</span> <span class="val-dim">(.401)</span></td><td class=""><span class="val-neg">4.13</span></td><td class=""><span class="val-neg">4.69</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:19%"></span></span><span class="bar-num val-neg">-91</span></span></td><td class=""><span class="val-bold">72-90</span> <span class="val-dim">(.442)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-6.6</span></td></tr><tr><td class="col-rank"><span class="rk">26</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/angels/"><img src="https://www.mlbstatic.com/team-logos/108.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Los Angeles Angels</span><span class="t-sub">AL West</span></span></a></td><td class=""><span class="val-bold">62-100</span> <span class="val-dim">(.383)</span></td><td class=""><span class="val-neg">4.04</span></td><td class=""><span class="">4.64</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:20%"></span></span><span class="bar-num val-neg">-97</span></span></td><td class=""><span class="val-bold">71-91</span> <span class="val-dim">(.437)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-8.8</span></td></tr><tr><td class="col-rank"><span class="rk">27</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/royals/"><img src="https://www.mlbstatic.com/team-logos/118.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Kansas City Royals</span><span class="t-sub">AL Central</span></span></a></td><td class=""><span class="val-bold">69-93</span> <span class="val-dim">(.426)</span></td><td class=""><span class="">4.26</span></td><td class=""><span class="val-neg">5.00</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:25%"></span></span><span class="bar-num val-neg">-120</span></span></td><td class=""><span class="val-bold">69-93</span> <span class="val-dim">(.427)</span></td><td class=""><span class="val-dim" title="Actual wins minus expected wins">-0.2</span></td></tr><tr><td class="col-rank"><span class="rk">28</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/reds/"><img src="https://www.mlbstatic.com/team-logos/113.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Cincinnati Reds</span><span class="t-sub">NL Central</span></span></a></td><td class=""><span class="val-bold">75-87</span> <span class="val-dim">(.463)</span></td><td class=""><span class="val-neg">4.11</span></td><td class=""><span class="val-neg">5.10</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:34%"></span></span><span class="bar-num val-neg">-160</span></span></td><td class=""><span class="val-bold">65-97</span> <span class="val-dim">(.403)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+9.8</span></td></tr><tr><td class="col-rank"><span class="rk">29</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/rockies/"><img src="https://www.mlbstatic.com/team-logos/115.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Colorado Rockies</span><span class="t-sub">NL West</span></span></a></td><td class=""><span class="val-bold">58-104</span> <span class="val-dim">(.358)</span></td><td class=""><span class="val-pos">4.64</span></td><td class=""><span class="val-neg">5.83</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:40%"></span></span><span class="bar-num val-neg">-192</span></span></td><td class=""><span class="val-bold">64-98</span> <span class="val-dim">(.397)</span></td><td class=""><span class="val-pos" title="Actual wins minus expected wins">-6.4</span></td></tr><tr><td class="col-rank"><span class="rk">30</span></td><td class="col-team"><a class="team-link" href="/mlb/teams/athletics/"><img src="https://www.mlbstatic.com/team-logos/133.svg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="t-meta"><span class="t-name">Athletics</span><span class="t-sub">AL West</span></span></a></td><td class=""><span class="val-bold">64-98</span> <span class="val-dim">(.395)</span></td><td class=""><span class="">4.31</span></td><td class=""><span class="val-neg">5.78</span></td><td class=""><span class="bar-cell"><span class="bar-track" aria-hidden="true"><span class="bar-mid"></span><span class="bar-fill neg" style="width:50%"></span></span><span class="bar-num val-neg">-238</span></span></td><td class=""><span class="val-bold">60-102</span> <span class="val-dim">(.369)</span></td><td class=""><span class="val-neg" title="Actual wins minus expected wins">+4.2</span></td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
 
-  <h2 style="margin-top:18px">Offense — hot & cold (last 15 days vs season)</h2>
-  <div class="notice legend">
-    <b>How to read this table:</b> the batting line is each team's offense over the <b>last 15 days</b>, alongside
-    its full-season OPS for reference. <b>K%</b> and <b>BB%</b> are strikeout and walk rates over the window.
-    Click any column header to sort. Recent form is signal, not destiny — 15 days is roughly 13 games.
-  </div>
-  <div id="off-filter" style="margin-bottom:8px"></div>
-  <div id="off-status" class="loading">Loading offense trends…</div>
-  <div id="offense"></div>
+  <!-- Interactive Two-Axis Team Map -->
+  <section id="team-map">
+    <div class="sec-head">
+      <div>
+        <h2>Team Map</h2>
+        <p class="sec-sub">Compare all 30 clubs across any two metrics. Lower runs allowed, ERA, and strikeout rate plot higher so the top-right corner is always elite.</p>
+      </div>
+    </div>
+    <div class="map-card">
+      <div class="map-controls">
+        <div class="map-presets" id="map-presets"><button type="button" class="filter-pill active" data-preset="runs">Runs Scored vs Allowed</button><button type="button" class="filter-pill" data-preset="opsera">OPS vs Pitching ERA</button><button type="button" class="filter-pill" data-preset="pyth">Win% vs Pythag</button><button type="button" class="filter-pill" data-preset="power">Power vs Contact</button></div>
+        <div class="map-selects">
+          <label class="axis-field"><span>X</span><select id="ax-x" aria-label="Horizontal axis"><option value="rsg" selected="">Runs scored / g</option><option value="rag">Runs allowed / g</option><option value="ops">Team OPS</option><option value="woba">Team wOBA</option><option value="era">Team ERA</option><option value="whip">Team WHIP</option><option value="win_pct">Actual Win%</option><option value="pyth">Pythagorean Win%</option><option value="slg">Slugging (SLG)</option><option value="k_pct">Batting K%</option><option value="k9">Pitching K/9</option><option value="luck">Luck (± wins)</option></select></label>
+          <label class="axis-field"><span>Y</span><select id="ax-y" aria-label="Vertical axis"><option value="rsg">Runs scored / g</option><option value="rag" selected="">Runs allowed / g</option><option value="ops">Team OPS</option><option value="woba">Team wOBA</option><option value="era">Team ERA</option><option value="whip">Team WHIP</option><option value="win_pct">Actual Win%</option><option value="pyth">Pythagorean Win%</option><option value="slg">Slugging (SLG)</option><option value="k_pct">Batting K%</option><option value="k9">Pitching K/9</option><option value="luck">Luck (± wins)</option></select></label>
+        </div>
+      </div>
+      <div class="map-stage" id="map"><svg viewBox="0 0 1138 540" width="100%" role="img" aria-label="Runs scored / g vs Runs allowed / g team scatter map"><rect x="62" y="40" width="1042" height="448" rx="10" fill="rgba(245,240,232,.46)" stroke="rgba(222,212,194,.9)"></rect><rect x="478.8" y="40" width="625.2" height="174.0" fill="rgba(47,110,74,.055)"></rect><line x1="62.0" y1="40" x2="62.0" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="40.0" x2="1104" y2="40.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="62.0" y="504" text-anchor="middle">3.90</text><text class="map-tick" x="54" y="43.5" text-anchor="end">3.49</text><line x1="322.5" y1="40" x2="322.5" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="152.0" x2="1104" y2="152.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="322.5" y="504" text-anchor="middle">4.26</text><text class="map-tick" x="54" y="155.5" text-anchor="end">4.13</text><line x1="583.0" y1="40" x2="583.0" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="264.0" x2="1104" y2="264.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="583.0" y="504" text-anchor="middle">4.63</text><text class="map-tick" x="54" y="267.5" text-anchor="end">4.77</text><line x1="843.5" y1="40" x2="843.5" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="376.0" x2="1104" y2="376.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="843.5" y="504" text-anchor="middle">4.99</text><text class="map-tick" x="54" y="379.5" text-anchor="end">5.40</text><line x1="1104.0" y1="40" x2="1104.0" y2="488" stroke="rgba(26,37,53,.05)"></line><line x1="62" y1="488.0" x2="1104" y2="488.0" stroke="rgba(26,37,53,.05)"></line><text class="map-tick" x="1104.0" y="504" text-anchor="middle">5.35</text><text class="map-tick" x="54" y="491.5" text-anchor="end">6.04</text><line x1="478.8" y1="40" x2="478.8" y2="488" stroke="rgba(26,37,53,.28)" stroke-dasharray="4 4"></line><line x1="62" y1="214.0" x2="1104" y2="214.0" stroke="rgba(26,37,53,.28)" stroke-dasharray="4 4"></line><text class="map-qd elite" x="1094" y="57" text-anchor="end">Contenders · Score &amp; Prevent</text><text class="map-qd" x="72" y="57" text-anchor="start">Pitching-First</text><text class="map-qd" x="1094" y="479" text-anchor="end">Sluggers · Leaky Staff</text><text class="map-qd" x="72" y="479" text-anchor="start">Rebuilding</text><text class="map-axl" x="583.0" y="530" text-anchor="middle">Runs scored / g →</text><text class="map-axl" x="14" y="264.0" text-anchor="middle" transform="rotate(-90 14 264.0)">Runs allowed / g (lower ↑)</text><line x1="421.3" y1="184.3" x2="418.2" y2="177.3" stroke="rgba(26,37,53,.24)" stroke-width="1"></line><circle cx="421.3" cy="184.3" r="2.3" fill="rgba(26,37,53,.42)"></circle><line x1="428.5" y1="200.0" x2="431.7" y2="207.0" stroke="rgba(26,37,53,.24)" stroke-width="1"></line><circle cx="428.5" cy="200.0" r="2.3" fill="rgba(26,37,53,.42)"></circle><line x1="464.4" y1="233.3" x2="472.5" y2="230.4" stroke="rgba(26,37,53,.24)" stroke-width="1"></line><circle cx="464.4" cy="233.3" r="2.3" fill="rgba(26,37,53,.42)"></circle><line x1="450.1" y1="238.6" x2="442.0" y2="241.5" stroke="rgba(26,37,53,.24)" stroke-width="1"></line><circle cx="450.1" cy="238.6" r="2.3" fill="rgba(26,37,53,.42)"></circle><g class="map-node" data-idx="0" tabindex="0" role="button" aria-label="Milwaukee Brewers"><circle class="node-ring" cx="953.1" cy="96.6" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/158.svg" x="939.1" y="82.6" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="1" tabindex="0" role="button" aria-label="Los Angeles Dodgers"><circle class="node-ring" cx="809.4" cy="77.3" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/119.svg" x="795.4" y="63.3" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="2" tabindex="0" role="button" aria-label="New York Yankees"><circle class="node-ring" cx="559.2" cy="78.2" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/147.svg" x="545.2" y="64.2" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="3" tabindex="0" role="button" aria-label="Chicago Cubs"><circle class="node-ring" cx="1032.1" cy="189.5" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/112.svg" x="1018.1" y="175.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="4" tabindex="0" role="button" aria-label="Atlanta Braves"><circle class="node-ring" cx="549.3" cy="109.8" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/144.svg" x="535.3" y="95.8" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="5" tabindex="0" role="button" aria-label="Tampa Bay Rays"><circle class="node-ring" cx="521.9" cy="131.7" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/139.svg" x="507.9" y="117.7" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="6" tabindex="0" role="button" aria-label="Boston Red Sox"><circle class="node-ring" cx="313.5" cy="89.6" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/111.svg" x="299.5" y="75.6" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="7" tabindex="0" role="button" aria-label="Detroit Tigers"><circle class="node-ring" cx="464.4" cy="132.4" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/116.svg" x="450.4" y="118.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="8" tabindex="0" role="button" aria-label="Chicago White Sox"><circle class="node-ring" cx="701.6" cy="207.0" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/145.svg" x="687.6" y="193.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="9" tabindex="0" role="button" aria-label="San Diego Padres"><circle class="node-ring" cx="464.4" cy="166.0" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/135.svg" x="450.4" y="152.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="10" tabindex="0" role="button" aria-label="Pittsburgh Pirates"><circle class="node-ring" cx="658.5" cy="228.1" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/134.svg" x="644.5" y="214.1" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="11" tabindex="0" role="button" aria-label="Philadelphia Phillies"><circle class="node-ring" cx="418.2" cy="177.3" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/143.svg" x="404.2" y="163.3" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="12" tabindex="0" role="button" aria-label="Cleveland Guardians"><circle class="node-ring" cx="270.4" cy="150.9" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/114.svg" x="256.4" y="136.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="13" tabindex="0" role="button" aria-label="Arizona Diamondbacks"><circle class="node-ring" cx="536.3" cy="219.3" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/109.svg" x="522.3" y="205.3" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="14" tabindex="0" role="button" aria-label="Washington Nationals"><circle class="node-ring" cx="902.8" cy="310.4" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/120.svg" x="888.8" y="296.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="15" tabindex="0" role="button" aria-label="Miami Marlins"><circle class="node-ring" cx="431.7" cy="207.0" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/146.svg" x="417.7" y="193.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="16" tabindex="0" role="button" aria-label="Baltimore Orioles"><circle class="node-ring" cx="472.5" cy="230.4" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/110.svg" x="458.5" y="216.4" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="17" tabindex="0" role="button" aria-label="St. Louis Cardinals"><circle class="node-ring" cx="442.0" cy="241.5" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/138.svg" x="428.0" y="227.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="18" tabindex="0" role="button" aria-label="Houston Astros"><circle class="node-ring" cx="514.7" cy="257.9" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/117.svg" x="500.7" y="243.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="19" tabindex="0" role="button" aria-label="New York Mets"><circle class="node-ring" cx="356.6" cy="219.3" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/121.svg" x="342.6" y="205.3" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="20" tabindex="0" role="button" aria-label="Texas Rangers"><circle class="node-ring" cx="241.7" cy="207.0" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/140.svg" x="227.7" y="193.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="21" tabindex="0" role="button" aria-label="Toronto Blue Jays"><circle class="node-ring" cx="133.9" cy="179.0" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/141.svg" x="119.9" y="165.0" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="22" tabindex="0" role="button" aria-label="Minnesota Twins"><circle class="node-ring" cx="536.3" cy="291.2" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/142.svg" x="522.3" y="277.2" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="23" tabindex="0" role="button" aria-label="Seattle Mariners"><circle class="node-ring" cx="205.7" cy="210.5" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/136.svg" x="191.7" y="196.5" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="24" tabindex="0" role="button" aria-label="San Francisco Giants"><circle class="node-ring" cx="227.3" cy="250.9" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/137.svg" x="213.3" y="236.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="25" tabindex="0" role="button" aria-label="Los Angeles Angels"><circle class="node-ring" cx="162.6" cy="242.1" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/108.svg" x="148.6" y="228.1" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="26" tabindex="0" role="button" aria-label="Kansas City Royals"><circle class="node-ring" cx="320.7" cy="305.2" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/118.svg" x="306.7" y="291.2" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="27" tabindex="0" role="button" aria-label="Cincinnati Reds"><circle class="node-ring" cx="212.9" cy="322.7" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/113.svg" x="198.9" y="308.7" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="28" tabindex="0" role="button" aria-label="Colorado Rockies"><circle class="node-ring" cx="593.8" cy="450.7" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/115.svg" x="579.8" y="436.7" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g><g class="map-node" data-idx="29" tabindex="0" role="button" aria-label="Athletics"><circle class="node-ring" cx="356.6" cy="441.9" r="19.0"></circle><image href="https://www.mlbstatic.com/team-logos/133.svg" x="342.6" y="427.9" width="28" height="28" preserveAspectRatio="xMidYMid meet"></image></g></svg><div class="map-tip" aria-live="polite"></div></div>
+      <div class="map-caption" id="map-caption"><span>Dashed lines mark the league average (<b>4.48</b> · <b>4.48</b>). Top-right shaded corner = best on both axes.</span><span>Hover or tap any logo for exact stats · click to open team page</span></div>
+    </div>
+  </section>
 
-  <h2 style="margin-top:26px">Pitching — hot & cold (last 15 days vs season)</h2>
-  <div class="notice legend">
-    <b>How to read this table:</b> the pitching line is each team's run prevention over the <b>last 15 days</b>,
-    alongside its full-season ERA for reference. <b>K/9</b>, <b>BB/9</b>, and <b>HR/9</b> are rates per nine innings.
-    Click any column header to sort. Lower ERA/WHIP/BB9/HR9 is better pitching; higher K/9 is better.
-  </div>
-  <div id="pitch-filter" style="margin-bottom:8px"></div>
-  <div id="pitch-status" class="loading">Loading pitching trends…</div>
-  <div id="pitching"></div>
+  <!-- Division Standings -->
+  <section id="standings">
+    <div class="sec-head">
+      <div>
+        <h2>Division Standings</h2>
+        <p class="sec-sub">All six MLB divisions with runs scored/allowed per game, run differential, and Pythagorean win rate.</p>
+      </div>
+    </div>
+    <div class="div-grid" id="divs"><div class="div-card"><div class="div-head"><span class="div-title">AL East</span><span class="div-conf">AL</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/mlb/teams/rays/"><img src="https://www.mlbstatic.com/team-logos/139.svg" alt="" loading="lazy"><span class="t-name">Rays</span></a></td><td class="val-bold">98-64</td><td>.605</td><td>4.54</td><td>4.01</td><td class="val-pos">+86</td><td>.557</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/yankees/"><img src="https://www.mlbstatic.com/team-logos/147.svg" alt="" loading="lazy"><span class="t-name">Yankees</span></a></td><td class="val-bold">93-68</td><td>.578</td><td>4.59</td><td>3.73</td><td class="val-pos">+138</td><td>.593</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/red-sox/"><img src="https://www.mlbstatic.com/team-logos/111.svg" alt="" loading="lazy"><span class="t-name">Red Sox</span></a></td><td class="val-bold">87-75</td><td>.537</td><td>4.25</td><td>3.77</td><td class="val-pos">+78</td><td>.555</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/orioles/"><img src="https://www.mlbstatic.com/team-logos/110.svg" alt="" loading="lazy"><span class="t-name">Orioles</span></a></td><td class="val-bold">79-82</td><td>.491</td><td>4.46</td><td>4.59</td><td class="val-neg">-21</td><td>.487</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/blue-jays/"><img src="https://www.mlbstatic.com/team-logos/141.svg" alt="" loading="lazy"><span class="t-name">Blue Jays</span></a></td><td class="val-bold">79-83</td><td>.488</td><td>4.00</td><td>4.28</td><td class="val-neg">-46</td><td>.469</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">AL Central</span><span class="div-conf">AL</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/mlb/teams/guardians/"><img src="https://www.mlbstatic.com/team-logos/114.svg" alt="" loading="lazy"><span class="t-name">Guardians</span></a></td><td class="val-bold">85-77</td><td>.525</td><td>4.19</td><td>4.12</td><td class="val-pos">+11</td><td>.507</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/white-sox/"><img src="https://www.mlbstatic.com/team-logos/145.svg" alt="" loading="lazy"><span class="t-name">White Sox</span></a></td><td class="val-bold">84-78</td><td>.519</td><td>4.79</td><td>4.44</td><td class="val-pos">+56</td><td>.534</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/twins/"><img src="https://www.mlbstatic.com/team-logos/142.svg" alt="" loading="lazy"><span class="t-name">Twins</span></a></td><td class="val-bold">77-85</td><td>.475</td><td>4.56</td><td>4.92</td><td class="val-neg">-58</td><td>.465</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/tigers/"><img src="https://www.mlbstatic.com/team-logos/116.svg" alt="" loading="lazy"><span class="t-name">Tigers</span></a></td><td class="val-bold">76-86</td><td>.469</td><td>4.46</td><td>4.02</td><td class="val-pos">+71</td><td>.547</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/royals/"><img src="https://www.mlbstatic.com/team-logos/118.svg" alt="" loading="lazy"><span class="t-name">Royals</span></a></td><td class="val-bold">69-93</td><td>.426</td><td>4.26</td><td>5.00</td><td class="val-neg">-120</td><td>.427</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">AL West</span><span class="div-conf">AL</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/mlb/teams/astros/"><img src="https://www.mlbstatic.com/team-logos/117.svg" alt="" loading="lazy"><span class="t-name">Astros</span></a></td><td class="val-bold">81-81</td><td>.500</td><td>4.53</td><td>4.73</td><td class="val-neg">-32</td><td>.480</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/rangers/"><img src="https://www.mlbstatic.com/team-logos/140.svg" alt="" loading="lazy"><span class="t-name">Rangers</span></a></td><td class="val-bold">80-82</td><td>.494</td><td>4.15</td><td>4.44</td><td class="val-neg">-46</td><td>.470</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/mariners/"><img src="https://www.mlbstatic.com/team-logos/136.svg" alt="" loading="lazy"><span class="t-name">Mariners</span></a></td><td class="val-bold">76-86</td><td>.469</td><td>4.10</td><td>4.46</td><td class="val-neg">-58</td><td>.462</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/athletics/"><img src="https://www.mlbstatic.com/team-logos/133.svg" alt="" loading="lazy"><span class="t-name">Athletics</span></a></td><td class="val-bold">64-98</td><td>.395</td><td>4.31</td><td>5.78</td><td class="val-neg">-238</td><td>.369</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/angels/"><img src="https://www.mlbstatic.com/team-logos/108.svg" alt="" loading="lazy"><span class="t-name">Angels</span></a></td><td class="val-bold">62-100</td><td>.383</td><td>4.04</td><td>4.64</td><td class="val-neg">-97</td><td>.437</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NL East</span><span class="div-conf">NL</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/mlb/teams/braves/"><img src="https://www.mlbstatic.com/team-logos/144.svg" alt="" loading="lazy"><span class="t-name">Braves</span></a></td><td class="val-bold">94-68</td><td>.580</td><td>4.58</td><td>3.86</td><td class="val-pos">+116</td><td>.577</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/phillies/"><img src="https://www.mlbstatic.com/team-logos/143.svg" alt="" loading="lazy"><span class="t-name">Phillies</span></a></td><td class="val-bold">88-74</td><td>.543</td><td>4.40</td><td>4.31</td><td class="val-pos">+15</td><td>.510</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/marlins/"><img src="https://www.mlbstatic.com/team-logos/146.svg" alt="" loading="lazy"><span class="t-name">Marlins</span></a></td><td class="val-bold">80-82</td><td>.494</td><td>4.41</td><td>4.40</td><td class="val-pos">+3</td><td>.502</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/nationals/"><img src="https://www.mlbstatic.com/team-logos/120.svg" alt="" loading="lazy"><span class="t-name">Nationals</span></a></td><td class="val-bold">77-85</td><td>.475</td><td>5.07</td><td>5.03</td><td class="val-pos">+6</td><td>.503</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/mets/"><img src="https://www.mlbstatic.com/team-logos/121.svg" alt="" loading="lazy"><span class="t-name">Mets</span></a></td><td class="val-bold">74-88</td><td>.457</td><td>4.31</td><td>4.51</td><td class="val-neg">-32</td><td>.480</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NL Central</span><span class="div-conf">NL</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/mlb/teams/brewers/"><img src="https://www.mlbstatic.com/team-logos/158.svg" alt="" loading="lazy"><span class="t-name">Brewers</span></a></td><td class="val-bold">103-59</td><td>.636</td><td>5.14</td><td>3.81</td><td class="val-pos">+214</td><td>.633</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/cubs/"><img src="https://www.mlbstatic.com/team-logos/112.svg" alt="" loading="lazy"><span class="t-name">Cubs</span></a></td><td class="val-bold">89-73</td><td>.549</td><td>5.25</td><td>4.34</td><td class="val-pos">+147</td><td>.586</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/pirates/"><img src="https://www.mlbstatic.com/team-logos/134.svg" alt="" loading="lazy"><span class="t-name">Pirates</span></a></td><td class="val-bold">82-80</td><td>.506</td><td>4.73</td><td>4.56</td><td class="val-pos">+28</td><td>.517</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/cardinals/"><img src="https://www.mlbstatic.com/team-logos/138.svg" alt="" loading="lazy"><span class="t-name">Cardinals</span></a></td><td class="val-bold">77-85</td><td>.475</td><td>4.44</td><td>4.62</td><td class="val-neg">-29</td><td>.482</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/reds/"><img src="https://www.mlbstatic.com/team-logos/113.svg" alt="" loading="lazy"><span class="t-name">Reds</span></a></td><td class="val-bold">75-87</td><td>.463</td><td>4.11</td><td>5.10</td><td class="val-neg">-160</td><td>.403</td></tr></tbody></table></div></div><div class="div-card"><div class="div-head"><span class="div-title">NL West</span><span class="div-conf">NL</span></div><div class="table-scroll"><table class="st compact"><thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead><tbody><tr class="leader"><td class="col-team"><a class="team-link" href="/mlb/teams/dodgers/"><img src="https://www.mlbstatic.com/team-logos/119.svg" alt="" loading="lazy"><span class="t-name">Dodgers</span></a></td><td class="val-bold">100-62</td><td>.617</td><td>4.94</td><td>3.70</td><td class="val-pos">+201</td><td>.629</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/padres/"><img src="https://www.mlbstatic.com/team-logos/135.svg" alt="" loading="lazy"><span class="t-name">Padres</span></a></td><td class="val-bold">91-71</td><td>.562</td><td>4.46</td><td>4.20</td><td class="val-pos">+41</td><td>.527</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/diamondbacks/"><img src="https://www.mlbstatic.com/team-logos/109.svg" alt="" loading="lazy"><span class="t-name">D-backs</span></a></td><td class="val-bold">86-76</td><td>.531</td><td>4.56</td><td>4.51</td><td class="val-pos">+9</td><td>.506</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/giants/"><img src="https://www.mlbstatic.com/team-logos/137.svg" alt="" loading="lazy"><span class="t-name">Giants</span></a></td><td class="val-bold">65-97</td><td>.401</td><td>4.13</td><td>4.69</td><td class="val-neg">-91</td><td>.442</td></tr><tr class=""><td class="col-team"><a class="team-link" href="/mlb/teams/rockies/"><img src="https://www.mlbstatic.com/team-logos/115.svg" alt="" loading="lazy"><span class="t-name">Rockies</span></a></td><td class="val-bold">58-104</td><td>.358</td><td>4.64</td><td>5.83</td><td class="val-neg">-192</td><td>.397</td></tr></tbody></table></div></div></div>
+  </section>
 
-  <h2 style="margin-top:26px">Standings & run environment</h2>
-
-  <div class="notice legend">
-    <b>How to read this table:</b> <b>RS/G</b> is offense (runs scored per game) and <b>RA/G</b> is defense + pitching
-    (runs allowed per game) — green means top-10 in MLB, red means bottom-10. <b>Expected W-L</b> is what a team's record
-    "should" be based on run differential (Pythagorean method) — it predicts the rest of the season better than the real
-    record does. <b>± Wins</b> compares reality to that expectation: a team at <span class="neg-text">+4</span> has won 4
-    more games than its runs justify (often wins in close games — likely to cool off), while
-    <span class="pos-text">−4</span> means the team is better than its record looks — sometimes a buying opportunity.
-  </div>
-
-  <div id="status" class="loading">Loading standings…</div>
-  <div id="standings"></div>
-
-  <h2 style="margin-top:26px">Situational Trends — Leo's Angles</h2>
-  <div class="notice legend">
-    <b>How to read this:</b> these splits come from Leo's own graded-lean ledger (every model lean, official or
-    not) crossed against real team form from the standings above. It's a mirror on the model's own tendencies, not a
-    market trend claim.
-  </div>
-  <div id="situational"><div class="dim small">Waiting on Leo's ledger and standings to finish loading…</div></div>
+  <div data-leo-cta="" data-filled="1"><p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p></div>
+  <p class="data-note">Official team statistics from the MLB Stats API. Pythagorean win% uses the 1.83 exponent; Luck (±W) measures actual wins minus expected wins from run differential.</p>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script>
+
+<footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
+<script src="/js/app.js"></script>
+<script src="/js/leo-cta.js"></script>
+<script src="/js/stats-kit.js"></script>
 <script>
-renderNav("/stats/"); renderFooter();
+renderNav("/stats/");
+renderFooter();
 
-const season = new Date().getMonth() >= 2 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+const { esc, ratingBar, signed, renderTeamMap } = window.LeoStats;
+async function tryJson(u){try{const r=await fetch(u,{cache:"no-store"});return r.ok?await r.json():null;}catch(e){return null;}}
 
-// ---------- Offense trends (last 15 days vs season) ----------
-const OFF_DAYS = 15;
-function f3(v){ return isFinite(v) ? v.toFixed(3).replace(/^0/, "") : "—"; }
-// wOBA linear weights -- must match Leo daily engine's
-// fetchOffense30() and Leo daily engine's wobaOf() exactly
-// (kept in sync manually across all three).
-const WOBA_W = { bb: 0.69, hbp: 0.72, "1b": 0.89, "2b": 1.27, "3b": 1.62, hr: 2.10 };
-function wobaOf(st) {
-  if (!st) return null;
-  const n = k => { const v = Number(st[k]); return Number.isFinite(v) ? v : 0; };
-  const singles = n("hits") - n("doubles") - n("triples") - n("homeRuns");
-  const ubb = n("baseOnBalls") - n("intentionalWalks");
-  const num = WOBA_W.bb * ubb + WOBA_W.hbp * n("hitByPitch") + WOBA_W["1b"] * singles
-    + WOBA_W["2b"] * n("doubles") + WOBA_W["3b"] * n("triples") + WOBA_W.hr * n("homeRuns");
-  const den = n("atBats") + n("baseOnBalls") - n("intentionalWalks") + n("sacFlies") + n("hitByPitch");
-  return den > 0 ? num / den : null;
+const SLUG_MAP = { "d-backs": "diamondbacks" };
+function teamSlug(t) {
+  const base = String(t.short || t.name.split(" ").pop()).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return SLUG_MAP[base] || base;
 }
-// 2026-08-08: hot/cold threshold switched from OPS (0.03) to wOBA (Lynold's
-// call, system-wide, DEC-20260808-05). wOBA's spread runs roughly a third of
-// OPS's, so 0.03 scales to ~0.01; using 0.008 to match the wOBA hot/cold
-// threshold already established on the matchup page (generate-matchup-pages.js,
-// scripts/lib/matchup-copy-core.js), so "hot" means the same thing everywhere.
-const WOBA_HOT = 0.008;
-function wobaTier(v) { if(!Number.isFinite(v))return null;
-  if(v>=.360)return{t:"elite",cls:"pos-text"}; if(v>=.340)return{t:"great",cls:"pos-text"}; if(v>=.325)return{t:"good",cls:"pos-text"};
-  if(v>=.310)return{t:"average",cls:""}; if(v>=.295)return{t:"below avg",cls:"neg-text"}; if(v>=.280)return{t:"poor",cls:"neg-text"}; return{t:"very poor",cls:"neg-text"}; }
-let offRows = [], offSort = { key: "ops", dir: -1 };
-let offFilter = new Set(); // team names; empty = show all
-let offFetchedAt = null;
+const teamUrl  = t => "/mlb/teams/" + teamSlug(t) + "/";
+const teamLogo = id => "https://www.mlbstatic.com/team-logos/" + encodeURIComponent(id) + ".svg";
+const f3 = v => Number.isFinite(v) ? v.toFixed(3).replace(/^0/, "") : "—";
+const f2 = v => Number.isFinite(v) ? v.toFixed(2) : "—";
 
-function shortTeam(name) {
-  // "New York Yankees" -> "Yankees", "Boston Red Sox" -> "Red Sox", "Toronto Blue Jays" -> "Blue Jays"
-  const two = ["Red Sox", "White Sox", "Blue Jays"];
-  for (const t of two) if (name.endsWith(t)) return t;
-  return name.split(" ").pop();
-}
-function renderOffFilter() {
-  const el = document.getElementById("off-filter");
-  if (!el || !offRows.length) return;
-  const teams = [...offRows].sort((a, b) => shortTeam(a.team).localeCompare(shortTeam(b.team)));
-  el.innerHTML = `<div class="small dim" style="margin-bottom:4px">Compare teams — tap as many as you want${offFilter.size ? ` · showing ${offFilter.size} · ` : ""}${offFilter.size ? '<a style="cursor:pointer;color:var(--accent2);font-weight:700" onclick="offFilter.clear();renderOffFilter();renderOffense()">clear</a>' : ""}${offFilter.size === 2 ? `<button class="cmp-btn" onclick="comparePanel()">⚔ Compare these two</button>` : ""}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:5px">
-      <span class="fpill ${offFilter.size ? "" : "on"}" onclick="offFilter.clear();renderOffFilter();renderOffense()">All</span>
-      ${teams.map((t, i) => `<span class="fpill ${offFilter.has(t.team) ? "on" : ""}" onclick="toggleTeam(${i})" data-team="${escapeHtml(t.team)}">${escapeHtml(shortTeam(t.team))}</span>`).join("")}
-    </div>`;
-}
-function toggleTeam(i) {
-  const pills = document.querySelectorAll("#off-filter .fpill[data-team]");
-  const name = pills[i] && pills[i].dataset.team;
-  if (!name) return;
-  if (offFilter.has(name)) offFilter.delete(name); else offFilter.add(name);
-  renderOffFilter(); renderOffense();
-}
+const AXES = {
+  rsg:     { key: "rsg",     label: "Runs scored / g",   fmt: v => v.toFixed(2), invert: false },
+  rag:     { key: "rag",     label: "Runs allowed / g",  fmt: v => v.toFixed(2), invert: true  },
+  ops:     { key: "ops",     label: "Team OPS",          fmt: v => f3(v),        invert: false },
+  woba:    { key: "woba",    label: "Team wOBA",         fmt: v => f3(v),        invert: false },
+  era:     { key: "era",     label: "Team ERA",          fmt: v => v.toFixed(2), invert: true  },
+  whip:    { key: "whip",    label: "Team WHIP",         fmt: v => v.toFixed(2), invert: true  },
+  win_pct: { key: "win_pct", label: "Actual Win%",       fmt: v => f3(v),        invert: false },
+  pyth:    { key: "pyth",    label: "Pythagorean Win%",  fmt: v => f3(v),        invert: false },
+  slg:     { key: "slg",     label: "Slugging (SLG)",    fmt: v => f3(v),        invert: false },
+  k_pct:   { key: "k_pct",   label: "Batting K%",        fmt: v => v.toFixed(1) + "%", invert: true },
+  k9:      { key: "k9",      label: "Pitching K/9",      fmt: v => v.toFixed(1), invert: false },
+  luck:    { key: "luck",    label: "Luck (± wins)",     fmt: v => signed(v, 1), invert: true  }
+};
 
-const OFF_CACHE_KEY = "lydia-offense-v1";
-async function loadOffense() {
-  const el = document.getElementById("offense");
-  const status = document.getElementById("off-status");
-  // paint instantly from the last good copy
-  try {
-    const c = JSON.parse(localStorage.getItem(OFF_CACHE_KEY));
-    if (c && Array.isArray(c.rows) && c.rows.length) {
-      offRows = c.rows;
-      offFetchedAt = c.t || null;
-      status.textContent = "Updating…";
-      renderOffFilter(); renderOffense(); buildStories();
-    }
-  } catch (e) {}
-  try {
-    const end = new Date(), start = new Date(Date.now() - OFF_DAYS * 86400000);
-    const fmt = d => d.toISOString().slice(0, 10);
-    const base = "https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=hitting&season=" + season;
-    const [seasonRes, rangeRes] = await Promise.all([
-      fetch(base + "&stats=season"),
-      fetch(base + "&stats=byDateRange&startDate=" + fmt(start) + "&endDate=" + fmt(end))
-    ]);
-    if (!seasonRes.ok || !rangeRes.ok) throw new Error("MLB API unavailable");
-    const seasonSplits = (await seasonRes.json()).stats[0].splits;
-    const rangeSplits = (await rangeRes.json()).stats[0].splits;
-    const seasonBy = {};
-    _winCache[0] = _winCache[0] || {};
-    for (const t of seasonSplits) {
-      seasonBy[t.team.id] = t.stat;
-      _nameToId[t.team.name] = t.team.id;
-      const st = t.stat, pa = Number(st.plateAppearances) || 0;
-      _winCache[0][t.team.id] = { g: Number(st.gamesPlayed) || 0, avg: Number(st.avg), ops: Number(st.ops), rpg: st.gamesPlayed ? (Number(st.runs) || 0) / Number(st.gamesPlayed) : null, kPct: pa ? (Number(st.strikeOuts) || 0) / pa : null, slg: Number(st.slg), woba: wobaOf(st) };
-    }
+const PRESETS = [
+  { id: "runs",   label: "Runs Scored vs Allowed", x: "rsg",     y: "rag",   q: ["Contenders · Score & Prevent", "Pitching-First", "Sluggers · Leaky Staff", "Rebuilding"] },
+  { id: "opsera", label: "OPS vs Pitching ERA",    x: "ops",     y: "era",   q: ["Complete Clubs", "Elite Arms", "Lineup-Driven", "Bottom Tier"] },
+  { id: "pyth",   label: "Win% vs Pythag",         x: "win_pct", y: "pyth",  q: ["Legit Contenders", "Unlucky · Better Than Rec", "Lucky · Outrunning Diff", "Bottom Tier"] },
+  { id: "power",  label: "Power vs Contact",       x: "slg",     y: "k_pct", q: ["Power + Contact", "Contact-First", "Three True Outcomes", "Weak Contact"] }
+];
 
-    offRows = rangeSplits.map(t => {
-      const r = t.stat, sn = seasonBy[t.team.id] || {};
-      const pa = Number(r.plateAppearances) || 0;
-      const woba = wobaOf(r), seasonWoba = wobaOf(sn);
-      return {
-        team: t.team.name,
-        g: Number(r.gamesPlayed) || 0,
-        avg: Number(r.avg), obp: Number(r.obp), slg: Number(r.slg), ops: Number(r.ops),
-        seasonOps: Number(sn.ops),
-        // Added 2026-08-08 for the wOBA columns and the hot/cold classifier
-        // (DEC-20260808-05). woba/seasonWoba computed from the same raw stat
-        // objects already fetched above -- no extra network calls.
-        woba: woba, seasonWoba: seasonWoba,
-        deltaWoba: (Number.isFinite(woba) && Number.isFinite(seasonWoba)) ? (woba - seasonWoba) : null,
-        hr: Number(r.homeRuns) || 0,
-        rpg: r.gamesPlayed ? (Number(r.runs) || 0) / Number(r.gamesPlayed) : 0,
-        kPct: pa ? (Number(r.strikeOuts) || 0) / pa : 0,
-        bbPct: pa ? (Number(r.baseOnBalls) || 0) / pa : 0
-      };
-    }).filter(r => r.g > 0 && isFinite(r.ops) && isFinite(r.seasonOps));
-
-    if (status.parentNode) status.remove();
-    offFetchedAt = Date.now();
-    try { localStorage.setItem(OFF_CACHE_KEY, JSON.stringify({ t: offFetchedAt, rows: offRows })); } catch (e) {}
-    renderOffFilter();
-    renderOffense();
-    buildStories();
-    initMapControls();
-  } catch (e) {
-    if (offRows.length) { status.textContent = "MLB stats feed didn\u2019t respond — showing your last saved copy (timestamp under the table)."; }
-    else status.textContent = "Offense trends unavailable right now — MLB stats API did not respond.";
+const VIEWS = {
+  overview: {
+    defaultSort: { key: "rank", dir: 1 },
+    cols: [
+      { k: "rank",    label: "#",          cls: "col-rank", defaultDir: 1 },
+      { k: "name",    label: "Team",       cls: "col-team", defaultDir: 1 },
+      { k: "win_pct", label: "W-L",        defaultDir: -1 },
+      { k: "rsg",     label: "RS/G",       defaultDir: -1 },
+      { k: "rag",     label: "RA/G",       defaultDir: 1  },
+      { k: "diff",    label: "Run Diff",   defaultDir: -1 },
+      { k: "pyth",    label: "Pythag W-L", defaultDir: -1 },
+      { k: "luck",    label: "Luck ±W",    defaultDir: 1  }
+    ]
+  },
+  offense: {
+    defaultSort: { key: "ops", dir: -1 },
+    cols: [
+      { k: "rank",   label: "#",    cls: "col-rank", defaultDir: 1 },
+      { k: "name",   label: "Team", cls: "col-team", defaultDir: 1 },
+      { k: "avg",    label: "AVG",  defaultDir: -1 },
+      { k: "obp",    label: "OBP",  defaultDir: -1 },
+      { k: "slg",    label: "SLG",  defaultDir: -1 },
+      { k: "ops",    label: "OPS",  defaultDir: -1 },
+      { k: "woba",   label: "wOBA", defaultDir: -1 },
+      { k: "rsg",    label: "R/G",  defaultDir: -1 },
+      { k: "hr",     label: "HR",   defaultDir: -1 },
+      { k: "k_pct",  label: "K%",   defaultDir: 1  },
+      { k: "bb_pct", label: "BB%",  defaultDir: -1 }
+    ]
+  },
+  pitching: {
+    defaultSort: { key: "era", dir: 1 },
+    cols: [
+      { k: "rank",  label: "#",    cls: "col-rank", defaultDir: 1 },
+      { k: "name",  label: "Team", cls: "col-team", defaultDir: 1 },
+      { k: "era",   label: "ERA",  defaultDir: 1  },
+      { k: "whip",  label: "WHIP", defaultDir: 1  },
+      { k: "k9",    label: "K/9",  defaultDir: -1 },
+      { k: "bb9",   label: "BB/9", defaultDir: 1  },
+      { k: "hr9",   label: "HR/9", defaultDir: 1  },
+      { k: "rag",   label: "RA/G", defaultDir: 1  },
+      { k: "saves", label: "SV",   defaultDir: -1 }
+    ]
   }
+};
+
+let T = [], META = null, activeView = "overview", activeLg = "ALL", searchQuery = "";
+let sortState = { key: "rank", dir: 1 };
+let axX = "rsg", axY = "rag", activePreset = "runs";
+
+function wobaOf(s) {
+  if (!s) return null;
+  const bb = (+s.baseOnBalls||0) - (+s.intentionalWalks||0), hbp = +s.hitByPitch||0;
+  const h = +s.hits||0, d2 = +s.doubles||0, d3 = +s.triples||0, hr = +s.homeRuns||0, s1 = h - d2 - d3 - hr;
+  const denom = (+s.atBats||0) + bb + (+s.sacFlies||0) + hbp;
+  return denom ? +((0.69*bb + 0.72*hbp + 0.89*s1 + 1.27*d2 + 1.62*d3 + 2.10*hr) / denom).toFixed(3) : null;
 }
+function ipNum(ip) { if (!ip) return 0; const [w, f] = String(ip).split("."); return (+w||0) + (+f||0)/3; }
 
-/* Tier labels — translate the decimals into weight classes (team-level calibration) */
-function tierChip(t){ return t ? ` <span class="tier ${t.cls}">${t.t}</span>` : ""; }
-function avgTier(v){ if(!Number.isFinite(v))return null;
-  if(v>=.280)return{t:"elite",cls:"pos-text"}; if(v>=.265)return{t:"great",cls:"pos-text"}; if(v>=.252)return{t:"above avg",cls:"pos-text"};
-  if(v>=.240)return{t:"average",cls:""}; if(v>=.228)return{t:"below avg",cls:"neg-text"}; return{t:"poor",cls:"neg-text"}; }
-function obpTier(v){ if(!Number.isFinite(v))return null;
-  if(v>=.345)return{t:"elite",cls:"pos-text"}; if(v>=.330)return{t:"good",cls:"pos-text"}; if(v>=.318)return{t:"average",cls:""};
-  if(v>=.305)return{t:"below avg",cls:"neg-text"}; return{t:"poor",cls:"neg-text"}; }
-function slgTier(v){ if(!Number.isFinite(v))return null;
-  if(v>=.480)return{t:"elite power",cls:"pos-text"}; if(v>=.445)return{t:"great power",cls:"pos-text"}; if(v>=.420)return{t:"good",cls:"pos-text"};
-  if(v>=.395)return{t:"average",cls:""}; if(v>=.375)return{t:"below avg",cls:"neg-text"}; return{t:"poor",cls:"neg-text"}; }
-function opsTier(v){ if(!Number.isFinite(v))return null;
-  if(v>=.900)return{t:"elite",cls:"pos-text"}; if(v>=.850)return{t:"great",cls:"pos-text"}; if(v>=.800)return{t:"good",cls:"pos-text"};
-  if(v>=.750)return{t:"average",cls:""}; if(v>=.700)return{t:"below avg",cls:"neg-text"}; if(v>=.640)return{t:"poor",cls:"neg-text"}; return{t:"very poor",cls:"neg-text"}; }
-function kTier(v){ if(!Number.isFinite(v))return null;
-  if(v<.19)return{t:"great contact",cls:"pos-text"}; if(v<.215)return{t:"good contact",cls:"pos-text"}; if(v<.24)return{t:"average",cls:""};
-  if(v<.27)return{t:"high strikeouts",cls:"neg-text"}; return{t:"very high strikeouts",cls:"neg-text"}; }
-function rpgTier(v){ if(!Number.isFinite(v))return null;
-  if(v>=5.5)return{t:"high scoring",cls:"pos-text"}; if(v>=4.8)return{t:"above avg",cls:"pos-text"}; if(v>=4.2)return{t:"average",cls:""};
-  if(v>=3.6)return{t:"below avg",cls:"neg-text"}; return{t:"low scoring",cls:"neg-text"}; }
-
-function renderOffense() {
-  const el = document.getElementById("offense");
-  const pool = offFilter.size ? offRows.filter(r => offFilter.has(r.team)) : offRows;
-  const rows = [...pool].sort((a, b) => (a[offSort.key] < b[offSort.key] ? 1 : -1) * offSort.dir * -1);
-  const cols = [
-    ["team", "Team", "Team name"],
-    ["g", "G", "Games in the last " + OFF_DAYS + " days"],
-    ["avg", "AVG", "Batting average, last " + OFF_DAYS + " days"],
-    ["obp", "OBP", "On-base percentage, last " + OFF_DAYS + " days"],
-    ["slg", "SLG", "Slugging, last " + OFF_DAYS + " days"],
-    ["ops", "OPS", "OPS, last " + OFF_DAYS + " days"],
-    ["seasonOps", "Season OPS", "Full-season OPS baseline"],
-    ["woba", "wOBA", "wOBA, last " + OFF_DAYS + " days -- linear weights, the better proxy for actual run scoring"],
-    ["seasonWoba", "Season wOBA", "Full-season wOBA baseline"],
-    ["deltaWoba", "wOBA Δ", "Last " + OFF_DAYS + " days minus season wOBA -- this is Leo's hot/cold/steady read"],
-    ["rpg", "R/G", "Runs per game over the window"],
-    ["hr", "HR", "Home runs over the window"],
-    ["kPct", "K%", "Strikeout rate over the window (lower is better)"],
-    ["bbPct", "BB%", "Walk rate over the window"]
-  ];
-
-  const body = rows.map(r => {
-    return `<tr>
-      <td class="team-cell" onclick="teamPanel('${r.team.replace(/'/g, "\\'")}')">${escapeHtml(r.team)}</td>
-      <td class="num">${r.g}</td>
-      <td class="num"><b>${f3(r.avg)}</b>${tierChip(avgTier(r.avg))}</td>
-      <td class="num"><b>${f3(r.obp)}</b>${tierChip(obpTier(r.obp))}</td>
-      <td class="num"><b>${f3(r.slg)}</b>${tierChip(slgTier(r.slg))}</td>
-      <td class="num"><b>${f3(r.ops)}</b>${tierChip(opsTier(r.ops))}</td>
-      <td class="num dim">${f3(r.seasonOps)}</td>
-      <td class="num"><b>${f3(r.woba)}</b>${tierChip(wobaTier(r.woba))}</td>
-      <td class="num dim">${f3(r.seasonWoba)}</td>
-      <td class="num ${Number.isFinite(r.deltaWoba) ? (r.deltaWoba >= WOBA_HOT ? "pos-text" : r.deltaWoba <= -WOBA_HOT ? "neg-text" : "") : ""}">${Number.isFinite(r.deltaWoba) ? (r.deltaWoba >= 0 ? "+" : "") + f3(r.deltaWoba) : "—"}${Number.isFinite(r.deltaWoba) ? (r.deltaWoba >= WOBA_HOT ? " 🔥" : r.deltaWoba <= -WOBA_HOT ? " 🧊" : "") : ""}</td>
-      <td class="num">${r.rpg.toFixed(1)}${tierChip(rpgTier(r.rpg))}</td>
-      <td class="num">${r.hr}</td>
-      <td class="num">${(r.kPct * 100).toFixed(1)}%${tierChip(kTier(r.kPct))}</td>
-      <td class="num">${(r.bbPct * 100).toFixed(1)}%</td>
-    </tr>`;
-  }).join("");
-  const age = offFetchedAt ? `<div class="small dim" style="margin:4px 2px 6px">Batting data as of ${new Date(offFetchedAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} — MLB finalizes hitting stats shortly after each game ends; reload to refresh.</div>` : "";
-  el.innerHTML = age + `<div class="card game-card"><table>
-    <thead><tr>${cols.map(c =>
-      `<th class="${c[0] === "team" ? "" : "num"}" style="cursor:pointer" title="${c[2]}" onclick="sortOffense('${c[0]}')">${c[1]}${offSort.key === c[0] ? (offSort.dir === -1 ? " ▾" : " ▴") : ""}</th>`
-    ).join("")}</tr></thead>
-    <tbody>${body}</tbody>
-  </table></div>`;
-}
-
-/* ---- Storylines: the things a scanning eye misses in the tables ---- */
-function buildStories() {
-  try { buildStoriesInner(); } catch (e) { console.warn("stories skipped:", e.message); }
-}
-function buildStoriesInner() {
-  const el = document.getElementById("stories");
-  if (!el || !window._standRows || !offRows.length) return;
-  const stories = [];
-  const st = window._standRows;
-
-  // streaks — longest active W and L runs
-  const parseStreak = s => { const m = /^([WL])(\d+)$/.exec(s || ""); return m ? { t: m[1], n: Number(m[2]) } : null; };
-  const streaks = st.map(t => ({ ...t, sk: parseStreak(t.streak) })).filter(t => t.sk);
-  const bestW = streaks.filter(t => t.sk.t === "W").sort((a, b) => b.sk.n - a.sk.n)[0];
-  const bestL = streaks.filter(t => t.sk.t === "L").sort((a, b) => b.sk.n - a.sk.n)[0];
-  if (bestW && bestW.sk.n >= 4) stories.push(`<b class="pos-text">${escapeHtml(bestW.name)}</b> have won <b>${bestW.sk.n} straight</b>${bestW.l10 ? ` (${bestW.l10} L10)` : ""} — the market chases streaks like this, which is usually when the price stops being fair.`);
-  if (bestL && bestL.sk.n >= 4) stories.push(`<b class="neg-text">${escapeHtml(bestL.name)}</b> have dropped <b>${bestL.sk.n} in a row</b>${bestL.l10 ? ` (${bestL.l10} L10)` : ""} — everything they touch is priced with that in mind now.`);
-  const awful = st.filter(t => t.l10w !== null && t.l10w <= 1)[0];
-  if (awful && (!bestL || awful.name !== bestL.name)) stories.push(`<b class="neg-text">${escapeHtml(awful.name)}</b> are ${awful.l10} over their last ten.`);
-
-  // luck — biggest gap between record and run differential
-  const lucky = [...st].filter(t => t.luck !== null).sort((a, b) => b.luck - a.luck)[0];
-  const unlucky = [...st].filter(t => t.luck !== null).sort((a, b) => a.luck - b.luck)[0];
-  if (lucky && lucky.luck >= 4) stories.push(`<b>${escapeHtml(lucky.name)}</b> have won ~${lucky.luck.toFixed(0)} more games than their run differential justifies — the record flatters them.`);
-  if (unlucky && unlucky.luck <= -4) stories.push(`<b>${escapeHtml(unlucky.name)}</b> are ~${Math.abs(unlucky.luck).toFixed(0)} wins WORSE than their runs say they should be — better team than the standings show.`);
-
-  el.innerHTML = stories.length ? `<div class="card" style="margin-top:16px">
-    <h3 style="margin-top:0">📌 Storylines today</h3>
-    ${stories.map(x => `<div class="exline" style="display:block">${x}</div>`).join("")}
-  </div>` : "";
-}
-
-function sortOffense(key) {
-  offSort = { key, dir: offSort.key === key ? -offSort.dir : -1 };
-  renderOffense();
-}
-
-/* ================= Leo's own record (calibration_model_log.csv) ================= */
-// Same ledger the Learning Dashboard reads (learning/index.html) -- this page
-// only needs date/matchup/model_side/status/model_prob/result, so it parses
-// the CSV itself rather than pulling in that page's larger buildMoneyline()
-// pipeline (drivers, shadow-model join, confidence report) which this page
-// has no use for.
-let ownRows = [], ownScope = "official"; // "official" = published picks only, "all" = every graded model lean
-let ownFetchedAt = null;
-function splitCsvLine(l) { const c = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { c.push(cur); cur = ""; } else cur += ch; } c.push(cur); return c; }
-function parseOwnCSV(t) { if (!t) return []; const l = t.trim().split(/\r?\n/); if (l.length < 2) return []; const h = splitCsvLine(l[0]); return l.slice(1).map(x => { const c = splitCsvLine(x); const o = {}; h.forEach((k, i) => o[k] = c[i]); return o; }); }
-const homeOfMatchup = m => { const p = String(m || "").split(" @ "); return p.length === 2 ? p[1] : ""; };
-function dkeyOwn(d) { const m = String(d || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m ? Number(m[3]) * 10000 + Number(m[1]) * 100 + Number(m[2]) : 0; }
-// Same slug scheme as Leo daily engine's matchupSlug() --
-// away-vs-home-prediction-odds-YYYY-MM-DD -- so links land on the real page.
-function slugify(v) { return String(v || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
-function ownMatchupUrl(r) {
-  const parts = String(r.matchup || "").split(" @ ");
-  if (parts.length !== 2) return null;
-  const dm = String(r.date || "").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (!dm) return null;
-  const iso = `${dm[3]}-${dm[1].padStart(2, "0")}-${dm[2].padStart(2, "0")}`;
-  return `/mlb/${slugify(shortTeam(parts[0]))}-vs-${slugify(shortTeam(parts[1]))}-prediction-odds-${iso}/`;
-}
-// The specific games behind a team's Leo record -- used by teamPanel() so
-// clicking a team from "Leo's own record" or "Teams Leo leans on most"
-// shows the actual picks, not just the tally. Newest first.
-function ownGamesFor(name) {
-  return (ownRows || []).filter(r => r.side === name).sort((a, b) => dkeyOwn(b.date) - dkeyOwn(a.date));
-}
-
-const OWN_CACHE_KEY = "lydia-own-record-v1";
-async function loadOwnRecord() {
-  const status = document.getElementById("own-status");
-  try {
-    const c = JSON.parse(localStorage.getItem(OWN_CACHE_KEY));
-    if (c && Array.isArray(c.rows) && c.rows.length) { ownRows = c.rows; ownFetchedAt = c.t || null; status.textContent = "Updating…"; renderOwnRecord(); }
-  } catch (e) {}
-  try {
-    const res = await fetch("/data/calibration/calibration_model_log.csv?v=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const parsed = parseOwnCSV(await res.text());
-    ownRows = parsed.map(r => ({
-      date: r.date, gamePk: r.gamePk, matchup: r.matchup, side: r.model_side || "", status: r.status,
-      modelProb: r.model_prob === "" || r.model_prob == null ? null : Number(r.model_prob),
-      won: r.result === "W" ? 1 : (r.result === "L" ? 0 : null)
-    })).filter(r => r.won !== null && r.side); // only graded, resolved leans with a side
-    if (status.parentNode) status.remove();
-    ownFetchedAt = Date.now();
-    try { localStorage.setItem(OWN_CACHE_KEY, JSON.stringify({ t: ownFetchedAt, rows: ownRows })); } catch (e) {}
-    renderOwnRecord();
-    renderSituational();
-  } catch (e) {
-    if (ownRows.length) status.textContent = "Leo's ledger didn\u2019t respond — showing your last saved copy.";
-    else status.textContent = "Leo's own record isn't available right now.";
-  }
-}
-function ownPool() { return ownScope === "official" ? ownRows.filter(r => r.status === "official_pick") : ownRows; }
-function setOwnScope(s) { ownScope = s; renderOwnRecord(); }
-function renderOwnRecord() {
-  const el = document.getElementById("own-record");
-  const filterEl = document.getElementById("own-filter");
-  if (!el || !filterEl) return;
-  const pool = ownPool();
-  const w = pool.filter(r => r.won === 1).length, n = pool.length, l = n - w;
-  const byTeam = new Map();
-  for (const r of pool) { if (!byTeam.has(r.side)) byTeam.set(r.side, { team: r.side, w: 0, l: 0 }); const t = byTeam.get(r.side); if (r.won === 1) t.w++; else t.l++; }
-  const teamRows = [...byTeam.values()].map(t => ({ ...t, n: t.w + t.l, pct: t.w / (t.w + t.l) })).sort((a, b) => b.n - a.n || b.pct - a.pct);
-  const age = ownFetchedAt ? `<div class="small dim" style="margin:4px 2px 6px">Ledger as of ${new Date(ownFetchedAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.</div>` : "";
-  filterEl.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap">
-    <span class="fpill ${ownScope === "official" ? "on" : ""}" onclick="setOwnScope('official')">Official picks only</span>
-    <span class="fpill ${ownScope === "all" ? "on" : ""}" onclick="setOwnScope('all')">Every graded model lean</span>
-  </div>`;
-  el.innerHTML = age + `<div class="card" style="display:flex;gap:22px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px">
-    <div><div class="dim small">Record</div><div style="font-size:1.6rem;font-weight:800">${w}-${l}</div></div>
-    <div><div class="dim small">Win%</div><div style="font-size:1.6rem;font-weight:800" class="${n && w / n >= 0.5 ? "pos-text" : "neg-text"}">${n ? (w / n * 100).toFixed(1) + "%" : "—"}</div></div>
-    <div><div class="dim small">Graded picks</div><div style="font-size:1.6rem;font-weight:800">${n}</div></div>
-  </div>
-  <div class="card game-card"><table>
-    <thead><tr><th>Team</th><th class="num">n</th><th class="num">Record</th><th class="num">Win%</th></tr></thead>
-    <tbody>${teamRows.map(t => `<tr><td class="team-cell" onclick="teamPanel('${t.team.replace(/'/g, "\\'")}')">${escapeHtml(t.team)}</td><td class="num">${t.n}</td><td class="num">${t.w}-${t.l}</td><td class="num ${t.pct >= 0.5 ? "pos-text" : "neg-text"}">${(t.pct * 100).toFixed(0)}%</td></tr>`).join("") || `<tr><td colspan="4" class="dim">No graded picks in this scope yet.</td></tr>`}</tbody>
-  </table></div>`;
-}
-
-/* ---- Situational trends: Leo's own angles, crossed with real team form ---- */
-function renderSituational() {
-  const el = document.getElementById("situational");
-  if (!el || !ownRows.length || !window._standRows) return; // needs both the ledger and standings loaded
-  const pool = ownRows; // every graded lean -- official-only is too thin a sample to split further
-  const rec = rs => { const w = rs.filter(r => r.won === 1).length, n = rs.length; return { w, l: n - w, n, pct: n ? w / n : null }; };
-  const home = pool.filter(r => r.matchup && r.side === homeOfMatchup(r.matchup));
-  const road = pool.filter(r => r.matchup && homeOfMatchup(r.matchup) && r.side !== homeOfMatchup(r.matchup));
-  const highConf = pool.filter(r => r.modelProb !== null && r.modelProb >= 0.60);
-  const closeCall = pool.filter(r => r.modelProb !== null && r.modelProb < 0.60);
-  const rHome = rec(home), rRoad = rec(road), rHigh = rec(highConf), rClose = rec(closeCall);
-
-  const sorted = [...pool].sort((a, b) => dkeyOwn(b.date) - dkeyOwn(a.date));
-  let streak = 0, streakType = null;
-  for (const r of sorted) { if (streakType === null) { streakType = r.won; streak = 1; } else if (r.won === streakType) streak++; else break; }
-  const streakLine = streak >= 3 ? `<div class="notice ${streakType === 1 ? "" : "warn"}" style="margin-bottom:12px">Leo's model is on a <b>${streak}-${streakType === 1 ? "win" : "loss"} streak</b> across its most recent graded leans.</div>` : "";
-
-  const angle = (label, r, note) => `<tr><td>${label}</td><td class="num">${r.n}</td><td class="num">${r.w}-${r.l}</td><td class="num ${r.pct != null && r.pct >= 0.5 ? "pos-text" : r.pct != null ? "neg-text" : ""}">${r.pct != null ? (r.pct * 100).toFixed(0) + "%" : "—"}</td><td class="dim small">${note}</td></tr>`;
-
-  const byTeam = new Map();
-  for (const r of pool) { if (!byTeam.has(r.side)) byTeam.set(r.side, []); byTeam.get(r.side).push(r); }
-  const teamAngles = [...byTeam.entries()].map(([team, rs]) => {
-    const rr = rec(rs);
-    const real = window._standRows.find(x => x.name === team) || {};
-    return { team, ...rr, streak: real.streak || "—", l10: real.l10 || "—" };
-  }).filter(t => t.n >= 3).sort((a, b) => b.n - a.n);
-
-  el.innerHTML = `${streakLine}
-    <div class="card game-card"><table>
-      <thead><tr><th>Angle</th><th class="num">n</th><th class="num">Record</th><th class="num">Win%</th><th>Note</th></tr></thead>
-      <tbody>
-        ${angle("Backing the home team", rHome, "Leo's lean was the home side")}
-        ${angle("Backing the road team", rRoad, "Leo's lean was the away side")}
-        ${angle("High-confidence leans (≥60% model)", rHigh, "")}
-        ${angle("Closer calls (50–60% model)", rClose, "")}
-      </tbody>
-    </table></div>
-    <h3 style="margin-top:16px">Teams Leo leans on most, real form alongside</h3>
-    <div class="card game-card"><table>
-      <thead><tr><th>Team</th><th class="num">Leo n</th><th class="num">Leo record</th><th class="num">Leo win%</th><th>Real streak</th><th>Real L10</th></tr></thead>
-      <tbody>${teamAngles.map(t => `<tr><td class="team-cell" onclick="teamPanel('${t.team.replace(/'/g, "\\'")}')">${escapeHtml(t.team)}</td><td class="num">${t.n}</td><td class="num">${t.w}-${t.l}</td><td class="num ${t.pct >= 0.5 ? "pos-text" : "neg-text"}">${(t.pct * 100).toFixed(0)}%</td><td>${escapeHtml(t.streak)}</td><td>${escapeHtml(t.l10)}</td></tr>`).join("") || `<tr><td colspan="6" class="dim">Not enough data yet.</td></tr>`}</tbody>
-    </table></div>`;
-}
-
-/* ================= Pitching trends (mirrors offense, group=pitching) ================= */
-function fERA(v) { return isFinite(v) ? v.toFixed(2) : "—"; }
-function fWHIP(v) { return isFinite(v) ? v.toFixed(2) : "—"; }
-function ipToNumStat(ip) { if (!ip || ip === "-.--") return 0; const [w, f] = String(ip).split("."); return Number(w || 0) + Number(f || 0) / 3; }
-let pitchRows = [], pitchSort = { key: "era", dir: 1 }; // ERA ascending by default -- lowest (best) first
-let pitchFilter = new Set();
-let pitchFetchedAt = null;
-
-function renderPitchFilter() {
-  const el = document.getElementById("pitch-filter");
-  if (!el || !pitchRows.length) return;
-  const teams = [...pitchRows].sort((a, b) => shortTeam(a.team).localeCompare(shortTeam(b.team)));
-  el.innerHTML = `<div class="small dim" style="margin-bottom:4px">Compare teams — tap as many as you want${pitchFilter.size ? ` · showing ${pitchFilter.size} · ` : ""}${pitchFilter.size ? '<a style="cursor:pointer;color:var(--accent2);font-weight:700" onclick="pitchFilter.clear();renderPitchFilter();renderPitching()">clear</a>' : ""}</div>
-    <div style="display:flex;flex-wrap:wrap;gap:5px">
-      <span class="fpill ${pitchFilter.size ? "" : "on"}" onclick="pitchFilter.clear();renderPitchFilter();renderPitching()">All</span>
-      ${teams.map((t, i) => `<span class="fpill ${pitchFilter.has(t.team) ? "on" : ""}" onclick="togglePitchTeam(${i})" data-team="${escapeHtml(t.team)}">${escapeHtml(shortTeam(t.team))}</span>`).join("")}
-    </div>`;
-}
-function togglePitchTeam(i) {
-  const pills = document.querySelectorAll("#pitch-filter .fpill[data-team]");
-  const name = pills[i] && pills[i].dataset.team;
-  if (!name) return;
-  if (pitchFilter.has(name)) pitchFilter.delete(name); else pitchFilter.add(name);
-  renderPitchFilter(); renderPitching();
-}
-
-const PITCH_CACHE_KEY = "lydia-pitching-v1";
-async function loadPitching() {
-  const status = document.getElementById("pitch-status");
-  try {
-    const c = JSON.parse(localStorage.getItem(PITCH_CACHE_KEY));
-    if (c && Array.isArray(c.rows) && c.rows.length) { pitchRows = c.rows; pitchFetchedAt = c.t || null; status.textContent = "Updating…"; renderPitchFilter(); renderPitching(); }
-  } catch (e) {}
-  try {
-    const end = new Date(), start = new Date(Date.now() - OFF_DAYS * 86400000);
-    const fmt = d => d.toISOString().slice(0, 10);
-    const base = "https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=pitching&season=" + season;
-    const [seasonRes, rangeRes] = await Promise.all([
-      fetch(base + "&stats=season"),
-      fetch(base + "&stats=byDateRange&startDate=" + fmt(start) + "&endDate=" + fmt(end))
-    ]);
-    if (!seasonRes.ok || !rangeRes.ok) throw new Error("MLB API unavailable");
-    const seasonSplits = (await seasonRes.json()).stats[0].splits;
-    const rangeSplits = (await rangeRes.json()).stats[0].splits;
-    const seasonBy = {};
-    for (const t of seasonSplits) seasonBy[t.team.id] = t.stat;
-
-    pitchRows = rangeSplits.map(t => {
-      const r = t.stat, sn = seasonBy[t.team.id] || {};
-      const ip = ipToNumStat(r.inningsPitched);
-      const k9 = ip ? (Number(r.strikeOuts) || 0) / ip * 9 : null;
-      const bb9 = ip ? (Number(r.baseOnBalls) || 0) / ip * 9 : null;
-      const hr9 = ip ? (Number(r.homeRuns) || 0) / ip * 9 : null;
-      const era = Number(r.era), seasonEra = Number(sn.era);
-      return {
-        team: t.team.name,
-        g: Number(r.gamesPlayed) || 0,
-        era, whip: Number(r.whip),
-        seasonEra, seasonWhip: Number(sn.whip),
-        deltaEra: (Number.isFinite(era) && Number.isFinite(seasonEra)) ? (era - seasonEra) : null,
-        k9, bb9, hr9
-      };
-    }).filter(r => r.g > 0 && isFinite(r.era));
-
-    if (status.parentNode) status.remove();
-    pitchFetchedAt = Date.now();
-    try { localStorage.setItem(PITCH_CACHE_KEY, JSON.stringify({ t: pitchFetchedAt, rows: pitchRows })); } catch (e) {}
-    renderPitchFilter();
-    renderPitching();
-  } catch (e) {
-    if (pitchRows.length) status.textContent = "MLB stats feed didn\u2019t respond — showing your last saved copy.";
-    else status.textContent = "Pitching trends unavailable right now — MLB stats API did not respond.";
-  }
-}
-// 2026-08-24, flagged for Lynold to tune (not his number): ERA-delta hot/cold
-// threshold. A team's ERA over a 15-day window swings more than a single
-// wOBA-based hitting stat does, so 0.60 runs of movement (recent vs season)
-// is used here as "meaningfully different" -- lower recent ERA = hot pitching
-// (🔥), higher = cold (🧊). Same idea as WOBA_HOT above, different scale.
-const ERA_HOT = 0.60;
-function eraTier(v) { if (!Number.isFinite(v)) return null;
-  if (v < 3.30) return { t: "elite", cls: "pos-text" }; if (v < 3.80) return { t: "great", cls: "pos-text" }; if (v < 4.30) return { t: "good", cls: "pos-text" };
-  if (v < 4.80) return { t: "average", cls: "" }; if (v < 5.40) return { t: "below avg", cls: "neg-text" }; return { t: "poor", cls: "neg-text" }; }
-function whipTier(v) { if (!Number.isFinite(v)) return null;
-  if (v < 1.10) return { t: "elite", cls: "pos-text" }; if (v < 1.22) return { t: "great", cls: "pos-text" }; if (v < 1.32) return { t: "good", cls: "pos-text" };
-  if (v < 1.42) return { t: "average", cls: "" }; return { t: "below avg", cls: "neg-text" }; }
-function k9Tier(v) { if (!Number.isFinite(v)) return null;
-  if (v >= 10) return { t: "elite Ks", cls: "pos-text" }; if (v >= 9) return { t: "great Ks", cls: "pos-text" }; if (v >= 8) return { t: "good", cls: "pos-text" };
-  if (v >= 7) return { t: "average", cls: "" }; return { t: "low Ks", cls: "neg-text" }; }
-
-function renderPitching() {
-  const el = document.getElementById("pitching");
-  const pool = pitchFilter.size ? pitchRows.filter(r => pitchFilter.has(r.team)) : pitchRows;
-  const rows = [...pool].sort((a, b) => (a[pitchSort.key] < b[pitchSort.key] ? 1 : -1) * pitchSort.dir * -1);
-  const cols = [
-    ["team", "Team", "Team name"],
-    ["g", "G", "Games in the last " + OFF_DAYS + " days"],
-    ["era", "ERA", "Earned run average, last " + OFF_DAYS + " days -- lower is better"],
-    ["seasonEra", "Season ERA", "Full-season ERA baseline"],
-    ["deltaEra", "ERA Δ", "Last " + OFF_DAYS + " days minus season ERA -- negative means pitching better than usual"],
-    ["whip", "WHIP", "Walks + hits per inning, last " + OFF_DAYS + " days"],
-    ["seasonWhip", "Season WHIP", "Full-season WHIP baseline"],
-    ["k9", "K/9", "Strikeouts per 9 innings over the window"],
-    ["bb9", "BB/9", "Walks per 9 innings over the window (lower is better)"],
-    ["hr9", "HR/9", "Home runs allowed per 9 innings over the window (lower is better)"]
-  ];
-  const body = rows.map(r => `<tr>
-      <td class="team-cell" onclick="teamPanel('${r.team.replace(/'/g, "\\'")}')">${escapeHtml(r.team)}</td>
-      <td class="num">${r.g}</td>
-      <td class="num"><b>${fERA(r.era)}</b>${tierChip(eraTier(r.era))}</td>
-      <td class="num dim">${fERA(r.seasonEra)}</td>
-      <td class="num ${Number.isFinite(r.deltaEra) ? (r.deltaEra <= -ERA_HOT ? "pos-text" : r.deltaEra >= ERA_HOT ? "neg-text" : "") : ""}">${Number.isFinite(r.deltaEra) ? (r.deltaEra >= 0 ? "+" : "") + r.deltaEra.toFixed(2) : "—"}${Number.isFinite(r.deltaEra) ? (r.deltaEra <= -ERA_HOT ? " 🔥" : r.deltaEra >= ERA_HOT ? " 🧊" : "") : ""}</td>
-      <td class="num"><b>${fWHIP(r.whip)}</b>${tierChip(whipTier(r.whip))}</td>
-      <td class="num dim">${fWHIP(r.seasonWhip)}</td>
-      <td class="num">${isFinite(r.k9) ? r.k9.toFixed(1) : "—"}${tierChip(k9Tier(r.k9))}</td>
-      <td class="num">${isFinite(r.bb9) ? r.bb9.toFixed(1) : "—"}</td>
-      <td class="num">${isFinite(r.hr9) ? r.hr9.toFixed(1) : "—"}</td>
-    </tr>`).join("");
-  const age = pitchFetchedAt ? `<div class="small dim" style="margin:4px 2px 6px">Pitching data as of ${new Date(pitchFetchedAt).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })} — reload to refresh.</div>` : "";
-  el.innerHTML = age + `<div class="card game-card"><table>
-    <thead><tr>${cols.map(c =>
-      `<th class="${c[0] === "team" ? "" : "num"}" style="cursor:pointer" title="${c[2]}" onclick="sortPitching('${c[0]}')">${c[1]}${pitchSort.key === c[0] ? (pitchSort.dir === -1 ? " ▾" : " ▴") : ""}</th>`
-    ).join("")}</tr></thead>
-    <tbody>${body}</tbody>
-  </table></div>`;
-}
-function sortPitching(key) {
-  pitchSort = { key, dir: pitchSort.key === key ? -pitchSort.dir : -1 };
-  renderPitching();
-}
-
-loadOffense();
-loadOwnRecord();
-loadPitching();
-const PYTH_EXP = 1.83;
-let rsCut = { hi: 0, lo: 0 }, raCut = { hi: 0, lo: 0 };
-
-loadStandings();
-
-/* Resilient fetch: 8s timeout + one retry; every success is cached in the
-   browser so the table always has something to show instantly. */
-const CACHE_KEY = "lydia-standings-v1";
-async function fetchWithTimeout(url, ms) {
+async function fetchLiveSeason(season) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), ms);
-  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
-  finally { clearTimeout(timer); }
-}
-function readCache() {
-  try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); if (c && c.data) return c; } catch (e) {}
-  return null;
-}
-async function loadStandings() {
-  const url = `https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=${season}&standingsTypes=regularSeason&hydrate=team,division`;
-  // 1. paint instantly from the last good copy, if we have one
-  const cached = readCache();
-  if (cached) {
-    renderStandings(cached.data);
-    document.getElementById("status").innerHTML = `<div class="dim small" style="margin-bottom:8px">Updating standings… showing data from ${new Date(cached.t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.</div>`;
-  }
-  // 2. fetch fresh (timeout + one retry), replace silently
-  let data = null;
-  for (let attempt = 0; attempt < 2 && !data; attempt++) {
-    try { data = await fetchWithTimeout(url, 8000); } catch (e) { if (attempt === 1 && !cached) {
-      document.getElementById("status").innerHTML = `<div class="notice warn">MLB's standings feed is slow right now (${escapeHtml(e.message || "timeout")}). Try refreshing in a minute.</div>`;
-      return; } }
-  }
-  if (!data) { if (cached) document.getElementById("status").innerHTML = `<div class="dim small" style="margin-bottom:8px">MLB feed is slow — showing standings from ${new Date(cached.t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}.</div>`; return; }
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data })); } catch (e) {}
-  document.getElementById("status").innerHTML = "";
-  renderStandings(data);
-}
-function renderStandings(data) {
-
-  // stash flat team records for the storylines banner
-  window._standRows = [];
-  for (const rec of data.records || []) for (const t of rec.teamRecords || []) {
-    const l10 = (((t.records || {}).splitRecords) || []).find(r => r.type === "lastTen");
-    const gp = t.wins + t.losses;
-    const pyth = gp ? Math.pow(t.runsScored, 1.83) / (Math.pow(t.runsScored, 1.83) + Math.pow(t.runsAllowed, 1.83)) : null;
-    window._standRows.push({
-      name: t.team.name, w: t.wins, l: t.losses,
-      streak: (t.streak && t.streak.streakCode) || "",
-      l10: l10 ? `${l10.wins}-${l10.losses}` : "", l10w: l10 ? l10.wins : null,
-      luck: pyth !== null ? t.wins - pyth * gp : null,
-      rsg: gp ? Number((t.runsScored / gp).toFixed(2)) : null,
-      rag: gp ? Number((t.runsAllowed / gp).toFixed(2)) : null,
-      pyth: pyth !== null ? Number(pyth.toFixed(3)) : null
-    });
-  }
-  setTimeout(buildStories, 0); // after the table paints — a stories hiccup can never blank the standings
-  setTimeout(() => { if (typeof initMapControls === "function" && offRows.length) drawMap(); }, 50);
-  setTimeout(() => { try { renderSituational(); } catch (e) { console.warn("situational skipped:", e.message); } }, 0);
-
-  // league-wide RS/G and RA/G cutoffs for top/bottom-10 coloring
-  const all = [];
-  for (const rec of data.records || []) for (const t of rec.teamRecords || []) {
-    const gp = t.wins + t.losses;
-    if (gp) all.push({ rs: t.runsScored / gp, ra: t.runsAllowed / gp });
-  }
-  const rsSorted = all.map(x => x.rs).sort((a, b) => b - a);
-  const raSorted = all.map(x => x.ra).sort((a, b) => a - b);
-  rsCut = { hi: rsSorted[9] ?? Infinity, lo: rsSorted[rsSorted.length - 10] ?? -Infinity };
-  raCut = { hi: raSorted[9] ?? -Infinity, lo: raSorted[raSorted.length - 10] ?? Infinity };
-
-  document.getElementById("standings").innerHTML =
-    (data.records || []).map(renderDivision).join("") ||
-    `<div class="notice warn">No standings data returned for ${season}.</div>`;
-}
-
-function renderDivision(rec) {
-  const divName = (rec.division && (rec.division.nameShort || rec.division.name)) || "Division";
-  const rows = (rec.teamRecords || []).map(t => {
-    const gp = t.wins + t.losses || 1;
-    const rsg = t.runsScored / gp, rag = t.runsAllowed / gp;
-    const diff = t.runsScored - t.runsAllowed;
-    const pyth = Math.pow(t.runsScored, PYTH_EXP) /
-      (Math.pow(t.runsScored, PYTH_EXP) + Math.pow(t.runsAllowed, PYTH_EXP));
-    const xW = pyth * gp, xL = gp - xW;
-    const delta = t.wins - xW;
-    const l10 = (((t.records || {}).splitRecords) || []).find(r => r.type === "lastTen");
-    const rsCls = rsg >= rsCut.hi ? "pos-text" : rsg <= rsCut.lo ? "neg-text" : "";
-    const raCls = rag <= raCut.hi ? "pos-text" : rag >= raCut.lo ? "neg-text" : "";
-    // + wins above expectation = overachieving (red: regression risk); − = underachieving (green: value)
-    const dCls = delta >= 1.5 ? "neg-text" : delta <= -1.5 ? "pos-text" : "dim";
-    const dTip = delta >= 1.5 ? "winning more than the runs justify — regression risk"
-               : delta <= -1.5 ? "better than the record shows — potential value" : "record matches performance";
-    return `<tr>
-      <td class="team-cell" onclick="teamPanel('${t.team.name.replace(/'/g, "\\'")}')">${escapeHtml(t.team.name)}</td>
-      <td class="num">${t.wins}-${t.losses}</td>
-      <td class="num">${Number(t.winningPercentage).toFixed(3)}</td>
-      <td class="num ${rsCls}">${rsg.toFixed(2)}</td>
-      <td class="num ${raCls}">${rag.toFixed(2)}</td>
-      <td class="num ${diff > 0 ? "pos-text" : diff < 0 ? "neg-text" : ""}">${diff > 0 ? "+" : ""}${diff}</td>
-      <td class="num">${pyth.toFixed(3)}</td>
-      <td class="num dim">${Math.round(xW)}-${Math.round(xL)}</td>
-      <td class="num ${dCls}" title="${dTip}">${delta > 0 ? "+" : ""}${delta.toFixed(1)}</td>
-      <td class="num ${l10 && l10.wins >= 7 ? "pos-text" : l10 && l10.wins <= 3 ? "neg-text" : ""}" style="${l10 && (l10.wins >= 7 || l10.wins <= 3) ? "font-weight:700" : ""}">${l10 ? `${l10.wins}-${l10.losses}` : "—"}${l10 && l10.wins >= 8 ? " 🔥" : l10 && l10.wins <= 2 ? " 🧊" : ""}</td>
-      <td class="num ${(() => { const m = /^([WL])(\d+)$/.exec((t.streak && t.streak.streakCode) || ""); return m && Number(m[2]) >= 4 ? (m[1] === "W" ? "pos-text" : "neg-text") : "dim"; })()}" style="${(() => { const m = /^([WL])(\d+)$/.exec((t.streak && t.streak.streakCode) || ""); return m && Number(m[2]) >= 4 ? "font-weight:800" : ""; })()}">${escapeHtml((t.streak && t.streak.streakCode) || "-")}${(() => { const m = /^([WL])(\d+)$/.exec((t.streak && t.streak.streakCode) || ""); return m && Number(m[2]) >= 5 ? (m[1] === "W" ? " 🔥" : " 🧊") : ""; })()}</td>
-    </tr>`;
-  }).join("");
-  return `<div class="card game-card">
-    <h3>${escapeHtml(divName)}</h3>
-    <table>
-      <thead><tr>
-        <th>Team</th><th class="num">W-L</th><th class="num">Win%</th>
-        <th class="num" title="Runs scored per game — offense">RS/G</th>
-        <th class="num" title="Runs allowed per game — pitching & defense">RA/G</th>
-        <th class="num" title="Total runs scored minus allowed">Run Diff</th>
-        <th class="num" title="Pythagorean win% — from run differential">Pythag%</th>
-        <th class="num" title="Expected record based on run differential">Expected W-L</th>
-        <th class="num" title="Actual wins minus expected wins">± Wins</th>
-        <th class="num">Last 10</th><th class="num">Streak</th>
-      </tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-  </div>`;
-}
-
-
-/* ================= Team drill-down + head-to-head compare ================= */
-const _winCache = {};   // days -> {teamId: shaped}
-const _nameToId = {};   // filled from offense season fetch
-let _vsHand = null;     // {teamId:{vl,vr}}
-let _sched = null;      // today's games
-
-async function ensureWindows(days) {
-  if (_winCache[days]) return _winCache[days];
-  const yr = season;
-  const end = new Date(), start = new Date(Date.now() - days * 864e5);
-  const f = d => d.toISOString().slice(0, 10);
-  const res = await fetch(`https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=hitting&season=${yr}&stats=byDateRange&startDate=${f(start)}&endDate=${f(end)}`);
-  const data = await res.json();
-  const out = {};
-  for (const t of (data.stats[0] || {}).splits || []) {
-    const st = t.stat, pa = Number(st.plateAppearances) || 0;
-    _nameToId[t.team.name] = t.team.id;
-    out[t.team.id] = { g: Number(st.gamesPlayed) || 0, avg: Number(st.avg), ops: Number(st.ops), woba: wobaOf(st), rpg: st.gamesPlayed ? (Number(st.runs) || 0) / Number(st.gamesPlayed) : null, kPct: pa ? (Number(st.strikeOuts) || 0) / pa : null, hr: Number(st.homeRuns) || 0 };
-  }
-  _winCache[days] = out;
-  return out;
-}
-async function ensureVsHand() {
-  if (_vsHand) return _vsHand;
-  const base = `https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=hitting&season=${season}&stats=statSplits&sitCodes=`;
-  const [vl, vr] = await Promise.all([fetch(base + "vl").then(r => r.json()), fetch(base + "vr").then(r => r.json())]);
-  _vsHand = {};
-  for (const t of (vl.stats[0] || {}).splits || []) { _nameToId[t.team.name] = t.team.id; (_vsHand[t.team.id] = _vsHand[t.team.id] || {}).vl = Number(t.stat.ops); }
-  for (const t of (vr.stats[0] || {}).splits || []) (_vsHand[t.team.id] = _vsHand[t.team.id] || {}).vr = Number(t.stat.ops);
-  return _vsHand;
-}
-async function ensureSched() {
-  if (_sched) return _sched;
-  const d = new Date().toLocaleDateString("en-CA");
-  const r = await fetch(`https://statsapi.mlb.com/api/v1/schedule?sportId=1&date=${d}&hydrate=probablePitcher`).then(x => x.json());
-  _sched = ((((r || {}).dates || [])[0]) || {}).games || [];
-  return _sched;
-}
-function teamId(name) {
-  if (_nameToId[name]) return _nameToId[name];
-  const row = offRows.find(r => r.team === name);
-  return row ? null : null;
-}
-function closePanel() { const m = document.getElementById("panel-modal"); if (m) m.remove(); }
-function openModal(html) {
-  closePanel();
-  const div = document.createElement("div");
-  div.id = "panel-modal"; div.className = "modal";
-  div.onclick = e => { if (e.target === div) closePanel(); };
-  div.innerHTML = `<div class="inner">${html}</div>`;
-  document.body.appendChild(div);
-}
-
-async function teamPanel(name) {
-  openModal('<div class="loading">Loading ' + escapeHtml(name) + '…</div>');
+  const timer = setTimeout(() => ctl.abort(), 7000);
   try {
-    const [w7, w15, w30] = await Promise.all([ensureWindows(7), ensureWindows(15), ensureWindows(30)]);
-    await ensureVsHand(); await ensureSched();
-    const id = _nameToId[name];
-    const st = (window._standRows || []).find(x => x.name === name) || {};
-    const sp = _vsHand[id] || {};
-    const seasonRow = offRows.find(r => r.team === name) || {};
-    const winRow = d => (d[id] || {});
-    const fmt3 = v => Number.isFinite(v) ? v.toFixed(3).replace(/^0/, "") : "—";
-    // Hot/cold/steady switched from OPS delta (0.03) to wOBA delta (0.008)
-    // 2026-08-08, Lynold's call, system-wide (DEC-20260808-05): rolling wOBA
-    // compared to season wOBA is the actual classifier now; OPS/season OPS
-    // stay in the table for reference only.
-    const trendRow = (label, d) => { const w = winRow(d);
-      const dw = (Number.isFinite(w.woba) && Number.isFinite(seasonRow.seasonWoba)) ? (w.woba - seasonRow.seasonWoba) : null;
-      const tag = Number.isFinite(dw) ? tierChip({ t: (dw >= WOBA_HOT ? "hot" : dw <= -WOBA_HOT ? "cold" : "steady"), cls: dw >= WOBA_HOT ? "pos-text" : dw <= -WOBA_HOT ? "neg-text" : "" }) : "";
-      return `<tr><td>${label}</td><td class="num">${w.g ?? "—"}</td><td class="num">${fmt3(w.avg)}</td><td class="num">${fmt3(w.ops)}</td><td class="num"><b>${fmt3(w.woba)}</b>${tag}</td><td class="num">${Number.isFinite(w.rpg) ? w.rpg.toFixed(1) : "—"}</td><td class="num">${Number.isFinite(w.kPct) ? (w.kPct * 100).toFixed(1) + "%" : "—"}</td></tr>`; };
-    const g = (_sched || []).find(x => x.teams.away.team.name === name || x.teams.home.team.name === name);
-    let tonight = "No game today.";
-    if (g) {
-      const opp = g.teams.away.team.name === name ? g.teams.home.team.name : g.teams.away.team.name;
-      const time = new Date(g.gameDate).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-      tonight = `${g.teams.away.team.name} @ ${g.teams.home.team.name} · ${time}`;
-    }
-    const luckLine = Number.isFinite(st.luck) ? (st.luck >= 3 ? `Winning ~${st.luck.toFixed(0)} more games than the runs justify — record flatters them.` : st.luck <= -3 ? `~${Math.abs(st.luck).toFixed(0)} wins worse than the runs say — better team than the record.` : `Record matches performance.`) : "";
-    openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">${escapeHtml(name)}</h2><span class="dim" style="cursor:pointer;font-size:1.3rem" onclick="closePanel()">✕</span></div>
-      <p class="dim small" style="margin:4px 0 10px">${st.w ?? "?"}-${st.l ?? "?"} · ${st.l10 ? "L10 " + st.l10 : ""} ${st.streak ? "· streak " + st.streak : ""} · ${Number.isFinite(st.rsg) ? st.rsg + " RS/G, " + st.rag + " RA/G" : ""}</p>
-      ${luckLine ? `<div class="notice" style="margin-bottom:10px">${luckLine}</div>` : ""}
-      ${(() => {
-        const games = ownGamesFor(name);
-        if (!games.length) return "";
-        const rec = rs => { const w = rs.filter(r => r.won === 1).length, n = rs.length; return { w, l: n - w, n }; };
-        const official = games.filter(r => r.status === "official_pick");
-        const ro = rec(official), ra = rec(games);
-        return `<h3 style="margin-top:0">Leo's own record on ${escapeHtml(shortTeam(name))}</h3>
-        <p class="dim small" style="margin:2px 0 8px">Official picks: <b class="${ro.n && ro.w >= ro.l ? "pos-text" : ro.n ? "neg-text" : ""}">${ro.w}-${ro.l}</b> (${ro.n})&nbsp;&nbsp;·&nbsp;&nbsp;All graded leans: <b class="${ra.n && ra.w >= ra.l ? "pos-text" : "neg-text"}">${ra.w}-${ra.l}</b> (${ra.n})</p>
-        <table style="margin-bottom:12px"><thead><tr><th>Date</th><th>Matchup</th><th>Side</th><th class="num">Model</th><th>Result</th><th></th></tr></thead><tbody>
-          ${games.map(r => {
-            const url = ownMatchupUrl(r);
-            const home = homeOfMatchup(r.matchup) === name;
-            const badge = r.status === "official_pick" ? ` <span class="fpill on" style="padding:1px 6px;font-size:.65rem;cursor:default">official</span>` : "";
-            return `<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.matchup)}${badge}</td><td>${home ? "Home" : "Away"}</td><td class="num">${r.modelProb != null ? (r.modelProb * 100).toFixed(0) + "%" : "—"}</td><td class="${r.won === 1 ? "pos-text" : "neg-text"}">${r.won === 1 ? "W" : "L"}</td><td>${url ? `<a href="${url}">Analysis →</a>` : ""}</td></tr>`;
-          }).join("")}
-        </tbody></table>`;
-      })()}
-      <h3>Offense by window</h3>
-      <table><thead><tr><th>Window</th><th class="num">G</th><th class="num">AVG</th><th class="num">OPS</th><th class="num">wOBA</th><th class="num">R/G</th><th class="num">K%</th></tr></thead><tbody>
-        ${trendRow("Last 7 days", w7)}${trendRow("Last 15 days", w15)}${trendRow("Last 30 days", w30)}
-        <tr><td>Season</td><td class="num">${(st.w ?? 0) + (st.l ?? 0)}</td><td class="num">${fmt3(seasonRow.avg)}</td><td class="num">${fmt3(seasonRow.seasonOps)}</td><td class="num"><b>${fmt3(seasonRow.seasonWoba)}</b></td><td class="num">${Number.isFinite(st.rsg) ? st.rsg.toFixed(1) : "—"}</td><td class="num">—</td></tr>
-      </tbody></table>
-      <h3 style="margin-top:12px">Splits</h3>
-      <div class="exline"><span>OPS vs left-handed pitching</span><b>${fmt3(sp.vl)}</b></div>
-      <div class="exline"><span>OPS vs right-handed pitching</span><b>${fmt3(sp.vr)}</b></div>
-      <h3 style="margin-top:12px">Today</h3>
-      <p class="small">${escapeHtml(tonight)}</p>
-      <div class="panel-links small">
-        <a href="/tools/offense-matchups/">Offense matchup →</a>
-        <a href="/tools/pitcher-matchups/">Pitcher matchup →</a>
-        <a href="/tools/bullpen-fatigue/">Bullpen →</a>
-        <a href="/tools/totals-projections/">Totals →</a>
-      </div>`);
-  } catch (e) { openModal(`<p>Could not load team detail (${escapeHtml(e.message)}). <span class="dim" style="cursor:pointer" onclick="closePanel()">close</span></p>`); }
-}
-
-async function comparePanel() {
-  const pair = [...offFilter];
-  if (pair.length !== 2) return;
-  openModal('<div class="loading">Comparing…</div>');
-  try {
-    const w15 = await ensureWindows(15); await ensureVsHand();
-    const rows = pair.map(n => ({ name: n, off: offRows.find(r => r.team === n) || {}, st: (window._standRows || []).find(x => x.name === n) || {}, sp: _vsHand[_nameToId[n]] || {} }));
-    const fmt3 = v => Number.isFinite(v) ? v.toFixed(3).replace(/^0/, "") : "—";
-    const better = (a, b, higherIsBetter = true) => !Number.isFinite(a) || !Number.isFinite(b) ? [0, 0] : (higherIsBetter ? a > b : a < b) ? [1, 0] : (a === b ? [0, 0] : [0, 1]);
-    const metric = (label, va, vb, fmt = fmt3, hib = true) => { const [wa, wb] = better(va, vb, hib); return `<tr><td>${label}</td><td class="num ${wa ? "win-cell" : ""}">${fmt(va)}</td><td class="num ${wb ? "win-cell" : ""}">${fmt(vb)}</td></tr>`; };
-    const [A, B] = rows;
-    const fInt = v => Number.isFinite(v) ? v.toFixed(1) : "—";
-    const fPct = v => Number.isFinite(v) ? (v * 100).toFixed(1) + "%" : "—";
-    const verdicts = [];
-    // Switched to wOBA 2026-08-08 (DEC-20260808-05) -- wOBA is the better proxy
-    // for actual run scoring than OPS (linear weights vs OPS's unweighted sum).
-    if (Number.isFinite(A.off.woba) && Number.isFinite(B.off.woba) && Math.abs(A.off.woba - B.off.woba) >= 0.010) verdicts.push(`${A.off.woba > B.off.woba ? A.name : B.name} is the better offense over the last 15 days (wOBA).`);
-    if (Number.isFinite(A.st.luck) && Number.isFinite(B.st.luck) && Math.abs(A.st.luck - B.st.luck) >= 4) verdicts.push(`${A.st.luck < B.st.luck ? A.name : B.name}'s record understates them the most.`);
-    openModal(`
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">${escapeHtml(A.name)} vs ${escapeHtml(B.name)}</h2><span class="dim" style="cursor:pointer;font-size:1.3rem" onclick="closePanel()">✕</span></div>
-      <table style="margin-top:10px"><thead><tr><th>Metric</th><th class="num">${escapeHtml(shortTeam(A.name))}</th><th class="num">${escapeHtml(shortTeam(B.name))}</th></tr></thead><tbody>
-        ${metric("Record", A.st.w + "-" + A.st.l, B.st.w + "-" + B.st.l, v => v ?? "—", true).replace(/win-cell/g, "")}
-        ${metric("OPS (last 15d)", A.off.ops, B.off.ops)}
-        ${metric("Season OPS", A.off.seasonOps, B.off.seasonOps)}
-        ${metric("wOBA (last 15d)", A.off.woba, B.off.woba)}
-        ${metric("Season wOBA", A.off.seasonWoba, B.off.seasonWoba)}
-        ${metric("R/G (window)", A.off.rpg, B.off.rpg, fInt)}
-        ${metric("K% (lower better)", A.off.kPct, B.off.kPct, fPct, false)}
-        ${metric("RS/G season", A.st.rsg, B.st.rsg, fInt)}
-        ${metric("RA/G season (lower better)", A.st.rag, B.st.rag, fInt, false)}
-        ${metric("OPS vs LHP", A.sp.vl, B.sp.vl)}
-        ${metric("OPS vs RHP", A.sp.vr, B.sp.vr)}
-        ${metric("Luck (± wins vs runs)", A.st.luck, B.st.luck, v => Number.isFinite(v) ? (v > 0 ? "+" : "") + v.toFixed(1) : "—", false)}
-      </tbody></table>
-      ${verdicts.length ? `<div class="notice" style="margin-top:10px">${verdicts.map(escapeHtml).join(" ")}</div>` : ""}
-      <p class="dim small" style="margin-top:8px">Green cells mark the better side of each metric. Tap a team name anywhere on the page for its full breakdown.</p>`);
-  } catch (e) { openModal(`<p>Could not compare (${escapeHtml(e.message)}). <span class="dim" style="cursor:pointer" onclick="closePanel()">close</span></p>`); }
-}
-
-
-/* ================= The Map: metric-vs-metric team scatter ================= */
-/* Each metric knows what its HIGH end means for a team, in plain English. */
-const METRIC_MEANING = {
-  ops:   { what: "Overall offensive production over the last 15 days — on-base plus power.", high: "producing at the plate right now", low: "struggling to produce offense" },
-  seasonOps: { what: "Full-season offensive production — the stable baseline.", high: "a genuinely good offense over the long run", low: "a weak offense over the long run" },
-  rpg:   { what: "Actual runs scored per game over the last 15 days.", high: "putting real runs on the board", low: "starving for runs" },
-  kPct:  { what: "How often the lineup strikes out (last 15 days). Lower is better.", high: "swinging and missing a lot — boom-or-bust offense", low: "putting the ball in play — steadier offense" },
-  slg:   { what: "Power output over the last 15 days.", high: "hitting for real power", low: "producing little damage on contact" },
-  rsg:   { what: "Season-long scoring rate.", high: "a top-scoring team", low: "a low-scoring team" },
-  rag:   { what: "Season-long runs allowed. Lower is better.", high: "leaking runs — weak pitching and defense", low: "preventing runs — strong pitching and defense" },
-  pyth:  { what: "True strength: expected win% from run differential — predicts the future better than the actual record.", high: "genuinely strong regardless of record", low: "genuinely weak regardless of record" },
-  luck:  { what: "Wins above what the run differential justifies. High = winning more than they've earned.", high: "winning coin-flip games at an unsustainable rate — record flatters them, regression looms", low: "losing despite outscoring opponents — better than the record shows, a classic buy-low" },
-  winPct:{ what: "The actual standings win rate.", high: "winning games", low: "losing games" }
-};
-const MAP_METRICS = {
-  ops:   { label: "OPS", get: r => r.ops, fmt: v => v.toFixed(3).replace(/^0/, "") },
-  avg:   { label: "Batting average", get: r => r.avg, fmt: v => v.toFixed(3).replace(/^0/, "") },
-  slg:   { label: "Slugging", get: r => r.slg, fmt: v => v.toFixed(3).replace(/^0/, "") },
-  rpg:   { label: "Runs/game (batting)", get: r => r.rpg, fmt: v => v.toFixed(1) },
-  kPct:  { label: "Strikeout rate", get: r => r.kPct, fmt: v => (v * 100).toFixed(1) + "%", invert: true },
-  rsg:   { label: "Runs scored/game", get: r => r.rsg, fmt: v => v.toFixed(2) },
-  rag:   { label: "Runs allowed/game", get: r => r.rag, fmt: v => v.toFixed(2), invert: true },
-  pyth:  { label: "True strength (Pythag win%)", get: r => r.pyth, fmt: v => v.toFixed(3).replace(/^0/, "") },
-  luck:  { label: "Luck (wins above run diff)", get: r => r.luck, fmt: v => (v > 0 ? "+" : "") + v.toFixed(1), invert: true },
-  winPct:{ label: "Actual win%", get: r => r.winPct, fmt: v => v.toFixed(3).replace(/^0/, "") }
-};
-function winSuffix() { return mapWin === 0 ? " (season)" : ` (last ${mapWin} days)`; }
-let _mapDots = [];
-let mapWin = 0; // 0 = season, else days
-const _recCache = {};
-const _trailCache = {};
-async function ensureTrail(win) {
-  if (_trailCache[win]) return _trailCache[win];
-  const N = 5, sub = Math.max(5, Math.round(win / 2)), yr = season, dayMs = 864e5;
-  const f = d => d.toISOString().slice(0, 10);
-  const endBase = new Date(Date.now() - dayMs);
-  const step = (win - sub) / (N - 1);
-  const snaps = [];
-  for (let i = 0; i < N; i++) {
-    const end = new Date(endBase.getTime() - Math.round((N - 1 - i) * step) * dayMs);
-    const start = new Date(end.getTime() - (sub - 1) * dayMs);
-    snaps.push({ start, end });
-  }
-  const hitBySnap = await Promise.all(snaps.map(sp =>
-    fetch(`https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=hitting&season=${yr}&stats=byDateRange&startDate=${f(sp.start)}&endDate=${f(sp.end)}`).then(r => r.ok ? r.json() : null).catch(() => null)));
-  const sched = await fetch(`https://statsapi.mlb.com/api/v1/schedule?sportId=1&startDate=${f(snaps[0].start)}&endDate=${f(snaps[N-1].end)}`).then(r => r.ok ? r.json() : null).catch(() => null);
-  const games = [];
-  for (const day of (sched && sched.dates) || []) for (const g of day.games || []) {
-    if (!g.status || g.status.abstractGameState !== "Final" || g.teams.away.score === undefined) continue;
-    games.push({ date: g.officialDate || String(g.gameDate || "").slice(0, 10), teams: g.teams });
-  }
-  const recAt = (start, end) => {
-    const s0 = f(start), e0 = f(end), rec = {};
-    for (const gm of games) {
-      if (gm.date < s0 || gm.date > e0) continue;
-      for (const side of ["away", "home"]) {
-        const t = gm.teams[side], o = gm.teams[side === "away" ? "home" : "away"], id = t.team.id;
-        (rec[id] = rec[id] || { w: 0, l: 0, rs: 0, ra: 0, g: 0 });
-        rec[id].g++; rec[id].rs += t.score; rec[id].ra += o.score; if (t.score > o.score) rec[id].w++; else rec[id].l++;
+    const [stRes, hitRes, pitRes] = await Promise.all([
+      fetch(`https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=${season}&standingsTypes=regularSeason&hydrate=team,division`, { signal: ctl.signal }),
+      fetch(`https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=hitting&season=${season}&stats=season`, { signal: ctl.signal }),
+      fetch(`https://statsapi.mlb.com/api/v1/teams/stats?sportId=1&group=pitching&season=${season}&stats=season`, { signal: ctl.signal })
+    ]);
+    if (!stRes.ok || !hitRes.ok || !pitRes.ok) return null;
+    const [st, hit, pit] = await Promise.all([stRes.json(), hitRes.json(), pitRes.json()]);
+    const hitBy = {}, pitBy = {};
+    for (const s of (hit.stats && hit.stats[0] && hit.stats[0].splits) || []) hitBy[s.team.id] = s.stat;
+    for (const s of (pit.stats && pit.stats[0] && pit.stats[0].splits) || []) pitBy[s.team.id] = s.stat;
+    const teams = [];
+    for (const rec of st.records || []) {
+      const league = rec.league && rec.league.id === 103 ? "AL" : "NL";
+      const division = (rec.division && (rec.division.nameShort || rec.division.name)) || "";
+      for (const tr of rec.teamRecords || []) {
+        const id = tr.team.id, w = tr.wins, l = tr.losses, gp = (w + l) || 1;
+        const rs = tr.runsScored, ra = tr.runsAllowed;
+        const pyth = (rs || ra) ? Math.pow(rs, 1.83) / (Math.pow(rs, 1.83) + Math.pow(ra, 1.83)) : 0.5;
+        const hs = hitBy[id] || {}, ps = pitBy[id] || {};
+        const pa = +hs.plateAppearances || 0, ip = ipNum(ps.inningsPitched);
+        teams.push({
+          id, abbr: tr.team.abbreviation || "", name: tr.team.name,
+          short: tr.team.teamName || tr.team.name.split(" ").pop(),
+          league, division, w, l, gp,
+          win_pct: +Number(tr.winningPercentage || 0).toFixed(3),
+          rs, ra, rsg: +(rs / gp).toFixed(2), rag: +(ra / gp).toFixed(2),
+          diff: rs - ra, pyth: +pyth.toFixed(3),
+          xw: Math.round(pyth * gp), xl: gp - Math.round(pyth * gp),
+          luck: +(w - pyth * gp).toFixed(1),
+          avg: +Number(hs.avg || 0).toFixed(3), obp: +Number(hs.obp || 0).toFixed(3),
+          slg: +Number(hs.slg || 0).toFixed(3), ops: +Number(hs.ops || 0).toFixed(3),
+          woba: wobaOf(hs), hr: +hs.homeRuns || 0,
+          k_pct: pa ? +((+hs.strikeOuts || 0) / pa * 100).toFixed(1) : null,
+          bb_pct: pa ? +((+hs.baseOnBalls || 0) / pa * 100).toFixed(1) : null,
+          era: +Number(ps.era || 0).toFixed(2), whip: +Number(ps.whip || 0).toFixed(2),
+          k9: ip ? +((+ps.strikeOuts || 0) / ip * 9).toFixed(1) : null,
+          bb9: ip ? +((+ps.baseOnBalls || 0) / ip * 9).toFixed(1) : null,
+          hr9: ip ? +((+ps.homeRuns || 0) / ip * 9).toFixed(1) : null,
+          saves: +ps.saves || 0
+        });
       }
     }
-    for (const id in rec) { const r = rec[id]; r.winPct = r.g ? r.w / r.g : null; r.rsg = r.g ? r.rs / r.g : null; r.rag = r.g ? r.ra / r.g : null; const num = Math.pow(r.rs, 1.83); r.pyth = (r.rs || r.ra) ? num / (num + Math.pow(r.ra, 1.83)) : null; r.luck = r.pyth !== null ? r.w - r.pyth * r.g : null; }
-    return rec;
-  };
-  const byTeam = {};
-  snaps.forEach((sp, i) => {
-    const hit = {}, data = hitBySnap[i];
-    for (const t of ((data && data.stats && data.stats[0] && data.stats[0].splits) || [])) {
-      const st = t.stat, pa = Number(st.plateAppearances) || 0; _nameToId[t.team.name] = t.team.id;
-      hit[t.team.id] = { ops: Number(st.ops), avg: Number(st.avg), slg: Number(st.slg), kPct: pa ? (Number(st.strikeOuts) || 0) / pa : null, rpg: st.gamesPlayed ? (Number(st.runs) || 0) / Number(st.gamesPlayed) : null };
-    }
-    const rec = recAt(sp.start, sp.end);
-    for (const o of offRows) {
-      const id = _nameToId[o.team]; if (id == null) continue;
-      const h = hit[id] || {}, r = rec[id] || {};
-      (byTeam[o.team] = byTeam[o.team] || []).push({ ops: h.ops, avg: h.avg, slg: h.slg, kPct: h.kPct, rpg: h.rpg, rsg: r.rsg, rag: r.rag, pyth: r.pyth, luck: r.luck, winPct: r.winPct });
-    }
-  });
-  _trailCache[win] = byTeam;
-  return byTeam;
-}
-async function ensureRecord(days) {
-  if (_recCache[days]) return _recCache[days];
-  const end = new Date(Date.now() - 864e5); // through yesterday (completed games)
-  const start = new Date(end.getTime() - (days - 1) * 864e5);
-  const f = d => d.toISOString().slice(0, 10);
-  const data = await fetch(`https://statsapi.mlb.com/api/v1/schedule?sportId=1&startDate=${f(start)}&endDate=${f(end)}`).then(r => r.json());
-  const rec = {};
-  for (const day of data.dates || []) for (const g of day.games || []) {
-    if (!g.status || g.status.abstractGameState !== "Final" || g.teams.away.score === undefined) continue;
-    for (const side of ["away", "home"]) {
-      const t = g.teams[side], o = g.teams[side === "away" ? "home" : "away"];
-      const id = t.team.id;
-      (rec[id] = rec[id] || { w: 0, l: 0, rs: 0, ra: 0, g: 0 });
-      rec[id].g++; rec[id].rs += t.score; rec[id].ra += o.score;
-      if (t.score > o.score) rec[id].w++; else rec[id].l++;
-    }
+    if (!teams.length) return null;
+    teams.sort((a, b) => b.pyth - a.pyth || b.win_pct - a.win_pct);
+    teams.forEach((t, i) => t.rank = i + 1);
+    return { season, status: "live", teams };
+  } catch (e) {
+    return null;
+  } finally {
+    clearTimeout(timer);
   }
-  for (const id of Object.keys(rec)) {
-    const r = rec[id];
-    r.winPct = r.g ? r.w / r.g : null;
-    r.rsg = r.g ? r.rs / r.g : null;
-    r.rag = r.g ? r.ra / r.g : null;
-    const num = Math.pow(r.rs, 1.83);
-    r.pyth = (r.rs || r.ra) ? num / (num + Math.pow(r.ra, 1.83)) : null;
-    r.luck = r.pyth !== null ? r.w - r.pyth * r.g : null;
-  }
-  _recCache[days] = rec;
-  return rec;
-}
-async function setMapWin(w) {
-  mapWin = w;
-  document.querySelectorAll(".fpill.mapwin").forEach(p => p.classList.toggle("on", Number(p.dataset.w) === w));
-  await drawMap();
-}
-async function mapRows() {
-  const st = window._standRows || [];
-  if (mapWin === 0) {
-    return offRows.map(o => {
-      const sr = st.find(x => x.name === o.team) || {};
-      const season = _winCache[0] && _winCache[0][_nameToId[o.team]];
-      return { team: o.team,
-        ops: season ? season.ops : o.seasonOps, avg: season ? season.avg : null, slg: season ? season.slg : null,
-        kPct: season ? season.kPct : null, rpg: season ? season.rpg : null,
-        rsg: sr.rsg, rag: sr.rag, pyth: sr.pyth, luck: sr.luck,
-        winPct: (sr.w + sr.l) ? sr.w / (sr.w + sr.l) : null };
-    });
-  }
-  const [hit, rec] = await Promise.all([ensureWindows(mapWin), ensureRecord(mapWin)]);
-  return offRows.map(o => {
-    const id = _nameToId[o.team];
-    const h = hit[id] || {}, r = rec[id] || {};
-    const season = _winCache[0] && _winCache[0][id];
-    return { team: o.team,
-      ops: h.ops, avg: h.avg, slg: h.slg, kPct: h.kPct, rpg: h.rpg,
-      rsg: r.rsg, rag: r.rag, pyth: r.pyth, luck: r.luck, winPct: r.winPct };
-  });
-}
-function initMapControls() {
-  const opts = Object.entries(MAP_METRICS).map(([k, m]) => `<option value="${k}">${m.label}</option>`).join("");
-  const x = document.getElementById("ax-x"), y = document.getElementById("ax-y");
-  if (!x || x.options.length) return;
-  x.innerHTML = opts; y.innerHTML = opts;
-  x.value = "rpg"; y.value = "ops";
-  drawMap();
-}
-function preset(xk, yk) { const x = document.getElementById("ax-x"), y = document.getElementById("ax-y"); x.value = xk; y.value = yk; drawMap(); }
-async function drawMap() {
-  const c = document.getElementById("teammap");
-  if (!c || !offRows.length) return;
-  const xk = document.getElementById("ax-x").value, yk = document.getElementById("ax-y").value;
-  const MX = MAP_METRICS[xk], MY = MAP_METRICS[yk];
-  const raw = await mapRows();
-  const rows = raw.map(r => ({ team: r.team, x: MX.get(r), y: MY.get(r) })).filter(r => Number.isFinite(r.x) && Number.isFinite(r.y));
-  if (!rows.length) { document.getElementById("map-hint").textContent = "No data for this window yet."; return; }
-  const trails = (mapWin !== 0) ? await ensureTrail(mapWin) : null;
-  const trailByTeam = {};
-  if (trails) for (const r of rows) { const arr = (trails[r.team] || []).map(sp => ({ x: MX.get(sp), y: MY.get(sp) })).filter(p => Number.isFinite(p.x) && Number.isFinite(p.y)); if (arr.length >= 2) trailByTeam[r.team] = arr; }
-  const trailFlat = Object.values(trailByTeam).flat();
-  const ctx = c.getContext("2d"), W = c.width, H = c.height;
-  const dark = false;
-  ctx.clearRect(0, 0, W, H);
-  const xs = rows.map(r => r.x), ys = rows.map(r => r.y);
-  const pad = 56, xmin = Math.min(...xs, ...trailFlat.map(p => p.x)), xmax = Math.max(...xs, ...trailFlat.map(p => p.x)), ymin = Math.min(...ys, ...trailFlat.map(p => p.y)), ymax = Math.max(...ys, ...trailFlat.map(p => p.y));
-  const xr = (xmax - xmin) || 1, yr = (ymax - ymin) || 1;
-  const px = v => pad + ((v - xmin) / xr) * (W - pad * 2);
-  const py = v => H - pad - ((v - ymin) / yr) * (H - pad * 2);
-  // quadrant guides at medians
-  const med = a => { const s2 = [...a].sort((m, n) => m - n); return s2[Math.floor(s2.length / 2)]; };
-  ctx.strokeStyle = "#d0d7de"; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(px(med(xs)), pad / 2); ctx.lineTo(px(med(xs)), H - pad / 2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(pad / 2, py(med(ys))); ctx.lineTo(W - pad / 2, py(med(ys))); ctx.stroke();
-  ctx.setLineDash([]);
-  // tick marks + values (5 per axis) with light gridlines
-  ctx.fillStyle = "#57606a"; ctx.font = "11px sans-serif";
-  ctx.strokeStyle = "#eef1f4"; ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) {
-    const vx = xmin + (xr * i / 4), vy = ymin + (yr * i / 4);
-    const X = px(vx), Y = py(vy);
-    ctx.beginPath(); ctx.moveTo(X, pad / 2); ctx.lineTo(X, H - pad + 4); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(pad - 4, Y); ctx.lineTo(W - pad / 2, Y); ctx.stroke();
-    ctx.textAlign = "center"; ctx.fillText(MX.fmt(vx), X, H - pad + 18);
-    ctx.textAlign = "right"; ctx.fillText(MY.fmt(vy), pad - 8, Y + 4);
-  }
-  // axis labels
-  ctx.fillStyle = "#57606a"; ctx.font = "13px sans-serif"; ctx.textAlign = "center";
-  ctx.fillText(MX.label + winSuffix() + (MX.invert ? "  (right = worse)" : ""), W / 2, H - 10);
-  ctx.save(); ctx.translate(14, H / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(MY.label + winSuffix() + (MY.invert ? "  (up = worse)" : ""), 0, 0); ctx.restore();
-  for (const r of rows) {
-    const path = trailByTeam[r.team]; if (!path) continue;
-    ctx.strokeStyle = "rgba(77,159,220,0.45)"; ctx.lineWidth = 1.5; ctx.beginPath();
-    path.forEach((p, i) => { const X = px(p.x), Y = py(p.y); if (i === 0) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); });
-    ctx.lineTo(px(r.x), py(r.y)); ctx.stroke();
-    ctx.fillStyle = "rgba(77,159,220,0.55)";
-    path.slice(0, -1).forEach(p => { ctx.beginPath(); ctx.arc(px(p.x), py(p.y), 2.5, 0, Math.PI * 2); ctx.fill(); });
-  }
-  // dots
-  _mapDots = [];
-  ctx.font = "11px sans-serif";
-  for (const r of rows) {
-    const X = px(r.x), Y = py(r.y);
-    const goodX = MX.invert ? r.x <= med(xs) : r.x >= med(xs);
-    const goodY = MY.invert ? r.y <= med(ys) : r.y >= med(ys);
-    ctx.fillStyle = goodX && goodY ? "#1e8e3e" : (!goodX && !goodY) ? "#cf222e" : "#4d9fdc";
-    ctx.beginPath(); ctx.arc(X, Y, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#1f2328";
-    ctx.fillText(shortTeam(r.team), X, Y - 10);
-    _mapDots.push({ x: X, y: Y, team: r.team, vx: r.x, vy: r.y });
-  }
-  document.getElementById("map-hint").innerHTML = (mapWin !== 0 ? `The faint blue trail is each team's movement over the window, leading into its current dot. ` : "") + `Green = strong on both axes · red = weak on both · blue = split. Dotted lines are league medians. Tap any dot for the team's full breakdown.`;
-  renderMapExplain(xk, yk, rows, med(xs), med(ys));
 }
 
-/* The guide: what this comparison means, what each quadrant is, who stands out. */
-function renderMapExplain(xk, yk, rows, mx, my) {
-  const el = document.getElementById("map-explain");
-  if (!el) return;
-  const MX = MAP_METRICS[xk], MY = MAP_METRICS[yk];
-  const EX = METRIC_MEANING[xk] || {}, EY = METRIC_MEANING[yk] || {};
-  const strong = m => (METRIC_MEANING[m] || {});
-  // quadrant meaning composer: goodness per side accounts for inverted metrics
-  const q = (xHigh, yHigh) => {
-    const xGood = MX.invert ? !xHigh : xHigh, yGood = MY.invert ? !yHigh : yHigh;
-    const xPhrase = xHigh ? EX.high : EX.low, yPhrase = yHigh ? EY.high : EY.low;
-    const verdict = xGood && yGood ? "The strong corner" : !xGood && !yGood ? "The weak corner" : "The split corner";
-    return { verdict, text: `${cap(yPhrase || "")}, and ${xPhrase || ""}.` };
-  };
-  const cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
-  // deepest team per quadrant
-  const deepest = (xHigh, yHigh) => {
-    const inQ = rows.filter(r => (r.x > mx) === xHigh && (r.y > my) === yHigh);
-    if (!inQ.length) return null;
-    inQ.sort((a, b) => Math.abs(b.x - mx) * Math.abs(b.y - my) - Math.abs(a.x - mx) * Math.abs(a.y - my));
-    return inQ[0].team;
-  };
-  const quads = [
-    { pos: "Top-right", xH: true, yH: true }, { pos: "Top-left", xH: false, yH: true },
-    { pos: "Bottom-right", xH: true, yH: false }, { pos: "Bottom-left", xH: false, yH: false }
-  ].map(z => { const m = q(z.xH, z.yH); const t = deepest(z.xH, z.yH); return { ...z, ...m, team: t }; });
-  const takeaways = quads.filter(z => z.team).map(z =>
-    `<div class="exline"><span><b>${escapeHtml(z.team)}</b> <span class="dim small">(deepest ${z.pos.toLowerCase()})</span></span><span class="small">${escapeHtml(z.text)}</span></div>`).join("");
-  el.innerHTML = `
-    <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:12px">
-      <b>What this view tells you` + winSuffix() + `</b>
-      <p class="small" style="margin:6px 0"><b>Horizontal:</b> ${escapeHtml(EX.what || "")} <b style="margin-left:8px">Vertical:</b> ${escapeHtml(EY.what || "")}</p>
-      <table style="margin-top:6px"><thead><tr><th>Corner</th><th>Means</th><th>Who reads it</th></tr></thead><tbody>
-        ${quads.map(z => `<tr><td>${z.pos}</td><td class="small">${escapeHtml(z.text)}</td><td class="small dim">${z.verdict === "The strong corner" ? "back these teams" : z.verdict === "The weak corner" ? "fade these teams" : "dig deeper — mixed signal"}</td></tr>`).join("")}
-      </tbody></table>
-      <b class="small" style="display:block;margin-top:8px">Standouts right now</b>
-      ${takeaways || '<span class="dim small">No team stands out sharply in any corner.</span>'}
-    </div>`;
+(async function init(){
+  const st = document.getElementById("status");
+  const offseason = await tryJson("/data/mlb-offseason.json");
+  const snap = await tryJson("/data/mlb/team-stats-2026.json");
+
+  let data = null;
+  if (offseason && snap && Array.isArray(snap.teams) && snap.teams.length) {
+    data = snap;
+  } else {
+    const yr = new Date().getFullYear();
+    data = (await fetchLiveSeason(yr)) || snap;
+  }
+
+  if (!data || !data.teams || !data.teams.length) {
+    st.innerHTML = '<div class="stats-empty">MLB team stats are unavailable right now.</div>';
+    return;
+  }
+
+  st.style.display = "none";
+  META = data;
+  T = data.teams;
+
+  const pill = document.getElementById("season-pill");
+  const ctx  = document.getElementById("season-context");
+  if (data.status === "live") {
+    pill.classList.remove("offseason");
+    pill.innerHTML = `<span class="dot"></span><span>${data.season} MLB Season · Live</span>`;
+    ctx.innerHTML = `Updated from MLB Stats API · <a href="/previews/">Today’s picks</a> · <a href="/scoreboard/">Scoreboard</a> · <a href="/mlb/teams/">All 30 Team Pages</a>.`;
+  } else {
+    pill.classList.add("offseason");
+    pill.innerHTML = `<span class="dot"></span><span>${data.season} Final Season · Offseason</span>`;
+    ctx.innerHTML = `${data.season} regular season final (162 games) · <a href="/results/">${data.season} Season Results</a> · <a href="/mlb/teams/">All 30 Team Pages</a>.`;
+  }
+
+  renderKpis();
+  initControls();
+  renderBoard();
+  renderMap();
+  renderDivisions();
+
+  let rtimer;
+  window.addEventListener("resize", () => { clearTimeout(rtimer); rtimer = setTimeout(renderMap, 120); });
+})();
+
+function renderKpis(){
+  const best = T.slice().sort((a, b) => b.w - a.w || b.diff - a.diff)[0];
+  const off  = T.slice().sort((a, b) => b.ops - a.ops)[0];
+  const pit  = T.slice().sort((a, b) => a.era - b.era)[0];
+  const unlk = T.slice().sort((a, b) => a.luck - b.luck)[0];
+
+  document.getElementById("kpis").innerHTML =
+    `<a class="stat-kpi" href="${teamUrl(best)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(best.id)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Best Record</span><span class="k-val">${esc(best.short)}</span><span class="k-sub">${best.w}-${best.l} · ${signed(best.diff, 0)} runs</span></span>` +
+    `</a>` +
+    `<a class="stat-kpi" href="${teamUrl(off)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(off.id)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Top Offense</span><span class="k-val">${esc(off.short)}</span><span class="k-sub">${f3(off.ops)} OPS · ${off.rsg.toFixed(2)} R/G</span></span>` +
+    `</a>` +
+    `<a class="stat-kpi" href="${teamUrl(pit)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(pit.id)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Best Pitching</span><span class="k-val">${esc(pit.short)}</span><span class="k-sub">${f2(pit.era)} ERA · ${f2(pit.whip)} WHIP</span></span>` +
+    `</a>` +
+    `<a class="stat-kpi" href="${teamUrl(unlk)}">` +
+      `<span class="stat-kpi-logo"><img src="${teamLogo(unlk.id)}" alt=""></span>` +
+      `<span class="stat-kpi-body"><span class="k-label">Most Unlucky</span><span class="k-val">${esc(unlk.short)}</span><span class="k-sub">${signed(unlk.luck, 1)} W vs Pythag (${unlk.xw}-${unlk.xl})</span></span>` +
+    `</a>`;
 }
-document.getElementById("teammap") && document.getElementById("teammap").addEventListener("click", e => {
-  const c = document.getElementById("teammap");
-  const rect = c.getBoundingClientRect();
-  const scaleX = c.width / rect.width, scaleY = c.height / rect.height;
-  const mx = (e.clientX - rect.left) * scaleX, my = (e.clientY - rect.top) * scaleY;
-  let best = null, bd = 1e9;
-  for (const d of _mapDots) { const dist = (d.x - mx) ** 2 + (d.y - my) ** 2; if (dist < bd) { bd = dist; best = d; } }
-  if (best && bd < 900) teamPanel(best.team);
-});
+
+function initControls(){
+  document.querySelectorAll("#view-tabs .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeView = btn.dataset.view;
+      document.querySelectorAll("#view-tabs .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+      sortState = { ...VIEWS[activeView].defaultSort };
+      renderBoard();
+    });
+  });
+
+  document.querySelectorAll("#league-pills .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeLg = btn.dataset.lg;
+      document.querySelectorAll("#league-pills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderBoard();
+      renderMap();
+      renderDivisions();
+    });
+  });
+
+  document.getElementById("team-search").addEventListener("input", e => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderBoard();
+  });
+
+  const sx = document.getElementById("ax-x"), sy = document.getElementById("ax-y");
+  const opts = Object.entries(AXES).map(([k, a]) => `<option value="${k}">${esc(a.label)}</option>`).join("");
+  sx.innerHTML = opts; sy.innerHTML = opts;
+  sx.value = axX; sy.value = axY;
+
+  const renderPresets = () => {
+    document.getElementById("map-presets").innerHTML = PRESETS.map(p =>
+      `<button type="button" class="filter-pill${p.id === activePreset ? " active" : ""}" data-preset="${p.id}">${esc(p.label)}</button>`
+    ).join("");
+    document.querySelectorAll("#map-presets .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS.find(x => x.id === btn.dataset.preset);
+        if (!p) return;
+        activePreset = p.id; axX = p.x; axY = p.y;
+        sx.value = axX; sy.value = axY;
+        renderPresets(); renderMap();
+      });
+    });
+  };
+  renderPresets();
+
+  sx.addEventListener("change", () => { axX = sx.value; activePreset = ""; renderPresets(); renderMap(); });
+  sy.addEventListener("change", () => { axY = sy.value; activePreset = ""; renderPresets(); renderMap(); });
+}
+
+function fmtCell(t, k, maxDiff, cuts) {
+  if (k === "rank") return `<span class="rk${t.rank <= 3 ? " top3" : ""}">${t.rank}</span>`;
+  if (k === "name") {
+    return `<a class="team-link" href="${teamUrl(t)}">` +
+      `<img src="${teamLogo(t.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` +
+      `<span class="t-meta"><span class="t-name">${esc(t.name)}</span><span class="t-sub">${esc(t.division)}</span></span>` +
+    `</a>`;
+  }
+  if (k === "win_pct") return `<span class="val-bold">${t.w}-${t.l}</span> <span class="val-dim">(${f3(t.win_pct)})</span>`;
+  if (k === "diff") return ratingBar(t.diff, maxDiff, (t.diff > 0 ? "+" : "") + t.diff);
+  if (k === "pyth") return `<span class="val-bold">${t.xw}-${t.xl}</span> <span class="val-dim">(${f3(t.pyth)})</span>`;
+  if (k === "luck") {
+    const cls = t.luck <= -2.5 ? "val-pos" : t.luck >= 2.5 ? "val-neg" : "val-dim";
+    return `<span class="${cls}" title="Actual wins minus expected wins">${signed(t.luck, 1)}</span>`;
+  }
+  if (k === "rsg") return `<span class="${t.rsg >= cuts.rsHi ? "val-pos" : t.rsg <= cuts.rsLo ? "val-neg" : ""}">${t.rsg.toFixed(2)}</span>`;
+  if (k === "rag") return `<span class="${t.rag <= cuts.raHi ? "val-pos" : t.rag >= cuts.raLo ? "val-neg" : ""}">${t.rag.toFixed(2)}</span>`;
+  if (k === "ops") return `<span class="val-bold ${t.ops >= cuts.opsHi ? "val-pos" : t.ops <= cuts.opsLo ? "val-neg" : ""}">${f3(t.ops)}</span>`;
+  if (k === "era") return `<span class="val-bold ${t.era <= cuts.eraHi ? "val-pos" : t.era >= cuts.eraLo ? "val-neg" : ""}">${f2(t.era)}</span>`;
+  if (k === "avg" || k === "obp" || k === "slg" || k === "woba") return f3(t[k]);
+  if (k === "whip") return f2(t[k]);
+  if (k === "k_pct" || k === "bb_pct") return t[k] != null ? t[k].toFixed(1) + "%" : "—";
+  if (k === "k9" || k === "bb9" || k === "hr9") return t[k] != null ? t[k].toFixed(1) : "—";
+  return esc(t[k] ?? "—");
+}
+
+function renderBoard(){
+  const view = VIEWS[activeView];
+  const maxDiff = Math.max(150, ...T.map(t => Math.abs(t.diff || 0)));
+  const rsS  = T.map(t => t.rsg).sort((a, b) => b - a);
+  const raS  = T.map(t => t.rag).sort((a, b) => a - b);
+  const opsS = T.map(t => t.ops).sort((a, b) => b - a);
+  const eraS = T.map(t => t.era).sort((a, b) => a - b);
+  const cuts = {
+    rsHi: rsS[7], rsLo: rsS[rsS.length - 8],
+    raHi: raS[7], raLo: raS[raS.length - 8],
+    opsHi: opsS[7], opsLo: opsS[opsS.length - 8],
+    eraHi: eraS[7], eraLo: eraS[eraS.length - 8]
+  };
+
+  let rows = T.filter(t => {
+    if (activeLg !== "ALL" && t.league !== activeLg) return false;
+    if (searchQuery) {
+      const hay = (t.name + " " + t.short + " " + t.abbr + " " + t.division).toLowerCase();
+      if (!hay.includes(searchQuery)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a, b) => {
+    const k = sortState.key;
+    const va = a[k], vb = b[k];
+    if (typeof va === "string" || typeof vb === "string") return String(va || "").localeCompare(String(vb || "")) * sortState.dir;
+    return ((va ?? -999) - (vb ?? -999)) * sortState.dir || (a.rank - b.rank);
+  });
+
+  const thead = `<thead><tr>` + view.cols.map(c => {
+    const isSorted = sortState.key === c.k;
+    const arrow = isSorted ? (sortState.dir === -1 ? " ▾" : " ▴") : "";
+    return `<th class="${c.cls || ""} sortable${isSorted ? " sorted" : ""}" data-k="${c.k}" data-def="${c.defaultDir}">${esc(c.label)}${arrow}</th>`;
+  }).join("") + `</tr></thead>`;
+
+  const tbody = rows.length
+    ? `<tbody>` + rows.map(t =>
+        `<tr>` + view.cols.map(c => `<td class="${c.cls || ""}">${fmtCell(t, c.k, maxDiff, cuts)}</td>`).join("") + `</tr>`
+      ).join("") + `</tbody>`
+    : `<tbody><tr><td colspan="${view.cols.length}" class="stats-empty">No teams match “${esc(searchQuery)}”.</td></tr></tbody>`;
+
+  const tbl = document.getElementById("board");
+  tbl.innerHTML = thead + tbody;
+  tbl.querySelectorAll("th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.k;
+      const def = Number(th.dataset.def) || -1;
+      sortState = sortState.key === k ? { key: k, dir: -sortState.dir } : { key: k, dir: def };
+      renderBoard();
+    });
+  });
+}
+
+function renderMap(){
+  const preset = PRESETS.find(p => p.id === activePreset);
+  const mapped = T.map(t => ({
+    ...t,
+    record: t.w + "-" + t.l,
+    logo: teamLogo(t.id),
+    url: teamUrl(t),
+    group: t.league,
+    extraLabel: "Run Diff",
+    extraVal: (t.diff > 0 ? "+" : "") + t.diff + " · Pythag " + f3(t.pyth)
+  }));
+  renderTeamMap({
+    host: document.getElementById("map"),
+    captionEl: document.getElementById("map-caption"),
+    teams: mapped,
+    xAxis: AXES[axX],
+    yAxis: AXES[axY],
+    activeGroup: activeLg,
+    quadrants: preset ? preset.q : ["Elite · Both Axes", "Strong Vertical", "Strong Horizontal", "Below Average"]
+  });
+}
+
+function renderDivisions(){
+  const ORDER = ["AL East", "AL Central", "AL West", "NL East", "NL Central", "NL West"];
+  const divs = ORDER.filter(dv => activeLg === "ALL" || dv.startsWith(activeLg + " "));
+  document.getElementById("divs").innerHTML = divs.map(dv => {
+    const rows = T.filter(t => t.division === dv).sort((a, b) => b.w - a.w || b.diff - a.diff);
+    const lg = dv.slice(0, 2);
+    return `<div class="div-card">` +
+      `<div class="div-head"><span class="div-title">${esc(dv)}</span><span class="div-conf">${esc(lg)}</span></div>` +
+      `<div class="table-scroll"><table class="st compact">` +
+        `<thead><tr><th class="col-team">Team</th><th>W-L</th><th>Win%</th><th>RS/G</th><th>RA/G</th><th>Diff</th><th>Pyth</th></tr></thead>` +
+        `<tbody>` + rows.map((t, i) =>
+          `<tr class="${i === 0 ? "leader" : ""}">` +
+            `<td class="col-team"><a class="team-link" href="${teamUrl(t)}"><img src="${teamLogo(t.id)}" alt="" loading="lazy"><span class="t-name">${esc(t.short)}</span></a></td>` +
+            `<td class="val-bold">${t.w}-${t.l}</td>` +
+            `<td>${f3(t.win_pct)}</td>` +
+            `<td>${t.rsg.toFixed(2)}</td>` +
+            `<td>${t.rag.toFixed(2)}</td>` +
+            `<td class="${t.diff > 0 ? "val-pos" : t.diff < 0 ? "val-neg" : "val-dim"}">${t.diff > 0 ? "+" : ""}${t.diff}</td>` +
+            `<td>${f3(t.pyth)}</td>` +
+          `</tr>`
+        ).join("") + `</tbody></table></div></div>`;
+  }).join("");
+}
 </script>
 </body>
 </html>
