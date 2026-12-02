@@ -50,9 +50,29 @@ const PRIOR_VALUE_SHARE = 0.7;
 const LG3_PRIOR_ATTEMPTS = 2000;
 const LEAN_EDGE = 4;   // points between Leo and the line before Leo records a lean
 // How much a listed player counts as missing. Out is out. ESPN folds
-// questionable and probable into "Day-To-Day", so it counts as a coin flip
-// leaning towards playing. Reviewed in the nightly audit.
+// questionable and probable into "Day-To-Day".
+// NBA-H43 (Lynold, 2026-12-01): OOS backtest across 130 DTD listings showed
+// normal-rest DTD sit rate 37.3%, B2B + did not play yesterday 41.7%, and
+// B2B + played yesterday 75.0% (88.9% when 25+ min). Shrunk weights below
+// cut LODO sit-Brier 0.2446 -> 0.2293 and H2 OOS sit-Brier 0.2424 -> 0.2231.
 const STATUS_WEIGHT = { "out": 1, "doubtful": 0.75, "day-to-day": 0.4, "questionable": 0.5, "probable": 0.1, "suspension": 1 };
+const DTD_WEIGHT_REST = 0.37;
+const DTD_WEIGHT_B2B_SAT = 0.45;
+const DTD_WEIGHT_B2B_PLAYED = 0.65;
+
+function dtdWeight({ b2b = false, minYest = 0 } = {}) {
+  if (!b2b) return DTD_WEIGHT_REST;
+  return Number(minYest) > 0 ? DTD_WEIGHT_B2B_PLAYED : DTD_WEIGHT_B2B_SAT;
+}
+
+function statusWeight(status, { b2b = false, minYest = 0, statusMap = STATUS_WEIGHT } = {}) {
+  const s = String(status || "").toLowerCase().trim();
+  if (!s) return 0;
+  if (s === "day-to-day") return dtdWeight({ b2b, minYest });
+  const map = statusMap || STATUS_WEIGHT;
+  if (map[s] != null) return map[s];
+  return s.includes("out") ? 1 : DTD_WEIGHT_REST;
+}
 
 const RELEASE = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download";
 const CACHE = process.env.NBA_CACHE || path.join(os.tmpdir(), "leo-nba-cache");
@@ -269,6 +289,7 @@ function noVig(homeMl, awayMl) {
 }
 
 module.exports = {
-  MODEL_VERSION, THREE_LUCK, FEATURES, LEAN_EDGE, STATUS_WEIGHT, PRIOR_REGRESS, CACHE, NBA_TEAMS, isNbaTeam, PRIOR_VALUE_SHARE,
+  MODEL_VERSION, THREE_LUCK, FEATURES, LEAN_EDGE, STATUS_WEIGHT, DTD_WEIGHT_REST, DTD_WEIGHT_B2B_SAT, DTD_WEIGHT_B2B_PLAYED,
+  dtdWeight, statusWeight, PRIOR_REGRESS, CACHE, NBA_TEAMS, isNbaTeam, PRIOR_VALUE_SHARE,
   seasonEndValues, parseCsv, download, loadSeason, ratings, regulars, lostValue, predict, normCdf, restDays, noVig, implied, solve
 };

@@ -142,4 +142,13 @@ assert.strictEqual(monPick && monPick.ok, true, "66% at -195 on Dec 7 Monday mus
 const chalk = ML.pick({ p_home: 0.68, home_ml: -235, away_ml: 195, home: "BOS", away: "WSH", date: "2026-12-01" });
 assert.strictEqual(chalk && chalk.ok, false, "-235 must be blocked by -230 cap");
 
+// --- NBA-H43 Day-to-Day Injury Weight (B2B + played yesterday) ---
+const NM = require("../lib/nba-model");
+assert.strictEqual(NM.statusWeight("day-to-day", { b2b: false, minYest: 0 }), 0.37, "normal rest DTD = 0.37");
+assert.strictEqual(NM.statusWeight("day-to-day", { b2b: false, minYest: 34 }), 0.37, "non-B2B DTD ignores minYest = 0.37");
+assert.strictEqual(NM.statusWeight("day-to-day", { b2b: true, minYest: 0 }), 0.45, "B2B + did not play yesterday = 0.45");
+assert.strictEqual(NM.statusWeight("day-to-day", { b2b: true, minYest: 28 }), 0.65, "B2B + played yesterday = 0.65");
+assert.strictEqual(NM.statusWeight("out", { b2b: false, minYest: 0 }), 1, "out stays 1");
+assert.strictEqual(NM.statusWeight("doubtful", { b2b: true, minYest: 30 }), 0.75, "doubtful stays 0.75");
+
 console.log("test-prop-official-calls: all assertions passed");

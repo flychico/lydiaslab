@@ -177,11 +177,18 @@ function readHistory() {
     ENS_STATE = ENS.liveState(ENSM, games, await ENS.loadPossessions(season), DATE);
   } catch (e) { ENSM = null; console.log("Secondary models skipped: " + e.message); }
   const inj = await injuries();
-  const weight = s => model.status_weight[s] ?? (s.includes("out") ? 1 : 0.4);
   const statusOf = p => inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team);
 
   // Matchup context for the game pages: form, key players, the full injury list.
   const seasonPlayers = players.filter(p => p.date < DATE);
+  // NBA-H43: minutes played yesterday (for day-to-day B2B sit probability weighting).
+  const yestDate = new Date(Date.parse(DATE + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
+  const minYestById = new Map();
+  for (const p of seasonPlayers) {
+    if (p.date === yestDate && p.played && p.minutes > 0) {
+      minYestById.set(p.id, (minYestById.get(p.id) || 0) + p.minutes);
+    }
+  }
   function form(team) {
     const gs = prev.filter(g => g.home === team || g.away === team).map(g => {
       const home = g.home === team, pts = home ? g.hs : g.as, opp = home ? g.as : g.hs;
@@ -223,7 +230,13 @@ function readHistory() {
     const rest = { home: M.restDays(lastDate[g.home], DATE), away: M.restDays(lastDate[g.away], DATE) };
     f.b2b_d = rest.home.b2b - rest.away.b2b; f.rest_d = rest.home.rest - rest.away.rest;
     const miss = {};
-    for (const side of ["home", "away"]) miss[side] = M.lostValue(regs, g[side], p => { const s = statusOf(p); return s ? weight(s.status) : 0; });
+    for (const side of ["home", "away"]) {
+      const isB2b = !!rest[side].b2b;
+      miss[side] = M.lostValue(regs, g[side], p => {
+        const s = statusOf(p);
+        return s ? M.statusWeight(s.status, { b2b: isB2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
+      });
+    }
     f.lost_d = miss.home.lost - miss.away.lost;
     const { margin, p_home } = M.predict(model, f);
     const mk = g.market && g.market.home_spread != null ? g.market : null;
