@@ -36,6 +36,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-02 (Wed) Daily Debrief
+- Regime risk-on: SPX 7,401.26 over its 200-day (7,362.46), VIX 18.38; S&P direction none (14-day 7,313.55 under the 30-day 7,469.92). Floor 7,362–7,364, ceiling 7,470–7,477.
+- Desk ideas: XOM Dec 18 $160 P and JPM Dec 18 $305 P (legacy) hit their out lines intraday; AMZN Dec 18 $265 C stays live (target 1 $266.59 traded intraday, not met); BAC Dec 18 $49 P waiting; new: XOM Dec 18 $160 P re-entry (15-minute close under $162.20, out over $165.70, target $156.70).
+- Desk docs changed: play-scorecard (Dec 2 marks, BAC row cleanup, XOM re-entry), desk-rules (two post-mortems, Edge Registry to 17 closed), fib-curriculum (concept 13 revisit on XOM), themes (Dec 2 evidence), growth log (SPX call mid-week note).
+- Logged for the Dec 6 review: a put's stop goes beyond the level and the most recent failed push (XOM Dec 2).
+- Market Desk page: https://ndhorizon.com/research/ (Daily Debrief — Wednesday, December 2, 2026).
+
 ### 2026-12-01 (Tue) Daily Debrief
 - Regime: risk-on (SPX 7,404.20 closed over its 200-day 7,359.67 and over the 50% retracement 7,363.59 of the Oct 6 → Nov 20 drop; VIX 19.26). S&P 14/30 direction: none. Next ceiling 7,477–7,490 (61.8% + 30-day).
 - Ideas: XOM Dec 18 $160 put in the entry zone (level failure put; out over $164.40, target $156.70); BAC Dec 18 $49 put waiting (trigger $49.41 then a 15-minute close under $49.30); AMZN Dec 18 $265 call triggered intraday at $260.30, too late for new entries (target $266.59).
