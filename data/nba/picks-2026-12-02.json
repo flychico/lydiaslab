@@ -1,9 +1,8 @@
 {
  "date": "2026-12-02",
- "early": true,
- "generated_at": "2026-12-02T21:59:17.725Z",
+ "generated_at": "2026-12-02T22:48:17.892Z",
  "model_version": "leo-nba-v2",
- "injuries_as_of": "2026-12-02T21:59:11Z",
+ "injuries_as_of": "2026-12-02T22:48:14Z",
  "data_through": "2026-12-01",
  "games_rated": 311,
  "lean_edge_pts": 4,
@@ -468,7 +467,8 @@
      },
      "ensemble": {
       "home_margin": 3.4,
-      "p_home": 0.598
+      "p_home": 0.598,
+      "pick": null
      }
     },
     "projected": {
@@ -476,11 +476,9 @@
      "home": 112,
      "away": 110
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/grizzlies-vs-pistons-prediction-odds-2026-12-02/"
   },
   {
@@ -594,7 +592,7 @@
        "ppg": 17.5,
        "rpg": 6.9,
        "apg": 6.8,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Joel Embiid",
@@ -635,6 +633,11 @@
      ],
      "injuries": [
       {
+       "name": "LeBron James",
+       "status": "out",
+       "detail": "Back"
+      },
+      {
        "name": "Dominick Barlow",
        "status": "out",
        "detail": "Back"
@@ -653,11 +656,6 @@
        "name": "Joel Embiid",
        "status": "out",
        "detail": "Foot"
-      },
-      {
-       "name": "LeBron James",
-       "status": "day-to-day",
-       "detail": "Back"
       },
       {
        "name": "Ariel Hukporti",
@@ -804,10 +802,10 @@
     }
    },
    "leo": {
-    "home_margin": -8.1,
+    "home_margin": -8.8,
     "home_spread": 8.5,
-    "p_home": 0.28,
-    "p_away": 0.72,
+    "p_home": 0.262,
+    "p_away": 0.738,
     "rating": {
      "home": 0.8,
      "away": 1.2,
@@ -833,6 +831,15 @@
        "detail": "Hamstring"
       },
       {
+       "name": "LeBron James",
+       "id": "1966",
+       "mpg": 32.3,
+       "value": 10.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back"
+      },
+      {
        "name": "Joel Embiid",
        "id": "3059318",
        "mpg": 31.1,
@@ -848,15 +855,6 @@
        "value": 8.1,
        "weight": 1,
        "status": "out",
-       "detail": "Back"
-      },
-      {
-       "name": "LeBron James",
-       "id": "1966",
-       "mpg": 32.3,
-       "value": 10.5,
-       "weight": 0.65,
-       "status": "day-to-day",
        "detail": "Back"
       },
       {
@@ -891,47 +889,60 @@
      ]
     },
     "lost": {
-     "home": 36.6,
+     "home": 40.3,
      "away": 2.6
     },
-    "edge_pts": 0.4,
+    "edge_pts": -0.3,
     "lean": null,
     "parts": {
      "home_court": 1.7,
      "ratings": -0.4,
      "back_to_back": -2,
      "rest": -0.1,
-     "missing_players": -7.2
+     "missing_players": -8
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -8.1,
-      "p_home": 0.28
+      "home_margin": -8.8,
+      "p_home": 0.262
      },
      "elo": {
-      "home_margin": -5.1,
-      "p_home": 0.355
+      "home_margin": -5.9,
+      "p_home": 0.334
      },
      "eff": {
-      "home_margin": -8.4,
-      "p_home": 0.27
+      "home_margin": -9.2,
+      "p_home": 0.251
      },
      "ensemble": {
-      "home_margin": -7.2,
-      "p_home": 0.302
+      "home_margin": -8,
+      "p_home": 0.282,
+      "pick": {
+       "side": "away",
+       "team": "DEN",
+       "p": 0.718,
+       "price": -289,
+       "ok": false,
+       "why": "priced -289, -230 or dearer"
+      }
      }
     },
     "projected": {
      "total": 229,
-     "home": 111,
+     "home": 110,
      "away": 119
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "DEN",
+     "p": 0.738,
+     "price": -289,
+     "ok": false,
+     "why": "priced -289, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/nuggets-vs-76ers-prediction-odds-2026-12-02/"
   },
   {
@@ -955,8 +966,8 @@
     "home_ml": -598,
     "away_ml": 443,
     "total": 204.5,
-    "home_spread_odds": -105,
-    "away_spread_odds": -115,
+    "home_spread_odds": -111,
+    "away_spread_odds": -109,
     "p_home": 0.8230734523996612
    },
    "model_version": "leo-nba-v2",
@@ -1284,7 +1295,15 @@
      },
      "ensemble": {
       "home_margin": 9.2,
-      "p_home": 0.747
+      "p_home": 0.747,
+      "pick": {
+       "side": "home",
+       "team": "BOS",
+       "p": 0.747,
+       "price": -598,
+       "ok": false,
+       "why": "priced -598, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -1293,10 +1312,15 @@
      "away": 98
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "BOS",
+     "p": 0.764,
+     "price": -598,
+     "ok": false,
+     "why": "priced -598, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/hornets-vs-celtics-prediction-odds-2026-12-02/"
   },
   {
@@ -1718,7 +1742,8 @@
      },
      "ensemble": {
       "home_margin": 2.1,
-      "p_home": 0.561
+      "p_home": 0.561,
+      "pick": null
      }
     },
     "projected": {
@@ -1726,11 +1751,9 @@
      "home": 113,
      "away": 109
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/magic-vs-mavericks-prediction-odds-2026-12-02/"
   },
   {
@@ -1751,12 +1774,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 7.5,
-    "home_ml": 231,
-    "away_ml": -284,
+    "home_ml": 242,
+    "away_ml": -298,
     "total": 222.5,
-    "home_spread_odds": -109,
-    "away_spread_odds": -111,
-    "p_home": 0.2900214495030361
+    "home_spread_odds": -106,
+    "away_spread_odds": -115,
+    "p_home": 0.28084337689463434
    },
    "model_version": "leo-nba-v2",
    "context": {
@@ -2031,6 +2054,11 @@
      ],
      "injuries": [
       {
+       "name": "Josh Hart",
+       "status": "day-to-day",
+       "detail": "Calf"
+      },
+      {
        "name": "Jordan Clarkson",
        "status": "out",
        "detail": "Foot"
@@ -2039,11 +2067,6 @@
        "name": "Andre Drummond",
        "status": "out",
        "detail": "Concussion Not Specified"
-      },
-      {
-       "name": "Josh Hart",
-       "status": "day-to-day",
-       "detail": "Calf"
       }
      ]
     }
@@ -2155,7 +2178,15 @@
      },
      "ensemble": {
       "home_margin": -7.3,
-      "p_home": 0.297
+      "p_home": 0.297,
+      "pick": {
+       "side": "away",
+       "team": "NY",
+       "p": 0.703,
+       "price": -298,
+       "ok": false,
+       "why": "priced -298, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -2164,10 +2195,15 @@
      "away": 113
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "NY",
+     "p": 0.69,
+     "price": -298,
+     "ok": false,
+     "why": "priced -298, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/knicks-vs-bucks-prediction-odds-2026-12-02/"
   },
   {
@@ -2581,7 +2617,15 @@
      },
      "ensemble": {
       "home_margin": -8.6,
-      "p_home": 0.267
+      "p_home": 0.267,
+      "pick": {
+       "side": "away",
+       "team": "LAL",
+       "p": 0.733,
+       "price": -326,
+       "ok": false,
+       "why": "priced -326, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -2590,10 +2634,15 @@
      "away": 122
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "LAL",
+     "p": 0.753,
+     "price": -326,
+     "ok": false,
+     "why": "priced -326, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/lakers-vs-pelicans-prediction-odds-2026-12-02/"
   },
   {
@@ -3018,7 +3067,15 @@
      },
      "ensemble": {
       "home_margin": 11.1,
-      "p_home": 0.79
+      "p_home": 0.79,
+      "pick": {
+       "side": "home",
+       "team": "OKC",
+       "p": 0.79,
+       "price": -570,
+       "ok": false,
+       "why": "priced -570, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -3027,10 +3084,15 @@
      "away": 106
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "OKC",
+     "p": 0.819,
+     "price": -570,
+     "ok": false,
+     "why": "priced -570, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/nets-vs-thunder-prediction-odds-2026-12-02/"
   },
   {
@@ -3050,12 +3112,12 @@
    "venue": "State Farm Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -5.5,
+    "home_spread": -6.5,
     "home_ml": -237,
     "away_ml": 196,
     "total": 227.5,
-    "home_spread_odds": -119,
-    "away_spread_odds": -102,
+    "home_spread_odds": -103,
+    "away_spread_odds": -117,
     "p_home": 0.6754997496437238
    },
    "model_version": "leo-nba-v2",
@@ -3440,7 +3502,7 @@
      "home": 7.7,
      "away": 20.6
     },
-    "edge_pts": 3.3,
+    "edge_pts": 2.3,
     "lean": null,
     "parts": {
      "home_court": 1.7,
@@ -3465,7 +3527,15 @@
      },
      "ensemble": {
       "home_margin": 10.3,
-      "p_home": 0.773
+      "p_home": 0.773,
+      "pick": {
+       "side": "home",
+       "team": "ATL",
+       "p": 0.773,
+       "price": -237,
+       "ok": false,
+       "why": "priced -237, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -3474,10 +3544,15 @@
      "away": 109
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "ATL",
+     "p": 0.738,
+     "price": -237,
+     "ok": false,
+     "why": "priced -237, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/pacers-vs-hawks-prediction-odds-2026-12-02/"
   },
   {
@@ -3921,7 +3996,15 @@
      },
      "ensemble": {
       "home_margin": 14.7,
-      "p_home": 0.857
+      "p_home": 0.857,
+      "pick": {
+       "side": "home",
+       "team": "SA",
+       "p": 0.857,
+       "price": -840,
+       "ok": false,
+       "why": "priced -840, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -3930,10 +4013,15 @@
      "away": 104
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "SA",
+     "p": 0.878,
+     "price": -840,
+     "ok": false,
+     "why": "priced -840, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/raptors-vs-spurs-prediction-odds-2026-12-02/"
   },
   {
@@ -4307,7 +4395,15 @@
      },
      "ensemble": {
       "home_margin": 8.6,
-      "p_home": 0.734
+      "p_home": 0.734,
+      "pick": {
+       "side": "home",
+       "team": "PHX",
+       "p": 0.734,
+       "price": -352,
+       "ok": false,
+       "why": "priced -352, -230 or dearer"
+      }
      }
     },
     "projected": {
@@ -4316,10 +4412,15 @@
      "away": 109
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "PHX",
+     "p": 0.716,
+     "price": -352,
+     "ok": false,
+     "why": "priced -352, -230 or dearer"
     }
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/kings-vs-suns-prediction-odds-2026-12-02/"
   },
   {
@@ -4768,7 +4869,8 @@
      },
      "ensemble": {
       "home_margin": -3.1,
-      "p_home": 0.411
+      "p_home": 0.411,
+      "pick": null
      }
     },
     "projected": {
@@ -4776,13 +4878,78 @@
      "home": 108,
      "away": 113
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null,
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "LAC",
+      "players": [
+       {
+        "name": "Rui Hachimura",
+        "status": "day-to-day",
+        "detail": "Hamstring",
+        "value": 6,
+        "weight": 0.65
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6556,
+       "price": -197,
+       "p_team": 0.6556
+      },
+      "home_margin": -5.55,
+      "text": "Depends on Rui Hachimura (day-to-day, hamstring). If he sits, Leo moves to 66% on the Timberwolves at -197 and this is a Leo Pick."
+     },
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "MIN",
+      "players": [
+       {
+        "name": "Rudy Gobert",
+        "status": "day-to-day",
+        "detail": "Foot",
+        "value": 3.5,
+        "weight": 0.65
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6566,
+       "price": -197,
+       "p_team": 0.6566
+      },
+      "home_margin": -5.58,
+      "text": "Depends on Rudy Gobert (day-to-day, foot). If he plays, Leo moves to 66% on the Timberwolves at -197 and this is a Leo Pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-02T22:48:17.892Z",
    "url": "/nba/timberwolves-vs-clippers-prediction-odds-2026-12-02/"
   }
  ],
- "rechecks": []
+ "rechecks": [
+  {
+   "game_id": "401910084",
+   "tip_utc": "2026-12-03T03:30:00.000Z",
+   "recheck_utc": "2026-12-03T02:50:00.000Z",
+   "player": "Rui Hachimura"
+  }
+ ]
 }

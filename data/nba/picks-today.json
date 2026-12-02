@@ -1,732 +1,210 @@
 {
- "date": "2026-12-01",
- "generated_at": "2026-12-02T02:48:49.559Z",
+ "date": "2026-12-02",
+ "generated_at": "2026-12-02T22:48:17.892Z",
  "model_version": "leo-nba-v2",
- "injuries_as_of": "2026-12-02T02:48:43Z",
- "data_through": "2026-11-30",
- "games_rated": 303,
+ "injuries_as_of": "2026-12-02T22:48:14Z",
+ "data_through": "2026-12-01",
+ "games_rated": 311,
  "lean_edge_pts": 4,
  "games": [
   {
-   "game_id": "401910068",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T00:00:00.000Z",
-   "state": "post",
-   "completed": true,
-   "status": "Final",
-   "home": "CLE",
-   "away": "IND",
-   "home_name": "Cleveland Cavaliers",
-   "away_name": "Indiana Pacers",
-   "hs": 107,
-   "as": 124,
+   "game_id": "401910076",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T00:00:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 7:00 PM EST",
+   "home": "DET",
+   "away": "MEM",
+   "home_name": "Detroit Pistons",
+   "away_name": "Memphis Grizzlies",
+   "hs": 0,
+   "as": 0,
    "neutral": false,
-   "venue": "Rocket Arena",
+   "venue": "Little Caesars Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -1.5,
-    "home_ml": -120,
-    "away_ml": 102,
-    "total": 235.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.5242214532871973
+    "home_spread": -3.5,
+    "home_ml": -161,
+    "away_ml": 136,
+    "total": 215.5,
+    "home_spread_odds": -113,
+    "away_spread_odds": -107,
+    "p_home": 0.5927983025461807
    },
    "model_version": "leo-nba-v2",
    "context": {
     "home": {
      "form": {
-      "wins": 9,
-      "losses": 11,
-      "ppg": 117.5,
-      "opp_ppg": 117.4,
+      "wins": 13,
+      "losses": 7,
+      "ppg": 112.2,
+      "opp_ppg": 106.4,
       "last5": [
        {
-        "date": "2026-11-29",
-        "opp": "MIA",
+        "date": "2026-11-30",
+        "opp": "DEN",
         "home": true,
-        "pts": 119,
-        "opp_pts": 124,
-        "won": false
-       },
-       {
-        "date": "2026-11-25",
-        "opp": "NY",
-        "home": false,
-        "pts": 102,
-        "opp_pts": 121,
-        "won": false
-       },
-       {
-        "date": "2026-11-23",
-        "opp": "CHI",
-        "home": false,
-        "pts": 108,
-        "opp_pts": 122,
-        "won": false
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "IND",
-        "home": true,
-        "pts": 128,
-        "opp_pts": 119,
+        "pts": 112,
+        "opp_pts": 99,
         "won": true
        },
        {
-        "date": "2026-11-18",
-        "opp": "MEM",
+        "date": "2026-11-29",
+        "opp": "ORL",
         "home": true,
-        "pts": 121,
-        "opp_pts": 124,
-        "won": false
-       }
-      ]
-     },
-     "players": [
-      {
-       "name": "James Harden",
-       "gp": 19,
-       "mpg": 33.8,
-       "ppg": 19.1,
-       "rpg": 4.6,
-       "apg": 6.3,
-       "status": "out"
-      },
-      {
-       "name": "Donovan Mitchell",
-       "gp": 19,
-       "mpg": 33.3,
-       "ppg": 25.1,
-       "rpg": 4.5,
-       "apg": 5.3,
-       "status": ""
-      },
-      {
-       "name": "Evan Mobley",
-       "gp": 12,
-       "mpg": 32.1,
-       "ppg": 16.9,
-       "rpg": 7.3,
-       "apg": 3.6,
-       "status": "out"
-      },
-      {
-       "name": "Jarrett Allen",
-       "gp": 17,
-       "mpg": 27.6,
-       "ppg": 13.1,
-       "rpg": 8.4,
-       "apg": 1.7,
-       "status": ""
-      },
-      {
-       "name": "Peyton Watson",
-       "gp": 16,
-       "mpg": 27.6,
-       "ppg": 10.6,
-       "rpg": 4.7,
-       "apg": 2.4,
-       "status": ""
-      },
-      {
-       "name": "Jaylon Tyson",
-       "gp": 11,
-       "mpg": 23.4,
-       "ppg": 7.8,
-       "rpg": 3.4,
-       "apg": 2.5,
-       "status": ""
-      },
-      {
-       "name": "Sam Merrill",
-       "gp": 14,
-       "mpg": 23.2,
-       "ppg": 7.3,
-       "rpg": 2.8,
-       "apg": 1.8,
-       "status": ""
-      },
-      {
-       "name": "Meleek Thomas",
-       "gp": 17,
-       "mpg": 23,
-       "ppg": 12.8,
-       "rpg": 2.6,
-       "apg": 1.8,
-       "status": ""
-      }
-     ],
-     "injuries": [
-      {
-       "name": "James Harden",
-       "status": "out",
-       "detail": "Illness"
-      },
-      {
-       "name": "Norchad Omier",
-       "status": "out",
-       "detail": "Foot Surgery"
-      },
-      {
-       "name": "Nae'Qwan Tomlin",
-       "status": "out",
-       "detail": "Back"
-      },
-      {
-       "name": "Evan Mobley",
-       "status": "out",
-       "detail": "Toe Sprain"
-      }
-     ]
-    },
-    "away": {
-     "form": {
-      "wins": 6,
-      "losses": 14,
-      "ppg": 110.9,
-      "opp_ppg": 115.1,
-      "last5": [
-       {
-        "date": "2026-11-28",
-        "opp": "CHI",
-        "home": false,
-        "pts": 107,
+        "pts": 101,
         "opp_pts": 108,
         "won": false
        },
        {
         "date": "2026-11-27",
-        "opp": "PHI",
+        "opp": "MIL",
         "home": true,
-        "pts": 87,
-        "opp_pts": 111,
-        "won": false
+        "pts": 113,
+        "opp_pts": 98,
+        "won": true
        },
        {
-        "date": "2026-11-23",
-        "opp": "OKC",
-        "home": true,
-        "pts": 125,
-        "opp_pts": 120,
+        "date": "2026-11-24",
+        "opp": "ORL",
+        "home": false,
+        "pts": 104,
+        "opp_pts": 86,
         "won": true
        },
        {
         "date": "2026-11-22",
-        "opp": "NY",
+        "opp": "ATL",
         "home": false,
-        "pts": 106,
-        "opp_pts": 113,
-        "won": false
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "CLE",
-        "home": false,
-        "pts": 119,
-        "opp_pts": 128,
+        "pts": 97,
+        "opp_pts": 107,
         "won": false
        }
       ]
      },
      "players": [
       {
-       "name": "Tyrese Haliburton",
-       "gp": 4,
-       "mpg": 33,
-       "ppg": 21.8,
-       "rpg": 4.5,
-       "apg": 9.5,
-       "status": ""
-      },
-      {
-       "name": "Andrew Nembhard",
-       "gp": 16,
-       "mpg": 32.9,
-       "ppg": 15.6,
-       "rpg": 2.3,
-       "apg": 7.4,
-       "status": ""
-      },
-      {
-       "name": "Pascal Siakam",
-       "gp": 19,
-       "mpg": 31.9,
-       "ppg": 21.8,
-       "rpg": 5.9,
-       "apg": 3.6,
-       "status": ""
-      },
-      {
-       "name": "Aaron Nesmith",
-       "gp": 17,
-       "mpg": 27.6,
-       "ppg": 10.9,
-       "rpg": 3.4,
-       "apg": 2.2,
-       "status": ""
-      },
-      {
-       "name": "Ivica Zubac",
+       "name": "Cade Cunningham",
        "gp": 15,
-       "mpg": 25.1,
-       "ppg": 10.8,
-       "rpg": 10,
-       "apg": 1.9,
-       "status": ""
+       "mpg": 34.9,
+       "ppg": 24.2,
+       "rpg": 5.1,
+       "apg": 8.3,
+       "status": "out"
       },
       {
-       "name": "Kelly Oubre Jr.",
-       "gp": 18,
-       "mpg": 25,
-       "ppg": 12.4,
-       "rpg": 3.4,
-       "apg": 1,
-       "status": ""
-      },
-      {
-       "name": "Quenton Jackson",
-       "gp": 19,
-       "mpg": 21.6,
-       "ppg": 8.9,
-       "rpg": 3.4,
-       "apg": 2.7,
-       "status": ""
-      },
-      {
-       "name": "Obi Toppin",
-       "gp": 17,
-       "mpg": 20.4,
-       "ppg": 11.5,
-       "rpg": 4,
-       "apg": 1.5,
-       "status": ""
-      }
-     ],
-     "injuries": [
-      {
-       "name": "Johnny Furphy",
-       "status": "out",
-       "detail": "Knee Surgery"
-      },
-      {
-       "name": "Ben Sheppard",
-       "status": "out",
-       "detail": "Knee"
-      }
-     ]
-    }
-   },
-   "leo": {
-    "home_margin": 5.9,
-    "home_spread": -5.5,
-    "p_home": 0.664,
-    "p_away": 0.336,
-    "rating": {
-     "home": 0.9,
-     "away": -2.7,
-     "home_court": 1.3
-    },
-    "rest": {
-     "home": 2,
-     "away": 3
-    },
-    "back_to_back": {
-     "home": 0,
-     "away": 0
-    },
-    "missing": {
-     "home": [
-      {
-       "name": "Evan Mobley",
-       "id": "4432158",
-       "mpg": 31.6,
-       "value": 8.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe Sprain"
-      },
-      {
-       "name": "James Harden",
-       "id": "3992",
-       "mpg": 34.4,
-       "value": 10.1,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Illness"
-      },
-      {
-       "name": "Norchad Omier",
-       "id": "4702134",
-       "mpg": 12.1,
-       "value": 2.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot Surgery"
-      }
-     ],
-     "away": [
-      {
-       "name": "Tyrese Haliburton",
-       "id": "4396993",
-       "mpg": 33,
-       "value": 14.9,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring Strain"
-      },
-      {
-       "name": "T.J. McConnell",
-       "id": "2530530",
-       "mpg": 13.5,
-       "value": 4.3,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Hamstring"
-      },
-      {
-       "name": "Ben Sheppard",
-       "id": "4433076",
-       "mpg": 12,
-       "value": 1.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Knee"
-      }
-     ]
-    },
-    "lost": {
-     "home": 15.6,
-     "away": 18.4
-    },
-    "edge_pts": 3.4,
-    "lean": null,
-    "parts": {
-     "home_court": 1.7,
-     "ratings": 3.7,
-     "back_to_back": 0,
-     "rest": -0.1,
-     "missing_players": 0.6
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 5.9,
-      "p_home": 0.664
-     },
-     "elo": {
-      "home_margin": 7.5,
-      "p_home": 0.707
-     },
-     "eff": {
-      "home_margin": 6.7,
-      "p_home": 0.688
-     },
-     "ensemble": {
-      "home_margin": 6.7,
-      "p_home": 0.686,
-      "pick": {
-       "side": "home",
-       "team": "CLE",
-       "p": 0.686,
-       "price": -141,
-       "ok": true,
-       "why": ""
-      }
-     }
-    },
-    "projected": {
-     "total": 232,
-     "home": 119,
-     "away": 113
-    },
-    "pick": {
-     "side": "home",
-     "team": "CLE",
-     "p": 0.664,
-     "price": -141,
-     "ok": false,
-     "why": "too close to call: rested on James Harden (day-to-day)",
-     "held": true
-    },
-    "depends": [
-     {
-      "if": "sits",
-      "scope": "player",
-      "team": "CLE",
-      "players": [
-       {
-        "name": "James Harden",
-        "status": "day-to-day",
-        "detail": "Illness",
-        "value": 10.1,
-        "weight": 0.4
-       }
-      ],
-      "before": {
-       "ok": true,
-       "side": "home",
-       "p": 0.664,
-       "price": -141
-      },
-      "after": {
-       "ok": false,
-       "side": "home",
-       "p": 0.6304,
-       "price": null,
-       "p_team": 0.6304
-      },
-      "home_margin": 4.61,
-      "text": "Depends on James Harden (day-to-day, illness). If he sits, Leo drops to 63% on the Cavaliers. Too close to call: no Leo Pick on this game."
-     }
-    ]
-   },
-   "latest": {
-    "captured_at": "2026-12-01T23:48:51.657Z",
-    "p_home": 0.53,
-    "home_margin": 1,
-    "home_spread": -1.5,
-    "missing": {
-     "home": [
-      {
-       "name": "James Harden",
-       "id": "3992",
-       "mpg": 34.4,
-       "value": 10.1,
-       "weight": 1,
-       "status": "out",
-       "detail": "Illness"
-      },
-      {
-       "name": "Evan Mobley",
-       "id": "4432158",
-       "mpg": 31.6,
-       "value": 8.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe Sprain"
-      },
-      {
-       "name": "Norchad Omier",
-       "id": "4702134",
-       "mpg": 12.1,
-       "value": 2.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot Surgery"
-      }
-     ],
-     "away": [
-      {
-       "name": "Ben Sheppard",
-       "id": "4433076",
-       "mpg": 12,
-       "value": 1.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Knee"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 1,
-      "p_home": 0.53
-     },
-     "elo": {
-      "home_margin": 2.6,
-      "p_home": 0.576
-     },
-     "eff": {
-      "home_margin": 1.9,
-      "p_home": 0.555
-     },
-     "ensemble": {
-      "home_margin": 1.9,
-      "p_home": 0.554,
-      "pick": null
-     }
-    }
-   },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/pacers-vs-cavaliers-prediction-odds-2026-12-01/"
-  },
-  {
-   "game_id": "401910069",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T00:00:00.000Z",
-   "state": "post",
-   "completed": true,
-   "status": "Final",
-   "home": "PHI",
-   "away": "MEM",
-   "home_name": "Philadelphia 76ers",
-   "away_name": "Memphis Grizzlies",
-   "hs": 103,
-   "as": 97,
-   "neutral": false,
-   "venue": "Xfinity Mobile Arena",
-   "market": {
-    "provider": "DraftKings",
-    "home_spread": -3.5,
-    "home_ml": -173,
-    "away_ml": 145,
-    "total": 225.5,
-    "home_spread_odds": -114,
-    "away_spread_odds": -106,
-    "p_home": 0.6082370668006027
-   },
-   "model_version": "leo-nba-v2",
-   "context": {
-    "home": {
-     "form": {
-      "wins": 16,
-      "losses": 5,
-      "ppg": 113.8,
-      "opp_ppg": 112.6,
-      "last5": [
-       {
-        "date": "2026-11-28",
-        "opp": "HOU",
-        "home": false,
-        "pts": 93,
-        "opp_pts": 131,
-        "won": false
-       },
-       {
-        "date": "2026-11-27",
-        "opp": "IND",
-        "home": false,
-        "pts": 111,
-        "opp_pts": 87,
-        "won": true
-       },
-       {
-        "date": "2026-11-25",
-        "opp": "MIA",
-        "home": true,
-        "pts": 111,
-        "opp_pts": 104,
-        "won": true
-       },
-       {
-        "date": "2026-11-23",
-        "opp": "POR",
-        "home": true,
-        "pts": 111,
-        "opp_pts": 128,
-        "won": false
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "MIL",
-        "home": true,
-        "pts": 132,
-        "opp_pts": 129,
-        "won": true
-       }
-      ]
-     },
-     "players": [
-      {
-       "name": "Tyrese Maxey",
+       "name": "Daniss Jenkins",
        "gp": 20,
-       "mpg": 35.3,
-       "ppg": 24.9,
-       "rpg": 3.1,
-       "apg": 5.8,
-       "status": ""
-      },
-      {
-       "name": "VJ Edgecombe",
-       "gp": 20,
-       "mpg": 34.1,
-       "ppg": 13.7,
-       "rpg": 6.2,
+       "mpg": 30.9,
+       "ppg": 13.3,
+       "rpg": 3.7,
        "apg": 4.5,
        "status": ""
       },
       {
-       "name": "Jaylen Brown",
-       "gp": 16,
-       "mpg": 33.3,
-       "ppg": 21.4,
-       "rpg": 6,
-       "apg": 3.4,
-       "status": "out"
-      },
-      {
-       "name": "LeBron James",
-       "gp": 16,
-       "mpg": 32.3,
-       "ppg": 17.4,
-       "rpg": 6.9,
-       "apg": 6.8,
+       "name": "Duncan Robinson",
+       "gp": 13,
+       "mpg": 29.8,
+       "ppg": 16.5,
+       "rpg": 1.8,
+       "apg": 2.1,
        "status": ""
       },
       {
-       "name": "Joel Embiid",
-       "gp": 15,
-       "mpg": 31.7,
-       "ppg": 20,
-       "rpg": 9.1,
-       "apg": 4.1,
-       "status": ""
-      },
-      {
-       "name": "Dean Wade",
-       "gp": 15,
-       "mpg": 26.7,
-       "ppg": 4.7,
-       "rpg": 4.4,
-       "apg": 1.7,
-       "status": "out"
-      },
-      {
-       "name": "Kentavious Caldwell-Pope",
-       "gp": 21,
-       "mpg": 23.6,
-       "ppg": 6.2,
-       "rpg": 2.6,
-       "apg": 1.8,
-       "status": ""
-      },
-      {
-       "name": "Anfernee Simons",
-       "gp": 21,
-       "mpg": 22,
+       "name": "Ausar Thompson",
+       "gp": 19,
+       "mpg": 29.5,
        "ppg": 10.8,
-       "rpg": 1.7,
-       "apg": 1.2,
+       "rpg": 8.2,
+       "apg": 5.5,
+       "status": ""
+      },
+      {
+       "name": "Kevin Huerter",
+       "gp": 19,
+       "mpg": 27.1,
+       "ppg": 10.1,
+       "rpg": 2.8,
+       "apg": 2.9,
+       "status": "day-to-day"
+      },
+      {
+       "name": "Paul Reed",
+       "gp": 19,
+       "mpg": 25.9,
+       "ppg": 11.9,
+       "rpg": 7.2,
+       "apg": 2.2,
+       "status": "day-to-day"
+      },
+      {
+       "name": "John Collins",
+       "gp": 20,
+       "mpg": 25.8,
+       "ppg": 12,
+       "rpg": 5.6,
+       "apg": 0.7,
+       "status": ""
+      },
+      {
+       "name": "Isaiah Joe",
+       "gp": 10,
+       "mpg": 22.2,
+       "ppg": 14.5,
+       "rpg": 2.5,
+       "apg": 2.5,
        "status": ""
       }
      ],
      "injuries": [
       {
-       "name": "Dean Wade",
+       "name": "Jalen Duren",
        "status": "out",
-       "detail": "Hamstring"
+       "detail": "Ankle Sprain"
       },
       {
-       "name": "Jaylen Brown",
+       "name": "Cade Cunningham",
        "status": "out",
-       "detail": "Hamstring"
+       "detail": "Knee"
       },
       {
-       "name": "Ariel Hukporti",
+       "name": "Paul Reed",
+       "status": "day-to-day",
+       "detail": "Wrist Sprain"
+      },
+      {
+       "name": "Kevin Huerter",
+       "status": "day-to-day",
+       "detail": "Calf Bruise"
+      },
+      {
+       "name": "Ebuka Okorie",
        "status": "out",
-       "detail": "Achilles Surgery"
+       "detail": "Oblique Strain"
+      },
+      {
+       "name": "Taurean Prince",
+       "status": "out",
+       "detail": "Knee Surgery"
       }
      ]
     },
     "away": {
      "form": {
       "wins": 15,
-      "losses": 6,
-      "ppg": 118.6,
-      "opp_ppg": 110.2,
+      "losses": 7,
+      "ppg": 117.6,
+      "opp_ppg": 109.9,
       "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "PHI",
+        "home": false,
+        "pts": 97,
+        "opp_pts": 103,
+        "won": false
+       },
        {
         "date": "2026-11-29",
         "opp": "LAL",
@@ -758,14 +236,6 @@
         "pts": 117,
         "opp_pts": 111,
         "won": true
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "MIN",
-        "home": false,
-        "pts": 95,
-        "opp_pts": 104,
-        "won": false
        }
       ]
      },
@@ -781,37 +251,37 @@
       },
       {
        "name": "Ty Jerome",
-       "gp": 16,
-       "mpg": 29.5,
-       "ppg": 23.3,
+       "gp": 17,
+       "mpg": 29.4,
+       "ppg": 22.6,
        "rpg": 3.4,
-       "apg": 5.1,
+       "apg": 5,
        "status": ""
       },
       {
        "name": "Cedric Coward",
-       "gp": 20,
+       "gp": 21,
        "mpg": 28.8,
-       "ppg": 15.7,
-       "rpg": 8.2,
+       "ppg": 16,
+       "rpg": 7.9,
        "apg": 3.3,
        "status": ""
       },
       {
        "name": "Jaylen Wells",
-       "gp": 21,
-       "mpg": 26.3,
-       "ppg": 11.5,
-       "rpg": 3.2,
+       "gp": 22,
+       "mpg": 26.4,
+       "ppg": 11.2,
+       "rpg": 3.3,
        "apg": 1.2,
        "status": ""
       },
       {
        "name": "Cam Spencer",
-       "gp": 21,
-       "mpg": 23.3,
-       "ppg": 12,
-       "rpg": 3,
+       "gp": 22,
+       "mpg": 23.5,
+       "ppg": 12.4,
+       "rpg": 2.9,
        "apg": 5.6,
        "status": ""
       },
@@ -826,10 +296,10 @@
       },
       {
        "name": "Javon Small",
-       "gp": 13,
-       "mpg": 20.6,
-       "ppg": 9.1,
-       "rpg": 2.7,
+       "gp": 14,
+       "mpg": 20.2,
+       "ppg": 8.7,
+       "rpg": 2.9,
        "apg": 4.6,
        "status": ""
       },
@@ -840,15 +310,10 @@
        "ppg": 8.6,
        "rpg": 7,
        "apg": 0.9,
-       "status": "out"
+       "status": ""
       }
      ],
      "injuries": [
-      {
-       "name": "Zach Edey",
-       "status": "out",
-       "detail": "Ankle Soreness"
-      },
       {
        "name": "Scotty Pippen Jr.",
        "status": "out",
@@ -878,21 +343,480 @@
     }
    },
    "leo": {
-    "home_margin": 1.3,
-    "home_spread": -1.5,
-    "p_home": 0.538,
-    "p_away": 0.462,
+    "home_margin": 2.7,
+    "home_spread": -3,
+    "p_home": 0.576,
+    "p_away": 0.424,
     "rating": {
-     "home": 0.4,
-     "away": 2.4,
+     "home": 3.3,
+     "away": 2.1,
      "home_court": 1.3
     },
     "rest": {
-     "home": 3,
-     "away": 2
+     "home": 2,
+     "away": 1
     },
     "back_to_back": {
      "home": 0,
+     "away": 1
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Cade Cunningham",
+       "id": "4432166",
+       "mpg": 35.1,
+       "value": 13.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
+       "name": "Jalen Duren",
+       "id": "4433621",
+       "mpg": 19,
+       "value": 10,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Paul Reed",
+       "id": "4278562",
+       "mpg": 25.4,
+       "value": 7.1,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Wrist Sprain"
+      },
+      {
+       "name": "Kevin Huerter",
+       "id": "4066372",
+       "mpg": 31.6,
+       "value": 1.3,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Calf Bruise"
+      }
+     ],
+     "away": [
+      {
+       "name": "Cameron Boozer",
+       "id": "5041935",
+       "mpg": 30.6,
+       "value": 7.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Jerami Grant",
+       "id": "2991070",
+       "mpg": 20.9,
+       "value": 4.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf Not Specified"
+      },
+      {
+       "name": "Scotty Pippen Jr.",
+       "id": "4431785",
+       "mpg": 16.2,
+       "value": 1.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back Soreness"
+      },
+      {
+       "name": "GG Jackson",
+       "id": "5105550",
+       "mpg": 14.6,
+       "value": 1.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Surgery"
+      }
+     ]
+    },
+    "lost": {
+     "home": 26.7,
+     "away": 15.3
+    },
+    "edge_pts": -0.8,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 1.2,
+     "back_to_back": 2,
+     "rest": 0.1,
+     "missing_players": -2.4
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 2.7,
+      "p_home": 0.576
+     },
+     "elo": {
+      "home_margin": 2.6,
+      "p_home": 0.576
+     },
+     "eff": {
+      "home_margin": 5.1,
+      "p_home": 0.644
+     },
+     "ensemble": {
+      "home_margin": 3.4,
+      "p_home": 0.598,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 222,
+     "home": 112,
+     "away": 110
+    },
+    "pick": null
+   },
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/grizzlies-vs-pistons-prediction-odds-2026-12-02/"
+  },
+  {
+   "game_id": "401910077",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T00:00:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 7:00 PM EST",
+   "home": "PHI",
+   "away": "DEN",
+   "home_name": "Philadelphia 76ers",
+   "away_name": "Denver Nuggets",
+   "hs": 0,
+   "as": 0,
+   "neutral": false,
+   "venue": "Xfinity Mobile Arena",
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 8.5,
+    "home_ml": 235,
+    "away_ml": -289,
+    "total": 227.5,
+    "home_spread_odds": -116,
+    "away_spread_odds": -105,
+    "p_home": 0.28663007036805066
+   },
+   "model_version": "leo-nba-v2",
+   "context": {
+    "home": {
+     "form": {
+      "wins": 17,
+      "losses": 5,
+      "ppg": 113.3,
+      "opp_ppg": 111.9,
+      "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "MEM",
+        "home": true,
+        "pts": 103,
+        "opp_pts": 97,
+        "won": true
+       },
+       {
+        "date": "2026-11-28",
+        "opp": "HOU",
+        "home": false,
+        "pts": 93,
+        "opp_pts": 131,
+        "won": false
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "IND",
+        "home": false,
+        "pts": 111,
+        "opp_pts": 87,
+        "won": true
+       },
+       {
+        "date": "2026-11-25",
+        "opp": "MIA",
+        "home": true,
+        "pts": 111,
+        "opp_pts": 104,
+        "won": true
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "POR",
+        "home": true,
+        "pts": 111,
+        "opp_pts": 128,
+        "won": false
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Tyrese Maxey",
+       "gp": 21,
+       "mpg": 35.4,
+       "ppg": 25.1,
+       "rpg": 3,
+       "apg": 5.7,
+       "status": ""
+      },
+      {
+       "name": "VJ Edgecombe",
+       "gp": 21,
+       "mpg": 34.1,
+       "ppg": 13.5,
+       "rpg": 6.1,
+       "apg": 4.6,
+       "status": ""
+      },
+      {
+       "name": "Jaylen Brown",
+       "gp": 16,
+       "mpg": 33.3,
+       "ppg": 21.4,
+       "rpg": 6,
+       "apg": 3.4,
+       "status": "out"
+      },
+      {
+       "name": "LeBron James",
+       "gp": 17,
+       "mpg": 32.6,
+       "ppg": 17.5,
+       "rpg": 6.9,
+       "apg": 6.8,
+       "status": "out"
+      },
+      {
+       "name": "Joel Embiid",
+       "gp": 16,
+       "mpg": 31.9,
+       "ppg": 19.6,
+       "rpg": 9.2,
+       "apg": 4.4,
+       "status": "out"
+      },
+      {
+       "name": "Dean Wade",
+       "gp": 15,
+       "mpg": 26.7,
+       "ppg": 4.7,
+       "rpg": 4.4,
+       "apg": 1.7,
+       "status": "out"
+      },
+      {
+       "name": "Kentavious Caldwell-Pope",
+       "gp": 22,
+       "mpg": 23.5,
+       "ppg": 6.3,
+       "rpg": 2.7,
+       "apg": 1.7,
+       "status": ""
+      },
+      {
+       "name": "Anfernee Simons",
+       "gp": 22,
+       "mpg": 22,
+       "ppg": 10.3,
+       "rpg": 1.7,
+       "apg": 1.2,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "LeBron James",
+       "status": "out",
+       "detail": "Back"
+      },
+      {
+       "name": "Dominick Barlow",
+       "status": "out",
+       "detail": "Back"
+      },
+      {
+       "name": "Dean Wade",
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Jaylen Brown",
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Joel Embiid",
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Ariel Hukporti",
+       "status": "out",
+       "detail": "Achilles Surgery"
+      }
+     ]
+    },
+    "away": {
+     "form": {
+      "wins": 11,
+      "losses": 8,
+      "ppg": 114.7,
+      "opp_ppg": 115,
+      "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "DET",
+        "home": false,
+        "pts": 99,
+        "opp_pts": 112,
+        "won": false
+       },
+       {
+        "date": "2026-11-29",
+        "opp": "TOR",
+        "home": false,
+        "pts": 105,
+        "opp_pts": 118,
+        "won": false
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "UTAH",
+        "home": false,
+        "pts": 120,
+        "opp_pts": 107,
+        "won": true
+       },
+       {
+        "date": "2026-11-24",
+        "opp": "DAL",
+        "home": true,
+        "pts": 101,
+        "opp_pts": 120,
+        "won": false
+       },
+       {
+        "date": "2026-11-22",
+        "opp": "CHI",
+        "home": false,
+        "pts": 151,
+        "opp_pts": 145,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Nikola Jokic",
+       "gp": 19,
+       "mpg": 36.9,
+       "ppg": 24.4,
+       "rpg": 11.1,
+       "apg": 8.8,
+       "status": ""
+      },
+      {
+       "name": "Jamal Murray",
+       "gp": 18,
+       "mpg": 36.7,
+       "ppg": 25.9,
+       "rpg": 4.7,
+       "apg": 5.3,
+       "status": ""
+      },
+      {
+       "name": "Christian Braun",
+       "gp": 18,
+       "mpg": 33.3,
+       "ppg": 14,
+       "rpg": 4.7,
+       "apg": 2.7,
+       "status": "day-to-day"
+      },
+      {
+       "name": "Cameron Johnson",
+       "gp": 16,
+       "mpg": 29.6,
+       "ppg": 13,
+       "rpg": 3.4,
+       "apg": 2.4,
+       "status": ""
+      },
+      {
+       "name": "Aaron Gordon",
+       "gp": 18,
+       "mpg": 29.2,
+       "ppg": 11.3,
+       "rpg": 4.9,
+       "apg": 2.2,
+       "status": ""
+      },
+      {
+       "name": "DeMar DeRozan",
+       "gp": 17,
+       "mpg": 22.1,
+       "ppg": 9.6,
+       "rpg": 2.1,
+       "apg": 2.2,
+       "status": ""
+      },
+      {
+       "name": "Julian Strawther",
+       "gp": 3,
+       "mpg": 20,
+       "ppg": 11,
+       "rpg": 1.7,
+       "apg": 2.7,
+       "status": ""
+      },
+      {
+       "name": "Spencer Jones",
+       "gp": 11,
+       "mpg": 17.7,
+       "ppg": 3.5,
+       "rpg": 2.3,
+       "apg": 0.6,
+       "status": "out"
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Christian Braun",
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
+      {
+       "name": "Spencer Jones",
+       "status": "out",
+       "detail": "Thumb Sprain"
+      }
+     ]
+    }
+   },
+   "leo": {
+    "home_margin": -8.8,
+    "home_spread": 8.5,
+    "p_home": 0.262,
+    "p_away": 0.738,
+    "rating": {
+     "home": 0.8,
+     "away": 1.2,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 1,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 1,
      "away": 0
     },
     "missing": {
@@ -907,12 +831,30 @@
        "detail": "Hamstring"
       },
       {
+       "name": "LeBron James",
+       "id": "1966",
+       "mpg": 32.3,
+       "value": 10.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back"
+      },
+      {
+       "name": "Joel Embiid",
+       "id": "3059318",
+       "mpg": 31.1,
+       "value": 10.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
        "name": "Dominick Barlow",
        "id": "4870562",
-       "mpg": 15.3,
-       "value": 7.8,
-       "weight": 0.4,
-       "status": "day-to-day",
+       "mpg": 18.2,
+       "value": 8.1,
+       "weight": 1,
+       "status": "out",
        "detail": "Back"
       },
       {
@@ -927,346 +869,229 @@
      ],
      "away": [
       {
-       "name": "Cameron Boozer",
-       "id": "5041935",
-       "mpg": 30.6,
-       "value": 7.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Ankle Sprain"
-      },
-      {
-       "name": "Zach Edey",
-       "id": "4600663",
-       "mpg": 19.7,
-       "value": 5,
-       "weight": 1,
-       "status": "out",
-       "detail": "Ankle Soreness"
-      },
-      {
-       "name": "Jerami Grant",
-       "id": "2991070",
-       "mpg": 20.9,
-       "value": 4.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Not Specified"
-      },
-      {
-       "name": "Scotty Pippen Jr.",
-       "id": "4431785",
-       "mpg": 16.2,
-       "value": 1.5,
-       "weight": 1,
-       "status": "out",
-       "detail": "Back Soreness"
-      },
-      {
-       "name": "GG Jackson",
-       "id": "5105550",
-       "mpg": 14.6,
-       "value": 1.4,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot Surgery"
-      },
-      {
-       "name": "Isaiah Stewart",
-       "id": "4432810",
-       "mpg": 18.4,
-       "value": 3.4,
-       "weight": 0.4,
+       "name": "Christian Braun",
+       "id": "4431767",
+       "mpg": 32.6,
+       "value": 7,
+       "weight": 0.37,
        "status": "day-to-day",
-       "detail": "Hip"
+       "detail": "Illness"
+      },
+      {
+       "name": "Spencer Jones",
+       "id": "4592427",
+       "mpg": 17.4,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Thumb Sprain"
       }
      ]
     },
     "lost": {
-     "home": 14.3,
-     "away": 21.6
+     "home": 40.3,
+     "away": 2.6
     },
-    "edge_pts": -2.2,
+    "edge_pts": -0.3,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": -2.1,
-     "back_to_back": 0,
-     "rest": 0.1,
-     "missing_players": 1.6
+     "ratings": -0.4,
+     "back_to_back": -2,
+     "rest": -0.1,
+     "missing_players": -8
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 1.3,
-      "p_home": 0.538
+      "home_margin": -8.8,
+      "p_home": 0.262
      },
      "elo": {
-      "home_margin": 3.7,
-      "p_home": 0.607
+      "home_margin": -5.9,
+      "p_home": 0.334
      },
      "eff": {
-      "home_margin": 2.3,
-      "p_home": 0.568
+      "home_margin": -9.2,
+      "p_home": 0.251
      },
      "ensemble": {
-      "home_margin": 2.5,
-      "p_home": 0.571,
-      "pick": null
+      "home_margin": -8,
+      "p_home": 0.282,
+      "pick": {
+       "side": "away",
+       "team": "DEN",
+       "p": 0.718,
+       "price": -289,
+       "ok": false,
+       "why": "priced -289, -230 or dearer"
+      }
      }
     },
     "projected": {
-     "total": 230,
-     "home": 116,
-     "away": 114
+     "total": 229,
+     "home": 110,
+     "away": 119
     },
-    "pick": null
-   },
-   "latest": {
-    "captured_at": "2026-12-01T23:48:51.657Z",
-    "p_home": 0.548,
-    "home_margin": 1.7,
-    "home_spread": -2,
-    "missing": {
-     "home": [
-      {
-       "name": "Jaylen Brown",
-       "id": "3917376",
-       "mpg": 31.2,
-       "value": 10.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring"
-      },
-      {
-       "name": "Dean Wade",
-       "id": "3912848",
-       "mpg": 26.2,
-       "value": 0.4,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring"
-      }
-     ],
-     "away": [
-      {
-       "name": "Cameron Boozer",
-       "id": "5041935",
-       "mpg": 30.6,
-       "value": 7.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Ankle Sprain"
-      },
-      {
-       "name": "Zach Edey",
-       "id": "4600663",
-       "mpg": 19.7,
-       "value": 5,
-       "weight": 1,
-       "status": "out",
-       "detail": "Ankle Soreness"
-      },
-      {
-       "name": "Jerami Grant",
-       "id": "2991070",
-       "mpg": 20.9,
-       "value": 4.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Not Specified"
-      },
-      {
-       "name": "Scotty Pippen Jr.",
-       "id": "4431785",
-       "mpg": 16.2,
-       "value": 1.5,
-       "weight": 1,
-       "status": "out",
-       "detail": "Back Soreness"
-      },
-      {
-       "name": "GG Jackson",
-       "id": "5105550",
-       "mpg": 14.6,
-       "value": 1.4,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot Surgery"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 1.7,
-      "p_home": 0.548
-     },
-     "elo": {
-      "home_margin": 4.1,
-      "p_home": 0.617
-     },
-     "eff": {
-      "home_margin": 2.7,
-      "p_home": 0.578
-     },
-     "ensemble": {
-      "home_margin": 2.8,
-      "p_home": 0.581,
-      "pick": null
-     }
+    "pick": {
+     "side": "away",
+     "team": "DEN",
+     "p": 0.738,
+     "price": -289,
+     "ok": false,
+     "why": "priced -289, -230 or dearer"
     }
    },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/grizzlies-vs-76ers-prediction-odds-2026-12-01/"
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/nuggets-vs-76ers-prediction-odds-2026-12-02/"
   },
   {
-   "game_id": "401910070",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T00:30:00.000Z",
-   "state": "in",
+   "game_id": "401910078",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T00:30:00.000Z",
+   "state": "pre",
    "completed": false,
-   "status": "5:04 - 4th",
-   "home": "MIA",
-   "away": "ATL",
-   "home_name": "Miami Heat",
-   "away_name": "Atlanta Hawks",
-   "hs": 94,
-   "as": 90,
+   "status": "12/2 - 7:30 PM EST",
+   "home": "BOS",
+   "away": "CHA",
+   "home_name": "Boston Celtics",
+   "away_name": "Charlotte Hornets",
+   "hs": 0,
+   "as": 0,
    "neutral": false,
-   "venue": "Kaseya Center",
+   "venue": "TD Garden",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": -3.5,
-    "home_ml": -146,
-    "away_ml": 123,
-    "total": 235.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.5696140522761468
+    "provider": "DraftKings",
+    "home_spread": -12.5,
+    "home_ml": -598,
+    "away_ml": 443,
+    "total": 204.5,
+    "home_spread_odds": -111,
+    "away_spread_odds": -109,
+    "p_home": 0.8230734523996612
    },
    "model_version": "leo-nba-v2",
    "context": {
     "home": {
      "form": {
-      "wins": 12,
-      "losses": 7,
-      "ppg": 119.3,
-      "opp_ppg": 118.2,
+      "wins": 13,
+      "losses": 8,
+      "ppg": 111.3,
+      "opp_ppg": 103.1,
       "last5": [
        {
+        "date": "2026-11-30",
+        "opp": "DAL",
+        "home": false,
+        "pts": 125,
+        "opp_pts": 101,
+        "won": true
+       },
+       {
         "date": "2026-11-29",
-        "opp": "CLE",
+        "opp": "SA",
         "home": false,
-        "pts": 124,
-        "opp_pts": 119,
-        "won": true
-       },
-       {
-        "date": "2026-11-27",
-        "opp": "NY",
-        "home": false,
-        "pts": 108,
-        "opp_pts": 105,
-        "won": true
-       },
-       {
-        "date": "2026-11-25",
-        "opp": "PHI",
-        "home": false,
-        "pts": 104,
-        "opp_pts": 111,
+        "pts": 105,
+        "opp_pts": 126,
         "won": false
        },
        {
-        "date": "2026-11-22",
-        "opp": "OKC",
+        "date": "2026-11-27",
+        "opp": "ATL",
         "home": true,
-        "pts": 123,
-        "opp_pts": 113,
+        "pts": 86,
+        "opp_pts": 87,
+        "won": false
+       },
+       {
+        "date": "2026-11-24",
+        "opp": "WSH",
+        "home": false,
+        "pts": 131,
+        "opp_pts": 116,
         "won": true
        },
        {
-        "date": "2026-11-18",
-        "opp": "MIL",
-        "home": true,
-        "pts": 137,
-        "opp_pts": 130,
-        "won": true
+        "date": "2026-11-22",
+        "opp": "GS",
+        "home": false,
+        "pts": 87,
+        "opp_pts": 88,
+        "won": false
        }
       ]
      },
      "players": [
       {
-       "name": "Davion Mitchell",
+       "name": "Jayson Tatum",
        "gp": 19,
-       "mpg": 35.8,
-       "ppg": 16.7,
-       "rpg": 2.4,
-       "apg": 8.7,
+       "mpg": 34.4,
+       "ppg": 26.4,
+       "rpg": 6.9,
+       "apg": 6.9,
        "status": ""
       },
       {
-       "name": "Bam Adebayo",
-       "gp": 19,
-       "mpg": 33.3,
-       "ppg": 19.4,
-       "rpg": 8.3,
-       "apg": 3.4,
-       "status": ""
-      },
-      {
-       "name": "Giannis Antetokounmpo",
-       "gp": 18,
-       "mpg": 32.4,
-       "ppg": 28.5,
-       "rpg": 13.1,
-       "apg": 5.2,
-       "status": ""
-      },
-      {
-       "name": "Pelle Larsson",
-       "gp": 16,
-       "mpg": 28.6,
-       "ppg": 11.3,
-       "rpg": 3.3,
-       "apg": 3.4,
-       "status": ""
-      },
-      {
-       "name": "Andrew Wiggins",
-       "gp": 19,
-       "mpg": 25.8,
-       "ppg": 9,
-       "rpg": 2.8,
-       "apg": 1.6,
-       "status": ""
-      },
-      {
-       "name": "Klay Thompson",
-       "gp": 18,
-       "mpg": 24.6,
-       "ppg": 14.1,
-       "rpg": 1.7,
-       "apg": 2.3,
-       "status": ""
-      },
-      {
-       "name": "Bobby Portis",
-       "gp": 19,
-       "mpg": 19.3,
-       "ppg": 7.6,
-       "rpg": 5.5,
-       "apg": 1.3,
-       "status": ""
-      },
-      {
-       "name": "Ryan Conwell",
+       "name": "Paul George",
        "gp": 17,
-       "mpg": 18.6,
-       "ppg": 7.4,
-       "rpg": 1.8,
+       "mpg": 30,
+       "ppg": 19.2,
+       "rpg": 5.2,
+       "apg": 3.9,
+       "status": ""
+      },
+      {
+       "name": "Derrick White",
+       "gp": 20,
+       "mpg": 29.8,
+       "ppg": 12.5,
+       "rpg": 3.2,
+       "apg": 4.9,
+       "status": ""
+      },
+      {
+       "name": "Payton Pritchard",
+       "gp": 21,
+       "mpg": 28,
+       "ppg": 12.9,
+       "rpg": 3,
+       "apg": 4.1,
+       "status": ""
+      },
+      {
+       "name": "Neemias Queta",
+       "gp": 20,
+       "mpg": 23.6,
+       "ppg": 10.6,
+       "rpg": 7.5,
+       "apg": 2,
+       "status": ""
+      },
+      {
+       "name": "Sam Hauser",
+       "gp": 21,
+       "mpg": 21.2,
+       "ppg": 8,
+       "rpg": 3.1,
+       "apg": 1.2,
+       "status": ""
+      },
+      {
+       "name": "Baylor Scheierman",
+       "gp": 21,
+       "mpg": 18.7,
+       "ppg": 6.3,
+       "rpg": 3.7,
        "apg": 1.4,
+       "status": ""
+      },
+      {
+       "name": "Mitchell Robinson",
+       "gp": 15,
+       "mpg": 17.7,
+       "ppg": 5.1,
+       "rpg": 5.5,
+       "apg": 0.8,
        "status": ""
       }
      ],
@@ -1274,164 +1099,149 @@
     },
     "away": {
      "form": {
-      "wins": 13,
-      "losses": 6,
-      "ppg": 115.9,
-      "opp_ppg": 111.8,
+      "wins": 5,
+      "losses": 14,
+      "ppg": 102.4,
+      "opp_ppg": 110.6,
       "last5": [
        {
-        "date": "2026-11-29",
-        "opp": "NY",
-        "home": false,
-        "pts": 132,
-        "opp_pts": 108,
-        "won": true
-       },
-       {
-        "date": "2026-11-27",
-        "opp": "BOS",
-        "home": false,
-        "pts": 87,
-        "opp_pts": 86,
-        "won": true
-       },
-       {
-        "date": "2026-11-22",
-        "opp": "DET",
+        "date": "2026-11-30",
+        "opp": "WSH",
         "home": true,
-        "pts": 107,
-        "opp_pts": 97,
+        "pts": 115,
+        "opp_pts": 103,
         "won": true
+       },
+       {
+        "date": "2026-11-28",
+        "opp": "BKN",
+        "home": true,
+        "pts": 116,
+        "opp_pts": 118,
+        "won": false
+       },
+       {
+        "date": "2026-11-25",
+        "opp": "CHI",
+        "home": true,
+        "pts": 105,
+        "opp_pts": 107,
+        "won": false
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "MEM",
+        "home": true,
+        "pts": 111,
+        "opp_pts": 117,
+        "won": false
        },
        {
         "date": "2026-11-20",
-        "opp": "CHA",
-        "home": true,
-        "pts": 111,
-        "opp_pts": 97,
-        "won": true
-       },
-       {
-        "date": "2026-11-18",
-        "opp": "OKC",
+        "opp": "ATL",
         "home": false,
-        "pts": 117,
-        "opp_pts": 112,
-        "won": true
+        "pts": 97,
+        "opp_pts": 111,
+        "won": false
        }
       ]
      },
      "players": [
       {
-       "name": "Jalen Johnson",
-       "gp": 16,
-       "mpg": 33.9,
-       "ppg": 19.9,
-       "rpg": 9.5,
-       "apg": 6.7,
-       "status": ""
-      },
-      {
-       "name": "Dyson Daniels",
+       "name": "Naz Reid",
        "gp": 19,
-       "mpg": 31.8,
-       "ppg": 9.5,
-       "rpg": 7.9,
-       "apg": 5.8,
-       "status": ""
-      },
-      {
-       "name": "Nickeil Alexander-Walker",
-       "gp": 19,
-       "mpg": 31.4,
-       "ppg": 21.1,
-       "rpg": 3.5,
-       "apg": 2.8,
-       "status": ""
-      },
-      {
-       "name": "Onyeka Okongwu",
-       "gp": 19,
-       "mpg": 30.8,
-       "ppg": 13.8,
+       "mpg": 31.9,
+       "ppg": 18.1,
        "rpg": 8.2,
        "apg": 2.5,
        "status": ""
       },
       {
-       "name": "CJ McCollum",
-       "gp": 14,
-       "mpg": 26.4,
-       "ppg": 14.5,
-       "rpg": 3.1,
-       "apg": 3.9,
+       "name": "Brandon Miller",
+       "gp": 17,
+       "mpg": 31.4,
+       "ppg": 20.1,
+       "rpg": 4.2,
+       "apg": 2.8,
+       "status": ""
+      },
+      {
+       "name": "Moussa Diabate",
+       "gp": 16,
+       "mpg": 30.5,
+       "ppg": 9.8,
+       "rpg": 10.6,
+       "apg": 2.3,
+       "status": ""
+      },
+      {
+       "name": "Dennis Schroder",
+       "gp": 9,
+       "mpg": 30,
+       "ppg": 10.2,
+       "rpg": 3.6,
+       "apg": 4.9,
        "status": "out"
       },
       {
-       "name": "Aaron Wiggins",
-       "gp": 19,
-       "mpg": 25.5,
-       "ppg": 13.8,
-       "rpg": 3.3,
-       "apg": 2.4,
-       "status": ""
-      },
-      {
-       "name": "Luguentz Dort",
-       "gp": 19,
-       "mpg": 25.2,
-       "ppg": 9.9,
-       "rpg": 3.3,
-       "apg": 1.4,
-       "status": ""
-      },
-      {
-       "name": "Kingston Flemings",
+       "name": "Grayson Allen",
        "gp": 15,
-       "mpg": 22.7,
-       "ppg": 7.3,
-       "rpg": 2.7,
-       "apg": 4.3,
+       "mpg": 27,
+       "ppg": 14.7,
+       "rpg": 2.9,
+       "apg": 3.2,
+       "status": ""
+      },
+      {
+       "name": "Sion James",
+       "gp": 19,
+       "mpg": 26.6,
+       "ppg": 5.3,
+       "rpg": 3.7,
+       "apg": 2.9,
+       "status": ""
+      },
+      {
+       "name": "Coby White",
+       "gp": 12,
+       "mpg": 23.1,
+       "ppg": 16.8,
+       "rpg": 2.6,
+       "apg": 3.8,
+       "status": ""
+      },
+      {
+       "name": "Grant Williams",
+       "gp": 6,
+       "mpg": 21,
+       "ppg": 8.3,
+       "rpg": 2.8,
+       "apg": 0.5,
        "status": ""
       }
      ],
      "injuries": [
       {
-       "name": "Jock Landale",
+       "name": "Dennis Schroder",
        "status": "out",
-       "detail": "Toe Sprain"
+       "detail": "Hamstring Strain"
       },
       {
-       "name": "Asa Newell",
+       "name": "Kon Knueppel",
        "status": "out",
-       "detail": "Toe"
-      },
-      {
-       "name": "CJ McCollum",
-       "status": "out",
-       "detail": "Calf Strain"
-      },
-      {
-       "name": "Mouhamed Gueye",
-       "status": "out",
-       "detail": "Foot Fracture"
-      },
-      {
-       "name": "Henri Veesaar",
-       "status": "out",
-       "detail": "Knee"
+       "detail": "Hamstring Strain"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": 2.3,
-    "home_spread": -2.5,
-    "p_home": 0.565,
-    "p_away": 0.435,
+    "home_margin": 10,
+    "home_spread": -10,
+    "p_home": 0.764,
+    "p_away": 0.236,
     "rating": {
-     "home": 2.5,
-     "away": 2.3,
+     "home": 5,
+     "away": -3,
      "home_court": 1.3
     },
     "rest": {
@@ -1443,341 +1253,697 @@
      "away": 0
     },
     "missing": {
-     "home": [
-      {
-       "name": "Giannis Antetokounmpo",
-       "id": "3032977",
-       "mpg": 31.9,
-       "value": 19.1,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Lower Leg Not Specified"
-      },
-      {
-       "name": "Pelle Larsson",
-       "id": "4601025",
-       "mpg": 28,
-       "value": 2.4,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Hip Inflammation"
-      }
-     ],
+     "home": [],
      "away": [
       {
-       "name": "CJ McCollum",
-       "id": "2490149",
-       "mpg": 26.2,
-       "value": 4.8,
+       "name": "Dennis Schroder",
+       "id": "3032979",
+       "mpg": 30,
+       "value": 0,
        "weight": 1,
        "status": "out",
-       "detail": "Calf Strain"
-      },
-      {
-       "name": "Nickeil Alexander-Walker",
-       "id": "4278039",
-       "mpg": 32.3,
-       "value": 6.6,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Illness"
-      },
-      {
-       "name": "Jock Landale",
-       "id": "3146557",
-       "mpg": 15.4,
-       "value": 2.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe Sprain"
-      },
-      {
-       "name": "Asa Newell",
-       "id": "4873201",
-       "mpg": 11,
-       "value": 0.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe"
+       "detail": "Hamstring Strain"
       }
      ]
     },
     "lost": {
-     "home": 8.6,
-     "away": 10.3
+     "home": 0,
+     "away": 0
     },
-    "edge_pts": -1.2,
+    "edge_pts": -2.5,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 0.2,
+     "ratings": 8.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 0.4
+     "missing_players": 0
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2.3,
-      "p_home": 0.565
+      "home_margin": 10,
+      "p_home": 0.764
      },
      "elo": {
-      "home_margin": 0.8,
-      "p_home": 0.523
+      "home_margin": 9,
+      "p_home": 0.744
      },
      "eff": {
-      "home_margin": 0.1,
-      "p_home": 0.502
+      "home_margin": 8.6,
+      "p_home": 0.734
      },
      "ensemble": {
-      "home_margin": 1.1,
-      "p_home": 0.53,
-      "pick": null
+      "home_margin": 9.2,
+      "p_home": 0.747,
+      "pick": {
+       "side": "home",
+       "team": "BOS",
+       "p": 0.747,
+       "price": -598,
+       "ok": false,
+       "why": "priced -598, -230 or dearer"
+      }
      }
     },
     "projected": {
-     "total": 239,
-     "home": 121,
-     "away": 118
+     "total": 206,
+     "home": 108,
+     "away": 98
     },
-    "pick": null
-   },
-   "latest": {
-    "captured_at": "2026-12-02T00:13:05.161Z",
-    "p_home": 0.601,
-    "home_margin": 3.6,
-    "home_spread": -3.5,
-    "missing": {
-     "home": [],
-     "away": [
-      {
-       "name": "CJ McCollum",
-       "id": "2490149",
-       "mpg": 26.2,
-       "value": 4.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Strain"
-      },
-      {
-       "name": "Jock Landale",
-       "id": "3146557",
-       "mpg": 15.4,
-       "value": 2.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe Sprain"
-      },
-      {
-       "name": "Asa Newell",
-       "id": "4873201",
-       "mpg": 11,
-       "value": 0.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 3.6,
-      "p_home": 0.601
-     },
-     "elo": {
-      "home_margin": 2.1,
-      "p_home": 0.56
-     },
-     "eff": {
-      "home_margin": 1.4,
-      "p_home": 0.539
-     },
-     "ensemble": {
-      "home_margin": 2.3,
-      "p_home": 0.567,
-      "pick": null
-     }
+    "pick": {
+     "side": "home",
+     "team": "BOS",
+     "p": 0.764,
+     "price": -598,
+     "ok": false,
+     "why": "priced -598, -230 or dearer"
     }
    },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/hawks-vs-heat-prediction-odds-2026-12-01/"
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/hornets-vs-celtics-prediction-odds-2026-12-02/"
   },
   {
-   "game_id": "401910071",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T01:00:00.000Z",
-   "state": "in",
+   "game_id": "401910079",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T01:00:00.000Z",
+   "state": "pre",
    "completed": false,
-   "status": "3:01 - 3rd",
-   "home": "CHI",
-   "away": "NY",
-   "home_name": "Chicago Bulls",
-   "away_name": "New York Knicks",
-   "hs": 79,
-   "as": 88,
+   "status": "12/2 - 8:00 PM EST",
+   "home": "DAL",
+   "away": "ORL",
+   "home_name": "Dallas Mavericks",
+   "away_name": "Orlando Magic",
+   "hs": 0,
+   "as": 0,
    "neutral": false,
-   "venue": "United Center",
+   "venue": "American Airlines Center",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": 8.5,
-    "home_ml": 261,
-    "away_ml": -324,
-    "total": 220.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.26605757887603226
+    "provider": "DraftKings",
+    "home_spread": -1.5,
+    "home_ml": -109,
+    "away_ml": -108,
+    "total": 219.5,
+    "home_spread_odds": 101,
+    "away_spread_odds": -122,
+    "p_home": 0.5011051189107947
    },
    "model_version": "leo-nba-v2",
    "context": {
     "home": {
      "form": {
-      "wins": 7,
-      "losses": 12,
-      "ppg": 115.9,
-      "opp_ppg": 121.7,
+      "wins": 12,
+      "losses": 8,
+      "ppg": 112.3,
+      "opp_ppg": 112.4,
       "last5": [
        {
-        "date": "2026-11-28",
-        "opp": "IND",
+        "date": "2026-11-30",
+        "opp": "BOS",
         "home": true,
-        "pts": 108,
-        "opp_pts": 107,
-        "won": true
+        "pts": 101,
+        "opp_pts": 125,
+        "won": false
        },
        {
-        "date": "2026-11-25",
-        "opp": "CHA",
+        "date": "2026-11-27",
+        "opp": "PHX",
         "home": false,
-        "pts": 107,
-        "opp_pts": 105,
+        "pts": 113,
+        "opp_pts": 109,
         "won": true
        },
        {
-        "date": "2026-11-23",
-        "opp": "CLE",
-        "home": true,
-        "pts": 122,
-        "opp_pts": 108,
+        "date": "2026-11-24",
+        "opp": "DEN",
+        "home": false,
+        "pts": 120,
+        "opp_pts": 101,
         "won": true
        },
        {
         "date": "2026-11-22",
-        "opp": "DEN",
-        "home": true,
-        "pts": 145,
-        "opp_pts": 151,
-        "won": false
+        "opp": "UTAH",
+        "home": false,
+        "pts": 116,
+        "opp_pts": 114,
+        "won": true
        },
        {
-        "date": "2026-11-20",
-        "opp": "WSH",
+        "date": "2026-11-21",
+        "opp": "LAC",
         "home": true,
-        "pts": 94,
-        "opp_pts": 98,
-        "won": false
+        "pts": 110,
+        "opp_pts": 100,
+        "won": true
        }
       ]
      },
      "players": [
       {
-       "name": "Caleb Wilson",
-       "gp": 10,
-       "mpg": 30.7,
-       "ppg": 18.9,
-       "rpg": 6.2,
-       "apg": 1.9,
-       "status": "out"
-      },
-      {
-       "name": "Norman Powell",
-       "gp": 13,
-       "mpg": 29.5,
-       "ppg": 20.8,
-       "rpg": 2.8,
-       "apg": 2.4,
-       "status": "out"
-      },
-      {
-       "name": "Josh Giddey",
-       "gp": 18,
-       "mpg": 28.6,
-       "ppg": 10.4,
+       "name": "Cooper Flagg",
+       "gp": 19,
+       "mpg": 33.6,
+       "ppg": 24.4,
        "rpg": 6.4,
-       "apg": 9.2,
+       "apg": 6.7,
        "status": ""
       },
       {
-       "name": "Matas Buzelis",
-       "gp": 19,
-       "mpg": 28.5,
-       "ppg": 15.9,
-       "rpg": 4.9,
-       "apg": 1.7,
-       "status": ""
-      },
-      {
-       "name": "Jalen Smith",
+       "name": "Kyrie Irving",
        "gp": 16,
-       "mpg": 25.6,
-       "ppg": 13.8,
-       "rpg": 7.8,
-       "apg": 2.3,
+       "mpg": 30.8,
+       "ppg": 20.9,
+       "rpg": 3.6,
+       "apg": 4.7,
        "status": ""
       },
       {
-       "name": "Isaac Okoro",
-       "gp": 19,
-       "mpg": 24.9,
-       "ppg": 7.7,
-       "rpg": 2.6,
-       "apg": 1.7,
+       "name": "P.J. Washington",
+       "gp": 18,
+       "mpg": 29.7,
+       "ppg": 13.4,
+       "rpg": 6.6,
+       "apg": 1.3,
        "status": ""
       },
       {
-       "name": "Nic Claxton",
-       "gp": 9,
-       "mpg": 21.6,
-       "ppg": 8.8,
-       "rpg": 4.3,
+       "name": "Naji Marshall",
+       "gp": 17,
+       "mpg": 24.3,
+       "ppg": 10.9,
+       "rpg": 2.5,
+       "apg": 3.6,
+       "status": ""
+      },
+      {
+       "name": "Zaccharie Risacher",
+       "gp": 20,
+       "mpg": 24.3,
+       "ppg": 8.9,
+       "rpg": 5,
        "apg": 1.2,
        "status": ""
       },
       {
-       "name": "Patrick Williams",
-       "gp": 12,
-       "mpg": 20.5,
-       "ppg": 6.7,
-       "rpg": 2.9,
-       "apg": 1.5,
+       "name": "Daniel Gafford",
+       "gp": 20,
+       "mpg": 22.2,
+       "ppg": 8.6,
+       "rpg": 5.3,
+       "apg": 2.1,
+       "status": ""
+      },
+      {
+       "name": "Caleb Martin",
+       "gp": 15,
+       "mpg": 22,
+       "ppg": 6.5,
+       "rpg": 3.5,
+       "apg": 2.7,
+       "status": "day-to-day"
+      },
+      {
+       "name": "Walter Clayton Jr.",
+       "gp": 19,
+       "mpg": 18.3,
+       "ppg": 7.4,
+       "rpg": 2.6,
+       "apg": 3.3,
        "status": ""
       }
      ],
      "injuries": [
       {
-       "name": "Leonard Miller",
+       "name": "Tobi Lawal",
        "status": "out",
-       "detail": "Hamstring Soreness"
+       "detail": "Groin Strain"
       },
       {
-       "name": "Norman Powell",
+       "name": "Marcus Sasser",
+       "status": "out",
+       "detail": "Leg"
+      },
+      {
+       "name": "Tarik Biberovic",
+       "status": "out",
+       "detail": "Heel Inflammation"
+      },
+      {
+       "name": "Caleb Martin",
+       "status": "day-to-day",
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Dereck Lively II",
+       "status": "out",
+       "detail": "Foot Surgery"
+      },
+      {
+       "name": "Sergio de Larrea",
+       "status": "out",
+       "detail": "Knee Strain"
+      }
+     ]
+    },
+    "away": {
+     "form": {
+      "wins": 9,
+      "losses": 10,
+      "ppg": 107.9,
+      "opp_ppg": 110.6,
+      "last5": [
+       {
+        "date": "2026-11-29",
+        "opp": "DET",
+        "home": false,
+        "pts": 108,
+        "opp_pts": 101,
+        "won": true
+       },
+       {
+        "date": "2026-11-28",
+        "opp": "WSH",
+        "home": false,
+        "pts": 116,
+        "opp_pts": 91,
+        "won": true
+       },
+       {
+        "date": "2026-11-24",
+        "opp": "DET",
+        "home": true,
+        "pts": 86,
+        "opp_pts": 104,
+        "won": false
+       },
+       {
+        "date": "2026-11-22",
+        "opp": "WSH",
+        "home": false,
+        "pts": 96,
+        "opp_pts": 116,
+        "won": false
+       },
+       {
+        "date": "2026-11-20",
+        "opp": "BKN",
+        "home": false,
+        "pts": 113,
+        "opp_pts": 111,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Franz Wagner",
+       "gp": 19,
+       "mpg": 36.2,
+       "ppg": 24.5,
+       "rpg": 6.8,
+       "apg": 7.9,
+       "status": ""
+      },
+      {
+       "name": "Desmond Bane",
+       "gp": 18,
+       "mpg": 34.4,
+       "ppg": 18.5,
+       "rpg": 3.8,
+       "apg": 3.1,
+       "status": ""
+      },
+      {
+       "name": "Paolo Banchero",
+       "gp": 2,
+       "mpg": 33.5,
+       "ppg": 24.5,
+       "rpg": 6.5,
+       "apg": 7.5,
+       "status": "out"
+      },
+      {
+       "name": "Wendell Carter Jr.",
+       "gp": 19,
+       "mpg": 32.4,
+       "ppg": 12.7,
+       "rpg": 8.8,
+       "apg": 1.6,
+       "status": ""
+      },
+      {
+       "name": "Anthony Black",
+       "gp": 15,
+       "mpg": 31.9,
+       "ppg": 14.7,
+       "rpg": 4.8,
+       "apg": 5.1,
+       "status": ""
+      },
+      {
+       "name": "Tristan da Silva",
+       "gp": 17,
+       "mpg": 29.6,
+       "ppg": 14.4,
+       "rpg": 3.6,
+       "apg": 1.6,
+       "status": ""
+      },
+      {
+       "name": "Jalen Suggs",
+       "gp": 11,
+       "mpg": 29.4,
+       "ppg": 9.1,
+       "rpg": 5.5,
+       "apg": 4.9,
+       "status": ""
+      },
+      {
+       "name": "Jase Richardson",
+       "gp": 14,
+       "mpg": 17.8,
+       "ppg": 4.8,
+       "rpg": 1.6,
+       "apg": 2,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Paolo Banchero",
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Izaiyah Nelson",
+       "status": "out",
+       "detail": "Ankle Surgery"
+      },
+      {
+       "name": "Jonathan Isaac",
+       "status": "out",
+       "detail": "Knee Not Specified"
+      },
+      {
+       "name": "Noah Penda",
        "status": "out",
        "detail": "Hamstring Strain"
+      }
+     ]
+    }
+   },
+   "leo": {
+    "home_margin": 3.4,
+    "home_spread": -3,
+    "p_home": 0.596,
+    "p_away": 0.404,
+    "rating": {
+     "home": -0.1,
+     "away": -1.2,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 3
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Caleb Martin",
+       "id": "3138160",
+       "mpg": 23.9,
+       "value": 4.7,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Ankle Sprain"
       },
       {
-       "name": "Caleb Wilson",
+       "name": "Sergio de Larrea",
+       "id": "5279129",
+       "mpg": 11.8,
+       "value": 1,
+       "weight": 1,
        "status": "out",
-       "detail": "Hand"
+       "detail": "Knee Strain"
+      },
+      {
+       "name": "Marcus Sasser",
+       "id": "4432107",
+       "mpg": 10.2,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Leg"
+      }
+     ],
+     "away": [
+      {
+       "name": "Paolo Banchero",
+       "id": "4432573",
+       "mpg": 33.5,
+       "value": 5.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Ankle Sprain"
+      }
+     ]
+    },
+    "lost": {
+     "home": 2.7,
+     "away": 5.5
+    },
+    "edge_pts": 1.9,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 1.2,
+     "back_to_back": 0,
+     "rest": -0.1,
+     "missing_players": 0.6
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.4,
+      "p_home": 0.596
+     },
+     "elo": {
+      "home_margin": 2.4,
+      "p_home": 0.568
+     },
+     "eff": {
+      "home_margin": 0.7,
+      "p_home": 0.519
+     },
+     "ensemble": {
+      "home_margin": 2.1,
+      "p_home": 0.561,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 222,
+     "home": 113,
+     "away": 109
+    },
+    "pick": null
+   },
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/magic-vs-mavericks-prediction-odds-2026-12-02/"
+  },
+  {
+   "game_id": "401910080",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T01:00:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 8:00 PM EST",
+   "home": "MIL",
+   "away": "NY",
+   "home_name": "Milwaukee Bucks",
+   "away_name": "New York Knicks",
+   "hs": 0,
+   "as": 0,
+   "neutral": false,
+   "venue": "Fiserv Forum",
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 7.5,
+    "home_ml": 242,
+    "away_ml": -298,
+    "total": 222.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -115,
+    "p_home": 0.28084337689463434
+   },
+   "model_version": "leo-nba-v2",
+   "context": {
+    "home": {
+     "form": {
+      "wins": 4,
+      "losses": 18,
+      "ppg": 110,
+      "opp_ppg": 119.7,
+      "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "SA",
+        "home": true,
+        "pts": 132,
+        "opp_pts": 125,
+        "won": true
+       },
+       {
+        "date": "2026-11-28",
+        "opp": "OKC",
+        "home": true,
+        "pts": 119,
+        "opp_pts": 111,
+        "won": true
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "DET",
+        "home": false,
+        "pts": 98,
+        "opp_pts": 113,
+        "won": false
+       },
+       {
+        "date": "2026-11-25",
+        "opp": "BKN",
+        "home": true,
+        "pts": 97,
+        "opp_pts": 104,
+        "won": false
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "TOR",
+        "home": false,
+        "pts": 116,
+        "opp_pts": 111,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Tyler Herro",
+       "gp": 20,
+       "mpg": 31.6,
+       "ppg": 22,
+       "rpg": 4.3,
+       "apg": 4.6,
+       "status": ""
+      },
+      {
+       "name": "Kyle Kuzma",
+       "gp": 20,
+       "mpg": 28,
+       "ppg": 12.8,
+       "rpg": 5.2,
+       "apg": 2.4,
+       "status": ""
+      },
+      {
+       "name": "Jaime Jaquez Jr.",
+       "gp": 20,
+       "mpg": 27.8,
+       "ppg": 14.5,
+       "rpg": 5.1,
+       "apg": 2.9,
+       "status": "day-to-day"
+      },
+      {
+       "name": "Myles Turner",
+       "gp": 19,
+       "mpg": 26.2,
+       "ppg": 7.9,
+       "rpg": 6.4,
+       "apg": 2.5,
+       "status": "out"
+      },
+      {
+       "name": "Ryan Rollins",
+       "gp": 20,
+       "mpg": 25.1,
+       "ppg": 11.5,
+       "rpg": 4.7,
+       "apg": 4.2,
+       "status": ""
+      },
+      {
+       "name": "Brayden Burries",
+       "gp": 22,
+       "mpg": 23.5,
+       "ppg": 11.8,
+       "rpg": 5.6,
+       "apg": 2.6,
+       "status": ""
+      },
+      {
+       "name": "Kel'el Ware",
+       "gp": 22,
+       "mpg": 20.2,
+       "ppg": 10.3,
+       "rpg": 7.2,
+       "apg": 1.2,
+       "status": ""
+      },
+      {
+       "name": "Nate Ament",
+       "gp": 20,
+       "mpg": 18.6,
+       "ppg": 6.6,
+       "rpg": 3.3,
+       "apg": 0.6,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Kasparas Jakucionis",
+       "status": "out",
+       "detail": "Coach's Decision"
+      },
+      {
+       "name": "Cormac Ryan",
+       "status": "day-to-day",
+       "detail": "Ankle Soreness"
+      },
+      {
+       "name": "Jaime Jaquez Jr.",
+       "status": "day-to-day",
+       "detail": "Ankle"
+      },
+      {
+       "name": "Myles Turner",
+       "status": "out",
+       "detail": "Knee Sprain"
       }
      ]
     },
     "away": {
      "form": {
       "wins": 12,
-      "losses": 8,
-      "ppg": 109.3,
-      "opp_ppg": 104.9,
+      "losses": 9,
+      "ppg": 109.7,
+      "opp_ppg": 105.7,
       "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "CHI",
+        "home": false,
+        "pts": 117,
+        "opp_pts": 123,
+        "won": false
+       },
        {
         "date": "2026-11-29",
         "opp": "ATL",
@@ -1809,21 +1975,13 @@
         "pts": 113,
         "opp_pts": 106,
         "won": true
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "POR",
-        "home": true,
-        "pts": 97,
-        "opp_pts": 96,
-        "won": true
        }
       ]
      },
      "players": [
       {
        "name": "Jalen Brunson",
-       "gp": 20,
+       "gp": 21,
        "mpg": 34.5,
        "ppg": 25.9,
        "rpg": 3.1,
@@ -1832,20 +1990,20 @@
       },
       {
        "name": "OG Anunoby",
-       "gp": 16,
+       "gp": 17,
        "mpg": 33.9,
        "ppg": 15.9,
-       "rpg": 5.4,
+       "rpg": 5.1,
        "apg": 1.9,
        "status": ""
       },
       {
        "name": "Karl-Anthony Towns",
-       "gp": 19,
+       "gp": 20,
        "mpg": 32.6,
-       "ppg": 21.4,
+       "ppg": 21.5,
        "rpg": 13.3,
-       "apg": 4.2,
+       "apg": 4.3,
        "status": ""
       },
       {
@@ -1855,33 +2013,33 @@
        "ppg": 7.1,
        "rpg": 6.9,
        "apg": 4.7,
-       "status": "out"
-      },
-      {
-       "name": "Landry Shamet",
-       "gp": 20,
-       "mpg": 27.7,
-       "ppg": 11.3,
-       "rpg": 1.9,
-       "apg": 1.8,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Mikal Bridges",
-       "gp": 20,
-       "mpg": 27.5,
-       "ppg": 8.7,
+       "gp": 21,
+       "mpg": 27.9,
+       "ppg": 9.3,
        "rpg": 3.7,
-       "apg": 2.3,
+       "apg": 2.5,
+       "status": ""
+      },
+      {
+       "name": "Landry Shamet",
+       "gp": 21,
+       "mpg": 27.7,
+       "ppg": 11.1,
+       "rpg": 2,
+       "apg": 2,
        "status": ""
       },
       {
        "name": "Miles McBride",
-       "gp": 17,
+       "gp": 18,
        "mpg": 17.2,
-       "ppg": 7.1,
+       "ppg": 6.9,
        "rpg": 1.3,
-       "apg": 1,
+       "apg": 0.9,
        "status": ""
       },
       {
@@ -1897,7 +2055,7 @@
      "injuries": [
       {
        "name": "Josh Hart",
-       "status": "out",
+       "status": "day-to-day",
        "detail": "Calf"
       },
       {
@@ -1914,17 +2072,466 @@
     }
    },
    "leo": {
-    "home_margin": -7.5,
-    "home_spread": 8,
-    "p_home": 0.293,
-    "p_away": 0.707,
+    "home_margin": -6.9,
+    "home_spread": 7,
+    "p_home": 0.31,
+    "p_away": 0.69,
     "rating": {
-     "home": -3.6,
-     "away": 3,
+     "home": -6.4,
+     "away": 2.7,
      "home_court": 1.3
     },
     "rest": {
-     "home": 3,
+     "home": 2,
+     "away": 1
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 1
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Kasparas Jakucionis",
+       "id": "5214640",
+       "mpg": 14.7,
+       "value": 4.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Coach's Decision"
+      },
+      {
+       "name": "Myles Turner",
+       "id": "3133628",
+       "mpg": 25,
+       "value": 2.4,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Sprain"
+      },
+      {
+       "name": "Jaime Jaquez Jr.",
+       "id": "4432848",
+       "mpg": 27.8,
+       "value": 4.3,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Ankle"
+      }
+     ],
+     "away": [
+      {
+       "name": "Jordan Clarkson",
+       "id": "2528426",
+       "mpg": 10.9,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Andre Drummond",
+       "id": "6585",
+       "mpg": 14.2,
+       "value": 0.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Concussion Not Specified"
+      },
+      {
+       "name": "Josh Hart",
+       "id": "3062679",
+       "mpg": 30.3,
+       "value": 0.3,
+       "weight": 0.45,
+       "status": "day-to-day",
+       "detail": "Calf"
+      }
+     ]
+    },
+    "lost": {
+     "home": 8.6,
+     "away": 2.5
+    },
+    "edge_pts": 0.6,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": -9.4,
+     "back_to_back": 2,
+     "rest": 0.1,
+     "missing_players": -1.3
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -6.9,
+      "p_home": 0.31
+     },
+     "elo": {
+      "home_margin": -7.7,
+      "p_home": 0.289
+     },
+     "eff": {
+      "home_margin": -7.5,
+      "p_home": 0.293
+     },
+     "ensemble": {
+      "home_margin": -7.3,
+      "p_home": 0.297,
+      "pick": {
+       "side": "away",
+       "team": "NY",
+       "p": 0.703,
+       "price": -298,
+       "ok": false,
+       "why": "priced -298, -230 or dearer"
+      }
+     }
+    },
+    "projected": {
+     "total": 219,
+     "home": 106,
+     "away": 113
+    },
+    "pick": {
+     "side": "away",
+     "team": "NY",
+     "p": 0.69,
+     "price": -298,
+     "ok": false,
+     "why": "priced -298, -230 or dearer"
+    }
+   },
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/knicks-vs-bucks-prediction-odds-2026-12-02/"
+  },
+  {
+   "game_id": "401910081",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T01:00:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 8:00 PM EST",
+   "home": "NO",
+   "away": "LAL",
+   "home_name": "New Orleans Pelicans",
+   "away_name": "Los Angeles Lakers",
+   "hs": 0,
+   "as": 0,
+   "neutral": false,
+   "venue": "Smoothie King Center",
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 8.5,
+    "home_ml": 262,
+    "away_ml": -326,
+    "total": 230.5,
+    "home_spread_odds": -112,
+    "away_spread_odds": -108,
+    "p_home": 0.26523547431076133
+   },
+   "model_version": "leo-nba-v2",
+   "context": {
+    "home": {
+     "form": {
+      "wins": 7,
+      "losses": 15,
+      "ppg": 113.8,
+      "opp_ppg": 120.4,
+      "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "SAC",
+        "home": false,
+        "pts": 113,
+        "opp_pts": 105,
+        "won": true
+       },
+       {
+        "date": "2026-11-29",
+        "opp": "POR",
+        "home": false,
+        "pts": 109,
+        "opp_pts": 112,
+        "won": false
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "LAC",
+        "home": false,
+        "pts": 105,
+        "opp_pts": 104,
+        "won": true
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "PHX",
+        "home": true,
+        "pts": 119,
+        "opp_pts": 123,
+        "won": false
+       },
+       {
+        "date": "2026-11-21",
+        "opp": "SA",
+        "home": false,
+        "pts": 91,
+        "opp_pts": 114,
+        "won": false
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Zion Williamson",
+       "gp": 19,
+       "mpg": 33.1,
+       "ppg": 22.7,
+       "rpg": 5.8,
+       "apg": 2.9,
+       "status": ""
+      },
+      {
+       "name": "Trey Murphy III",
+       "gp": 13,
+       "mpg": 32.9,
+       "ppg": 17,
+       "rpg": 4.8,
+       "apg": 2.9,
+       "status": "day-to-day"
+      },
+      {
+       "name": "Dejounte Murray",
+       "gp": 9,
+       "mpg": 31.4,
+       "ppg": 13.4,
+       "rpg": 4.6,
+       "apg": 4.4,
+       "status": "out"
+      },
+      {
+       "name": "Jeremiah Fears",
+       "gp": 22,
+       "mpg": 31.2,
+       "ppg": 15.9,
+       "rpg": 4.6,
+       "apg": 5.5,
+       "status": ""
+      },
+      {
+       "name": "Saddiq Bey",
+       "gp": 22,
+       "mpg": 30.3,
+       "ppg": 15.2,
+       "rpg": 4.6,
+       "apg": 2.6,
+       "status": ""
+      },
+      {
+       "name": "Herbert Jones",
+       "gp": 21,
+       "mpg": 25.5,
+       "ppg": 6.4,
+       "rpg": 3,
+       "apg": 1.8,
+       "status": "out"
+      },
+      {
+       "name": "Jordan Poole",
+       "gp": 16,
+       "mpg": 22.6,
+       "ppg": 13.3,
+       "rpg": 1.8,
+       "apg": 2.9,
+       "status": ""
+      },
+      {
+       "name": "Yves Missi",
+       "gp": 10,
+       "mpg": 22.4,
+       "ppg": 5.3,
+       "rpg": 8.9,
+       "apg": 1.4,
+       "status": "day-to-day"
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Yves Missi",
+       "status": "day-to-day",
+       "detail": "Knee Soreness"
+      },
+      {
+       "name": "Bennedict Mathurin",
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Herbert Jones",
+       "status": "out",
+       "detail": "Knee Tendinitis"
+      },
+      {
+       "name": "Malik Dia",
+       "status": "day-to-day",
+       "detail": "Hip"
+      },
+      {
+       "name": "Trey Murphy III",
+       "status": "day-to-day",
+       "detail": "Knee"
+      },
+      {
+       "name": "Julian Reese",
+       "status": "day-to-day",
+       "detail": "Knee"
+      },
+      {
+       "name": "Dejounte Murray",
+       "status": "out",
+       "detail": "Ankle"
+      }
+     ]
+    },
+    "away": {
+     "form": {
+      "wins": 16,
+      "losses": 5,
+      "ppg": 116.8,
+      "opp_ppg": 111.1,
+      "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "HOU",
+        "home": false,
+        "pts": 105,
+        "opp_pts": 110,
+        "won": false
+       },
+       {
+        "date": "2026-11-29",
+        "opp": "MEM",
+        "home": false,
+        "pts": 103,
+        "opp_pts": 95,
+        "won": true
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "SA",
+        "home": false,
+        "pts": 96,
+        "opp_pts": 99,
+        "won": false
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "UTAH",
+        "home": true,
+        "pts": 109,
+        "opp_pts": 94,
+        "won": true
+       },
+       {
+        "date": "2026-11-20",
+        "opp": "SAC",
+        "home": true,
+        "pts": 106,
+        "opp_pts": 104,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Luka Doncic",
+       "gp": 19,
+       "mpg": 36.3,
+       "ppg": 35.8,
+       "rpg": 6.3,
+       "apg": 7.7,
+       "status": ""
+      },
+      {
+       "name": "Austin Reaves",
+       "gp": 15,
+       "mpg": 35.7,
+       "ppg": 24.1,
+       "rpg": 3.7,
+       "apg": 4.5,
+       "status": ""
+      },
+      {
+       "name": "Walker Kessler",
+       "gp": 20,
+       "mpg": 31.6,
+       "ppg": 13.5,
+       "rpg": 11.2,
+       "apg": 1.8,
+       "status": ""
+      },
+      {
+       "name": "Quentin Grimes",
+       "gp": 19,
+       "mpg": 28.3,
+       "ppg": 11.6,
+       "rpg": 3,
+       "apg": 2.9,
+       "status": ""
+      },
+      {
+       "name": "Jake LaRavia",
+       "gp": 20,
+       "mpg": 26.3,
+       "ppg": 6.4,
+       "rpg": 4.6,
+       "apg": 1.9,
+       "status": ""
+      },
+      {
+       "name": "Matisse Thybulle",
+       "gp": 21,
+       "mpg": 24.5,
+       "ppg": 7.5,
+       "rpg": 2.4,
+       "apg": 1,
+       "status": ""
+      },
+      {
+       "name": "Ziaire Williams",
+       "gp": 18,
+       "mpg": 22.3,
+       "ppg": 8.3,
+       "rpg": 2.6,
+       "apg": 1.6,
+       "status": ""
+      },
+      {
+       "name": "Sandro Mamukelashvili",
+       "gp": 21,
+       "mpg": 22,
+       "ppg": 8.9,
+       "rpg": 4.3,
+       "apg": 1.6,
+       "status": ""
+      }
+     ],
+     "injuries": []
+    }
+   },
+   "leo": {
+    "home_margin": -9.5,
+    "home_spread": 9,
+    "p_home": 0.247,
+    "p_away": 0.753,
+    "rating": {
+     "home": -5.6,
+     "away": 3.4,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
      "away": 2
     },
     "back_to_back": {
@@ -1934,383 +2541,1208 @@
     "missing": {
      "home": [
       {
-       "name": "Norman Powell",
-       "id": "2595516",
-       "mpg": 29.6,
-       "value": 7.9,
+       "name": "Dejounte Murray",
+       "id": "3907497",
+       "mpg": 31.4,
+       "value": 4.6,
        "weight": 1,
        "status": "out",
-       "detail": "Hamstring Strain"
+       "detail": "Ankle"
       },
       {
-       "name": "Caleb Wilson",
-       "id": "5095151",
-       "mpg": 30.7,
-       "value": 6.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hand"
-      },
-      {
-       "name": "Leonard Miller",
-       "id": "5044385",
-       "mpg": 11.8,
-       "value": 1.2,
-       "weight": 0.4,
+       "name": "Trey Murphy III",
+       "id": "4397688",
+       "mpg": 32.8,
+       "value": 8.6,
+       "weight": 0.37,
        "status": "day-to-day",
-       "detail": "Hamstring Soreness"
-      }
-     ],
-     "away": [
+       "detail": "Knee"
+      },
       {
-       "name": "Jordan Clarkson",
-       "id": "2528426",
-       "mpg": 10.9,
-       "value": 1.7,
+       "name": "Yves Missi",
+       "id": "5061589",
+       "mpg": 22.4,
+       "value": 2.7,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Knee Soreness"
+      },
+      {
+       "name": "Herbert Jones",
+       "id": "4277813",
+       "mpg": 28.5,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Tendinitis"
+      },
+      {
+       "name": "Bennedict Mathurin",
+       "id": "4683634",
+       "mpg": 13.6,
+       "value": 0,
        "weight": 1,
        "status": "out",
        "detail": "Foot"
-      },
-      {
-       "name": "Andre Drummond",
-       "id": "6585",
-       "mpg": 14.2,
-       "value": 0.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Concussion Not Specified"
-      },
-      {
-       "name": "Josh Hart",
-       "id": "3062679",
-       "mpg": 30.3,
-       "value": 0.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf"
       }
-     ]
+     ],
+     "away": []
     },
     "lost": {
-     "home": 14.7,
-     "away": 2.7
+     "home": 8.7,
+     "away": 0
     },
-    "edge_pts": 1,
+    "edge_pts": -1,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": -6.9,
+     "ratings": -9.4,
      "back_to_back": 0,
-     "rest": 0.1,
-     "missing_players": -2.5
+     "rest": 0,
+     "missing_players": -1.9
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -7.5,
-      "p_home": 0.293
+      "home_margin": -9.5,
+      "p_home": 0.247
      },
      "elo": {
-      "home_margin": -6.5,
-      "p_home": 0.317
+      "home_margin": -8.6,
+      "p_home": 0.265
      },
      "eff": {
-      "home_margin": -8,
-      "p_home": 0.281
+      "home_margin": -7.5,
+      "p_home": 0.291
      },
      "ensemble": {
-      "home_margin": -7.3,
-      "p_home": 0.297,
+      "home_margin": -8.6,
+      "p_home": 0.267,
       "pick": {
        "side": "away",
-       "team": "NY",
-       "p": 0.703,
-       "price": -324,
+       "team": "LAL",
+       "p": 0.733,
+       "price": -326,
        "ok": false,
-       "why": "priced -324, -230 or dearer"
+       "why": "priced -326, -230 or dearer"
       }
      }
     },
     "projected": {
-     "total": 226,
-     "home": 109,
-     "away": 117
+     "total": 235,
+     "home": 113,
+     "away": 122
     },
     "pick": {
      "side": "away",
-     "team": "NY",
-     "p": 0.707,
-     "price": -324,
+     "team": "LAL",
+     "p": 0.753,
+     "price": -326,
      "ok": false,
-     "why": "priced -324, -230 or dearer"
+     "why": "priced -326, -230 or dearer"
     }
    },
-   "latest": {
-    "captured_at": "2026-12-02T00:13:05.161Z",
-    "p_home": 0.289,
-    "home_margin": -7.7,
-    "home_spread": 8,
-    "missing": {
-     "home": [
-      {
-       "name": "Norman Powell",
-       "id": "2595516",
-       "mpg": 29.6,
-       "value": 7.9,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring Strain"
-      },
-      {
-       "name": "Caleb Wilson",
-       "id": "5095151",
-       "mpg": 30.7,
-       "value": 6.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hand"
-      },
-      {
-       "name": "Leonard Miller",
-       "id": "5044385",
-       "mpg": 11.8,
-       "value": 1.2,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring Soreness"
-      }
-     ],
-     "away": [
-      {
-       "name": "Jordan Clarkson",
-       "id": "2528426",
-       "mpg": 10.9,
-       "value": 1.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot"
-      },
-      {
-       "name": "Andre Drummond",
-       "id": "6585",
-       "mpg": 14.2,
-       "value": 0.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Concussion Not Specified"
-      },
-      {
-       "name": "Josh Hart",
-       "id": "3062679",
-       "mpg": 30.3,
-       "value": 0.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": -7.7,
-      "p_home": 0.289
-     },
-     "elo": {
-      "home_margin": -6.7,
-      "p_home": 0.313
-     },
-     "eff": {
-      "home_margin": -8.1,
-      "p_home": 0.277
-     },
-     "ensemble": {
-      "home_margin": -7.5,
-      "p_home": 0.293,
-      "pick": {
-       "side": "away",
-       "team": "NY",
-       "p": 0.707,
-       "price": -324,
-       "ok": false,
-       "why": "priced -324, -230 or dearer"
-      }
-     }
-    }
-   },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/knicks-vs-bulls-prediction-odds-2026-12-01/"
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/lakers-vs-pelicans-prediction-odds-2026-12-02/"
   },
   {
-   "game_id": "401910072",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T01:30:00.000Z",
-   "state": "in",
+   "game_id": "401910082",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T01:00:00.000Z",
+   "state": "pre",
    "completed": false,
-   "status": "Halftime",
-   "home": "HOU",
-   "away": "TOR",
-   "home_name": "Houston Rockets",
-   "away_name": "Toronto Raptors",
-   "hs": 58,
-   "as": 60,
+   "status": "12/2 - 8:00 PM EST",
+   "home": "OKC",
+   "away": "BKN",
+   "home_name": "Oklahoma City Thunder",
+   "away_name": "Brooklyn Nets",
+   "hs": 0,
+   "as": 0,
    "neutral": false,
-   "venue": "Toyota Center (Houston)",
+   "venue": "Paycom Center",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": -5.5,
-    "home_ml": -217,
-    "away_ml": 180,
-    "total": 214.5,
-    "home_spread_odds": -115,
-    "away_spread_odds": -105,
-    "p_home": 0.6571490374215877
+    "provider": "DraftKings",
+    "home_spread": -12.5,
+    "home_ml": -570,
+    "away_ml": 427,
+    "total": 223.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -118,
+    "p_home": 0.8176324886360544
    },
    "model_version": "leo-nba-v2",
    "context": {
     "home": {
      "form": {
-      "wins": 16,
-      "losses": 5,
-      "ppg": 118.2,
-      "opp_ppg": 108.9,
+      "wins": 11,
+      "losses": 10,
+      "ppg": 112.7,
+      "opp_ppg": 110.3,
       "last5": [
        {
         "date": "2026-11-30",
-        "opp": "LAL",
-        "home": true,
-        "pts": 110,
-        "opp_pts": 105,
+        "opp": "BKN",
+        "home": false,
+        "pts": 109,
+        "opp_pts": 101,
         "won": true
        },
        {
         "date": "2026-11-28",
-        "opp": "PHI",
-        "home": true,
-        "pts": 131,
-        "opp_pts": 93,
-        "won": true
+        "opp": "MIL",
+        "home": false,
+        "pts": 111,
+        "opp_pts": 119,
+        "won": false
        },
        {
         "date": "2026-11-25",
-        "opp": "PHX",
+        "opp": "MIN",
         "home": true,
-        "pts": 116,
-        "opp_pts": 104,
-        "won": true
+        "pts": 106,
+        "opp_pts": 113,
+        "won": false
        },
        {
         "date": "2026-11-23",
-        "opp": "LAC",
-        "home": true,
-        "pts": 116,
-        "opp_pts": 104,
-        "won": true
+        "opp": "IND",
+        "home": false,
+        "pts": 120,
+        "opp_pts": 125,
+        "won": false
        },
        {
-        "date": "2026-11-20",
-        "opp": "DEN",
+        "date": "2026-11-22",
+        "opp": "MIA",
         "home": false,
-        "pts": 124,
-        "opp_pts": 133,
+        "pts": 113,
+        "opp_pts": 123,
         "won": false
        }
       ]
      },
      "players": [
       {
-       "name": "Kevin Durant",
-       "gp": 21,
-       "mpg": 33,
-       "ppg": 21,
-       "rpg": 5.4,
-       "apg": 3.5,
-       "status": ""
-      },
-      {
-       "name": "Alperen Sengun",
-       "gp": 19,
-       "mpg": 32.9,
-       "ppg": 22.2,
-       "rpg": 8.8,
-       "apg": 7.1,
-       "status": ""
-      },
-      {
-       "name": "Jabari Smith Jr.",
-       "gp": 21,
-       "mpg": 32.8,
-       "ppg": 15.6,
-       "rpg": 6.3,
-       "apg": 2,
-       "status": ""
-      },
-      {
-       "name": "Amen Thompson",
+       "name": "Shai Gilgeous-Alexander",
        "gp": 20,
-       "mpg": 32.6,
-       "ppg": 16.9,
-       "rpg": 6.9,
-       "apg": 3.3,
+       "mpg": 34.1,
+       "ppg": 32,
+       "rpg": 4,
+       "apg": 4.9,
        "status": ""
       },
       {
-       "name": "Fred VanVleet",
-       "gp": 18,
-       "mpg": 30.1,
-       "ppg": 13.5,
-       "rpg": 2.7,
-       "apg": 5.7,
+       "name": "Jalen Williams",
+       "gp": 3,
+       "mpg": 31.7,
+       "ppg": 13.7,
+       "rpg": 4.7,
+       "apg": 3.3,
        "status": "out"
       },
       {
-       "name": "Tari Eason",
+       "name": "Chet Holmgren",
+       "gp": 3,
+       "mpg": 30,
+       "ppg": 12,
+       "rpg": 9.3,
+       "apg": 1.3,
+       "status": "out"
+      },
+      {
+       "name": "Ajay Mitchell",
+       "gp": 19,
+       "mpg": 28.8,
+       "ppg": 17.5,
+       "rpg": 3.7,
+       "apg": 3.8,
+       "status": ""
+      },
+      {
+       "name": "Jared McCain",
        "gp": 21,
-       "mpg": 23.7,
+       "mpg": 28,
+       "ppg": 14,
+       "rpg": 3.3,
+       "apg": 1.6,
+       "status": ""
+      },
+      {
+       "name": "Isaiah Hartenstein",
+       "gp": 21,
+       "mpg": 26.3,
+       "ppg": 8,
+       "rpg": 11,
+       "apg": 3.8,
+       "status": ""
+      },
+      {
+       "name": "Aday Mara",
+       "gp": 16,
+       "mpg": 22.4,
        "ppg": 10,
-       "rpg": 5.6,
-       "apg": 1.7,
+       "rpg": 7.1,
+       "apg": 1.9,
        "status": ""
       },
       {
-       "name": "Marcus Smart",
-       "gp": 15,
-       "mpg": 21.5,
-       "ppg": 6.5,
-       "rpg": 2.5,
-       "apg": 2.7,
-       "status": ""
-      },
-      {
-       "name": "Reed Sheppard",
-       "gp": 18,
-       "mpg": 19.5,
-       "ppg": 8.9,
-       "rpg": 1.8,
-       "apg": 2.7,
+       "name": "Kenrich Williams",
+       "gp": 21,
+       "mpg": 21.6,
+       "ppg": 8.5,
+       "rpg": 4.1,
+       "apg": 1.5,
        "status": ""
       }
      ],
      "injuries": [
       {
-       "name": "Isaiah Crawford",
+       "name": "Jaylin Williams",
        "status": "out",
-       "detail": "Knee Not Specified"
+       "detail": "Back Spasms"
       },
       {
-       "name": "Fred VanVleet",
+       "name": "Jalen Williams",
        "status": "out",
-       "detail": "Rest"
+       "detail": "Leg Fracture"
+      },
+      {
+       "name": "Thomas Sorber",
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
+       "name": "Cason Wallace",
+       "status": "out",
+       "detail": "Shoulder Surgery"
+      },
+      {
+       "name": "Chet Holmgren",
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    },
+    "away": {
+     "form": {
+      "wins": 5,
+      "losses": 15,
+      "ppg": 110.1,
+      "opp_ppg": 118.5,
+      "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "OKC",
+        "home": true,
+        "pts": 101,
+        "opp_pts": 109,
+        "won": false
+       },
+       {
+        "date": "2026-11-28",
+        "opp": "CHA",
+        "home": false,
+        "pts": 118,
+        "opp_pts": 116,
+        "won": true
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "TOR",
+        "home": false,
+        "pts": 100,
+        "opp_pts": 124,
+        "won": false
+       },
+       {
+        "date": "2026-11-25",
+        "opp": "MIL",
+        "home": false,
+        "pts": 104,
+        "opp_pts": 97,
+        "won": true
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "MIN",
+        "home": false,
+        "pts": 116,
+        "opp_pts": 142,
+        "won": false
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Julius Randle",
+       "gp": 20,
+       "mpg": 33.5,
+       "ppg": 22.1,
+       "rpg": 6,
+       "apg": 4.5,
+       "status": ""
+      },
+      {
+       "name": "Michael Porter Jr.",
+       "gp": 19,
+       "mpg": 33.2,
+       "ppg": 19.5,
+       "rpg": 6.8,
+       "apg": 1.9,
+       "status": ""
+      },
+      {
+       "name": "Day'Ron Sharpe",
+       "gp": 20,
+       "mpg": 24.6,
+       "ppg": 9.7,
+       "rpg": 7.6,
+       "apg": 3.9,
+       "status": ""
+      },
+      {
+       "name": "Mikel Brown Jr.",
+       "gp": 16,
+       "mpg": 24.1,
+       "ppg": 12.1,
+       "rpg": 1.9,
+       "apg": 3.8,
+       "status": ""
+      },
+      {
+       "name": "Egor Demin",
+       "gp": 14,
+       "mpg": 23.1,
+       "ppg": 11.3,
+       "rpg": 2.3,
+       "apg": 2.8,
+       "status": ""
+      },
+      {
+       "name": "Danny Wolf",
+       "gp": 15,
+       "mpg": 23,
+       "ppg": 8.6,
+       "rpg": 4.7,
+       "apg": 2,
+       "status": ""
+      },
+      {
+       "name": "Nolan Traore",
+       "gp": 14,
+       "mpg": 22.3,
+       "ppg": 12.9,
+       "rpg": 1.6,
+       "apg": 2.7,
+       "status": "out"
+      },
+      {
+       "name": "Noah Clowney",
+       "gp": 20,
+       "mpg": 21.8,
+       "ppg": 7.8,
+       "rpg": 4,
+       "apg": 1.3,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Moritz Wagner",
+       "status": "out",
+       "detail": "Knee Soreness"
+      },
+      {
+       "name": "Nolan Traore",
+       "status": "out",
+       "detail": "Hamstring Strain"
+      }
+     ]
+    }
+   },
+   "leo": {
+    "home_margin": 12.6,
+    "home_spread": -12.5,
+    "p_home": 0.819,
+    "p_away": 0.181,
+    "rating": {
+     "home": 3.7,
+     "away": -7.2,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 2,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Chet Holmgren",
+       "id": "4433255",
+       "mpg": 30,
+       "value": 7.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
+       "name": "Jalen Williams",
+       "id": "4593803",
+       "mpg": 31.7,
+       "value": 2.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Leg Fracture"
+      },
+      {
+       "name": "Cason Wallace",
+       "id": "4683692",
+       "mpg": 16.3,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Shoulder Surgery"
+      },
+      {
+       "name": "Jaylin Williams",
+       "id": "4432823",
+       "mpg": 17.1,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Back Spasms"
+      }
+     ],
+     "away": [
+      {
+       "name": "Nolan Traore",
+       "id": "5279130",
+       "mpg": 24.2,
+       "value": 5.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Moritz Wagner",
+       "id": "3150844",
+       "mpg": 15.9,
+       "value": 3.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      }
+     ]
+    },
+    "lost": {
+     "home": 11.8,
+     "away": 9.7
+    },
+    "edge_pts": 0.1,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 11.3,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": -0.4
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 12.6,
+      "p_home": 0.819
+     },
+     "elo": {
+      "home_margin": 9.4,
+      "p_home": 0.753
+     },
+     "eff": {
+      "home_margin": 11.4,
+      "p_home": 0.797
+     },
+     "ensemble": {
+      "home_margin": 11.1,
+      "p_home": 0.79,
+      "pick": {
+       "side": "home",
+       "team": "OKC",
+       "p": 0.79,
+       "price": -570,
+       "ok": false,
+       "why": "priced -570, -230 or dearer"
+      }
+     }
+    },
+    "projected": {
+     "total": 224,
+     "home": 118,
+     "away": 106
+    },
+    "pick": {
+     "side": "home",
+     "team": "OKC",
+     "p": 0.819,
+     "price": -570,
+     "ok": false,
+     "why": "priced -570, -230 or dearer"
+    }
+   },
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/nets-vs-thunder-prediction-odds-2026-12-02/"
+  },
+  {
+   "game_id": "401910085",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T01:00:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 8:00 PM EST",
+   "home": "ATL",
+   "away": "IND",
+   "home_name": "Atlanta Hawks",
+   "away_name": "Indiana Pacers",
+   "hs": 0,
+   "as": 0,
+   "neutral": false,
+   "venue": "State Farm Arena",
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -6.5,
+    "home_ml": -237,
+    "away_ml": 196,
+    "total": 227.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -117,
+    "p_home": 0.6754997496437238
+   },
+   "model_version": "leo-nba-v2",
+   "context": {
+    "home": {
+     "form": {
+      "wins": 13,
+      "losses": 7,
+      "ppg": 115.2,
+      "opp_ppg": 111.5,
+      "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "MIA",
+        "home": false,
+        "pts": 100,
+        "opp_pts": 105,
+        "won": false
+       },
+       {
+        "date": "2026-11-29",
+        "opp": "NY",
+        "home": false,
+        "pts": 132,
+        "opp_pts": 108,
+        "won": true
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "BOS",
+        "home": false,
+        "pts": 87,
+        "opp_pts": 86,
+        "won": true
+       },
+       {
+        "date": "2026-11-22",
+        "opp": "DET",
+        "home": true,
+        "pts": 107,
+        "opp_pts": 97,
+        "won": true
+       },
+       {
+        "date": "2026-11-20",
+        "opp": "CHA",
+        "home": true,
+        "pts": 111,
+        "opp_pts": 97,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Jalen Johnson",
+       "gp": 17,
+       "mpg": 34.1,
+       "ppg": 20.4,
+       "rpg": 9.5,
+       "apg": 6.7,
+       "status": ""
+      },
+      {
+       "name": "Dyson Daniels",
+       "gp": 20,
+       "mpg": 32,
+       "ppg": 9.1,
+       "rpg": 8.1,
+       "apg": 5.8,
+       "status": ""
+      },
+      {
+       "name": "Nickeil Alexander-Walker",
+       "gp": 20,
+       "mpg": 31.4,
+       "ppg": 20.9,
+       "rpg": 3.4,
+       "apg": 2.9,
+       "status": ""
+      },
+      {
+       "name": "Onyeka Okongwu",
+       "gp": 20,
+       "mpg": 31,
+       "ppg": 13.9,
+       "rpg": 8.3,
+       "apg": 2.5,
+       "status": ""
+      },
+      {
+       "name": "CJ McCollum",
+       "gp": 14,
+       "mpg": 26.4,
+       "ppg": 14.5,
+       "rpg": 3.1,
+       "apg": 3.9,
+       "status": "out"
+      },
+      {
+       "name": "Luguentz Dort",
+       "gp": 20,
+       "mpg": 25.5,
+       "ppg": 10.3,
+       "rpg": 3.4,
+       "apg": 1.4,
+       "status": ""
+      },
+      {
+       "name": "Aaron Wiggins",
+       "gp": 20,
+       "mpg": 25.3,
+       "ppg": 13.7,
+       "rpg": 3.3,
+       "apg": 2.4,
+       "status": ""
+      },
+      {
+       "name": "Kingston Flemings",
+       "gp": 16,
+       "mpg": 22.6,
+       "ppg": 6.9,
+       "rpg": 2.8,
+       "apg": 4.2,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Jock Landale",
+       "status": "out",
+       "detail": "Toe Sprain"
+      },
+      {
+       "name": "Asa Newell",
+       "status": "out",
+       "detail": "Toe"
+      },
+      {
+       "name": "CJ McCollum",
+       "status": "out",
+       "detail": "Calf Strain"
+      },
+      {
+       "name": "Mouhamed Gueye",
+       "status": "out",
+       "detail": "Foot Fracture"
+      },
+      {
+       "name": "Henri Veesaar",
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    },
+    "away": {
+     "form": {
+      "wins": 7,
+      "losses": 14,
+      "ppg": 111.5,
+      "opp_ppg": 114.7,
+      "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "CLE",
+        "home": false,
+        "pts": 124,
+        "opp_pts": 107,
+        "won": true
+       },
+       {
+        "date": "2026-11-28",
+        "opp": "CHI",
+        "home": false,
+        "pts": 107,
+        "opp_pts": 108,
+        "won": false
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "PHI",
+        "home": true,
+        "pts": 87,
+        "opp_pts": 111,
+        "won": false
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "OKC",
+        "home": true,
+        "pts": 125,
+        "opp_pts": 120,
+        "won": true
+       },
+       {
+        "date": "2026-11-22",
+        "opp": "NY",
+        "home": false,
+        "pts": 106,
+        "opp_pts": 113,
+        "won": false
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Andrew Nembhard",
+       "gp": 17,
+       "mpg": 32.6,
+       "ppg": 14.9,
+       "rpg": 2.3,
+       "apg": 7.2,
+       "status": ""
+      },
+      {
+       "name": "Pascal Siakam",
+       "gp": 20,
+       "mpg": 32,
+       "ppg": 22.7,
+       "rpg": 5.8,
+       "apg": 3.7,
+       "status": ""
+      },
+      {
+       "name": "Tyrese Haliburton",
+       "gp": 5,
+       "mpg": 29.6,
+       "ppg": 19.8,
+       "rpg": 4,
+       "apg": 8.8,
+       "status": "out"
+      },
+      {
+       "name": "Aaron Nesmith",
+       "gp": 18,
+       "mpg": 27.9,
+       "ppg": 10.6,
+       "rpg": 3.5,
+       "apg": 2.2,
+       "status": ""
+      },
+      {
+       "name": "Ivica Zubac",
+       "gp": 16,
+       "mpg": 25.4,
+       "ppg": 10.4,
+       "rpg": 10.1,
+       "apg": 1.9,
+       "status": ""
+      },
+      {
+       "name": "Kelly Oubre Jr.",
+       "gp": 19,
+       "mpg": 25.3,
+       "ppg": 12.7,
+       "rpg": 3.5,
+       "apg": 1.1,
+       "status": ""
+      },
+      {
+       "name": "Quenton Jackson",
+       "gp": 20,
+       "mpg": 21.4,
+       "ppg": 8.9,
+       "rpg": 3.3,
+       "apg": 2.6,
+       "status": ""
+      },
+      {
+       "name": "Obi Toppin",
+       "gp": 18,
+       "mpg": 20.3,
+       "ppg": 11.3,
+       "rpg": 3.9,
+       "apg": 1.4,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Tyrese Haliburton",
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "T.J. McConnell",
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Johnny Furphy",
+       "status": "out",
+       "detail": "Knee Surgery"
+      },
+      {
+       "name": "Ben Sheppard",
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    }
+   },
+   "leo": {
+    "home_margin": 8.8,
+    "home_spread": -8.5,
+    "p_home": 0.738,
+    "p_away": 0.262,
+    "rating": {
+     "home": 2.4,
+     "away": -1.9,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 1,
+     "away": 1
+    },
+    "back_to_back": {
+     "home": 1,
+     "away": 1
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "CJ McCollum",
+       "id": "2490149",
+       "mpg": 26.2,
+       "value": 4.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Calf Strain"
+      },
+      {
+       "name": "Jock Landale",
+       "id": "3146557",
+       "mpg": 15.4,
+       "value": 2.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe Sprain"
+      },
+      {
+       "name": "Asa Newell",
+       "id": "4873201",
+       "mpg": 11,
+       "value": 0.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe"
+      }
+     ],
+     "away": [
+      {
+       "name": "Tyrese Haliburton",
+       "id": "4396993",
+       "mpg": 29.6,
+       "value": 13.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "T.J. McConnell",
+       "id": "2530530",
+       "mpg": 14,
+       "value": 5.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Ben Sheppard",
+       "id": "4433076",
+       "mpg": 12,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    },
+    "lost": {
+     "home": 7.7,
+     "away": 20.6
+    },
+    "edge_pts": 2.3,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 4.4,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": 2.7
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 8.8,
+      "p_home": 0.738
+     },
+     "elo": {
+      "home_margin": 11.7,
+      "p_home": 0.802
+     },
+     "eff": {
+      "home_margin": 10.5,
+      "p_home": 0.779
+     },
+     "ensemble": {
+      "home_margin": 10.3,
+      "p_home": 0.773,
+      "pick": {
+       "side": "home",
+       "team": "ATL",
+       "p": 0.773,
+       "price": -237,
+       "ok": false,
+       "why": "priced -237, -230 or dearer"
+      }
+     }
+    },
+    "projected": {
+     "total": 226,
+     "home": 117,
+     "away": 109
+    },
+    "pick": {
+     "side": "home",
+     "team": "ATL",
+     "p": 0.738,
+     "price": -237,
+     "ok": false,
+     "why": "priced -237, -230 or dearer"
+    }
+   },
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/pacers-vs-hawks-prediction-odds-2026-12-02/"
+  },
+  {
+   "game_id": "401910088",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T01:00:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 8:00 PM EST",
+   "home": "SA",
+   "away": "TOR",
+   "home_name": "San Antonio Spurs",
+   "away_name": "Toronto Raptors",
+   "hs": 0,
+   "as": 0,
+   "neutral": false,
+   "venue": "Frost Bank Center",
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -14.5,
+    "home_ml": -840,
+    "away_ml": 580,
+    "total": 214.5,
+    "home_spread_odds": -117,
+    "away_spread_odds": -104,
+    "p_home": 0.8586891160553217
+   },
+   "model_version": "leo-nba-v2",
+   "context": {
+    "home": {
+     "form": {
+      "wins": 17,
+      "losses": 5,
+      "ppg": 117.2,
+      "opp_ppg": 106.7,
+      "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "MIL",
+        "home": false,
+        "pts": 125,
+        "opp_pts": 132,
+        "won": false
+       },
+       {
+        "date": "2026-11-29",
+        "opp": "BOS",
+        "home": true,
+        "pts": 126,
+        "opp_pts": 105,
+        "won": true
+       },
+       {
+        "date": "2026-11-27",
+        "opp": "LAL",
+        "home": true,
+        "pts": 99,
+        "opp_pts": 96,
+        "won": true
+       },
+       {
+        "date": "2026-11-25",
+        "opp": "POR",
+        "home": false,
+        "pts": 111,
+        "opp_pts": 116,
+        "won": false
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "SAC",
+        "home": false,
+        "pts": 123,
+        "opp_pts": 107,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Devin Vassell",
+       "gp": 20,
+       "mpg": 30.9,
+       "ppg": 11.7,
+       "rpg": 4,
+       "apg": 3.1,
+       "status": ""
+      },
+      {
+       "name": "Dylan Harper",
+       "gp": 17,
+       "mpg": 30.9,
+       "ppg": 18.3,
+       "rpg": 5.3,
+       "apg": 4.5,
+       "status": ""
+      },
+      {
+       "name": "Victor Wembanyama",
+       "gp": 20,
+       "mpg": 30.8,
+       "ppg": 30.9,
+       "rpg": 12.6,
+       "apg": 3.1,
+       "status": ""
+      },
+      {
+       "name": "Stephon Castle",
+       "gp": 22,
+       "mpg": 30.7,
+       "ppg": 17.6,
+       "rpg": 5.5,
+       "apg": 6.6,
+       "status": "out"
+      },
+      {
+       "name": "De'Aaron Fox",
+       "gp": 19,
+       "mpg": 29.2,
+       "ppg": 12.1,
+       "rpg": 3.8,
+       "apg": 5.4,
+       "status": ""
+      },
+      {
+       "name": "Julian Champagnie",
+       "gp": 22,
+       "mpg": 27.8,
+       "ppg": 11.7,
+       "rpg": 4.5,
+       "apg": 1.6,
+       "status": "day-to-day"
+      },
+      {
+       "name": "Keldon Johnson",
+       "gp": 22,
+       "mpg": 24,
+       "ppg": 8.7,
+       "rpg": 5.4,
+       "apg": 2.3,
+       "status": ""
+      },
+      {
+       "name": "Luke Kornet",
+       "gp": 22,
+       "mpg": 15.3,
+       "ppg": 3.9,
+       "rpg": 3.9,
+       "apg": 1.4,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Stephon Castle",
+       "status": "out",
+       "detail": "Hip"
+      },
+      {
+       "name": "Julian Champagnie",
+       "status": "day-to-day",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Tobias Harris",
+       "status": "out",
+       "detail": "Calf Strain"
+      },
+      {
+       "name": "Jayden Quaintance",
+       "status": "out",
+       "detail": "Knee Surgery"
       }
      ]
     },
     "away": {
      "form": {
       "wins": 8,
-      "losses": 11,
-      "ppg": 112.5,
-      "opp_ppg": 110.7,
+      "losses": 12,
+      "ppg": 112.6,
+      "opp_ppg": 111.1,
       "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "HOU",
+        "home": false,
+        "pts": 114,
+        "opp_pts": 119,
+        "won": false
+       },
        {
         "date": "2026-11-29",
         "opp": "DEN",
@@ -2342,26 +3774,18 @@
         "pts": 105,
         "opp_pts": 102,
         "won": true
-       },
-       {
-        "date": "2026-11-18",
-        "opp": "WSH",
-        "home": true,
-        "pts": 99,
-        "opp_pts": 103,
-        "won": false
        }
       ]
      },
      "players": [
       {
        "name": "Scottie Barnes",
-       "gp": 14,
-       "mpg": 34.7,
-       "ppg": 26.6,
-       "rpg": 6.8,
-       "apg": 4.9,
-       "status": ""
+       "gp": 15,
+       "mpg": 34.9,
+       "ppg": 27.5,
+       "rpg": 6.6,
+       "apg": 5.2,
+       "status": "day-to-day"
       },
       {
        "name": "RJ Barrett",
@@ -2374,19 +3798,19 @@
       },
       {
        "name": "Immanuel Quickley",
-       "gp": 17,
+       "gp": 18,
        "mpg": 32.5,
-       "ppg": 17.9,
+       "ppg": 17.7,
        "rpg": 3.7,
-       "apg": 6.9,
-       "status": ""
+       "apg": 7.1,
+       "status": "out"
       },
       {
        "name": "Ja'Kobe Walter",
-       "gp": 19,
-       "mpg": 31.5,
+       "gp": 20,
+       "mpg": 31.7,
        "ppg": 11.8,
-       "rpg": 4,
+       "rpg": 3.9,
        "apg": 2.2,
        "status": ""
       },
@@ -2401,37 +3825,47 @@
       },
       {
        "name": "Jakob Poeltl",
-       "gp": 17,
-       "mpg": 25,
-       "ppg": 9,
-       "rpg": 7.1,
+       "gp": 18,
+       "mpg": 25.2,
+       "ppg": 9.1,
+       "rpg": 7.2,
        "apg": 1.9,
        "status": ""
       },
       {
        "name": "Collin Murray-Boyles",
-       "gp": 17,
+       "gp": 18,
        "mpg": 23.9,
-       "ppg": 10.2,
+       "ppg": 9.9,
        "rpg": 5.1,
        "apg": 1.6,
-       "status": ""
+       "status": "out"
       },
       {
        "name": "Jamal Shead",
-       "gp": 19,
-       "mpg": 22.9,
-       "ppg": 7.5,
+       "gp": 20,
+       "mpg": 22.8,
+       "ppg": 7.6,
        "rpg": 1.9,
-       "apg": 6.3,
+       "apg": 6.2,
        "status": ""
       }
      ],
      "injuries": [
       {
-       "name": "Allen Graves",
+       "name": "Collin Murray-Boyles",
+       "status": "out",
+       "detail": "Lower Leg"
+      },
+      {
+       "name": "Immanuel Quickley",
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Scottie Barnes",
        "status": "day-to-day",
-       "detail": "Hip"
+       "detail": "Knee Soreness"
       },
       {
        "name": "Kawhi Leonard",
@@ -2447,36 +3881,54 @@
     }
    },
    "leo": {
-    "home_margin": 5.5,
-    "home_spread": -5.5,
-    "p_home": 0.654,
-    "p_away": 0.346,
+    "home_margin": 16.1,
+    "home_spread": -16,
+    "p_home": 0.878,
+    "p_away": 0.122,
     "rating": {
-     "home": 5.2,
+     "home": 8.8,
      "away": 1.9,
      "home_court": 1.3
     },
     "rest": {
-     "home": 1,
-     "away": 2
+     "home": 2,
+     "away": 1
     },
     "back_to_back": {
-     "home": 1,
-     "away": 0
+     "home": 0,
+     "away": 1
     },
     "missing": {
      "home": [
       {
-       "name": "Fred VanVleet",
-       "id": "2991230",
-       "mpg": 30,
-       "value": 6,
+       "name": "Stephon Castle",
+       "id": "4845367",
+       "mpg": 32.7,
+       "value": 13.1,
        "weight": 1,
        "status": "out",
-       "detail": "Rest"
+       "detail": "Hip"
+      },
+      {
+       "name": "Julian Champagnie",
+       "id": "4592479",
+       "mpg": 29.4,
+       "value": 4.2,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Hamstring"
       }
      ],
      "away": [
+      {
+       "name": "Scottie Barnes",
+       "id": "4433134",
+       "mpg": 36.3,
+       "value": 15.4,
+       "weight": 0.65,
+       "status": "day-to-day",
+       "detail": "Knee Soreness"
+      },
       {
        "name": "Kawhi Leonard",
        "id": "6450",
@@ -2485,6 +3937,15 @@
        "weight": 1,
        "status": "out",
        "detail": "Knee Inflammation"
+      },
+      {
+       "name": "Immanuel Quickley",
+       "id": "4395724",
+       "mpg": 33.1,
+       "value": 8.5,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
       },
       {
        "name": "RJ Barrett",
@@ -2496,214 +3957,115 @@
        "detail": "Hamstring Strain"
       },
       {
-       "name": "Allen Graves",
-       "id": "5149115",
-       "mpg": 22.4,
-       "value": 2.3,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Hip"
+       "name": "Collin Murray-Boyles",
+       "id": "5093267",
+       "mpg": 26.5,
+       "value": 3.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Lower Leg"
       }
      ]
     },
     "lost": {
-     "home": 6,
-     "away": 17.4
+     "home": 14.6,
+     "away": 38.7
     },
-    "edge_pts": -1,
+    "edge_pts": 1.6,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": 3.5,
-     "back_to_back": -2,
-     "rest": -0.1,
-     "missing_players": 2.4
+     "ratings": 7.1,
+     "back_to_back": 2,
+     "rest": 0.1,
+     "missing_players": 5.1
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 5.5,
-      "p_home": 0.654
+      "home_margin": 16.1,
+      "p_home": 0.878
      },
      "elo": {
-      "home_margin": 9.8,
-      "p_home": 0.762
+      "home_margin": 13.6,
+      "p_home": 0.839
      },
      "eff": {
-      "home_margin": 6.6,
-      "p_home": 0.684
+      "home_margin": 14.4,
+      "p_home": 0.853
      },
      "ensemble": {
-      "home_margin": 7.3,
-      "p_home": 0.7,
+      "home_margin": 14.7,
+      "p_home": 0.857,
       "pick": {
        "side": "home",
-       "team": "HOU",
-       "p": 0.7,
-       "price": -228,
-       "ok": true,
-       "why": ""
+       "team": "SA",
+       "p": 0.857,
+       "price": -840,
+       "ok": false,
+       "why": "priced -840, -230 or dearer"
       }
      }
     },
     "projected": {
-     "total": 224,
-     "home": 115,
-     "away": 109
+     "total": 223,
+     "home": 120,
+     "away": 104
     },
     "pick": {
      "side": "home",
-     "team": "HOU",
-     "p": 0.654,
-     "price": -228,
+     "team": "SA",
+     "p": 0.878,
+     "price": -840,
      "ok": false,
-     "why": "too close to call: rested on Allen Graves (day-to-day)",
-     "held": true
-    },
-    "depends": [
-     {
-      "if": "plays",
-      "scope": "player",
-      "team": "TOR",
-      "players": [
-       {
-        "name": "Allen Graves",
-        "status": "day-to-day",
-        "detail": "Hip",
-        "value": 2.3,
-        "weight": 0.4
-       }
-      ],
-      "before": {
-       "ok": true,
-       "side": "home",
-       "p": 0.654,
-       "price": -228
-      },
-      "after": {
-       "ok": false,
-       "side": "home",
-       "p": 0.6491,
-       "price": -228,
-       "p_team": 0.6491
-      },
-      "home_margin": 5.3,
-      "text": "Depends on Allen Graves (day-to-day, hip). If he plays, Leo drops to 65% on the Rockets. Too close to call: no Leo Pick on this game."
-     }
-    ]
-   },
-   "latest": {
-    "captured_at": "2026-12-02T00:13:05.161Z",
-    "p_home": 0.654,
-    "home_margin": 5.5,
-    "home_spread": -5.5,
-    "missing": {
-     "home": [
-      {
-       "name": "Fred VanVleet",
-       "id": "2991230",
-       "mpg": 30,
-       "value": 6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Rest"
-      }
-     ],
-     "away": [
-      {
-       "name": "Kawhi Leonard",
-       "id": "6450",
-       "mpg": 26,
-       "value": 9.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Knee Inflammation"
-      },
-      {
-       "name": "RJ Barrett",
-       "id": "4395625",
-       "mpg": 35.3,
-       "value": 6.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring Strain"
-      },
-      {
-       "name": "Allen Graves",
-       "id": "5149115",
-       "mpg": 22.4,
-       "value": 2.3,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Hip"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 5.5,
-      "p_home": 0.654
-     },
-     "elo": {
-      "home_margin": 9.8,
-      "p_home": 0.762
-     },
-     "eff": {
-      "home_margin": 6.6,
-      "p_home": 0.684
-     },
-     "ensemble": {
-      "home_margin": 7.3,
-      "p_home": 0.7,
-      "pick": {
-       "side": "home",
-       "team": "HOU",
-       "p": 0.7,
-       "price": -217,
-       "ok": true,
-       "why": ""
-      }
-     }
+     "why": "priced -840, -230 or dearer"
     }
    },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/raptors-vs-rockets-prediction-odds-2026-12-01/"
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/raptors-vs-spurs-prediction-odds-2026-12-02/"
   },
   {
-   "game_id": "401910073",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T02:00:00.000Z",
-   "state": "in",
+   "game_id": "401910083",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T02:00:00.000Z",
+   "state": "pre",
    "completed": false,
-   "status": "7:19 - 2nd",
+   "status": "12/2 - 9:00 PM EST",
    "home": "PHX",
-   "away": "LAC",
+   "away": "SAC",
    "home_name": "Phoenix Suns",
-   "away_name": "LA Clippers",
-   "hs": 35,
-   "as": 40,
+   "away_name": "Sacramento Kings",
+   "hs": 0,
+   "as": 0,
    "neutral": false,
    "venue": "Mortgage Matchup Center",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": -6.5,
-    "home_ml": -249,
-    "away_ml": 205,
-    "total": 222.5,
-    "home_spread_odds": -109,
-    "away_spread_odds": -111,
-    "p_home": 0.6851459244891515
+    "provider": "DraftKings",
+    "home_spread": -9.5,
+    "home_ml": -352,
+    "away_ml": 282,
+    "total": 221.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.7484192715290765
    },
    "model_version": "leo-nba-v2",
    "context": {
     "home": {
      "form": {
       "wins": 9,
-      "losses": 10,
-      "ppg": 113.1,
-      "opp_ppg": 114.8,
+      "losses": 11,
+      "ppg": 112.2,
+      "opp_ppg": 114.3,
       "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "LAC",
+        "home": true,
+        "pts": 94,
+        "opp_pts": 104,
+        "won": false
+       },
        {
         "date": "2026-11-29",
         "opp": "UTAH",
@@ -2735,92 +4097,89 @@
         "pts": 123,
         "opp_pts": 119,
         "won": true
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "UTAH",
-        "home": false,
-        "pts": 111,
-        "opp_pts": 101,
-        "won": true
        }
       ]
      },
      "players": [
       {
        "name": "Devin Booker",
-       "gp": 19,
-       "mpg": 34.7,
-       "ppg": 24.8,
+       "gp": 20,
+       "mpg": 34.8,
+       "ppg": 24.2,
        "rpg": 2.8,
-       "apg": 5.2,
+       "apg": 5.3,
        "status": ""
       },
       {
        "name": "Miles Bridges",
-       "gp": 19,
-       "mpg": 29.3,
-       "ppg": 13.9,
+       "gp": 20,
+       "mpg": 29.4,
+       "ppg": 14.2,
        "rpg": 7.2,
        "apg": 3.1,
        "status": ""
       },
       {
        "name": "Dillon Brooks",
-       "gp": 19,
-       "mpg": 29.2,
-       "ppg": 14.7,
+       "gp": 20,
+       "mpg": 29.3,
+       "ppg": 15.3,
        "rpg": 3.7,
-       "apg": 2.6,
+       "apg": 2.5,
        "status": ""
       },
       {
        "name": "Jalen Green",
-       "gp": 19,
-       "mpg": 27.2,
+       "gp": 20,
+       "mpg": 27.4,
        "ppg": 13.1,
-       "rpg": 3.5,
-       "apg": 2.9,
-       "status": ""
+       "rpg": 3.6,
+       "apg": 3,
+       "status": "day-to-day"
       },
       {
        "name": "Collin Gillespie",
-       "gp": 19,
-       "mpg": 25.1,
-       "ppg": 10.2,
-       "rpg": 3.2,
-       "apg": 3.7,
+       "gp": 20,
+       "mpg": 24.8,
+       "ppg": 9.9,
+       "rpg": 3.1,
+       "apg": 3.6,
        "status": ""
       },
       {
        "name": "Oso Ighodaro",
-       "gp": 17,
-       "mpg": 24,
+       "gp": 18,
+       "mpg": 24.1,
        "ppg": 6.5,
-       "rpg": 5.1,
-       "apg": 3.4,
+       "rpg": 5.2,
+       "apg": 3.3,
        "status": ""
       },
       {
        "name": "Jordan Goodwin",
-       "gp": 15,
-       "mpg": 20.7,
-       "ppg": 8.9,
-       "rpg": 4.5,
-       "apg": 2.7,
+       "gp": 16,
+       "mpg": 20.4,
+       "ppg": 8.3,
+       "rpg": 4.3,
+       "apg": 2.6,
        "status": ""
       },
       {
        "name": "Khaman Maluach",
-       "gp": 19,
-       "mpg": 18.7,
-       "ppg": 7.8,
-       "rpg": 5.6,
+       "gp": 20,
+       "mpg": 18.4,
+       "ppg": 7.7,
+       "rpg": 5.8,
        "apg": 0.8,
        "status": ""
       }
      ],
      "injuries": [
+      {
+       "name": "Jalen Green",
+       "status": "day-to-day",
+       "detail": "Illness"
+      },
       {
        "name": "Mark Williams",
        "status": "out",
@@ -2830,11 +4189,282 @@
     },
     "away": {
      "form": {
-      "wins": 4,
-      "losses": 15,
-      "ppg": 109.2,
-      "opp_ppg": 116.1,
+      "wins": 2,
+      "losses": 18,
+      "ppg": 106.5,
+      "opp_ppg": 119.4,
       "last5": [
+       {
+        "date": "2026-11-30",
+        "opp": "NO",
+        "home": true,
+        "pts": 105,
+        "opp_pts": 113,
+        "won": false
+       },
+       {
+        "date": "2026-11-29",
+        "opp": "MIN",
+        "home": true,
+        "pts": 98,
+        "opp_pts": 116,
+        "won": false
+       },
+       {
+        "date": "2026-11-25",
+        "opp": "GS",
+        "home": false,
+        "pts": 110,
+        "opp_pts": 129,
+        "won": false
+       },
+       {
+        "date": "2026-11-23",
+        "opp": "SA",
+        "home": true,
+        "pts": 107,
+        "opp_pts": 123,
+        "won": false
+       },
+       {
+        "date": "2026-11-21",
+        "opp": "BOS",
+        "home": true,
+        "pts": 97,
+        "opp_pts": 96,
+        "won": true
+       }
+      ]
+     },
+     "players": [
+      {
+       "name": "Darius Acuff Jr.",
+       "gp": 20,
+       "mpg": 36.9,
+       "ppg": 25.2,
+       "rpg": 3.5,
+       "apg": 7.2,
+       "status": ""
+      },
+      {
+       "name": "De'Andre Hunter",
+       "gp": 18,
+       "mpg": 34.1,
+       "ppg": 14.2,
+       "rpg": 4.5,
+       "apg": 2.1,
+       "status": ""
+      },
+      {
+       "name": "Zach LaVine",
+       "gp": 16,
+       "mpg": 32.9,
+       "ppg": 20.3,
+       "rpg": 3.8,
+       "apg": 2.6,
+       "status": "out"
+      },
+      {
+       "name": "Domantas Sabonis",
+       "gp": 19,
+       "mpg": 32.4,
+       "ppg": 14.7,
+       "rpg": 13.3,
+       "apg": 5.2,
+       "status": ""
+      },
+      {
+       "name": "Keegan Murray",
+       "gp": 13,
+       "mpg": 31.2,
+       "ppg": 11.2,
+       "rpg": 4.5,
+       "apg": 1.5,
+       "status": ""
+      },
+      {
+       "name": "Precious Achiuwa",
+       "gp": 17,
+       "mpg": 23.6,
+       "ppg": 10.1,
+       "rpg": 5.6,
+       "apg": 1.2,
+       "status": ""
+      },
+      {
+       "name": "Leaky Black",
+       "gp": 15,
+       "mpg": 18.3,
+       "ppg": 4,
+       "rpg": 3.1,
+       "apg": 1.5,
+       "status": ""
+      },
+      {
+       "name": "Emanuel Sharp",
+       "gp": 20,
+       "mpg": 17.3,
+       "ppg": 5,
+       "rpg": 1.2,
+       "apg": 0.9,
+       "status": ""
+      }
+     ],
+     "injuries": [
+      {
+       "name": "Zach LaVine",
+       "status": "out",
+       "detail": "Knee Soreness"
+      },
+      {
+       "name": "Ben Simmons",
+       "status": "out",
+       "detail": "Achilles Surgery"
+      }
+     ]
+    }
+   },
+   "leo": {
+    "home_margin": 7.9,
+    "home_spread": -8,
+    "p_home": 0.716,
+    "p_away": 0.284,
+    "rating": {
+     "home": -0.8,
+     "away": -8,
+     "home_court": 1.3
+    },
+    "rest": {
+     "home": 1,
+     "away": 2
+    },
+    "back_to_back": {
+     "home": 1,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Jalen Green",
+       "id": "4437244",
+       "mpg": 26.9,
+       "value": 3.9,
+       "weight": 0.65,
+       "status": "day-to-day",
+       "detail": "Illness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Zach LaVine",
+       "id": "3064440",
+       "mpg": 32.3,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      }
+     ]
+    },
+    "lost": {
+     "home": 2.5,
+     "away": 6.6
+    },
+    "edge_pts": -1.6,
+    "lean": null,
+    "parts": {
+     "home_court": 1.7,
+     "ratings": 7.5,
+     "back_to_back": -2,
+     "rest": -0.1,
+     "missing_players": 0.9
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 7.9,
+      "p_home": 0.716
+     },
+     "elo": {
+      "home_margin": 9.8,
+      "p_home": 0.761
+     },
+     "eff": {
+      "home_margin": 8.1,
+      "p_home": 0.723
+     },
+     "ensemble": {
+      "home_margin": 8.6,
+      "p_home": 0.734,
+      "pick": {
+       "side": "home",
+       "team": "PHX",
+       "p": 0.734,
+       "price": -352,
+       "ok": false,
+       "why": "priced -352, -230 or dearer"
+      }
+     }
+    },
+    "projected": {
+     "total": 226,
+     "home": 117,
+     "away": 109
+    },
+    "pick": {
+     "side": "home",
+     "team": "PHX",
+     "p": 0.716,
+     "price": -352,
+     "ok": false,
+     "why": "priced -352, -230 or dearer"
+    }
+   },
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/kings-vs-suns-prediction-odds-2026-12-02/"
+  },
+  {
+   "game_id": "401910084",
+   "date": "2026-12-02",
+   "tip_utc": "2026-12-03T03:30:00.000Z",
+   "state": "pre",
+   "completed": false,
+   "status": "12/2 - 10:30 PM EST",
+   "home": "LAC",
+   "away": "MIN",
+   "home_name": "LA Clippers",
+   "away_name": "Minnesota Timberwolves",
+   "hs": 0,
+   "as": 0,
+   "neutral": false,
+   "venue": "Intuit Dome",
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 4.5,
+    "home_ml": 164,
+    "away_ml": -197,
+    "total": 216.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.3634894991922456
+   },
+   "model_version": "leo-nba-v2",
+   "context": {
+    "home": {
+     "form": {
+      "wins": 5,
+      "losses": 15,
+      "ppg": 109,
+      "opp_ppg": 115,
+      "last5": [
+       {
+        "date": "2026-12-01",
+        "opp": "PHX",
+        "home": false,
+        "pts": 104,
+        "opp_pts": 94,
+        "won": true
+       },
        {
         "date": "2026-11-29",
         "opp": "GS",
@@ -2866,88 +4496,80 @@
         "pts": 104,
         "opp_pts": 116,
         "won": false
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "DAL",
-        "home": false,
-        "pts": 100,
-        "opp_pts": 110,
-        "won": false
        }
       ]
      },
      "players": [
       {
        "name": "Darius Garland",
-       "gp": 19,
+       "gp": 20,
        "mpg": 32.9,
-       "ppg": 20.1,
+       "ppg": 20.5,
        "rpg": 2.1,
-       "apg": 6.6,
+       "apg": 6.7,
        "status": ""
       },
       {
        "name": "Rui Hachimura",
-       "gp": 17,
-       "mpg": 30.3,
-       "ppg": 14.6,
-       "rpg": 6.4,
-       "apg": 2,
-       "status": ""
+       "gp": 18,
+       "mpg": 30.4,
+       "ppg": 14.7,
+       "rpg": 6.2,
+       "apg": 1.9,
+       "status": "day-to-day"
       },
       {
        "name": "Brandon Ingram",
-       "gp": 4,
-       "mpg": 28.8,
-       "ppg": 14.3,
+       "gp": 5,
+       "mpg": 29.8,
+       "ppg": 15,
        "rpg": 6,
-       "apg": 3.8,
-       "status": ""
+       "apg": 4.8,
+       "status": "out"
       },
       {
        "name": "Derrick Jones Jr.",
-       "gp": 18,
+       "gp": 19,
        "mpg": 27.8,
        "ppg": 10.2,
-       "rpg": 4.4,
-       "apg": 1.3,
+       "rpg": 4.3,
+       "apg": 1.2,
        "status": ""
       },
       {
        "name": "Kris Dunn",
-       "gp": 19,
-       "mpg": 25.2,
-       "ppg": 7.2,
-       "rpg": 4.1,
-       "apg": 4.1,
-       "status": ""
-      },
-      {
-       "name": "Brook Lopez",
-       "gp": 19,
-       "mpg": 24.4,
-       "ppg": 14.5,
-       "rpg": 5.2,
-       "apg": 1.8,
+       "gp": 20,
+       "mpg": 25.1,
+       "ppg": 7,
+       "rpg": 4.2,
+       "apg": 3.9,
        "status": ""
       },
       {
        "name": "Max Strus",
-       "gp": 13,
-       "mpg": 24,
-       "ppg": 8.5,
-       "rpg": 3.8,
+       "gp": 14,
+       "mpg": 24.4,
+       "ppg": 8.1,
+       "rpg": 3.9,
        "apg": 3.1,
        "status": ""
       },
       {
+       "name": "Brook Lopez",
+       "gp": 20,
+       "mpg": 24,
+       "ppg": 14.1,
+       "rpg": 5.1,
+       "apg": 1.8,
+       "status": ""
+      },
+      {
        "name": "Keaton Wagler",
-       "gp": 19,
-       "mpg": 21.2,
+       "gp": 20,
+       "mpg": 20.9,
        "ppg": 10.5,
-       "rpg": 3.4,
-       "apg": 2.7,
+       "rpg": 3.3,
+       "apg": 2.6,
        "status": ""
       }
      ],
@@ -2956,6 +4578,16 @@
        "name": "Yanic Konan Niederhauser",
        "status": "out",
        "detail": "Toe Soreness"
+      },
+      {
+       "name": "Rui Hachimura",
+       "status": "day-to-day",
+       "detail": "Hamstring"
+      },
+      {
+       "name": "Brandon Ingram",
+       "status": "out",
+       "detail": "Achilles"
       },
       {
        "name": "Bradley Beal",
@@ -2968,878 +4600,22 @@
        "detail": "Shoulder Surgery"
       }
      ]
-    }
-   },
-   "leo": {
-    "home_margin": 5.7,
-    "home_spread": -6,
-    "p_home": 0.659,
-    "p_away": 0.341,
-    "rating": {
-     "home": -0.6,
-     "away": -4.4,
-     "home_court": 1.3
     },
-    "rest": {
-     "home": 2,
-     "away": 2
-    },
-    "back_to_back": {
-     "home": 0,
-     "away": 0
-    },
-    "missing": {
-     "home": [],
-     "away": [
-      {
-       "name": "Yanic Konan Niederhauser",
-       "id": "5108024",
-       "mpg": 12.6,
-       "value": 0,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe Soreness"
-      }
-     ]
-    },
-    "lost": {
-     "home": 0,
-     "away": 0
-    },
-    "edge_pts": -0.8,
-    "lean": null,
-    "parts": {
-     "home_court": 1.7,
-     "ratings": 3.9,
-     "back_to_back": 0,
-     "rest": 0,
-     "missing_players": 0
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 5.7,
-      "p_home": 0.659
-     },
-     "elo": {
-      "home_margin": 5.6,
-      "p_home": 0.659
-     },
-     "eff": {
-      "home_margin": 3.8,
-      "p_home": 0.61
-     },
-     "ensemble": {
-      "home_margin": 5,
-      "p_home": 0.643,
-      "pick": null
-     }
-    },
-    "projected": {
-     "total": 225,
-     "home": 116,
-     "away": 110
-    },
-    "pick": {
-     "side": "home",
-     "team": "PHX",
-     "p": 0.659,
-     "price": -249,
-     "ok": false,
-     "why": "priced -249, -230 or dearer"
-    }
-   },
-   "latest": {
-    "captured_at": "2026-12-02T00:13:05.161Z",
-    "p_home": 0.659,
-    "home_margin": 5.7,
-    "home_spread": -6,
-    "missing": {
-     "home": [],
-     "away": [
-      {
-       "name": "Yanic Konan Niederhauser",
-       "id": "5108024",
-       "mpg": 12.6,
-       "value": 0,
-       "weight": 1,
-       "status": "out",
-       "detail": "Toe Soreness"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 5.7,
-      "p_home": 0.659
-     },
-     "elo": {
-      "home_margin": 5.6,
-      "p_home": 0.659
-     },
-     "eff": {
-      "home_margin": 3.8,
-      "p_home": 0.61
-     },
-     "ensemble": {
-      "home_margin": 5,
-      "p_home": 0.643,
-      "pick": null
-     }
-    }
-   },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/clippers-vs-suns-prediction-odds-2026-12-01/"
-  },
-  {
-   "game_id": "401910075",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T03:00:00.000Z",
-   "state": "pre",
-   "completed": false,
-   "status": "12/1 - 10:00 PM EST",
-   "home": "GS",
-   "away": "UTAH",
-   "home_name": "Golden State Warriors",
-   "away_name": "Utah Jazz",
-   "hs": 0,
-   "as": 0,
-   "neutral": false,
-   "venue": "Chase Center",
-   "market": {
-    "provider": "DraftKings",
-    "home_spread": -4.5,
-    "home_ml": -191,
-    "away_ml": 160,
-    "total": 216.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.6305231081767394
-   },
-   "model_version": "leo-nba-v2",
-   "context": {
-    "home": {
+    "away": {
      "form": {
-      "wins": 11,
-      "losses": 9,
-      "ppg": 111,
-      "opp_ppg": 111.7,
+      "wins": 16,
+      "losses": 6,
+      "ppg": 115.7,
+      "opp_ppg": 105.7,
       "last5": [
        {
-        "date": "2026-11-29",
-        "opp": "LAC",
-        "home": true,
-        "pts": 105,
-        "opp_pts": 103,
-        "won": true
-       },
-       {
-        "date": "2026-11-27",
+        "date": "2026-12-01",
         "opp": "POR",
         "home": false,
-        "pts": 94,
-        "opp_pts": 116,
-        "won": false
-       },
-       {
-        "date": "2026-11-25",
-        "opp": "SAC",
-        "home": true,
-        "pts": 129,
-        "opp_pts": 110,
+        "pts": 113,
+        "opp_pts": 104,
         "won": true
        },
-       {
-        "date": "2026-11-22",
-        "opp": "BOS",
-        "home": true,
-        "pts": 88,
-        "opp_pts": 87,
-        "won": true
-       },
-       {
-        "date": "2026-11-19",
-        "opp": "MEM",
-        "home": false,
-        "pts": 98,
-        "opp_pts": 126,
-        "won": false
-       }
-      ]
-     },
-     "players": [
-      {
-       "name": "Brandin Podziemski",
-       "gp": 18,
-       "mpg": 32.6,
-       "ppg": 16.2,
-       "rpg": 4.5,
-       "apg": 3.6,
-       "status": ""
-      },
-      {
-       "name": "Yaxel Lendeborg",
-       "gp": 20,
-       "mpg": 31.9,
-       "ppg": 19.3,
-       "rpg": 7.4,
-       "apg": 3.6,
-       "status": ""
-      },
-      {
-       "name": "Stephen Curry",
-       "gp": 10,
-       "mpg": 26.5,
-       "ppg": 27.8,
-       "rpg": 3.7,
-       "apg": 3.9,
-       "status": "out"
-      },
-      {
-       "name": "Draymond Green",
-       "gp": 17,
-       "mpg": 25.8,
-       "ppg": 3.8,
-       "rpg": 4.8,
-       "apg": 6.1,
-       "status": ""
-      },
-      {
-       "name": "De'Anthony Melton",
-       "gp": 20,
-       "mpg": 23.2,
-       "ppg": 9.6,
-       "rpg": 4,
-       "apg": 3.3,
-       "status": ""
-      },
-      {
-       "name": "Will Richard",
-       "gp": 19,
-       "mpg": 19.1,
-       "ppg": 6.5,
-       "rpg": 2.2,
-       "apg": 1.1,
-       "status": ""
-      },
-      {
-       "name": "Gui Santos",
-       "gp": 17,
-       "mpg": 18.7,
-       "ppg": 7.4,
-       "rpg": 3.8,
-       "apg": 1.6,
-       "status": ""
-      },
-      {
-       "name": "Georges Niang",
-       "gp": 20,
-       "mpg": 18.2,
-       "ppg": 6.9,
-       "rpg": 2.8,
-       "apg": 1.4,
-       "status": ""
-      }
-     ],
-     "injuries": [
-      {
-       "name": "Stephen Curry",
-       "status": "out",
-       "detail": "Abdomen"
-      },
-      {
-       "name": "Kristaps Porzingis",
-       "status": "out",
-       "detail": "Illness"
-      },
-      {
-       "name": "Moses Moody",
-       "status": "out",
-       "detail": "Knee Surgery"
-      },
-      {
-       "name": "Jimmy Butler III",
-       "status": "out",
-       "detail": "Knee Surgery"
-      }
-     ]
-    },
-    "away": {
-     "form": {
-      "wins": 4,
-      "losses": 17,
-      "ppg": 108,
-      "opp_ppg": 115.1,
-      "last5": [
-       {
-        "date": "2026-11-29",
-        "opp": "PHX",
-        "home": true,
-        "pts": 112,
-        "opp_pts": 105,
-        "won": true
-       },
-       {
-        "date": "2026-11-27",
-        "opp": "DEN",
-        "home": true,
-        "pts": 107,
-        "opp_pts": 120,
-        "won": false
-       },
-       {
-        "date": "2026-11-23",
-        "opp": "LAL",
-        "home": false,
-        "pts": 94,
-        "opp_pts": 109,
-        "won": false
-       },
-       {
-        "date": "2026-11-22",
-        "opp": "DAL",
-        "home": true,
-        "pts": 114,
-        "opp_pts": 116,
-        "won": false
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "PHX",
-        "home": true,
-        "pts": 101,
-        "opp_pts": 111,
-        "won": false
-       }
-      ]
-     },
-     "players": [
-      {
-       "name": "Keyonte George",
-       "gp": 20,
-       "mpg": 33.6,
-       "ppg": 21.2,
-       "rpg": 4,
-       "apg": 6.6,
-       "status": ""
-      },
-      {
-       "name": "Lauri Markkanen",
-       "gp": 8,
-       "mpg": 30.9,
-       "ppg": 18,
-       "rpg": 6.8,
-       "apg": 2,
-       "status": "out"
-      },
-      {
-       "name": "Darryn Peterson",
-       "gp": 21,
-       "mpg": 30.6,
-       "ppg": 16.3,
-       "rpg": 4.4,
-       "apg": 3.9,
-       "status": ""
-      },
-      {
-       "name": "Ace Bailey",
-       "gp": 21,
-       "mpg": 30.2,
-       "ppg": 13.3,
-       "rpg": 6,
-       "apg": 2,
-       "status": ""
-      },
-      {
-       "name": "Jaren Jackson Jr.",
-       "gp": 4,
-       "mpg": 26,
-       "ppg": 16.3,
-       "rpg": 5,
-       "apg": 2,
-       "status": "out"
-      },
-      {
-       "name": "Jaxson Hayes",
-       "gp": 17,
-       "mpg": 23.2,
-       "ppg": 8.9,
-       "rpg": 6.3,
-       "apg": 1.5,
-       "status": ""
-      },
-      {
-       "name": "Josh Green",
-       "gp": 19,
-       "mpg": 20.7,
-       "ppg": 4.5,
-       "rpg": 1.8,
-       "apg": 0.9,
-       "status": ""
-      },
-      {
-       "name": "Mo Bamba",
-       "gp": 16,
-       "mpg": 20.4,
-       "ppg": 8.1,
-       "rpg": 6.6,
-       "apg": 1,
-       "status": ""
-      }
-     ],
-     "injuries": [
-      {
-       "name": "Svi Mykhailiuk",
-       "status": "out",
-       "detail": "Calf Strain"
-      },
-      {
-       "name": "Lauri Markkanen",
-       "status": "out",
-       "detail": "Hand Fracture"
-      },
-      {
-       "name": "Jaren Jackson Jr.",
-       "status": "out",
-       "detail": "Knee Not Specified"
-      }
-     ]
-    }
-   },
-   "leo": {
-    "home_margin": 4.4,
-    "home_spread": -4.5,
-    "p_home": 0.624,
-    "p_away": 0.376,
-    "rating": {
-     "home": -0.9,
-     "away": -4.9,
-     "home_court": 1.3
-    },
-    "rest": {
-     "home": 2,
-     "away": 2
-    },
-    "back_to_back": {
-     "home": 0,
-     "away": 0
-    },
-    "missing": {
-     "home": [
-      {
-       "name": "Stephen Curry",
-       "id": "3975",
-       "mpg": 26.5,
-       "value": 17.2,
-       "weight": 1,
-       "status": "out",
-       "detail": "Abdomen"
-      },
-      {
-       "name": "Brandin Podziemski",
-       "id": "4709138",
-       "mpg": 31.5,
-       "value": 5.5,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Knee Bruise"
-      },
-      {
-       "name": "Gui Santos",
-       "id": "4997536",
-       "mpg": 18.5,
-       "value": 3,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Knee Soreness"
-      },
-      {
-       "name": "De'Anthony Melton",
-       "id": "4066436",
-       "mpg": 24.5,
-       "value": 2.7,
-       "weight": 0.4,
-       "status": "day-to-day",
-       "detail": "Ankle Soreness"
-      }
-     ],
-     "away": [
-      {
-       "name": "Lauri Markkanen",
-       "id": "4066336",
-       "mpg": 30.9,
-       "value": 6.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hand Fracture"
-      },
-      {
-       "name": "Jaren Jackson Jr.",
-       "id": "4277961",
-       "mpg": 26,
-       "value": 4.9,
-       "weight": 1,
-       "status": "out",
-       "detail": "Knee Not Specified"
-      },
-      {
-       "name": "Svi Mykhailiuk",
-       "id": "3133602",
-       "mpg": 24.9,
-       "value": 2.9,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Strain"
-      }
-     ]
-    },
-    "lost": {
-     "home": 21.6,
-     "away": 14.4
-    },
-    "edge_pts": -0.1,
-    "lean": null,
-    "parts": {
-     "home_court": 1.7,
-     "ratings": 4.2,
-     "back_to_back": 0,
-     "rest": 0,
-     "missing_players": -1.5
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 4.4,
-      "p_home": 0.624
-     },
-     "elo": {
-      "home_margin": 4.2,
-      "p_home": 0.621
-     },
-     "eff": {
-      "home_margin": 3.8,
-      "p_home": 0.61
-     },
-     "ensemble": {
-      "home_margin": 4.1,
-      "p_home": 0.618,
-      "pick": null
-     }
-    },
-    "projected": {
-     "total": 222,
-     "home": 113,
-     "away": 109
-    },
-    "pick": null,
-    "depends": [
-     {
-      "if": "plays",
-      "scope": "team",
-      "team": "GS",
-      "players": [
-       {
-        "name": "Brandin Podziemski",
-        "status": "day-to-day",
-        "detail": "Knee Bruise",
-        "value": 5.5,
-        "weight": 0.4
-       },
-       {
-        "name": "Gui Santos",
-        "status": "day-to-day",
-        "detail": "Knee Soreness",
-        "value": 3,
-        "weight": 0.4
-       },
-       {
-        "name": "De'Anthony Melton",
-        "status": "day-to-day",
-        "detail": "Ankle Soreness",
-        "value": 2.7,
-        "weight": 0.4
-       }
-      ],
-      "before": {
-       "ok": false,
-       "side": null,
-       "p": null,
-       "price": null
-      },
-      "after": {
-       "ok": true,
-       "side": "home",
-       "p": 0.6504,
-       "price": -185,
-       "p_team": 0.6504
-      },
-      "home_margin": 5.35,
-      "text": "Depends on Brandin Podziemski and Gui Santos and De'Anthony Melton. If they all play, Leo moves to 65% on the Warriors at -185 and this is a Leo Pick."
-     }
-    ]
-   },
-   "latest": {
-    "captured_at": "2026-12-02T02:48:49.559Z",
-    "p_home": 0.65,
-    "home_margin": 5.3,
-    "home_spread": -5,
-    "missing": {
-     "home": [
-      {
-       "name": "Stephen Curry",
-       "id": "3975",
-       "mpg": 26.5,
-       "value": 17.2,
-       "weight": 1,
-       "status": "out",
-       "detail": "Abdomen"
-      }
-     ],
-     "away": [
-      {
-       "name": "Lauri Markkanen",
-       "id": "4066336",
-       "mpg": 30.9,
-       "value": 6.6,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hand Fracture"
-      },
-      {
-       "name": "Jaren Jackson Jr.",
-       "id": "4277961",
-       "mpg": 26,
-       "value": 4.9,
-       "weight": 1,
-       "status": "out",
-       "detail": "Knee Not Specified"
-      },
-      {
-       "name": "Svi Mykhailiuk",
-       "id": "3133602",
-       "mpg": 24.9,
-       "value": 2.9,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Strain"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 5.3,
-      "p_home": 0.65
-     },
-     "elo": {
-      "home_margin": 5.2,
-      "p_home": 0.647
-     },
-     "eff": {
-      "home_margin": 4.8,
-      "p_home": 0.636
-     },
-     "ensemble": {
-      "home_margin": 5.1,
-      "p_home": 0.644,
-      "pick": null
-     }
-    }
-   },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/jazz-vs-warriors-prediction-odds-2026-12-01/"
-  },
-  {
-   "game_id": "401910074",
-   "date": "2026-12-01",
-   "tip_utc": "2026-12-02T04:00:00.000Z",
-   "state": "pre",
-   "completed": false,
-   "status": "12/1 - 11:00 PM EST",
-   "home": "POR",
-   "away": "MIN",
-   "home_name": "Portland Trail Blazers",
-   "away_name": "Minnesota Timberwolves",
-   "hs": 0,
-   "as": 0,
-   "neutral": false,
-   "venue": "Moda Center",
-   "market": {
-    "provider": "DraftKings",
-    "home_spread": -4.5,
-    "home_ml": -173,
-    "away_ml": 145,
-    "total": 219.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.6082370668006027
-   },
-   "model_version": "leo-nba-v2",
-   "context": {
-    "home": {
-     "form": {
-      "wins": 14,
-      "losses": 6,
-      "ppg": 116.5,
-      "opp_ppg": 109.5,
-      "last5": [
-       {
-        "date": "2026-11-29",
-        "opp": "NO",
-        "home": true,
-        "pts": 112,
-        "opp_pts": 109,
-        "won": true
-       },
-       {
-        "date": "2026-11-27",
-        "opp": "GS",
-        "home": true,
-        "pts": 116,
-        "opp_pts": 94,
-        "won": true
-       },
-       {
-        "date": "2026-11-25",
-        "opp": "SA",
-        "home": true,
-        "pts": 116,
-        "opp_pts": 111,
-        "won": true
-       },
-       {
-        "date": "2026-11-23",
-        "opp": "PHI",
-        "home": false,
-        "pts": 128,
-        "opp_pts": 111,
-        "won": true
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "NY",
-        "home": false,
-        "pts": 96,
-        "opp_pts": 97,
-        "won": false
-       }
-      ]
-     },
-     "players": [
-      {
-       "name": "Deni Avdija",
-       "gp": 18,
-       "mpg": 32.1,
-       "ppg": 23.9,
-       "rpg": 6.6,
-       "apg": 5.8,
-       "status": ""
-      },
-      {
-       "name": "Toumani Camara",
-       "gp": 20,
-       "mpg": 30.2,
-       "ppg": 11.7,
-       "rpg": 4.1,
-       "apg": 1.5,
-       "status": ""
-      },
-      {
-       "name": "Damian Lillard",
-       "gp": 18,
-       "mpg": 30,
-       "ppg": 20.9,
-       "rpg": 3.2,
-       "apg": 4.2,
-       "status": "out"
-      },
-      {
-       "name": "Jrue Holiday",
-       "gp": 20,
-       "mpg": 28.1,
-       "ppg": 14.1,
-       "rpg": 3.8,
-       "apg": 4.5,
-       "status": ""
-      },
-      {
-       "name": "Donovan Clingan",
-       "gp": 20,
-       "mpg": 26.7,
-       "ppg": 11.2,
-       "rpg": 11.3,
-       "apg": 2.1,
-       "status": ""
-      },
-      {
-       "name": "Ja Morant",
-       "gp": 5,
-       "mpg": 26.4,
-       "ppg": 17.4,
-       "rpg": 2.6,
-       "apg": 6.4,
-       "status": ""
-      },
-      {
-       "name": "Sidy Cissoko",
-       "gp": 20,
-       "mpg": 25.6,
-       "ppg": 8.6,
-       "rpg": 3.8,
-       "apg": 1.8,
-       "status": ""
-      },
-      {
-       "name": "Scoot Henderson",
-       "gp": 20,
-       "mpg": 24.2,
-       "ppg": 10.9,
-       "rpg": 2.6,
-       "apg": 1.9,
-       "status": ""
-      }
-     ],
-     "injuries": [
-      {
-       "name": "Chris Youngblood",
-       "status": "out",
-       "detail": "Heel Bruise"
-      },
-      {
-       "name": "Robert Williams III",
-       "status": "out",
-       "detail": "Illness"
-      },
-      {
-       "name": "Yang Hansen",
-       "status": "out",
-       "detail": "Ankle Sprain"
-      },
-      {
-       "name": "Damian Lillard",
-       "status": "out",
-       "detail": "Calf Soreness"
-      },
-      {
-       "name": "Vit Krejci",
-       "status": "out",
-       "detail": "Ankle"
-      },
-      {
-       "name": "Shaedon Sharpe",
-       "status": "out",
-       "detail": "Knee Surgery"
-      }
-     ]
-    },
-    "away": {
-     "form": {
-      "wins": 15,
-      "losses": 6,
-      "ppg": 115.9,
-      "opp_ppg": 105.8,
-      "last5": [
        {
         "date": "2026-11-29",
         "opp": "SAC",
@@ -3871,14 +4647,6 @@
         "pts": 142,
         "opp_pts": 116,
         "won": true
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "MEM",
-        "home": true,
-        "pts": 104,
-        "opp_pts": 95,
-        "won": true
        }
       ]
      },
@@ -3894,39 +4662,39 @@
       },
       {
        "name": "Jaden McDaniels",
-       "gp": 21,
-       "mpg": 33.7,
+       "gp": 22,
+       "mpg": 33.5,
        "ppg": 18.2,
        "rpg": 6.3,
-       "apg": 3.6,
+       "apg": 3.5,
        "status": ""
       },
       {
        "name": "Ayo Dosunmu",
-       "gp": 21,
-       "mpg": 32.4,
-       "ppg": 19.2,
+       "gp": 22,
+       "mpg": 32.6,
+       "ppg": 18.6,
        "rpg": 4.3,
-       "apg": 3.9,
+       "apg": 3.7,
        "status": ""
       },
       {
        "name": "Jonathan Kuminga",
-       "gp": 20,
-       "mpg": 31.4,
-       "ppg": 13.4,
-       "rpg": 5.4,
+       "gp": 21,
+       "mpg": 31.5,
+       "ppg": 13.7,
+       "rpg": 5.5,
        "apg": 2.7,
        "status": ""
       },
       {
        "name": "Rudy Gobert",
-       "gp": 20,
-       "mpg": 29.6,
-       "ppg": 8.3,
+       "gp": 21,
+       "mpg": 29.5,
+       "ppg": 8.5,
        "rpg": 10.2,
        "apg": 1.9,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "LaMelo Ball",
@@ -3939,28 +4707,33 @@
       },
       {
        "name": "Terrence Shannon Jr.",
-       "gp": 18,
-       "mpg": 23.6,
-       "ppg": 12.8,
-       "rpg": 3.4,
+       "gp": 19,
+       "mpg": 23.9,
+       "ppg": 13.1,
+       "rpg": 3.3,
        "apg": 3.1,
        "status": ""
       },
       {
        "name": "Trey Lyles",
-       "gp": 21,
-       "mpg": 19.3,
-       "ppg": 6.5,
-       "rpg": 4.2,
-       "apg": 1.2,
+       "gp": 22,
+       "mpg": 19.5,
+       "ppg": 6.7,
+       "rpg": 4.4,
+       "apg": 1.3,
        "status": ""
       }
      ],
      "injuries": [
       {
+       "name": "Rudy Gobert",
+       "status": "day-to-day",
+       "detail": "Foot"
+      },
+      {
        "name": "LaMelo Ball",
        "status": "out",
-       "detail": "Ankle"
+       "detail": "Ankle Sprain"
       },
       {
        "name": "Jaylen Clark",
@@ -3981,69 +4754,51 @@
     }
    },
    "leo": {
-    "home_margin": 1.5,
-    "home_spread": -1.5,
-    "p_home": 0.543,
-    "p_away": 0.457,
+    "home_margin": -5.1,
+    "home_spread": 5,
+    "p_home": 0.358,
+    "p_away": 0.642,
     "rating": {
-     "home": 5.1,
-     "away": 5.8,
+     "home": -4.3,
+     "away": 5.7,
      "home_court": 1.3
     },
     "rest": {
-     "home": 2,
-     "away": 2
+     "home": 1,
+     "away": 1
     },
     "back_to_back": {
-     "home": 0,
-     "away": 0
+     "home": 1,
+     "away": 1
     },
     "missing": {
      "home": [
       {
-       "name": "Damian Lillard",
-       "id": "6606",
-       "mpg": 29.5,
-       "value": 8.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Soreness"
-      },
-      {
-       "name": "Deni Avdija",
-       "id": "4683021",
-       "mpg": 31.2,
-       "value": 12.7,
-       "weight": 0.4,
+       "name": "Rui Hachimura",
+       "id": "4066648",
+       "mpg": 31.1,
+       "value": 6,
+       "weight": 0.65,
        "status": "day-to-day",
-       "detail": "Quadriceps Bruise"
+       "detail": "Hamstring"
       },
       {
-       "name": "Robert Williams III",
-       "id": "4066211",
-       "mpg": 16.6,
-       "value": 4.8,
+       "name": "Brandon Ingram",
+       "id": "3913176",
+       "mpg": 29.8,
+       "value": 3.8,
        "weight": 1,
        "status": "out",
-       "detail": "Illness"
+       "detail": "Achilles"
       },
       {
-       "name": "Chris Youngblood",
-       "id": "4706557",
-       "mpg": 13.5,
-       "value": 0.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Heel Bruise"
-      },
-      {
-       "name": "Vit Krejci",
-       "id": "4578893",
-       "mpg": 10.3,
+       "name": "Yanic Konan Niederhauser",
+       "id": "5108024",
+       "mpg": 12.6,
        "value": 0,
        "weight": 1,
        "status": "out",
-       "detail": "Ankle"
+       "detail": "Toe Soreness"
       }
      ],
      "away": [
@@ -4063,7 +4818,16 @@
        "value": 5.3,
        "weight": 1,
        "status": "out",
-       "detail": "Ankle"
+       "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Rudy Gobert",
+       "id": "3032976",
+       "mpg": 29.7,
+       "value": 3.5,
+       "weight": 0.65,
+       "status": "day-to-day",
+       "detail": "Foot"
       },
       {
        "name": "Jaylen Clark",
@@ -4077,150 +4841,115 @@
      ]
     },
     "lost": {
-     "home": 19.6,
-     "away": 21.7
+     "home": 7.7,
+     "away": 24
     },
-    "edge_pts": -1,
+    "edge_pts": -0.6,
     "lean": null,
     "parts": {
      "home_court": 1.7,
-     "ratings": -0.7,
+     "ratings": -10.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 0.4
+     "missing_players": 3.5
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 1.5,
-      "p_home": 0.543
+      "home_margin": -5.1,
+      "p_home": 0.358
      },
      "elo": {
-      "home_margin": 2,
-      "p_home": 0.559
+      "home_margin": -2.5,
+      "p_home": 0.426
      },
      "eff": {
-      "home_margin": 1,
-      "p_home": 0.53
+      "home_margin": -1.7,
+      "p_home": 0.45
      },
      "ensemble": {
-      "home_margin": 1.5,
-      "p_home": 0.544,
+      "home_margin": -3.1,
+      "p_home": 0.411,
       "pick": null
      }
     },
     "projected": {
-     "total": 223,
-     "home": 112,
-     "away": 111
+     "total": 220,
+     "home": 108,
+     "away": 113
     },
-    "pick": null
-   },
-   "latest": {
-    "captured_at": "2026-12-02T02:48:49.559Z",
-    "p_home": 0.574,
-    "home_margin": 2.6,
-    "home_spread": -3,
-    "missing": {
-     "home": [
-      {
-       "name": "Damian Lillard",
-       "id": "6606",
-       "mpg": 29.5,
-       "value": 8.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Calf Soreness"
+    "pick": null,
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "LAC",
+      "players": [
+       {
+        "name": "Rui Hachimura",
+        "status": "day-to-day",
+        "detail": "Hamstring",
+        "value": 6,
+        "weight": 0.65
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
       },
-      {
-       "name": "Robert Williams III",
-       "id": "4066211",
-       "mpg": 16.6,
-       "value": 4.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Illness"
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6556,
+       "price": -197,
+       "p_team": 0.6556
       },
-      {
-       "name": "Chris Youngblood",
-       "id": "4706557",
-       "mpg": 13.5,
-       "value": 0.8,
-       "weight": 1,
-       "status": "out",
-       "detail": "Heel Bruise"
-      },
-      {
-       "name": "Vit Krejci",
-       "id": "4578893",
-       "mpg": 10.3,
-       "value": 0,
-       "weight": 1,
-       "status": "out",
-       "detail": "Ankle"
-      }
-     ],
-     "away": [
-      {
-       "name": "Anthony Edwards",
-       "id": "4594268",
-       "mpg": 33.8,
-       "value": 15.1,
-       "weight": 1,
-       "status": "out",
-       "detail": "Knee Surgery"
-      },
-      {
-       "name": "LaMelo Ball",
-       "id": "4432816",
-       "mpg": 30.1,
-       "value": 5.3,
-       "weight": 1,
-       "status": "out",
-       "detail": "Ankle"
-      },
-      {
-       "name": "Jaylen Clark",
-       "id": "4432247",
-       "mpg": 15.7,
-       "value": 1.2,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring Strain"
-      }
-     ]
-    },
-    "models": {
-     "version": "leo-nba-ens-v1",
-     "single": {
-      "home_margin": 2.6,
-      "p_home": 0.574
+      "home_margin": -5.55,
+      "text": "Depends on Rui Hachimura (day-to-day, hamstring). If he sits, Leo moves to 66% on the Timberwolves at -197 and this is a Leo Pick."
      },
-     "elo": {
-      "home_margin": 3.1,
-      "p_home": 0.59
-     },
-     "eff": {
-      "home_margin": 2.1,
-      "p_home": 0.561
-     },
-     "ensemble": {
-      "home_margin": 2.6,
-      "p_home": 0.575,
-      "pick": null
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "MIN",
+      "players": [
+       {
+        "name": "Rudy Gobert",
+        "status": "day-to-day",
+        "detail": "Foot",
+        "value": 3.5,
+        "weight": 0.65
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": null,
+       "p": null,
+       "price": null
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6566,
+       "price": -197,
+       "p_team": 0.6566
+      },
+      "home_margin": -5.58,
+      "text": "Depends on Rudy Gobert (day-to-day, foot). If he plays, Leo moves to 66% on the Timberwolves at -197 and this is a Leo Pick."
      }
-    }
+    ]
    },
-   "public_at": "2026-12-01T22:48:09.157Z",
-   "url": "/nba/timberwolves-vs-trail-blazers-prediction-odds-2026-12-01/"
+   "public_at": "2026-12-02T22:48:17.892Z",
+   "url": "/nba/timberwolves-vs-clippers-prediction-odds-2026-12-02/"
   }
  ],
  "rechecks": [
   {
-   "game_id": "401910075",
-   "tip_utc": "2026-12-02T03:00:00.000Z",
-   "recheck_utc": "2026-12-02T02:20:00.000Z",
-   "player": "Brandin Podziemski, Gui Santos, De'Anthony Melton"
+   "game_id": "401910084",
+   "tip_utc": "2026-12-03T03:30:00.000Z",
+   "recheck_utc": "2026-12-03T02:50:00.000Z",
+   "player": "Rui Hachimura"
   }
  ]
 }
