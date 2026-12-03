@@ -215,7 +215,14 @@ function postBy(sport, date, post) {
       let note = "";
       if (prev) {
         if (post.kind !== "picks" || prev.hash === h) continue;
-        note = "This replaces the earlier picks email: a later read changed Leo's picks.";
+        // A no-pick night's post is never emailed again (Lynold, 2026-12-02: "Why am I getting emails of updated
+        // picks and then the email is saying no picks? What exactly is the update here?"): its "Leo likes" list only
+        // loses teams as their games start, so nothing about Leo's picks changed. A pick appearing later still sends.
+        if (post.nopick) continue;
+        // Logs written before a post had update_key hold a plain text hash; the same text is not an update.
+        if (post.update_key && !/^key:/.test(prev.hash) && prev.hash === hashOf(post)) continue;
+        note = prev.nopick ? "Leo now has a pick tonight. This replaces the earlier no-picks email."
+          : "This replaces the earlier picks email: Leo's picks changed.";
       }
       const subject = `Leo ${sport.toUpperCase()} post ${date} ${post.id}${note ? " (updated)" : ""} · ${postBy(sport, date, post)}`;
       if (DRY) { console.log(`[dry] would send: ${subject}`); continue; }
@@ -234,7 +241,7 @@ function postBy(sport, date, post) {
           { filename: `${sport}-${date}-${post.id}.jpg`, content: fs.readFileSync(out).toString("base64") }],
       }, { key: KEY });
       if (res.ok) {
-        log.sent[post.id] = { at: new Date().toISOString(), hash: h, updated: !!note };
+        log.sent[post.id] = { at: new Date().toISOString(), hash: h, updated: !!note, ...(post.nopick ? { nopick: true } : {}) };
         console.log(`sent: ${subject}`);
       } else {
         (log.errors = log.errors || []).push({ at: new Date().toISOString(), id: post.id, status: res.status, name: res.name, message: res.message });

@@ -48,6 +48,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-02 (Wed, 10:05pm ET) — Claude (Leo Manager) · No more "(updated)" picks emails on no-pick nights
+- **Why (Lynold, 2026-12-02):** "Why am I getting emails of updated picks and then the email is saying no picks? What exactly is the update here?" On a no-pick night the NBA picks post lists the teams Leo likes in games not yet started; as games tipped, teams dropped off the list (Spurs, Thunder, Celtics at 5:48pm; Suns, Timberwolves at 8:02pm; Timberwolves at 9:48pm), the text changed, and `send-x-posts.js` emailed it again as "(updated)" saying Leo's picks changed. Nothing about Leo's picks had changed.
+- **Changes:** `scripts/send-x-posts.js`: a post with `nopick` is never emailed again; the update note now says "Leo's picks changed" or, when a pick appears on a night that started with none, "Leo now has a pick tonight"; the log records `nopick`. `scripts/build-nba-social.js`: the picks post carries `update_key` (game and team of each Leo Pick, "none" on a no-pick night), so only a real pick change sends an update. Old plain-hash log entries with the same lines are not resent. NFL and parlay picks posts unchanged (their text changes only when calls change).
+- **Open:** none.
+
 ### 2026-12-02 (Wed, 9:40pm ET) — Antigravity · Added Real-Time Live Tracker for Official NBA Prop Calls & NFL Official TD Calls
 - **Why (Lynold, 2026-12-02):** Asked for a live way to track how Leo's Official Player Prop Calls and Official TD Calls are doing in real time during games ("Yes to everything").
 - **Architecture (display only — zero server cost, zero impact on locked lines/models/ledgers):**

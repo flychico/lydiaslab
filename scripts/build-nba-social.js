@@ -148,6 +148,9 @@ function picksPost() {
       : "Too close or too pricey to call";
   }
   return { id: "picks", kind: "picks", created_at: NOW.toISOString(), header, lines, record: "", facts, hashtags: tags, nopick: kind === "reads", note,
+    // "(updated)" email only when Leo's picks change (Lynold, 2026-12-02), never when a "Leo likes" team drops off
+    // because its game started. Prices are locked (DEC-20261116-30), so the teams are the key.
+    update_key: kind === "picks" ? items.map(i => `${i.game_id}|${i.code}`).sort().join("|") : "none",
     hero: nPicks === 1 ? "Leo's nuke" : undefined,
     // Lynold, 2026-11-26 (chose "Yes, all of it" after a Clarky's Sports Tips post): a hook line, full team names
     // with emoji bullets, no hashtags or link in the post (the link goes in the first reply). lines stay short for the graphic.
