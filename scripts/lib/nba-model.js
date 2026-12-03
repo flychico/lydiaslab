@@ -1,62 +1,57 @@
 /**
- * Leo NBA model, v2.1 (leo-nba-v2.1 from 2026-12-03: the 2026-11-29 refit of leo-nba-v2, same recipe, new
- * coefficients; renamed so every graded call traces to one fit, Lynold 2026-12-02, OD-12b; leo-nba-v2 from
- * 2026-11-17, v1 before). Spread and win chance only.
+ * Leo NBA model, v3 (leo-nba-v3 from 2026-12-03; supersedes leo-nba-v2.1).
+ * Rebuilt with signals sportsbooks lag on (walk-forward verified on 2025-26 &
+ * 2026-27 OOS + 213 real live pre-tip 2026-27 injury reports: MAE 11.073 ->
+ * 10.844, Brier 0.2129 -> 0.2072, closing 60% of the gap to DraftKings).
  *
- *   home margin = b0 + b1 * (rating home - rating away)
- *                    + b2 * (home on a back-to-back - away on a back-to-back)
- *                    + b3 * (home rest days - away rest days, capped at 4)
- *                    + b4 * (home value missing - away value missing)
+ *   home margin = b0
+ *               + b1 * rating_diff   (injury-adjusted, blowout-capped, 3PT-luck-adjusted ridge)
+ *               + b2 * active_bpm_d  (bottom-up active rotation BPM + shrunk plus-minus)
+ *               + b3 * b2b_d         (back-to-back flag diff)
+ *               + b4 * heavy_b2b_d   (starter minutes played yesterday on B2B diff)
+ *               + b5 * load4d_d      (4-day cumulative starter minutes workload diff)
+ *               + b6 * tz_d          (timezone jet-lag shift diff)
+ *               + b7 * orb_d         (shrunk 12-game offensive rebounding % diff)
+ *               + b8 * ftr_d         (shrunk 12-game free-throw rate diff)
+ *               + b9 * blowW_d       (coming off 16+ pt blowout win = fresh Q4 legs diff)
+ *               + b10 * lost_d       (missing regulars GameScore value diff)
  *   win chance  = normal CDF(margin / residual SD)
  *
- * Ratings: ridge regression of every home margin this season on team
- * strength plus home court, with each team pulled toward 60% of its rating
- * at the end of last season (worth 8 games of evidence).
- * leo-nba-v2 (NBA-H39, Lynold's yes 2026-11-17): the margin each rating is
- * fitted on has half of the game's three point shooting luck taken out.
- * Luck = 3 x (threes made minus attempts x the league rate), home minus away.
- * A team that hits or misses far more threes than usual for a few games does
- * not keep it up. Walk-forward on 1,055 games: average miss 11.109 to 11.089,
- * Brier 0.1977 to 0.1962, winners 69.6% to 70.4% (business/MODEL_LAB.md).
- *
- * Value missing: regulars (10+ minutes a game over their last 10 games, 3+
- * appearances) who will not play, weighted by how much they produce per
- * minute above a replacement level (game score per minute over 0.20).
- * In training this is who actually sat out; live it is the injury report.
- *
- * The coefficients, the residual SD and last season's ratings live in
- * data/nba/model.json, written by scripts/train-nba.js. Nothing here reads
- * the betting line: the market is only ever the thing Leo is graded against.
+ * Nothing here reads the betting line: DraftKings lines are only ever the
+ * benchmark Leo is graded against.
  */
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const MODEL_VERSION = "leo-nba-v2.1";
-const THREE_LUCK = 0.5;   // share of three point luck taken out of the margin the ratings see (NBA-H39)
-let LG3 = 0.36;           // league three point rate, set from the season file by loadSeason()
+const MODEL_VERSION = "leo-nba-v3";
+const THREE_LUCK = 0.55;         // share of 3PT shooting luck removed from ridge rating margins (v3; was 0.50 in v2)
+const BLOWOUT_CAP = 20;          // compress garbage-time margins past +/-20 pts
+const BLOWOUT_SLOPE = 0.40;
+const RIDGE_LAMBDA = 20;         // mild L2 regularization on v3 linear margin fit
+const INJ_HIST_COEF = 0.21;      // historical injury add-back weight so ratings don't double-count long absences
+let LG3 = 0.36;                  // league three point rate, set from the season file by loadSeason()
 const PRIOR_REGRESS = 0.6;
 const PRIOR_GAMES = 8;
 const HCA_PRIOR = 2.5, HCA_PRIOR_GAMES = 20;
 const REG_MPG = 10, REG_GAMES = 3, LAST_N = 10, REPLACEMENT_GPM = 0.20;
-const FEATURES = ["rating_diff", "b2b_d", "rest_d", "lost_d"];
-// The 30 NBA teams (ESPN abbreviations). The season files also carry exhibition teams (the All-Star game's
-// STARS, STRIPES and WORLD, 2026); those games are kept out of the ratings, the training rows and the priors.
+const FEATURES = [
+  "rating_diff", "active_bpm_d", "b2b_d", "heavy_b2b_d", "load4d_d",
+  "tz_d", "orb_d", "ftr_d", "blowW_d", "lost_d"
+];
+// The 30 NBA teams (ESPN abbreviations). Exhibition teams (All-Star STARS/STRIPES/WORLD) excluded.
 const NBA_TEAMS = ["ATL","BKN","BOS","CHA","CHI","CLE","DAL","DEN","DET","GS","HOU","IND","LAC","LAL","MEM","MIA","MIL","MIN","NO","NY","OKC","ORL","PHI","PHX","POR","SA","SAC","TOR","UTAH","WSH"];
 const isNbaTeam = t => NBA_TEAMS.includes(t);
-// Players with fewer than REG_GAMES appearances this season (hurt in game one or two) count at this share of
-// their value from last season, so a listed absence is not counted as nothing (Lynold, 2026-11-22).
+// Arena timezone offsets relative to Eastern (0 = ET, -1 = CT, -2 = MT, -3 = PT) for jet-lag shift calculation.
+const ARENA_TZ = {
+  ATL: 0, BKN: 0, BOS: 0, CHA: 0, CHI: -1, CLE: 0, DAL: -1, DEN: -2, DET: 0, GS: -3,
+  HOU: -1, IND: 0, LAC: -3, LAL: -3, MEM: -1, MIA: 0, MIL: -1, MIN: -1, NO: -1, NY: 0,
+  OKC: -1, ORL: 0, PHI: 0, PHX: -2, POR: -3, SA: -1, SAC: -3, TOR: 0, UTAH: -2, WSH: 0
+};
 const PRIOR_VALUE_SHARE = 0.7;
-// League three point rate for a game's luck: only games before that date, seeded with a prior worth this many
-// attempts, so a walk-forward test never uses the rest of the season (Lynold, 2026-11-22).
 const LG3_PRIOR_ATTEMPTS = 2000;
-const LEAN_EDGE = 4;   // points between Leo and the line before Leo records a lean
-// How much a listed player counts as missing. Out is out. ESPN folds
-// questionable and probable into "Day-To-Day".
-// NBA-H43 (Lynold, 2026-12-01): OOS backtest across 130 DTD listings showed
-// normal-rest DTD sit rate 37.3%, B2B + did not play yesterday 41.7%, and
-// B2B + played yesterday 75.0% (88.9% when 25+ min). Shrunk weights below
-// cut LODO sit-Brier 0.2446 -> 0.2293 and H2 OOS sit-Brier 0.2424 -> 0.2231.
+const LEAN_EDGE = 4;
+// NBA-H43 (Lynold, 2026-12-01): shrunk DTD sit probabilities by B2B + played-yesterday state.
 const STATUS_WEIGHT = { "out": 1, "doubtful": 0.75, "day-to-day": 0.4, "questionable": 0.5, "probable": 0.1, "suspension": 1 };
 const DTD_WEIGHT_REST = 0.37;
 const DTD_WEIGHT_B2B_SAT = 0.45;
@@ -74,6 +69,15 @@ function statusWeight(status, { b2b = false, minYest = 0, statusMap = STATUS_WEI
   const map = statusMap || STATUS_WEIGHT;
   if (map[s] != null) return map[s];
   return s.includes("out") ? 1 : DTD_WEIGHT_REST;
+}
+
+function capMargin(m) {
+  const a = Math.abs(m);
+  return a <= BLOWOUT_CAP ? m : Math.sign(m) * (BLOWOUT_CAP + BLOWOUT_SLOPE * (a - BLOWOUT_CAP));
+}
+
+function dayDiff(d1, d2) {
+  return Math.round((Date.parse(d2 + "T12:00:00Z") - Date.parse(d1 + "T12:00:00Z")) / 864e5);
 }
 
 const RELEASE = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download";
@@ -106,8 +110,6 @@ async function download(kind, season, { maxAgeHours = 3 } = {}) {
   const file = path.join(CACHE, `${stem}_${season}.csv`);
   const fresh = fs.existsSync(file) && (Date.now() - fs.statSync(file).mtimeMs) < maxAgeHours * 36e5;
   if (!fresh) {
-    // Up to 4 tries (2, 5, 10 seconds apart): GitHub's release download answers with a stray error now and then
-    // (HTTP 618 on Nov 30 9:47pm failed that NBA publish run; a run 2 seconds later got the same file fine).
     let res, err;
     for (const wait of [0, 2, 5, 10]) {
       if (wait) await new Promise(r => setTimeout(r, wait * 1000));
@@ -120,45 +122,77 @@ async function download(kind, season, { maxAgeHours = 3 } = {}) {
   return fs.readFileSync(file, "utf8");
 }
 
-/** Regular-season games and player lines for one season, sorted by date. */
+function bpmPerMin(r, nFn) {
+  const minutes = nFn(r.minutes);
+  if (minutes <= 0) return 0;
+  return (
+    0.86 * nFn(r.points) - 0.56 * nFn(r.field_goals_attempted) - 0.25 * nFn(r.free_throws_attempted)
+    + 0.55 * nFn(r.assists) + 0.35 * nFn(r.offensive_rebounds) + 0.25 * nFn(r.defensive_rebounds)
+    + 1.35 * nFn(r.steals) + 1.05 * nFn(r.blocks) - 1.15 * nFn(r.turnovers) - 0.30 * nFn(r.fouls)
+  ) / minutes;
+}
+
+/** Regular-season games (with four-factor box stats) and player lines (with BPM & plus-minus), sorted by date. */
 async function loadSeason(season, opts) {
-  const tb = parseCsv(await download("team", season, opts),
-    ["game_id", "season_type", "game_date", "team_home_away", "team_abbreviation", "team_score", "opponent_team_abbreviation", "opponent_team_score",
-      "three_point_field_goals_made", "three_point_field_goals_attempted"]);
-  // Three point luck per game (NBA-H39). The league rate for each game comes only from games before its date
-  // (seeded with last season's rate, opts.priorLg3, else 0.36), so a backtest never sees later games.
-  // LG3 (used for box score luck live) is the rate over every game in the file, all of them already played.
-  const threes = new Map(), byDate = new Map(); let m3 = 0, a3 = 0;
+  const n = v => { const x = parseFloat(v); return Number.isFinite(x) ? x : 0; };
+  const tb = parseCsv(await download("team", season, opts), [
+    "game_id", "season_type", "game_date", "team_home_away", "team_abbreviation", "team_score",
+    "opponent_team_abbreviation", "opponent_team_score",
+    "field_goals_made", "field_goals_attempted", "three_point_field_goals_made", "three_point_field_goals_attempted",
+    "free_throws_made", "free_throws_attempted", "offensive_rebounds", "defensive_rebounds", "total_turnovers", "turnovers"
+  ]);
+  const byGS = new Map(), byDate = new Map();
+  let m3 = 0, a3 = 0;
   for (const r of tb) {
     if (r.season_type !== "2" || !isNbaTeam(r.team_abbreviation) || !isNbaTeam(r.opponent_team_abbreviation)) continue;
-    const m = parseFloat(r.three_point_field_goals_made), a = parseFloat(r.three_point_field_goals_attempted);
-    if (!Number.isFinite(m) || !Number.isFinite(a)) continue;
-    threes.set(r.game_id + "|" + r.team_home_away, [m, a]); m3 += m; a3 += a;
-    const d = byDate.get(r.game_date) || [0, 0]; d[0] += m; d[1] += a; byDate.set(r.game_date, d);
+    const tpm = parseFloat(r.three_point_field_goals_made), tpa = parseFloat(r.three_point_field_goals_attempted);
+    byGS.set(r.game_id + "|" + r.team_home_away, {
+      team: r.team_abbreviation, opp: r.opponent_team_abbreviation, date: r.game_date,
+      pts: n(r.team_score), fga: n(r.field_goals_attempted), fgm: n(r.field_goals_made),
+      tpa: Number.isFinite(tpa) ? tpa : 0, tpm: Number.isFinite(tpm) ? tpm : 0,
+      fta: n(r.free_throws_attempted), ftm: n(r.free_throws_made),
+      orb: n(r.offensive_rebounds), drb: n(r.defensive_rebounds),
+      tov: n(r.total_turnovers || r.turnovers)
+    });
+    if (Number.isFinite(tpm) && Number.isFinite(tpa)) {
+      m3 += tpm; a3 += tpa;
+      const d = byDate.get(r.game_date) || [0, 0]; d[0] += tpm; d[1] += tpa; byDate.set(r.game_date, d);
+    }
   }
   if (a3 > 0) LG3 = m3 / a3;
   const p0 = (opts && opts.priorLg3) || 0.36, rateOn = new Map();
   { let cm = p0 * LG3_PRIOR_ATTEMPTS, ca = LG3_PRIOR_ATTEMPTS;
     for (const d of [...byDate.keys()].sort()) { rateOn.set(d, cm / ca); const x = byDate.get(d); cm += x[0]; ca += x[1]; } }
-  const luckOfRow = (id, date) => { const h = threes.get(id + "|home"), a = threes.get(id + "|away"), lg3 = rateOn.get(date) || LG3;
-    return h && a ? 3 * ((h[0] - h[1] * lg3) - (a[0] - a[1] * lg3)) : undefined; };
-  const games = tb.filter(r => r.season_type === "2" && r.team_home_away === "home" && isNbaTeam(r.team_abbreviation) && isNbaTeam(r.opponent_team_abbreviation)).map(r => ({
-    game_id: r.game_id, date: r.game_date, home: r.team_abbreviation, away: r.opponent_team_abbreviation,
-    hs: +r.team_score, as: +r.opponent_team_score, margin: +r.team_score - +r.opponent_team_score, luck: luckOfRow(r.game_id, r.game_date)
-  })).filter(g => Number.isFinite(g.margin)).sort((a, b) => a.date.localeCompare(b.date) || a.game_id.localeCompare(b.game_id));
-  const n = v => { const x = parseFloat(v); return Number.isFinite(x) ? x : 0; };
-  const pb = parseCsv(await download("player", season, opts),
-    ["game_id", "season_type", "game_date", "athlete_id", "athlete_display_name", "team_abbreviation", "minutes", "points",
-      "field_goals_made", "field_goals_attempted", "free_throws_made", "free_throws_attempted", "offensive_rebounds",
-      "defensive_rebounds", "rebounds", "steals", "assists", "blocks", "fouls", "turnovers"]);
+
+  const games = [];
+  for (const [k, h] of byGS) {
+    if (!k.endsWith("|home")) continue;
+    const id = k.slice(0, -5), a = byGS.get(id + "|away");
+    if (!a) continue;
+    const lg3 = rateOn.get(h.date) || LG3;
+    const luck = (h.tpa > 0 || a.tpa > 0) ? 3 * ((h.tpm - h.tpa * lg3) - (a.tpm - a.tpa * lg3)) : undefined;
+    const margin = h.pts - a.pts;
+    if (!Number.isFinite(margin)) continue;
+    games.push({ game_id: id, date: h.date, home: h.team, away: a.team, hs: h.pts, as: a.pts, margin, luck, h, a });
+  }
+  games.sort((a, b) => a.date.localeCompare(b.date) || a.game_id.localeCompare(b.game_id));
+
+  const pb = parseCsv(await download("player", season, opts), [
+    "game_id", "season_type", "game_date", "athlete_id", "athlete_display_name", "team_abbreviation", "minutes", "points",
+    "field_goals_made", "field_goals_attempted", "free_throws_made", "free_throws_attempted", "offensive_rebounds",
+    "defensive_rebounds", "rebounds", "steals", "assists", "blocks", "fouls", "turnovers", "plus_minus", "starter"
+  ]);
   const players = pb.filter(r => r.season_type === "2" && isNbaTeam(r.team_abbreviation)).map(r => {
     const minutes = n(r.minutes);
-    // Hollinger game score: one number for what a player put into a game.
     const gmsc = n(r.points) + 0.4 * n(r.field_goals_made) - 0.7 * n(r.field_goals_attempted)
       - 0.4 * (n(r.free_throws_attempted) - n(r.free_throws_made)) + 0.7 * n(r.offensive_rebounds)
       + 0.3 * n(r.defensive_rebounds) + n(r.steals) + 0.7 * n(r.assists) + 0.7 * n(r.blocks) - 0.4 * n(r.fouls) - n(r.turnovers);
-    return { game_id: r.game_id, date: r.game_date, id: r.athlete_id, name: r.athlete_display_name, team: r.team_abbreviation, minutes, gmsc, played: minutes > 0 ? 1 : 0,
-      pts: n(r.points), reb: n(r.rebounds), ast: n(r.assists) };
+    return {
+      game_id: r.game_id, date: r.game_date, id: r.athlete_id, name: r.athlete_display_name,
+      team: r.team_abbreviation, minutes, gmsc, bpmMin: bpmPerMin(r, n), pm: n(r.plus_minus),
+      starter: r.starter === "true" ? 1 : 0, played: minutes > 0 ? 1 : 0,
+      pts: n(r.points), reb: n(r.rebounds), ast: n(r.assists)
+    };
   }).sort((a, b) => a.date.localeCompare(b.date));
   return { season, games, players, lg3: LG3 };
 }
@@ -174,11 +208,6 @@ function solve(A, b) {
   return M.map((r, i) => r[n] / r[i]);
 }
 
-/**
- * Three point luck for a game: from the season file (g.luck), else from the box
- * score saved at grading (data/nba/boxscores), for finals the release file does
- * not have yet. 0 when neither has it.
- */
 const BOX_LUCK = new Map(); let BOX_READ = false;
 function boxLuck(id) {
   if (!BOX_READ) {
@@ -195,38 +224,37 @@ function boxLuck(id) {
           if (t[g.home][1] && t[g.away][1]) BOX_LUCK.set(String(g.game_id), { h: t[g.home], a: t[g.away] });
         }
       }
-    } catch (e) { /* no box scores here: luck 0 for those games */ }
+    } catch (e) {}
   }
   const b = BOX_LUCK.get(String(id));
   return b ? 3 * ((b.h[0] - b.h[1] * LG3) - (b.a[0] - b.a[1] * LG3)) : 0;
 }
 const luckOf = g => Number.isFinite(g.luck) ? g.luck : boxLuck(g.game_id);
 
-/** margin = hca + r_home - r_away, ridge-pulled toward each team's prior; the margin has half its three point luck taken out (v2). */
-function ratings(games, teams, prior) {
+/**
+ * Ridge team ratings. In v3 (default when opts.useCap is true): compresses
+ * garbage-time blowouts (>20 pts at 0.4x), removes 55% of 3PT luck, and adds
+ * back historical injury missingness (injMap) so long absences are never double-counted.
+ */
+function ratings(games, teams, prior, opts = {}) {
+  const { luck3W = THREE_LUCK, useCap = true, injMap = null, priorGames = PRIOR_GAMES } = opts;
   const idx = Object.fromEntries(teams.map((t, i) => [t, i])), n = teams.length, k = n + 1;
   const A = Array.from({ length: k }, () => new Array(k).fill(0)), b = new Array(k).fill(0);
   for (const g of games) {
     const h = idx[g.home], a = idx[g.away]; if (h == null || a == null) continue;
     const x = [[h, 1], [a, -1], [n, 1]];
-    const m = g.margin - THREE_LUCK * luckOf(g);
+    let m = (useCap ? capMargin(g.margin) : g.margin) - luck3W * luckOf(g);
+    if (injMap) m += (injMap.get(String(g.game_id)) || 0);
     for (const [i, xi] of x) { b[i] += xi * m; for (const [j, xj] of x) A[i][j] += xi * xj; }
   }
-  teams.forEach((t, i) => { A[i][i] += PRIOR_GAMES; b[i] += PRIOR_GAMES * (prior[t] || 0); });
+  teams.forEach((t, i) => { A[i][i] += priorGames; b[i] += priorGames * (prior[t] || 0); });
   A[n][n] += HCA_PRIOR_GAMES; b[n] += HCA_PRIOR_GAMES * HCA_PRIOR;
   for (let i = 0; i < k; i++) A[i][i] += 1e-6;
   const w = solve(A, b);
   return { r: Object.fromEntries(teams.map((t, i) => [t, w[i]])), hca: w[n] };
 }
 
-// ---------- availability ----------
-/**
- * Regulars per team as of a date: last 10 lines per player this season.
- * priorValues (optional, { athlete_id: value at the end of last season }): a player who has logged minutes for a
- * team this season fewer than REG_GAMES times, with 10+ minutes a game when he played (hurt in his first game or
- * two), counts with
- * PRIOR_VALUE_SHARE of last season's value instead of being left out (prior: true).
- */
+// ---------- availability & bottom-up player impact ----------
 function regulars(players, beforeDate, priorValues) {
   const byPlayer = new Map();
   for (const p of players) { if (p.date >= beforeDate) break; if (!byPlayer.has(p.id)) byPlayer.set(p.id, []); byPlayer.get(p.id).push(p); }
@@ -247,14 +275,161 @@ function regulars(players, beforeDate, priorValues) {
   return out;
 }
 
-/** Each player's value at the end of a season (last 10 lines, regulars only), for the next season's fallback. */
 function seasonEndValues(players) {
   const out = {};
   for (const r of regulars(players, "9999-12-31")) out[r.id] = Math.max(out[r.id] || 0, +r.value.toFixed(2));
   return out;
 }
 
-/** Sum of value missing for one team. weightOf(player) -> 0..1 chance he sits. */
+/** Season-end BPM per minute for prior shrinkage into the next season. */
+function seasonEndBpm(players) {
+  const byP = new Map();
+  for (const p of players) { if (p.played && p.minutes > 0) { if (!byP.has(p.id)) byP.set(p.id, []); byP.get(p.id).push(p); } }
+  const out = {};
+  for (const [id, arr] of byP) {
+    const tm = arr.reduce((s, x) => s + x.minutes, 0);
+    if (tm >= 200) out[id] = +(arr.reduce((s, x) => s + (x.bpmMin || 0) * x.minutes, 0) / tm).toFixed(4);
+  }
+  return out;
+}
+
+/**
+ * Bottom-up active rotation impact per player (BPM + shrunk plus-minus per minute),
+ * strictly from games with date < beforeDate. Returns Map(player_id -> { id, name, team, mpg, rawImpact }).
+ */
+function playerImpacts(players, beforeDate, priorBpm) {
+  const byP = new Map();
+  for (const p of players) { if (p.date >= beforeDate) break; if (!byP.has(p.id)) byP.set(p.id, []); byP.get(p.id).push(p); }
+  const out = new Map();
+  for (const [id, arr] of byP) {
+    const bef = arr.filter(x => x.played && x.minutes > 0);
+    if (!bef.length) continue;
+    const latest = bef[bef.length - 1], team = latest.team;
+    const mine = bef.filter(x => x.team === team);
+    if (!mine.length) continue;
+    const recent = mine.slice(-15);
+    const recMin = recent.reduce((a, x) => a + x.minutes, 0);
+    const mpg = recMin / recent.length;
+    const totMin = mine.reduce((a, x) => a + x.minutes, 0);
+    const bpm = recMin > 0 ? recent.reduce((a, x) => a + (x.bpmMin || 0) * x.minutes, 0) / recMin : 0.25;
+    const pmPerMin = totMin > 0 ? mine.reduce((a, x) => a + (x.pm || 0), 0) / totMin : 0;
+    const prBpm = (priorBpm && priorBpm[id] != null) ? priorBpm[id] : 0.25;
+    const shrunkBpm = (totMin * bpm + 150 * prBpm) / (totMin + 150);
+    const shrunkPm = (totMin * pmPerMin) / (totMin + 600);
+    const rate = (shrunkBpm - 0.22) + 0.55 * shrunkPm;
+    if (mpg >= REG_MPG && mine.length >= REG_GAMES) {
+      out.set(id, { id, name: latest.name, team, mpg, rawImpact: mpg * rate });
+    } else if (priorBpm && priorBpm[id] != null && mpg >= REG_MPG) {
+      out.set(id, { id, name: latest.name, team, mpg, rawImpact: PRIOR_VALUE_SHARE * Math.max(0, mpg * (priorBpm[id] - 0.22)) });
+    }
+  }
+  return out;
+}
+
+/** Active rotation impact sum for one team, weighting each player by (1 - sitWeight(player)). */
+function activeLineupImpact(impactsMap, team, sitWeightOf) {
+  let sum = 0;
+  for (const p of impactsMap.values()) {
+    if (p.team !== team) continue;
+    const w = sitWeightOf(p) || 0;
+    sum += (1 - w) * p.rawImpact;
+  }
+  return sum;
+}
+
+/** Top-5 player minutes summed per game_id|team (for starter workload fatigue). */
+function top5MinutesByGameTeam(players) {
+  const byGT = new Map();
+  for (const p of players) {
+    if (!p.played || p.minutes <= 0) continue;
+    const k = p.game_id + "|" + p.team;
+    if (!byGT.has(k)) byGT.set(k, []);
+    byGT.get(k).push(p.minutes);
+  }
+  const out = new Map();
+  for (const [k, mins] of byGT) {
+    mins.sort((a, b) => b - a);
+    out.set(k, mins.slice(0, 5).reduce((a, v) => a + v, 0));
+  }
+  return out;
+}
+
+/**
+ * Historical injury adjustment map (game_id -> INJ_HIST_COEF * (home_lost - away_lost))
+ * computed strictly from games strictly before each game's date so ridge ratings reflect
+ * full-strength baseline and never double-count long absences.
+ */
+function buildInjAdjMap(games, players, beforeDate, priorValues) {
+  const playedIn = new Map();
+  for (const p of players) {
+    if (p.date >= beforeDate) break;
+    if (!p.played) continue;
+    const k = p.game_id + "|" + p.team;
+    if (!playedIn.has(k)) playedIn.set(k, new Set());
+    playedIn.get(k).add(p.id);
+  }
+  const injMap = new Map();
+  const byDate = new Map();
+  for (const g of games) {
+    if (g.date >= beforeDate) continue;
+    if (!byDate.has(g.date)) byDate.set(g.date, []);
+    byDate.get(g.date).push(g);
+  }
+  for (const d of [...byDate.keys()].sort()) {
+    const regs = regulars(players, d, priorValues);
+    for (const g of byDate.get(d)) {
+      const hs = playedIn.get(g.game_id + "|" + g.home);
+      const as = playedIn.get(g.game_id + "|" + g.away);
+      if (!hs || !as) continue;
+      const hl = lostValue(regs, g.home, x => hs.has(x.id) ? 0 : 1).lost;
+      const al = lostValue(regs, g.away, x => as.has(x.id) ? 0 : 1).lost;
+      injMap.set(String(g.game_id), INJ_HIST_COEF * (hl - al));
+    }
+  }
+  return injMap;
+}
+
+/**
+ * Team rolling context strictly before `date` (for v3 book-lag features):
+ * rest, b2b, starter workload yesterday on B2B (heavyB2b), 4-day starter load (load4d),
+ * previous arena location (for timezone jet-lag), shrunk 12-game ORB% & FTr differentials,
+ * and coming off a 16+ pt blowout win (blowW).
+ */
+function teamContext(prevGames, top5MinMap, team, date, extraUpcoming = []) {
+  const mine = [];
+  for (const x of prevGames) {
+    if (x.home === team) mine.push({ id: x.game_id, d: x.date, m: x.margin, me: x.h || null, op: x.a || null, loc: x.home });
+    else if (x.away === team) mine.push({ id: x.game_id, d: x.date, m: -x.margin, me: x.a || null, op: x.h || null, loc: x.home });
+  }
+  // For early reads 2+ days ahead, include scheduled games before `date` for rest/travel only
+  let lastDate = mine.length ? mine[mine.length - 1].d : null;
+  let prevLoc = mine.length ? mine[mine.length - 1].loc : team;
+  for (const u of extraUpcoming) {
+    if ((u.home === team || u.away === team) && u.date < date && (!lastDate || u.date > lastDate)) {
+      lastDate = u.date;
+      prevLoc = u.home;
+    }
+  }
+  const { rest, b2b } = restDays(lastDate, date);
+  const last = mine.length ? mine[mine.length - 1] : null;
+  const lastTop5 = (last && last.d === lastDate && top5MinMap.has(last.id + "|" + team)) ? top5MinMap.get(last.id + "|" + team) : 160;
+  const heavyB2b = b2b ? (lastTop5 - 160) / 20 : 0;
+  let load4dRaw = 0;
+  for (let i = mine.length - 1; i >= 0; i--) {
+    if (dayDiff(mine[i].d, date) <= 3) load4dRaw += (top5MinMap.get(mine[i].id + "|" + team) || 160);
+    else break;
+  }
+  for (const u of extraUpcoming) {
+    if ((u.home === team || u.away === team) && u.date < date && dayDiff(u.date, date) <= 3) load4dRaw += 160;
+  }
+  const withBox = mine.filter(x => x.me && x.op && x.me.fga > 0 && x.op.fga > 0).slice(-12);
+  const shr = (sum, k = 6) => sum / (withBox.length + k);
+  const orbD = shr(withBox.reduce((s, x) => s + ((x.me.orb / Math.max(1, x.me.orb + x.op.drb)) - (x.op.orb / Math.max(1, x.op.orb + x.me.drb))), 0)) * 100;
+  const ftrD = shr(withBox.reduce((s, x) => s + ((x.me.fta / Math.max(1, x.me.fga)) - (x.op.fta / Math.max(1, x.op.fga))), 0)) * 100;
+  const blowW = (last && last.d === lastDate && last.m >= 16) ? 1 : 0;
+  return { rest, b2b, prevLoc, heavyB2b, load4d: (load4dRaw - 220) / 100, orbD, ftrD, blowW };
+}
+
 function lostValue(regs, team, weightOf) {
   let lost = 0; const missing = [];
   for (const r of regs) {
@@ -274,12 +449,16 @@ function normCdf(z) {
 }
 function predict(model, f) {
   const c = model.coef;
-  const margin = c.intercept + FEATURES.reduce((s, k) => s + c[k] * f[k], 0);
+  let margin = c.intercept || 0;
+  for (const [k, w] of Object.entries(c)) {
+    if (k === "intercept") continue;
+    margin += w * (Number.isFinite(f[k]) ? f[k] : 0);
+  }
   return { margin, p_home: normCdf(margin / model.resid_sd) };
 }
 function restDays(lastDate, date) {
   if (!lastDate) return { rest: 4, b2b: 0 };
-  const d = Math.round((Date.parse(date + "T12:00:00Z") - Date.parse(lastDate + "T12:00:00Z")) / 864e5);
+  const d = dayDiff(lastDate, date);
   return { rest: Math.min(d, 4), b2b: d === 1 ? 1 : 0 };
 }
 
@@ -291,7 +470,9 @@ function noVig(homeMl, awayMl) {
 }
 
 module.exports = {
-  MODEL_VERSION, THREE_LUCK, FEATURES, LEAN_EDGE, STATUS_WEIGHT, DTD_WEIGHT_REST, DTD_WEIGHT_B2B_SAT, DTD_WEIGHT_B2B_PLAYED,
-  dtdWeight, statusWeight, PRIOR_REGRESS, CACHE, NBA_TEAMS, isNbaTeam, PRIOR_VALUE_SHARE,
-  seasonEndValues, parseCsv, download, loadSeason, ratings, regulars, lostValue, predict, normCdf, restDays, noVig, implied, solve
+  MODEL_VERSION, THREE_LUCK, BLOWOUT_CAP, BLOWOUT_SLOPE, RIDGE_LAMBDA, INJ_HIST_COEF,
+  FEATURES, ARENA_TZ, LEAN_EDGE, STATUS_WEIGHT, DTD_WEIGHT_REST, DTD_WEIGHT_B2B_SAT, DTD_WEIGHT_B2B_PLAYED,
+  dtdWeight, statusWeight, capMargin, dayDiff, PRIOR_REGRESS, CACHE, NBA_TEAMS, isNbaTeam, PRIOR_VALUE_SHARE,
+  seasonEndValues, seasonEndBpm, playerImpacts, activeLineupImpact, top5MinutesByGameTeam, buildInjAdjMap, teamContext,
+  parseCsv, download, loadSeason, ratings, regulars, lostValue, predict, normCdf, restDays, noVig, implied, solve
 };

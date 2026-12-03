@@ -152,13 +152,17 @@ function readHistory() {
   games.sort((a, b) => a.date.localeCompare(b.date) || String(a.game_id).localeCompare(String(b.game_id)));
   const prev = games.filter(g => g.date < DATE);
   const teams = [...new Set([...Object.keys(model.prior_ratings), ...prev.flatMap(g => [g.home, g.away]), ...slate.flatMap(g => [g.home, g.away])])].sort();
-  const { r, hca } = M.ratings(prev, teams, model.prior_ratings);
+  const isV3 = model.coef && model.coef.active_bpm_d != null;
+  const injAdjMap = isV3 ? M.buildInjAdjMap(prev, players, DATE, model.prior_player_values || PRIOR) : null;
+  const { r, hca } = M.ratings(prev, teams, model.prior_ratings, isV3 ? { luck3W: M.THREE_LUCK, useCap: true, injMap: injAdjMap } : { luck3W: 0.50, useCap: false, injMap: null });
+  const top5Map = isV3 ? M.top5MinutesByGameTeam(players) : new Map();
   const lastDate = {};
   for (const g of prev) { lastDate[g.home] = g.date; lastDate[g.away] = g.date; }
   // An early read for a later day counts the games each team plays before it as already played (Lynold,
   // 2026-11-24: early pages 3 days ahead), so rest and back to backs are right. Ratings use finals only.
   for (const g of upcoming) for (const t of [g.home, g.away]) if (g.date < DATE && (!lastDate[t] || g.date > lastDate[t])) lastDate[t] = g.date;
   const regs = M.regulars(players, DATE, model.prior_player_values || PRIOR);
+  const impacts = isV3 ? M.playerImpacts(players, DATE, model.prior_player_bpm || null) : null;
   // NBA-H08: projected score, display only. A failure here never blocks the card.
   let PR = null;
   try {
@@ -226,22 +230,41 @@ function readHistory() {
         kept.url = URLS.gamePath(kept); out.push(kept); }
       continue;
     }
-    const f = { rating_diff: r[g.home] - r[g.away] };
-    const rest = { home: M.restDays(lastDate[g.home], DATE), away: M.restDays(lastDate[g.away], DATE) };
-    f.b2b_d = rest.home.b2b - rest.away.b2b; f.rest_d = rest.home.rest - rest.away.rest;
-    const miss = {};
+    const ch = isV3 ? M.teamContext(prev, top5Map, g.home, DATE, upcoming) : null;
+    const ca = isV3 ? M.teamContext(prev, top5Map, g.away, DATE, upcoming) : null;
+    const rest = {
+      home: ch ? { rest: ch.rest, b2b: ch.b2b } : M.restDays(lastDate[g.home], DATE),
+      away: ca ? { rest: ca.rest, b2b: ca.b2b } : M.restDays(lastDate[g.away], DATE)
+    };
+    const f = {
+      rating_diff: r[g.home] - r[g.away],
+      b2b_d: rest.home.b2b - rest.away.b2b,
+      rest_d: rest.home.rest - rest.away.rest
+    };
+    const miss = {}, actImpact = {};
     for (const side of ["home", "away"]) {
       const isB2b = !!rest[side].b2b;
-      miss[side] = M.lostValue(regs, g[side], p => {
+      const sitFn = p => {
         const s = statusOf(p);
         return s ? M.statusWeight(s.status, { b2b: isB2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
-      });
+      };
+      miss[side] = M.lostValue(regs, g[side], sitFn);
+      if (isV3) actImpact[side] = M.activeLineupImpact(impacts, g[side], sitFn);
     }
     f.lost_d = miss.home.lost - miss.away.lost;
+    if (isV3) {
+      f.active_bpm_d = actImpact.home - actImpact.away;
+      f.heavy_b2b_d = ch.heavyB2b - ca.heavyB2b;
+      f.load4d_d = ch.load4d - ca.load4d;
+      f.tz_d = Math.abs((M.ARENA_TZ[g.home] || 0) - (M.ARENA_TZ[ch.prevLoc] || 0))
+             - Math.abs((M.ARENA_TZ[g.home] || 0) - (M.ARENA_TZ[ca.prevLoc] || 0));
+      f.orb_d = ch.orbD - ca.orbD;
+      f.ftr_d = ch.ftrD - ca.ftrD;
+      f.blowW_d = ch.blowW - ca.blowW;
+    }
     const { margin, p_home } = M.predict(model, f);
     const mk = g.market && g.market.home_spread != null ? g.market : null;
-    // Leo (single), the Elo model, the Efficiency model and their average. Same injury input as Leo. The ensemble's
-    // own Leo Pick uses the same rule (60%+, better than -230, no Mondays) at this read's price; it is graded apart.
+    // Leo (single), the Elo model, the Efficiency model and their average. Same injury input as Leo.
     let models = null;
     if (ENSM) try {
       models = ENS.liveModels(ENSM, ENS_STATE, model.coef.lost_d, g, f, { home_margin: margin, p_home });
@@ -257,7 +280,21 @@ function readHistory() {
     }
     const named = side => miss[side].missing.map(p => ({ ...p, status: (statusOf(p) || {}).status || "", detail: (statusOf(p) || {}).detail || "" }));
     const c = model.coef;
-    const parts = { home_court: r1(c.intercept), ratings: r1(c.rating_diff * f.rating_diff), back_to_back: r1(c.b2b_d * f.b2b_d), rest: r1(c.rest_d * f.rest_d), missing_players: r1(c.lost_d * f.lost_d) };
+    const parts = {
+      home_court: r1(c.intercept),
+      ratings: r1(c.rating_diff * f.rating_diff),
+      back_to_back: r1(c.b2b_d * f.b2b_d),
+      rest: r1((c.rest_d || 0) * f.rest_d),
+      missing_players: r1(c.lost_d * f.lost_d),
+      ...(isV3 ? {
+        active_lineup: r1(c.active_bpm_d * f.active_bpm_d),
+        workload: r1(c.heavy_b2b_d * f.heavy_b2b_d + c.load4d_d * f.load4d_d),
+        jet_lag: r1(c.tz_d * f.tz_d),
+        rebounding: r1(c.orb_d * f.orb_d),
+        free_throws: r1(c.ftr_d * f.ftr_d),
+        blowout_rest: r1(c.blowW_d * f.blowW_d)
+      } : {})
+    };
     const context = {};
     for (const side of ["home", "away"]) context[side] = { form: form(g[side]), players: keyPlayers(g[side]), injuries: teamInjuries(g[side]) };
     const game = {

@@ -1,1478 +1,300 @@
 {
- "generated": "2026-11-29",
- "note": "Walk-forward. Test seasons 2025-26 and 2026-27 to date against DraftKings lines (ESPN). Spread ROI assumes -110. Older seasons had no lines in the source.",
+ "generated": "2026-12-03",
+ "model_version": "leo-nba-v3",
+ "note": "Walk-forward Leo NBA v3. Test seasons 2025-26 and 2026-27 to date against DraftKings lines. Lines are never a model input.",
  "variants": [
   {
-   "label": "Team ratings only",
-   "games": 1055,
-   "miss_leo": 11.59,
-   "miss_line": 11.04,
-   "brier_leo": 0.206,
-   "brier_market": 0.1948,
-   "winner_leo": 0.69,
-   "winner_market": 0.693,
+   "label": "v2.1 baseline (live-like)",
+   "games": 1268,
+   "miss_leo": 11.233,
+   "miss_line": 10.978,
+   "brier_leo": 0.2012,
+   "brier_market": 0.1962,
+   "winner_leo": 0.693,
+   "winner_market": 0.692,
    "spread": [
     {
      "edge_pts": 0,
-     "won": 521,
-     "lost": 534,
+     "won": 647,
+     "lost": 621,
      "push": 0,
-     "pct": 0.494,
-     "roi_at_110": -0.057
+     "pct": 0.51,
+     "roi_at_110": -0.026
     },
     {
      "edge_pts": 2,
-     "won": 300,
-     "lost": 316,
+     "won": 345,
+     "lost": 334,
      "push": 0,
-     "pct": 0.487,
-     "roi_at_110": -0.07
+     "pct": 0.508,
+     "roi_at_110": -0.03
     },
     {
      "edge_pts": 3,
-     "won": 222,
-     "lost": 227,
+     "won": 245,
+     "lost": 216,
      "push": 0,
-     "pct": 0.494,
-     "roi_at_110": -0.056
+     "pct": 0.531,
+     "roi_at_110": 0.015
     },
     {
      "edge_pts": 4,
-     "won": 162,
-     "lost": 173,
+     "won": 160,
+     "lost": 139,
      "push": 0,
-     "pct": 0.484,
-     "roi_at_110": -0.077
-    },
-    {
-     "edge_pts": 5,
-     "won": 111,
-     "lost": 113,
-     "push": 0,
-     "pct": 0.496,
-     "roi_at_110": -0.054
-    },
-    {
-     "edge_pts": 6,
-     "won": 76,
-     "lost": 78,
-     "push": 0,
-     "pct": 0.494,
-     "roi_at_110": -0.058
+     "pct": 0.535,
+     "roi_at_110": 0.022
     }
    ],
    "moneyline": [
     {
+     "edge": 0.03,
+     "bets": 297,
+     "won": 143,
+     "units": 1.28,
+     "roi": 0.004
+    },
+    {
      "edge": 0.05,
-     "bets": 625,
-     "won": 231,
-     "roi": -0.1
-    },
-    {
-     "edge": 0.08,
-     "bets": 448,
-     "won": 157,
-     "roi": -0.117
-    },
-    {
-     "edge": 0.1,
-     "bets": 331,
+     "bets": 226,
      "won": 109,
-     "roi": -0.125
+     "units": 1.76,
+     "roi": 0.008
+    },
+    {
+     "edge": 0.08,
+     "bets": 146,
+     "won": 70,
+     "units": 0.57,
+     "roi": 0.004
     }
    ],
-   "sd_used": 14.249,
-   "lean_buckets": [
-    {
-     "gap": "4+",
-     "won": 162,
-     "lost": 173,
-     "push": 0,
-     "stated_cover": 0.673,
-     "actual_cover": 0.484,
-     "ci95": [
-      0.43,
-      0.537
-     ],
-     "roi_at_110": -0.077,
-     "by_season": {
-      "2026": {
-       "won": 153,
-       "lost": 157,
-       "push": 0
-      },
-      "2027": {
-       "won": 9,
-       "lost": 16,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.88
-    },
-    {
-     "gap": "6+",
-     "won": 76,
-     "lost": 78,
-     "push": 0,
-     "stated_cover": 0.718,
-     "actual_cover": 0.494,
-     "ci95": [
-      0.415,
-      0.572
-     ],
-     "roi_at_110": -0.058,
-     "by_season": {
-      "2026": {
-       "won": 71,
-       "lost": 74,
-       "push": 0
-      },
-      "2027": {
-       "won": 5,
-       "lost": 4,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.93
-    },
-    {
-     "gap": "7+",
-     "won": 50,
-     "lost": 48,
-     "push": 0,
-     "stated_cover": 0.742,
-     "actual_cover": 0.51,
-     "ci95": [
-      0.411,
-      0.609
-     ],
-     "roi_at_110": -0.026,
-     "by_season": {
-      "2026": {
-       "won": 48,
-       "lost": 46,
-       "push": 0
-      },
-      "2027": {
-       "won": 2,
-       "lost": 2,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.95
-    },
-    {
-     "gap": "8+",
-     "won": 31,
-     "lost": 31,
-     "push": 0,
-     "stated_cover": 0.766,
-     "actual_cover": 0.5,
-     "ci95": [
-      0.376,
-      0.624
-     ],
-     "roi_at_110": -0.045,
-     "by_season": {
-      "2026": {
-       "won": 30,
-       "lost": 30,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.97
-    },
-    {
-     "gap": "10+",
-     "won": 15,
-     "lost": 14,
-     "push": 0,
-     "stated_cover": 0.805,
-     "actual_cover": 0.517,
-     "ci95": [
-      0.335,
-      0.699
-     ],
-     "roi_at_110": -0.013,
-     "by_season": {
-      "2026": {
-       "won": 15,
-       "lost": 14,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 1
-    },
-    {
-     "gap": "4-6",
-     "won": 86,
-     "lost": 95,
-     "push": 0,
-     "stated_cover": 0.635,
-     "actual_cover": 0.475,
-     "ci95": [
-      0.402,
-      0.548
-     ],
-     "roi_at_110": -0.093,
-     "by_season": {
-      "2026": {
-       "won": 82,
-       "lost": 83,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 12,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.83
-    },
-    {
-     "gap": "6-8",
-     "won": 45,
-     "lost": 47,
-     "push": 0,
-     "stated_cover": 0.685,
-     "actual_cover": 0.489,
-     "ci95": [
-      0.387,
-      0.591
-     ],
-     "roi_at_110": -0.066,
-     "by_season": {
-      "2026": {
-       "won": 41,
-       "lost": 44,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 3,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.9
-    },
-    {
-     "gap": "8-10",
-     "won": 16,
-     "lost": 17,
-     "push": 0,
-     "stated_cover": 0.731,
-     "actual_cover": 0.485,
-     "ci95": [
-      0.314,
-      0.655
-     ],
-     "roi_at_110": -0.074,
-     "by_season": {
-      "2026": {
-       "won": 15,
-       "lost": 16,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.94
-    }
-   ]
+   "sd_used": 13.929
   },
   {
-   "label": "+ rest and back-to-backs",
-   "games": 1055,
-   "miss_leo": 11.59,
-   "miss_line": 11.04,
-   "brier_leo": 0.2065,
-   "brier_market": 0.1948,
-   "winner_leo": 0.686,
-   "winner_market": 0.693,
+   "label": "v3 book-lag model (live-like)",
+   "games": 1268,
+   "miss_leo": 11.247,
+   "miss_line": 10.978,
+   "brier_leo": 0.2004,
+   "brier_market": 0.1962,
+   "winner_leo": 0.7,
+   "winner_market": 0.692,
    "spread": [
     {
      "edge_pts": 0,
-     "won": 529,
-     "lost": 526,
+     "won": 647,
+     "lost": 621,
      "push": 0,
-     "pct": 0.501,
-     "roi_at_110": -0.043
+     "pct": 0.51,
+     "roi_at_110": -0.026
     },
     {
      "edge_pts": 2,
-     "won": 296,
-     "lost": 323,
+     "won": 349,
+     "lost": 314,
      "push": 0,
-     "pct": 0.478,
-     "roi_at_110": -0.087
+     "pct": 0.526,
+     "roi_at_110": 0.005
     },
     {
      "edge_pts": 3,
-     "won": 220,
-     "lost": 227,
+     "won": 244,
+     "lost": 211,
      "push": 0,
-     "pct": 0.492,
-     "roi_at_110": -0.06
+     "pct": 0.536,
+     "roi_at_110": 0.024
     },
     {
      "edge_pts": 4,
-     "won": 149,
-     "lost": 175,
+     "won": 158,
+     "lost": 138,
      "push": 0,
-     "pct": 0.46,
-     "roi_at_110": -0.122
-    },
-    {
-     "edge_pts": 5,
-     "won": 107,
-     "lost": 117,
-     "push": 0,
-     "pct": 0.478,
-     "roi_at_110": -0.088
-    },
-    {
-     "edge_pts": 6,
-     "won": 78,
-     "lost": 77,
-     "push": 0,
-     "pct": 0.503,
-     "roi_at_110": -0.039
+     "pct": 0.534,
+     "roi_at_110": 0.019
     }
    ],
    "moneyline": [
     {
+     "edge": 0.03,
+     "bets": 288,
+     "won": 144,
+     "units": 12.2,
+     "roi": 0.042
+    },
+    {
      "edge": 0.05,
-     "bets": 607,
-     "won": 227,
-     "roi": -0.09
+     "bets": 209,
+     "won": 111,
+     "units": 23.49,
+     "roi": 0.112
     },
     {
      "edge": 0.08,
-     "bets": 449,
-     "won": 155,
-     "roi": -0.129
-    },
-    {
-     "edge": 0.1,
-     "bets": 325,
-     "won": 105,
-     "roi": -0.14
+     "bets": 141,
+     "won": 73,
+     "units": 14.88,
+     "roi": 0.106
     }
    ],
-   "sd_used": 14.175,
-   "lean_buckets": [
-    {
-     "gap": "4+",
-     "won": 149,
-     "lost": 175,
-     "push": 0,
-     "stated_cover": 0.674,
-     "actual_cover": 0.46,
-     "ci95": [
-      0.406,
-      0.514
-     ],
-     "roi_at_110": -0.122,
-     "by_season": {
-      "2026": {
-       "won": 141,
-       "lost": 161,
-       "push": 0
-      },
-      "2027": {
-       "won": 8,
-       "lost": 14,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.9
-    },
-    {
-     "gap": "6+",
-     "won": 78,
-     "lost": 77,
-     "push": 0,
-     "stated_cover": 0.716,
-     "actual_cover": 0.503,
-     "ci95": [
-      0.425,
-      0.582
-     ],
-     "roi_at_110": -0.039,
-     "by_season": {
-      "2026": {
-       "won": 74,
-       "lost": 74,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 3,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.93
-    },
-    {
-     "gap": "7+",
-     "won": 54,
-     "lost": 50,
-     "push": 0,
-     "stated_cover": 0.737,
-     "actual_cover": 0.519,
-     "ci95": [
-      0.423,
-      0.615
-     ],
-     "roi_at_110": -0.009,
-     "by_season": {
-      "2026": {
-       "won": 53,
-       "lost": 48,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 2,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.96
-    },
-    {
-     "gap": "8+",
-     "won": 34,
-     "lost": 33,
-     "push": 0,
-     "stated_cover": 0.757,
-     "actual_cover": 0.507,
-     "ci95": [
-      0.388,
-      0.627
-     ],
-     "roi_at_110": -0.031,
-     "by_season": {
-      "2026": {
-       "won": 34,
-       "lost": 32,
-       "push": 0
-      },
-      "2027": {
-       "won": 0,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.99
-    },
-    {
-     "gap": "10+",
-     "won": 14,
-     "lost": 10,
-     "push": 0,
-     "stated_cover": 0.802,
-     "actual_cover": 0.583,
-     "ci95": [
-      0.386,
-      0.781
-     ],
-     "roi_at_110": 0.114,
-     "by_season": {
-      "2026": {
-       "won": 14,
-       "lost": 10,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 1
-    },
-    {
-     "gap": "4-6",
-     "won": 71,
-     "lost": 98,
-     "push": 0,
-     "stated_cover": 0.635,
-     "actual_cover": 0.42,
-     "ci95": [
-      0.346,
-      0.495
-     ],
-     "roi_at_110": -0.198,
-     "by_season": {
-      "2026": {
-       "won": 67,
-       "lost": 87,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 11,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.86
-    },
-    {
-     "gap": "6-8",
-     "won": 44,
-     "lost": 44,
-     "push": 0,
-     "stated_cover": 0.685,
-     "actual_cover": 0.5,
-     "ci95": [
-      0.396,
-      0.604
-     ],
-     "roi_at_110": -0.045,
-     "by_season": {
-      "2026": {
-       "won": 40,
-       "lost": 42,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 2,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.89
-    },
-    {
-     "gap": "8-10",
-     "won": 20,
-     "lost": 23,
-     "push": 0,
-     "stated_cover": 0.732,
-     "actual_cover": 0.465,
-     "ci95": [
-      0.316,
-      0.614
-     ],
-     "roi_at_110": -0.112,
-     "by_season": {
-      "2026": {
-       "won": 20,
-       "lost": 22,
-       "push": 0
-      },
-      "2027": {
-       "won": 0,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.98
-    }
-   ]
+   "sd_used": 13.976
   },
   {
-   "label": "+ regulars who sat out the previous game",
-   "games": 1055,
-   "miss_leo": 11.29,
-   "miss_line": 11.04,
-   "brier_leo": 0.2004,
-   "brier_market": 0.1948,
-   "winner_leo": 0.697,
-   "winner_market": 0.693,
+   "label": "v2.1 baseline (exact outs)",
+   "games": 1268,
+   "miss_leo": 11.083,
+   "miss_line": 10.978,
+   "brier_leo": 0.1991,
+   "brier_market": 0.1962,
+   "winner_leo": 0.699,
+   "winner_market": 0.692,
    "spread": [
     {
      "edge_pts": 0,
-     "won": 537,
-     "lost": 518,
+     "won": 647,
+     "lost": 621,
      "push": 0,
-     "pct": 0.509,
-     "roi_at_110": -0.028
+     "pct": 0.51,
+     "roi_at_110": -0.026
     },
     {
      "edge_pts": 2,
-     "won": 303,
-     "lost": 277,
+     "won": 314,
+     "lost": 287,
      "push": 0,
      "pct": 0.522,
      "roi_at_110": -0.003
     },
     {
      "edge_pts": 3,
-     "won": 222,
-     "lost": 188,
+     "won": 196,
+     "lost": 157,
      "push": 0,
-     "pct": 0.541,
-     "roi_at_110": 0.034
+     "pct": 0.555,
+     "roi_at_110": 0.06
     },
     {
      "edge_pts": 4,
-     "won": 144,
-     "lost": 126,
+     "won": 108,
+     "lost": 85,
      "push": 0,
-     "pct": 0.533,
-     "roi_at_110": 0.018
-    },
-    {
-     "edge_pts": 5,
-     "won": 96,
-     "lost": 74,
-     "push": 0,
-     "pct": 0.565,
-     "roi_at_110": 0.078
-    },
-    {
-     "edge_pts": 6,
-     "won": 61,
-     "lost": 38,
-     "push": 0,
-     "pct": 0.616,
-     "roi_at_110": 0.176
+     "pct": 0.56,
+     "roi_at_110": 0.068
     }
    ],
    "moneyline": [
     {
+     "edge": 0.03,
+     "bets": 255,
+     "won": 127,
+     "units": 4.88,
+     "roi": 0.019
+    },
+    {
      "edge": 0.05,
-     "bets": 561,
-     "won": 244,
-     "roi": -0.044
+     "bets": 177,
+     "won": 85,
+     "units": -2.83,
+     "roi": -0.016
     },
     {
      "edge": 0.08,
-     "bets": 358,
-     "won": 139,
-     "roi": -0.082
-    },
-    {
-     "edge": 0.1,
-     "bets": 263,
-     "won": 105,
-     "roi": -0.016
+     "bets": 97,
+     "won": 50,
+     "units": 9.84,
+     "roi": 0.101
     }
    ],
-   "sd_used": 13.97,
-   "lean_buckets": [
-    {
-     "gap": "4+",
-     "won": 144,
-     "lost": 126,
-     "push": 0,
-     "stated_cover": 0.665,
-     "actual_cover": 0.533,
-     "ci95": [
-      0.474,
-      0.593
-     ],
-     "roi_at_110": 0.018,
-     "by_season": {
-      "2026": {
-       "won": 136,
-       "lost": 113,
-       "push": 0
-      },
-      "2027": {
-       "won": 8,
-       "lost": 13,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.87
-    },
-    {
-     "gap": "6+",
-     "won": 61,
-     "lost": 38,
-     "push": 0,
-     "stated_cover": 0.712,
-     "actual_cover": 0.616,
-     "ci95": [
-      0.52,
-      0.712
-     ],
-     "roi_at_110": 0.176,
-     "by_season": {
-      "2026": {
-       "won": 57,
-       "lost": 35,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 3,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.89
-    },
-    {
-     "gap": "7+",
-     "won": 33,
-     "lost": 24,
-     "push": 0,
-     "stated_cover": 0.735,
-     "actual_cover": 0.579,
-     "ci95": [
-      0.451,
-      0.707
-     ],
-     "roi_at_110": 0.105,
-     "by_season": {
-      "2026": {
-       "won": 32,
-       "lost": 23,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.95
-    },
-    {
-     "gap": "8+",
-     "won": 19,
-     "lost": 10,
-     "push": 0,
-     "stated_cover": 0.764,
-     "actual_cover": 0.655,
-     "ci95": [
-      0.482,
-      0.828
-     ],
-     "roi_at_110": 0.251,
-     "by_season": {
-      "2026": {
-       "won": 19,
-       "lost": 9,
-       "push": 0
-      },
-      "2027": {
-       "won": 0,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.97
-    },
-    {
-     "gap": "10+",
-     "won": 6,
-     "lost": 5,
-     "push": 0,
-     "stated_cover": 0.806,
-     "actual_cover": 0.545,
-     "ci95": [
-      0.251,
-      0.84
-     ],
-     "roi_at_110": 0.041,
-     "by_season": {
-      "2026": {
-       "won": 6,
-       "lost": 4,
-       "push": 0
-      },
-      "2027": {
-       "won": 0,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.91
-    },
-    {
-     "gap": "4-6",
-     "won": 83,
-     "lost": 88,
-     "push": 0,
-     "stated_cover": 0.638,
-     "actual_cover": 0.485,
-     "ci95": [
-      0.41,
-      0.56
-     ],
-     "roi_at_110": -0.073,
-     "by_season": {
-      "2026": {
-       "won": 79,
-       "lost": 78,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 10,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.87
-    },
-    {
-     "gap": "6-8",
-     "won": 42,
-     "lost": 28,
-     "push": 0,
-     "stated_cover": 0.691,
-     "actual_cover": 0.6,
-     "ci95": [
-      0.485,
-      0.715
-     ],
-     "roi_at_110": 0.145,
-     "by_season": {
-      "2026": {
-       "won": 38,
-       "lost": 26,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 2,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.86
-    },
-    {
-     "gap": "8-10",
-     "won": 13,
-     "lost": 5,
-     "push": 0,
-     "stated_cover": 0.738,
-     "actual_cover": 0.722,
-     "ci95": [
-      0.515,
-      0.929
-     ],
-     "roi_at_110": 0.379,
-     "by_season": {
-      "2026": {
-       "won": 13,
-       "lost": 5,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 1
-    }
-   ]
+   "sd_used": 13.774
   },
   {
-   "label": "+ exactly who sat out (training input, upper limit)",
-   "games": 1055,
-   "miss_leo": 11.09,
-   "miss_line": 11.04,
-   "brier_leo": 0.1971,
-   "brier_market": 0.1948,
-   "winner_leo": 0.697,
-   "winner_market": 0.693,
+   "label": "v3 book-lag model (exact outs)",
+   "games": 1268,
+   "miss_leo": 11.035,
+   "miss_line": 10.978,
+   "brier_leo": 0.1975,
+   "brier_market": 0.1962,
+   "winner_leo": 0.701,
+   "winner_market": 0.692,
    "spread": [
     {
      "edge_pts": 0,
-     "won": 550,
-     "lost": 505,
+     "won": 661,
+     "lost": 607,
      "push": 0,
      "pct": 0.521,
      "roi_at_110": -0.005
     },
     {
      "edge_pts": 2,
-     "won": 283,
-     "lost": 241,
+     "won": 293,
+     "lost": 240,
      "push": 0,
-     "pct": 0.54,
-     "roi_at_110": 0.031
+     "pct": 0.55,
+     "roi_at_110": 0.049
     },
     {
      "edge_pts": 3,
-     "won": 184,
-     "lost": 133,
+     "won": 161,
+     "lost": 138,
      "push": 0,
-     "pct": 0.58,
-     "roi_at_110": 0.108
+     "pct": 0.538,
+     "roi_at_110": 0.028
     },
     {
      "edge_pts": 4,
-     "won": 105,
-     "lost": 77,
+     "won": 81,
+     "lost": 75,
      "push": 0,
-     "pct": 0.577,
-     "roi_at_110": 0.101
-    },
-    {
-     "edge_pts": 5,
-     "won": 63,
-     "lost": 46,
-     "push": 0,
-     "pct": 0.578,
-     "roi_at_110": 0.103
-    },
-    {
-     "edge_pts": 6,
-     "won": 39,
-     "lost": 24,
-     "push": 0,
-     "pct": 0.619,
-     "roi_at_110": 0.182
+     "pct": 0.519,
+     "roi_at_110": -0.009
     }
    ],
    "moneyline": [
     {
+     "edge": 0.03,
+     "bets": 217,
+     "won": 112,
+     "units": 19.16,
+     "roi": 0.088
+    },
+    {
      "edge": 0.05,
-     "bets": 490,
-     "won": 225,
-     "roi": 0.009
+     "bets": 144,
+     "won": 76,
+     "units": 17.03,
+     "roi": 0.118
     },
     {
      "edge": 0.08,
-     "bets": 273,
-     "won": 115,
-     "roi": -0.011
-    },
-    {
-     "edge": 0.1,
-     "bets": 169,
-     "won": 69,
-     "roi": 0.016
+     "bets": 75,
+     "won": 36,
+     "units": 4.12,
+     "roi": 0.055
     }
    ],
-   "sd_used": 13.846,
-   "lean_buckets": [
-    {
-     "gap": "4+",
-     "won": 105,
-     "lost": 77,
-     "push": 0,
-     "stated_cover": 0.659,
-     "actual_cover": 0.577,
-     "ci95": [
-      0.505,
-      0.649
-     ],
-     "roi_at_110": 0.101,
-     "by_season": {
-      "2026": {
-       "won": 96,
-       "lost": 62,
-       "push": 0
-      },
-      "2027": {
-       "won": 9,
-       "lost": 15,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.82
-    },
-    {
-     "gap": "6+",
-     "won": 39,
-     "lost": 24,
-     "push": 0,
-     "stated_cover": 0.701,
-     "actual_cover": 0.619,
-     "ci95": [
-      0.499,
-      0.739
-     ],
-     "roi_at_110": 0.182,
-     "by_season": {
-      "2026": {
-       "won": 35,
-       "lost": 20,
-       "push": 0
-      },
-      "2027": {
-       "won": 4,
-       "lost": 4,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.83
-    },
-    {
-     "gap": "7+",
-     "won": 22,
-     "lost": 9,
-     "push": 0,
-     "stated_cover": 0.724,
-     "actual_cover": 0.71,
-     "ci95": [
-      0.55,
-      0.869
-     ],
-     "roi_at_110": 0.355,
-     "by_season": {
-      "2026": {
-       "won": 21,
-       "lost": 8,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.9
-    },
-    {
-     "gap": "8+",
-     "won": 11,
-     "lost": 3,
-     "push": 0,
-     "stated_cover": 0.749,
-     "actual_cover": 0.786,
-     "ci95": [
-      0.571,
-      1.001
-     ],
-     "roi_at_110": 0.5,
-     "by_season": {
-      "2026": {
-       "won": 10,
-       "lost": 2,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.86
-    },
-    {
-     "gap": "10+",
-     "won": 3,
-     "lost": 2,
-     "push": 0,
-     "stated_cover": 0.775,
-     "actual_cover": 0.6,
-     "ci95": [
-      0.171,
-      1.029
-     ],
-     "roi_at_110": 0.145,
-     "by_season": {
-      "2026": {
-       "won": 3,
-       "lost": 1,
-       "push": 0
-      },
-      "2027": {
-       "won": 0,
-       "lost": 1,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.8
-    },
-    {
-     "gap": "4-6",
-     "won": 66,
-     "lost": 53,
-     "push": 0,
-     "stated_cover": 0.637,
-     "actual_cover": 0.555,
-     "ci95": [
-      0.465,
-      0.644
-     ],
-     "roi_at_110": 0.059,
-     "by_season": {
-      "2026": {
-       "won": 61,
-       "lost": 42,
-       "push": 0
-      },
-      "2027": {
-       "won": 5,
-       "lost": 11,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.82
-    },
-    {
-     "gap": "6-8",
-     "won": 28,
-     "lost": 21,
-     "push": 0,
-     "stated_cover": 0.688,
-     "actual_cover": 0.571,
-     "ci95": [
-      0.433,
-      0.71
-     ],
-     "roi_at_110": 0.091,
-     "by_season": {
-      "2026": {
-       "won": 25,
-       "lost": 18,
-       "push": 0
-      },
-      "2027": {
-       "won": 3,
-       "lost": 3,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.82
-    },
-    {
-     "gap": "8-10",
-     "won": 8,
-     "lost": 1,
-     "push": 0,
-     "stated_cover": 0.734,
-     "actual_cover": 0.889,
-     "ci95": [
-      0.684,
-      1.094
-     ],
-     "roi_at_110": 0.697,
-     "by_season": {
-      "2026": {
-       "won": 7,
-       "lost": 1,
-       "push": 0
-      },
-      "2027": {
-       "won": 1,
-       "lost": 0,
-       "push": 0
-      }
-     },
-     "injury_heavy_share": 0.89
-    }
-   ]
+   "sd_used": 13.778
   }
  ],
  "audit": {
-  "variants": {
-   "live_in": {
-    "label": "live-like, in-sample SD",
-    "games": 1055,
-    "miss": 11.29,
-    "brier": 0.2004,
-    "winners": 0.697,
-    "sd": 13.97
-   },
-   "live_oos": {
-    "label": "live-like, walk-forward SD",
-    "games": 1055,
-    "miss": 11.29,
-    "brier": 0.2004,
-    "winners": 0.697,
-    "sd": 13.944
-   },
-   "exact_in": {
-    "label": "exact, in-sample SD",
-    "games": 1055,
-    "miss": 11.09,
-    "brier": 0.1971,
-    "winners": 0.697,
-    "sd": 13.846
-   },
-   "exact_oos": {
-    "label": "exact, walk-forward SD",
-    "games": 1055,
-    "miss": 11.09,
-    "brier": 0.1971,
-    "winners": 0.697,
-    "sd": 13.794
-   },
-   "livef_oos": {
-    "label": "live-like + prior-season fallback",
-    "games": 1055,
-    "miss": 11.29,
-    "brier": 0.2002,
-    "winners": 0.695,
-    "sd": 13.929
-   },
-   "exactf_oos": {
-    "label": "exact + prior-season fallback",
-    "games": 1055,
-    "miss": 11.09,
-    "brier": 0.1969,
-    "winners": 0.702,
-    "sd": 13.774
-   },
-   "live_h32a": {
-    "label": "live-like H32 0.75 after 5+, 0.5 after 10+",
-    "games": 1055,
-    "miss": 11.32,
-    "brier": 0.2009,
-    "winners": 0.707,
-    "sd": 13.974
-   },
-   "exact_h32a": {
-    "label": "exact H32 0.75 after 5+, 0.5 after 10+",
-    "games": 1055,
-    "miss": 11.11,
-    "brier": 0.1974,
-    "winners": 0.706,
-    "sd": 13.81
-   },
-   "live_h32b": {
-    "label": "live-like H32 0.5 after 5+, 0.25 after 10+",
-    "games": 1055,
-    "miss": 11.36,
-    "brier": 0.2016,
-    "winners": 0.7,
-    "sd": 14.015
-   },
-   "exact_h32b": {
-    "label": "exact H32 0.5 after 5+, 0.25 after 10+",
-    "games": 1055,
-    "miss": 11.17,
-    "brier": 0.1982,
-    "winners": 0.706,
-    "sd": 13.855
-   }
-  },
-  "calibration": {
-   "live_in": [
-    {
-     "bucket": "50-60%",
-     "games": 357,
-     "stated": 0.549,
-     "won": 0.58
-    },
-    {
-     "bucket": "60-70%",
-     "games": 263,
-     "stated": 0.649,
-     "won": 0.677
-    },
-    {
-     "bucket": "70-100%",
-     "games": 435,
-     "stated": 0.799,
-     "won": 0.805
-    }
-   ],
-   "live_oos": [
-    {
-     "bucket": "50-60%",
-     "games": 354,
-     "stated": 0.548,
-     "won": 0.579
-    },
-    {
-     "bucket": "60-70%",
-     "games": 264,
-     "stated": 0.649,
-     "won": 0.674
-    },
-    {
-     "bucket": "70-100%",
-     "games": 437,
-     "stated": 0.8,
-     "won": 0.805
-    }
-   ],
-   "exact_in": [
-    {
-     "bucket": "50-60%",
-     "games": 317,
-     "stated": 0.549,
-     "won": 0.558
-    },
-    {
-     "bucket": "60-70%",
-     "games": 296,
-     "stated": 0.648,
-     "won": 0.686
-    },
-    {
-     "bucket": "70-100%",
-     "games": 442,
-     "stated": 0.803,
-     "won": 0.803
-    }
-   ],
-   "exact_oos": [
-    {
-     "bucket": "50-60%",
-     "games": 316,
-     "stated": 0.55,
-     "won": 0.56
-    },
-    {
-     "bucket": "60-70%",
-     "games": 293,
-     "stated": 0.648,
-     "won": 0.679
-    },
-    {
-     "bucket": "70-100%",
-     "games": 446,
-     "stated": 0.804,
-     "won": 0.805
-    }
-   ]
-  },
-  "pick_rules": [
+  "calibration": [
    {
-    "rule": "today: 60%+, better than -230",
-    "picks": 202,
-    "won": 126,
-    "lost": 76,
-    "win_pct": 0.624,
-    "breakeven": 0.611,
-    "units": 8.2,
-    "noise": 12.6,
-    "roi": 0.041,
-    "season_2026": 12.39,
-    "season_2027": -4.19
+    "bucket": "50-60%",
+    "games": 405,
+    "stated": 0.548,
+    "won": 0.578
    },
    {
-    "rule": "60%+, better than -230, edge 4+ pts",
-    "picks": 134,
-    "won": 79,
-    "lost": 55,
-    "win_pct": 0.59,
-    "breakeven": 0.587,
-    "units": 5.29,
-    "noise": 11.2,
-    "roi": 0.039,
-    "season_2026": 10.67,
-    "season_2027": -5.38
+    "bucket": "60-70%",
+    "games": 367,
+    "stated": 0.648,
+    "won": 0.687
    },
    {
-    "rule": "60%+, better than -230, edge 5+ pts",
-    "picks": 126,
-    "won": 73,
-    "lost": 53,
-    "win_pct": 0.579,
-    "breakeven": 0.582,
-    "units": 4.1,
-    "noise": 11,
-    "roi": 0.033,
-    "season_2026": 8.49,
-    "season_2027": -4.38
-   },
-   {
-    "rule": "60%+, better than -230, edge 6+ pts",
-    "picks": 117,
-    "won": 70,
-    "lost": 47,
-    "win_pct": 0.598,
-    "breakeven": 0.578,
-    "units": 8.35,
-    "noise": 10.7,
-    "roi": 0.071,
-    "season_2026": 12.73,
-    "season_2027": -4.38
-   },
-   {
-    "rule": "60%+, better than -165",
-    "picks": 92,
-    "won": 54,
-    "lost": 38,
-    "win_pct": 0.587,
-    "breakeven": 0.548,
-    "units": 10.29,
-    "noise": 10.1,
-    "roi": 0.112,
-    "season_2026": 12.54,
-    "season_2027": -2.25
-   },
-   {
-    "rule": "60%+, better than -165, edge 4+ pts",
-    "picks": 84,
-    "won": 50,
-    "lost": 34,
-    "win_pct": 0.595,
-    "breakeven": 0.541,
-    "units": 11.74,
-    "noise": 9.8,
-    "roi": 0.14,
-    "season_2026": 14.66,
-    "season_2027": -2.92
-   },
-   {
-    "rule": "60%+, better than -165, edge 5+ pts",
-    "picks": 83,
-    "won": 49,
-    "lost": 34,
-    "win_pct": 0.59,
-    "breakeven": 0.541,
-    "units": 11.09,
-    "noise": 9.7,
-    "roi": 0.134,
-    "season_2026": 14.01,
-    "season_2027": -2.92
-   },
-   {
-    "rule": "60%+, better than -165, edge 6+ pts",
-    "picks": 80,
-    "won": 48,
-    "lost": 32,
-    "win_pct": 0.6,
-    "breakeven": 0.539,
-    "units": 12.39,
-    "noise": 9.6,
-    "roi": 0.155,
-    "season_2026": 15.31,
-    "season_2027": -2.92
-   },
-   {
-    "rule": "60%+, better than -150",
-    "picks": 69,
-    "won": 40,
-    "lost": 29,
-    "win_pct": 0.58,
-    "breakeven": 0.526,
-    "units": 10.48,
-    "noise": 9.3,
-    "roi": 0.152,
-    "season_2026": 11.73,
-    "season_2027": -1.25
-   },
-   {
-    "rule": "60%+, better than -150, edge 4+ pts",
-    "picks": 68,
-    "won": 39,
-    "lost": 29,
-    "win_pct": 0.574,
-    "breakeven": 0.525,
-    "units": 9.81,
-    "noise": 9.3,
-    "roi": 0.144,
-    "season_2026": 11.73,
-    "season_2027": -1.92
-   },
-   {
-    "rule": "60%+, better than -150, edge 5+ pts",
-    "picks": 68,
-    "won": 39,
-    "lost": 29,
-    "win_pct": 0.574,
-    "breakeven": 0.525,
-    "units": 9.81,
-    "noise": 9.3,
-    "roi": 0.144,
-    "season_2026": 11.73,
-    "season_2027": -1.92
-   },
-   {
-    "rule": "60%+, better than -150, edge 6+ pts",
-    "picks": 66,
-    "won": 38,
-    "lost": 28,
-    "win_pct": 0.576,
-    "breakeven": 0.523,
-    "units": 10.1,
-    "noise": 9.2,
-    "roi": 0.153,
-    "season_2026": 12.03,
-    "season_2027": -1.92
+    "bucket": "70-100%",
+    "games": 496,
+    "stated": 0.802,
+    "won": 0.813
    }
   ]
  }

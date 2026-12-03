@@ -122,6 +122,12 @@ function why(g, opts = {}) {
     const hurt = P.missing_players > 0 ? A : H;
     add("missing_players", P.missing_players, `Injuries: ${hurt} is missing more, ${f1(P.missing_players)} pts toward ${toward(P.missing_players)}`, `${hurt} missing more players (+${f1(P.missing_players)} ${toward(P.missing_players)})`);
   }
+  if (P.active_lineup) add("active_lineup", P.active_lineup, `Active rotation: ${toward(P.active_lineup)}'s healthy lineup grades ${f1(P.active_lineup)} pts stronger on BPM/plus-minus`, `${toward(P.active_lineup)} active lineup (+${f1(P.active_lineup)})`);
+  if (P.jet_lag) add("jet_lag", P.jet_lag, `Jet lag: timezone travel favors ${toward(P.jet_lag)} by ${f1(P.jet_lag)} pts`, `jet lag (+${f1(P.jet_lag)} ${toward(P.jet_lag)})`);
+  if (P.workload) add("workload", P.workload, `Starter workload: recent minutes load favors ${toward(P.workload)} by ${f1(P.workload)} pts`, `workload (+${f1(P.workload)} ${toward(P.workload)})`);
+  if (P.blowout_rest) add("blowout_rest", P.blowout_rest, `Fresh legs: coming off a blowout win adds ${f1(P.blowout_rest)} pts toward ${toward(P.blowout_rest)}`, `fresh legs (+${f1(P.blowout_rest)} ${toward(P.blowout_rest)})`);
+  if (P.rebounding) add("rebounding", P.rebounding, `Offensive glass: rebounding rate favors ${toward(P.rebounding)} by ${f1(P.rebounding)} pts`, `rebounding (+${f1(P.rebounding)} ${toward(P.rebounding)})`);
+  if (P.free_throws) add("free_throws", P.free_throws, `Free-throw rate: physicality edge adds ${f1(P.free_throws)} pts toward ${toward(P.free_throws)}`, `free throws (+${f1(P.free_throws)} ${toward(P.free_throws)})`);
   out.drivers.sort((a, b) => Math.abs(b.pts) - Math.abs(a.pts));
 
   // What an uncertain player would do to the number, both ways.

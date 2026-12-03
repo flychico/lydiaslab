@@ -87,7 +87,7 @@ async function latestCard(){
 
 
 let M0=null,SET={},GAMES=[],RES={},LAST=null;
-const DEF=()=>({hc:M0.coef.intercept,rt:M0.coef.rating_diff,b2b:-M0.coef.b2b_d,rest:M0.coef.rest_d,lost:-M0.coef.lost_d,dtd:M0.status_weight["day-to-day"],lean:M0.lean_edge_pts});
+const DEF=()=>({hc:M0.coef.intercept,rt:M0.coef.rating_diff,b2b:-M0.coef.b2b_d,rest:M0.coef.rest_d||0,lost:-M0.coef.lost_d,dtd:M0.status_weight["day-to-day"],lean:M0.lean_edge_pts});
 const SL=[["hc","Home court",0,5,0.1,"Points for playing at home."],["rt","Team ratings weight",0,1.5,0.01,"How much of the rating gap counts. Leo fits 0.94."],
   ["b2b","Back to back",0,5,0.1,"Points a team loses on the second night of a back to back."],["rest","Rest per day",-1,1,0.01,"Points per extra day of rest, up to 4."],
   ["lost","Missing players",0,0.5,0.01,"Points per unit of player value missing."],["dtd","Day to day weight",0,1,0.05,"How much a day to day regular counts as missing. Leo uses 0.4."],

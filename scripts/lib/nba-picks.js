@@ -26,13 +26,21 @@
 (function () {
 'use strict';
 
-const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01";
+const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03";
+const V3_MIN_EDGE = 0.03, V3_MIN_PRICE = -180, V3_MAX_PRICE = 180;
 const PRICE_LIMIT = -230, LEGACY_PRICE_LIMIT = -230, NOV30_PRICE_LIMIT = -165, PRICE_LIMIT_FROM = "2026-11-30", TRACK_FROM = "2026-11-02", LEANS_UNTIL = "2026-11-10";
+const isV3Rule = date => !date || String(date).slice(0, 10) >= RULE_V3_FROM;
 const pickProbFor = date => (date && String(date).slice(0, 10) < RULE_V2_FROM) ? LEGACY_PICK_P : PICK_P;
 const priceLimitFor = date => {
   const d = date ? String(date).slice(0, 10) : "";
+  if (isV3Rule(d)) return V3_MIN_PRICE;
   if (d >= PRICE_LIMIT_FROM && d < RULE_V2_FROM) return NOV30_PRICE_LIMIT;
   return PRICE_LIMIT;
+};
+const ruleSummaryFor = date => {
+  const d = date ? String(date).slice(0, 10) : "";
+  if (isV3Rule(d)) return `+${Math.round(V3_MIN_EDGE * 100)}% edge vs DK, ${V3_MIN_PRICE} to +${V3_MAX_PRICE} (favs & dogs)`;
+  return `${Math.round(pickProbFor(d) * 100)}%+, better than ${priceLimitFor(d)}`;
 };
 /** Monday pause ran 2026-11-17 through 2026-11-30; lifted effective 2026-12-01 alongside the 65%+ bar. */
 const NO_MONDAY_FROM = "2026-11-17", NO_MONDAY_UNTIL = "2026-11-30";
@@ -43,6 +51,7 @@ const noPickDay = date => {
 /** Leans were recorded for games through LEANS_UNTIL and not after. */
 const leansOn = date => !!date && String(date).slice(0, 10) <= LEANS_UNTIL;
 const num = v => v === "" || v == null || !Number.isFinite(+v) || +v === 0 ? null : +v;
+const imp = p => p < 0 ? -p / (-p + 100) : 100 / (p + 100);
 
 /** Units for one 1-unit bet: result "win" | "loss" | "push", American price. */
 function payout(price) { return price < 0 ? 100 / -price : price / 100; }
@@ -53,12 +62,33 @@ function units(result, price) {
 
 /**
  * pick({ p_home, home_ml, away_ml, home, away, date })
- *   -> null when no side reaches pickProbFor(date) (65%+ from 2026-12-01; 60%+ prior)
- *   -> { side, team, p, price, ok, why }   ok = a tracked Leo Pick
+ *   - From 2026-12-03 (v3): checks BOTH sides (favorites & underdogs). Fires when
+ *     Leo beats the DraftKings implied probability by >= +3.0% at a price between
+ *     -180 and +180 (zero heavy chalk, real +EV edge only).
+ *   - 2026-12-01..02 (v2): 65%+ win chance, price better than -230.
+ *   - Prior to 2026-12-01 (v1): 60%+ win chance, price better than -230 (-165 on Nov 30).
  */
 function pick(x) {
   const ph = num(x.p_home);
   if (ph == null) return null;
+  if (isV3Rule(x.date)) {
+    const hml = num(x.home_ml), aml = num(x.away_ml);
+    if (hml == null || aml == null) return null;
+    const cands = [
+      { side: "home", team: x.home, p: ph, price: hml, edge: ph - imp(hml) },
+      { side: "away", team: x.away, p: 1 - ph, price: aml, edge: (1 - ph) - imp(aml) }
+    ].sort((a, b) => b.edge - a.edge);
+    const best = cands[0];
+    if (best.edge < V3_MIN_EDGE) {
+      return best.edge >= V3_MIN_EDGE - 0.01
+        ? { ...best, ok: false, why: `edge +${(best.edge * 100).toFixed(1)}%, under +${Math.round(V3_MIN_EDGE * 100)}%`, under: true, v3: true }
+        : null;
+    }
+    if (best.price < V3_MIN_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, steeper than ${V3_MIN_PRICE}`, v3: true };
+    if (best.price > V3_MAX_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, longer than +${V3_MAX_PRICE}`, v3: true };
+    if (noPickDay(x.date)) return { ...best, ok: false, why: "no Leo Picks on Mondays", monday: true, v3: true };
+    return { ...best, ok: true, why: "", v3: true };
+  }
   const minP = pickProbFor(x.date), barPct = Math.round(minP * 100);
   const side = ph >= 0.5 ? "home" : "away", p = side === "home" ? ph : 1 - ph;
   // Just under the bar (rounds to barPct% on the card): say so, with the exact chance (DEC-20261102-31).
@@ -86,14 +116,17 @@ function pickText(g) {
   if (!pk) return null;
   if (pk.early) return { ok: false, badge: "", line: "Early read: Leo's numbers can still move with the injury report. Leo Picks come with the graded card, after the 5pm ET injury report on game day." };
   const pct = Math.round(pk.p * 100) + "%";
+  const v3 = pk.v3 || isV3Rule(g && g.date);
+  const edgeTxt = pk.edge != null ? `, +${(pk.edge * 100).toFixed(1)}% edge vs DK` : "";
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
-  if (pk.under || pk.p < minP) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${(pk.p * 100).toFixed(1)}%, just under the ${barPct}% bar.` };
   if (pk.monday) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but Leo makes no picks on Mondays.` };
   if (pk.gate) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${String(pk.why || "").replace(/^pick safety gate: /, "")}, which Leo's number may not count. Leo skips it.` };
   if (pk.held) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but it depends on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so Leo skips it.` };
   if (pk.ok) return { ok: true, badge: `Pick ${pk.team} ${fmtPrice(pk.price)}`,
-    line: `Leo Pick: ${pk.team} to win at ${fmtPrice(pk.price)} (Leo ${pct}). Tracked in units, not a bet.` };
+    line: `Leo Pick: ${pk.team} to win at ${fmtPrice(pk.price)} (Leo ${pct}${edgeTxt}). Tracked in units, not a bet.` };
+  if (v3) return { ok: false, badge: "", line: `No pick: ${pk.team} ${fmtPrice(pk.price)} (Leo ${pct}) — ${pk.why || "no +3% value edge"}.` };
+  if (pk.under || pk.p < minP) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${(pk.p * 100).toFixed(1)}%, just under the ${barPct}% bar.` };
   return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${pk.price == null ? "there is no moneyline yet" : `the price is ${fmtPrice(pk.price)}, ${limit} or dearer`}.` };
 }
 
@@ -103,21 +136,24 @@ function pickText(g) {
  */
 function callBox(g) {
   const L = g.leo || {}, pk = (L.pick !== undefined) ? L.pick : pickForGame(g);
+  const v3 = (pk && pk.v3) || isV3Rule(g && g.date);
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
-  if (pk && pk.ok) return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: "Leo Pick, to win" };
-  let why = `Under ${barPct}%, close to DraftKings`;
+  if (pk && pk.ok) {
+    const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge vs DK` : "Leo Pick, to win";
+    return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
+  }
+  let why = v3 ? "No +3% edge in -180..+180" : `Under ${barPct}%, close to DraftKings`;
   if (pk && pk.early) return { on: false, value: "Early read", sub: "Picks after the 5pm injury report" };
   if (pk && pk.gate) why = "Skipped: key player out";
   else if (pk && pk.held) why = "Skipped: too close to call";
   else if (pk && pk.monday) why = "No Leo Picks on Mondays";
+  else if (v3 && pk && pk.why) why = pk.why;
   else if (pk && (pk.under || pk.p < minP)) why = `${pk.team} ${(pk.p * 100).toFixed(1)}%, under ${barPct}%`;
   else if (pk && pk.price == null) why = "No moneyline yet";
   else if (pk) why = `${fmtPrice(pk.price)} is past ${limit}`;
   return { on: false, value: "No call", sub: why };
 }
-
-const imp = p => p < 0 ? -p / (-p + 100) : 100 / (p + 100);
 
 /**
  * Result of the Leo Pick for one game (DEC-20261102-33).
@@ -163,7 +199,12 @@ function priceMove(g, nowMl) {
     text: `Price: ${fmtPrice(pk.price)} at Leo's read, ${fmtPrice(to)} now${toward === true ? " (moved toward Leo)" : toward === false ? " (moved against Leo)" : " (no real move)"}` };
 }
 
-const api = { PICK_P, LEGACY_PICK_P, RULE_V2_FROM, pickProbFor, PRICE_LIMIT, LEGACY_PRICE_LIMIT, NOV30_PRICE_LIMIT, PRICE_LIMIT_FROM, priceLimitFor, TRACK_FROM, LEANS_UNTIL, NO_MONDAY_FROM, NO_MONDAY_UNTIL, noPickDay, leansOn, payout, units, pick, pickForGame, fmtPrice, pickText, callBox, settle, espnMoneyline, priceMove, imp };
+const api = {
+  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, V3_MIN_EDGE, V3_MIN_PRICE, V3_MAX_PRICE,
+  isV3Rule, pickProbFor, PRICE_LIMIT, LEGACY_PRICE_LIMIT, NOV30_PRICE_LIMIT, PRICE_LIMIT_FROM,
+  priceLimitFor, ruleSummaryFor, TRACK_FROM, LEANS_UNTIL, NO_MONDAY_FROM, NO_MONDAY_UNTIL,
+  noPickDay, leansOn, payout, units, pick, pickForGame, fmtPrice, pickText, callBox, settle, espnMoneyline, priceMove, imp
+};
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NBA_PICKS = api;
 })();
