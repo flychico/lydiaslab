@@ -14,8 +14,8 @@
     "roof": "dome",
     "surface": "matrixturf",
     "div_game": false,
-    "away_moneyline": -121,
-    "home_moneyline": 102,
+    "away_moneyline": -118,
+    "home_moneyline": 100,
     "spread_line": -1.5,
     "total_line": 42.5,
     "away_qb_name": "Patrick Mahomes",
@@ -1137,10 +1137,68 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-03T13:48:35.073Z",
+      "minutes_before_kickoff": 686,
+      "game": {
+        "pick": "LA",
+        "prob": 0.533,
+        "market_prob": 0.48,
+        "price": 100,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "LA",
+            "prob": 0.533,
+            "price": 100,
+            "pass": "LA 53%, under 60%",
+            "short": "under 60%"
+          },
+          "spread": {
+            "call": null,
+            "gap": 4.2,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 49.7,
+            "line": 42.5,
+            "gap": 7.2,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 49.7,
+        "total_line": 42.5,
+        "total_side": null,
+        "proj_spread": 1.7,
+        "spread_line": -1.5,
+        "spread_side": null,
+        "exp_margin": 1.7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.533,
+            "margin": 1.7
+          },
+          "elo": {
+            "home_prob": 0.574,
+            "margin": 2.3
+          },
+          "eff": {
+            "home_prob": 0.564,
+            "margin": 2.1
+          },
+          "ensemble": {
+            "home_prob": 0.557,
+            "margin": 2
+          }
+        }
+      },
       "props": [
         {
           "player": "Patrick Mahomes",
@@ -1319,14 +1377,57 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-03T12:48:58.765Z",
+      "captured_at": "2026-12-03T13:48:47.339Z",
       "away": {
         "team": "KC",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Jalen Royals",
+            "pos": "WR",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Jaylon Moore",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Trey Smith",
+            "pos": "G",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Omarr Norman-Lott",
+            "pos": "DT",
+            "status": "Out",
+            "injury": "Not injury related - personal matter / Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Joshua Ezeudu",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Foot",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Peter Woods",
+            "pos": "DT",
+            "status": "Questionable",
+            "injury": "Neck / Ankle",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Patrick Mahomes",
@@ -1339,12 +1440,6 @@
             "pos": "RB",
             "practice": "Full Participation in Practice",
             "injury": "Groin"
-          },
-          {
-            "player": "Jalen Royals",
-            "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
           },
           {
             "player": "Rashee Rice",
@@ -1365,40 +1460,10 @@
             "injury": "Back"
           },
           {
-            "player": "Jaylon Moore",
-            "pos": "T",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Joshua Ezeudu",
-            "pos": "G",
-            "practice": "Limited Participation in Practice",
-            "injury": "Foot"
-          },
-          {
-            "player": "Trey Smith",
-            "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
             "player": "Khyiris Tonga",
             "pos": "DT",
             "practice": "Full Participation in Practice",
             "injury": "Ankle"
-          },
-          {
-            "player": "Omarr Norman-Lott",
-            "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Not injury related - personal matter / Knee"
-          },
-          {
-            "player": "Peter Woods",
-            "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Neck / Ankle"
           },
           {
             "player": "Nick Bolton",
@@ -1410,8 +1475,16 @@
       },
       "home": {
         "team": "LA",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Coleman Shelton",
+            "pos": "C",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Matthew Stafford",
@@ -1434,19 +1507,13 @@
           {
             "player": "Tyler Higbee",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Chest"
           },
           {
             "player": "Steve Avila",
             "pos": "G",
             "practice": "Full Participation in Practice",
-            "injury": "Hamstring"
-          },
-          {
-            "player": "Coleman Shelton",
-            "pos": "C",
-            "practice": "Did Not Participate In Practice",
             "injury": "Hamstring"
           },
           {
@@ -1470,7 +1537,7 @@
           {
             "player": "Kam Curl",
             "pos": "S",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Toe"
           }
         ]

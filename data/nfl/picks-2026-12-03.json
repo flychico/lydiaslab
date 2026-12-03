@@ -8,7 +8,7 @@
     "kickoff": "20:15",
     "stadium": "SoFi Stadium",
     "week": "13",
-    "model_version": "leo-nflml-v2.1",
+    "model_version": "leo-nflml-v2.2",
     "status": "pass",
     "ml_call": "too_close_to_call",
     "v1_model_prob": 0.539,
@@ -17,12 +17,13 @@
     "home_qb_source": "depth_chart",
     "away_qb_source": "depth_chart",
     "ml_inputs": {
-      "qb_diff": -0.3959115984681141,
+      "qb_diff": -0.39590129753178704,
       "off_diff": -0.1941894928964364,
-      "def_diff": 0.37807784813779144,
+      "def_diff": 0.37807784813779166,
+      "injr_all_d": -0.749,
       "h2h_edge": 0,
       "h2h_repeat": 0,
-      "home_prob": 0.5164276260130269
+      "home_prob": 0.5334783186324994
     },
     "home_qb_rating": 68.8,
     "away_qb_rating": 74.7,
@@ -33,23 +34,39 @@
       "games": 0
     },
     "pick": "LA",
-    "model_prob": 0.516,
-    "market_prob": 0.457,
-    "edge": 0.059,
-    "price": 110,
+    "model_prob": 0.533,
+    "market_prob": 0.48,
+    "edge": 0.053,
+    "price": 100,
     "value_side": "LA",
     "value_side_differs": false,
-    "exp_margin": 1.2,
-    "raw_model_prob": 0.516,
+    "exp_margin": 1.7,
+    "raw_model_prob": 0.533,
     "model_flagged": false,
     "margin_model": "leo-nflmargin-v2.1",
     "v1_exp_margin": 1.3,
-    "home_out_beyond_qb": [],
-    "away_out_beyond_qb": [],
-    "shadow_ml_injury_home_prob": 0.515,
+    "home_out_beyond_qb": [
+      {
+        "name": "Coleman Shelton",
+        "status": "Out",
+        "share": 0.89
+      }
+    ],
+    "away_out_beyond_qb": [
+      {
+        "name": "Trey Smith",
+        "status": "Out",
+        "share": 0.85
+      },
+      {
+        "name": "Jaylon Moore",
+        "status": "Out",
+        "share": 0.79
+      }
+    ],
     "model_weight": 1,
-    "raw_disagreement": 0.059,
-    "spread_line": -2.5,
+    "raw_disagreement": 0.053,
+    "spread_line": -1.5,
     "total_line": 42.5,
     "h2h": {
       "home_attack": 0.037,
@@ -94,25 +111,25 @@
     "home_exp_points": 25.2,
     "spread_status": "pass",
     "spread_side": null,
-    "proj_spread": 1.2,
-    "spread_edge": 3.7,
-    "cover_prob": 0.611,
+    "proj_spread": 1.7,
+    "spread_edge": 3.2,
+    "cover_prob": 0.597,
     "away_rating": 7.5,
     "home_rating": 6.8,
-    "away_ml": -130,
-    "home_ml": 110,
+    "away_ml": -118,
+    "home_ml": 100,
     "calls": {
       "ml": {
         "call": null,
         "team": "LA",
-        "prob": 0.516,
-        "price": 110,
-        "pass": "LA 52%, under 60%",
+        "prob": 0.533,
+        "price": 100,
+        "pass": "LA 53%, under 60%",
         "short": "under 60%"
       },
       "spread": {
         "call": null,
-        "gap": 3.7,
+        "gap": 4.2,
         "pass": "No spread call from Tuesday's read: too far from the line",
         "short": "too far from the line"
       },
@@ -132,11 +149,11 @@
     "elo_margin": 2.3,
     "eff_home_prob": 0.564,
     "eff_margin": 2.1,
-    "ens_home_prob": 0.551,
-    "ens_margin": 1.9,
+    "ens_home_prob": 0.557,
+    "ens_margin": 2,
     "ens_pick": "LA",
-    "ens_prob": 0.551,
-    "ens_price": 110,
+    "ens_prob": 0.557,
+    "ens_price": 100,
     "spread_lock_status": "none",
     "spread_lock_side": "",
     "spread_lock_line": -2.5,
