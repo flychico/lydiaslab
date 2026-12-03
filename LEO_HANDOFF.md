@@ -48,6 +48,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-02 (Wed, 8:20pm ET) — Antigravity · Added `?d=MMDD` / `?w=<week>` Cache-Busters to Workbench "Copy Post" Buttons
+- **Why (Lynold, 2026-12-02):** Used the "Copy Post" button on `/nba/tools/player-props/` and X rendered the stale cached generic cream `leo-card.png` instead of today's `nba-props-2026-12-02.jpg` share card, because `buildPostText()` copied the bare URL without `?d=MMDD`.
+- **Changes (`nba/tools/player-props/index.html`, `scripts/build-nfl-td-page.js`, rebuilt `nfl/anytime-touchdowns/`):**
+  - Appended `?d=${MM}${DD}` (from `FEED.date`, e.g., `?d=1202`) to the copied URL in `nba/tools/player-props/index.html` (`buildPostText()`).
+  - Appended `?w=${week}` (e.g., `?w=13`) to the copied URL in `scripts/build-nfl-td-page.js` (`buildPostText()`) and rebuilt all NFL TD pages (`2026-week-12`, `2026-week-13`, `2026-week-14`, and `/nfl/anytime-touchdowns/`).
+- **Open:** none.
+
 ### 2026-12-02 (Wed, 7:50pm ET) — Claude (Leo Manager) · Open decisions cleared: NFL win chance v2.2 with injuries, NBA model renamed v2.1, free card box near the top of five pages, Search Console task back on
 - **Why (Lynold, 2026-12-02):** asked "are you sure these are still open items?" about OD-12 to OD-16. OD-12 (Nov 29 overnight push) and OD-13 (matchups hub) were already settled and are closed. He chose the recommendation on the rest: OD-15 "Build v2.2", OD-12b "Rename to v2.1", OD-14 "Box near the top", OD-16 "On + priority first".
 - **Changes:**

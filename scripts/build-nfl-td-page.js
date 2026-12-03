@@ -444,7 +444,7 @@ function buildPostText(p){
   var tp=fmtTouchPlain(p);if(tp)stats.push(tp);
   if(stats.length)lines.push(stats.join(" · "));
   if(r.valid)lines.push("$"+r.stake.toFixed(0)+" at "+fmtAm(r.odds)+" pays $"+r.payout.toFixed(2)+" (+$"+r.profit.toFixed(2)+" profit)");
-  lines.push("Full Week slate + payout calculator: https://ndhorizon.com/nfl/anytime-touchdowns/");
+  lines.push("Full Week ${(games[0] && games[0].m && games[0].m.week) ? games[0].m.week + " " : ""}slate + payout calculator: https://ndhorizon.com/nfl/anytime-touchdowns/${(games[0] && games[0].m && games[0].m.week) ? "?w=" + games[0].m.week : ""}");
   return lines.join("\\n\\n");
 }
 function saveSharePng(p){

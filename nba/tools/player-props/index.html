@@ -4824,12 +4824,13 @@ renderFooter();
     const vals = (c.p.log || []).map(r => statVal(r, c.mk));
     const l10 = vals.slice(-10);
     const l10Hit = l10.length ? l10.filter(v => drawer.side === "over" ? v > c.line : v < c.line).length : 0;
+    const dTag = FEED && FEED.date ? `?d=${String(FEED.date).slice(5).replace("-", "")}` : "";
     const lines = [
       `${c.p.player} (${c.p.team} ${c.p.home ? "vs" : "@"} ${c.p.opp}) — ${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.mk]} (${c.valid ? fmtOdd(c.odds) : ""})`,
       `Leo projection: ${fmt1(c.m.proj)} ${MK_SHORT[c.mk]} (${fmt1(c.p.minutes)} proj min) · Est. ${Math.round(c.modelP * 100)}% (fair ${Odds.fmtAm(c.fairAm)})`,
       `L5 avg: ${fmt1(c.m.l5_avg)} · Season avg: ${fmt1(c.m.season_avg)} · Hit ${l10Hit}/${l10.length} of last ${l10.length}`,
       c.valid ? `$${c.stake.toFixed(0)} at ${fmtOdd(c.odds)} pays $${c.payout.toFixed(2)} (+$${c.profit.toFixed(2)} profit)` : "",
-      `Full NBA Props Workbench + game logs: https://ndhorizon.com/nba/tools/player-props/`
+      `Full NBA Props Workbench + game logs: https://ndhorizon.com/nba/tools/player-props/${dTag}`
     ].filter(Boolean);
     return lines.join("\n\n");
   }
