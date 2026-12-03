@@ -36,6 +36,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-03 (Thu) Daily Debrief
+- Regime risk-on: SPX 7,405.98 over its 200-day (7,365.08), VIX 18.46; S&P direction none (14-day 7,300.24 under the 30-day 7,458.21). The 7,364 floor (50% + 200-day) was tested (low 7,345.47) and held on the close; ceiling 7,458–7,477.
+- Desk ideas: AMZN Dec 18 $265 C stays live but sits on its exit line (any trade under $258.98 crosses the 14-day under the 30-day); XOM Dec 18 $160 P re-entry waits for a failed bounce into $162.60–163.31 (out over $164.10; RICH 1.24 needs 2.5 to 1); new JPM Dec 18 $315 P (Fib break + 14/30 cross put: a 15-minute close under $319.87, out over the 30-day $332.19, target $294.24; spread must be under 10% at the trigger).
+- Cancelled: BAC Dec 18 $49 P, a miss (BAC traded $47.01, 7 cents from target 1, without the bounce entry).
+- Desk docs changed: play-scorecard (Dec 3 marks, XOM plan rewrite, JPM added, BAC to no trade), desk-rules (Edge Registry counts, three notes for the Dec 6 review), fib-curriculum (concept 6 revisit on AMZN), themes (Dec 3 evidence), growth log (SPX call mid-week note).
+- Market Desk page: https://ndhorizon.com/research/ (Daily Debrief — Thursday, December 3, 2026).
+
 ### 2026-12-02 (Wed) Daily Debrief
 - Regime risk-on: SPX 7,401.26 over its 200-day (7,362.46), VIX 18.38; S&P direction none (14-day 7,313.55 under the 30-day 7,469.92). Floor 7,362–7,364, ceiling 7,470–7,477.
 - Desk ideas: XOM Dec 18 $160 P and JPM Dec 18 $305 P (legacy) hit their out lines intraday; AMZN Dec 18 $265 C stays live (target 1 $266.59 traded intraday, not met); BAC Dec 18 $49 P waiting; new: XOM Dec 18 $160 P re-entry (15-minute close under $162.20, out over $165.70, target $156.70).
