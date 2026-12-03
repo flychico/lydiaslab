@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
- * Fit leo-nflmargin-v2 (scripts/lib/nfl-margin-v2.js) and the private shadow
- * win chance with injuries beyond the QB. DEC-20261120-02.
+ * Fit leo-nflmargin-v2 (scripts/lib/nfl-margin-v2.js) and the live win chance leo-nflml-v2.2 (v2.1 plus
+ * injuries beyond the QB; the private shadow from Nov 22 to Dec 2, live from the Dec 3 reads, OD-15).
+ * DEC-20261120-02.
  *
- *   node scripts/train-nfl-margin.js            -> data/nfl/margin-v2-model.json
+ *   node scripts/train-nfl-margin.js   -> data/nfl/margin-v2-model.json and data/nfl/moneyline-v2-model.json
  *
  * Walk-forward check first (train on seasons before each test season, test
  * 2023, 2024, 2025), then the live fit on 2021 to 2025. Margin: ridge, lambda 1.
- * Shadow win chance: L2 logistic on qb_diff, off_diff, def_diff, injr_all_d.
+ * Win chance (v2.2): L2 logistic on qb_diff, off_diff, def_diff, injr_all_d. Before a refit, copy the live
+ * moneyline file to data/nfl/moneyline-<model_version>-model.json so old reads still reproduce.
  * The closing spread is only used to grade the walk-forward calls.
  */
 "use strict";
@@ -80,9 +82,15 @@ function main() {
     features: fit.features, lambda: 1, intercept: fit.intercept, beta: fit.beta, coefficients: fit.coefficients, resid_sd: +sd.toFixed(3),
     constants: { PR: MV.PR, PK: MV.PK, HCA: MV.HCA, HK: MV.HK },
     spread_rule: "call when Leo's margin is 1.5+ points off the line and the side covers for the team Leo's win chance favours",
-    walk_forward: check,
-    shadow_win_chance: { note: "private, not shown or graded publicly (Lynold, Nov 20: track it privately)", ...shadow } };
+    walk_forward: check };
   fs.writeFileSync(path.join(__dirname, "..", "data", "nfl", "margin-v2-model.json"), JSON.stringify(out, null, 1) + "\n");
+  const ml = { model_version: "leo-nflml-v2.2", trained_at: out.trained_at, trained_seasons: [START, LAST], training_rows: R.length,
+    features: shadow.features, lambda: shadow.lambda, intercept: shadow.intercept, beta: shadow.beta, scaler: shadow.scaler,
+    coefficients: shadow.coefficients,
+    pick_rule: "Leo Pick only when one team is strictly above 60%; 40% to 60% inclusive is Too Close to Call",
+    evidence: "data/nfl/margin-v2-model.json walk_forward (win_chance_brier is v2.1, shadow_brier is v2.2)" };
+  fs.writeFileSync(path.join(__dirname, "..", "data", "nfl", "moneyline-v2-model.json"), JSON.stringify(ml, null, 2) + "\n");
+  console.log("wrote data/nfl/moneyline-v2-model.json", ml.model_version, JSON.stringify(ml.coefficients));
   console.log("wrote data/nfl/margin-v2-model.json", JSON.stringify(fit.coefficients), "sd", out.resid_sd);
 }
 if (require.main === module) main();

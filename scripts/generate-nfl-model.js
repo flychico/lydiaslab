@@ -299,16 +299,16 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     const h2h3 = ML.h2hRecord(games, g.away_team, g.home_team, g.gameday, 3);
     const feats = ML.featureRow({ homeTeam:g.home_team, awayTeam:g.away_team, homeQb, awayQb,
       qbRatings:inp.qb, teamRatings:inp.team, h2h:h2h3 });
+    // Injuries beyond the QB: regular starters listed out or doubtful (lib/nfl-margin-v2.js). Used by the margin and,
+    // from leo-nflml-v2.2 (Dec 3 reads, OD-15, Lynold 2026-12-02 "Build v2.2"), by the win chance too.
+    let expMargin = v1Margin, marginModel = "v1", injHome = { total: 0, players: [] }, injAway = { total: 0, players: [] };
+    if (SNAP_IX && INJ_ROWS.length) { const wkN = n(g.week) || 1; injHome = MV.injuryTotal(SNAP_IX, INJ_ROWS, SEASON, g.home_team, wkN); injAway = MV.injuryTotal(SNAP_IX, INJ_ROWS, SEASON, g.away_team, wkN); }
+    feats.injr_all_d = injHome.total - injAway.total;
     const rawHome = NEUTRAL ? ML.predict({ ...ML_MODEL, intercept: 0 }, feats) : ML.predict(ML_MODEL, feats);   // the intercept is home field
-    let expMargin = v1Margin, marginModel = "v1", injHome = { total: 0, players: [] }, injAway = { total: 0, players: [] }, shadowProb = null;
     if (MARGIN && SOS) {
-      const wkN = n(g.week) || 1;
-      if (SNAP_IX && INJ_ROWS.length) { injHome = MV.injuryTotal(SNAP_IX, INJ_ROWS, SEASON, g.home_team, wkN); injAway = MV.injuryTotal(SNAP_IX, INJ_ROWS, SEASON, g.away_team, wkN); }
       const mf = { sos_d: (SOS.r[g.home_team] || 0) - (SOS.r[g.away_team] || 0), home: g.location === "Neutral" ? 0 : 1,
-        qb_diff: feats.qb_diff, off_diff: feats.off_diff, def_diff: feats.def_diff, injr_all_d: injHome.total - injAway.total };
+        qb_diff: feats.qb_diff, off_diff: feats.off_diff, def_diff: feats.def_diff, injr_all_d: feats.injr_all_d };
       expMargin = MV.predict(MARGIN, mf) - (NEUTRAL ? MARGIN.intercept : 0); marginModel = MARGIN.model_version;   // the intercept carries home field
-      // Private shadow (Lynold, Nov 20: "Track it privately"): the win chance with the same injury term. Not shown or graded publicly.
-      try { shadowProb = ML.predict(NEUTRAL ? { ...MARGIN.shadow_win_chance, intercept: 0 } : MARGIN.shadow_win_chance, { ...feats, injr_all_d: mf.injr_all_d }); } catch (e) { shadowProb = null; }
     }
     const call = ML.classifyPick(rawHome, g.home_team, g.away_team);
     const [mktAway,mktHome] = devig(g.away_moneyline,g.home_moneyline);
@@ -417,7 +417,7 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
       home_qb_source: qbSource[g.home_team] || "", away_qb_source: qbSource[g.away_team] || "",
       // The exact inputs behind model_prob, frozen in ml-inputs-history.csv
       // so the Model Tuner replays this game with the live model code.
-      ml_inputs: { qb_diff:feats.qb_diff, off_diff:feats.off_diff, def_diff:feats.def_diff,
+      ml_inputs: { qb_diff:feats.qb_diff, off_diff:feats.off_diff, def_diff:feats.def_diff, injr_all_d:r3(feats.injr_all_d),
                    h2h_edge:feats.h2h_edge, h2h_repeat:feats.h2h_repeat, home_prob:rawHome, ...(NEUTRAL ? { neutral: 1 } : {}) },   // neutral: no home field (DEC-20261120-07)
       home_qb_rating: feats.home_qb_rating, away_qb_rating: feats.away_qb_rating,
       h2h_3yr: { home_wins:h2h3.home_wins, away_wins:h2h3.away_wins, ties:h2h3.ties, games:h2h3.games },
@@ -429,7 +429,6 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
       exp_margin:r1(expMargin), raw_model_prob:r3(rawHome), model_flagged:suspect,
       margin_model: marginModel, v1_exp_margin: r1(v1Margin),
       home_out_beyond_qb: injHome.players, away_out_beyond_qb: injAway.players,
-      shadow_ml_injury_home_prob: shadowProb == null ? null : r3(shadowProb),
       model_weight:r3(w), raw_disagreement:rawDisagree!=null?r3(rawDisagree):null,
       spread_line:n(g.spread_line), total_line:n(g.total_line),
       // head-to-head component comparison (context, not an input to model_prob)
@@ -630,15 +629,16 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
     const { kickoffUtc } = require("./lib/prediction-history");
     const at = new Date().toISOString();
     const COLS = ["captured_at","date","game_id","matchup","away","home","week","kickoff_utc","model_version",
-                  "home_qb_name","away_qb_name","qb_diff","off_diff","def_diff","h2h_edge","h2h_repeat","home_prob"];
+                  "home_qb_name","away_qb_name","qb_diff","off_diff","def_diff","h2h_edge","h2h_repeat","home_prob","injr_all_d"];
     const rowsML = picks.filter(p=>p.ml_inputs).map(p=>({
       captured_at:at, date:p.date, game_id:p.game_id, matchup:p.matchup, away:p.away, home:p.home, week:p.week,
       kickoff_utc:kickoffUtc(p.date, p.kickoff), model_version:p.model_version,
       home_qb_name:p.home_qb, away_qb_name:p.away_qb,
       qb_diff:p.ml_inputs.qb_diff, off_diff:p.ml_inputs.off_diff, def_diff:p.ml_inputs.def_diff,
-      h2h_edge:p.ml_inputs.h2h_edge, h2h_repeat:p.ml_inputs.h2h_repeat, home_prob:p.ml_inputs.home_prob }));
+      h2h_edge:p.ml_inputs.h2h_edge, h2h_repeat:p.ml_inputs.h2h_repeat, home_prob:p.ml_inputs.home_prob,
+      injr_all_d:p.ml_inputs.injr_all_d==null?"":p.ml_inputs.injr_all_d }));
     const hm = appendObservations(path.join(dir,"ml-inputs-history.csv"), COLS, rowsML, ["date","game_id"],
-                                  ["qb_diff","off_diff","def_diff","home_prob","home_qb_name","away_qb_name"]);
+                                  ["qb_diff","off_diff","def_diff","home_prob","home_qb_name","away_qb_name","injr_all_d"]);
     console.log(`  moneyline inputs history: +${hm.appended} new/changed`);
   } catch(e) {
     console.warn(`  moneyline inputs history NOT written: ${e.message}`);

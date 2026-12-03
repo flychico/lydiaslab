@@ -148,8 +148,8 @@ function summary(m, o = {}) {
 </section>`;
 }
 
-// The moneyline model (leo-nflml-v2) is a logistic fit on three home-minus-
-// away inputs: quarterback, offense and defense (scripts/lib/nfl-moneyline.js,
+// The moneyline model (leo-nflml-v2.2 from Dec 3; v2 and v2.1 before) is a logistic fit on home-minus-
+// away inputs: quarterback, offense, defense and (v2.2) injuries beyond the QB (scripts/lib/nfl-moneyline.js,
 // data/nfl/moneyline-v2-model.json). Its frozen inputs for every game are in
 // data/nfl/ml-inputs-history.csv. Splitting the log-odds into home field and
 // the three inputs says exactly how much each moved Leo's win chance. If the
@@ -228,8 +228,14 @@ function why(m) {
     push("Quarterback", D.pts.qb_diff, hq && aq ? better(Number(D.row.qb_diff), hq, aq) : "Starting quarterbacks compared.");
     push("Offense", D.pts.off_diff, better(Number(D.row.off_diff), `the ${TEAMS.nick(m.home)} offense`, `the ${TEAMS.nick(m.away)} offense`));
     push("Defense", D.pts.def_diff, better(Number(D.row.def_diff), `the ${TEAMS.nick(m.home)} defense`, `the ${TEAMS.nick(m.away)} defense`));
+    // leo-nflml-v2.2 (Dec 3 reads): regular starters beyond the QB listed out or doubtful. injr_all_d is home minus away,
+    // so a positive value means the home team is missing more.
+    if (D.pts.injr_all_d != null && Number.isFinite(D.pts.injr_all_d)) {
+      const ij = Number(D.row.injr_all_d);
+      push("Injuries", D.pts.injr_all_d, Math.abs(ij) < 0.15 ? "Both teams are missing about the same from their regular starters." : `The ${TEAMS.nick(ij > 0 ? m.home : m.away)} are missing more regular starters (beyond the quarterback) than the ${TEAMS.nick(ij > 0 ? m.away : m.home)}.`);
+    }
   } else {
-    items.push(`<li>Leo's win chance comes from four things: home field, the starting quarterbacks, each offense and each defense, all measured from games before this one.</li>`);
+    items.push(`<li>Leo's win chance comes from five things: home field, the starting quarterbacks, each offense, each defense and the regular starters who are out, all measured from games before this one.</li>`);
   }
   const SKILL = /^(QB|RB|WR|TE)$/;
   const outs = side => ((m.injuries && m.injuries[side] && m.injuries[side].listed) || []).filter(p => SKILL.test(p.pos) && /^(Out|Doubtful)$/i.test(p.status));

@@ -1,6 +1,6 @@
 {
-  "model_version": "leo-nflml-v2.1",
-  "trained_at": "2026-11-28T01:38:35.451Z",
+  "model_version": "leo-nflml-v2.2",
+  "trained_at": "2026-11-28T01:39:24.870Z",
   "trained_seasons": [
     2021,
     2025
@@ -9,32 +9,38 @@
   "features": [
     "qb_diff",
     "off_diff",
-    "def_diff"
+    "def_diff",
+    "injr_all_d"
   ],
   "lambda": 10,
-  "intercept": 0.18637849743355936,
+  "intercept": 0.1861507961546375,
   "beta": [
-    0.41897693800756963,
-    0.3410926779440726,
-    0.21201146795783035
+    0.4130478403728116,
+    0.3389753791844119,
+    0.21184950070466216,
+    -0.11990826839450731
   ],
   "scaler": {
     "mean": {
       "qb_diff": -0.0008400376675867415,
       "off_diff": 0.010895696195492237,
-      "def_diff": -0.0047834552966644905
+      "def_diff": -0.0047834552966644905,
+      "injr_all_d": -0.05993504656475134
     },
     "sd": {
       "qb_diff": 1.3290755056535075,
       "off_diff": 1.0315393744715042,
-      "def_diff": 1.1319021516190764
+      "def_diff": 1.1319021516190764,
+      "injr_all_d": 1.2428009862243545
     }
   },
   "coefficients": {
-    "qb_diff": 0.41897693800756963,
-    "off_diff": 0.3410926779440726,
-    "def_diff": 0.21201146795783035
+    "qb_diff": 0.4130478403728116,
+    "off_diff": 0.3389753791844119,
+    "def_diff": 0.21184950070466216,
+    "injr_all_d": -0.11990826839450731
   },
   "pick_rule": "Leo Pick only when one team is strictly above 60%; 40% to 60% inclusive is Too Close to Call",
-  "evidence": "data/nfl/backtest-moneyline-v2.json"
+  "note": "v2.1 plus injuries beyond the QB (injr_all_d, the same injury total leo-nflmargin-v2.1 uses), fit by scripts/train-nfl-margin.js on the same 2021 to 2025 rows. Live from 2026-12-03 reads (OD-15, Lynold 2026-12-02: \"Build v2.2\"). Walk-forward Brier 2023/2024/2025 0.2321/0.2091/0.2261 to 0.2313/0.2073/0.2255; moneyline calls 113-77 -2.97u to 121-72 +8.19u (business/MODEL_LAB.md, weekly report 2026-11-30).",
+  "evidence": "data/nfl/margin-v2-model.json walk_forward; business/MODEL_LAB.md"
 }

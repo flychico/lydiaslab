@@ -1,5 +1,7 @@
 /**
- * Leo NBA model, v2 (leo-nba-v2; v1 until 2026-11-17). Spread and win chance only.
+ * Leo NBA model, v2.1 (leo-nba-v2.1 from 2026-12-03: the 2026-11-29 refit of leo-nba-v2, same recipe, new
+ * coefficients; renamed so every graded call traces to one fit, Lynold 2026-12-02, OD-12b; leo-nba-v2 from
+ * 2026-11-17, v1 before). Spread and win chance only.
  *
  *   home margin = b0 + b1 * (rating home - rating away)
  *                    + b2 * (home on a back-to-back - away on a back-to-back)
@@ -30,7 +32,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const MODEL_VERSION = "leo-nba-v2";
+const MODEL_VERSION = "leo-nba-v2.1";
 const THREE_LUCK = 0.5;   // share of three point luck taken out of the margin the ratings see (NBA-H39)
 let LG3 = 0.36;           // league three point rate, set from the season file by loadSeason()
 const PRIOR_REGRESS = 0.6;

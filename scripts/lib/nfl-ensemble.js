@@ -4,7 +4,7 @@
  *
  * ONE COPY, shared by scripts/backtest-nfl-ensemble.js (walk-forward test),
  * scripts/train-nfl-ensemble.js (live fit) and scripts/generate-nfl-model.js
- * (live reads). Leo (single) is untouched: leo-nflml-v2.1 win chance and
+ * (live reads). Leo (single) is untouched: leo-nflml-v2.2 win chance (v2.1 before Dec 3) and
  * leo-nflmargin-v2.1 margin.
  *
  * Elo model (Secondary Model A, leo-nfl-elo-v1)

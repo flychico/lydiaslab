@@ -51,7 +51,7 @@ function nba() {
     for (const g of c.games || []) { const r = g.leo && g.leo.rating; if (!r) continue;
       if (r.home != null) latest[g.home] = { name: g.home_name, rating: r.home };
       if (r.away != null) latest[g.away] = { name: g.away_name, rating: r.away }; } }
-  const rows = Object.entries(latest).map(([abbr, r]) => ({ team: r.name, abbr, leo_rating: r1(r.rating), as_of: todayET, model_version: mv || "leo-nba-v2" }))
+  const rows = Object.entries(latest).map(([abbr, r]) => ({ team: r.name, abbr, leo_rating: r1(r.rating), as_of: todayET, model_version: mv || "leo-nba-v2.1" }))
     .sort((a, b) => b.leo_rating - a.leo_rating).map((r, i) => ({ rank: i + 1, ...r }));
   return { rows, cols: ["rank", "team", "abbr", "leo_rating", "as_of", "model_version"] };
 }

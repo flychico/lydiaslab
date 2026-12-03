@@ -213,7 +213,7 @@ async function load(){
     if(!prev || cap>prev._c) bestML.set(k,{...h,_c:cap});
   }
   const x = r => ({ qb_diff:num(r.qb_diff), off_diff:num(r.off_diff), def_diff:num(r.def_diff),
-                    h2h_edge:num(r.h2h_edge)||0, h2h_repeat:num(r.h2h_repeat)||0 });
+                    h2h_edge:num(r.h2h_edge)||0, h2h_repeat:num(r.h2h_repeat)||0, injr_all_d:num(r.injr_all_d)||0 });   // v2.2 (Dec 3): injuries beyond the QB
   const live = [...bestML.values()].map(h=>{
     const ml=R(h.game_id,h.date,"moneyline"); if(!ml) return null;
     const mv=num(ml.market_value);

@@ -1,0 +1,40 @@
+{
+  "model_version": "leo-nflml-v2.1",
+  "trained_at": "2026-11-28T01:38:35.451Z",
+  "trained_seasons": [
+    2021,
+    2025
+  ],
+  "training_rows": 1355,
+  "features": [
+    "qb_diff",
+    "off_diff",
+    "def_diff"
+  ],
+  "lambda": 10,
+  "intercept": 0.18637849743355936,
+  "beta": [
+    0.41897693800756963,
+    0.3410926779440726,
+    0.21201146795783035
+  ],
+  "scaler": {
+    "mean": {
+      "qb_diff": -0.0008400376675867415,
+      "off_diff": 0.010895696195492237,
+      "def_diff": -0.0047834552966644905
+    },
+    "sd": {
+      "qb_diff": 1.3290755056535075,
+      "off_diff": 1.0315393744715042,
+      "def_diff": 1.1319021516190764
+    }
+  },
+  "coefficients": {
+    "qb_diff": 0.41897693800756963,
+    "off_diff": 0.3410926779440726,
+    "def_diff": 0.21201146795783035
+  },
+  "pick_rule": "Leo Pick only when one team is strictly above 60%; 40% to 60% inclusive is Too Close to Call",
+  "evidence": "data/nfl/backtest-moneyline-v2.json"
+}

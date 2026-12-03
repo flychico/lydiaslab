@@ -15,6 +15,9 @@
  * Re-run after each season, or when the backtest is re-validated.
  */
 const fs = require('fs');
+// Since leo-nflml-v2.2 (Dec 3 2026, OD-15) the live win chance also uses injuries beyond the QB and is fit by
+// scripts/train-nfl-margin.js. This script fits the old three-input v2.1 only; it refuses to overwrite the live file.
+if (!process.argv.includes('--v21')) { console.error('leo-nflml-v2.2 is fit by scripts/train-nfl-margin.js; pass --v21 to refit the old three-input model into data/nfl/moneyline-leo-nflml-v2.1-model.json'); process.exit(1); }
 const path = require('path');
 const { fitLogistic } = require('./lib/nfl-moneyline');
 
@@ -50,7 +53,7 @@ const out = {
   pick_rule: 'Leo Pick only when one team is strictly above 60%; 40% to 60% inclusive is Too Close to Call',
   evidence: 'data/nfl/backtest-moneyline-v2.json'
 };
-const file = path.join(ROOT, 'data/nfl/moneyline-v2-model.json');
+const file = path.join(ROOT, 'data/nfl/moneyline-leo-nflml-v2.1-model.json');
 fs.writeFileSync(file, JSON.stringify(out, null, 2) + '\n');
 console.log(`trained leo-nflml-v2 on ${rows.length} games (${START}-${through}), lambda ${lambda}`);
 console.log(`home-field ${m.intercept.toFixed(3)}  ${Object.entries(m.coefficients).map(([k, v]) => `${k} ${v.toFixed(3)}`).join('  ')}`);
