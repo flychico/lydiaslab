@@ -213,75 +213,125 @@ function nfl() {
   return n;
 }
 
-/* ---------------- NBA ---------------- */
+/* ---------------- NBA (Option A: Full Evergreen Canonical Matchup Pages) ---------------- */
 function nba() {
   const URLS = require("./lib/nba-urls");
   const EX = require("./lib/nba-page-extras");
+  const { page: renderNbaPage } = require("./render-nba-matchup-pages");
   const dir = path.join(ROOT, "data/nba");
   const results = {};
   for (const g of (readJson(path.join(dir, "results.json")) || {}).games || []) results[g.game_id] = g;
   const games = [];
   for (const f of fs.readdirSync(dir).filter(n => /^picks-\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort()) {
     const date = f.slice(6, 16); if (date < SEASON_FROM.nba) continue;
-    for (const g of (readJson(path.join(dir, f)) || {}).games || []) {
+    const card = readJson(path.join(dir, f)) || {};
+    for (const g of card.games || []) {
       if (!g.leo) continue;
       const url = `/nba/${URLS.gameSlug(g)}/`;
-      if (!fs.existsSync(path.join(ROOT, url.replace(/^\//, ""), "index.html"))) continue;
-      games.push({ ...g, date, url });
+      games.push({ ...g, date, url, _generated_at: card.generated_at || null });
     }
   }
   const pairs = {};
   for (const g of games) { const key = [g.away, g.home].sort().join("|"); (pairs[key] = pairs[key] || []).push(g); }
   const now = today(); let n = 0;
+  const hubItems = [];
   for (const list of Object.values(pairs)) {
     list.sort((a, b) => a.date.localeCompare(b.date));
     const nm = (ab, full) => URLS.nick(ab, full);
     const sides = [[list[0].away, list[0].away_name], [list[0].home, list[0].home_name]].sort((a, b) => nm(...a).localeCompare(nm(...b)));
     const [[t1, F1], [t2, F2]] = sides, N1 = nm(t1, F1), N2 = nm(t2, F2);
     const url = matchupUrl("nba", N1, N2);
+    // Focus game: next upcoming unplayed game, otherwise the most recent completed game so the
+    // evergreen URL always carries full matchup analysis + graded archive and compounds SEO authority.
     const next = list.find(g => g.date >= now && !g.completed && !results[g.game_id]);
-    const P = PKS(), nextBox = next ? (() => {
-      const L = next.leo, fav = L.p_home >= 0.5 ? next.home : next.away, p = Math.max(L.p_home, 1 - L.p_home);
-      const pt = P.pickText(next);
-      return `<a class="next" href="${next.url}"><span class="when">Next meeting &middot; ${esc(longDate(next.date))}</span>
-        <span class="big">${esc(nm(next.away, next.away_name))} at ${esc(nm(next.home, next.home_name))}</span>
-        <span>Leo gives the ${esc(nm(fav, fav === next.home ? next.home_name : next.away_name))} a ${pct(p)} chance to win.${next.early ? " Early read: Leo Picks come with the graded card on game day." : pt && pt.ok ? ` ${esc(pt.line)}` : ""}</span>
-        <span class="go">${esc(nm(next.away, next.away_name))} vs ${esc(nm(next.home, next.home_name))} prediction &rarr;</span></a>`;
-    })() : `<p>The next ${esc(N1)} and ${esc(N2)} game is not on Leo&rsquo;s card yet. Leo&rsquo;s read goes up a few days before tip.</p>`;
+    const focus = next || list[list.length - 1];
+    const rFocus = results[focus.game_id];
+    const favFocus = focus.leo.p_home >= 0.5 ? nm(focus.home, focus.home_name) : nm(focus.away, focus.away_name);
+    const pFocus = Math.max(focus.leo.p_home, 1 - focus.leo.p_home);
+    const scoreTxt = rFocus && rFocus.home_score != null ? `${nm(focus.away, focus.away_name)} ${rFocus.away_score}, ${nm(focus.home, focus.home_name)} ${rFocus.home_score}` : "";
+    hubItems.push({
+      label: `${N1} vs ${N2}`,
+      url,
+      t1, t2, N1, N2,
+      upcoming: !!next,
+      date: focus.date,
+      pick: `${favFocus} ${pct(pFocus)}`,
+      scoreTxt,
+      meetings: list.length
+    });
+
     const reads = list.slice().reverse().map(g => {
       const r = results[g.game_id], L = g.leo, fav = L.p_home >= 0.5 ? g.home : g.away;
       const favN = nm(fav, fav === g.home ? g.home_name : g.away_name), p = Math.max(L.p_home, 1 - L.p_home);
       const fin = r && r.home_score != null ? `Final: ${nm(g.away, g.away_name)} ${r.away_score}, ${nm(g.home, g.home_name)} ${r.home_score}` : "";
       const right = fin ? ((r.home_score > r.away_score ? g.home : g.away) === fav) : null;
       const pick = r && r.pick_result && !r.pick_replay ? ` Leo Pick ${esc(URLS.nick(r.pick_team))} <span class="${r.pick_result === "win" ? "ok" : "no"}">${r.pick_result === "win" ? "won" : "lost"}</span>.` : "";
-      return `<li><a href="${g.url}"><b>${esc(shortDate(g.date))}: ${esc(nm(g.away, g.away_name))} at ${esc(nm(g.home, g.home_name))}</b></a><br>
-        Leo had the ${esc(favN)} at ${pct(p)}. ${fin ? `${esc(fin)}${right ? ` <span class="ok">right winner</span>` : ` <span class="no">wrong winner</span>`}.` : `<span class="dim">Not played yet.</span>`}${pick}</li>`;
+      const isCurrent = g.date === focus.date && g.game_id === focus.game_id;
+      return `<li><a href="${esc(g.url)}"><b>${esc(shortDate(g.date))}: ${esc(nm(g.away, g.away_name))} at ${esc(nm(g.home, g.home_name))}</b></a>${isCurrent ? ` <span class="tag">Shown above</span>` : ""}<br>
+        Leo had the ${esc(favN)} at ${pct(p)}. ${fin ? `${esc(fin)}${right ? ` <span class="ok">right winner</span>` : ` <span class="no">wrong winner</span>`}.` : `<span class="dim">Upcoming read.</span>`}${pick}</li>`;
     }).join("");
+
     const M = EX.meetings({ away: t1, home: t2, date: "9999-12-31" });
     const tally = arr => { const a = arr.filter(x => (x.hs > x.as ? x.home : x.away) === t1).length; return [a, arr.length - a]; };
-    const line = x => { const aw = x.as > x.hs, W = aw ? x.away : x.home, Lz = aw ? x.home : x.away;
+    const seriesLine = x => { const aw = x.as > x.hs, W = aw ? x.away : x.home, Lz = aw ? x.home : x.away;
       return `<li><span class="dim">${esc(shortDate(x.date))}</span> ${esc(URLS.nick(W))} beat the ${esc(URLS.nick(Lz))} ${Math.max(x.hs, x.as)}-${Math.min(x.hs, x.as)}</li>`; };
-    const block = (arr, label) => { if (!arr.length) return `<p class="dim">No meetings ${label}.</p>`; const [a, b] = tally(arr);
-      return `<p><b>${a === b ? `Split ${a}-${b}` : `${esc(a > b ? N1 : N2)} ${Math.max(a, b)}-${Math.min(a, b)}`}</b> ${label}</p><ul class="series">${arr.slice().sort((x, y) => y.date.localeCompare(x.date)).map(line).join("")}</ul>`; };
-    const team = (ab) => `/nba/teams/${URLS.slugify(URLS.nick(ab))}/`;
-    const title = `${N1} vs ${N2} Prediction, Odds and Head to Head | Leo by ND Horizon`;
-    const desc = next ? `${N1} vs ${N2}: Leo's win chance for the ${shortDate(next.date)} game, every Leo read on the matchup and the head to head this season and last.`
-      : `${N1} vs ${N2}: every Leo prediction on the matchup, how each one went, and the head to head this season and last.`;
-    const body = `
-  <p class="dim">Every ${esc(F1)} and ${esc(F2)} game Leo has read, the next one first. Leo&rsquo;s numbers are graded after every game. <a href="/nba/how-leo-works/">How Leo works</a></p>
-  <h2 id="next">Next ${esc(N1)} vs ${esc(N2)} game</h2>
-  ${nextBox}
-  <h2 id="reads">Leo&rsquo;s ${esc(N1)} vs ${esc(N2)} predictions</h2>
-  <ul class="reads">${reads}</ul>
-  <h2 id="series">${esc(N1)} vs ${esc(N2)} head to head</h2>
-  ${block(M.now, "this season")}
-  ${M.lastSeason ? block(M.last, "last season") : ""}
-  <h2>More</h2>
-  <p class="links"><a href="${team(t1)}">${esc(F1)} predictions</a> <a href="${team(t2)}">${esc(F2)} predictions</a> <a href="/nba/scoreboard/">Tonight&rsquo;s NBA predictions</a> <a href="/nba/results/">Leo&rsquo;s NBA record</a> <a href="/membership/#free">Free card by email</a></p>`;
-    write("nba", url, shell({ sport: "nba", url, title, desc, h1: `${N1} vs ${N2}: Prediction, Odds and Head to Head`, body, index: !!next,
-      crumbs: [["Leo", "/"], ["NBA", "/nba/scoreboard/"], [`${N1} vs ${N2}`, url]] }));
+    const seriesBlock = (arr, label) => { if (!arr.length) return ""; const [a, b] = tally(arr);
+      return `<p style="margin:8px 0 4px"><b>${a === b ? `Split ${a}-${b}` : `${esc(a > b ? N1 : N2)} ${Math.max(a, b)}-${Math.min(a, b)}`}</b> ${label}</p><ul class="mx-series">${arr.slice().sort((x, y) => y.date.localeCompare(x.date)).map(seriesLine).join("")}</ul>`; };
+
+    const historyHtml = `
+  <h2 id="archive">${esc(N1)} vs ${esc(N2)} matchup archive</h2>
+  <ul class="mx-reads">${reads}</ul>
+  ${seriesBlock(M.now, "this season")}
+  ${M.lastSeason ? seriesBlock(M.last, "last season") : ""}
+  <style>.mx-reads{list-style:none;margin:0;padding:0}.mx-reads li{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 14px;margin:0 0 8px;font-size:.9rem;line-height:1.5}.mx-series{margin:4px 0 10px;padding-left:18px;font-size:.88rem;line-height:1.7}</style>`;
+
+    const html = SEO.withReadTime(renderNbaPage(focus, rFocus, {
+      evergreen: true,
+      canonicalPath: url,
+      noindex: false,
+      historyHtml,
+      generatedAt: focus._generated_at
+    }));
+    write("nba", url, html);
     n++;
   }
+
+  // Plain /nba/matchups/ hub (mirrors /nfl/matchups/): links every evergreen /nba/matchups/<pair>/ page so none sit orphaned.
+  const upcoming = hubItems.filter(x => x.upcoming).sort((a, b) => a.date.localeCompare(b.date) || a.label.localeCompare(b.label));
+  const alpha = hubItems.slice().sort((a, b) => a.label.localeCompare(b.label));
+  const upHtml = upcoming.length
+    ? `<h2>Upcoming NBA matchups (${upcoming.length})</h2>
+  <ul class="hub-grid" id="mx-up">${upcoming.map(x => `<li data-q="${esc((x.label + " " + x.t1 + " " + x.t2).toLowerCase())}"><a href="${esc(x.url)}"><b>${esc(x.label)}</b><span>${esc(shortDate(x.date))}${x.pick ? ` &middot; Leo ${esc(x.pick)}` : ""}</span></a></li>`).join("")}</ul>`
+    : "";
+  const allHtml = `<h2>All 2026&ndash;27 NBA matchups (${alpha.length})</h2>
+  <ul class="hub-grid" id="mx-all">${alpha.map(x => `<li data-q="${esc((x.label + " " + x.t1 + " " + x.t2).toLowerCase())}"><a href="${esc(x.url)}"><b>${esc(x.label)}</b><span>${x.upcoming ? esc(shortDate(x.date)) : x.scoreTxt ? esc(x.scoreTxt) : esc(shortDate(x.date))}${x.meetings > 1 ? ` &middot; ${x.meetings} games` : ""}</span></a></li>`).join("")}</ul>`;
+  const hubBody = `
+  <p class="dim">Permanent matchup pages for all ${alpha.length} NBA pairings Leo has covered this season. Each page keeps the next meeting up top and the full graded archive underneath.</p>
+  <p class="links"><a href="/nba/scoreboard/">Tonight&rsquo;s NBA card</a> <a href="/nba/predictions/">NBA predictions by night</a> <a href="/nba/tools/player-props/">NBA player props</a> <a href="/nba/teams/">NBA teams</a> <a href="/nba/results/">Leo&rsquo;s NBA record</a></p>
+  <div class="hub-search"><input type="search" id="mx-q" placeholder="Filter by team (e.g. Lakers, Celtics, OKC)..." aria-label="Filter NBA matchups by team"><span class="dim" id="mx-cnt"></span></div>
+  ${upHtml}
+  ${allHtml}
+  <style>
+  .hub-search{display:flex;align-items:center;gap:12px;margin:16px 0 8px;flex-wrap:wrap}
+  .hub-search input{flex:1;min-width:220px;max-width:380px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);font-size:.92rem}
+  .hub-grid{list-style:none;margin:10px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .hub-grid li a{display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit;transition:border-color .15s}
+  .hub-grid li a:hover{border-color:#C9A84C}
+  .hub-grid li b{display:block;font-size:.94rem;line-height:1.25}
+  .hub-grid li span{display:block;font-size:.78rem;color:var(--text-dim);margin-top:3px}
+  </style>
+  <script>(function(){var q=document.getElementById("mx-q"),cnt=document.getElementById("mx-cnt");if(!q)return;q.addEventListener("input",function(){var s=q.value.trim().toLowerCase(),shown=0;document.querySelectorAll("#mx-all li").forEach(function(li){var ok=!s||li.getAttribute("data-q").indexOf(s)>=0;li.style.display=ok?"":"none";if(ok)shown++;});document.querySelectorAll("#mx-up li").forEach(function(li){li.style.display=(!s||li.getAttribute("data-q").indexOf(s)>=0)?"":"none";});cnt.textContent=s?(shown+" matching matchups"):"";});})();</script>`;
+  const hubHtml = shell({
+    sport: "nba",
+    url: "/nba/matchups/",
+    title: "NBA Matchups 2026-27: Every Head-to-Head Prediction & Archive | Leo by ND Horizon",
+    desc: `All ${alpha.length} evergreen NBA matchup pages from Leo: win chances, spreads, injuries and graded history for every pairing.`,
+    h1: "NBA Matchups: Every 2026-27 Pairing",
+    body: hubBody,
+    index: true,
+    crumbs: [["Leo", "/"], ["NBA", "/nba/scoreboard/"], ["Matchups", "/nba/matchups/"]]
+  }).replace('renderNav("/nba/scoreboard/")', 'renderNav("/nba/matchups/")');
+  write("nba", "/nba/matchups/", hubHtml);
   return n;
 }
 let _pks; const PKS = () => _pks || (_pks = require("./lib/nba-picks"));

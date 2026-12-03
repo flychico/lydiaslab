@@ -11,18 +11,96 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leo Data Feed: NFL, NBA and MLB Predictions and Graded Results | Leo</title>
-<meta name="description" content="Leo's own predictions and graded results as one clean file per sport: win chances, margins, calls, results, units and the reason for every miss, frozen before the game. Free samples, price by inquiry.">
+<title>Leo Open Sports Data Feed: NFL &amp; NBA Predictions &amp; Ratings | New Dawn Horizon (ND Horizon)</title>
+<meta name="description" content="Free CSV and JSON sports prediction feeds and team ratings from Leo by New Dawn Horizon (ND Horizon): NFL, NBA and MLB win probabilities, margins, totals, and graded results frozen before kickoff or tip.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Leo">
-<meta property="og:title" content="Leo Data Feed: NFL, NBA and MLB Predictions and Graded Results">
-<meta property="og:description" content="Leo's own predictions and graded results as one clean file per sport. Free samples, price by inquiry.">
+<meta property="og:site_name" content="New Dawn Horizon">
+<meta property="og:title" content="Leo Open Sports Data Feed: NFL &amp; NBA Predictions &amp; Ratings | New Dawn Horizon (ND Horizon)">
+<meta property="og:description" content="Independent NFL, NBA and MLB predictions, team ratings, and publicly graded results in clean CSV and JSON feeds—frozen before every game by New Dawn Horizon (ND Horizon).">
 <meta property="og:url" content="https://ndhorizon.com/data-feed/">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leo Open Sports Data Feed | New Dawn Horizon (ND Horizon)">
+<meta name="twitter:description" content="Free CSV and JSON NFL &amp; NBA win probabilities, team ratings, and publicly graded results frozen before kickoff or tip.">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="canonical" href="https://ndhorizon.com/data-feed/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DataCatalog",
+      "@id": "https://ndhorizon.com/data-feed/#catalog",
+      "name": "Leo Open Sports Prediction & Rating Data Feeds",
+      "url": "https://ndhorizon.com/data-feed/",
+      "description": "Free, automatically updated CSV and JSON feeds of independent NFL, NBA, and MLB win probabilities, projected margins, team power ratings, and publicly graded results from Leo by New Dawn Horizon (ND Horizon).",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://ndhorizon.com/#organization",
+        "name": "New Dawn Horizon",
+        "alternateName": ["ND Horizon", "NDHorizon"],
+        "url": "https://ndhorizon.com/",
+        "sameAs": ["https://x.com/Kid_lynold", "https://github.com/flychico/lydiaslab"]
+      },
+      "dataset": [
+        {
+          "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#nfl-predictions",
+          "name": "Leo NFL Weekly Win Probability & Margin Predictions (2026)",
+          "description": "Independent pre-kickoff NFL win probabilities, projected margins, and totals updated every run from Tuesday early reads through frozen kickoff snapshots, with no sportsbook line inputs.",
+          "url": "https://ndhorizon.com/data-feed/#predictions",
+          "isAccessibleForFree": true,
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NFL predictions CSV", "NFL win probability dataset", "NFL computer picks", "New Dawn Horizon", "ND Horizon"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nfl.json" }
+          ]
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#nba-predictions",
+          "name": "Leo NBA Daily Win Probability & Spread Predictions (2026)",
+          "description": "Independent pre-tip NBA win probabilities and projected spreads for every game on the slate, updated automatically and frozen before tipoff with public grading.",
+          "url": "https://ndhorizon.com/data-feed/#predictions",
+          "isAccessibleForFree": true,
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NBA predictions CSV", "NBA win probability dataset", "NBA computer model", "New Dawn Horizon", "ND Horizon"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nba.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nba.json" }
+          ]
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#team-ratings",
+          "name": "Leo Independent NFL & NBA Team Power Ratings (2026)",
+          "description": "Season-long NFL (overall, quarterback, offense, defense on a 0-100 scale) and NBA (neutral-court point spread rating) team ratings built from open play-by-play and box-score data.",
+          "url": "https://ndhorizon.com/data-feed/#ratings",
+          "isAccessibleForFree": true,
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NFL team ratings CSV", "NBA power ratings CSV", "sports rating composite", "New Dawn Horizon", "ND Horizon"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/ratings/nfl.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/ratings/nfl.json" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/ratings/nba.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/ratings/nba.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "New Dawn Horizon", "item": "https://ndhorizon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Leo Data Feed", "item": "https://ndhorizon.com/data-feed/" }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 .feed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
 .feed-grid .card{margin:0}
@@ -30,16 +108,18 @@
 .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .cols{font-size:.88rem;line-height:1.6}
 .cols code{font-size:.82rem}
+.url-list{margin:8px 0 0;padding-left:18px;font-size:.86rem;line-height:1.8}
 </style>
 </head>
 <body>
-<nav id="nav"></nav>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/tools/player-props/">Props</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main>
-  <h1>Leo Data Feed</h1>
-  <p class="subtitle">Leo&rsquo;s own predictions and graded results, as one clean file per sport, for sites, apps, newsletters and researchers.</p>
+  <p class="eyebrow">New Dawn Horizon (ND Horizon) &middot; Open Sports Data</p>
+  <h1>Leo Open Sports Data Feed</h1>
+  <p class="subtitle">Leo&rsquo;s independent NFL, NBA, and MLB predictions, team power ratings, and publicly graded results—as clean CSV and JSON feeds for rating aggregators, prediction trackers, newsletters, and researchers.</p>
 
   <div class="card">
-    <p style="margin-top:0">Every row is one game Leo read and graded: Leo&rsquo;s win chance for each team, Leo&rsquo;s margin and total where it makes one, the calls Leo made, the final score, the result and units of each call, and the reason for every miss. Every number is the read of record, the last one saved before the game started. Nothing written after the start is in the file.</p>
+    <p style="margin-top:0">Published by <a href="/about/"><strong>New Dawn Horizon (ND Horizon)</strong></a> and maintained in our public GitHub repository (<a href="https://github.com/flychico/lydiaslab" rel="noopener" target="_blank">flychico/lydiaslab</a>). Every row is one game Leo read and graded: Leo&rsquo;s win chance for each team, Leo&rsquo;s margin and total where it makes one, the calls Leo made, the final score, the result and units of each call, and the reason for every miss. Every number is the read of record, the last one saved before the game started. Nothing written after the start is in the file.</p>
     <p style="margin-bottom:0">The file holds Leo&rsquo;s output only. It carries no sportsbook line, price or market number, and no third party stats beyond the final score.</p>
   </div>
 
@@ -47,8 +127,12 @@
   <div class="card">
     <p style="margin-top:0">Leo&rsquo;s numbers for the coming games, free, at fixed addresses that stay the same every week, for prediction trackers and anyone who grades models. Updated automatically by every Leo run.</p>
     <div class="dl"><a class="btn secondary" href="/data/predictions/nfl.csv">NFL, this week (CSV)</a><a class="btn secondary" href="/data/predictions/nfl.json">JSON</a><a class="btn secondary" href="/data/predictions/nba.csv">NBA, today (CSV)</a><a class="btn secondary" href="/data/predictions/nba.json">JSON</a></div>
-    <p class="small">NFL: every game of the current week, from the first early read (Tuesday) on. NBA: today&rsquo;s games, from the first card of the day (about 12:47pm ET). Each week and each day is also kept at /data/predictions/nfl/&lt;season&gt;-week-&lt;N&gt;.csv and /data/predictions/nba/&lt;date&gt;.csv.</p>
-    <p class="small">Columns, always in this order: sport, season, week (NFL), game_date (Eastern), start_utc, game_id, away_team, home_team (full names), leo_win_prob_away, leo_win_prob_home (0 to 1), leo_margin_home (Leo&rsquo;s margin, positive means the home team by that many points), leo_total (Leo&rsquo;s projected total points), status, model_version.</p>
+    <ul class="url-list">
+      <li><code>https://ndhorizon.com/data/predictions/nfl.csv</code> (and <code>.json</code>) &mdash; current NFL week, Tuesday early reads through frozen kickoff</li>
+      <li><code>https://ndhorizon.com/data/predictions/nba.csv</code> (and <code>.json</code>) &mdash; today&rsquo;s NBA slate, updated through frozen tipoff</li>
+    </ul>
+    <p class="small">Each week and each day is also archived at <code>https://ndhorizon.com/data/predictions/nfl/&lt;season&gt;-week-&lt;N&gt;.csv</code> and <code>https://ndhorizon.com/data/predictions/nba/&lt;date&gt;.csv</code>.</p>
+    <p class="small">Columns, always in this order: <code>sport</code>, <code>season</code>, <code>week</code> (NFL), <code>game_date</code> (Eastern), <code>start_utc</code>, <code>game_id</code>, <code>away_team</code>, <code>home_team</code> (full names), <code>leo_win_prob_away</code>, <code>leo_win_prob_home</code> (0 to 1), <code>leo_margin_home</code> (Leo&rsquo;s margin, positive means the home team by that many points), <code>leo_total</code> (Leo&rsquo;s projected total points), <code>status</code>, <code>model_version</code>.</p>
     <p class="small" style="margin-bottom:0"><b>status</b> is <b>open</b> while Leo&rsquo;s read can still change before the start, and <b>frozen</b> once the game has started: that is Leo&rsquo;s final number, the one the site grades. NFL win chance and margin come from two separate models, so in a close game they can point to different winners. Leo&rsquo;s output only: no sportsbook number in any column.</p>
   </div>
 
@@ -56,8 +140,12 @@
   <div class="card">
     <p style="margin-top:0">Leo&rsquo;s current team ratings, every NFL and NBA team, ranked, at fixed addresses that stay the same all season. Updated by every Leo run.</p>
     <div class="dl"><a class="btn secondary" href="/data/ratings/nfl.csv">NFL ratings (CSV)</a><a class="btn secondary" href="/data/ratings/nfl.json">JSON</a><a class="btn secondary" href="/data/ratings/nba.csv">NBA ratings (CSV)</a><a class="btn secondary" href="/data/ratings/nba.json">JSON</a></div>
-    <p class="small">NFL columns: rank, team, abbr, leo_overall, quarterback, offense, defense (each 0 to 100, 50 is average), games, as_of, model_version. These are the ratings Leo&rsquo;s win chance is built on, as shown on every game page.</p>
-    <p class="small" style="margin-bottom:0">NBA columns: rank, team, abbr, leo_rating (points better than an average team on a neutral floor), as_of, model_version. Each day is also kept at /data/ratings/&lt;sport&gt;/&lt;date&gt;.csv. Leo&rsquo;s output only: no sportsbook number.</p>
+    <ul class="url-list">
+      <li><code>https://ndhorizon.com/data/ratings/nfl.csv</code> (and <code>.json</code>) &mdash; all 32 NFL teams (overall, QB, offense, defense)</li>
+      <li><code>https://ndhorizon.com/data/ratings/nba.csv</code> (and <code>.json</code>) &mdash; all 30 NBA teams (neutral-floor point rating)</li>
+    </ul>
+    <p class="small">NFL columns: <code>rank</code>, <code>team</code>, <code>abbr</code>, <code>leo_overall</code>, <code>quarterback</code>, <code>offense</code>, <code>defense</code> (each 0 to 100, 50 is average), <code>games</code>, <code>as_of</code>, <code>model_version</code>. These are the ratings Leo&rsquo;s win chance is built on, as shown on every game page.</p>
+    <p class="small" style="margin-bottom:0">NBA columns: <code>rank</code>, <code>team</code>, <code>abbr</code>, <code>leo_rating</code> (points better than an average team on a neutral floor), <code>as_of</code>, <code>model_version</code>. Each day is also archived at <code>https://ndhorizon.com/data/ratings/&lt;sport&gt;/&lt;date&gt;.csv</code>. Leo&rsquo;s output only: no sportsbook number.</p>
   </div>
 
   <h2>Free samples</h2>
@@ -80,6 +168,17 @@
   </div>
   <p class="small dim">Each sample is the last 7 graded days and is rebuilt after every grade. The full file covers the whole season.</p>
 
+  <h2>Methodology, public grading &amp; research tools</h2>
+  <div class="card">
+    <ul class="url-list" style="margin-top:0">
+      <li><a href="/articles/nfl-player-props-2026-walk-forward-study/"><strong>Walk-Forward Study: What Actually Predicts NFL Passing, Rushing &amp; Receiving Yards (2025&ndash;2026)</strong></a> &mdash; empirical ablation behind <code>leo-nflprop-v3</code></li>
+      <li><a href="/nfl/tools/player-props/"><strong>NFL Player Props Research Workbench</strong></a> &amp; <a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdown Workbench</strong></a></li>
+      <li><a href="/nba/tools/player-props/"><strong>NBA Player Props Research Workbench</strong></a> &amp; <a href="/nba/results/"><strong>Public NBA Graded Record</strong></a></li>
+      <li><a href="/nfl/results/"><strong>Public NFL Graded Record</strong></a> &amp; <a href="/nfl/how-leo-works/"><strong>How Leo Works</strong></a></li>
+      <li><a href="https://github.com/flychico/lydiaslab" rel="noopener" target="_blank"><strong>Open Codebase on GitHub</strong></a> &mdash; inspect the exact model scripts, backtests, and commit timestamps</li>
+    </ul>
+  </div>
+
   <h2>What is in every file</h2>
   <div class="card cols">
     <p style="margin-top:0">Common columns, in this order where they apply: <code>sport</code>, <code>season</code>, <code>week</code> (NFL), <code>game_date</code>, <code>game_id</code>, <code>away_team</code>, <code>home_team</code>, <code>start_utc</code>, <code>read_saved_utc</code>, <code>leo_win_prob_away</code>, <code>leo_win_prob_home</code>, <code>leo_margin_home</code>, <code>leo_total</code>, <code>final_away</code>, <code>final_home</code>, <code>overtime</code>, then each call as <code>side</code>, <code>result</code> and <code>units</code>, then <code>leo_right_winner</code>, <code>miss_reason</code> and <code>model_version</code>.</p>
@@ -99,8 +198,8 @@
     <p style="margin-bottom:0"><a class="btn blue" href="mailto:support@ndhorizon.com?subject=Leo%20data%20feed">Ask about the data feed</a></p>
   </div>
 
-  <p class="small dim" style="margin-top:26px">Leo provides analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
+  <p class="small dim" style="margin-top:26px">New Dawn Horizon Holding, LLC provides sports analytics and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/data-feed/"); renderFooter();</script>
+<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script><script>renderNav("/data-feed/"); renderFooter();</script>
 </body>
 </html>

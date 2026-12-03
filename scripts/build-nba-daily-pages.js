@@ -34,9 +34,10 @@ const monthDay = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { m
 const tip = iso => iso ? new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" : "";
 const pct = p => `${Math.round(p * 100)}%`;
 const URLS = require("./lib/nba-urls");   // same address as the game page (SEO-09)
+const { staticNav, staticFooter } = require("./lib/static-chrome");
 const MV = require("./lib/nba-models-view");   // ensemble beside Leo's number (Lynold, 2026-11-28)
 const SW = require("./lib/nba-swing");   // "Depends on <player>" line (HO-0097)
-const gameUrl = g => g.url || URLS.gamePath(g);
+const gameUrl = g => URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
 const readJson = f => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return null; } };
 
 function dates() {
@@ -145,7 +146,7 @@ ${GA_HEAD}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${ORIGIN}${url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Leo">
+<meta property="og:type" content="article"><meta property="og:site_name" content="New Dawn Horizon">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${ORIGIN}${url}"><meta property="og:image" content="${img}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -195,7 +196,7 @@ ${CTA.CSS}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
-<nav id="nav"></nav>
+${staticNav("nba")}
 <main class="scoreboard-shell">
   <section class="score-hero">
     <p class="eyebrow">${esc(eyebrow)}</p>
@@ -206,7 +207,7 @@ ${body}
   ${CTA.html()}
   <p class="data-note">Leo's win chance and spread come from team results, rest and the injury report, frozen before tip. The DraftKings line is shown for comparison and is never an input. Analysis only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script>
+${staticFooter()}<script src="/js/app.js"></script>
 <script>renderNav("/nba/scoreboard/"); renderFooter();</script>
 </body>
 </html>
@@ -224,16 +225,17 @@ function buildDay(date, all, results) {
   const byId = Object.fromEntries(res.map(r => [String(r.game_id), r]));
   const i = all.indexOf(date), prevD = all[i - 1], nextD = all[i + 1];
   const url = `/nba/predictions/${date}/`;
-  const title = `NBA Predictions for ${monthDay(date)}: Picks, Spreads and Win Chances | Leo`;
+  const title = `NBA Predictions for ${monthDay(date)}: Picks, Spreads and Win Chances | Leo by ND Horizon`;
   const desc = `Leo's NBA predictions for ${longDay(date)}: a win chance and spread for all ${games.length} games beside the DraftKings line, graded after the final.`;
-  const nav = `<p class="small" style="margin:10px 0 0">${prevD ? `<a href="/nba/predictions/${prevD}/">&larr; ${esc(monthDay(prevD))}</a> &middot; ` : ""}<a href="/nba/predictions/">Every night</a> &middot; <a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/results/">Leo's NBA record</a>${nextD ? ` &middot; <a href="/nba/predictions/${nextD}/">${esc(monthDay(nextD))} &rarr;</a>` : ""}</p>`;
+  const nav = `<p class="small" style="margin:10px 0 0">${prevD ? `<a href="/nba/predictions/${prevD}/">&larr; ${esc(monthDay(prevD))}</a> &middot; ` : ""}<a href="/nba/predictions/">Every night</a> &middot; <a href="/nba/matchups/">All NBA matchups</a> &middot; <a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/results/">Leo's NBA record</a>${nextD ? ` &middot; <a href="/nba/predictions/${nextD}/">${esc(monthDay(nextD))} &rarr;</a>` : ""}</p>`;
   const body = `${topPanels(date, games, res)}
   ${require("./lib/nba-signup-box").box("night")}
   <section class="dn-grid">
 ${games.map(g => card(g, byId[String(g.game_id)])).join("\n")}
   </section>
   <section class="card" style="margin-top:14px"><p style="margin:0">${esc(intro(date, games, res))}</p>${nav}</section>`;
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: title.replace(/ \| Leo$/, ""), url: ORIGIN + url, description: desc,
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: title.replace(/\s*\|.*$/, ""), url: ORIGIN + url, description: desc,
+    publisher: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "New Dawn Horizon", alternateName: "ND Horizon", url: `${ORIGIN}/` },
     breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Leo", item: ORIGIN + "/" },
       { "@type": "ListItem", position: 2, name: "NBA", item: ORIGIN + "/nba/scoreboard/" },
@@ -250,12 +252,13 @@ ${games.map(g => card(g, byId[String(g.game_id)])).join("\n")}
 function buildIndex(all) {
   const url = "/nba/predictions/";
   const list = [...all].reverse().map(d => `<li><a href="/nba/predictions/${d}/">NBA predictions for ${esc(longDay(d))}</a></li>`).join("");
-  const title = "NBA Predictions by Night, 2026-27 Season | Leo";
+  const title = "NBA Predictions by Night, 2026-27 Season | Leo by ND Horizon";
   const desc = "Every night of Leo's NBA predictions this season: win chance and spread for every game beside the DraftKings line, with the Leo Picks and the graded results.";
   const body = `  <section class="card"><p style="margin:0">Leo's NBA read for every night of the season, newest first. Each night lists every game with Leo's win chance, Leo's spread beside DraftKings and how it turned out.</p>
-  <p class="small" style="margin:10px 0 0"><a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/games/">Every NBA game</a> &middot; <a href="/nba/results/">Leo's NBA record</a></p></section>
+  <p class="small" style="margin:10px 0 0"><a href="/nba/matchups/">All NBA matchups</a> &middot; <a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/games/">Every NBA game</a> &middot; <a href="/nba/results/">Leo's NBA record</a></p></section>
   <ul class="dn-list">${list}</ul>`;
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "NBA predictions by night", url: ORIGIN + url, description: desc };
+  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "NBA predictions by night", url: ORIGIN + url, description: desc,
+    publisher: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "New Dawn Horizon", alternateName: "ND Horizon", url: `${ORIGIN}/` } };
   fs.mkdirSync(path.join(ROOT, "nba/predictions"), { recursive: true });
   fs.writeFileSync(path.join(ROOT, "nba/predictions/index.html"), shell({ url, title, desc, h1: "NBA predictions by night", eyebrow: "NBA · Every night this season", body, ld }));
 }

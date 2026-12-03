@@ -44,8 +44,13 @@ function gameSlug(g) {
   return `${teamSlug(g.away, date, g.away_name)}-vs-${teamSlug(g.home, date, g.home_name)}-prediction-odds-${date}`;
 }
 const gamePath = g => `/nba/${gameSlug(g)}/`;
+/** Alphabetical evergreen pair slug, identical regardless of home/away ("76ers-vs-hawks"). */
+function pairSlug(a, b, aName, bName) {
+  return [slugify(nick(a, aName)), slugify(nick(b, bName))].sort().join("-vs-");
+}
+const matchupUrl = (a, b, aName, bName) => `/nba/matchups/${pairSlug(a, b, aName, bName)}/`;
 
-const api = { NICK_FROM, NICK, nick, nickFromName, slugify, teamSlug, gameSlug, gamePath };
+const api = { NICK_FROM, NICK, nick, nickFromName, slugify, teamSlug, gameSlug, gamePath, pairSlug, matchupUrl };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NBA_URLS = api;
 })();

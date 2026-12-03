@@ -24,6 +24,7 @@ const NAV_LINKS = {
   nba: [
     ["/nba/scoreboard/", "Scoreboard"],
     ["/nba/previews/", "Picks"],
+    ["/nba/matchups/", "Matchups"],
     ["/nba/tools/player-props/", "Props"],
     ["/nba/teams/", "Teams"],
     ["/nba/tools/", "Lab"],

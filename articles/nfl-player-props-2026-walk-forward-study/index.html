@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Actually Predicts NFL Player Props? 4,274-Game Walk-Forward Study (2025–2026) | Leo by ND Horizon</title>
+<meta name="description" content="An open walk-forward study of 4,274 NFL QB, RB, and WR yardage projections (2025 full season + 2026 Weeks 1-12 OOS) by New Dawn Horizon (ND Horizon): why last-3 defense splits add noise, why YPC allowed beats raw rush yards, and how air-yards aDOT cuts WR MAE by over 2 yards.">
+<link rel="canonical" href="https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="New Dawn Horizon">
+<meta property="og:title" content="What Actually Predicts NFL Player Props? 4,274-Game Walk-Forward Study (2025–2026)">
+<meta property="og:description" content="Walk-forward backtest of 4,274 NFL player-games (2025 + 2026 OOS) from New Dawn Horizon (ND Horizon): opponent pass defense shrinkage, YPC allowed, and air-yards aDOT Empirical-Bayes WR modeling.">
+<meta property="og:url" content="https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Actually Predicts NFL Player Props? 4,274-Game Walk-Forward Study (2025–2026)">
+<meta name="twitter:description" content="Why last-3 defense splits hurt accuracy, why opponent YPC beats rush yards allowed, and how air-yards aDOT improves WR yardage projections across 4,274 walk-forward NFL games.">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/#article",
+      "headline": "What Actually Predicts NFL Player Props? A 4,274-Game Walk-Forward Study (2025-2026)",
+      "description": "Walk-forward ablation study of 4,274 NFL QB passing, RB rushing, and WR receiving yardage projections across the 2025 season and 2026 Weeks 1-12 out-of-sample using open nflverse play-by-play data.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "inLanguage": "en-US",
+      "url": "https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/",
+      "image": "https://ndhorizon.com/img/leo-card.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ndhorizon.com/writers/lynold/#person",
+        "name": "Lynold Rivera",
+        "url": "https://ndhorizon.com/writers/lynold/",
+        "sameAs": ["https://x.com/Kid_lynold", "https://github.com/flychico"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://ndhorizon.com/#organization",
+        "name": "New Dawn Horizon",
+        "alternateName": ["ND Horizon", "NDHorizon"],
+        "url": "https://ndhorizon.com/",
+        "logo": { "@type": "ImageObject", "url": "https://ndhorizon.com/brand/platforms/google-business-logo.png", "width": 720, "height": 720 },
+        "sameAs": ["https://x.com/Kid_lynold", "https://github.com/flychico/lydiaslab"]
+      },
+      "mainEntityOfPage": "https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/",
+      "keywords": ["NFL player props model", "walk-forward backtest", "Empirical Bayes NFL", "air yards aDOT receiving yards", "NFL opponent defense adjustment", "New Dawn Horizon", "ND Horizon"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "New Dawn Horizon", "item": "https://ndhorizon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "NFL Player Props Workbench", "item": "https://ndhorizon.com/nfl/tools/player-props/" },
+        { "@type": "ListItem", "position": 3, "name": "2025-2026 Walk-Forward Prop Study", "item": "https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.study{max-width:860px;margin:0 auto;padding:28px 16px 52px;line-height:1.7}
+.study h1{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.18;margin:8px 0 12px}
+.study h2{font-size:1.3rem;margin:34px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border)}
+.study h3{font-size:1.05rem;margin:22px 0 6px}
+.study .meta{font-size:.86rem;color:var(--text-dim);margin:0 0 18px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0 24px}
+.kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm)}
+.kpi small{display:block;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim)}
+.kpi b{display:block;font-size:1.45rem;margin:4px 0 2px;color:var(--accent2)}
+.kpi span{font-size:.78rem;color:var(--text-dim)}
+.tbl-wrap{overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin:14px 0 18px;box-shadow:var(--shadow-sm)}
+.tbl-wrap table{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl-wrap th,.tbl-wrap td{padding:9px 11px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.tbl-wrap th:first-child,.tbl-wrap td:first-child{text-align:left}
+.tbl-wrap thead th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev)}
+.tbl-wrap tr:last-child td{border-bottom:0}
+.win{color:var(--good);font-weight:800}
+.callout{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--accent,#C9A84C);border-radius:12px;padding:14px 18px;margin:18px 0}
+.callout p:first-child{margin-top:0}
+.callout p:last-child{margin-bottom:0}
+.study code{font-size:.84em;background:var(--bg-elev);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/tools/player-props/">Props</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
+<main class="study">
+  <p class="eyebrow">Empirical Research &middot; New Dawn Horizon (ND Horizon)</p>
+  <h1>What Actually Predicts NFL Player Props? A 4,274-Game Walk-Forward Study (2025&ndash;2026)</h1>
+  <p class="meta">By <a href="/writers/lynold/">Lynold Rivera</a> &middot; Published December 2, 2026 &middot; Model: <code>leo-nflprop-v3</code> &middot; Data: open <code>nflverse</code> play-by-play &amp; weekly player stats</p>
+
+  <p class="subtitle">Most NFL player-prop advice leans on &ldquo;last 3 games&rdquo; hot streaks and recent opponent defense rankings. When we tested those assumptions strictly out of sample across <strong>4,274 NFL player-games</strong> (the full 2025 season plus 2026 Weeks 1&ndash;12), we found the opposite: aggressive recency weighting and small-sample calibration offsets consistently <em>hurt</em> accuracy, while heavy Empirical-Bayes shrinkage, opponent yards-per-carry (YPC) allowed, and air-yards aDOT priors cut error across every single position.</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><small>Walk-forward sample</small><b>4,274</b><span>2,612 in 2025 + 1,662 in 2026 OOS</span></div>
+    <div class="kpi"><small>QB passing MAE (2026 OOS)</small><b>58.54 yds</b><span>&minus;8.10 yds vs season avg &middot; &minus;11.53 vs L3</span></div>
+    <div class="kpi"><small>RB rushing MAE (2026 OOS)</small><b>24.92 yds</b><span>+0.20 yd bias &middot; beats both baselines</span></div>
+    <div class="kpi"><small>WR receiving MAE (2026 OOS)</small><b>26.12 yds</b><span>&minus;2.11 yds vs season avg &middot; &minus;3.30 vs L3</span></div>
+  </div>
+
+  <h2>1. Study Design: Strict Walk-Forward, Zero Leakage</h2>
+  <p>Every projection in this study was generated strictly before kickoff using only games completed <em>prior</em> to that week—matching the exact code that powers Leo&rsquo;s live <a href="/nfl/tools/player-props/">NFL Player Props Research Workbench</a> and public <a href="/nfl/tools/model-tuner/">Model Tuner</a>. No sportsbook lines, no closing prop numbers, and no future stats entered any projection.</p>
+  <ul>
+    <li><strong>2025 full regular season (development &amp; ablation):</strong> 445 QB starts, 857 RB games, and 1,310 WR games (2,612 player-games total).</li>
+    <li><strong>2026 Weeks 1&ndash;12 (out-of-sample holdout):</strong> 293 QB starts, 535 RB games, and 834 WR games (1,662 player-games total).</li>
+    <li><strong>Baselines tested against:</strong> (1) each player&rsquo;s raw <strong>season-to-date average</strong>, (2) each player&rsquo;s <strong>last-3-game average</strong>, and (3) Leo&rsquo;s prior production model (<code>leo-nflprop-v2</code>).</li>
+    <li><strong>Reproducibility:</strong> All constants live in one shared file (<a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><code>scripts/lib/nfl-props-model.js</code></a>) and the full walk-forward summaries are published openly in <a href="/data/nfl/backtest-props-2025.json"><code>backtest-props-2025.json</code></a> and <a href="/data/nfl/backtest-props-2026.json"><code>backtest-props-2026.json</code></a>.</li>
+  </ul>
+
+  <h2>2. Headline Walk-Forward Results (MAE in Yards)</h2>
+  <p>Lower Mean Absolute Error (MAE) is better. Across both 2025 and 2026 out-of-sample, <code>leo-nflprop-v3</code> beat <code>v2</code>, the player&rsquo;s season average, and the player&rsquo;s last-3-game average in every single position group.</p>
+
+  <h3>2026 Out-of-Sample Holdout (Weeks 1&ndash;12, n = 1,662)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Market</th>
+          <th>n</th>
+          <th>Leo v3 MAE</th>
+          <th>Leo v2 MAE</th>
+          <th>Season Avg MAE</th>
+          <th>Last-3 Avg MAE</th>
+          <th>v3 Bias</th>
+          <th>Gain vs Last-3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>QB Passing Yards</strong></td>
+          <td>293</td>
+          <td class="win">58.54</td>
+          <td>60.84</td>
+          <td>66.64</td>
+          <td>70.07</td>
+          <td>&minus;0.71</td>
+          <td class="win">&minus;11.53 yds</td>
+        </tr>
+        <tr>
+          <td><strong>RB Rushing Yards</strong></td>
+          <td>535</td>
+          <td class="win">24.92</td>
+          <td>25.69</td>
+          <td>25.75</td>
+          <td>26.41</td>
+          <td>+0.20</td>
+          <td class="win">&minus;1.50 yds</td>
+        </tr>
+        <tr>
+          <td><strong>WR Receiving Yards</strong></td>
+          <td>834</td>
+          <td class="win">26.12</td>
+          <td>27.41</td>
+          <td>28.23</td>
+          <td>29.42</td>
+          <td>&minus;2.91</td>
+          <td class="win">&minus;3.30 yds</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2025 Full Season (n = 2,612)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Market</th>
+          <th>n</th>
+          <th>Leo v3 MAE</th>
+          <th>Leo v2 MAE</th>
+          <th>Season Avg MAE</th>
+          <th>Last-3 Avg MAE</th>
+          <th>v3 Bias</th>
+          <th>Gain vs Last-3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>QB Passing Yards</strong></td>
+          <td>445</td>
+          <td class="win">59.30</td>
+          <td>60.12</td>
+          <td>65.23</td>
+          <td>70.38</td>
+          <td>+4.36</td>
+          <td class="win">&minus;11.08 yds</td>
+        </tr>
+        <tr>
+          <td><strong>RB Rushing Yards</strong></td>
+          <td>857</td>
+          <td class="win">24.99</td>
+          <td>25.29</td>
+          <td>25.84</td>
+          <td>27.59</td>
+          <td>&minus;1.81</td>
+          <td class="win">&minus;2.60 yds</td>
+        </tr>
+        <tr>
+          <td><strong>WR Receiving Yards</strong></td>
+          <td>1,310</td>
+          <td class="win">25.18</td>
+          <td>27.39</td>
+          <td>26.70</td>
+          <td>28.01</td>
+          <td>+1.48</td>
+          <td class="win">&minus;2.83 yds</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Five Concrete Findings That Actually Moved Accuracy</h2>
+
+  <h3>Finding 1: &ldquo;Last 3 games&rdquo; is the worst baseline at every position</h3>
+  <p>In both 2025 and 2026, a naive last-3-game rolling average trailed even a plain season-to-date average by <strong>3.4 to 5.2 yards for QBs</strong>, <strong>0.7 to 1.7 yards for RBs</strong>, and <strong>1.2 to 1.3 yards for WRs</strong>. Single-game blowouts, weather, and garbage-time drives inject huge variance into 3-game windows. Treating a 3-game hot streak as the player&rsquo;s &ldquo;new true talent&rdquo; systematically overshoots on booms and undershoots after quiet weeks.</p>
+
+  <h3>Finding 2: Dropping 60% last-3 opponent pass defense cut QB error by nearly a full yard OOS</h3>
+  <p>Earlier versions of Leo blended 60% last-3-game opponent passing yards allowed with 40% season average. In walk-forward ablation, recent 3-game opponent pass yards allowed was mostly schedule noise (did that defense just face a backup QB or play in 25 mph wind?). Switching to a <strong>season-only opponent pass defense multiplier</strong> heavily shrunk toward league average (<code>k = 12</code> prior games, clamped to <code>[0.90, 1.10]</code>) cut QB MAE by <strong>&minus;0.44 yds in 2025</strong> and <strong>&minus;0.99 yds in 2026 OOS</strong>.</p>
+
+  <h3>Finding 3: Opponent yards-per-carry (YPC) allowed beats raw rushing yards allowed</h3>
+  <p>Raw rushing yards allowed per game confounds run-defense skill with team win-loss script: a bad offense that falls behind 24&ndash;3 faces 38 clock-killing carries even if its defensive line is average. Replacing L3 rush yards allowed with <strong>season opponent YPC allowed</strong> shrunk toward league YPC (<code>k = 100</code> carries, clamped to <code>[0.88, 1.12]</code>) improved RB rushing MAE by <strong>&minus;0.09 yds in 2025</strong> and <strong>&minus;0.43 yds in 2026 OOS</strong>.</p>
+
+  <h3>Finding 4: Air-yards aDOT + volume-weighted Empirical-Bayes YPT was the single biggest breakthrough</h3>
+  <p>Receiver yards-per-target (YPT) is notoriously noisy early in the season—a wide receiver with 11 targets and one 65-yard broken-coverage touchdown looks like a 14 YPT superstar. In <code>leo-nflprop-v3</code>, we replaced the unweighted 60% L3 / 40% season per-game YPT blend with:</p>
+  <ul>
+    <li><strong>Volume-weighted Empirical-Bayes YPT</strong> shrunk toward a player-specific prior (<code>k = 45</code> targets, prior-season weight <code>0.5</code>).</li>
+    <li><strong>An air-yards-informed aDOT prior</strong> (shrunk <code>receiving_air_yards / targets</code> with <code>k = 25</code> targets and <code>slope = 0.15</code>), because average depth of target stabilizes far faster than realized yards per target and cleanly separates deep threats from slot/checkdown roles.</li>
+    <li><strong>Rookie target-share shrinkage</strong> (<code>k = 2</code> games toward league WR share) so a 1-game breakout doesn&rsquo;t extrapolate to a 35% target share.</li>
+  </ul>
+  <p>Together, those changes slashed WR MAE from <strong>27.39 &rarr; 25.18 yds (&minus;2.21 yds)</strong> in 2025 and from <strong>27.41 &rarr; 26.12 yds (&minus;1.29 yds)</strong> out of sample in 2026.</p>
+
+  <h3>Finding 5: Heavier early-season priors beat tiny-sample &ldquo;calibration tweaks&rdquo;</h3>
+  <p>Raising QB prior-season weight from <code>2 &rarr; 4</code> games, raising RB YPC shrinkage from <code>80 &rarr; 120</code> carries, and adding rookie carry-share shrinkage (<code>k = 1</code>) cut early-season misses across both years. Conversely, an earlier calibration bump (<code>+3.6 yds</code> on WRs fit on just 78 early-season rows) overfit and hurt out-of-sample error—removing it and zeroing the RB offset immediately improved 2026 OOS accuracy, leaving only the stable <code>&minus;5.0 yd</code> QB adjustment (which pulled 2026 OOS QB bias to <code>&minus;0.71 yds</code>).</p>
+
+  <div class="callout">
+    <p><strong>Honest disclosure on market efficiency:</strong> Beating naive stat averages by 2 to 11 yards does <em>not</em> automatically mean beating closing sportsbook prop lines, which already price Vegas team totals, late injury news, and sharp money. That is why New Dawn Horizon (ND Horizon) publishes NFL yardage projections strictly as a free <a href="/nfl/tools/player-props/"><strong>Fair Odds &amp; Prop Research Workbench</strong></a>—not official over/under picks—and grades every projection publicly in our open ledger.</p>
+  </div>
+
+  <h2>4. Explore the Live Projections &amp; Open Data</h2>
+  <div class="card">
+    <ul style="margin:0;line-height:1.9">
+      <li><a href="/nfl/tools/player-props/"><strong>NFL Player Props Research Workbench</strong></a> &mdash; live <code>leo-nflprop-v3</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with an interactive sportsbook EV calculator.</li>
+      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdown Workbench</strong></a> &mdash; powered by <code>leo-nfltd-v3</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
+      <li><a href="/data-feed/"><strong>Leo Open Sports Data Feed</strong></a> &mdash; free CSV &amp; JSON NFL/NBA weekly predictions and team power ratings for aggregators and researchers.</li>
+      <li><a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><strong>Inspect the Model Code on GitHub</strong></a> &mdash; read every constant and run <code>scripts/backtest-nfl-props.js</code> yourself.</li>
+    </ul>
+  </div>
+
+  <p class="small dim" style="margin-top:24px">Published by New Dawn Horizon Holding, LLC (ND Horizon) for research, education, and entertainment only—not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
+</main>
+<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
+<script src="/js/app.js"></script><script>renderNav("/nfl/tools/player-props/"); renderFooter();</script>
+</body>
+</html>

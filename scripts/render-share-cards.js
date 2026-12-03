@@ -144,7 +144,10 @@ function nbaGames() {
       else note = by >= 0.5 ? `Leo has the <em>${esc(fav)}</em> by ${Math.round(by)}` : "Leo has it as a coin flip";
       const data = { eye: `NBA · ${dayLabel(date)} · ${g.tip_utc ? timeET(g.tip_utc) : ""}`, title: `${an} at ${hn}`,
         away: { name: an, badge: nbaBadge(g.away) }, home: { name: hn, badge: nbaBadge(g.home) }, pa: +(g.leo.p_away != null ? g.leo.p_away : 1 - g.leo.p_home).toFixed(2), ph: +(+g.leo.p_home).toFixed(2), note };
-      add(`nba-game|${JSON.stringify(data)}`, `game-nba-${g.game_id}.jpg`, vsCard(data), [page]);
+      const targets = [page];
+      const ev = path.join(NU.matchupUrl(g.away, g.home, g.away_name, g.home_name).replace(/^\//, ""), "index.html");
+      if (fs.existsSync(path.join(ROOT, ev))) targets.push(ev);
+      add(`nba-game|${JSON.stringify(data)}`, `game-nba-${g.game_id}.jpg`, vsCard(data), targets);
     }
   }
 }
@@ -162,7 +165,10 @@ function nflGames() {
       const note = by >= 0.5 ? `Leo has the <em>${esc(T.nick(g.pick))}</em> by ${Math.round(by)}` : "Leo has it as a coin flip";
       const data = { eye: `NFL${g.week ? ` · Week ${g.week}` : ""} · ${dayLabel(g.date || date)} · ${timeET(t)}`, title: `${an} at ${hn}`,
         away: { name: an, badge: nflBadge(g.away) }, home: { name: hn, badge: nflBadge(g.home) }, pa: +(1 - ph).toFixed(2), ph: +ph.toFixed(2), note };
-      add(`nfl-game|${JSON.stringify(data)}`, `game-nfl-${g.game_id}.jpg`, vsCard(data), [page]);
+      const targets = [page];
+      const ev = path.join(NFU.matchupUrl(g.away, g.home).replace(/^\//, ""), "index.html");
+      if (fs.existsSync(path.join(ROOT, ev))) targets.push(ev);
+      add(`nfl-game|${JSON.stringify(data)}`, `game-nfl-${g.game_id}.jpg`, vsCard(data), targets);
     }
   }
 }

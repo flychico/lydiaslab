@@ -26,6 +26,7 @@ const am = v => v == null ? "&mdash;" : (v > 0 ? "+" : "") + v;
 const nick = name => String(name || "").split(" ").slice(-1)[0].replace("Blazers", "Trail Blazers");
 const logo = t => "https://a.espncdn.com/i/teamlogos/nba/500/" + String(t).toLowerCase() + ".png";
 const URLS = require("./lib/nba-urls");
+const { staticNav, staticFooter } = require("./lib/static-chrome");
 const COPY = require("./lib/nba-game-copy");
 const RC = require("./lib/nba-read-change");   // the read moved after the card email (Lynold, 2026-11-17)   // unique opening and What happened (HO-0069 part B)
 const SCHED = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "nba", "schedule.json"), "utf8")); } catch (e) { return null; } })();
@@ -236,12 +237,19 @@ function nbaReasons(g, fav, P) {
   return out.filter(Boolean).slice(0, 4);
 }
 
-function page(g, res) {
+function page(g, res, opts = {}) {
+  const evergreen = !!opts.evergreen;
+  const canonicalPath = opts.canonicalPath || URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
+  const canonicalUrl = `https://ndhorizon.com${canonicalPath}`;
+  // Option A clean consolidation: never combine noindex + cross-URL canonical on active games.
+  // Dated NBA pages carry rel="canonical" -> /nba/matchups/<pair>/ and stay excluded from sitemap.xml
+  // automatically via sitemap.js; markStaleGames() archives them with noindex,follow 7 days post-tip.
+  const noindex = !!opts.noindex;
+  const genAt = opts.generatedAt || GEN;
   const L = g.leo, mk = g.market || {}, H = g.home, A = g.away;
   const OCC = SEO.occasion("NBA", g.date);   // "Christmas Day" (competitor review, 2026-11-25)
   const title = `${nick(g.away_name)} vs ${nick(g.home_name)} Prediction, Spread and Odds${OCC ? ": " + OCC + "," : ","} ${new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} | Leo by ND Horizon`;
   const desc = `Leo gives the ${g.home_name} a ${pct(L.p_home)} chance against the ${g.away_name}. Leo's spread ${H} ${WHY.leoLine(g) === 0 ? "PK" : sgn(WHY.leoLine(g))}, injury report, form and key players.`;
-  const url = `https://ndhorizon.com/nba/${slug(g)}/`;
   // Same winner or not, by how much, and Leo's side (shared with the card and email).
   const LS = WHY.leoLine(g), GS = WHY.gapShown(g);
   const NM = COPY.names(g), NA = URLS.nick(A, g.away_name), NH = URLS.nick(H, g.home_name), lbl = c => URLS.nick(c, c === H ? g.home_name : g.away_name);
@@ -260,10 +268,10 @@ function page(g, res) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Leo">
+<meta property="og:type" content="article"><meta property="og:site_name" content="New Dawn Horizon">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
-<link rel="canonical" href="${url}">
+<meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="canonical" href="${canonicalUrl}">${noindex ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <link rel="stylesheet" href="/css/style.css">
 <style>
 .mx{max-width:900px;margin:0 auto;padding:26px 16px 40px}
@@ -307,14 +315,14 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 ${MV.CSS}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
-${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||GEN||undefined,faq:FAQ})}
+${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:canonicalPath,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||genAt||undefined,faq:FAQ})}
 </head>
 <body>
-<nav id="nav"></nav>
+${staticNav("nba")}
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; ${esc(longDate(g.date))} &middot; ${esc(tip(g.tip_utc))}${g.venue ? " &middot; " + esc(g.venue) : ""}${g.early ? " &middot; <b>Early read</b>" : ""}</p>
   <h1>${esc(g.away_name)} vs ${esc(g.home_name)}: ${OCC ? esc(OCC) + " " : ""}Prediction and Odds</h1>
-  ${SEO.byline(g.public_at || GEN, HOW)}
+  ${SEO.byline(g.public_at || genAt, HOW)}
   ${(c => c && !g.public_at ? `<p class="moved">${esc(c.text)}</p>` : "")(RC.change(g, { nick: (a, n) => URLS.nick(a, n) }))}
   ${latestNote(g)}
 
@@ -333,8 +341,8 @@ ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,titl
   ${WHY.projScore(g) ? `<p class="gapread">Projected score: ${esc(NA)} ${WHY.projScore(g).away}, ${esc(NH)} ${WHY.projScore(g).home}, total ${WHY.projScore(g).total} (<a href="${HOW}#total">information only</a>).</p>` : ""}
   ${!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : ""}
   ${lede.length ? `<p class="lede">${lede.slice(0, lede.indexOf(null)).map(esc).join(" ")}</p><p class="lede2">${lede.slice(lede.indexOf(null) + 1).map(esc).join(" ")}</p>` : ""}
-  <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a></p>
-  ${SEO.jumpBar([["pick", "Pick"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, ["why", "Why"], MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], ["h2h", "Head to head"], ["faq", "FAQ"]])}
+  <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
+  ${SEO.jumpBar([["pick", "Pick"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, ["why", "Why"], MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], ["h2h", "Head to head"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${boxBlock(g, res)}
   ${whyBlock(g)}
   ${partsTable(g)}
@@ -353,6 +361,8 @@ ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,titl
 
   ${EX.h2hRest(g)}
 
+  ${opts.historyHtml || ""}
+
   ${require("./lib/game-page-seo").faqHtml(FAQ, `${NA} vs ${NH} FAQ`)}
 
   <div class="nfl-signup">
@@ -363,29 +373,39 @@ ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:`/nba/${slug(g)}/`,titl
       <button class="btn blue" type="submit">Join free</button>
     </form>
   </div>
-${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
+${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/tools/player-props/","NBA player props"],["/nba/matchups/","All NBA matchups"],["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();</script>
+${staticFooter()}<script src="/js/app.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();</script>
 </body>
 </html>
 `;
 }
 
-const RES = results();
 let GEN = null;   // the card file's generated_at, for the byline when a game has no public read time
-let n = 0;
-for (const date of DATES) {
-  const f = path.join(DIR, `picks-${date}.json`);
-  if (!fs.existsSync(f)) { console.log(`No NBA card for ${date}.`); continue; }
-  const CARD = JSON.parse(fs.readFileSync(f, "utf8")); GEN = CARD.generated_at || null;
-  for (const g of CARD.games) {
-    if (!g.leo) continue;
-    const dir = path.join(ROOT, "nba", slug(g));
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), SEO.withReadTime(page(g, RES[g.game_id])));
-    n++;
+function main() {
+  const RES = results();
+  let n = 0;
+  for (const date of DATES) {
+    const f = path.join(DIR, `picks-${date}.json`);
+    if (!fs.existsSync(f)) { console.log(`No NBA card for ${date}.`); continue; }
+    const CARD = JSON.parse(fs.readFileSync(f, "utf8")); GEN = CARD.generated_at || null;
+    for (const g of CARD.games) {
+      if (!g.leo) continue;
+      const dir = path.join(ROOT, "nba", slug(g));
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "index.html"), SEO.withReadTime(page(g, RES[g.game_id], { evergreen: false, generatedAt: GEN })));
+      n++;
+    }
   }
+  console.log(`NBA dated matchup archives: ${n} written for ${DATES.join(", ")}.`);
+  // Option A: refresh evergreen canonical /nba/matchups/<pair>/ pages right after dated renders.
+  try {
+    const BM = require("./build-matchup-pages");
+    if (typeof BM.nba === "function") console.log(`evergreen NBA matchups: ${BM.nba()}`);
+  } catch (e) { console.warn(`  evergreen NBA matchups NOT written: ${e.message}`); }
+  // Every page writer rebuilds sitemap.xml from the pages that exist (scripts/lib/sitemap.js).
+  console.log(`sitemap.xml: ${require("./lib/sitemap").writeSitemap(ROOT)} pages`);
 }
-console.log(`NBA matchup pages: ${n} written for ${DATES.join(", ")}.`);
-// Every page writer rebuilds sitemap.xml from the pages that exist (scripts/lib/sitemap.js).
-console.log(`sitemap.xml: ${require("./lib/sitemap").writeSitemap(ROOT)} pages`);
+
+module.exports = { page };
+if (require.main === module) main();
