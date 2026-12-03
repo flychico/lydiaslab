@@ -216,8 +216,9 @@ function gameTable(g, avg) {
     const st = p.td_stats || {};
     const res = p.result === "W" ? '<span class="td-res w">Scored</span>' : p.result === "L" ? '<span class="td-res l">No TD</span>' : "";
     const off = p.official_call ? ' <span class="td-off-badge">Official Call</span>' : "";
+    const tdKey = `${g.date}|${String(p.player || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "")}`;
     return `<tr>
-<td><strong>${esc(p.player)}</strong> <span class="dim">${esc(p.position || "")}, ${esc(TEAMS.nick(p.team))}</span>${off}${res ? " " + res : ""}</td>
+<td><strong>${esc(p.player)}</strong> <span class="dim">${esc(p.position || "")}, ${esc(TEAMS.nick(p.team))}</span>${off}${res ? " " + res : ""}<span class="td-live-slot" data-td-key="${esc(tdKey)}"></span></td>
 <td class="num"><strong>${pct(p.projection)}</strong> <span class="dim small">${esc(p.leo_odds)}</span>${BAR(p.projection)}</td>
 <td class="num hide-sm">${p.market != null ? esc(fmtPrice(p.market)) : '<span class="dim">game day</span>'}</td>
 ${hasStats ? `<td class="num">${st.games ? `${st.tds}<div class="dim small">scored in ${st.td_games} of ${st.games}</div>` : ""}</td>
@@ -910,7 +911,46 @@ ${CARD_LINE}
     week: W.week, season: W.season, image, updated: `Updated ${new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" })}`,
     top: best.map(p => ({ player: p.player, team: p.team, chance: p.projection, meta: `${p.position || ""} · ${TEAMS.nick(p.team)} ${matchup(p)}` }))
   };
-  const html = shell({ title, desc, url, canonical: canon, jsonld, body: SEO.withReadTime(body), image,
+  const liveDay = shownDays[0] || null;
+  const liveCalls = (liveDay && Array.isArray(liveDay.top) && liveDay.top.length)
+    ? liveDay.top.map(p => ({ date: liveDay.date, player: p.player, team: p.team, price: p.market != null ? p.market : null, result: /^[WL]$/.test(p.result || "") ? p.result : null, units: p.units != null ? p.units : null }))
+    : [];
+  const liveTdScript = liveCalls.length ? `<script>
+(function(){
+  const calls = ${JSON.stringify(liveCalls).replace(/</g, "\\u003c")};
+  const boxId = ${JSON.stringify("top-" + liveDay.date)};
+  function start(){
+    if(!window.LeoLiveProps) return;
+    const box = document.getElementById(boxId);
+    LeoLiveProps.watchNflTds(calls, ({ byKey, summary }) => {
+      if(box){
+        let bar = box.querySelector("#td-live-bar");
+        if(!bar){
+          const chips = box.querySelector(".lx-chips");
+          if(chips){ bar = document.createElement("div"); bar.id = "td-live-bar"; chips.parentNode.insertBefore(bar, chips); }
+        }
+        if(bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true });
+        const chipNodes = box.querySelectorAll(".lx-chip");
+        calls.forEach((c, idx) => {
+          const lv = byKey[LeoLiveProps.nflKey(c)];
+          const ch = chipNodes[idx];
+          if(!ch || !lv || lv.status === "pre") return;
+          let slot = ch.querySelector(".td-chip-live");
+          if(!slot){ slot = document.createElement("div"); slot.className = "td-chip-live"; slot.style.marginTop = "4px"; ch.appendChild(slot); }
+          slot.innerHTML = LeoLiveProps.nflTdBadge(lv);
+        });
+      }
+      document.querySelectorAll("[data-td-key]").forEach(el => {
+        const k = el.getAttribute("data-td-key");
+        const lv = byKey[k];
+        if(lv && lv.status !== "pre") el.innerHTML = LeoLiveProps.nflTdBadge(lv);
+      });
+    });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>` : "";
+  const html = shell({ title, desc, url, canonical: canon, jsonld, body: SEO.withReadTime(body) + liveTdScript, image,
     imageAlt: `Week ${W.week} anytime touchdown odds: ${best.slice(0, 3).map(p => `${p.player} ${pct(p.projection)}`).join(", ")}`,
     shareTitle: `Week ${W.week} anytime touchdown odds: who's most likely to score` });
   return { url, canonical: canon, html, share };
@@ -940,6 +980,7 @@ ${GA_HEAD}
 <meta name="twitter:description" content="${esc(desc)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .td-table{width:100%;border-collapse:collapse;font-size:.9rem}
 .td-table th,.td-table td{padding:8px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
@@ -1040,7 +1081,7 @@ ${staticNav("nfl")}
 ${body}
 <div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo&rsquo;s touchdown chances are information, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
-${staticFooter()}<script src="/js/app.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
+${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
 </body>
 </html>
 `;

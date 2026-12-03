@@ -48,6 +48,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-02 (Wed, 9:40pm ET) — Antigravity · Added Real-Time Live Tracker for Official NBA Prop Calls & NFL Official TD Calls
+- **Why (Lynold, 2026-12-02):** Asked for a live way to track how Leo's Official Player Prop Calls and Official TD Calls are doing in real time during games ("Yes to everything").
+- **Architecture (display only — zero server cost, zero impact on locked lines/models/ledgers):**
+  - Added shared browser tracker `js/live-props.js` (`window.LeoLiveProps`) and First Light styles `css/live-props.css`.
+  - Polls ESPN's public CORS-enabled boxscore/scoreboard APIs directly in the visitor's browser (`summary?event=<game_id>` every 30s for live NBA games, `scoreboard` + `summary` `scoringPlays` every 45s for live NFL games). Automatically pauses when the browser tab is hidden and stops polling once all tracked games are final. Honors settled JSON grades once official morning grading runs.
+- **Wired across all 5 NBA & NFL pages:**
+  - `nba/tools/player-props/index.html`: Live tally banner (`LIVE PROP TRACKER: W-L (+u) · X live · Y upcoming`) + per-card stat progress meters (`actual / line · min`, color-coded bar, `WON / CASHED / ON TRACK / WATCH / LOST / VOID` pills, live game clock).
+  - `nba/previews/index.html`: Live tally banner + progress meters on Official Prop Calls top board, compact inline live badges inside each game card's Official Prop Call strip, and live-updating `Official Prop Calls` KPI tile.
+  - `nba/scoreboard/index.html`: Live prop tally banner, inline live badges inside each game card's `.sb-props` strip, and live-updating `Official Prop Calls` KPI tile (cleanly stops/restarts watcher on date changes).
+  - `scripts/build-nfl-td-page.js` (rebuilt `/nfl/anytime-touchdowns/` + Weeks 12–14): Dark-surface live TD tally bar + live `SCORED TD · Q# clock` / `LIVE · HUNTING` / `NO TD` pills on Official TD Call hero chips and matching player table rows.
+  - `nfl/scoreboard/index.html`: Loads `/data/nfl/td-picks/<date>.json` (or Dec 3+ top 3 official TD calls), displays a gold Official TD Call strip on matching game cards with live `SCORED TD` / `LIVE · HUNTING` / `NO TD` badges alongside existing `pollTDs()`, and adds a live `Official TD Calls` KPI tile.
+- **Verification:** Rebuilt NFL TD pages, reran `scripts/prerender-hubs.js` on all 4 hubs (0 custom `og:image` tags touched), verified zero merge-conflict markers, and visually inspected desktop (`1280×900`) & mobile (`390×844`) Playwright renders with tonight's live Dec 2 NBA games (`2-1 (+0.88u) · 1 live · 1 upcoming`).
+- **Open:** none.
+
 ### 2026-12-02 (Wed, 8:20pm ET) — Antigravity · Added `?d=MMDD` / `?w=<week>` Cache-Busters to Workbench "Copy Post" Buttons
 - **Why (Lynold, 2026-12-02):** Used the "Copy Post" button on `/nba/tools/player-props/` and X rendered the stale cached generic cream `leo-card.png` instead of today's `nba-props-2026-12-02.jpg` share card, because `buildPostText()` copied the bare URL without `?d=MMDD`.
 - **Changes (`nba/tools/player-props/index.html`, `scripts/build-nfl-td-page.js`, rebuilt `nfl/anytime-touchdowns/`):**
