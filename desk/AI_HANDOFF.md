@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-04 (Fri) Weekly Coaching — Week of Nov 30–Dec 4, 2026
+- Regime chop: SPX 7,297.07 closed back under its 200-day (7,367.26) and the 50% of the Oct 6 → Nov 20 drop (7,363.59); VIX 19.99; S&P direction none (14-day 7,281 under the 30-day 7,446). Floor 7,250 (38.2%), then 7,081.
+- Desk ideas: AMZN Dec 18 $265 C exited at its stop intraday (−$320); JPM Dec 18 $315 P entered intraday (EXPENSIVE 1.29, flagged as a rule 12.2 slip); AMZN Dec 18 $250 P entered at the close (level failure put under the 2.382, out over $259.42, target $238.32); XOM idea moved to the Jan 15 $160 P (WAITING: EXPENSIVE 1.28). Dec 18 contracts meet the 7-trading-day exit on Wed Dec 9 (FOMC day).
+- Week on the paper scorecard: 0-6, −$1,743.50; record 5-13, −$1,487, expectancy −$82.61 (early read).
+- Desk docs changed: play-scorecard (Dec 4 marks, AMZN put entry, XOM contract move, header), desk-rules (AMZN $265 C post-mortem 5/8, Edge Registry to 18 closed, Masters checklist, two slips for the Dec 6 review), themes (Friday evidence), fib-curriculum (concept 11 revisit on TSLA's weekly 2.0, level scorecard), growth log (SPX weekly call graded 1/3), quiz log.
+- For the Dec 6 monthly review: target-booking proposal (five near-target cases plus the BAC miss); section 13's 2-to-1 test on the actual entry price; desk rules v1.6 formal text.
+- Market Desk page: https://ndhorizon.com/research/ (Weekly Coaching — Week of Nov 30–Dec 4, 2026; Levels — Week of Nov 30–Dec 4, 2026).
+
 ### 2026-12-03 (Thu) Daily Debrief
 - Regime risk-on: SPX 7,405.98 over its 200-day (7,365.08), VIX 18.46; S&P direction none (14-day 7,300.24 under the 30-day 7,458.21). The 7,364 floor (50% + 200-day) was tested (low 7,345.47) and held on the close; ceiling 7,458–7,477.
 - Desk ideas: AMZN Dec 18 $265 C stays live but sits on its exit line (any trade under $258.98 crosses the 14-day under the 30-day); XOM Dec 18 $160 P re-entry waits for a failed bounce into $162.60–163.31 (out over $164.10; RICH 1.24 needs 2.5 to 1); new JPM Dec 18 $315 P (Fib break + 14/30 cross put: a 15-minute close under $319.87, out over the 30-day $332.19, target $294.24; spread must be under 10% at the trigger).
