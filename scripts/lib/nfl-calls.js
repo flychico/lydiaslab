@@ -100,7 +100,7 @@ function calls(g) {
   const mlMin = mlRef === "tailwind" ? RULES.REF_ML_TAILWIND_PROB : RULES.ML_MIN_PROB;
   if (prob == null || !g.pick) out.ml = { call: null, pass: "No read yet" };
   else if (mlRef === "headwind") out.ml = { call: null, team: g.pick, prob, price, ref_alignment: "headwind", pass: `${g.pick} ${Math.round(prob * 100)}%, blocked by referee headwind (${refTag(g)})`, short: "ref headwind" };
-  else if (!(prob > mlMin)) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100)}%, under ${Math.round(mlMin * 100)}%`, short: `under ${Math.round(mlMin * 100)}%` };
+  else if (!(prob > mlMin)) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100) >= Math.round(mlMin * 100) ? (prob * 100).toFixed(1) : Math.round(prob * 100)}%, under ${Math.round(mlMin * 100)}%`, short: `under ${Math.round(mlMin * 100)}%` };
   else if (price == null) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100)}%, no price yet`, short: "no price yet" };
   else if (price <= RULES.ML_PRICE_LIMIT) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${am(price)}, too expensive (limit -230)`, short: `${g.pick} ${am(price)}, past -230` };
   else out.ml = { call: g.pick, team: g.pick, prob, price, ref_alignment: mlRef, ref_boosted: mlRef === "tailwind" && !(prob > RULES.ML_MIN_PROB), label: `${g.pick} ${am(price)}` };

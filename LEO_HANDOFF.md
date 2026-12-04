@@ -51,6 +51,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 2:30am ET) — Claude (Leo Manager) · Game of the week hero on spotlight matchup pages
+- **Why (Lynold, 2026-12-04):** "i dont think these pages hype up these games enough how can we improve this page?" on Jaguars at Bears, Bengals at Browns (Shedeur Sanders starts) and Panthers at Vikings.
+- **Changes:**
+  - `scripts/render-nfl-matchup-pages.js`: new `hypeHero()` at the top of any NFL matchup page whose game has a `hype` block in `data/nfl/spotlights.json` (dated page and evergreen hub). It replaces the small score hero with a First Light navy hero: tagline, both teams with logos, records computed from `data/nfl/games-lite.json` before the game date, starting QBs, Leo's win chance for both sides (they add to 100), a chance bar, three tiles (Leo, the line, the call: "Official call: Bengals -7" or "No official call on this game", from the read on the page), "What's at stake" (division and conference race), "Three storylines", a kickoff countdown, a "Share on X" button (prefilled text + the evergreen URL with `?d=MMDD`) and "Get Leo's final read free" (jumps to the free card box, now `id="free-card"`). Games without a `hype` block are unchanged.
+  - `data/nfl/spotlights.json`: `hype` blocks for the three games; spotlight copy brought into the post rules (no dashes, no "Books"/"sportsbooks"/"DraftKings", no "lock", no "cover angle" or "ATS", the Elo sentence removed, the Panthers game says plainly it has no official call, Panthers streak scoring 31 a game, not 26.5).
+  - 59.5% no longer shows as 60%: `scripts/lib/nfl-page-copy.js` `pct`, the ML pass text in `scripts/lib/nfl-calls.js` (display only, no rule change), and the "Biggest reason for Leo's" line.
+  - Pages are not committed from here (Open-Meteo is not reachable from Claude's workspace, so a local render drops the weather box); the next `nfl-prepare-slate` run rebuilds them. All 9 test suites pass.
+- **Open:** none.
+
 ### 2026-12-04 (Fri, 2:05am ET) — Antigravity · `/teams/` Edge Explorer & `/results/` Executive Scorecard Overhaul (NFL, NBA, MLB)
 - **Why (Lynold, 2026-12-03):** `/nfl/teams/`, `/nba/teams/`, and `/mlb/teams/` were bare bullet-list link farms with inconsistent record definitions (no sorting, no search, no logos, no market edges); `/nfl/results/`, `/nba/results/`, and `/results/` (MLB) had orphan KPI grids, scattered raw paragraphs for TD/WR/Parlay/Prop/Lotto trackers, no "Calls Only" filter, and dense unstyled walls of `No call` games.
 - **Part A — `/teams/` Team Edge & Research Hubs (`scripts/lib/teams-hub-ui.js` + `build-nfl-team-pages.js`, `build-nba-team-pages.js`, `build-mlb-team-pages.js`):**

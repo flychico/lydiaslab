@@ -22,7 +22,7 @@
 const TEAMS = require("./nfl-teams");
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const pct = p => `${Math.round(p * 100)}%`;
+const pct = p => (p < 0.60 && Math.round(p * 100) === 60) ? `${(p * 100).toFixed(1)}%` : `${Math.round(p * 100)}%`;
 const r1 = x => Math.round(x * 10) / 10;
 const city = abbr => TEAMS.nick(abbr);   // nicknames, since two teams can share a city
 

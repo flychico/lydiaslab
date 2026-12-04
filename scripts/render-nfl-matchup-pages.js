@@ -125,7 +125,7 @@ const TG_BOX = {
    sends that list the NFL card on game days. */
 function signupBox(m){
   if (isThanksgivingWeek(m.season || 2026, m.week)) return `
-  <div class="nfl-signup">
+  <div class="nfl-signup" id="free-card">
     <div><b>${TG_BOX.head}</b>
     <p>${TG_BOX.line}</p></div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="${TG_BOX.thanks}">
@@ -135,7 +135,7 @@ function signupBox(m){
     </form>
   </div>`;
   return `
-  <div class="nfl-signup">
+  <div class="nfl-signup" id="free-card">
     <div><b>${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))} &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list.">
@@ -607,6 +607,58 @@ const pctSafe=p=>{
   if(v<0.60 && Math.round(v*100)===60) return `${(v*100).toFixed(1)}%`;
   return pct(v);
 };
+/* Game of the week hero (Lynold, 2026-12-04: "i dont think these pages hype up these games enough").
+   Shown only when data/nfl/spotlights.json has a "hype" block for the game. Records come from
+   games-lite before the game date and Leo's line from the read on the page, so neither goes stale. */
+const GAMES_LITE=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"data/nfl/games-lite.json"),"utf8")).games||[];}catch(e){return [];}})();
+function recordBefore(team,date,season){
+  let w=0,l=0,t=0;
+  for(const g of GAMES_LITE){
+    if(g.season!==season||g.type!=="REG"||g.as==null||g.hs==null||!(g.date<date)) continue;
+    if(g.away!==team&&g.home!==team) continue;
+    const mine=g.away===team?g.as:g.hs, opp=g.away===team?g.hs:g.as;
+    if(mine>opp) w++; else if(mine<opp) l++; else t++;
+  }
+  return w+l+t?`${w}-${l}${t?"-"+t:""}`:"";
+}
+function hypeHero(m,SP,canonicalPath){
+  const H=SP&&SP.hype; if(!H) return "";
+  const g=m.leo&&m.leo.game, A=TEAMS.nick(m.away), Hm=TEAMS.nick(m.home), season=+String(m.date).slice(0,4);
+  const ra=recordBefore(m.away,m.date,season), rh=recordBefore(m.home,m.date,season);
+  const pa=g&&g.prob!=null?(g.pick===m.away?g.prob:1-g.prob):null;
+  const pctH=x=>x==null?"":(Math.abs(x*100-Math.round(x*100))>0.05&&Math.abs(x-0.6)<0.006?`${(x*100).toFixed(1)}%`:pctSafe(x));
+  const lineTxt=m.spread_line==null?"":(+m.spread_line===0?"a pick'em":(+m.spread_line>0?`${Hm} by ${Math.abs(+m.spread_line)}`:`${A} by ${Math.abs(+m.spread_line)}`));
+  const mg=g&&g.exp_margin!=null?+g.exp_margin:null;
+  const leoTxt=g?`${TEAMS.nick(g.pick)} ${pctSafe(g.prob)} to win${mg!=null?`, by ${Math.abs(mg).toFixed(1)}`:""}`:"";
+  const C=g&&g.calls||{};
+  const call=C.spread&&C.spread.call?`Official call: ${TEAMS.nick(C.spread.call)} ${String(C.spread.line||"").replace(/^[A-Z]{2,3}\s*/,"")}`.trim()
+    : C.ml&&C.ml.call?`Official call: ${TEAMS.nick(C.ml.call)} to win`:"No official call on this game";
+  const F=m.final_report, done=F&&F.away_score!=null;
+  const kickIso=SEO.easternToIso(m.date,m.kickoff);
+  const mmdd=String(m.date).slice(5,7)+String(m.date).slice(8,10);
+  const shareUrl=`https://ndhorizon.com${canonicalPath}?d=${mmdd}`;
+  const xHref=`https://x.com/intent/post?text=${encodeURIComponent(H.share||"")}&url=${encodeURIComponent(shareUrl)}`;
+  const pStr=pa==null?null:pctH(pa), oneDec=pStr&&pStr.includes(".");
+  const pLab=(p,isAway)=>p==null?"":(oneDec?(isAway?pStr:`${(100-pa*100).toFixed(1)}%`):`${isAway?Math.round(pa*100):100-Math.round(pa*100)}%`);
+  const side=(t,rec,qb,p,cls)=>`<div class="hy-team ${cls}"><img src="/img/nfl/${encodeURIComponent(t)}.png" alt="${esc(TEAMS.full(t))} logo" width="64" height="64"><b>${esc(TEAMS.nick(t))}</b>${rec?`<span class="hy-rec">${esc(rec)}</span>`:""}${qb?`<span class="hy-qb">${esc(qb)}</span>`:""}${p!=null?`<span class="hy-p">${pLab(p,cls==="a")}</span>`:""}</div>`;
+  const stakes=(H.stakes||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  const story=(H.storylines||[]).map((x,i)=>`<li><span class="hy-n">${i+1}</span><div><b>${esc(x.t)}</b><p>${esc(x.s)}</p></div></li>`).join("");
+  return `<section class="hype" id="hype">
+    <p class="hy-eye">${esc(SP.eyebrow||`Week ${v(m.week,"")} spotlight`)}</p>
+    <p class="hy-tag">${esc(H.tagline)}</p>
+    <div class="hy-vs">
+      ${side(m.away,ra,m.away_qb_name,pa,"a")}
+      <div class="hy-mid"><span class="hy-at">at</span>${done?`<span class="hy-final">Final ${F.away_score}-${F.home_score}</span>`:`<span class="hy-when" data-kick="${esc(kickIso)}">${esc(heroWhen(m))}</span>`}</div>
+      ${side(m.home,rh,m.home_qb_name,pa!=null?1-pa:null,"h")}
+    </div>
+    ${pa!=null?`<div class="hy-bar" role="img" aria-label="Leo win chance: ${esc(A)} ${pLab(pa,true)}, ${esc(Hm)} ${pLab(1-pa,false)}"><span style="width:${(pa*100).toFixed(1)}%"></span></div>`:""}
+    <div class="hy-read"><div><small>Leo</small><b>${esc(leoTxt)}</b></div><div><small>The line</small><b>${esc(lineTxt||"not posted")}</b></div><div class="hy-call${C.spread&&C.spread.call||C.ml&&C.ml.call?" on":""}"><small>Call</small><b>${esc(call)}</b></div></div>
+    ${stakes?`<h2 class="hy-h">What's at stake</h2><ul class="hy-stakes">${stakes}</ul>`:""}
+    ${story?`<h2 class="hy-h">Three storylines</h2><ol class="hy-story">${story}</ol>`:""}
+    <div class="hy-cta"><a class="hy-x" href="${esc(xHref)}" target="_blank" rel="noopener">Share on X</a><a class="hy-free" href="#free-card">Get Leo's final read free</a></div>
+  </section>
+  <script>(function(){var e=document.querySelector('.hy-when[data-kick]');if(!e)return;var k=Date.parse(e.getAttribute('data-kick'));if(!k)return;function t(){var d=k-Date.now();if(d<=0){e.textContent='Live now';return;}var h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4);e.textContent='Kickoff in '+(h>=24?Math.floor(h/24)+'d '+(h%24)+'h':h+'h '+m+'m');}t();setInterval(t,6e4);})();</script>`;
+}
 function spotlightSection(m){
   const sp=SPOTLIGHTS&&m&&m.game_id?SPOTLIGHTS[m.game_id]:null;
   if(!sp) return "";
@@ -702,7 +754,7 @@ function unitLine(m, off){
   return `the ${O} score ${n1(so.pf)} points${yo?` and gain ${yo} yards`:""} a game, and the ${D} allow ${n1(sd.pa)} points${yd?` and ${yd} yards`:""}`;
 }
 function reasonLines(m){
-  const g=m.leo.game, K=COPY.driverKind(m), fav=g.pick, other=fav===m.home?m.away:m.home, P=pct(g.prob);
+  const g=m.leo.game, K=COPY.driverKind(m), fav=g.pick, other=fav===m.home?m.away:m.home, P=pctSafe(g.prob);
   const cap=t=>t?t[0].toUpperCase()+t.slice(1)+".":"";
   if(!K) return [cap(unitLine(m,fav)), cap(unitLine(m,other))];
   const T=TEAMS.nick(K.team), lead=K.team===fav?`Biggest reason for Leo's ${P}:`:`What keeps it close:`;
@@ -952,6 +1004,38 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-sec h3{font-size:.98rem;margin:0 0 4px;color:var(--text)}
 .sp-sec p{margin:0;font-size:.92rem;line-height:1.6;color:var(--text-dim)}
 .sp-more{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.hype{background:linear-gradient(160deg,#1A2535 0%,#141D2B 70%,#2a2a22 100%);color:#F5F0E8;border-radius:20px;padding:20px 18px 18px;margin:14px 0 16px;border-top:3px solid #C9A84C;box-shadow:var(--shadow-sm)}
+.hy-eye{margin:0;color:#C9A84C;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.hy-tag{font-family:"EB Garamond",Georgia,serif;font-size:1.65rem;line-height:1.15;margin:6px 0 14px;font-weight:600}
+.hy-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.hy-team img{width:64px;height:64px;background:#F5F0E8;border-radius:50%;padding:6px;display:block;margin:0 auto 6px}
+.hy-team b{display:block;font-size:1.15rem}
+.hy-rec{display:block;color:#E8CF86;font-weight:800;font-size:.9rem}
+.hy-qb{display:block;font-size:.8rem;color:rgba(245,240,232,.78)}
+.hy-p{display:block;font-size:1.6rem;font-weight:900;margin-top:4px}
+.hy-mid{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hy-at{font-family:"EB Garamond",Georgia,serif;font-style:italic;color:#C9A84C;font-size:1.1rem}
+.hy-when,.hy-final{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(201,168,76,.16);border:1px solid rgba(201,168,76,.5);color:#E8CF86;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.hy-bar{height:8px;border-radius:999px;background:rgba(245,240,232,.18);margin:14px 0 12px;overflow:hidden}
+.hy-bar span{display:block;height:100%;background:#C9A84C;border-radius:999px}
+.hy-read{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hy-read div{background:rgba(245,240,232,.07);border:1px solid rgba(245,240,232,.16);border-radius:12px;padding:8px 10px}
+.hy-read small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,240,232,.66)}
+.hy-read b{display:block;font-size:.88rem;line-height:1.25;margin-top:2px}
+.hy-read .hy-call.on{background:rgba(201,168,76,.2);border-color:#C9A84C}
+.hy-h{font-family:"EB Garamond",Georgia,serif;font-size:1.2rem;margin:16px 0 6px;color:#F5F0E8;font-weight:600}
+.hy-stakes{margin:0;padding-left:18px;font-size:.92rem;line-height:1.45}
+.hy-stakes li{margin:0 0 5px}
+.hy-story{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hy-story li{display:flex;gap:10px;align-items:flex-start;background:rgba(245,240,232,.06);border-radius:12px;padding:9px 11px}
+.hy-n{flex:0 0 24px;height:24px;border-radius:50%;background:#C9A84C;color:#141D2B;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.hy-story b{display:block;font-size:.95rem}
+.hy-story p{margin:2px 0 0;font-size:.86rem;color:rgba(245,240,232,.85);line-height:1.4}
+.hy-cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hy-cta a{flex:1 1 140px;text-align:center;padding:11px 12px;border-radius:999px;font-weight:800;text-decoration:none;font-size:.9rem}
+.hy-x{background:#F5F0E8;color:#141D2B}
+.hy-free{background:#C9A84C;color:#141D2B}
+@media(max-width:520px){.hy-read{grid-template-columns:1fr}.hy-tag{font-size:1.45rem}.hy-p{font-size:1.35rem}}
 .sp-mlab{display:block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
 .sp-mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 .sp-other{display:block;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:inherit}
@@ -964,7 +1048,8 @@ ${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.
 <body>
 ${staticNav("nfl")}
 <main class="scoreboard-shell">
-  <section class="score-hero">
+  ${hypeHero(m,SP,canonicalPath)}
+  <section class="score-hero"${SP&&SP.hype?' style="display:none"':''}>
     <p class="eyebrow">Week ${v(m.week)} &middot; ${esc(heroWhen(m))}</p>
     <div class="mh">
       <span class="t"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt=""><b>${esc(m.away)}</b></span>
