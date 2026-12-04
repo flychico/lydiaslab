@@ -51,6 +51,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 1:35pm ET) — Claude (Leo Manager) · /data-feed/ data licensed CC BY 4.0
+- **Why:** Google Search Console emailed "Datasets structured data issues: Missing field license" for the Dataset markup added Dec 3. Lynold chose CC BY 4.0 (reuse allowed with credit to "Leo by New Dawn Horizon, ndhorizon.com").
+- **Changes:** `data-feed/index.html`: `"license": "https://creativecommons.org/licenses/by/4.0/"` on all three Dataset items; a visible License line in the intro card; one dash in the subtitle removed.
+- **Not changed, on purpose:** the "Product snippets: missing review / aggregateRating" notice on `/membership/` (Product markup from 6c8450936). Leo has no real customer reviews, and invented reviews or ratings break Google's rules and Leo's. The warning is non-critical; leave it until real reviews exist.
+- **Open:** none.
+
 ### 2026-12-04 (Fri, 12:50pm ET) — Antigravity · Full-Site Growth Overhaul (Phases 1–4: SEO/Sitemap/Nav, Homepage, Membership/Guides, Referees & No-Vig EV Calculator)
 - **Why (Lynold, 2026-12-03):** Site-wide growth audit ("what is hindering us from growing — knock them out in order") identified 4 core bottlenecks: (1) crawl budget & topical dilution from 383 sitemap URLs (thin/JS-only/stale matchups, `/research/`, `/x/`, `/gym/` in sports nav), (2) a flat homepage hiding Leo's winning NBA Official Prop Calls (`12-6 +4.18u`) & live edges behind generic copy, (3) an old-style `/membership/` page and zero email capture across all 17 educational guides & `/nfl/receiving-yards/`, and (4) high-intent organic magnets sitting unbuilt (`/nfl/referees/`), MLB-only (`/no-vig-odds-calculator-guide/`), or empty JS shells (`/nba/players/`).
 - **Phase 1 — SEO, Sitemap, Robots & Navigation Cleanup:**
