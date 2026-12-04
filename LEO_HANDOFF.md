@@ -51,6 +51,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 1:55am ET) — Claude (Leo Manager) · Week 13 X cards and posts brought into the post rules
+- **Why:** Lynold sent Antigravity's "Week 13 NFL Twitter / X Blitz Playbook" for review. Several parts broke standing post rules (ADMIN_RULES.md, DEC-20261121-02, DEC-20261126-05, DEC-20261126-09, DEC-20261129-01): first posts of 400 to 500 characters (X's free limit is 280), "Vegas line" and "Books", "4.1-pt underdog cover angle" and "CAR +7 watch / Carolina +7 is live" on a game where Leo makes **no** spread call (gap too far from the line, Leo's weakest bucket), team codes instead of names, dashes, and "21+" on X posts.
+- **Changes:** `scripts/render-marquee-x-cards.js` copy only (layout untouched): "The Line" label, team names, Jaguars card "Leo Has the Jaguars ... Under 60%, no official call", Panthers card "Panthers on a Roll ... No official spread call", referee line as home teams 24-30, footer "Set before kickoff · Graded in public". The three `img/share/x-week13-*.png` re-rendered (EB Garamond and Onest embedded for the render). Fixed post copy (all under 280, link in the first reply) emailed to Lynold; not in this repo.
+- **For Antigravity:** X post copy and X images follow the same rules as the pipeline posts: 280 characters as X counts them, no sportsbook or "Vegas" wording, no "cover angle", "is live", "lock" or "tail", never present a no-call game as a play, team names not codes, no dashes or exclamation marks, no 21+ on X posts (it stays on site forms and emails).
+- **Open:** none.
+
 ### 2026-12-04 (Fri, 1:11am ET) — Antigravity · Week 13 Marquee SEO Spotlights (`JAX@CHI`, `CIN@CLE`, `CAR@MIN`) + Permanent `twitter:card` / `og:image` Fix + X Promo Kit
 - **Why (Lynold, 2026-12-03):** Wanted maximum SEO and Twitter/X visibility for Week 13's three biggest storyline games: **Jaguars (8-3) at Bears (9-2)** (`Trevor Lawrence vs Caleb Williams`), **Bengals (8-3) at Browns (6-5)** (`Shedeur Sanders` starting vs `Joe Burrow`), and **Panthers (6-5) at Vikings (8-3)** (`Bryce Young` 3-game win streak).
 - **Root-Cause Fixes & Upgrades:**

@@ -89,7 +89,7 @@ function buildCard(cfg) {
       <div class="t-prob${cfg.favSide === "away" ? "" : " lo"}">${esc(cfg.away.prob)}</div>
     </div>
     <div class="center-vs">
-      <div class="line-pill"><small>Vegas Line</small><b>${esc(cfg.vegas)}</b></div>
+      <div class="line-pill"><small>The Line</small><b>${esc(cfg.vegas)}</b></div>
       <div class="line-pill gold"><small>Leo Model</small><b>${esc(cfg.leo)}</b></div>
     </div>
     <div class="team-box right${cfg.favSide === "home" ? " fav" : ""}">
@@ -108,7 +108,7 @@ function buildCard(cfg) {
   </div>
   <div class="foot">
     <span>Full props, TD probabilities &amp; live grading: <b>${esc(cfg.url)}</b></span>
-    <span>Frozen before kickoff · Graded publicly · 21+</span>
+    <span>Set before kickoff · Graded in public</span>
   </div>
 </div><div class="bar"></div></body></html>`;
 }
@@ -116,17 +116,17 @@ function buildCard(cfg) {
 const CARDS = [
   {
     file: "x-week13-bengals-browns.png",
-    badge: "Official Leo Call · CIN -7",
+    badge: "Official Leo Call · Bengals -7",
     callPill: true,
     eyebrow: "NFL Week 13 · Sun Dec 6 · 1:00 PM ET · Battle of Ohio",
     title: "Shedeur Sanders Starts vs. Joe Burrow",
     favSide: "away",
-    vegas: "CIN -7",
-    leo: "CIN -7.4",
+    vegas: "Bengals -7",
+    leo: "Bengals by 7.4",
     away: { code: "CIN", name: "Bengals", rec: "8-3 · 28.8 PPG", qb: "Joe Burrow · QB 87", stat: "3,236 yds · 30 TD · 6 INT", prob: "74%" },
-    home: { code: "CLE", name: "Browns", rec: "6-5 · 21.5 PPG all.", qb: "Shedeur Sanders", stat: "299 yds · 2 TD · 0 INT (4 GP)", prob: "26%" },
+    home: { code: "CLE", name: "Browns", rec: "6-5 · allows 21.5 a game", qb: "Shedeur Sanders", stat: "299 yds · 2 TD · 0 INT (4 GP)", prob: "26%" },
     tiles: [
-      { k: "Official Spread Call", v: "Bengals -7", s: "Leo 74.2% win chance, +7.4 margin. Clears ref Alex Moore filter.", accent: true },
+      { k: "Official Spread Call", v: "Bengals -7", s: "Leo has the Bengals 74.2% to win, by 7.4. Set Tuesday, graded Sunday.", accent: true },
       { k: "Top Anytime TDs", v: "Ja'Marr Chase 45%", s: "Chase Brown 41% · Quinshon Judkins 39% · Tee Higgins 32%" },
       { k: "Key Prop Projections", v: "Burrow 266 · Chase 77", s: "Higgins 67 rec yds · Judkins 59 rush yds · Leo total 44.6" }
     ],
@@ -134,37 +134,37 @@ const CARDS = [
   },
   {
     file: "x-week13-jaguars-bears.png",
-    badge: "5.4-Pt Leo vs. Vegas Flip",
+    badge: "Leo Flips the Favorite",
     callPill: false,
     eyebrow: "NFL Week 13 · Sun Dec 6 · 1:00 PM ET · Soldier Field",
     title: "Trevor Lawrence (8-3) at Caleb Williams (9-2)",
     favSide: "away",
-    vegas: "CHI -3",
-    leo: "JAX -2.4",
-    away: { code: "JAX", name: "Jaguars", rec: "8-3 · +0.82 TO/g", qb: "Trevor Lawrence · QB 77", stat: "2,843 yds · 22 TD · 7 INT", prob: "59.5%" },
+    vegas: "Bears -3",
+    leo: "Jaguars by 2.4",
+    away: { code: "JAX", name: "Jaguars", rec: "8-3 · +0.82 TO/g", qb: "Trevor Lawrence", stat: "QB 77 · 2,843 yds · 22 TD · 7 INT", prob: "59.5%" },
     home: { code: "CHI", name: "Bears", rec: "9-2 · 3-Game Streak", qb: "Caleb Williams · QB 69", stat: "2,072 yds · 68.3% · 12 TD", prob: "40.5%" },
     tiles: [
-      { k: "Model vs. Market Split", v: "JAX +135 Flip", s: "Books have Bears -3; Leo rates JAX better on Offense (67-55) & Defense (63-52).", accent: true },
-      { k: "Weather & Total", v: "95% Rain · 48.8 Total", s: "48°F, 13 mph wind at Soldier Field · Leo 48.8 vs 44.5 market." },
-      { k: "Top Anytime TDs", v: "D'Andre Swift 57%", s: "#6 TD prob on Sunday · Bhayshul Tuten 47% · Parker Washington 42%" }
+      { k: "Leo vs. the Line", v: "Leo Has the Jaguars", s: "Line: Bears by 3. Jacksonville rates better on offense (67 to 55) and defense (63 to 52). Under 60%, no official call.", accent: true },
+      { k: "Weather", v: "95% Rain at Soldier Field", s: "48°F, 13 mph wind. Leo's total 48.8, the line 44.5 (information only)." },
+      { k: "Top Anytime TDs", v: "D'Andre Swift 57%", s: "6th best on Sunday · Bhayshul Tuten 47% · Parker Washington 42%" }
     ],
     url: "ndhorizon.com/nfl/matchups/bears-vs-jaguars/"
   },
   {
     file: "x-week13-panthers-vikings.png",
-    badge: "4.1-Pt Underdog Cover Angle",
+    badge: "Leo vs. the Line: 2.9 to 7",
     callPill: false,
     eyebrow: "NFL Week 13 · Sun Dec 6 · 4:25 PM ET · U.S. Bank Stadium",
     title: "Bryce Young's 3-Game Streak at Minnesota",
     favSide: "home",
-    vegas: "MIN -7",
-    leo: "MIN -2.9",
+    vegas: "Vikings -7",
+    leo: "Vikings by 2.9",
     away: { code: "CAR", name: "Panthers", rec: "6-5 · 3-Game Streak", qb: "Bryce Young · QB 63", stat: "2,955 yds · 20 TD · 7 INT", prob: "45%" },
-    home: { code: "MIN", name: "Vikings", rec: "8-3 · 15.9 PPG all.", qb: "Kirk Cousins · 3 GP", stat: "628 yds · 3 TD · 3 INT", prob: "55%" },
+    home: { code: "MIN", name: "Vikings", rec: "8-3 · allows 15.9 a game", qb: "Kirk Cousins · 3 GP", stat: "628 yds · 3 TD · 3 INT", prob: "55%" },
     tiles: [
-      { k: "Hot Streak vs. Spread", v: "CAR +7 Watch", s: "Beat TB 38-20, BAL 35-33, NO 20-17. Leo only has MIN by 2.9 pts.", accent: true },
+      { k: "Three Straight Wins", v: "Panthers on a Roll", s: "Beat the Buccaneers 38-20, Ravens 35-33, Saints 20-17. No official spread call: Leo is too far from the line.", accent: true },
       { k: "Top Anytime TD (#4 Sun)", v: "Chuba Hubbard 62%", s: "84 proj rush yds · Justin Jefferson 40% (64 rec) · McMillan 33% (63 rec)" },
-      { k: "Referee Trend (Since 2023)", v: "Ron Torbert · Away", s: "Road teams 30-24 ATS (55.6%) in Torbert's 54 games since 2023." }
+      { k: "Referee (Since 2023)", v: "Ron Torbert", s: "Home teams 24-30 against the spread in his 54 games." }
     ],
     url: "ndhorizon.com/nfl/matchups/panthers-vs-vikings/"
   }
