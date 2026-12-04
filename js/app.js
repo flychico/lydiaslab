@@ -181,8 +181,12 @@ function renderNav(active) {
       [prefix + "matchups/", "Matchups"],
       [prefix + "games/", "Every game"]
     ]],
-    // Props left the NFL menu (Lynold, 2026-11-23: ungraded since DEC-20261119-02); the page stays under /nfl/tools/.
-    [prefix + "anytime-touchdowns/", "Touchdowns"],   // Lynold, 2026-11-27: "its own page and its own tab"
+    // Props dropdown (Lynold, 2026-12-03): puts both Official Prop Call markets + Workbench in one clean tab.
+    [prefix + "anytime-touchdowns/", "Props", [
+      [prefix + "anytime-touchdowns/", "Anytime Touchdowns"],
+      [prefix + "receiving-yards/", "WR Receiving Yards"],
+      [prefix + "tools/player-props/", "Full Props Workbench"]
+    ]],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
     [prefix + "stats/", "Stats"],
@@ -204,7 +208,7 @@ function renderNav(active) {
   const ALIASES = {};
   ALIASES[prefix + "picks/"] = prefix + "previews/";
   // Pages that live under a tab's drop menu light that tab.
-  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; }
+  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/tools/player-props/"] = "/nfl/anytime-touchdowns/"; }
   if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; }
   if (sport === "MLB") { ALIASES["/mlb/matchups/"] = "/previews/"; ALIASES["/recaps/"] = "/results/"; }
   ALIASES["/articles/"] = null;

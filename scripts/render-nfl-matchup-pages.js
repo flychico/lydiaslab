@@ -28,6 +28,7 @@ const SEO=require("./lib/game-page-seo");
 const COPY=require("./lib/nfl-page-copy");
 const CALLS=require("./lib/nfl-calls");
 const TD_CALLS=require("./lib/nfl-td-calls");
+const REC_CALLS=require("./lib/nfl-rec-calls");
 const EX=require("./lib/nfl-page-extras");   // head to head, rest, FAQ (Lynold, 2026-11-24)   // DEC-20261119-01: saved calls shown under today's rules
 const niceDate=d=>new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const normTdName=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"").replace(/(jr|sr|ii|iii|iv|v)$/,"");
@@ -68,6 +69,34 @@ function officialTdCallsForDate(date){
 function officialTdCallsForGame(m){
   if(!m||!m.date||!m.game_id) return [];
   return officialTdCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
+}
+const _recDayCache=new Map();
+function officialRecCallsForDate(date){
+  if(!date || date < REC_CALLS.OFFICIAL_FROM) return [];
+  if(_recDayCache.has(date)) return _recDayCache.get(date);
+  let out=[];
+  try{
+    const frozenPath=path.join(ROOT,"data/nfl/rec-picks",`${date}.json`);
+    if(fs.existsSync(frozenPath)){
+      const doc=JSON.parse(fs.readFileSync(frozenPath,"utf8"));
+      if(doc&&Array.isArray(doc.calls)&&doc.calls.length){
+        out=doc.calls.map(x=>({...x,frozen:!!doc.frozen}));
+      }
+    }
+    if(!out.length){
+      const gdPath=path.join(ROOT,"data/nfl",`props-${date}.json`);
+      if(fs.existsSync(gdPath)){
+        const arr=JSON.parse(fs.readFileSync(gdPath,"utf8"));
+        if(Array.isArray(arr)) out=REC_CALLS.selectDay(arr.filter(p=>p.market==="WR_REC_YARDS")).map(x=>({...x,frozen:false}));
+      }
+    }
+  }catch(e){}
+  _recDayCache.set(date,out);
+  return out;
+}
+function officialRecCallsForGame(m){
+  if(!m||!m.date||!m.game_id) return [];
+  return officialRecCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
 }
 
 /* Leo's two most likely scorers in the game, from the frozen TD props.
@@ -582,7 +611,8 @@ function pickBox(m){
     const l=c.home_line!=null?+c.home_line:+g.spread_line,mg=hs-as; return mg===l?"P":((c.call===m.home)===(mg>l)?"W":"L");
   };
   const tdCalls=officialTdCallsForGame(m);
-  const anyCall=(C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call)))||tdCalls.length>0;
+  const recCalls=officialRecCallsForGame(m);
+  const anyCall=(C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call)))||tdCalls.length>0||recCalls.length>0;
   const rawSpread=g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?+g.proj_spread:null;
   const absSpread=rawSpread!=null?Math.abs(rawSpread):null;
   const marginTeam=rawSpread==null||absSpread<0.5?null:(rawSpread>0?m.home:m.away);
@@ -600,9 +630,12 @@ function pickBox(m){
   } else if(hasSideCall){
     headline=`Leo likes the ${P}`;
     sub=`${pct(g.prob)} to win${marginAgrees&&margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
-  } else if(tdCalls.length){
-    headline=`Official TD Call: ${tdCalls.map(c=>c.player).join(", ")}`;
-    sub=`Leo has the ${P} at ${pct(g.prob)} to win.${m.leo.early?" Early read; TD calls lock at kickoff.":""}`;
+  } else if(tdCalls.length || recCalls.length){
+    const parts=[];
+    if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
+    if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
+    headline=`Official Prop Call — ${parts.join(" · ")}`;
+    sub=`Leo has the ${P} at ${pct(g.prob)} to win.${m.leo.early?" Early read; prop calls lock at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pct(g.prob)}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
@@ -615,7 +648,14 @@ function pickBox(m){
     on:true,
     result:c.result==="W"?"W":c.result==="L"?"L":""
   }));
-  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips].filter(Boolean);
+  const recChips=recCalls.map(c=>({
+    label:c.frozen?`Official WR Rec Call (${c.depth})`:`Official WR Rec Call (${c.depth}, Early)`,
+    value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`,
+    note:[`Leo ${c.projection} yds`,c.price!=null?REC_CALLS.fmtPrice(c.price):null].filter(Boolean).join(" · "),
+    on:true,
+    result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":""
+  }));
+  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub, chips, bullets,

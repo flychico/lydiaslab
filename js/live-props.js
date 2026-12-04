@@ -383,8 +383,166 @@
     `</div>`;
   }
 
+  /* ---------------- NFL LIVE RECEIVING YARDS TRACKER ---------------- */
+
+  async function fetchNflGameRec(eventId) {
+    const r = await fetch(NFL_SUMMARY + encodeURIComponent(eventId), { cache: "no-store" });
+    if (!r.ok) return {};
+    const d = await r.json();
+    const out = {};
+    for (const grp of ((d.boxscore && d.boxscore.players) || [])) {
+      const team = NFL_FROM_ESPN[(grp.team && grp.team.abbreviation) || ""] || ((grp.team && grp.team.abbreviation) || "");
+      for (const st of (grp.statistics || [])) {
+        if (String(st.name || "").toLowerCase() !== "receiving") continue;
+        const labels = (st.labels || []).map(x => String(x || "").toUpperCase());
+        const iYds = labels.indexOf("YDS");
+        const iRec = labels.indexOf("REC");
+        const iTgts = labels.indexOf("TGTS");
+        if (iYds < 0) continue;
+        for (const a of (st.athletes || [])) {
+          const name = (a.athlete && (a.athlete.displayName || a.athlete.shortName)) || "";
+          const norm = normName(name);
+          if (!norm) continue;
+          const stats = a.stats || [];
+          const yds = Number(stats[iYds]);
+          const rec = iRec >= 0 ? Number(stats[iRec]) : null;
+          const tgts = iTgts >= 0 ? Number(stats[iTgts]) : null;
+          out[norm] = { team, yds: Number.isFinite(yds) ? yds : 0, rec: Number.isFinite(rec) ? rec : null, tgts: Number.isFinite(tgts) ? tgts : null };
+        }
+      }
+    }
+    return out;
+  }
+
+  function watchNflRec(calls, onUpdate, opts) {
+    const list = Array.isArray(calls) ? calls.filter(c => c && c.player && c.date) : [];
+    let stopped = false, timer = null;
+    const doneEvents = new Set();
+    const recCache = {};
+    const intervalMs = (opts && opts.intervalMs) || 45000;
+
+    async function tick() {
+      if (stopped) return;
+      clearTimeout(timer);
+      const dates = [...new Set(list.map(c => c.date))];
+      const byDateTeam = {};
+      await Promise.all(dates.map(async d => {
+        try { byDateTeam[d] = await fetchNflDayScores(d); } catch (e) { byDateTeam[d] = {}; }
+      }));
+
+      const liveEvents = new Map();
+      for (const c of list) {
+        const g = (byDateTeam[c.date] || {})[c.team];
+        if (g && g.id && g.state !== "pre" && !doneEvents.has(g.id)) liveEvents.set(g.id, g);
+      }
+      await Promise.all([...liveEvents.values()].map(async g => {
+        try {
+          recCache[g.id] = await fetchNflGameRec(g.id);
+          if (g.state === "post") doneEvents.add(g.id);
+        } catch (e) {}
+      }));
+      if (stopped) return;
+
+      const byKey = {};
+      let won = 0, lost = 0, push = 0, active = 0, pre = 0, units = 0, anyLive = false;
+      for (const c of list) {
+        const g = (byDateTeam[c.date] || {})[c.team] || null;
+        const state = g ? g.state : "pre";
+        const box = g && recCache[g.id] ? recCache[g.id] : {};
+        const p = box[normName(c.player)] || null;
+        const actual = c.actual != null ? Number(c.actual) : (p ? p.yds : (state !== "pre" ? 0 : null));
+        const line = Number(c.line);
+        const side = String(c.side || "over").toLowerCase();
+        let status = "pre", label = "Upcoming", clock = g ? g.detail : "", u = null, settled = false;
+
+        if (c.result === "W" || c.result === "L" || c.result === "P" || c.result === "void") {
+          settled = true;
+          status = c.result === "W" ? "won" : c.result === "L" ? "lost" : c.result === "P" ? "push" : "void";
+          label = c.result === "W" ? "Won" : c.result === "L" ? "Lost" : c.result === "P" ? "Push" : "Void";
+          u = c.units != null ? Number(c.units) : (c.result === "W" ? winUnits(c.price) : c.result === "L" ? -1 : 0);
+        } else if (state === "post") {
+          settled = true;
+          clock = "Final";
+          if (actual === line) { status = "push"; label = "Push"; u = 0; }
+          else if ((side === "over" && actual > line) || (side === "under" && actual < line)) {
+            status = "won"; label = "Won"; u = winUnits(c.price);
+          } else {
+            status = "lost"; label = "Lost"; u = -1;
+          }
+        } else if (state === "in") {
+          anyLive = true;
+          if (side === "over") {
+            if (actual > line) { status = "cashed"; label = "Cashed"; u = winUnits(c.price); settled = true; }
+            else { status = "live"; label = "Live"; }
+          } else {
+            if (actual > line) { status = "busted"; label = "Missed"; u = -1; settled = true; }
+            else if (actual >= line - 12) { status = "close"; label = "Watch"; }
+            else { status = "holding"; label = "On track"; }
+          }
+        }
+
+        if (status === "won" || status === "cashed") { won++; if (u != null) units += u; }
+        else if (status === "lost" || status === "busted") { lost++; units += (u != null ? u : -1); }
+        else if (status === "push") push++;
+        else if (state === "in") active++;
+        else pre++;
+
+        const pct = actual != null && Number.isFinite(line) ? Math.min(100, Math.round((actual / Math.max(1, line)) * 100)) : 0;
+        byKey[nflKey(c)] = { actual, rec: p ? p.rec : null, tgts: p ? p.tgts : null, gameState: state, clock: state === "post" ? "Final" : clock, status, label, pct, units: u, settled };
+      }
+      const summary = { won, lost, push, active, pre, total: list.length, units, anyLive, updatedAt: new Date() };
+      try { onUpdate({ byKey, summary }); } catch (e) {}
+      if (anyLive) timer = setTimeout(() => { if (!document.hidden) tick(); }, intervalMs);
+    }
+
+    const onVis = () => { if (!stopped && !document.hidden) tick(); };
+    document.addEventListener("visibilitychange", onVis);
+    if (list.length) tick();
+    return { stop() { stopped = true; clearTimeout(timer); document.removeEventListener("visibilitychange", onVis); }, refresh: tick };
+  }
+
+  function nflRecMeter(c, lv) {
+    if (!lv || lv.gameState === "pre") return "";
+    const statTxt = `${lv.actual != null ? lv.actual : 0} / ${c.line} yds`;
+    const subTxt = lv.rec != null ? ` · ${lv.rec} rec${lv.tgts != null ? " / " + lv.tgts + " tgt" : ""}` : "";
+    const uTxt = lv.settled && lv.units != null ? ` (${fmtUnits(lv.units)})` : "";
+    return `<div class="lp-meter">` +
+      `<div class="lp-meter-top">` +
+        `<span class="lp-stat">${esc(statTxt)}<span>${esc(subTxt)}</span></span>` +
+        `<span class="lp-pill ${esc(lv.status)}">${esc(lv.label)}${esc(uTxt)}</span>` +
+      `</div>` +
+      `<div class="lp-track"><div class="lp-fill ${esc(lv.status)}" style="width:${lv.pct}%"></div></div>` +
+      `<div class="lp-meter-bot"><span>${esc(lv.clock || "")}</span><span>${c.side === "over" ? "Need > " + c.line : "Stay < " + c.line}</span></div>` +
+    `</div>`;
+  }
+
+  function nflRecInlineBadge(c, lv) {
+    if (!lv || lv.gameState === "pre") return "";
+    const statTxt = `${lv.actual != null ? lv.actual : 0} yds`;
+    const clk = lv.gameState === "in" && lv.clock ? `<span class="lp-inline-clk">${esc(lv.clock)}</span>` : "";
+    return `<span class="lp-inline"><span class="lp-inline-stat">${esc(statTxt)}</span><span class="lp-pill ${esc(lv.status)}">${esc(lv.label)}</span>${clk}</span>`;
+  }
+
+  function nflRecTallyBar(s, opts) {
+    if (!s || (!s.anyLive && s.won === 0 && s.lost === 0 && s.push === 0)) return "";
+    const dark = opts && opts.dark ? " dark" : "";
+    const parts = [];
+    if (s.won || s.lost || s.push) {
+      const uCls = s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "";
+      parts.push(`<span class="${uCls}">${s.won}-${s.lost}${s.push ? "-" + s.push : ""} (${fmtUnits(s.units)})</span>`);
+    }
+    if (s.active) parts.push(`${s.active} live`);
+    if (s.pre) parts.push(`${s.pre} upcoming`);
+    const tag = s.anyLive ? "LIVE WR REC YARDS TRACKER" : "OFFICIAL WR REC YARDS CALLS";
+    return `<div class="lp-bar${dark}">` +
+      `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${tag}:</span> ${parts.join(" &middot; ")}</span>` +
+      `<span class="lp-bar-right">${s.anyLive ? "Auto-updates 45s · " : ""}Updated ${esc(fmtClockTime(s.updatedAt))}</span>` +
+    `</div>`;
+  }
+
   window.LeoLiveProps = {
     nbaKey, nflKey, watchNba, nbaCardMeter, nbaInlineBadge, nbaTallyBar,
-    watchNflTds, nflTdBadge, nflTallyBar
+    watchNflTds, nflTdBadge, nflTallyBar,
+    watchNflRec, nflRecMeter, nflRecInlineBadge, nflRecTallyBar
   };
 })();

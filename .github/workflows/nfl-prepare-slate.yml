@@ -159,10 +159,12 @@ jobs:
         if: steps.slate.outputs.games != '0'
         run: |
           node scripts/build-nfl-games-lite.js || true   # head to head and rest on the pages
+          node scripts/build-nfl-rec-picks.js "${{ steps.slate_date.outputs.date }}" || true
           node scripts/generate-nfl-matchups.js "${{ steps.slate_date.outputs.date }}"
           node scripts/render-nfl-matchup-pages.js "${{ steps.slate_date.outputs.date }}"
           node scripts/build-game-archives.js nfl
           node scripts/build-nfl-td-page.js || true   # /nfl/anytime-touchdowns/ (Lynold, 2026-11-27)
+          node scripts/build-nfl-rec-page.js || true  # /nfl/receiving-yards/ (Lynold, 2026-12-03)
           node scripts/build-matchup-pages.js nfl || true   # permanent matchup pages (Lynold, 2026-11-25)
           node scripts/generate-sitemap.js
 
@@ -232,6 +234,7 @@ jobs:
           node scripts/build-game-archives.js nfl || true
           node scripts/build-matchup-pages.js nfl || true   # permanent matchup pages (Lynold, 2026-11-25)
           node scripts/build-nfl-td-page.js || true   # /nfl/anytime-touchdowns/ (Lynold, 2026-11-27)
+          node scripts/build-nfl-rec-page.js || true  # /nfl/receiving-yards/ (Lynold, 2026-12-03)
           node scripts/generate-sitemap.js || true
           node scripts/build-prediction-files.js nfl || true
           node scripts/build-rating-files.js nfl || true

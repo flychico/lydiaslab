@@ -153,4 +153,28 @@ assert.strictEqual(NM.statusWeight("day-to-day", { b2b: true, minYest: 28 }), 0.
 assert.strictEqual(NM.statusWeight("out", { b2b: false, minYest: 0 }), 1, "out stays 1");
 assert.strictEqual(NM.statusWeight("doubtful", { b2b: true, minYest: 30 }), 0.75, "doubtful stays 0.75");
 
+// --- NFL WR1 / WR2 Receiving Yards Official Calls (effective 2026-12-06) ---
+const REC = require("../lib/nfl-rec-calls");
+assert.strictEqual(REC.OFFICIAL_FROM, "2026-12-06");
+assert.strictEqual(REC.evaluate({ depth: "WR1", projection: 78, line: 64.5, over_price: -112, under_price: -110, games_played: 10 }).ok, true, "WR1 +13.5 yd Over qualifies");
+assert.strictEqual(REC.evaluate({ depth: "WR2", projection: 34, line: 47.5, over_price: -110, under_price: -115, games_played: 8 }).side, "under", "WR2 -13.5 yd Under qualifies");
+assert.strictEqual(REC.evaluate({ depth: "WR3", projection: 45, line: 28.5, over_price: -110, under_price: -110, games_played: 10 }).ok, false, "WR3 must be rejected");
+assert.strictEqual(REC.evaluate({ depth: "WR1", projection: 73, line: 64.5, over_price: -110, under_price: -110, games_played: 10 }).ok, false, "8.5 yd gap under 10 yd floor");
+assert.strictEqual(REC.evaluate({ depth: "WR1", projection: 99, line: 64.5, over_price: -110, under_price: -110, games_played: 10 }).ok, false, "34.5 yd gap past 30 yd trap cap");
+assert.strictEqual(REC.evaluate({ depth: "WR1", projection: 78, line: 64.5, over_price: -140, under_price: 110, games_played: 10 }).ok, false, "-140 past -135 price cap");
+assert.strictEqual(REC.evaluate({ depth: "WR1", projection: 78, line: 64.5, over_price: -110, under_price: -110, games_played: 10, wind_mph: 18 }).ok, false, "18 mph wind blocks Over");
+assert.strictEqual(REC.evaluate({ depth: "WR1", projection: 50, line: 64.5, over_price: -110, under_price: -110, games_played: 10, wind_mph: 18 }).ok, true, "18 mph wind allows Under");
+const recDay = REC.selectDay([
+  { player: "WR2 Huge", depth: "WR2", projection: 68, line: 40.5, over_price: -110, under_price: -110, games_played: 10 },
+  { player: "WR1 Modest", depth: "WR1", projection: 78, line: 65.5, over_price: -110, under_price: -110, games_played: 10 },
+  { player: "WR1 Big", depth: "WR1", projection: 88, line: 65.5, over_price: -110, under_price: -110, games_played: 10 },
+  { player: "WR2 A", depth: "WR2", projection: 60, line: 45.5, over_price: -110, under_price: -110, games_played: 10 },
+  { player: "WR2 B", depth: "WR2", projection: 62, line: 45.5, over_price: -110, under_price: -110, games_played: 10 },
+  { player: "WR2 C", depth: "WR2", projection: 59, line: 45.5, over_price: -110, under_price: -110, games_played: 10 }
+]);
+assert.strictEqual(recDay.length, 5, "WR Rec Yards capped at 5 per day");
+assert.strictEqual(recDay[0].player, "WR1 Big", "WR1 ranked ahead of WR2 even with smaller gap");
+assert.strictEqual(recDay[1].player, "WR1 Modest", "second WR1 ahead of WR2");
+assert.strictEqual(recDay[2].player, "WR2 Huge", "largest WR2 gap ranks #3");
+
 console.log("test-prop-official-calls: all assertions passed");
