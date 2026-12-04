@@ -52,9 +52,11 @@ function make(nick) {
   /** One game as a small final score, Leo's pick and read beside it (results first, Nov 16 rebuild). */
   function gameRow(g) {
     const t = (c, sc, w) => '<div class="gr-t' + (w ? " w" : "") + '"><span>' + N(c) + "</span><b>" + sc + "</b></div>";
-    const p = g.pick, mk = r => r === "win" ? "&#10004;" : r === "loss" ? "&#10008;" : "&#8213;";
+    const p = g.pick, lt = g.lotto, mk = r => r === "win" ? "&#10004;" : r === "loss" ? "&#10008;" : "&#8213;";
     const call = p
       ? '<div class="gr-call ' + (p.result === "win" ? "ok" : p.result === "loss" ? "no" : "") + '"><span class="gr-mk">' + mk(p.result) + '</span><span><small>Leo Pick</small><span class="nw">' + N(p.team) + " ML " + sgn(p.price) + '</span><em>' + (p.result === "win" ? "Won " : p.result === "loss" ? "Lost " : "Push ") + u(p.units) + "u</em></span></div>"
+      : lt
+      ? '<div class="gr-call lotto ' + (lt.result === "win" ? "ok" : lt.result === "loss" ? "no" : "") + '"><span class="gr-mk">' + mk(lt.result) + '</span><span><small>Value Dog / Lotto (separate)</small><span class="nw">' + N(lt.team) + " ML " + sgn(lt.price) + '</span><em>' + (lt.result === "win" ? "Won " : lt.result === "loss" ? "Lost " : "Push ") + u(lt.units) + "u</em></span></div>"
       : '<div class="gr-call none-call"><span>No Leo Pick</span></div>';
     const tags = [];
     if (g.upset) tags.push('<span class="gr-tag">Upset' + (g.upset.leo_saw_it ? ", Leo saw it" : "") + "</span>");
@@ -69,7 +71,7 @@ function make(nick) {
   function dayBlock(d, open, team) {
     const games = team ? d.games.filter(g => g.away === team || g.home === team) : d.games;
     if (!games.length) return "";
-    const order = games.filter(g => g.pick).concat(games.filter(g => !g.pick));
+    const order = games.filter(g => g.pick).concat(games.filter(g => !g.pick && g.lotto)).concat(games.filter(g => !g.pick && !g.lotto));
     const right = games.filter(g => g.leo_right).length;
     const callsTxt = d.calls.n ? "Leo Picks " + rec(d.calls) + ", " + u(d.calls.units) + "u" : "No Leo Pick";
     return '<details class="day" id="d-' + d.date + '" data-date="' + d.date + '"' + (open ? " open" : "") + '><summary><span class="day-date">' + esc(dayLong(d.date)) + '</span><span class="day-sum">' +
@@ -91,7 +93,7 @@ function make(nick) {
     if (!E.n) return head + '<p class="sec-p">No graded calls yet. The first ensemble reads are graded the morning after they go out.</p>';
     return head + tiles([
       ["Ensemble winner right", E.right + " of " + E.n, "Leo (single) " + E.single_right + " of " + E.n + " on the same games. " + early],
-      ["Ensemble picks", E.picks.n ? rec(E.picks) : "0-0", E.picks.n ? u(E.picks.units) + " units. Same rule: 60% or more, better than -165." : "Same rule as Leo Picks: 60% or more, better than -165"],
+      ["Ensemble picks", E.picks.n ? rec(E.picks) : "0-0", E.picks.n ? u(E.picks.units) + " units. Same rule as Leo Picks." : "Same rule as Leo Picks."],
       ["Average miss", E.miss != null ? E.miss + " pts" : "n/a", "Leo (single) " + (E.single_miss != null ? E.single_miss + " pts" : "n/a")]
     ]);
   }
@@ -145,13 +147,30 @@ function make(nick) {
       }).join("");
       return head + '<details class="day" style="margin-bottom:14px"><summary><span class="day-date">Official NBA Prop Calls log</span><span class="day-sum">' + pcRec + ', ' + u(PC.units || 0) + 'u &middot; ' + rows.length + (rows.length === 1 ? ' call' : ' calls') + '</span></summary><div class="day-body"><section class="card tbl-card"><table class="calls"><thead><tr><th>Date</th><th>Player &amp; Prop</th><th>Odds</th><th>Leo</th><th>Actual</th><th>Result</th><th>Units</th></tr></thead><tbody>' + body + '</tbody></table></section></div></details>';
     })();
+    const LT = doc.lotto || null;
+    const lottoSection = (() => {
+      if (!LT || team || date) return "";
+      const sinceTxt = LT.since ? esc(dayShort(LT.since).replace(/^\w+, /, "")) : "Dec 4";
+      const sumTxt = LT.n
+        ? rec(LT) + ", " + u(LT.units) + "u since " + sinceTxt + (LT.n < 50 ? " (" + LT.n + " of 50 graded)" : "")
+        : "0-0, 0.00u since " + sinceTxt + " (none graded yet)";
+      const head = '<p class="sec-p" id="value-lotto"><b>Value Dog / Lotto</b> (underdogs Leo rates 50% or lower with a +3% price edge at +100 to +180, kept apart from Leo Picks like parlays): <b>' + sumTxt + '</b>.</p>';
+      const items = LT.items || [];
+      if (!items.length) return head;
+      const body = items.map(x => {
+        const res = x.result === "win" ? '<span class="ok">Won &#10004;</span>' : x.result === "loss" ? '<span class="no">Lost &#10008;</span>' : "Push";
+        return '<tr><td>' + esc(x.date) + '</td><td><a href="' + esc(x.url) + '">' + N(x.away) + ' at ' + N(x.home) + '</a> <span style="color:var(--text-dim)">(' + x.as + '&ndash;' + x.hs + ')</span></td><td><b>' + N(x.team) + ' ML ' + sgn(x.price) + '</b></td><td>' + (x.p * 100).toFixed(1) + '%</td><td>+' + (x.edge * 100).toFixed(1) + '%</td><td>' + res + '</td><td>' + u(x.units) + 'u</td></tr>';
+      }).join("");
+      return head + '<details class="day" style="margin-bottom:14px"><summary><span class="day-date">Value Dog / Lotto log</span><span class="day-sum">' + rec(LT) + ', ' + u(LT.units || 0) + 'u &middot; ' + items.length + (items.length === 1 ? ' play' : ' plays') + '</span></summary><div class="day-body"><section class="card tbl-card"><table class="calls"><thead><tr><th>Date</th><th>Game</th><th>Lotto Play</th><th>Leo</th><th>Edge</th><th>Result</th><th>Units</th></tr></thead><tbody>' + body + '</tbody></table></section></div></details>';
+    })();
     return tiles([
-        ["Leo Picks", P.n ? rec(P) : "0-0", P.n ? u(P.units) + " units since " + esc(dayShort(P.from).replace(/^\w+, /, "")) + (P.n < 50 ? ". " + P.n + " of 50 graded." : ".") : "to win, 60% or more"],
+        ["Leo Picks", P.n ? rec(P) : "0-0", P.n ? u(P.units) + " units since " + esc(dayShort(P.from).replace(/^\w+, /, "")) + (P.n < 50 ? ". " + P.n + " of 50 graded." : ".") : "Leo >50% & +3% edge"],
         ...(PC ? [["Official Prop Calls", pcRec, pcBeat]] : []),
         ["Winner right", S.games ? S.right + " of " + S.games : "0", "DraftKings favorite " + S.mkt_right + " of " + S.mkt_games]
       ]) +
-      '<p class="sec-p">A <b>Leo Pick</b> is a team Leo gives 60% or more to win at a price better than -165 (tightened from -230 on Nov 30), one unit each at the price locked when Leo makes the pick. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +
+      '<p class="sec-p">A <b>Leo Pick</b> is Leo&rsquo;s projected winner (&gt;50% win chance) with at least a +3% edge over DraftKings implied odds, priced between -180 and +180 (updated Dec 4 from earlier 60%/65% rules; 1 unit each at the price locked before tip). Underdogs Leo rates 50% or lower with a +3% price edge are tracked separately below as <b>Value Dog / Lotto</b> plays and never count against Leo Picks. Every game below is graded on Leo&rsquo;s last read before tip.</p>' +
       propSection +
+      lottoSection +
       (team || date ? "" : ensemble(doc)) +
       filters +
       (blocks.length ? blocks[0] + (team || date ? "" : (opts.signup || "")) + blocks.slice(1).join("") : '<div class="score-empty">No graded games for this filter.</div>') +

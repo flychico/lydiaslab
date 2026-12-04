@@ -26,10 +26,11 @@
 (function () {
 'use strict';
 
-const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03";
+const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03", RULE_LOTTO_FROM = "2026-12-04";
 const V3_MIN_EDGE = 0.03, V3_MIN_PRICE = -180, V3_MAX_PRICE = 180;
 const PRICE_LIMIT = -230, LEGACY_PRICE_LIMIT = -230, NOV30_PRICE_LIMIT = -165, PRICE_LIMIT_FROM = "2026-11-30", TRACK_FROM = "2026-11-02", LEANS_UNTIL = "2026-11-10";
 const isV3Rule = date => !date || String(date).slice(0, 10) >= RULE_V3_FROM;
+const isLottoRule = date => !date || String(date).slice(0, 10) >= RULE_LOTTO_FROM;
 const pickProbFor = date => (date && String(date).slice(0, 10) < RULE_V2_FROM) ? LEGACY_PICK_P : PICK_P;
 const priceLimitFor = date => {
   const d = date ? String(date).slice(0, 10) : "";
@@ -39,6 +40,7 @@ const priceLimitFor = date => {
 };
 const ruleSummaryFor = date => {
   const d = date ? String(date).slice(0, 10) : "";
+  if (isLottoRule(d)) return `Leo >50% & +${Math.round(V3_MIN_EDGE * 100)}% edge vs DK, ${V3_MIN_PRICE} to +${V3_MAX_PRICE} (≤50% dogs → Lotto)`;
   if (isV3Rule(d)) return `+${Math.round(V3_MIN_EDGE * 100)}% edge vs DK, ${V3_MIN_PRICE} to +${V3_MAX_PRICE} (favs & dogs)`;
   return `${Math.round(pickProbFor(d) * 100)}%+, better than ${priceLimitFor(d)}`;
 };
@@ -60,11 +62,40 @@ function units(result, price) {
   return result === "win" ? payout(price) : result === "loss" ? -1 : result === "push" ? 0 : null;
 }
 
+function v3Sides(x) {
+  const ph = num(x && x.p_home), hml = num(x && x.home_ml), aml = num(x && x.away_ml);
+  if (ph == null || hml == null || aml == null) return null;
+  return [
+    { side: "home", team: x.home, p: ph, price: hml, edge: ph - imp(hml) },
+    { side: "away", team: x.away, p: 1 - ph, price: aml, edge: (1 - ph) - imp(aml) }
+  ];
+}
+
+/**
+ * Separate Value Dog / Lotto tracker (effective 2026-12-04, Lynold):
+ * Underdogs Leo rates <= 50% (including 50/50 toss-ups) that still beat DraftKings
+ * vigged implied probability by >= +3.0% at +100 to +180. Tracked separately like
+ * parlays and NEVER counted against Official Leo Picks.
+ */
+function lottoPick(x) {
+  if (!isLottoRule(x && x.date) || noPickDay(x && x.date)) return null;
+  const sides = v3Sides(x);
+  if (!sides) return null;
+  const dogs = sides
+    .filter(s => s.p <= 0.5 && s.edge >= V3_MIN_EDGE && s.price >= 100 && s.price <= V3_MAX_PRICE)
+    .sort((a, b) => b.edge - a.edge);
+  if (!dogs.length) return null;
+  return { ...dogs[0], ok: true, lotto: true, v3: true };
+}
+
 /**
  * pick({ p_home, home_ml, away_ml, home, away, date })
- *   - From 2026-12-03 (v3): checks BOTH sides (favorites & underdogs). Fires when
- *     Leo beats the DraftKings implied probability by >= +3.0% at a price between
- *     -180 and +180 (zero heavy chalk, real +EV edge only).
+ *   - From 2026-12-04 (v3 + Lotto split): Official Leo Pick requires Leo's actual
+ *     projected winner (p > 0.50) with >= +3.0% edge over DK implied prob at -180..+180
+ *     (favorites up to -180 or underdogs Leo favors outright). Underdogs where Leo has
+ *     p <= 0.50 with >= +3.0% edge at +100..+180 return { ok: false, lotto: true } and
+ *     are tracked separately as Value Dog / Lotto plays.
+ *   - 2026-12-03 (v3 initial): checks both sides (>= +3.0% edge, -180..+180).
  *   - 2026-12-01..02 (v2): 65%+ win chance, price better than -230.
  *   - Prior to 2026-12-01 (v1): 60%+ win chance, price better than -230 (-165 on Nov 30).
  */
@@ -72,12 +103,27 @@ function pick(x) {
   const ph = num(x.p_home);
   if (ph == null) return null;
   if (isV3Rule(x.date)) {
-    const hml = num(x.home_ml), aml = num(x.away_ml);
-    if (hml == null || aml == null) return null;
-    const cands = [
-      { side: "home", team: x.home, p: ph, price: hml, edge: ph - imp(hml) },
-      { side: "away", team: x.away, p: 1 - ph, price: aml, edge: (1 - ph) - imp(aml) }
-    ].sort((a, b) => b.edge - a.edge);
+    const sides = v3Sides(x);
+    if (!sides) return null;
+    if (isLottoRule(x.date)) {
+      const fav = sides.find(s => s.p > 0.5) || null;
+      if (fav && fav.edge >= V3_MIN_EDGE && fav.price >= V3_MIN_PRICE && fav.price <= V3_MAX_PRICE) {
+        if (noPickDay(x.date)) return { ...fav, ok: false, why: "no Leo Picks on Mondays", monday: true, v3: true };
+        return { ...fav, ok: true, why: "", v3: true };
+      }
+      const lp = lottoPick(x);
+      if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (Leo ≤50%, tracked separately)", v3: true };
+      const best = fav || sides.slice().sort((a, b) => b.edge - a.edge)[0];
+      if (best.edge < V3_MIN_EDGE) {
+        return best.edge >= V3_MIN_EDGE - 0.01
+          ? { ...best, ok: false, why: `edge +${(best.edge * 100).toFixed(1)}%, under +${Math.round(V3_MIN_EDGE * 100)}%`, under: true, v3: true }
+          : null;
+      }
+      if (best.price < V3_MIN_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, steeper than ${V3_MIN_PRICE}`, v3: true };
+      if (best.price > V3_MAX_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, longer than +${V3_MAX_PRICE}`, v3: true };
+      return null;
+    }
+    const cands = sides.slice().sort((a, b) => b.edge - a.edge);
     const best = cands[0];
     if (best.edge < V3_MIN_EDGE) {
       return best.edge >= V3_MIN_EDGE - 0.01
@@ -108,6 +154,14 @@ function pickForGame(g) {
   return pick({ p_home: L.p_home, home_ml: mk.home_ml, away_ml: mk.away_ml, home: g.home, away: g.away, date: g.date });
 }
 
+/** Value Dog / Lotto play from a card game, or null. */
+function lottoForGame(g) {
+  const L = g.leo || {}, mk = g.market || {};
+  if (L.pick && L.pick.early) return null;
+  if (L.pick && L.pick.lotto) return { ...L.pick, ok: true, lotto: true };
+  return lottoPick({ p_home: L.p_home, home_ml: mk.home_ml, away_ml: mk.away_ml, home: g.home, away: g.away, date: g.date });
+}
+
 const fmtPrice = p => p == null ? "" : (p > 0 ? "+" : "") + p;
 
 /** Card words: { badge, line } or null. Uses the pick frozen on the card, else works it out. */
@@ -120,6 +174,13 @@ function pickText(g) {
   const edgeTxt = pk.edge != null ? `, +${(pk.edge * 100).toFixed(1)}% edge vs DK` : "";
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
+  if (pk.lotto) {
+    const pTxt = (pk.p * 100).toFixed(1) + "%";
+    const dkTxt = pk.price != null ? ` vs DK ${(imp(pk.price) * 100).toFixed(1)}% implied` : "";
+    const eTxt = pk.edge != null ? ` (+${(pk.edge * 100).toFixed(1)}% edge)` : "";
+    return { ok: false, lotto: true, badge: `Lotto ${pk.team} ${fmtPrice(pk.price)}`,
+      line: `Value Dog / Lotto (not a Leo Pick): ${pk.team} ${fmtPrice(pk.price)} — Leo ${pTxt}${dkTxt}${eTxt}. Tracked separately like parlays.` };
+  }
   if (pk.monday) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but Leo makes no picks on Mondays.` };
   if (pk.gate) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${String(pk.why || "").replace(/^pick safety gate: /, "")}, which Leo's number may not count. Leo skips it.` };
   if (pk.held) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but it depends on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so Leo skips it.` };
@@ -132,18 +193,23 @@ function pickText(g) {
 
 /**
  * The Call box on cards and pages (replaces the Gap box, DEC-20261102-31):
- * { value, sub, on } - what Leo is tracking on this game, or why nothing.
+ * { value, sub, on, lotto? } - what Leo is tracking on this game, or why nothing.
  */
 function callBox(g) {
   const L = g.leo || {}, pk = (L.pick !== undefined) ? L.pick : pickForGame(g);
   const v3 = (pk && pk.v3) || isV3Rule(g && g.date);
+  const lottoRule = isLottoRule(g && g.date);
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
   if (pk && pk.ok) {
     const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge vs DK` : "Leo Pick, to win";
     return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
-  let why = v3 ? "No +3% edge in -180..+180" : `Under ${barPct}%, close to DraftKings`;
+  if (pk && pk.lotto) {
+    const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge · tracked separately` : "Value Dog · tracked separately";
+    return { on: false, lotto: true, value: `Lotto ${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
+  }
+  let why = lottoRule ? "No +3% edge on Leo's winner (-180..+180)" : v3 ? "No +3% edge in -180..+180" : `Under ${barPct}%, close to DraftKings`;
   if (pk && pk.early) return { on: false, value: "Early read", sub: "Picks after the 5pm injury report" };
   if (pk && pk.gate) why = "Skipped: key player out";
   else if (pk && pk.held) why = "Skipped: too close to call";
@@ -200,10 +266,10 @@ function priceMove(g, nowMl) {
 }
 
 const api = {
-  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, V3_MIN_EDGE, V3_MIN_PRICE, V3_MAX_PRICE,
-  isV3Rule, pickProbFor, PRICE_LIMIT, LEGACY_PRICE_LIMIT, NOV30_PRICE_LIMIT, PRICE_LIMIT_FROM,
+  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, V3_MIN_EDGE, V3_MIN_PRICE, V3_MAX_PRICE,
+  isV3Rule, isLottoRule, pickProbFor, PRICE_LIMIT, LEGACY_PRICE_LIMIT, NOV30_PRICE_LIMIT, PRICE_LIMIT_FROM,
   priceLimitFor, ruleSummaryFor, TRACK_FROM, LEANS_UNTIL, NO_MONDAY_FROM, NO_MONDAY_UNTIL,
-  noPickDay, leansOn, payout, units, pick, pickForGame, fmtPrice, pickText, callBox, settle, espnMoneyline, priceMove, imp
+  noPickDay, leansOn, payout, units, pick, pickForGame, lottoPick, lottoForGame, fmtPrice, pickText, callBox, settle, espnMoneyline, priceMove, imp
 };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NBA_PICKS = api;

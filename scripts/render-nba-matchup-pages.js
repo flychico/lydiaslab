@@ -330,9 +330,9 @@ ${staticNav("nba")}
   ${finalBlock(g, res)}
   <h2 id="numbers">${esc(NA)} vs ${esc(NH)}: Leo&rsquo;s numbers</h2>
   <div class="hdr">
-    <div class="tm"><img src="${logo(A)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.away_name)}</b><span class="p">${pct(L.p_away)}</span><span class="dim">Leo win chance</span></div>
+    ${(() => { const hp = Math.round(L.p_home * 100), ap = 100 - hp; return `<div class="tm"><img src="${logo(A)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.away_name)}</b><span class="p">${ap}%</span><span class="dim">Leo win chance</span></div>
     <div class="mid">at</div>
-    <div class="tm"><img src="${logo(H)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.home_name)}</b><span class="p">${pct(L.p_home)}</span><span class="dim">Leo win chance</span></div>
+    <div class="tm"><img src="${logo(H)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.home_name)}</b><span class="p">${hp}%</span><span class="dim">Leo win chance</span></div>`; })()}
   </div>
   <div class="boxes">
     <div class="box"><div class="l">Leo spread</div><div class="v">${esc(require("./lib/nba-why").favLine(g, LS, lbl))}</div><div class="s">Leo&rsquo;s favorite, by</div></div>

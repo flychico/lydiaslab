@@ -29,7 +29,7 @@ const VIEW = require("./lib/nba-results-view");
 
 const ROOT = path.join(__dirname, ".."), DIR = path.join(ROOT, "data", "nba"), MDIR = path.join(DIR, "misses");
 const PAGE = path.join(ROOT, "nba", "results", "index.html");
-const VERSION = "20261130";
+const VERSION = "20261204";
 const nyDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(d);
 const num = v => v === "" || v == null || !Number.isFinite(+v) ? null : +v;
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { return d; } };
@@ -100,10 +100,18 @@ function buildDoc(rows) {
       const leoSpread = dk == null ? Math.round(sp * 2) / 2 : sp > dk ? Math.floor(sp * 2) / 2 : Math.ceil(sp * 2) / 2;   // .5 grid toward DraftKings (DEC-20261102-03)
       const g = { id: r.game_id, away: r.away, home: r.home, as: +r.away_score, hs: +r.home_score, ot: !!x.overtime,
         url: URLS.gamePath({ away: r.away, home: r.home, date }), p_home: +r.leo_p_home, leo_spread: leoSpread, mkt_spread: dk,
-        leo_right: +r.leo_winner_correct === 1, leo_miss: +r.leo_miss, line_miss: num(r.line_miss), pick: null, miss: x.miss || null, upset: x.upset || null };
+        leo_right: +r.leo_winner_correct === 1, leo_miss: +r.leo_miss, line_miss: num(r.line_miss), pick: null, lotto: null, miss: x.miss || null, upset: x.upset || null };
       if (r.pick_result && date >= PK.TRACK_FROM) {
         g.pick = { team: r.pick_team, price: +r.pick_price, p: +r.pick_p, result: r.pick_result, units: +r.pick_units };
         add(calls, g.pick.result, g.pick.units); add(run, g.pick.result, g.pick.units);
+      } else if (date >= PK.RULE_LOTTO_FROM) {
+        const lp = PK.lottoPick({ p_home: r.leo_p_home, home_ml: r.home_ml, away_ml: r.away_ml, home: r.home, away: r.away, date });
+        if (lp) {
+          const margin = +r.home_score - +r.away_score;
+          const res = lp.side === "home" ? (margin > 0 ? "win" : "loss") : (margin < 0 ? "win" : "loss");
+          const un = +PK.units(res, lp.price).toFixed(2);
+          g.lotto = { team: lp.team, side: lp.side, price: lp.price, p: +lp.p.toFixed(4), edge: +lp.edge.toFixed(4), result: res, units: un };
+        }
       }
       return g;
     });
@@ -113,6 +121,18 @@ function buildDoc(rows) {
   const days = dates.map(d => byDate[d]), all = days.flatMap(d => d.games.map(g => ({ ...g, date: d.date })));
   const recOf = list => { const c = { w: 0, l: 0, p: 0, units: 0, n: 0 }; for (const [res, units] of list) add(c, res, units); c.units = +c.units.toFixed(2); return c; };
   const picks = recOf(all.filter(g => g.pick).map(g => [g.pick.result, g.pick.units]));
+  const lottoItems = all.filter(g => g.lotto).map(g => ({
+    date: g.date, game_id: g.id, away: g.away, home: g.home, as: g.as, hs: g.hs, url: g.url,
+    team: g.lotto.team, side: g.lotto.side, p: g.lotto.p, price: g.lotto.price, edge: g.lotto.edge,
+    result: g.lotto.result, units: g.lotto.units
+  }));
+  const lottoRec = recOf(lottoItems.map(x => [x.result, x.units]));
+  const lotto = {
+    since: PK.RULE_LOTTO_FROM,
+    rule: "Underdogs Leo rates ≤50% with +3% edge vs DK (+100 to +180), tracked separately like parlays",
+    ...lottoRec,
+    items: lottoItems
+  };
   const lined = rows.filter(r => r.mkt_p_home !== ""), sp = rows.filter(r => r.line_miss !== "");
   const avg = a => a.length ? +(a.reduce((t, v) => t + v, 0) / a.length).toFixed(2) : null;
 
@@ -145,6 +165,7 @@ function buildDoc(rows) {
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },
       picks: { ...picks, from: PK.TRACK_FROM } },
     prop_calls: propCalls,
+    lotto,
     ensemble: ensembleDoc(),
     learning: { week_of: thisW, order: MISS.ORDER, labels: MISS.LABEL, tally, trend, rule: L.rule || "", tests: L.tests || [], tests_updated: L.updated || "" },
     teams: [...new Set(rows.flatMap(r => [r.away, r.home]))].sort((a, b) => nick(a).localeCompare(nick(b))),
@@ -234,6 +255,7 @@ ul.tests li{font-size:.88rem;line-height:1.5;padding:7px 0;border-bottom:1px sol
 .nw{white-space:nowrap;}
 .gr-call.ok{border-color:rgba(47,110,74,.45);} .gr-call.ok .gr-mk,.gr-call.ok em{color:var(--good);}
 .gr-call.no{border-color:rgba(180,60,50,.45);} .gr-call.no .gr-mk,.gr-call.no em{color:var(--danger);}
+.gr-call.lotto{border-color:rgba(201,168,76,.65);background:#FDFBF5;} .gr-call.lotto small{color:#8A6816;}
 .gr-call.none-call{font-weight:600;color:var(--text-dim);background:transparent;}
 .gr-mk{font-weight:800;}
 .gr-read,.gr-why{font-size:.84rem;line-height:1.5;color:var(--text-dim);margin:8px 0 0;}
@@ -261,7 +283,9 @@ function resultsLd(doc) {
 
 function writePage(doc) {
   const view = VIEW.make(nick), app = view.render(doc, { signup: require("./lib/nba-signup-box").box("results") });
-  const prev = fs.existsSync(PAGE) ? fs.readFileSync(PAGE, "utf8") : "", navM = prev.match(/<nav id="nav">[\s\S]*?<\/nav>/);
+  const prev = fs.existsSync(PAGE) ? fs.readFileSync(PAGE, "utf8") : "";
+  const navM = prev.match(/<nav id="nav">[\s\S]*?<\/nav>/);
+  const parlayM = prev.match(/<!--leo-parlay-->[\s\S]*?<!--\/leo-parlay-->/);
   const upd = "Last updated " + new Date(doc.updated_at).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) +
     " ET &middot; games through " + new Date(doc.through + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
   const html = `<!DOCTYPE html>
@@ -304,7 +328,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
     <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="chip-reset" href="/nba/scoreboard/" style="text-decoration:none;display:inline-block">Tonight&rsquo;s games</a><a class="chip-reset" href="/nba/teams/" style="text-decoration:none;display:inline-block">Browse by team</a></p>
   </section>
   <div id="status"></div>
-  <div id="app">${app}</div>
+  ${parlayM ? parlayM[0] + "\n  " : ""}<div id="app">${app}</div>
 </main>
 <footer id="footer"></footer><script src="/js/app.js"></script>
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>

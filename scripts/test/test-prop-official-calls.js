@@ -138,8 +138,27 @@ assert.strictEqual(ML.pick({ p_home: 0.63, home_ml: -150, away_ml: 130, home: "C
 // 66% at -195 on Dec 2 (under Dec 1-2 rule) is a valid Leo Pick; from Dec 3+ v3 Value ML requires -180 to +180 & +3% edge
 const dec2Pick = ML.pick({ p_home: 0.66, home_ml: -195, away_ml: 165, home: "CHA", away: "WSH", date: "2026-12-02" });
 assert.strictEqual(dec2Pick && dec2Pick.ok, true, "66% at -195 on Dec 2 must qualify");
-const monV3Pick = ML.pick({ p_home: 0.49, home_ml: 135, away_ml: -160, home: "CHI", away: "CLE", date: "2026-12-07" });
-assert.strictEqual(monV3Pick && monV3Pick.ok, true, "Dec 7 Monday underdog with +6.4% edge at +135 must qualify under v3");
+// Historical Dec 3 v3 stays untouched (49.5% at +150 was graded as a Leo Pick on Dec 3)
+const dec3Dog = ML.pick({ p_home: 0.495, home_ml: 150, away_ml: -179, home: "CHI", away: "CLE", date: "2026-12-03" });
+assert.strictEqual(dec3Dog && dec3Dog.ok, true, "Dec 3 historical v3 dog remains untouched");
+assert.strictEqual(ML.lottoPick({ p_home: 0.495, home_ml: 150, away_ml: -179, home: "CHI", away: "CLE", date: "2026-12-03" }), null, "Lotto tracker starts Dec 4, not Dec 3");
+// From Dec 4+ (RULE_LOTTO_FROM): <=50% value dog is a Lotto play (NOT an Official Leo Pick)
+assert.strictEqual(ML.RULE_LOTTO_FROM, "2026-12-04");
+const dec4Lotto = ML.pick({ p_home: 0.495, home_ml: 150, away_ml: -179, home: "CHI", away: "CLE", date: "2026-12-04" });
+assert.strictEqual(dec4Lotto && dec4Lotto.ok, false, "49.5% dog at +150 on Dec 4 must NOT be an Official Leo Pick");
+assert.strictEqual(dec4Lotto && dec4Lotto.lotto, true, "49.5% dog at +150 on Dec 4 must be flagged lotto: true");
+const dec4LottoDirect = ML.lottoPick({ p_home: 0.495, home_ml: 150, away_ml: -179, home: "CHI", away: "CLE", date: "2026-12-04" });
+assert.strictEqual(dec4LottoDirect && dec4LottoDirect.ok && dec4LottoDirect.team === "CHI", true, "lottoPick() captures CHI +150 on Dec 4");
+const dec4Tossup = ML.pick({ p_home: 0.50, home_ml: 135, away_ml: -160, home: "CHI", away: "CLE", date: "2026-12-07" });
+assert.strictEqual(dec4Tossup && dec4Tossup.ok, false, "50/50 bet must NOT be an Official Leo Pick");
+assert.strictEqual(dec4Tossup && dec4Tossup.lotto, true, "50/50 value dog at +135 routes to Lotto");
+// Favored underdog (>50% win prob + plus money) DOES qualify as an Official Leo Pick!
+const dec4FavDog = ML.pick({ p_home: 0.52, home_ml: 120, away_ml: -145, home: "ATL", away: "PHI", date: "2026-12-04" });
+assert.strictEqual(dec4FavDog && dec4FavDog.ok && dec4FavDog.team === "ATL", true, "52% favored dog at +120 must qualify as Official Leo Pick");
+assert.strictEqual(ML.lottoPick({ p_home: 0.52, home_ml: 120, away_ml: -145, home: "ATL", away: "PHI", date: "2026-12-04" }), null, "52% favored dog is not a Lotto");
+// Value favorite (>50% + +3% edge within -180 cap) qualifies as Official Leo Pick
+const dec4Fav = ML.pick({ p_home: 0.65, home_ml: -160, away_ml: 135, home: "BOS", away: "DET", date: "2026-12-04" });
+assert.strictEqual(dec4Fav && dec4Fav.ok && dec4Fav.team === "BOS", true, "65% favorite at -160 (+3.5% edge) qualifies on Dec 4");
 // 68% at -235 is still blocked by -230 cap on Dec 1
 const chalk = ML.pick({ p_home: 0.68, home_ml: -235, away_ml: 195, home: "BOS", away: "WSH", date: "2026-12-01" });
 assert.strictEqual(chalk && chalk.ok, false, "-235 must be blocked by -230 cap");
