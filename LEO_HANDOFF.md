@@ -48,6 +48,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-03 (Thu, 11:05pm ET) — Claude (Leo Manager) · Post emails drop the ChatGPT block
+- **Why (Lynold, 2026-12-03):** "i am no longer using chat gpt for visuals." Also: "we are not going to do the home pager hero video" (branch home-hero-3d is shelved; do not build it).
+- **Changes:** `scripts/send-x-posts.js` post emails no longer include the "Copy this into ChatGPT for the graphic" block; Leo's own graphic (`render-post-card.js`) and the analysis panels are the visuals. `data/<sport>/social/latest.txt` is still written (unused now). Same night: GA4 `sign_up` marked a key event; the Internal Traffic data filter is still Active.
+- **Open:** none.
+
 ### 2026-12-03 (Thu, 10:50pm ET) — Claude (Leo Manager) · Weekly guide /moneyline-vs-spread/ live; GSC queue on matchup pages only
 - **Why:** Lynold chose "Publish it" for OD-17 (the Thursday search guide "Moneyline vs Spread: Who Wins vs By How Much", branch guide/2026-12-03, c41ad2c0). Also closes the open item in Antigravity's Dec 2 11:45pm entry: on Lynold's "update the GSC queue to never request dated NFL/NBA URLs", business/SEO_INDEXING_QUEUE.md and the Leo Search Console scheduled task now request only evergreen /nfl/matchups/<pair>/ and /nba/matchups/<pair>/ pages (never a "-prediction-odds-" address); sitemap resubmitted Dec 2 and /articles/nfl-player-props-2026-walk-forward-study/, /data-feed/, /nba/matchups/ requested (/nfl/tools/player-props/, /about/, /nfl/week/ and / were requested 20 minutes earlier).
 - **Changes:** merged guide/2026-12-03 (new `moneyline-vs-spread/index.html`, home page link); `sitemap.xml` rebuilt from main with `scripts/generate-sitemap.js` (531 pages, 0 dated game pages).

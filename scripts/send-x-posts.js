@@ -78,14 +78,12 @@ function render(file, id, out) {
 
 const EXP = require("./lib/extra-posts");
 function bodies(post, note, gpt, panels = 0) {
-  // One block to copy into the "Leo cards" ChatGPT project (Lynold, Nov 20: "if i copy the text from
-  // the email and send it to chat, chat would know what graphic to make"). Same words as latest.txt.
-  // No link in the post (Nov 26): it goes in the first reply, pasted as a reply to the post.
+  // No ChatGPT block any more (Lynold, 2026-12-03: "i am no longer using chat gpt for visuals"); Leo's own
+  // graphic and the analysis panels are the visuals. No link in the post (Nov 26): it goes in the first reply.
   const reply = EXP.replyText(post);
   const text = (note ? note + "\n\n" : "") + "POST TEXT FOR X:\n\n" + post.text + (reply ? "\n\nFIRST REPLY (post it as a reply to your post):\n\n" + reply : "") +
-    "\n\nCOPY THIS INTO CHATGPT (Leo cards project) FOR THE GRAPHIC:\n\n" + gpt +
-    (panels ? `\n\nLEO'S ANALYSIS PANEL: ${panels === 1 ? "the panel for this pick is attached" : `the ${panels} panels for these picks are attached`}. Post ${panels === 1 ? "it" : "them"} with the picks, next to the ChatGPT graphic.` : "") +
-    "\n\nLeo's own graphic is attached as a backup.";
+    (panels ? `\n\nLEO'S ANALYSIS PANEL: ${panels === 1 ? "the panel for this pick is attached" : `the ${panels} panels for these picks are attached`}. Post ${panels === 1 ? "it" : "them"} with the picks, next to Leo's graphic.` : "") +
+    "\n\nLeo's graphic for the post is attached.";
   const box = "border:1px solid #D9CFBD;padding:14px;white-space:pre-wrap;font-family:Arial,sans-serif";
   const html = `<!doctype html><html><head><meta name="color-scheme" content="light only"></head>
 <body style="margin:0;background:#FFFFFF" bgcolor="#FFFFFF"><table width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF"><tr><td style="padding:16px">
@@ -95,11 +93,9 @@ ${note ? `<tr><td style="padding:0 0 12px;font-weight:bold;color:#7A5E12">${esc(
 <tr><td style="${box}">${linkify(post.text)}</td></tr>
 ${reply ? `<tr><td style="padding:18px 0 6px;font-weight:bold;color:#1A2535">First reply (post it as a reply to your post)</td></tr>
 <tr><td style="${box}">${linkify(reply)}</td></tr>` : ""}
-<tr><td style="padding:18px 0 6px;font-weight:bold;color:#1A2535">Copy this into ChatGPT for the graphic</td></tr>
-<tr><td style="${box};background:#F7F4EE" bgcolor="#F7F4EE">${esc(gpt)}</td></tr>
 ${panels ? `<tr><td style="padding:18px 0 6px;font-weight:bold;color:#1A2535">Leo's analysis panel</td></tr>
-<tr><td style="color:#3D3830">${panels === 1 ? "The panel for this pick is attached" : `The ${panels} panels for these picks are attached`} (the navy "Leo's analysis" box from the game page). Post ${panels === 1 ? "it" : "them"} with the picks, next to the ChatGPT graphic.</td></tr>` : ""}
-<tr><td style="padding:12px 0 0;color:#3D3830">Leo's own graphic is attached as a backup.</td></tr>
+<tr><td style="color:#3D3830">${panels === 1 ? "The panel for this pick is attached" : `The ${panels} panels for these picks are attached`} (the navy "Leo's analysis" box from the game page). Post ${panels === 1 ? "it" : "them"} with the picks, next to Leo's graphic.</td></tr>` : ""}
+<tr><td style="padding:12px 0 0;color:#3D3830">Leo's graphic for the post is attached.</td></tr>
 </table></td></tr></table></body></html>`;
   return { text, html };
 }
