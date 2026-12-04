@@ -87,15 +87,20 @@ function build() {
       .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${esc(title)}"`)
       .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${esc(desc)}"`);
     const body = `${nav}
-<main class="scoreboard-shell">
-  <section class="score-hero">
-    <p class="eyebrow"><a href="/nfl/results/">Leo&rsquo;s NFL results</a></p>
-    <h1>NFL Week ${esc(w)} results</h1>
-    <p class="subtitle">${esc(span)}. Final scores and every Leo call in Week ${esc(w)}, day by day: moneyline and spread, graded on the read frozen before kickoff.</p>
-  </section>
+<main class="res-shell">
+  <nav class="sport-tabs" aria-label="Switch sport">
+    <a href="/nfl/results/" class="active" aria-current="page">NFL Results</a>
+    <a href="/nba/results/">NBA Results</a>
+    <a href="/results/">MLB Results</a>
+  </nav>
+  <header class="res-hero">
+    <p class="eyebrow"><a href="/nfl/results/">Leo&rsquo;s NFL Results</a> &middot; ${esc(season)} Season</p>
+    <h1>NFL Week ${esc(w)} Results</h1>
+    <p class="subtitle">${esc(span)}. Final scores and every Leo call in Week ${esc(w)}, day by day: moneyline and spread graded on reads frozen before kickoff.</p>
+  </header>
   <section id="weekList" aria-label="Every week">${V.weekList(review, season, w)}</section>
   <section id="body">${V.weekSection(review, tracker, w, { open: "all", season, afterFirst: V.signupBox() })}</section>
-  <p class="small dim" style="margin:18px 0">The season record, the reasons behind every miss and how Leo is graded are on <a href="/nfl/results/">Leo&rsquo;s NFL results</a>.</p>
+  <p class="small dim" style="margin:18px 0">Full season scorecard, Official TD &amp; WR Receiving Yards calls, and grading rules are on <a href="/nfl/results/">Leo&rsquo;s NFL results</a>.</p>
 </main>
 <footer id="footer"></footer><script src="/js/app.js"></script>
 <script>renderNav("/nfl/results/"); renderFooter();</script>

@@ -304,14 +304,33 @@ function teamPage(abbr, division, games, sched, AN) {
   return { html: shell({ title, desc, url, jsonld, body }), record: s.judged.length ? rec(s.right, s.judged.length - s.right) : "" };   // Leo's reads right-wrong in this team's games (Lynold, 2026-11-16)
 }
 
-// ---- Hub notes (as the NFL teams hub, Nov 27; Lynold, 2026-11-28: NBA gets what NFL got): each team's Leo rating
-// (data/ratings/nba.csv, points better than an average team, the rating the win chance uses) and its next game with
-// Leo's latest win chance (data/nba/picks-<date>.json, today and the next three days). Display only.
+// ---- Hub data & League Power + Edge Explorer (/nba/teams/) ------------------
+const HUB_UI = require("./lib/teams-hub-ui");
+
 function loadRatings() {
   const out = {};
-  for (const r of readCsv(path.join(ROOT, "data", "ratings", "nba.csv"))) { const v = Number(r.leo_rating); if (r.abbr && Number.isFinite(v)) out[r.abbr] = { rank: Number(r.rank), v, asOf: r.as_of }; }
+  for (const r of readCsv(path.join(ROOT, "data", "ratings", "nba.csv"))) {
+    const v = Number(r.leo_rating);
+    if (r.abbr && Number.isFinite(v)) out[r.abbr] = { rank: Number(r.rank), v, asOf: r.as_of };
+  }
   return out;
 }
+
+function loadTeamStats() {
+  const raw = readJson(path.join(DIR, "team-stats.json"), null);
+  const out = {};
+  if (!raw) return out;
+  const list = Array.isArray(raw.teams) ? raw.teams : Array.isArray(raw) ? raw : Object.values(raw.teams || raw);
+  for (const t of list) if (t && t.team) out[t.team] = t;
+  return out;
+}
+
+function mlImplied(price) {
+  const p = Number(price);
+  if (!Number.isFinite(p) || p === 0) return null;
+  return p < 0 ? (-p) / (-p + 100) : 100 / (p + 100);
+}
+
 function loadNext(today) {
   const by = {};
   const iso = k => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(Date.parse(today + "T12:00:00Z") + k * 864e5));
@@ -320,63 +339,213 @@ function loadNext(today) {
     for (const g of (c && c.games) || []) {
       const L = g.leo || {}; if (L.p_home == null || g.completed) continue;
       const day = k === 0 ? "Tonight" : new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
-      if (!by[g.home]) by[g.home] = { opp: g.away, at: false, chance: L.p_home, day };
-      if (!by[g.away]) by[g.away] = { opp: g.home, at: true, chance: 1 - L.p_home, day };
+      const M = g.market || {};
+      const hImp = mlImplied(M.home_ml), aImp = mlImplied(M.away_ml);
+      let homeMkt = null, awayMkt = null;
+      if (hImp != null && aImp != null) { homeMkt = hImp / (hImp + aImp); awayMkt = aImp / (hImp + aImp); }
+      const pk = L.pick && L.pick.ok ? L.pick : null;
+      const lt = L.lotto && L.lotto.ok ? L.lotto : null;
+      const url = pageUrl({ away: g.away, home: g.home, date: d, url: g.url });
+      const mkSide = (abbr, opp, at, chance, mktP, dkSp) => {
+        const edge = mktP != null ? (chance - mktP) : null;
+        let badge = null;
+        if (pk && pk.team === abbr) badge = { cls: "call", text: `Leo Pick ${sgn(pk.price)}` };
+        else if (lt && lt.team === abbr) badge = { cls: "lotto", text: `Lotto ${sgn(lt.price)}` };
+        else if (edge != null && edge >= 0.03) badge = { cls: "val", text: `+${Math.round(edge * 100)}% vs DK` };
+        else if (edge != null && edge <= -0.05) badge = { cls: "fade", text: `${Math.round(edge * 100)}% vs DK` };
+        return { opp, at, chance, mktP, edge, dkSp, day, tonight: k === 0, url, badge, hasEdge: !!(pk && pk.team === abbr) || !!(lt && lt.team === abbr) || (edge != null && edge >= 0.03) };
+      };
+      const hSp = num(M.home_spread);
+      if (!by[g.home]) by[g.home] = mkSide(g.home, g.away, false, L.p_home, homeMkt, hSp);
+      if (!by[g.away]) by[g.away] = mkSide(g.away, g.home, true, 1 - L.p_home, awayMkt, hSp == null ? null : (hSp === 0 ? 0 : -hSp));
     }
   }
   return by;
 }
-const ordinal = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-const rpts = v => (v > 0 ? "+" : "") + v.toFixed(1);
-function teamNote(t, R, N) {
-  const r = R[t], g = N[t], bits = [];
-  if (r) bits.push(`Leo rating ${rpts(r.v)}, ${ordinal(r.rank)} of 30`);
-  if (g) bits.push(`${g.day}: Leo ${pct(g.chance)} ${g.at ? "at" : "vs"} ${nick(g.opp)}`);
-  return bits.length ? `<span class="tn">${esc(bits.join(" · "))}</span>` : "";
-}
-function topStrip(R, N) {
-  const top = Object.entries(R).sort((a, b) => b[1].v - a[1].v).slice(0, 5);
-  if (!top.length) return "";
-  const rows = top.map(([t, r]) => { const g = N[t];
-    return `<li><span class="tr-rank">${r.rank}</span><img src="https://a.espncdn.com/i/teamlogos/nba/500/${t.toLowerCase()}.png" alt="" width="26" height="26" loading="lazy">
-<span class="tr-who"><a href="${teamUrl(t)}">${esc(nick(t))}</a><span class="dim small">${g ? `${esc(g.day)} ${g.at ? "at" : "vs"} ${esc(nick(g.opp))}: Leo ${pct(g.chance)}` : "no game in the next few days"}</span></span>
-<span class="tr-v">${rpts(r.v)}</span></li>`; }).join("");
-  return `<section class="top-rated card">
-<p class="tr-eye">Highest-rated teams</p>
-<ol>${rows}</ol>
-<p class="small" style="margin:8px 0 0"><a href="/nba/previews/">Every game tonight with Leo's win chance</a> · <a href="/nba/stats/">Full team ratings</a></p>
-</section>`;
-}
 
-function hubPage(records, sched) {
+const rpts = v => (v > 0 ? "+" : "") + v.toFixed(1);
+const nbaLogo = t => `https://a.espncdn.com/i/teamlogos/nba/500/${t.toLowerCase()}.png`;
+
+function hubPage(teamMeta, sched) {
   const url = "/nba/teams/";
-  const title = "NBA Team Predictions: Leo's Win Chance and Spread for Every Game, by Team | Leo";
-  const desc = "Predictions for all 30 NBA teams: Leo's win chance and spread before every game beside the DraftKings line, who Leo favored, the final score and whether Leo's read was right.";
+  const title = "NBA Teams & Power Ratings: Edges, Form, Off/Def Splits & Matchups | Leo";
+  const desc = "All 30 NBA teams ranked by Leo Power Rating with real W-L records, Last 10 form, Off/Def rating, pace, Leo read accuracy, and tonight's model-vs-DraftKings edges.";
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
-  const R = loadRatings(), N = loadNext(today);
-  const body = `<style>
-.div-grid li{line-height:1.45;margin:0 0 8px}
-.div-grid .tn{display:block;font-size:.78rem;color:var(--text-dim);line-height:1.35}
-.top-rated{padding:14px 16px;margin:14px 0 18px}
-.top-rated ol{list-style:none;margin:0;padding:0}
-.top-rated li{display:grid;grid-template-columns:22px 26px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
-.top-rated li:last-child{border-bottom:0}
-.top-rated img{width:26px;height:26px;object-fit:contain}
-.tr-eye{margin:0 0 6px;color:#9c7f33;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.tr-rank{font-family:Georgia,serif;color:#9c7f33;font-weight:700;text-align:center}
-.tr-who{display:flex;flex-direction:column;min-width:0}.tr-who a{font-weight:700}
-.tr-v{font-weight:800;font-size:1.1rem}
-${CTA.CSS}
-</style>
-<h1>NBA team predictions</h1>
+  const R = loadRatings(), S = loadTeamStats(), N = loadNext(today);
+
+  const divByTeam = {};
+  for (const [div, teams] of DIVISIONS) {
+    const conf = div.startsWith("Eastern") ? "East" : "West";
+    const shortDiv = div.replace(/^.*: /, "");
+    for (const t of teams) divByTeam[t] = { div: `${conf} · ${shortDiv}`, fullDiv: div, conf };
+  }
+
+  const rowsData = Object.keys(divByTeam).map(abbr => {
+    const r = R[abbr] || { rank: 30, v: 0, asOf: "" };
+    const st = S[abbr] || {};
+    const m = teamMeta[abbr] || { w: 0, l: 0, right: 0, judged: 0 };
+    const nx = N[abbr] || null;
+    const realW = st.w != null ? st.w : m.w;
+    const realL = st.l != null ? st.l : m.l;
+    const gp = realW + realL;
+    const winPct = gp ? realW / gp : 0;
+    const l10 = st.last10 ? `${st.last10.w}-${st.last10.l}` : "";
+    const l10w = st.last10 ? st.last10.w : -1;
+    const streak = st.streak || "";
+    const leoAcc = m.judged ? (m.right / m.judged) : null;
+    const edgeVal = nx && nx.edge != null ? nx.edge : -99;
+    return {
+      abbr,
+      full: sched.names[abbr] || nick(abbr),
+      nick: nick(abbr),
+      url: teamUrl(abbr),
+      div: divByTeam[abbr].div,
+      conf: divByTeam[abbr].conf,
+      rank: r.rank,
+      rating: r.v,
+      realRec: `${realW}-${realL}`,
+      winPct,
+      margin: st.margin != null ? Number(st.margin) : null,
+      l10,
+      l10w,
+      streak,
+      off: st.off_rtg != null ? Number(st.off_rtg) : null,
+      def: st.def_rtg != null ? Number(st.def_rtg) : null,
+      pace: st.pace != null ? Number(st.pace) : null,
+      leoRight: m.right,
+      leoJudged: m.judged,
+      leoAcc,
+      nx,
+      edgeVal,
+      hasEdge: !!(nx && nx.hasEdge),
+    };
+  }).sort((a, b) => a.rank - b.rank || b.rating - a.rating);
+
+  const minR = Math.min(...rowsData.map(x => x.rating));
+  const maxR = Math.max(...rowsData.map(x => x.rating));
+  const barPct = v => Math.max(8, Math.min(100, Math.round(((v - minR) / Math.max(1, maxR - minR)) * 100)));
+
+  const top1 = rowsData[0];
+  const bestEdge = rowsData.filter(x => x.nx && x.nx.edge != null && x.nx.edge > 0)
+    .sort((a, b) => b.nx.edge - a.nx.edge)[0];
+  const hottest = rowsData.filter(x => x.l10w >= 0).sort((a, b) => b.l10w - a.l10w || (b.margin || 0) - (a.margin || 0))[0];
+  const topAcc = rowsData.filter(x => x.leoJudged >= 8).sort((a, b) => b.leoAcc - a.leoAcc || b.leoJudged - a.leoJudged)[0];
+
+  const spotCard = (k, t, val, sub, href, dark) => t ? `<a class="edge-card${dark ? " navy" : ""}" href="${esc(href)}">
+    <span class="ec-k">${esc(k)}</span>
+    <div class="ec-row"><img src="${nbaLogo(t.abbr)}" alt="${esc(t.nick)}" width="32" height="32" loading="lazy"><span class="ec-name">${esc(t.nick)}</span><span class="ec-val">${esc(val)}</span></div>
+    <span class="ec-sub">${sub}</span></a>` : "";
+
+  const spotlights = `<section class="edge-strip" aria-label="NBA edge highlights">
+    ${spotCard("#1 Leo Power", top1, top1 ? rpts(top1.rating) : "—", top1 ? `<b>${esc(top1.realRec)}</b> · Off ${top1.off != null ? top1.off.toFixed(1) : "—"} · Def ${top1.def != null ? top1.def.toFixed(1) : "—"}${top1.nx ? ` · ${esc(top1.nx.day)} ${top1.nx.at ? "@" : "vs"} ${esc(nick(top1.nx.opp))}` : ""}` : "", top1 ? top1.url : "/nba/teams/", true)}
+    ${spotCard("Biggest Market Edge", bestEdge, bestEdge ? `+${Math.round(bestEdge.nx.edge * 100)}%` : "—", bestEdge ? `Leo <b>${pct(bestEdge.nx.chance)}</b> vs DK ${pct(bestEdge.nx.mktP)} · ${esc(bestEdge.nx.day)} ${bestEdge.nx.at ? "@" : "vs"} <b>${esc(nick(bestEdge.nx.opp))}</b>` : "Check back once tonight's lines post", bestEdge && bestEdge.nx.url ? bestEdge.nx.url : (bestEdge ? bestEdge.url : "/nba/previews/"), false)}
+    ${spotCard("Hottest Form (Last 10)", hottest, hottest ? esc(hottest.l10) : "—", hottest ? `<b>${esc(hottest.realRec)}</b> overall${hottest.streak ? ` · Streak <b>${esc(hottest.streak)}</b>` : ""}${hottest.margin != null ? ` · ${rpts(hottest.margin)} net` : ""}` : "", hottest ? hottest.url : "/nba/teams/", false)}
+    ${spotCard("Best Leo Read Team", topAcc, topAcc ? `${Math.round(topAcc.leoAcc * 100)}%` : "—", topAcc ? `Leo <b>${topAcc.leoRight}-${topAcc.leoJudged - topAcc.leoRight}</b> picking winners in ${esc(topAcc.nick)} games` : "", topAcc ? topAcc.url : "/nba/teams/", false)}
+  </section>`;
+
+  const tableRows = rowsData.map(x => {
+    const nx = x.nx;
+    const streakCls = x.streak.startsWith("W") ? "pos" : x.streak.startsWith("L") ? "neg" : "";
+    const subBits = [];
+    if (x.l10) subBits.push(`L10 ${esc(x.l10)}`);
+    if (x.streak) subBits.push(`<span class="${streakCls}">${esc(x.streak)}</span>`);
+    const offCls = x.off == null ? "" : x.off >= 115 ? " hi" : x.off <= 108 ? " lo" : "";
+    const defCls = x.def == null ? "" : x.def <= 109 ? " hi" : x.def >= 116 ? " lo" : "";
+    const accCls = x.leoAcc == null ? "" : x.leoAcc >= 0.72 ? " hi" : x.leoAcc < 0.5 ? " lo" : "";
+    const accTxt = x.leoJudged ? `${x.leoRight}-${x.leoJudged - x.leoRight} (${Math.round(x.leoAcc * 100)}%)` : "—";
+    let nextHtml;
+    if (nx) {
+      const spTxt = nx.dkSp != null ? `DK ${sgn(nx.dkSp)}` : "";
+      const inner = `<span class="next-top"><span>${esc(nx.day)} ${nx.at ? "@" : "vs"} ${esc(nick(nx.opp))}</span><span>Leo ${pct(nx.chance)}</span></span>` +
+        `<span class="next-bot">${nx.badge ? `<span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : ""}${spTxt ? `<span>${esc(spTxt)}</span>` : ""}</span>`;
+      nextHtml = nx.url ? `<a class="next-link" href="${esc(nx.url)}">${inner}</a>` : `<div class="next-link">${inner}</div>`;
+    } else {
+      nextHtml = `<span class="edge-badge bye">Off next 3 days</span>`;
+    }
+    return `<tr data-conf="${esc(x.conf)}" data-next="${nx && nx.tonight ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}" data-rank="${x.rank}" data-name="${esc(x.full)}" data-winpct="${x.winPct.toFixed(4)}" data-power="${x.rating.toFixed(2)}" data-off="${x.off != null ? x.off.toFixed(2) : 0}" data-acc="${x.leoAcc != null ? x.leoAcc.toFixed(4) : -1}" data-edgeval="${x.edgeVal.toFixed(4)}">
+      <td class="rk-cell">${x.rank}</td>
+      <td><div class="tm-cell"><img class="tm-logo" src="${nbaLogo(x.abbr)}" alt="" width="28" height="28" loading="lazy"><div><a class="tm-name" href="${x.url}">${esc(x.full)}</a><span class="tm-div">${esc(x.div)}</span></div></div></td>
+      <td class="num"><span class="rec-main">${esc(x.realRec)}</span><span class="rec-sub">${subBits.join(" &middot; ")}</span></td>
+      <td class="num"><div class="pwr-box"><div class="pwr-bar"><div class="pwr-fill" style="width:${barPct(x.rating)}%"></div></div><span class="pwr-num">${rpts(x.rating)}</span></div></td>
+      <td class="num hide-md"><div class="splits"><span class="sp-chip${offCls}"><small>OFF</small>${x.off != null ? x.off.toFixed(1) : "—"}</span><span class="sp-chip${defCls}"><small>DEF</small>${x.def != null ? x.def.toFixed(1) : "—"}</span><span class="sp-chip"><small>PACE</small>${x.pace != null ? x.pace.toFixed(0) : "—"}</span></div></td>
+      <td class="num hide-sm"><span class="acc-pill${accCls}">${esc(accTxt)}</span></td>
+      <td class="next-cell">${nextHtml}</td>
+    </tr>`;
+  }).join("");
+
+  const byAbbr = Object.fromEntries(rowsData.map(x => [x.abbr, x]));
+  const divCards = DIVISIONS.map(([div, teams]) => {
+    const items = teams.map(t => byAbbr[t]).filter(Boolean).sort((a, b) => a.rank - b.rank).map(x => {
+      const nx = x.nx;
+      const nxTxt = nx ? `${nx.day} ${nx.at ? "@" : "vs"} ${nick(nx.opp)} · Leo ${pct(nx.chance)}` : "No game next 3 days";
+      return `<li class="div-item" data-conf="${esc(x.conf)}" data-next="${nx && nx.tonight ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}">
+        <img src="${nbaLogo(x.abbr)}" alt="" width="26" height="26" loading="lazy">
+        <div class="di-mid">
+          <div class="di-top"><a class="di-name" href="${x.url}">${esc(x.full)}</a><span class="di-rec">${esc(x.realRec)}</span></div>
+          <div class="di-sub">${nx && nx.url ? `<a href="${esc(nx.url)}">${esc(nxTxt)}</a>` : esc(nxTxt)}${nx && nx.badge ? ` <span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : ""}</div>
+        </div>
+        <div class="di-rk"><b>${rpts(x.rating)}</b><small>#${x.rank}</small></div>
+      </li>`;
+    }).join("");
+    return `<section class="div-card"><h2>${esc(div.replace("Eastern Conference: ", "East · ").replace("Western Conference: ", "West · "))}<span>Rating</span></h2><ul class="div-list">${items}</ul></section>`;
+  }).join("");
+
+  const asOf = (Object.values(R)[0] || {}).asOf || "today";
+  const body = `<style>${HUB_UI.HUB_CSS}${CTA.CSS}</style>
+<div class="hub-shell">
+  ${HUB_UI.sportTabs("nba")}
+  <header class="hub-hero">
+    <p class="eyebrow">NBA Team Edge Explorer &middot; 2026&ndash;27 Season</p>
+    <h1>NBA Teams, Power Ratings &amp; Tonight&rsquo;s Edges</h1>
+    <p class="subtitle">Compare every team&rsquo;s real record, Last 10 form, offensive/defensive efficiency, and pace against Leo&rsquo;s power rating. Click any team for shooting profiles, with/without injury splits, and full game logs.</p>
+  </header>
+  ${spotlights}
+  <section class="hub-controls" aria-label="Filter and sort NBA teams">
+    <div class="hub-pills">
+      <button type="button" class="hub-pill active" data-filter="all">All 30</button>
+      <button type="button" class="hub-pill" data-filter="East">East</button>
+      <button type="button" class="hub-pill" data-filter="West">West</button>
+      <button type="button" class="hub-pill" data-filter="next">Playing Tonight</button>
+      <button type="button" class="hub-pill" data-filter="edges">Model Edges</button>
+    </div>
+    <div class="hub-right">
+      <input id="hub-search" class="hub-search" type="search" placeholder="Search team or division…" aria-label="Search NBA teams">
+      <div class="view-seg" role="group" aria-label="Switch layout">
+        <button type="button" class="active" data-view="table">Power Table</button>
+        <button type="button" data-view="divisions">Divisions</button>
+      </div>
+    </div>
+  </section>
+  <div class="hub-count"><span id="hub-showing">Showing 30 of 30 teams</span><span>Click any column header to sort &middot; Click any team for with/without splits &amp; game log</span></div>
+  <div id="view-table" class="power-wrap"><div class="power-scroll">
+    <table class="power-tbl" id="power-table">
+      <thead><tr>
+        <th class="sortable sorted asc" data-sort="rank" data-dir="asc">Rk</th>
+        <th class="sortable" data-sort="name" data-dir="asc">Team</th>
+        <th class="num sortable" data-sort="winpct" data-dir="desc">Record &amp; Form</th>
+        <th class="num sortable" data-sort="power" data-dir="desc">Leo Rating</th>
+        <th class="num sortable hide-md" data-sort="off" data-dir="desc">Off / Def / Pace</th>
+        <th class="num sortable hide-sm" data-sort="acc" data-dir="desc">Leo Read</th>
+        <th class="sortable" data-sort="edgeval" data-dir="desc">Next Game &amp; Edge</th>
+      </tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div></div>
+  <div id="view-divisions" class="div-cards hidden">${divCards}</div>
+  <details class="hub-guide">
+    <summary>How to use this page to find betting edges</summary>
+    <ul>
+      <li><b>Leo Rating:</b> Points better or worse than an average NBA team on a neutral floor. Compare it against W-L record and Last 10 form to spot teams trending ahead of market perception.</li>
+      <li><b>Off / Def / Pace:</b> Points scored and allowed per 100 possessions plus game pace. High-pace matchups drive player prop ceilings; low-def-rating teams signal elite stoppers.</li>
+      <li><b>Leo Read:</b> How often Leo&rsquo;s pre-tip favorite won in that team&rsquo;s games (kept separate from the team&rsquo;s actual W-L standings).</li>
+      <li><b>Deep Team Pages:</b> Click any team to inspect shooting efficiency ranks, star <b>With vs. Without</b> margin swings, and duo records.</li>
+    </ul>
+  </details>
+  <p class="dim small" style="margin-top:14px">Leo ratings updated ${esc(asOf)}. Explore <a href="/nba/previews/">tonight&rsquo;s picks</a> &middot; <a href="/nba/tools/player-props/">Player Props Workbench</a> &middot; <a href="/nba/results/">Leo&rsquo;s graded NBA results</a>.</p>
   ${CTA.html()}
-  ${topStrip(R, N)}
-  <p class="subtitle">Pick a team to see every game Leo analyzed this season: Leo&rsquo;s win chance before tip, the team Leo favored, the final score, whether Leo&rsquo;s read was right, and Leo&rsquo;s spread beside DraftKings. The record beside each team is Leo&rsquo;s record in that team&rsquo;s games: right when the team Leo favored won, wrong when it lost (games Leo had at exactly 50% are left out). Leo&rsquo;s NBA reads start on October 31, 2026.</p>
-  <div class="div-grid">${DIVISIONS.map(([div, teams]) => `<div class="card"><h2 style="margin:0;font-size:1.05rem">${esc(div)}</h2><ul>${teams.map(t =>
-    `<li><a href="${teamUrl(t)}">${esc(sched.names[t] || nick(t))}</a> ${records[t] ? `<span class="dim small">Leo ${esc(records[t])}</span>` : ""}${teamNote(t, R, N)}</li>`).join("")}</ul></div>`).join("")}</div>
-  <p class="dim small" style="margin-top:10px">Leo rating: points better or worse than an average team, the rating Leo&rsquo;s win chance uses, as of ${esc((Object.values(R)[0] || {}).asOf || "today")}. Win chances are Leo&rsquo;s latest read and freeze at tip. <a href="/data-feed/">Rating files</a>.</p>
-  <p class="dim small" style="margin-top:18px">Tonight: <a href="/nba/scoreboard/">NBA predictions</a> &middot; <a href="/nba/games/">every NBA game page</a> &middot; <a href="/nba/results/">Leo&rsquo;s NBA results</a>.</p>
-  ${CTA.html()}`;
+</div>
+${HUB_UI.HUB_JS}`;
+
   const jsonld = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", "@id": `${ORIGIN}${url}#page`, name: title.replace(/ \| Leo$/, ""), description: desc, url: ORIGIN + url },
     { "@type": "BreadcrumbList", itemListElement: [
@@ -388,16 +557,18 @@ ${CTA.CSS}
 function main() {
   const now = Date.now(), today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(now));
   const all = loadGames(now), sched = loadSchedule(today);
-  const records = {}; let n = 0;
+  const teamMeta = {}; let n = 0;
   const AN = TA.build();
   for (const [division, teams] of DIVISIONS) for (const abbr of teams) {
-    const { html, record } = teamPage(abbr, division, teamGames(all, abbr), sched, AN);
+    const games = teamGames(all, abbr);
+    const s = summary(games, abbr);
+    const { html } = teamPage(abbr, division, games, sched, AN);
     const dir = path.join(ROOT, "nba", "teams", teamSlug(abbr));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, "index.html"), html);
-    records[abbr] = record; n++;
+    teamMeta[abbr] = { w: s.w, l: s.l, right: s.right, judged: s.judged.length }; n++;
   }
-  fs.writeFileSync(path.join(ROOT, "nba", "teams", "index.html"), hubPage(records, sched));
+  fs.writeFileSync(path.join(ROOT, "nba", "teams", "index.html"), hubPage(teamMeta, sched));
   console.log(`NBA team pages: ${n} teams + hub written to nba/teams/ (${all.length} games read)`);
 }
 if (require.main === module) main();

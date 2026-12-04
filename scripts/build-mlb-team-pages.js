@@ -223,15 +223,130 @@ function teamPage(team, division, games) {
   return { slug, html: shell({ title, desc, url, jsonld, body, active: "/mlb/teams/" }), record: `${s.w}-${s.l}` };
 }
 
-function hubPage(records) {
+const HUB_UI = require("./lib/teams-hub-ui");
+const MLB_ABBR = {
+  "Baltimore Orioles": "bal", "Boston Red Sox": "bos", "New York Yankees": "nyy", "Tampa Bay Rays": "tb", "Toronto Blue Jays": "tor",
+  "Chicago White Sox": "chw", "Cleveland Guardians": "cle", "Detroit Tigers": "det", "Kansas City Royals": "kc", "Minnesota Twins": "min",
+  "Athletics": "ath", "Houston Astros": "hou", "Los Angeles Angels": "laa", "Seattle Mariners": "sea", "Texas Rangers": "tex",
+  "Atlanta Braves": "atl", "Miami Marlins": "mia", "New York Mets": "nym", "Philadelphia Phillies": "phi", "Washington Nationals": "wsh",
+  "Chicago Cubs": "chc", "Cincinnati Reds": "cin", "Milwaukee Brewers": "mil", "Pittsburgh Pirates": "pit", "St. Louis Cardinals": "stl",
+  "Arizona Diamondbacks": "ari", "Colorado Rockies": "col", "Los Angeles Dodgers": "lad", "San Diego Padres": "sd", "San Francisco Giants": "sf",
+};
+const mlbLogo = team => `https://a.espncdn.com/i/teamlogos/mlb/500/${MLB_ABBR[team] || "mlb"}.png`;
+
+function hubPage(teamMeta) {
   const url = "/mlb/teams/";
-  const title = `MLB Teams ${SEASON}: Every Game Leo Analyzed, by Team | Leo`;
-  const desc = `All 30 MLB teams in ${SEASON}: every game Leo analyzed for each team, with Leo's win chance before first pitch, the starting pitchers and the result.`;
-  const body = `<h1>MLB teams ${SEASON}</h1>
-  <p class="subtitle">Pick a team to see every ${SEASON} game Leo analyzed: Leo&rsquo;s win chance before first pitch, both starters, the result and a link to the full game analysis. The record shown is each team&rsquo;s record in the games Leo analyzed, not its full season.</p>
-  <div class="div-grid">${DIVISIONS.map(([div, teams]) => `<div class="card"><h2 style="margin:0;font-size:1.05rem">${esc(div)}</h2><ul>${teams.map(t =>
-    `<li><a href="/mlb/teams/${teamSlug(t)}/">${esc(t)}</a> <span class="dim small">${esc(records[t] || "")}</span></li>`).join("")}</ul></div>`).join("")}</div>
-  <p class="dim small" style="margin-top:18px">The ${Number(SEASON) + 1} season starts ${NEXT_OPENING_DAY}. Every game page: <a href="/mlb/matchups/">MLB matchups</a>. This offseason: <a href="/mlb-cy-young-2026/">the 2026 Cy Young race by the numbers</a> &middot; <a href="/mlb-lockout-2026-explained/">the MLB lockout explained</a>.</p>`;
+  const title = `MLB Teams ${SEASON}: Leo Win Probabilities, Splits & Team Research | Leo`;
+  const desc = `All 30 MLB teams in ${SEASON}: sortable Leo average win probability, favorite/underdog splits, Leo read accuracy, top starters, and links to every analyzed game.`;
+
+  const rowsData = Object.values(teamMeta)
+    .sort((a, b) => (b.avg || 0) - (a.avg || 0) || b.winPct - a.winPct)
+    .map((x, idx) => ({ ...x, rank: idx + 1 }));
+
+  const minAvg = Math.min(...rowsData.map(x => x.avg || 0.4));
+  const maxAvg = Math.max(...rowsData.map(x => x.avg || 0.6));
+  const barPct = v => Math.max(8, Math.min(100, Math.round(((v - minAvg) / Math.max(0.01, maxAvg - minAvg)) * 100)));
+
+  const topRated = rowsData[0];
+  const bestRec = rowsData.slice().sort((a, b) => b.winPct - a.winPct || b.w - a.w)[0];
+  const bestDog = rowsData.filter(x => x.dogN >= 10).sort((a, b) => (b.dogW / b.dogN) - (a.dogW / a.dogN))[0];
+  const bestRead = rowsData.filter(x => x.judged >= 20).sort((a, b) => (b.right / b.judged) - (a.right / a.judged))[0];
+
+  const spotCard = (k, t, val, sub, dark) => t ? `<a class="edge-card${dark ? " navy" : ""}" href="/mlb/teams/${t.slug}/">
+    <span class="ec-k">${esc(k)}</span>
+    <div class="ec-row"><img src="${mlbLogo(t.team)}" alt="${esc(t.nick)}" width="32" height="32" loading="lazy"><span class="ec-name">${esc(t.nick)}</span><span class="ec-val">${esc(val)}</span></div>
+    <span class="ec-sub">${sub}</span></a>` : "";
+
+  const spotlights = `<section class="edge-strip" aria-label="MLB 2026 highlights">
+    ${spotCard("Highest Avg Leo %", topRated, topRated ? pct(topRated.avg) : "—", topRated ? `<b>${topRated.w}-${topRated.l}</b> in Leo games · Fav ${topRated.favW}-${topRated.favN - topRated.favW}` : "", true)}
+    ${spotCard("Best Record in Leo Games", bestRec, bestRec ? `${bestRec.w}-${bestRec.l}` : "—", bestRec ? `${Math.round(bestRec.winPct * 100)}% win rate · Avg Leo <b>${pct(bestRec.avg)}</b>` : "", false)}
+    ${spotCard("Best Underdog Performer", bestDog, bestDog ? `${Math.round((bestDog.dogW / bestDog.dogN) * 100)}%` : "—", bestDog ? `<b>${bestDog.dogW}-${bestDog.dogN - bestDog.dogW}</b> when Leo gave them under 50%` : "", false)}
+    ${spotCard("Best Leo Read Team", bestRead, bestRead ? `${Math.round((bestRead.right / bestRead.judged) * 100)}%` : "—", bestRead ? `Leo <b>${bestRead.right}-${bestRead.judged - bestRead.right}</b> picking winners in ${esc(bestRead.nick)} games` : "", false)}
+  </section>`;
+
+  const tableRows = rowsData.map(x => {
+    const acc = x.judged ? x.right / x.judged : null;
+    const accCls = acc == null ? "" : acc >= 0.62 ? " hi" : acc < 0.5 ? " lo" : "";
+    const accTxt = x.judged ? `${x.right}-${x.judged - x.right} (${Math.round(acc * 100)}%)` : "—";
+    const st = x.topStarter;
+    const stHtml = st ? `<a class="next-link" href="/mlb/teams/${x.slug}/"><span class="next-top"><span>${esc(st.name)}</span><span>${st.w}-${st.n - st.w}</span></span><span class="next-bot"><span>${st.n} starts · Avg Leo ${pct(st.avg)}</span>${x.postN ? `<span class="edge-badge call">Postseason</span>` : ""}</span></a>`
+      : `<span class="edge-badge bye">No starter data</span>`;
+    return `<tr data-conf="${esc(x.league)}" data-next="0" data-edge="0" data-post="${x.postN > 0 ? "1" : "0"}" data-search="${esc(`${x.team} ${x.div} ${st ? st.name : ""}`)}" data-rank="${x.rank}" data-name="${esc(x.team)}" data-winpct="${x.winPct.toFixed(4)}" data-power="${(x.avg || 0).toFixed(4)}" data-dogpct="${x.dogN ? (x.dogW / x.dogN).toFixed(4) : 0}" data-acc="${acc != null ? acc.toFixed(4) : -1}">
+      <td class="rk-cell">${x.rank}</td>
+      <td><div class="tm-cell"><img class="tm-logo" src="${mlbLogo(x.team)}" alt="" width="28" height="28" loading="lazy"><div><a class="tm-name" href="/mlb/teams/${x.slug}/">${esc(x.team)}</a><span class="tm-div">${esc(x.div)}</span></div></div></td>
+      <td class="num"><span class="rec-main">${x.w}-${x.l}</span><span class="rec-sub">${Math.round(x.winPct * 100)}% (${x.w + x.l}g)</span></td>
+      <td class="num"><div class="pwr-box"><div class="pwr-bar"><div class="pwr-fill" style="width:${barPct(x.avg || 0.5)}%"></div></div><span class="pwr-num">${x.avg != null ? pct(x.avg) : "—"}</span></div></td>
+      <td class="num hide-md"><div class="splits"><span class="sp-chip"><small>FAV</small>${x.favW}-${x.favN - x.favW}</span><span class="sp-chip"><small>DOG</small>${x.dogW}-${x.dogN - x.dogW}</span></div></td>
+      <td class="num hide-sm"><span class="acc-pill${accCls}">${esc(accTxt)}</span></td>
+      <td class="next-cell">${stHtml}</td>
+    </tr>`;
+  }).join("");
+
+  const divCards = DIVISIONS.map(([div, teams]) => {
+    const items = teams.map(t => rowsData.find(x => x.team === t)).filter(Boolean).sort((a, b) => a.rank - b.rank).map(x => `<li class="div-item" data-conf="${esc(x.league)}" data-next="0" data-edge="0" data-post="${x.postN > 0 ? "1" : "0"}" data-search="${esc(`${x.team} ${x.div}`)}">
+      <img src="${mlbLogo(x.team)}" alt="" width="26" height="26" loading="lazy">
+      <div class="di-mid">
+        <div class="di-top"><a class="di-name" href="/mlb/teams/${x.slug}/">${esc(x.team)}</a><span class="di-rec">${x.w}-${x.l}</span></div>
+        <div class="di-sub">Fav ${x.favW}-${x.favN - x.favW} · Dog ${x.dogW}-${x.dogN - x.dogW}${x.postN ? ` · <span class="edge-badge call">Postseason</span>` : ""}</div>
+      </div>
+      <div class="di-rk"><b>${x.avg != null ? pct(x.avg) : "—"}</b><small>#${x.rank}</small></div>
+    </li>`).join("");
+    return `<section class="div-card"><h2>${esc(div)}<span>Avg Leo %</span></h2><ul class="div-list">${items}</ul></section>`;
+  }).join("");
+
+  const body = `<style>${HUB_UI.HUB_CSS}</style>
+<div class="hub-shell">
+  ${HUB_UI.sportTabs("mlb")}
+  <header class="hub-hero">
+    <p class="eyebrow">MLB Team Research Hub &middot; ${SEASON} Season Archive</p>
+    <h1>MLB Teams ${SEASON}: Model Ratings, Splits &amp; Starters</h1>
+    <p class="subtitle">Full ${SEASON} season audit across every team Leo analyzed: average pre-game win probability, favorite vs. underdog records, Leo accuracy, and top starting pitchers. Next season starts ${NEXT_OPENING_DAY}.</p>
+  </header>
+  ${spotlights}
+  <section class="hub-controls" aria-label="Filter and sort MLB teams">
+    <div class="hub-pills">
+      <button type="button" class="hub-pill active" data-filter="all">All 30</button>
+      <button type="button" class="hub-pill" data-filter="AL">American League</button>
+      <button type="button" class="hub-pill" data-filter="NL">National League</button>
+      <button type="button" class="hub-pill" data-filter="post">Postseason Teams</button>
+    </div>
+    <div class="hub-right">
+      <input id="hub-search" class="hub-search" type="search" placeholder="Search team or starter…" aria-label="Search MLB teams">
+      <div class="view-seg" role="group" aria-label="Switch layout">
+        <button type="button" class="active" data-view="table">Power Table</button>
+        <button type="button" data-view="divisions">Divisions</button>
+      </div>
+    </div>
+  </section>
+  <div class="hub-count"><span id="hub-showing">Showing 30 of 30 teams</span><span>Click any column header to sort &middot; Click any team for starter logs &amp; game archive</span></div>
+  <div id="view-table" class="power-wrap"><div class="power-scroll">
+    <table class="power-tbl" id="power-table">
+      <thead><tr>
+        <th class="sortable sorted asc" data-sort="rank" data-dir="asc">Rk</th>
+        <th class="sortable" data-sort="name" data-dir="asc">Team</th>
+        <th class="num sortable" data-sort="winpct" data-dir="desc">Analyzed W-L</th>
+        <th class="num sortable" data-sort="power" data-dir="desc">Avg Leo %</th>
+        <th class="num sortable hide-md" data-sort="dogpct" data-dir="desc">Fav / Dog</th>
+        <th class="num sortable hide-sm" data-sort="acc" data-dir="desc">Leo Read</th>
+        <th>Most Used Starter</th>
+      </tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div></div>
+  <div id="view-divisions" class="div-cards hidden">${divCards}</div>
+  <details class="hub-guide">
+    <summary>How to read the MLB team archive</summary>
+    <ul>
+      <li><b>Analyzed W-L:</b> Each team&rsquo;s win-loss record across the ${SEASON} games Leo analyzed before first pitch (not the full 162-game schedule).</li>
+      <li><b>Avg Leo %:</b> Leo&rsquo;s average pre-game win probability for that team across the season &mdash; a clean proxy for full-season team strength.</li>
+      <li><b>Fav / Dog splits:</b> Record when Leo favored the team (&gt;50%) vs. when Leo made them an underdog (&lt;50%).</li>
+      <li><b>Leo Read:</b> How often Leo&rsquo;s pre-game favorite won in that team&rsquo;s games.</li>
+    </ul>
+  </details>
+  <p class="dim small" style="margin-top:14px">The ${Number(SEASON) + 1} MLB season opens ${NEXT_OPENING_DAY}. Browse <a href="/results/">Leo&rsquo;s ${SEASON} MLB results</a> &middot; <a href="/mlb/matchups/">MLB game archive</a> &middot; <a href="/mlb-cy-young-2026/">2026 Cy Young by the numbers</a>.</p>
+</div>
+${HUB_UI.HUB_JS}`;
+
   const jsonld = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", "@id": `${ORIGIN}${url}#page`, name: title.replace(/ \| Leo$/, ""), description: desc, url: ORIGIN + url },
     { "@type": "BreadcrumbList", itemListElement: [
@@ -245,19 +360,29 @@ function main() {
   if (!fs.existsSync(file)) { console.log(`No ${path.relative(ROOT, file)}; run scripts/build-mlb-season-review.js first.`); return; }
   const rows = parseCsv(fs.readFileSync(file, "utf8"));
   const pages = loadPageIndex();
-  const records = {}; let n = 0;
+  const teamMeta = {}; let n = 0;
   for (const [division, teams] of DIVISIONS) {
+    const league = division.startsWith("AL") ? "AL" : "NL";
     for (const team of teams) {
       const games = teamGames(rows, team, pages);
       if (!games.length) { console.log(`No games for ${team}`); continue; }
-      const { slug, html, record } = teamPage(team, division, games);
+      const s = summary(team, games);
+      const { slug, html } = teamPage(team, division, games);
       const dir = path.join(ROOT, "mlb", "teams", slug);
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, "index.html"), html);
-      records[team] = record; n++;
+      const top = s.topStarters[0];
+      teamMeta[team] = {
+        team, nick: shortName(team), slug, div: division, league,
+        w: s.w, l: s.l, winPct: (s.w + s.l) ? s.w / (s.w + s.l) : 0,
+        avg: s.avg, favN: s.fav.length, favW: s.favW, dogN: s.dog.length, dogW: s.dogW,
+        right: s.right, judged: s.judged, postN: s.post.length,
+        topStarter: top ? { name: top[0], n: top[1].n, w: top[1].w, avg: top[1].chance / top[1].n } : null,
+      };
+      n++;
     }
   }
-  fs.writeFileSync(path.join(ROOT, "mlb", "teams", "index.html"), hubPage(records));
+  fs.writeFileSync(path.join(ROOT, "mlb", "teams", "index.html"), hubPage(teamMeta));
   console.log(`MLB team pages: ${n} teams + hub written to mlb/teams/`);
   console.log(`sitemap.xml: ${require("./lib/sitemap").writeSitemap(ROOT)} pages`);
 }

@@ -114,32 +114,61 @@ function pickText(p, gameByPk) {
   return `${p.pitcher} ${String(p.pick).toLowerCase()} ${p.line} strikeouts${price}${where}`;
 }
 
+const uStr = v => (v > 0 ? "+" : v < 0 ? "-" : "") + Math.abs(v).toFixed(2) + "u";
+const uCls = v => v > 0.004 ? "pos" : v < -0.004 ? "neg" : "flat";
+
+function pickCard(p, gameByPk) {
+  const g = gameByPk.get(p.game_pk);
+  const isMl = p.market === "moneyline";
+  const price = num(p.price) == null ? "" : ` ${num(p.price) > 0 ? "+" : ""}${num(p.price)}`;
+  const sideTxt = isMl ? `${nick(p.pick)} ML${price}` : `${p.pitcher} ${String(p.pick).toLowerCase()} ${p.line} K${price}`;
+  const matchup = g ? `${nick(g.away)} at ${nick(g.home)}` : "";
+  const won = p.result === "W";
+  const pu = pickUnits(p);
+  return `<article class="gm-card has-call ${won ? "call-win" : "call-loss"}" data-has-call="1">
+    <div class="gm-top">
+      <div class="gm-teams">
+        <div class="gm-team w"><span>${esc(matchup || sideTxt)}</span></div>
+        ${g ? `<div class="gm-team"><span class="small">Winner: <b>${esc(nick(g.winner))}</b> &middot; Leo ${pct(num(g.leo_prob))} ${esc(nick(g.leoTeam))}</span></div>` : ""}
+      </div>
+      <div class="gm-calls">
+        <div class="call-pill ${won ? "ok" : "no"}">
+          <span class="cp-left"><span class="cp-mk">${won ? "&#10004;" : "&#10008;"}</span><span class="cp-txt"><small>${isMl ? "Moneyline" : "Strikeouts"}</small><strong>${esc(sideTxt)}</strong></span></span>
+          <span class="cp-u">${uStr(pu)}</span>
+        </div>
+      </div>
+    </div>
+    ${!won && g && g.miss ? `<div class="gm-notes"><p>${reasonTag(g.miss.reason)}${esc(g.miss.evidence)}</p></div>` : ""}
+  </article>`;
+}
+
 function dayBlock(date, games, picks, gameByPk, running, open) {
-  const ml = picks.filter(p => p.market === "moneyline"), ks = picks.filter(p => p.market !== "moneyline");
   const t = tally(picks), sideW = games.filter(g => g.won).length, sideL = games.length - sideW;
   const upsets = games.filter(g => g.upset);
-  const won = picks.filter(p => p.result === "W"), lost = picks.filter(p => p.result === "L");
-  const lostPks = new Set(lost.filter(p => p.market === "moneyline").map(p => p.game_pk));
-  const misses = games.filter(g => g.miss);
+  const seen = upsets.filter(g => g.won).length;
+  const picksHtml = picks.length
+    ? picks.map(p => pickCard(p, gameByPk)).join("")
+    : `<div class="call-pill none"><span>No official picks frozen before first pitch on this day</span></div>`;
 
-  const upHtml = upsets.length ? `<ul>${upsets.map(g => `<li>The ${esc(nick(g.winner))} beat the ${esc(nick(g.loser))}. The market had the ${esc(nick(g.fav))} at ${pct(g.favProb)}. Leo gave the ${esc(nick(g.winner))} ${pct(g.won ? num(g.leo_prob) : 1 - num(g.leo_prob))}: ${g.won ? '<span class="ok">Leo saw it</span>' : '<span class="no">Leo missed it</span>'}.</li>`).join("")}</ul>`
-    : `<p class="none">No upsets among the games with a market price.</p>`;
-  const rightHtml = won.length ? `<ul>${won.map(p => `<li><span class="ok">&#10004;</span> ${esc(pickText(p, gameByPk))}, ${u(pickUnits(p))} units.</li>`).join("")}</ul>`
-    : `<p class="none">${picks.length ? "No official pick won on this day." : "No official picks on this day."}</p>`;
-  const lostKs = lost.filter(p => p.market !== "moneyline");
-  const missHtml = (misses.length || lostKs.length) ? [
-    ...misses.map(g => `<div class="miss${lostPks.has(g.game_pk) ? " official" : ""}"><div class="t">${esc(nick(g.away))} at ${esc(nick(g.home))}${lostPks.has(g.game_pk) ? ' <span class="small no">official pick lost</span>' : ""}</div>
-      <div>The ${esc(nick(g.winner))} won. Leo gave the ${esc(nick(g.leoTeam))} ${pct(num(g.leo_prob))}${g.leo_side_pitcher ? ` behind ${esc(g.leo_side_pitcher)}` : ""}.</div>
-      <div style="margin-top:5px">${reasonTag(g.miss.reason)}${esc(g.miss.evidence)}</div></div>`),
-    lostKs.length ? `<div class="miss official"><div class="t">Strikeout picks that lost</div><ul style="margin:4px 0 0">${lostKs.map(p => `<li>${esc(pickText(p, gameByPk))}</li>`).join("")}</ul></div>` : "",
-  ].join("") : `<p class="none">Nothing missed on this day.</p>`;
-  const everyHtml = `<ul>${games.map(g => `<li>${esc(nick(g.away))} at ${esc(nick(g.home))}: the ${esc(nick(g.winner))} won. Leo gave the ${esc(nick(g.leoTeam))} ${pct(num(g.leo_prob))} &middot; ${g.won ? '<span class="ok">Right</span>' : '<span class="no">Wrong</span>'}</li>`).join("")}</ul>`;
+  const gameRows = games.map(g => `<tr>
+    <td><b>${esc(nick(g.away))}</b> @ <b>${esc(nick(g.home))}</b>${g.upset ? ` <span class="gr-tag upset">Upset${g.won ? " · Seen" : ""}</span>` : ""}</td>
+    <td>${esc(nick(g.leoTeam))} (${pct(num(g.leo_prob))})</td>
+    <td>${esc(nick(g.winner))}</td>
+    <td class="n">${g.won ? '<span class="ok">Right</span>' : '<span class="no">Wrong</span>'}</td>
+    <td>${g.miss ? `${reasonTag(g.miss.reason)}<span class="dim">${esc(g.miss.evidence)}</span>` : '<span class="dim">—</span>'}</td>
+  </tr>`).join("");
 
-  return `<details class="day"${open ? " open" : ""}><summary>${esc(longDate(date))}<span class="cnt">${games.length} ${games.length === 1 ? "game" : "games"} &middot; Leo&rsquo;s side ${rec(sideW, sideL)}${picks.length ? ` &middot; official picks ${rec(t.w, t.l)}, ${u(t.units)} units` : " &middot; no official picks"} &middot; season picks ${rec(running.w, running.l)}, ${u(running.units)} units after this day</span></summary><div class="day-body">
-<h3>Upsets</h3>${upHtml}
-<h3>What Leo got right</h3>${rightHtml}
-<h3>What Leo missed and why</h3>${missHtml}
-<h3>Every game</h3>${everyHtml}</div></details>`;
+  const headPicks = picks.length ? `Picks ${rec(t.w, t.l)} (${uStr(t.units)})` : "No official picks";
+  return `<details class="day" data-has-picks="${picks.length ? "1" : "0"}" data-month="${esc(date.slice(0, 7))}"${open ? " open" : ""}>
+    <summary><span class="day-date">${esc(longDate(date))}</span><span class="day-sum">${headPicks} &middot; Leo winners ${sideW}/${games.length}${upsets.length ? ` &middot; ${seen}/${upsets.length} upsets seen` : ""}</span></summary>
+    <div class="day-body">
+      ${picksHtml}
+      <details class="gm-props"><summary>Full slate breakdown (${games.length} ${games.length === 1 ? "game" : "games"})</summary>
+        <div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Matchup</th><th>Leo Favored</th><th>Winner</th><th class="n">Read</th><th>Miss Reason</th></tr></thead><tbody>${gameRows}</tbody></table></div>
+      </details>
+      <p class="day-line">Running frozen season picks after this day: <b>${rec(running.w, running.l)}, ${uStr(running.units)}</b></p>
+    </div>
+  </details>`;
 }
 
 function build() {
@@ -151,7 +180,6 @@ function build() {
   const sideW = games.filter(g => g.won).length, sideL = games.length - sideW;
   const ups = games.filter(g => g.upset), seen = ups.filter(g => g.won).length;
 
-  // Reason tally by month and season.
   const keys = ["model_error", "variance", "starter", "bullpen", "starter_changed"];
   const months = [...new Set(games.map(g => g.date.slice(0, 7)))].sort();
   const count = (list, k) => list.filter(g => g.miss && g.miss.reason === k).length;
@@ -159,26 +187,35 @@ function build() {
   const misses = games.filter(g => g.miss).length;
   const top = keys.map(k => [k, count(games, k)]).sort((a, b) => b[1] - a[1])[0];
 
-  // Day blocks, newest first, with the running frozen record after each day.
   const dates = [...new Set([...games.map(g => g.date), ...frozen.map(p => p.date)])].sort();
   const run = { w: 0, l: 0, units: 0 }, after = {};
   for (const d of dates) { const t = tally(frozen.filter(p => p.date === d)); run.w += t.w; run.l += t.l; run.units += t.units; after[d] = { ...run }; }
+
   let body = "", curMonth = "";
   const latest = dates[dates.length - 1];
   for (const d of dates.slice().reverse()) {
     const m = d.slice(0, 7);
     if (m !== curMonth) {
+      if (curMonth) body += `</div>`;
       curMonth = m;
       const mg = games.filter(g => g.date.startsWith(m)), mt = tally(frozen.filter(p => p.date.startsWith(m)));
       const mw = mg.filter(g => g.won).length;
-      body += `<div class="wk-head"><h2>${MONTHS[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}</h2><span class="cnt">${mg.length} games &middot; Leo&rsquo;s side ${rec(mw, mg.length - mw)} &middot; official picks ${rec(mt.w, mt.l)}, ${u(mt.units)} units</span></div>`;
+      const mCls = (mt.w + mt.l) ? uCls(mt.units) : "";
+      body += `<div class="wk-wrap" data-month="${esc(m)}" id="m-${esc(m)}"><div class="wk-head"><h2>${MONTHS[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}</h2><div class="wk-badges"><span class="wk-badge ${mCls}">Picks ${rec(mt.w, mt.l)} (${uStr(mt.units)})</span><span class="wk-badge">Winners ${mw}/${mg.length}</span></div></div>`;
     }
     body += dayBlock(d, games.filter(g => g.date === d), frozen.filter(p => p.date === d), gameByPk, after[d], d === latest);
   }
+  if (curMonth) body += `</div>`;
+
+  const kpi = (lab, big, badge, sub, tone) => `<article class="kpi-card${tone ? " " + tone : ""}"><span class="kpi-lab">${lab}</span><div class="kpi-top"><span class="kpi-big">${big}</span>${badge}</div><span class="kpi-sub">${sub}</span></article>`;
+  const mlPct = (ML.w + ML.l) ? Math.round((ML.w / (ML.w + ML.l)) * 100) : 0;
+  const ksPct = (KS.w + KS.l) ? Math.round((KS.w / (KS.w + KS.l)) * 100) : 0;
+  const sidePct = games.length ? Math.round((sideW / games.length) * 100) : 0;
+
+  const monthPills = months.slice().reverse().map(m => `<button type="button" class="res-pill" data-mlb-month="${esc(m)}">${MONTHS[Number(m.slice(5)) - 1].slice(0, 3)}</button>`).join("");
 
   const title = `MLB Results ${SEASON}: Leo's Record, Day by Day | Leo`;
-  const desc = `Leo's ${SEASON} MLB record, day by day: official picks frozen before first pitch, the upsets, what Leo got right, and what Leo missed and why.`;
-  const tile = (k, v, sub) => `<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`;
+  const desc = `Leo's ${SEASON} MLB record, day by day: official picks frozen before first pitch, upsets spotted, and the data-backed reason behind every miss.`;
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -190,51 +227,93 @@ ${GA_HEAD}
 <link rel="canonical" href="${ORIGIN}/results/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Leo"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}/results/"><meta property="og:image" content="${ORIGIN}/img/leo-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/style.css">
-<style>
-.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
-.stat-row .card{padding:12px 14px}.stat-row .v{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
-.stat-row .k{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}.stat-row .s{font-size:.78rem;color:var(--text-dim)}
-.ok{color:var(--good);font-weight:800}.no{color:var(--danger);font-weight:800}
-.wk-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 8px;padding-bottom:7px;border-bottom:1.5px solid var(--border)}
-.wk-head h2{font-size:1.25rem;margin:0}.wk-head .cnt{font-size:.82rem;color:var(--text-dim);font-variant-numeric:tabular-nums}
-details.day{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin:0 0 10px}
-details.day>summary{cursor:pointer;padding:12px 16px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
-details.day>summary .cnt{font-weight:500;font-size:.82rem;color:var(--text-dim);font-variant-numeric:tabular-nums}
-.day-body{padding:2px 16px 14px}
-.day-body h3{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--text-dim);margin:16px 0 6px}
-.day-body ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}.day-body .none{font-size:.88rem;color:var(--text-dim)}
-.miss{border:1px solid var(--border);border-left:4px solid var(--border);border-radius:10px;padding:9px 13px;margin:0 0 8px;font-size:.9rem;line-height:1.55}
-.miss.official{border-left-color:var(--danger)}.miss .t{font-weight:800}
-.reason{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);white-space:nowrap;margin-right:6px}
-.reason.r-model_error{border-color:var(--danger);color:var(--danger)}
-.learn{padding:14px 16px;margin:12px 0 16px}.learn h2{font-size:1.05rem;margin:0 0 4px}
-.learn table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px}
-.learn th,.learn td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
-.learn th{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim)}.learn td.n{font-variant-numeric:tabular-nums;font-weight:700}
-.tbl-wrap{overflow-x:auto}
-</style>
+<link rel="stylesheet" href="/css/results.css?v=20261204">
 </head>
 <body>
 <nav id="nav"></nav>
-<main>
-<p class="eyebrow">Every pick, graded against what actually happened.</p>
-<h1>Leo&rsquo;s MLB record, ${SEASON}</h1>
-<p class="subtitle">The ${SEASON} season, day by day: the record, the upsets, what Leo got right, and what Leo missed and why. A pick counts only if it was published before first pitch. Losses stay on the record.</p>
-<div class="stat-row">
-${tile("Moneyline picks", rec(ML.w, ML.l), `${u(ML.units)} units, 1 unit each`)}
-${tile("Strikeout picks", rec(KS.w, KS.l), `${u(KS.units)} units, 1 unit each`)}
-${tile("Leo&rsquo;s side, every game", rec(sideW, sideL), `${pct(sideW / games.length)} of ${games.length.toLocaleString("en-US")} games analyzed`)}
-${tile("Upsets", `${ups.length}`, `market favorite lost; Leo saw ${seen}`)}
-</div>
-<div class="notice" style="margin-bottom:16px"><b>How this record is counted.</b> Only picks first published before the scheduled first pitch count. ${late.length} picks that were added to the card after a game had started (${rec(late.filter(p => p.result === "W").length, late.filter(p => p.result === "L").length)}) are left out, so this record is lower than the one this page showed during the season. Strikeout picks are retired for ${Number(SEASON) + 1}.</div>
-<section class="card learn"><h2>What Leo learned</h2>
-<p class="small dim" style="margin:0">Every game Leo&rsquo;s side lost gets one reason, taken from the season review. Across ${misses} losses the most common is <b>${REASON[top[0]]}</b> (${top[1]}). Only losses that are Leo&rsquo;s own error point to a model change, and changes are made one at a time, each backed by a backtest.</p>
-<div class="tbl-wrap"><table><thead><tr><th>Why Leo&rsquo;s side lost</th>${months.map(m => `<th>${MONTHS[Number(m.slice(5)) - 1].slice(0, 3)}</th>`).join("")}<th>Season</th></tr></thead><tbody>${learnRows}</tbody></table></div></section>
-${body}
-<p class="dim small" style="margin-top:18px">The ${Number(SEASON) + 1} season starts ${NEXT_OPENING_DAY}. Until then, see <a href="/mlb/teams/">all 30 teams</a> and <a href="/mlb/matchups/">every MLB game page</a>. Leo&rsquo;s current records: <a href="/nfl/results/">NFL</a> and <a href="/nba/results/">NBA</a>.</p>
-<div class="notice warn" style="margin-top:18px">For entertainment and informational purposes. Leo&rsquo;s picks are analysis, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+<main class="res-shell">
+  <nav class="sport-tabs" aria-label="Switch sport">
+    <a href="/nfl/results/">NFL Results</a>
+    <a href="/nba/results/">NBA Results</a>
+    <a href="/results/" class="active" aria-current="page">MLB Results</a>
+  </nav>
+  <header class="res-hero">
+    <p class="eyebrow">Public Track Record &middot; ${SEASON} Season Archive</p>
+    <h1>Leo&rsquo;s MLB Results, ${SEASON}</h1>
+    <p class="subtitle">Every official pick frozen before scheduled first pitch, graded day by day against final outcomes. Losses and post-mortem miss tags stay on the record.</p>
+    <div class="res-meta-row">
+      <span class="res-updated">${Number(SEASON) + 1} season opens ${NEXT_OPENING_DAY}</span>
+      <a class="res-cta-link" href="/mlb/teams/">Team Research Hub</a>
+      <a class="res-cta-link" href="/mlb/matchups/">MLB Game Archive</a>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="MLB ${SEASON} final scorecard">
+    ${kpi("Moneyline Picks (Frozen)", rec(ML.w, ML.l), `<span class="kpi-unit ${uCls(ML.units)}">${uStr(ML.units)}</span>`, `${mlPct}% hit rate &middot; 1 unit each`, "navy")}
+    ${kpi("Strikeout Picks (Retired)", rec(KS.w, KS.l), `<span class="kpi-unit ${uCls(KS.units)}">${uStr(KS.units)}</span>`, `${ksPct}% hit rate &middot; retired for ${Number(SEASON) + 1}`, KS.units >= 0 ? "good" : "bad")}
+    ${kpi("Straight-Up Winners", rec(sideW, sideL), `<span class="kpi-unit ${sidePct >= 55 ? "pos" : "flat"}">${sidePct}%</span>`, `Across <b>${games.length.toLocaleString("en-US")}</b> games analyzed`, "accent")}
+    ${kpi("Upsets Spotted", `${seen} of ${ups.length}`, `<span class="kpi-unit flat">${ups.length ? Math.round((seen / ups.length) * 100) : 0}%</span>`, `Market favorite lost; Leo had the winner`, "")}
+  </section>
+
+  <div class="rule-strip"><b>Frozen-only audit rule:</b> Only picks published before scheduled first pitch count. ${late.length} late picks added after start (${rec(late.filter(p => p.result === "W").length, late.filter(p => p.result === "L").length)}) are excluded so this scorecard stays strictly pre-game.</div>
+
+  <section class="res-bar" aria-label="Filter MLB results">
+    <div class="res-pills">
+      <button type="button" class="res-pill active" data-mlb-mode="picks">Official Pick Days</button>
+      <button type="button" class="res-pill" data-mlb-mode="all">All Graded Days</button>
+    </div>
+    <div class="res-pills">
+      <button type="button" class="res-pill active" data-mlb-month="all">All Months</button>
+      ${monthPills}
+    </div>
+  </section>
+
+  <section id="mlb-days">${body}</section>
+  <div id="mlb-empty" class="score-empty hidden">No days match this filter.</div>
+
+  <h2 class="drawers-head">Model Audit &amp; Season Lessons</h2>
+  <details class="an-drawer">
+    <summary>What Leo Learned in ${SEASON} (Miss Breakdown by Month)</summary>
+    <div class="an-drawer-body">
+      <p class="small dim" style="margin:0 0 8px">Every game Leo&rsquo;s side lost gets one reason from the season review. Across ${misses} losses the most common is <b>${REASON[top[0]]}</b> (${top[1]}). Only losses tagged Leo&rsquo;s error drive model changes.</p>
+      <div class="tbl-wrap"><table><thead><tr><th>Why Leo&rsquo;s side lost</th>${months.map(m => `<th class="n">${MONTHS[Number(m.slice(5)) - 1].slice(0, 3)}</th>`).join("")}<th class="n">Season</th></tr></thead><tbody>${learnRows}</tbody></table></div>
+    </div>
+  </details>
+
+  <div class="notice warn" style="margin-top:22px">For entertainment and informational purposes. Leo&rsquo;s picks are analysis, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/results/"); renderFooter();</script>
+<footer id="footer"></footer><script src="/js/app.js"></script><script>
+renderNav("/results/"); renderFooter();
+(function(){
+  const root = document.getElementById("mlb-days");
+  const empty = document.getElementById("mlb-empty");
+  if (!root) return;
+  let mode = "picks", month = "all";
+  function apply() {
+    let vis = 0;
+    root.querySelectorAll(".wk-wrap").forEach(mw => {
+      const mOk = month === "all" || mw.dataset.month === month;
+      let mVis = 0;
+      mw.querySelectorAll("details.day").forEach(day => {
+        const ok = mOk && (mode === "all" || day.dataset.hasPicks === "1");
+        day.classList.toggle("hidden", !ok);
+        if (ok) { mVis++; vis++; }
+      });
+      mw.classList.toggle("hidden", mVis === 0);
+    });
+    if (empty) empty.classList.toggle("hidden", vis > 0);
+  }
+  document.querySelectorAll("[data-mlb-mode]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-mlb-mode]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); mode = b.dataset.mlbMode; apply();
+  }));
+  document.querySelectorAll("[data-mlb-month]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-mlb-month]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); month = b.dataset.mlbMonth; apply();
+  }));
+  apply();
+})();
+</script>
 </body>
 </html>
 `;

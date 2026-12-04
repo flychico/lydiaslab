@@ -173,100 +173,7 @@ function buildDoc(rows) {
   };
 }
 
-const CSS = `
-.rec-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px;}
-.rec{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:3px;}
-.rec .lab{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--text-dim);}
-.rec .big{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;}
-.rec .beat{font-size:.76rem;color:var(--text-dim);line-height:1.4;}
-.updated{font-size:.84rem;color:var(--text-dim);margin:10px 0 0;}
-.sec-h{font-family:var(--font-display,inherit);font-size:1.35rem;margin:26px 0 4px;}
-.sub-h{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin:16px 0 6px;}
-.sec-p{font-size:.88rem;color:var(--text-dim);margin:0 0 12px;max-width:780px;line-height:1.55;}
-.sec-p b{color:var(--text);}
-.tbl-card{padding:0;overflow-x:auto;}
-table.calls{width:100%;border-collapse:collapse;font-size:.88rem;}
-table.calls th,table.calls td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);}
-table.calls th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);}
-table.tally{table-layout:fixed;}
-table.tally td:not(:first-child),table.tally th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;font-weight:700;width:72px;}
-table.tally .help{display:block;font-size:.78rem;color:var(--text-dim);margin-top:3px;line-height:1.4;}
-.ok{color:var(--good);font-weight:800;} .no{color:var(--danger);font-weight:800;}
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:6px 0 12px;}
-.filters .field{margin:0;min-width:150px;flex:1 1 150px;}
-.filters .field label{display:block;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;}
-.filters select{width:100%;box-sizing:border-box;}
-.chip-reset{border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit;font-size:.85rem;}
-.call-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:800;background:rgba(47,110,74,.12);border:1px solid rgba(47,110,74,.4);color:var(--good);white-space:nowrap;}
-.call-tag.lean{background:rgba(26,37,53,.07);border-color:rgba(26,37,53,.25);color:var(--text);}
-details.day{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin:0 0 12px;overflow:hidden;}
-details.day>summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;}
-details.day>summary::-webkit-details-marker{display:none;}
-details.day>summary::after{content:"+";margin-left:auto;font-weight:800;color:var(--text-dim);}
-details.day[open]>summary::after{content:"\\2212";}
-details.day[open]>summary{border-bottom:1px solid var(--border);}
-.day-date{font-family:var(--font-display,inherit);font-size:1.12rem;font-weight:700;}
-.day-sum{font-size:.82rem;color:var(--text-dim);}
-.day-body{padding:6px 16px 14px;}
-.day-line{font-size:.88rem;color:var(--text-dim);margin:8px 0 0;}
-.day-sec h3{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin:16px 0 6px;}
-ul.lines{list-style:none;margin:0;padding:0;}
-ul.lines li{font-size:.9rem;line-height:1.55;padding:7px 0;border-bottom:1px solid var(--border);}
-ul.lines li:last-child{border-bottom:0;}
-ul.lines a,.miss h4 a{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;}
-.none{font-size:.88rem;color:var(--text-dim);margin:0;}
-.miss{border:1px solid var(--border);border-left:4px solid var(--text-dim);border-radius:12px;padding:11px 14px;margin:0 0 10px;background:var(--bg-elev);}
-.miss[data-reason="model_error"]{border-left-color:var(--danger);}
-.miss[data-reason="injury_input"]{border-left-color:var(--accent);}
-.miss-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px;}
-.miss h4{margin:0;font-size:1rem;}
-.kinds{display:flex;flex-wrap:wrap;gap:5px;}
-.kind{font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-dim);white-space:nowrap;}
-.miss p{font-size:.9rem;line-height:1.55;margin:4px 0;}
-.miss p.why{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);}
-.reason{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;border:1px solid var(--border);color:var(--text);white-space:nowrap;margin-right:4px;}
-.reason.r-model_error{border-color:var(--danger);color:var(--danger);}
-.reason.r-injury_input{border-color:var(--accent);}
-.cost{color:var(--text-dim);}
-ul.tests{list-style:none;margin:0 0 12px;padding:0;max-width:820px;}
-ul.tests li{font-size:.88rem;line-height:1.5;padding:7px 0;border-bottom:1px solid var(--border);}
-.t-status{display:inline-block;min-width:74px;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);}
-.t-status.t-adopted{color:var(--good);} .t-status.t-rejected{color:var(--danger);}
-.rule{margin-top:10px;}
-.more{text-align:center;margin:14px 0;}
-@media(max-width:760px){
-  table.tally th,table.tally td{padding:9px 8px;}
-  table.tally td:not(:first-child),table.tally th:not(:first-child){width:54px;}
-  table.tally th{font-size:.62rem;letter-spacing:.02em;}
-  details.day>summary{padding:12px 13px;} .day-body{padding:4px 13px 12px;}
-}
-/* Results rows: final score first, Leo's calls beside it (results rebuild, Nov 16). Same block on /nba/results/ and /nfl/results/. */
-.gr{border-bottom:1px solid var(--border);padding:12px 0;}
-.gr:last-of-type{border-bottom:0;}
-.gr-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:start;}
-.gr-t{display:flex;justify-content:space-between;gap:8px;font-size:.98rem;line-height:1.5;color:var(--text-dim);}
-.gr-t b{font-variant-numeric:tabular-nums;font-weight:700;}
-.gr-t.w{color:var(--text);font-weight:800;}
-.gr-t.w b{font-weight:800;}
-.gr-calls{display:flex;flex-direction:column;gap:6px;}
-.gr-call{display:flex;gap:7px;align-items:flex-start;font-size:.88rem;font-weight:700;line-height:1.35;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:6px 9px;}
-.gr-call small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
-.gr-call em{display:block;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;}
-.nw{white-space:nowrap;}
-.gr-call.ok{border-color:rgba(47,110,74,.45);} .gr-call.ok .gr-mk,.gr-call.ok em{color:var(--good);}
-.gr-call.no{border-color:rgba(180,60,50,.45);} .gr-call.no .gr-mk,.gr-call.no em{color:var(--danger);}
-.gr-call.lotto{border-color:rgba(201,168,76,.65);background:#FDFBF5;} .gr-call.lotto small{color:#8A6816;}
-.gr-call.none-call{font-weight:600;color:var(--text-dim);background:transparent;}
-.gr-mk{font-weight:800;}
-.gr-read,.gr-why{font-size:.84rem;line-height:1.5;color:var(--text-dim);margin:8px 0 0;}
-.gr-why .reason{margin-right:6px;}
-.gr-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:7px;font-size:.8rem;}
-.gr-foot a{margin-left:auto;font-weight:700;color:var(--text);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px;}
-.gr-tag{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-dim);}
-details.learn{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin:22px 0 12px;}
-details.learn>summary{cursor:pointer;font-weight:800;}
-@media(min-width:760px){.gr-main{grid-template-columns:300px 280px;gap:24px;} .gr-read,.gr-why{max-width:620px;} .gr-foot{max-width:604px;} .filters .field{max-width:320px;}}
-@media(max-width:420px){.gr-main{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;} .gr-t{font-size:.92rem;} .gr-call{font-size:.84rem;}}`;
+const CSS = ``;
 
 // Schema (SEO list item 3, Nov 18): the hub lists every night page that exists.
 function resultsLd(doc) {
@@ -302,7 +209,7 @@ function writePage(doc) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo NBA Results: Every Pick Graded, Day by Day | Leo</title>
-<meta name="description" content="The complete public record of every Leo NBA pick, graded day by day with its price and units. Wins and losses stay on the site with the reason behind every miss.">
+<meta name="description" content="The complete public record of every Leo NBA pick, official player prop call, and Value Dog play graded day by day with frozen odds and units.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="Leo NBA Results: Every Pick Graded, Day by Day | Leo">
@@ -311,24 +218,35 @@ function writePage(doc) {
 <link rel="canonical" href="https://ndhorizon.com/nba/results/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/results.css?v=20261204">
 ${resultsLd(doc)}
-<style>${CSS}
-</style>
 </head>
 <body>
 ${navM ? navM[0] : '<nav id="nav"></nav>'}
-<main class="scoreboard-shell" id="main">
-<!-- Built by scripts/build-nba-results-page.js at grading time (HO-0031). The page script replaces #app with the same view (innerHTML =). -->
-<section class="score-hero">
-    <p class="eyebrow">Every game, graded</p>
-    <h1>Leo&rsquo;s NBA results</h1>
-    <p class="subtitle">Final scores and every Leo Pick, newest first. Each game is graded on Leo&rsquo;s last read before tip, and misses stay on the record.</p>
-    <p class="updated" id="updated">${upd}</p>
-    <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="chip-reset" href="/nba/scoreboard/" style="text-decoration:none;display:inline-block">Tonight&rsquo;s games</a><a class="chip-reset" href="/nba/teams/" style="text-decoration:none;display:inline-block">Browse by team</a></p>
-  </section>
+<main class="res-shell" id="main">
+<!-- Built by scripts/build-nba-results-page.js at grading time. The page script replaces #app with the same view (innerHTML =). -->
+  <nav class="sport-tabs" aria-label="Switch sport">
+    <a href="/nfl/results/">NFL Results</a>
+    <a href="/nba/results/" class="active" aria-current="page">NBA Results</a>
+    <a href="/results/">MLB Results</a>
+  </nav>
+  <header class="res-hero">
+    <p class="eyebrow">Public Track Record &middot; Frozen Before Tip</p>
+    <h1>Leo&rsquo;s NBA Results</h1>
+    <p class="subtitle">Every moneyline Leo Pick, official player prop call, and Value Dog play graded night by night. Reads lock before tip, and misses stay on the record.</p>
+    <div class="res-meta-row">
+      <span class="res-updated" id="updated">${upd}</span>
+      <a class="res-cta-link" href="/nba/previews/">Tonight&rsquo;s picks</a>
+      <a class="res-cta-link" href="/nba/teams/">Team Edge Explorer</a>
+      <a class="res-cta-link" href="/nba/tools/player-props/">Player Props</a>
+    </div>
+  </header>
   <div id="status"></div>
-  ${parlayM ? parlayM[0] + "\n  " : ""}<div id="app">${app}</div>
+  <div id="app">${app}</div>
+  <section class="sep-strip" aria-label="Cross-sport Leo Parlay" style="margin-top:16px">
+    ${parlayM ? parlayM[0] : "<!--leo-parlay--><!--/leo-parlay-->"}
+  </section>
+  <div class="notice warn" style="margin-top:18px">For entertainment and informational purposes. Leo&rsquo;s calls are tracked model analysis, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
 <footer id="footer"></footer><script src="/js/app.js"></script>
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>
@@ -336,22 +254,19 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
 <script src="/scripts/lib/nba-signup-box.js?v=20261117"></script>
 <script>
 renderNav("/nba/results/"); renderFooter();
-/* NBA results, day by day (HO-0031, DEC-20261110-30). The page is built at grading time;
-   this script draws the same view from data/nba/results-days.json so the filters work.
-   Every section is written with innerHTML = (prerender rule). */
-let DOC = null, ALL = false, F = { date: "", team: "" };
-try { const q = new URLSearchParams(location.search); F.date = q.get("date") || ""; F.team = (q.get("team") || "").toUpperCase(); } catch (e) {}
+let DOC = null, ALL = false, F = { date: "", team: "", mode: "" };
+try { const q = new URLSearchParams(location.search); F.date = q.get("date") || ""; F.team = (q.get("team") || "").toUpperCase(); F.mode = q.get("mode") || ""; } catch (e) {}
 const VIEWER = NBA_RESULTS_VIEW.make(c => NBA_URLS.nick(c));
 function draw() {
-  document.getElementById("app").innerHTML = VIEWER.render(DOC, { team: F.team, date: F.date, all: ALL, signup: window.NBA_SIGNUP ? NBA_SIGNUP.box("results") : "", teamUrl: c => "/nba/teams/" + NBA_URLS.slugify(NBA_URLS.nick(c)) + "/" });
-  if (typeof wireAllSignupForms === "function") wireAllSignupForms(document.getElementById("app"));   // the box is rewritten with the view
+  document.getElementById("app").innerHTML = VIEWER.render(DOC, { team: F.team, date: F.date, mode: F.mode, all: ALL, signup: window.NBA_SIGNUP ? NBA_SIGNUP.box("results") : "", teamUrl: c => "/nba/teams/" + NBA_URLS.slugify(NBA_URLS.nick(c)) + "/" });
+  if (typeof wireAllSignupForms === "function") wireAllSignupForms(document.getElementById("app"));
 }
 function setFilter(k, v) {
   F[k] = v;
-  try { const q = new URLSearchParams(); if (F.date) q.set("date", F.date); if (F.team) q.set("team", F.team); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); } catch (e) {}
+  try { const q = new URLSearchParams(); if (F.date) q.set("date", F.date); if (F.team) q.set("team", F.team); if (F.mode) q.set("mode", F.mode); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); } catch (e) {}
   draw();
 }
-function clearFilters() { F.date = ""; setFilter("team", ""); }
+function clearFilters() { F.date = ""; F.team = ""; F.mode = ""; setFilter("team", ""); }
 function showAll() { ALL = true; draw(); }
 (async () => {
   try {

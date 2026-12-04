@@ -232,25 +232,57 @@ function teamPage(abbr, division, games) {
   return { html: shell({ title, desc, url, jsonld, body }), record: rec(s.w, s.l, s.t) };
 }
 
-// ---- Hub notes (Lynold, 2026-11-27, five-page rewrite: "Turn the pure index into a useful page"): each team's Leo
-// rating (data/ratings/nfl.csv, the ratings the win chance uses) and this week's game with Leo's latest win chance
-// (data/nfl/picks-<date>.json, the latest read for the current week). Display only.
+// ---- Hub data & League Power + Edge Explorer (/nfl/teams/) ------------------
+const HUB_UI = require("./lib/teams-hub-ui");
+
 function loadRatings() {
   const f = path.join(ROOT, "data", "ratings", "nfl.csv");
   const out = {};
   if (!fs.existsSync(f)) return out;
   for (const r of parseCsv(fs.readFileSync(f, "utf8"))) {
     const v = Number(r.leo_overall);
-    if (r.abbr && Number.isFinite(v)) out[r.abbr] = { rank: Number(r.rank), overall: v, asOf: r.as_of };
+    if (r.abbr && Number.isFinite(v)) {
+      out[r.abbr] = {
+        rank: Number(r.rank),
+        overall: v,
+        qb: Number(r.quarterback),
+        off: Number(r.offense),
+        def: Number(r.defense),
+        games: Number(r.games) || 0,
+        asOf: r.as_of,
+      };
+    }
   }
   return out;
 }
+
+function loadTeamStats() {
+  const f = path.join(ROOT, "data", "nfl", "team-stats-today.json");
+  const out = {};
+  if (!fs.existsSync(f)) return out;
+  try {
+    const raw = JSON.parse(fs.readFileSync(f, "utf8"));
+    const arr = Array.isArray(raw) ? raw : Object.values(raw.teams || raw);
+    for (const r of arr) {
+      if (r && r.team) out[r.team] = r;
+    }
+  } catch (e) {}
+  return out;
+}
+
 function kickMs(x) {
   if (!x.date) return NaN;
   const m = +x.date.slice(5, 7), off = (m >= 11 || m <= 2) ? "-05:00" : "-04:00";
   return Date.parse(`${x.date}T${x.kickoff || "13:00"}:00${off}`);
 }
-function loadWeek(now) {
+
+function mlImplied(price) {
+  const p = Number(price);
+  if (!Number.isFinite(p) || p === 0) return null;
+  return p < 0 ? (-p) / (-p + 100) : 100 / (p + 100);
+}
+
+function loadWeek(now, urlByGameId) {
   const dir = path.join(ROOT, "data", "nfl");
   const games = [];
   for (const f of fs.readdirSync(dir)) {
@@ -269,62 +301,208 @@ function loadWeek(now) {
     const p = Number(g.model_prob), homeP = g.pick === g.home ? p : 1 - p;
     const day = new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
     const played = kickMs(g) <= now;
-    byTeam[g.home] = { opp: g.away, at: false, chance: homeP, day, played };
-    byTeam[g.away] = { opp: g.home, at: true, chance: 1 - homeP, day, played };
+    const hImp = mlImplied(g.home_ml), aImp = mlImplied(g.away_ml);
+    let homeMkt = null, awayMkt = null;
+    if (hImp != null && aImp != null) {
+      homeMkt = hImp / (hImp + aImp);
+      awayMkt = aImp / (hImp + aImp);
+    } else if (Number.isFinite(Number(g.market_prob))) {
+      homeMkt = g.pick === g.home ? Number(g.market_prob) : 1 - Number(g.market_prob);
+      awayMkt = 1 - homeMkt;
+    }
+    const mlCall = g.calls && g.calls.ml && g.calls.ml.call ? g.calls.ml.call : null;
+    const spCall = g.calls && g.calls.spread && g.calls.spread.call ? g.calls.spread.call : null;
+    const spLabel = g.calls && g.calls.spread && g.calls.spread.label ? g.calls.spread.label : null;
+    const url = urlByGameId.get(g.game_id) || null;
+    const buildSide = (abbr, opp, at, chance, mktP, mlPrice) => {
+      const edge = mktP != null ? (chance - mktP) : null;
+      let badge = null;
+      if (mlCall === abbr) badge = { cls: "call", text: "ML Call" };
+      else if (spCall === abbr) badge = { cls: "call", text: spLabel ? `Spread ${spLabel}` : "Spread Call" };
+      else if (edge != null && edge >= 0.04 && !played) badge = { cls: "val", text: `+${Math.round(edge * 100)}% vs mkt` };
+      else if (edge != null && edge <= -0.05 && !played) badge = { cls: "fade", text: `${Math.round(edge * 100)}% vs mkt` };
+      return { opp, at, chance, mktP, edge, mlPrice, day, played, url, badge, hasCall: mlCall === abbr || spCall === abbr };
+    };
+    byTeam[g.home] = buildSide(g.home, g.away, false, homeP, homeMkt, g.home_ml);
+    byTeam[g.away] = buildSide(g.away, g.home, true, 1 - homeP, awayMkt, g.away_ml);
   }
   return { week, byTeam };
 }
-function teamNote(t, R, W) {
-  const r = R[t], g = W.byTeam[t];
-  const bits = [];
-  if (r) bits.push(`Leo rating ${r.overall.toFixed(1)}, ${ordinal(r.rank)} of 32`);
-  if (g) bits.push(g.played ? `Played ${g.day}: Leo had ${pct(g.chance)} ${g.at ? "at" : "vs"} ${TEAMS.nick(g.opp)}` : `${g.day}: Leo ${pct(g.chance)} ${g.at ? "at" : "vs"} ${TEAMS.nick(g.opp)}`);
-  else if (W.week) bits.push(`No game in Week ${W.week}`);
-  return bits.length ? `<span class="tn">${esc(bits.join(" · "))}</span>` : "";
-}
+
 const ordinal = n => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
-function topStrip(R, W) {
-  const top = Object.entries(R).sort((a, b) => b[1].overall - a[1].overall).slice(0, 5);
-  if (!top.length) return "";
-  const rows = top.map(([t, r]) => { const g = W.byTeam[t];
-    return `<li><span class="tr-rank">${r.rank}</span><img src="/img/nfl/${encodeURIComponent(t)}.png" alt="" width="26" height="26" loading="lazy">
-<span class="tr-who"><a href="/nfl/teams/${teamSlug(t)}/">${esc(TEAMS.nick(t))}</a><span class="dim small">${g ? `${g.played ? "played" : ""} ${g.at ? "at" : "vs"} ${esc(TEAMS.nick(g.opp))}, ${esc(g.day)}: Leo ${g.played ? "had " : ""}${pct(g.chance)}`.trim() : W.week ? `no game in Week ${W.week}` : ""}</span></span>
-<span class="tr-v">${r.overall.toFixed(1)}</span></li>`; }).join("");
-  return `<section class="top-rated card">
-<p class="tr-eye">Highest-rated teams${W.week ? ` · Week ${W.week}` : ""}</p>
-<ol>${rows}</ol>
-<p class="small" style="margin:8px 0 0"><a href="/nfl/week/">Every${W.week ? ` Week ${W.week}` : ""} game with Leo's win chance</a> · <a href="/nfl/stats/">Full power ratings</a></p>
-</section>`;
+
+function parseWinPct(recStr) {
+  const m = String(recStr || "").match(/^(\d+)-(\d+)(?:-(\d+))?$/);
+  if (!m) return 0;
+  const w = +m[1], l = +m[2], t = +(m[3] || 0), gp = w + l + t;
+  return gp ? (w + 0.5 * t) / gp : 0;
 }
 
-function hubPage(records) {
+function hubPage(teamMeta, urlByGameId) {
   const url = "/nfl/teams/";
-  const title = `NFL Team Predictions ${SEASON}: Every Game Leo Analyzed, by Team | Leo`;
-  const desc = `Predictions for all 32 NFL teams in ${SEASON}: Leo's win chance before every game, who Leo favored, the final score and whether Leo's read was right.`;
-  const R = loadRatings(), W = loadWeek(Date.now());
-  const body = `<style>
-.div-grid li{line-height:1.45;margin:0 0 8px}
-.div-grid .tn{display:block;font-size:.78rem;color:var(--text-dim);line-height:1.35}
-.top-rated{padding:14px 16px;margin:14px 0 18px}
-.top-rated ol{list-style:none;margin:0;padding:0}
-.top-rated li{display:grid;grid-template-columns:22px 26px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)}
-.top-rated li:last-child{border-bottom:0}
-.top-rated img{width:26px;height:26px;object-fit:contain}
-.tr-eye{margin:0 0 6px;color:#9c7f33;font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.tr-rank{font-family:Georgia,serif;color:#9c7f33;font-weight:700;text-align:center}
-.tr-who{display:flex;flex-direction:column;min-width:0}.tr-who a{font-weight:700}
-.tr-v{font-weight:800;font-size:1.1rem}
-${CTA.CSS}
-</style>
-<h1>NFL team predictions ${SEASON}</h1>
+  const title = `NFL Teams & Power Ratings ${SEASON}: Edges, Matchups & Team Research | Leo`;
+  const desc = `All 32 NFL teams ranked by Leo Power Rating (QB, offense, defense) with real records, model-vs-market edges, Leo read accuracy, and links to every ${SEASON} game analysis.`;
+  const R = loadRatings(), S = loadTeamStats(), W = loadWeek(Date.now(), urlByGameId);
+
+  const divByTeam = {};
+  for (const [div, teams] of DIVISIONS) for (const t of teams) divByTeam[t] = { div, conf: div.startsWith("AFC") ? "AFC" : "NFC" };
+
+  const rowsData = Object.keys(divByTeam).map(abbr => {
+    const r = R[abbr] || { rank: 32, overall: 50, qb: 50, off: 50, def: 50, asOf: "" };
+    const st = S[abbr] || {};
+    const m = teamMeta[abbr] || { w: 0, l: 0, t: 0, right: 0, judged: 0 };
+    const nx = W.byTeam[abbr] || null;
+    const realRec = st.record || rec(m.w, m.l, m.t);
+    const ptDiff = Number.isFinite(Number(st.point_diff)) ? Number(st.point_diff) : null;
+    const leoAcc = m.judged ? (m.right / m.judged) : null;
+    const edgeVal = nx && !nx.played && nx.edge != null ? nx.edge : -99;
+    return {
+      abbr,
+      full: TEAMS.full(abbr),
+      nick: TEAMS.nick(abbr),
+      slug: teamSlug(abbr),
+      div: divByTeam[abbr].div,
+      conf: divByTeam[abbr].conf,
+      rank: r.rank,
+      overall: r.overall,
+      qb: Number.isFinite(r.qb) ? r.qb : null,
+      off: Number.isFinite(r.off) ? r.off : null,
+      def: Number.isFinite(r.def) ? r.def : null,
+      realRec,
+      winPct: parseWinPct(realRec),
+      ptDiff,
+      ppg: Number.isFinite(Number(st.points_for)) ? Number(st.points_for) : null,
+      papg: Number.isFinite(Number(st.points_against)) ? Number(st.points_against) : null,
+      leoRight: m.right,
+      leoJudged: m.judged,
+      leoAcc,
+      nx,
+      edgeVal,
+      hasEdge: !!(nx && !nx.played && (nx.hasCall || (nx.edge != null && nx.edge >= 0.04))),
+    };
+  }).sort((a, b) => a.rank - b.rank || b.overall - a.overall);
+
+  const minPwr = Math.min(...rowsData.map(x => x.overall));
+  const maxPwr = Math.max(...rowsData.map(x => x.overall));
+  const barPct = v => Math.max(8, Math.min(100, Math.round(((v - minPwr) / Math.max(1, maxPwr - minPwr)) * 100)));
+
+  // Spotlight cards: #1 Power, Biggest Model Edge, Best Offense, Most Reliable Leo Read
+  const top1 = rowsData[0];
+  const bestEdge = rowsData.filter(x => x.nx && !x.nx.played && x.nx.edge != null && x.nx.edge > 0)
+    .sort((a, b) => b.nx.edge - a.nx.edge)[0];
+  const topOff = rowsData.filter(x => x.off != null).sort((a, b) => b.off - a.off)[0];
+  const topAcc = rowsData.filter(x => x.leoJudged >= 6).sort((a, b) => b.leoAcc - a.leoAcc || b.leoJudged - a.leoJudged)[0];
+
+  const spotCard = (k, t, val, sub, href, dark) => t ? `<a class="edge-card${dark ? " navy" : ""}" href="${esc(href)}">
+    <span class="ec-k">${esc(k)}</span>
+    <div class="ec-row"><img src="/img/nfl/${encodeURIComponent(t.abbr)}.png" alt="${esc(t.nick)}" width="32" height="32" loading="lazy"><span class="ec-name">${esc(t.nick)}</span><span class="ec-val">${esc(val)}</span></div>
+    <span class="ec-sub">${sub}</span></a>` : "";
+
+  const spotlights = `<section class="edge-strip" aria-label="League edge highlights">
+    ${spotCard("#1 Leo Power", top1, top1 ? top1.overall.toFixed(1) : "", top1 ? `<b>${esc(top1.realRec)}</b> · Off ${top1.off != null ? top1.off.toFixed(0) : "—"} · Def ${top1.def != null ? top1.def.toFixed(0) : "—"}${top1.nx ? ` · ${top1.nx.at ? "at" : "vs"} ${esc(TEAMS.nick(top1.nx.opp))}` : ""}` : "", top1 ? `/nfl/teams/${top1.slug}/` : "/nfl/teams/", true)}
+    ${spotCard(`Biggest Edge${W.week ? ` · Wk ${W.week}` : ""}`, bestEdge, bestEdge ? `+${Math.round(bestEdge.nx.edge * 100)}%` : "—", bestEdge ? `Leo <b>${pct(bestEdge.nx.chance)}</b> vs mkt ${pct(bestEdge.nx.mktP)} ${bestEdge.nx.at ? "at" : "vs"} <b>${esc(TEAMS.nick(bestEdge.nx.opp))}</b>` : "No upcoming edge posted", bestEdge && bestEdge.nx.url ? bestEdge.nx.url : (bestEdge ? `/nfl/teams/${bestEdge.slug}/` : "/nfl/week/"), false)}
+    ${spotCard("Top Rated Offense", topOff, topOff ? topOff.off.toFixed(1) : "—", topOff ? `QB <b>${topOff.qb != null ? topOff.qb.toFixed(1) : "—"}</b>${topOff.ppg != null ? ` · ${topOff.ppg.toFixed(1)} PPG` : ""} · ${esc(topOff.realRec)}` : "", topOff ? `/nfl/teams/${topOff.slug}/` : "/nfl/teams/", false)}
+    ${spotCard("Best Leo Read Team", topAcc, topAcc ? `${Math.round(topAcc.leoAcc * 100)}%` : "—", topAcc ? `Leo <b>${topAcc.leoRight}-${topAcc.leoJudged - topAcc.leoRight}</b> picking winners in ${esc(topAcc.nick)} games` : "", topAcc ? `/nfl/teams/${topAcc.slug}/` : "/nfl/teams/", false)}
+  </section>`;
+
+  const tableRows = rowsData.map(x => {
+    const nx = x.nx;
+    const diffHtml = x.ptDiff != null ? `<span class="${x.ptDiff >= 0 ? "pos" : "neg"}">${x.ptDiff >= 0 ? "+" : ""}${x.ptDiff.toFixed(1)}/g</span>` : "";
+    const chipCls = v => v == null ? "" : v >= 60 ? " hi" : v <= 42 ? " lo" : "";
+    const accCls = x.leoAcc == null ? "" : x.leoAcc >= 0.7 ? " hi" : x.leoAcc < 0.5 ? " lo" : "";
+    const accTxt = x.leoJudged ? `${x.leoRight}-${x.leoJudged - x.leoRight} (${Math.round(x.leoAcc * 100)}%)` : "—";
+    let nextHtml;
+    if (nx) {
+      const inner = `<span class="next-top"><span>${esc(nx.day)} ${nx.at ? "@" : "vs"} ${esc(TEAMS.nick(nx.opp))}</span><span>Leo ${pct(nx.chance)}</span></span>` +
+        `<span class="next-bot">${nx.played ? '<span class="edge-badge bye">Played</span>' : ""}${nx.badge ? `<span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : (nx.mktP != null && !nx.played ? `<span>Mkt ${pct(nx.mktP)}</span>` : "")}</span>`;
+      nextHtml = nx.url ? `<a class="next-link" href="${esc(nx.url)}">${inner}</a>` : `<div class="next-link">${inner}</div>`;
+    } else {
+      nextHtml = `<span class="edge-badge bye">${W.week ? `Week ${W.week} bye` : "Off week"}</span>`;
+    }
+    return `<tr data-conf="${esc(x.conf)}" data-next="${nx && !nx.played ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}" data-rank="${x.rank}" data-name="${esc(x.full)}" data-winpct="${x.winPct.toFixed(4)}" data-power="${x.overall.toFixed(2)}" data-off="${x.off != null ? x.off.toFixed(2) : 0}" data-acc="${x.leoAcc != null ? x.leoAcc.toFixed(4) : -1}" data-edgeval="${x.edgeVal.toFixed(4)}">
+      <td class="rk-cell">${x.rank}</td>
+      <td><div class="tm-cell"><img class="tm-logo" src="/img/nfl/${encodeURIComponent(x.abbr)}.png" alt="" width="28" height="28" loading="lazy"><div><a class="tm-name" href="/nfl/teams/${x.slug}/">${esc(x.full)}</a><span class="tm-div">${esc(x.div)}</span></div></div></td>
+      <td class="num"><span class="rec-main">${esc(x.realRec)}</span><span class="rec-sub">${diffHtml}</span></td>
+      <td class="num"><div class="pwr-box"><div class="pwr-bar"><div class="pwr-fill" style="width:${barPct(x.overall)}%"></div></div><span class="pwr-num">${x.overall.toFixed(1)}</span></div></td>
+      <td class="num hide-md"><div class="splits"><span class="sp-chip${chipCls(x.off)}"><small>OFF</small>${x.off != null ? x.off.toFixed(0) : "—"}</span><span class="sp-chip${chipCls(x.def)}"><small>DEF</small>${x.def != null ? x.def.toFixed(0) : "—"}</span><span class="sp-chip${chipCls(x.qb)}"><small>QB</small>${x.qb != null ? x.qb.toFixed(0) : "—"}</span></div></td>
+      <td class="num hide-sm"><span class="acc-pill${accCls}">${esc(accTxt)}</span></td>
+      <td class="next-cell">${nextHtml}</td>
+    </tr>`;
+  }).join("");
+
+  const byAbbr = Object.fromEntries(rowsData.map(x => [x.abbr, x]));
+  const divCards = DIVISIONS.map(([div, teams]) => {
+    const items = teams.map(t => byAbbr[t]).filter(Boolean).sort((a, b) => a.rank - b.rank).map(x => {
+      const nx = x.nx;
+      const nxTxt = nx ? `${nx.day} ${nx.at ? "@" : "vs"} ${TEAMS.nick(nx.opp)} · Leo ${pct(nx.chance)}` : (W.week ? `Week ${W.week} bye` : "");
+      return `<li class="div-item" data-conf="${esc(x.conf)}" data-next="${nx && !nx.played ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}">
+        <img src="/img/nfl/${encodeURIComponent(x.abbr)}.png" alt="" width="26" height="26" loading="lazy">
+        <div class="di-mid">
+          <div class="di-top"><a class="di-name" href="/nfl/teams/${x.slug}/">${esc(x.full)}</a><span class="di-rec">${esc(x.realRec)}</span></div>
+          <div class="di-sub">${nx && nx.url ? `<a href="${esc(nx.url)}">${esc(nxTxt)}</a>` : esc(nxTxt)}${nx && nx.badge ? ` <span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : ""}</div>
+        </div>
+        <div class="di-rk"><b>${x.overall.toFixed(1)}</b><small>#${x.rank}</small></div>
+      </li>`;
+    }).join("");
+    return `<section class="div-card"><h2>${esc(div)}<span>Power</span></h2><ul class="div-list">${items}</ul></section>`;
+  }).join("");
+
+  const asOf = (Object.values(R)[0] || {}).asOf || "today";
+  const body = `<style>${HUB_UI.HUB_CSS}${CTA.CSS}</style>
+<div class="hub-shell">
+  ${HUB_UI.sportTabs("nfl")}
+  <header class="hub-hero">
+    <p class="eyebrow">NFL Team Edge Explorer &middot; ${SEASON} Season</p>
+    <h1>NFL Teams, Power Ratings &amp; Market Edges</h1>
+    <p class="subtitle">Compare every team&rsquo;s real record against Leo&rsquo;s underlying QB, offense, and defense ratings. Sort the league to spot overrated favorites, undervalued dogs, and live model-vs-market gaps${W.week ? ` heading into Week ${W.week}` : ""}.</p>
+  </header>
+  ${spotlights}
+  <section class="hub-controls" aria-label="Filter and sort NFL teams">
+    <div class="hub-pills">
+      <button type="button" class="hub-pill active" data-filter="all">All 32</button>
+      <button type="button" class="hub-pill" data-filter="AFC">AFC</button>
+      <button type="button" class="hub-pill" data-filter="NFC">NFC</button>
+      <button type="button" class="hub-pill" data-filter="next">Playing${W.week ? ` Wk ${W.week}` : " Next"}</button>
+      <button type="button" class="hub-pill" data-filter="edges">Model Edges</button>
+    </div>
+    <div class="hub-right">
+      <input id="hub-search" class="hub-search" type="search" placeholder="Search team or division…" aria-label="Search NFL teams">
+      <div class="view-seg" role="group" aria-label="Switch layout">
+        <button type="button" class="active" data-view="table">Power Table</button>
+        <button type="button" data-view="divisions">Divisions</button>
+      </div>
+    </div>
+  </section>
+  <div class="hub-count"><span id="hub-showing">Showing 32 of 32 teams</span><span>Click any column header to sort &middot; Click any team for full game log</span></div>
+  <div id="view-table" class="power-wrap"><div class="power-scroll">
+    <table class="power-tbl" id="power-table">
+      <thead><tr>
+        <th class="sortable sorted asc" data-sort="rank" data-dir="asc">Rk</th>
+        <th class="sortable" data-sort="name" data-dir="asc">Team</th>
+        <th class="num sortable" data-sort="winpct" data-dir="desc">Record</th>
+        <th class="num sortable" data-sort="power" data-dir="desc">Leo Power</th>
+        <th class="num sortable hide-md" data-sort="off" data-dir="desc">Off / Def / QB</th>
+        <th class="num sortable hide-sm" data-sort="acc" data-dir="desc">Leo Read</th>
+        <th class="sortable" data-sort="edgeval" data-dir="desc">Next Game &amp; Edge</th>
+      </tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div></div>
+  <div id="view-divisions" class="div-cards hidden">${divCards}</div>
+  <details class="hub-guide">
+    <summary>How to use this page to find betting edges</summary>
+    <ul>
+      <li><b>Record vs. Leo Power:</b> When a team&rsquo;s Leo Power rank is much higher than its W-L record (or vice versa), books and casual bettors often lag the underlying QB/offense/defense efficiency.</li>
+      <li><b>Off / Def / QB splits:</b> Scored 0&ndash;100 relative to the league. Green chips mark top-tier units (60+); red chips flag exploitable weaknesses (42 or below).</li>
+      <li><b>Leo Read:</b> Shows how often Leo&rsquo;s pre-kickoff favorite won in that team&rsquo;s games (kept separate from the team&rsquo;s own W-L record).</li>
+      <li><b>Next Game &amp; Edge:</b> Shows Leo&rsquo;s live win chance vs. no-vig market odds. Click any matchup pill to open the full game page, spread, referee crew trend, and player props.</li>
+    </ul>
+  </details>
+  <p class="dim small" style="margin-top:14px">Leo ratings updated ${esc(asOf)}. Explore <a href="/nfl/week/">this week&rsquo;s full card</a> &middot; <a href="/nfl/anytime-touchdowns/">Anytime TDs</a> &middot; <a href="/nfl/receiving-yards/">WR Receiving Yards</a> &middot; <a href="/nfl/results/">Leo&rsquo;s graded NFL results</a>.</p>
   ${CTA.html()}
-  ${topStrip(R, W)}
-  <p class="subtitle">Pick a team to see every ${SEASON} game Leo analyzed: Leo&rsquo;s win chance before kickoff, the team Leo favored, the final score and whether Leo&rsquo;s read was right. The record beside each team is that team&rsquo;s own record in the games Leo analyzed. Leo&rsquo;s NFL reads start in Week 2 of the ${SEASON} season.</p>
-  <div class="div-grid">${DIVISIONS.map(([div, teams]) => `<div class="card"><h2 style="margin:0;font-size:1.05rem">${esc(div)}</h2><ul>${teams.map(t =>
-    `<li><a href="/nfl/teams/${teamSlug(t)}/">${esc(TEAMS.full(t))}</a> <span class="dim small">${esc(records[t] || "")}</span>${teamNote(t, R, W)}</li>`).join("")}</ul></div>`).join("")}</div>
-  <p class="dim small" style="margin-top:10px">Leo rating: 0 to 100, the team rating Leo's win chance uses (quarterback, offense and defense), as of ${esc((Object.values(R)[0] || {}).asOf || "today")}. Win chances are Leo's latest read and freeze at kickoff. <a href="/data-feed/">Rating files</a>.</p>
-  <p class="dim small" style="margin-top:18px">This week: <a href="/nfl/week/">NFL predictions and touchdown scorers</a> &middot; <a href="/nfl/games/">every NFL game page</a> &middot; <a href="/nfl/results/">Leo&rsquo;s NFL record</a>.</p>
-  ${CTA.html()}`;
+</div>
+${HUB_UI.HUB_JS}`;
+
   const jsonld = { "@context": "https://schema.org", "@graph": [
     { "@type": "CollectionPage", "@id": `${ORIGIN}${url}#page`, name: title.replace(/ \| Leo$/, ""), description: desc, url: ORIGIN + url },
     { "@type": "BreadcrumbList", itemListElement: [
@@ -337,19 +515,22 @@ function main() {
   const all = loadGames();
   const reads = loadReads();
   const now = Date.now();
-  const records = {}; let n = 0;
+  const urlByGameId = new Map();
+  for (const g of all) if (g.game_id && g.pageUrl) urlByGameId.set(g.game_id, g.pageUrl);
+  const teamMeta = {}; let n = 0;
   for (const [division, teams] of DIVISIONS) {
     for (const abbr of teams) {
       const games = teamGames(all, abbr, reads, now);
       if (!games.length) { console.log(`No games for ${abbr}`); continue; }
-      const { html, record } = teamPage(abbr, division, games);
+      const s = summary(games);
+      const { html } = teamPage(abbr, division, games);
       const dir = path.join(ROOT, "nfl", "teams", teamSlug(abbr));
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, "index.html"), html);
-      records[abbr] = record; n++;
+      teamMeta[abbr] = { w: s.w, l: s.l, t: s.t, right: s.right, judged: s.judged.length }; n++;
     }
   }
-  fs.writeFileSync(path.join(ROOT, "nfl", "teams", "index.html"), hubPage(records));
+  fs.writeFileSync(path.join(ROOT, "nfl", "teams", "index.html"), hubPage(teamMeta, urlByGameId));
   console.log(`NFL team pages: ${n} teams + hub written to nfl/teams/`);
 }
 if (require.main === module) main();

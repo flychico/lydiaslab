@@ -301,9 +301,14 @@ ${GA_HEAD}
   fs.writeFileSync(path.join(ROOT, "parlay", "index.html"), html);
 }
 
-// One line on each results page, kept apart from the moneyline and spread record.
+// One card on each results page, kept apart from the main moneyline and spread record.
 function resultsLines(rec) {
-  const line = `<!--leo-parlay--><p class="small" id="leo-parlay-line" style="margin:10px 0 14px"><b>Leo Parlay</b> (daily parlay of Leo's moneyline picks, kept apart from this record): ${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""}, ${rec.units >= 0 ? "+" : ""}${rec.units.toFixed(2)}u since Nov 20. <a href="/parlay/">Every Leo Parlay</a></p><!--/leo-parlay-->`;
+  const n = rec.w + rec.l + (rec.p || 0);
+  const uCls = rec.units > 0.004 ? "pos" : rec.units < -0.004 ? "neg" : "flat";
+  const uStr = `${rec.units >= 0 ? "+" : ""}${rec.units.toFixed(2)}u`;
+  const recStr = `${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""}`;
+  const sampleTxt = n < 50 ? `${n} of 50 graded` : `${n} graded`;
+  const line = `<!--leo-parlay--><article class="sep-card" id="leo-parlay-line" aria-label="Leo Parlay"><div class="sep-head"><span class="sep-lab">Leo Parlay &middot; since Nov 20</span><a class="sep-link" href="/parlay/">Every Parlay &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${recStr}</span><span class="kpi-unit ${uCls}">${uStr}</span><span class="sep-sample">${sampleTxt}</span></div><p class="sep-desc">Daily cross-sport parlay of Leo&rsquo;s moneyline picks, tracked separately from straight calls.</p></article><!--/leo-parlay-->`;
   for (const [f, anchor] of [["nfl/results/index.html", '<section id="body"'], ["nba/results/index.html", '<div id="app"']]) {
     const p = path.join(ROOT, f);
     if (!fs.existsSync(p)) continue;
