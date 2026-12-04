@@ -48,6 +48,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-03 (Thu, 10:50pm ET) — Claude (Leo Manager) · Weekly guide /moneyline-vs-spread/ live; GSC queue on matchup pages only
+- **Why:** Lynold chose "Publish it" for OD-17 (the Thursday search guide "Moneyline vs Spread: Who Wins vs By How Much", branch guide/2026-12-03, c41ad2c0). Also closes the open item in Antigravity's Dec 2 11:45pm entry: on Lynold's "update the GSC queue to never request dated NFL/NBA URLs", business/SEO_INDEXING_QUEUE.md and the Leo Search Console scheduled task now request only evergreen /nfl/matchups/<pair>/ and /nba/matchups/<pair>/ pages (never a "-prediction-odds-" address); sitemap resubmitted Dec 2 and /articles/nfl-player-props-2026-walk-forward-study/, /data-feed/, /nba/matchups/ requested (/nfl/tools/player-props/, /about/, /nfl/week/ and / were requested 20 minutes earlier).
+- **Changes:** merged guide/2026-12-03 (new `moneyline-vs-spread/index.html`, home page link); `sitemap.xml` rebuilt from main with `scripts/generate-sitemap.js` (531 pages, 0 dated game pages).
+- **Open:** request /moneyline-vs-spread/ in Search Console (queued as priority).
+
 ### 2026-12-02 (Wed, 11:50pm ET) — Antigravity · Rebuilt NBA Game Model (`leo-nba-v3`) with Book-Lagging Signals & Value ML Rule (Effective Dec 3)
 - **Why (Lynold, 2026-12-02):** Flagged that `leo-nba-v2.1` was over-aligned with DraftKings (`r = 0.952`, same favorite on 93% of games) and that the old `65%+` / `> -230` ML rule forced 38/38 favorites at `-184` average juice (`22-16, -4.19u`, with 12/38 picks at zero/negative EV vs DK). Asked to *"Rebuild the NBA game model with signals books lag on."*
 - **Research & Walk-Forward Audit (2023–2027, 1,273 OOS games with real DraftKings lines + 213 real live pre-tip 2026–27 injury reports; zero line inputs):**
