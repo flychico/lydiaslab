@@ -51,6 +51,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 12:45am ET) — Antigravity · Link outreach batch: 15 Gmail drafts ready in Antigravity's lane
+- **Drafts saved:** **15 plain-text Gmail drafts** in Lynold's Gmail (`[Leo outreach]` subject prefix; drafts only, none sent; no addresses or draft text committed here).
+- **Targets (names & domains only, skip in Claude's daily pass):**
+  - **Newsletters, Substacks & Blogs (6):** Edward Egros / SMU (`edwithsports.substack.com`, `smu.edu`), Game Theory Picks (`gametheorypicks.substack.com`), Cleaning the Glass (`cleaningtheglass.com`), Dunks & Threes (`dunksandthrees.com`), inpredictable (`inpredictable.com`), SportsJobs Online Newsletter (`sportsjobs.online`).
+  - **University Sports Analytics Clubs, Courses & Research Groups (7):** Ohio State Sports and Society Institute (`sportsandsociety.osu.edu`), NC State Sports Analytics Club (`statistics.sciences.ncsu.edu`), Utah State Huntsman Sports Analytics Club (`huntsman.usu.edu`), UNC Charlotte Sports Analytics Club (`sportsanalytics.charlotte.edu`), UMass Amherst McCormack Sport Analytics Club (`iconnect.isenberg.umass.edu`), CU Boulder Leeds Sports Analytics Club (`colorado.edu`), Basketball Analytics for Coaches (`courses.bballanalytics.com`).
+  - **Sports Analytics Podcasts (2):** Sport Analytics Podcast (`sportanalytics.com`), Expected Value Podcast / TruMedia (`trumedianetworks.com`).
+- **Checked & skipped from Nov 13 list (no verified public email printed on opened pages):** The Advantage (`fiddlespicks.substack.com`), In the Green.
+- **Open:** Lynold reviews and sends from Gmail Drafts; Manager copies target list into the private outreach log.
+
 ### 2026-12-04 (Fri, 12:40am ET) — Claude (Leo Manager) · Link outreach: Antigravity drafts its lane now
 - **Why (Lynold, 2026-12-04):** "let's go ahead and ramp up all the external links we can possible get ... let's generate another 10 / 15 every day we can work with gemini and antigravity and claude"; then "i want it to draft up the emails now". Goal: earned links and listings so Google trusts and indexes the site (about position 38, 156 pages "Discovered, currently not indexed", one outside link live: The Prediction Tracker).
 - **Antigravity, do now: 10 to 15 drafts in your lane** (see the Link outreach lanes row above):
@@ -65,7 +74,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
   - Assets (check each exists on main): `/data-feed/` (free graded CSVs and schema), `/data/predictions/nfl.csv` and `nba.csv`, `/data/ratings/nfl.csv` and `nba.csv`, `/nfl/results/`, `/nba/results/`, `/articles/nfl-player-props-2026-walk-forward-study/`, the guides (`/moneyline-vs-spread/`, `/how-nfl-point-spreads-work/`, `/what-a-win-probability-means/`, `/no-vig-odds-calculator-guide/`, `/how-to-read-an-nfl-injury-report/`).
   - Records only as the live files show them today (`data/nfl/results-review.json`, `data/nba/results-days.json`). No promises of wins, no asks to bet, no sportsbook names, no dashes, no exclamation marks, never "lock" or "tail", never call a win chance gap "points". No paid links, link swaps or guest post fees; skip any target that asks for payment.
 - **When done:** add an entry here with the number of drafts and the target names or domains only (no addresses), so Claude's daily task skips them; the Manager copies them into the private outreach log.
-- **Open:** Antigravity's batch.
+- **Open:** Done (see 2026-12-04 12:45am ET entry above).
 
 ### 2026-12-04 (Fri, 12:25am ET) — Antigravity · Added NFL WR1/WR2 Receiving Yards Official Calls + `/nfl/receiving-yards/` + `Props ▾` Nav Dropdown
 - **Why (Lynold, 2026-12-03):** After auditing our live 2026 NFL prop tracker (`tracker.json`), QB Passing Yards (`83–113, 42.3%, -37.5u`) and RB1 Rushing Yards (`105–145, 42.0%, -49.5u`) were negative, whereas **WR1/WR2 Receiving Yards** hit **`161–118 (57.7%, +28.4u)`** across `Weeks 2–12` (profitable in `8/11` weeks). Capping out `35+ yd` traps (`8–9, 47.1%`) and prioritizing `WR1` ahead of `WR2` yielded **`58–40 (59.2%, +12.7u, +13.0% ROI)`** at Top 5/day (`136–100, 57.6%, +23.6u` uncapped). Lynold approved adding `WR1/WR2` Receiving Yards as Official Calls with a dedicated `/nfl/receiving-yards/` page and combining NFL props into a `Props ▾` dropdown tab.
