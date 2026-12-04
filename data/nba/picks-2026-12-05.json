@@ -1,11 +1,11 @@
 {
  "date": "2026-12-05",
  "early": true,
- "generated_at": "2026-12-03T02:49:41.963Z",
- "model_version": "leo-nba-v2.1",
- "injuries_as_of": "2026-12-03T02:49:37Z",
+ "generated_at": "2026-12-04T02:49:15.228Z",
+ "model_version": "leo-nba-v3",
+ "injuries_as_of": "2026-12-04T02:49:04Z",
  "data_through": "2026-12-02",
- "games_rated": 313,
+ "games_rated": 322,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -26,14 +26,14 @@
    "market": {
     "provider": "Draft Kings",
     "home_spread": 2.5,
-    "home_ml": 114,
-    "away_ml": -135,
-    "total": 208.5,
+    "home_ml": 124,
+    "away_ml": -148,
+    "total": 207.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
-    "p_home": 0.448558885283451
+    "p_home": 0.42794036443953615
    },
-   "model_version": "leo-nba-v2.1",
+   "model_version": "leo-nba-v3",
    "context": {
     "home": {
      "form": {
@@ -183,11 +183,19 @@
     },
     "away": {
      "form": {
-      "wins": 13,
+      "wins": 14,
       "losses": 8,
-      "ppg": 111.3,
-      "opp_ppg": 103.1,
+      "ppg": 111,
+      "opp_ppg": 103,
       "last5": [
+       {
+        "date": "2026-12-02",
+        "opp": "CHA",
+        "home": true,
+        "pts": 105,
+        "opp_pts": 99,
+        "won": true
+       },
        {
         "date": "2026-11-30",
         "opp": "DAL",
@@ -219,14 +227,6 @@
         "pts": 131,
         "opp_pts": 116,
         "won": true
-       },
-       {
-        "date": "2026-11-22",
-        "opp": "GS",
-        "home": false,
-        "pts": 87,
-        "opp_pts": 88,
-        "won": false
        }
       ]
      },
@@ -308,14 +308,14 @@
     }
    },
    "leo": {
-    "home_margin": -4.8,
-    "home_spread": 4.5,
-    "p_home": 0.365,
-    "p_away": 0.635,
+    "home_margin": -2.8,
+    "home_spread": 2.5,
+    "p_home": 0.421,
+    "p_away": 0.579,
     "rating": {
-     "home": 3.5,
-     "away": 5,
-     "home_court": 1.3
+     "home": 4.3,
+     "away": 2.9,
+     "home_court": 1.1
     },
     "rest": {
      "home": 3,
@@ -352,38 +352,44 @@
      "home": 23.6,
      "away": 0
     },
-    "edge_pts": -2.3,
+    "edge_pts": -0.3,
     "lean": null,
     "parts": {
-     "home_court": 1.7,
-     "ratings": -1.5,
+     "home_court": 1.6,
+     "ratings": 1.1,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -5
+     "missing_players": -4.7,
+     "active_lineup": -0.6,
+     "workload": 0,
+     "jet_lag": 0,
+     "rebounding": -0.5,
+     "free_throws": 0.3,
+     "blowout_rest": 0
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -4.8,
-      "p_home": 0.365
+      "home_margin": -2.8,
+      "p_home": 0.421
      },
      "elo": {
-      "home_margin": -3.6,
-      "p_home": 0.398
+      "home_margin": -3.3,
+      "p_home": 0.404
      },
      "eff": {
-      "home_margin": -4.4,
-      "p_home": 0.375
+      "home_margin": -4,
+      "p_home": 0.385
      },
      "ensemble": {
-      "home_margin": -4.2,
-      "p_home": 0.379
+      "home_margin": -3.4,
+      "p_home": 0.403
      }
     },
     "projected": {
      "total": 211,
-     "home": 103,
-     "away": 108
+     "home": 104,
+     "away": 107
     },
     "pick": {
      "early": true
@@ -417,7 +423,7 @@
     "away_spread_odds": -105,
     "p_home": 0.6455755040381151
    },
-   "model_version": "leo-nba-v2.1",
+   "model_version": "leo-nba-v3",
    "context": {
     "home": {
      "form": {
@@ -544,13 +550,8 @@
      ],
      "injuries": [
       {
-       "name": "Chris Youngblood",
-       "status": "out",
-       "detail": "Heel Bruise"
-      },
-      {
        "name": "Robert Williams III",
-       "status": "day-to-day",
+       "status": "out",
        "detail": "Illness"
       },
       {
@@ -728,14 +729,14 @@
     }
    },
    "leo": {
-    "home_margin": 5.8,
-    "home_spread": -5.5,
-    "p_home": 0.662,
-    "p_away": 0.338,
+    "home_margin": 5,
+    "home_spread": -5,
+    "p_home": 0.641,
+    "p_away": 0.359,
     "rating": {
-     "home": 5.2,
-     "away": 2,
-     "home_court": 1.3
+     "home": 4.9,
+     "away": 2.3,
+     "home_court": 1.1
     },
     "rest": {
      "home": 2,
@@ -761,18 +762,9 @@
        "id": "4066211",
        "mpg": 16.6,
        "value": 4.8,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Illness"
-      },
-      {
-       "name": "Chris Youngblood",
-       "id": "4706557",
-       "mpg": 13.5,
-       "value": 0.8,
        "weight": 1,
        "status": "out",
-       "detail": "Heel Bruise"
+       "detail": "Illness"
       },
       {
        "name": "Vit Krejci",
@@ -824,41 +816,47 @@
      ]
     },
     "lost": {
-     "home": 11.4,
+     "home": 13.7,
      "away": 15.3
     },
-    "edge_pts": 1.3,
+    "edge_pts": 0.5,
     "lean": null,
     "parts": {
-     "home_court": 1.7,
-     "ratings": 3.4,
+     "home_court": 1.6,
+     "ratings": 2.1,
      "back_to_back": 0,
-     "rest": -0.1,
-     "missing_players": 0.8
+     "rest": 0,
+     "missing_players": 0.3,
+     "active_lineup": -0.9,
+     "workload": 0,
+     "jet_lag": 1.7,
+     "rebounding": 0.1,
+     "free_throws": 0.1,
+     "blowout_rest": 0
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 5.8,
-      "p_home": 0.662
+      "home_margin": 5,
+      "p_home": 0.641
      },
      "elo": {
-      "home_margin": 5.4,
-      "p_home": 0.653
+      "home_margin": 4.9,
+      "p_home": 0.639
      },
      "eff": {
-      "home_margin": 5.1,
-      "p_home": 0.645
+      "home_margin": 4.6,
+      "p_home": 0.632
      },
      "ensemble": {
-      "home_margin": 5.4,
-      "p_home": 0.653
+      "home_margin": 4.8,
+      "p_home": 0.637
      }
     },
     "projected": {
      "total": 228,
      "home": 117,
-     "away": 111
+     "away": 112
     },
     "pick": {
      "early": true

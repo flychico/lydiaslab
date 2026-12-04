@@ -1,11 +1,11 @@
 {
  "date": "2026-12-04",
  "early": true,
- "generated_at": "2026-12-03T02:49:41.440Z",
- "model_version": "leo-nba-v2.1",
- "injuries_as_of": "2026-12-03T02:49:37Z",
+ "generated_at": "2026-12-04T02:49:14.576Z",
+ "model_version": "leo-nba-v3",
+ "injuries_as_of": "2026-12-04T02:49:04Z",
  "data_through": "2026-12-02",
- "games_rated": 313,
+ "games_rated": 322,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -26,22 +26,30 @@
    "market": {
     "provider": "Draft Kings",
     "home_spread": 1.5,
-    "home_ml": 101,
-    "away_ml": -119,
+    "home_ml": -101,
+    "away_ml": -117,
     "total": 227.5,
     "home_spread_odds": -106,
     "away_spread_odds": -114,
-    "p_home": 0.477967655339488
+    "p_home": 0.48239204120262363
    },
-   "model_version": "leo-nba-v2.1",
+   "model_version": "leo-nba-v3",
    "context": {
     "home": {
      "form": {
       "wins": 13,
-      "losses": 7,
-      "ppg": 115.2,
-      "opp_ppg": 111.5,
+      "losses": 8,
+      "ppg": 115.3,
+      "opp_ppg": 112.2,
       "last5": [
+       {
+        "date": "2026-12-02",
+        "opp": "IND",
+        "home": true,
+        "pts": 119,
+        "opp_pts": 127,
+        "won": false
+       },
        {
         "date": "2026-12-01",
         "opp": "MIA",
@@ -71,14 +79,6 @@
         "opp": "DET",
         "home": true,
         "pts": 107,
-        "opp_pts": 97,
-        "won": true
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "CHA",
-        "home": true,
-        "pts": 111,
         "opp_pts": 97,
         "won": true
        }
@@ -265,7 +265,7 @@
        "ppg": 17.5,
        "rpg": 6.9,
        "apg": 6.8,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Joel Embiid",
@@ -274,7 +274,7 @@
        "ppg": 19.6,
        "rpg": 9.2,
        "apg": 4.4,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Dean Wade",
@@ -306,16 +306,6 @@
      ],
      "injuries": [
       {
-       "name": "LeBron James",
-       "status": "out",
-       "detail": "Back"
-      },
-      {
-       "name": "Dominick Barlow",
-       "status": "out",
-       "detail": "Back"
-      },
-      {
        "name": "Dean Wade",
        "status": "out",
        "detail": "Hamstring"
@@ -326,11 +316,6 @@
        "detail": "Hamstring"
       },
       {
-       "name": "Joel Embiid",
-       "status": "out",
-       "detail": "Foot"
-      },
-      {
        "name": "Ariel Hukporti",
        "status": "out",
        "detail": "Achilles Surgery"
@@ -339,14 +324,14 @@
     }
    },
    "leo": {
-    "home_margin": 10.3,
-    "home_spread": -10,
-    "p_home": 0.772,
-    "p_away": 0.228,
+    "home_margin": 0.5,
+    "home_spread": -0.5,
+    "p_home": 0.516,
+    "p_away": 0.484,
     "rating": {
-     "home": 2.4,
-     "away": 1.2,
-     "home_court": 1.3
+     "home": 1.3,
+     "away": 2.2,
+     "home_court": 1.1
     },
     "rest": {
      "home": 2,
@@ -388,33 +373,6 @@
        "detail": "Hamstring"
       },
       {
-       "name": "LeBron James",
-       "id": "1966",
-       "mpg": 32.3,
-       "value": 10.5,
-       "weight": 1,
-       "status": "out",
-       "detail": "Back"
-      },
-      {
-       "name": "Joel Embiid",
-       "id": "3059318",
-       "mpg": 31.1,
-       "value": 10.5,
-       "weight": 1,
-       "status": "out",
-       "detail": "Foot"
-      },
-      {
-       "name": "Dominick Barlow",
-       "id": "4870562",
-       "mpg": 18.2,
-       "value": 8.1,
-       "weight": 1,
-       "status": "out",
-       "detail": "Back"
-      },
-      {
        "name": "Dean Wade",
        "id": "3912848",
        "mpg": 26.2,
@@ -427,40 +385,46 @@
     },
     "lost": {
      "home": 5.4,
-     "away": 40.3
+     "away": 11.2
     },
-    "edge_pts": 11.8,
+    "edge_pts": 2,
     "lean": null,
     "parts": {
-     "home_court": 1.7,
-     "ratings": 1.2,
+     "home_court": 1.6,
+     "ratings": -0.8,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 7.4
+     "missing_players": 1.1,
+     "active_lineup": -0.5,
+     "workload": 0,
+     "jet_lag": 0,
+     "rebounding": 0.2,
+     "free_throws": -0.3,
+     "blowout_rest": -0.9
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 10.3,
-      "p_home": 0.772
+      "home_margin": 0.5,
+      "p_home": 0.516
      },
      "elo": {
-      "home_margin": 10,
-      "p_home": 0.766
+      "home_margin": 3,
+      "p_home": 0.586
      },
      "eff": {
-      "home_margin": 11.4,
-      "p_home": 0.797
+      "home_margin": 4.8,
+      "p_home": 0.636
      },
      "ensemble": {
-      "home_margin": 10.5,
-      "p_home": 0.778
+      "home_margin": 2.8,
+      "p_home": 0.579
      }
     },
     "projected": {
      "total": 227,
-     "home": 119,
-     "away": 108
+     "home": 114,
+     "away": 113
     },
     "pick": {
      "early": true
@@ -486,23 +450,31 @@
    "venue": "American Airlines Center",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": 9.5,
-    "home_ml": 251,
-    "away_ml": -310,
+    "home_spread": 8.5,
+    "home_ml": 276,
+    "away_ml": -345,
     "total": 222.5,
-    "home_spread_odds": -115,
-    "away_spread_odds": -105,
-    "p_home": 0.27367999465990256
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.2554241763287797
    },
-   "model_version": "leo-nba-v2.1",
+   "model_version": "leo-nba-v3",
    "context": {
     "home": {
      "form": {
       "wins": 12,
-      "losses": 8,
-      "ppg": 112.3,
-      "opp_ppg": 112.4,
+      "losses": 9,
+      "ppg": 111.5,
+      "opp_ppg": 112,
       "last5": [
+       {
+        "date": "2026-12-02",
+        "opp": "ORL",
+        "home": true,
+        "pts": 96,
+        "opp_pts": 104,
+        "won": false
+       },
        {
         "date": "2026-11-30",
         "opp": "BOS",
@@ -533,14 +505,6 @@
         "home": false,
         "pts": 116,
         "opp_pts": 114,
-        "won": true
-       },
-       {
-        "date": "2026-11-21",
-        "opp": "LAC",
-        "home": true,
-        "pts": 110,
-        "opp_pts": 100,
         "won": true
        }
       ]
@@ -607,7 +571,7 @@
        "ppg": 6.5,
        "rpg": 3.5,
        "apg": 2.7,
-       "status": "out"
+       "status": "day-to-day"
       },
       {
        "name": "Walter Clayton Jr.",
@@ -621,19 +585,19 @@
      ],
      "injuries": [
       {
+       "name": "Marcus Sasser",
+       "status": "day-to-day",
+       "detail": "Leg"
+      },
+      {
        "name": "Caleb Martin",
-       "status": "out",
+       "status": "day-to-day",
        "detail": "Ankle Sprain"
       },
       {
        "name": "Tobi Lawal",
        "status": "out",
        "detail": "Groin Strain"
-      },
-      {
-       "name": "Marcus Sasser",
-       "status": "out",
-       "detail": "Leg"
       },
       {
        "name": "Tarik Biberovic",
@@ -654,11 +618,19 @@
     },
     "away": {
      "form": {
-      "wins": 17,
+      "wins": 18,
       "losses": 5,
-      "ppg": 117.2,
-      "opp_ppg": 106.7,
+      "ppg": 117.3,
+      "opp_ppg": 106.8,
       "last5": [
+       {
+        "date": "2026-12-02",
+        "opp": "TOR",
+        "home": true,
+        "pts": 120,
+        "opp_pts": 109,
+        "won": true
+       },
        {
         "date": "2026-11-30",
         "opp": "MIL",
@@ -690,14 +662,6 @@
         "pts": 111,
         "opp_pts": 116,
         "won": false
-       },
-       {
-        "date": "2026-11-23",
-        "opp": "SAC",
-        "home": false,
-        "pts": 123,
-        "opp_pts": 107,
-        "won": true
        }
       ]
      },
@@ -736,7 +700,7 @@
        "ppg": 17.6,
        "rpg": 5.5,
        "apg": 6.6,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "De'Aaron Fox",
@@ -777,32 +741,27 @@
      ],
      "injuries": [
       {
-       "name": "Stephon Castle",
+       "name": "Jayden Quaintance",
        "status": "out",
-       "detail": "Hip"
+       "detail": "Knee Surgery"
       },
       {
        "name": "Tobias Harris",
        "status": "out",
        "detail": "Calf Strain"
-      },
-      {
-       "name": "Jayden Quaintance",
-       "status": "out",
-       "detail": "Knee Surgery"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": -5.9,
-    "home_spread": 6,
-    "p_home": 0.335,
-    "p_away": 0.665,
+    "home_margin": -9.2,
+    "home_spread": 9,
+    "p_home": 0.252,
+    "p_away": 0.748,
     "rating": {
-     "home": -0.1,
-     "away": 8.8,
-     "home_court": 1.3
+     "home": -0.2,
+     "away": 7.6,
+     "home_court": 1.1
     },
     "rest": {
      "home": 2,
@@ -819,8 +778,8 @@
        "id": "3138160",
        "mpg": 23.9,
        "value": 4.7,
-       "weight": 1,
-       "status": "out",
+       "weight": 0.37,
+       "status": "day-to-day",
        "detail": "Ankle Sprain"
       },
       {
@@ -837,59 +796,55 @@
        "id": "4432107",
        "mpg": 10.2,
        "value": 0,
-       "weight": 1,
-       "status": "out",
+       "weight": 0.37,
+       "status": "day-to-day",
        "detail": "Leg"
       }
      ],
-     "away": [
-      {
-       "name": "Stephon Castle",
-       "id": "4845367",
-       "mpg": 32.7,
-       "value": 13.1,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hip"
-      }
-     ]
+     "away": []
     },
     "lost": {
-     "home": 5.7,
-     "away": 13.1
+     "home": 2.7,
+     "away": 0
     },
-    "edge_pts": 3.6,
+    "edge_pts": -0.7,
     "lean": null,
     "parts": {
-     "home_court": 1.7,
-     "ratings": -9.2,
+     "home_court": 1.6,
+     "ratings": -6.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 1.6
+     "missing_players": -0.5,
+     "active_lineup": -3.7,
+     "workload": 0,
+     "jet_lag": 0,
+     "rebounding": -0.1,
+     "free_throws": -0.2,
+     "blowout_rest": 0
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -5.9,
-      "p_home": 0.335
+      "home_margin": -9.2,
+      "p_home": 0.252
      },
      "elo": {
-      "home_margin": -3.4,
-      "p_home": 0.401
+      "home_margin": -6.2,
+      "p_home": 0.327
      },
      "eff": {
-      "home_margin": -6,
-      "p_home": 0.331
+      "home_margin": -8.4,
+      "p_home": 0.271
      },
      "ensemble": {
-      "home_margin": -5.1,
-      "p_home": 0.356
+      "home_margin": -7.9,
+      "p_home": 0.283
      }
     },
     "projected": {
      "total": 225,
-     "home": 109,
-     "away": 115
+     "home": 108,
+     "away": 117
     },
     "pick": {
      "early": true
