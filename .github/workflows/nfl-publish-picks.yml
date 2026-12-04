@@ -88,6 +88,7 @@ jobs:
       - name: Rebuild models for the slate
         if: steps.slate.outputs.games != '0'
         run: |
+          node scripts/build-nfl-referees.js || true
           node scripts/generate-nfl-model.js "${{ steps.slate_date.outputs.date }}"
           node scripts/generate-nfl-props.js "${{ steps.slate_date.outputs.date }}" || true
 

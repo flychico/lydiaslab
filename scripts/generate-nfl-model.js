@@ -466,6 +466,22 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
       away_ml:n(g.away_moneyline), home_ml:n(g.home_moneyline)
     };
   });
+  // Attach assigned head referee & 4-season true-home ATS tendency (data/nfl/referees.json, Lynold 2026-12-03).
+  // Zero sportsbook lines enter the model; referee tendency is used for display and bet gating in nfl-calls.js.
+  let REF_GAMES = {};
+  try { REF_GAMES = (JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/referees.json"), "utf8")).games) || {}; } catch (e) {}
+  for (const p of picks) {
+    const rg = REF_GAMES[p.game_id];
+    if (!rg || !rg.referee) continue;
+    p.referee = rg.referee;
+    p.ref_source = rg.source || "";
+    p.ref_lean = rg.lean || "neutral";
+    p.ref_home_ats = rg.rolling_4y ? rg.rolling_4y.home_ats : "";
+    p.ref_home_ats_pct = rg.rolling_4y ? rg.rolling_4y.home_ats_pct : null;
+    p.ref_games = rg.rolling_4y ? rg.rolling_4y.n : 0;
+    p.ref_2023 = rg.since_2023 || null;
+  }
+
   // Leo's three calls per game (DEC-20261102-01): moneyline, spread, total,
   // each a call or PASS, from one rule book (scripts/lib/nfl-calls.js). From
   // the 2026-11-05 slate the frozen spread_side and total_side ARE the calls,

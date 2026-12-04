@@ -119,7 +119,9 @@ jobs:
 
       - name: Team ratings, game models, injuries and results
         if: steps.slate.outputs.games != '0'
-        run: node scripts/generate-nfl-model.js "${{ steps.slate_date.outputs.date }}"
+        run: |
+          node scripts/build-nfl-referees.js || true
+          node scripts/generate-nfl-model.js "${{ steps.slate_date.outputs.date }}"
 
       # Player props: passing, rushing, receiving yards and anytime TD.
       - name: Player prop projections
@@ -215,6 +217,7 @@ jobs:
           git pull --rebase -q || true
           built=0
           node scripts/build-nfl-games-lite.js || true   # head to head and rest on the pages
+          node scripts/build-nfl-referees.js || true     # weekly Football Zebras & ESPN referee sync
           for d in 1 2 3 4 5 6 7 8; do   # 8 days ahead (Lynold, 2026-11-25: "Yes, 8 days ahead"); was 6
             D=$(TZ="America/New_York" date -d "+$d day" +%F)
             N=$(node scripts/nfl-slate-size.js "$D" || echo unknown)

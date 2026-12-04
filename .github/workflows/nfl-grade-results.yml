@@ -124,6 +124,7 @@ jobs:
       - name: Rebuild matchup data and pages for the graded dates
         run: |
           node scripts/build-nfl-games-lite.js || true   # head to head and rest on the pages
+          node scripts/build-nfl-referees.js || true     # backfill post-game ESPN officials & update ref splits
           for d in ${{ steps.dates.outputs.list }}; do
             node scripts/generate-nfl-matchups.js "$d" || true
             node scripts/render-nfl-matchup-pages.js "$d" || true

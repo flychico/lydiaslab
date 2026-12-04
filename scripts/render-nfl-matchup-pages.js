@@ -875,7 +875,7 @@ ${staticNav("nfl")}
       <span class="at">at</span>
       <span class="t"><img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt=""><b>${esc(m.home)}</b></span>
     </div>
-    <p class="subtitle">${esc(m.stadium||"Venue TBD")}${venueKind(m)?" &middot; "+esc(venueKind(m)):""}${m.div_game?" &middot; Division game":""}</p>
+    <p class="subtitle">${esc(m.stadium||"Venue TBD")}${venueKind(m)?" &middot; "+esc(venueKind(m)):""}${m.div_game?" &middot; Division game":""}${m.referee&&m.referee.name?" &middot; Ref: "+esc(m.referee.name):""}</p>
   </section>
 
   <section class="mkt">
@@ -888,7 +888,7 @@ ${staticNav("nfl")}
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
   ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo?["read","Leo's numbers"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player props"]:null,m.injuries?["injuries","Injuries"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo?["read","Leo's numbers"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${COPY.summary(m,{short:true})}
 
   ${COPY.whatHappened(m)}
@@ -902,6 +902,8 @@ ${staticNav("nfl")}
   ${isThanksgivingWeek(m.season || 2026, m.week) ? "" : signupBox(m)}
 
   ${injurySection(m)}
+
+  ${EX.refereeHtml(m)}
 
   ${EX.weatherHtml(m)}
 

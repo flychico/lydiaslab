@@ -85,6 +85,11 @@ function apply(dir, picks, opts = {}) {
         if (outMoved && !still) why = "injury report change moved Leo to the other side of Tuesday's line";
         else if (outMoved && winnerFlipped) why = "injury report change flipped Leo's projected winner against Tuesday's locked side";
       }
+      if (!why && CALLS.refAlignment && CALLS.refAlignment(p, g.side) === "headwind") {
+        const pct = num(p.ref_home_ats_pct);
+        const stat = p.ref_home_ats && pct != null ? `${p.ref_home_ats} (${r1(pct * 100)}% home ATS)` : "away/home ATS lean";
+        why = `referee headwind (${p.referee || "assigned official"}, ${stat})`;
+      }
       if (why) { g.status = "removed"; g.reason = why; g.removed_at = new Date(now).toISOString(); changed.add(wk); }
     }
     if (g) {

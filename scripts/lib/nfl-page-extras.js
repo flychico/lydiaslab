@@ -121,6 +121,11 @@ function faqItems(m, topScorers) {
     const R = record(list, m), last = list[0], lw = last.as === last.hs ? null : nick(last.as > last.hs ? last.away : last.home);
     out.push({ q: `What is the ${A} vs ${H} series record?`, a: `Since 2016: ${A} ${R.a}, ${H} ${R.h}${R.t ? `, ${R.t} tied` : ""}. Last: ${short(last.date)}, ${lw ? `${lw} ${Math.max(last.as, last.hs)}-${Math.min(last.as, last.hs)}` : `tie ${last.as}-${last.hs}`}.` });
   }
+  if (m.referee && m.referee.name) {
+    const r = m.referee, s = r.since_2023;
+    const rec = s && s.n ? ` Since 2023 (${s.n} true-home games), home teams are ${s.home_ats} ATS (${(s.home_ats_pct * 100).toFixed(1)}%) and ${s.home_ml} ML (${(s.home_ml_pct * 100).toFixed(1)}%) under ${r.name}.` : "";
+    out.push({ q: `Who is the referee for ${A} vs ${H}?`, a: `${r.name} is the head referee for ${A} at ${H}.${rec}` });
+  }
   out.push({ q: `When is ${A} vs ${H}?`, a: `${longD(m.date)}${kick(m) ? `, ${kick(m)}` : ""}${m.stadium ? ` at ${m.stadium}` : ""} (Week ${m.week}).` });
   return out;
 }
@@ -211,6 +216,41 @@ function weatherHtml(m) {
   ${note ? `<p class="sub" style="margin-top:8px">${esc(note.trim())}</p>` : ""}`;
 }
 
+function refereeHtml(m) {
+  const r = m.referee; if (!r || !r.name) return "";
+  const A = TEAMS.nick(m.away), H = TEAMS.nick(m.home);
+  const s = r.since_2023 || r.rolling_4y;
+  const roll = r.rolling_4y || s;
+  const u = v => (v > 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
+  const pct = v => (Number(v || 0) * 100).toFixed(1) + "%";
+  const srcLabel = r.source === "footballzebras" ? "Football Zebras" : r.source === "espn" ? "ESPN" : "nflverse";
+  const leanTxt = r.lean === "home" ? `Home lean (${H})` : r.lean === "away" ? `Away lean (${A})` : "Neutral";
+  const leanStyle = r.lean === "home"
+    ? "background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)"
+    : r.lean === "away"
+      ? "background:rgba(180,83,9,.12);color:#b45309;border:1px solid rgba(180,83,9,.28)"
+      : "background:rgba(100,116,139,.1);color:var(--text-dim);border:1px solid var(--border)";
+  const g = m.leo && m.leo.game;
+  let impactNote = "Used in Leo's bet filter (not a model input): Leo blocks moneyline & spread calls facing a headwind referee and lowers the moneyline bar from 60% to 56% on a tailwind referee (4-season rolling true-home ATS, min 20 games).";
+  if (g && g.pick && r.lean !== "neutral") {
+    const align = (r.lean === "home") === (g.pick === m.home) ? "tailwind" : "headwind";
+    const pickNick = TEAMS.nick(g.pick);
+    impactNote = align === "tailwind"
+      ? `Referee tailwind for ${pickNick}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) aligns with Leo's ${pickNick} side.`
+      : `Referee headwind against ${pickNick}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) opposes Leo's ${pickNick} side — Leo blocks calls into referee headwinds.`;
+  }
+  return `
+  <h2 class="sec" id="referee">${esc(A)} vs ${esc(H)} head referee</h2>
+  <p class="sub">Assigned official: <b>${esc(r.name)}</b> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;${leanStyle}">${esc(leanTxt)}</span> &middot; Source: ${esc(srcLabel)}${r.location === "Neutral" ? " &middot; Neutral site (filter neutral)" : ""}.</p>
+  ${s && s.n ? `<div class="mkt" style="margin:8px 0 0">
+    <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.home_ats)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.home_ats_pct)} &middot; ${u(s.home_ats_units)}</span></div>
+    <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.home_ml)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.home_ml_pct)} &middot; ${u(s.home_ml_units)}</span></div>
+    <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.over_under)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.over_pct)} over &middot; ${s.n} games</span></div>
+    <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">${roll ? esc(roll.home_ats) : "&mdash;"}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${roll ? `${pct(roll.home_ats_pct)} &middot; ${roll.n} games` : ""}</span></div>
+  </div>` : ""}
+  <p class="sub" style="margin-top:8px">${esc(impactNote)}</p>`;
+}
+
 /** Points scored and allowed per game this season before the date, from games-lite (the analysis panel, 2026-11-25). */
 function scoring(team, date) {
   const season = +String(date).slice(0, 4) - (+String(date).slice(5, 7) <= 2 ? 1 : 0);
@@ -221,4 +261,4 @@ function scoring(team, date) {
   return { games: gs.length, pf: Math.round(f / gs.length * 10) / 10, pa: Math.round(a / gs.length * 10) / 10 };
 }
 
-module.exports = { scoring, h2hRest, faqItems, meetings, restOf, statToKnow, kickoffWeather, weatherHtml, OPEN_AIR };
+module.exports = { scoring, h2hRest, faqItems, meetings, restOf, statToKnow, kickoffWeather, weatherHtml, refereeHtml, OPEN_AIR };

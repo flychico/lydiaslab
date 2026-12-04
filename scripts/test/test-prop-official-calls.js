@@ -135,10 +135,12 @@ assert.strictEqual(ML.noPickDay("2026-11-30"), true, "Nov 30 Monday stays paused
 assert.strictEqual(ML.noPickDay("2026-12-07"), false, "Dec 7 Monday is active (Monday ban lifted)");
 // 63% is now a pass from Dec 1
 assert.strictEqual(ML.pick({ p_home: 0.63, home_ml: -150, away_ml: 130, home: "CHA", away: "WSH", date: "2026-12-01" }), null);
-// 66% at -195 on a Monday from Dec 1+ is a valid Leo Pick!
-const monPick = ML.pick({ p_home: 0.66, home_ml: -195, away_ml: 165, home: "CHA", away: "WSH", date: "2026-12-07" });
-assert.strictEqual(monPick && monPick.ok, true, "66% at -195 on Dec 7 Monday must qualify");
-// 68% at -235 is still blocked by -230 cap
+// 66% at -195 on Dec 2 (under Dec 1-2 rule) is a valid Leo Pick; from Dec 3+ v3 Value ML requires -180 to +180 & +3% edge
+const dec2Pick = ML.pick({ p_home: 0.66, home_ml: -195, away_ml: 165, home: "CHA", away: "WSH", date: "2026-12-02" });
+assert.strictEqual(dec2Pick && dec2Pick.ok, true, "66% at -195 on Dec 2 must qualify");
+const monV3Pick = ML.pick({ p_home: 0.49, home_ml: 135, away_ml: -160, home: "CHI", away: "CLE", date: "2026-12-07" });
+assert.strictEqual(monV3Pick && monV3Pick.ok, true, "Dec 7 Monday underdog with +6.4% edge at +135 must qualify under v3");
+// 68% at -235 is still blocked by -230 cap on Dec 1
 const chalk = ML.pick({ p_home: 0.68, home_ml: -235, away_ml: 195, home: "BOS", away: "WSH", date: "2026-12-01" });
 assert.strictEqual(chalk && chalk.ok, false, "-235 must be blocked by -230 cap");
 

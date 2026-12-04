@@ -20,6 +20,7 @@ const { frozenPredictions, frozenProps } = require("./lib/prediction-history.js"
 const { splitCsv } = require("./lib/odds-history.js");
 const fs=require("fs"), path=require("path");
 const ROOT=path.join(__dirname,"..");
+const REF_DOC=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"data/nfl/referees.json"),"utf8"));}catch(e){return null;}})();
 const FEED="https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv";
 const REL="https://github.com/nflverse/nflverse-data/releases/download";
 const SEASON=2026, PRIOR=2025;
@@ -420,6 +421,21 @@ function teamProfile(rows, team, active, starter){
       td_props: tdProps(`${g.away_team} @ ${g.home_team}`, [g.away_team, g.home_team]),
       td_props_early: tdPropsIsEarly(`${g.away_team} @ ${g.home_team}`),
       injuries: injuryReport(g),
+      referee: (()=>{
+        if (!REF_DOC) return null;
+        const rg = (REF_DOC.games && REF_DOC.games[g.game_id]) || null;
+        if (!rg || !rg.referee) return null;
+        const refAll = (REF_DOC.referees && REF_DOC.referees[rg.referee]) || null;
+        return {
+          name: rg.referee,
+          source: rg.source || "",
+          location: rg.location || g.location || "Home",
+          lean: rg.lean || "neutral",
+          rolling_4y: rg.rolling_4y || (refAll && refAll.rolling_4y) || null,
+          since_2023: (refAll && refAll.since_2023) || rg.since_2023 || null,
+          by_season: (refAll && refAll.by_season) || null
+        };
+      })(),
       ratings:{
         this_season:{ away: RTG[g.away_team]||null, home: RTG[g.home_team]||null },
         last_season:{ away: RTG_PRI[g.away_team]||null, home: RTG_PRI[g.home_team]||null },

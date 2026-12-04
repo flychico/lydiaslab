@@ -53,13 +53,16 @@ const COLS = [
   "spread_lock_status","spread_lock_side","spread_lock_line","spread_lock_reason","spread_lock_at",
   // Secondary models and the ensemble (scripts/lib/nfl-ensemble.js, Lynold Nov 28). Added at the end, same
   // widening as the lock columns. Leo (single) is still model_prob / exp_margin above; these never replace it.
-  "ens_model","elo_home_prob","elo_margin","eff_home_prob","eff_margin","ens_home_prob","ens_margin","ens_pick","ens_prob","ens_price"
+  "ens_model","elo_home_prob","elo_margin","eff_home_prob","eff_margin","ens_home_prob","ens_margin","ens_pick","ens_prob","ens_price",
+  // Head referee assignment & rolling 4-season true-home ATS lean (scripts/build-nfl-referees.js, Lynold Dec 3).
+  // Added at the end so older rows keep their layout; record() widens the header once.
+  "referee","ref_lean","ref_home_ats_pct","ref_home_ats","ref_games"
 ];
 
 // The values whose change constitutes a new prediction. Anything derived from
 // these (edge, value_side) is along for the ride.
 const VALUES = ["pick","model_prob","raw_model_prob","proj_total","proj_spread","market_prob","price",
-                "away_rating","home_rating","spread_lock_status","ens_home_prob","ens_margin"];
+                "away_rating","home_rating","spread_lock_status","ens_home_prob","ens_margin","ref_lean"];
 
 /*
   gameday + a "HH:MM" Eastern gametime -> a real UTC instant.
@@ -131,7 +134,9 @@ function record(dir, picks) {
     spread_lock_line: g.spread_lock_line ?? "", spread_lock_reason: g.spread_lock_reason ?? "", spread_lock_at: g.spread_lock_at ?? "",
     ens_model: g.ens_model ?? "", elo_home_prob: g.elo_home_prob ?? "", elo_margin: g.elo_margin ?? "",
     eff_home_prob: g.eff_home_prob ?? "", eff_margin: g.eff_margin ?? "", ens_home_prob: g.ens_home_prob ?? "",
-    ens_margin: g.ens_margin ?? "", ens_pick: g.ens_pick ?? "", ens_prob: g.ens_prob ?? "", ens_price: g.ens_price ?? ""
+    ens_margin: g.ens_margin ?? "", ens_pick: g.ens_pick ?? "", ens_prob: g.ens_prob ?? "", ens_price: g.ens_price ?? "",
+    referee: g.referee ?? "", ref_lean: g.ref_lean ?? "", ref_home_ats_pct: g.ref_home_ats_pct ?? "",
+    ref_home_ats: g.ref_home_ats ?? "", ref_games: g.ref_games ?? ""
   };});
   widenHeader(path.join(dir, "prediction-history.csv"));
   return appendObservations(path.join(dir, "prediction-history.csv"), COLS, rows,
@@ -204,7 +209,9 @@ function frozenPredictions(file, date) {
     spread_lock_line: num(r.spread_lock_line), spread_lock_reason: r.spread_lock_reason || "", spread_lock_at: r.spread_lock_at || "",
     ens_model: r.ens_model || "", elo_home_prob: num(r.elo_home_prob), elo_margin: num(r.elo_margin),
     eff_home_prob: num(r.eff_home_prob), eff_margin: num(r.eff_margin), ens_home_prob: num(r.ens_home_prob),
-    ens_margin: num(r.ens_margin), ens_pick: r.ens_pick || "", ens_prob: num(r.ens_prob), ens_price: num(r.ens_price)
+    ens_margin: num(r.ens_margin), ens_pick: r.ens_pick || "", ens_prob: num(r.ens_prob), ens_price: num(r.ens_price),
+    referee: r.referee || "", ref_lean: r.ref_lean || "", ref_home_ats_pct: num(r.ref_home_ats_pct),
+    ref_home_ats: r.ref_home_ats || "", ref_games: num(r.ref_games)
   }));
   out._skippedAfterKickoff = afterKick;
   return out;
@@ -237,7 +244,9 @@ function preKickoffReads(file, date) {
       model_prob: num(r.model_prob), price: num(r.price), proj_total: num(r.proj_total), total_line: num(r.total_line),
       proj_spread: num(r.proj_spread), spread_line: num(r.spread_line), exp_margin: num(r.exp_margin),
       spread_lock_status: r.spread_lock_status || "", spread_lock_side: r.spread_lock_side || "",
-      spread_lock_line: num(r.spread_lock_line), spread_lock_reason: r.spread_lock_reason || "" };
+      spread_lock_line: num(r.spread_lock_line), spread_lock_reason: r.spread_lock_reason || "",
+      referee: r.referee || "", ref_lean: r.ref_lean || "", ref_home_ats_pct: num(r.ref_home_ats_pct),
+      ref_home_ats: r.ref_home_ats || "", ref_games: num(r.ref_games) };
     if (!out.has(r.game_id)) out.set(r.game_id, []);
     out.get(r.game_id).push(row);
   }

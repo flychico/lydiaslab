@@ -160,6 +160,13 @@ function gameCard(m) {
     : C ? `<span class="wc-badge${C.count ? " on" : ""}">${C.count ? `${C.count} call${C.count === 1 ? "" : "s"}` : "No calls"}</span>` : "";
   const why = g ? COPY.biggestDriver(m) : "";
   const miss = R && R.miss ? ` Why Leo missed: ${({ injury_input: "injury input", market_knew: "the market knew", overtime: "overtime", blowout: "blowout", variance: "variance", model_error: "Leo's error" })[R.miss.reason] || R.miss.reason}.` : "";
+  const refLine = (() => {
+    const r = m.referee; if (!r || !r.name) return "";
+    const s = r.since_2023 || r.rolling_4y;
+    const rec = s && s.n ? ` &middot; Home ATS ${s.home_ats} (${(s.home_ats_pct * 100).toFixed(1)}%)` : "";
+    const lean = r.lean === "home" ? " &middot; Home lean" : r.lean === "away" ? " &middot; Away lean" : "";
+    return `<p class="wc-why" style="margin-top:6px"><b>Ref:</b> ${esc(r.name)}${rec}${lean}</p>`;
+  })();
   return `<article class="wc">
     <div class="wc-stripe" style="background:linear-gradient(90deg,${ac} 0 50%,${hc} 50% 100%)"></div>
     <div class="wc-top"><span>${esc(dayLabel(m.date))} &middot; ${esc(clock(m.kickoff))}${m.stadium ? " &middot; " + esc(m.stadium) : ""}</span>${badge}</div>
@@ -168,6 +175,7 @@ function gameCard(m) {
     ${pHome != null ? `<div class="wc-bar" role="img" aria-label="Leo win chance: ${esc(TEAMS.nick(m.away))} ${pct(1 - pHome)}, ${esc(TEAMS.nick(m.home))} ${pct(pHome)}"><i style="width:${Math.round((1 - pHome) * 100)}%;background:${ac}"></i><i style="width:${100 - Math.round((1 - pHome) * 100)}%;background:${hc}"></i></div>` : '<p class="dim small">No pre-game read yet.</p>'}
     ${ensLine(m)}
     ${C ? `<div class="wc-boxes">${box("ml")}${box("spread")}${box("total")}</div>` : ""}
+    ${refLine}
     ${why || miss ? `<p class="wc-why">${esc(why)}${esc(miss)}</p>` : ""}
     <a class="btn wc-btn" href="${esc(URLS.matchupUrl(m.away, m.home))}">Full matchup &amp; props &rarr;</a>
   </article>`;
