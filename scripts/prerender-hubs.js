@@ -29,7 +29,7 @@ const PAGES = [
   "/",
   "/stats/",
   "/nfl/scoreboard/", "/nfl/previews/", "/nfl/results/", "/nfl/stats/", "/nfl/tools/injury-tracker/", "/nfl/tools/player-props/",
-  "/nba/scoreboard/", "/nba/previews/", "/nba/results/", "/nba/stats/", "/nba/tools/injury-tracker/", "/nba/tools/player-props/",
+  "/nba/scoreboard/", "/nba/previews/", "/nba/results/", "/nba/stats/", "/nba/players/", "/nba/tools/injury-tracker/", "/nba/tools/player-props/",
 ];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".csv": "text/csv", ".xml": "application/xml" };
@@ -71,7 +71,7 @@ async function main() {
   const pages = only.length ? only : PAGES;
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
   const ctx = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1280, height: 900 } });
   let written = 0, skipped = 0;
   for (const p of pages) {

@@ -9,86 +9,81 @@
   gtag('js', new Date());
   gtag('config', 'G-XVWTMDNBJK');
 </script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The NFL Lab | Leo</title>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Leo">
-<meta property="og:title" content="The NFL Lab | Leo">
-<meta property="og:description" content="Every Leo NFL research tool in one place: member brief, player props, injury tracker, team ratings and model reads.">
-<meta property="og:url" content="https://ndhorizon.com/nfl/tools/">
-<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="The NFL Lab | Leo">
-<meta name="twitter:description" content="Every Leo NFL research tool in one place: member brief, player props, injury tracker, team ratings and model reads.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
-
-<meta name="description" content="Every Leo NFL research tool in one place: member brief, player props, injury tracker, team ratings and model reads.">
+<title>The NFL Lab: Props, Referee ATS Trends, Power Ratings &amp; Injury Tools | Leo</title>
+<meta name="description" content="Every Leo NFL betting research tool in one hub: Anytime TD projections, WR Receiving Yards, Referee ATS trends, Team Edge Explorer, Injury Tracker, and No-Vig Odds Calculator.">
 <link rel="canonical" href="https://ndhorizon.com/nfl/tools/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="The NFL Lab: Props, Referee ATS Trends &amp; Edge Tools | Leo">
+<meta property="og:description" content="Every Leo NFL betting research tool in one hub: Anytime TDs, WR Receiving Yards, Referee ATS trends, Team Edge Explorer, and Injury Tracker.">
+<meta property="og:url" content="https://ndhorizon.com/nfl/tools/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The NFL Lab | Leo">
+<meta name="twitter:description" content="Every Leo NFL research tool in one place: props, referee ATS trends, team power ratings, and injury tracker.">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/scoreboard.css">
 <style>
-.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
-.lab-card{display:block;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s;}
-.lab-card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none;}
-.lab-icon{font-size:1.7rem;display:block;margin-bottom:9px;}
-.lab-card h3{margin:0 0 7px;font-size:1.05rem;}
-.lab-card p{margin:0;color:var(--text-dim);font-size:.88rem;line-height:1.55;}
-.lab-go{display:inline-block;margin-top:11px;color:var(--accent);font-weight:700;font-size:.85rem;}
+.lab-shell{max-width:1080px;margin:0 auto;}
+.lab-hero{margin:4px 0 20px;}
+.lab-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
+.lab-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
+.lab-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:740px;margin:0;}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin:0 0 22px;}
+.lab-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:18px;box-shadow:var(--shadow-sm);text-decoration:none;color:inherit;transition:transform .12s,border-color .15s;}
+.lab-card:hover{border-color:var(--accent2);transform:translateY(-1px);text-decoration:none;}
+.lab-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
+.lab-tag{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.lab-card.navy .lab-tag{color:#E4C878;}
+.lab-card h2{font-size:1.08rem;font-weight:800;color:var(--accent2);margin:0;}
+.lab-card.navy h2{color:#fff;}
+.lab-card p{margin:0;color:var(--text-dim);font-size:.85rem;line-height:1.5;}
+.lab-card.navy p{color:rgba(245,240,232,.8);}
+.lab-go{margin-top:auto;padding-top:8px;font-weight:800;font-size:.82rem;color:var(--accent2);}
+.lab-card.navy .lab-go{color:#E4C878;}
+.lab-cta{background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center;}
+@media(max-width:700px){.lab-cta{grid-template-columns:1fr;}}
+.lab-cta h3{font-family:"EB Garamond",Georgia,serif;font-size:1.5rem;color:#fff;margin:2px 0 4px;}
+.lab-cta p{margin:0;font-size:.84rem;color:rgba(245,240,232,.8);}
+.lab-cta form{display:flex;gap:8px;flex-wrap:wrap;}
+.lab-cta input{flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:10px 12px;background:#fff;color:var(--text);}
+.lab-cta button{background:var(--accent);color:var(--navy-deep);border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer;}
 </style>
 </head>
 <body>
 <nav id="nav"></nav>
-<main class="scoreboard-shell">
-  <section class="score-hero">
-    <p class="eyebrow">Every tool. One place.</p>
+<main class="lab-shell">
+  <header class="lab-hero">
+    <p class="eyebrow">Leo Research Suite &middot; NFL</p>
     <h1>The NFL Lab</h1>
-    <p class="subtitle">The research behind the picks: the daily brief, player projections, the injury board, team ratings, and the model read on every game.</p>
-    <div class="score-hero-chips"><span class="hero-chip">&#129514; Six tools</span><span class="hero-chip">&#128200; Live data</span><span class="hero-chip">&#127944; Full slate</span></div>
-  </section>
+    <p class="subtitle">Every model board, prop workbench, referee crew trend, and team power tool behind Leo&rsquo;s weekly NFL card.</p>
+  </header>
   <section class="lab-grid">
-    <a class="lab-card" href="/nfl/tools/model-tuner/"><span class="lab-icon">&#127899;</span>
-      <h3>Model Tuner</h3><p>Change Leo&rsquo;s settings and watch every projection rebuilt from its frozen pre-kickoff inputs and regraded against what actually happened, week by week.</p>
-      <span class="lab-go">Open the tuner &rarr;</span></a>
-    <a class="lab-card" href="/nfl/member-brief/"><span class="lab-icon">&#128240;</span>
-      <h3>Daily Member Brief</h3><p>The whole card in one read: market lean, spread, total and the player projections that matter for every game.</p>
-      <span class="lab-go">Open the brief &rarr;</span></a>
-    <a class="lab-card" href="/nfl/tools/player-props/"><span class="lab-icon">&#127945;</span>
-      <h3>Player Props</h3><p>Passing, rushing and receiving yard projections plus anytime touchdown probabilities, opponent adjusted.</p>
-      <span class="lab-go">Open player props &rarr;</span></a>
-    <a class="lab-card" href="/nfl/tools/injury-tracker/"><span class="lab-icon">&#129517;</span>
-      <h3>Injury Tracker</h3><p>Official league injury reports by team with designation, injury and practice participation.</p>
-      <span class="lab-go">Open the tracker &rarr;</span></a>
-    <a class="lab-card" href="/nfl/stats/"><span class="lab-icon">&#128202;</span>
-      <h3>Team Ratings</h3><p>All 32 teams ranked by point-margin power rating with scoring and yardage on both sides of the ball.</p>
-      <span class="lab-go">Open team ratings &rarr;</span></a>
-    <a class="lab-card" href="/nfl/previews/"><span class="lab-icon">&#127919;</span>
-      <h3>Picks and Model Reads</h3><p>The model against the market, game by game, with a transparent edge and an honest pass when there is not one.</p>
-      <span class="lab-go">Open picks &rarr;</span></a>
-    <a class="lab-card" href="/nfl/results/"><span class="lab-icon">&#128221;</span>
-      <h3>Leo&rsquo;s record</h3><p>Every call Leo made, graded against what actually happened, with a running record by market and week.</p>
-      <span class="lab-go">Open results &rarr;</span></a>
+    <a class="lab-card navy" href="/nfl/anytime-touchdowns/"><span class="lab-tag">Official Prop Calls</span><h2>Anytime Touchdowns</h2><p>Inside-10 red-zone usage, recency EWMA, and Leo&rsquo;s top 3 official game-day TD scorers graded live.</p><span class="lab-go">Open TD board &rarr;</span></a>
+    <a class="lab-card navy" href="/nfl/receiving-yards/"><span class="lab-tag">Official Prop Calls</span><h2>WR1 &amp; WR2 Receiving Yards</h2><p>Volume-weighted target share and air-yards projections targeting 10&ndash;30 yd edges vs. book lines.</p><span class="lab-go">Open WR yards board &rarr;</span></a>
+    <a class="lab-card" href="/nfl/referees/"><span class="lab-tag">2023&ndash;2026 Dataset</span><h2>NFL Referee ATS Trends</h2><p>Every active head official&rsquo;s Home ATS and Home ML record since 2023 &mdash; plus this week&rsquo;s crew assignments.</p><span class="lab-go">Inspect referee crews &rarr;</span></a>
+    <a class="lab-card" href="/nfl/teams/"><span class="lab-tag">All 32 Teams</span><h2>Team Edge Explorer</h2><p>Sortable power ratings, QB/Off/Def splits, real standings vs. model rank, and live market edges.</p><span class="lab-go">Explore 32 teams &rarr;</span></a>
+    <a class="lab-card" href="/nfl/tools/player-props/"><span class="lab-tag">Full Workbench</span><h2>NFL Player Props Workbench</h2><p>Passing, rushing, and receiving projections for every skill player on the slate, opponent adjusted.</p><span class="lab-go">Open workbench &rarr;</span></a>
+    <a class="lab-card" href="/nfl/tools/injury-tracker/"><span class="lab-tag">Live Status</span><h2>NFL Injury Tracker</h2><p>Official practice participation and game designations by team showing who Leo accounts for.</p><span class="lab-go">Open injury board &rarr;</span></a>
+    <a class="lab-card" href="/no-vig-odds-calculator-guide/"><span class="lab-tag">Interactive Tool</span><h2>No-Vig &amp; Fair Odds Calculator</h2><p>Remove sportsbook hold from any two-way line and calculate exact expected value against Leo&rsquo;s probability.</p><span class="lab-go">Launch calculator &rarr;</span></a>
+    <a class="lab-card" href="/nfl/tools/model-tuner/"><span class="lab-tag">Sandbox</span><h2>NFL Model Tuner</h2><p>Adjust model parameters and re-grade Leo&rsquo;s historical frozen pre-kickoff reads week by week.</p><span class="lab-go">Open tuner &rarr;</span></a>
+    <a class="lab-card" href="/nfl/results/"><span class="lab-tag">Public Audit</span><h2>Graded NFL Results</h2><p>Every moneyline, spread, TD, and WR receiving yards call graded transparently with miss diagnostics.</p><span class="lab-go">View scorecard &rarr;</span></a>
+  </section>
+  <section class="lab-cta" aria-label="Morning Edge Email">
+    <div>
+      <div class="lab-tag" style="color:#E4C878">Free Morning Edge Email</div>
+      <h3>Get Leo&rsquo;s Official NFL Calls Before Kickoff</h3>
+      <p>Top 3 Anytime TDs, WR Receiving Yards calls, and biggest model edges sent free before lines move.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox.">
+      <input type="hidden" name="bot-field">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address">
+      <button type="submit">Send Free Card</button>
+    </form>
   </section>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script>
-<script>
-renderNav("/articles/"); renderFooter();
-
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-async function tryJson(u){try{const r=await fetch(u,{cache:"no-store"});return r.ok?await r.json():null;}catch(e){return null;}}
-async function loadFirst(base){
-  for(const u of ["/data/nfl/"+base+"-"+iso(new Date())+".json",
-                  "/data/nfl/"+base+"-"+iso(new Date(Date.now()+864e5))+".json",
-                  "/data/nfl/"+base+"-today.json"]){
-    const j=await tryJson(u); if(Array.isArray(j)&&j.length) return j;
-  }
-  return null;
-}
-function logo(t){return '<img src="/img/nfl/'+encodeURIComponent(t)+'.png" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';}
-
-</script>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/nfl/tools/"); renderFooter();</script>
 </body>
 </html>

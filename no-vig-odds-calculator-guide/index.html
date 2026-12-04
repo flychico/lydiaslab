@@ -12,19 +12,19 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>No-Vig Odds Calculator Guide: How to Strip the Vig from MLB Lines | Leo</title>
+<title>Free No-Vig Odds &amp; EV Calculator (NFL, NBA, MLB) | Leo</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
-<meta property="og:title" content="No-Vig Odds Calculator Guide: How to Strip the Vig from MLB Lines | Leo">
-<meta property="og:description" content="How to calculate no-vig (fair) odds from any MLB moneyline, total, or run line, with worked examples and formulas — plus a free live calculator.">
+<meta property="og:title" content="Free No-Vig Odds &amp; EV Calculator (NFL, NBA, MLB) | Leo">
+<meta property="og:description" content="Strip the sportsbook vig from any NFL, NBA, or MLB moneyline, spread, total, or player prop. Instant no-vig fair odds, hold percentage, and model +EV calculator.">
 <meta property="og:url" content="https://ndhorizon.com/no-vig-odds-calculator-guide/">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="No-Vig Odds Calculator Guide: How to Strip the Vig from MLB Lines | Leo">
-<meta name="twitter:description" content="How to calculate no-vig (fair) odds from any MLB moneyline, total, or run line, with worked examples and formulas — plus a free live calculator.">
+<meta name="twitter:title" content="Free No-Vig Odds &amp; EV Calculator (NFL, NBA, MLB) | Leo">
+<meta name="twitter:description" content="Strip the sportsbook vig from any NFL, NBA, or MLB moneyline, spread, total, or player prop. Instant no-vig fair odds, hold percentage, and model +EV calculator.">
 <meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 
-<meta name="description" content="How to calculate no-vig (fair) odds from any MLB moneyline, total, or run line, with worked examples and formulas — plus a free live calculator.">
+<meta name="description" content="Free no-vig fair odds and expected value (+EV) calculator for NFL, NBA, and MLB betting lines. Remove sportsbook juice from moneylines, spreads, totals, and props.">
 <link rel="canonical" href="https://ndhorizon.com/no-vig-odds-calculator-guide/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
@@ -32,13 +32,24 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "No-Vig Odds Calculator Guide: How to Strip the Vig from MLB Lines",
-  "description": "How to calculate no-vig (fair) odds from any MLB moneyline, total, or run line, with worked examples and formulas — plus a free live calculator.",
+  "headline": "Free No-Vig Odds & EV Calculator (NFL, NBA, MLB)",
+  "description": "How to calculate no-vig (fair) odds, sportsbook hold, and expected value (+EV) from any NFL, NBA, or MLB moneyline, spread, total, or player prop.",
   "author": { "@type": "Organization", "name": "Leo" },
   "publisher": { "@type": "Organization", "name": "Leo" },
   "datePublished": "2026-07-06",
-  "dateModified": "2026-07-06",
+  "dateModified": "2026-12-03",
   "mainEntityOfPage": "https://ndhorizon.com/no-vig-odds-calculator-guide/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Leo No-Vig Fair Odds & EV Calculator",
+  "url": "https://ndhorizon.com/no-vig-odds-calculator-guide/",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
 }
 </script>
 <script type="application/ld+json">
@@ -48,105 +59,300 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What does 'no-vig' mean?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No-vig (also called 'fair odds' or 'de-vigged') means the sportsbook's built-in profit margin has been mathematically removed from a price, leaving the market's true implied probability for each outcome." }
+      "name": "What does 'no-vig' mean in sports betting?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No-vig (also called 'fair odds' or 'de-vigged odds') means the sportsbook's built-in profit margin (vig or juice) has been mathematically removed from a betting line, leaving the market's true implied probability for each outcome." }
     },
     {
       "@type": "Question",
-      "name": "Why don't both sides of a moneyline add up to 100%?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Because the book builds in a margin (the vig, or juice) on both sides of the bet. Adding the implied probabilities of both outcomes on a two-way market will almost always total slightly more than 100% — commonly 102% to 105% for MLB moneylines — and that excess is the book's edge, not a reflection of the true probabilities." }
+      "name": "Why don't both sides of a moneyline or spread add up to 100%?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sportsbooks build margin into both sides of a two-way market. Adding the raw implied probabilities of both sides almost always totals more than 100% — typically 104.5% on a standard -110/-110 NFL spread or 106%–109% on player props. The excess above 100% is the sportsbook's hold (vig)." }
     },
     {
       "@type": "Question",
-      "name": "How much vig does a typical MLB moneyline carry?",
-      "acceptedAnswer": { "@type": "Answer", "text": "It varies by book and by how lopsided the game is, but MLB moneylines commonly run 2% to 5% total vig, with lines on heavy favorites (very short prices) tending to carry more vig than close games." }
+      "name": "How much vig is normal on NFL, NBA, and MLB lines?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Mainline NFL and NBA spreads and totals at -110/-110 carry 4.55% hold (4.76% overround). Sharp MLB moneylines often sit between 2% and 4.5% hold, while player props and alternate lines frequently carry 6% to 10%+ hold, making de-vigging essential before calling a bet +EV." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate Expected Value (+EV) from no-vig fair probability?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Expected value compares your true win probability (from a sharp book's no-vig line or a predictive model like Leo) against the payout of the listed odds: EV% = (Win Probability × Profit per $1) − (Loss Probability × $1). Any positive result means the bet beats the price over a large sample." }
     }
   ]
 }
 </script>
+<style>
+.nv-shell{background:#FFFDF9;border:1px solid #E5DEC9;border-top:3px solid #C9A84C;border-radius:16px;padding:22px 24px;margin:20px 0 28px;box-shadow:0 8px 26px rgba(42,38,32,.07)}
+.nv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.nv-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14;margin:0 0 3px}
+.nv-title{font-family:'EB Garamond',Georgia,serif;font-size:1.65rem;font-weight:600;color:#1A2535;margin:0;line-height:1.15}
+.nv-presets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.nv-preset{background:#F5F0E8;color:#1A2535;border:1px solid #DFD6C3;border-radius:999px;padding:5px 11px;font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s}
+.nv-preset:hover,.nv-preset.active{background:#1A2535;color:#F5F0E8;border-color:#1A2535}
+.nv-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.nv-field{display:flex;flex-direction:column;gap:4px}
+.nv-field label{font-size:.73rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#5B5449}
+.nv-field input{background:#fff;border:1.5px solid #D8CEB8;border-radius:10px;padding:10px 12px;font-size:1rem;font-weight:700;color:#1A2535;width:100%;box-sizing:border-box}
+.nv-field input:focus{outline:none;border-color:#1A2535;box-shadow:0 0 0 3px rgba(201,168,76,.22)}
+.nv-field small{font-size:.72rem;color:#6E6659}
+.nv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.nv-kpi{background:#F8F4EC;border:1px solid #E5DEC9;border-radius:12px;padding:12px 14px}
+.nv-kpi.dark{background:#1A2535;border-color:#1A2535;color:#F5F0E8}
+.nv-kpi-label{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#7A5D14;margin-bottom:3px}
+.nv-kpi.dark .nv-kpi-label{color:#E4C878}
+.nv-kpi-val{font-family:'EB Garamond',Georgia,serif;font-size:1.55rem;font-weight:700;color:#1A2535;line-height:1.1}
+.nv-kpi.dark .nv-kpi-val{color:#fff}
+.nv-kpi-sub{font-size:.74rem;color:#5B5449;margin-top:3px}
+.nv-kpi.dark .nv-kpi-sub{color:rgba(245,240,232,.78)}
+.nv-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;margin-left:6px}
+.nv-pill.good{background:#E3F5EA;color:#166534}
+.nv-pill.mid{background:#FEF3D6;color:#7A5D14}
+.nv-pill.heavy{background:#FCE8E6;color:#991B1B}
+.nv-table-wrap{overflow-x:auto;border:1px solid #E5DEC9;border-radius:12px;background:#fff}
+.nv-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+.nv-table th{background:#F5F0E8;color:#5B5449;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:9px 12px;text-align:left;border-bottom:1px solid #E5DEC9}
+.nv-table td{padding:10px 12px;border-bottom:1px solid #EFEAE0;color:#1A2535}
+.nv-table tr:last-child td{border-bottom:0}
+.nv-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.nv-ev-banner{margin-top:14px;border-radius:12px;padding:12px 15px;font-size:.86rem;line-height:1.45;border:1px solid #E5DEC9;background:#F8F4EC;color:#1A2535}
+.nv-ev-banner.pos{background:#EEF9F1;border-color:#B7E4C7;color:#14532D}
+.nv-ev-banner.neg{background:#FDF2F2;border-color:#F5C2C7;color:#7F1D1D}
+@media (max-width:680px){
+  .nv-shell{padding:16px}
+  .nv-inputs,.nv-kpis{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <nav id="nav"></nav>
 <main>
 <article class="post">
-  <p class="eyebrow">Guide · Fundamentals</p>
-  <h1>No-Vig Odds Calculator Guide</h1>
-  <p class="subtitle">Every betting line has the book's margin baked in. Here's exactly how to strip it out and see the market's real, fair probability — with the formulas and worked examples.</p>
+  <p class="eyebrow">Free Tool &middot; NFL &middot; NBA &middot; MLB</p>
+  <h1>No-Vig Fair Odds &amp; EV Calculator</h1>
+  <p class="subtitle">Every sportsbook line has margin baked in. Strip the vig from any NFL spread, NBA moneyline, MLB run line, or player prop in seconds — and check whether your model probability is genuinely +EV.</p>
 
-<div class="card" style="margin:18px 0;border:2px solid var(--accent2)">
-  <h2 style="margin-top:0">Try it live</h2>
-  <p class="dim small">Enter both sides' American odds — the math below updates as you read.</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px">
-    <div><label class="dim small" for="nv-a">Side A odds</label><input type="number" id="nv-a" value="-150" oninput="nvCalc()"></div>
-    <div><label class="dim small" for="nv-b">Side B odds</label><input type="number" id="nv-b" value="+130" oninput="nvCalc()"></div>
+<section class="nv-shell" aria-label="Interactive No-Vig and Expected Value Calculator">
+  <div class="nv-top">
+    <div>
+      <p class="nv-eyebrow">Live Calculator &middot; Proportional De-Vig + EV</p>
+      <h2 class="nv-title">Strip the Vig &amp; Measure Your Edge</h2>
+    </div>
+    <span style="font-size:.76rem;color:#6E6659">Updates instantly &middot; American odds (e.g. -110, +135)</span>
   </div>
-  <div id="nv-out" style="margin-top:12px"></div>
-</div>
+
+  <div class="nv-presets" role="group" aria-label="Common sportsbook line presets">
+    <button type="button" class="nv-preset" data-a="-110" data-b="-110" data-m="55">NFL/NBA Spread (-110 / -110)</button>
+    <button type="button" class="nv-preset active" data-a="-150" data-b="130" data-m="62">Moneyline Fav (-150 / +130)</button>
+    <button type="button" class="nv-preset" data-a="-125" data-b="-105" data-m="58">Split Juice (-125 / -105)</button>
+    <button type="button" class="nv-preset" data-a="-220" data-b="185" data-m="70">Heavy Favorite (-220 / +185)</button>
+    <button type="button" class="nv-preset" data-a="-115" data-b="-115" data-m="57">Player Prop (-115 / -115)</button>
+  </div>
+
+  <div class="nv-inputs">
+    <div class="nv-field">
+      <label for="nv-a">Side A Odds (American)</label>
+      <input type="number" id="nv-a" value="-150" step="1" oninput="nvCalc()">
+      <small>Favorite or Over (e.g. -150, -110)</small>
+    </div>
+    <div class="nv-field">
+      <label for="nv-b">Side B Odds (American)</label>
+      <input type="number" id="nv-b" value="130" step="1" oninput="nvCalc()">
+      <small>Underdog or Under (e.g. +130, -110)</small>
+    </div>
+    <div class="nv-field">
+      <label for="nv-model">Your / Leo Win % (Side A)</label>
+      <input type="number" id="nv-model" value="62" min="1" max="99" step="0.1" placeholder="Optional (e.g. 62)" oninput="nvCalc()">
+      <small>Optional: calculates Edge % &amp; +EV</small>
+    </div>
+  </div>
+
+  <div id="nv-out"></div>
+</section>
+
 <script>
-function nvImp(am){ am=Number(am); if(!isFinite(am)||am===0) return null; return am>0 ? 100/(am+100) : Math.abs(am)/(Math.abs(am)+100); }
-function nvAm(p){ return p>=0.5 ? "-"+Math.round(100*p/(1-p)) : "+"+Math.round(100*(1-p)/p); }
-function nvCalc(){
-  const a=nvImp(document.getElementById("nv-a").value), b=nvImp(document.getElementById("nv-b").value);
-  const out=document.getElementById("nv-out");
-  if(a===null||b===null){ out.innerHTML='<span class="dim">Enter both prices (e.g. -150 and +130).</span>'; return; }
-  const total=a+b, vig=(total-1)*100, fa=a/total, fb=b/total;
-  out.innerHTML=`<table style="max-width:460px"><thead><tr><th></th><th class="num">Implied</th><th class="num">Fair (no-vig)</th><th class="num">Fair odds</th></tr></thead>
-  <tbody><tr><td>Side A</td><td class="num">${(a*100).toFixed(1)}%</td><td class="num"><b>${(fa*100).toFixed(1)}%</b></td><td class="num">${nvAm(fa)}</td></tr>
-  <tr><td>Side B</td><td class="num">${(b*100).toFixed(1)}%</td><td class="num"><b>${(fb*100).toFixed(1)}%</b></td><td class="num">${nvAm(fb)}</td></tr></tbody></table>
-  <p class="small" style="margin-top:8px">Combined implied probability: <b>${(total*100).toFixed(1)}%</b> — the extra <b>${vig.toFixed(1)}%</b> above 100% is the book's vig. Your edge only exists when your true probability beats the <b>fair</b> number, not the listed one.</p>`;
+function nvImp(am){
+  am = Number(am);
+  if (!isFinite(am) || am === 0 || (am > -100 && am < 100)) return null;
+  return am > 0 ? 100 / (am + 100) : Math.abs(am) / (Math.abs(am) + 100);
 }
+function nvDec(am){
+  am = Number(am);
+  return am > 0 ? 1 + am / 100 : 1 + 100 / Math.abs(am);
+}
+function nvAm(p){
+  if (p <= 0 || p >= 1) return "—";
+  return p >= 0.5 ? "-" + Math.round(100 * p / (1 - p)) : "+" + Math.round(100 * (1 - p) / p);
+}
+function nvFmtAm(n){
+  n = Number(n);
+  return n > 0 ? "+" + n : String(n);
+}
+function nvCalc(){
+  const rawA = document.getElementById("nv-a").value;
+  const rawB = document.getElementById("nv-b").value;
+  const rawM = document.getElementById("nv-model").value;
+  const a = nvImp(rawA), b = nvImp(rawB);
+  const out = document.getElementById("nv-out");
+  if (a === null || b === null) {
+    out.innerHTML = '<div class="nv-ev-banner">Enter valid American odds of <b>+100 or higher</b>, or <b>-100 or lower</b> for both sides (e.g. -110 and -110, or -150 and +130).</div>';
+    return;
+  }
+  const total = a + b;
+  const overround = (total - 1) * 100;
+  const hold = (1 - 1 / total) * 100;
+  const fa = a / total, fb = b / total;
+  const decA = nvDec(rawA), decB = nvDec(rawB);
+  const fairDecA = 1 / fa, fairDecB = 1 / fb;
+
+  const holdBadge = hold < 3.6
+    ? '<span class="nv-pill good">Sharp</span>'
+    : hold <= 5.5
+      ? '<span class="nv-pill mid">Standard</span>'
+      : '<span class="nv-pill heavy">High Vig</span>';
+
+  let kpi3Label = "Side A Fair Price";
+  let kpi3Val = nvAm(fa);
+  let kpi3Sub = (fa * 100).toFixed(1) + "% no-vig break-even";
+  let evBanner = `<div class="nv-ev-banner"><b>Combined implied probability: ${(total * 100).toFixed(2)}%</b> (${overround.toFixed(2)}% overround / ${hold.toFixed(2)}% book hold). Enter your model&rsquo;s win % for Side A above to calculate exact Expected Value (+EV%) and Half-Kelly stake sizing.</div>`;
+
+  const mVal = parseFloat(rawM);
+  if (rawM !== "" && isFinite(mVal) && mVal > 0 && mVal < 100) {
+    const mp = mVal / 100;
+    const edgeVsFair = (mp - fa) * 100;
+    const profitPerDollar = decA - 1;
+    const evPct = (mp * profitPerDollar - (1 - mp)) * 100;
+    const kellyFull = (mp * decA - 1) / (decA - 1);
+    const halfKelly = Math.max(0, kellyFull * 0.5 * 100);
+    kpi3Label = "Side A Expected Value";
+    kpi3Val = (evPct >= 0 ? "+" : "") + evPct.toFixed(2) + "%";
+    kpi3Sub = (edgeVsFair >= 0 ? "+" : "") + edgeVsFair.toFixed(1) + "% vs fair (" + (fa * 100).toFixed(1) + "%)";
+
+    const evDollars = evPct.toFixed(2);
+    if (evPct > 0) {
+      evBanner = `<div class="nv-ev-banner pos"><b>+EV Play on Side A (${nvFmtAm(rawA)}):</b> At a <b>${mVal.toFixed(1)}%</b> true win probability vs. the <b>${(fa * 100).toFixed(1)}%</b> fair market line, you hold a <b>+${edgeVsFair.toFixed(1)} pp edge</b> and <b>+${evPct.toFixed(2)}% EV</b> (+$${evDollars} expected profit per $100 staked). Half-Kelly sizing: <b>${halfKelly.toFixed(2)}%</b> of bankroll.</div>`;
+    } else {
+      evBanner = `<div class="nv-ev-banner neg"><b>Negative EV on Side A (${nvFmtAm(rawA)}):</b> At a <b>${mVal.toFixed(1)}%</b> true win probability, the vig outweighs your edge (<b>${evPct.toFixed(2)}% EV</b>, or ${evDollars >= 0 ? "+$" : "-$"}${Math.abs(Number(evDollars)).toFixed(2)} per $100 staked). You need at least <b>${(a * 100).toFixed(1)}%</b> true win probability just to break even on ${nvFmtAm(rawA)}.</div>`;
+    }
+  }
+
+  out.innerHTML = `
+    <div class="nv-kpis">
+      <div class="nv-kpi">
+        <div class="nv-kpi-label">Sportsbook Hold (Vig)</div>
+        <div class="nv-kpi-val">${hold.toFixed(2)}% ${holdBadge}</div>
+        <div class="nv-kpi-sub">Market sum: ${(total * 100).toFixed(2)}% (+${overround.toFixed(2)}% juice)</div>
+      </div>
+      <div class="nv-kpi">
+        <div class="nv-kpi-label">No-Vig Fair Split</div>
+        <div class="nv-kpi-val">${(fa * 100).toFixed(1)}% / ${(fb * 100).toFixed(1)}%</div>
+        <div class="nv-kpi-sub">Fair odds: ${nvAm(fa)} / ${nvAm(fb)}</div>
+      </div>
+      <div class="nv-kpi dark">
+        <div class="nv-kpi-label">${kpi3Label}</div>
+        <div class="nv-kpi-val">${kpi3Val}</div>
+        <div class="nv-kpi-sub">${kpi3Sub}</div>
+      </div>
+    </div>
+    <div class="nv-table-wrap">
+      <table class="nv-table">
+        <thead>
+          <tr>
+            <th>Outcome</th>
+            <th class="num">Listed Odds</th>
+            <th class="num">Raw Implied</th>
+            <th class="num">No-Vig Fair %</th>
+            <th class="num">Fair American</th>
+            <th class="num">Fair Decimal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Side A</b></td>
+            <td class="num">${nvFmtAm(rawA)}</td>
+            <td class="num">${(a * 100).toFixed(2)}%</td>
+            <td class="num"><b>${(fa * 100).toFixed(2)}%</b></td>
+            <td class="num"><b>${nvAm(fa)}</b></td>
+            <td class="num">${fairDecA.toFixed(3)}</td>
+          </tr>
+          <tr>
+            <td><b>Side B</b></td>
+            <td class="num">${nvFmtAm(rawB)}</td>
+            <td class="num">${(b * 100).toFixed(2)}%</td>
+            <td class="num"><b>${(fb * 100).toFixed(2)}%</b></td>
+            <td class="num"><b>${nvAm(fb)}</b></td>
+            <td class="num">${fairDecB.toFixed(3)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    ${evBanner}
+  `;
+}
+
+document.querySelectorAll(".nv-preset").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nv-preset").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("nv-a").value = btn.dataset.a;
+    document.getElementById("nv-b").value = btn.dataset.b;
+    document.getElementById("nv-model").value = btn.dataset.m || "";
+    nvCalc();
+  });
+});
 nvCalc();
 </script>
 
-
-  <h2>What "the vig" actually is</h2>
-  <p>Sportsbooks don't set prices to reflect true 50/50 probability on an even game — they set prices so that both sides of the bet, added together, total more than 100%. That extra percentage is the vig (also called juice or the overround), and it's how the book makes money regardless of who wins. A "pick'em" game priced at -110 / -110 isn't really a 50/50 proposition to the book — implied probability on each side is 52.4%, which sums to 104.8%. The extra 4.8% is margin.</p>
+  <h2>What &ldquo;the vig&rdquo; actually is</h2>
+  <p>Sportsbooks don&rsquo;t set prices to reflect true 50/50 probability on an even game — they set prices so that both sides of the bet, added together, total more than 100%. That extra percentage is the vig (also called juice or overround), and it&rsquo;s how the book makes money regardless of who wins. A standard NFL or NBA spread priced at -110 / -110 implies 52.38% on each side, summing to 104.76% — a 4.55% sportsbook hold.</p>
 
   <h2>The implied probability formula</h2>
-  <p>Before you can remove the vig, you need to convert American odds into implied probability:</p>
-  <p><b>Negative odds</b> (favorite): implied probability = |odds| ÷ (|odds| + 100)<br>Example: -150 → 150 ÷ 250 = 60.0%</p>
-  <p><b>Positive odds</b> (underdog): implied probability = 100 ÷ (odds + 100)<br>Example: +130 → 100 ÷ 230 = 43.5%</p>
+  <p>Before you can remove the vig, convert American odds into raw implied probability:</p>
+  <p><b>Negative odds</b> (favorite): implied probability = |odds| &divide; (|odds| + 100)<br>Example: -150 &rarr; 150 &divide; 250 = 60.0%</p>
+  <p><b>Positive odds</b> (underdog): implied probability = 100 &divide; (odds + 100)<br>Example: +130 &rarr; 100 &divide; 230 = 43.48%</p>
 
   <h2>The no-vig (de-vigged) formula</h2>
-  <p>Once you have implied probability for both sides of a two-way market, dividing each side by the sum of both removes the vig proportionally:</p>
-  <p><code>fair probability (side A) = implied(A) ÷ (implied(A) + implied(B))</code></p>
-  <p>This is the same method used throughout Leo's own model and the live <a href="/tools/">Value Tools</a> calculator, and it's the standard approach used across the sports betting analytics community — it assumes the book distributes its margin roughly proportionally across both sides, which is a reasonable approximation for liquid two-way MLB markets.</p>
+  <p>Once you have raw implied probability for both sides of a two-way market, dividing each side by the sum of both removes the vig proportionally:</p>
+  <p><code>fair probability (side A) = implied(A) &divide; (implied(A) + implied(B))</code></p>
+  <p>This is the exact method used across Leo&rsquo;s <a href="/nfl/week/">NFL model</a>, <a href="/nba/previews/">NBA model</a>, and <a href="/tools/">MLB Value Tools</a>. Proportional de-vigging is the industry baseline for liquid two-way markets across football, basketball, and baseball.</p>
 
   <h2>A full worked example</h2>
-  <p>Take a real-looking MLB moneyline: Team A -140, Team B +120.</p>
-  <p>Step 1 — implied probability: Team A = 140 ÷ 240 = 58.3%. Team B = 100 ÷ 220 = 45.5%.</p>
-  <p>Step 2 — sum: 58.3% + 45.5% = 103.8%. That's 3.8 percentage points of vig.</p>
-  <p>Step 3 — de-vig: Team A fair = 58.3 ÷ 103.8 = 56.2%. Team B fair = 45.5 ÷ 103.8 = 43.8%. Notice these now sum to exactly 100%, as a true probability pair should.</p>
-  <p>That 56.2% is the market's actual, fair-value opinion on Team A — not the 58.3% the raw price suggested. Any model comparison should always be made against this de-vigged number, never the raw implied probability, or you'll systematically understate how much edge you actually need to have.</p>
+  <p>Take a typical NFL or NBA moneyline: Team A -140, Team B +120.</p>
+  <p>Step 1 — raw implied probability: Team A = 140 &divide; 240 = 58.33%. Team B = 100 &divide; 220 = 45.45%.</p>
+  <p>Step 2 — sum: 58.33% + 45.45% = 103.79%. That&rsquo;s 3.79% overround (3.65% book hold).</p>
+  <p>Step 3 — de-vig: Team A fair = 58.33 &divide; 103.79 = 56.20% (fair odds -128). Team B fair = 45.45 &divide; 103.79 = 43.80% (fair odds +128). Notice these sum to exactly 100.0%.</p>
+  <p>That 56.2% is the market&rsquo;s real consensus opinion on Team A — not the 58.3% the listed price suggested. Comparing your projection to the de-vigged line shows true model edge, while comparing your projection to the listed odds gives your actual Expected Value (+EV%).</p>
 
-  <h2>No-vig for totals and run lines</h2>
-  <p>The same math applies to Over/Under totals (Over vs. Under) and run lines (favorite -1.5 vs. underdog +1.5) — any two-way market works identically. See <a href="/mlb-run-line-vs-moneyline/">run line vs. moneyline</a> for how those two markets relate to each other and why a bettor's view on one constrains what they can logically believe about the other.</p>
+  <h2>No-vig across spreads, totals, and player props</h2>
+  <p>The same math applies to every two-way market: NFL point spreads (-3.5 vs. +3.5), Over/Under totals, NBA player prop Overs/Unders, and MLB run lines. Player props in particular often carry 6% to 9% hold (for example -120 / -115), which is why Leo strips the vig before publishing official calls on <a href="/nfl/receiving-yards/">NFL WR Receiving Yards</a>, <a href="/nfl/td-picks/">NFL Anytime TD</a>, and <a href="/nba/tools/player-props/">NBA Player Props</a>.</p>
 
   <h2>Why this number matters more than the raw price</h2>
-  <p>No-vig probability is the honest baseline for measuring <a href="/mlb-betting-edge-explained/">edge</a>: your model's probability minus the market's fair probability. Comparing your number to the raw (vig-included) price will make almost every bet look better than it really is, since the vig is working against you on both sides. Always de-vig first.</p>
+  <p>No-vig probability is the honest baseline for measuring <a href="/mlb-betting-edge-explained/">betting edge</a>: your model&rsquo;s probability minus the market&rsquo;s fair probability. Even if you like a team to win 54% of the time, betting them at -130 (56.5% break-even) is still negative expected value. De-vigging separates real edges from overpriced favorites.</p>
 
-  <div class="lead-box" style="border-color:var(--accent2)">
-    <h3 style="margin:0 0 4px">Skip the manual math</h3>
-    <p class="dim small" style="margin:0">The live Value Tools page converts odds formats, strips the vig, and calculates expected value and Kelly stake sizing automatically.</p>
-    <p style="margin-top:10px"><a class="btn" href="/tools/">Open the calculator →</a> <a class="btn blue" href="/membership/">Join Leo from $10 →</a></p>
+  <div class="lead-box" style="border-color:#C9A84C;background:#FFFDF9">
+    <h3 style="margin:0 0 4px">See Leo&rsquo;s de-vigged edges live</h3>
+    <p class="dim small" style="margin:0">Every Leo game card strips the vig from live market odds and shows exact model-vs-market edge on NFL, NBA, and MLB slates.</p>
+    <p style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/nfl/week/">NFL Week Card &rarr;</a> <a class="btn" href="/nba/previews/">NBA Tonight &rarr;</a> <a class="btn blue" href="/membership/">Join Leo from $10 &rarr;</a></p>
   </div>
 
   <h2>Frequently asked questions</h2>
-  <h3>What does "no-vig" mean?</h3>
-  <p>No-vig (also called "fair odds" or "de-vigged") means the sportsbook's built-in profit margin has been mathematically removed from a price, leaving the market's true implied probability for each outcome.</p>
-  <h3>Why don't both sides of a moneyline add up to 100%?</h3>
-  <p>Because the book builds in a margin (the vig, or juice) on both sides of the bet. Adding the implied probabilities of both outcomes on a two-way market will almost always total slightly more than 100% — commonly 102% to 105% for MLB moneylines — and that excess is the book's edge, not a reflection of the true probabilities.</p>
-  <h3>How much vig does a typical MLB moneyline carry?</h3>
-  <p>It varies by book and by how lopsided the game is, but MLB moneylines commonly run 2% to 5% total vig, with lines on heavy favorites (very short prices) tending to carry more vig than close games.</p>
+  <h3>What does &ldquo;no-vig&rdquo; mean in sports betting?</h3>
+  <p>No-vig (also called &ldquo;fair odds&rdquo; or &ldquo;de-vigged odds&rdquo;) means the sportsbook&rsquo;s built-in profit margin has been mathematically removed from a price, leaving the market&rsquo;s true implied probability for each outcome.</p>
+  <h3>Why don&rsquo;t both sides of a moneyline or spread add up to 100%?</h3>
+  <p>Because the book builds margin (the vig, or juice) into both sides of the bet. Adding the implied probabilities of both outcomes on a two-way market will almost always total more than 100% — 104.8% on a standard -110 / -110 spread, and often 106%–109% on player props.</p>
+  <h3>How much vig is normal on NFL, NBA, and MLB lines?</h3>
+  <p>Mainline NFL and NBA spreads and totals at -110 / -110 carry 4.55% hold. Sharp MLB moneylines often sit between 2% and 4.5% hold, while player props and alternate markets regularly carry 6% to 10%+ hold.</p>
+  <h3>How do I calculate Expected Value (+EV) from no-vig fair probability?</h3>
+  <p>Expected value compares your true win probability against the payout of the listed odds: <code>EV% = (Win % &times; Profit per $1) &minus; (Loss % &times; $1)</code>. Plug your win probability into the calculator above to get exact +EV% and Half-Kelly stake sizing automatically.</p>
 
-  <p class="dim small" style="margin-top:24px">Related reading: <a href="/mlb-betting-edge-explained/">What is edge in MLB betting?</a> · <a href="/how-to-find-value-in-mlb-moneylines/">How to find value in MLB moneylines</a> · <a href="/mlb-run-line-vs-moneyline/">Run line vs. moneyline</a></p>
+  <p class="dim small" style="margin-top:24px">Related reading: <a href="/moneyline-vs-spread/">Moneyline vs. Point Spread</a> &middot; <a href="/what-a-win-probability-means/">What a win probability means</a> &middot; <a href="/how-nfl-point-spreads-work/">How NFL point spreads work</a> &middot; <a href="/nfl/referees/">NFL Referee ATS Trends</a></p>
 </article>
 
 <div class="notice warn" style="margin-top:28px">
   This page is for analysis and education. Nothing here is betting advice, and no model or stat guarantees a profit. Only bet what you can afford to lose. If gambling stops being fun, call 1-800-MY-RESET.
 </div>
+
+<!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Put This Edge to Work: Get Leo&rsquo;s Morning Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official NFL TD &amp; WR Receiving Yards calls, NBA Prop Cheat Sheet, and top model-vs-market edges sent free before lines move.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">Explore live boards: <a href="/nfl/week/" style="color:#E4C878;font-weight:700">NFL Week Card</a> &middot; <a href="/nba/previews/" style="color:#E4C878;font-weight:700">NBA Tonight</a> &middot; <a href="/nfl/teams/" style="color:#E4C878;font-weight:700">Team Edge Explorer</a> &middot; <a href="/nfl/referees/" style="color:#E4C878;font-weight:700">Referee ATS Trends</a></p></section><!--/leo-guide-cta-->
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/articles/"); renderFooter();</script>
+<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/no-vig-odds-calculator-guide/"); renderFooter();</script>
 
 </body>
 </html>

@@ -220,6 +220,11 @@ function buildHtml() {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
@@ -295,6 +300,19 @@ ${staticNav("nfl")}
   <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a></h2>
   ${callsHtml}
 
+  <section aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
+    <div>
+      <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
+      <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Official WR &amp; TD Calls Before Lines Move</div>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email as soon as lines lock. Every call graded publicly in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Sunday&rsquo;s official calls arrive before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="hidden" name="bot-field">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
+      <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer">Send Free Card</button>
+    </form>
+  </section>
+
   <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><a class="wk-link" href="/nfl/tools/player-props/" style="font-size:.86rem">All NFL Props Workbench &rarr;</a></h2>
   <div class="rc-controls">
     <input id="rec-q" type="search" placeholder="Search player, team, or matchup..." aria-label="Search WR receiving yards">
@@ -308,7 +326,7 @@ ${staticNav("nfl")}
     </table>
   </div>
 
-  <p class="small dim" style="margin-top:16px"><b>Method:</b> Projections use <code>leo-nflprop-v3</code> (volume-weighted empirical-Bayes shrunk yards per target, air-yards aDOT prior, rookie share shrinkage, and opponent pass-yards adjustment). Market lines and odds are used strictly for edge filtering and grading — never as model inputs. Official Calls freeze at the slate's first kickoff and are graded next morning at locked odds in <a href="/nfl/results/">NFL Results</a>.</p>
+  <p class="small dim" style="margin-top:16px"><b>Method:</b> Projections use <code>leo-nflprop-v3</code> (volume-weighted empirical-Bayes shrunk yards per target, air-yards aDOT prior, rookie share shrinkage, and opponent pass-yards adjustment). Explore <a href="/nfl/anytime-touchdowns/">Anytime TDs</a> &middot; <a href="/nfl/teams/">Team Edge Explorer</a> &middot; <a href="/nfl/referees/">Referee ATS Trends</a> &middot; <a href="/nfl/results/">NFL Results</a>.</p>
 </main>
 ${staticFooter()}
 <script src="/js/app.js"></script>

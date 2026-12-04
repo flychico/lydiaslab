@@ -143,16 +143,17 @@ function renderNav(active) {
       ]
     : [
         [prefix + "tools/player-props/", "Player Props Workbench"],
+        [prefix + "referees/", "Referee ATS Trends"],
+        [prefix + "tools/injury-tracker/", "Injury Tracker"],
         [prefix + "tools/model-tuner/", "Model Tuner"],
-        [prefix + "member-brief/", "Daily Member Brief"],
-        [prefix + "tools/injury-tracker/", "Injury Tracker"]
+        [prefix + "member-brief/", "Daily Member Brief"]
       ];
   const links = sport === "NBA" ? [
     [prefix + "scoreboard/", "Scoreboard"],
     [prefix + "previews/", "Picks", [
       [prefix + "previews/", "Tonight\u2019s picks"],
       [prefix + "predictions/", "Predictions by night"],
-      [prefix + "games/", "Every game"]
+      [prefix + "matchups/", "Matchups"]
     ]],
     [prefix + "tools/player-props/", "Props"],
     [prefix + "teams/", "Teams"],
@@ -176,10 +177,9 @@ function renderNav(active) {
   ] : [
     [prefix + "scoreboard/", "Scoreboard"],
     [prefix + "previews/", "Picks", [
-      [prefix + "previews/", "This week\u2019s picks"],
-      [prefix + "week/", "Week card"],
-      [prefix + "matchups/", "Matchups"],
-      [prefix + "games/", "Every game"]
+      [prefix + "week/", "This week\u2019s card"],
+      [prefix + "previews/", "Official picks & reads"],
+      [prefix + "matchups/", "Matchups"]
     ]],
     // Props dropdown (Lynold, 2026-12-03): puts both Official Prop Call markets + Workbench in one clean tab.
     [prefix + "anytime-touchdowns/", "Props", [
@@ -193,23 +193,20 @@ function renderNav(active) {
     [prefix + "results/", "Results"]
   ];
   
-  // "More" holds what Leo offers outside the three sports, the same on every
-  // sport's menu: the free workout planner (/gym/, launched 2026-11-11,
-  // HO-0053), the MLB game analysis archive and the data feed (launch plan day 9). Market Desk joins when it opens (HO-0050).
-  // The tab's own link goes to the home page's "Other tools from New Dawn Horizon" strip (#more).
-  links.push(["/#more", "More", [
-    ["/gym/", "Free workout planner"],
-    ["/articles/", "MLB game analysis"],
+  links.push(["/parlay/", "More", [
+    ["/parlay/", "Leo Parlay"],
+    ["/no-vig-odds-calculator-guide/", "No-Vig Odds Calculator"],
+    ["/nfl/referees/", "NFL Referee Trends"],
     ["/data-feed/", "Data feed"],
-    ["/parlay/", "Leo Parlay"]   // DEC-20261119-10
+    ["/articles/", "Betting guides"]
   ]]);
 
   // A page may report an old or more specific path than the tab it belongs to.
   const ALIASES = {};
   ALIASES[prefix + "picks/"] = prefix + "previews/";
   // Pages that live under a tab's drop menu light that tab.
-  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/tools/player-props/"] = "/nfl/anytime-touchdowns/"; }
-  if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; }
+  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/tools/player-props/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/referees/"] = "/nfl/tools/"; }
+  if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/matchups/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; ALIASES["/nba/players/"] = "/nba/tools/"; }
   if (sport === "MLB") { ALIASES["/mlb/matchups/"] = "/previews/"; ALIASES["/recaps/"] = "/results/"; }
   ALIASES["/articles/"] = null;
   ALIASES["/"] = null;

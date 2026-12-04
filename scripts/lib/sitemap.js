@@ -27,8 +27,40 @@ const SKIP = new Set([".git", ".github", "node_modules", "data", "scripts", "css
 const MLB_GAME = /^\/mlb\/[a-z0-9-]+-prediction-odds-(\d{4})-\d{2}-\d{2}(-game-\d)?\/$/;
 // MLB team pages too while the offseason flag exists (Lynold, 2026-11-25: "MLB team pages out until March").
 const MLB_TEAMS = /^\/mlb\/teams\/([a-z0-9-]+\/)?$/;
+// Thin JS-only shells, internal shadow views, and offseason MLB dead utility pages stay live for direct users
+// but stay out of sitemap.xml so Google's site-quality score and crawl budget focus on high-value content.
+const SITEMAP_EXCLUDE = new Set([
+  "/lab-v3/", "/odds/", "/mlb/previews/", "/scoreboard/",
+  "/member-brief/", "/mlb/member-brief/", "/nfl/member-brief/", "/nba/member-brief/",
+  "/previews/archive.html",
+  "/tools/bullpen-fatigue/", "/tools/pitcher-matchups/", "/tools/totals-projections/",
+  "/nfl/tools/model-tuner/", "/nba/tools/model-tuner/",
+]);
+const EVERGREEN_MATCHUP = /^\/(nfl|nba)\/matchups\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/;
+
+function evergreenIsStale(root, page, cutoff) {
+  const f = path.join(root, page.slice(1), "index.html");
+  if (!fs.existsSync(f)) return true;
+  const head = fs.readFileSync(f, "utf8").slice(0, 40000);
+  const startDates = [...head.matchAll(/"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})/g)].map(m => m[1]);
+  if (startDates.length) {
+    startDates.sort();
+    return startDates[startDates.length - 1] < cutoff;
+  }
+  const top = head.slice(0, 6000);
+  const metaDates = [...top.matchAll(/prediction-odds-(\d{4}-\d{2}-\d{2})/g)].map(m => m[1]);
+  if (!metaDates.length) return false;
+  metaDates.sort();
+  return metaDates[metaDates.length - 1] < cutoff;
+}
+
 function leftOut(root, page) {
+  if (SITEMAP_EXCLUDE.has(page)) return true;
   if (MLB_TEAMS.test(page) && fs.existsSync(path.join(root, "data", "mlb-offseason.json"))) return true;
+  if (EVERGREEN_MATCHUP.test(page)) {
+    const cutoff = new Date(Date.parse(etToday() + "T00:00:00Z") - STALE_DAYS * 864e5).toISOString().slice(0, 10);
+    if (evergreenIsStale(root, page, cutoff)) return true;
+  }
   const m = MLB_GAME.exec(page);
   if (!m) return false;
   if (fs.existsSync(path.join(root, "data", "mlb-offseason.json"))) return true;
