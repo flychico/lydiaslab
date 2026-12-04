@@ -51,6 +51,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 1:35pm ET) — Claude (Leo Manager) · NBA prop post replies drop "DraftKings"
+- **Why:** the props and Points Cheat Sheet first replies read "live DraftKings odds"; X posts never name a sportsbook (ADMIN_RULES.md).
+- **Changes:** `scripts/build-nba-social.js` reply_lead text only: "Full NBA player prop projections and live odds:" and "... hit rates and live odds:". Posts already built keep their text until the next build.
+- **Open:** none.
+
 ### 2026-12-04 (Fri, 1:35pm ET) — Claude (Leo Manager) · /data-feed/ data licensed CC BY 4.0
 - **Why:** Google Search Console emailed "Datasets structured data issues: Missing field license" for the Dataset markup added Dec 3. Lynold chose CC BY 4.0 (reuse allowed with credit to "Leo by New Dawn Horizon, ndhorizon.com").
 - **Changes:** `data-feed/index.html`: `"license": "https://creativecommons.org/licenses/by/4.0/"` on all three Dataset items; a visible License line in the intro card; one dash in the subtitle removed.

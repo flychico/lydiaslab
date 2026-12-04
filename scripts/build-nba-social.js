@@ -333,7 +333,7 @@ function propsPicksPost(existing) {
     pages: [],
     players: calls.map(c => `${teamNickByCode(c.team)}: ${c.player}`),
     update_key: calls.map(c => `${c.player}|${c.market}|${c.side}|${c.line}`).sort().join("||"),
-    reply_lead: "Full NBA player prop projections and live DraftKings odds:",
+    reply_lead: "Full NBA player prop projections and live odds:",
     text: propsText(title, hook, calls),
     link
   };
@@ -440,7 +440,7 @@ function pointsCheatSheetPost(existing) {
     hashtags: [],
     pages: [],
     players: picks.slice(0, 6).map(x => `${teamNickByCode(x.team)}: ${x.player}`),
-    reply_lead: "Full NBA player prop projections, hit rates & live DraftKings odds:",
+    reply_lead: "Full NBA player prop projections, hit rates and live odds:",
     text: [title, "", ...bullets].join("\n"),
     link
   };
