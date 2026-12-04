@@ -600,6 +600,32 @@ function venueKind(m){
   Nov 2 beside it and one "stat to know" line.
 */
 const REVIEW=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"data/nfl/results-review.json"),"utf8"));}catch(e){return null;}})();
+const SPOTLIGHTS=(()=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,"data/nfl/spotlights.json"),"utf8"));}catch(e){return {};}})();
+const pctSafe=p=>{
+  if(p==null||!Number.isFinite(+p)) return "—";
+  const v=+p;
+  if(v<0.60 && Math.round(v*100)===60) return `${(v*100).toFixed(1)}%`;
+  return pct(v);
+};
+function spotlightSection(m){
+  const sp=SPOTLIGHTS&&m&&m.game_id?SPOTLIGHTS[m.game_id]:null;
+  if(!sp) return "";
+  const pills=(sp.kicker_pills||[]).map(t=>`<span class="sp-pill">${esc(t)}</span>`).join("");
+  const secs=(sp.sections||[]).map(s=>`<div class="sp-sec"><h3>${esc(s.heading)}</h3><p>${esc(s.body)}</p></div>`).join("");
+  const others=Object.entries(SPOTLIGHTS).filter(([id])=>id!==m.game_id).map(([id,o])=>{
+    const parts=id.split("_"), a=parts[2], h=parts[3];
+    if(!a||!h) return "";
+    const href=URLS.matchupUrl(a,h);
+    return `<a class="sp-other" href="${esc(href)}"><b>${esc(TEAMS.nick(a))} vs ${esc(TEAMS.nick(h))}</b><span>${esc(o.share_kicker||o.h1_sub||"")} &rarr;</span></a>`;
+  }).filter(Boolean).join("");
+  return `<section class="sp-card" id="spotlight">
+    <p class="sp-eye">${esc(sp.eyebrow||"Marquee Matchup Breakdown")}</p>
+    <h2 class="sp-h">${esc(sp.headline)}</h2>
+    ${pills?`<div class="sp-pills">${pills}</div>`:""}
+    <div class="sp-body">${secs}</div>
+    ${others?`<div class="sp-more"><span class="sp-mlab">More Week ${v(m.week,"")} Marquee Breakdowns</span><div class="sp-mgrid">${others}</div></div>`:""}
+  </section>`;
+}
 function pickBox(m){
   const g=m.leo&&m.leo.game; if(!g) return "";
   const C=g.calls, F=m.final_report, A=TEAMS.nick(m.away), H=TEAMS.nick(m.home), P=TEAMS.nick(g.pick);
@@ -622,22 +648,23 @@ function pickBox(m){
     :marginTeam&&margin?`spread model: ${TEAMS.nick(marginTeam)} by ${margin}`
     :rawSpread!=null&&absSpread<0.5?"projected even":"";
   const hasSideCall=C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call));
+  const pTxt=pctSafe(g.prob);
   let headline, sub;
   if(done){
     const W=F.home_score>F.away_score?m.home:F.away_score>F.home_score?m.away:null;
     headline=`Final: ${A} ${F.away_score}, ${H} ${F.home_score}`;
-    sub=`Leo had the ${P} at ${pct(g.prob)}${W?(W===g.pick?": right winner.":": wrong winner."):"."}`;
+    sub=`Leo had the ${P} at ${pTxt}${W?(W===g.pick?": right winner.":": wrong winner."):"."}`;
   } else if(hasSideCall){
     headline=`Leo likes the ${P}`;
-    sub=`${pct(g.prob)} to win${marginAgrees&&margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
+    sub=`${pTxt} to win${marginAgrees&&margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   } else if(tdCalls.length || recCalls.length){
     const parts=[];
     if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
     if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
     headline=`Official Prop Call — ${parts.join(" · ")}`;
-    sub=`Leo has the ${P} at ${pct(g.prob)} to win.${m.leo.early?" Early read; prop calls lock at kickoff.":""}`;
+    sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; prop calls lock at kickoff.":""}`;
   } else {
-    headline=`No call: Leo has the ${P} at ${pct(g.prob)}`;
+    headline=`No call: Leo has the ${P} at ${pTxt}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   }
   const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":""):String(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
@@ -655,7 +682,7 @@ function pickBox(m){
     on:true,
     result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":""
   }));
-  const chips=[{label:"Leo win chance",value:`${P} ${pct(g.prob)}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips].filter(Boolean);
+  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub, chips, bullets,
@@ -725,12 +752,22 @@ function page(m, opts = {}){
   const pri=(m.ratings&&m.ratings.last_season)||null;
   // Nicknames in the title: people search "Bears vs Packers prediction".
   // SEO-14 + Option A: evergreen matchup URLs target prediction, odds, player props & touchdown scorers.
+  const SP=SPOTLIGHTS&&m&&m.game_id?SPOTLIGHTS[m.game_id]:null;
+  const qbSub=(m.away_qb_name&&m.home_qb_name)?`${m.away_qb_name} vs. ${m.home_qb_name}`:"";
   const OCC=SEO.occasion("NFL",m.date,m.kickoff);   // "Thanksgiving", "Monday Night Football" (competitor review, 2026-11-25)
-  const title=`${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} Prediction, Odds, Props & Touchdown Scorers${OCC?": "+OCC+",":","} Week ${v(m.week,"")} ${m.date.slice(0,4)} | Leo by ND Horizon`;
+  const title=(SP&&SP.seo_title)
+    ? `${SP.seo_title} | Leo`
+    : `${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} Prediction, Odds, Props & Touchdown Scorers${OCC?": "+OCC+",":","} Week ${v(m.week,"")} ${m.date.slice(0,4)} | Leo by ND Horizon`;
   const G0=m.leo&&m.leo.game;
-  const desc=G0&&G0.pick&&G0.prob!=null
-    ?`Leo gives the ${TEAMS.nick(G0.pick)} a ${Math.round(G0.prob*100)}% chance against the ${TEAMS.nick(G0.pick===m.home?m.away:m.home)} (${niceDate(m.date)}). Projected total${G0.proj_total!=null?" "+G0.proj_total:""}, player prop projections, anytime touchdown scorers and injury report, graded after the game.`
-    :`Leo's prediction for the ${TEAMS.full(m.away)} at the ${TEAMS.full(m.home)}, ${niceDate(m.date)}: win probability, projected total, player props, anytime touchdown scorers and injury report, graded after the game.`;
+  const desc=(SP&&SP.seo_desc)
+    ? SP.seo_desc
+    : G0&&G0.pick&&G0.prob!=null
+      ? `Leo gives the ${TEAMS.nick(G0.pick)} a ${pctSafe(G0.prob)} chance against the ${TEAMS.nick(G0.pick===m.home?m.away:m.home)} (${niceDate(m.date)})${qbSub?` — ${qbSub}`:""}. Projected total${G0.proj_total!=null?" "+G0.proj_total:""}, player props, anytime TD scorers and injury report, graded after the game.`
+      : `Leo's prediction for the ${TEAMS.full(m.away)} at the ${TEAMS.full(m.home)}, ${niceDate(m.date)}${qbSub?` (${qbSub})`:""}: win probability, projected total, player props, anytime touchdown scorers and injury report, graded after the game.`;
+  const shareFile=m.game_id?`img/share/game-nfl-${m.game_id}.jpg`:"";
+  const hasShare=shareFile&&fs.existsSync(path.join(ROOT,shareFile));
+  const ogImg=hasShare?`https://ndhorizon.com/${shareFile}?v=${String(m.date||"").replace(/-/g,"")}`:"https://ndhorizon.com/img/leo-card.png";
+  const allFaq=[...(EX.faqItems(m,topScorers)||[]), ...((SP&&SP.extra_faq)||[])];
   const spread = m.spread_line==null?"—":(m.spread_line>0?`${m.home} -${m.spread_line}`:(m.spread_line<0?`${m.away} -${Math.abs(m.spread_line)}`:"PK"));
   const cmp=(label,a,h,fmt=x=>v(x))=>{
     const lead = (a==null||h==null||a===h) ? "" : (Number(a)>Number(h) ? "a" : "h");
@@ -752,7 +789,11 @@ ${require("./lib/ga").GA_HEAD}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="https://ndhorizon.com${canonicalPath}">
-<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta property="og:image" content="${esc(ogImg)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(ogImg)}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
@@ -902,8 +943,23 @@ table.bx tr:last-child td{border-bottom:0}
 .final{margin-top:34px;padding-top:6px;border-top:3px double var(--border)}
 .final-score{display:flex;align-items:center;gap:8px;font-size:1.25rem;font-weight:700;flex-wrap:wrap;margin:4px 0 8px}
 .final-score img{width:34px;height:34px;object-fit:contain}
+.sp-card{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 80px);border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:16px 0 8px;box-shadow:var(--shadow-sm)}
+.sp-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.sp-h{font-size:clamp(1.18rem,3.4vw,1.45rem);line-height:1.25;margin:6px 0 10px;color:var(--text)}
+.sp-pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.sp-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:800;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;white-space:nowrap}
+.sp-body{display:grid;gap:12px}
+.sp-sec h3{font-size:.98rem;margin:0 0 4px;color:var(--text)}
+.sp-sec p{margin:0;font-size:.92rem;line-height:1.6;color:var(--text-dim)}
+.sp-more{margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.sp-mlab{display:block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
+.sp-mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.sp-other{display:block;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:inherit}
+.sp-other:hover{border-color:#C9A84C}
+.sp-other b{display:block;font-size:.86rem;color:var(--text)}
+.sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
 </style>
-${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:EX.faqItems(m,topScorers)})}
+${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:allFaq})}
 </head>
 <body>
 ${staticNav("nfl")}
@@ -924,11 +980,12 @@ ${staticNav("nfl")}
     <div class="box"><span class="lbl">Spread</span><span class="val">${esc(spread)}</span></div>
     <div class="box"><span class="lbl">Total</span><span class="val">${v(m.total_line)}</span></div>
   </section>
-  <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${OCC?`<span style="display:block;font-size:.62em;color:var(--text-dim);font-weight:600;margin-top:2px">${esc(OCC)} prediction</span>`:""}</h1>
+  <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${(() => { const sub = (SP && SP.h1_sub) ? SP.h1_sub : OCC ? `${OCC} Prediction, Odds & Props${qbSub ? ` · ${qbSub}` : ""}` : qbSub ? `Week ${v(m.week,"")} Prediction, Odds & Props · ${qbSub}` : ""; return sub ? `<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">${esc(sub)}</span>` : ""; })()}</h1>
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
   ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo?["read","Leo's numbers"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,SP?["spotlight","Breakdown"]:null,m.leo?["read","Leo's numbers"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${spotlightSection(m)}
   ${COPY.summary(m,{short:true})}
 
   ${COPY.whatHappened(m)}
@@ -983,9 +1040,9 @@ ${staticNav("nfl")}
 
   ${opts.historyHtml || ""}
 
-  ${SEO.faqHtml(EX.faqItems(m,topScorers), `${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} FAQ`)}
+  ${SEO.faqHtml(allFaq, `${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} FAQ`)}
 
-${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
+${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/receiving-yards/","WR Receiving Yards"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();</script>

@@ -352,6 +352,9 @@ ${GA_HEAD}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="https://ndhorizon.com${canonical}">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">

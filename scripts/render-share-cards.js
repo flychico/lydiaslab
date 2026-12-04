@@ -153,6 +153,7 @@ function nbaGames() {
 }
 function nflGames() {
   const now = Date.now();
+  const spotlights = readJson("data/nfl/spotlights.json") || {};
   for (let k = -1; k <= 8; k++) {
     const date = iso(k), games = readJson(`data/nfl/picks-${date}.json`);
     for (const g of Array.isArray(games) ? games : []) {
@@ -162,9 +163,16 @@ function nflGames() {
       const ph = g.pick === g.home ? +g.model_prob : 1 - g.model_prob, t = etToUtc(g.date || date, g.kickoff);
       const an = T.nick(g.away), hn = T.nick(g.home), by = Math.abs(g.exp_margin || 0);
       if (t.getTime() < now - 864e5 * 2) continue;
-      const note = by >= 0.5 ? `Leo has the <em>${esc(T.nick(g.pick))}</em> by ${Math.round(by)}` : "Leo has it as a coin flip";
+      const sp = spotlights[g.game_id] || null;
+      const qbLine = g.away_qb && g.home_qb ? `${g.away_qb} vs ${g.home_qb}` : "";
+      const note = sp && sp.share_kicker
+        ? `<em>${esc(sp.share_kicker)}</em>`
+        : by >= 0.5
+          ? `Leo has the <em>${esc(T.nick(g.pick))}</em> by ${by.toFixed(1).replace(/\.0$/, "")}${qbLine ? ` · ${esc(qbLine)}` : ""}`
+          : `Leo has it as a coin flip${qbLine ? ` · ${esc(qbLine)}` : ""}`;
+      const phRound = Math.round(ph * 100), paRound = 100 - phRound;
       const data = { eye: `NFL${g.week ? ` · Week ${g.week}` : ""} · ${dayLabel(g.date || date)} · ${timeET(t)}`, title: `${an} at ${hn}`,
-        away: { name: an, badge: nflBadge(g.away) }, home: { name: hn, badge: nflBadge(g.home) }, pa: +(1 - ph).toFixed(2), ph: +ph.toFixed(2), note };
+        away: { name: an, badge: nflBadge(g.away) }, home: { name: hn, badge: nflBadge(g.home) }, pa: paRound / 100, ph: phRound / 100, note };
       const targets = [page];
       const ev = path.join(NFU.matchupUrl(g.away, g.home).replace(/^\//, ""), "index.html");
       if (fs.existsSync(path.join(ROOT, ev))) targets.push(ev);

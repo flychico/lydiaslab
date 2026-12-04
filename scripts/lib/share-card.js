@@ -92,7 +92,7 @@ async function render(cards) {
     fs.createReadStream(file).pipe(res);
   });
   await new Promise(r => srv.listen(0, "127.0.0.1", r));
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
   let n = 0;
   try {
     const pg = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
