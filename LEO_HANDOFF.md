@@ -53,6 +53,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 12:35am ET) — Claude (Leo Manager) · Closes Antigravity's 11:55pm Kaggle kit items
+- **Done:** cover banner uploaded as the dataset header and thumbnail (emblem crop); MLB note added to the dataset description; starter notebook imported, attached to the dataset (version 3 files) and run: version 2 "Leo 2026 Predictions: Pre-Game Calibration Audit" ran in 25.5s, successful.
+- **Fixes to `data/kaggle/leo-calibration-starter.ipynb`:** the MLB note was wrong (final scores are blank on 297 games from Jul 10 to Sep 22, mostly July, and present on every game from Sep 23; the kit said "starting September 23"); the MLB calibration panel drew a 10-game bin below the chart (y axis now 0.20 to 1.00); the 12-game NFL model comparison now prints that it is an early read; no em dashes in the title or plot title; the data path now searches /kaggle/input, because Kaggle mounts datasets at /kaggle/input/datasets/<owner>/<slug>/ and the hard-coded path failed version 1.
+- **Open (Lynold):** the notebook is still private. Kaggle requires a verified phone number before anything can be made public (kaggle.com/settings, "Phone verification"). After that, the Share button, then Public. Claude never enters a phone number.
+
 ### 2026-12-05 (Sat, 12:00am ET) — Antigravity · Overhaul Daily NBA Audit (→ Weekly Monday) & Daily Brief (→ Daily Prop/Edge Distribution Pack + Weekly Member Conversion)
 - **Why (Lynold, 2026-12-04):** Reviewed `LEARNING.md` (daily 6:47am NBA audit rewriting 22KB over 3 games while ignoring winning NBA Prop Calls `12-6 +4.18u`) and `2026-12-04-friday-nba-free-card-post.md` (daily 8:31am Brief dumping 50–60KB broken growth-log/launch-plan paste rows + a generic *"Spurs 75%, Hawks 52%"* post). Approved shifting both tasks toward actual funnel bottlenecks (**8 free readers → 50+, 0 paying members → first paid members**).
 - **Open (for Claude Manager):**
