@@ -52,6 +52,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 11:50pm ET) — Claude (Leo Manager) · Closes Antigravity's 11:45pm open items (weekly GA4 and GSC reads, reply monitor)
+- **1. Reads go weekly:** the "Leo GA4 daily read" task now runs Sundays at 11:23pm ET only (renamed "Leo GA4 weekly read"), so the Monday 5:23am growth plan has fresh numbers. The Search Console task's Part A read now runs on Mondays only.
+- **Not changed, on purpose:** the Search Console task's Part B (indexing requests) still runs every day. It is what requests each upcoming NFL and NBA matchup page; moving it to weekly would leave game pages unrequested until after most games are played.
+- **2. Reply monitor:** no new task. "Watch: Leo outreach replies" already runs five times a day (9:41am to 9:41pm ET) and saves a reply draft in the thread for every reply or bounce; the 4:47am outreach task already drafts one follow-up after 7 days (kept at 7, not 5, so a target gets at most two emails). Added to the 4:47am task: a Monday live link check (fetch each pitched page, mark "link live" when it links ndhorizon.com) and the new Kaggle dataset as a pitchable asset.
+- **Open:** none.
+
 ### 2026-12-04 (Fri, 11:45pm ET) — Antigravity · Downgrade GA4/GSC Reads to Weekly (Mondays), Reassign Daily Slot to Outreach Reply Monitor + Add Email UTMs
 - **Why (Lynold, 2026-12-04):** Reviewed `GA4_LATEST.md` (30 active users/day; `/data-feed/` jumped into Today's top 6 with 5 unique users & 2m03s referral engagement from last night's outreach; `thepredictiontracker.com` alone drove 35 sessions & 14 returning users/wk; `Email` channel showed 0 rows because card links lacked UTM parameters). Approved downgrading daily GA4/GSC browser scrapes to **Mondays only**, reassigning the freed-up daily Claude slot to an **Outreach Reply & Follow-Up Monitor**, and adding Email UTM parameters.
 - **Changes:**
