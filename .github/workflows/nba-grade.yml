@@ -154,6 +154,12 @@ jobs:
           AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
         run: node scripts/x-play.js nba "${{ steps.g.outputs.date }}" || true
 
+      # X auto-post queue: posts and cards for the "Leo X auto-poster" browser task on Lynold's computer
+      # (Lynold, Dec 5: post picks, props, TD, receiving yards, juice fades, upset watch and results automatically).
+      - name: X auto-post queue
+        continue-on-error: true
+        run: node scripts/build-x-queue.js nba "${{ steps.g.outputs.date }}" || true
+
       # The daily recap behind Lynold's one morning email (Leo Manager, 2026-11-22). Public data only.
       - name: Daily recap for the Leo Daily Brief
         continue-on-error: true
@@ -177,7 +183,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/feed/nba nba sitemap.xml data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA grade results ${{ steps.g.outputs.date }}${{ github.event.inputs.wave == 'true' && ' (wave)' || '' }}"
           # Retry: on busy days other workflows push between our checkout and our push (Nov 15 12:41pm card lost).

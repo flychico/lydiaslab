@@ -200,6 +200,12 @@ jobs:
           AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
         run: node scripts/x-play.js nfl "${{ steps.slate_date.outputs.date }}" || true
 
+      # X auto-post queue: posts and cards for the "Leo X auto-poster" browser task on Lynold's computer
+      # (Lynold, Dec 5: post picks, props, TD, receiving yards, juice fades, upset watch and results automatically).
+      - name: X auto-post queue
+        continue-on-error: true
+        run: node scripts/build-x-queue.js nfl "${{ steps.slate_date.outputs.date }}" || true
+
       - name: Prediction files for trackers
         continue-on-error: true
         run: |
