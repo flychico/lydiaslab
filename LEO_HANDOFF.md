@@ -51,6 +51,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 10:05pm ET) — Antigravity · One-Tap Scoreboard Card Share to X (2× Retina PNG + Automated Live Prop Status) & Pace-Aware `On track` Badges
+- **Why (Lynold, 2026-12-04):** Shared a live iPhone screenshot of the Spurs @ Mavericks NBA scoreboard card (`IMG_0760.jpeg`) and asked to share cards like that on X/Twitter with the card image showing and automated text summarizing the player props and whether we're on track.
+- **Changes:**
+  - `js/card-share.js` (new, zero external dependencies):
+    - **2× Retina Card PNG Canvas Renderer (`LeoCardShare.renderCardPng`):** Generates a crisp `1080px` First Light PNG of any NBA or NFL scoreboard card (proportional navy/gold top stripe, real ESPN/local team logos with `crossOrigin="anonymous"`, live scores/clock or pregame ML+Leo%, win chance split bar + Ensemble, 3-box spread/line/call strip with X-compliant `THE LINE` label, gold-bordered `OFFICIAL PROP CALLS` box with live stats, color-coded status pills, progress bars, and `2 OF 2 ON TRACK` / `1 CASHED · 1 ON TRACK` rollup badge, plus `Leo · ndhorizon.com · Set before tip/kickoff · Graded in public` footer).
+    - **Automated X Post Writer (`LeoCardShare.buildTweetText`):** Writes rule-compliant, under-280-char X posts with full team names, live score/clock, every official player prop + live stat + `On track` / `Cashed` / `Watch` / `Trailing` / `Scored TD` status, and an automatic rollup verdict (zero dashes as punctuation, zero sportsbook/Vegas/21+ wording, never hypes a no-call). Includes 1-tap `Copy Reply Link` (`?d=MMDD`) for the first reply.
+    - **Mobile & Desktop Share Modal (`LeoCardShare.open`):** On iPhone/mobile (`navigator.canShare({ files })`), primary button copies the automated text AND opens the native iOS Share Sheet with the PNG file attached; on desktop, copies the PNG straight to clipboard (`ClipboardItem`) + opens `x.com/intent/post?text=...` so Lynold just presses Paste (`Cmd+V` / `Ctrl+V`) + Save PNG fallback.
+  - `js/live-props.js`: Added `parseClockElapsed(clock, sport)` so live **Over** props (NBA PTS/REB/AST and NFL WR Rec Yards) ahead of game-clock pace show **`On track`** (green) instead of generic `Live`, and late behind-pace Overs show **`Trailing`**, matching the same live pace logic in `nfl/scoreboard/index.html` `officialRecStatus`.
+  - `nba/scoreboard/index.html` & `nfl/scoreboard/index.html`: Wired `/js/card-share.js`, populated live `SHARE_MAP` on every render/poll, guarded `openMatchup` against button clicks, added crisp `Share on X` button to every game card footer, and fixed `renderNav("/nfl/scoreboard/")` on NFL scoreboard. Prerendered both scoreboards (`prerender-hubs.js`).
+- **Verification:** Playwright tested mobile (`390×844`) & desktop (`1280×960`) modals and visually inspected generated 2× Retina NBA (`Spurs 12, Mavericks 9`) and NFL (`Bengals 21, Browns 13`) PNG cards (`0` JS errors, `overflow=false`); all `9/9` test suites pass; conflict check clean.
+
 ### 2026-12-04 (Fri, 1:35pm ET) — Claude (Leo Manager) · NBA prop post replies drop "DraftKings"
 - **Why:** the props and Points Cheat Sheet first replies read "live DraftKings odds"; X posts never name a sportsbook (ADMIN_RULES.md).
 - **Changes:** `scripts/build-nba-social.js` reply_lead text only: "Full NBA player prop projections and live odds:" and "... hit rates and live odds:". Posts already built keep their text until the next build.

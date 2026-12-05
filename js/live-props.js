@@ -35,6 +35,26 @@
   function nflKey(c) {
     return String(c.game_id || c.date || "") + "|" + normName(c.player);
   }
+  function parseClockElapsed(clock, sport) {
+    const s = String(clock || "").trim().toLowerCase();
+    if (!s) return null;
+    if (/halftime|\bhalf\b/.test(s)) return 0.5;
+    if (/\bot\b|overtime/.test(s)) return 1.0;
+    const endM = s.match(/end\s+of\s+(\d)/);
+    if (endM) return Math.min(1, Number(endM[1]) * 0.25);
+    const qLen = sport === "nfl" ? 15 : 12;
+    const m = s.match(/(\d+):(\d+)\s*(?:-\s*)?(?:q(\d)|(\d)(?:st|nd|rd|th))/)
+      || s.match(/(?:q(\d)|(\d)(?:st|nd|rd|th))\s*(?:-\s*)?(\d+):(\d+)/);
+    if (!m) return null;
+    let mins, secs, q;
+    if (m[3] || m[4]) { mins = Number(m[1]); secs = Number(m[2]); q = Number(m[3] || m[4]); }
+    else { q = Number(m[1] || m[2]); mins = Number(m[3]); secs = Number(m[4]); }
+    if (!Number.isFinite(q) || q < 1) return null;
+    if (q > 4) return 1.0;
+    const remMin = mins + secs / 60;
+    const elapsedMin = (q - 1) * qLen + Math.max(0, qLen - remMin);
+    return Math.max(0, Math.min(1, elapsedMin / (qLen * 4)));
+  }
 
   /* ---------------- NBA LIVE PROP TRACKER ---------------- */
 
@@ -127,12 +147,15 @@
       }
     } else if (state === "in") {
       if (actual == null) actual = 0;
+      const el = parseClockElapsed(clock, "nba");
       if (side === "over") {
         if (actual > line) { status = "cashed"; label = "Cashed"; units = winUnits(c.price); settled = true; }
+        else if (el != null && el >= 0.04 && actual >= line * el * 0.95) { status = "holding"; label = "On track"; }
+        else if (el != null && el >= 0.55 && actual < line * el * 0.65) { status = "close"; label = "Trailing"; }
         else { status = "live"; label = "Live"; }
       } else {
         if (actual > line) { status = "busted"; label = "Missed"; units = -1; settled = true; }
-        else if (actual >= line - 1.5) { status = "close"; label = "Watch"; }
+        else if (actual >= line - 1.5 || (el != null && el >= 0.20 && actual >= line * 0.5 && actual > line * el * 1.25)) { status = "close"; label = "Watch"; }
         else { status = "holding"; label = "On track"; }
       }
     }
@@ -471,12 +494,15 @@
           }
         } else if (state === "in") {
           anyLive = true;
+          const el = parseClockElapsed(clock, "nfl");
           if (side === "over") {
             if (actual > line) { status = "cashed"; label = "Cashed"; u = winUnits(c.price); settled = true; }
+            else if (el != null && el >= 0.05 && actual >= line * el * 0.95) { status = "holding"; label = "On track"; }
+            else if (el != null && el >= 0.55 && actual < line * el * 0.60) { status = "close"; label = "Trailing"; }
             else { status = "live"; label = "Live"; }
           } else {
             if (actual > line) { status = "busted"; label = "Missed"; u = -1; settled = true; }
-            else if (actual >= line - 12) { status = "close"; label = "Watch"; }
+            else if (actual >= line - 12 || (el != null && el >= 0.20 && actual >= line * 0.5 && actual > line * el * 1.25)) { status = "close"; label = "Watch"; }
             else { status = "holding"; label = "On track"; }
           }
         }
@@ -541,6 +567,7 @@
   }
 
   window.LeoLiveProps = {
+    parseClockElapsed,
     nbaKey, nflKey, watchNba, nbaCardMeter, nbaInlineBadge, nbaTallyBar,
     watchNflTds, nflTdBadge, nflTallyBar,
     watchNflRec, nflRecMeter, nflRecInlineBadge, nflRecTallyBar
