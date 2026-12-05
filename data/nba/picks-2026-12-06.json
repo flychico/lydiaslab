@@ -1,11 +1,11 @@
 {
  "date": "2026-12-06",
  "early": true,
- "generated_at": "2026-12-04T02:49:15.914Z",
+ "generated_at": "2026-12-05T02:49:14.237Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-04T02:49:04Z",
- "data_through": "2026-12-02",
- "games_rated": 322,
+ "injuries_as_of": "2026-12-05T02:49:09Z",
+ "data_through": "2026-12-04",
+ "games_rated": 326,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -23,7 +23,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Toyota Center (Houston)",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": -8.5,
+    "home_ml": -378,
+    "away_ml": 300,
+    "total": 220.5,
+    "home_spread_odds": -115,
+    "away_spread_odds": -105,
+    "p_home": 0.7597989949748744
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -119,7 +128,7 @@
        "ppg": 13.5,
        "rpg": 2.7,
        "apg": 5.7,
-       "status": "day-to-day"
+       "status": ""
       },
       {
        "name": "Tari Eason",
@@ -149,18 +158,7 @@
        "status": ""
       }
      ],
-     "injuries": [
-      {
-       "name": "Fred VanVleet",
-       "status": "day-to-day",
-       "detail": "Rest"
-      },
-      {
-       "name": "Isaiah Crawford",
-       "status": "day-to-day",
-       "detail": "Knee Not Specified"
-      }
-     ]
+     "injuries": []
     },
     "away": {
      "form": {
@@ -300,14 +298,14 @@
     }
    },
    "leo": {
-    "home_margin": 9.5,
-    "home_spread": -9.5,
-    "p_home": 0.754,
-    "p_away": 0.246,
+    "home_margin": 10.2,
+    "home_spread": -10,
+    "p_home": 0.769,
+    "p_away": 0.231,
     "rating": {
      "home": 3.4,
      "away": -1.2,
-     "home_court": 1.1
+     "home_court": 1
     },
     "rest": {
      "home": 4,
@@ -318,17 +316,7 @@
      "away": 0
     },
     "missing": {
-     "home": [
-      {
-       "name": "Fred VanVleet",
-       "id": "2991230",
-       "mpg": 30,
-       "value": 6,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Rest"
-      }
-     ],
+     "home": [],
      "away": [
       {
        "name": "Jalen Green",
@@ -342,18 +330,18 @@
      ]
     },
     "lost": {
-     "home": 2.2,
+     "home": 0,
      "away": 1.4
     },
-    "edge_pts": null,
+    "edge_pts": 1.7,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 3.7,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.2,
-     "active_lineup": 3,
+     "missing_players": 0.3,
+     "active_lineup": 3.2,
      "workload": 0,
      "jet_lag": 0.6,
      "rebounding": 0.5,
@@ -363,20 +351,20 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 9.5,
-      "p_home": 0.754
+      "home_margin": 10.2,
+      "p_home": 0.769
      },
      "elo": {
-      "home_margin": 7.3,
-      "p_home": 0.703
+      "home_margin": 7.8,
+      "p_home": 0.714
      },
      "eff": {
-      "home_margin": 7.4,
-      "p_home": 0.705
+      "home_margin": 7.8,
+      "p_home": 0.716
      },
      "ensemble": {
-      "home_margin": 8.1,
-      "p_home": 0.72
+      "home_margin": 8.6,
+      "p_home": 0.733
      }
     },
     "projected": {
@@ -412,10 +400,18 @@
     "home": {
      "form": {
       "wins": 5,
-      "losses": 17,
+      "losses": 18,
       "ppg": 108.3,
-      "opp_ppg": 114.9,
+      "opp_ppg": 115,
       "last5": [
+       {
+        "date": "2026-12-03",
+        "opp": "POR",
+        "home": false,
+        "pts": 109,
+        "opp_pts": 118,
+        "won": false
+       },
        {
         "date": "2026-12-01",
         "opp": "GS",
@@ -446,14 +442,6 @@
         "home": false,
         "pts": 94,
         "opp_pts": 109,
-        "won": false
-       },
-       {
-        "date": "2026-11-22",
-        "opp": "DAL",
-        "home": true,
-        "pts": 114,
-        "opp_pts": 116,
         "won": false
        }
       ]
@@ -535,7 +523,7 @@
      "injuries": [
       {
        "name": "Josh Green",
-       "status": "out",
+       "status": "day-to-day",
        "detail": "Ankle Sprain"
       },
       {
@@ -703,9 +691,9 @@
     "p_home": 0.584,
     "p_away": 0.416,
     "rating": {
-     "home": -3.6,
+     "home": -3.4,
      "away": -6.3,
-     "home_court": 1.1
+     "home_court": 1
     },
     "rest": {
      "home": 3,
@@ -749,8 +737,8 @@
        "id": "4432811",
        "mpg": 19.7,
        "value": 0,
-       "weight": 1,
-       "status": "out",
+       "weight": 0.37,
+       "status": "day-to-day",
        "detail": "Ankle Sprain"
       }
      ],
@@ -783,11 +771,11 @@
     "lean": null,
     "parts": {
      "home_court": 1.6,
-     "ratings": 2.2,
+     "ratings": 2.4,
      "back_to_back": 0,
      "rest": 0,
      "missing_players": -1.5,
-     "active_lineup": 0.9,
+     "active_lineup": 0.7,
      "workload": -0.3,
      "jet_lag": 0,
      "rebounding": 0.1,
@@ -801,16 +789,16 @@
       "p_home": 0.584
      },
      "elo": {
-      "home_margin": 0.3,
-      "p_home": 0.508
+      "home_margin": 0.1,
+      "p_home": 0.504
      },
      "eff": {
-      "home_margin": 0.7,
-      "p_home": 0.52
+      "home_margin": 0.6,
+      "p_home": 0.517
      },
      "ensemble": {
-      "home_margin": 1.3,
-      "p_home": 0.537
+      "home_margin": 1.2,
+      "p_home": 0.535
      }
     },
     "projected": {
@@ -840,16 +828,33 @@
    "as": 0,
    "neutral": false,
    "venue": "Rocket Arena",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": -3.5,
+    "home_ml": -148,
+    "away_ml": 125,
+    "total": 221.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.5731497418244406
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
      "form": {
-      "wins": 9,
+      "wins": 10,
       "losses": 12,
-      "ppg": 117,
-      "opp_ppg": 117.7,
+      "ppg": 116.9,
+      "opp_ppg": 117,
       "last5": [
+       {
+        "date": "2026-12-03",
+        "opp": "CHI",
+        "home": false,
+        "pts": 116,
+        "opp_pts": 104,
+        "won": true
+       },
        {
         "date": "2026-12-01",
         "opp": "IND",
@@ -881,14 +886,6 @@
         "pts": 108,
         "opp_pts": 122,
         "won": false
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "IND",
-        "home": true,
-        "pts": 128,
-        "opp_pts": 119,
-        "won": true
        }
       ]
      },
@@ -1132,14 +1129,14 @@
     }
    },
    "leo": {
-    "home_margin": 2,
-    "home_spread": -2,
-    "p_home": 0.557,
-    "p_away": 0.443,
+    "home_margin": 2.3,
+    "home_spread": -2.5,
+    "p_home": 0.567,
+    "p_away": 0.433,
     "rating": {
-     "home": 0.2,
+     "home": 0.6,
      "away": -1.4,
-     "home_court": 1.1
+     "home_court": 1
     },
     "rest": {
      "home": 3,
@@ -1186,11 +1183,11 @@
      "home": 11.5,
      "away": 5.5
     },
-    "edge_pts": null,
+    "edge_pts": -1.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
-     "ratings": 1.2,
+     "ratings": 1.6,
      "back_to_back": 0,
      "rest": 0,
      "missing_players": -1.2,
@@ -1204,26 +1201,26 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2,
-      "p_home": 0.557
+      "home_margin": 2.3,
+      "p_home": 0.567
      },
      "elo": {
-      "home_margin": -0.3,
-      "p_home": 0.492
+      "home_margin": 0.2,
+      "p_home": 0.506
      },
      "eff": {
-      "home_margin": 0.8,
-      "p_home": 0.524
+      "home_margin": 1.2,
+      "p_home": 0.534
      },
      "ensemble": {
-      "home_margin": 0.8,
-      "p_home": 0.524
+      "home_margin": 1.2,
+      "p_home": 0.535
      }
     },
     "projected": {
      "total": 229,
      "home": 116,
-     "away": 114
+     "away": 113
     },
     "pick": {
      "early": true
@@ -1375,6 +1372,11 @@
      ],
      "injuries": [
       {
+       "name": "Andre Drummond",
+       "status": "out",
+       "detail": "Concussion Not Specified"
+      },
+      {
        "name": "Karl-Anthony Towns",
        "status": "day-to-day",
        "detail": "Achilles Soreness"
@@ -1383,21 +1385,24 @@
        "name": "Jordan Clarkson",
        "status": "day-to-day",
        "detail": "Foot"
-      },
-      {
-       "name": "Andre Drummond",
-       "status": "out",
-       "detail": "Concussion Not Specified"
       }
      ]
     },
     "away": {
      "form": {
       "wins": 7,
-      "losses": 14,
-      "ppg": 109.3,
-      "opp_ppg": 116.1,
+      "losses": 15,
+      "ppg": 109.9,
+      "opp_ppg": 116.5,
       "last5": [
+       {
+        "date": "2026-12-03",
+        "opp": "MIA",
+        "home": false,
+        "pts": 121,
+        "opp_pts": 125,
+        "won": false
+       },
        {
         "date": "2026-11-30",
         "opp": "CHA",
@@ -1428,14 +1433,6 @@
         "home": true,
         "pts": 116,
         "opp_pts": 96,
-        "won": true
-       },
-       {
-        "date": "2026-11-20",
-        "opp": "CHI",
-        "home": false,
-        "pts": 98,
-        "opp_pts": 94,
         "won": true
        }
       ]
@@ -1539,14 +1536,14 @@
     }
    },
    "leo": {
-    "home_margin": 7.7,
+    "home_margin": 7.5,
     "home_spread": -7.5,
-    "p_home": 0.71,
-    "p_away": 0.29,
+    "p_home": 0.707,
+    "p_away": 0.293,
     "rating": {
      "home": 0.7,
-     "away": -5.4,
-     "home_court": 1.1
+     "away": -5.2,
+     "home_court": 1
     },
     "rest": {
      "home": 4,
@@ -1606,7 +1603,7 @@
     "lean": null,
     "parts": {
      "home_court": 1.6,
-     "ratings": 4.8,
+     "ratings": 4.7,
      "back_to_back": 0,
      "rest": 0,
      "missing_players": -0.2,
@@ -1620,20 +1617,20 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 7.7,
-      "p_home": 0.71
+      "home_margin": 7.5,
+      "p_home": 0.707
      },
      "elo": {
-      "home_margin": 8.9,
-      "p_home": 0.741
+      "home_margin": 9,
+      "p_home": 0.744
      },
      "eff": {
-      "home_margin": 11.2,
-      "p_home": 0.794
+      "home_margin": 11.1,
+      "p_home": 0.791
      },
      "ensemble": {
-      "home_margin": 9.3,
-      "p_home": 0.749
+      "home_margin": 9.2,
+      "p_home": 0.747
      }
     },
     "projected": {
@@ -1942,6 +1939,11 @@
      ],
      "injuries": [
       {
+       "name": "Yanic Konan Niederhauser",
+       "status": "out",
+       "detail": "Toe Soreness"
+      },
+      {
        "name": "Darius Garland",
        "status": "day-to-day",
        "detail": "Groin Soreness"
@@ -1955,11 +1957,6 @@
        "name": "Rui Hachimura",
        "status": "day-to-day",
        "detail": "Hamstring"
-      },
-      {
-       "name": "Yanic Konan Niederhauser",
-       "status": "out",
-       "detail": "Toe Soreness"
       },
       {
        "name": "Bradley Beal",
@@ -1982,7 +1979,7 @@
     "rating": {
      "home": 5,
      "away": -5.1,
-     "home_court": 1.1
+     "home_court": 1
     },
     "rest": {
      "home": 4,
@@ -2135,7 +2132,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Paycom Center",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": 2.5,
+    "home_ml": 115,
+    "away_ml": -136,
+    "total": 223.5,
+    "home_spread_odds": -115,
+    "away_spread_odds": -105,
+    "p_home": 0.4466313398940197
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -2428,13 +2434,13 @@
    },
    "leo": {
     "home_margin": -2.8,
-    "home_spread": 3,
+    "home_spread": 2.5,
     "p_home": 0.42,
     "p_away": 0.58,
     "rating": {
-     "home": 3.1,
+     "home": 3.2,
      "away": 3.4,
-     "home_court": 1.1
+     "home_court": 1
     },
     "rest": {
      "home": 4,
@@ -2508,7 +2514,7 @@
      "home": 13.4,
      "away": 1.2
     },
-    "edge_pts": null,
+    "edge_pts": -0.3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -2843,12 +2849,12 @@
    "leo": {
     "home_margin": 13.5,
     "home_spread": -13.5,
-    "p_home": 0.836,
-    "p_away": 0.164,
+    "p_home": 0.835,
+    "p_away": 0.165,
     "rating": {
-     "home": -0.1,
+     "home": -0.2,
      "away": -8.2,
-     "home_court": 1.1
+     "home_court": 1
     },
     "rest": {
      "home": 4,
@@ -2905,7 +2911,7 @@
      "version": "leo-nba-ens-v1",
      "single": {
       "home_margin": 13.5,
-      "p_home": 0.836
+      "p_home": 0.835
      },
      "elo": {
       "home_margin": 11.9,
