@@ -852,7 +852,8 @@ function page(m, opts = {}){
   const shareFile=m.game_id?`img/share/game-nfl-${m.game_id}.jpg`:"";
   const hasShare=shareFile&&fs.existsSync(path.join(ROOT,shareFile));
   const ogImg=hasShare?`https://ndhorizon.com/${shareFile}?v=${String(m.date||"").replace(/-/g,"")}`:"https://ndhorizon.com/img/leo-card.png";
-  const allFaq=[...(EX.faqItems(m,topScorers)||[]), ...((SP&&SP.extra_faq)||[])];
+  const _faqSeen=new Set();
+  const allFaq=[...(EX.faqItems(m,topScorers)||[]), ...((SP&&SP.extra_faq)||[])].filter(it=>{const k=String(it&&it.q||"").toLowerCase().trim();if(!k||_faqSeen.has(k))return false;_faqSeen.add(k);return true;});
   const spread = m.spread_line==null?"—":(m.spread_line>0?`${m.home} -${m.spread_line}`:(m.spread_line<0?`${m.away} -${Math.abs(m.spread_line)}`:"PK"));
   const cmp=(label,a,h,fmt=x=>v(x))=>{
     const lead = (a==null||h==null||a===h) ? "" : (Number(a)>Number(h) ? "a" : "h");

@@ -209,7 +209,7 @@ function callBox(g) {
     const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge · tracked separately` : "Value Dog · tracked separately";
     return { on: false, lotto: true, value: `Lotto ${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
-  let why = lottoRule ? "No +3% edge on Leo's winner (-180..+180)" : v3 ? "No +3% edge in -180..+180" : `Under ${barPct}%, close to DraftKings`;
+  let why = lottoRule ? "No +3% edge on Leo's winner (-180..+180)" : v3 ? "No +3% edge in -180..+180" : `Under ${barPct}%, close to the line`;
   if (pk && pk.early) return { on: false, value: "Early read", sub: "Picks after the 5pm injury report" };
   if (pk && pk.gate) why = "Skipped: key player out";
   else if (pk && pk.held) why = "Skipped: too close to call";

@@ -81,18 +81,18 @@ function compare(g, leanPts = 4) {
   const v = leoLine(g);
   if (v == null) return "";
   const leoTxt = v === 0 ? "a pick'em" : `${v < 0 ? g.home : g.away} by ${Math.abs(v)}`;
-  if (mk.home_spread == null) return `Leo has ${leoTxt}. No DraftKings line yet.`;
+  if (mk.home_spread == null) return `Leo has ${leoTxt}. No market line yet.`;
   const m = mk.home_spread, gap = Math.abs(v - m);
   const leoWin = v < 0 ? g.home : v > 0 ? g.away : null, mkWin = m < 0 ? g.home : m > 0 ? g.away : null;
   const sgn = x => (x > 0 ? "+" : "") + x;
   const pts = x => `${x} ${x === 1 ? "pt" : "pts"}`;
   const side = null;   // leans ended (DEC-20261111-31); old cards' leo.lean is ignored
   let head;
-  if (leoWin && leoWin === mkWin) head = `Both have ${leoWin} winning: Leo by ${Math.abs(v)}, DraftKings by ${Math.abs(m)}.`;
-  else if (!leoWin && !mkWin) head = `Leo and DraftKings both call it a pick'em.`;
-  else if (!leoWin) head = `Leo calls it even; DraftKings has ${mkWin} by ${Math.abs(m)}.`;
-  else if (!mkWin) head = `Leo has ${leoWin} by ${Math.abs(v)}; DraftKings calls it a pick'em.`;
-  else head = `Different winners: Leo has ${leoWin} by ${Math.abs(v)}; DraftKings has ${mkWin} by ${Math.abs(m)}.`;
+  if (leoWin && leoWin === mkWin) head = `Both have ${leoWin} winning: Leo by ${Math.abs(v)}, the line by ${Math.abs(m)}.`;
+  else if (!leoWin && !mkWin) head = `Leo and the line both call it a pick'em.`;
+  else if (!leoWin) head = `Leo calls it even; the line has ${mkWin} by ${Math.abs(m)}.`;
+  else if (!mkWin) head = `Leo has ${leoWin} by ${Math.abs(v)}; the line calls it a pick'em.`;
+  else head = `Different winners: Leo has ${leoWin} by ${Math.abs(v)}; the line has ${mkWin} by ${Math.abs(m)}.`;
   return side
     ? `${head} They are ${pts(gap)} apart, so Leo's side of the spread is ${side}. A tracked test, not a bet.`
     : gap === 0 ? `${head} Same number.`
@@ -144,7 +144,7 @@ function why(g, opts = {}) {
 
   const edge = L.edge_pts;
   if (mk.home_spread == null || edge == null) {
-    out.lean = { status: "no_line", text: "No DraftKings line yet, so no comparison." };
+    out.lean = { status: "no_line", text: "No market line yet, so no comparison." };
   } else if (false) {
   } else {
     out.lean = { status: "none", text: out.compare };

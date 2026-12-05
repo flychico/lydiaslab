@@ -12,6 +12,24 @@ const path = require("path");
 const TEAMS = require("./nfl-teams");
 const FILE = path.join(__dirname, "..", "..", "data", "nfl", "games-lite.json");
 const GAMES = (() => { try { return JSON.parse(fs.readFileSync(FILE, "utf8")).games; } catch (e) { return []; } })();
+const REFS_FILE = path.join(__dirname, "..", "..", "data", "nfl", "referees.json");
+const REFS_DOC = (() => { try { return JSON.parse(fs.readFileSync(REFS_FILE, "utf8")); } catch (e) { return null; } })();
+function resolveRef(m) {
+  const r = m && m.referee;
+  const gRef = REFS_DOC && REFS_DOC.games && m && m.game_id && REFS_DOC.games[m.game_id];
+  if (gRef && gRef.referee) {
+    return {
+      ...(r || {}),
+      name: gRef.referee,
+      source: gRef.source || (r && r.source) || "nflverse",
+      location: gRef.location || (r && r.location) || "Home",
+      lean: gRef.lean || (r && r.lean) || "neutral",
+      since_2023: gRef.since_2023 || (r && r.since_2023),
+      rolling_4y: gRef.rolling_4y || (r && r.rolling_4y)
+    };
+  }
+  return r || null;
+}
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // Moved franchises keep one code across seasons.
@@ -121,8 +139,9 @@ function faqItems(m, topScorers) {
     const R = record(list, m), last = list[0], lw = last.as === last.hs ? null : nick(last.as > last.hs ? last.away : last.home);
     out.push({ q: `What is the ${A} vs ${H} series record?`, a: `Since 2016: ${A} ${R.a}, ${H} ${R.h}${R.t ? `, ${R.t} tied` : ""}. Last: ${short(last.date)}, ${lw ? `${lw} ${Math.max(last.as, last.hs)}-${Math.min(last.as, last.hs)}` : `tie ${last.as}-${last.hs}`}.` });
   }
-  if (m.referee && m.referee.name) {
-    const r = m.referee, s = r.since_2023;
+  const _ref = resolveRef(m);
+  if (_ref && _ref.name) {
+    const r = _ref, s = r.since_2023;
     const rec = s && s.n ? ` Since 2023 (${s.n} true-home games), home teams are ${s.home_ats} ATS (${(s.home_ats_pct * 100).toFixed(1)}%) and ${s.home_ml} ML (${(s.home_ml_pct * 100).toFixed(1)}%) under ${r.name}.` : "";
     out.push({ q: `Who is the referee for ${A} vs ${H}?`, a: `${r.name} is the head referee for ${A} at ${H}.${rec}` });
   }
@@ -217,7 +236,7 @@ function weatherHtml(m) {
 }
 
 function refereeHtml(m) {
-  const r = m.referee; if (!r || !r.name) return "";
+  const r = resolveRef(m); if (!r || !r.name) return "";
   const A = TEAMS.nick(m.away), H = TEAMS.nick(m.home);
   const s = r.since_2023 || r.rolling_4y;
   const roll = r.rolling_4y || s;

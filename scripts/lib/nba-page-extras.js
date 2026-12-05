@@ -176,9 +176,9 @@ function faqItems(g, res) {
   }
   if (mk.home_spread != null || LS != null) {
     const m = mk.home_spread != null ? WHY.favLine(g, mk.home_spread, lbl) : null, l = LS != null ? WHY.favLine(g, LS, lbl) : null;
-    out.push({ q: `What is the ${NA} vs ${NH} spread?`, a: `${m ? `DraftKings: ${m}.` : "No market line posted."} ${l ? `Leo fair line: ${l}.` : ""}`.trim() });
+    out.push({ q: `What is the ${NA} vs ${NH} spread?`, a: `${m ? `Market line: ${m}.` : "No market line posted."} ${l ? `Leo fair line: ${l}.` : ""}`.trim() });
   }
-  if (mk.total != null || (P && P.total)) out.push({ q: `What is the ${NA} vs ${NH} over/under?`, a: `${mk.total != null ? `DraftKings total: ${mk.total}.` : ""} ${P && P.total ? `Leo projects ${P.total} (${NA} ${P.away}, ${NH} ${P.home}).` : ""}`.trim() });
+  if (mk.total != null || (P && P.total)) out.push({ q: `What is the ${NA} vs ${NH} over/under?`, a: `${mk.total != null ? `Market total: ${mk.total}.` : ""} ${P && P.total ? `Leo projects ${P.total} (${NA} ${P.away}, ${NH} ${P.home}).` : ""}`.trim() });
   const outList = side => ((g.context && g.context[side] && g.context[side].injuries) || []).filter(p => p.status === "out").map(p => p.name);
   const ao = outList("away"), ho = outList("home");
   out.push({ q: `Who is out for ${NA} vs ${NH}?`, a: `${NA}: ${ao.length ? ao.join(", ") : "none ruled out"}. ${NH}: ${ho.length ? ho.join(", ") : "none ruled out"}.` });

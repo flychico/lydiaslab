@@ -167,7 +167,7 @@ function finalBlock(g, res) {
     <p class="score">${esc(g.away_name)} ${res.away_score}, ${esc(g.home_name)} ${res.home_score}</p>
     <p>${COPY.whatHappened(g, res, missOf(g)).map(esc).join(" ")}</p>
     <ul>
-      <li>Leo&rsquo;s margin for the ${esc(H)} was ${(res.leo_home_margin > 0 ? "+" : "") + res.leo_home_margin.toFixed(1)} and they finished ${(margin > 0 ? "+" : "") + margin}, so Leo missed by ${Math.abs(res.leo_home_margin - margin).toFixed(1)}${res.mkt_home_spread != null ? ` and the DraftKings spread by ${Math.abs(-res.mkt_home_spread - margin).toFixed(1)}` : ""}.</li>
+      <li>Leo&rsquo;s margin for the ${esc(H)} was ${(res.leo_home_margin > 0 ? "+" : "") + res.leo_home_margin.toFixed(1)} and they finished ${(margin > 0 ? "+" : "") + margin}, so Leo missed by ${Math.abs(res.leo_home_margin - margin).toFixed(1)}${res.mkt_home_spread != null ? ` and the market spread by ${Math.abs(-res.mkt_home_spread - margin).toFixed(1)}` : ""}.</li>
       ${res.pick_result && !res.pick_replay ? `<li>Leo Pick ${esc(URLS.nick(res.pick_team))} ${PKS.fmtPrice(res.pick_price)}: <b class="${res.pick_result === "win" ? "ok" : "no"}">${res.pick_result === "win" ? "won" : "lost"}</b>, ${res.pick_units > 0 ? "+" : ""}${(+res.pick_units).toFixed(2)} units${res.pick_close_price != null ? `. Price at tip ${PKS.fmtPrice(res.pick_close_price)}` : ""}.</li>` : ""}
     </ul></div>`;
 }
@@ -225,7 +225,7 @@ function nbaReasons(g, fav, P) {
       : diff >= 2.5
         ? `so Leo expects the ${nm(ab)} above their usual scoring pace around ${r1(est)} points (+${r1(diff)} over their average)`
         : `putting their projected scoring right near their season pace at around ${r1(est)} points`;
-    return `${base} against a ${nm(opp)} defense allowing ${r1(fo.opp_ppg)} — ${take}`;
+    return `${base} against a ${nm(opp)} defense allowing ${r1(fo.opp_ppg)}, ${take}`;
   };
   const injury = ab => {
     const out = ((L.missing || {})[sideOf(ab)] || []).filter(x => x.status === "out").sort((a, b) => b.value - a.value)[0];
@@ -248,18 +248,18 @@ function nbaReasons(g, fav, P) {
   const ms = g.market && g.market.home_spread, LSv = WHY.leoLine(g), leoHomeLine = LSv == null ? -L.home_margin : LSv;
   const lm = r1(Math.abs(leoHomeLine)), LT = nm(leoHomeLine <= 0 ? g.home : g.away);
   if (ms == null || ms === "") {
-    out.push(`Leo expects the ${LT} to win by ${lm}. Sportsbook lines have not posted yet.`);
+    out.push(`Leo expects the ${LT} to win by ${lm}. Market lines have not posted yet.`);
   } else {
     const gap = Math.abs(leoHomeLine - (+ms));
     const MT = nm(+ms < 0 ? g.home : g.away);
     const take = gap >= 4
-      ? ` That ${r1(gap)}-point gap signals Leo sees real separation from DraftKings' number.`
+      ? ` That ${r1(gap)}-point gap signals Leo sees real separation from the market number.`
       : gap <= 1.5
-        ? ` Leo and DraftKings are closely aligned here, leaving minimal spread discrepancy.`
+        ? ` Leo and the market line are closely aligned here, leaving minimal spread discrepancy.`
         : ` That ${r1(gap)}-point gap is a modest lean rather than a major market mismatch.`;
-    out.push(+ms === 0 ? `Leo expects the ${LT} to win by ${lm}, while DraftKings calls it even.${take}`
-      : MT === LT ? `Leo expects the ${LT} to win by ${lm}, compared to DraftKings at ${r1(Math.abs(+ms))}.${take}`
-        : `Leo expects the ${LT} to win by ${lm}, while DraftKings makes the ${MT} ${r1(Math.abs(+ms))}-point favorites.${take}`);
+    out.push(+ms === 0 ? `Leo expects the ${LT} to win by ${lm}, while the line calls it even.${take}`
+      : MT === LT ? `Leo expects the ${LT} to win by ${lm}, compared to the market line at ${r1(Math.abs(+ms))}.${take}`
+        : `Leo expects the ${LT} to win by ${lm}, while the line makes the ${MT} ${r1(Math.abs(+ms))}-point favorites.${take}`);
   }
   const st = EX.statToKnow(g); if (st && out.length < 4) out.push(st);
   return out.filter(Boolean).slice(0, 4);
@@ -364,7 +364,7 @@ ${staticNav("nba")}
   </div>
   <div class="boxes">
     <div class="box"><div class="l">Leo spread</div><div class="v">${esc(require("./lib/nba-why").favLine(g, LS, lbl))}</div><div class="s">Leo&rsquo;s favorite, by</div></div>
-    <div class="box"><div class="l">DraftKings</div><div class="v">${mk.home_spread == null ? "&mdash;" : esc(require("./lib/nba-why").favLine(g, mk.home_spread, lbl))}</div><div class="s">Moneyline ${esc(NA)} ${am(mk.away_ml)}, ${esc(NH)} ${am(mk.home_ml)}</div></div>
+    <div class="box"><div class="l">Market line</div><div class="v">${mk.home_spread == null ? "&mdash;" : esc(require("./lib/nba-why").favLine(g, mk.home_spread, lbl))}</div><div class="s">Moneyline ${esc(NA)} ${am(mk.away_ml)}, ${esc(NH)} ${am(mk.home_ml)}</div></div>
   </div>
   ${WHY.projScore(g) ? `<p class="gapread">Projected score: ${esc(NA)} ${WHY.projScore(g).away}, ${esc(NH)} ${WHY.projScore(g).home}, total ${WHY.projScore(g).total} (<a href="${HOW}#total">information only</a>).</p>` : ""}
   ${!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : ""}
@@ -429,9 +429,9 @@ window.__leoShareMatchup = function(){
     } catch (e) {}
     const ensH = L.ensemble && L.ensemble.p_home != null ? L.ensemble.p_home : null;
     const boxes = [
-      { label: "Leo Spread", value: WHY.favLine(g, LS, lbl), sub: mk.home_spread != null ? ("DK " + H + " " + sgn(mk.home_spread)) : "" },
+      { label: "Leo Spread", value: WHY.favLine(g, LS, lbl), sub: mk.home_spread != null ? ("Line " + H + " " + sgn(mk.home_spread)) : "" },
       { label: "Leo Pick", value: NM(cb.value), sub: NM(cb.sub) },
-      { label: "Total", value: mk.total != null ? String(mk.total) : "\u2014", sub: "DraftKings O/U" }
+      { label: "Total", value: mk.total != null ? String(mk.total) : "\u2014", sub: "Market O/U" }
     ];
     return {
       sport: "nba",

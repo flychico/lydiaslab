@@ -140,31 +140,31 @@ const CARDS = [
     title: "Trevor Lawrence (8-3) at Caleb Williams (9-2)",
     favSide: "away",
     vegas: "Bears -3",
-    leo: "Jaguars by 2.4",
-    away: { code: "JAX", name: "Jaguars", rec: "8-3 · +0.82 TO/g", qb: "Trevor Lawrence", stat: "QB 77 · 2,843 yds · 22 TD · 7 INT", prob: "59.5%" },
-    home: { code: "CHI", name: "Bears", rec: "9-2 · 3-Game Streak", qb: "Caleb Williams · QB 69", stat: "2,072 yds · 68.3% · 12 TD", prob: "40.5%" },
+    leo: "Jaguars by 0.4",
+    away: { code: "JAX", name: "Jaguars", rec: "8-3 · +0.82 TO/g", qb: "Trevor Lawrence", stat: "QB 77 · 2,843 yds · 22 TD · 7 INT", prob: "53%" },
+    home: { code: "CHI", name: "Bears", rec: "9-2 · 3-Game Streak", qb: "Caleb Williams · QB 69", stat: "2,072 yds · 68.3% · 12 TD", prob: "47%" },
     tiles: [
-      { k: "Leo vs. the Line", v: "Leo Has the Jaguars", s: "Line: Bears by 3. Jacksonville rates better on offense (67 to 55) and defense (63 to 52). Under 60%, no official call.", accent: true },
-      { k: "Weather", v: "95% Rain at Soldier Field", s: "48°F, 13 mph wind. Leo's total 48.8, the line 44.5 (information only)." },
-      { k: "Top Anytime TDs", v: "D'Andre Swift 57%", s: "6th best on Sunday · Bhayshul Tuten 47% · Parker Washington 42%" }
+      { k: "Leo vs. the Line", v: "Leo Has the Jaguars", s: "Line: Bears by 3. Leo rates the Jaguars offense 67 against a Bears defense at 52. Under 60%, no official call.", accent: true },
+      { k: "Weather", v: "95% Rain at Soldier Field", s: "48°F, 13 mph wind. Leo's total 48.8, the line 43.5 (information only)." },
+      { k: "Top Anytime TDs", v: "D'Andre Swift 57%", s: "6th best on Sunday · Kyle Monangai 35% · Jakobi Meyers 35%" }
     ],
     url: "ndhorizon.com/nfl/matchups/bears-vs-jaguars/"
   },
   {
     file: "x-week13-panthers-vikings.png",
-    badge: "Leo vs. the Line: 2.9 to 7",
+    badge: "Leo vs. the Line: 1.7 to 7",
     callPill: false,
     eyebrow: "NFL Week 13 · Sun Dec 6 · 4:25 PM ET · U.S. Bank Stadium",
     title: "Bryce Young's 3-Game Streak at Minnesota",
     favSide: "home",
     vegas: "Vikings -7",
-    leo: "Vikings by 2.9",
-    away: { code: "CAR", name: "Panthers", rec: "6-5 · 3-Game Streak", qb: "Bryce Young · QB 63", stat: "2,955 yds · 20 TD · 7 INT", prob: "45%" },
-    home: { code: "MIN", name: "Vikings", rec: "8-3 · allows 15.9 a game", qb: "Kirk Cousins · 3 GP", stat: "628 yds · 3 TD · 3 INT", prob: "55%" },
+    leo: "Vikings by 1.7",
+    away: { code: "CAR", name: "Panthers", rec: "6-5 · 3-Game Streak", qb: "Bryce Young · QB 63", stat: "2,955 yds · 20 TD · 7 INT", prob: "49%" },
+    home: { code: "MIN", name: "Vikings", rec: "8-3 · allows 15.9 a game", qb: "Kirk Cousins · 3 GP", stat: "628 yds · 3 TD · 3 INT", prob: "51%" },
     tiles: [
       { k: "Three Straight Wins", v: "Panthers on a Roll", s: "Beat the Buccaneers 38-20, Ravens 35-33, Saints 20-17. No official spread call: Leo is too far from the line.", accent: true },
       { k: "Top Anytime TD (#4 Sun)", v: "Chuba Hubbard 62%", s: "84 proj rush yds · Justin Jefferson 40% (64 rec) · McMillan 33% (63 rec)" },
-      { k: "Referee (Since 2023)", v: "Ron Torbert", s: "Home teams 24-30 against the spread in his 54 games." }
+      { k: "Referee (Since 2023)", v: "Ron Torbert", s: "Home teams 25-34 against the spread in his 59 games." }
     ],
     url: "ndhorizon.com/nfl/matchups/panthers-vs-vikings/"
   }

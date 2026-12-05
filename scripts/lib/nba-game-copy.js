@@ -116,7 +116,7 @@ function whatHappened(g, res, miss) {
   const out = [`The ${winN} beat the ${loseN} ${hi} to ${lo}${miss && miss.overtime ? " in overtime" : ""}.`];
   out.push(res.leo_winner_correct ? `Leo had the ${leoN} and was right.` : `Leo had the ${leoN} and was wrong.`);
   const ms = miss && miss.miss;
-  if (ms && ms.label) out.push(`Why it counts as a miss: ${ms.label.toLowerCase()}. ${names(g)(ms.evidence || "")}`.trim());
+  if (ms && ms.label) out.push(`Why it counts as a miss: ${ms.label.toLowerCase()}. ${names(g)(String(ms.evidence || "").replace(/\bDraftKings\b/gi, "market"))}`.trim());
   else if (miss) out.push(`Not a miss: Leo's margin was within 10 points of the result.`);
   return out;
 }

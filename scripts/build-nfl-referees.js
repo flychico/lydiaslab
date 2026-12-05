@@ -90,6 +90,16 @@ function teamCode(label) {
   return null;
 }
 
+const REF_ALIASES = {
+  "ronald torbert": "Ron Torbert"
+};
+
+function normalizeRef(name) {
+  const clean = String(name || "").replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  return REF_ALIASES[clean.toLowerCase()] || clean;
+}
+
 function summarize(list) {
   let atsW = 0, atsL = 0, atsP = 0, atsUnits = 0, atsDiff = 0;
   let mlW = 0, mlL = 0, mlT = 0, mlUnits = 0, mlExp = 0;
@@ -182,7 +192,7 @@ async function fetchFootballZebras(season) {
       let m;
       while ((m = re.exec(html)) !== null) {
         const gameTxt = stripTags(m[1]);
-        const refTxt = stripTags(m[2]).replace(/\s*\([^)]*\)\s*/g, "").trim();
+        const refTxt = normalizeRef(stripTags(m[2]).replace(/\s*\([^)]*\)\s*/g, ""));
         if (!refTxt) continue;
         const gm = gameTxt.match(/^(.+?)\s+(?:at|vs\.?)\s+(.+)$/i);
         if (!gm) continue;
@@ -200,7 +210,11 @@ async function fetchFootballZebras(season) {
 async function main() {
   let prev = { espn_cache: {}, games: {} };
   try { prev = JSON.parse(fs.readFileSync(OUT, "utf8")); } catch (e) {}
-  const espnCache = { ...(prev.espn_cache || {}) };
+  const espnCache = {};
+  for (const [k, v] of Object.entries(prev.espn_cache || {})) {
+    const norm = normalizeRef(v);
+    if (norm) espnCache[k] = norm;
+  }
 
   const res = await fetch(FEED);
   if (!res.ok) throw new Error(`nflverse games.csv HTTP ${res.status}`);
@@ -223,7 +237,7 @@ async function main() {
         const offs = (d.gameInfo && d.gameInfo.officials) || [];
         const ref = offs.find(o => o.position && (o.position.name === "Referee" || o.position.displayName === "Referee"))
           || offs.find(o => o.order === 1);
-        const name = ref && (ref.fullName || ref.displayName || "").trim();
+        const name = normalizeRef(ref && (ref.fullName || ref.displayName || ""));
         if (name) { espnCache[g.game_id] = name; espnAdded++; }
       } catch (e) { /* leave blank, retry next run */ }
     }));
@@ -239,7 +253,7 @@ async function main() {
     if (season < 2018 || g.home_score === "" || g.away_score === "") continue;
     const fzWk = season === SEASON ? fzByWeek.get(Number(g.week)) : null;
     const fzRef = fzWk ? fzWk.get(`${g.away_team}@${g.home_team}`) : "";
-    const ref = (g.referee || "").trim() || espnCache[g.game_id] || fzRef || "";
+    const ref = normalizeRef(g.referee) || espnCache[g.game_id] || normalizeRef(fzRef) || "";
     if (!ref) continue;
     completed.push({
       game_id: g.game_id,
@@ -305,9 +319,9 @@ async function main() {
     const wk = Number(g.week);
     const fzWk = fzByWeek.get(wk);
     const fzRef = fzWk ? fzWk.get(`${g.away_team}@${g.home_team}`) : "";
-    const nflRef = (g.referee || "").trim();
+    const nflRef = normalizeRef(g.referee);
     const espnRef = espnCache[g.game_id] || "";
-    const prevRef = (prev.games && prev.games[g.game_id] && prev.games[g.game_id].referee) || "";
+    const prevRef = normalizeRef(prev.games && prev.games[g.game_id] && prev.games[g.game_id].referee);
     let ref = "", source = "";
     if (nflRef) { ref = nflRef; source = "nflverse"; }
     else if (espnRef) { ref = espnRef; source = "espn"; }

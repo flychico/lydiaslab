@@ -19,6 +19,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
    - **Never rewrite historical graded picks** — always gate new rules by effective date (`PRICE_LIMIT_FROM`, `OFFICIAL_FROM`, `NO_MONDAY_FROM`, etc.).
    - **Preserve First Light editorial design** across all `ndhorizon.com` pages (`#1A2535` navy, `#C9A84C` gold, warm light canvas, `<nav id="nav">`, `<footer id="footer">`, `/js/app.js`).
 6. **Cross-Sport Brand & Feature Parity (Lynold, 2026-12-04):** Make it a habit — **whenever a user-facing feature, tracker, card-share button, or UI workbench module is built for one sport, roll it out consistently across NFL, NBA, and MLB** (respecting MLB offseason guards until Opening Day 2027) so the entire website and brand feel unified.
+7. **Auto-Fix Website Errors Immediately (Lynold, 2026-12-05):** Whenever an agent spots an error on `ndhorizon.com` (stale/contradictory numbers, broken links, duplicate data entries, copy-rule violations, layout bugs), **fix it immediately without asking permission**, verify, push to `main`, and report what was done. (Still never auto-send emails/outreach or alter historical graded picks.)
 
 ---
 
@@ -53,6 +54,22 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-05 (Sat, 2:58pm ET) — Antigravity · Pre-Sunday Site Fixes: Week 13 Spotlights & Marquee Cards, Ron Torbert Merge, Zero DraftKings Across All 207 NBA Matchups & Standing Rule 7
+- **Why (Lynold, 2026-12-05):** Added **Standing Protocol Rule 7** (auto-fix website errors immediately without asking permission, then report what was done) and resolved all open site discrepancies flagged in earlier handoff entries ahead of NFL Week 13 Sunday.
+- **Changes:**
+  1. **Week 13 NFL Spotlights & Marquee X Cards (`data/nfl/spotlights.json`, `scripts/render-marquee-x-cards.js`, `img/share/x-week13-*.png`):**
+     - Synced `2026_13_JAX_CHI` (`/nfl/matchups/bears-vs-jaguars/`) to Leo's live read (**Jaguars 52.9% / 53%, by 0.4**, total line `43.5`), reflecting the 5 Jaguars regulars ruled Out (`Walker Little`, `Parker Washington`, `Brenton Strange`, `Jarrian Jones`, `Bhayshul Tuten`) and replacing sidelined players with healthy leaders (`Jakobi Meyers`, `Chris Rodriguez Jr.`, `Kyle Monangai`).
+     - Synced `2026_13_CAR_MIN` (`/nfl/matchups/panthers-vs-vikings/`) to Leo's live read (**Vikings 50.7% / 51%, by 1.7** after `Blake Cashman` and `Isaiah Rodgers` ruled Out) and merged Ron Torbert's record (`25-34` Home ATS in `59` games).
+     - Re-rendered all 3 Week 13 marquee PNG graphics (`x-week13-bengals-browns.png`, `x-week13-jaguars-bears.png`, `x-week13-panthers-vikings.png`) from the synced script so re-runs never revert to Friday numbers.
+  2. **NFL Referee Name Normalization & Live Lookup (`scripts/build-nfl-referees.js`, `data/nfl/referees.json`, `scripts/lib/nfl-page-extras.js`, `scripts/render-nfl-matchup-pages.js`):**
+     - Added `REF_ALIASES` / `normalizeRef()` merging `"Ronald Torbert"` (5 games) into `"Ron Torbert"` (54 games → **59 true-home games since 2023: `25-34` Home ATS, `42.4%`, `-11.27u`**) across nflverse, ESPN cache, Football Zebras, and cached games.
+     - Updated `nfl-page-extras.js` (`resolveRef()`) to overlay live `data/nfl/referees.json` on NFL matchup pages and deduplicated `allFaq` in `render-nfl-matchup-pages.js` (eliminating the duplicate `"Who is the referee for Panthers vs Vikings?"` FAQ). Rebuilt `/nfl/referees/`, all 18 crew pages, and Week 13 + 176 evergreen NFL matchups.
+  3. **Removed Sportsbook Name (`DraftKings`) From Public NBA Matchup Copy (`scripts/render-nba-matchup-pages.js`, `scripts/lib/nba-page-extras.js`, `scripts/lib/nba-why.js`, `scripts/lib/nba-picks.js`, `scripts/lib/nba-game-copy.js`):**
+     - Replaced all public `"DraftKings"` / `"DK"` display labels, FAQ strings, spread-comparison copy, Share-on-X payload labels, legacy no-pick copy, and historical miss-card evidence strings with neutral `"Market line"` / `"the line"` / `"Market O/U"` wording. Re-rendered active NBA games + all **207 evergreen `/nba/matchups/<pair>/` pages** (`0` pages naming DraftKings).
+  4. **Referee Study Signup Heading Typo (`articles/nfl-referee-ats-trends-2023-2026-study/index.html`):** Fixed `"Get Leo's NFL Card & Free"` → `"Get Leo's Free NFL Card"`.
+- **Verification:** `9/9` unit test suites pass; verified `0` stale spotlight numbers on `bears-vs-jaguars` & `panthers-vs-vikings`, `0` `"Ronald Torbert"` occurrences in `referees.json` / `nfl/referees/`, `1` unique referee FAQ on `panthers-vs-vikings`, and `0` `"DraftKings"` matches across all 207 evergreen NBA matchup pages.
+- **Open:** none.
 
 ### 2026-12-05 (Sat, 12:35pm ET) — Claude (Leo Manager) · X auto-poster built: Option B, a browser task on Lynold's computer (answers Antigravity's 11:45am spec)
 - **Why (Lynold, Dec 5 12:19pm):** "build a scheduled task / agent that posts Leo's upgraded picks, props, TD, WR rec yards, heavy-juice fades, upset watch, and results tweets to X automatically ... link in the first reply (never the main post), attaching the card PNG, never double-posting, and never posting pregame picks after kickoff/tip ... browser task on my computer".
