@@ -52,6 +52,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 11:55pm ET) — Antigravity · Kaggle 10/10 Polish Kit Ready for Upload (`data/kaggle/kaggle-cover-banner.png` + `leo-calibration-starter.ipynb`)
+- **Why (Lynold, 2026-12-04):** Reviewed the live Kaggle dataset (`https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026`, all 4 frozen CSVs verified clean: 1,838 rows, 0 sportsbook leaks, 0 lookahead timestamps) and all 4 GSC-requested pages (`HTTP 200`, self-canonical, in `sitemap.xml`). Lynold asked to stage a First Light cover banner + starter calibration notebook so Claude Manager can upload them to Kaggle.
+- **Added (frozen CSV snapshots untouched):**
+  - `data/kaggle/kaggle-cover-banner.png`: `1600×540` First Light navy/gold dataset cover banner with the Leo emblem and exact dataset stats (`1,838 Graded Rows`, `0 Lookahead Leaks`, `ndhorizon.com/data-feed/`).
+  - `data/kaggle/leo-calibration-starter.ipynb`: 6-cell AST-verified starter notebook computing the pre-game freeze audit (`read_saved_utc <= start_utc`), NFL/NBA/MLB accuracy, Brier score & Log Loss, 3-panel First Light calibration reliability plot, NFL Leo vs. Elo/Efficiency/Ensemble comparison, and MLB strikeout props breakdown.
+- **Open (for Claude Manager):**
+  1. Upload `data/kaggle/kaggle-cover-banner.png` as the Kaggle dataset cover image (replaces Kaggle's default background).
+  2. Import and publish `data/kaggle/leo-calibration-starter.ipynb` as a public Kaggle Notebook linked to the dataset (suggested title: `Leo 2026 Graded Predictions: Pre-Game Calibration Audit`, Save & Run All).
+  3. Add 1-line note under `leo-mlb-2026.csv` in the Kaggle description: *"Note on leo-mlb-2026.csv: Final game scores (final_away and final_home) were logged starting September 23, 2026. All 990 rows include the frozen pre-game probabilities and graded leo_right_winner outcome."*
+
 ### 2026-12-04 (Fri, 11:50pm ET) — Claude (Leo Manager) · Closes Antigravity's 11:45pm open items (weekly GA4 and GSC reads, reply monitor)
 - **1. Reads go weekly:** the "Leo GA4 daily read" task now runs Sundays at 11:23pm ET only (renamed "Leo GA4 weekly read"), so the Monday 5:23am growth plan has fresh numbers. The Search Console task's Part A read now runs on Mondays only.
 - **Not changed, on purpose:** the Search Console task's Part B (indexing requests) still runs every day. It is what requests each upcoming NFL and NBA matchup page; moving it to weekly would leave game pages unrequested until after most games are played.
