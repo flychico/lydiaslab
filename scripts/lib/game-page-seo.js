@@ -155,8 +155,10 @@ function analysisBox(o) {
 .lx-list li{position:relative;padding:7px 0 7px 18px;font-size:.98rem;line-height:1.5;color:#F5F0E8;border-top:1px solid rgba(245,240,232,.1)}
 .lx-list li:first-child{border-top:0}
 .lx-list li:before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;background:#C9A84C}
-.lx-foot{margin:0;font-size:.8rem;color:#CFC6B4}
+.lx-foot{margin:0;font-size:.8rem;color:#CFC6B4;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .lx-foot a{color:#C9A84C;font-weight:700}
+.lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
+.lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>`;
 }
 

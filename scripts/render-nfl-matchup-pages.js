@@ -737,21 +737,45 @@ function pickBox(m){
   const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
+  const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  const shareBtn=`<button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(A)} vs ${esc(H)} card on X">${xSvg}<span>Share on X</span></button>`;
   return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub, chips, bullets,
-    foot: `<a href="/nfl/results/">Graded NFL record &rarr;</a>` });
+    foot: `<a href="/nfl/results/">Graded NFL record &rarr;</a>${shareBtn}` });
 }
-/* The panel's reasons in numbers people know (Lynold, 2026-11-25: "this does
-   not tell me anything about the lions offense ... talk about how many points
-   the offense is scoring vs the other team"). Points from games-lite, yards
-   from the matchup file, this season before this game. */
+/* The panel's reasons in numbers people know, paired with Leo's actual takeaway
+   (Lynold, 2026-11-25 & 2026-12-04: "what is Leo's take from this? ... currently
+   we just list facts and not analysis"). Computes Leo's implied team total from
+   proj_total & proj_spread and compares it against the team's season pace & SD. */
 const n1=x=>{const r=Math.round(x*10)/10;return Number.isInteger(r)?String(r):r.toFixed(1);};
+function impliedTeamPts(m, off, so, sd){
+  const g=m.leo&&m.leo.game;
+  const tot=g&&g.proj_total!=null&&Number.isFinite(+g.proj_total)?+g.proj_total:null;
+  const sp=g&&g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?+g.proj_spread:0;
+  if(tot!=null){
+    const raw=off===m.home?(tot+sp)/2:(tot-sp)/2;
+    return Math.round(raw*10)/10;
+  }
+  if(so&&sd&&so.pf!=null&&sd.pa!=null) return Math.round(((so.pf+sd.pa)/2)*10)/10;
+  return null;
+}
 function unitLine(m, off){
   const def=off===m.home?m.away:m.home, O=TEAMS.nick(off), D=TEAMS.nick(def);
   const so=EX.scoring(off,m.date), sd=EX.scoring(def,m.date);
   const side=t=>m.sides[t===m.home?"home":"away"], ot=side(off).team_offense&&side(off).team_offense.this_season, dt=side(def).team_defense&&side(def).team_defense.this_season;
   const yo=ot&&ot.pass_ypg!=null?Math.round(ot.pass_ypg+ot.rush_ypg):null, yd=dt&&dt.pass_ypg!=null?Math.round(dt.pass_ypg+dt.rush_ypg):null;
   if(!so||!sd) return "";
-  return `the ${O} score ${n1(so.pf)} points${yo?` and gain ${yo} yards`:""} a game, and the ${D} allow ${n1(sd.pa)} points${yd?` and ${yd} yards`:""}`;
+  const base=`the ${O} average ${n1(so.pf)} points${yo?` (${yo} yds/g)`:""} against a ${D} defense allowing ${n1(sd.pa)}${yd?` (${yd} yds/g)`:""}`;
+  const imp=impliedTeamPts(m, off, so, sd);
+  if(imp==null) return base;
+  const diff=Math.round((imp-so.pf)*10)/10;
+  const band=Math.max(2.5, Math.min(5.0, (so.pf_sd||6)*0.45));
+  if(diff <= -band){
+    return `${base} — so Leo expects the ${O} on the lower end of their scoring range, around ${n1(imp)} points (${n1(Math.abs(diff))} below their season pace)`;
+  }
+  if(diff >= band){
+    return `${base} — so Leo expects the ${O} above their usual scoring pace, around ${n1(imp)} points (+${n1(diff)} over their season average)`;
+  }
+  return `${base} — putting Leo's projection for the ${O} right near their season pace at around ${n1(imp)} points`;
 }
 function reasonLines(m){
   const g=m.leo.game, K=COPY.driverKind(m), fav=g.pick, other=fav===m.home?m.away:m.home, P=pctSafe(g.prob);
@@ -775,18 +799,27 @@ function lineVsLeo(m){
   const g=m.leo.game; if(g.proj_spread==null||m.spread_line==null||m.spread_line==="") return "";
   const raw=+g.proj_spread, abs=Math.abs(raw), sl=+m.spread_line, x=n1(Math.abs(sl));
   const M=TEAMS.nick(sl>0?m.home:m.away);
+  const gap=Math.abs(raw-sl);
+  const C=g.calls&&g.calls.spread;
+  const take = C&&C.call
+    ? ` That puts Leo right on the market's number (${n1(gap)} pts apart), qualifying for an Official Spread Call on ${nickLabel(m,C.label)}.`
+    : gap>=4.5
+      ? ` That ${n1(gap)}-point gap is wide enough that Leo passes on the spread — large disagreements often mean sportsbooks are pricing late injury or situational news outside season stats.`
+      : gap<=1.5
+        ? ` Leo and sportsbooks see this matchup nearly the same way, leaving little spread value.`
+        : ` That ${n1(gap)}-point disagreement sits outside Leo's official spread-call band, so Leo passes.`;
   if(abs<0.5){
-    return sl===0?"Leo's spread model projects this game even, matching the betting line."
-      :`Leo's spread model projects this game even, while the betting line favors the ${M} by ${x}.`;
+    return sl===0?"Leo's spread model projects this game even, matching the betting line — leaving no spread edge."
+      :`Leo's spread model projects this game even, while the betting line favors the ${M} by ${x}.${take}`;
   }
   const Lcode=raw>0?m.home:m.away, L=TEAMS.nick(Lcode), lm=n1(abs);
   const split=g.pick&&Lcode!==g.pick;
   const leoLead=split
     ?`Leo's spread model leans ${L} by ${lm} (while the win-chance model edges the ${TEAMS.nick(g.pick)}).`
     :`Leo expects the ${L} to win by ${lm}.`;
-  if(sl===0) return `${leoLead} The betting line calls it even.`;
-  return M===L?`${leoLead} The betting line has them favored by ${x}.`
-    :`${leoLead} The betting line makes the ${M} ${x} point favorites.`;
+  if(sl===0) return `${leoLead} The betting line calls it even.${take}`;
+  return M===L?`${leoLead} The betting line has them favored by ${x}.${take}`
+    :`${leoLead} The betting line makes the ${M} ${x} point favorites.${take}`;
 }
 
 const nickLabel=(m,t)=>String(t||"").replace(new RegExp(`\\b(${m.away}|${m.home})\\b`,"g"),a=>TEAMS.nick(a));
@@ -1130,7 +1163,70 @@ ${staticNav("nfl")}
 ${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/receiving-yards/","WR Receiving Yards"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
-<script>renderNav("/nfl/scoreboard/"); renderFooter();</script>
+<script src="/js/card-share.js"></script>
+<script>renderNav("/nfl/scoreboard/"); renderFooter();
+window.__leoShareMatchup = function(){
+  if (!window.LeoCardShare) return;
+  LeoCardShare.open(${JSON.stringify((() => {
+    const g = m.leo && m.leo.game || {};
+    const F = m.final;
+    const done = F && F.home_score != null && F.away_score != null;
+    const hp = g.prob != null ? (g.pick === m.home ? g.prob : 1 - g.prob) : 0.5;
+    const ap = 1 - hp;
+    const C = g.calls;
+    const tdC = officialTdCallsForGame(m);
+    const recC = officialRecCallsForGame(m);
+    const shareProps = [
+      ...tdC.map(c => ({
+        kind: "td", player: c.player, team: c.team || "",
+        callText: "Anytime TD", price: c.price != null ? TD_CALLS.fmtPrice(c.price) : "",
+        leoText: c.chance != null ? Math.round(c.chance * 100) + "% Leo" : "",
+        statText: c.result === "W" ? "Scored TD" : c.result === "L" ? "0 TD" : null,
+        status: c.result === "W" ? "hit" : c.result === "L" ? "miss" : "pre",
+        label: c.result === "W" ? "Hit" : c.result === "L" ? "Miss" : "Top 3 TD",
+        clock: "", pct: c.result === "W" ? 100 : 0
+      })),
+      ...recC.map(c => ({
+        kind: "rec", player: c.player, team: c.team || "",
+        callText: (c.side === "under" ? "Under " : "Over ") + c.line + " Rec Yds",
+        price: c.price != null ? REC_CALLS.fmtPrice(c.price) : "",
+        leoText: c.projection != null ? "Leo " + c.projection + " yds" : "",
+        statText: c.actual != null ? c.actual + " yds" : null,
+        status: c.result === "W" ? "hit" : c.result === "L" ? "miss" : "pre",
+        label: c.result === "W" ? "Hit" : c.result === "L" ? "Miss" : "WR Rec Call",
+        clock: "", pct: c.result === "W" ? 100 : 0
+      }))
+    ];
+    const offCallSum = C ? ([C.ml && C.ml.call ? nickLabel(m, C.ml.label) : null, C.spread && C.spread.call ? nickLabel(m, C.spread.label) : null].filter(Boolean).join(", ") || null) : null;
+    const ensH = g.models && g.models.ensemble && g.models.ensemble.home_prob != null ? g.models.ensemble.home_prob : null;
+    const boxes = C ? [
+      { label: "Moneyline", value: C.ml && C.ml.call ? nickLabel(m, C.ml.label) : "No call", sub: C.ml && C.ml.call ? (pctSafe(g.prob) + " to win") : (C.ml && (C.ml.short || C.ml.pass) || "") },
+      { label: "Spread", value: C.spread && C.spread.call ? nickLabel(m, C.spread.label) : "No call", sub: C.spread && C.spread.call ? ("Leo " + (g.proj_spread > 0 ? m.home + " by " + n1(g.proj_spread) : m.away + " by " + n1(-g.proj_spread))) : (C.spread && (C.spread.short || C.spread.pass) || "") },
+      { label: "Leo Total", value: g.proj_total != null ? String(g.proj_total) : "n/a", sub: m.total_line != null && m.total_line !== "" ? ("Line " + m.total_line) : "Model total" }
+    ] : [
+      { label: "Spread", value: spread, sub: "" },
+      { label: "Leo Total", value: g.proj_total != null ? String(g.proj_total) : "n/a", sub: m.total_line != null ? ("Line " + m.total_line) : "" },
+      { label: "Leo", value: g.pick ? (g.pick + " " + pctSafe(g.prob)) : "\u2014", sub: "" }
+    ];
+    return {
+      sport: "nfl",
+      date: m.date || "",
+      time: m.kickoff ? (() => { const [hh, mm] = String(m.kickoff).split(":").map(Number); return Number.isFinite(hh) ? `${(hh % 12) || 12}:${String(mm || 0).padStart(2, "0")} ${hh < 12 ? "AM" : "PM"} ET` : `${m.kickoff} ET`; })() : "",
+      venue: m.stadium || "",
+      state: done ? "post" : "pre",
+      clock: done ? "Final" : "",
+      away: { abbr: m.away, name: TEAMS.full(m.away), nick: TEAMS.nick(m.away), score: done ? F.away_score : null, ml: m.away_ml != null ? fmtAm(m.away_ml) : "", leoPct: Math.round(ap * 100), logo: "/img/nfl/" + encodeURIComponent(m.away) + ".png" },
+      home: { abbr: m.home, name: TEAMS.full(m.home), nick: TEAMS.nick(m.home), score: done ? F.home_score : null, ml: m.home_ml != null ? fmtAm(m.home_ml) : "", leoPct: Math.round(hp * 100), logo: "/img/nfl/" + encodeURIComponent(m.home) + ".png" },
+      ensAwayPct: ensH != null ? Math.round((1 - ensH) * 100) : null,
+      ensHomePct: ensH != null ? Math.round(ensH * 100) : null,
+      boxes,
+      props: shareProps,
+      officialCallSummary: offCallSum,
+      matchupUrl: canonicalPath
+    };
+  })()).replace(/</g, "\\u003c")});
+};
+</script>
 </body>
 </html>`;
 }

@@ -54,6 +54,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 12:45am ET) — Antigravity · Cross-Sport Matchup Share on X (NFL, NBA & `/nfl/previews/`) + Analytical Leo Takeaways
+- **Why (Lynold, 2026-12-04):** Flagged two issues on NFL matchup cards (e.g., Cowboys vs. Seahawks): (1) no 1-tap **Share on X** option on NFL matchup pages like NBA, and (2) the `WHY` bullets only listed raw team stats without stating Leo's actual analytical takeaway (e.g., projecting an offense to land on the lower/upper end of its scoring range and explaining the market spread gap). Applied across **both NFL and NBA** per Standing Rule 6.
+- **Changes:**
+  - `scripts/lib/game-page-seo.js`: Updated `.lx-foot` in `analysisBox()` to flex layout with high-contrast gold-bordered `.card-share-btn` styling on the dark `#1A2535` panel.
+  - `scripts/lib/nfl-page-extras.js`: Extended `scoring(team, date)` to also return actual season scoring standard deviation (`pf_sd`, `pa_sd`).
+  - `scripts/render-nfl-matchup-pages.js`:
+    - Added 1-tap **`Share on X`** button inside `LEO'S ANALYSIS` (`window.__leoShareMatchup` via `/js/card-share.js`, including Leo win %, ensemble %, ML/spread/total boxes, 12-hour ET kickoff time, and all Official TD & WR Rec Yards calls for that game).
+    - Upgraded `unitLine()` & `lineVsLeo()` so every bullet pairs season scoring/yards with Leo's implied team total (`(proj_total ± proj_spread) / 2`) vs. season pace & SD (e.g., *"so Leo expects the Cowboys on the lower end of their scoring range, around 24.2 points (7.1 below their season pace)"*) plus an explicit explanation of why Leo calls or passes on the market spread gap.
+  - `scripts/render-nba-matchup-pages.js` (cross-sport parity): Added matching **`Share on X`** button inside `LEO'S ANALYSIS` (attaching Official NBA Prop Calls for that game from `data/nba/prop-picks/<date>.json`) and upgraded `nbaReasons()` with concrete scoring-range and DraftKings spread-gap takeaways.
+  - `nfl/previews/index.html`: Added 1-tap **`Share on X`** button on every NFL game preview card (13 cards) and removed the last remaining retired workbench link.
+- **Verification:** Re-rendered Week 13 NFL matchups (`2026-12-06`, `2026-12-07` + 165 evergreen hubs), active NBA matchups (`2026-12-04`, `2026-12-05` + 207 evergreen hubs), and prerendered `/nfl/previews/`; visually verified Cowboys vs. Seahawks analysis box, live 2× Retina Share-to-X modal, `/nfl/previews/`, and NBA Spurs vs. Mavericks analysis box in Playwright (`overflow=false`, `0` JS errors); all `9/9` unit test suites pass; conflict check clean.
+
 ### 2026-12-05 (Sat, 12:30am ET) — Antigravity · Retire `/nfl/tools/player-props/` & Move NFL Heavy-Juice Fade Watch onto `/nfl/receiving-yards/`
 - **Why (Lynold, 2026-12-04):** Flagged that `/nfl/tools/player-props/` was confusing/redundant and should be removed — Leo's two real NFL player prop hubs are `/nfl/anytime-touchdowns/` and `/nfl/receiving-yards/`.
 - **Changes:**

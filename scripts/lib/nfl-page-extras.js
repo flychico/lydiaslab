@@ -256,9 +256,18 @@ function scoring(team, date) {
   const season = +String(date).slice(0, 4) - (+String(date).slice(5, 7) <= 2 ? 1 : 0);
   const gs = GAMES.filter(g => g.season === season && g.type === "REG" && final(g) && g.date < date && (fr(g.home) === team || fr(g.away) === team));
   if (!gs.length) return null;
-  let f = 0, a = 0;
-  for (const g of gs) { const home = fr(g.home) === team; f += home ? g.hs : g.as; a += home ? g.as : g.hs; }
-  return { games: gs.length, pf: Math.round(f / gs.length * 10) / 10, pa: Math.round(a / gs.length * 10) / 10 };
+  const fs = [], as = [];
+  for (const g of gs) { const home = fr(g.home) === team; fs.push(home ? g.hs : g.as); as.push(home ? g.as : g.hs); }
+  const mean = arr => arr.reduce((s, x) => s + x, 0) / arr.length;
+  const sd = (arr, m) => arr.length >= 3 ? Math.round(Math.sqrt(arr.reduce((s, x) => s + (x - m) ** 2, 0) / (arr.length - 1)) * 10) / 10 : null;
+  const pf = mean(fs), pa = mean(as);
+  return {
+    games: gs.length,
+    pf: Math.round(pf * 10) / 10,
+    pa: Math.round(pa * 10) / 10,
+    pf_sd: sd(fs, pf),
+    pa_sd: sd(as, pa)
+  };
 }
 
 module.exports = { scoring, h2hRest, faqItems, meetings, restOf, statToKnow, kickoffWeather, weatherHtml, refereeHtml, OPEN_AIR };

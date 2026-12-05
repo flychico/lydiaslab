@@ -194,13 +194,15 @@ function analysis(g, res) {
     { label: "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr }
   ];
   const bullets = nbaReasons(g, fav, P);
+  const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  const shareBtn = `<button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(nm(g.away))} vs ${esc(nm(g.home))} card on X">${xSvg}<span>Share on X</span></button>`;
   return SEO.analysisBox({ eyebrow: `Leo's analysis · ${nm(g.away)} vs ${nm(g.home)}`, headline, sub, chips, bullets,
-    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a>` });
+    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a>${shareBtn}` });
 }
 
-/* The panel's reasons in numbers people know (Lynold, 2026-11-25, "same
-   treatment" as NFL): points scored and allowed, the injured player's own
-   scoring, Leo's margin against the betting line. No "pts better on results". */
+/* The panel's reasons in numbers people know, paired with Leo's actual takeaway
+   (cross-sport parity with NFL, 2026-12-04): scoring matchup vs opponent defense,
+   injured player scoring impact, and what the Leo vs market spread gap means. */
 const r1 = x => { const v = Math.round(x * 10) / 10; return Number.isInteger(v) ? String(v) : v.toFixed(1); };
 function seasonPpg(team, name, date) {
   const p = PLOG.find(x => x.team === team && x.name === name); if (!p) return null;
@@ -210,29 +212,55 @@ function seasonPpg(team, name, date) {
 function nbaReasons(g, fav, P) {
   const L = g.leo, nm = ab => URLS.nick(ab, ab === g.home ? g.home_name : g.away_name), other = fav === g.home ? g.away : g.home;
   const sideOf = ab => ab === g.home ? "home" : "away", F = ab => g.context && g.context[sideOf(ab)] && g.context[sideOf(ab)].form;
-  const scoreLine = ab => { const f = F(ab); return f && f.ppg != null ? `the ${nm(ab)} score ${r1(f.ppg)} points a game and allow ${r1(f.opp_ppg)} (${f.wins}-${f.losses})` : ""; };
+  const scoreMatchup = ab => {
+    const opp = ab === g.home ? g.away : g.home;
+    const f = F(ab), fo = F(opp);
+    if (!f || f.ppg == null) return "";
+    const base = `the ${nm(ab)} (${f.wins}-${f.losses}) average ${r1(f.ppg)} points a game`;
+    if (!fo || fo.opp_ppg == null) return `${base} and allow ${r1(f.opp_ppg)}`;
+    const est = Math.round(((Number(f.ppg) + Number(fo.opp_ppg)) / 2) * 10) / 10;
+    const diff = Math.round((est - Number(f.ppg)) * 10) / 10;
+    const take = diff <= -2.5
+      ? `so Leo expects the ${nm(ab)} on the lower end of their scoring range around ${r1(est)} points (${r1(Math.abs(diff))} below their season pace)`
+      : diff >= 2.5
+        ? `so Leo expects the ${nm(ab)} above their usual scoring pace around ${r1(est)} points (+${r1(diff)} over their average)`
+        : `putting their projected scoring right near their season pace at around ${r1(est)} points`;
+    return `${base} against a ${nm(opp)} defense allowing ${r1(fo.opp_ppg)} — ${take}`;
+  };
   const injury = ab => {
     const out = ((L.missing || {})[sideOf(ab)] || []).filter(x => x.status === "out").sort((a, b) => b.value - a.value)[0];
     if (!out) return "";
     const s = seasonPpg(ab, out.name, g.date);
-    return `${out.name} is out for the ${nm(ab)}${out.detail ? ` (${out.detail.toLowerCase().replace(/\s*not specified$/, "")})` : ""}${s ? `; he averages ${s.ppg} points in ${s.games} ${s.games === 1 ? "game" : "games"} this season` : "; he has not played this season"}`;
+    return `${out.name} is out for the ${nm(ab)}${out.detail ? ` (${out.detail.toLowerCase().replace(/\s*not specified$/, "")})` : ""}${s ? `, pulling ${s.ppg} PPG out of their rotation (${s.games} ${s.games === 1 ? "game" : "games"})` : "; he has not played this season"}`;
   };
   const cap = t => t ? t[0].toUpperCase() + t.slice(1) + "." : "";
   const w = WHY.why(g, { lostCoef: MODEL.coef && MODEL.coef.lost_d, leanPts: MODEL.lean_edge_pts });
   const top = (w.drivers || [])[0], key = top && top.key, helps = top && top.team === fav;
   const lead = helps === false ? "What keeps it close:" : Math.max(L.p_home, 1 - L.p_home) < 0.53 ? "Leo's biggest factor:" : `Biggest reason for Leo's ${P}:`;
   const out = [];
-  if (key === "ratings") out.push(`${lead} the ${nm(top.team)} have been the better team, by about ${r1(Math.abs(top.pts))} points a game in Leo's ratings. ${cap(scoreLine(top.team))}`, cap(scoreLine(top.team === g.home ? g.away : g.home)));
-  else if (key === "missing_players") { const hurt = top.team === g.home ? g.away : g.home; out.push(`${lead} injuries. ${cap(injury(hurt)) || `The ${nm(hurt)} are missing more players.`}`, cap(scoreLine(fav))); }
-  else if (key === "home_court") out.push(`The teams rate close, so home court ${helps ? `tips it to the ${nm(top.team)}` : `helps the ${nm(top.team)}`}.`, cap(scoreLine(fav)));
+  if (key === "ratings") out.push(`${lead} the ${nm(top.team)} rate about ${r1(Math.abs(top.pts))} points a game stronger in Leo's model. ${cap(scoreMatchup(top.team))}`, cap(scoreMatchup(top.team === g.home ? g.away : g.home)));
+  else if (key === "missing_players") { const hurt = top.team === g.home ? g.away : g.home; out.push(`${lead} injuries. ${cap(injury(hurt)) || `The ${nm(hurt)} are missing more rotation minutes.`}`, cap(scoreMatchup(fav))); }
+  else if (key === "home_court") out.push(`The teams rate close, so home court ${helps ? `tips it to the ${nm(top.team)}` : `helps the ${nm(top.team)}`}.`, cap(scoreMatchup(fav)));
   else if (key === "back_to_back" || key === "rest") { const ra = EX.restOf(g.away, g.date).rest, rh = EX.restOf(g.home, g.date).rest;
-    out.push(`${lead} rest. The ${nm(g.away)} had ${ra} ${ra === 1 ? "day" : "days"} off and the ${nm(g.home)} ${rh}${ra === 0 || rh === 0 ? `, so the ${nm(ra === 0 ? g.away : g.home)} play the second night of a back to back` : ""}.`, cap(scoreLine(fav))); }
-  else out.push(cap(scoreLine(fav)), cap(scoreLine(other)));
+    out.push(`${lead} rest. The ${nm(g.away)} had ${ra} ${ra === 1 ? "day" : "days"} off and the ${nm(g.home)} ${rh}${ra === 0 || rh === 0 ? `, so fatigue weighs on the ${nm(ra === 0 ? g.away : g.home)} on the second night of a back-to-back` : ""}.`, cap(scoreMatchup(fav))); }
+  else out.push(cap(scoreMatchup(fav)), cap(scoreMatchup(other)));
   if (key !== "missing_players") { const inj = injury(g.home) || injury(g.away); if (inj && out.length < 3) out.push(cap(inj)); }
-  const ms = g.market && g.market.home_spread, LSv = WHY.leoLine(g), lm = r1(Math.abs(LSv == null ? L.home_margin : LSv)), LT = nm((LSv == null ? -L.home_margin : LSv) <= 0 ? g.home : g.away);
-  out.push(ms == null || ms === "" ? `Leo expects the ${LT} to win by ${lm}. No betting line yet.`
-    : +ms === 0 ? `Leo expects the ${LT} to win by ${lm}. The betting line calls it even.`
-    : (MT => MT === LT ? `Leo expects the ${LT} to win by ${lm}. The betting line has them favored by ${r1(Math.abs(+ms))}.` : `Leo expects the ${LT} to win by ${lm}, but the betting line makes the ${MT} ${r1(Math.abs(+ms))} point favorites.`)(nm(+ms < 0 ? g.home : g.away)));
+  const ms = g.market && g.market.home_spread, LSv = WHY.leoLine(g), leoHomeLine = LSv == null ? -L.home_margin : LSv;
+  const lm = r1(Math.abs(leoHomeLine)), LT = nm(leoHomeLine <= 0 ? g.home : g.away);
+  if (ms == null || ms === "") {
+    out.push(`Leo expects the ${LT} to win by ${lm}. Sportsbook lines have not posted yet.`);
+  } else {
+    const gap = Math.abs(leoHomeLine - (+ms));
+    const MT = nm(+ms < 0 ? g.home : g.away);
+    const take = gap >= 4
+      ? ` That ${r1(gap)}-point gap signals Leo sees real separation from DraftKings' number.`
+      : gap <= 1.5
+        ? ` Leo and DraftKings are closely aligned here, leaving minimal spread discrepancy.`
+        : ` That ${r1(gap)}-point gap is a modest lean rather than a major market mismatch.`;
+    out.push(+ms === 0 ? `Leo expects the ${LT} to win by ${lm}, while DraftKings calls it even.${take}`
+      : MT === LT ? `Leo expects the ${LT} to win by ${lm}, compared to DraftKings at ${r1(Math.abs(+ms))}.${take}`
+        : `Leo expects the ${LT} to win by ${lm}, while DraftKings makes the ${MT} ${r1(Math.abs(+ms))}-point favorites.${take}`);
+  }
   const st = EX.statToKnow(g); if (st && out.length < 4) out.push(st);
   return out.filter(Boolean).slice(0, 4);
 }
@@ -375,7 +403,55 @@ ${staticNav("nba")}
   </div>
 ${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/tools/player-props/","NBA player props"],["/nba/matchups/","All NBA matchups"],["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
 </main>
-${staticFooter()}<script src="/js/app.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();</script>
+${staticFooter()}<script src="/js/app.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+window.__leoShareMatchup = function(){
+  if (!window.LeoCardShare) return;
+  LeoCardShare.open(${JSON.stringify((() => {
+    const done = res && res.home_score != null && res.away_score != null;
+    const hp = L.p_home != null ? L.p_home : 0.5;
+    const ap = 1 - hp;
+    const pk = (L.pick !== undefined) ? L.pick : PKS.pickForGame(g);
+    const cb = PKS.callBox(g);
+    const propFile = path.join(DIR, "prop-picks", `${g.date}.json`);
+    let gProps = [];
+    try {
+      const pd = JSON.parse(fs.readFileSync(propFile, "utf8"));
+      gProps = (pd.calls || []).filter(c => String(c.game_id) === String(g.game_id)).map(c => ({
+        kind: "nba", player: c.player, team: c.team || "",
+        callText: (c.side === "under" ? "Under " : "Over ") + c.line + " " + String(c.market || "").toUpperCase(),
+        price: c.price != null ? PKS.fmtPrice(c.price) : "",
+        leoText: c.proj != null ? ("Leo " + c.proj) : "",
+        statText: c.actual != null ? (c.actual + " " + String(c.market || "").toUpperCase()) : null,
+        status: c.result === "W" ? "hit" : c.result === "L" ? "miss" : "pre",
+        label: c.result === "W" ? "Hit" : c.result === "L" ? "Miss" : "Official Prop",
+        clock: "", pct: c.result === "W" ? 100 : 0
+      }));
+    } catch (e) {}
+    const ensH = L.ensemble && L.ensemble.p_home != null ? L.ensemble.p_home : null;
+    const boxes = [
+      { label: "Leo Spread", value: WHY.favLine(g, LS, lbl), sub: mk.home_spread != null ? ("DK " + H + " " + sgn(mk.home_spread)) : "" },
+      { label: "Leo Pick", value: NM(cb.value), sub: NM(cb.sub) },
+      { label: "Total", value: mk.total != null ? String(mk.total) : "\u2014", sub: "DraftKings O/U" }
+    ];
+    return {
+      sport: "nba",
+      date: g.date || "",
+      time: g.tip_utc ? new Date(g.tip_utc).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET" : "",
+      venue: g.venue || "",
+      state: done ? "post" : "pre",
+      clock: done ? "Final" : "",
+      away: { abbr: A, name: g.away_name || A, nick: NA, score: done ? res.away_score : null, ml: mk.away_ml != null ? PKS.fmtPrice(mk.away_ml) : "", leoPct: Math.round(ap * 100), logo: "/img/nba/" + encodeURIComponent(A) + ".png" },
+      home: { abbr: H, name: g.home_name || H, nick: NH, score: done ? res.home_score : null, ml: mk.home_ml != null ? PKS.fmtPrice(mk.home_ml) : "", leoPct: Math.round(hp * 100), logo: "/img/nba/" + encodeURIComponent(H) + ".png" },
+      ensAwayPct: ensH != null ? Math.round((1 - ensH) * 100) : null,
+      ensHomePct: ensH != null ? Math.round(ensH * 100) : null,
+      boxes,
+      props: gProps,
+      officialCallSummary: pk && pk.ok ? (URLS.nick(pk.team, pk.team === H ? g.home_name : g.away_name) + " ML " + PKS.fmtPrice(pk.price)) : null,
+      matchupUrl: canonicalPath
+    };
+  })()).replace(/</g, "\\u003c")});
+};
+</script>
 </body>
 </html>
 `;
