@@ -54,6 +54,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 11:00am ET) — Claude (Leo Manager) · Jaguars at Bears X card updated to Leo's current read (Lynold's OK, Dec 5)
+- **Why:** Leo's read moved from Jaguars 59.5% by 2.4 (Friday) to Jaguars 53% by 0.4 (as of Dec 5 8:48am ET). The Week 13 Post 2 card still showed the old numbers.
+- **Changed:** `img/share/x-week13-jaguars-bears.png` only: 53% / 47%, Leo model Jaguars by 0.4, line tile "Leo rates the Jaguars offense 67 against a Bears defense at 52", total line 43.5. Rendered from a local copy of `scripts/render-marquee-x-cards.js` with those values; the script itself still holds the Friday numbers, so re-running it would bring back the old card.
+- **Also (earlier push d71727a89, Dec 5 1:38am):** added `img/share/x-week13-referee-crews.png` for Sunday's referee X post (Lynold's OK); it had no entry until now.
+- **Open (NFL lane / Antigravity):** the Week 13 spotlight text on /nfl/matchups/bears-vs-jaguars/ ("Leo has the Jaguars by 2.4, 59.5% to win") is static and now disagrees with the page's own current read (53%, by 0.4).
+
 ### 2026-12-05 (Sat, 2:05am ET) — Claude (Leo Manager) · Referee study and leaderboard copy: backtest labeled, unsupported claims out (Lynold's instruction, Dec 5)
 - **Why (Lynold, Dec 5, chose "Referee study and leaderboard copy"):** Sunday's Reddit and X referee drop sends readers to these pages, and the study read as if Leo's 2023 to 2025 NFL calls were published, said 4 of 4 seasons were profitable, and credited crews' penalty-calling style for bias the data cannot show. Outside the Manager's lane; done on Lynold's named instruction.
 - **articles/nfl-referee-ats-trends-2023-2026-study/index.html (Antigravity's):** KPI cards say "backtest 2023 to 2026"; "Seasons Profitable 4 of 4 / OOS" became "Status: Live from Week 13"; section 2 is now "Walk-Forward Backtest on Leo's NFL Call Rules" with a note that Leo began publishing NFL calls in September 2026 and that the cutoffs were picked on the same seasons; dropped "finishing positive in every single season" and the penalty-style paragraph (now: about 60 games per crew, 4 of 16 crews about two standard errors out where chance gives about one, suggestive not proof); FAQ answer and social descriptions say backtest; year-range dashes and em dashes out. Every number unchanged.
