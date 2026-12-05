@@ -54,6 +54,30 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 11:45am ET) — Antigravity → Claude · Handoff Spec: Automated X Posting Task / Agent
+- **Why (Lynold, 2026-12-05):** Asked to pass the upgraded automated picks/props tweet pipeline to **Claude** so Claude can build a scheduled task / agent to post Leo's tweets on X automatically (replacing manual copy-paste from `send-x-posts.js` emails). *(Note: this explicitly authorizes Claude to design and set up automated X posting with Lynold once he confirms his preferred posting method & approval/auto-post cadence below.)*
+- **Ready-to-Use Sources Already on `main` (No Rebuilding Needed):**
+  1. **Structured Daily X Post Feeds (already upgraded with high-engagement hooks, season receipts & reply CTAs in `c04c63208`):**
+     - NBA: `data/nba/social/<YYYY-MM-DD>.json` (written by `scripts/build-nba-social.js` — IDs: `picks`, `nuke`, `ptssheet`, `props`, `reads`, `upset`, `g1..g3`, `wave-*`, `day`, `propres`, `rday`, `stat`).
+     - NFL: `data/nfl/social/<YYYY-MM-DD>.json` (written by `scripts/build-nfl-social.js` — IDs: `picks`, `nuke`, `td`, `reads`, `upset`, `qbfacts`, `g1..g3`, `wave-*`, `day`, `tdres`, `rday`, `stat`).
+     - Daily X Play (plain-sentence rule, 1/day/sport): `data/{nba,nfl}/x-play/<YYYY-MM-DD>.json` (written by `scripts/x-play.js` — keep plain-sentence format intact).
+     - **New prop/fade boards not yet in `social/<date>.json` (easy to include or render via `js/card-share.js`):** `data/nfl/rec-picks/<date>.json` (NFL WR1/WR2 Receiving Yards), `data/nba/juice-fade/<date>.json`, `data/nfl/juice-fade/<date>.json`.
+  2. **Visual Card Renderers (already in repo):**
+     - `node scripts/render-post-card.js <social-json> <post-id> <out.png>` → First Light post graphic for any `social/<date>.json` post.
+     - `node scripts/render-analysis-panel.js <out-dir> <game-url...>` → Navy `LEO'S ANALYSIS` panel PNG for `post.pages` on called games.
+     - Browser / Playwright `window.LeoCardShare` (`js/card-share.js`) → 2× Retina PNG + `buildTweetText(payload, "timeline"|"debate"|"clean")` & `buildPropBoardTweet(payload, "timeline"|"debate"|"clean")` for live-sweat updates, single-game cards, Official Prop Boards, and Heavy-Juice Fade boards.
+  3. **Algorithm-Safe 2-Step Posting Contract (CRITICAL):**
+     - **Main Tweet:** `post.text` (already `≤ 280` X-weighted chars via `EX.xlen()` / `xLen()`, **ZERO external links** so X doesn't throttle reach) + attached PNG graphic (plus analysis panel PNG if `post.pages.length`).
+     - **First Reply (immediately under the main tweet):** `require("./scripts/lib/extra-posts").replyText(post)` (contains the short link `ndhorizon.com/x/...` or page link with `?d=MMDD` / `?w=N` so X pulls the fresh share card).
+- **Recommended Guardrails for Claude's Auto-Poster Task:**
+  - **Idempotent post log:** Save posted keys (`<sport>|<date>|<id>|<hash>` + returned tweet URL/ID) so nothing ever double-posts; for results/replies to an earlier `x-play` or `picks` post, thread using the saved tweet ID.
+  - **Time-window lock:** Never post a `picks` or `reads` tweet after its `tip_utc` / first kickoff (stale pregame picks must be skipped). Results posts (`wave-*`, `day`, `propres`, `tdres`, `rday`, `stat`) can post as soon as written.
+  - **Priority & daily pacing (avoid X spam flags):** Space posts at least 15–30 min apart; prioritize highest-converting posts (`props`, `picks`/`nuke`, `td`, `propres`/`day`, `upset`, plus 1–2 live-sweat updates via `js/card-share.js` when props are rolling/cashed).
+  - **Two implementation paths for Lynold to pick with Claude:**
+    1. **Option A — X API v2 Free/Basic (`OAuth 1.0a` media upload + `POST /2/tweets` with `reply.in_reply_to_tweet_id`):** Runs 100% headless (GitHub Actions right after `build-*-social.js` or Claude's Leo runner — works even when Lynold's laptop is closed; Free tier allows up to ~500 posts/month, ~16/day).
+    2. **Option B — Scheduled Browser Task on Lynold's computer (same model as `Leo Kaggle weekly refresh`):** $0 API setup, uses Lynold's logged-in X session in Chrome to compose, upload PNG, post, and immediately drop the first reply link.
+- **Open for Claude:** Confirm Option A (X API) vs. Option B (browser task) + which post IDs to auto-post vs. keep manual, then wire the scheduled task/script and log its schedule here.
+
 ### 2026-12-05 (Sat, 11:00am ET) — Claude (Leo Manager) · Jaguars at Bears X card updated to Leo's current read (Lynold's OK, Dec 5)
 - **Why:** Leo's read moved from Jaguars 59.5% by 2.4 (Friday) to Jaguars 53% by 0.4 (as of Dec 5 8:48am ET). The Week 13 Post 2 card still showed the old numbers.
 - **Changed:** `img/share/x-week13-jaguars-bears.png` only: 53% / 47%, Leo model Jaguars by 0.4, line tile "Leo rates the Jaguars offense 67 against a Bears defense at 52", total line 43.5. Rendered from a local copy of `scripts/render-marquee-x-cards.js` with those values; the script itself still holds the Friday numbers, so re-running it would bring back the old card.
