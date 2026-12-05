@@ -225,4 +225,70 @@ assert.strictEqual(recDay[0].player, "WR1 Big", "WR1 ranked ahead of WR2 even wi
 assert.strictEqual(recDay[1].player, "WR1 Modest", "second WR1 ahead of WR2");
 assert.strictEqual(recDay[2].player, "WR2 Huge", "largest WR2 gap ranks #3");
 
+// --- NFL Heavy-Juice Fade Separate Tracker (effective 2026-12-06) ---
+const NFL_JF = require("../lib/nfl-juice-fade");
+assert.strictEqual(NFL_JF.JUICE_FADE_FROM, "2026-12-06");
+const nflFadeOk = NFL_JF.evaluateJuiceFade({
+  player: "Joe Burrow", market: "QB_PASS_YARDS", depth: "QB1",
+  projection: 245, line: 248.5, over_price: -145, under_price: 112, games_played: 10
+});
+assert.strictEqual(nflFadeOk.ok, true, "NFL QB Over -145 / Under +112 with Leo favoring Under must pass");
+assert.strictEqual(nflFadeOk.side, "under");
+assert.strictEqual(nflFadeOk.juicedSide, "over");
+assert.strictEqual(nflFadeOk.juicedPrice, -145);
+assert.strictEqual(nflFadeOk.price, 112);
+
+// Rejects WR3, sidelined, <3 GP, mild juice (-125), or when Leo agrees with the juiced side
+assert.strictEqual(NFL_JF.evaluateJuiceFade({
+  player: "WR3 Guy", market: "WR_REC_YARDS", depth: "WR3",
+  projection: 28, line: 34.5, over_price: -145, under_price: 115, games_played: 8
+}).ok, false, "WR3 must be excluded from NFL Heavy-Juice Fade");
+assert.strictEqual(NFL_JF.evaluateJuiceFade({
+  player: "Injured RB", market: "RB_RUSH_YARDS", depth: "RB1", sidelined: true,
+  projection: 50, line: 58.5, over_price: -145, under_price: 115, games_played: 8
+}).ok, false, "sidelined player must be rejected");
+assert.strictEqual(NFL_JF.evaluateJuiceFade({
+  player: "Mild Juice", market: "RB_RUSH_YARDS", depth: "RB1",
+  projection: 50, line: 58.5, over_price: -125, under_price: 100, games_played: 8
+}).ok, false, "-125 is not heavy enough (need <= -135)");
+assert.strictEqual(NFL_JF.evaluateJuiceFade({
+  player: "Agrees With Chalk", market: "RB_RUSH_YARDS", depth: "RB1",
+  projection: 72, line: 58.5, over_price: -145, under_price: 115, games_played: 8
+}).ok, false, "must reject when Leo favors the juiced Over");
+
+// Excludes Official WR Rec Yards calls & caps at Top 3/day
+const nflJfExcl = NFL_JF.selectJuiceFadeSlate([
+  { player: "Ja'Marr Chase", market: "WR_REC_YARDS", depth: "WR1", projection: 70, line: 78.5, over_price: -145, under_price: 112, games_played: 10 }
+], { excludeKeys: new Set(["jamarrchase|WR_REC_YARDS"]) });
+assert.strictEqual(nflJfExcl.length, 0, "must exclude Official WR Rec Yards call");
+const nflJfMany = ["Alpha Runner", "Bravo Runner", "Charlie Runner", "Delta Runner"].map(name => ({
+  player: name, market: "RB_RUSH_YARDS", depth: "RB1",
+  projection: 45, line: 54.5, over_price: -145, under_price: 115, games_played: 8
+}));
+assert.strictEqual(NFL_JF.selectJuiceFadeSlate(nflJfMany).length, 3, "NFL Heavy-Juice Fade must cap at 3/day");
+
+// --- MLB Heavy-Juice Fade Separate Tracker (offseason-ready for 2027-03-25) ---
+const MLB_JF = require("../lib/mlb-juice-fade");
+assert.strictEqual(MLB_JF.JUICE_FADE_FROM, "2027-03-25");
+const mlbFadeOk = MLB_JF.evaluateJuiceFade({
+  player: "Tarik Skubal", market: "PITCHER_STRIKEOUTS",
+  projection: 6.1, line: 6.5, over_price: -150, under_price: 115, starts: 12
+});
+assert.strictEqual(mlbFadeOk.ok, true, "MLB K Over -150 / Under +115 with Leo favoring Under must pass");
+assert.strictEqual(mlbFadeOk.side, "under");
+assert.strictEqual(mlbFadeOk.juicedSide, "over");
+assert.strictEqual(MLB_JF.evaluateJuiceFade({
+  player: "Small Sample Arm", market: "PITCHER_STRIKEOUTS",
+  projection: 5.0, line: 6.5, over_price: -150, under_price: 115, starts: 2
+}).ok, false, "< 3 starts must be rejected");
+assert.strictEqual(MLB_JF.evaluateJuiceFade({
+  player: "Agrees With Chalk Arm", market: "PITCHER_STRIKEOUTS",
+  projection: 7.4, line: 6.5, over_price: -150, under_price: 115, starts: 12
+}).ok, false, "must reject when Leo favors the juiced Over");
+const mlbJfMany = ["Alpha Arm", "Bravo Arm", "Charlie Arm", "Delta Arm"].map(name => ({
+  player: name, market: "PITCHER_STRIKEOUTS",
+  projection: 5.8, line: 6.5, over_price: -145, under_price: 112, starts: 10
+}));
+assert.strictEqual(MLB_JF.selectJuiceFadeSlate(mlbJfMany).length, 3, "MLB Heavy-Juice Fade must cap at 3/day");
+
 console.log("test-prop-official-calls: all assertions passed");

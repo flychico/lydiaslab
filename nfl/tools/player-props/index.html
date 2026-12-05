@@ -101,12 +101,25 @@
 .calc-trigger { margin-left:auto; border:1px solid #1A2535; background:#1A2535; color:#F5F0E8; font-weight:700; font-size:.74rem; padding:5px 11px; border-radius:999px; cursor:pointer; white-space:nowrap; }
 .calc-trigger:hover { background:#C9A84C; border-color:#C9A84C; color:#1A2535; }
 .early-pill { display:inline-block; font-size:.62rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border-radius:999px; background:rgba(201,168,76,.18); color:#7d621b; margin-left:6px; }
+.jf-box { background:#FAF6EE; border:1px solid var(--border); border-top:3px solid #7A5D14; border-radius:16px; padding:16px 18px; margin:0 0 18px; box-shadow:var(--shadow-sm); }
+.jf-eye { font-size:.7rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#7A5D14; }
+.jf-head { margin:4px 0 10px; font-size:1.12rem; color:#1A2535; }
+.jf-chips { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; }
+.jf-chip { text-align:left; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:11px 13px; cursor:pointer; display:flex; flex-direction:column; gap:5px; transition:border-color .15s,box-shadow .15s; font-family:inherit; color:var(--text); }
+.jf-chip:hover { border-color:#C9A84C; box-shadow:0 4px 12px rgba(26,37,53,.08); }
+.jf-chip-top { display:flex; align-items:center; gap:7px; }
+.jf-chip-top img { width:22px; height:22px; object-fit:contain; flex:none; }
+.jf-chip-lbl { font-size:.82rem; font-weight:800; color:#1A2535; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.jf-badge { margin-left:auto; font-size:.64rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:999px; background:#F3EBDD; color:#7A5D14; white-space:nowrap; }
+.jf-val { font-size:1rem; font-weight:900; color:#1A2535; font-variant-numeric:tabular-nums; }
+.jf-note { font-size:.76rem; color:var(--text-dim); line-height:1.4; }
+.jf-foot { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:12px 0 0; font-size:.79rem; color:var(--text-dim); line-height:1.45; }
 </style>
 </head>
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport active" data-sport="NFL">NFL</button><button class="nav-sport" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nfl/week/">This week’s card</a><a href="/nfl/previews/">Official picks &amp; reads</a><a href="/nfl/matchups/">Matchups</a></span></span><span class="nav-drop active-wrap"><a class="navlink nav-drop-toggle active" href="/nfl/anytime-touchdowns/">Props ▾</a><span class="nav-drop-menu"><a href="/nfl/anytime-touchdowns/">Anytime Touchdowns</a><a href="/nfl/receiving-yards/">WR Receiving Yards</a><a href="/nfl/tools/player-props/">Full Props Workbench</a></span></span><a class="navlink" href="/nfl/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nfl/tools/player-props/">Player Props Workbench</a><a href="/nfl/referees/">Referee ATS Trends</a><a href="/nfl/tools/injury-tracker/">Injury Tracker</a><a href="/nfl/tools/model-tuner/">Model Tuner</a><a href="/nfl/member-brief/">Daily Member Brief</a></span></span><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/parlay/">More ▾</a><span class="nav-drop-menu"><a href="/parlay/">Leo Parlay</a><a href="/no-vig-odds-calculator-guide/">No-Vig Odds Calculator</a><a href="/nfl/referees/">NFL Referee Trends</a><a href="/data-feed/">Data feed</a><a href="/articles/">Betting guides</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="scoreboard-shell">
-<!-- prerendered 2026-12-05T04:49:36.282Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<!-- prerendered 2026-12-05T05:10:13.506Z by scripts/prerender-hubs.js; replaced by the page script on load -->
 <section class="score-hero">
     <p class="eyebrow">Leo by New Dawn Horizon · NFL Research Tool</p>
     <h1>NFL Player Props: Fair Odds &amp; Prop Research Workbench</h1>
@@ -121,6 +134,13 @@
   <section class="wb-banner" aria-label="How to use this research workbench">
     <p class="wb-banner-eye">Research Workbench · Information Only, Not Official Picks</p>
     <p>Leo publishes player prop projections and fair no-vig odds as a <strong>transparent research workbench</strong>—never as official over/under picks, because backtests showed raw yardage projections alone do not consistently beat sharp closing lines. Use the filters and <strong>Test Line / EV</strong> calculator below to compare Leo’s baseline against your sportsbook’s number, read our <a href="/articles/nfl-player-props-2026-walk-forward-study/">4,274-game walk-forward prop study</a>, or jump to <a href="/nfl/anytime-touchdowns/">NFL Anytime Touchdown Odds</a> and <a href="/nfl/week/">This Week’s NFL Card</a>.</p>
+  </section>
+
+  <section class="jf-box" id="juice-fade-box" aria-label="NFL Heavy-Juice Fade Watch (Tracked Separately)">
+    <div class="jf-eye" id="jf-eye">Heavy-Juice Fade Watch (Tracked Separately) · Sun, Dec 6</div>
+    <h2 class="jf-head" id="jf-head">Waiting for game-day two-sided odds</h2>
+    <div class="jf-chips" id="jf-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:4px 2px">NFL Heavy-Juice Fades populate automatically once game-day two-sided sportsbook prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6).</div></div>
+    <p class="jf-foot" id="jf-foot"><span>Tracked separately from Official Calls starting <strong>Dec 6</strong> · opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/day).</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nfl/results/#juice-fade" style="font-weight:700;color:#7A5D14;text-decoration:none">Separate ledger →</a></span></p>
   </section>
 
   <!-- Free card box near the top (OD-14, Lynold 2026-12-02) -->
@@ -193,6 +213,8 @@
 <footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
 <script src="/scripts/lib/nfl-urls.js"></script>
+<script src="/scripts/lib/nfl-juice-fade.js"></script>
+<script src="/js/card-share.js"></script>
 <script>
 renderNav("/nfl/tools/player-props/"); renderFooter();
 
@@ -311,7 +333,125 @@ function updateCalc(){
     matchups.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join("");
   statusEl.style.display="none";
   renderKPIs(); render();
+  loadJuiceFade();
 })();
+
+async function loadJuiceFade(){
+  const jfBox = document.getElementById("juice-fade-box");
+  if(!jfBox) return;
+  const MK_SHORT = { QB_PASS_YARDS:"Pass Yds", RB_RUSH_YARDS:"Rush Yds", WR_REC_YARDS:"Rec Yds" };
+  const fmtOdd = v => v == null ? "" : (Number(v) > 0 ? "+" + Math.round(Number(v)) : String(Math.round(Number(v))));
+  const niceDate = d => {
+    if(!d) return "";
+    return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday:"short", month:"short", day:"numeric", timeZone:"UTC" });
+  };
+  const jfRec = await tryJson("/data/nfl/juice-fade/record.json");
+  const dates = [...new Set(all.map(p=>p.date).filter(Boolean))].sort();
+  const todayStr = new Date().toLocaleDateString("en-CA", { timeZone:"America/New_York" });
+  const targetDate = dates.find(d => d >= todayStr) || dates[dates.length - 1] || todayStr;
+
+  let jfDoc = await tryJson("/data/nfl/juice-fade/" + targetDate + ".json");
+  if((!jfDoc || !Array.isArray(jfDoc.calls) || !jfDoc.calls.length) && jfRec && Array.isArray(jfRec.days) && jfRec.days.length){
+    const latestDay = jfRec.days[jfRec.days.length - 1];
+    if(latestDay && latestDay.date >= todayStr && Array.isArray(latestDay.calls) && latestDay.calls.length){
+      jfDoc = { date: latestDay.date, calls: latestDay.calls };
+    }
+  }
+
+  let jfList = (jfDoc && Array.isArray(jfDoc.calls)) ? jfDoc.calls : [];
+  let jfDate = (jfDoc && jfDoc.date) || targetDate;
+  const priced = all.filter(p => p.over_price != null && p.under_price != null && p.line != null);
+  if(!jfList.length && window.NFL_JUICE_FADE && priced.length){
+    const recDoc = await tryJson("/data/nfl/rec-picks/" + jfDate + ".json");
+    const excludeKeys = new Set();
+    if(recDoc && Array.isArray(recDoc.calls)){
+      recDoc.calls.forEach(c => {
+        excludeKeys.add(window.NFL_JUICE_FADE.normName(c.player) + "|WR_REC_YARDS");
+      });
+    }
+    jfList = window.NFL_JUICE_FADE.selectJuiceFadeSlate(priced.filter(p => p.date === jfDate), { excludeKeys });
+  }
+
+  document.getElementById("jf-eye").textContent = "Heavy-Juice Fade Watch (Tracked Separately)" + (jfDate ? " \u00b7 " + niceDate(jfDate) : "");
+  const chipsEl = document.getElementById("jf-chips");
+
+  if(jfList.length){
+    document.getElementById("jf-head").textContent = jfList.map(c => String(c.player || "").split(" ").slice(-1)[0]).join(", ");
+    chipsEl._list = jfList;
+    chipsEl.innerHTML = jfList.map((c, i) => {
+      const sideLabel = c.side === "over" ? "Over" : "Under";
+      const jLabel = c.juiced_side === "over" ? "Over" : "Under";
+      const mk = MK_SHORT[c.market] || c.market;
+      const dec = Odds.amToDec(c.price || 100);
+      const pay50 = (50 * dec).toFixed(2);
+      const edgePct = c.edge != null ? "+" + (c.edge * 100).toFixed(1) + " pts" : "";
+      const resTag = c.result === "W" ? " \u00b7 Won (+" + Number(c.units || 0).toFixed(2) + "u)" : c.result === "L" ? " \u00b7 Lost (-1.00u)" : c.result === "P" ? " \u00b7 Push (0.00u)" : c.result === "void" ? " \u00b7 Void" : "";
+      return '<button type="button" class="jf-chip" data-jf-idx="' + i + '">' +
+        '<div class="jf-chip-top"><img src="/img/nfl/' + encodeURIComponent(c.team) + '.png" alt="" onerror="this.style.visibility=\'hidden\'"><span class="jf-chip-lbl">' + esc(c.player) + ' (' + esc(c.team) + ')</span><span class="jf-badge">Fade ' + jLabel + ' ' + esc(fmtOdd(c.juiced_price)) + '</span></div>' +
+        '<div class="jf-val">' + sideLabel + ' ' + esc(c.line) + ' ' + esc(mk) + ' &middot; ' + esc(fmtOdd(c.price)) + '</div>' +
+        '<div class="jf-note">Leo proj ' + esc(c.projection) + ' (' + Math.round((c.model_p || 0.5) * 100) + '%, ' + esc(edgePct) + ') &middot; $50 pays $' + pay50 + esc(resTag) + '</div>' +
+      '</button>';
+    }).join("");
+
+    chipsEl.onclick = function(e){
+      const btn = e.target.closest("[data-jf-idx]");
+      if(!btn || !chipsEl._list) return;
+      const c = chipsEl._list[+btn.getAttribute("data-jf-idx")];
+      if(!c) return;
+      const match = all.find(p => p.player === c.player && p.market === c.market) || c;
+      openCalc(match);
+      calcLine.value = c.line;
+      calcOdds.value = c.price;
+      updateCalc();
+    };
+
+    window.__leoShareNflJuiceFadeBoard = function(){
+      if(!window.LeoCardShare || !jfList.length) return;
+      const dtShort = new Date(jfDate + "T12:00:00Z").toLocaleDateString("en-US", { month:"short", day:"numeric", timeZone:"UTC" });
+      const fmtU = v => (v >= 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
+      const recShort = (jfRec && jfRec.graded > 0) ? (jfRec.won + "-" + jfRec.lost + ", " + fmtU(jfRec.units)) : "";
+      const recLine = (jfRec && jfRec.graded > 0)
+        ? ("Separate tracker: " + jfRec.won + "-" + jfRec.lost + " (" + fmtU(jfRec.units) + ", " + jfRec.graded + " of 50 graded)")
+        : "Separate tracker \u00b7 Opposite side of -135+ juiced props";
+      const cards = jfList.map(c => {
+        const mk = MK_SHORT[c.market] || c.market;
+        const sideLabel = c.side === "over" ? "Over" : "Under";
+        const jLabel = c.juiced_side === "over" ? "Over" : "Under";
+        return {
+          kind: "nfl", player: c.player, team: c.team, logo: "/img/nfl/" + encodeURIComponent(c.team) + ".png",
+          marketBadge: mk, callText: sideLabel + " " + c.line + " " + mk, price: fmtOdd(c.price),
+          subText: "Fade " + jLabel + " " + fmtOdd(c.juiced_price) + " \u00b7 Leo " + c.projection + " (" + Math.round((c.model_p || 0.5) * 100) + "%)",
+          status: c.result === "W" ? "hit" : c.result === "L" ? "miss" : "pre",
+          label: c.result === "W" ? "Hit" : c.result === "L" ? "Miss" : "",
+          badgeLabel: c.result === "W" ? "Won" : c.result === "L" ? "Lost" : "Juice Fade",
+          statShort: c.actual != null ? (c.actual + " yds") : "",
+          meterStat: "", meterRight: "", clock: "", pct: 0
+        };
+      });
+      LeoCardShare.openPropBoard({
+        sport: "nfl", boardKind: "props", date: jfDate, whenLabel: niceDate(jfDate),
+        eyebrow: "NFL HEAVY-JUICE FADE WATCH \u00b7 " + dtShort.toUpperCase(),
+        headline: "Plus-Money Juice Fades (" + jfList.length + ")",
+        recordShort: recShort, recordLine: recLine,
+        summary: null, calls: cards, boardUrl: "/nfl/tools/player-props/#juice-fade-box"
+      });
+    };
+  } else {
+    const hasTwoSided = priced.some(p => p.date === jfDate);
+    document.getElementById("jf-head").textContent = hasTwoSided ? "No Heavy-Juice Fades on this slate" : "Waiting for game-day two-sided odds";
+    chipsEl.innerHTML = '<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:4px 2px">' +
+      (hasTwoSided
+        ? 'No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside Official Calls.'
+        : 'NFL Heavy-Juice Fades populate automatically once game-day two-sided sportsbook prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6).') +
+      '</div>';
+  }
+
+  const jfRecText = (jfRec && jfRec.graded > 0)
+    ? 'NFL Juice Fades since Dec 6 (separate): <strong>' + jfRec.won + '-' + jfRec.lost + (jfRec.push ? '-' + jfRec.push : '') + ', ' + (jfRec.units >= 0 ? '+' : '') + Number(jfRec.units).toFixed(2) + 'u</strong> (' + (jfRec.graded < 50 ? jfRec.graded + ' of 50 graded' : jfRec.graded + ' graded') + ')'
+    : 'Tracked separately from Official Calls starting <strong>Dec 6</strong> &middot; opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/day).';
+  const jfShareBtn = (jfList.length && window.LeoCardShare) ? LeoCardShare.boardButtonHtml("__leoShareNflJuiceFadeBoard", "Share Fades on X") : "";
+  document.getElementById("jf-foot").innerHTML = '<span>' + jfRecText + '</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nfl/results/#juice-fade" style="font-weight:700;color:#7A5D14;text-decoration:none">Separate ledger &rarr;</a>' + jfShareBtn + '</span>';
+}
 
 function renderKPIs(){
   const games=new Set(all.map(p=>p.matchup)).size;

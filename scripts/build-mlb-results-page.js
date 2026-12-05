@@ -214,6 +214,35 @@ function build() {
 
   const monthPills = months.slice().reverse().map(m => `<button type="button" class="res-pill" data-mlb-month="${esc(m)}">${MONTHS[Number(m.slice(5)) - 1].slice(0, 3)}</button>`).join("");
 
+  const jfFile = path.join(ROOT, "data", "mlb", "juice-fade", "record.json");
+  let jfRec = null;
+  try { jfRec = JSON.parse(fs.readFileSync(jfFile, "utf8")); } catch (e) {}
+  const jfGraded = jfRec ? Number(jfRec.graded || 0) : 0;
+  const jfWon = jfRec ? Number(jfRec.won || 0) : 0;
+  const jfLost = jfRec ? Number(jfRec.lost || 0) : 0;
+  const jfPush = jfRec ? Number(jfRec.push || 0) : 0;
+  const jfUnits = jfRec ? Number(jfRec.units || 0) : 0;
+  const jfRecTxt = jfGraded ? `${jfWon}-${jfLost}${jfPush ? "-" + jfPush : ""}` : "0-0";
+  const jfSampleTxt = jfGraded ? (jfGraded < 50 ? `${jfGraded} of 50 graded` : `${jfGraded} graded`) : `0 of 50 graded &middot; starts Opening Day ${Number(SEASON) + 1}`;
+  const jfRows = (jfRec && Array.isArray(jfRec.days)) ? jfRec.days.slice().reverse().flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c }))) : [];
+  const jfLogHtml = jfRows.length
+    ? `<details class="sep-log"><summary>MLB Juice Fade log (${jfRows.length})</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Fade</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>${jfRows.map(c => {
+      const sd = c.side === "over" ? "O" : "U";
+      const jSd = c.juiced_side === "over" ? "O" : "U";
+      const res = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
+      const pFmt = v => v == null ? "&mdash;" : (Number(v) > 0 ? `+${Math.round(Number(v))}` : String(Math.round(Number(v))));
+      return `<tr><td>${esc(c.date.slice(5))}</td><td><b>${esc(c.player)}</b> <span class="dim">${esc(c.team || "")}</span> &middot; ${sd} ${esc(c.line)} K <span class="dim">(fade ${jSd} ${pFmt(c.juiced_price)})</span></td><td class="n">${pFmt(c.price)}</td><td class="n">${esc(c.projection)}</td><td class="n">${c.actual != null ? esc(c.actual) : "&mdash;"}</td><td class="n">${res}</td><td class="n">${c.units != null ? uStr(Number(c.units)) : "&mdash;"}</td></tr>`;
+    }).join("")}</tbody></table></div></details>`
+    : "";
+  const jfCardHtml = `<section class="sep-strip" aria-label="Separate tracked MLB markets">
+    <article class="sep-card" id="juice-fade" aria-label="MLB Prop Juice Fades (Separate)">
+      <div class="sep-head"><span class="sep-lab">Prop Juice Fades (Separate) &middot; ${Number(SEASON) + 1}</span><a class="sep-link" href="/tools/strikeout-projections/#juice-fade-box">Strikeout Board &rarr;</a></div>
+      <div class="sep-stat"><span class="sep-rec">${jfRecTxt}</span><span class="kpi-unit ${uCls(jfUnits)}">${uStr(jfUnits)}</span><span class="sep-sample">${jfSampleTxt}</span></div>
+      <p class="sep-desc">Same cross-sport rule as NFL &amp; NBA: opposite plus-money side (+100 to +250) when the other side is heavily juiced (-135+) and Leo favors our side (50%+ &amp; +3% edge, up to 3/day). Tracked separately from Official MLB Picks starting ${NEXT_OPENING_DAY}.</p>
+      ${jfLogHtml}
+    </article>
+  </section>`;
+
   const title = `MLB Results ${SEASON}: Leo's Record, Day by Day | Leo`;
   const desc = `Leo's ${SEASON} MLB record, day by day: official picks frozen before first pitch, upsets spotted, and the data-backed reason behind every miss.`;
   const html = `<!DOCTYPE html>
@@ -256,6 +285,8 @@ ${GA_HEAD}
   </section>
 
   <div class="rule-strip"><b>Frozen-only audit rule:</b> Only picks published before scheduled first pitch count. ${late.length} late picks added after start (${rec(late.filter(p => p.result === "W").length, late.filter(p => p.result === "L").length)}) are excluded so this scorecard stays strictly pre-game.</div>
+
+  ${jfCardHtml}
 
   <section class="res-bar" aria-label="Filter MLB results">
     <div class="res-pills">

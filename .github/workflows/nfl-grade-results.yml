@@ -115,6 +115,7 @@ jobs:
           node scripts/build-nfl-td-picks.js ${{ steps.dates.outputs.list }} || true
           node scripts/build-nfl-td-page.js || true   # who scored, on /nfl/anytime-touchdowns/
           node scripts/build-nfl-rec-picks.js ${{ steps.dates.outputs.list }} || true
+          node scripts/build-nfl-juice-fade.js ${{ steps.dates.outputs.list }} || true
           node scripts/build-nfl-rec-page.js || true  # graded WR receiving yards on /nfl/receiving-yards/
 
       # Roll both ledgers into the feed /nfl/results/ reads. Cheap, local,

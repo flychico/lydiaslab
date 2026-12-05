@@ -106,6 +106,7 @@ jobs:
         if: steps.slate.outputs.games != '0'
         run: |
           node scripts/build-nfl-rec-picks.js "${{ steps.slate_date.outputs.date }}" || true
+          node scripts/build-nfl-juice-fade.js "${{ steps.slate_date.outputs.date }}" || true
           node scripts/generate-nfl-matchups.js "${{ steps.slate_date.outputs.date }}"
           node scripts/render-nfl-matchup-pages.js "${{ steps.slate_date.outputs.date }}"
           node scripts/build-game-archives.js nfl
