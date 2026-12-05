@@ -185,6 +185,7 @@ jobs:
         run: |
           node scripts/project-nba-props.js || true
           node scripts/build-nba-prop-picks.js || true
+          node scripts/build-nba-juice-fade.js || true
           node scripts/build-nba-props-feed.js || true
 
       # Early-night / morning props tweets (Lynold, 2026-11-29): sends the Points Cheat Sheet

@@ -125,6 +125,35 @@ const nbaSelected = NBA.selectSlate(slate);
 assert.strictEqual(nbaSelected.length, 5, "NBA props must cap at 5 per night");
 assert.strictEqual(nbaSelected[0].player, "Player 6", "largest model edge ranks #1");
 
+// 8. Heavy-Juice Fade separate tracker (effective 2026-12-05)
+assert.strictEqual(NBA.JUICE_FADE_FROM, "2026-12-05");
+const fadeOkPlayer = {
+  ...basePlayer,
+  id: "99",
+  player: "Fade Guard",
+  markets: { ast: { proj: 5.2, line: 5.5, line_move: 0, over_odds: -145, under_odds: 112, sd: 2.0 } }
+};
+const jfEv = NBA.evaluateJuiceFade(fadeOkPlayer, "ast");
+assert.strictEqual(jfEv.ok, true, "Over -145 / Under +112 with Leo favoring Under (56% vs 47%) must pass Juice Fade");
+assert.strictEqual(jfEv.side, "under");
+assert.strictEqual(jfEv.juicedSide, "over");
+assert.strictEqual(jfEv.juicedPrice, -145);
+assert.strictEqual(jfEv.price, 112);
+
+// Rejects when opposite side is NOT heavily juiced (-125)
+const mildJuice = { ...fadeOkPlayer, markets: { ast: { ...fadeOkPlayer.markets.ast, over_odds: -125, under_odds: 100 } } };
+assert.strictEqual(NBA.evaluateJuiceFade(mildJuice, "ast").ok, false, "-125 is not heavy enough (need <= -135)");
+
+// Rejects when Leo favors the juiced side (model_p < 50% on our fade side)
+const leoAgreesWithJuice = { ...fadeOkPlayer, markets: { ast: { ...fadeOkPlayer.markets.ast, proj: 6.2 } } };
+assert.strictEqual(NBA.evaluateJuiceFade(leoAgreesWithJuice, "ast").ok, false, "must reject when Leo favors the juiced Over");
+
+// selectJuiceFadeSlate excludes Official Calls (excludeKeys) and caps at 3/night
+const jfExclude = NBA.selectJuiceFadeSlate([fadeOkPlayer], { excludeKeys: new Set(["99|ast"]) });
+assert.strictEqual(jfExclude.length, 0, "must exclude player|market already locked as Official Call");
+const jfMany = [1, 2, 3, 4].map(i => ({ ...fadeOkPlayer, id: String(200 + i), player: `Fade ${i}` }));
+assert.strictEqual(NBA.selectJuiceFadeSlate(jfMany).length, 3, "Heavy-Juice Fade must cap at 3 per night");
+
 // --- NBA Moneyline Picks (effective 2026-12-01: 65%+ / better than -230 / all days) ---
 const ML = require("../lib/nba-picks");
 assert.strictEqual(ML.pickProbFor("2026-11-30"), 0.60);

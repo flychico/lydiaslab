@@ -237,6 +237,18 @@ function main() {
     picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, by_market: {}, days: []
   };
 
+  // Separate Heavy-Juice Fade tracker (never mixed into Official Prop Calls)
+  const savedFade = readJson(path.join(NBA, "juice-fade", `${date}.json`));
+  const juiceFadeCalls = (savedFade && Array.isArray(savedFade.calls))
+    ? savedFade.calls
+    : CALLS.selectJuiceFadeSlate(playersOut, { excludeKeys: offKeySet });
+  const juiceFadeRecord = readJson(path.join(NBA, "juice-fade", "record.json")) || {
+    since: CALLS.JUICE_FADE_FROM,
+    rule: CALLS.JUICE_RULE_SUMMARY,
+    eligible_markets: CALLS.ELIGIBLE_MARKETS,
+    picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, by_market: {}, days: []
+  };
+
   const summary = readJson(path.join(PROJ_DIR, "summary.json"));
   const feed = {
     date,
@@ -246,6 +258,10 @@ function main() {
     official_from: CALLS.OFFICIAL_FROM,
     official_calls: officialCalls,
     official_record: officialRecord,
+    juice_fade_from: CALLS.JUICE_FADE_FROM,
+    juice_fade_rule: CALLS.JUICE_RULE_SUMMARY,
+    juice_fade_calls: juiceFadeCalls,
+    juice_fade_record: juiceFadeRecord,
     games: gamesOut,
     teams: teamsOut,
     players: playersOut,

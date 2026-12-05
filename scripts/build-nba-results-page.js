@@ -153,7 +153,12 @@ function buildDoc(rows) {
     : `${tot(tally.season)} misses so far this season, most often ${low(top[0])} (${top[1]}). ${me("model_error")} ${me("injury_input")}`;
 
   const propCalls = readJson(path.join(DIR, "prop-picks", "record.json"), {
-    since: "2026-11-30", rule: "Rebounds (REB) · gap ≥ 0.8 · +5 pts edge · -135 or better · 5+ GP, 20+ min · steam guard · up to 3/night",
+    since: "2026-11-30", rule: "Points, Rebounds & Assists, locked on morning DraftKings odds (up to 5/night)",
+    picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
+  });
+  const juiceFade = readJson(path.join(DIR, "juice-fade", "record.json"), {
+    since: "2026-12-05",
+    rule: "Opposite side of -135+ juiced PTS/REB/AST props where Leo favors our plus-money side (50%+ & +3% edge, up to 3/night)",
     picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
   });
 
@@ -165,6 +170,7 @@ function buildDoc(rows) {
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },
       picks: { ...picks, from: PK.TRACK_FROM } },
     prop_calls: propCalls,
+    juice_fade: juiceFade,
     lotto,
     ensemble: ensembleDoc(),
     learning: { week_of: thisW, order: MISS.ORDER, labels: MISS.LABEL, tally, trend, rule: L.rule || "", tests: L.tests || [], tests_updated: L.updated || "" },

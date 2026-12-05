@@ -180,7 +180,28 @@ function make(nick) {
         '</article>';
     })();
 
-    const sepStrip = (propCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls and Value Dog trackers">' + propCard + lottoCard + '</section>' : "";
+    const JF = doc.juice_fade || null;
+    const juiceFadeCard = (() => {
+      if (!JF || team || date) return "";
+      const jfSince = JF.since ? esc(dayShort(JF.since).replace(/^\w+, /, "")) : "Dec 5";
+      const jfRec = JF.graded ? (JF.won + "-" + JF.lost + (JF.push ? "-" + JF.push : "")) : "0-0";
+      const jfSample = JF.graded ? (JF.graded < 50 ? JF.graded + " of 50 graded" : JF.graded + " graded") : (JF.picks ? JF.picks + " pending" : "0 of 50 graded · since " + jfSince);
+      const rows = (JF.days || []).slice().reverse().flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c })));
+      const body = rows.map(c => {
+        const mk = String(c.market || "").toUpperCase();
+        const sd = c.side === "over" ? "O" : "U";
+        const jSd = c.juiced_side === "over" ? "O" : "U";
+        const res = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
+        return '<tr><td>' + esc(c.date.slice(5)) + '</td><td><b>' + esc(c.player) + '</b> <span class="dim">' + esc(c.team || "") + '</span> &middot; ' + sd + ' ' + esc(c.line) + ' ' + esc(mk) + ' <span class="dim">(fade ' + jSd + ' ' + sgn(c.juiced_price) + ')</span></td><td class="n">' + sgn(c.price) + '</td><td class="n">' + esc(c.proj) + '</td><td class="n">' + (c.actual != null ? esc(c.actual) : "&mdash;") + '</td><td class="n">' + res + '</td><td class="n">' + (c.units != null ? u(c.units) : "&mdash;") + '</td></tr>';
+      }).join("");
+      return '<article class="sep-card" id="juice-fade"><div class="sep-head"><span class="sep-lab">Prop Juice Fades (Separate) &middot; since ' + jfSince + '</span><a class="sep-link" href="/nba/tools/player-props/#juice-fade-box">Live Board &rarr;</a></div>' +
+        '<div class="sep-stat"><span class="sep-rec">' + jfRec + '</span><span class="kpi-unit ' + uCls(JF.units || 0) + '">' + u(JF.units || 0) + '</span><span class="sep-sample">' + jfSample + '</span></div>' +
+        '<p class="sep-desc">Opposite plus-money side (+100 to +250) when the other side is heavily juiced (-135+) and Leo favors our side (50%+ &amp; +3% edge, up to 3/night). Tracked separately from Official Prop Calls.</p>' +
+        (rows.length ? '<details class="sep-log"><summary>Juice Fade log (' + rows.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Fade</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
+        '</article>';
+    })();
+
+    const sepStrip = (propCard || juiceFadeCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls, Juice Fades, and Value Dog trackers">' + propCard + juiceFadeCard + lottoCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
       '<div class="rule-strip"><b>How Leo Picks work:</b> Projected winner (&gt;50% win chance) with +3% edge vs DraftKings implied odds, priced -180 to +180 (updated Dec 4 from earlier 60%/65% rules; 1u each at frozen pre-tip odds).</div>';

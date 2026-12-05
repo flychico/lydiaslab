@@ -41,6 +41,18 @@
 
   const RULE_SUMMARY = "Points, Rebounds & Assists, locked on morning DraftKings odds (up to 5/night)";
 
+  // Heavy-Juice Fade separate tracker (effective 2026-12-05, Lynold 2026-12-04):
+  // Opposite plus-money side (+100..+250) when the other side is heavily juiced (-135 or heavier)
+  // AND Leo favors our side (model_p >= 50%) with >= +3% edge. Tracked separately from Official Calls.
+  const JUICE_FADE_FROM = "2026-12-05";
+  const JUICE_HEAVY = -135;
+  const JUICE_OPP_MIN = 100;
+  const JUICE_OPP_MAX = 250;
+  const JUICE_MIN_PROB = 0.50;
+  const JUICE_MIN_EDGE = 0.03;
+  const JUICE_MAX_PER_DAY = 3;
+  const JUICE_RULE_SUMMARY = "Opposite side of -135+ juiced PTS/REB/AST props where Leo favors our plus-money side (50%+ & +3% edge, up to 3/night)";
+
   function erf(x) {
     const s = x < 0 ? -1 : 1;
     const ax = Math.abs(x);
@@ -213,13 +225,148 @@
     return out;
   }
 
+  /**
+   * Evaluate one (player, market) prop for the separate Heavy-Juice Fade tracker.
+   * Triggers when one side is heavily juiced (<= -135), the opposite side is plus-money
+   * (+100 to +250), and Leo favors the opposite side (model_p >= 50%, edge >= +3%),
+   * passing the same health, sample, and anti-trap steam guards.
+   */
+  function evaluateJuiceFade(player, mk, opt) {
+    const allowed = (opt && opt.eligibleMarkets) || ELIGIBLE_MARKETS;
+    if (!player || !player.markets || !player.markets[mk]) return { ok: false, why: "missing market" };
+    if (!allowed.includes(mk)) return { ok: false, why: `${mk.toUpperCase()} not eligible` };
+    if (isInjuredStatus(player.status)) return { ok: false, why: `injury status (${player.status})` };
+    const games = Number(player.games || 0);
+    if (games < MIN_GAMES) return { ok: false, why: `only ${games} GP (need ${MIN_GAMES}+)` };
+    const minutes = Number(player.minutes || 0);
+    if (minutes < MIN_MINUTES) return { ok: false, why: `only ${minutes.toFixed(1)} proj min (need ${MIN_MINUTES}+)` };
+    const m = player.markets[mk];
+    if (m.proj == null || m.line == null) return { ok: false, why: "no DraftKings line" };
+    const oOver = m.over_odds ?? m.price_1;
+    const oUnder = m.under_odds ?? m.price_2;
+    if (oOver == null || oUnder == null || !Number.isFinite(Number(oOver)) || !Number.isFinite(Number(oUnder))) {
+      return { ok: false, why: "need two-sided odds" };
+    }
+    const overP = Number(oOver), underP = Number(oUnder);
+    let juicedSide, juicedPrice, side, price;
+    if (overP <= JUICE_HEAVY && underP >= JUICE_OPP_MIN) {
+      juicedSide = "over"; juicedPrice = overP; side = "under"; price = underP;
+    } else if (underP <= JUICE_HEAVY && overP >= JUICE_OPP_MIN) {
+      juicedSide = "under"; juicedPrice = underP; side = "over"; price = overP;
+    } else {
+      return { ok: false, why: `no ${JUICE_HEAVY} heavy juice vs +${JUICE_OPP_MIN} opposite` };
+    }
+    if (price > JUICE_OPP_MAX) {
+      return { ok: false, side, price, juicedSide, juicedPrice, why: `priced ${fmtPrice(price)}, past +${JUICE_OPP_MAX} cap` };
+    }
+    // Same anti-trap steam guard
+    const lm = m.line_move == null ? 0 : Number(m.line_move);
+    if ((side === "under" && lm >= STEAM_LIMIT) || (side === "over" && lm <= -STEAM_LIMIT)) {
+      return { ok: false, side, price, steam_blocked: true, why: `line moved ${lm > 0 ? "+" : ""}${lm} against Leo` };
+    }
+    for (const other of ["pts", "pra"]) {
+      const om = player.markets[other];
+      if (!om || om.line_move == null) continue;
+      const olm = Number(om.line_move);
+      if ((side === "under" && olm >= CROSS_STEAM_LIMIT) || (side === "over" && olm <= -CROSS_STEAM_LIMIT)) {
+        return { ok: false, side, price, steam_blocked: true, why: `${other.toUpperCase()} steamed ${olm > 0 ? "+" : ""}${olm} against Leo` };
+      }
+    }
+    const proj = Number(m.proj), line = Number(m.line);
+    const gap = Math.round((proj - line) * 100) / 100;
+    const sd = Math.max(Number(m.sd) || SD_FALLBACK[mk], SD_FALLBACK[mk] * 0.55);
+    const pOver = Math.max(0.02, Math.min(0.98, 1 - normCdf((line - proj) / sd)));
+    const modelP = side === "over" ? pOver : (1 - pOver);
+    if (modelP < JUICE_MIN_PROB) {
+      return { ok: false, side, gap, price, juicedSide, juicedPrice, modelP, why: `Leo favors juiced side (${(modelP * 100).toFixed(1)}% < 50%)` };
+    }
+    const bookP = impliedProb(price);
+    const edge = Math.round((modelP - bookP) * 10000) / 10000;
+    if (edge < JUICE_MIN_EDGE) {
+      return { ok: false, side, gap, price, juicedSide, juicedPrice, modelP, bookP, edge, why: `edge ${(edge * 100).toFixed(1)} pts under +${Math.round(JUICE_MIN_EDGE * 100)} pts` };
+    }
+    return {
+      ok: true,
+      side,
+      juicedSide,
+      juicedPrice,
+      gap,
+      proj,
+      line,
+      price,
+      modelP: Math.round(modelP * 1000) / 1000,
+      bookP: Math.round(bookP * 1000) / 1000,
+      fairAm: probToAm(modelP),
+      edge,
+      why: ""
+    };
+  }
+
+  /**
+   * Select up to JUICE_MAX_PER_DAY Heavy-Juice Fade plays (max 1 per player,
+   * excluding any player|market already locked as an Official Prop Call).
+   */
+  function selectJuiceFadeSlate(players, opt) {
+    const cap = (opt && opt.maxCount != null) ? opt.maxCount : JUICE_MAX_PER_DAY;
+    const allowed = (opt && opt.eligibleMarkets) || ELIGIBLE_MARKETS;
+    const excludeKeys = (opt && opt.excludeKeys) || new Set();
+    const cands = [];
+    for (const p of players || []) {
+      for (const mk of allowed) {
+        if (excludeKeys.has(`${p.id}|${mk}`)) continue;
+        const ev = evaluateJuiceFade(p, mk, { eligibleMarkets: allowed });
+        if (ev.ok) {
+          cands.push({
+            game_id: String(p.game_id),
+            tip_utc: p.tip_utc || "",
+            player_id: String(p.id),
+            player: p.player,
+            team: p.team,
+            opp: p.opp,
+            home: !!p.home,
+            market: mk,
+            side: ev.side,
+            juiced_side: ev.juicedSide,
+            juiced_price: ev.juicedPrice,
+            line: ev.line,
+            proj: ev.proj,
+            gap: ev.gap,
+            price: ev.price,
+            model_p: ev.modelP,
+            book_p: ev.bookP,
+            fair_am: ev.fairAm,
+            edge: ev.edge,
+            minutes: p.minutes,
+            games: p.games
+          });
+        }
+      }
+    }
+    cands.sort((a, b) =>
+      (b.edge - a.edge) ||
+      (a.juiced_price - b.juiced_price) ||
+      String(a.player).localeCompare(String(b.player))
+    );
+    const seen = new Set();
+    const out = [];
+    for (const c of cands) {
+      if (seen.has(c.player_id)) continue;
+      seen.add(c.player_id);
+      out.push(c);
+      if (out.length >= cap) break;
+    }
+    return out;
+  }
+
   const api = {
     OFFICIAL_FROM, MULTI_MARKET_FROM, ELIGIBLE_MARKETS, LEGACY_MARKETS, MIN_GAP, SD_FALLBACK,
     MIN_EDGE, MIN_PRICE, MAX_PRICE, MIN_GAMES, MIN_MINUTES,
     STEAM_LIMIT, CROSS_STEAM_LIMIT, MAX_PER_DAY, LEGACY_MAX_PER_DAY, RULE_SUMMARY,
+    JUICE_FADE_FROM, JUICE_HEAVY, JUICE_OPP_MIN, JUICE_OPP_MAX,
+    JUICE_MIN_PROB, JUICE_MIN_EDGE, JUICE_MAX_PER_DAY, JUICE_RULE_SUMMARY,
     eligibleMarketsFor, maxPerDayFor,
     normCdf, impliedProb, probToAm, payout, fmtPrice, isInjuredStatus,
-    evaluate, selectSlate
+    evaluate, selectSlate, evaluateJuiceFade, selectJuiceFadeSlate
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else if (typeof window !== "undefined") window.NBA_PROP_CALLS = api;
