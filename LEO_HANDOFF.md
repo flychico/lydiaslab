@@ -54,6 +54,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 12:25am ET) — Claude (Leo Manager) · Kaggle: Weekly update frequency and a Monday refresh task
+- **Why (Lynold, 2026-12-05 12:15am):** set the dataset's update frequency to Weekly, with Claude refreshing it ("Weekly, and Claude sets up the refresh"). He also asked to re-save the cover banner and the MLB note.
+- **Done:** Update frequency Weekly; cover banner re-saved (dataset-cover.png 05:21:13 UTC; it was already stored from 04:52); the MLB note moved up right after the Files paragraph of the description so it shows before "View more"; file descriptions on all four files (usability 7.65 to 8.82).
+- **New task "Leo Kaggle weekly refresh"** (Mondays 12:23pm, retrying 3:23, 6:23, 9:23pm ET; needs Lynold's computer for the Kaggle browser steps): rebuilds data/kaggle/leo-nfl-2026-27.csv and leo-nba-2026-27.csv with scripts/build-nfl-feed.js and build-nba-feed.js, refuses to publish if any already-published row changed, pushes, posts a new Kaggle version from the raw GitHub URLs, updates the counts in the description and file descriptions, reruns the notebook, logs to the Project doc business/KAGGLE_REFRESH_LOG.md.
+- **Rule change:** the 11:35pm Dec 4 entry said the data/kaggle files are a snapshot never edited in place. From now on only that task updates the NFL and NBA files, appending new graded games; existing rows never change. The MLB files stay frozen.
+- **Open:** none.
+
 ### 2026-12-05 (Sat, 12:15am ET) — Antigravity · Cross-Sport Heavy-Juice Fade Parity (NFL Live Dec 6 + MLB Offseason-Ready 2027) & Standing Parity Rule
 - **Why (Lynold, 2026-12-04):** Requested rolling out the Heavy-Juice Fade separate tracker across **all sports (NFL, NBA, MLB)** and establishing a standing habit that any user-facing feature built for one sport is shipped consistently across all sports so the website and brand feel unified.
 - **Changes:**
