@@ -28,7 +28,7 @@ const ROOT = path.join(__dirname, "..");
 const PAGES = [
   "/",
   "/stats/",
-  "/nfl/scoreboard/", "/nfl/previews/", "/nfl/results/", "/nfl/stats/", "/nfl/tools/injury-tracker/", "/nfl/tools/player-props/",
+  "/nfl/scoreboard/", "/nfl/previews/", "/nfl/results/", "/nfl/stats/", "/nfl/tools/injury-tracker/",
   "/nba/scoreboard/", "/nba/previews/", "/nba/results/", "/nba/stats/", "/nba/players/", "/nba/tools/injury-tracker/", "/nba/tools/player-props/",
 ];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",

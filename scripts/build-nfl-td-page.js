@@ -889,7 +889,7 @@ ${played.length ? `<h2 id="played">Already played in Week ${W.week}</h2>\n<p cla
 </section>
 ${SEO.faqHtml(faq, `Questions about Week ${W.week} touchdowns`)}
 <section class="td-more"><h2>More Week ${W.week} NFL from Leo</h2><ul>
-<li><a href="/nfl/tools/player-props/">NFL Player Props: Fair Odds &amp; Prop Research Workbench</a></li>
+<li><a href="/nfl/receiving-yards/">NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls</a></li>
 <li><a href="/nfl/week/">Every Week ${W.week} game: win chances, spreads and totals</a></li>
 <li><a href="/nfl/previews/">Leo's moneyline and spread calls this week</a></li>
 <li><a href="/nfl/scoreboard/">Live scores and Leo's read on each game</a></li>

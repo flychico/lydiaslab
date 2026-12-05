@@ -20,6 +20,7 @@ const path = require("path");
 const TEAMS = require("./lib/nfl-teams");
 const URLS = require("./lib/nfl-urls");
 const REC_CALLS = require("./lib/nfl-rec-calls");
+const JF = require("./lib/nfl-juice-fade");
 const { staticNav, staticFooter } = require("./lib/static-chrome");
 
 const ROOT = path.join(__dirname, "..");
@@ -43,21 +44,26 @@ function loadUpcomingSlate() {
   const maxD = new Date(Date.parse(today + "T12:00:00Z") + 8 * 864e5).toISOString().slice(0, 10);
 
   const byDate = new Map();
+  const allByDate = new Map();
   const earlyDir = path.join(NFL_DIR, "props-early");
   if (fs.existsSync(earlyDir)) {
     for (const f of fs.readdirSync(earlyDir).filter(x => /^\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort()) {
       const dt = f.slice(0, 10);
       if (dt < minD || dt > maxD) continue;
       const doc = readJson(path.join(earlyDir, f));
-      const arr = (doc && Array.isArray(doc.props) ? doc.props : []).filter(p => p.market === "WR_REC_YARDS");
+      const full = doc && Array.isArray(doc.props) ? doc.props : [];
+      const arr = full.filter(p => p.market === "WR_REC_YARDS");
       if (arr.length) byDate.set(dt, { date: dt, early: true, props: arr });
+      if (full.length) allByDate.set(dt, full);
     }
   }
   for (const f of fs.readdirSync(NFL_DIR).filter(x => /^props-\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort()) {
     const dt = f.slice(6, 16);
     if (dt < minD || dt > maxD) continue;
-    const arr = (readJson(path.join(NFL_DIR, f)) || []).filter(p => p.market === "WR_REC_YARDS");
+    const full = readJson(path.join(NFL_DIR, f)) || [];
+    const arr = full.filter(p => p.market === "WR_REC_YARDS");
     if (arr.length) byDate.set(dt, { date: dt, early: false, props: arr });
+    if (full.length) allByDate.set(dt, full);
   }
 
   // Pick the active NFL week (prefer upcoming Sunday/Monday dates >= today, fallback to latest available)
@@ -103,13 +109,33 @@ function loadUpcomingSlate() {
     }
   }
 
-  return { weekNum, activeDates, rows, officialCalls };
+  // Attach frozen/live Heavy-Juice Fade calls (separate tracker, effective 2026-12-06)
+  const excludeKeys = new Set(officialCalls.map(c => `${JF.normName(c.player)}|WR_REC_YARDS`));
+  const juiceFadeCalls = [];
+  let hasTwoSidedForActive = false;
+  for (const dt of activeDates) {
+    if (dt < JF.JUICE_FADE_FROM) continue;
+    const frozenJf = readJson(path.join(NFL_DIR, "juice-fade", `${dt}.json`));
+    const fullDay = allByDate.get(dt) || [];
+    if (fullDay.some(p => p.over_price != null && p.under_price != null && p.line != null)) hasTwoSidedForActive = true;
+    if (frozenJf && Array.isArray(frozenJf.calls) && frozenJf.calls.length) {
+      for (const c of frozenJf.calls) juiceFadeCalls.push({ ...c, date: dt, frozen: !!frozenJf.frozen });
+    } else if (fullDay.length) {
+      const selJf = JF.selectJuiceFadeSlate(fullDay, { excludeKeys });
+      for (const c of selJf) juiceFadeCalls.push({ ...c, date: dt, frozen: false });
+    }
+  }
+
+  return { weekNum, activeDates, rows, officialCalls, juiceFadeCalls, hasTwoSidedForActive };
 }
 
 function buildHtml() {
-  const { weekNum, activeDates, rows, officialCalls } = loadUpcomingSlate();
+  const { weekNum, activeDates, rows, officialCalls, juiceFadeCalls, hasTwoSidedForActive } = loadUpcomingSlate();
   const record = readJson(path.join(NFL_DIR, "rec-picks", "record.json")) || {
     since: REC_CALLS.OFFICIAL_FROM, picks: 0, graded: 0, won: 0, lost: 0, push: 0, units: 0, days: []
+  };
+  const jfRecord = readJson(path.join(NFL_DIR, "juice-fade", "record.json")) || {
+    since: JF.JUICE_FADE_FROM, picks: 0, graded: 0, won: 0, lost: 0, push: 0, units: 0, days: []
   };
 
   const wkLabel = weekNum ? `Week ${weekNum}` : "This Week";
@@ -277,6 +303,18 @@ function buildHtml() {
   .pos{color:#15803d;font-weight:700}
   .neg{color:#b45309;font-weight:700}
   .mut{color:var(--text-dim)}
+  .jf-box{background:#FAF6EE;border:1px solid var(--border);border-top:3px solid #7A5D14;border-radius:16px;padding:16px 18px;margin:0 0 20px;box-shadow:var(--shadow-sm)}
+  .jf-eye{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7A5D14}
+  .jf-head{margin:4px 0 10px;font-size:1.12rem;color:#1A2535}
+  .jf-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+  .jf-chip{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+  .jf-chip-top{display:flex;align-items:center;gap:7px}
+  .jf-chip-top img{width:22px;height:22px;object-fit:contain;flex:none}
+  .jf-chip-lbl{font-size:.82rem;font-weight:800;color:#1A2535;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jf-badge{margin-left:auto;font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#F3EBDD;color:#7A5D14;white-space:nowrap}
+  .jf-val{font-size:1rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+  .jf-note{font-size:.76rem;color:var(--text-dim);line-height:1.4}
+  .jf-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;font-size:.79rem;color:var(--text-dim);line-height:1.45}
 </style>
 </head>
 <body>
@@ -300,6 +338,30 @@ ${staticNav("nfl")}
   <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a>${officialCalls.length ? '<span id="rec-share-slot"></span>' : ""}</span></h2>
   ${callsHtml}
 
+  <section class="jf-box" id="juice-fade-box" aria-label="NFL Heavy-Juice Fade Watch (Tracked Separately)">
+    <div class="jf-eye">Heavy-Juice Fade Watch (Tracked Separately)${activeDates[0] ? ` &middot; ${esc(niceDate(activeDates[0]))}` : ""}</div>
+    <h2 class="jf-head">${juiceFadeCalls.length ? esc(juiceFadeCalls.map(c => String(c.player || "").split(" ").slice(-1)[0]).join(", ")) : (hasTwoSidedForActive ? "No Heavy-Juice Fades on this slate" : "Waiting for game-day two-sided odds")}</h2>
+    <div class="jf-chips">${juiceFadeCalls.length ? juiceFadeCalls.map(c => {
+      const MK_SHORT = { QB_PASS_YARDS: "Pass Yds", RB_RUSH_YARDS: "Rush Yds", WR_REC_YARDS: "Rec Yds" };
+      const sideLabel = c.side === "over" ? "Over" : "Under";
+      const jLabel = c.juiced_side === "over" ? "Over" : "Under";
+      const mk = MK_SHORT[c.market] || c.market;
+      const dec = c.price > 0 ? (1 + c.price / 100) : (1 + 100 / Math.abs(c.price || 100));
+      const pay50 = (50 * dec).toFixed(2);
+      const edgePct = c.edge != null ? `+${(c.edge * 100).toFixed(1)} pts` : "";
+      const resTag = c.result === "W" ? ` · Won (+${Number(c.units || 0).toFixed(2)}u)` : c.result === "L" ? " · Lost (-1.00u)" : c.result === "P" ? " · Push (0.00u)" : c.result === "void" ? " · Void" : "";
+      return `<article class="jf-chip">
+        <div class="jf-chip-top"><img src="/img/nfl/${encodeURIComponent(c.team)}.png" alt="" loading="lazy"><span class="jf-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="jf-badge">Fade ${jLabel} ${esc(JF.fmtPrice(c.juiced_price))}</span></div>
+        <div class="jf-val">${sideLabel} ${esc(c.line)} ${esc(mk)} &middot; ${esc(JF.fmtPrice(c.price))}</div>
+        <div class="jf-note">Leo proj ${esc(c.projection)} (${Math.round((c.model_p || 0.5) * 100)}%, ${esc(edgePct)}) &middot; $50 pays $${pay50}${esc(resTag)}</div>
+      </article>`;
+    }).join("") : `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">${hasTwoSidedForActive ? "No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside Official Calls." : "NFL Heavy-Juice Fades populate automatically once game-day two-sided sportsbook prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6)."}</div>`}</div>
+    <p class="jf-foot">
+      <span>${jfRecord.graded > 0 ? `NFL Juice Fades since Dec 6 (separate): <strong>${jfRecord.won}-${jfRecord.lost}${jfRecord.push ? "-" + jfRecord.push : ""}, ${uFmt(jfRecord.units)}</strong> (${jfRecord.graded < 50 ? `${jfRecord.graded} of 50 graded` : `${jfRecord.graded} graded`})` : "Tracked separately from Official Calls starting <strong>Dec 6</strong> &middot; opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/day)."}</span>
+      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nfl/results/#juice-fade" style="font-weight:700;color:#7A5D14;text-decoration:none">Separate ledger &rarr;</a>${juiceFadeCalls.length ? '<span id="jf-share-slot"></span>' : ""}</span>
+    </p>
+  </section>
+
   <section aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
@@ -313,7 +375,7 @@ ${staticNav("nfl")}
     </form>
   </section>
 
-  <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><a class="wk-link" href="/nfl/tools/player-props/" style="font-size:.86rem">All NFL Props Workbench &rarr;</a></h2>
+  <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><a class="wk-link" href="/nfl/results/#rec-picks" style="font-size:.86rem">Graded NFL Results &rarr;</a></h2>
   <div class="rc-controls">
     <input id="rec-q" type="search" placeholder="Search player, team, or matchup..." aria-label="Search WR receiving yards">
     <select id="rec-depth" aria-label="Filter depth"><option value="">WR1 &amp; WR2</option><option value="WR1">WR1 only</option><option value="WR2">WR2 only</option></select>
@@ -348,11 +410,46 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
   [dp,gm].forEach(el=>el&&el.addEventListener("change",filter));
 
   const CALLS=${JSON.stringify(officialCalls)};
+  const JF_CALLS=${JSON.stringify(juiceFadeCalls)};
   let REC_LIVE={}, REC_SUM=null;
   const shareSlot=document.getElementById("rec-share-slot");
   if(shareSlot && CALLS.length && window.LeoCardShare){
     shareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflRecBoard","Share WR Board on X");
   }
+  const jfShareSlot=document.getElementById("jf-share-slot");
+  if(jfShareSlot && JF_CALLS.length && window.LeoCardShare){
+    jfShareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflJuiceFadeBoard","Share Fades on X");
+  }
+  window.__leoShareNflJuiceFadeBoard=function(){
+    if(!window.LeoCardShare||!JF_CALLS.length) return;
+    const MK_SHORT={QB_PASS_YARDS:"Pass Yds",RB_RUSH_YARDS:"Rush Yds",WR_REC_YARDS:"Rec Yds"};
+    const fmtOdd=v=>v==null?"":(Number(v)>0?"+"+Math.round(Number(v)):String(Math.round(Number(v))));
+    const cards=JF_CALLS.map(c=>{
+      const mk=MK_SHORT[c.market]||c.market;
+      const sideTxt=c.side==="over"?"Over":"Under";
+      const jTxt=c.juiced_side==="over"?"Over":"Under";
+      return {
+        kind:"nfl", player:c.player, team:c.team,
+        logo:"/img/nfl/"+encodeURIComponent(c.team)+".png",
+        marketBadge:mk, callText:sideTxt+" "+c.line+" "+mk, price:fmtOdd(c.price),
+        subText:"Fade "+jTxt+" "+fmtOdd(c.juiced_price)+" · Leo "+c.projection+" ("+Math.round((c.model_p||0.5)*100)+"%)",
+        status:c.result==="W"?"hit":c.result==="L"?"miss":"pre",
+        label:c.result==="W"?"Hit":c.result==="L"?"Miss":"",
+        badgeLabel:c.result==="W"?"Won":c.result==="L"?"Lost":"Juice Fade",
+        statShort:c.actual!=null?(c.actual+" yds"):"",
+        meterStat:"", meterRight:"", clock:"", pct:0
+      };
+    });
+    LeoCardShare.openPropBoard({
+      sport:"nfl", boardKind:"props", date:(JF_CALLS[0]&&JF_CALLS[0].date)||"",
+      whenLabel:${JSON.stringify(wkLabel)},
+      eyebrow:"NFL HEAVY-JUICE FADE WATCH · "+${JSON.stringify(wkLabel.toUpperCase())},
+      headline:"Plus-Money Juice Fades ("+JF_CALLS.length+")",
+      recordShort:${JSON.stringify(jfRecord.graded > 0 ? `${jfRecord.won}-${jfRecord.lost}, ${uFmt(jfRecord.units)}` : "")},
+      recordLine:${JSON.stringify(jfRecord.graded > 0 ? `Separate tracker: ${jfRecord.won}-${jfRecord.lost} (${uFmt(jfRecord.units)}, ${jfRecord.graded} of 50 graded)` : "Separate tracker · Opposite side of -135+ juiced props")},
+      summary:null, calls:cards, boardUrl:"/nfl/receiving-yards/#juice-fade-box"
+    });
+  };
   window.__leoShareNflRecBoard=function(){
     if(!window.LeoCardShare||!CALLS.length) return;
     const u=v=>(v>=0?"+":"")+Number(v||0).toFixed(2)+"u";

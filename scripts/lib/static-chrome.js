@@ -14,7 +14,6 @@ const NAV_LINKS = {
     ["/nfl/matchups/", "Matchups"],
     ["/nfl/anytime-touchdowns/", "Touchdowns"],
     ["/nfl/receiving-yards/", "Receiving Yards"],
-    ["/nfl/tools/player-props/", "Props"],
     ["/nfl/teams/", "Teams"],
     ["/nfl/tools/", "Lab"],
     ["/nfl/stats/", "Stats"],

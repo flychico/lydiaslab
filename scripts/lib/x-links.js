@@ -38,7 +38,7 @@ function stable(sport, id, dest) {
   return /^https:\/\/ndhorizon\.com\//.test(d) && !/\/x\//.test(d) ? d.replace(/\?.*$/, "") : `${SITE}/${sport}/previews/`;
 }
 const DATED = new Set(["nba/previews/", "nfl/previews/", "nba/results/", "nfl/results/", "parlay/", "nba/tools/player-props/",
-  "nfl/tools/player-props/", "nfl/week/"].map(p => `${SITE}/${p}`));
+  "nfl/receiving-yards/", "nfl/week/"].map(p => `${SITE}/${p}`));
 function short(sport, date, id, dest) {
   const u = stable(sport, id, dest);
   // /nba/previews/ carries a new share card every night (nba-night-<date>.png), but X keeps the card it first saw for

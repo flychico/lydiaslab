@@ -191,7 +191,7 @@ function reuse() {
     const wk = fs.readdirSync(path.join(ROOT, "nfl/week")).filter(x => /^\d{4}-week-\d+$/.test(x)).sort((a, b) => +a.split("-")[2] - +b.split("-")[2]).pop();
     if (wk) out.push([`nfl/week/${wk}/index.html`, picks]);
   }
-  if (td) out.push(["nfl/tools/player-props/index.html", td]);
+  if (td) out.push(["nfl/receiving-yards/index.html", td]);
   for (const [f, img] of out) if (SC.patchHead(path.join(ROOT, f), img)) console.log(`share cards: /${path.dirname(f)}/ shares ${img.replace(SC.ORIGIN, "")}`);
 }
 

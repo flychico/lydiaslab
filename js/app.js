@@ -142,7 +142,6 @@ function renderNav(active) {
         [prefix + "tools/totals-projections/", "Totals Projections"]
       ]
     : [
-        [prefix + "tools/player-props/", "Player Props Workbench"],
         [prefix + "referees/", "Referee ATS Trends"],
         [prefix + "tools/injury-tracker/", "Injury Tracker"],
         [prefix + "tools/model-tuner/", "Model Tuner"],
@@ -181,11 +180,10 @@ function renderNav(active) {
       [prefix + "previews/", "Official picks & reads"],
       [prefix + "matchups/", "Matchups"]
     ]],
-    // Props dropdown (Lynold, 2026-12-03): puts both Official Prop Call markets + Workbench in one clean tab.
+    // Props dropdown: our two dedicated NFL prop hubs (Anytime Touchdowns & WR Receiving Yards).
     [prefix + "anytime-touchdowns/", "Props", [
       [prefix + "anytime-touchdowns/", "Anytime Touchdowns"],
-      [prefix + "receiving-yards/", "WR Receiving Yards"],
-      [prefix + "tools/player-props/", "Full Props Workbench"]
+      [prefix + "receiving-yards/", "WR Receiving Yards"]
     ]],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
@@ -205,7 +203,7 @@ function renderNav(active) {
   const ALIASES = {};
   ALIASES[prefix + "picks/"] = prefix + "previews/";
   // Pages that live under a tab's drop menu light that tab.
-  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/tools/player-props/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/referees/"] = "/nfl/tools/"; }
+  if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/referees/"] = "/nfl/tools/"; }
   if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/matchups/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; ALIASES["/nba/players/"] = "/nba/tools/"; }
   if (sport === "MLB") { ALIASES["/mlb/matchups/"] = "/previews/"; ALIASES["/recaps/"] = "/results/"; }
   ALIASES["/articles/"] = null;
@@ -272,8 +270,10 @@ function renderNav(active) {
       var slug = path.replace(/^\/(nfl|mlb|nba)\//i, "").replace(/^\//, "");
       // Pages whose route genuinely differs between the two sports.
       var XWALK = {
-        "MLB>NFL": { "tools/strikeout-projections/": "tools/player-props/" },
-        "NFL>MLB": { "tools/player-props/": "tools/strikeout-projections/" }
+        "MLB>NFL": { "tools/strikeout-projections/": "receiving-yards/" },
+        "NBA>NFL": { "tools/player-props/": "receiving-yards/" },
+        "NFL>MLB": { "receiving-yards/": "tools/strikeout-projections/", "anytime-touchdowns/": "tools/strikeout-projections/" },
+        "NFL>NBA": { "receiving-yards/": "tools/player-props/", "anytime-touchdowns/": "tools/player-props/" }
       };
       var map = XWALK[sport + ">" + newSport] || {};
       if (map[slug]) slug = map[slug];

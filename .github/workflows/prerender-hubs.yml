@@ -79,7 +79,7 @@ jobs:
           git add index.html stats nfl/scoreboard nfl/previews nfl/results nfl/recaps nfl/stats nfl/tools/injury-tracker \
                   nba/scoreboard nba/previews nba/results nba/recaps nba/stats nba/players nba/tools/injury-tracker \
                   nba/predictions img/share \
-                  nfl/tools/player-props nba/tools/player-props \
+                  nba/tools/player-props \
                   parlay nfl/week data/share-cards.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Prerender hub pages"

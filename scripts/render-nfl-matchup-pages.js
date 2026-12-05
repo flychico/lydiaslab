@@ -375,7 +375,7 @@ function leoSection(m){
   }).join("");
   const props=propTables?`
   <h2 class="sec" id="props">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} player props</h2>
-  <p class="sub"><a href="/nfl/tools/player-props/">NFL Prop Workbench &rarr;</a></p>
+  <p class="sub"><a href="/nfl/receiving-yards/">WR Receiving Yards &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/">Anytime TDs &rarr;</a></p>
   ${propTables}`:"";
   return `
   <h2 class="sec" id="read">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))}: Leo&rsquo;s numbers</h2>

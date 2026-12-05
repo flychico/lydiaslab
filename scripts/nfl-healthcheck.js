@@ -107,7 +107,8 @@ if (picks && mu) {
   const pre=s=>s==="MLB"?"/":"/"+s.toLowerCase()+"/";
   const links=s=>{const p=pre(s);return [p+"scoreboard/",p+"previews/",p+"tools/",p+"stats/",
     p+"results/",p+"recaps/",p+"member-brief/",
-    s==="MLB"?"/tools/strikeout-projections/":p+"tools/player-props/"];};
+    s==="MLB"?"/tools/strikeout-projections/":p+"receiving-yards/",
+    ...(s==="NFL"?[p+"anytime-touchdowns/"]:[])];};
   const bad=[];
   for (const s of ["MLB","NFL"]) for (const h of links(s))
     if (!fs.existsSync(P("."+h+"index.html"))) bad.push(h);

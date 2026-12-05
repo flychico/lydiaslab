@@ -63,7 +63,7 @@
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "New Dawn Horizon", "item": "https://ndhorizon.com/" },
-        { "@type": "ListItem", "position": 2, "name": "NFL Player Props Workbench", "item": "https://ndhorizon.com/nfl/tools/player-props/" },
+        { "@type": "ListItem", "position": 2, "name": "NFL WR Receiving Yards", "item": "https://ndhorizon.com/nfl/receiving-yards/" },
         { "@type": "ListItem", "position": 3, "name": "2025-2026 Walk-Forward Prop Study", "item": "https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/" }
       ]
     }
@@ -95,7 +95,7 @@
 </style>
 </head>
 <body>
-<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/tools/player-props/">Props</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/receiving-yards/">Receiving Yards</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="study">
   <p class="eyebrow">Empirical Research &middot; New Dawn Horizon (ND Horizon)</p>
   <h1>What Actually Predicts NFL Player Props? A 4,274-Game Walk-Forward Study (2025&ndash;2026)</h1>
@@ -111,7 +111,7 @@
   </div>
 
   <h2>1. Study Design: Strict Walk-Forward, Zero Leakage</h2>
-  <p>Every projection in this study was generated strictly before kickoff using only games completed <em>prior</em> to that week—matching the exact code that powers Leo&rsquo;s live <a href="/nfl/tools/player-props/">NFL Player Props Research Workbench</a> and public <a href="/nfl/tools/model-tuner/">Model Tuner</a>. No sportsbook lines, no closing prop numbers, and no future stats entered any projection.</p>
+  <p>Every projection in this study was generated strictly before kickoff using only games completed <em>prior</em> to that week—matching the exact code that powers Leo&rsquo;s live <a href="/nfl/receiving-yards/">NFL WR Receiving Yards</a> board and public <a href="/nfl/tools/model-tuner/">Model Tuner</a>. No sportsbook lines, no closing prop numbers, and no future stats entered any projection.</p>
   <ul>
     <li><strong>2025 full regular season (development &amp; ablation):</strong> 445 QB starts, 857 RB games, and 1,310 WR games (2,612 player-games total).</li>
     <li><strong>2026 Weeks 1&ndash;12 (out-of-sample holdout):</strong> 293 QB starts, 535 RB games, and 834 WR games (1,662 player-games total).</li>
@@ -246,14 +246,14 @@
   <p>Raising QB prior-season weight from <code>2 &rarr; 4</code> games, raising RB YPC shrinkage from <code>80 &rarr; 120</code> carries, and adding rookie carry-share shrinkage (<code>k = 1</code>) cut early-season misses across both years. Conversely, an earlier calibration bump (<code>+3.6 yds</code> on WRs fit on just 78 early-season rows) overfit and hurt out-of-sample error—removing it and zeroing the RB offset immediately improved 2026 OOS accuracy, leaving only the stable <code>&minus;5.0 yd</code> QB adjustment (which pulled 2026 OOS QB bias to <code>&minus;0.71 yds</code>).</p>
 
   <div class="callout">
-    <p><strong>Honest disclosure on market efficiency:</strong> Beating naive stat averages by 2 to 11 yards does <em>not</em> automatically mean beating closing sportsbook prop lines, which already price Vegas team totals, late injury news, and sharp money. That is why New Dawn Horizon (ND Horizon) publishes NFL yardage projections strictly as a free <a href="/nfl/tools/player-props/"><strong>Fair Odds &amp; Prop Research Workbench</strong></a>—not official over/under picks—and grades every projection publicly in our open ledger.</p>
+    <p><strong>Honest disclosure on market efficiency:</strong> Beating naive stat averages by 2 to 11 yards does <em>not</em> automatically mean beating closing sportsbook prop lines, which already price Vegas team totals, late injury news, and sharp money. That is why New Dawn Horizon (ND Horizon) limits Official Calls to the proven <a href="/nfl/receiving-yards/"><strong>WR1 &amp; WR2 Receiving Yards (10&ndash;30 yd band)</strong></a> and <a href="/nfl/anytime-touchdowns/"><strong>Anytime Touchdowns</strong></a> boards and grades every call publicly in our open ledger.</p>
   </div>
 
   <h2>4. Explore the Live Projections &amp; Open Data</h2>
   <div class="card">
     <ul style="margin:0;line-height:1.9">
-      <li><a href="/nfl/tools/player-props/"><strong>NFL Player Props Research Workbench</strong></a> &mdash; live <code>leo-nflprop-v3</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with an interactive sportsbook EV calculator.</li>
-      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdown Workbench</strong></a> &mdash; powered by <code>leo-nfltd-v3</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
+      <li><a href="/nfl/receiving-yards/"><strong>NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls</strong></a> &mdash; live <code>leo-nflprop-v3</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with Official Calls and Heavy-Juice Fade tracking.</li>
+      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdowns &amp; Official TD Calls</strong></a> &mdash; powered by <code>leo-nfltd-v3</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
       <li><a href="/data-feed/"><strong>Leo Open Sports Data Feed</strong></a> &mdash; free CSV &amp; JSON NFL/NBA weekly predictions and team power ratings for aggregators and researchers.</li>
       <li><a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><strong>Inspect the Model Code on GitHub</strong></a> &mdash; read every constant and run <code>scripts/backtest-nfl-props.js</code> yourself.</li>
     </ul>
@@ -262,6 +262,6 @@
   <p class="small dim" style="margin-top:24px">Published by New Dawn Horizon Holding, LLC (ND Horizon) for research, education, and entertainment only—not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
-<script src="/js/app.js"></script><script>renderNav("/nfl/tools/player-props/"); renderFooter();</script>
+<script src="/js/app.js"></script><script>renderNav("/nfl/receiving-yards/"); renderFooter();</script>
 </body>
 </html>

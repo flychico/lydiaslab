@@ -451,7 +451,7 @@ ${games.map(gameCard).join("\n")}
 ${tdTable({ week, games })}
 
   ${CTA.html()}
-  <p class="small dim" style="margin-top:14px"><a href="/nfl/how-leo-works/">How Leo works</a> &middot; <a href="/nfl/tools/player-props/">NFL Player Props Workbench</a> &middot; <a href="/nfl/anytime-touchdowns/">Anytime Touchdowns</a></p>
+  <p class="small dim" style="margin-top:14px"><a href="/nfl/how-leo-works/">How Leo works</a> &middot; <a href="/nfl/receiving-yards/">WR Receiving Yards</a> &middot; <a href="/nfl/anytime-touchdowns/">Anytime Touchdowns</a></p>
   <p class="data-note">Player and team statistics from the open nflverse dataset. For entertainment and information only. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
