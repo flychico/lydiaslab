@@ -154,10 +154,17 @@ function picksPost() {
     hero: nPicks === 1 ? "Leo's nuke" : undefined,
     // Lynold, 2026-11-26 (chose "Yes, all of it" after a Clarky's Sports Tips post): a hook line, full team names
     // with emoji bullets, no hashtags or link in the post (the link goes in the first reply). lines stay short for the graphic.
-    text: EXV.tail(kind === "picks"
-      ? [title, "", nPicks === 1 ? "Leo's one pick tonight." : `${EXV.Word(nPicks)} picks tonight. Leo likes ${nPicks === 2 ? "both" : "all " + EXV.word(nPicks)} to win.`, "",
-         ...items.map(i => `🏀 ${i.full} ML ${fmtPrice(i.price)}`), "", EXV.WITH_LEO]
-      : [title, "", lines[0], "", ...items.map(i => `🏀 ${i.full}`)], link, tags), link, items,
+    text: EXV.fitAll(kind === "picks"
+      ? [
+          [title, "", nPicks === 1 ? "🚨 Leo's one locked pick tonight:" : `🔥 ${EXV.Word(nPicks)} official Leo picks locked before tip:`, "",
+            ...items.map(i => `🏀 ${i.full} ML ${fmtPrice(i.price)} (${pct(i.p)} Leo)`), "", EXV.WITH_LEO],
+          [title, "", ...items.map(i => `🏀 ${i.full} ML ${fmtPrice(i.price)}`), "", EXV.WITH_LEO]
+        ]
+      : [
+          [title, "", `${lines[0]} (model reads, no official ML pick tonight)`, "",
+            ...items.map(i => `🏀 ${i.full} (${pct(i.p)} Leo)`), "", "Backing Leo's lean or fading the market? 👇"],
+          [title, "", lines[0], "", ...items.map(i => `🏀 ${i.full} (${pct(i.p)})`)]
+        ]), link, items,
     // Game pages of the picks: their Leo's analysis panel is attached to the post email (Lynold, 2026-11-26).
     pages: kind === "picks" ? items.map(i => (card.games.find(g => String(g.game_id) === i.game_id) || {}).url).filter(Boolean) : [] };
 }
@@ -311,9 +318,15 @@ function propsPicksPost(existing) {
 
   const DAY = weekday(DATE).toUpperCase();
   const title = `NBA ${DAY} PROP CALLS 🏀`;
-  const hook = calls.length === 1
-    ? "Leo's one official NBA prop call tonight (-135 or better, +5 pts edge)."
-    : `${EXV.Word(calls.length)} official NBA prop calls tonight. All ${EXV.word(calls.length)} clear Leo's edge, price and steam filters.`;
+  const recDoc = readJson(path.join(DIR, "prop-picks", "record.json"), null);
+  const recBit = recDoc && recDoc.graded > 0 && recDoc.units > 0
+    ? `${recDoc.won}-${recDoc.lost}${recDoc.push ? `-${recDoc.push}` : ""} (${fmtU(recDoc.units)})`
+    : "";
+  const hook = recBit
+    ? `🔥 ${recBit} on Official NBA Props — ${EXV.word(calls.length)} call${calls.length === 1 ? "" : "s"} locked before tip:`
+    : calls.length === 1
+      ? "🔥 Leo's one official NBA prop call tonight — locked before tip:"
+      : `🔥 ${EXV.Word(calls.length)} official NBA prop calls locked before tip:`;
   const lines = calls.map(c => `${c.player} ${c.side === "over" ? "O" : "U"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}`);
   const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}, Leo ${c.proj}`);
   const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "props");
@@ -334,24 +347,27 @@ function propsPicksPost(existing) {
     players: calls.map(c => `${teamNickByCode(c.team)}: ${c.player}`),
     update_key: calls.map(c => `${c.player}|${c.market}|${c.side}|${c.line}`).sort().join("||"),
     reply_lead: "Full NBA player prop projections and live odds:",
-    text: propsText(title, hook, calls),
+    text: propsText(title, hook, calls, recBit),
     link
   };
 }
 // Every call stays in the post; the wording gets shorter until it fits 280 (EXV.fitAll).
-function propsText(title, hook, calls) {
+function propsText(title, hook, calls, recBit) {
   const mk = c => PROP_MK[c.market] || c.market.toUpperCase();
-  const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)}, Leo ${c.proj}`);
-  const mid = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)}, Leo ${c.proj}`);
+  const shortHead = recBit ? `🔥 ${recBit} · NBA PROP CALLS 🏀` : title;
+  const cta = "Which one is your favorite? Drop a 🔥 if you're riding 👇";
+  const ctaShort = "Which one is your favorite? 👇";
+  const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)} · Leo ${c.proj}`);
+  const mid = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)} · Leo ${c.proj}`);
   const short = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "O" : "U"}${c.line} ${mk(c)} ${fmtPrice(c.price)} (Leo ${c.proj})`);
   const bare = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "O" : "U"}${c.line} ${mk(c)} ${fmtPrice(c.price)}`);
   return EXV.fitAll([
-    [title, "", hook, "", ...full, "", EXV.WITH_LEO],
-    [title, "", ...full, "", EXV.WITH_LEO],
-    [title, "", ...mid, "", EXV.WITH_LEO],
-    [title, "", ...short, "", EXV.WITH_LEO],
-    [title, "", ...short],
-    [title, "", ...bare]]);
+    [title, "", hook, "", ...full, "", cta],
+    [title, "", hook, "", ...mid, "", ctaShort],
+    [shortHead, "", ...short, "", ctaShort],
+    [shortHead, "", ...short],
+    [shortHead, "", ...bare, "", ctaShort],
+    [shortHead, "", ...bare]]);
 }
 
 function propsResultsPost() {

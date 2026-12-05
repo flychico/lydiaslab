@@ -35,15 +35,16 @@ function readsPost({ sport, emoji, titleEmoji, dayTitle, games, link, tags, now 
   const lines = rows.map(({ f }) => `${f.team} over ${f.opp} (${pct(f.p)})`);
   const title = sport === "nfl" ? `${dayTitle ? dayTitle + ": " : ""}WHO LEO HAS ${titleEmoji || emoji}` : `WHO LEO HAS TONIGHT ${titleEmoji || emoji}`;   // the slate's name, not "this week" (Nov 26)
   const full = g => side(g) === "home" ? (g.homeFull || g.home) : (g.awayFull || g.away);
-  const short = rows.map(({ g, f }) => `${emoji} ${full(g)} ${pct(f.p)}`);   // full names, emoji bullets (Nov 26)
+  const short = rows.map(({ g, f }) => `${emoji} ${full(g)} (${pct(f.p)})`);   // full names, emoji bullets (Nov 26)
   const dogs = rows.filter(({ g }) => isDog(g)).length, priced = rows.filter(({ g }) => g.mlHome !== "" && g.mlHome != null).length;
-  const hook = rows.length === 1 ? "Leo's win chance, not a pick."
-    : dogs ? `Leo has ${dogs === 1 ? "one underdog" : word(dogs) + " underdogs"} winning.`
-    : priced === rows.length ? `Leo sides with ${rows.length === 2 ? "both" : "all " + word(rows.length)} favorites.`
-    : "Win chances, not picks.";
+  const hook = rows.length === 1 ? "Model win chance (not an official pick):"
+    : dogs ? `Model has ${dogs === 1 ? "an underdog" : word(dogs) + " underdogs"} pulling the upset:`
+    : priced === rows.length ? `Model sides with ${rows.length === 2 ? "both" : "all " + word(rows.length)} favorites:`
+    : "Model win chances before start (not official picks):";
+  const cta = "Which team are you fading on this board? 👇";
   return { id: "reads", kind: "reads", hero: "Leo's reads", created_at: now, tip_utc: games.map(g => g.tip).sort()[0],
     header: title, lines, record: "", facts: [], hashtags: tags(rows.slice(0, 3).map(r => r.f.code)),
-    text: tail([title, "", hook, "", ...short], link, []), link };   // all teams: one team's tag only on a one-team post (Nov 26)
+    text: fitAll([[title, "", hook, "", ...short, "", cta], [title, "", hook, "", ...short], tail([title, "", hook, "", ...short], link, [])]), link };
 }
 
 function upsetPost({ emoji, dayTitle, games, link, tags, now }) {
@@ -59,12 +60,14 @@ function upsetPost({ emoji, dayTitle, games, link, tags, now }) {
   };
   const all = [...dogs.map(g => lineOf(g, true)), ...flips.map(g => lineOf(g, false))];
   const lines = all.map(x => x.card), short = all.map(x => x.short);
-  const sub = dogs.length && flips.length ? "Leo likes the underdog, or calls it a coin flip"
-    : dogs.length ? (dogs.length === 1 ? "Leo has the underdog winning" : "Leo has the underdogs winning") : "Too close to call";
+  const sub = dogs.length && flips.length ? "Leo sees live underdogs and coin flips on this board:"
+    : dogs.length ? (dogs.length === 1 ? "Books made them the dog. Leo has them winning:" : "Books made them underdogs. Leo has them winning:") : "Games too close to call:";
   const title = `UPSET WATCH 🚨`;
   const codes = [...dogs, ...flips].map(g => fav(g).code);
+  const cta = dogs.length ? "Which underdog actually pulls it off? Drop yours below 👇" : "Who survives the coin flip? 👇";
   return { id: "upset", kind: "reads", hero: "Upset watch", note: sub, created_at: now, tip_utc: [...dogs, ...flips].map(g => g.tip).sort()[0],
-    header: title, lines, record: "", facts: [], hashtags: tags(codes), text: compose(title, sub, short, link, tags(codes)), link };
+    header: title, lines, record: "", facts: [], hashtags: tags(codes),
+    text: fitAll([[title, sub, "", ...short.map(l => `• ${l}`), "", cta], [title, sub, "", ...short.map(l => `• ${l}`)]]), link };
 }
 
 /** Up to n spotlight posts: the strongest matchup, then the closest games, skipping upset-watch games. */
@@ -81,9 +84,11 @@ function spotlightPosts({ emoji, games, n = 3, tags, linkFor, now }) {
     const f = fav(g), id = `g${i + 1}`, link = linkFor(g, id);
     const title = `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} 🍿`;
     const line = `${f.team} to win (${pct(f.p)})`;
+    const ask = `Who do you have — ${g.away} or ${g.home}? Full breakdown in reply 👇`;
     return { id, kind: "reads", hero: "Leo's read", created_at: now, tip_utc: g.tip, game_id: g.id,
       header: title, lines: [line], record: "", facts: [g.why], hashtags: tags([g.awayCode, g.homeCode]),
-      text: tail([title, "", `Leo has the ${f.team}, ${pct(f.p)}`, g.short || null], link, tags([f.code])), link };
+      text: fitAll([[title, "", `Leo gives the ${f.team} ${pct(f.p)} to win.`, g.short || null, "", ask],
+        [title, "", `Leo gives the ${f.team} ${pct(f.p)} to win.`, g.short || null]]), link };
   });
 }
 
@@ -96,9 +101,9 @@ function readsResultsPost({ emoji, dayTitle, results, link, tags, now }) {
   const line = r => Number.isFinite(r.my) && Number.isFinite(r.their) ? `${r.right ? "✅" : "❌"} ${r.leo} ${r.my}-${r.their}` : `${r.right ? "✅" : "❌"} ${r.leo}`;
   const lines = sorted.map(line);
   const upsets = sorted.filter(r => r.right && r.beatMarket).map(r => r.leo);
-  const title = right === results.length ? `LEO WENT ${right} FOR ${right}. TOO EASY. ${emoji}` : `LEO WENT ${right} FOR ${results.length} ${emoji}`;   // hype voice (Nov 21)
+  const title = right === results.length ? `LEO WENT ${right} FOR ${right}. CLEAN SWEEP. 🧹${emoji}` : `LEO WENT ${right} FOR ${results.length} ${emoji}`;   // hype voice (Nov 21)
   const rec = null;
-  const call = upsets.length ? `Called the ${upsets.join(" and ")} as underdogs` : null;
+  const call = upsets.length ? `Called the ${upsets.join(" and ")} as underdogs 🚨` : null;
   const tg = tags(upsets.length ? results.filter(r => upsets.includes(r.leo)).map(r => r.code) : []);
   return { id: "rday", kind: "results", created_at: now, header: title, lines, record: `${right} of ${results.length}`, facts: call ? [call] : [], hashtags: tg,
     text: tail([title, "", ...lines, "", rec, call], link, tg), link };
@@ -110,7 +115,7 @@ function readsResultsPost({ emoji, dayTitle, results, link, tags, now }) {
  * as its own box. head, link and tags are kept in the signature so every caller stays the same.
  * X free accounts allow 280 characters (emoji 2). Trim bullet lines from the end until it fits.
  */
-const BULLET = /^(• |✅ |❌ |🏈 |🏀 |🎰 |⚾ )/u;
+const BULLET = /^(• |✅ |❌ |🏈 |🏀 |🎰 |⚾ |💰 )/u;
 function tail(head, link, tags) {
   let h = head.filter(x => x != null);
   const build = () => h.join("\n").replace(/\n{3,}/g, "\n\n").trim();
@@ -124,7 +129,7 @@ function tail(head, link, tags) {
  * official NBA prop calls" and listed two, because tail() cut bullets). Takes versions of the post from fullest to
  * shortest and returns the first that fits with every call in it; the last version is returned as is. */
 function fitAll(versions) {
-  const build = h => h.filter(x => x != null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  const build = h => (typeof h === "string" ? h : h.filter(x => x != null).join("\n")).replace(/\n{3,}/g, "\n\n").trim();
   for (const v of versions) { const t = build(v); if (xlen(t) <= 280) return t; }
   return build(versions[versions.length - 1]);
 }
@@ -152,16 +157,16 @@ function xlen(t) {
 // ---------- hype voice (Lynold, Nov 20, DEC-20261120-05: "example of what i want our voice to sound like") ----------
 // Results opener on picks: a perfect night "TOO EASY.", more wins "WINNING NIGHT.", even "SPLIT.", more losses "NOT TONIGHT."
 function opener(w, l, unit = "NIGHT") {
-  if (w > 0 && l === 0) return "TOO EASY.";
-  if (w > l) return `WINNING ${unit}.`;
-  if (w === l) return "SPLIT.";
-  return "NOT TONIGHT.";
+  if (w > 0 && l === 0) return "CLEAN SWEEP. TOO EASY. 🧹";
+  if (w > l) return `WINNING ${unit}. 🔥`;
+  if (w === l) return "SPLIT. 📊";
+  return "NOT TONIGHT. 📊";
 }
-const WITH_LEO = "🔥 if you're with Leo";
+const WITH_LEO = "Riding or fading? Drop a 🔥 if you're with Leo 👇";
 /** The night's strongest pick as its own post. Label only: graded at 1 unit like every pick. */
 function nukePost({ title, line, link, tags, now, tip, emoji = "", textLine, pages = [] }) {
   return { id: "nuke", pages, kind: "picks", hero: "Leo's nuke", created_at: now, tip_utc: tip || null, header: title, lines: [line], record: "", facts: [], hashtags: tags,
-    text: tail([title, "", "Leo's strongest call on the card.", "", `${emoji ? emoji + " " : ""}${textLine || line}`, "", WITH_LEO], link, tags), link };
+    text: tail([title, "", "🚨 Leo's #1 strongest call on the entire board:", "", `${emoji ? emoji + " " : ""}${textLine || line}`, "", WITH_LEO], link, tags), link };
 }
 /** Bleacher Report style stat line: headline, one stat per line, the result, the game page. */
 function statPost({ headline, stats, result, link, tags, now, player, team }) {

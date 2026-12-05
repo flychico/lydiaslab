@@ -136,10 +136,10 @@ function slateWhen(date, games) { return games.every(g => Number(String(g.kickof
 /** One hook line from Leo's own calls (Nov 26). Never "lock", never an ask to bet. */
 function picksHook(date, games, n, nTeams, nGames, nMl) {
   const when = slateWhen(date, games);
-  if (n === 1) return `Leo's one call ${when}.`;
-  if (nTeams === 1) return `One call ${when}. Leo likes it ${EX.word(n)} ways.`;
-  if (nMl === n) return `Leo likes ${n === 2 ? "both" : "all " + EX.word(n)} to win ${when}.`;
-  return `${EX.Word(n)} calls across ${EX.word(nGames)} games ${when}.`;
+  if (n === 1) return `🚨 Leo's one official call ${when} — locked before kickoff:`;
+  if (nTeams === 1) return `🔥 One team, ${EX.word(n)} ways to attack it ${when}:`;
+  if (nMl === n) return `🔥 ${EX.Word(n)} official moneyline calls locked before kickoff ${when}:`;
+  return `🔥 ${EX.Word(n)} official calls across ${EX.word(nGames)} games locked before kickoff ${when}:`;
 }
 /** The touchdown hub link with the week in it (?w=12). X keeps the preview card it first saw for an address for days,
  * so a bare /nfl/anytime-touchdowns/ link showed the old plain Leo card after the hub got its own weekly card
@@ -184,21 +184,28 @@ function tdPicksPost(date, existing) {
   if (!top.length) return existing || null;
   const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN CALLS ${slateEmoji(date)}`;
   const when = slateWhen(date, picks);
-  const hook = date >= TD_CALLS.TOP3_FROM ? (top.length === 1 ? `Leo's likeliest touchdown scorer ${when}.` : `Leo's ${EX.word(top.length)} likeliest touchdown scorers ${when}.`)
+  const P = tdPublic();
+  const recBit = P && P.graded > 0 && P.units > 0 ? ` (${P.won}-${P.lost}, ${signedU(P.units)})` : "";
+  const hook = date >= TD_CALLS.TOP3_FROM
+    ? (top.length === 1 ? `🔥 Leo's #1 likeliest TD scorer ${when}${recBit}:` : `🔥 Leo's ${EX.word(top.length)} likeliest TD scorers ${when}${recBit} — locked before kickoff:`)
     : top.length === 1
-    ? `Leo's one official anytime TD call ${when} (35%+ chance, +3 pts edge, -150 to +350).`
-    : `${EX.Word(top.length)} official anytime TD calls ${when}. All ${EX.word(top.length)} clear Leo's edge, price and red-zone filters.`;
+      ? `🔥 Leo's official anytime TD call ${when}${recBit}:`
+      : `🔥 ${EX.Word(top.length)} official anytime TD calls ${when}${recBit} — locked before kickoff:`;
   const nickOf = a => TEAMS.nick(a);
   const lines = top.map(p => `${p.player} TD ${fmtPrice(p.price) || `${pct(p.chance)}%`}`);   // the graphic
-  const full = top.map(p => `🏈 ${p.player} (${nickOf(p.team)}) anytime TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`);
+  const full = top.map(p => `🏈 ${p.player} (${nickOf(p.team)}) Anytime TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} · Leo ${pct(p.chance)}%`);
+  const ask = "Who scores first? Drop a 🔥 if you're riding 👇";
   const link = tdHub(date);
   return { id: "td", kind: "picks", hero: "TD Calls", note: "Official TD calls, 1 unit each", created_at: new Date(NOW()).toISOString(),
     tip_utc: first, header: title, lines, record: "", facts: [], hashtags: [], pages: [], players: top.map(p => `${nickOf(p.team)}: ${p.player}`),
     update_key: top.map(p => p.player).sort().join("|"),   // "(updated)" email only when the calls change
     reply_lead: "Leo's odds and red-zone stats for every anytime TD scorer this week:",
-    text: EX.fitAll([[title, "", hook, "", ...full, "", EX.WITH_LEO], [title, "", ...full, "", EX.WITH_LEO],
+    text: EX.fitAll([
+      [title, "", hook, "", ...full, "", ask],
+      [title, "", hook, "", ...top.map(p => `🏈 ${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} · Leo ${pct(p.chance)}%`), "", ask],
       [title, "", ...top.map(p => `🏈 ${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`), "", EX.WITH_LEO],
-      [title, "", ...top.map(p => `🏈 ${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`)]]), link };
+      [title, "", ...top.map(p => `🏈 ${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""}, Leo ${pct(p.chance)}%`)]
+    ]), link };
 }
 /** Public Official TD Calls record from TD_PUBLIC_FROM (record.json "public", written by build-nfl-td-picks.js). */
 function tdPublic() { const r = readJson(path.join(DIR, "td-picks", "record.json")); return (r && r.public) || null; }

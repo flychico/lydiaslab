@@ -74,12 +74,20 @@
         display:block;width:100%;max-height:360px;object-fit:contain;border-radius:10px;margin:0 auto;
       }
       .lcs-preview-hint{font-size:.7rem;color:#6B6255;margin:6px 0 0}
-      .lcs-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+      .lcs-label-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
       .lcs-label{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7A5D14}
+      .lcs-styles{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+      .lcs-style-btn{
+        appearance:none;border:1px solid #DFD6C3;background:#F5F0E8;color:#5B5246;
+        border-radius:999px;padding:3px 9px;font-family:inherit;font-size:.69rem;font-weight:700;
+        cursor:pointer;transition:background .12s,color .12s,border-color .12s;
+      }
+      .lcs-style-btn:hover{border-color:#C9A84C;color:#1A2535}
+      .lcs-style-btn.active{background:#1A2535;border-color:#1A2535;color:#F5F0E8}
       .lcs-count{font-size:.72rem;font-weight:800;color:#1F6E43;font-variant-numeric:tabular-nums}
       .lcs-count.over{color:#A63A2E}
       .lcs-text{
-        width:100%;box-sizing:border-box;min-height:112px;resize:vertical;
+        width:100%;box-sizing:border-box;min-height:124px;resize:vertical;
         border:1.5px solid #D8CEB8;border-radius:12px;padding:10px 12px;
         font-family:inherit;font-size:.86rem;line-height:1.45;color:#1A2535;background:#fff;
       }
@@ -144,46 +152,136 @@
     return "pre";
   }
 
-  function buildVerdict(props, state, sport) {
-    const n = props.length;
-    if (!n) {
-      return sport === "nfl"
-        ? "Set before kickoff, graded in public."
-        : "Set before tip, graded in public.";
+  function sportStart(sport) {
+    const s = String(sport || "").toLowerCase();
+    if (s === "nfl") return "kickoff";
+    if (s === "mlb") return "first pitch";
+    return "tip";
+  }
+
+  function sportLabel(sport) {
+    const s = String(sport || "").toLowerCase();
+    if (s === "nfl") return "NFL";
+    if (s === "mlb") return "MLB";
+    return "NBA";
+  }
+
+  function sportEmoji(sport) {
+    const s = String(sport || "").toLowerCase();
+    if (s === "nfl") return "\uD83C\uDFC8";
+    if (s === "mlb") return "\u26BE";
+    return "\uD83C\uDFC0";
+  }
+
+  function xLen(str) {
+    let n = 0;
+    for (const ch of String(str || "")) {
+      const cp = ch.codePointAt(0);
+      n += cp > 0x2000 && !(cp >= 0x2010 && cp <= 0x201F) ? 2 : 1;
     }
+    return n;
+  }
+
+  function fitFirst(candidates, max) {
+    const limit = max || 278;
+    for (const c of candidates) {
+      if (c && xLen(c) <= limit) return c;
+    }
+    const last = candidates[candidates.length - 1] || "";
+    let out = "";
+    for (const ch of last) {
+      const next = out + ch;
+      if (xLen(next) > limit) break;
+      out = next;
+    }
+    return out.trim();
+  }
+
+  function propMarker(p, isPre, sport, isFade) {
+    if (isPre) return isFade ? "\uD83D\uDCB0" : sportEmoji(sport);
+    const cat = statusCategory(p);
+    if (cat === "hit") return "\u2705";
+    if (cat === "ontrack") return "\uD83D\uDFE2";
+    if (cat === "watch") return "\uD83D\uDC40";
+    if (cat === "miss") return "\u274C";
+    return "\u23F3";
+  }
+
+  function detectMarketDisagreement(d) {
+    const away = d.away || {}, home = d.home || {};
+    const aPct = Number(away.leoPct), hPct = Number(home.leoPct);
+    if (!Number.isFinite(aPct) || !Number.isFinite(hPct) || Math.max(aPct, hPct) < 52) return null;
+    const leoSide = aPct >= hPct ? "away" : "home";
+    const leoTeam = leoSide === "away" ? away : home;
+    const oppTeam = leoSide === "away" ? home : away;
+    const leoPct = Math.round(Math.max(aPct, hPct));
+    const boxes = Array.isArray(d.boxes) ? d.boxes : [];
+    const mktBox = boxes.find(b => /line|draftkings|market|spread/i.test(String(b.label || "")) && !/leo/i.test(String(b.label || "")));
+    if (mktBox && mktBox.value) {
+      const val = String(mktBox.value).trim();
+      const m = val.match(/^([A-Za-z0-9. ]+?)\s+(-\d+(?:\.\d+)?)$/);
+      if (m) {
+        const favCode = m[1].trim().toUpperCase();
+        const oppCodes = [oppTeam.abbr, oppTeam.nick, oppTeam.name].filter(Boolean).map(x => String(x).toUpperCase());
+        if (oppCodes.some(c => c === favCode || c.endsWith(" " + favCode))) {
+          return {
+            marketLine: expandTeamCodes(val, away, home),
+            leoFav: leoTeam.nick || leoTeam.name || leoTeam.abbr || "",
+            oppFav: oppTeam.nick || oppTeam.name || oppTeam.abbr || "",
+            leoPct
+          };
+        }
+      }
+    }
+    const leoMl = Number(String(leoTeam.ml || "").replace(/[^\d+-]/g, ""));
+    const oppMl = Number(String(oppTeam.ml || "").replace(/[^\d+-]/g, ""));
+    if (Number.isFinite(leoMl) && Number.isFinite(oppMl) && leoMl > 0 && oppMl < 0) {
+      return {
+        marketLine: (oppTeam.nick || oppTeam.abbr || "") + " (" + oppTeam.ml + ")",
+        leoFav: leoTeam.nick || leoTeam.name || leoTeam.abbr || "",
+        oppFav: oppTeam.nick || oppTeam.name || oppTeam.abbr || "",
+        leoPct,
+        dogMl: leoTeam.ml
+      };
+    }
+    return null;
+  }
+
+  function buildVerdict(props, state, sport) {
+    const startW = sportStart(sport);
+    const n = props.length;
+    if (!n) return "Locked before " + startW + ", graded in public.";
     const cats = props.map(statusCategory);
     const hits = cats.filter(x => x === "hit").length;
     const onTrack = cats.filter(x => x === "ontrack").length;
     const misses = cats.filter(x => x === "miss").length;
     const watches = cats.filter(x => x === "watch").length;
-    const live = cats.filter(x => x === "live").length;
     const good = hits + onTrack;
 
     if (state === "post") {
-      if (hits === n) return (n === 2 ? "Both official props hit." : hits + " of " + n + " official props hit.") + " Graded in public.";
-      if (hits === 0 && misses === n) return "Finished 0 of " + n + " on official props. Every miss stays on the record.";
-      return "Final: " + hits + " of " + n + " official props hit. Graded in public.";
+      if (hits === n) return (n === 2 ? "Both official props cashed." : hits + " of " + n + " official props cashed.") + " Graded in public.";
+      if (hits === 0 && misses === n) return "Finished 0-" + n + " on official props. Every miss stays on the public record.";
+      return "Final: " + hits + "-" + misses + " on official props. Graded in public.";
     }
     if (state === "in") {
-      if (hits === n) return (n === 2 ? "Both props already cashed." : "All " + n + " props cashed.") + " Set before tip.";
+      if (hits === n) return (n === 2 ? "Both props already cashed." : "All " + n + " props cashed.") + " Locked before " + startW + ".";
       if (good === n) {
-        if (hits > 0) return hits + " cashed, " + onTrack + " on track. " + (n === 2 ? "Both" : "All " + n) + " looking good.";
-        return (n === 1 ? "On track right now." : n + " of " + n + " on track right now.") + " Tracked live.";
+        if (hits > 0) return hits + " cashed, " + onTrack + " on track. All " + n + " looking strong.";
+        return (n === 1 ? "On track right now." : n + " of " + n + " on track right now.") + " Tracking live.";
       }
-      if (hits > 0 && misses === 0) return hits + " cashed, " + (n - hits) + " still live. Tracked in real time.";
+      if (hits > 0 && misses === 0) return hits + " cashed, " + (n - hits) + " still live. Tracking in real time.";
       if (good > 0 && (watches > 0 || misses > 0)) {
         const bits = [];
         if (hits) bits.push(hits + " cashed");
         if (onTrack) bits.push(onTrack + " on track");
-        if (watches) bits.push(watches + " to watch");
+        if (watches) bits.push(watches + " close");
         if (misses) bits.push(misses + " missed");
         return bits.join(", ") + ".";
       }
-      if (misses === n) return "Rough bounce so far, " + misses + " of " + n + " missed. Graded in public.";
-      if (live > 0) return "Tracking live now. Set before " + (sport === "nfl" ? "kickoff." : "tip.");
-      return "Tracking live now.";
+      if (misses === n) return "Tough break (" + misses + " of " + n + " missed). Every call stays on the public record.";
+      return "Tracking live now. Locked before " + startW + ".";
     }
-    return "Locked before " + (sport === "nfl" ? "kickoff" : "tip") + ". Tracking live.";
+    return "Locked before " + startW + ". Full live tracker in reply \uD83D\uDC47";
   }
 
   function expandTeamCodes(text, away, home) {
@@ -197,70 +295,189 @@
     return s;
   }
 
-  function buildTweetText(d) {
+  function buildTweetText(d, style) {
+    const mode = style || "timeline";
     const away = d.away || {}, home = d.home || {};
     const aName = away.nick || away.name || away.abbr || "";
     const hName = home.nick || home.name || home.abbr || "";
     const props = Array.isArray(d.props) ? d.props : [];
     const state = d.state || "pre";
     const clk = cleanClock(d.clock);
-
-    // Header line (full team names, zero dashes)
-    let head = "";
-    if (state === "in" && away.score != null && home.score != null) {
-      head = aName + " " + away.score + ", " + hName + " " + home.score + (clk ? " (" + clk + ")" : " (Live)");
-    } else if (state === "post" && away.score != null && home.score != null) {
-      head = "Final: " + aName + " " + away.score + ", " + hName + " " + home.score;
-    } else {
-      head = aName + " at " + hName + (d.time ? " (" + d.time + ")" : "");
-    }
+    const startW = sportStart(d.sport);
+    const em = sportEmoji(d.sport);
+    const spLbl = sportLabel(d.sport);
+    const scoreLine = (away.score != null && home.score != null)
+      ? (aName + " " + away.score + ", " + hName + " " + home.score)
+      : (aName + " at " + hName);
+    const matchupWhen = aName + " at " + hName + (d.time ? " (" + d.time + ")" : "");
 
     if (props.length) {
-      const renderLines = (compact) => {
-        const title = "Leo Official Props:";
-        const lines = props.map(p => {
-          const nm = compact ? shortPlayer(p.player) : p.player;
-          const call = p.callText || "";
-          if (state === "pre" || (!p.statText && !p.label)) {
-            return nm + " " + call + (p.leoText && !compact ? " (" + p.leoText + ")" : "");
-          }
-          if (p.kind === "td") {
-            const detail = p.clock && p.status === "scored" ? " (" + cleanClock(p.clock) + ")" : "";
-            return nm + " " + call + ": " + cleanClock(p.label || p.statText) + detail;
-          }
-          const lbl = p.label ? " (" + cleanClock(p.label) + ")" : "";
-          return nm + " " + call + ": " + p.statText + lbl;
-        });
-        const verdict = buildVerdict(props, state, d.sport);
-        return head + "\n\n" + title + "\n" + lines.join("\n") + "\n\n" + verdict;
+      const cats = props.map(statusCategory);
+      const hits = cats.filter(x => x === "hit").length;
+      const onTrack = cats.filter(x => x === "ontrack").length;
+      const misses = cats.filter(x => x === "miss").length;
+      const n = props.length;
+
+      let hook = "";
+      let cta = "";
+      let ctaShort = "";
+
+      if (mode === "clean") {
+        hook = state === "in" ? (scoreLine + (clk ? " (" + clk + ")" : " (Live)"))
+          : state === "post" ? ("Final: " + scoreLine)
+          : matchupWhen + " \u00b7 Leo Official Props";
+        cta = buildVerdict(props, state, d.sport);
+        ctaShort = "Graded in public.";
+      } else if (state === "post") {
+        if (hits === n) {
+          hook = "\uD83E\uDDF9 CLEAN SWEEP in " + scoreLine + " \u2014 " + (n === 1 ? "Leo's prop cashed!" : "all " + n + " Leo props cashed!");
+          cta = "Who rode with Leo on this one? Full graded log in reply \uD83D\uDC47";
+          ctaShort = "Who rode with Leo? Log in reply \uD83D\uDC47";
+        } else if (hits > misses) {
+          hook = "\uD83D\uDD25 " + hits + "-" + misses + " on Leo Official Props in " + scoreLine + ":";
+          cta = "Every line locked before " + startW + ". Full log in reply \uD83D\uDC47";
+          ctaShort = "Full graded log in reply \uD83D\uDC47";
+        } else {
+          hook = "\uD83D\uDCCA Final (" + scoreLine + ") \u2014 " + hits + "-" + misses + " on Leo Official Props:";
+          cta = "Every win and miss stays on the public record. Full log in reply \uD83D\uDC47";
+          ctaShort = "Every miss stays on the record \uD83D\uDC47";
+        }
+      } else if (state === "in") {
+        const clkBit = clk ? " (" + clk + ")" : "";
+        if (hits === n) {
+          hook = "\u2705 CASHED \u2014 " + (n === 1 ? "prop already hit" : "all " + n + " props hit") + " in " + scoreLine + clkBit + ":";
+          cta = "Who tailed before " + startW + "? Live tracker in reply \uD83D\uDC47";
+          ctaShort = "Live tracker in reply \uD83D\uDC47";
+        } else if (hits > 0 || onTrack === n) {
+          const prog = hits > 0
+            ? (hits + " cashed" + (onTrack > 0 ? ", " + onTrack + " on track" : ""))
+            : (n === 1 ? "On track" : onTrack + " of " + n + " on track");
+          hook = "\uD83D\uDD25 " + prog + " \u2014 " + scoreLine + clkBit + ":";
+          cta = "Sweating these live? Real-time tracker in reply \uD83D\uDC47";
+          ctaShort = "Live tracker in reply \uD83D\uDC47";
+        } else {
+          hook = "\u26A1 Live sweat \u2014 " + scoreLine + clkBit + ":";
+          cta = "Tracking every play live. Full card in reply \uD83D\uDC47";
+          ctaShort = "Live tracker in reply \uD83D\uDC47";
+        }
+      } else {
+        if (mode === "debate") {
+          hook = "\uD83D\uDC40 " + matchupWhen + " \u2014 are you riding or fading Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
+          cta = "Drop your favorite leg below \uD83D\uDC47 Full projections in reply";
+          ctaShort = "Riding or fading? Full card in reply \uD83D\uDC47";
+        } else {
+          hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " locked for " + matchupWhen + ":";
+          cta = "Which leg is your favorite? Drop a \uD83D\uDD25 if you're riding (live tracker in reply \uD83D\uDC47)";
+          ctaShort = "Riding or fading? Live tracker in reply \uD83D\uDC47";
+        }
+      }
+
+      const fmtLine = (p, nameMode, includeExtra) => {
+        const isPre = state === "pre" || (!p.statText && !p.label);
+        const mk = mode === "clean" ? "\u2022" : propMarker(p, isPre, d.sport, false);
+        const nm = nameMode === "full" ? p.player : nameMode === "short" ? shortPlayer(p.player) : lastNameOnly(p.player);
+        const call = p.callText || "";
+        if (isPre) {
+          const priceBit = p.price ? " (" + p.price + ")" : "";
+          const leoBit = includeExtra && p.leoText ? " \u00b7 " + p.leoText : "";
+          return mk + " " + nm + " " + call + priceBit + leoBit;
+        }
+        if (p.kind === "td") {
+          const detail = includeExtra && p.clock && p.status === "scored" ? " (" + cleanClock(p.clock) + ")" : "";
+          return mk + " " + nm + " " + call + ": " + cleanClock(p.label || p.statText) + detail;
+        }
+        const lbl = p.label ? " (" + cleanClock(p.label) + ")" : "";
+        return mk + " " + nm + " " + call + ": " + p.statText + lbl;
       };
 
-      let txt = renderLines(false);
-      if (txt.length > 276) txt = renderLines(true);
-      if (txt.length > 276) {
-        const lines = props.map(p => {
-          const nm = shortPlayer(p.player);
-          if (p.kind === "td") return nm + " " + (p.callText || "") + ": " + cleanClock(p.label || p.statText || "");
-          const lbl = p.label ? " (" + cleanClock(p.label) + ")" : "";
-          return nm + " " + (p.callText || "") + (p.statText ? ": " + p.statText + lbl : "");
-        });
-        txt = head + "\n\n" + lines.join("\n");
-      }
-      return txt.slice(0, 278);
+      const build = (nameMode, includeExtra, footer) => {
+        const lines = props.map(p => fmtLine(p, nameMode, includeExtra));
+        return hook + "\n\n" + lines.join("\n") + (footer ? "\n\n" + footer : "");
+      };
+
+      return fitFirst([
+        build("full", true, cta),
+        build("full", false, cta),
+        build("full", false, ctaShort),
+        build("short", false, ctaShort),
+        build("short", false, ""),
+        build("last", false, "")
+      ], 278);
     }
 
-    // No official props on this game: clean game read summary (never hypes a no-call!)
+    // No official props on this game: official game call OR high-engagement model vs market read (never hypes a no-call!)
     const aPct = Number(away.leoPct), hPct = Number(home.leoPct);
     const favName = aPct >= hPct ? aName : hName;
+    const oppName = aPct >= hPct ? hName : aName;
     const favPct = Math.max(aPct || 0, hPct || 0);
-    const parts = [head];
-    if (favPct > 0) {
-      let line = "Leo gives the " + favName + " " + Math.round(favPct) + "% to win.";
-      if (d.officialCallSummary) line += " Official call: " + expandTeamCodes(d.officialCallSummary, away, home) + ".";
-      parts.push(line);
+    const dis = state === "pre" ? detectMarketDisagreement(d) : null;
+
+    if (mode === "clean") {
+      const head = state === "in" ? (scoreLine + (clk ? " (" + clk + ")" : " (Live)"))
+        : state === "post" ? ("Final: " + scoreLine) : matchupWhen;
+      const parts = [head];
+      if (favPct > 0) {
+        let line = "Leo gives the " + favName + " " + Math.round(favPct) + "% to win.";
+        if (d.officialCallSummary) line += " Official call: " + expandTeamCodes(d.officialCallSummary, away, home) + ".";
+        parts.push(line);
+      }
+      parts.push("Locked before " + startW + ", graded in public.");
+      return fitFirst([parts.join("\n\n")], 278);
     }
-    parts.push(d.sport === "nfl" ? "Set before kickoff, graded in public." : "Set before tip, graded in public.");
-    return parts.join("\n\n").slice(0, 278);
+
+    if (d.officialCallSummary && state === "pre") {
+      const callClean = expandTeamCodes(d.officialCallSummary, away, home);
+      const hook = mode === "debate"
+        ? ("\uD83D\uDC40 " + matchupWhen + " \u2014 Leo's official call is " + callClean + ". Are you riding or fading?")
+        : ("\uD83D\uDEA8 OFFICIAL " + spLbl + " CALL: " + callClean);
+      const mid = matchupWhen + (favPct > 0 ? " \u00b7 Leo gives the " + favName + " " + Math.round(favPct) + "% to win." : "");
+      const cta = "Who do you have \u2014 " + aName + " or " + hName + "? Drop a \uD83D\uDD25 if you're with Leo (full breakdown in reply \uD83D\uDC47)";
+      const ctaShort = "Riding or fading? Full breakdown in reply \uD83D\uDC47";
+      return fitFirst([
+        hook + "\n\n" + mid + "\n\n" + cta,
+        hook + "\n\n" + mid + "\n\n" + ctaShort,
+        hook + "\n\n" + mid
+      ], 278);
+    }
+
+    if (dis && state === "pre") {
+      const hook = mode === "debate"
+        ? ("\uD83D\uDC40 Books have " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win. Who's wrong here?")
+        : ("\uD83D\uDEA8 UPSET WATCH? Books have " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win.");
+      const mid = em + " " + aName + " at " + hName + (d.time ? " \u00b7 " + d.time : "") + " (model read, no official call)";
+      const cta = "Are you trusting Leo or backing the " + dis.oppFav + "? Full matchup breakdown in reply \uD83D\uDC47";
+      const ctaShort = "Model or market? Breakdown in reply \uD83D\uDC47";
+      return fitFirst([
+        hook + "\n\n" + mid + "\n\n" + cta,
+        hook + "\n\n" + mid + "\n\n" + ctaShort,
+        hook + "\n\n" + mid
+      ], 278);
+    }
+
+    if (state === "in" || state === "post") {
+      const head = state === "post" ? ("\uD83D\uDCCA Final: " + scoreLine) : ("\u26A1 Live: " + scoreLine + (clk ? " (" + clk + ")" : ""));
+      const mid = favPct > 0
+        ? ("Pre-" + startW + " read: Leo had the " + favName + " at " + Math.round(favPct) + "%" + (d.officialCallSummary ? " (" + expandTeamCodes(d.officialCallSummary, away, home) + ")" : "") + ".")
+        : "";
+      const cta = state === "post" ? "Every read graded in public. Full recap in reply \uD83D\uDC47" : "Who closes this one out? Live card in reply \uD83D\uDC47";
+      return fitFirst([
+        [head, mid, cta].filter(Boolean).join("\n\n"),
+        [head, mid].filter(Boolean).join("\n\n")
+      ], 278);
+    }
+
+    const head = mode === "debate"
+      ? (em + " " + aName + " or " + hName + "? Leo gives the " + favName + " " + Math.round(favPct) + "% to win" + (d.time ? " (" + d.time + ")" : "") + ".")
+      : (em + " " + matchupWhen + " \u2014 Leo gives the " + favName + " " + Math.round(favPct) + "% to win.");
+    const cta = mode === "debate"
+      ? "Drop your pick below \uD83D\uDC47 Full model breakdown in reply"
+      : ("Who do you have \u2014 " + favName + " or " + oppName + "? Full model breakdown in reply \uD83D\uDC47");
+    const ctaShort = "Who takes it? Breakdown in reply \uD83D\uDC47";
+    return fitFirst([
+      head + "\n\n" + cta,
+      head + "\n\n" + ctaShort,
+      head
+    ], 278);
   }
 
   function buildReplyLink(d) {
@@ -766,7 +983,7 @@
     ctx.textAlign = "right";
     ctx.fillStyle = C.muted;
     ctx.font = "600 21px " + FONT_SANS;
-    const tagRight = d.sport === "nfl" ? "Set before kickoff  \u00b7  Graded in public" : "Set before tip  \u00b7  Graded in public";
+    const tagRight = "Set before " + sportStart(d.sport) + "  \u00b7  Graded in public";
     ctx.fillText(tagRight, innerX + innerW, fy + 15);
 
     return new Promise((resolve, reject) => {
@@ -790,14 +1007,27 @@
     return (n >= 0 ? "+" : "") + n.toFixed(2) + "u";
   }
 
-  function buildPropBoardTweet(d) {
+  function buildPropBoardTweet(d, style) {
+    const mode = style || "timeline";
     const calls = Array.isArray(d.calls) ? d.calls : [];
-    const sportTag = d.sport === "nfl" ? "NFL" : "NBA";
-    const kindTitle = d.boardKind === "td"
-      ? "Leo NFL Official TD Calls"
-      : d.boardKind === "rec"
-        ? "Leo NFL WR Receiving Yards Calls"
-        : ("Leo " + sportTag + " Official Props");
+    const sportTag = sportLabel(d.sport);
+    const startW = sportStart(d.sport);
+    const em = sportEmoji(d.sport);
+    const isFade = /juice\s*fade/i.test(String(d.eyebrow || "") + " " + String(d.headline || "")) || d.boardKind === "juice-fade";
+    const kindTitle = isFade
+      ? ("Leo " + sportTag + " Heavy-Juice Fades")
+      : d.boardKind === "td"
+        ? "Leo NFL Official TD Calls"
+        : d.boardKind === "rec"
+          ? "Leo NFL WR Rec Yards Calls"
+          : ("Leo " + sportTag + " Official Props");
+    const kindShort = isFade
+      ? (sportTag + " Heavy-Juice Fades")
+      : d.boardKind === "td"
+        ? "NFL Official TD Calls"
+        : d.boardKind === "rec"
+          ? "NFL WR Rec Yards"
+          : (sportTag + " Official Props");
     const whenTag = d.whenLabel || "tonight";
     const s = d.summary || null;
     const settled = s ? ((s.won || 0) + (s.lost || 0) + (s.push || 0) + (s.scored || 0) + (s.missed || 0)) : 0;
@@ -807,60 +1037,111 @@
     const pushN = s ? (s.push || 0) : 0;
     const activeN = s ? (s.active || 0) : 0;
     const recStr = d.recordShort ? (" (Season " + d.recordShort + ")") : "";
+    const uBit = s && s.units != null && d.boardKind !== "td" ? (", " + fmtUnits(s.units)) : "";
+    const wlStr = wonN + "-" + lostN + (pushN ? "-" + pushN : "") + uBit;
 
     let head = "";
-    if (settled > 0 || anyLive) {
-      const bits = [];
-      if (settled > 0) {
-        const uBit = s && s.units != null && d.boardKind !== "td" ? (", " + fmtUnits(s.units)) : "";
-        bits.push(wonN + "-" + lostN + (pushN ? "-" + pushN : "") + uBit);
+    let headShort = "";
+    let cta = "";
+    let ctaShort = "";
+
+    if (mode === "clean") {
+      if (settled > 0 || anyLive) {
+        const bits = [];
+        if (settled > 0) bits.push(wlStr);
+        if (activeN > 0) bits.push(activeN + " live");
+        head = kindTitle + " " + whenTag + ": " + bits.join(", ") + recStr;
+      } else {
+        head = kindTitle + " " + whenTag + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
       }
-      if (activeN > 0) bits.push(activeN + " live");
-      head = kindTitle + " " + whenTag + ": " + bits.join(", ") + recStr;
+      headShort = kindShort + ": " + (settled ? wlStr : (calls.length + " calls"));
+      cta = "Locked before " + startW + ", graded in public.";
+      ctaShort = "Graded in public.";
+    } else if (settled > 0 || anyLive) {
+      if (settled > 0 && lostN === 0 && activeN === 0) {
+        head = "\uD83E\uDDF9 CLEAN SWEEP \u2014 " + wlStr + " on " + whenTag + "'s " + kindShort + recStr + "!";
+        headShort = "\uD83E\uDDF9 CLEAN SWEEP \u2014 " + wlStr + " on " + kindShort + "!";
+        cta = "Who rode with Leo " + whenTag + "? Full graded log in reply \uD83D\uDC47";
+        ctaShort = "Who rode? Log in reply \uD83D\uDC47";
+      } else if (wonN > lostN && activeN > 0) {
+        head = "\uD83D\uDD25 " + wlStr + " and rolling \u2014 " + activeN + " still live on " + kindShort + ":";
+        headShort = "\uD83D\uDD25 " + wlStr + ", " + activeN + " still live:";
+        cta = "Sweating the rest live? Real-time board in reply \uD83D\uDC47";
+        ctaShort = "Live board in reply \uD83D\uDC47";
+      } else if (wonN > lostN && activeN === 0) {
+        head = "\uD83D\uDD25 " + wlStr + " on " + whenTag + "'s " + kindShort + recStr + ":";
+        headShort = "\uD83D\uDD25 " + wlStr + " on " + kindShort + ":";
+        cta = "Who cashed with Leo " + whenTag + "? Full record in reply \uD83D\uDC47";
+        ctaShort = "Full record in reply \uD83D\uDC47";
+      } else if (activeN > 0) {
+        head = "\u26A1 Live sweat on " + kindShort + " (" + (settled ? wlStr + ", " : "") + activeN + " live):";
+        headShort = "\u26A1 Live sweat (" + activeN + " live):";
+        cta = "Which leg cashes next? Live tracker in reply \uD83D\uDC47";
+        ctaShort = "Live tracker in reply \uD83D\uDC47";
+      } else {
+        head = "\uD83D\uDCCA Final on " + kindShort + ": " + wlStr + recStr + ". Every miss stays on the record:";
+        headShort = "\uD83D\uDCCA Final " + kindShort + ": " + wlStr;
+        cta = "Full transparent log in reply \uD83D\uDC47";
+        ctaShort = "Full log in reply \uD83D\uDC47";
+      }
+    } else if (isFade) {
+      head = mode === "debate"
+        ? ("\uD83D\uDCB0 Books taxed one side -135+ \u2014 are you taking Leo's plus-money " + sportTag + " fades?")
+        : ("\uD83D\uDCB0 Plus-Money Heavy-Juice Fades (" + sportTag + ") \u2014 books taxed one side -135+, Leo backs the value:");
+      headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades (tracked separately):";
+      cta = "Tracked separately from Official Calls. Which plus-money dog do you like? Full board in reply \uD83D\uDC47";
+      ctaShort = "Which plus-money fade? Board in reply \uD83D\uDC47";
+    } else if (mode === "debate") {
+      head = "\uD83D\uDC40 " + (d.recordShort ? ("Leo is " + d.recordShort + " on " + kindShort + ". ") : "") + "Which " + whenTag + " pick is your favorite (or fade)?";
+      headShort = "\uD83D\uDC40 Ride or fade " + kindShort + "?";
+      cta = "Drop your favorite below \uD83D\uDC47 Full live board in reply";
+      ctaShort = "Ride or fade? Live board in reply \uD83D\uDC47";
     } else {
-      head = kindTitle + " " + whenTag + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
+      head = d.recordShort
+        ? ("\uD83D\uDD25 " + d.recordShort + " on " + kindShort + " \u2014 " + whenTag + "'s " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " locked before " + startW + ":")
+        : (em + " " + kindShort + " (" + whenTag + ") \u2014 " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " locked before " + startW + ":");
+      headShort = d.recordShort
+        ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + " (" + calls.length + "):")
+        : (em + " " + kindShort + " (" + calls.length + " locked):");
+      cta = "Which one is your favorite? Drop a \uD83D\uDD25 if you're riding (live board in reply \uD83D\uDC47)";
+      ctaShort = "Which one is your favorite? Board in reply \uD83D\uDC47";
     }
 
-    const render = (nameMode, includeFooter) => {
+    const compactCall = (txt) => String(txt || "")
+      .replace(/\bOver\s+/i, "O")
+      .replace(/\bUnder\s+/i, "U")
+      .replace(/\bAnytime TD\b/i, "TD")
+      .replace(/\bRec Yds\b/i, "REC");
+
+    const render = (hText, nameMode, compactLine, footer) => {
       const lines = calls.map(c => {
-        const nm = nameMode === "full" ? c.player : nameMode === "short" ? shortPlayer(c.player) : lastNameOnly(c.player);
-        const callTxt = c.callText || "";
         const isPre = !c.status || c.status === "pre";
+        const mk = mode === "clean" ? "\u2022" : propMarker(c, isPre, d.sport, isFade);
+        const nm = nameMode === "full" ? c.player : nameMode === "short" ? shortPlayer(c.player) : lastNameOnly(c.player);
+        const callTxt = compactLine ? compactCall(c.callText) : (c.callText || "");
         if (isPre) {
-          return nm + " " + callTxt + (c.price ? " (" + c.price + ")" : "");
+          return mk + " " + nm + " " + callTxt + (c.price ? " (" + c.price + ")" : "");
         }
         if (c.kind === "td") {
-          const clk = c.clock && c.status === "scored" ? " (" + cleanClock(c.clock) + ")" : "";
-          return nm + " " + callTxt + ": " + cleanClock(c.label || "Live") + clk;
+          const clk = !compactLine && c.clock && c.status === "scored" ? " (" + cleanClock(c.clock) + ")" : "";
+          return mk + " " + nm + " " + callTxt + ": " + cleanClock(c.label || "Live") + clk;
         }
         const stat = c.statShort || c.statText || "";
         const lbl = c.label ? " (" + cleanClock(c.label) + ")" : "";
-        return nm + " " + callTxt + (stat ? ": " + stat : "") + lbl;
+        return mk + " " + nm + " " + callTxt + (stat ? ": " + stat : "") + lbl;
       });
-      const foot = includeFooter
-        ? ("\n\nLocked before " + (d.sport === "nfl" ? "kickoff" : "tip") + ", graded in public.")
-        : "";
-      return head + "\n\n" + lines.join("\n") + foot;
+      return hText + "\n\n" + lines.join("\n") + (footer ? "\n\n" + footer : "");
     };
 
-    const attempts = [
-      render("full", true),
-      render("short", true),
-      render("last", true),
-      render("last", false)
-    ];
-    for (const a of attempts) {
-      if (a.length <= 278) return a;
-    }
-    // Ultra-compact fallback if 5+ long calls
-    const tightHead = kindTitle + ": " + (settled ? (wonN + "-" + lostN + (activeN ? ", " + activeN + " live" : "")) : (calls.length + " calls"));
-    const tightLines = calls.map(c => {
-      const nm = lastNameOnly(c.player);
-      const isPre = !c.status || c.status === "pre";
-      if (isPre) return nm + " " + (c.callText || "");
-      return nm + " " + (c.callText || "") + ": " + (c.statShort || "") + " (" + cleanClock(c.label || "Live") + ")";
-    });
-    return (tightHead + "\n\n" + tightLines.join("\n")).slice(0, 278);
+    return fitFirst([
+      render(head, "full", false, cta),
+      render(head, "full", false, ctaShort),
+      render(head, "short", false, ctaShort),
+      render(head, "short", true, ctaShort),
+      render(headShort, "short", true, ctaShort),
+      render(headShort, "last", true, ctaShort),
+      render(headShort, "last", true, "")
+    ], 278);
   }
 
   async function renderPropBoardPng(d) {
@@ -928,7 +1209,7 @@
     ctx.textBaseline = "top";
     ctx.fillStyle = C.goldDeep;
     ctx.font = "800 22px " + FONT_SANS;
-    ctx.fillText(String(d.eyebrow || ("OFFICIAL " + (d.sport === "nfl" ? "NFL" : "NBA") + " PROP CALLS")).toUpperCase(), innerX, y);
+    ctx.fillText(String(d.eyebrow || ("OFFICIAL " + sportLabel(d.sport) + " PROP CALLS")).toUpperCase(), innerX, y);
 
     ctx.fillStyle = C.navy;
     ctx.font = "700 38px " + FONT_SERIF;
@@ -1109,7 +1390,7 @@
     ctx.textAlign = "right";
     ctx.fillStyle = C.muted;
     ctx.font = "600 21px " + FONT_SANS;
-    const tagRight = d.sport === "nfl" ? "Locked before kickoff  \u00b7  Graded in public" : "Locked before tip  \u00b7  Graded in public";
+    const tagRight = "Locked before " + sportStart(d.sport) + "  \u00b7  Graded in public";
     ctx.fillText(tagRight, innerX + innerW, fy + 15);
 
     return new Promise((resolve, reject) => {
@@ -1161,7 +1442,15 @@
     injectStyles();
     closeModal();
 
-    const { filename, tweetText, replyUrl, renderBlob, title, subtitle } = cfg;
+    const { filename, tweetText, tweetVariants, replyUrl, renderBlob, title, subtitle } = cfg;
+    const initLen = xLen(tweetText);
+    const stylePills = tweetVariants
+      ? `<div class="lcs-styles" role="group" aria-label="Post style">
+          <button type="button" class="lcs-style-btn active" data-style="timeline">\uD83D\uDD25 Hook</button>
+          <button type="button" class="lcs-style-btn" data-style="debate">\uD83D\uDCAC Debate</button>
+          <button type="button" class="lcs-style-btn" data-style="clean">\uD83D\uDCCB Clean</button>
+        </div>`
+      : "";
 
     const backdrop = document.createElement("div");
     backdrop.className = "lcs-backdrop";
@@ -1184,7 +1473,8 @@
         </div>
         <div class="lcs-label-row">
           <span class="lcs-label">Automated X Post Text</span>
-          <span class="lcs-count${tweetText.length > 280 ? " over" : ""}" id="lcs-count">${tweetText.length} / 280</span>
+          ${stylePills}
+          <span class="lcs-count${initLen > 280 ? " over" : ""}" id="lcs-count">${initLen} / 280</span>
         </div>
         <textarea class="lcs-text" id="lcs-text" aria-label="X post text">${esc(tweetText)}</textarea>
         <div class="lcs-actions" id="lcs-actions"></div>
@@ -1205,15 +1495,28 @@
     const imgEl = backdrop.querySelector(".lcs-preview-img");
     const loadEl = backdrop.querySelector(".lcs-loading");
 
+    function updateCount() {
+      const n = xLen(ta.value);
+      cnt.textContent = n + " / 280";
+      cnt.className = "lcs-count" + (n > 280 ? " over" : "");
+    }
     function showToast(msg, isErr) {
       toast.textContent = msg;
       toast.className = "lcs-toast show" + (isErr ? " err" : "");
     }
-    ta.addEventListener("input", () => {
-      const n = ta.value.length;
-      cnt.textContent = n + " / 280";
-      cnt.className = "lcs-count" + (n > 280 ? " over" : "");
-    });
+    ta.addEventListener("input", updateCount);
+
+    if (tweetVariants) {
+      backdrop.querySelectorAll(".lcs-style-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const st = btn.dataset.style;
+          if (!tweetVariants[st]) return;
+          backdrop.querySelectorAll(".lcs-style-btn").forEach(b => b.classList.toggle("active", b === btn));
+          ta.value = tweetVariants[st];
+          updateCount();
+        });
+      });
+    }
 
     let blob = null, file = null;
     try {
@@ -1268,9 +1571,9 @@
       } else if (act === "post-x") {
         if (blob && canCopyImg && !canNativeShare) {
           try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch (_) {}
-          showToast("Opening X with your text — press Paste (Cmd+V / Ctrl+V) to drop the card image right in!");
+          showToast("Opening X with your text \u2014 press Paste (Cmd+V / Ctrl+V) to drop the card image right in!");
         } else {
-          showToast("Opening X composer with your automated prop text.");
+          showToast("Opening X composer with your automated post text.");
         }
         const xUrl = "https://x.com/intent/post?text=" + encodeURIComponent(currentText);
         window.open(xUrl, "_blank", "noopener,noreferrer");
@@ -1303,25 +1606,37 @@
   async function open(payload) {
     const slug = ((payload.away && payload.away.nick) || "away").toLowerCase().replace(/[^a-z0-9]+/g, "-") +
       "-vs-" + ((payload.home && payload.home.nick) || "home").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const variants = {
+      timeline: buildTweetText(payload, "timeline"),
+      debate: buildTweetText(payload, "debate"),
+      clean: buildTweetText(payload, "clean")
+    };
     return openModal({
       filename: "leo-" + slug + "-" + (payload.date || "card") + ".png",
-      tweetText: buildTweetText(payload),
+      tweetText: variants.timeline,
+      tweetVariants: variants,
       replyUrl: buildReplyLink(payload),
       renderBlob: () => renderCardPng(payload),
       title: "Share Card to X",
-      subtitle: "Live card image + automated player prop status, ready to post."
+      subtitle: "High-res card image + timeline-ready post text (switch style in 1 tap)."
     });
   }
 
   async function openPropBoard(payload) {
     const tag = (payload.sport || "nba") + "-" + (payload.boardKind || "props");
+    const variants = {
+      timeline: buildPropBoardTweet(payload, "timeline"),
+      debate: buildPropBoardTweet(payload, "debate"),
+      clean: buildPropBoardTweet(payload, "clean")
+    };
     return openModal({
       filename: "leo-" + tag + "-" + (payload.date || "board") + ".png",
-      tweetText: buildPropBoardTweet(payload),
+      tweetText: variants.timeline,
+      tweetVariants: variants,
       replyUrl: buildReplyLink({ matchupUrl: payload.boardUrl || window.location.pathname, date: payload.date }),
       renderBlob: () => renderPropBoardPng(payload),
       title: "Share Official Prop Board to X",
-      subtitle: "Full live prop board PNG + automated status rollup, ready to post."
+      subtitle: "Full live board PNG + timeline-ready post text (switch style in 1 tap)."
     });
   }
 

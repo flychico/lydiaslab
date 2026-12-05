@@ -54,6 +54,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 1:10am ET) — Antigravity · High-Engagement X Picks Tweets Overhaul + Final NBA & MLB Share-on-X Parity
+- **Why (Lynold, 2026-12-04):** (1) Checked whether analytical takeaways + 1-tap `Share on X` parity was complete for NBA and MLB, and (2) flagged that the automated picks tweets felt lackluster and needed to stand out on X timelines to drive reach and clicks.
+- **Changes:**
+  - `js/card-share.js`:
+    - Added full **MLB** support (`sportStart()` → `"kickoff"` / `"first pitch"` / `"tip"`, `sportLabel()` → `"NFL"` / `"MLB"` / `"NBA"`, `sportEmoji()` → `🏈`/`⚾`/`🏀`) across both canvas PNG footers and automated tweet builders.
+    - Overhauled `buildTweetText(d, style)` & `buildPropBoardTweet(d, style)` with scroll-stopping hooks (automatic `🚨 UPSET WATCH?` detection when Leo disagrees with the market spread/ML, season record receipts like `🔥 14-7, +4.93u`, live sweat / clean sweep headers, Heavy-Juice Fade callouts), high-contrast visual status markers (`✅`, `🟢`, `👀`, `❌`, `⏳`, `💰`, `🏈`/`🏀`/`⚾`), reply-driving closers (links stay strictly in `Copy Reply Link`), and X-accurate 280-char fitting (`xLen()`).
+    - Added a 1-tap **style switcher** inside the Share modal (`🔥 Hook` default | `💬 Debate` | `📋 Clean`) with X-accurate live character counting.
+  - `scripts/lib/extra-posts.js`, `scripts/build-nba-social.js`, `scripts/build-nfl-social.js`: Upgraded automated picks, prop calls (leading with live winning season record receipts), NFL TD calls, nuke, upset watch, reads, and spotlight tweets with punchier hooks and reply-driving closers (kept `scripts/x-play.js` untouched per Lynold's plain-sentence rule).
+  - **Closed final NBA & MLB Share-on-X parity gaps (Rule 6):**
+    - `nba/previews/index.html`: Added per-game 1-tap **`Share on X`** buttons (`SHARE_MAP` + `window.__leoShareCard`) on every NBA preview card (attaching live Official Prop Calls for that game), matching `/nfl/previews/`.
+    - `scoreboard/index.html`: Loaded `/js/card-share.js`, added 1-tap **`Share on X`** buttons beside `.card-cta` on MLB scoreboard cards, and updated `openScorecardMatchup()` to ignore button clicks.
+    - `scripts/generate-matchup-pages.js`: Added `/js/card-share.js` + 1-tap **`Share on X`** button (`window.__leoShareMatchup`) to the MLB 2027 matchup page template (offseason-safe: frozen 2026 MLB pages untouched).
+- **Verification:** Syntax-checked all modified scripts; Playwright-verified `/nba/previews/` per-game Share modal & 3-style toggle (`overflow=false`, `0` JS errors), `/scoreboard/` MLB Share readiness (`0` JS errors), and all `buildTweetText` / `buildPropBoardTweet` variants across NFL/NBA/MLB pregame, live sweat, upset watch, and Heavy-Juice Fades (all `≤ 280` X-weighted chars); all `9/9` unit test suites pass; conflict check clean.
+
 ### 2026-12-05 (Sat, 12:45am ET) — Antigravity · Cross-Sport Matchup Share on X (NFL, NBA & `/nfl/previews/`) + Analytical Leo Takeaways
 - **Why (Lynold, 2026-12-04):** Flagged two issues on NFL matchup cards (e.g., Cowboys vs. Seahawks): (1) no 1-tap **Share on X** option on NFL matchup pages like NBA, and (2) the `WHY` bullets only listed raw team stats without stating Leo's actual analytical takeaway (e.g., projecting an offense to land on the lower/upper end of its scoring range and explaining the market spread gap). Applied across **both NFL and NBA** per Standing Rule 6.
 - **Changes:**

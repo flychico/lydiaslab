@@ -290,6 +290,9 @@ let MODEL=null;
     const moreHtml=rest.length?'<details class="gp-more"><summary>Show all '+list.length+' players in '+esc(g.away)+' at '+esc(g.home)+'</summary><table class="gp-tbl">'+tblHead+'<tbody>'+rest.map(rowHtml).join("")+'</tbody></table></details>':'';
     return '<div class="game-props-box"><div class="gp-head"><span class="gp-title">Player props (Leo proj / DK line)</span></div><table class="gp-tbl">'+tblHead+'<tbody>'+featured.map(rowHtml).join("")+'</tbody></table>'+moreHtml+'</div>';
   };
+  const SHARE_MAP={};
+  const nickOnly=nm=>String(nm||"").trim().split(/\s+/).pop()||"";
+  let LIVE_BY_KEY={}, LIVE_SUM=null;
   el.innerHTML=games.map(g=>{
     const L=g.leo, mk=g.market||{};
     const ST=window.NBA_PICKS&&NBA_PICKS.settle?NBA_PICKS.settle(g,RES[g.game_id],null):null;
@@ -307,24 +310,69 @@ let MODEL=null;
     const badges=(PT&&PT.ok?'<span class="badge b-pick">'+esc(PT.badge)+'</span>':PT&&PT.lotto?'<span class="badge b-lotto">'+esc(PT.badge)+'</span>':'')+
       (gProps.length?'<span class="badge b-prop">'+gProps.length+' Prop Call'+(gProps.length===1?'':'s')+'</span>':'')+
       (!(PT&&(PT.ok||PT.lotto))&&!gProps.length?'<span class="badge b-pass">No call</span>':'');
+    const shareKey="nba-"+String(g.game_id||((g.away||"")+"-"+(g.home||"")));
+    const leoSpread=(window.NBA_WHY&&NBA_WHY.leoLine)?NBA_WHY.leoLine(g):L.home_spread;
+    const shareBoxes=[
+      {label:"LEO LINE",value:fav(g,leoSpread),sub:"Leo spread"},
+      {label:"THE LINE",value:fav(g,mk.home_spread),sub:mk.p_home!=null?("Market "+g.home+" "+pct(mk.p_home)):""}
+    ];
+    if(CB) shareBoxes.push({label:CB.lotto?"VALUE DOG":"OFFICIAL CALL",value:CB.value,sub:CB.sub||""});
+    const ensM=window.NBA_MODELS&&NBA_MODELS.models?NBA_MODELS.models(g):null;
+    SHARE_MAP[shareKey]={
+      g, gProps,
+      base:{
+        sport:"nba", date:d.date, state:"pre", time:tip(g.tip_utc),
+        badge:PT&&PT.ok?PT.badge:(PT&&PT.lotto?PT.badge:(gProps.length?(gProps.length+" Prop Call"+(gProps.length===1?"":"s")):"Preview")),
+        away:{abbr:g.away,name:g.away_name||g.away,nick:nickOnly(g.away_name||g.away),logo:"https://a.espncdn.com/i/teamlogos/nba/500/"+String(g.away).toLowerCase()+".png",ml:mk.away_ml!=null?fmtAm(mk.away_ml):"",leoPct:ap},
+        home:{abbr:g.home,name:g.home_name||g.home,nick:nickOnly(g.home_name||g.home),logo:"https://a.espncdn.com/i/teamlogos/nba/500/"+String(g.home).toLowerCase()+".png",ml:mk.home_ml!=null?fmtAm(mk.home_ml):"",leoPct:hp},
+        ensAwayPct:ensM&&ensM.p_home!=null?Math.round((1-ensM.p_home)*100):null,
+        ensHomePct:ensM&&ensM.p_home!=null?Math.round(ensM.p_home*100):null,
+        boxes:shareBoxes,
+        officialCallSummary:PT&&PT.ok?PT.badge.replace(/^Pick\s+/i,""):"",
+        matchupUrl:pageUrl(g)
+      }
+    };
+    const shareBtn=window.LeoCardShare?LeoCardShare.buttonHtml(shareKey,"Share on X"):"";
     return '<article class="pick-card"><div class="pick-top"><span class="pick-when">'+esc(tip(g.tip_utc))+' &middot; '+esc(g.away)+' at '+esc(g.home)+'</span>'+
       '<span class="badges">'+badges+'</span></div>'+
       '<div class="pick-body">'+row("away",ap)+row("home",hp)+
       '<div class="wbar"><i style="width:'+(L.p_away*100).toFixed(1)+'%;background:var(--accent)"></i><i style="width:'+(L.p_home*100).toFixed(1)+'%;background:var(--accent2)"></i></div>'+
       (window.NBA_MODELS&&NBA_MODELS.models(g)?'<div class="ens-line">'+esc(NBA_MODELS.cardLine(g))+' <span>(average of Leo and two more models)</span></div>':'')+
       '<div class="market-grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">'+
-        '<div class="market-box rating"><span class="market-label">Leo spread</span><span class="market-value">'+esc(fav(g,(window.NBA_WHY&&NBA_WHY.leoLine)?NBA_WHY.leoLine(g):L.home_spread))+'</span><span class="market-sub">Leo\'s favorite, by</span></div>'+
+        '<div class="market-box rating"><span class="market-label">Leo spread</span><span class="market-value">'+esc(fav(g,leoSpread))+'</span><span class="market-sub">Leo\'s favorite, by</span></div>'+
         '<div class="market-box"><span class="market-label">DraftKings</span><span class="market-value">'+esc(fav(g,mk.home_spread))+'</span><span class="market-sub">'+(mk.p_home!=null?"market "+esc(g.home)+" "+pct(mk.p_home):"")+'</span></div>'+
         (CB?'<div class="market-box total'+(CB.lotto?' lotto':'')+'"><span class="market-label">'+(CB.lotto?'Value Dog / Lotto':'ML Call')+'</span><span class="market-value">'+esc(CB.value)+'</span><span class="market-sub" style="white-space:normal">'+esc(CB.sub)+'</span></div>':"")+
       '</div>'+propStrip+gamePropsHtml+(ST&&ST.result?'<div class="why"><b>Leo Pick '+esc(ST.team)+' '+esc(NBA_PICKS.fmtPrice(ST.price))+': '+(ST.result==="win"?"won":"lost")+', '+u(ST.units)+'u.</b></div>':PT?'<div class="why">'+esc(PT.line)+'</div>':"")+(W&&W.compare?'<div class="why">'+esc(W.compare)+'</div>':"")+(W&&W.summary?'<div class="why">'+esc(W.summary)+'</div>':"")+
-      '<div class="card-links"><a class="more" href="'+pageUrl(g)+'">Full preview &rarr;</a><a class="more" href="/nba/tools/player-props/">Player props &rarr;</a></div></div></article>';
+      '<div class="card-links"><a class="more" href="'+pageUrl(g)+'">Full preview &rarr;</a><a class="more" href="/nba/tools/player-props/">Player props &rarr;</a>'+(shareBtn?'<span style="margin-left:auto">'+shareBtn+'</span>':'')+'</div></div></article>';
   }).join("");
+  window.__leoShareCard=function(key){
+    const entry=SHARE_MAP[key];
+    if(!entry||!window.LeoCardShare) return;
+    const props=(entry.gProps||[]).map(c=>{
+      const k=lpKey(c), lv=LIVE_BY_KEY[k]||null;
+      const mkU=mktLab(c.market);
+      return {
+        kind:"nba", player:c.player, team:c.team,
+        callText:sideLab(c.side)+" "+c.line+" "+mkU,
+        price:fmtAm(c.price),
+        leoText:"Leo "+c.proj,
+        status:lv?lv.status:"pre",
+        label:lv&&lv.gameState!=="pre"?lv.label:"",
+        statText:lv&&lv.gameState!=="pre"?(lv.dnp?"DNP":((lv.actual!=null?lv.actual:0)+" / "+c.line+" "+mkU)):"",
+        clock:lv?lv.clock:"",
+        pct:lv?lv.pct:0
+      };
+    });
+    const anyLive=props.some(p=>p.status&&p.status!=="pre"&&p.status!=="won"&&p.status!=="lost"&&p.status!=="push");
+    const allDone=props.length>0&&props.every(p=>p.status==="won"||p.status==="lost"||p.status==="push");
+    const payload=Object.assign({},entry.base,{state:anyLive?"in":allDone?"post":"pre",props});
+    LeoCardShare.open(payload);
+  };
   // Free card box right after the first game (OD-08, Lynold 2026-11-24): the page every picks post links.
   const first=el.querySelector(".pick-card");
   if(first&&window.NBA_SIGNUP){ first.insertAdjacentHTML("afterend",NBA_SIGNUP.box("night","grid-column:1/-1;")); if(typeof wireAllSignupForms==="function") wireAllSignupForms(el); }
 
   // Live ESPN boxscore tracking + Share Board payload for tonight's Official Prop Calls
-  let LIVE_BY_KEY={}, LIVE_SUM=null;
   window.__leoShareNbaBoard=function(){
     if(!window.LeoCardShare||!propCalls.length) return;
     const dtShort=new Date(d.date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});

@@ -1462,6 +1462,7 @@ section.card>h2{text-align:center}
     ${renderEdgeBar(game)}
     ${renderInsights(game, pitcherGame)}
     <details class="full-read"><summary>Read the full model output</summary><p>${esc(decisionExplanation(game))}</p></details>
+    <div style="margin-top:14px;display:flex;justify-content:center"><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></div>
   </section>
 
   ${EnsembleRender.renderModelsSection(ensembleRead, ensembleGraded)}${renderFinal(final, game, recapReview)}
@@ -1531,7 +1532,45 @@ section.card>h2{text-align:center}
 </main>
 <footer id="footer"></footer>
 <script src="/js/app.js"></script>
-<script>renderNav("/previews/"); renderFooter();</script>
+<script src="/js/card-share.js"></script>
+<script>renderNav("/previews/"); renderFooter();
+window.__leoShareMatchup = function () {
+  if (!window.LeoCardShare) return;
+  LeoCardShare.open(${jsonScript({
+    sport: "mlb",
+    date: DATE,
+    state: final ? "post" : "pre",
+    time: game.time ? `${game.time} ET` : "",
+    badge: decisionLabel(game.status),
+    away: {
+      abbr: awayShort.slice(0, 3).toUpperCase(),
+      name: game.away_team,
+      nick: awayShort,
+      leoPct: typeof game.model_probability === "number"
+        ? Math.round((game.pick_team === game.away_team ? game.model_probability : 1 - game.model_probability) * 100)
+        : 50,
+      score: final && known(final.away_score) ? final.away_score : null
+    },
+    home: {
+      abbr: homeShort.slice(0, 3).toUpperCase(),
+      name: game.home_team,
+      nick: homeShort,
+      leoPct: typeof game.model_probability === "number"
+        ? Math.round((game.pick_team === game.home_team ? game.model_probability : 1 - game.model_probability) * 100)
+        : 50,
+      score: final && known(final.home_score) ? final.home_score : null
+    },
+    boxes: [
+      { label: "MODEL LEAN", value: game.pick_team ? shortTeam(game.pick_team) : "—", sub: pct(game.model_probability) },
+      { label: "MODEL EDGE", value: signedPct(game.edge), sub: odds(market.best_price) },
+      { label: "LAB RATING", value: rating(game.lab_score), sub: decisionLabel(game.status) }
+    ],
+    officialCallSummary: game.status === "official_pick" && game.pick_team ? `${shortTeam(game.pick_team)} ML` : "",
+    props: [],
+    matchupUrl: urlPath
+  })});
+};
+</script>
 </body>
 </html>`;
 }

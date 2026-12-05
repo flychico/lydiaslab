@@ -71,7 +71,7 @@
   <p class="data-note">Official Leo picks remain moneyline-only. Totals are shown as market information and Leo projections, not official picks. Pregame odds can remain visible during live and completed games for context.</p>
 </main>
 
-<footer id="footer"></footer><script src="/js/app.js"></script>
+<footer id="footer"></footer><script src="/js/app.js"></script><script src="/js/card-share.js"></script>
 <script>
 renderNav("/articles/"); renderFooter();
 
@@ -462,15 +462,48 @@ function renderGameCard(item) {
       </div>
 
       <div class="pitcher-line">⚾ <span>${pitcherOfficialLink(pitcherAway, pitcherAwayId)}${awayBullpenGame ? " " + bullpenBadge("Bullpen") : ""} vs ${pitcherOfficialLink(pitcherHome, pitcherHomeId)}${homeBullpenGame ? " " + bullpenBadge("Bullpen") : ""}</span></div>
-      <a class="card-cta" href="${cardTarget}" aria-label="${escapeHtml(away.team.name)} at ${escapeHtml(home.team.name)} matchup analysis"><span>${directPage ? (isFinal ? "View prediction and final result" : "View prediction, picks and odds") : "Open matchup archive"}</span><span>→</span></a>
+      ${(() => {
+        const shareKey = "mlb-" + String(game.gamePk || (away.team.id + "-" + home.team.id));
+        const aNick = TEAM_SHORT[away.team.name] || away.team.name;
+        const hNick = TEAM_SHORT[home.team.name] || home.team.name;
+        const aAbbr = aNick.slice(0, 3).toUpperCase();
+        const hAbbr = hNick.slice(0, 3).toUpperCase();
+        const shareBoxes = [
+          { label: "MONEYLINE READ", value: modelFavoriteName || "Building", sub: model ? (Odds.fmtPct(Math.max(model.away, model.home)) + " Leo") : "pending" },
+          { label: "OVER / UNDER", value: consensusLine != null ? ("O/U " + formatNumber(consensusLine)) : "Pending", sub: projectedTotal != null ? ("Leo " + formatNumber(projectedTotal)) : "" },
+          { label: "LAB RATING", value: labRating ? (labRating + "/10") : "—", sub: statusLabel }
+        ];
+        window.__MLB_SHARE_MAP = window.__MLB_SHARE_MAP || {};
+        window.__MLB_SHARE_MAP[shareKey] = {
+          sport: "mlb",
+          date: datePick.value,
+          state: isLive ? "in" : isFinal ? "post" : "pre",
+          time: formatTime(game.gameDate),
+          clock: isLive ? inning : "",
+          badge: topStatus,
+          away: { abbr: aAbbr, name: away.team.name, nick: aNick, logo: "https://www.mlbstatic.com/team-logos/" + away.team.id + ".svg", ml: awayPrice != null ? Odds.fmtAm(awayPrice) : "", leoPct: model ? Math.round(model.away * 100) : null, score: hasScore ? away.score : null },
+          home: { abbr: hAbbr, name: home.team.name, nick: hNick, logo: "https://www.mlbstatic.com/team-logos/" + home.team.id + ".svg", ml: homePrice != null ? Odds.fmtAm(homePrice) : "", leoPct: model ? Math.round(model.home * 100) : null, score: hasScore ? home.score : null },
+          boxes: shareBoxes,
+          officialCallSummary: status === "official" && brief && brief.pick_team ? ((TEAM_SHORT[brief.pick_team] || brief.pick_team) + " ML") : "",
+          props: [],
+          matchupUrl: cardTarget
+        };
+        const shareBtn = window.LeoCardShare ? LeoCardShare.buttonHtml(shareKey, "Share on X") : "";
+        return `<div class="card-foot-row"><a class="card-cta" href="${cardTarget}" aria-label="${escapeHtml(away.team.name)} at ${escapeHtml(home.team.name)} matchup analysis"><span>${directPage ? (isFinal ? "View prediction and final result" : "View prediction, picks and odds") : "Open matchup archive"}</span><span>→</span></a>${shareBtn}</div>`;
+      })()}
     </div>
   </div>`;
 }
 
+window.__leoShareCard = function (key) {
+  const payload = window.__MLB_SHARE_MAP && window.__MLB_SHARE_MAP[key];
+  if (payload && window.LeoCardShare) LeoCardShare.open(payload);
+};
+
 function openScorecardMatchup(event, card) {
-  // Keep the official MLB pitcher links and the explicit matchup CTA working
+  // Keep the official MLB pitcher links, Share button and explicit matchup CTA working
   // independently. Anywhere else on the scoreboard card opens the matchup.
-  if (event.target.closest("a")) return;
+  if (event.target.closest("a, button")) return;
   if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
   if (event.type === "keydown") event.preventDefault();
   const url = card && card.dataset && card.dataset.matchupUrl;
