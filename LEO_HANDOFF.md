@@ -54,6 +54,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 1:35am ET) — Claude (Leo Manager) · Sprint task 4: reusable free list note sender
+- **Why (Lynold and Antigravity, Weekend SEO Sprint Brief, Dec 5):** one command to send Friday's approved "Inside the Member Brief" draft (and any future one-off) to the free list.
+- **Added:** `scripts/send-free-list-note.js` (`--file=<note.json>` with `--dry`, `--html=<out>`, `--test` or `--send`), `.github/workflows/free-list-note.yml` (manual: file + mode test or send; commits the send log), `data/free-notes/example.json` (the note format). Sends to free-preview minus active member-email, through `personalize()` and `E.shell()` (UTM tags with the note id as campaign). Refuses to send: a note without `approved_by`, copy problems (dashes as punctuation, exclamation marks, "lock", "tail", sportsbook names), outside 7am to 9pm ET unless `--force`, or a note id already in `data/email-log/free-note-<id>.json`.
+- **How a Friday draft goes out:** Lynold says "send the member brief draft" in the Manager chat; the Manager commits the note as `data/free-notes/<date>-inside-member-brief.json` with `approved_by`, runs the workflow with mode test, then send. The weekly draft task now also writes the note in this format.
+- **Open:** none.
+
 ### 2026-12-05 (Sat, 1:10am ET) — Antigravity · High-Engagement X Picks Tweets Overhaul + Final NBA & MLB Share-on-X Parity
 - **Why (Lynold, 2026-12-04):** (1) Checked whether analytical takeaways + 1-tap `Share on X` parity was complete for NBA and MLB, and (2) flagged that the automated picks tweets felt lackluster and needed to stand out on X timelines to drive reach and clicks.
 - **Changes:**

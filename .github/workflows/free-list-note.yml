@@ -1,0 +1,59 @@
+name: Free list note
+
+# One-off note to the free list (members left out) from an approved note file,
+# for example the weekly "Inside the Member Brief" draft once Lynold says send.
+# scripts/send-free-list-note.js refuses a note without "approved_by", runs the
+# copy check, sends 7am to 9pm ET, and sends each note id once
+# (data/email-log/free-note-<id>.json). Manual only. Owned by the Leo Manager chat.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Note file, e.g. data/free-notes/2026-12-11-inside-member-brief.json"
+        required: true
+        type: string
+      mode:
+        description: "test = one TEST copy to the AUDIT_EMAIL secret; send = the free list"
+        required: true
+        type: choice
+        options: [test, send]
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: free-list-note
+  cancel-in-progress: false
+
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Email the note
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          LEO_SIGNUPS_TOKEN: ${{ secrets.LEO_SIGNUPS_TOKEN }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
+          EMAIL_POSTAL_ADDRESS: ${{ secrets.EMAIL_POSTAL_ADDRESS }}
+          AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
+          NOTE_FILE: ${{ github.event.inputs.file }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: node scripts/send-free-list-note.js "--file=$NOTE_FILE" "--$MODE"
+      - name: Commit the email log
+        if: ${{ github.event.inputs.mode == 'send' }}
+        run: |
+          set -euo pipefail
+          git config user.name "lydia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/email-log
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "Free list note email log"
+          git pull --rebase
+          git push
