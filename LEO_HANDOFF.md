@@ -54,6 +54,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-05 (Sat, 1:35am ET) — Claude (Leo Manager) · Sprint task 1: Hugging Face mirror live, linked from /data-feed/ and /llms.txt
+- **Why (Lynold, Weekend SEO Sprint Brief, Dec 5):** a second high-authority home for the open dataset next to Kaggle.
+- **Live:** https://huggingface.co/datasets/flychico/leo-graded-predictions-2026 (public, CC BY 4.0). The four frozen CSVs from `data/kaggle/` (same files as Kaggle version 3: NFL 162, NBA 244, MLB 990, MLB strikeouts 442) plus the dataset card as README.md, with viewer configs nfl, nba, mlb, mlb_strikeouts. Card text lives in the Project doc business/launch/2026-12-05-huggingface-dataset-card.md. It stays frozen at Dec 3; the Monday Kaggle refresh does not touch it.
+- **Changed:** `data-feed/index.html` (one line under License linking Kaggle and Hugging Face), `llms.txt` (Hugging Face line under Citation & Open Data License).
+- **Open:** Hugging Face's viewer had read the MLB file at push time; the other three were queued with no errors. The Manager rechecks at 2:22am ET.
+
 ### 2026-12-05 (Sat, 1:35am ET) — Claude (Leo Manager) · Sprint task 4: reusable free list note sender
 - **Why (Lynold and Antigravity, Weekend SEO Sprint Brief, Dec 5):** one command to send Friday's approved "Inside the Member Brief" draft (and any future one-off) to the free list.
 - **Added:** `scripts/send-free-list-note.js` (`--file=<note.json>` with `--dry`, `--html=<out>`, `--test` or `--send`), `.github/workflows/free-list-note.yml` (manual: file + mode test or send; commits the send log), `data/free-notes/example.json` (the note format). Sends to free-preview minus active member-email, through `personalize()` and `E.shell()` (UTM tags with the note id as campaign). Refuses to send: a note without `approved_by`, copy problems (dashes as punctuation, exclamation marks, "lock", "tail", sportsbook names), outside 7am to 9pm ET unless `--force`, or a note id already in `data/email-log/free-note-<id>.json`.
