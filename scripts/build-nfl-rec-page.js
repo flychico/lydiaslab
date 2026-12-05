@@ -297,7 +297,7 @@ ${staticNav("nfl")}
 
   <div id="rec-live-bar"></div>
 
-  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a></h2>
+  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a>${officialCalls.length ? '<span id="rec-share-slot"></span>' : ""}</span></h2>
   ${callsHtml}
 
   <section aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
@@ -331,6 +331,7 @@ ${staticNav("nfl")}
 ${staticFooter()}
 <script src="/js/app.js"></script>
 <script src="/js/live-props.js?v=20261204"></script>
+<script src="/js/card-share.js"></script>
 <script>
 renderNav("/nfl/receiving-yards/"); renderFooter();
 (function(){
@@ -347,8 +348,48 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
   [dp,gm].forEach(el=>el&&el.addEventListener("change",filter));
 
   const CALLS=${JSON.stringify(officialCalls)};
+  let REC_LIVE={}, REC_SUM=null;
+  const shareSlot=document.getElementById("rec-share-slot");
+  if(shareSlot && CALLS.length && window.LeoCardShare){
+    shareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflRecBoard","Share WR Board on X");
+  }
+  window.__leoShareNflRecBoard=function(){
+    if(!window.LeoCardShare||!CALLS.length) return;
+    const u=v=>(v>=0?"+":"")+Number(v||0).toFixed(2)+"u";
+    const cards=CALLS.map(c=>{
+      const k=window.LeoLiveProps?LeoLiveProps.nflKey(c):"";
+      const lv=REC_LIVE[k]||null;
+      const sideTxt=c.side==="under"?"Under":"Over";
+      const uSuf=lv&&lv.settled&&lv.units!=null?(" ("+u(lv.units)+")"):"";
+      const statShort=lv&&lv.gameState!=="pre"?((lv.actual!=null?lv.actual:0)+" yds"):"";
+      const meterStat=lv&&lv.gameState!=="pre"?((lv.actual!=null?lv.actual:0)+" / "+c.line+" yds"+(lv.rec!=null?" · "+lv.rec+" rec":"")):"";
+      const meterRight=lv&&lv.gameState!=="pre"?((lv.clock||"")+(lv.clock?" · ":"")+(c.side==="under"?"Stay < "+c.line:"Need > "+c.line)):"";
+      return {
+        kind:"rec", player:c.player, team:c.team,
+        logo:"/img/nfl/"+encodeURIComponent(c.team)+".png",
+        marketBadge:c.depth||"WR",
+        callText:sideTxt+" "+c.line+" Rec Yds",
+        price:c.price!=null?(c.price>0?"+"+c.price:String(c.price)):"",
+        subText:(c.matchup||c.team)+" · Leo "+c.projection+" yds",
+        status:lv?lv.status:"pre",
+        label:lv&&lv.gameState!=="pre"?lv.label:"",
+        badgeLabel:lv&&lv.gameState!=="pre"?(lv.label+uSuf):"Locked",
+        statShort, meterStat, meterRight, clock:lv?lv.clock:"", pct:lv?lv.pct:0
+      };
+    });
+    LeoCardShare.openPropBoard({
+      sport:"nfl", boardKind:"rec", date:(CALLS[0]&&CALLS[0].date)||"",
+      whenLabel:${JSON.stringify(wkLabel)},
+      eyebrow:"OFFICIAL NFL WR RECEIVING YARDS · "+${JSON.stringify(wkLabel.toUpperCase())},
+      headline:"WR1 & WR2 Official Calls ("+CALLS.length+")",
+      recordShort:${JSON.stringify(recStr !== "0-0" ? recStr : "")},
+      recordLine:${JSON.stringify(recStr !== "0-0" ? ("Official record: " + recStr) : "Locked before kickoff, graded flat 1u")},
+      summary:REC_SUM, calls:cards, boardUrl:"/nfl/receiving-yards/"
+    });
+  };
   if(CALLS.length && window.LeoLiveProps && LeoLiveProps.watchNflRec){
     LeoLiveProps.watchNflRec(CALLS, ({byKey, summary})=>{
+      REC_LIVE=byKey; REC_SUM=summary;
       const bar=document.getElementById("rec-live-bar");
       if(bar) bar.innerHTML=LeoLiveProps.nflRecTallyBar(summary);
       for(const c of CALLS){

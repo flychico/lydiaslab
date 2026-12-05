@@ -51,6 +51,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 10:25pm ET) — Antigravity · One-Tap Full Official Prop Board Share to X (`/nba/previews/`, `/nba/tools/player-props/`, `/nfl/anytime-touchdowns/`, `/nfl/receiving-yards/`) + Sub-1-Min Clock Fix
+- **Why (Lynold, 2026-12-04):** Shared iPhone screenshot `IMG_0761.png` of the full 5-call NBA Official Player Prop Calls board (`2-1 (+0.75u) · 2 live`) and asked to share the entire official prop board just as fast as individual scoreboard cards to drive X visibility & site traffic.
+- **Changes:**
+  - `js/card-share.js`: Added `renderPropBoardPng`, `buildPropBoardTweet`, `openPropBoard`, and `boardButtonHtml` (sharing `openModal` with `open()`). Renders a single 2× Retina `1080px` First Light slate card PNG showing all official calls stacked with team logos, dark navy market pills, `+1 CLV` pills, live stat progress bars, `WON`/`ON TRACK`/`LOST`/`SCORED TD` status badges, top-right `● 2-1 (+0.75u) · 2 LIVE` tally pill, season record, and `Leo · ndhorizon.com · Locked before tip/kickoff · Graded in public` footer — plus an automated under-280-char full-board X post summarizing every call and live status + 1-tap `Copy Reply Link`.
+  - `js/live-props.js`: Fixed `parseClockElapsed()` to handle ESPN's sub-1-minute decimal clock format without a colon (e.g. `4.7 - 1st` → `0.248` elapsed) so live Over props under 1:00 left properly show **`On track`** instead of generic `Live`.
+  - Wired **`Share Board on X`** across all 4 official prop hubs:
+    - `nba/previews/index.html` (Official Player Prop Calls header)
+    - `nba/tools/player-props/index.html` (Official Prop Calls `#top3-box` footer)
+    - `scripts/build-nfl-td-page.js` → `/nfl/anytime-touchdowns/` (Official Anytime TD Calls box)
+    - `scripts/build-nfl-rec-page.js` → `/nfl/receiving-yards/` (Official WR1/WR2 Receiving Yards Calls header)
+- **Verification:** Rebuilt NFL TD & WR Receiving Yards pages, prerendered `/nba/previews/` & `/nba/tools/player-props/`, visually verified the generated 2× Retina 5-call NBA Prop Board PNG & mobile modal in Playwright (`0` JS errors, `4.7 - 1st` → `0.248`, `265`-char automated post); all `9/9` unit test suites pass; conflict check clean.
+
 ### 2026-12-04 (Fri, 10:05pm ET) — Antigravity · One-Tap Scoreboard Card Share to X (2× Retina PNG + Automated Live Prop Status) & Pace-Aware `On track` Badges
 - **Why (Lynold, 2026-12-04):** Shared a live iPhone screenshot of the Spurs @ Mavericks NBA scoreboard card (`IMG_0760.jpeg`) and asked to share cards like that on X/Twitter with the card image showing and automated text summarizing the player props and whether we're on track.
 - **Changes:**

@@ -913,16 +913,62 @@ ${CARD_LINE}
   };
   const liveDay = shownDays[0] || null;
   const liveCalls = (liveDay && Array.isArray(liveDay.top) && liveDay.top.length)
-    ? liveDay.top.map(p => ({ date: liveDay.date, player: p.player, team: p.team, price: p.market != null ? p.market : null, result: /^[WL]$/.test(p.result || "") ? p.result : null, units: p.units != null ? p.units : null }))
+    ? liveDay.top.map(p => ({ date: liveDay.date, player: p.player, team: p.team, pos: p.position || "", chance: p.projection != null ? p.projection : null, matchup: matchup(p), price: p.market != null ? p.market : null, result: /^[WL]$/.test(p.result || "") ? p.result : null, units: p.units != null ? p.units : null }))
     : [];
   const liveTdScript = liveCalls.length ? `<script>
 (function(){
   const calls = ${JSON.stringify(liveCalls).replace(/</g, "\\u003c")};
   const boxId = ${JSON.stringify("top-" + liveDay.date)};
+  const weekNum = ${JSON.stringify(W.week)};
+  let TD_LIVE = {}, TD_SUM = null;
+  window.__leoShareNflTdBoard = function(){
+    if(!window.LeoCardShare || !calls.length) return;
+    const fmtAm = v => v == null ? "" : (v > 0 ? "+" + v : String(v));
+    const cards = calls.map(c => {
+      const k = window.LeoLiveProps ? LeoLiveProps.nflKey(c) : "";
+      const lv = TD_LIVE[k] || null;
+      const chTxt = c.chance != null ? ("Leo " + Math.round(c.chance * 100) + "%") : "";
+      return {
+        kind: "td", player: c.player, team: c.team,
+        logo: "/img/nfl/" + encodeURIComponent(c.team) + ".png",
+        marketBadge: c.pos || "TD",
+        callText: "Anytime TD",
+        price: fmtAm(c.price),
+        subText: (c.team + (c.matchup ? " " + c.matchup : "")) + (chTxt ? " · " + chTxt : ""),
+        status: lv ? lv.status : "pre",
+        label: lv && lv.status !== "pre" ? lv.label : "",
+        badgeLabel: lv && lv.status !== "pre" ? lv.label : "Top 3",
+        statShort: lv && lv.status === "scored" ? "TD" : "",
+        meterStat: lv && lv.status !== "pre" ? lv.label : "Upcoming",
+        meterRight: lv && lv.clock ? lv.clock : "",
+        clock: lv ? lv.clock : "",
+        pct: lv && lv.status === "scored" ? 100 : (lv && lv.status === "live" ? 35 : 0)
+      };
+    });
+    LeoCardShare.openPropBoard({
+      sport: "nfl", boardKind: "td", date: calls[0].date,
+      whenLabel: "Week " + weekNum,
+      eyebrow: "OFFICIAL NFL ANYTIME TD CALLS · WEEK " + weekNum,
+      headline: "Top " + calls.length + " Anytime TD Calls",
+      recordShort: "", recordLine: "Leo's Top 3 TD chances · Locked before kickoff",
+      summary: TD_SUM, calls: cards, boardUrl: "/nfl/anytime-touchdowns/"
+    });
+  };
   function start(){
-    if(!window.LeoLiveProps) return;
     const box = document.getElementById(boxId);
+    if(box && window.LeoCardShare && !box.querySelector(".td-share-wrap")){
+      const chips = box.querySelector(".lx-chips");
+      if(chips){
+        const w = document.createElement("div");
+        w.className = "td-share-wrap";
+        w.style.cssText = "margin:8px 0 4px;display:flex;justify-content:flex-end";
+        w.innerHTML = LeoCardShare.boardButtonHtml("__leoShareNflTdBoard", "Share TD Board on X");
+        chips.parentNode.insertBefore(w, chips);
+      }
+    }
+    if(!window.LeoLiveProps) return;
     LeoLiveProps.watchNflTds(calls, ({ byKey, summary }) => {
+      TD_LIVE = byKey; TD_SUM = summary;
       if(box){
         let bar = box.querySelector("#td-live-bar");
         if(!bar){
@@ -1081,7 +1127,7 @@ ${staticNav("nfl")}
 ${body}
 <div class="notice warn" style="margin-top:28px">For entertainment and informational purposes. Leo&rsquo;s touchdown chances are information, not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
-${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
+${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.js"></script><script src="/js/card-share.js"></script><script>renderNav("${HUB}"); renderFooter();</script>
 </body>
 </html>
 `;

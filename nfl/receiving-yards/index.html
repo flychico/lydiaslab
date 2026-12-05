@@ -87,7 +87,7 @@
 
   <div id="rec-live-bar"></div>
 
-  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a></h2>
+  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a></span></h2>
   <div class="rc-empty">
         <h3>Official WR1 / WR2 Receiving Yards Calls lock on game day</h3>
         <p>Upcoming slate: <b>Sun, Dec 6 &middot; Mon, Dec 7 &middot; Thu, Dec 10</b> (52 WR1 &amp; WR2 projections ready below). Sportsbook receiving yards lines post on game morning — up to <b>5 Official Calls</b> lock automatically at first kickoff when Leo's <code>leo-nflprop-v3</code> projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Overs in 15+ mph wind).</p>
@@ -592,6 +592,7 @@
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
 <script src="/js/live-props.js?v=20261204"></script>
+<script src="/js/card-share.js"></script>
 <script>
 renderNav("/nfl/receiving-yards/"); renderFooter();
 (function(){
@@ -608,8 +609,48 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
   [dp,gm].forEach(el=>el&&el.addEventListener("change",filter));
 
   const CALLS=[];
+  let REC_LIVE={}, REC_SUM=null;
+  const shareSlot=document.getElementById("rec-share-slot");
+  if(shareSlot && CALLS.length && window.LeoCardShare){
+    shareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflRecBoard","Share WR Board on X");
+  }
+  window.__leoShareNflRecBoard=function(){
+    if(!window.LeoCardShare||!CALLS.length) return;
+    const u=v=>(v>=0?"+":"")+Number(v||0).toFixed(2)+"u";
+    const cards=CALLS.map(c=>{
+      const k=window.LeoLiveProps?LeoLiveProps.nflKey(c):"";
+      const lv=REC_LIVE[k]||null;
+      const sideTxt=c.side==="under"?"Under":"Over";
+      const uSuf=lv&&lv.settled&&lv.units!=null?(" ("+u(lv.units)+")"):"";
+      const statShort=lv&&lv.gameState!=="pre"?((lv.actual!=null?lv.actual:0)+" yds"):"";
+      const meterStat=lv&&lv.gameState!=="pre"?((lv.actual!=null?lv.actual:0)+" / "+c.line+" yds"+(lv.rec!=null?" · "+lv.rec+" rec":"")):"";
+      const meterRight=lv&&lv.gameState!=="pre"?((lv.clock||"")+(lv.clock?" · ":"")+(c.side==="under"?"Stay < "+c.line:"Need > "+c.line)):"";
+      return {
+        kind:"rec", player:c.player, team:c.team,
+        logo:"/img/nfl/"+encodeURIComponent(c.team)+".png",
+        marketBadge:c.depth||"WR",
+        callText:sideTxt+" "+c.line+" Rec Yds",
+        price:c.price!=null?(c.price>0?"+"+c.price:String(c.price)):"",
+        subText:(c.matchup||c.team)+" · Leo "+c.projection+" yds",
+        status:lv?lv.status:"pre",
+        label:lv&&lv.gameState!=="pre"?lv.label:"",
+        badgeLabel:lv&&lv.gameState!=="pre"?(lv.label+uSuf):"Locked",
+        statShort, meterStat, meterRight, clock:lv?lv.clock:"", pct:lv?lv.pct:0
+      };
+    });
+    LeoCardShare.openPropBoard({
+      sport:"nfl", boardKind:"rec", date:(CALLS[0]&&CALLS[0].date)||"",
+      whenLabel:"Week 13",
+      eyebrow:"OFFICIAL NFL WR RECEIVING YARDS · "+"WEEK 13",
+      headline:"WR1 & WR2 Official Calls ("+CALLS.length+")",
+      recordShort:"",
+      recordLine:"Locked before kickoff, graded flat 1u",
+      summary:REC_SUM, calls:cards, boardUrl:"/nfl/receiving-yards/"
+    });
+  };
   if(CALLS.length && window.LeoLiveProps && LeoLiveProps.watchNflRec){
     LeoLiveProps.watchNflRec(CALLS, ({byKey, summary})=>{
+      REC_LIVE=byKey; REC_SUM=summary;
       const bar=document.getElementById("rec-live-bar");
       if(bar) bar.innerHTML=LeoLiveProps.nflRecTallyBar(summary);
       for(const c of CALLS){

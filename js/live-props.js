@@ -43,15 +43,19 @@
     const endM = s.match(/end\s+of\s+(\d)/);
     if (endM) return Math.min(1, Number(endM[1]) * 0.25);
     const qLen = sport === "nfl" ? 15 : 12;
-    const m = s.match(/(\d+):(\d+)\s*(?:-\s*)?(?:q(\d)|(\d)(?:st|nd|rd|th))/)
-      || s.match(/(?:q(\d)|(\d)(?:st|nd|rd|th))\s*(?:-\s*)?(\d+):(\d+)/);
-    if (!m) return null;
-    let mins, secs, q;
-    if (m[3] || m[4]) { mins = Number(m[1]); secs = Number(m[2]); q = Number(m[3] || m[4]); }
-    else { q = Number(m[1] || m[2]); mins = Number(m[3]); secs = Number(m[4]); }
-    if (!Number.isFinite(q) || q < 1) return null;
+    const m = s.match(/(\d+):(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:q(\d)|(\d)(?:st|nd|rd|th))/)
+      || s.match(/(?:q(\d)|(\d)(?:st|nd|rd|th))\s*(?:-\s*)?(\d+):(\d+(?:\.\d+)?)/);
+    let remMin = null, q = null;
+    if (m) {
+      if (m[3] || m[4]) { remMin = Number(m[1]) + Number(m[2]) / 60; q = Number(m[3] || m[4]); }
+      else { q = Number(m[1] || m[2]); remMin = Number(m[3]) + Number(m[4]) / 60; }
+    } else {
+      // Sub-1-minute ESPN format without colon, e.g. "4.7 - 1st" or "32.4 - 4th"
+      const sm = s.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*(?:-\s*)?(?:q(\d)|(\d)(?:st|nd|rd|th))/);
+      if (sm) { remMin = Number(sm[1]) / 60; q = Number(sm[2] || sm[3]); }
+    }
+    if (!Number.isFinite(q) || q < 1 || remMin == null) return null;
     if (q > 4) return 1.0;
-    const remMin = mins + secs / 60;
     const elapsedMin = (q - 1) * qLen + Math.max(0, qLen - remMin);
     return Math.max(0, Math.min(1, elapsedMin / (qLen * 4)));
   }

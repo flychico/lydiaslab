@@ -777,6 +777,349 @@
     });
   }
 
+  /* ---------------- FULL OFFICIAL PROP BOARD PNG & TWEET ---------------- */
+
+  function lastNameOnly(name) {
+    const clean = String(name || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").trim();
+    const parts = clean.split(/\s+/);
+    return parts.length > 1 ? parts[parts.length - 1] : clean;
+  }
+
+  function fmtUnits(u) {
+    const n = Number(u || 0);
+    return (n >= 0 ? "+" : "") + n.toFixed(2) + "u";
+  }
+
+  function buildPropBoardTweet(d) {
+    const calls = Array.isArray(d.calls) ? d.calls : [];
+    const sportTag = d.sport === "nfl" ? "NFL" : "NBA";
+    const kindTitle = d.boardKind === "td"
+      ? "Leo NFL Official TD Calls"
+      : d.boardKind === "rec"
+        ? "Leo NFL WR Receiving Yards Calls"
+        : ("Leo " + sportTag + " Official Props");
+    const whenTag = d.whenLabel || "tonight";
+    const s = d.summary || null;
+    const settled = s ? ((s.won || 0) + (s.lost || 0) + (s.push || 0) + (s.scored || 0) + (s.missed || 0)) : 0;
+    const anyLive = !!(s && s.anyLive);
+    const wonN = s ? ((s.won || 0) + (s.scored || 0)) : 0;
+    const lostN = s ? ((s.lost || 0) + (s.missed || 0)) : 0;
+    const pushN = s ? (s.push || 0) : 0;
+    const activeN = s ? (s.active || 0) : 0;
+    const recStr = d.recordShort ? (" (Season " + d.recordShort + ")") : "";
+
+    let head = "";
+    if (settled > 0 || anyLive) {
+      const bits = [];
+      if (settled > 0) {
+        const uBit = s && s.units != null && d.boardKind !== "td" ? (", " + fmtUnits(s.units)) : "";
+        bits.push(wonN + "-" + lostN + (pushN ? "-" + pushN : "") + uBit);
+      }
+      if (activeN > 0) bits.push(activeN + " live");
+      head = kindTitle + " " + whenTag + ": " + bits.join(", ") + recStr;
+    } else {
+      head = kindTitle + " " + whenTag + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
+    }
+
+    const render = (nameMode, includeFooter) => {
+      const lines = calls.map(c => {
+        const nm = nameMode === "full" ? c.player : nameMode === "short" ? shortPlayer(c.player) : lastNameOnly(c.player);
+        const callTxt = c.callText || "";
+        const isPre = !c.status || c.status === "pre";
+        if (isPre) {
+          return nm + " " + callTxt + (c.price ? " (" + c.price + ")" : "");
+        }
+        if (c.kind === "td") {
+          const clk = c.clock && c.status === "scored" ? " (" + cleanClock(c.clock) + ")" : "";
+          return nm + " " + callTxt + ": " + cleanClock(c.label || "Live") + clk;
+        }
+        const stat = c.statShort || c.statText || "";
+        const lbl = c.label ? " (" + cleanClock(c.label) + ")" : "";
+        return nm + " " + callTxt + (stat ? ": " + stat : "") + lbl;
+      });
+      const foot = includeFooter
+        ? ("\n\nLocked before " + (d.sport === "nfl" ? "kickoff" : "tip") + ", graded in public.")
+        : "";
+      return head + "\n\n" + lines.join("\n") + foot;
+    };
+
+    const attempts = [
+      render("full", true),
+      render("short", true),
+      render("last", true),
+      render("last", false)
+    ];
+    for (const a of attempts) {
+      if (a.length <= 278) return a;
+    }
+    // Ultra-compact fallback if 5+ long calls
+    const tightHead = kindTitle + ": " + (settled ? (wonN + "-" + lostN + (activeN ? ", " + activeN + " live" : "")) : (calls.length + " calls"));
+    const tightLines = calls.map(c => {
+      const nm = lastNameOnly(c.player);
+      const isPre = !c.status || c.status === "pre";
+      if (isPre) return nm + " " + (c.callText || "");
+      return nm + " " + (c.callText || "") + ": " + (c.statShort || "") + " (" + cleanClock(c.label || "Live") + ")";
+    });
+    return (tightHead + "\n\n" + tightLines.join("\n")).slice(0, 278);
+  }
+
+  async function renderPropBoardPng(d) {
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) {}
+    }
+    const calls = Array.isArray(d.calls) ? d.calls.slice(0, 6) : [];
+    const logoImgs = await Promise.all(calls.map(c => loadImage(c.logo)));
+    const brandImg = await loadImage("/brand/logos/ndh-icon-gold.svg");
+
+    const W = 1080;
+    const padOuter = 32;
+    const cardX = padOuter;
+    const cardW = W - padOuter * 2;
+    const innerX = cardX + 36;
+    const innerW = cardW - 72;
+
+    const anyLiveOrDone = calls.some(c => c.status && c.status !== "pre");
+    const rowH = anyLiveOrDone ? 186 : 126;
+    const rowGap = 16;
+    const headerH = 112;
+    const footerH = 84;
+    const rowsBlockH = calls.length ? (calls.length * rowH + (calls.length - 1) * rowGap) : 120;
+    const totalCardH = 26 + headerH + rowsBlockH + 26 + footerH;
+    const H = totalCardH + padOuter * 2;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 1. Warm ivory outer frame
+    ctx.fillStyle = C.canvasBg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Main card
+    ctx.save();
+    ctx.shadowColor = "rgba(26, 37, 53, 0.12)";
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 10;
+    roundRect(ctx, cardX, padOuter, cardW, totalCardH, 34);
+    ctx.fillStyle = C.cardBg;
+    ctx.fill();
+    ctx.restore();
+
+    roundRect(ctx, cardX, padOuter, cardW, totalCardH, 34);
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Gold + Navy top bar
+    ctx.save();
+    roundRect(ctx, cardX, padOuter, cardW, totalCardH, 34);
+    ctx.clip();
+    ctx.fillStyle = C.navy;
+    ctx.fillRect(cardX, padOuter, cardW * 0.65, 12);
+    ctx.fillStyle = C.gold;
+    ctx.fillRect(cardX + cardW * 0.65, padOuter, cardW * 0.35, 12);
+    ctx.restore();
+
+    let y = padOuter + 36;
+
+    // 3. Header: Eyebrow + Record on left, Live Tally Pill on right
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = C.goldDeep;
+    ctx.font = "800 22px " + FONT_SANS;
+    ctx.fillText(String(d.eyebrow || ("OFFICIAL " + (d.sport === "nfl" ? "NFL" : "NBA") + " PROP CALLS")).toUpperCase(), innerX, y);
+
+    ctx.fillStyle = C.navy;
+    ctx.font = "700 38px " + FONT_SERIF;
+    ctx.fillText(d.headline || ("Official Prop Calls (" + calls.length + ")"), innerX, y + 30);
+
+    if (d.recordLine) {
+      ctx.fillStyle = C.muted;
+      ctx.font = "600 21px " + FONT_SANS;
+      ctx.fillText(d.recordLine, innerX, y + 76);
+    }
+
+    // Top-right Live Tally / Status Pill
+    const s = d.summary || null;
+    const settled = s ? ((s.won || 0) + (s.lost || 0) + (s.push || 0) + (s.scored || 0) + (s.missed || 0)) : 0;
+    const wonN = s ? ((s.won || 0) + (s.scored || 0)) : 0;
+    const lostN = s ? ((s.lost || 0) + (s.missed || 0)) : 0;
+    const activeN = s ? (s.active || 0) : 0;
+    if (s && (settled > 0 || s.anyLive)) {
+      const bits = [];
+      if (settled > 0) {
+        const uStr = s.units != null && d.boardKind !== "td" ? (" (" + fmtUnits(s.units) + ")") : "";
+        bits.push(wonN + "-" + lostN + uStr);
+      }
+      if (activeN > 0) bits.push(activeN + " LIVE");
+      const isGood = wonN >= lostN;
+      drawPill(ctx, bits.join("  \u00b7  "), innerX + innerW, y + 26, {
+        bg: s.anyLive ? C.navy : (isGood ? C.solidGoodBg : C.badBg),
+        color: s.anyLive ? "#F5F0E8" : (isGood ? "#FFFFFF" : C.bad),
+        dot: s.anyLive ? "#4ADE80" : null,
+        alignRight: true, fontSize: 21, height: 46, padX: 18
+      });
+    } else {
+      drawPill(ctx, calls.length + " LOCKED CALL" + (calls.length === 1 ? "" : "S"), innerX + innerW, y + 26, {
+        bg: C.propBg, color: C.goldDeep, border: C.gold,
+        alignRight: true, fontSize: 20, height: 44, padX: 16
+      });
+    }
+
+    y += headerH;
+
+    // 4. Stacked Prop Call Cards (matching IMG_0761.png!)
+    calls.forEach((c, idx) => {
+      const ry = y + idx * (rowH + rowGap);
+      roundRect(ctx, innerX, ry, innerW, rowH, 24);
+      ctx.fillStyle = C.tileBg;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Team logo badge
+      const lx = innerX + 20, ly = ry + 20, ls = 66;
+      roundRect(ctx, lx, ly, ls, ls, 16);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#ECE6D8";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      const lImg = logoImgs[idx];
+      if (lImg) {
+        ctx.drawImage(lImg, lx + 7, ly + 7, ls - 14, ls - 14);
+      } else {
+        ctx.fillStyle = C.navy;
+        ctx.font = "800 22px " + FONT_SANS;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(c.team || "", lx + ls / 2, ly + ls / 2 + 1);
+      }
+
+      const tx = lx + ls + 20;
+      const rightEdge = innerX + innerW - 22;
+
+      // Line 1: Player name + dark navy market pill + right-aligned status pill
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = C.navy;
+      ctx.font = "800 29px " + FONT_SANS;
+      ctx.fillText(c.player || "", tx, ry + 18);
+      const nameW = ctx.measureText(c.player || "").width;
+
+      if (c.marketBadge) {
+        drawPill(ctx, String(c.marketBadge).toUpperCase(), tx + nameW + 14, ry + 18, {
+          bg: C.navy, color: "#FFFFFF", fontSize: 17, height: 32, padX: 12
+        });
+      }
+
+      // Status pill on top-right
+      const stLabel = c.badgeLabel || c.label || (c.status && c.status !== "pre" ? c.status : "LOCKED");
+      const pc = c.status && c.status !== "pre" ? pillColorsForStatus(c.status) : { bg: C.propBg, color: C.goldDeep };
+      drawPill(ctx, String(stLabel).toUpperCase(), rightEdge, ry + 16, {
+        bg: pc.bg, color: pc.color,
+        border: (!c.status || c.status === "pre") ? C.gold : null,
+        alignRight: true, fontSize: 19, height: 36, padX: 15
+      });
+
+      // Line 2: Call + Price + Subline + CLV pill
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = C.ink;
+      ctx.font = "800 26px " + FONT_SANS;
+      const mainCall = (c.callText || "") + (c.price ? " (" + c.price + ")" : "");
+      ctx.fillText(mainCall, tx, ry + 56);
+      let subX = tx;
+      ctx.fillStyle = C.muted;
+      ctx.font = "500 21px " + FONT_SANS;
+      const subTxt = c.subText || "";
+      if (subTxt) {
+        ctx.fillText(subTxt, subX, ry + 90);
+        subX += ctx.measureText(subTxt).width + 12;
+      }
+      if (c.clvText && subX + 160 < rightEdge) {
+        drawPill(ctx, c.clvText, subX, ry + 86, {
+          bg: C.goodBg, color: C.good, fontSize: 17, height: 28, padX: 10
+        });
+      }
+
+      // Line 3 (Live/Final progress meter matching IMG_0761.png!)
+      if (anyLiveOrDone) {
+        const my = ry + 126;
+        const barW = rightEdge - tx;
+        const statLeft = c.meterStat || (c.statText ? c.statText : "Upcoming");
+        const metaRight = c.meterRight || (c.clock ? c.clock : "");
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = C.navy;
+        ctx.font = "800 21px " + FONT_SANS;
+        ctx.fillText(statLeft, tx, my);
+
+        if (metaRight) {
+          ctx.textAlign = "right";
+          ctx.fillStyle = C.muted;
+          ctx.font = "600 19px " + FONT_SANS;
+          ctx.fillText(metaRight, rightEdge, my + 2);
+        }
+
+        const trackY = my + 32, trackH = 12;
+        roundRect(ctx, tx, trackY, barW, trackH, 6);
+        ctx.fillStyle = "#E7E0D0";
+        ctx.fill();
+        if (c.status && c.status !== "pre") {
+          const pctVal = c.pct != null && Number.isFinite(c.pct) ? c.pct : (c.status === "scored" || c.status === "won" || c.status === "cashed" ? 100 : 12);
+          const fillW = Math.max(12, Math.min(barW, barW * (pctVal / 100)));
+          const barColor = (c.status === "won" || c.status === "cashed" || c.status === "scored" || c.status === "holding")
+            ? C.good
+            : (c.status === "lost" || c.status === "busted" || c.status === "missed")
+              ? C.bad
+              : c.status === "close" ? C.warn : C.navy;
+          roundRect(ctx, tx, trackY, fillW, trackH, 6);
+          ctx.fillStyle = barColor;
+          ctx.fill();
+        }
+      }
+    });
+
+    y += rowsBlockH + 26;
+
+    // 5. Editorial Footer
+    ctx.strokeStyle = "#ECE6D8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(innerX, y);
+    ctx.lineTo(innerX + innerW, y);
+    ctx.stroke();
+
+    const fy = y + 26;
+    if (brandImg) ctx.drawImage(brandImg, innerX, fy - 4, 38, 38);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = C.navy;
+    ctx.font = "700 26px " + FONT_SERIF;
+    const brandX = brandImg ? innerX + 48 : innerX;
+    ctx.fillText("Leo", brandX, fy + 15);
+    ctx.fillStyle = C.muted;
+    ctx.font = "600 22px " + FONT_SANS;
+    ctx.fillText("  \u00b7  ndhorizon.com", brandX + 44, fy + 15);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.muted;
+    ctx.font = "600 21px " + FONT_SANS;
+    const tagRight = d.sport === "nfl" ? "Locked before kickoff  \u00b7  Graded in public" : "Locked before tip  \u00b7  Graded in public";
+    ctx.fillText(tagRight, innerX + innerW, fy + 15);
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (!blob) return reject(new Error("Could not render board image"));
+        resolve(blob);
+      }, "image/png");
+    });
+  }
+
   /* ---------------- MODAL + NATIVE / DESKTOP SHARE FLOW ---------------- */
 
   let activeUrl = null;
@@ -814,38 +1157,34 @@
     return !!(navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== "undefined");
   }
 
-  async function open(payload) {
+  async function openModal(cfg) {
     injectStyles();
     closeModal();
 
-    const slug = ((payload.away && payload.away.nick) || "away").toLowerCase().replace(/[^a-z0-9]+/g, "-") +
-      "-vs-" + ((payload.home && payload.home.nick) || "home").toLowerCase().replace(/[^a-z0-9]+/g, "-");
-    const filename = "leo-" + slug + "-" + (payload.date || "card") + ".png";
-    const tweetText = buildTweetText(payload);
-    const replyUrl = buildReplyLink(payload);
+    const { filename, tweetText, replyUrl, renderBlob, title, subtitle } = cfg;
 
     const backdrop = document.createElement("div");
     backdrop.className = "lcs-backdrop";
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
-    backdrop.setAttribute("aria-label", "Share game card on X");
+    backdrop.setAttribute("aria-label", title || "Share card on X");
     backdrop.innerHTML = `
       <div class="lcs-modal">
         <div class="lcs-head">
           <div>
-            <h3 class="lcs-title">Share Card to X</h3>
-            <p class="lcs-sub">Live card image + automated player prop status, ready to post.</p>
+            <h3 class="lcs-title">${esc(title || "Share Card to X")}</h3>
+            <p class="lcs-sub">${esc(subtitle || "Live card image + automated player prop status, ready to post.")}</p>
           </div>
           <button type="button" class="lcs-close" aria-label="Close">&times;</button>
         </div>
         <div class="lcs-preview-wrap">
           <div class="lcs-loading" style="padding:36px 12px;color:#6B6255;font-size:.85rem">Rendering high-res card&hellip;</div>
-          <img class="lcs-preview-img" alt="Leo game card preview" style="display:none">
+          <img class="lcs-preview-img" alt="Leo share card preview" style="display:none">
           <p class="lcs-preview-hint">2&times; Retina PNG &middot; Tip: on iPhone you can also press &amp; hold the card to Save to Photos.</p>
         </div>
         <div class="lcs-label-row">
           <span class="lcs-label">Automated X Post Text</span>
-          <span class="lcs-count" id="lcs-count">${tweetText.length} / 280</span>
+          <span class="lcs-count${tweetText.length > 280 ? " over" : ""}" id="lcs-count">${tweetText.length} / 280</span>
         </div>
         <textarea class="lcs-text" id="lcs-text" aria-label="X post text">${esc(tweetText)}</textarea>
         <div class="lcs-actions" id="lcs-actions"></div>
@@ -878,7 +1217,7 @@
 
     let blob = null, file = null;
     try {
-      blob = await renderCardPng(payload);
+      blob = await renderBlob();
       activeUrl = URL.createObjectURL(blob);
       file = new File([blob], filename, { type: "image/png" });
       imgEl.src = activeUrl;
@@ -914,7 +1253,7 @@
       if (act === "native" && file) {
         try { await copyText(currentText); } catch (_) {}
         try {
-          await navigator.share({ files: [file], text: currentText, title: "Leo Live Card" });
+          await navigator.share({ files: [file], text: currentText, title: title || "Leo Live Card" });
           showToast("Text copied & Share Sheet opened. If X clears the caption, tap Paste.");
         } catch (err) {
           if (err && err.name !== "AbortError") showToast("Share canceled or unavailable. Use Save Card PNG + Open X.", true);
@@ -927,7 +1266,6 @@
           showToast("Browser blocked image copy. Use Save Card PNG instead.", true);
         }
       } else if (act === "post-x") {
-        // Also copy image on desktop if possible before opening X composer!
         if (blob && canCopyImg && !canNativeShare) {
           try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch (_) {}
           showToast("Opening X with your text — press Paste (Cmd+V / Ctrl+V) to drop the card image right in!");
@@ -962,17 +1300,52 @@
     });
   }
 
+  async function open(payload) {
+    const slug = ((payload.away && payload.away.nick) || "away").toLowerCase().replace(/[^a-z0-9]+/g, "-") +
+      "-vs-" + ((payload.home && payload.home.nick) || "home").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return openModal({
+      filename: "leo-" + slug + "-" + (payload.date || "card") + ".png",
+      tweetText: buildTweetText(payload),
+      replyUrl: buildReplyLink(payload),
+      renderBlob: () => renderCardPng(payload),
+      title: "Share Card to X",
+      subtitle: "Live card image + automated player prop status, ready to post."
+    });
+  }
+
+  async function openPropBoard(payload) {
+    const tag = (payload.sport || "nba") + "-" + (payload.boardKind || "props");
+    return openModal({
+      filename: "leo-" + tag + "-" + (payload.date || "board") + ".png",
+      tweetText: buildPropBoardTweet(payload),
+      replyUrl: buildReplyLink({ matchupUrl: payload.boardUrl || window.location.pathname, date: payload.date }),
+      renderBlob: () => renderPropBoardPng(payload),
+      title: "Share Official Prop Board to X",
+      subtitle: "Full live prop board PNG + automated status rollup, ready to post."
+    });
+  }
+
+  const X_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+
   function buttonHtml(key, label) {
     return '<button type="button" class="card-share-btn" data-share-key="' + esc(key) + '" onclick="event.stopPropagation();window.__leoShareCard && window.__leoShareCard(this.dataset.shareKey)" aria-label="Share card on X">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>' +
-      '<span>' + esc(label || "Share") + '</span></button>';
+      X_SVG + '<span>' + esc(label || "Share") + '</span></button>';
+  }
+
+  function boardButtonHtml(fnName, label) {
+    return '<button type="button" class="card-share-btn" onclick="event.stopPropagation();window.' + fnName + ' && window.' + fnName + '()" aria-label="Share official prop board on X">' +
+      X_SVG + '<span>' + esc(label || "Share Board on X") + '</span></button>';
   }
 
   window.LeoCardShare = {
     open,
+    openPropBoard,
     renderCardPng,
+    renderPropBoardPng,
     buildTweetText,
+    buildPropBoardTweet,
     buildReplyLink,
-    buttonHtml
+    buttonHtml,
+    boardButtonHtml
   };
 })();

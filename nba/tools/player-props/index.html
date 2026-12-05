@@ -208,7 +208,7 @@
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport" data-sport="NFL">NFL</button><button class="nav-sport active" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nba/previews/">Tonight’s picks</a><a href="/nba/predictions/">Predictions by night</a><a href="/nba/matchups/">Matchups</a></span></span><a class="navlink active" href="/nba/tools/player-props/">Props</a><a class="navlink" href="/nba/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nba/tools/player-props/">Player Props Workbench</a><a href="/nba/tools/model-tuner/">Model Tuner</a><a href="/nba/member-brief/">Daily Member Brief</a><a href="/nba/tools/injury-tracker/">Injury Tracker</a><a href="/nba/players/">Player Scoring</a><a href="/nba/stats/">Team Ratings</a></span></span><a class="navlink" href="/nba/stats/">Stats</a><a class="navlink" href="/nba/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/parlay/">More ▾</a><span class="nav-drop-menu"><a href="/parlay/">Leo Parlay</a><a href="/no-vig-odds-calculator-guide/">No-Vig Odds Calculator</a><a href="/nfl/referees/">NFL Referee Trends</a><a href="/data-feed/">Data feed</a><a href="/articles/">Betting guides</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="pp-main">
-<!-- prerendered 2026-12-05T02:50:58.355Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<!-- prerendered 2026-12-05T03:20:50.908Z by scripts/prerender-hubs.js; replaced by the page script on load -->
 <p class="pp-eyebrow"><a href="/nba/scoreboard/">NBA</a> · Player props</p>
   <h1 class="pp-h1" id="page-h1">NBA player prop projections, Friday, Dec 4</h1>
   <p class="pp-dek">Leo’s independent points, rebounds, assists and PRA projections set before tip, side-by-side with DraftKings lines and live Over/Under odds.</p>
@@ -321,7 +321,7 @@
           <div class="pp-chip-note">Leo proj 20.6 (68%, +12.6 pts) · $50 pays $90.00</div>
           <div class="lp-slot" data-lp-key="4701230|pts"></div>
         </button></div>
-    <p class="pp-top3-foot" id="top3-foot"><span>Official Prop Calls since Nov 30: <strong>12-6, +4.18u</strong> (+23.2% ROI)</span><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE →</a></p>
+    <p class="pp-top3-foot" id="top3-foot"><span>Official Prop Calls since Nov 30: <strong>12-6, +4.18u</strong> (+23.2% ROI)</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE →</a><button type="button" class="card-share-btn" onclick="event.stopPropagation();window.__leoShareNbaPropsBoard &amp;&amp; window.__leoShareNbaPropsBoard()" aria-label="Share official prop board on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Share Board on X</span></button></span></p>
   </section>
 
   <!-- Interactive Research Workbench -->
@@ -1191,6 +1191,7 @@
 <footer id="footer"><div style="max-width:420px;margin:0 auto 14px"><form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px"><input type="email" name="email" required="" placeholder="you@email.com" style="flex:1;min-width:0"><input type="hidden" name="bot-field"><button class="btn blue" type="submit">Free card by email</button></form><div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">By signing up you confirm you are 21 or over and agree to the <a href="/terms/">Terms of Use</a> and <a href="/privacy/">Privacy Policy</a>. Leo publishes analysis, not betting advice.</div><div class="dim small" style="margin-top:5px">Leo’s game-day card and model reads, free by email. Unsubscribe anytime.</div></div><div style="margin-bottom:6px;font-weight:700">New Dawn Horizon (ND Horizon) · Leo Sports Predictions &amp; Analytics</div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> · <a href="/writers/lynold/">Lynold Rivera</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/refunds/">Refunds</a> · <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
 <script src="/js/live-props.js"></script>
+<script src="/js/card-share.js"></script>
 <script>
 renderNav("/nba/tools/player-props/");
 renderFooter();
@@ -1330,6 +1331,43 @@ renderFooter();
           <div class="lp-slot" data-lp-key="${esc(lpKey(c))}"></div>
         </button>`;
       }).join("");
+      let liveByKey = {}, liveSum = null;
+      window.__leoShareNbaPropsBoard = function() {
+        if (!window.LeoCardShare || !offList.length) return;
+        const dtShort = new Date(FEED.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const fmtU = v => (v >= 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
+        const recShort = (rec && rec.graded > 0) ? `${rec.won}-${rec.lost}, ${fmtU(rec.units)}` : "";
+        const recLine = (rec && rec.graded > 0) ? `Season record: ${rec.won}-${rec.lost} (${fmtU(rec.units)})` : "Locked before tip, graded flat 1u";
+        const cards = offList.map(c => {
+          const k = lpKey(c), lv = liveByKey[k] || null;
+          const mkU = MK_SHORT[c.market] || String(c.market || "").toUpperCase();
+          const sideLabel = c.side === "over" ? "Over" : "Under";
+          const edgePct = c.edge != null ? Math.round(c.edge * 100) : null;
+          const clvTxt = (c.close_line != null && c.close_line !== c.line && c.clv > 0) ? `Now ${c.close_line} (+${Number(c.clv).toFixed(1).replace(/\.0$/, "")} CLV)` : "";
+          const uSuffix = lv && lv.settled && lv.units != null ? ` (${fmtU(lv.units)})` : "";
+          const statShort = lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : `${lv.actual != null ? lv.actual : 0} ${mkU}`) : "";
+          const meterStat = lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : `${lv.actual != null ? lv.actual : 0} / ${c.line} ${mkU}${lv.minutes != null ? " · " + lv.minutes + " min" : ""}`) : "";
+          const targetTxt = c.side === "under" ? `Stay < ${c.line}` : `Need > ${c.line}`;
+          const meterRight = lv && lv.gameState !== "pre" ? `${lv.clock || ""}${lv.clock ? " · " : ""}${targetTxt}` : "";
+          return {
+            kind: "nba", player: c.player, team: c.team, logo: logo(c.team),
+            marketBadge: mkU, callText: `${sideLabel} ${fmt1(c.line)} ${mkU}`, price: fmtOdd(c.price),
+            subText: `${c.team} ${c.home ? "vs" : "at"} ${c.opp || ""} · Leo ${fmt1(c.proj)}${edgePct != null ? ` (+${edgePct}% edge)` : ""}`,
+            clvText: clvTxt, status: lv ? lv.status : "pre",
+            label: lv && lv.gameState !== "pre" ? lv.label : "",
+            badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : "Locked",
+            statShort, meterStat, meterRight, clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
+          };
+        });
+        LeoCardShare.openPropBoard({
+          sport: "nba", boardKind: "props", date: FEED.date,
+          whenLabel: "tonight",
+          eyebrow: "OFFICIAL NBA PROP CALLS · " + dtShort.toUpperCase(),
+          headline: `Official Player Prop Calls (${offList.length})`,
+          recordShort: recShort, recordLine: recLine,
+          summary: liveSum, calls: cards, boardUrl: "/nba/tools/player-props/"
+        });
+      };
       if (window.LeoLiveProps) {
         const enriched = offList.map(c => {
           const g = GAMES.get(String(c.game_id));
@@ -1338,6 +1376,7 @@ renderFooter();
         const callByKey = {};
         enriched.forEach(c => { callByKey[LeoLiveProps.nbaKey(c)] = c; });
         propLiveWatcher = LeoLiveProps.watchNba(enriched, ({ byKey, summary }) => {
+          liveByKey = byKey; liveSum = summary;
           const bar = document.getElementById("top3-live-bar");
           if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary);
           document.querySelectorAll("#top3-chips [data-lp-key]").forEach(node => {
@@ -1353,7 +1392,8 @@ renderFooter();
     const recText = (rec && rec.graded > 0)
       ? `Official Prop Calls since Nov 30: <strong>${rec.won}-${rec.lost}${rec.push ? `-${rec.push}` : ""}, ${rec.units >= 0 ? "+" : ""}${Number(rec.units).toFixed(2)}u</strong>${rec.roi != null ? ` (${rec.roi >= 0 ? "+" : ""}${rec.roi}% ROI)` : ""}${rec.void ? ` &middot; ${rec.void} void` : ""}`
       : `Public Official Prop Calls ledger starts <strong>Nov 30</strong> &middot; frozen pre-tip, graded flat 1u at DraftKings odds.`;
-    document.getElementById("top3-foot").innerHTML = `<span>${recText}</span><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE &rarr;</a>`;
+    const shareBoardBtn = (offList.length && window.LeoCardShare) ? LeoCardShare.boardButtonHtml("__leoShareNbaPropsBoard", "Share Board on X") : "";
+    document.getElementById("top3-foot").innerHTML = `<span>${recText}</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE &rarr;</a>${shareBoardBtn}</span>`;
     box.style.display = "block";
     const offBtnInit = document.getElementById("btn-official-filter");
     if (offBtnInit && !state.officialOnly) offBtnInit.textContent = offList.length ? `Official Prop Calls (${offList.length})` : "Official Prop Calls";
