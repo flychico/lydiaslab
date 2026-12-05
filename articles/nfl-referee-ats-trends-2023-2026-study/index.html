@@ -11,18 +11,18 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023–2026) | Leo by ND Horizon</title>
-<meta name="description" content="A 4-season walk-forward study (2023–2026) across 18 active NFL head referees by New Dawn Horizon: how rolling true-home ATS splits separate home-leaning crews like Shawn Smith and Carl Cheffers from road-leaning crews like Land Clark, Brad Allen, and Bill Vinovich.">
+<title>Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023 to 2026) | Leo by ND Horizon</title>
+<meta name="description" content="A 4-season walk-forward study (2023 to 2026) across 18 active NFL head referees by New Dawn Horizon: how rolling true-home ATS splits separate home-leaning crews like Shawn Smith and Carl Cheffers from road-leaning crews like Land Clark, Brad Allen, and Bill Vinovich.">
 <link rel="canonical" href="https://ndhorizon.com/articles/nfl-referee-ats-trends-2023-2026-study/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="New Dawn Horizon">
-<meta property="og:title" content="Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023–2026)">
-<meta property="og:description" content="Out-of-sample test of strictly prior 4-season rolling NFL referee true-home ATS across 2023–2026: blocking headwind calls lifted Leo NFL Moneyline from +5.08u to +13.30u and Agree Spread from +6.00u to +13.09u.">
+<meta property="og:title" content="Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023 to 2026)">
+<meta property="og:description" content="Walk-forward backtest of strictly prior 4-season rolling NFL referee home records across 2023 to 2026: in the backtest, blocking headwind calls moved Leo NFL moneyline calls from +5.08u to +13.30u and agree spread calls from +6.00u to +13.09u. Live and graded in public from Week 13.">
 <meta property="og:url" content="https://ndhorizon.com/articles/nfl-referee-ats-trends-2023-2026-study/">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward Study (2023–2026)">
-<meta name="twitter:description" content="Walk-forward evidence across 18 active NFL crews (2023–2026): why rolling 4-season true-home ATS works as a pre-kickoff bet filter without putting lines inside the model.">
+<meta name="twitter:title" content="Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward Study (2023 to 2026)">
+<meta name="twitter:description" content="Walk-forward evidence across 18 active NFL crews (2023 to 2026): how rolling 4-season home records are tested as a pre-kickoff call filter, without putting lines inside the model.">
 <meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
@@ -34,7 +34,7 @@
       "@type": "TechArticle",
       "@id": "https://ndhorizon.com/articles/nfl-referee-ats-trends-2023-2026-study/#article",
       "headline": "Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023-2026)",
-      "description": "Walk-forward study of 18 active NFL head referees across 2023-2026 testing strictly prior 4-season rolling true-home ATS splits on NFL moneyline and spread calls.",
+      "description": "Walk-forward study of 18 active NFL head referees across 2023 to 2026 testing strictly prior 4-season rolling true-home ATS splits on NFL moneyline and spread calls.",
       "datePublished": "2026-12-05",
       "dateModified": "2026-12-05",
       "inLanguage": "en-US",
@@ -73,7 +73,7 @@
         {
           "@type": "Question",
           "name": "Do NFL head referees actually affect against-the-spread (ATS) outcomes?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In a strictly walk-forward test across the 2023 through 2026 NFL regular seasons using each crew's prior 4-season rolling true-home ATS rate (minimum 20 games, neutral sites excluded), home-leaning crews (>=55% prior home ATS) and road-leaning crews (<=45% prior home ATS) were profitable in all four seasons." }
+          "acceptedAnswer": { "@type": "Answer", "text": "In a strictly walk-forward test across the 2023 through 2026 NFL regular seasons using each crew's prior 4-season rolling true-home ATS rate (minimum 20 games, neutral sites excluded), home-leaning crews (>=55% prior home ATS) and road-leaning crews (<=45% prior home ATS) beat break even in a backtest. Each crew has only about 60 games since 2023, so the lean is treated as a weak signal: Leo uses it only to filter its own calls, live from Week 13 of 2026 and graded in public." }
         },
         {
           "@type": "Question",
@@ -123,16 +123,16 @@
 <main class="study">
   <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/nfl/referees/">NFL Referees</a> &rsaquo; 4-Season Referee ATS Study</div>
   <p style="font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin:0">Empirical Research &middot; Leo by New Dawn Horizon</p>
-  <h1>Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023&ndash;2026)</h1>
+  <h1>Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study (2023 to 2026)</h1>
   <p class="meta">By <a href="/writers/lynold/" style="color:var(--accent2);font-weight:700">Lynold Rivera</a> &middot; Published December 5, 2026 &middot; Data: nflverse, ESPN &amp; Football Zebras (<a href="/nfl/referees/" style="color:var(--accent2);font-weight:700">Live Referee Leaderboard</a>)</p>
 
   <p>Most "referee betting trends" floating around social media suffer from hindsight bias: someone looks up a crew's 3-year ATS record <em>after</em> the games have been played and assumes the pattern was predictable beforehand. To find out whether NFL officiating crew tendencies actually persist out-of-sample, we ran a strictly walk-forward audit across the <strong>2023, 2024, 2025, and 2026 NFL regular seasons</strong> using only each head referee's <em>prior</em> 4-season rolling true-home ATS record.</p>
 
   <div class="kpi-row">
-    <div class="kpi navy"><small>Leo NFL Moneyline (2023–26)</small><b>+5.08u &rarr; +13.30u</b><span>140-86 to 131-72 with ref gate</span></div>
-    <div class="kpi"><small>Leo Agree Spread (2023–26)</small><b>+6.00u &rarr; +13.09u</b><span>143-124 to 120-96 (headwinds cut)</span></div>
+    <div class="kpi navy"><small>Moneyline calls, backtest 2023 to 2026</small><b>+5.08u &rarr; +13.30u</b><span>140-86 to 131-72 with ref gate</span></div>
+    <div class="kpi"><small>Agree spread calls, backtest 2023 to 2026</small><b>+6.00u &rarr; +13.09u</b><span>143-124 to 120-96 (headwinds cut)</span></div>
     <div class="kpi"><small>Active Crews Audited</small><b>18 Referees</b><span>1,000+ regular-season crew games</span></div>
-    <div class="kpi"><small>Seasons Profitable</small><b>4 of 4</b><span>2023, 2024, 2025, and 2026 OOS</span></div>
+    <div class="kpi"><small>Status</small><b>Live from Week 13</b><span>Backtest before Dec 6, 2026; graded in public after</span></div>
   </div>
 
   <h2>1. The Methodology: Zero Lookahead, Zero Lines Inside the Model</h2>
@@ -144,15 +144,16 @@
     <li><strong>Filter only, never a model feature:</strong> Sportsbook lines and referee names never enter Leo's win probability (<code>leo-nflml-v2.2</code>) or point margin (<code>leo-nflmargin-v2.1</code>) equations. The referee signal acts strictly as a pre-kickoff call gate.</li>
   </ol>
 
-  <h2>2. Walk-Forward Results on Leo's Official NFL Calls (2023&ndash;2026)</h2>
-  <p>Across all four seasons, blind prior home-leaning crews (<code>&ge;55%</code> Home ATS) produced <strong>+14.5u on Home ML</strong> and <strong>83-66 ATS</strong>, while prior road-leaning crews (<code>&le;45%</code> Home ATS) produced <strong>+50.2u on Away ML</strong> and <strong>140-115 Away ATS</strong> — finishing positive in every single season individually.</p>
+  <h2>2. Walk-Forward Backtest on Leo's NFL Call Rules (2023 to 2026)</h2>
+  <p>Leo began publishing NFL calls in September 2026. The 2023 to 2025 calls below are the calls today's model and call rules would have made in those seasons, not calls Leo published at the time. The 55% and 45% cutoffs and the 56% moneyline bar were also chosen on these same seasons, so expect live results to come in lower than the backtest.</p>
+  <p>Across all four seasons, blind prior home-leaning crews (<code>&ge;55%</code> Home ATS) produced <strong>+14.5u on Home ML</strong> and <strong>83-66 ATS</strong>, while prior road-leaning crews (<code>&le;45%</code> Home ATS) produced <strong>+50.2u on Away ML</strong> and <strong>140-115 Away ATS</strong>.</p>
   <p>When layered onto Leo's actual NFL moneyline and spread calls as a pre-kickoff filter (blocking calls running into a referee headwind, and lowering the moneyline threshold from 60% to 56% when backed by a referee tailwind), the lift was consistent across both markets:</p>
 
   <div class="tbl-wrap">
     <table>
       <thead>
         <tr>
-          <th>NFL Market (2023&ndash;2026 Walk-Forward)</th>
+          <th>NFL Market (2023 to 2026 Walk-Forward)</th>
           <th>Baseline Calls</th>
           <th>Headwind Calls</th>
           <th>Tailwind Calls</th>
@@ -179,11 +180,11 @@
   </div>
 
   <div class="callout">
-    <strong>Why headwind filtering did the heavy lifting:</strong> On Agree Spread calls, Leo went <strong>64.6% (42-23, +15.18u)</strong> when aligned with the crew's historical lean, versus just <strong>45.1% (23-28, -7.09u)</strong> when betting straight into a crew headwind. Simply stepping aside on headwind games removed more than 7 units of drag without chasing extra volume.
+    <strong>Why headwind filtering did the heavy lifting:</strong> On Agree Spread calls, Leo went <strong>64.6% (42-23, +15.18u)</strong> when aligned with the crew's historical lean, versus just <strong>45.1% (23-28, -7.09u)</strong> when the call ran into a crew headwind. Simply stepping aside on headwind games removed more than 7 units of drag without chasing extra volume.
   </div>
 
-  <h2>3. Extremes Among Active NFL Head Referees (2023&ndash;2026)</h2>
-  <p>Not all crews exhibit a meaningful home or road skew — roughly half of active officials cluster cleanly near 50% ATS. The edge lives in the tails, where a crew's penalty-calling style (pass interference, defensive holding, and false-start tolerance in loud stadiums) creates persistent home or road bias across 55 to 60+ games:</p>
+  <h2>3. Extremes Among Active NFL Head Referees (2023 to 2026)</h2>
+  <p>Roughly half of active officials sit near 50%. A few sit further out, but each crew has only about 60 games since 2023, so a 60/40 record on its own can still be chance. Four of the 16 crews with 50 or more games sit about two standard errors from 50%, where chance alone would usually give one. That is suggestive, not proof, which is why Leo uses the lean only as a filter and grades it in public:</p>
 
   <h3>Most Home-Friendly NFL Referees (Since 2023)</h3>
   <div class="tbl-wrap">
@@ -219,7 +220,7 @@
   <p>Leo activated this exact referee filter live starting <strong>Week 13 (December 6, 2026)</strong> with zero retroactive changes to prior graded weeks. Every Tuesday afternoon when assignments publish, Leo updates <a href="/nfl/referees/" style="color:var(--accent2);font-weight:700">all 18 individual NFL referee profiles</a> and tags every Week 13+ matchup page with its assigned official, historical splits, and tailwind/headwind status.</p>
   <p>You can inspect every raw pre-kickoff game probability and graded result in our free open CSV hub at <a href="/data-feed/" style="color:var(--accent2);font-weight:700">ndhorizon.com/data-feed/</a> or explore our <a href="/articles/nfl-player-props-2026-walk-forward-study/" style="color:var(--accent2);font-weight:700">4,274-game NFL Player Props Walk-Forward Study</a>.</p>
 
-  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:28px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Weekly Delivery &middot; Before Kickoff</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15;border:0;padding:0">Get Leo&rsquo;s NFL Card &amp; Referee Filter Alerts Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">Explore live tools: <a href="/nfl/referees/" style="color:#E4C878;font-weight:700">NFL Referee Leaderboard</a> &middot; <a href="/no-vig-odds-calculator-guide/" style="color:#E4C878;font-weight:700">No-Vig +EV Calculator</a> &middot; <a href="/nfl/results/" style="color:#E4C878;font-weight:700">Graded NFL Ledger</a></p></section><!--/leo-guide-cta-->
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:28px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Weekly Delivery &middot; Before Kickoff</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15;border:0;padding:0">Get Leo&rsquo;s NFL Card &amp; Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">Explore live tools: <a href="/nfl/referees/" style="color:#E4C878;font-weight:700">NFL Referee Leaderboard</a> &middot; <a href="/no-vig-odds-calculator-guide/" style="color:#E4C878;font-weight:700">No-Vig +EV Calculator</a> &middot; <a href="/nfl/results/" style="color:#E4C878;font-weight:700">Graded NFL Ledger</a></p></section><!--/leo-guide-cta-->
 
   <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Historical walk-forward performance does not guarantee future results. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>

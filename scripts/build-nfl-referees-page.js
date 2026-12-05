@@ -141,7 +141,7 @@ function build() {
     </tr>`;
   }).join("");
 
-  const title = `NFL Referee ATS Trends & Home ML Records (2023–2026)${week ? ` · Week ${week} Crews` : ""} | Leo`;
+  const title = `NFL Referee ATS Trends & Home ML Records (2023 to 2026)${week ? ` · Week ${week} Crews` : ""} | Leo`;
   const desc = `Every active NFL head referee's Home ATS, Home Moneyline, and Over/Under record since 2023 (${rows.length} crews), plus Week ${week || ""} crew assignments and Leo spread tailwind/headwind signals.`;
   const url = "/nfl/referees/";
 
@@ -161,7 +161,7 @@ function build() {
         mainEntity: [
           { "@type": "Question", name: "Which NFL referees are best for road teams ATS since 2023?", acceptedAnswer: { "@type": "Answer", text: mostRoad ? `${mostRoad.name} has the most road-friendly ATS profile among active high-sample crews since 2023: home teams are ${mostRoad.homeAts} (${pct1(mostRoad.homeAtsPct)}) ATS in his ${mostRoad.n} games.` : "See the sortable leaderboard above." } },
           { "@type": "Question", name: "Which NFL referees favor home teams ATS since 2023?", acceptedAnswer: { "@type": "Answer", text: mostHome ? `${mostHome.name} leads active crews for home team ATS rate since 2023 at ${mostHome.homeAts} (${pct1(mostHome.homeAtsPct)}) across ${mostHome.n} games.` : "See the sortable leaderboard above." } },
-          { "@type": "Question", name: "How does Leo use NFL referee trends?", acceptedAnswer: { "@type": "Answer", text: "Leo treats strong multi-season referee Home/Road ATS skews (35+ games) as a spread filter: blocking official spread calls that run directly into a proven crew headwind, while preserving every matchup's pure model projection." } }
+          { "@type": "Question", name: "How does Leo use NFL referee trends?", acceptedAnswer: { "@type": "Answer", text: "Leo treats strong multi-season referee Home/Road ATS skews (35+ games) as a spread filter: blocking official spread calls that run directly into a crew headwind, while preserving every matchup's pure model projection." } }
         ]
       }
     ]
@@ -247,9 +247,9 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 <nav id="nav"></nav>
 <main class="ref-shell">
   <header class="ref-hero">
-    <p class="eyebrow">NFL Officiating Intelligence &middot; 2023&ndash;2026 Regular Season</p>
+    <p class="eyebrow">NFL Officiating Intelligence &middot; 2023 to 2026 Regular Season</p>
     <h1>NFL Referee ATS Trends &amp; Home ML Records</h1>
-    <p class="subtitle">Track every active NFL head referee&rsquo;s against-the-spread (ATS), moneyline, and Over/Under tendencies since 2023 &mdash; plus ${week ? `Week ${week}` : "this week&rsquo;s"} crew assignments and Leo&rsquo;s spread tailwind/headwind gate.</p>
+    <p class="subtitle">Track every active NFL head referee&rsquo;s against-the-spread (ATS), moneyline, and Over/Under tendencies since 2023, plus ${week ? `Week ${week}` : "this week&rsquo;s"} crew assignments and Leo&rsquo;s spread tailwind/headwind gate.</p>
   </header>
 
   <section class="spot-grid" aria-label="Referee highlights">
@@ -271,14 +271,14 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
     <a class="spot-card" href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="text-decoration:none;display:block">
       <span class="spot-k">4-Season Walk-Forward Study</span>
       <div class="spot-v">${rows.length} Referees</div>
-      <div class="spot-s">${assignedGames.length} Week ${week || ""} assignments loaded &middot; Read the 2023&ndash;2026 Referee ATS Study &rarr;</div>
+      <div class="spot-s">${assignedGames.length} Week ${week || ""} assignments loaded &middot; Read the 2023 to 2026 Referee ATS Study &rarr;</div>
     </a>
   </section>
 
   <h2 class="sec-h">${week ? `Week ${week}` : "This Week&rsquo;s"} Referee Crew Assignments</h2>
   ${assignCards}
 
-  <h2 class="sec-h">Full 2023&ndash;2026 NFL Referee Leaderboard</h2>
+  <h2 class="sec-h">Full 2023 to 2026 NFL Referee Leaderboard</h2>
   <div class="ref-bar">
     <div class="ref-pills">
       <button type="button" class="ref-pill active" data-rf="all">All Crews (${rows.length})</button>
@@ -305,7 +305,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
     </table>
   </div></div>
 
-  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Weekly NFL Card &amp; Referee Alerts Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff &mdash; with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More NFL edges: <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:#E4C878;font-weight:700">4-Season Referee Study</a> &middot; <a href="/nfl/week/" style="color:#E4C878;font-weight:700">Week ${week || ""} Card</a> &middot; <a href="/nfl/teams/" style="color:#E4C878;font-weight:700">Team Edge Explorer</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E4C878;font-weight:700">Anytime TDs</a> &middot; <a href="/nfl/receiving-yards/" style="color:#E4C878;font-weight:700">WR Receiving Yards</a></p></section><!--/leo-guide-cta-->
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Weekly NFL Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff, with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More NFL edges: <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:#E4C878;font-weight:700">4-Season Referee Study</a> &middot; <a href="/nfl/week/" style="color:#E4C878;font-weight:700">Week ${week || ""} Card</a> &middot; <a href="/nfl/teams/" style="color:#E4C878;font-weight:700">Team Edge Explorer</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E4C878;font-weight:700">Anytime TDs</a> &middot; <a href="/nfl/receiving-yards/" style="color:#E4C878;font-weight:700">WR Receiving Yards</a></p></section><!--/leo-guide-cta-->
 
   <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Referee trends are historical sample data, not guarantees. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
@@ -359,7 +359,7 @@ renderNav("/nfl/referees/"); renderFooter();
     const assigned = assignedGames.find(g => g.referee === r.name) || null;
     const r4 = r.rolling4y || {};
     const roadAtsPct = r.homeAtsPct != null ? 1 - r.homeAtsPct : null;
-    const pTitle = `${r.name} NFL Referee ATS Record, Home ML & O/U Trends (2023–2026) | Leo`;
+    const pTitle = `${r.name} NFL Referee ATS Record, Home ML & O/U Trends (2023 to 2026) | Leo`;
     const pDesc = `${r.name} NFL head referee betting trends since 2023: Home ATS ${r.homeAts} (${pct1(r.homeAtsPct)}), Home ML ${r.homeMl} (${pct1(r.homeMlPct)}), Over/Under ${r.ou} (${pct1(r.overPct)} Overs) across ${r.n} games.${assigned ? ` Assigned to Week ${week} ${TEAMS.nick(assigned.away)} at ${TEAMS.nick(assigned.home)}.` : ""}`;
     const pUrl = r.href;
     const leanText = r.lean === "home_ats"
@@ -488,7 +488,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 <main class="ref-shell">
   <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/nfl/referees/">NFL Referees</a> &rsaquo; ${esc(r.name)}</div>
   <header class="ref-hero">
-    <p class="eyebrow">NFL Head Official Profile &middot; 2023&ndash;2026 Regular Season</p>
+    <p class="eyebrow">NFL Head Official Profile &middot; 2023 to 2026 Regular Season</p>
     <h1>${esc(r.name)} ${leanBadge(r.lean)}</h1>
     <p class="subtitle">Historical against-the-spread (ATS), moneyline, and Over/Under betting profile for NFL referee ${esc(r.name)} across ${r.n} regular-season games since 2023 (4-season rolling true-home filter: ${esc(r4.home_ats || r.homeAts)}, ${r4.n || r.n} games).</p>
   </header>
@@ -521,7 +521,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   <h2 class="sec-h">How Leo&rsquo;s Model Uses ${esc(r.name)}&rsquo;s Profile</h2>
   <div class="info-card">
     <p style="margin:0 0 10px">${esc(leanText)}</p>
-    <p style="margin:0">Sportsbook lines and referee identities are never model inputs inside Leo. Instead, Leo uses each official&rsquo;s strictly prior 4-season rolling true-home ATS rate (minimum 20 games; neutral on international/neutral sites) as a pre-kickoff call filter: blocking official moneyline and spread calls running into a proven crew headwind, and lowering the moneyline threshold from 60% to 56% on a crew tailwind. <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:var(--accent2);font-weight:800">Read our full 4-season walk-forward referee study &rarr;</a></p>
+    <p style="margin:0">Sportsbook lines and referee identities are never model inputs inside Leo. Instead, Leo uses each official&rsquo;s strictly prior 4-season rolling true-home ATS rate (minimum 20 games; neutral on international/neutral sites) as a pre-kickoff call filter: blocking official moneyline and spread calls running into a crew headwind, and lowering the moneyline threshold from 60% to 56% on a crew tailwind. <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:var(--accent2);font-weight:800">Read our full 4-season walk-forward referee study &rarr;</a></p>
   </div>
 
   ${seasonRows ? `<h2 class="sec-h">Season-by-Season Record (${esc(r.name)})</h2>
@@ -544,7 +544,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 
   <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:24px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Weekly Delivery &middot; Before Kickoff</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s NFL Card &amp; Referee Filter Alerts Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form></section><!--/leo-guide-cta-->
 
-  <h2 class="sec-h">Other Active NFL Referees (2023&ndash;2026)</h2>
+  <h2 class="sec-h">Other Active NFL Referees (2023 to 2026)</h2>
   <div class="other-grid">${otherLinks}</div>
   <p style="font-size:.85rem"><a href="/nfl/referees/" style="color:var(--accent2);font-weight:800">&larr; Back to full NFL Referee ATS Leaderboard</a></p>
   <div class="notice warn" style="margin-top:18px">For entertainment and informational purposes. Historical officiating trends are sample statistics, not guarantees. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
