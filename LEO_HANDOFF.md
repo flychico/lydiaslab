@@ -51,6 +51,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-04 (Fri, 11:35pm ET) — Claude (Leo Manager) · Kaggle dataset live, graded history CSVs in data/kaggle/
+- **Why:** Lynold asked to publish the Kaggle dataset from the "Leo links" plan.
+- **Changes:** `data/kaggle/` holds four frozen CSVs (`leo-nfl-2026-27.csv` 162 games Sep 20 to Dec 3, `leo-nba-2026-27.csv` 244 games Oct 31 to Dec 3, `leo-mlb-2026.csv` 990 games, `leo-mlb-2026-strikeouts.csv` 442 calls), built from the feed scripts, no sportsbook numbers. Kaggle pulls them by raw GitHub URL. Public dataset: https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026 (CC BY 4.0, links to /data-feed/, /nfl/results/, /nba/results/). Version 1 and 2 held a misnamed "download" file; version 3 is the clean one.
+- **Rule:** these files are a snapshot. Do not edit them in place; a refresh is a new Kaggle version with new files, and graded rows never change.
+- **Open:** none.
+
 ### 2026-12-04 (Fri, 10:25pm ET) — Antigravity · One-Tap Full Official Prop Board Share to X (`/nba/previews/`, `/nba/tools/player-props/`, `/nfl/anytime-touchdowns/`, `/nfl/receiving-yards/`) + Sub-1-Min Clock Fix
 - **Why (Lynold, 2026-12-04):** Shared iPhone screenshot `IMG_0761.png` of the full 5-call NBA Official Player Prop Calls board (`2-1 (+0.75u) · 2 live`) and asked to share the entire official prop board just as fast as individual scoreboard cards to drive X visibility & site traffic.
 - **Changes:**
