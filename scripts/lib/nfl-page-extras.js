@@ -239,9 +239,10 @@ function refereeHtml(m) {
       ? `Referee tailwind for ${pickNick}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) aligns with Leo's ${pickNick} side.`
       : `Referee headwind against ${pickNick}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) opposes Leo's ${pickNick} side — Leo blocks calls into referee headwinds.`;
   }
+  const refSlug = String(r.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return `
   <h2 class="sec" id="referee">${esc(A)} vs ${esc(H)} head referee</h2>
-  <p class="sub">Assigned official: <b>${esc(r.name)}</b> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;${leanStyle}">${esc(leanTxt)}</span> &middot; Source: ${esc(srcLabel)}${r.location === "Neutral" ? " &middot; Neutral site (filter neutral)" : ""}.</p>
+  <p class="sub">Assigned official: <a href="/nfl/referees/${esc(refSlug)}/" style="color:var(--accent2);font-weight:800;text-decoration:underline">${esc(r.name)}</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;${leanStyle}">${esc(leanTxt)}</span> &middot; Source: ${esc(srcLabel)}${r.location === "Neutral" ? " &middot; Neutral site (filter neutral)" : ""} &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
   ${s && s.n ? `<div class="mkt" style="margin:8px 0 0">
     <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.home_ats)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.home_ats_pct)} &middot; ${u(s.home_ats_units)}</span></div>
     <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.home_ml)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.home_ml_pct)} &middot; ${u(s.home_ml_units)}</span></div>

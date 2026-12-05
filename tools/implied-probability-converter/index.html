@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Odds Converter &amp; Implied Probability Calculator (American, Decimal, Fractional) | Leo</title>
+<meta name="description" content="Convert American odds, Decimal odds, Fractional odds, and Implied Win Probability instantly. Includes payout on $100 and a full -500 to +500 probability chart.">
+<link rel="canonical" href="https://ndhorizon.com/tools/implied-probability-converter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="Free Odds Converter &amp; Implied Probability Calculator | Leo">
+<meta property="og:description" content="Convert American, Decimal, and Fractional odds into break-even implied win probability and $100 payouts instantly.">
+<meta property="og:url" content="https://ndhorizon.com/tools/implied-probability-converter/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Free Odds Converter &amp; Implied Probability Calculator | Leo"><meta name="twitter:description" content="Instant conversion across American, Decimal, Fractional odds, and implied win probability with full lookup chart."><meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Leo Odds Converter & Implied Probability Calculator",
+      "url": "https://ndhorizon.com/tools/implied-probability-converter/",
+      "applicationCategory": "SportsApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ndhorizon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "No-Vig & EV Calculators", "item": "https://ndhorizon.com/no-vig-odds-calculator-guide/" },
+        { "@type": "ListItem", "position": 3, "name": "Odds & Implied Probability Converter", "item": "https://ndhorizon.com/tools/implied-probability-converter/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you convert American odds to implied probability?",
+          "acceptedAnswer": { "@type": "Answer", "text": "For negative American odds (favorites), implied probability = |odds| / (|odds| + 100). For example, -110 implies 110 / 210 = 52.38%. For positive American odds (underdogs), implied probability = 100 / (odds + 100). For example, +150 implies 100 / 250 = 40.00%." }
+        },
+        {
+          "@type": "Question",
+          "name": "What win percentage do you need to break even at -110 odds?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At -110 odds, you must win 52.38% of your bets to break even long term. At -115, break-even rises to 53.49%; at -120 it is 54.55%." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.calc-wrap{max-width:920px;margin:0 auto;padding:18px 16px 48px}
+.bc{font-size:.8rem;color:var(--text-dim);margin:0 0 8px}
+.bc a{color:var(--accent2);font-weight:700;text-decoration:none}
+.calc-hero h1{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2rem,4vw,2.75rem);line-height:1.08;color:var(--accent2);margin:4px 0 8px}
+.calc-hero p{color:var(--text-dim);font-size:.96rem;line-height:1.55;max-width:740px;margin:0 0 18px}
+.calc-shell{background:#FFFDF9;border:1px solid #E5DEC9;border-top:3px solid #C9A84C;border-radius:16px;padding:22px 24px;margin:0 0 26px;box-shadow:0 8px 26px rgba(42,38,32,.07)}
+.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media(max-width:720px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#5B5449}
+.field input{background:#fff;border:1.5px solid #D8CEB8;border-radius:10px;padding:10px 12px;font-size:1rem;font-weight:700;color:#1A2535;width:100%;box-sizing:border-box}
+.field input:focus{outline:none;border-color:#1A2535;box-shadow:0 0 0 3px rgba(201,168,76,.22)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}}
+.kpi{background:#F8F4EC;border:1px solid #E5DEC9;border-radius:12px;padding:12px 14px}
+.kpi.dark{background:#1A2535;border-color:#1A2535;color:#F5F0E8}
+.kpi-l{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#7A5D14;margin-bottom:3px}
+.kpi.dark .kpi-l{color:#E4C878}
+.kpi-v{font-family:'EB Garamond',Georgia,serif;font-size:1.55rem;font-weight:700;color:#1A2535;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi.dark .kpi-v{color:#fff}
+.kpi-s{font-size:.74rem;color:#5B5449;margin-top:3px}
+.kpi.dark .kpi-s{color:rgba(245,240,232,.78)}
+.tbl-wrap{overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin:12px 0 22px;box-shadow:var(--shadow-sm)}
+table.ref{width:100%;border-collapse:collapse;font-size:.86rem}
+table.ref th,table.ref td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.ref th:first-child,table.ref td:first-child{text-align:left;font-weight:800;color:var(--accent2)}
+table.ref thead th{background:var(--bg-elev);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-dim)}
+table.ref tr:last-child td{border-bottom:0}
+.tool-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:20px 0}
+.tool-card{display:block;padding:13px 15px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--accent2)}
+.tool-card:hover{border-color:var(--accent2);text-decoration:none}
+.tool-card b{display:block;font-size:.9rem;margin-bottom:2px}
+.tool-card span{font-size:.78rem;color:var(--text-dim)}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="calc-wrap">
+  <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/no-vig-odds-calculator-guide/">Calculators</a> &rsaquo; Odds &amp; Implied Probability Converter</div>
+  <header class="calc-hero">
+    <p style="font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin:0">Free Instant Odds Tool &middot; NFL, NBA &amp; MLB</p>
+    <h1>Odds Converter &amp; Implied Probability Calculator</h1>
+    <p>Type into any box — American odds, Decimal odds, Implied Win Probability, or Stake — to convert across every sportsbook format instantly and see exact break-even win rates.</p>
+  </header>
+
+  <section class="calc-shell" aria-label="Odds converter">
+    <div class="inputs">
+      <div class="field">
+        <label for="in-am">American Odds</label>
+        <input id="in-am" type="text" value="-110" inputmode="text">
+      </div>
+      <div class="field">
+        <label for="in-dec">Decimal Odds</label>
+        <input id="in-dec" type="number" step="0.01" min="1.01" value="1.91">
+      </div>
+      <div class="field">
+        <label for="in-prob">Implied Prob (%)</label>
+        <input id="in-prob" type="number" step="0.1" min="0.5" max="99.5" value="52.38">
+      </div>
+      <div class="field">
+        <label for="in-stake">Stake ($)</label>
+        <input id="in-stake" type="number" step="10" min="1" value="100">
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi dark">
+        <div class="kpi-l">Break-Even Win Rate</div>
+        <div class="kpi-v" id="out-be">52.38%</div>
+        <div class="kpi-s" id="out-frac">Fractional: 10/11</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-l">Profit on Stake</div>
+        <div class="kpi-v" id="out-prof">+$90.91</div>
+        <div class="kpi-s" id="out-ret">Total return: $190.91</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-l">To Win $100</div>
+        <div class="kpi-v" id="out-towin">$110.00</div>
+        <div class="kpi-s">Required risk per $100 profit</div>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;color:var(--accent2);margin:24px 0 8px">Quick Reference: American Odds to Implied Probability Chart (-500 to +500)</h2>
+  <div class="tbl-wrap">
+    <table class="ref">
+      <thead><tr><th>American</th><th>Decimal</th><th>Implied Prob %</th><th>Profit on $100</th><th>Total Payout ($100)</th></tr></thead>
+      <tbody>
+        <tr><td>-500</td><td>1.20</td><td>83.33%</td><td>$20.00</td><td>$120.00</td></tr>
+        <tr><td>-300</td><td>1.33</td><td>75.00%</td><td>$33.33</td><td>$133.33</td></tr>
+        <tr><td>-230</td><td>1.43</td><td>69.70%</td><td>$43.48</td><td>$143.48</td></tr>
+        <tr><td>-200</td><td>1.50</td><td>66.67%</td><td>$50.00</td><td>$150.00</td></tr>
+        <tr><td>-180</td><td>1.56</td><td>64.29%</td><td>$55.56</td><td>$155.56</td></tr>
+        <tr><td>-150</td><td>1.67</td><td>60.00%</td><td>$66.67</td><td>$166.67</td></tr>
+        <tr><td>-135</td><td>1.74</td><td>57.45%</td><td>$74.07</td><td>$174.07</td></tr>
+        <tr><td>-125</td><td>1.80</td><td>55.56%</td><td>$80.00</td><td>$180.00</td></tr>
+        <tr><td>-118</td><td>1.85</td><td>54.13%</td><td>$84.75</td><td>$184.75</td></tr>
+        <tr><td>-115</td><td>1.87</td><td>53.49%</td><td>$86.96</td><td>$186.96</td></tr>
+        <tr><td>-110</td><td>1.91</td><td>52.38%</td><td>$90.91</td><td>$190.91</td></tr>
+        <tr><td>-105</td><td>1.95</td><td>51.22%</td><td>$95.24</td><td>$195.24</td></tr>
+        <tr><td>+100</td><td>2.00</td><td>50.00%</td><td>$100.00</td><td>$200.00</td></tr>
+        <tr><td>+110</td><td>2.10</td><td>47.62%</td><td>$110.00</td><td>$210.00</td></tr>
+        <tr><td>+125</td><td>2.25</td><td>44.44%</td><td>$125.00</td><td>$225.00</td></tr>
+        <tr><td>+150</td><td>2.50</td><td>40.00%</td><td>$150.00</td><td>$250.00</td></tr>
+        <tr><td>+180</td><td>2.80</td><td>35.71%</td><td>$180.00</td><td>$280.00</td></tr>
+        <tr><td>+200</td><td>3.00</td><td>33.33%</td><td>$200.00</td><td>$300.00</td></tr>
+        <tr><td>+250</td><td>3.50</td><td>28.57%</td><td>$250.00</td><td>$350.00</td></tr>
+        <tr><td>+300</td><td>4.00</td><td>25.00%</td><td>$300.00</td><td>$400.00</td></tr>
+        <tr><td>+500</td><td>6.00</td><td>16.67%</td><td>$500.00</td><td>$600.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.45rem;color:var(--accent2);margin:24px 0 10px">More Free Leo Math &amp; Model Tools</h2>
+  <div class="tool-links">
+    <a class="tool-card" href="/no-vig-odds-calculator-guide/"><b>No-Vig &amp; +EV Calculator</b><span>Remove sportsbook hold from two-way lines</span></a>
+    <a class="tool-card" href="/tools/parlay-odds-calculator/"><b>Parlay Odds &amp; Hold Calculator</b><span>Multi-leg payout &amp; compounded vig</span></a>
+    <a class="tool-card" href="/tools/kelly-criterion-calculator/"><b>Kelly Criterion Calculator</b><span>Quarter, Half, and Full Kelly sizing</span></a>
+    <a class="tool-card" href="/what-a-win-probability-means/"><b>What a Win Probability Means</b><span>How to read calibrated pre-game chances</span></a>
+  </div>
+
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:24px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Compare Implied Odds Against Leo&rsquo;s Pre-Game Model</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Get Leo&rsquo;s independent NFL &amp; NBA win probabilities and prop edges by email before kickoff or tip.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form></section><!--/leo-guide-cta-->
+
+  <div class="notice warn" style="margin-top:18px">For educational and informational purposes only. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>
+renderNav("/no-vig-odds-calculator-guide/"); renderFooter();
+(function(){
+  const amEl = document.getElementById("in-am");
+  const decEl = document.getElementById("in-dec");
+  const probEl = document.getElementById("in-prob");
+  const stakeEl = document.getElementById("in-stake");
+
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function decToFrac(dec) {
+    const num = Math.round((dec - 1) * 100), den = 100;
+    const g = gcd(Math.abs(num), den);
+    return `${num / g}/${den / g}`;
+  }
+  function decToAm(dec) {
+    if (dec >= 2) return "+" + Math.round((dec - 1) * 100);
+    return "-" + Math.round(100 / (dec - 1));
+  }
+  function updateFromDec(dec, source) {
+    if (!Number.isFinite(dec) || dec <= 1.001) return;
+    const prob = (1 / dec) * 100;
+    const stake = Math.max(0, Number(stakeEl.value) || 0);
+    const prof = stake * (dec - 1);
+    const toWin100 = 100 / (dec - 1);
+    if (source !== "am") amEl.value = decToAm(dec);
+    if (source !== "dec") decEl.value = dec.toFixed(2);
+    if (source !== "prob") probEl.value = prob.toFixed(2);
+    document.getElementById("out-be").textContent = prob.toFixed(2) + "%";
+    document.getElementById("out-frac").textContent = "Fractional: " + decToFrac(dec);
+    document.getElementById("out-prof").textContent = "+$" + prof.toFixed(2);
+    document.getElementById("out-ret").textContent = "Total return: $" + (stake + prof).toFixed(2);
+    document.getElementById("out-towin").textContent = "$" + toWin100.toFixed(2);
+  }
+
+  amEl.addEventListener("input", () => {
+    const v = Number(String(amEl.value).trim());
+    if (!Number.isFinite(v) || (v > -100 && v < 100)) return;
+    const dec = v > 0 ? 1 + v / 100 : 1 + 100 / Math.abs(v);
+    updateFromDec(dec, "am");
+  });
+  decEl.addEventListener("input", () => updateFromDec(Number(decEl.value), "dec"));
+  probEl.addEventListener("input", () => {
+    const p = Number(probEl.value);
+    if (!Number.isFinite(p) || p <= 0 || p >= 100) return;
+    updateFromDec(100 / p, "prob");
+  });
+  stakeEl.addEventListener("input", () => updateFromDec(Number(decEl.value), "stake"));
+  updateFromDec(1 + 100 / 110, "init");
+})();
+</script>
+</body>
+</html>

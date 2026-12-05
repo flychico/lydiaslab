@@ -82,6 +82,8 @@ const Sport = {
       if (p.startsWith("/mlb/")) return "MLB";
       // MLB guides and articles live at the root as /mlb-<topic>/.
       if (p.startsWith("/mlb-")) return "MLB";
+      // All-sports math calculators live under /tools/ and stay sport-neutral.
+      if (/^\/tools\/(parlay-odds-calculator|kelly-criterion-calculator|implied-probability-converter)\//.test(p)) return null;
       // MLB's own sections live at the root. Treat them as MLB too, or a
       // visitor coming back from NFL got NFL nav on an MLB page and the
       // toggle did nothing. Home, membership and articles stay neutral.
@@ -193,7 +195,10 @@ function renderNav(active) {
   
   links.push(["/parlay/", "More", [
     ["/parlay/", "Leo Parlay"],
-    ["/no-vig-odds-calculator-guide/", "No-Vig Odds Calculator"],
+    ["/no-vig-odds-calculator-guide/", "No-Vig & +EV Calculator"],
+    ["/tools/parlay-odds-calculator/", "Parlay Odds & Hold Calculator"],
+    ["/tools/kelly-criterion-calculator/", "Kelly Criterion Calculator"],
+    ["/tools/implied-probability-converter/", "Odds & Probability Converter"],
     ["/nfl/referees/", "NFL Referee Trends"],
     ["/data-feed/", "Data feed"],
     ["/articles/", "Betting guides"]

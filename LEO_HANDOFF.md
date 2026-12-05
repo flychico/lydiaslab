@@ -54,11 +54,27 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+<<<<<<< Updated upstream
 ### 2026-12-05 (Sat, 1:35am ET) — Claude (Leo Manager) · Sprint task 4: reusable free list note sender
 - **Why (Lynold and Antigravity, Weekend SEO Sprint Brief, Dec 5):** one command to send Friday's approved "Inside the Member Brief" draft (and any future one-off) to the free list.
 - **Added:** `scripts/send-free-list-note.js` (`--file=<note.json>` with `--dry`, `--html=<out>`, `--test` or `--send`), `.github/workflows/free-list-note.yml` (manual: file + mode test or send; commits the send log), `data/free-notes/example.json` (the note format). Sends to free-preview minus active member-email, through `personalize()` and `E.shell()` (UTM tags with the note id as campaign). Refuses to send: a note without `approved_by`, copy problems (dashes as punctuation, exclamation marks, "lock", "tail", sportsbook names), outside 7am to 9pm ET unless `--force`, or a note id already in `data/email-log/free-note-<id>.json`.
 - **How a Friday draft goes out:** Lynold says "send the member brief draft" in the Manager chat; the Manager commits the note as `data/free-notes/<date>-inside-member-brief.json` with `approved_by`, runs the workflow with mode test, then send. The weekly draft task now also writes the note in this format.
 - **Open:** none.
+=======
+### 2026-12-05 (Sat, 1:25am ET) — Antigravity · Weekend SEO Sprint Shipped: 18 NFL Referee Profile Pages, 4-Season Referee Study, `/llms.txt`, 3 Free Calculators & `/membership/` Schema Fix
+- **Why (Lynold, 2026-12-04):** Requested high-velocity SEO & AI-search assets targeting zero-competition search intent, passive calculator backlinks, and `ChatGPT`/`Perplexity` discovery while Claude handles Hugging Face, community launch copy, and GSC indexing in parallel.
+- **Changes (22 new indexable URLs + `/llms.txt`, `sitemap.xml` rebuilt to `266` URLs):**
+  - **18 Individual NFL Head Referee Profile Pages (`scripts/build-nfl-referees-page.js`):** Generated dedicated First Light SEO pages (`/nfl/referees/<slug>/`) for all 18 active crews (`shawn-smith`, `carl-cheffers`, `john-hussey`, `alan-eck`, `brad-rogers`, `clete-blakeman`, `adrian-hill`, `alex-kemp`, `clay-martin`, `scott-novak`, `craig-wrolstad`, `shawn-hochuli`, `alex-moore`, `ron-torbert`, `bill-vinovich`, `tra-blake`, `brad-allen`, `land-clark`) with 2023–2026 Home ATS/ML/O/U KPIs, season-by-season splits, 2026 game logs, active Week 13 assignment banners, internal crew cross-links, Morning Edge signup, and `BreadcrumbList` + `FAQPage` JSON-LD. Linked from `/nfl/referees/` spotlight cards, assignment cards, leaderboard rows, and every NFL matchup page (`scripts/lib/nfl-page-extras.js`).
+  - **4-Season NFL Referee ATS Empirical Study (`/articles/nfl-referee-ats-trends-2023-2026-study/`):** Full First Light walk-forward study (2023–2026) with real crew tables, ML `+5.08u → +13.30u` / Spread `+6.00u → +13.09u` gate results, links to top individual referee profiles, `TechArticle` + `FAQPage` + `BreadcrumbList` JSON-LD, and Morning Edge signup.
+  - **AI Search Directory (`/llms.txt`):** Root `llms.txt` mapping live CSV feeds, Kaggle dataset, graded ledgers, empirical studies, referee pages, and calculators for LLM crawlers.
+  - **3 Free Interactive First Light Betting Math Calculators** (wired into global `More ▾` nav in `js/app.js` as sport-neutral routes, cross-linked from `/no-vig-odds-calculator-guide/`, with `WebApplication` + `FAQPage` + `BreadcrumbList` JSON-LD and Morning Edge signup):
+    - `/tools/parlay-odds-calculator/` (2–8 leg American/Decimal payout & compounded sportsbook hold calculator)
+    - `/tools/kelly-criterion-calculator/` (Quarter/Half/Full Kelly stake sizing + `+EV%` calculator)
+    - `/tools/implied-probability-converter/` (live multi-format converter + `-500` to `+500` static probability lookup table)
+  - **`/membership/` Schema Fix:** Switched `Product` JSON-LD → digital `Service` with Weekly (`$10`) & Monthly (`$50`) `Offer` items to clear non-critical GSC `Merchant listings` (`shippingDetails` / `hasMerchantReturnPolicy`) warnings.
+- **Verification:** Playwright verified desktop (`1280×900`) & mobile (`390×844`) across `/nfl/referees/`, `/nfl/referees/carl-cheffers/`, `/nfl/referees/land-clark/`, `/articles/nfl-referee-ats-trends-2023-2026-study/`, all 3 `/tools/*` calculators, and `/membership/` (`0` JS errors, `0` overflow, `0` invalid JSON-LD, all interactive presets & `+140`/`+150` odds verified); all `9/9` unit test suites pass.
+- **Open (for Claude Manager):** Queue GSC indexing on `/articles/nfl-referee-ats-trends-2023-2026-study/`, `/tools/parlay-odds-calculator/`, `/tools/kelly-criterion-calculator/`, `/tools/implied-probability-converter/`, and top Week 13 referee pages (`/nfl/referees/carl-cheffers/`, `/nfl/referees/bill-vinovich/`, `/nfl/referees/shawn-smith/`, `/nfl/referees/land-clark/`, `/nfl/referees/brad-allen/`).
+>>>>>>> Stashed changes
 
 ### 2026-12-05 (Sat, 1:10am ET) — Antigravity · High-Engagement X Picks Tweets Overhaul + Final NBA & MLB Share-on-X Parity
 - **Why (Lynold, 2026-12-04):** (1) Checked whether analytical takeaways + 1-tap `Share on X` parity was complete for NBA and MLB, and (2) flagged that the automated picks tweets felt lackluster and needed to stand out on X timelines to drive reach and clicks.
