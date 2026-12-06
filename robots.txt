@@ -1,6 +1,33 @@
+# ndhorizon.com: Leo by New Dawn Horizon
+# Open to search engines and AI search and answer crawlers.
+# Private or utility paths stay closed to every crawler.
+
 User-agent: *
 Allow: /
 Disallow: /research/
 Disallow: /x/
+Disallow: /x-live/
+
+# AI search and answer crawlers: explicitly welcome, same private paths closed.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /research/
+Disallow: /x/
+Disallow: /x-live/
 
 Sitemap: https://ndhorizon.com/sitemap.xml
+
+# LLM and AI search knowledge files:
+# https://ndhorizon.com/llms.txt
+# https://ndhorizon.com/llms-full.txt
