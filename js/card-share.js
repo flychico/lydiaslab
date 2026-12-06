@@ -250,7 +250,7 @@
   function buildVerdict(props, state, sport) {
     const startW = sportStart(sport);
     const n = props.length;
-    if (!n) return "Locked before " + startW + ", graded in public.";
+    if (!n) return "Set before " + startW + ", graded in public.";
     const cats = props.map(statusCategory);
     const hits = cats.filter(x => x === "hit").length;
     const onTrack = cats.filter(x => x === "ontrack").length;
@@ -264,7 +264,7 @@
       return "Final: " + hits + "-" + misses + " on official props. Graded in public.";
     }
     if (state === "in") {
-      if (hits === n) return (n === 2 ? "Both props already cashed." : "All " + n + " props cashed.") + " Locked before " + startW + ".";
+      if (hits === n) return (n === 2 ? "Both props already cashed." : "All " + n + " props cashed.") + " Set before " + startW + ".";
       if (good === n) {
         if (hits > 0) return hits + " cashed, " + onTrack + " on track. All " + n + " looking strong.";
         return (n === 1 ? "On track right now." : n + " of " + n + " on track right now.") + " Tracking live.";
@@ -279,9 +279,9 @@
         return bits.join(", ") + ".";
       }
       if (misses === n) return "Tough break (" + misses + " of " + n + " missed). Every call stays on the public record.";
-      return "Tracking live now. Locked before " + startW + ".";
+      return "Tracking live now. Set before " + startW + ".";
     }
-    return "Locked before " + startW + ". Full live tracker in reply \uD83D\uDC47";
+    return "Set before " + startW + ". Full live tracker in reply \uD83D\uDC47";
   }
 
   function expandTeamCodes(text, away, home) {
@@ -330,43 +330,43 @@
         ctaShort = "Graded in public.";
       } else if (state === "post") {
         if (hits === n) {
-          hook = "\uD83E\uDDF9 CLEAN SWEEP in " + scoreLine + " \u2014 " + (n === 1 ? "Leo's prop cashed!" : "all " + n + " Leo props cashed!");
+          hook = "\uD83E\uDDF9 CLEAN SWEEP in " + scoreLine + ": " + (n === 1 ? "Leo's prop cashed." : "all " + n + " Leo props cashed.");
           cta = "Who rode with Leo on this one? Full graded log in reply \uD83D\uDC47";
           ctaShort = "Who rode with Leo? Log in reply \uD83D\uDC47";
         } else if (hits > misses) {
           hook = "\uD83D\uDD25 " + hits + "-" + misses + " on Leo Official Props in " + scoreLine + ":";
-          cta = "Every line locked before " + startW + ". Full log in reply \uD83D\uDC47";
+          cta = "Every line set before " + startW + ". Full log in reply \uD83D\uDC47";
           ctaShort = "Full graded log in reply \uD83D\uDC47";
         } else {
-          hook = "\uD83D\uDCCA Final (" + scoreLine + ") \u2014 " + hits + "-" + misses + " on Leo Official Props:";
+          hook = "\uD83D\uDCCA Final (" + scoreLine + "): " + hits + "-" + misses + " on Leo Official Props:";
           cta = "Every win and miss stays on the public record. Full log in reply \uD83D\uDC47";
           ctaShort = "Every miss stays on the record \uD83D\uDC47";
         }
       } else if (state === "in") {
         const clkBit = clk ? " (" + clk + ")" : "";
         if (hits === n) {
-          hook = "\u2705 CASHED \u2014 " + (n === 1 ? "prop already hit" : "all " + n + " props hit") + " in " + scoreLine + clkBit + ":";
-          cta = "Who tailed before " + startW + "? Live tracker in reply \uD83D\uDC47";
+          hook = "\u2705 CASHED: " + (n === 1 ? "prop already hit" : "all " + n + " props hit") + " in " + scoreLine + clkBit + ":";
+          cta = "Who rode before " + startW + "? Live tracker in reply \uD83D\uDC47";
           ctaShort = "Live tracker in reply \uD83D\uDC47";
         } else if (hits > 0 || onTrack === n) {
           const prog = hits > 0
             ? (hits + " cashed" + (onTrack > 0 ? ", " + onTrack + " on track" : ""))
             : (n === 1 ? "On track" : onTrack + " of " + n + " on track");
-          hook = "\uD83D\uDD25 " + prog + " \u2014 " + scoreLine + clkBit + ":";
+          hook = "\uD83D\uDD25 " + prog + " in " + scoreLine + clkBit + ":";
           cta = "Sweating these live? Real-time tracker in reply \uD83D\uDC47";
           ctaShort = "Live tracker in reply \uD83D\uDC47";
         } else {
-          hook = "\u26A1 Live sweat \u2014 " + scoreLine + clkBit + ":";
+          hook = "\u26A1 Live sweat in " + scoreLine + clkBit + ":";
           cta = "Tracking every play live. Full card in reply \uD83D\uDC47";
           ctaShort = "Live tracker in reply \uD83D\uDC47";
         }
       } else {
         if (mode === "debate") {
-          hook = "\uD83D\uDC40 " + matchupWhen + " \u2014 are you riding or fading Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
+          hook = "\uD83D\uDC40 " + matchupWhen + ": riding or fading Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
           cta = "Drop your favorite leg below \uD83D\uDC47 Full projections in reply";
           ctaShort = "Riding or fading? Full card in reply \uD83D\uDC47";
         } else {
-          hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " locked for " + matchupWhen + ":";
+          hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " set for " + matchupWhen + ":";
           cta = "Which leg is your favorite? Drop a \uD83D\uDD25 if you're riding (live tracker in reply \uD83D\uDC47)";
           ctaShort = "Riding or fading? Live tracker in reply \uD83D\uDC47";
         }
@@ -421,17 +421,17 @@
         if (d.officialCallSummary) line += " Official call: " + expandTeamCodes(d.officialCallSummary, away, home) + ".";
         parts.push(line);
       }
-      parts.push("Locked before " + startW + ", graded in public.");
+      parts.push("Set before " + startW + ", graded in public.");
       return fitFirst([parts.join("\n\n")], 278);
     }
 
     if (d.officialCallSummary && state === "pre") {
       const callClean = expandTeamCodes(d.officialCallSummary, away, home);
       const hook = mode === "debate"
-        ? ("\uD83D\uDC40 " + matchupWhen + " \u2014 Leo's official call is " + callClean + ". Are you riding or fading?")
+        ? ("\uD83D\uDC40 " + matchupWhen + ": Leo's official call is " + callClean + ". Riding or fading?")
         : ("\uD83D\uDEA8 OFFICIAL " + spLbl + " CALL: " + callClean);
       const mid = matchupWhen + (favPct > 0 ? " \u00b7 Leo gives the " + favName + " " + Math.round(favPct) + "% to win." : "");
-      const cta = "Who do you have \u2014 " + aName + " or " + hName + "? Drop a \uD83D\uDD25 if you're with Leo (full breakdown in reply \uD83D\uDC47)";
+      const cta = "Who do you have: " + aName + " or " + hName + "? Drop a \uD83D\uDD25 if you're with Leo (full breakdown in reply \uD83D\uDC47)";
       const ctaShort = "Riding or fading? Full breakdown in reply \uD83D\uDC47";
       return fitFirst([
         hook + "\n\n" + mid + "\n\n" + cta,
@@ -442,10 +442,10 @@
 
     if (dis && state === "pre") {
       const hook = mode === "debate"
-        ? ("\uD83D\uDC40 Books have " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win. Who's wrong here?")
-        : ("\uD83D\uDEA8 UPSET WATCH? Books have " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win.");
+        ? ("\uD83D\uDC40 The line has " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win. Who's wrong here?")
+        : ("\uD83D\uDEA8 UPSET WATCH? The line has " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win.");
       const mid = em + " " + aName + " at " + hName + (d.time ? " \u00b7 " + d.time : "") + " (model read, no official call)";
-      const cta = "Are you trusting Leo or backing the " + dis.oppFav + "? Full matchup breakdown in reply \uD83D\uDC47";
+      const cta = "Trusting Leo or backing the " + dis.oppFav + "? Full matchup breakdown in reply \uD83D\uDC47";
       const ctaShort = "Model or market? Breakdown in reply \uD83D\uDC47";
       return fitFirst([
         hook + "\n\n" + mid + "\n\n" + cta,
@@ -468,10 +468,10 @@
 
     const head = mode === "debate"
       ? (em + " " + aName + " or " + hName + "? Leo gives the " + favName + " " + Math.round(favPct) + "% to win" + (d.time ? " (" + d.time + ")" : "") + ".")
-      : (em + " " + matchupWhen + " \u2014 Leo gives the " + favName + " " + Math.round(favPct) + "% to win.");
+      : (em + " " + matchupWhen + ": Leo gives the " + favName + " " + Math.round(favPct) + "% to win.");
     const cta = mode === "debate"
       ? "Drop your pick below \uD83D\uDC47 Full model breakdown in reply"
-      : ("Who do you have \u2014 " + favName + " or " + oppName + "? Full model breakdown in reply \uD83D\uDC47");
+      : ("Who do you have: " + favName + " or " + oppName + "? Full model breakdown in reply \uD83D\uDC47");
     const ctaShort = "Who takes it? Breakdown in reply \uD83D\uDC47";
     return fitFirst([
       head + "\n\n" + cta,
@@ -1055,16 +1055,16 @@
         head = kindTitle + " " + whenTag + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
       }
       headShort = kindShort + ": " + (settled ? wlStr : (calls.length + " calls"));
-      cta = "Locked before " + startW + ", graded in public.";
+      cta = "Set before " + startW + ", graded in public.";
       ctaShort = "Graded in public.";
     } else if (settled > 0 || anyLive) {
       if (settled > 0 && lostN === 0 && activeN === 0) {
-        head = "\uD83E\uDDF9 CLEAN SWEEP \u2014 " + wlStr + " on " + whenTag + "'s " + kindShort + recStr + "!";
-        headShort = "\uD83E\uDDF9 CLEAN SWEEP \u2014 " + wlStr + " on " + kindShort + "!";
+        head = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + whenTag + "'s " + kindShort + recStr + ".";
+        headShort = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + ".";
         cta = "Who rode with Leo " + whenTag + "? Full graded log in reply \uD83D\uDC47";
         ctaShort = "Who rode? Log in reply \uD83D\uDC47";
       } else if (wonN > lostN && activeN > 0) {
-        head = "\uD83D\uDD25 " + wlStr + " and rolling \u2014 " + activeN + " still live on " + kindShort + ":";
+        head = "\uD83D\uDD25 " + wlStr + " and rolling: " + activeN + " still live on " + kindShort + ":";
         headShort = "\uD83D\uDD25 " + wlStr + ", " + activeN + " still live:";
         cta = "Sweating the rest live? Real-time board in reply \uD83D\uDC47";
         ctaShort = "Live board in reply \uD83D\uDC47";
@@ -1086,8 +1086,8 @@
       }
     } else if (isFade) {
       head = mode === "debate"
-        ? ("\uD83D\uDCB0 Books taxed one side -135+ \u2014 are you taking Leo's plus-money " + sportTag + " fades?")
-        : ("\uD83D\uDCB0 Plus-Money Heavy-Juice Fades (" + sportTag + ") \u2014 books taxed one side -135+, Leo backs the value:");
+        ? ("\uD83D\uDCB0 One side priced -135 or heavier: riding Leo's plus-money " + sportTag + " fades?")
+        : ("\uD83D\uDCB0 Plus-Money Heavy-Juice Fades (" + sportTag + "): one side priced -135+, Leo backs the value:");
       headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades (tracked separately):";
       cta = "Tracked separately from Official Calls. Which plus-money dog do you like? Full board in reply \uD83D\uDC47";
       ctaShort = "Which plus-money fade? Board in reply \uD83D\uDC47";
@@ -1098,11 +1098,11 @@
       ctaShort = "Ride or fade? Live board in reply \uD83D\uDC47";
     } else {
       head = d.recordShort
-        ? ("\uD83D\uDD25 " + d.recordShort + " on " + kindShort + " \u2014 " + whenTag + "'s " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " locked before " + startW + ":")
-        : (em + " " + kindShort + " (" + whenTag + ") \u2014 " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " locked before " + startW + ":");
+        ? ("\uD83D\uDD25 " + d.recordShort + " on " + kindShort + ": " + whenTag + "'s " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
+        : (em + " " + kindShort + " (" + whenTag + "): " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":");
       headShort = d.recordShort
         ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + " (" + calls.length + "):")
-        : (em + " " + kindShort + " (" + calls.length + " locked):");
+        : (em + " " + kindShort + " (" + calls.length + " calls):");
       cta = "Which one is your favorite? Drop a \uD83D\uDD25 if you're riding (live board in reply \uD83D\uDC47)";
       ctaShort = "Which one is your favorite? Board in reply \uD83D\uDC47";
     }
@@ -1665,6 +1665,7 @@
     buildTweetText,
     buildPropBoardTweet,
     buildReplyLink,
+    xLen,
     buttonHtml,
     boardButtonHtml
   };

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Leo Live X Command Center | Real-Time Sweats &amp; Upcoming Hype</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  .xl-shell{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+  .xl-hero{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid #C9A84C;border-radius:18px;padding:18px 22px;margin-bottom:18px}
+  .xl-hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .xl-hero h1{margin:4px 0 4px;font-size:1.7rem}
+  .xl-hero p{margin:0;color:var(--text-dim);font-size:.92rem}
+  .xl-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+  .xl-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:800;border:1px solid var(--border);background:var(--bg-elev);color:var(--text)}
+  .xl-pill.live{background:#FEECEB;border-color:#F5C2C7;color:#B42318}
+  .xl-pill.final{background:#E3F4EA;border-color:#B7E4C7;color:#1F6E43}
+  .xl-pill.up{background:#FDFBF5;border-color:#E7D8AC;color:#7A5D14}
+  .xl-dot{width:8px;height:8px;border-radius:50%;background:#B42318;display:inline-block}
+  .xl-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .xl-filter{appearance:none;border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:999px;padding:6px 13px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+  .xl-filter.active{background:#1A2535;border-color:#1A2535;color:#F5F0E8}
+  .xl-status{padding:18px;border-radius:14px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-dim);font-size:.92rem;text-align:center}
+  .xl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;margin-top:16px}
+  .xl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 18px rgba(26,37,53,.05)}
+  .xl-card.lane-live{border-color:#F5C2C7;border-top:3px solid #B42318}
+  .xl-card.lane-final{border-color:#B7E4C7;border-top:3px solid #1F6E43}
+  .xl-card.lane-upcoming{border-top:3px solid #C9A84C}
+  .xl-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .xl-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  .xl-badge.live{background:#FEECEB;color:#B42318}
+  .xl-badge.final{background:#E3F4EA;color:#1F6E43}
+  .xl-badge.upcoming{background:#FBF5E4;color:#7A5D14;border:1px solid #E7D8AC}
+  .xl-rank{font-size:.72rem;font-weight:800;color:var(--text-dim)}
+  .xl-card-title{margin:2px 0 0;font-size:1.05rem;font-weight:800;color:#1A2535}
+  .xl-card-meta{font-size:.76rem;color:var(--text-dim);margin-top:2px}
+  .xl-img-wrap{background:#F5F0E8;border:1px solid #E5DEC9;border-radius:12px;padding:8px;text-align:center}
+  .xl-img-wrap img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:8px;margin:0 auto}
+  .xl-img-loading{padding:44px 12px;font-size:.82rem;color:#6B6255}
+  .xl-box-label{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .xl-box-label span.lbl{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7A5D14}
+  .xl-cnt{font-size:.72rem;font-weight:800;color:#1F6E43;font-variant-numeric:tabular-nums}
+  .xl-cnt.over{color:#A63A2E}
+  .xl-ta{width:100%;box-sizing:border-box;min-height:112px;border:1.5px solid #D8CEB8;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:.84rem;line-height:1.42;color:#1A2535;background:#fff;resize:vertical}
+  .xl-reply{background:#F7F4EE;border:1px solid #E5DEC9;border-radius:10px;padding:8px 10px;font-size:.78rem;color:#1A2535;white-space:pre-wrap;word-break:break-word}
+  .xl-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .xl-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:10px;padding:9px 11px;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer;border:1px solid #DFD6C3;background:#F5F0E8;color:#1A2535;text-decoration:none}
+  .xl-btn:hover{filter:brightness(.97);text-decoration:none}
+  .xl-btn.primary{background:#1A2535;border-color:#1A2535;color:#F5F0E8}
+  .xl-btn.gold{background:#C9A84C;border-color:#C9A84C;color:#141D29}
+  .xl-toast{font-size:.74rem;font-weight:700;color:#1F6E43;display:none}
+  .xl-toast.show{display:block}
+  @media(max-width:520px){.xl-grid{grid-template-columns:1fr}.xl-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="xl-shell">
+  <section class="xl-hero">
+    <div class="xl-hero-top">
+      <div>
+        <p class="eyebrow" style="margin:0">Live Dynamic X Feed &middot; Website First Light Cards Only</p>
+        <h1>Leo Live X Command Center</h1>
+        <p>Zero static queue. Computes live ESPN prop sweats, just-cashed finals, and hottest upcoming game hype cards in real time every time it opens.</p>
+      </div>
+      <div class="xl-controls">
+        <button type="button" class="xl-filter active" data-lane="all">All</button>
+        <button type="button" class="xl-filter" data-lane="live">Live Now</button>
+        <button type="button" class="xl-filter" data-lane="final">Final</button>
+        <button type="button" class="xl-filter" data-lane="upcoming">Upcoming Hype</button>
+        <button type="button" class="xl-filter" id="xl-refresh">&#x21bb; Refresh Live</button>
+      </div>
+    </div>
+    <div class="xl-pills" id="xl-summary-pills">
+      <span class="xl-pill">Loading live NBA &amp; NFL feeds&hellip;</span>
+    </div>
+  </section>
+
+  <div id="xl-status" class="xl-status">Fetching live ESPN scoreboards, boxscores, official props, and rendering 2&times; Retina website cards&hellip;</div>
+  <section id="xl-grid" class="xl-grid" aria-live="polite"></section>
+  <script id="xl-feed-json" type="application/json">{}</script>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script src="/scripts/lib/nfl-calls.js?v=20261204"></script>
+<script src="/js/live-props.js"></script>
+<script src="/js/card-share.js"></script>
+<script>
+renderNav("/"); renderFooter();
+
+(function () {
+  "use strict";
+
+  const NBA_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=";
+  const NFL_SB = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=";
+  const NFL_FROM_ESPN = { LAR: "LA", WSH: "WAS" };
+  const NBA_FROM_ESPN = { GS: "GSW", NO: "NOP", NY: "NYK", SA: "SAS", UTAH: "UTA", WSH: "WAS" };
+  const MKT_LAB = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA", WR_REC_YARDS: "Rec Yds", QB_PASS_YARDS: "Pass Yds", RB_RUSH_YARDS: "Rush Yds" };
+  const NFL_NAMES = {
+    ARI:"Arizona Cardinals",ATL:"Atlanta Falcons",BAL:"Baltimore Ravens",BUF:"Buffalo Bills",
+    CAR:"Carolina Panthers",CHI:"Chicago Bears",CIN:"Cincinnati Bengals",CLE:"Cleveland Browns",
+    DAL:"Dallas Cowboys",DEN:"Denver Broncos",DET:"Detroit Lions",GB:"Green Bay Packers",
+    HOU:"Houston Texans",IND:"Indianapolis Colts",JAX:"Jacksonville Jaguars",KC:"Kansas City Chiefs",
+    LA:"Los Angeles Rams",LAC:"Los Angeles Chargers",LV:"Las Vegas Raiders",MIA:"Miami Dolphins",
+    MIN:"Minnesota Vikings",NE:"New England Patriots",NO:"New Orleans Saints",NYG:"New York Giants",
+    NYJ:"New York Jets",PHI:"Philadelphia Eagles",PIT:"Pittsburgh Steelers",SEA:"Seattle Seahawks",
+    SF:"San Francisco 49ers",TB:"Tampa Bay Buccaneers",TEN:"Tennessee Titans",WAS:"Washington Commanders"
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function etDateOffset(days) {
+    const dt = new Date(Date.now() + days * 86400000);
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(dt);
+  }
+  function fmtAm(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n) || n === 0) return "";
+    return n > 0 ? "+" + Math.round(n) : String(Math.round(n));
+  }
+  function fmtU(v) {
+    const n = Number(v || 0);
+    return (n >= 0 ? "+" : "") + n.toFixed(2) + "u";
+  }
+  function sideLab(s) {
+    return /^o/i.test(String(s || "")) ? "Over" : "Under";
+  }
+  function mktLab(m) {
+    return MKT_LAB[m] || MKT_LAB[String(m || "").toLowerCase()] || String(m || "").toUpperCase();
+  }
+  function nickOnly(name, fallback) {
+    const s = String(name || fallback || "").trim();
+    if (/trail blazers/i.test(s)) return "Trail Blazers";
+    if (/red sox|white sox|blue jays/i.test(s)) return s.split(/\s+/).slice(-2).join(" ");
+    return s.split(/\s+/).pop() || s;
+  }
+  function shortDateLabel(iso) {
+    if (iso === etDateOffset(0)) return "today";
+    if (iso === etDateOffset(-1)) return "last night";
+    if (iso === etDateOffset(1)) return "tomorrow";
+    return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  }
+  function fmtEtTime(utcStr) {
+    if (!utcStr) return "";
+    const t = Date.parse(utcStr);
+    if (!Number.isFinite(t)) return "";
+    return new Date(t).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+  }
+  function fmtNflKick(hhmm) {
+    const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return "";
+    const h = Number(m[1]), min = m[2];
+    const ap = h >= 12 ? "PM" : "AM";
+    const h12 = h % 12 || 12;
+    return h12 + ":" + min + " " + ap + " ET";
+  }
+  function nflKickMs(date, hhmm) {
+    const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return NaN;
+    const h = Number(m[1]), min = Number(m[2]);
+    const guess = Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10), h, min);
+    const etH = +new Date(guess).toLocaleString("en-US", { timeZone: "America/New_York", hour12: false, hour: "2-digit" }) % 24;
+    return guess + ((h - etH + 24) % 24) * 36e5;
+  }
+  async function getJson(url) {
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; }
+  }
+  function nbaLogo(abbr) {
+    const code = String(abbr || "").toLowerCase();
+    const map = { nop:"no", sas:"sa", gsw:"gs", nyk:"ny", uta:"utah", was:"wsh" };
+    return "https://a.espncdn.com/i/teamlogos/nba/500/" + (map[code] || code) + ".png";
+  }
+  function nflLogo(abbr) {
+    const code = String(abbr || "").toLowerCase();
+    const map = { la:"lar", was:"wsh" };
+    return "https://a.espncdn.com/i/teamlogos/nfl/500/" + (map[code] || code) + ".png";
+  }
+  function spreadText(away, home, homeSpread) {
+    const v = Number(homeSpread);
+    if (!Number.isFinite(v)) return "—";
+    if (Math.abs(v) < 0.05) return "PK";
+    const fav = v < 0 ? home : away;
+    return fav + " -" + Math.abs(v).toFixed(1).replace(/\.0$/, "");
+  }
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result || ""));
+      fr.onerror = reject;
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  function fallbackEvalFromJson(calls, keyFn) {
+    const byKey = {};
+    let won = 0, lost = 0, push = 0, voidN = 0, pre = 0, units = 0;
+    for (const c of calls) {
+      const k = keyFn(c);
+      if (c.result === "W" || c.result === "L" || c.result === "P" || c.result === "void") {
+        const st = c.result === "W" ? "won" : c.result === "L" ? "lost" : c.result === "P" ? "push" : "void";
+        const lb = c.result === "W" ? "Won" : c.result === "L" ? "Lost" : c.result === "P" ? "Push" : "Void";
+        const u = c.units != null ? Number(c.units) : (c.result === "W" ? 0.91 : c.result === "L" ? -1 : 0);
+        if (c.result === "W") { won++; units += u; }
+        else if (c.result === "L") { lost++; units += u; }
+        else if (c.result === "P") push++;
+        else voidN++;
+        const line = Number(c.line);
+        const act = c.actual != null ? Number(c.actual) : null;
+        byKey[k] = {
+          actual: act, minutes: c.actual_minutes ?? null, dnp: c.result === "void",
+          gameState: "post", clock: "Final", status: st, label: lb,
+          pct: act != null && Number.isFinite(line) ? Math.min(100, Math.round((act / Math.max(0.5, line)) * 100)) : 100,
+          units: u, settled: true
+        };
+      } else {
+        pre++;
+      }
+    }
+    const summary = (won || lost || push || voidN)
+      ? { won, lost, push, void: voidN, active: 0, pre, total: calls.length, units, anyLive: false, anyPre: pre > 0, updatedAt: new Date() }
+      : null;
+    return { byKey, summary };
+  }
+
+  async function watchOnce(watchFn, calls, keyFn) {
+    if (!calls || !calls.length || !window.LeoLiveProps) return { byKey: {}, summary: null };
+    const localEval = keyFn ? fallbackEvalFromJson(calls, keyFn) : { byKey: {}, summary: null };
+    // If every call is already officially graded in JSON, no need to wait on ESPN
+    if (localEval.summary && localEval.summary.pre === 0) return localEval;
+    return new Promise(resolve => {
+      let done = false;
+      const timer = setTimeout(() => { if (!done) { done = true; resolve(localEval); } }, 4500);
+      const handle = watchFn(calls, res => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (handle && handle.stop) handle.stop();
+        resolve(res || localEval);
+      }, { intervalMs: 999999 });
+    });
+  }
+
+  async function fetchEspnBoard(baseUrl, date, normMap) {
+    const d = await getJson(baseUrl + encodeURIComponent(date.replace(/-/g, "")));
+    const byId = {}, byMatch = {};
+    for (const ev of (d && d.events) || []) {
+      const comp = (ev.competitions && ev.competitions[0]) || {};
+      const st = ((comp.status || ev.status || {}).type) || {};
+      const h = (comp.competitors || []).find(x => x.homeAway === "home");
+      const a = (comp.competitors || []).find(x => x.homeAway === "away");
+      if (!h || !a) continue;
+      const aCode = normMap[(a.team && a.team.abbreviation) || ""] || ((a.team && a.team.abbreviation) || "");
+      const hCode = normMap[(h.team && h.team.abbreviation) || ""] || ((h.team && h.team.abbreviation) || "");
+      const rec = {
+        id: String(ev.id || ""),
+        state: st.state || "pre",
+        clock: st.shortDetail || st.description || "",
+        awayScore: a.score != null && a.score !== "" ? Number(a.score) : null,
+        homeScore: h.score != null && h.score !== "" ? Number(h.score) : null
+      };
+      byId[rec.id] = rec;
+      byMatch[aCode + "@" + hCode] = rec;
+    }
+    return { byId, byMatch };
+  }
+
+  function makeReply(lead, urlPath, date) {
+    let full = urlPath;
+    try {
+      const u = new URL(urlPath, "https://ndhorizon.com");
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) u.searchParams.set("d", date.slice(5, 7) + date.slice(8, 10));
+      full = u.toString();
+    } catch (e) {}
+    return lead + "\n" + full.replace(/^https?:\/\//, "");
+  }
+
+  let ALL_ITEMS = [];
+  let ACTIVE_LANE = "all";
+
+  async function buildLiveFeed() {
+    const statusEl = document.getElementById("xl-status");
+    const gridEl = document.getElementById("xl-grid");
+    const pillsEl = document.getElementById("xl-summary-pills");
+    statusEl.style.display = "block";
+    statusEl.textContent = "Fetching live ESPN scoreboards, live boxscores, Leo boards, and rendering 2x Retina website cards...";
+    gridEl.innerHTML = "";
+
+    const today = etDateOffset(0);
+    const yesterday = etDateOffset(-1);
+    const tomorrow = etDateOffset(1);
+    const plus2 = etDateOffset(2);
+    const candidateDates = [yesterday, today, tomorrow, plus2];
+    const nowMs = Date.now();
+
+    // Load season records + candidate date files in parallel
+    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec] = await Promise.all([
+      getJson("/data/nba/prop-picks/record.json"),
+      getJson("/data/nba/juice-fade/record.json"),
+      getJson("/data/nfl/td-picks/record.json"),
+      getJson("/data/nfl/rec-picks/record.json"),
+      getJson("/data/nfl/juice-fade/record.json")
+    ]);
+
+    const nbaDates = [yesterday, today, tomorrow];
+    const nflDates = candidateDates;
+
+    const [nbaPack, nflPack] = await Promise.all([
+      Promise.all(nbaDates.map(async dt => {
+        const [picks, props, jf, sb] = await Promise.all([
+          getJson("/data/nba/picks-" + dt + ".json"),
+          getJson("/data/nba/prop-picks/" + dt + ".json"),
+          getJson("/data/nba/juice-fade/" + dt + ".json"),
+          dt <= today ? fetchEspnBoard(NBA_SB, dt, NBA_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
+        ]);
+        return { date: dt, picks, props, jf, sb };
+      })),
+      Promise.all(nflDates.map(async dt => {
+        const [picks, matchups, td, rec, jf, sb] = await Promise.all([
+          getJson("/data/nfl/picks-" + dt + ".json"),
+          getJson("/data/nfl/matchups/" + dt + ".json"),
+          getJson("/data/nfl/td-picks/" + dt + ".json"),
+          getJson("/data/nfl/rec-picks/" + dt + ".json"),
+          getJson("/data/nfl/juice-fade/" + dt + ".json"),
+          dt <= today ? fetchEspnBoard(NFL_SB, dt, NFL_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
+        ]);
+        return { date: dt, picks, matchups, td, rec, jf, sb };
+      }))
+    ]);
+
+    const items = [];
+
+    /* ---------------- 1. NBA BOARDS & GAMES ---------------- */
+    for (const day of nbaPack) {
+      const dt = day.date;
+      const dtShort = new Date(dt + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const whenLbl = shortDateLabel(dt);
+      const propCalls = (day.props && day.props.calls) || [];
+      const jfCalls = (day.jf && day.jf.calls) || [];
+      const games = (day.picks && day.picks.games) || [];
+
+      // Live ESPN prop evaluation for today/yesterday
+      const propLive = propCalls.length ? await watchOnce(LeoLiveProps.watchNba, propCalls, LeoLiveProps.nbaKey) : { byKey: {}, summary: null };
+      const jfLive = jfCalls.length ? await watchOnce(LeoLiveProps.watchNba, jfCalls, LeoLiveProps.nbaKey) : { byKey: {}, summary: null };
+
+      // 1A. NBA Official Prop Board
+      if (propCalls.length) {
+        const sum = propLive.summary;
+        const settled = sum ? (sum.won + sum.lost + sum.push) : 0;
+        const anyLive = !!(sum && sum.anyLive);
+        const allDone = !anyLive && settled > 0 && (sum.pre === 0);
+        const isRecent = dt >= yesterday;
+        if (anyLive || (allDone && isRecent) || (!allDone && dt >= today)) {
+          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
+          const recShort = nbaPropRec && nbaPropRec.graded ? (nbaPropRec.won + "-" + nbaPropRec.lost + ", " + fmtU(nbaPropRec.units)) : "";
+          const recLine = nbaPropRec && nbaPropRec.graded ? ("Season record: " + nbaPropRec.won + "-" + nbaPropRec.lost + " (" + fmtU(nbaPropRec.units) + ")") : "Set before tip · graded flat 1u";
+          const cards = propCalls.map(c => {
+            const lv = propLive.byKey[LeoLiveProps.nbaKey(c)] || null;
+            const mkU = mktLab(c.market);
+            const edgePct = c.edge != null ? Math.round(c.edge * 100) : null;
+            const clvTxt = (c.close_line != null && c.close_line !== c.line && c.clv > 0) ? ("Now " + c.close_line + " (+" + Number(c.clv).toFixed(1).replace(/\.0$/, "") + " CLV)") : "";
+            const uSuffix = lv && lv.settled && lv.units != null ? (" (" + fmtU(lv.units) + ")") : "";
+            return {
+              kind: "nba", player: c.player, team: c.team, logo: nbaLogo(c.team), marketBadge: mkU,
+              callText: sideLab(c.side) + " " + c.line + " " + mkU,
+              price: fmtAm(c.price),
+              subText: c.team + " " + (c.home ? "vs" : "at") + " " + c.opp + " · Leo " + c.proj + (edgePct != null ? " (+" + edgePct + "% edge)" : ""),
+              clvText: clvTxt,
+              status: lv ? lv.status : "pre",
+              label: lv && lv.gameState !== "pre" ? lv.label : "",
+              badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : "SET",
+              statShort: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " " + mkU)) : "",
+              meterStat: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " " + mkU + (lv.minutes != null ? " · " + lv.minutes + " min" : ""))) : "",
+              meterRight: lv && lv.gameState !== "pre" ? ((lv.clock || "") + (lv.clock ? " · " : "") + (String(c.side).toLowerCase() === "under" ? "Stay < " + c.line : "Need > " + c.line)) : "",
+              clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
+            };
+          });
+          const payload = {
+            sport: "nba", boardKind: "props", date: dt, whenLabel: whenLbl,
+            eyebrow: "OFFICIAL NBA PROP CALLS · " + dtShort.toUpperCase(),
+            headline: "Official Player Prop Calls (" + propCalls.length + ")",
+            recordShort: recShort, recordLine: recLine, summary: sum, calls: cards,
+            boardUrl: "/nba/tools/player-props/"
+          };
+          const stateSig = anyLive ? (sum.won + "-" + sum.lost + "-" + sum.active + "live") : allDone ? ("final-" + sum.won + "-" + sum.lost) : "pre";
+          items.push({
+            id: "nba-props-" + dt,
+            dedupKey: "nba|" + dt + "|props|" + stateSig,
+            lane, priority: anyLive ? 100 : allDone ? 82 : (dt === today ? 76 : 64),
+            sport: "nba", date: dt, kind: "board",
+            badgeText: anyLive ? "LIVE NBA PROPS" : allDone ? "FINAL NBA PROPS" : "NBA PROP BOARD",
+            title: "NBA Official Prop Board (" + dtShort + ")",
+            meta: anyLive ? (sum.won + "-" + sum.lost + " · " + sum.active + " live right now") : allDone ? ("Final " + sum.won + "-" + sum.lost + " (" + fmtU(sum.units) + ")") : (propCalls.length + " calls · Season " + (recShort || "live")),
+            filename: "leo-nba-props-" + dt + ".png",
+            payload,
+            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nba/tools/player-props/", date: dt }),
+            reply: makeReply("Full NBA player prop projections and live tracker:", "/nba/tools/player-props/", dt)
+          });
+        }
+      }
+
+      // 1B. NBA Heavy-Juice Fade Board
+      if (jfCalls.length) {
+        const sum = jfLive.summary;
+        const settled = sum ? (sum.won + sum.lost + sum.push) : 0;
+        const anyLive = !!(sum && sum.anyLive);
+        const allDone = !anyLive && settled > 0 && (sum.pre === 0);
+        if (anyLive || (allDone && dt >= yesterday && sum.won > 0) || (!allDone && dt >= today)) {
+          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
+          const recShort = nbaJfRec && nbaJfRec.graded ? (nbaJfRec.won + "-" + nbaJfRec.lost + ", " + fmtU(nbaJfRec.units)) : "";
+          const cards = jfCalls.map(c => {
+            const lv = jfLive.byKey[LeoLiveProps.nbaKey(c)] || null;
+            const mkU = mktLab(c.market);
+            const uSuffix = lv && lv.settled && lv.units != null ? (" (" + fmtU(lv.units) + ")") : "";
+            return {
+              kind: "nba", player: c.player, team: c.team, logo: nbaLogo(c.team), marketBadge: mkU,
+              callText: sideLab(c.side) + " " + c.line + " " + mkU,
+              price: fmtAm(c.price),
+              subText: c.team + " " + (c.home ? "vs" : "at") + " " + c.opp + " · Leo " + c.proj + " (vs " + fmtAm(c.juiced_price) + " other side)",
+              status: lv ? lv.status : "pre",
+              label: lv && lv.gameState !== "pre" ? lv.label : "",
+              badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : "FADE",
+              statShort: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " " + mkU)) : "",
+              meterStat: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " " + mkU)) : "",
+              meterRight: lv && lv.gameState !== "pre" ? (lv.clock || "") : "",
+              clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
+            };
+          });
+          const payload = {
+            sport: "nba", boardKind: "juice-fade", date: dt, whenLabel: whenLbl,
+            eyebrow: "NBA HEAVY-JUICE FADE WATCH · " + dtShort.toUpperCase(),
+            headline: "Plus-Money Heavy-Juice Fades (" + jfCalls.length + ")",
+            recordShort: recShort, recordLine: "Tracked separately from Official Calls · flat 1u",
+            summary: sum, calls: cards, boardUrl: "/nba/tools/player-props/#juice-fade-box"
+          };
+          const stateSig = anyLive ? (sum.won + "-" + sum.lost + "-" + sum.active + "live") : allDone ? ("final-" + sum.won + "-" + sum.lost) : "pre";
+          items.push({
+            id: "nba-fade-" + dt,
+            dedupKey: "nba|" + dt + "|fade|" + stateSig,
+            lane, priority: anyLive ? 92 : allDone ? 74 : (dt === today ? 68 : 56),
+            sport: "nba", date: dt, kind: "board",
+            badgeText: anyLive ? "LIVE JUICE FADES" : allDone ? "FINAL JUICE FADES" : "JUICE FADES",
+            title: "NBA Heavy-Juice Fades (" + dtShort + ")",
+            meta: anyLive ? (sum.won + "-" + sum.lost + " · " + sum.active + " live") : allDone ? ("Final " + sum.won + "-" + sum.lost + " (" + fmtU(sum.units) + ")") : (jfCalls.length + " plus-money fades"),
+            filename: "leo-nba-juice-fade-" + dt + ".png",
+            payload,
+            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nba/tools/player-props/#juice-fade-box", date: dt }),
+            reply: makeReply("Every Heavy-Juice Fade tracked separately in public:", "/nba/tools/player-props/#juice-fade-box", dt)
+          });
+        }
+      }
+
+      // 1C. NBA Single-Game Cards (Live sweats + Upcoming Hype / Official Calls / Upset Watch)
+      const propsByGame = {};
+      propCalls.forEach(c => {
+        const k = String(c.game_id || "");
+        if (!propsByGame[k]) propsByGame[k] = [];
+        propsByGame[k].push(c);
+      });
+      for (const g of games) {
+        if (!g.leo || g.leo.p_home == null) continue;
+        if (/tbd/i.test(String(g.away || "")) || /tbd/i.test(String(g.home || ""))) continue;
+        const sb = day.sb.byId[String(g.game_id)] || day.sb.byMatch[g.away + "@" + g.home] || null;
+        const tipMs = Date.parse(g.tip_utc || "");
+        const state = sb ? sb.state : (g.completed ? "post" : "pre");
+        if (state === "post") continue; // Boards cover finals; keep single-game focused on live & upcoming hype!
+        if (state === "pre" && Number.isFinite(tipMs) && tipMs < nowMs - 30 * 60000) continue;
+
+        const gProps = (propsByGame[String(g.game_id)] || []).map(c => {
+          const lv = propLive.byKey[LeoLiveProps.nbaKey(c)] || null;
+          const mkU = mktLab(c.market);
+          return {
+            kind: "nba", player: c.player, team: c.team,
+            callText: sideLab(c.side) + " " + c.line + " " + mkU,
+            price: fmtAm(c.price), leoText: "Leo " + c.proj,
+            status: lv ? lv.status : "pre",
+            label: lv && lv.gameState !== "pre" ? lv.label : "",
+            statText: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " " + mkU)) : "",
+            clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
+          };
+        });
+        const hp = Math.round(g.leo.p_home * 100), ap = 100 - hp;
+        const mk = g.market || {};
+        const pk = g.leo.pick && g.leo.pick.ok ? g.leo.pick : null;
+        const offSummary = pk ? ((pk.side === "home" ? nickOnly(g.home_name, g.home) : nickOnly(g.away_name, g.away)) + " ML " + fmtAm(pk.price)) : "";
+        const mktDisagree = (mk.home_spread != null && ((mk.home_spread < 0 && ap >= 52) || (mk.home_spread > 0 && hp >= 52)));
+        const aNick = nickOnly(g.away_name, g.away), hNick = nickOnly(g.home_name, g.home);
+        const urlPath = g.url ? (String(g.url).replace(/^https?:\/\/[^/]+/, "")) : ("/nba/predictions/" + dt + "/");
+        const payload = {
+          sport: "nba", date: dt, state,
+          time: fmtEtTime(g.tip_utc),
+          clock: sb ? sb.clock : "",
+          badge: state === "in" ? (sb.clock || "LIVE") : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : gProps.length ? (gProps.length + " PROP CALL" + (gProps.length === 1 ? "" : "S")) : "PREVIEW",
+          away: { abbr: g.away, name: g.away_name || g.away, nick: aNick, logo: nbaLogo(g.away), ml: fmtAm(mk.away_ml), leoPct: ap, score: sb ? sb.awayScore : null },
+          home: { abbr: g.home, name: g.home_name || g.home, nick: hNick, logo: nbaLogo(g.home), ml: fmtAm(mk.home_ml), leoPct: hp, score: sb ? sb.homeScore : null },
+          boxes: [
+            { label: "LEO LINE", value: spreadText(g.away, g.home, g.leo.home_spread), sub: "Leo spread" },
+            { label: "THE LINE", value: spreadText(g.away, g.home, mk.home_spread), sub: mk.p_home != null ? ("Market " + g.home + " " + Math.round(mk.p_home * 100) + "%") : "" },
+            { label: "TOTAL", value: mk.total != null ? ("O/U " + mk.total) : "—", sub: offSummary || (gProps.length ? gProps.length + " official prop" + (gProps.length === 1 ? "" : "s") : "Model read") }
+          ],
+          officialCallSummary: offSummary,
+          props: gProps,
+          matchupUrl: urlPath
+        };
+        const lane = state === "in" ? "live" : "upcoming";
+        const basePrio = state === "in"
+          ? (gProps.length ? 96 : offSummary ? 90 : 80)
+          : (offSummary ? 78 : mktDisagree ? 72 : gProps.length ? 70 : (Math.max(ap, hp) >= 65 ? 58 : 48)) - (dt > today ? 8 : 0);
+        const sig = state === "in" ? ("live-" + (sb && sb.clock ? sb.clock.replace(/[^a-z0-9]/gi, "").slice(0, 8) : "now")) : "pre";
+        items.push({
+          id: "nba-game-" + g.game_id,
+          dedupKey: "nba|" + dt + "|game|" + g.game_id + "|" + sig,
+          lane, priority: basePrio,
+          sport: "nba", date: dt, kind: "game",
+          badgeText: state === "in" ? "LIVE NBA GAME" : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : "NBA HYPE",
+          title: aNick + " at " + hNick + " (" + dtShort + ")",
+          meta: state === "in" ? ((sb.awayScore ?? 0) + "-" + (sb.homeScore ?? 0) + " · " + (sb.clock || "Live")) : (fmtEtTime(g.tip_utc) + " · Leo " + (ap >= hp ? aNick + " " + ap + "%" : hNick + " " + hp + "%")),
+          filename: "leo-nba-" + g.away.toLowerCase() + "-" + g.home.toLowerCase() + "-" + dt + ".png",
+          payload,
+          replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: urlPath, date: dt }),
+          reply: makeReply("Full model breakdown, projections, and live tracker:", urlPath, dt)
+        });
+      }
+    }
+
+    /* ---------------- 2. NFL BOARDS & GAMES ---------------- */
+    for (const day of nflPack) {
+      const dt = day.date;
+      const dtShort = new Date(dt + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const whenLbl = shortDateLabel(dt);
+      const games = Array.isArray(day.picks) ? day.picks : [];
+      const matchupList = Array.isArray(day.matchups) ? day.matchups : ((day.matchups && day.matchups.games) || []);
+      const matchupById = {};
+      matchupList.forEach(m => { matchupById[m.game_id] = m; });
+      const tdCalls = ((day.td && day.td.picks && day.td.picks.official) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
+      const recCalls = ((day.rec && day.rec.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
+      const jfCalls = ((day.jf && day.jf.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
+
+      const tdLive = tdCalls.length ? await watchOnce(LeoLiveProps.watchNflTds, tdCalls) : { byKey: {}, summary: null };
+      const recLive = recCalls.length ? await watchOnce(LeoLiveProps.watchNflRec, recCalls) : { byKey: {}, summary: null };
+
+      // 2A. NFL Official TD Calls Board
+      if (tdCalls.length) {
+        const sum = tdLive.summary;
+        const settled = sum ? (sum.scored + sum.missed) : 0;
+        const anyLive = !!(sum && sum.anyLive);
+        const allDone = !anyLive && settled > 0 && sum.pre === 0;
+        if (anyLive || (allDone && dt >= yesterday) || (!allDone && dt >= today)) {
+          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
+          const pub = nflTdRec && nflTdRec.public;
+          const recShort = pub && pub.graded ? (pub.won + "-" + pub.lost + ", " + fmtU(pub.units)) : "";
+          const cards = tdCalls.map(c => {
+            const lv = tdLive.byKey[LeoLiveProps.nflKey(c)] || null;
+            return {
+              kind: "td", player: c.player, team: c.team, logo: nflLogo(c.team), marketBadge: "TD",
+              callText: "Anytime TD", price: fmtAm(c.price),
+              subText: c.team + " · Leo " + Math.round((c.chance || 0) * 100) + "% to score",
+              status: lv ? lv.status : "pre",
+              label: lv && lv.status !== "pre" ? lv.label : "",
+              badgeLabel: lv && lv.status !== "pre" ? lv.label : "SET",
+              meterStat: lv && lv.status !== "pre" ? lv.label : "Upcoming",
+              meterRight: lv ? (lv.clock || "") : "",
+              clock: lv ? lv.clock : "", pct: lv && lv.status === "scored" ? 100 : (lv && lv.status === "live" ? 35 : 0)
+            };
+          });
+          const payload = {
+            sport: "nfl", boardKind: "td", date: dt, whenLabel: whenLbl,
+            eyebrow: "OFFICIAL NFL TD CALLS · " + dtShort.toUpperCase(),
+            headline: "Official Anytime TD Calls (" + tdCalls.length + ")",
+            recordShort: recShort, recordLine: pub && pub.graded ? ("Season: " + pub.won + "-" + pub.lost + " (" + fmtU(pub.units) + ")") : "Top 3 TD chances · flat 1u",
+            summary: sum, calls: cards, boardUrl: "/nfl/anytime-touchdowns/"
+          };
+          const sig = anyLive ? (sum.scored + "-" + sum.missed + "-" + sum.active + "live") : allDone ? ("final-" + sum.scored + "-" + sum.missed) : "pre";
+          items.push({
+            id: "nfl-td-" + dt, dedupKey: "nfl|" + dt + "|td|" + sig,
+            lane, priority: anyLive ? 99 : allDone ? 81 : 77,
+            sport: "nfl", date: dt, kind: "board",
+            badgeText: anyLive ? "LIVE NFL TDs" : allDone ? "FINAL NFL TDs" : "NFL TD CALLS",
+            title: "NFL Official Anytime TD Calls (" + dtShort + ")",
+            meta: anyLive ? (sum.scored + " scored · " + sum.active + " live") : allDone ? ("Final " + sum.scored + "-" + sum.missed) : (tdCalls.length + " official TD calls"),
+            filename: "leo-nfl-td-" + dt + ".png",
+            payload,
+            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nfl/anytime-touchdowns/", date: dt }),
+            reply: makeReply("Full NFL anytime TD odds and live tracker:", "/nfl/anytime-touchdowns/", dt)
+          });
+        }
+      }
+
+      // 2B. NFL Official WR Receiving Yards Board
+      if (recCalls.length) {
+        const sum = recLive.summary;
+        const settled = sum ? (sum.won + sum.lost + sum.push) : 0;
+        const anyLive = !!(sum && sum.anyLive);
+        const allDone = !anyLive && settled > 0 && sum.pre === 0;
+        if (anyLive || (allDone && dt >= yesterday) || (!allDone && dt >= today)) {
+          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
+          const recShort = nflRecRec && nflRecRec.graded ? (nflRecRec.won + "-" + nflRecRec.lost + ", " + fmtU(nflRecRec.units)) : "";
+          const cards = recCalls.map(c => {
+            const lv = recLive.byKey[LeoLiveProps.nflKey(c)] || null;
+            return {
+              kind: "rec", player: c.player, team: c.team, logo: nflLogo(c.team), marketBadge: "REC YDS",
+              callText: sideLab(c.side) + " " + c.line + " Rec Yds", price: fmtAm(c.price),
+              subText: c.team + " · Leo " + (c.projection != null ? Number(c.projection).toFixed(1) : c.proj) + " yds",
+              status: lv ? lv.status : "pre",
+              label: lv && lv.gameState !== "pre" ? lv.label : "",
+              badgeLabel: lv && lv.gameState !== "pre" ? lv.label : "SET",
+              statShort: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " yds") : "",
+              meterStat: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " yds") : "Upcoming",
+              meterRight: lv ? (lv.clock || "") : "",
+              clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
+            };
+          });
+          const payload = {
+            sport: "nfl", boardKind: "rec", date: dt, whenLabel: whenLbl,
+            eyebrow: "OFFICIAL NFL WR RECEIVING YARDS · " + dtShort.toUpperCase(),
+            headline: "Official WR1/WR2 Rec Yards (" + recCalls.length + ")",
+            recordShort: recShort, recordLine: "WR1 & WR2 only · 10-30 yd edge · flat 1u",
+            summary: sum, calls: cards, boardUrl: "/nfl/receiving-yards/"
+          };
+          const sig = anyLive ? (sum.won + "-" + sum.lost + "-" + sum.active + "live") : allDone ? ("final-" + sum.won + "-" + sum.lost) : "pre";
+          items.push({
+            id: "nfl-rec-" + dt, dedupKey: "nfl|" + dt + "|rec|" + sig,
+            lane, priority: anyLive ? 97 : allDone ? 79 : 75,
+            sport: "nfl", date: dt, kind: "board",
+            badgeText: anyLive ? "LIVE WR PROPS" : allDone ? "FINAL WR PROPS" : "NFL WR PROPS",
+            title: "NFL WR Receiving Yards Calls (" + dtShort + ")",
+            meta: anyLive ? (sum.won + "-" + sum.lost + " · " + sum.active + " live") : (recCalls.length + " official WR calls"),
+            filename: "leo-nfl-rec-" + dt + ".png",
+            payload,
+            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nfl/receiving-yards/", date: dt }),
+            reply: makeReply("Full NFL WR receiving yards projections and live tracker:", "/nfl/receiving-yards/", dt)
+          });
+        }
+      }
+
+      // 2C. NFL Heavy-Juice Fades Board
+      if (jfCalls.length && dt >= today) {
+        const recShort = nflJfRec && nflJfRec.graded ? (nflJfRec.won + "-" + nflJfRec.lost + ", " + fmtU(nflJfRec.units)) : "";
+        const cards = jfCalls.map(c => ({
+          kind: "rec", player: c.player, team: c.team, logo: nflLogo(c.team), marketBadge: mktLab(c.market),
+          callText: sideLab(c.side) + " " + c.line + " " + mktLab(c.market), price: fmtAm(c.price),
+          subText: c.team + " · Leo " + Number(c.projection ?? c.proj ?? 0).toFixed(1),
+          status: "pre", badgeLabel: "FADE"
+        }));
+        const payload = {
+          sport: "nfl", boardKind: "juice-fade", date: dt, whenLabel: whenLbl,
+          eyebrow: "NFL HEAVY-JUICE FADE WATCH · " + dtShort.toUpperCase(),
+          headline: "Plus-Money Heavy-Juice Fades (" + jfCalls.length + ")",
+          recordShort: recShort, recordLine: "Tracked separately from Official Calls · flat 1u",
+          summary: null, calls: cards, boardUrl: "/nfl/receiving-yards/#juice-fade-box"
+        };
+        items.push({
+          id: "nfl-fade-" + dt, dedupKey: "nfl|" + dt + "|fade|pre",
+          lane: "upcoming", priority: 67, sport: "nfl", date: dt, kind: "board",
+          badgeText: "NFL JUICE FADES", title: "NFL Heavy-Juice Fades (" + dtShort + ")",
+          meta: jfCalls.length + " plus-money fades", filename: "leo-nfl-juice-fade-" + dt + ".png",
+          payload,
+          replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nfl/receiving-yards/#juice-fade-box", date: dt }),
+          reply: makeReply("Every NFL Heavy-Juice Fade tracked separately in public:", "/nfl/receiving-yards/#juice-fade-box", dt)
+        });
+      }
+
+      // 2D. NFL Game Cards (Live sweats + Official Calls + Upset Watch + Marquee Hype)
+      for (const g of games) {
+        const sb = day.sb.byMatch[g.away + "@" + g.home] || null;
+        const kickMs = nflKickMs(dt, g.kickoff);
+        const state = sb ? sb.state : "pre";
+        if (state === "post") continue;
+        if (state === "pre" && Number.isFinite(kickMs) && kickMs < nowMs - 20 * 60000) continue;
+
+        const m = matchupById[g.game_id] || {};
+        const homeProb = (g.ml_inputs && g.ml_inputs.home_prob != null) ? g.ml_inputs.home_prob : (g.pick === g.home ? g.model_prob : (1 - (g.model_prob || 0.5)));
+        const hp = Math.round(homeProb * 100), ap = 100 - hp;
+        const aFull = NFL_NAMES[g.away] || g.away, hFull = NFL_NAMES[g.home] || g.home;
+        const aNick = nickOnly(aFull, g.away), hNick = nickOnly(hFull, g.home);
+        const mktHomeSpread = m.spread_line != null ? -Number(m.spread_line) : (g.spread_line != null ? -Number(g.spread_line) : null);
+        // Wait: in nflverse/matchups.json check sign: spread_line > 0 means home favored, OR negative?
+        // In DET @ ATL above: away_ml=-317, home_ml=+254, spread_line=-6.5 -> negative means AWAY favored (DET -6.5)!
+        const favLineText = (() => {
+          const sl = m.spread_line != null ? Number(m.spread_line) : (g.spread_line != null ? Number(g.spread_line) : NaN);
+          if (!Number.isFinite(sl)) return "—";
+          if (Math.abs(sl) < 0.05) return "PK";
+          const homeFav = (m.home_moneyline != null && m.away_moneyline != null) ? (Number(m.home_moneyline) < Number(m.away_moneyline)) : (sl > 0);
+          return (homeFav ? g.home : g.away) + " -" + Math.abs(sl).toFixed(1).replace(/\.0$/, "");
+        })();
+        const leoMargin = Number(g.projected_margin);
+        const leoLineText = Number.isFinite(leoMargin) ? spreadText(g.away, g.home, -leoMargin) : (ap >= hp ? (g.away + " " + ap + "%") : (g.home + " " + hp + "%"));
+        const homeMl = m.home_moneyline != null ? m.home_moneyline : g.home_ml;
+        const awayMl = m.away_moneyline != null ? m.away_moneyline : g.away_ml;
+        const mktDisagree = (homeMl != null && awayMl != null) && ((Number(homeMl) < Number(awayMl) && ap >= 52) || (Number(awayMl) < Number(homeMl) && hp >= 52));
+        const gForCalls = Object.assign({}, g, {
+          home_ml: homeMl,
+          away_ml: awayMl,
+          spread_line: m.spread_line != null ? m.spread_line : g.spread_line,
+          total_line: m.total_line != null ? m.total_line : g.total_line
+        });
+        const K = window.NFL_CALLS ? NFL_CALLS.calls(gForCalls) : null;
+        const offParts = [];
+        if (K && K.ml && K.ml.call) offParts.push(K.ml.label);
+        if (K && K.spread && K.spread.call) offParts.push(K.spread.label);
+        const offSummary = offParts.join(" · ");
+        const statusVal = (K && K.spread && K.spread.call) ? K.spread.label
+          : (K && K.ml && K.ml.call) ? (K.ml.call + " ML")
+          : mktDisagree ? "Upset Watch" : "Model Read";
+        const gProps = [];
+        tdCalls.filter(c => c.game_id === g.game_id).forEach(c => {
+          const lv = tdLive.byKey[LeoLiveProps.nflKey(c)] || null;
+          gProps.push({ kind: "td", player: c.player, team: c.team, callText: "Anytime TD", price: fmtAm(c.price), leoText: Math.round((c.chance || 0) * 100) + "% Leo", status: lv ? lv.status : "pre", label: lv && lv.status !== "pre" ? lv.label : "", clock: lv ? lv.clock : "" });
+        });
+        recCalls.filter(c => c.game_id === g.game_id).forEach(c => {
+          const lv = recLive.byKey[LeoLiveProps.nflKey(c)] || null;
+          gProps.push({ kind: "rec", player: c.player, team: c.team, callText: sideLab(c.side) + " " + c.line + " Rec Yds", price: fmtAm(c.price), leoText: "Leo " + Number(c.projection || 0).toFixed(0) + " yds", status: lv ? lv.status : "pre", label: lv && lv.gameState !== "pre" ? lv.label : "", statText: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " yds") : "", clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0 });
+        });
+        const urlPath = m.url || ("/nfl/previews/");
+        const totalLine = m.total_line != null ? m.total_line : g.total_line;
+        const payload = {
+          sport: "nfl", date: dt, state,
+          time: fmtNflKick(g.kickoff),
+          clock: sb ? sb.clock : "",
+          badge: state === "in" ? (sb.clock || "LIVE") : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : gProps.length ? (gProps.length + " PROP CALL" + (gProps.length === 1 ? "" : "S")) : ("WEEK " + (g.week || "")),
+          away: { abbr: g.away, name: aFull, nick: aNick, logo: nflLogo(g.away), ml: fmtAm(awayMl), leoPct: ap, score: sb ? sb.awayScore : null },
+          home: { abbr: g.home, name: hFull, nick: hNick, logo: nflLogo(g.home), ml: fmtAm(homeMl), leoPct: hp, score: sb ? sb.homeScore : null },
+          boxes: [
+            { label: "THE LINE", value: favLineText, sub: totalLine != null ? ("O/U " + totalLine) : "Market line" },
+            { label: "LEO LINE", value: leoLineText, sub: "Leo projection" },
+            { label: "STATUS", value: statusVal, sub: gProps.length ? (gProps.length + " official prop" + (gProps.length === 1 ? "" : "s")) : ("Week " + (g.week || "")) }
+          ],
+          officialCallSummary: offSummary,
+          props: gProps,
+          matchupUrl: urlPath
+        };
+        const lane = state === "in" ? "live" : "upcoming";
+        const basePrio = state === "in"
+          ? (gProps.length ? 98 : offSummary ? 91 : 82)
+          : (offSummary ? 79 : mktDisagree ? 75 : gProps.length ? 71 : (Math.max(ap, hp) >= 65 ? 60 : 50)) - (dt > today ? 6 : 0);
+        const sig = state === "in" ? ("live-" + (sb && sb.clock ? sb.clock.replace(/[^a-z0-9]/gi, "").slice(0, 8) : "now")) : "pre";
+        items.push({
+          id: "nfl-game-" + g.game_id,
+          dedupKey: "nfl|" + dt + "|game|" + g.game_id + "|" + sig,
+          lane, priority: basePrio,
+          sport: "nfl", date: dt, kind: "game",
+          badgeText: state === "in" ? "LIVE NFL GAME" : offSummary ? "OFFICIAL NFL CALL" : mktDisagree ? "NFL UPSET WATCH" : "NFL HYPE",
+          title: aNick + " at " + hNick + " (" + dtShort + ")",
+          meta: state === "in" ? ((sb.awayScore ?? 0) + "-" + (sb.homeScore ?? 0) + " · " + (sb.clock || "Live")) : (fmtNflKick(g.kickoff) + " · Leo " + (ap >= hp ? aNick + " " + ap + "%" : hNick + " " + hp + "%")),
+          filename: "leo-nfl-" + g.away.toLowerCase() + "-" + g.home.toLowerCase() + "-" + dt + ".png",
+          payload,
+          replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: urlPath, date: dt }),
+          reply: makeReply("Full NFL matchup breakdown, referee crew, and projections:", urlPath, dt)
+        });
+      }
+    }
+
+    // Sort highest priority first and cap upcoming hype cards cleanly at top 14 overall
+    items.sort((a, b) => b.priority - a.priority || a.date.localeCompare(b.date));
+    const topItems = items.slice(0, 14);
+
+    // Precompute tweet variants + render genuine 2x Retina Website PNGs via LeoCardShare
+    for (const item of topItems) {
+      const fn = item.kind === "board" ? LeoCardShare.buildPropBoardTweet : LeoCardShare.buildTweetText;
+      item.variants = {
+        timeline: fn(item.payload, "timeline"),
+        debate: fn(item.payload, "debate"),
+        clean: fn(item.payload, "clean")
+      };
+      item.tweet = item.variants.timeline;
+      item.xlen = LeoCardShare.xLen(item.tweet);
+    }
+
+    ALL_ITEMS = topItems;
+    renderFeedUi();
+
+    // Render all website PNGs in parallel so every card & window.__LEO_LIVE_FEED has real website PNGs
+    await Promise.all(topItems.map(async (item, idx) => {
+      try {
+        const blob = item.kind === "board"
+          ? await LeoCardShare.renderPropBoardPng(item.payload)
+          : await LeoCardShare.renderCardPng(item.payload);
+        item.blob = blob;
+        item.objectUrl = URL.createObjectURL(blob);
+        item.dataUrl = await blobToDataUrl(blob);
+        const img = document.querySelector('[data-xl-img="' + idx + '"]');
+        const ld = document.querySelector('[data-xl-load="' + idx + '"]');
+        if (img) { img.src = item.objectUrl; img.style.display = "block"; }
+        if (ld) ld.style.display = "none";
+      } catch (err) {
+        const ld = document.querySelector('[data-xl-load="' + idx + '"]');
+        if (ld) ld.textContent = "Card render error: " + err.message;
+      }
+    }));
+
+    const liveN = topItems.filter(x => x.lane === "live").length;
+    const finalN = topItems.filter(x => x.lane === "final").length;
+    const upN = topItems.filter(x => x.lane === "upcoming").length;
+    pillsEl.innerHTML =
+      '<span class="xl-pill live"><span class="xl-dot"></span>' + liveN + ' Live Now</span>' +
+      '<span class="xl-pill final">' + finalN + ' Final Recaps</span>' +
+      '<span class="xl-pill up">' + upN + ' Upcoming Hype</span>' +
+      '<span class="xl-pill">Updated ' + esc(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + '</span>';
+    statusEl.style.display = topItems.length ? "none" : "block";
+    if (!topItems.length) statusEl.textContent = "No active NBA or NFL games found for this window.";
+
+    const exportFeed = {
+      ready: true,
+      generated_at: new Date().toISOString(),
+      live_count: liveN,
+      final_count: finalN,
+      upcoming_count: upN,
+      items: topItems.map((x, idx) => ({
+        index: idx,
+        id: x.id,
+        dedupKey: x.dedupKey,
+        lane: x.lane,
+        priority: x.priority,
+        sport: x.sport,
+        date: x.date,
+        kind: x.kind,
+        badge: x.badgeText,
+        title: x.title,
+        meta: x.meta,
+        tweet: x.tweet,
+        variants: x.variants,
+        xlen: x.xlen,
+        reply: x.reply,
+        replyUrl: x.replyUrl,
+        filename: x.filename,
+        hasImage: !!x.dataUrl
+      }))
+    };
+    window.__LEO_LIVE_FEED = Object.assign({}, exportFeed, {
+      getPngDataUrl: idx => (topItems[idx] && topItems[idx].dataUrl) || null,
+      getPngBlob: idx => (topItems[idx] && topItems[idx].blob) || null
+    });
+    document.getElementById("xl-feed-json").textContent = JSON.stringify(exportFeed);
+  }
+
+  function renderFeedUi() {
+    const gridEl = document.getElementById("xl-grid");
+    const visible = ALL_ITEMS.map((item, idx) => ({ item, idx }))
+      .filter(x => ACTIVE_LANE === "all" || x.item.lane === ACTIVE_LANE);
+    if (!visible.length) {
+      gridEl.innerHTML = '<div class="xl-status" style="grid-column:1/-1">No cards in this lane right now. Switch to All to see upcoming hype cards.</div>';
+      return;
+    }
+    gridEl.innerHTML = visible.map(({ item, idx }) => {
+      const len = LeoCardShare.xLen(item.tweet);
+      return '<article class="xl-card lane-' + item.lane + '" data-xl-card="' + idx + '" data-dedup="' + esc(item.dedupKey) + '">' +
+        '<div class="xl-card-head">' +
+          '<div><span class="xl-badge ' + item.lane + '">' + esc(item.badgeText) + '</span>' +
+          '<h2 class="xl-card-title">' + esc(item.title) + '</h2>' +
+          '<div class="xl-card-meta">' + esc(item.meta) + '</div></div>' +
+          '<span class="xl-rank">#' + (idx + 1) + '</span>' +
+        '</div>' +
+        '<div class="xl-img-wrap">' +
+          '<div class="xl-img-loading" data-xl-load="' + idx + '" style="' + (item.objectUrl ? 'display:none' : '') + '">Rendering 2&times; Retina website card&hellip;</div>' +
+          '<img data-xl-img="' + idx + '" src="' + (item.objectUrl || '') + '" alt="' + esc(item.title) + '" style="' + (item.objectUrl ? 'display:block' : 'display:none') + '">' +
+        '</div>' +
+        '<div>' +
+          '<div class="xl-box-label">' +
+            '<span class="lbl">Main Post (Zero Links)</span>' +
+            '<div class="lcs-styles">' +
+              '<button type="button" class="lcs-style-btn active" data-st="timeline" data-idx="' + idx + '">&#x1F525; Hook</button>' +
+              '<button type="button" class="lcs-style-btn" data-st="debate" data-idx="' + idx + '">&#x1F4AC; Debate</button>' +
+              '<button type="button" class="lcs-style-btn" data-st="clean" data-idx="' + idx + '">&#x1F4CB; Clean</button>' +
+            '</div>' +
+            '<span class="xl-cnt' + (len > 280 ? ' over' : '') + '" data-xl-cnt="' + idx + '">' + len + ' / 280</span>' +
+          '</div>' +
+          '<textarea class="xl-ta" data-xl-ta="' + idx + '">' + esc(item.tweet) + '</textarea>' +
+        '</div>' +
+        '<div>' +
+          '<div class="xl-box-label"><span class="lbl">First Reply (Link)</span></div>' +
+          '<div class="xl-reply" data-xl-rep="' + idx + '">' + esc(item.reply) + '</div>' +
+        '</div>' +
+        '<div class="xl-actions">' +
+          '<button type="button" class="xl-btn primary" data-act="download" data-idx="' + idx + '">Download Website PNG</button>' +
+          '<button type="button" class="xl-btn gold" data-act="open-x" data-idx="' + idx + '">Open X with Text &rarr;</button>' +
+          '<button type="button" class="xl-btn" data-act="copy-text" data-idx="' + idx + '">Copy Main Post</button>' +
+          '<button type="button" class="xl-btn" data-act="copy-reply" data-idx="' + idx + '">Copy First Reply</button>' +
+        '</div>' +
+        '<div class="xl-toast" data-xl-toast="' + idx + '"></div>' +
+      '</article>';
+    }).join("");
+  }
+
+  document.getElementById("xl-grid").addEventListener("input", e => {
+    const ta = e.target.closest("[data-xl-ta]");
+    if (!ta) return;
+    const idx = ta.dataset.xlTa;
+    const n = LeoCardShare.xLen(ta.value);
+    const cnt = document.querySelector('[data-xl-cnt="' + idx + '"]');
+    if (cnt) { cnt.textContent = n + " / 280"; cnt.className = "xl-cnt" + (n > 280 ? " over" : ""); }
+  });
+
+  document.getElementById("xl-grid").addEventListener("click", async e => {
+    const stBtn = e.target.closest("[data-st]");
+    if (stBtn) {
+      const idx = Number(stBtn.dataset.idx), st = stBtn.dataset.st;
+      const item = ALL_ITEMS[idx];
+      if (!item || !item.variants[st]) return;
+      const card = stBtn.closest(".xl-card");
+      card.querySelectorAll("[data-st]").forEach(b => b.classList.toggle("active", b === stBtn));
+      const ta = card.querySelector("[data-xl-ta]");
+      ta.value = item.variants[st];
+      item.tweet = ta.value;
+      const n = LeoCardShare.xLen(ta.value);
+      const cnt = card.querySelector("[data-xl-cnt]");
+      cnt.textContent = n + " / 280"; cnt.className = "xl-cnt" + (n > 280 ? " over" : "");
+      return;
+    }
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.idx), act = btn.dataset.act;
+    const item = ALL_ITEMS[idx];
+    if (!item) return;
+    const card = btn.closest(".xl-card");
+    const ta = card.querySelector("[data-xl-ta]");
+    const toast = card.querySelector("[data-xl-toast]");
+    const show = msg => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 3500); };
+
+    if (act === "download" && item.objectUrl) {
+      const a = document.createElement("a");
+      a.href = item.objectUrl;
+      a.download = item.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      show("Saved " + item.filename);
+    } else if (act === "copy-text") {
+      try { await navigator.clipboard.writeText(ta.value.trim()); show("Main post copied."); } catch (_) {}
+    } else if (act === "copy-reply") {
+      try { await navigator.clipboard.writeText(item.reply); show("First reply copied."); } catch (_) {}
+    } else if (act === "open-x") {
+      if (item.blob && navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== "undefined") {
+        try { await navigator.clipboard.write([new ClipboardItem({ "image/png": item.blob })]); } catch (_) {}
+      }
+      window.open("https://x.com/intent/post?text=" + encodeURIComponent(ta.value.trim()), "_blank", "noopener,noreferrer");
+      show("Opened X composer (card image copied to clipboard if supported).");
+    }
+  });
+
+  document.querySelectorAll(".xl-filter[data-lane]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      ACTIVE_LANE = btn.dataset.lane;
+      document.querySelectorAll(".xl-filter[data-lane]").forEach(b => b.classList.toggle("active", b === btn));
+      renderFeedUi();
+    });
+  });
+  document.getElementById("xl-refresh").addEventListener("click", buildLiveFeed);
+
+  buildLiveFeed();
+})();
+</script>
+</body>
+</html>
