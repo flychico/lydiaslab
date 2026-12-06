@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-06 (Sun) Week Ahead — Week of Dec 7, 2026
+- Regime chop: SPX 7,297.07 under its 200-day (7,367.26), VIX 21.7 at the Dec 4 close; S&P 14/30 direction none. Floor zone 7,219–7,250 (the Nov 20 → Dec 2 rally's 38.2% and the Oct–Nov drop's 38.2%); ceiling 7,364–7,367 (50% of the drop + 200-day). SPY weekly implied move ±2.1%.
+- Week's events: FOMC Wed Dec 9 (25bp about 95% priced), CPI Thu Dec 10, Nvidia 10-Q due by Dec 9, Broadcom and Adobe Wed after the close.
+- Desk ideas: AMZN Dec 18 $250 P in the entry zone (time exit Wed Dec 9); JPM Dec 18 $315 P waiting for new entries (RICH 1.25); XOM Jan 15 $160 P waiting (RICH 1.25, no cluster); new: HOOD Jan 15 $70 P (trend continuation put, trigger a 15-minute close under $68.90). All four are puts into the Fed and CPI (all-put squeeze risk flagged).
+- On the radar, blocked: TSLA call (no contract passes rule 12.7), DAL put (liquidity), NVDA put (10-Q event), OXY put (under 2 to 1).
+- Docs changed: desk-rules.md v1.6 written formally (section 14) with the Dec 6 monthly review and four proposals awaiting Lynold's OK; play-scorecard, watchlist, themes, fib-curriculum and growth log updated for the Week Ahead.
+- Market Desk page: Week Ahead — Week of Dec 7, 2026 (research/, styled page).
+
 ### 2026-12-04 (Fri) Weekly Coaching — Week of Nov 30–Dec 4, 2026
 - Regime chop: SPX 7,297.07 closed back under its 200-day (7,367.26) and the 50% of the Oct 6 → Nov 20 drop (7,363.59); VIX 19.99; S&P direction none (14-day 7,281 under the 30-day 7,446). Floor 7,250 (38.2%), then 7,081.
 - Desk ideas: AMZN Dec 18 $265 C exited at its stop intraday (−$320); JPM Dec 18 $315 P entered intraday (EXPENSIVE 1.29, flagged as a rule 12.2 slip); AMZN Dec 18 $250 P entered at the close (level failure put under the 2.382, out over $259.42, target $238.32); XOM idea moved to the Jan 15 $160 P (WAITING: EXPENSIVE 1.28). Dec 18 contracts meet the 7-trading-day exit on Wed Dec 9 (FOMC day).
