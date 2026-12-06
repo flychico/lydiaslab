@@ -56,6 +56,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 8:44am ET) — Antigravity · Audit of Claude Overnight GEO/SEO Sprint + Site-Wide Footer & `/tools/` Nav Polish
+- **Audit result (A+):** Verified all 6 overnight commits (`b4d822b5f` → `6b72b7f57`) across desktop (`1280×900`) & mobile (`390×844`) in Playwright (`16/16` pages `0` JS errors, `0px` horizontal overflow, `0` bad JSON-LD, `1` H1 each), `9/9` unit tests passing, `sitemap.xml` clean (`335` URLs, `0` dead, `0` missing), `0` forbidden strings in `llms-full.txt`, `/methodology/`, `/tools/`, and `README.md`, and `/x-live/` Sunday feed live (`14` cards ready, `0` errors).
+- **3 Polish Fixes Shipped (Standing Rule 7):**
+  1. `js/app.js` (`Sport.fromPath()`): Kept exact `/tools/` sport-neutral so NFL/NBA visitors opening the upgraded **Free Sports Betting Calculators** hub no longer get flipped into offseason MLB nav.
+  2. `js/app.js` (`renderFooter()`): Added site-wide footer links to `/methodology/`, `/tools/` (`Calculators`), and `/data-feed/` (`Open Data`), giving `/methodology/` and `/tools/` crawl equity across all 335 pages.
+  3. `scripts/build-llms-full.js` + `llms-full.txt`: Switched `< 50` graded counts from `15 (early)` → `15 of 50` to match the exact standing sample-count wording rule.
+- **Open for Sunday Dec 6:** Request GSC indexing on `/methodology/`, `/tools/`, `/articles/nba-back-to-back-travel-jet-lag-study/`, and the 3 new calculators after ~12:50pm ET quota reset; monitor replies to the 20 outreach emails Lynold sent this morning.
+
 ### 2026-12-06 (Sun, 5:50am ET) — Claude (Leo Manager) · Overnight SEO and AI citation sprint (Lynold's brief, Dec 6 1:41am)
 - **Commits:** `b4d822b5f` robots.txt; `996614782` /llms-full.txt; `c63f856a3` README; `02fc34842` + `0fa2c76ff` Hugging Face card source and NBA graded refresh; `a1e36392e` /methodology/; `6b72b7f57` entity schema, /tools/ hub, study key findings.
 - **robots.txt:** explicit Allow for OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot, Applebot-Extended, Bingbot; `/x-live/` now disallowed for every crawler (it was never in the sitemap; the X auto-poster opens it in a browser, unaffected).

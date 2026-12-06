@@ -82,8 +82,8 @@ const Sport = {
       if (p.startsWith("/mlb/")) return "MLB";
       // MLB guides and articles live at the root as /mlb-<topic>/.
       if (p.startsWith("/mlb-")) return "MLB";
-      // All-sports math calculators live under /tools/ and stay sport-neutral.
-      if (/^\/tools\/(parlay-odds-calculator|kelly-criterion-calculator|implied-probability-converter|hedge-bet-calculator|arbitrage-calculator|hold-calculator)\//.test(p)) return null;
+      // All-sports betting math calculators hub and tools stay sport-neutral.
+      if (p === "/tools/" || /^\/tools\/(parlay-odds-calculator|kelly-criterion-calculator|implied-probability-converter|hedge-bet-calculator|arbitrage-calculator|hold-calculator)\//.test(p)) return null;
       // MLB's own sections live at the root. Treat them as MLB too, or a
       // visitor coming back from NFL got NFL nav on an MLB page and the
       // toggle did nothing. Home, membership and articles stay neutral.
@@ -458,7 +458,7 @@ function renderFooter() {
     // 1-800-GAMBLER moved to a New Jersey operator in Jan 2026; NCPG's national
     // helpline is now 1-800-MY-RESET (1-800-697-3738).
     + "21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738)."
-    + '<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
+    + '<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/methodology/">Methodology</a> &middot; <a href="/tools/">Calculators</a> &middot; <a href="/data-feed/">Open Data</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
   wireAllSignupForms(el);
   scheduleSignupPopup();
 }

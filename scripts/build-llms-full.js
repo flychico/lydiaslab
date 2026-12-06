@@ -81,7 +81,7 @@ push(
 
 // ---------------------------------------------------------------- live records
 push("## 2. Live graded record (official calls, 1 unit flat, misses kept)", "");
-push("Records below are read from the site's grading files at build time. Under 50 graded calls is an early sample and should be quoted as such.", "");
+push("Records below are read from the site's grading files at build time. Samples under 50 graded calls are shown with their exact count out of the 50-call validation bar.", "");
 const rows = [];
 const nflRev = readJson("data/nfl/results-review.json");
 if (nflRev && nflRev.three) {
@@ -104,7 +104,7 @@ const fade = readJson("data/nba/juice-fade/record.json");
 if (fade) rows.push(["NBA heavy juice fades (tracked test)", `since ${fade.since}`, `${fade.won}-${fade.lost}${fade.push ? "-" + fade.push : ""}`, u(fade.units), fade.graded, `${SITE}/nba/results/#juice-fade`]);
 if (rows.length) {
   push("| Market | Window | Record | Units | Graded | Ledger |", "|---|---|---|---|---|---|");
-  rows.forEach(r => push(`| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4]}${r[4] < 50 ? " (early)" : ""} | ${r[5]} |`));
+  rows.forEach(r => push(`| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4] < 50 ? `${r[4]} of 50` : r[4]} | ${r[5]} |`));
   push("");
 }
 
