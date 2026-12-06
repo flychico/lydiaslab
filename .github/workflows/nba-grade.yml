@@ -92,6 +92,7 @@ jobs:
           node scripts/build-game-archives.js nba
           node scripts/build-matchup-pages.js nba || true   # permanent matchup pages (Lynold, 2026-11-25)
           node scripts/build-nba-team-pages.js || true   # team pages (SEO-07); never fails the run
+          node scripts/build-nba-player-pages.js || true   # top 64+ NBA star player prop projection pages
           node scripts/generate-sitemap.js
 
       # Grading waves for the share posts (HO-0076): appends any wave of the graded

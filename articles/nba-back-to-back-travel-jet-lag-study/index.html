@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Back-to-Back, Workload &amp; Timezone Jet-Lag Study (1,268-Game Walk-Forward) | Leo</title>
+<meta name="description" content="Walk-forward study across 1,268 NBA games (2025 to 2027) measuring back-to-back fatigue (-1.97 pts), timezone jet lag (-0.57 pts/zone), starter workload, and fresh blowout-win legs (+0.90 pts).">
+<link rel="canonical" href="https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="NBA Back-to-Back, Workload &amp; Timezone Jet-Lag Study (1,268 Games) | Leo">
+<meta property="og:description" content="How back-to-back fatigue (-1.97 pts), timezone travel (-0.57 pts per zone), and blowout-win rest (+0.90 pts) moved Leo NBA v3 across 1,268 walk-forward games.">
+<meta property="og:url" content="https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NBA Back-to-Back &amp; Jet-Lag Study (1,268 Games) | Leo"><meta name="twitter:description" content="Walk-forward study measuring NBA back-to-back fatigue (-1.97 pts), timezone travel (-0.57 pts/zone), and starter workload without using sportsbook lines as inputs."><meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "NBA Back-to-Back, Workload and Timezone Jet-Lag Study (1,268-Game Walk-Forward Backtest)",
+      "description": "Empirical walk-forward analysis of back-to-back fatigue, timezone jet lag, 4-day starter workload, and blowout-win rest across 1,268 NBA games using Leo's zero-line ridge model.",
+      "url": "https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "author": { "@type": "Organization", "name": "Leo by New Dawn Horizon", "url": "https://ndhorizon.com/" },
+      "publisher": { "@type": "Organization", "name": "New Dawn Horizon", "url": "https://ndhorizon.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ndhorizon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Research Studies", "item": "https://ndhorizon.com/articles/" },
+        { "@type": "ListItem", "position": 3, "name": "NBA Back-to-Back & Jet-Lag Study", "item": "https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many points is an NBA back-to-back worth against the spread?",
+          "acceptedAnswer": { "@type": "Answer", "text": "In Leo's ridge regression trained on 2024 to 2026 NBA regular seasons (leo-nba-v3, zero sportsbook line inputs), playing on the second night of a back-to-back carries a -1.97 point penalty on expected margin, before adding heavy starter minutes (-0.22) and 4-day condensed schedule workload (-0.22)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does crossing timezones measurably affect NBA game margins?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. In Leo's walk-forward training data, each timezone crossed between a team's previous arena and its next game carries a -0.57 point margin penalty, equating to roughly -1.7 points on a three-timezone coast-to-coast shift." }
+        },
+        {
+          "@type": "Question",
+          "name": "Were the 1,268 walk-forward games published live at the time?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Leo began publishing live NBA predictions in October 2026 and switched to leo-nba-v3 on December 3, 2026. The 1,268-game comparison in this study is an out-of-sample walk-forward backtest across the 2025-26 and early 2026-27 seasons using strict pre-tip data." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.study{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+.bc{font-size:.8rem;color:var(--text-dim);margin:0 0 8px}
+.bc a{color:var(--accent2);font-weight:700;text-decoration:none}
+.study h1{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2rem,4.2vw,2.85rem);line-height:1.08;color:var(--accent2);margin:6px 0 10px}
+.study .lede{font-size:1.03rem;line-height:1.62;color:#3B362E;margin:0 0 20px}
+.study h2{font-family:'EB Garamond',Georgia,serif;font-size:1.65rem;color:var(--accent2);margin:30px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.study h3{font-size:1.05rem;color:var(--accent2);margin:18px 0 6px}
+.study p,.study li{font-size:.95rem;line-height:1.66;color:#2E2A24}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+@media(max-width:720px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;margin-bottom:4px}
+.kpi .v{font-family:'EB Garamond',Georgia,serif;font-size:1.7rem;font-weight:700;color:#fff;line-height:1.08}
+.kpi .s{font-size:.74rem;color:rgba(245,240,232,.78);margin-top:4px}
+.tbl-wrap{overflow-x:auto;margin:14px 0 20px;background:#FFFDF9;border:1px solid #E5DEC9;border-radius:14px}
+.study table{width:100%;border-collapse:collapse;font-size:.88rem}
+.study th,.study td{padding:10px 12px;border-bottom:1px solid #ECE6D8;text-align:left;white-space:nowrap}
+.study th{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6E6659;background:#F8F4EC}
+.study td.win{color:#1F6E43;font-weight:800}
+.study td.loss{color:#A63A2E;font-weight:800}
+.callout{background:#F8F4EC;border:1px solid #E5DEC9;border-left:4px solid #C9A84C;border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.92rem;line-height:1.6}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="study">
+  <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/articles/">Research Studies</a> &rsaquo; NBA Back-to-Back &amp; Jet-Lag Study</div>
+  <p style="font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin:0">Empirical Walk-Forward Study &middot; 1,268 NBA Games &middot; Zero Market Inputs</p>
+  <h1>NBA Back-to-Back Fatigue, Starter Workload &amp; Timezone Jet Lag</h1>
+  <p class="lede">Every NBA schedule contains hidden physical drag that raw season net rating misses: back-to-back travel, heavy starter minutes the night before, multi-timezone shifts, and teams arriving fresh off a fourth-quarter blowout rest. We tested these schedule-fatigue signals in a strict walk-forward ridge model (<code>leo-nba-v3</code>) across 1,268 out-of-sample games without ever feeding a single market line into the equations.</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">Back-to-Back Penalty</div><div class="v">-1.97 pts</div><div class="s">Ridge margin coef (2024 to 2026)</div></div>
+    <div class="kpi"><div class="l">Timezone Jet Lag</div><div class="v">-0.57 pts</div><div class="s">Per timezone crossed (-1.71 coast-to-coast)</div></div>
+    <div class="kpi"><div class="l">Blowout Fresh Legs</div><div class="v">+0.90 pts</div><div class="s">Coming off a 16+ point win</div></div>
+    <div class="kpi"><div class="l">Walk-Forward Sample</div><div class="v">1,268</div><div class="s">OOS games (v3 live from Dec 3, 2026)</div></div>
+  </div>
+
+  <h2>1. Why Simple Back-to-Back Flags Are Not Enough</h2>
+  <p>Most public NBA power ratings treat every back-to-back identically, applying a flat binary deduction. In practice, two back-to-backs can impose very different physical costs depending on starter minutes, recent four-day game density, and circadian travel direction.</p>
+  <p>When we rebuilt Leo's NBA margin model (<code>leo-nba-v3</code>, ridge penalty <code>&lambda; = 20</code>, trained on the 2024 to 2026 regular seasons), we decomposed schedule stress into five independent, strictly pre-game variables alongside team strength and active rotation BPM:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Model Feature (<code>leo-nba-v3</code>)</th>
+          <th>Learned Coefficient</th>
+          <th>Plain-English Interpretation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Home Court Intercept</strong></td><td class="win">+1.55 pts</td><td>Baseline home-court margin with equal rosters and equal rest</td></tr>
+        <tr><td><strong>Back-to-Back Flag (<code>b2b_d</code>)</strong></td><td class="loss">-1.97 pts</td><td>Playing on zero days rest compared to a rested opponent</td></tr>
+        <tr><td><strong>Timezone Shift (<code>tz_d</code>)</strong></td><td class="loss">-0.57 pts</td><td>Per timezone crossed from previous arena (-1.71 pts on a 3-zone trip)</td></tr>
+        <tr><td><strong>Heavy B2B Minutes (<code>heavy_b2b_d</code>)</strong></td><td class="loss">-0.22 pts</td><td>Additional drag when core starters logged heavy minutes on night one</td></tr>
+        <tr><td><strong>4-Day Schedule Load (<code>load4d_d</code>)</strong></td><td class="loss">-0.22 pts</td><td>Cumulative workload density across the previous four calendar days</td></tr>
+        <tr><td><strong>Blowout-Win Fresh Legs (<code>blowW_d</code>)</strong></td><td class="win">+0.90 pts</td><td>Boost when a team enters off a 16+ point win where starters sat Q4</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Zero-line discipline:</strong> Market spreads and moneylines never enter Leo's feature matrix. Every coefficient above is learned purely from box-score outcomes, schedule coordinates, rotation minutes, and injury reports so any edge over closing lines is genuinely independent.
+  </div>
+
+  <h2>2. 1,268-Game Walk-Forward Backtest (v2.1 Baseline vs. v3 Schedule Model)</h2>
+  <p>Leo began publishing live NBA picks in October 2026 and deployed <code>leo-nba-v3</code> live on <strong>December 3, 2026</strong>. The table below reports the out-of-sample walk-forward backtest across 1,268 regular-season games from 2025-26 and early 2026-27 (not live published calls), comparing the earlier <code>v2.1</code> baseline against <code>v3</code> under identical pre-tip rules:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Walk-Forward Variant (1,268 OOS Games)</th>
+          <th>Winner %</th>
+          <th>Brier Score</th>
+          <th>ML Edge &ge;3% (Units / ROI)</th>
+          <th>ML Edge &ge;5% (Units / ROI)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Market Closing Line Benchmark</strong></td>
+          <td>69.2%</td>
+          <td>0.1962</td>
+          <td>Baseline</td>
+          <td>Baseline</td>
+        </tr>
+        <tr>
+          <td><strong>v2.1 Baseline (Live-Like Injuries)</strong></td>
+          <td>69.3%</td>
+          <td>0.2012</td>
+          <td>297 bets &middot; +1.28u (+0.4%)</td>
+          <td>226 bets &middot; +1.76u (+0.8%)</td>
+        </tr>
+        <tr>
+          <td><strong>v3 Schedule &amp; Rotation (Live-Like)</strong></td>
+          <td class="win">70.0%</td>
+          <td class="win">0.2004</td>
+          <td class="win">288 bets &middot; +12.20u (+4.2%)</td>
+          <td class="win">209 bets &middot; +23.49u (+11.2%)</td>
+        </tr>
+        <tr>
+          <td><strong>v3 Schedule &amp; Rotation (Exact Outs)</strong></td>
+          <td class="win">70.1%</td>
+          <td class="win">0.1975</td>
+          <td class="win">217 bets &middot; +19.16u (+8.8%)</td>
+          <td class="win">144 bets &middot; +17.03u (+11.8%)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>On 213 live 2026-27 games replayed with actual pre-tip injury reports, <code>leo-nba-v3</code> reduced mean absolute margin error from <strong>11.073 to 10.844 points</strong> (closing 60% of the gap to closing market spreads at 10.692) and improved Brier score from <strong>0.2129 to 0.2072</strong>.</p>
+
+  <h2>3. Probability Calibration Audit (1,268 Walk-Forward Games)</h2>
+  <p>A margin model only produces reliable expected value if its win probabilities are well calibrated. Across all 1,268 walk-forward games, Leo's predicted win rates tracked realized outcomes closely across every confidence tier:</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Predicted Win Probability Bucket</th><th>Games</th><th>Average Stated Prob</th><th>Actual Win Rate</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>50% to 60%</strong></td><td>405</td><td>54.8%</td><td class="win">57.8%</td></tr>
+        <tr><td><strong>60% to 70%</strong></td><td>367</td><td>64.8%</td><td class="win">68.7%</td></tr>
+        <tr><td><strong>70% to 100%</strong></td><td>496</td><td>80.2%</td><td class="win">81.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Early Live 2026-27 Schedule Reality Check</h2>
+  <p>Across the first 248 graded games of the live 2026-27 NBA season in <a href="/data-feed/" style="color:var(--accent2);font-weight:700">Leo's public CSV ledger</a>, road teams playing on the second night of a back-to-back against a rested home opponent (<code>n = 28</code>) have lost by an average of <strong>8.04 points</strong> (home teams 64.3% straight up, 15-13 against the spread). Conversely, small-sample variance remains loud: home teams coming off a 16+ point blowout win (<code>n = 25</code>) have won 56.0% straight up but covered just 6-19 against inflated market numbers. That is why Leo combines all ten factors in one regularized equation rather than chasing single-angle trends.</p>
+
+  <h2>5. Open Data &amp; Live Tracking</h2>
+  <p>Every pre-tip NBA probability, spread, and graded result is archived openly under CC BY 4.0 on <a href="/data-feed/" style="color:var(--accent2);font-weight:700">ndhorizon.com/data-feed/</a>, <a href="https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026" style="color:var(--accent2);font-weight:700" rel="noopener">Kaggle</a>, and <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026" style="color:var(--accent2);font-weight:700" rel="noopener">Hugging Face</a>. You can also explore tonight's live <a href="/nba/previews/" style="color:var(--accent2);font-weight:700">NBA game predictions</a>, <a href="/nba/tools/player-props/" style="color:var(--accent2);font-weight:700">NBA player prop projections</a>, and our <a href="/nba/results/" style="color:var(--accent2);font-weight:700">graded NBA results ledger</a>.</p>
+
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:28px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; Before Tipoff</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15;border:0;padding:0">Get Leo&rsquo;s Free NBA &amp; NFL Card</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official NBA moneyline picks, player prop calls, and schedule-fatigue reads sent before tipoff, with every result graded in public.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">Explore live tools: <a href="/nba/tools/player-props/" style="color:#E4C878;font-weight:700">NBA Player Props</a> &middot; <a href="/nba/players/" style="color:#E4C878;font-weight:700">NBA Player Projections</a> &middot; <a href="/nba/results/" style="color:#E4C878;font-weight:700">Graded NBA Ledger</a></p></section><!--/leo-guide-cta-->
+
+  <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Historical walk-forward backtests do not guarantee future results. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/nba/results/"); renderFooter();</script>
+</body>
+</html>

@@ -1,0 +1,705 @@
+#!/usr/bin/env node
+/*
+  Build static SEO player prop projection pages for the top 64+ NBA stars at
+  /nba/players/<slug>/ plus data/nba/player-pages-index.json.
+
+  Reads only local repo files (zero network calls):
+    - data/nba/player-log.json   (season averages & full game logs)
+    - data/nba/props-today.json  (today's Leo PTS/REB/AST/PRA projections & lines)
+    - data/nba/schedule.json     (full team names & next scheduled game)
+
+  Display only: changes no model numbers, names no sportsbooks, and preserves
+  previously generated player slugs while those players remain active in
+  player-log.json so indexed URLs do not churn into 404s.
+
+  Usage: node scripts/build-nba-player-pages.js
+*/
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { GA_HEAD } = require("./lib/ga");
+const URLS = require("./lib/nba-urls");
+
+const ROOT = path.resolve(__dirname, "..");
+const DATA_DIR = path.join(ROOT, "data", "nba");
+const PLAYERS_DIR = path.join(ROOT, "nba", "players");
+const ORIGIN = "https://ndhorizon.com";
+const TARGET_COUNT = 64;
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+function slugifyPlayer(name) {
+  return String(name || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’.]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(file, "utf8")); }
+  catch (e) { return fallback; }
+}
+
+function fmtAm(am) {
+  if (am == null || !Number.isFinite(+am)) return "N/A";
+  const n = Math.round(+am);
+  return n > 0 ? `+${n}` : String(n);
+}
+
+function probToFairAm(p) {
+  if (!Number.isFinite(p) || p <= 0) return "N/A";
+  if (p >= 1) return "-10000";
+  if (p >= 0.5) return String(Math.round(-100 * p / (1 - p)));
+  return "+" + String(Math.round(100 * (1 - p) / p));
+}
+
+function niceDate(iso) {
+  if (!iso) return "";
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
+    month: "short", day: "numeric", timeZone: "UTC"
+  });
+}
+
+function longDate(iso) {
+  if (!iso) return "";
+  return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", {
+    weekday: "short", month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
+  });
+}
+
+function round1(v) {
+  return Math.round(v * 10) / 10;
+}
+
+function teamSlug(abbr) {
+  return URLS.slugify(URLS.nick(abbr));
+}
+
+function teamLogo(abbr) {
+  return `https://a.espncdn.com/i/teamlogos/nba/500/${String(abbr || "").toLowerCase()}.png`;
+}
+
+function loadSchedule(todayIso) {
+  const sched = readJson(path.join(DATA_DIR, "schedule.json"), { days: [] });
+  const teamNames = {};
+  const nextGame = {};
+  for (const day of (sched.days || [])) {
+    for (const g of (day.games || [])) {
+      if (g.home && g.home_name) teamNames[g.home] = g.home_name;
+      if (g.away && g.away_name) teamNames[g.away] = g.away_name;
+      if (day.date >= todayIso && !g.final) {
+        if (!nextGame[g.home]) nextGame[g.home] = { date: day.date, opp: g.away, home: true, status: g.status || "" };
+        if (!nextGame[g.away]) nextGame[g.away] = { date: day.date, opp: g.home, home: false, status: g.status || "" };
+      }
+    }
+  }
+  return { teamNames, nextGame };
+}
+
+function thresholdsFor(avg, step, minVal) {
+  const base = Math.max(minVal, Math.floor((avg - step) / step) * step);
+  return [base, base + step, base + step * 2, base + step * 3];
+}
+
+function computeHitRates(playedLogs, idxOrFn, thresholds) {
+  const total = playedLogs.length;
+  const last10 = playedLogs.slice(-10);
+  const last5 = playedLogs.slice(-5);
+  const valOf = typeof idxOrFn === "function" ? idxOrFn : (row => row[idxOrFn]);
+  return thresholds.map(th => {
+    const sHit = playedLogs.filter(r => valOf(r) >= th).length;
+    const l10Hit = last10.filter(r => valOf(r) >= th).length;
+    const l5Hit = last5.filter(r => valOf(r) >= th).length;
+    const sPct = total ? sHit / total : 0;
+    const l10Pct = last10.length ? l10Hit / last10.length : 0;
+    const l5Pct = last5.length ? l5Hit / last5.length : 0;
+    return {
+      threshold: th,
+      sHit, total, sPct,
+      l10Hit, l10N: last10.length, l10Pct,
+      l5Hit, l5N: last5.length, l5Pct,
+      fairAm: probToFairAm(sPct)
+    };
+  });
+}
+
+function existingSlugs() {
+  if (!fs.existsSync(PLAYERS_DIR)) return new Set();
+  const set = new Set();
+  for (const e of fs.readdirSync(PLAYERS_DIR, { withFileTypes: true })) {
+    if (e.isDirectory() && fs.existsSync(path.join(PLAYERS_DIR, e.name, "index.html"))) {
+      set.add(e.name);
+    }
+  }
+  return set;
+}
+
+function selectStars(allPlayers, propsById) {
+  const existing = existingSlugs();
+  const scored = allPlayers
+    .filter(p => p.gp >= 3 && p.name && p.team)
+    .map(p => {
+      const impact = (p.ppg || 0) + 0.55 * (p.rpg || 0) + 0.75 * (p.apg || 0);
+      const sampleMult = p.gp >= 8 ? 1.0 : 0.92;
+      const slug = slugifyPlayer(p.name);
+      return {
+        ...p,
+        slug,
+        pra: round1((p.ppg || 0) + (p.rpg || 0) + (p.apg || 0)),
+        impact: impact * sampleMult,
+        hasToday: propsById.has(String(p.id))
+      };
+    })
+    .sort((a, b) => b.impact - a.impact || b.ppg - a.ppg || a.name.localeCompare(b.name));
+
+  const seenSlugs = new Set();
+  const chosen = [];
+  for (const p of scored) {
+    if (!p.slug || seenSlugs.has(p.slug)) continue;
+    if (chosen.length < TARGET_COUNT || existing.has(p.slug)) {
+      seenSlugs.add(p.slug);
+      chosen.push(p);
+    }
+  }
+  return chosen;
+}
+
+function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCalls, dataThrough, teamNames, nextGame, teammates, topPeers }) {
+  const fullTeam = teamNames[player.team] || URLS.nick(player.team) || player.team;
+  const tSlug = teamSlug(player.team);
+  const tUrl = `/nba/teams/${tSlug}/`;
+  const urlPath = `/nba/players/${player.slug}/`;
+  const fullUrl = ORIGIN + urlPath;
+
+  const playedLogs = (player.log || []).filter(r => r[3] != null && r[2] != null);
+  const last10 = playedLogs.slice(-10).reverse();
+  const l5Delta = round1((player.last5 || 0) - (player.ppg || 0));
+  const l5Trend = l5Delta > 0.3 ? `+${l5Delta} vs season` : l5Delta < -0.3 ? `${l5Delta} vs season` : "Right on season avg";
+
+  const ptsThresholds = thresholdsFor(player.ppg, 5, 10);
+  const rebThresholds = thresholdsFor(player.rpg, 2, 4);
+  const astThresholds = thresholdsFor(player.apg, 2, 2);
+  const praThresholds = thresholdsFor(player.pra, 5, 20);
+
+  const ptsRates = computeHitRates(playedLogs, 3, ptsThresholds);
+  const rebRates = computeHitRates(playedLogs, 4, rebThresholds);
+  const astRates = computeHitRates(playedLogs, 5, astThresholds);
+  const praRates = computeHitRates(playedLogs, r => (r[3] || 0) + (r[4] || 0) + (r[5] || 0), praThresholds);
+
+  // Pick a headline threshold near PPG for FAQ copy
+  const headlinePts = ptsRates[1] || ptsRates[0];
+  const headlinePtsText = headlinePts
+    ? `${player.name} has scored ${headlinePts.threshold}+ points in ${headlinePts.sHit} of ${headlinePts.total} games (${Math.round(headlinePts.sPct * 100)}%) this season, and ${headlinePts.l5Hit} of the last ${headlinePts.l5N} games.`
+    : `${player.name} is averaging ${player.ppg} points per game across ${player.gp} games this season.`;
+
+  // Today's prop projection section
+  let todayHtml = "";
+  let todayFaqAnswer = "";
+  if (propEntry && propEntry.markets) {
+    const oppAbbr = propEntry.opp || "";
+    const oppName = teamNames[oppAbbr] || URLS.nick(oppAbbr) || oppAbbr;
+    const locWord = propEntry.home ? "vs" : "@";
+    const matchupHref = todayGame && todayGame.url && fs.existsSync(path.join(ROOT, todayGame.url.replace(/^\/|\/$/g, ""), "index.html"))
+      ? todayGame.url : "/nba/previews/";
+    const b2bTag = propEntry.b2b
+      ? `<span class="pill warn">Back-to-back game</span>`
+      : `<span class="pill good">Rested</span>`;
+    const statusTag = propEntry.status
+      ? `<span class="pill warn">Injury report: ${esc(propEntry.status)}</span>`
+      : "";
+
+    const mDefs = [
+      ["pts", "Points (PTS)"],
+      ["reb", "Rebounds (REB)"],
+      ["ast", "Assists (AST)"],
+      ["pra", "Pts + Reb + Ast (PRA)"]
+    ];
+
+    const mRows = mDefs.map(([key, label]) => {
+      const m = propEntry.markets[key];
+      if (!m || m.proj == null) return "";
+      const hasLine = m.line != null;
+      const edgeVal = hasLine && m.edge != null ? m.edge : null;
+      const edgeCls = edgeVal == null ? "" : edgeVal > 0.3 ? "pos" : edgeVal < -0.3 ? "neg" : "";
+      const edgeStr = edgeVal == null ? "No line posted" : `${edgeVal > 0 ? "+" : ""}${edgeVal.toFixed(1)}`;
+      const leanStr = edgeVal == null ? "Projection only" : edgeVal > 0.3 ? "Model Over lean" : edgeVal < -0.3 ? "Model Under lean" : "Near market";
+      const oddsStr = hasLine && m.over_odds != null && m.under_odds != null
+        ? `O ${fmtAm(m.over_odds)} / U ${fmtAm(m.under_odds)}`
+        : "Pending";
+      const hitStr = hasLine && m.season_hit != null
+        ? `${Math.round(m.season_hit * 100)}% season`
+        : "N/A";
+      return `<tr>
+        <td><strong>${label}</strong>${m.official_call ? ' <span class="badge pos">Official Call</span>' : ""}</td>
+        <td class="num"><strong>${m.proj.toFixed(1)}</strong></td>
+        <td class="num">${hasLine ? m.line.toFixed(1) : "N/A"}</td>
+        <td class="num ${edgeCls}"><strong>${edgeStr}</strong></td>
+        <td class="num">${m.l5_avg != null ? m.l5_avg.toFixed(1) : "N/A"}</td>
+        <td class="num">${hitStr}</td>
+        <td><span class="small dim">${esc(leanStr)} (${esc(oddsStr)})</span></td>
+      </tr>`;
+    }).filter(Boolean).join("");
+
+    const callBanner = officialCalls.length ? officialCalls.map(c => `
+      <div class="call-banner">
+        <strong>Active Official Leo Prop Call (${esc(todayDate)}):</strong>
+        ${esc(player.name)} <strong>${esc(String(c.side || "").toUpperCase())} ${c.line} ${esc(String(c.market || "").toUpperCase())}</strong>
+        at ${fmtAm(c.price)} (Leo projection: ${c.proj}, model win probability: ${Math.round((c.model_p || 0) * 100)}%).
+      </div>
+    `).join("") : "";
+
+    const ptsM = propEntry.markets.pts || {};
+    const rebM = propEntry.markets.reb || {};
+    const astM = propEntry.markets.ast || {};
+    todayFaqAnswer = `For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsM.proj != null ? ptsM.proj.toFixed(1) : player.ppg} points, ${rebM.proj != null ? rebM.proj.toFixed(1) : player.rpg} rebounds, and ${astM.proj != null ? astM.proj.toFixed(1) : player.apg} assists in ${propEntry.minutes != null ? propEntry.minutes.toFixed(1) : player.mpg} projected minutes. Leo computes projections independently without sportsbook lines as inputs.`;
+
+    todayHtml = `
+      <section class="panel" aria-label="Today's Leo Prop Projections">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" style="margin:0 0 3px">Slate: ${esc(longDate(todayDate))} &middot; Independent Model</p>
+            <h2 style="margin:0">${esc(player.name)} Projections ${locWord} ${esc(oppName)}</h2>
+          </div>
+          <div class="chips">
+            <span class="pill">Proj MIN: ${propEntry.minutes != null ? propEntry.minutes.toFixed(1) : player.mpg}</span>
+            ${b2bTag}
+            ${statusTag}
+          </div>
+        </div>
+        ${callBanner}
+        <p class="small dim" style="margin:0 0 12px">Leo projects points, rebounds, assists, and PRA from player game logs, opponent pace, rest/travel workload, and teammate injury minutes before comparing against posted market lines. <a href="${esc(matchupHref)}">View ${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page &rarr;</a></p>
+        <div class="table-wrap">
+          <table class="p-table">
+            <thead>
+              <tr>
+                <th>Market</th>
+                <th class="num">Leo Proj</th>
+                <th class="num">Market Line</th>
+                <th class="num">Model Diff</th>
+                <th class="num">Last 5 Avg</th>
+                <th class="num">Over Hit %</th>
+                <th>Read &amp; Odds</th>
+              </tr>
+            </thead>
+            <tbody>${mRows}</tbody>
+          </table>
+        </div>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn" href="/nba/tools/player-props/">Open NBA Player Props Workbench &rarr;</a>
+          <a class="btn secondary" href="${esc(matchupHref)}">Full Game Matchup &rarr;</a>
+        </div>
+      </section>`;
+  } else {
+    const ng = nextGame[player.team];
+    const nextLine = ng
+      ? `Next scheduled game: <strong>${esc(player.team)} ${ng.home ? "vs" : "@"} ${esc(teamNames[ng.opp] || ng.opp)}</strong> on <strong>${esc(longDate(ng.date))}</strong>. Live prop projections publish automatically each morning on game day.`
+      : `Live prop projections publish automatically each morning when the ${esc(fullTeam)} are on the NBA slate.`;
+    todayFaqAnswer = `When the ${fullTeam} are on the slate, Leo publishes pre-tip projections for ${player.name} across points, rebounds, assists, and PRA. Season baseline: ${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG (${player.pra} PRA) in ${player.mpg} MPG.${ng ? ` Next scheduled game is ${longDate(ng.date)} ${ng.home ? "vs" : "@"} ${teamNames[ng.opp] || ng.opp}.` : ""}`;
+    todayHtml = `
+      <section class="panel" aria-label="Next Game and Season Baseline">
+        <p class="eyebrow" style="margin:0 0 3px">Off-Day Baseline &middot; Auto-Updates Daily</p>
+        <h2 style="margin:0 0 8px">Next Matchup &amp; Prop Baseline</h2>
+        <p style="margin:0 0 12px">${nextLine}</p>
+        <div class="btn-row">
+          <a class="btn" href="/nba/tools/player-props/">See Tonight&#39;s Active NBA Props &rarr;</a>
+          <a class="btn secondary" href="${esc(tUrl)}">${esc(fullTeam)} Team Page &rarr;</a>
+        </div>
+      </section>`;
+  }
+
+  function renderRateRows(label, rates) {
+    return rates.map(r => `<tr>
+      <td><strong>${r.threshold}+ ${label}</strong></td>
+      <td class="num"><strong>${Math.round(r.sPct * 100)}%</strong> <span class="small dim">(${r.sHit}/${r.total})</span></td>
+      <td class="num">${Math.round(r.l10Pct * 100)}% <span class="small dim">(${r.l10Hit}/${r.l10N})</span></td>
+      <td class="num">${Math.round(r.l5Pct * 100)}% <span class="small dim">(${r.l5Hit}/${r.l5N})</span></td>
+      <td class="num">${esc(r.fairAm)}</td>
+    </tr>`).join("");
+  }
+
+  const logRows = last10.map(r => {
+    const pra = (r[3] || 0) + (r[4] || 0) + (r[5] || 0);
+    return `<tr>
+      <td>${esc(niceDate(r[0]))}</td>
+      <td><strong>${esc(r[1])}</strong></td>
+      <td class="num">${r[2]}</td>
+      <td class="num"><strong>${r[3]}</strong></td>
+      <td class="num">${r[4]}</td>
+      <td class="num">${r[5]}</td>
+      <td class="num"><strong>${pra}</strong></td>
+    </tr>`;
+  }).join("");
+
+  const faqItems = [
+    {
+      q: `What are ${player.name}'s NBA season averages for points, rebounds, and assists?`,
+      a: `Through ${dataThrough}, ${player.name} (${fullTeam}) is averaging ${player.ppg} points, ${player.rpg} rebounds, and ${player.apg} assists (${player.pra} PRA) in ${player.mpg} minutes per game across ${player.gp} games, with a season high of ${player.high} points and a ${player.last5} PPG average over the last five games.`
+    },
+    {
+      q: `What are Leo's ${player.name} player prop projections for today?`,
+      a: todayFaqAnswer
+    },
+    {
+      q: `How often has ${player.name} hit key scoring prop floors this season?`,
+      a: headlinePtsText
+    }
+  ];
+
+  const jsonldProfile = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "dateModified": dataThrough,
+    "mainEntity": {
+      "@type": "Person",
+      "name": player.name,
+      "memberOf": {
+        "@type": "SportsTeam",
+        "name": fullTeam,
+        "sport": "Basketball"
+      },
+      "description": `${player.name} (${fullTeam}) NBA player prop projections, PTS/REB/AST/PRA floor hit rates, and recent game logs on Leo by New Dawn Horizon.`
+    }
+  };
+
+  const jsonldBreadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${ORIGIN}/` },
+      { "@type": "ListItem", "position": 2, "name": "NBA", "item": `${ORIGIN}/nba/previews/` },
+      { "@type": "ListItem", "position": 3, "name": "NBA Players", "item": `${ORIGIN}/nba/players/` },
+      { "@type": "ListItem", "position": 4, "name": player.name, "item": fullUrl }
+    ]
+  };
+
+  const jsonldFaq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqItems.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a }
+    }))
+  };
+
+  const peerLinksHtml = [
+    ...teammates.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(t.team)} &middot; ${t.ppg} PPG</span></a>`),
+    ...topPeers.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(t.team)} &middot; ${t.ppg} PPG</span></a>`)
+  ].join("");
+
+  const title = `${player.name} Player Props, Projections & Game Log (${player.team}) | Leo`;
+  const desc = `${player.name} (${fullTeam}) NBA player prop projections for points, rebounds, assists, and PRA. Season averages (${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG), hit rates, and 10-game log.`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+${GA_HEAD}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(fullUrl)}">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Leo">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(fullUrl)}">
+<meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${ORIGIN}/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/scoreboard.css">
+<script type="application/ld+json">${JSON.stringify(jsonldProfile)}</script>
+<script type="application/ld+json">${JSON.stringify(jsonldBreadcrumbs)}</script>
+<script type="application/ld+json">${JSON.stringify(jsonldFaq)}</script>
+<style>
+.pl-wrap{max-width:1040px;margin:0 auto}
+.crumbs{font-size:.78rem;color:var(--text-dim);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--accent2);text-decoration:none;font-weight:700}
+.crumbs a:hover{text-decoration:underline}
+.pl-hero{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid #C9A84C;border-radius:16px;padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow-sm);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pl-hero-left{display:flex;gap:16px;align-items:center;min-width:0;flex:1 1 320px}
+.pl-logo{width:56px;height:56px;object-fit:contain;flex:none;background:var(--bg-elev);border-radius:12px;padding:6px;border:1px solid var(--border)}
+.pl-hero h1{margin:2px 0 6px;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.12}
+.pl-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.pl-kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 13px}
+.pl-kpi.navy{background:#1A2535;border-color:#1A2535;color:#F5F0E8}
+.pl-kpi .lbl{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A6B1E;margin-bottom:3px}
+.pl-kpi.navy .lbl{color:#E4C878}
+.pl-kpi .val{font-family:'EB Garamond',Georgia,serif;font-size:1.55rem;font-weight:700;line-height:1.1;color:var(--accent2)}
+.pl-kpi.navy .val{color:#fff}
+.pl-kpi .sub{font-size:.72rem;color:var(--text-dim);margin-top:3px}
+.pl-kpi.navy .sub{color:rgba(245,240,232,.78)}
+.panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:20px 22px;margin:0 0 18px;box-shadow:var(--shadow-sm)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:800;background:var(--bg-elev);color:var(--accent2);border:1px solid var(--border)}
+.pill.good{background:#E3F5EA;color:#166534;border-color:#B7E4C7}
+.pill.warn{background:#FEF3D6;color:#7A5D14;border-color:#E7D39E}
+.call-banner{background:#EEF9F1;border:1px solid #B7E4C7;border-left:4px solid #166534;color:#14532D;border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:.88rem}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+table.p-table{width:100%;border-collapse:collapse;font-size:.86rem;margin:0}
+table.p-table th{background:var(--bg-elev);color:var(--text-dim);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:9px 11px;text-align:left;white-space:nowrap}
+table.p-table td{padding:9px 11px;border-top:1px solid var(--border);white-space:nowrap}
+table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:#166534;font-weight:700}
+.neg{color:#991B1B;font-weight:700}
+.rate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.peer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin-top:10px}
+.peer-chip{display:block;padding:10px 12px;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--accent2)}
+.peer-chip:hover{border-color:#C9A84C;background:#FFFDF9}
+.peer-chip strong{display:block;font-size:.86rem}
+.peer-chip span{font-size:.74rem;color:var(--text-dim)}
+.faq-item{padding:12px 0;border-top:1px solid var(--border)}
+.faq-item:first-of-type{border-top:0;padding-top:0}
+.faq-item h3{margin:0 0 5px;font-size:1.02rem}
+.faq-item p{margin:0;font-size:.9rem;line-height:1.55}
+.pl-lead{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:18px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center}
+@media (max-width:860px){.pl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rate-grid{grid-template-columns:1fr}}
+@media (max-width:720px){.pl-lead{grid-template-columns:1fr}}
+@media (max-width:520px){.pl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-hero{padding:16px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="scoreboard-shell pl-wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> &rsaquo;
+    <a href="/nba/previews/">NBA</a> &rsaquo;
+    <a href="/nba/players/">Players</a> &rsaquo;
+    <span>${esc(player.name)}</span>
+  </nav>
+
+  <section class="pl-hero">
+    <div class="pl-hero-left">
+      <img class="pl-logo" src="${esc(teamLogo(player.team))}" alt="${esc(fullTeam)} logo" width="56" height="56" onerror="this.style.visibility='hidden'">
+      <div>
+        <p class="eyebrow" style="margin:0">${esc(fullTeam)} &middot; NBA Player Prop Profile &middot; Through ${esc(niceDate(dataThrough))}</p>
+        <h1>${esc(player.name)} Player Props &amp; Projections</h1>
+        <p class="subtitle" style="margin:0">${player.ppg} PPG &middot; ${player.rpg} RPG &middot; ${player.apg} APG &middot; ${player.pra} PRA across ${player.gp} games (${player.mpg} MPG).</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="/nba/tools/player-props/">All NBA Props &rarr;</a>
+      <a class="btn secondary" href="${esc(tUrl)}">${esc(player.team)} Team Page</a>
+    </div>
+  </section>
+
+  <section class="pl-kpis" aria-label="Season Averages">
+    <div class="pl-kpi navy"><div class="lbl">Points</div><div class="val">${player.ppg}</div><div class="sub">${player.gp} games played</div></div>
+    <div class="pl-kpi"><div class="lbl">Rebounds</div><div class="val">${player.rpg}</div><div class="sub">Season RPG</div></div>
+    <div class="pl-kpi"><div class="lbl">Assists</div><div class="val">${player.apg}</div><div class="sub">Season APG</div></div>
+    <div class="pl-kpi"><div class="lbl">PRA</div><div class="val">${player.pra}</div><div class="sub">Pts + Reb + Ast</div></div>
+    <div class="pl-kpi"><div class="lbl">Last 5 PPG</div><div class="val">${player.last5}</div><div class="sub">${esc(l5Trend)}</div></div>
+    <div class="pl-kpi"><div class="lbl">Season High</div><div class="val">${player.high}</div><div class="sub">${player.mpg} MPG avg</div></div>
+  </section>
+
+  ${todayHtml}
+
+  <div class="rate-grid">
+    <section class="panel" style="margin:0">
+      <h2 style="margin:0 0 6px;font-size:1.15rem">Points Prop Floor Hit Rates</h2>
+      <p class="small dim" style="margin:0 0 10px">Share of games ${esc(player.name)} cleared each scoring threshold, with implied fair odds.</p>
+      <div class="table-wrap">
+        <table class="p-table">
+          <thead><tr><th>Floor</th><th class="num">Season</th><th class="num">Last 10</th><th class="num">Last 5</th><th class="num">Fair Odds</th></tr></thead>
+          <tbody>${renderRateRows("PTS", ptsRates)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" style="margin:0">
+      <h2 style="margin:0 0 6px;font-size:1.15rem">PTS + REB + AST (PRA) Hit Rates</h2>
+      <p class="small dim" style="margin:0 0 10px">Combined box-score production hit rates across the full ${player.gp}-game sample.</p>
+      <div class="table-wrap">
+        <table class="p-table">
+          <thead><tr><th>Floor</th><th class="num">Season</th><th class="num">Last 10</th><th class="num">Last 5</th><th class="num">Fair Odds</th></tr></thead>
+          <tbody>${renderRateRows("PRA", praRates)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" style="margin:0">
+      <h2 style="margin:0 0 6px;font-size:1.15rem">Rebounds Floor Hit Rates</h2>
+      <div class="table-wrap">
+        <table class="p-table">
+          <thead><tr><th>Floor</th><th class="num">Season</th><th class="num">Last 10</th><th class="num">Last 5</th><th class="num">Fair Odds</th></tr></thead>
+          <tbody>${renderRateRows("REB", rebRates)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" style="margin:0">
+      <h2 style="margin:0 0 6px;font-size:1.15rem">Assists Floor Hit Rates</h2>
+      <div class="table-wrap">
+        <table class="p-table">
+          <thead><tr><th>Floor</th><th class="num">Season</th><th class="num">Last 10</th><th class="num">Last 5</th><th class="num">Fair Odds</th></tr></thead>
+          <tbody>${renderRateRows("AST", astRates)}</tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Recent 10-Game Log">
+    <h2 style="margin:0 0 6px">Recent 10-Game Box Score Log</h2>
+    <p class="small dim" style="margin:0 0 12px">Most recent played games through ${esc(niceDate(dataThrough))}. Use the <a href="/no-vig-odds-calculator-guide/">No-Vig Fair Odds Calculator</a> or <a href="/tools/hold-calculator/">Hold Calculator</a> to strip sportsbook margin before comparing prop prices.</p>
+    <div class="table-wrap">
+      <table class="p-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Opp</th>
+            <th class="num">MIN</th>
+            <th class="num">PTS</th>
+            <th class="num">REB</th>
+            <th class="num">AST</th>
+            <th class="num">PRA</th>
+          </tr>
+        </thead>
+        <tbody>${logRows || '<tr><td colspan="7">No played games logged yet.</td></tr>'}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Frequently Asked Questions">
+    <h2 style="margin:0 0 12px">Frequently Asked Questions</h2>
+    ${faqItems.map(item => `<div class="faq-item"><h3>${esc(item.q)}</h3><p>${esc(item.a)}</p></div>`).join("")}
+  </section>
+
+  <section class="panel" aria-label="More NBA Star Player Prop Profiles">
+    <h2 style="margin:0 0 4px;font-size:1.15rem">More NBA Star Prop Profiles &amp; Research</h2>
+    <p class="small dim" style="margin:0">Browse all 490 players on the <a href="/nba/players/">NBA Player Scoring Leaderboard</a>, read the <a href="/articles/nba-back-to-back-travel-jet-lag-study/">NBA Back-to-Back &amp; Jet-Lag Study</a>, or check <a href="/nba/results/">Leo&#39;s graded NBA results</a>.</p>
+    <div class="peer-grid">${peerLinksHtml}</div>
+  </section>
+
+  <section class="pl-lead" aria-label="Free Morning Edge Email">
+    <div>
+      <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free 10 AM ET Delivery</div>
+      <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Tonight&#39;s NBA Prop Cheat Sheet Free</div>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Morning-frozen PTS, REB &amp; AST Official Prop Calls delivered before market lines move.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. Tonight&#39;s NBA Prop Cheat Sheet arrives before tip." style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="hidden" name="bot-field">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
+      <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer">Send Free Card</button>
+    </form>
+  </section>
+
+  <div class="notice warn" style="margin-top:14px">
+    Analysis and statistical projections only, not betting advice. All projections are independent of sportsbook lines and graded publicly with misses included. 21+. If gambling stops being fun, call 1-800-MY-RESET.
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/nba/players/"); renderFooter();</script>
+</body>
+</html>
+`;
+}
+
+function main() {
+  const pl = readJson(path.join(DATA_DIR, "player-log.json"), null);
+  if (!pl || !Array.isArray(pl.players) || !pl.players.length) {
+    console.log("build-nba-player-pages: data/nba/player-log.json missing or empty; skipping.");
+    return;
+  }
+
+  const props = readJson(path.join(DATA_DIR, "props-today.json"), { date: "", players: [], games: [], official_calls: [] });
+  const todayDate = props.date || pl.data_through || new Date().toISOString().slice(0, 10);
+  const { teamNames, nextGame } = loadSchedule(todayDate);
+
+  const propsById = new Map();
+  for (const p of (props.players || [])) propsById.set(String(p.id), p);
+
+  const gamesById = new Map();
+  for (const g of (props.games || [])) gamesById.set(String(g.game_id), g);
+
+  const callsByPlayerId = new Map();
+  for (const c of (props.official_calls || [])) {
+    const k = String(c.player_id);
+    if (!callsByPlayerId.has(k)) callsByPlayerId.set(k, []);
+    callsByPlayerId.get(k).push(c);
+  }
+
+  const stars = selectStars(pl.players, propsById);
+  const byTeam = new Map();
+  for (const s of stars) {
+    if (!byTeam.has(s.team)) byTeam.set(s.team, []);
+    byTeam.get(s.team).push(s);
+  }
+
+  const indexById = {};
+  const indexList = [];
+
+  for (let i = 0; i < stars.length; i++) {
+    const player = stars[i];
+    const propEntry = propsById.get(String(player.id)) || null;
+    const todayGame = propEntry ? (gamesById.get(String(propEntry.game_id)) || null) : null;
+    const officialCalls = callsByPlayerId.get(String(player.id)) || [];
+
+    const teammates = (byTeam.get(player.team) || []).filter(t => t.id !== player.id).slice(0, 3);
+    const teammateIds = new Set([player.id, ...teammates.map(t => t.id)]);
+    const topPeers = stars
+      .filter(s => !teammateIds.has(s.id))
+      .slice(0, Math.max(4, 8 - teammates.length));
+
+    const html = renderPlayerPage({
+      player,
+      propEntry,
+      todayDate,
+      todayGame,
+      officialCalls,
+      dataThrough: pl.data_through || todayDate,
+      teamNames,
+      nextGame,
+      teammates,
+      topPeers
+    });
+
+    const dir = path.join(PLAYERS_DIR, player.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
+
+    const entry = {
+      id: String(player.id),
+      name: player.name,
+      team: player.team,
+      slug: player.slug,
+      url: `/nba/players/${player.slug}/`,
+      ppg: player.ppg,
+      rpg: player.rpg,
+      apg: player.apg,
+      pra: player.pra,
+      has_today: !!propEntry
+    };
+    indexById[entry.id] = entry;
+    indexList.push(entry);
+  }
+
+  const indexPayload = {
+    updated_at: new Date().toISOString(),
+    data_through: pl.data_through || todayDate,
+    slate_date: todayDate,
+    count: indexList.length,
+    by_id: indexById,
+    players: indexList
+  };
+  fs.writeFileSync(path.join(DATA_DIR, "player-pages-index.json"), JSON.stringify(indexPayload, null, 2) + "\n", "utf8");
+
+  const withToday = indexList.filter(p => p.has_today).length;
+  console.log(`build-nba-player-pages: wrote ${indexList.length} player pages (${withToday} with ${todayDate} live prop projections)`);
+}
+
+if (require.main === module) main();
+module.exports = { slugifyPlayer, selectStars, main };
