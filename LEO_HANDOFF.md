@@ -56,6 +56,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 1:30am ET) — Antigravity · NBA Afternoon-Tip Copy Fix (`3:30pm`/`5:00pm ET`) + `18:00 ET` Graded-Card Cutoff Guard
+- **Why (Lynold, 2026-12-05 10:27pm PT):** Spotted on `/nba/scoreboard/` that Sunday's `3:30 PM ET` (Suns @ Rockets) and `5:00 PM ET` (Bucks @ Jazz) early-read cards still displayed hardcoded *"Picks after the 5pm injury report"* text — AND uncovered a real edge case in `nba-publish.yml` where `PREVIEW_BEFORE="17:00"` (`tip < 17:00`) would miss a slate whose earliest game tipped at exactly `5:00 PM ET` (`17:00`).
+- **Changes (Standing Rule 7):**
+  - `scripts/lib/nba-picks.js`: Added `isEarlyTip(g)` (`tip_utc` hour `< 18` ET). For afternoon/matinee tips (e.g. `1:00pm`, `3:30pm`, `5:00pm ET`), `callBox()` now displays **`"Picks before afternoon tip"`** and `pickText()` explains **`"For afternoon tips, Leo Picks lock on the midday graded card before tipoff."`** Evening tips (`6:00pm+ ET`) keep the 5pm ET injury report timing. Also replaced remaining `"vs DK"` strings in `pickText`/`callBox` with `"vs market"`.
+  - `nba/previews/index.html`: Made the early-read banner and empty ML Picks box tip-time-aware when today's slate has an afternoon tip.
+  - `.github/workflows/nba-publish.yml`: Extended `PREVIEW_BEFORE` from `"17:00"` → **`"18:00"`** so `5:00 PM ET` tips are always included in midday graded runs (12:47pm / 2:47pm ET) instead of waiting until 5:47pm ET.
+- **Verification:** Verified `callBox()` & `pickText()` across Sunday Dec 6's `3:30pm`, `5:00pm`, and `6:00pm` ET games; all `9/9` unit test suites + `check-conflict-markers.sh` pass.
+
 ### 2026-12-06 (Sun, 1:26am ET) — Antigravity · SEO Expansion (+68 High-Intent URLs): NBA Jet-Lag Study, 3 New Calculators, 64 Automated NBA Star Player Prop Pages & Reddit Pause Rule
 - **Why (Lynold, 2026-12-05 10:14pm PT):** Approved all 3 high-intent SEO builds AND set a standing rule: **Skip Reddit until further notice** (no Reddit account; avoid flagging/spam risk).
 - **Standing Rule Added (Rule 8):** Logged **Skip Reddit Until Further Notice** in Standing Protocol & Current Live Rules Snapshot — Claude Manager should remove Reddit posts/drops/reply angles from daily briefs & distribution packs until Lynold explicitly re-enables Reddit.

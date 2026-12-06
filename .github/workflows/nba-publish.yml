@@ -104,8 +104,9 @@ jobs:
           if [ -z "$DATE_IN" ] && [ "$NOW_ET" \< "05:00" ]; then echo "overnight props run ($NOW_ET ET)"; echo "early=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ -z "$PREVIEW_BEFORE" ] && [ "$EVENT_NAME" = "schedule" ]; then
             NOW_ET=$(TZ="America/New_York" date +%H:%M)
-            # Delayed morning/afternoon GitHub crons must never preempt the 5:47pm ET Leo runner graded card.
-            if [ "$NOW_ET" \< "17:55" ]; then PREVIEW_BEFORE="17:00"; fi
+            # Delayed morning/afternoon GitHub crons must never preempt the 5:47pm ET Leo runner graded card
+            # unless the slate has a tip before 6:00pm ET (covers 1pm, 3:30pm, and 5:00pm ET matinees).
+            if [ "$NOW_ET" \< "17:55" ]; then PREVIEW_BEFORE="18:00"; fi
           fi
           if [ -z "$PREVIEW_BEFORE" ]; then echo "early=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           PREVIEW_BEFORE="$PREVIEW_BEFORE" node -e '

@@ -164,19 +164,38 @@ function lottoForGame(g) {
 
 const fmtPrice = p => p == null ? "" : (p > 0 ? "+" : "") + p;
 
+/** True when a game tips before 6:00 PM ET (afternoon/matinee slate, e.g. 1:00pm, 3:30pm, 5:00pm ET). */
+function isEarlyTip(g) {
+  const t = g && g.tip_utc ? Date.parse(g.tip_utc) : NaN;
+  if (!Number.isFinite(t)) return false;
+  try {
+    const h = Number(new Date(t).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", hour12: false }));
+    return Number.isFinite(h) && h < 18;
+  } catch (e) { return false; }
+}
+
 /** Card words: { badge, line } or null. Uses the pick frozen on the card, else works it out. */
 function pickText(g) {
   const pk = (g.leo && g.leo.pick !== undefined) ? g.leo.pick : pickForGame(g);
   if (!pk) return null;
-  if (pk.early) return { ok: false, badge: "", line: "Early read: Leo's numbers can still move with the injury report. Leo Picks come with the graded card, after the 5pm ET injury report on game day." };
+  if (pk.early) {
+    const earlyTip = isEarlyTip(g);
+    return {
+      ok: false,
+      badge: "",
+      line: earlyTip
+        ? "Early read: Leo's numbers can still move with the injury report. For afternoon tips, Leo Picks lock on the midday graded card before tipoff."
+        : "Early read: Leo's numbers can still move with the injury report. Leo Picks come with the graded card, after the 5pm ET injury report on game day."
+    };
+  }
   const pct = Math.round(pk.p * 100) + "%";
   const v3 = pk.v3 || isV3Rule(g && g.date);
-  const edgeTxt = pk.edge != null ? `, +${(pk.edge * 100).toFixed(1)}% edge vs DK` : "";
+  const edgeTxt = pk.edge != null ? `, +${(pk.edge * 100).toFixed(1)}% edge vs market` : "";
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
   if (pk.lotto) {
     const pTxt = (pk.p * 100).toFixed(1) + "%";
-    const dkTxt = pk.price != null ? ` vs DK ${(imp(pk.price) * 100).toFixed(1)}% implied` : "";
+    const dkTxt = pk.price != null ? ` vs market ${(imp(pk.price) * 100).toFixed(1)}% implied` : "";
     const eTxt = pk.edge != null ? ` (+${(pk.edge * 100).toFixed(1)}% edge)` : "";
     return { ok: false, lotto: true, badge: `Lotto ${pk.team} ${fmtPrice(pk.price)}`,
       line: `Value Dog / Lotto (not a Leo Pick): ${pk.team} ${fmtPrice(pk.price)} — Leo ${pTxt}${dkTxt}${eTxt}. Tracked separately like parlays.` };
@@ -202,7 +221,7 @@ function callBox(g) {
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
   if (pk && pk.ok) {
-    const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge vs DK` : "Leo Pick, to win";
+    const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge vs market` : "Leo Pick, to win";
     return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
   if (pk && pk.lotto) {
@@ -210,7 +229,7 @@ function callBox(g) {
     return { on: false, lotto: true, value: `Lotto ${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
   let why = lottoRule ? "No +3% edge on Leo's winner (-180..+180)" : v3 ? "No +3% edge in -180..+180" : `Under ${barPct}%, close to the line`;
-  if (pk && pk.early) return { on: false, value: "Early read", sub: "Picks after the 5pm injury report" };
+  if (pk && pk.early) return { on: false, value: "Early read", sub: isEarlyTip(g) ? "Picks before afternoon tip" : "Picks after the 5pm ET report" };
   if (pk && pk.gate) why = "Skipped: key player out";
   else if (pk && pk.held) why = "Skipped: too close to call";
   else if (pk && pk.monday) why = "No Leo Picks on Mondays";
