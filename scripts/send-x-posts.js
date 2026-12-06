@@ -40,6 +40,10 @@ const FROM = "Leo <cards@ndhorizon.com>";
 const PW_DIR = "/tmp/leo-pw";
 
 const hashOf = p => crypto.createHash("sha1").update(JSON.stringify(p.lines || p.text || "")).digest("hex").slice(0, 12);
+// The picks themselves, without prices (Lynold, 2026-12-06: "it's the same fucking play?????" after a Cardinals
+// +174 to +173 move sent an "updated" nuke email). American odds (+173, -117) are stripped; teams, sides and
+// spread lines stay, so a new or dropped pick still sends and a price move never does.
+const sigOf = p => crypto.createHash("sha1").update(JSON.stringify((p.lines || [p.text || ""]).map(l => String(l).replace(/\s?[+-]\d{3,}\b/g, "").replace(/\s+/g, " ").trim()))).digest("hex").slice(0, 12);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // Links shown as clean anchors so Gmail never rewrites the visible address (Lynold copies it into X).
 // Bare ndhorizon.com links become real anchors too, so Gmail never stretches a link into the next line's hashtag (Nov 21).
@@ -210,7 +214,9 @@ function postBy(sport, date, post) {
       const h = post.update_key ? `key:${post.update_key}` : hashOf(post), prev = log.sent[post.id];
       let note = "";
       if (prev) {
-        if (post.kind !== "picks" || prev.hash === h) continue;
+        if (post.kind !== "picks" || prev.hash === h) { if (!post.update_key && !prev.sig) prev.sig = sigOf(post); continue; }
+        // Same picks, only a price moved: not an update. Record the new text so later checks compare against it.
+        if (!post.update_key && prev.sig && prev.sig === sigOf(post)) { prev.hash = h; continue; }
         // A no-pick night's post is never emailed again (Lynold, 2026-12-02: "Why am I getting emails of updated
         // picks and then the email is saying no picks? What exactly is the update here?"): its "Leo likes" list only
         // loses teams as their games start, so nothing about Leo's picks changed. A pick appearing later still sends.
@@ -237,7 +243,7 @@ function postBy(sport, date, post) {
           { filename: `${sport}-${date}-${post.id}.jpg`, content: fs.readFileSync(out).toString("base64") }],
       }, { key: KEY });
       if (res.ok) {
-        log.sent[post.id] = { at: new Date().toISOString(), hash: h, updated: !!note, ...(post.nopick ? { nopick: true } : {}) };
+        log.sent[post.id] = { at: new Date().toISOString(), hash: h, ...(post.update_key ? {} : { sig: sigOf(post) }), updated: !!note, ...(post.nopick ? { nopick: true } : {}) };
         console.log(`sent: ${subject}`);
       } else {
         (log.errors = log.errors || []).push({ at: new Date().toISOString(), id: post.id, status: res.status, name: res.name, message: res.message });

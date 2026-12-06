@@ -162,7 +162,7 @@ function opener(w, l, unit = "NIGHT") {
   if (w === l) return "SPLIT. 📊";
   return "NOT TONIGHT. 📊";
 }
-const WITH_LEO = "Riding or fading? Drop a 🔥 if you're with Leo 👇";
+const WITH_LEO = "With Leo or against? Drop a 🔥 if you're with Leo 👇";
 /** The night's strongest pick as its own post. Label only: graded at 1 unit like every pick. */
 function nukePost({ title, line, link, tags, now, tip, emoji = "", textLine, pages = [] }) {
   return { id: "nuke", pages, kind: "picks", hero: "Leo's nuke", created_at: now, tip_utc: tip || null, header: title, lines: [line], record: "", facts: [], hashtags: tags,
