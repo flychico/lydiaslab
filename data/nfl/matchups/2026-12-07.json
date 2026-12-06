@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": 263,
-    "home_moneyline": -326,
+    "away_moneyline": 265,
+    "home_moneyline": -329,
     "spread_line": 7,
     "total_line": 51.5,
     "away_qb_name": "Dak Prescott",
@@ -1138,27 +1138,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-05T20:58:19.264Z",
+      "captured_at": "2026-12-06T13:49:32.703Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "DAL",
-        "prob": 0.566,
-        "market_prob": 0.265,
-        "price": 263,
+        "prob": 0.589,
+        "market_prob": 0.263,
+        "price": 265,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "DAL",
-            "prob": 0.566,
-            "price": 263,
+            "prob": 0.589,
+            "price": 265,
             "ref_alignment": "neutral",
-            "pass": "DAL 57%, under 60%",
+            "pass": "DAL 59%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": -6.1,
+            "gap": -6.8,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
@@ -1176,15 +1176,15 @@
         "proj_total": 48.8,
         "total_line": 51.5,
         "total_side": null,
-        "proj_spread": 0.4,
+        "proj_spread": -0.3,
         "spread_line": 7,
         "spread_side": null,
-        "exp_margin": 0.4,
+        "exp_margin": -0.3,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.434,
-            "margin": 0.4
+            "home_prob": 0.411,
+            "margin": -0.3
           },
           "elo": {
             "home_prob": 0.785,
@@ -1195,8 +1195,8 @@
             "margin": -0.3
           },
           "ensemble": {
-            "home_prob": 0.57,
-            "margin": 3.3
+            "home_prob": 0.562,
+            "margin": 3.1
           }
         }
       },
@@ -1283,9 +1283,9 @@
           "team": "SEA",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 67,
+          "projection": 77,
           "rate": 4.1,
-          "volume": 14.6,
+          "volume": 16.8,
           "adj": 1.12,
           "games_played": 7
         },
@@ -1294,9 +1294,9 @@
           "team": "SEA",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 65,
+          "projection": 74,
           "rate": 4.1,
-          "volume": 14.1,
+          "volume": 16.2,
           "adj": 1.12,
           "games_played": 4
         },
@@ -1381,58 +1381,72 @@
     "td_props_early": true,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-05T20:58:19.342Z",
+      "captured_at": "2026-12-06T13:49:32.763Z",
       "away": {
         "team": "DAL",
-        "final": false,
-        "listed": [],
-        "practice": [
-          {
-            "player": "Camden Brown",
-            "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Illness"
-          },
+        "final": true,
+        "listed": [
           {
             "player": "Jonathan Mingo",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "KaVontae Turpin",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Toe"
+            "status": "Out",
+            "injury": "Toe",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Jake Ferguson",
             "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee / Ankle"
+            "status": "Out",
+            "injury": "Knee / Ankle",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "TJ Bass",
             "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Tyler Booker",
-            "pos": "G",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "LT Overton",
             "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Shoulder"
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Tyler Booker",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Malachi Lawrence",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Full Participation in Practice"
+          }
+        ],
+        "practice": [
+          {
+            "player": "Camden Brown",
+            "pos": "WR",
+            "practice": "Full Participation in Practice",
+            "injury": "Illness"
           },
           {
             "player": "Quinnen Williams",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ribs"
           },
           {
@@ -1440,12 +1454,6 @@
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Hip / Groin"
-          },
-          {
-            "player": "Malachi Lawrence",
-            "pos": "LB",
-            "practice": "Full Participation in Practice",
-            "injury": "Ankle"
           },
           {
             "player": "Devin Moore",
@@ -1463,15 +1471,38 @@
       },
       "home": {
         "team": "SEA",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Jadarian Price",
             "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Abraham Lucas",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Anthony Bradford",
+            "pos": "G",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Jarran Reed",
+            "pos": "DT",
+            "status": "Out",
+            "injury": "Toe",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Zach Charbonnet",
             "pos": "RB",
@@ -1481,7 +1512,7 @@
           {
             "player": "Cooper Kupp",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Limited Participation in Practice",
             "injury": "Hip"
           },
           {
@@ -1491,33 +1522,15 @@
             "injury": "Not injury related - resting player"
           },
           {
-            "player": "Abraham Lucas",
-            "pos": "T",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Anthony Bradford",
-            "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
             "player": "Quenton Nelson",
             "pos": "G",
             "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
-            "player": "Jarran Reed",
-            "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Toe"
-          },
-          {
             "player": "Leonard Williams",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Stinger"
           },
           {
@@ -1529,7 +1542,7 @@
           {
             "player": "DeMarcus Lawrence",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Shoulder"
           },
           {
@@ -1547,13 +1560,13 @@
           {
             "player": "Ernest Jones",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
             "player": "Uchenna Nwosu",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
@@ -1674,9 +1687,9 @@
           "def_int_rate": 0.006,
           "def_yards_per_play": 6.38,
           "_z": {
-            "qb": 1.1187832298246976,
-            "off": 1.1526127587823014,
-            "def": -1.483999687173397
+            "qb": 1.1187832298246978,
+            "off": 1.1526127587823018,
+            "def": -1.4839996871733967
           }
         },
         "home": {
@@ -1706,7 +1719,7 @@
           "_z": {
             "qb": 0.19146822049866738,
             "off": -0.2065297277795532,
-            "def": 1.3467760399783362
+            "def": 1.346776039978336
           }
         }
       },
