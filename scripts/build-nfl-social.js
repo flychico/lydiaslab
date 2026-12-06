@@ -197,7 +197,7 @@ function tdPicksPost(date, existing) {
   const nickOf = a => TEAMS.nick(a);
   const lines = top.map(p => `${p.player} TD ${fmtPrice(p.price) || `${pct(p.chance)}%`}`);   // the graphic
   const full = top.map(p => `🏈 ${p.player} (${nickOf(p.team)}) Anytime TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} · Leo ${pct(p.chance)}%`);
-  const ask = "Who scores first? Drop a 🔥 if you're riding 👇";
+  const ask = "Who scores first? 🔥 if you're with Leo 👇";
   const link = tdHub(date);
   return { id: "td", kind: "picks", hero: "TD Calls", note: "Official TD calls, 1 unit each", created_at: new Date(NOW()).toISOString(),
     tip_utc: first, header: title, lines, record: "", facts: [], hashtags: [], pages: [], players: top.map(p => `${nickOf(p.team)}: ${p.player}`),

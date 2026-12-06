@@ -360,7 +360,7 @@ function propsText(title, hook, calls, recBit) {
   const mk = c => PROP_MK[c.market] || c.market.toUpperCase();
   const fullHead = recBit ? `🔥 ${recBit} · NBA Props (${dayWithDate(DATE)}) 🏀` : title;
   const shortHead = recBit ? `🔥 ${recBit} · NBA Props ${shortDayDate(DATE)} 🏀` : `NBA Props (${shortDayDate(DATE)}) 🏀`;
-  const cta = "Which one is your favorite? Drop a 🔥 if you're riding 👇";
+  const cta = "Which one is your favorite? 🔥 if you're with Leo 👇";
   const ctaShort = "Which one is your favorite? 👇";
   const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)} · Leo ${c.proj}`);
   const mid = calls.map(c => `🏀 ${c.player} ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)} · Leo ${c.proj}`);

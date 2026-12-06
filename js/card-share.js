@@ -362,13 +362,13 @@
         }
       } else {
         if (mode === "debate") {
-          hook = "\uD83D\uDC40 " + matchupWhen + ": riding or fading Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
+          hook = "\uD83D\uDC40 " + matchupWhen + ": with or against Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
           cta = "Drop your favorite leg below \uD83D\uDC47 Full projections in reply";
-          ctaShort = "Riding or fading? Full card in reply \uD83D\uDC47";
+          ctaShort = "With Leo or against? Full card in reply \uD83D\uDC47";
         } else {
           hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " set for " + matchupWhen + ":";
-          cta = "Which leg is your favorite? Drop a \uD83D\uDD25 if you're riding (live tracker in reply \uD83D\uDC47)";
-          ctaShort = "Riding or fading? Live tracker in reply \uD83D\uDC47";
+          cta = "Which one do you like? \uD83D\uDD25 if you're with Leo (live tracker in reply \uD83D\uDC47)";
+          ctaShort = "With Leo or against? Live tracker in reply \uD83D\uDC47";
         }
       }
 
@@ -428,11 +428,11 @@
     if (d.officialCallSummary && state === "pre") {
       const callClean = expandTeamCodes(d.officialCallSummary, away, home);
       const hook = mode === "debate"
-        ? ("\uD83D\uDC40 " + matchupWhen + ": Leo's official call is " + callClean + ". Riding or fading?")
+        ? ("\uD83D\uDC40 " + matchupWhen + ": Leo's official call is " + callClean + ". With Leo or against?")
         : ("\uD83D\uDEA8 OFFICIAL " + spLbl + " CALL: " + callClean);
       const mid = matchupWhen + (favPct > 0 ? " \u00b7 Leo gives the " + favName + " " + Math.round(favPct) + "% to win." : "");
       const cta = "Who do you have: " + aName + " or " + hName + "? Drop a \uD83D\uDD25 if you're with Leo (full breakdown in reply \uD83D\uDC47)";
-      const ctaShort = "Riding or fading? Full breakdown in reply \uD83D\uDC47";
+      const ctaShort = "With Leo or against? Full breakdown in reply \uD83D\uDC47";
       return fitFirst([
         hook + "\n\n" + mid + "\n\n" + cta,
         hook + "\n\n" + mid + "\n\n" + ctaShort,
@@ -1104,16 +1104,16 @@
       }
     } else if (isFade) {
       head = mode === "debate"
-        ? ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, riding Leo's plus-money side?")
+        ? ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, are you with Leo on the plus-money side?")
         : ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, Leo backs the value:");
       headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forShortDate + ":";
       cta = "Tracked separately from Official Calls. Which plus-money dog do you like? Full board in reply \uD83D\uDC47";
       ctaShort = "Which plus-money fade? Board in reply \uD83D\uDC47";
     } else if (mode === "debate") {
       head = "\uD83D\uDC40 " + kindShort + forDate + (d.recordShort ? (" (Season " + d.recordShort + ")") : "") + ". Which call is your favorite (or fade)?";
-      headShort = "\uD83D\uDC40 Ride or fade " + kindShort + forShortDate + "?";
+      headShort = "\uD83D\uDC40 With Leo or against: " + kindShort + forShortDate + "?";
       cta = "Drop your favorite below \uD83D\uDC47 Full live board in reply";
-      ctaShort = "Ride or fade? Live board in reply \uD83D\uDC47";
+      ctaShort = "With Leo or against? Live board in reply \uD83D\uDC47";
     } else {
       head = d.recordShort
         ? ("\uD83D\uDD25 " + kindShort + forDate + " (" + d.recordShort + "): " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
@@ -1121,7 +1121,7 @@
       headShort = d.recordShort
         ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + forShortDate + ":")
         : (em + " " + kindShort + forShortDate + " (" + calls.length + " calls):");
-      cta = "Which one is your favorite? Drop a \uD83D\uDD25 if you're riding (live board in reply \uD83D\uDC47)";
+      cta = "Which one is your favorite? \uD83D\uDD25 if you're with Leo (live board in reply \uD83D\uDC47)";
       ctaShort = "Which one is your favorite? Board in reply \uD83D\uDC47";
     }
 
