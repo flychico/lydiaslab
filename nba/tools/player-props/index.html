@@ -382,7 +382,10 @@
     <div class="pp-toggles">
       <label><input type="checkbox" id="f-official-only"> Official Calls only</label>
       <label><input type="checkbox" id="f-price-cap"> Better than -135 odds on Leo’s side</label>
-      <span style="color:var(--text-dim);font-size:.8rem;margin-left:auto" id="row-count">97 players</span>
+      <span style="margin-left:auto;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="color:var(--text-dim);font-size:.8rem" id="row-count">97 players</span>
+        <span id="pp-wb-share-slot"></span>
+      </span>
     </div>
 
     <div class="pp-table-wrap">
@@ -2880,8 +2883,9 @@
         </div>
       </div>
       <div class="pp-dr-actions">
+        <button type="button" class="pp-share-btn gold" id="dr-share-x">Share on X</button>
         <button type="button" class="pp-share-btn" id="dr-copy-post">Copy Post</button>
-        <button type="button" class="pp-share-btn gold" id="dr-save-png">Save Card PNG</button>
+        <button type="button" class="pp-share-btn" id="dr-save-png">Save Card PNG</button>
         <button type="button" class="pp-close" id="dr-close" aria-label="Close research drawer">&times;</button>
       </div>
     </div>
@@ -3781,6 +3785,77 @@ renderFooter();
     } else { prompt("Copy this post:", txt); }
   });
   document.getElementById("dr-save-png").addEventListener("click", () => { if (drawer.player) saveSharePng(); });
+  const ppWbSlot = document.getElementById("pp-wb-share-slot");
+  if (ppWbSlot && window.LeoCardShare) {
+    ppWbSlot.innerHTML = LeoCardShare.boardButtonHtml("__leoShareNbaWorkbench", "Share Filtered View on X");
+  }
+  window.__leoShareNbaWorkbench = function(singleCfg) {
+    if (!window.LeoCardShare || !FEED) return;
+    const mk = (singleCfg && singleCfg.mk) || state.market || "pts";
+    const mkU = MK_SHORT[mk] || mk.toUpperCase();
+    const list = singleCfg ? [singleCfg] : (() => {
+      const r = getRows();
+      sortRows(r);
+      return r.slice(0, 5).map(({ p, m }) => ({
+        p, m, mk,
+        side: (m.edge != null && m.edge < 0) ? "under" : "over",
+        line: m.line != null ? m.line : null,
+        odds: sideOdds(m, (m.edge != null && m.edge < 0) ? "under" : "over")
+      }));
+    })();
+    if (!list.length) return;
+    const cards = list.map(item => {
+      const { p, m, side, line, odds } = item;
+      const sideTxt = side === "under" ? "Under" : "Over";
+      const diff = (line != null && m.proj != null) ? (m.proj - line) : null;
+      return {
+        kind: "nba",
+        player: p.player,
+        team: p.team,
+        logo: logo(p.team),
+        marketBadge: mkU,
+        callText: line != null ? `${sideTxt} ${fmt1(line)} ${mkU}` : `Leo ${fmt1(m.proj)} ${mkU}`,
+        price: odds != null ? fmtOdd(odds) : "",
+        subText: `${p.team} ${p.home ? "vs" : "@"} ${p.opp} · Leo ${fmt1(m.proj)}` + (diff != null ? ` (${diff > 0 ? "+" : ""}${diff.toFixed(1)})` : ""),
+        status: "pre",
+        label: "",
+        badgeLabel: m.official_call ? "Official Call" : mkU,
+        statShort: "",
+        meterStat: "",
+        meterRight: "",
+        clock: "",
+        pct: 0
+      };
+    });
+    const tags = [mkU];
+    if (state.officialOnly) tags.push("Official Calls");
+    if (state.priceCap) tags.push("Better than -135");
+    if (state.dir === "over") tags.push("Leo Overs");
+    if (state.dir === "under") tags.push("Leo Unders");
+    if (state.search.trim()) tags.push(state.search.trim());
+    const headline = singleCfg
+      ? `${singleCfg.p.player} ${mkU} Projection`
+      : `${tags.join(" · ")} (${cards.length})`;
+    LeoCardShare.openPropBoard({
+      sport: "nba",
+      boardKind: "props",
+      date: FEED.date || "",
+      whenLabel: "tonight",
+      eyebrow: `LEO NBA ${mkU} PROJECTIONS${FEED.date ? " · " + FEED.date : ""}`,
+      headline,
+      recordShort: "",
+      recordLine: "Zero sportsbook inputs · leo-nbaprop-v2 projections",
+      summary: null,
+      calls: cards,
+      boardUrl: "/nba/tools/player-props/"
+    });
+  };
+  const drShareX = document.getElementById("dr-share-x");
+  if (drShareX) drShareX.addEventListener("click", () => {
+    if (!drawer.player) return;
+    const m = drawer.player.markets[drawer.market] || {};
+    window.__leoShareNbaWorkbench({ p: drawer.player, m, mk: drawer.market, side: drawer.side, line: drawer.line, odds: drawer.odds });
+  });
 
   const bust = "?v=" + Date.now();
   const safeJson = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);

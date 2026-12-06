@@ -245,12 +245,13 @@ ${rows}
 // and copy a social post or download a branded 1200x675 PNG card for any player.
 function researchExplorer(all, games) {
   if (!all.length) return "";
+  const wkNum = (games[0] && games[0].m && games[0].m.week) || "";
   const payload = all.slice().sort((a, b) => b.projection - a.projection || a.player.localeCompare(b.player)).map(p => {
     const st = p.td_stats || {}, m = p.g.m;
     const oppTeam = p.team === m.home ? m.away : m.home;
     return {
       player: p.player, team: p.team, team_nick: TEAMS.nick(p.team), opp: oppTeam, opp_nick: TEAMS.nick(oppTeam),
-      pos: p.position || "", home: p.team === m.home,
+      pos: p.position || "", home: p.team === m.home, date: p.g.date || "",
       game_id: m.game_id, game_slug: m.slug || m.game_id,
       game_label: `${TEAMS.nick(m.away)} at ${TEAMS.nick(m.home)} (${DAY(p.g.date)})`,
       chance: Math.round(p.projection * 1000) / 1000,
@@ -286,8 +287,9 @@ function researchExplorer(all, games) {
       </div>
     </div>
     <div class="td-calc-actions">
+      <button type="button" class="td-share-btn gold" id="td-share-x">Share on X</button>
       <button type="button" class="td-share-btn" id="td-copy-post">Copy Post</button>
-      <button type="button" class="td-share-btn gold" id="td-save-png">Save Card PNG</button>
+      <button type="button" class="td-share-btn" id="td-save-png">Save Card PNG</button>
       <button type="button" class="td-calc-x" id="td-calc-close" aria-label="Close calculator">&times;</button>
     </div>
   </div>
@@ -345,7 +347,10 @@ function researchExplorer(all, games) {
     <label><input type="checkbox" id="td-off-only"> Official Calls only</label>
     ${hasRz ? '<label><input type="checkbox" id="td-rz-only"> High red-zone (1.5+ RZ/g)</label>' : ""}
     ${hasMkt ? '<label><input type="checkbox" id="td-edge-only"> Leo above market price</label>' : ""}
-    <span class="dim small" id="td-res-count" style="margin-left:auto"></span>
+    <span style="margin-left:auto;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="dim small" id="td-res-count"></span>
+      <span id="td-wb-share-slot"></span>
+    </span>
   </div>
 </div>
 <div class="table-wrap"><table class="td-table td-research-tbl">
@@ -643,6 +648,67 @@ document.getElementById("td-copy-post").addEventListener("click",function(){
   }else{prompt("Copy this post:",txt);}
 });
 document.getElementById("td-save-png").addEventListener("click",function(){if(st.selected)saveSharePng(st.selected);});
+function toTdShareCard(p, customOdds){
+  var pr = customOdds != null && Number.isFinite(customOdds) ? customOdds : p.market;
+  var rzTxt = p.rz_pg != null ? (" · " + Number(p.rz_pg).toFixed(1) + " RZ/g") : "";
+  return {
+    kind: "td",
+    player: p.player,
+    team: p.team,
+    logo: "/img/nfl/" + encodeURIComponent(p.team) + ".png",
+    marketBadge: p.pos || "TD",
+    callText: "Anytime TD",
+    price: pr != null ? fmtAm(pr) : p.leo_odds,
+    subText: p.team_nick + " " + (p.home ? "vs" : "at") + " " + p.opp_nick + " · Leo " + Math.round(p.chance * 100) + "%" + rzTxt,
+    status: "pre",
+    label: "",
+    badgeLabel: p.official_call ? "Official Call" : (Math.round(p.chance * 100) + "% Leo"),
+    statShort: "",
+    meterStat: "",
+    meterRight: "",
+    clock: "",
+    pct: Math.round(p.chance * 100)
+  };
+}
+window.__leoShareNflTdWorkbench = function(singlePlayer){
+  if (!window.LeoCardShare) return;
+  var body = document.getElementById("td-res-body");
+  var list = singlePlayer ? [singlePlayer] : ((body && body._shown) || []).slice(0, 5);
+  if (!list.length) return;
+  var tags = [];
+  if (st.offOnly) tags.push("Official TD Calls");
+  if (st.rzOnly) tags.push("High Red-Zone");
+  if (st.edgeOnly) tags.push("Leo Above Market");
+  if (st.pos) tags.push(st.pos);
+  if (st.q.trim()) tags.push(st.q.trim());
+  var customOdds = singlePlayer ? parseFloat((document.getElementById("td-calc-odds") || {}).value) : null;
+  var headline = singlePlayer
+    ? (singlePlayer.player + " Anytime TD (" + Math.round(singlePlayer.chance * 100) + "%)")
+    : (tags.length ? (tags.join(" · ") + " (" + list.length + ")") : ("Week ${wkNum} Anytime TD Board (" + list.length + ")"));
+  LeoCardShare.openPropBoard({
+    sport: "nfl",
+    boardKind: "td",
+    date: (list[0] && list[0].date) || "",
+    whenLabel: "Week ${wkNum}",
+    eyebrow: "LEO NFL ANYTIME TOUCHDOWNS · WEEK ${wkNum}",
+    headline: headline,
+    recordShort: "",
+    recordLine: "Zero sportsbook inputs · leo-nfltd-v3 projections",
+    summary: null,
+    calls: list.map(function(p){ return toTdShareCard(p, singlePlayer ? customOdds : null); }),
+    boardUrl: "/nfl/anytime-touchdowns/"
+  });
+};
+var shareXBtn = document.getElementById("td-share-x");
+if (shareXBtn) shareXBtn.addEventListener("click", function(){ if (st.selected) window.__leoShareNflTdWorkbench(st.selected); });
+function mountTdWbShare(){
+  var slot = document.getElementById("td-wb-share-slot");
+  if (slot && window.LeoCardShare && !slot.firstChild) {
+    slot.innerHTML = LeoCardShare.boardButtonHtml("__leoShareNflTdWorkbench", "Share Filtered View on X");
+  }
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountTdWbShare);
+else setTimeout(mountTdWbShare, 0);
 render();
 })();</script>
 </section>`;

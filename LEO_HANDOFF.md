@@ -56,6 +56,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 9:22am ET) — Antigravity · Cross-Sport Workbench "Share Filtered View on X" & Single-Player Share Parity (NFL, NBA, MLB)
+- **Why (Lynold, 2026-12-06 6:16am PT):** Filtered the Interactive Research Workbench on `/nfl/anytime-touchdowns/` on mobile (`Official Calls only` + `High red-zone`) and had no Share on X button visible for the filtered view (and the EV drawer only had `Copy Post` / `Save Card PNG`).
+- **Shipped across all 4 prop workbenches (Standing Rule 6):**
+  - **NFL Anytime TDs (`scripts/build-nfl-td-page.js`):** Added **`Share Filtered View on X`** right inside `.td-toggles` (shares top 5 currently filtered players with active filter title via `LeoCardShare.openPropBoard()`) + **`Share on X`** inside `#td-ev-calc` for single players.
+  - **NFL WR Receiving Yards (`scripts/build-nfl-rec-page.js`):** Added **`Share Filtered View on X`** in the Full WR1/WR2 Board header + click-any-row 1-tap Share on X modal.
+  - **NBA Player Props (`nba/tools/player-props/index.html`):** Added **`Share Filtered View on X`** in `.pp-toggles` (shares top 5 currently filtered players in active `PTS`/`REB`/`AST`/`PRA` tab) + **`Share on X`** inside the player drawer (`#dr-share-x`).
+  - **MLB Strikeout Projections (`tools/strikeout-projections/index.html`):** Added `/js/card-share.js` + **`Share Board on X`** in `.controls` (Opening Day 2027 ready).
+- **Verified:** Mobile `390×844` Playwright click-through across all 4 pages (`btnVisible: true`, `modalOk: true`, `0` JS errors, `0px` horizontal overflow).
+
 ### 2026-12-06 (Sun, 9:10am ET) — Antigravity · NFL Official TD Calls `-180` Price Cap (`TOP3_CAP_FROM = 2026-12-06`)
 - **Why (Lynold, 2026-12-06 6:06am PT):** Caught `Jahmyr Gibbs Anytime TD (-425)` and `Christian McCaffrey (-230)` getting selected under the uncapped Dec 3 Top-3 TD rule — massive negative-EV chalk (`-9.0%` and `-3.1%` vs market) nobody should ever bet as an official play.
 - **Fix (`scripts/lib/nfl-td-calls.js`, `scripts/build-nfl-td-page.js`, `scripts/test/test-prop-official-calls.js`):**

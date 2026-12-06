@@ -104,6 +104,7 @@ table.lu td:first-child, table.lu td:nth-child(2) { text-align:left; }
       <label for="game-jump">Filter games</label>
       <select id="game-jump" onchange="filterGame(this.value)"><option value="">All games…</option></select>
     </div>
+    <span id="mlb-k-share-slot" style="margin-left:auto;align-self:flex-end"></span>
   </div>
 
   <div class="notice">
@@ -124,8 +125,44 @@ table.lu td:first-child, table.lu td:nth-child(2) { text-align:left; }
   <div id="status"><div class="loading">Projecting strikeouts…</div></div>
   <div id="games"></div>
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script><script>renderNav("/tools/"); renderFooter();</script>
+<footer id="footer"></footer><script src="/js/app.js"></script><script src="/js/card-share.js"></script><script>renderNav("/tools/"); renderFooter();</script>
 <script src="/js/pitcher-matchup-core.js"></script>
+<script>
+(function(){
+  const slot = document.getElementById("mlb-k-share-slot");
+  if (slot && window.LeoCardShare) {
+    slot.innerHTML = LeoCardShare.boardButtonHtml("__leoShareMlbKBoard", "Share Board on X");
+  }
+  window.__leoShareMlbKBoard = function() {
+    if (!window.LeoCardShare) return;
+    const list = Object.values(typeof PROJ !== "undefined" ? PROJ : {})
+      .filter(p => p && p.proj != null)
+      .sort((a, b) => Number(b.proj || 0) - Number(a.proj || 0))
+      .slice(0, 5);
+    if (!list.length) {
+      alert("MLB Strikeout Projections activate on Opening Day 2027 — no starters projected for this date.");
+      return;
+    }
+    const dStr = (document.getElementById("date-pick") || {}).value || "";
+    const cards = list.map(p => ({
+      kind: "mlb", player: p.name || "Starter", team: p.team || "MLB",
+      logo: p.teamId ? ("https://www.mlbstatic.com/team-logos/" + p.teamId + ".svg") : "",
+      marketBadge: "K",
+      callText: Number(p.proj).toFixed(1) + " Projected Ks",
+      price: p.line != null ? ("Line " + p.line) : "",
+      subText: (p.team || "") + (p.opp ? (" vs " + p.opp) : "") + (p.ip ? (" · " + Number(p.ip).toFixed(1) + " IP") : ""),
+      status: "pre", label: "", badgeLabel: "MLB K", statShort: "", meterStat: "", meterRight: "", clock: "", pct: 0
+    }));
+    LeoCardShare.openPropBoard({
+      sport: "mlb", boardKind: "props", date: dStr, whenLabel: dStr || "MLB",
+      eyebrow: "LEO MLB STRIKEOUT PROJECTIONS" + (dStr ? " · " + dStr : ""),
+      headline: "Top Projected Strikeouts (" + cards.length + ")",
+      recordShort: "", recordLine: "Pitch-by-pitch whiff skill & lineup K% · Zero market inputs",
+      summary: null, calls: cards, boardUrl: "/tools/strikeout-projections/"
+    });
+  };
+})();
+</script>
 <script>
 const datePick = document.getElementById("date-pick");
 datePick.value = localISODate(new Date());

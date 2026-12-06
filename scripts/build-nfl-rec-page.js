@@ -375,7 +375,7 @@ ${staticNav("nfl")}
     </form>
   </section>
 
-  <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><a class="wk-link" href="/nfl/results/#rec-picks" style="font-size:.86rem">Graded NFL Results &rarr;</a></h2>
+  <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/results/#rec-picks" style="font-size:.86rem">Graded NFL Results &rarr;</a><span id="rec-wb-share-slot"></span></span></h2>
   <div class="rc-controls">
     <input id="rec-q" type="search" placeholder="Search player, team, or matchup..." aria-label="Search WR receiving yards">
     <select id="rec-depth" aria-label="Filter depth"><option value="">WR1 &amp; WR2</option><option value="WR1">WR1 only</option><option value="WR2">WR2 only</option></select>
@@ -399,6 +399,11 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
 (function(){
   const q=document.getElementById("rec-q"), dp=document.getElementById("rec-depth"), gm=document.getElementById("rec-game");
   const rows=[...document.querySelectorAll("#rec-tbl tbody tr[data-depth]")];
+  const BOARD_ROWS=${JSON.stringify(sortedRows.map(r => ({
+    player: r.player, team: r.team, depth: r.depth, matchup: r.matchup, date: r.date,
+    proj: r.projection, line: r.line, over_price: r.over_price, under_price: r.under_price,
+    official: offKeySet.has(`${r.game_id}|${norm(r.player)}`)
+  })))};
   function filter(){
     const qs=(q.value||"").trim().toLowerCase(), d=dp.value, g=gm.value;
     for(const r of rows){
@@ -408,6 +413,53 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
   }
   [q,dp,gm].forEach(el=>el&&el.addEventListener("input",filter));
   [dp,gm].forEach(el=>el&&el.addEventListener("change",filter));
+
+  const wbShareSlot=document.getElementById("rec-wb-share-slot");
+  if(wbShareSlot && BOARD_ROWS.length && window.LeoCardShare){
+    wbShareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflRecWorkbench","Share Filtered View on X");
+  }
+  function toRecCard(r){
+    const gap=r.line!=null?(r.proj-r.line):null;
+    const side=gap!=null&&gap<0?"Under":"Over";
+    const priceNum=side==="Under"?r.under_price:r.over_price;
+    const fmtOdd=v=>v==null?"":(Number(v)>0?"+"+Math.round(Number(v)):String(Math.round(Number(v))));
+    return {
+      kind:"rec", player:r.player, team:r.team,
+      logo:"/img/nfl/"+encodeURIComponent(r.team)+".png",
+      marketBadge:r.depth||"WR",
+      callText:r.line!=null?(side+" "+r.line+" Rec Yds"):("Leo "+r.proj+" Rec Yds"),
+      price:fmtOdd(priceNum),
+      subText:(r.matchup||r.team)+" · Leo "+r.proj+" yds"+(gap!=null?(" ("+(gap>0?"+":"")+gap.toFixed(1)+" yds)"):""),
+      status:"pre", label:"", badgeLabel:r.official?"Official Call":"Projection",
+      statShort:"", meterStat:"", meterRight:"", clock:"", pct:0
+    };
+  }
+  window.__leoShareNflRecWorkbench=function(singleRow){
+    if(!window.LeoCardShare) return;
+    let pickList=singleRow?[singleRow]:[];
+    if(!pickList.length){
+      rows.forEach((tr,idx)=>{ if(tr.style.display!=="none" && BOARD_ROWS[idx]) pickList.push(BOARD_ROWS[idx]); });
+      pickList=pickList.slice(0,5);
+    }
+    if(!pickList.length) return;
+    const tags=[];
+    if(dp&&dp.value) tags.push(dp.value);
+    if(gm&&gm.value) tags.push(gm.value);
+    if(q&&q.value.trim()) tags.push(q.value.trim());
+    const headline=singleRow?(singleRow.player+" Receiving Yards"):(tags.length?(tags.join(" · ")+" ("+pickList.length+")"):("Top WR Receiving Yards ("+pickList.length+")"));
+    LeoCardShare.openPropBoard({
+      sport:"nfl", boardKind:"rec", date:(pickList[0]&&pickList[0].date)||"",
+      whenLabel:${JSON.stringify(wkLabel)},
+      eyebrow:"NFL WR RECEIVING YARDS · "+${JSON.stringify(wkLabel.toUpperCase())},
+      headline, recordShort:"", recordLine:"Zero sportsbook inputs · leo-nflprop-v3 projections",
+      summary:null, calls:pickList.map(toRecCard), boardUrl:"/nfl/receiving-yards/"
+    });
+  };
+  rows.forEach((tr,idx)=>{
+    tr.style.cursor="pointer";
+    tr.title="Click to share on X";
+    tr.addEventListener("click",e=>{ if(e.target.closest("a")) return; if(BOARD_ROWS[idx]) window.__leoShareNflRecWorkbench(BOARD_ROWS[idx]); });
+  });
 
   const CALLS=${JSON.stringify(officialCalls)};
   const JF_CALLS=${JSON.stringify(juiceFadeCalls)};
