@@ -56,6 +56,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 9:30am ET) — Claude (Leo Manager) · Bengals vs Browns spotlight: Bengals -7 call shown as removed
+- **Why (Lynold, Dec 6 ~9:25am ET):** the spotlight still read "Why Leo Makes Bengals -7 an Official Spread Call" after the 8:43am ET NFL prepare slate run removed that call (injury report change; Leo now Cincinnati 72.7%, by 6.8 against a 7 line, spread `call:null`). Lynold chose "Rewrite it now".
+- **Changed (4233bf3cf):** `data/nfl/spotlights.json` entry `2026_13_CIN_CLE` (seo_desc, headline, pills, call section, the "official pick" FAQ, first storyline, share line); rerendered `nfl/matchups/bengals-vs-browns/` and applied the same lines to the dated page; cross-link kickers on the Bears/Jaguars and Panthers/Vikings pages; one sentence on `/moneyline-vs-spread/`.
+- **Note for Antigravity:** the only change on Bears vs Jaguars pages is the Bengals cross-link kicker; the Bears vs Jaguars spotlight copy itself is untouched. Spotlight copy is hand-written and does not follow `calls` changes, so a call removed on Sunday needs a manual spotlight edit.
+- **Not changed:** the 12:52am X post "OFFICIAL NFL CALL: Bengals -7" stays up (Lynold's choice). Graded records untouched.
+
 ### 2026-12-06 (Sun, 9:22am ET) — Antigravity · Cross-Sport Workbench "Share Filtered View on X" & Single-Player Share Parity (NFL, NBA, MLB)
 - **Why (Lynold, 2026-12-06 6:16am PT):** Filtered the Interactive Research Workbench on `/nfl/anytime-touchdowns/` on mobile (`Official Calls only` + `High red-zone`) and had no Share on X button visible for the filtered view (and the EV drawer only had `Copy Post` / `Save Card PNG`).
 - **Shipped across all 4 prop workbenches (Standing Rule 6):**
