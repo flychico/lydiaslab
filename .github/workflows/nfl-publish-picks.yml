@@ -113,6 +113,7 @@ jobs:
           node scripts/build-nfl-td-page.js || true   # /nfl/anytime-touchdowns/ (Lynold, 2026-11-27)
           node scripts/build-nfl-rec-page.js || true  # /nfl/receiving-yards/ (Lynold, 2026-12-03)
           node scripts/build-nfl-referees-page.js || true  # /nfl/referees/ ATS hub (Lynold, 2026-12-03)
+          node scripts/build-llms-full.js || true   # /llms-full.txt AI citation reference (Lynold, 2026-12-06)
           node scripts/build-matchup-pages.js nfl || true   # permanent matchup pages (Lynold, 2026-11-25)
           node scripts/build-nfl-team-pages.js || true
           node scripts/generate-sitemap.js

@@ -93,6 +93,7 @@ jobs:
           node scripts/build-matchup-pages.js nba || true   # permanent matchup pages (Lynold, 2026-11-25)
           node scripts/build-nba-team-pages.js || true   # team pages (SEO-07); never fails the run
           node scripts/build-nba-player-pages.js || true   # top 64+ NBA star player prop projection pages
+          node scripts/build-llms-full.js || true   # /llms-full.txt AI citation reference (Lynold, 2026-12-06)
           node scripts/generate-sitemap.js
 
       # Grading waves for the share posts (HO-0076): appends any wave of the graded
@@ -184,7 +185,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA grade results ${{ steps.g.outputs.date }}${{ github.event.inputs.wave == 'true' && ' (wave)' || '' }}"
           # Retry: on busy days other workflows push between our checkout and our push (Nov 15 12:41pm card lost).
