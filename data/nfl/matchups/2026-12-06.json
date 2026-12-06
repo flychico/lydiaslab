@@ -1137,10 +1137,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "DET",
+        "prob": 0.685,
+        "market_prob": 0.716,
+        "price": -291,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "DET",
+            "prob": 0.685,
+            "price": -291,
+            "ref_alignment": "tailwind",
+            "pass": "DET -291, too expensive (limit -230)",
+            "short": "DET -291, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": -0.2,
+            "pass": "Tuesday's spread call removed before kickoff: referee headwind (Bill Vinovich, 30-44-2 (40.5% home ATS))",
+            "short": "ref headwind"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 49.1,
+            "line": 53.5,
+            "gap": -4.4,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 49.1,
+        "total_line": 53.5,
+        "total_side": null,
+        "proj_spread": -5.7,
+        "spread_line": -6.5,
+        "spread_side": null,
+        "exp_margin": -5.7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.315,
+            "margin": -5.7
+          },
+          "elo": {
+            "home_prob": 0.288,
+            "margin": -6.9
+          },
+          "eff": {
+            "home_prob": 0.27,
+            "margin": -8.1
+          },
+          "ensemble": {
+            "home_prob": 0.291,
+            "margin": -6.9
+          }
+        }
+      },
       "props": [
         {
           "player": "Jared Goff",
@@ -1319,14 +1378,21 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.537Z",
+      "captured_at": "2026-12-06T13:42:46.380Z",
       "away": {
         "team": "DET",
         "final": true,
         "listed": [
+          {
+            "player": "Isiah Pacheco",
+            "pos": "RB",
+            "status": "Out",
+            "injury": "Back",
+            "practice": "Full Participation in Practice"
+          },
           {
             "player": "Malcolm Rodriguez",
             "pos": "LB",
@@ -1340,13 +1406,6 @@
             "status": "Out",
             "injury": "Shoulder",
             "practice": "Did Not Participate In Practice"
-          },
-          {
-            "player": "Isiah Pacheco",
-            "pos": "RB",
-            "status": "Questionable",
-            "injury": "Back",
-            "practice": "Full Participation in Practice"
           },
           {
             "player": "Tate Ratledge",
@@ -1718,8 +1777,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 144,
-    "home_moneyline": -171,
+    "away_moneyline": 145,
+    "home_moneyline": -172,
     "spread_line": 3,
     "total_line": 42.5,
     "away_qb_name": "Trevor Lawrence",
@@ -2841,10 +2900,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "JAX",
+        "prob": 0.529,
+        "market_prob": 0.392,
+        "price": 145,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "JAX",
+            "prob": 0.529,
+            "price": 145,
+            "ref_alignment": "neutral",
+            "pass": "JAX 53%, under 60%",
+            "short": "under 60%"
+          },
+          "spread": {
+            "call": null,
+            "gap": -3.9,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 48.8,
+            "line": 42.5,
+            "gap": 6.3,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 48.8,
+        "total_line": 42.5,
+        "total_side": null,
+        "proj_spread": -0.4,
+        "spread_line": 3,
+        "spread_side": null,
+        "exp_margin": -0.4,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.471,
+            "margin": -0.4
+          },
+          "elo": {
+            "home_prob": 0.658,
+            "margin": 5
+          },
+          "eff": {
+            "home_prob": 0.444,
+            "margin": -1.9
+          },
+          "ensemble": {
+            "home_prob": 0.524,
+            "margin": 0.9
+          }
+        }
+      },
       "props": [
         {
           "player": "Trevor Lawrence",
@@ -3023,10 +3141,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.549Z",
+      "captured_at": "2026-12-06T13:42:46.392Z",
       "away": {
         "team": "JAX",
         "final": true,
@@ -4540,10 +4658,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "CIN",
+        "prob": 0.727,
+        "market_prob": 0.754,
+        "price": -365,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "CIN",
+            "prob": 0.727,
+            "price": -365,
+            "ref_alignment": "neutral",
+            "pass": "CIN -365, too expensive (limit -230)",
+            "short": "CIN -365, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 0.2,
+            "pass": "Tuesday's spread call removed before kickoff: injury report change moved Leo to the other side of Tuesday's line",
+            "short": "removed before kickoff"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 44.6,
+            "line": 39.5,
+            "gap": 5.1,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 44.6,
+        "total_line": 39.5,
+        "total_side": null,
+        "proj_spread": -6.8,
+        "spread_line": -7,
+        "spread_side": null,
+        "exp_margin": -6.8,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.273,
+            "margin": -6.8
+          },
+          "elo": {
+            "home_prob": 0.314,
+            "margin": -5.9
+          },
+          "eff": {
+            "home_prob": 0.284,
+            "margin": -7.5
+          },
+          "ensemble": {
+            "home_prob": 0.29,
+            "margin": -6.7
+          }
+        }
+      },
       "props": [
         {
           "player": "Joe Burrow",
@@ -4722,14 +4899,21 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.557Z",
+      "captured_at": "2026-12-06T13:42:46.406Z",
       "away": {
         "team": "CIN",
         "final": true,
         "listed": [
+          {
+            "player": "Demetrius Knight Jr.",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          },
           {
             "player": "Joe Burrow",
             "pos": "QB",
@@ -4743,13 +4927,6 @@
             "status": "Questionable",
             "injury": "Hamstring",
             "practice": "Full Participation in Practice"
-          },
-          {
-            "player": "Demetrius Knight Jr.",
-            "pos": "LB",
-            "status": "Questionable",
-            "injury": "Knee",
-            "practice": "Limited Participation in Practice"
           }
         ],
         "practice": [
@@ -4809,13 +4986,6 @@
             "status": "Questionable",
             "injury": "Quadricep",
             "practice": "Did Not Participate In Practice"
-          },
-          {
-            "player": "Harold Fannin Jr.",
-            "pos": "TE",
-            "status": "Questionable",
-            "injury": "Concussion",
-            "practice": "Limited Participation in Practice"
           }
         ],
         "practice": [
@@ -4830,6 +5000,12 @@
             "pos": "WR",
             "practice": "Limited Participation in Practice",
             "injury": "Hamstring"
+          },
+          {
+            "player": "Harold Fannin Jr.",
+            "pos": "TE",
+            "practice": "Limited Participation in Practice",
+            "injury": "Concussion"
           },
           {
             "player": "Tytus Howard",
@@ -6211,10 +6387,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "GB",
+        "prob": 0.64,
+        "market_prob": 0.718,
+        "price": -296,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "GB",
+            "prob": 0.64,
+            "price": -296,
+            "ref_alignment": "neutral",
+            "pass": "GB -296, too expensive (limit -230)",
+            "short": "GB -296, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": 3.3,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 45.8,
+            "line": 43.5,
+            "gap": 2.3,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 45.8,
+        "total_line": 43.5,
+        "total_side": null,
+        "proj_spread": -3.7,
+        "spread_line": -6,
+        "spread_side": null,
+        "exp_margin": -3.7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.36,
+            "margin": -3.7
+          },
+          "elo": {
+            "home_prob": 0.325,
+            "margin": -5.5
+          },
+          "eff": {
+            "home_prob": 0.406,
+            "margin": -3.1
+          },
+          "ensemble": {
+            "home_prob": 0.364,
+            "margin": -4.1
+          }
+        }
+      },
       "props": [
         {
           "player": "Jordan Love",
@@ -6393,10 +6628,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.565Z",
+      "captured_at": "2026-12-06T13:42:46.420Z",
       "away": {
         "team": "GB",
         "final": true,
@@ -6784,9 +7019,9 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": -371,
-    "home_moneyline": 296,
-    "spread_line": -7.5,
+    "away_moneyline": -364,
+    "home_moneyline": 291,
+    "spread_line": -7,
     "total_line": 47.5,
     "away_qb_name": "Brock Purdy",
     "home_qb_name": "J.J. McCarthy",
@@ -7916,10 +8151,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "SF",
+        "prob": 0.768,
+        "market_prob": 0.754,
+        "price": -364,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "SF",
+            "prob": 0.768,
+            "price": -364,
+            "ref_alignment": "tailwind",
+            "pass": "SF -364, too expensive (limit -230)",
+            "short": "SF -364, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": -2.3,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 49.2,
+            "line": 47.5,
+            "gap": 1.7,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 49.2,
+        "total_line": 47.5,
+        "total_side": null,
+        "proj_spread": -8.3,
+        "spread_line": -7,
+        "spread_side": null,
+        "exp_margin": -8.3,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.232,
+            "margin": -8.3
+          },
+          "elo": {
+            "home_prob": 0.326,
+            "margin": -5.5
+          },
+          "eff": {
+            "home_prob": 0.268,
+            "margin": -8.1
+          },
+          "ensemble": {
+            "home_prob": 0.275,
+            "margin": -7.3
+          }
+        }
+      },
       "props": [
         {
           "player": "Brock Purdy",
@@ -8098,10 +8392,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.572Z",
+      "captured_at": "2026-12-06T13:42:46.433Z",
       "away": {
         "team": "SF",
         "final": true,
@@ -8573,9 +8867,9 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 235,
-    "home_moneyline": -287,
-    "spread_line": 5.5,
+    "away_moneyline": 233,
+    "home_moneyline": -285,
+    "spread_line": 6,
     "total_line": 41.5,
     "away_qb_name": "Justin Herbert",
     "home_qb_name": "Baker Mayfield",
@@ -9705,10 +9999,73 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "TB",
+        "prob": 0.707,
+        "market_prob": 0.711,
+        "price": -285,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "TB",
+            "prob": 0.707,
+            "price": -285,
+            "ref_alignment": "neutral",
+            "pass": "TB -285, too expensive (limit -230)",
+            "short": "TB -285, past -230"
+          },
+          "spread": {
+            "call": "TB",
+            "gap": 1.2,
+            "line": "-7",
+            "lineValue": 7,
+            "locked": true,
+            "lockedAt": "2026-12-01T10:54:55.263Z",
+            "ref_alignment": "neutral",
+            "label": "TB -7"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 39.2,
+            "line": 41.5,
+            "gap": -2.3,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 1
+        },
+        "proj_total": 39.2,
+        "total_line": 41.5,
+        "total_side": null,
+        "proj_spread": 8.2,
+        "spread_line": 6,
+        "spread_side": "TB",
+        "exp_margin": 8.2,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.707,
+            "margin": 8.2
+          },
+          "elo": {
+            "home_prob": 0.693,
+            "margin": 6.2
+          },
+          "eff": {
+            "home_prob": 0.713,
+            "margin": 7.4
+          },
+          "ensemble": {
+            "home_prob": 0.705,
+            "margin": 7.3
+          }
+        }
+      },
       "props": [
         {
           "player": "Justin Herbert",
@@ -9887,10 +10244,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.578Z",
+      "captured_at": "2026-12-06T13:42:46.447Z",
       "away": {
         "team": "LAC",
         "final": true,
@@ -11432,10 +11789,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 258,
+      "game": {
+        "pick": "WAS",
+        "prob": 0.599,
+        "market_prob": 0.652,
+        "price": -212,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "WAS",
+            "prob": 0.599,
+            "price": -212,
+            "ref_alignment": "neutral",
+            "pass": "WAS 59.9%, under 60%",
+            "short": "under 60%"
+          },
+          "spread": {
+            "call": null,
+            "gap": 2.4,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 46.5,
+            "line": 42.5,
+            "gap": 4,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 46.5,
+        "total_line": 42.5,
+        "total_side": null,
+        "proj_spread": -3.1,
+        "spread_line": -3.5,
+        "spread_side": null,
+        "exp_margin": -3.1,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.401,
+            "margin": -3.1
+          },
+          "elo": {
+            "home_prob": 0.254,
+            "margin": -8.1
+          },
+          "eff": {
+            "home_prob": 0.423,
+            "margin": -2.5
+          },
+          "ensemble": {
+            "home_prob": 0.36,
+            "margin": -4.6
+          }
+        }
+      },
       "props": [
         {
           "player": "Jayden Daniels",
@@ -11614,10 +12030,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.585Z",
+      "captured_at": "2026-12-06T13:42:46.462Z",
       "away": {
         "team": "WAS",
         "final": true,
@@ -13205,10 +13621,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 443,
+      "game": {
+        "pick": "ARI",
+        "prob": 0.582,
+        "market_prob": 0.351,
+        "price": 174,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": "ARI",
+            "team": "ARI",
+            "prob": 0.582,
+            "price": 174,
+            "ref_alignment": "tailwind",
+            "ref_boosted": true,
+            "label": "ARI +174"
+          },
+          "spread": {
+            "call": null,
+            "gap": 6.8,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 41.6,
+            "line": 38.5,
+            "gap": 3.1,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 1
+        },
+        "proj_total": 41.6,
+        "total_line": 38.5,
+        "total_side": null,
+        "proj_spread": 2.3,
+        "spread_line": -3.5,
+        "spread_side": null,
+        "exp_margin": 2.3,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.582,
+            "margin": 2.3
+          },
+          "elo": {
+            "home_prob": 0.511,
+            "margin": 0.3
+          },
+          "eff": {
+            "home_prob": 0.59,
+            "margin": 3
+          },
+          "ensemble": {
+            "home_prob": 0.561,
+            "margin": 1.9
+          }
+        }
+      },
       "props": [
         {
           "player": "Joe Milton III",
@@ -13387,10 +13862,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.592Z",
+      "captured_at": "2026-12-06T13:42:46.478Z",
       "away": {
         "team": "PHI",
         "final": true,
@@ -13844,9 +14319,9 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 1020,
-    "home_moneyline": -1960,
-    "spread_line": 16.5,
+    "away_moneyline": 1040,
+    "home_moneyline": -2100,
+    "spread_line": 17.5,
     "total_line": 36.5,
     "away_qb_name": "Kyle McCord",
     "home_qb_name": "Bo Nix",
@@ -14967,10 +15442,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 443,
+      "game": {
+        "pick": "DEN",
+        "prob": 0.754,
+        "market_prob": 0.916,
+        "price": -2100,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "DEN",
+            "prob": 0.754,
+            "price": -2100,
+            "ref_alignment": "tailwind",
+            "pass": "DEN -2100, too expensive (limit -230)",
+            "short": "DEN -2100, past -230"
+          },
+          "spread": {
+            "call": null,
+            "gap": -4.8,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 38.8,
+            "line": 36.5,
+            "gap": 2.3,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 38.8,
+        "total_line": 36.5,
+        "total_side": null,
+        "proj_spread": 9.7,
+        "spread_line": 17.5,
+        "spread_side": null,
+        "exp_margin": 9.7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.754,
+            "margin": 9.7
+          },
+          "elo": {
+            "home_prob": 0.815,
+            "margin": 11.3
+          },
+          "eff": {
+            "home_prob": 0.744,
+            "margin": 8.6
+          },
+          "ensemble": {
+            "home_prob": 0.771,
+            "margin": 9.9
+          }
+        }
+      },
       "props": [
         {
           "player": "Kyle McCord",
@@ -15149,10 +15683,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.598Z",
+      "captured_at": "2026-12-06T13:42:46.495Z",
       "away": {
         "team": "MIA",
         "final": true,
@@ -15536,8 +16070,8 @@
     "roof": "dome",
     "surface": "sportturf",
     "div_game": false,
-    "away_moneyline": 267,
-    "home_moneyline": -331,
+    "away_moneyline": 266,
+    "home_moneyline": -330,
     "spread_line": 7,
     "total_line": 44.5,
     "away_qb_name": "Bryce Young",
@@ -16659,10 +17193,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 463,
+      "game": {
+        "pick": "MIN",
+        "prob": 0.507,
+        "market_prob": 0.737,
+        "price": -330,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "MIN",
+            "prob": 0.507,
+            "price": -330,
+            "ref_alignment": "neutral",
+            "pass": "MIN 51%, under 60%",
+            "short": "under 60%"
+          },
+          "spread": {
+            "call": null,
+            "gap": -4.8,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 46.9,
+            "line": 44.5,
+            "gap": 2.4,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 46.9,
+        "total_line": 44.5,
+        "total_side": null,
+        "proj_spread": 1.7,
+        "spread_line": 7,
+        "spread_side": null,
+        "exp_margin": 1.7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.507,
+            "margin": 1.7
+          },
+          "elo": {
+            "home_prob": 0.69,
+            "margin": 6.1
+          },
+          "eff": {
+            "home_prob": 0.584,
+            "margin": 2.8
+          },
+          "ensemble": {
+            "home_prob": 0.594,
+            "margin": 3.5
+          }
+        }
+      },
       "props": [
         {
           "player": "Bryce Young",
@@ -16841,10 +17434,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.605Z",
+      "captured_at": "2026-12-06T13:42:46.508Z",
       "away": {
         "team": "CAR",
         "final": true,
@@ -18357,10 +18950,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 463,
+      "game": {
+        "pick": "BUF",
+        "prob": 0.664,
+        "market_prob": 0.79,
+        "price": -461,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "BUF",
+            "prob": 0.664,
+            "price": -461,
+            "ref_alignment": "headwind",
+            "pass": "BUF 66%, blocked by referee headwind (Alan Eck, 34-25 (57.6% home ATS))",
+            "short": "ref headwind"
+          },
+          "spread": {
+            "call": null,
+            "gap": 4.8,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 45.9,
+            "line": 44.5,
+            "gap": 1.4,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 45.9,
+        "total_line": 44.5,
+        "total_side": null,
+        "proj_spread": -4.7,
+        "spread_line": -8.5,
+        "spread_side": null,
+        "exp_margin": -4.7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.336,
+            "margin": -4.7
+          },
+          "elo": {
+            "home_prob": 0.246,
+            "margin": -8.5
+          },
+          "eff": {
+            "home_prob": 0.388,
+            "margin": -3.7
+          },
+          "ensemble": {
+            "home_prob": 0.323,
+            "margin": -5.6
+          }
+        }
+      },
       "props": [
         {
           "player": "Josh Allen",
@@ -18539,10 +19191,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.612Z",
+      "captured_at": "2026-12-06T13:42:46.520Z",
       "away": {
         "team": "BUF",
         "final": true,
@@ -20051,10 +20703,69 @@
     "pregame_through_week": 12,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-06T13:42:29.119Z",
+      "minutes_before_kickoff": 698,
+      "game": {
+        "pick": "PIT",
+        "prob": 0.5,
+        "market_prob": 0.445,
+        "price": 116,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "PIT",
+            "prob": 0.5,
+            "price": 116,
+            "ref_alignment": "headwind",
+            "pass": "PIT 50%, blocked by referee headwind (Scott Novak, 32-40-2 (44.4% home ATS))",
+            "short": "ref headwind"
+          },
+          "spread": {
+            "call": null,
+            "gap": 3.4,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 43.2,
+            "line": 36.5,
+            "gap": 6.7,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 43.2,
+        "total_line": 36.5,
+        "total_side": null,
+        "proj_spread": 0.9,
+        "spread_line": -2.5,
+        "spread_side": null,
+        "exp_margin": 0.9,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.5,
+            "margin": 0.9
+          },
+          "elo": {
+            "home_prob": 0.594,
+            "margin": 2.9
+          },
+          "eff": {
+            "home_prob": 0.464,
+            "margin": -1.2
+          },
+          "ensemble": {
+            "home_prob": 0.519,
+            "margin": 0.9
+          }
+        }
+      },
       "props": [
         {
           "player": "C.J. Stroud",
@@ -20233,10 +20944,10 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 13,
-      "captured_at": "2026-12-06T12:48:19.621Z",
+      "captured_at": "2026-12-06T13:42:46.532Z",
       "away": {
         "team": "HOU",
         "final": true,
@@ -20379,13 +21090,6 @@
             "status": "Questionable",
             "injury": "Illness",
             "practice": "Full Participation in Practice"
-          },
-          {
-            "player": "Gennings Dunker",
-            "pos": "G",
-            "status": "Questionable",
-            "injury": "Knee",
-            "practice": "Full Participation in Practice"
           }
         ],
         "practice": [
@@ -20406,6 +21110,12 @@
             "pos": "TE",
             "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
+          },
+          {
+            "player": "Gennings Dunker",
+            "pos": "G",
+            "practice": "Full Participation in Practice",
+            "injury": "Knee"
           },
           {
             "player": "Alex Highsmith",

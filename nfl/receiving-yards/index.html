@@ -10,11 +10,11 @@
 <meta property="og:description" content="Free NFL WR1 and WR2 receiving yards projections (leo-nflprop-v3) and Official Calls for Week 13: 10-30 yard gap vs book lines, WR1 priority, up to 5 calls per slate, live Sunday yardage tracking.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/receiving-yards/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ndhorizon.com/img/share/nfl-td-2026-w13.png">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls — Week 13 | Leo">
 <meta name="twitter:description" content="Free NFL WR1 and WR2 receiving yards projections (leo-nflprop-v3) and Official Calls for Week 13: 10-30 yard gap vs book lines, WR1 priority, up to 5 calls per slate, live Sunday yardage tracking.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/nfl-td-2026-w13.png">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
@@ -91,7 +91,7 @@
   </section>
 
   <section class="rc-kpis" aria-label="Receiving yards summary">
-    <article class="rc-kpi"><div class="lbl">Official Calls (Week 13)</div><div class="val">0</div><div class="sub">Locks on game morning</div></article>
+    <article class="rc-kpi"><div class="lbl">Official Calls (Week 13)</div><div class="val">5</div><div class="sub">Up to 5/day · WR1 priority</div></article>
     <article class="rc-kpi"><div class="lbl">Official Record (since Dec 6)</div><div class="val">0-0</div><div class="sub">Launches Week 13 Sun (Dec 6)</div></article>
     <article class="rc-kpi"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">52</div><div class="sub">26 WR1 &middot; 26 WR2 projected</div></article>
     <article class="rc-kpi"><div class="lbl">Rule Gate</div><div class="val">10&ndash;30 yds</div><div class="sub">-135 to +150 &middot; no 15+ mph wind Overs</div></article>
@@ -99,16 +99,108 @@
 
   <div id="rec-live-bar"></div>
 
-  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a></span></h2>
-  <div class="rc-empty">
-        <h3>Official WR1 / WR2 Receiving Yards Calls lock on game day</h3>
-        <p>Upcoming slate: <b>Sun, Dec 6 &middot; Mon, Dec 7 &middot; Thu, Dec 10 &middot; Sun, Dec 13</b> (52 WR1 &amp; WR2 projections ready below). Sportsbook receiving yards lines post on game morning — up to <b>5 Official Calls</b> lock automatically at first kickoff when Leo's <code>leo-nflprop-v3</code> projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Overs in 15+ mph wind).</p>
-      </div>
+  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a><span id="rec-share-slot"></span></span></h2>
+  <div class="rec-calls-grid" id="rec-calls-grid"><article class="rc-card" data-rec-key="2026-12-06|PIT|dkmetcalf">
+          <div class="rc-top">
+            <span class="rc-depth wr1">WR1</span>
+            <span class="rc-game"><a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</span>
+          </div>
+          <div class="rc-who">
+            <img src="/img/nfl/PIT.png" alt="" width="34" height="34" loading="lazy">
+            <div><h3>DK Metcalf</h3><span class="rc-team">Pittsburgh Steelers vs HOU</span></div>
+          </div>
+          <div class="rc-call">
+            <span class="rc-side over">OVER 31.5 yds</span>
+            <span class="rc-price">-110</span>
+          </div>
+          <div class="rc-nums">
+            <span>Leo: <b>53 yds</b></span>
+            <span>Gap: <b>+21.5 yds</b></span>
+            <span>Pre-kickoff</span>
+          </div>
+          <div class="rc-live" data-rec-live="2026-12-06|PIT|dkmetcalf"></div>
+        </article><article class="rc-card" data-rec-key="2026-12-06|MIN|justinjefferson">
+          <div class="rc-top">
+            <span class="rc-depth wr1">WR1</span>
+            <span class="rc-game"><a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</span>
+          </div>
+          <div class="rc-who">
+            <img src="/img/nfl/MIN.png" alt="" width="34" height="34" loading="lazy">
+            <div><h3>Justin Jefferson</h3><span class="rc-team">Minnesota Vikings vs CAR</span></div>
+          </div>
+          <div class="rc-call">
+            <span class="rc-side under">UNDER 84.5 yds</span>
+            <span class="rc-price">-114</span>
+          </div>
+          <div class="rc-nums">
+            <span>Leo: <b>64 yds</b></span>
+            <span>Gap: <b>-20.5 yds</b></span>
+            <span>Pre-kickoff</span>
+          </div>
+          <div class="rc-live" data-rec-live="2026-12-06|MIN|justinjefferson"></div>
+        </article><article class="rc-card" data-rec-key="2026-12-06|NO|chrisolave">
+          <div class="rc-top">
+            <span class="rc-depth wr1">WR1</span>
+            <span class="rc-game"><a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</span>
+          </div>
+          <div class="rc-who">
+            <img src="/img/nfl/NO.png" alt="" width="34" height="34" loading="lazy">
+            <div><h3>Chris Olave</h3><span class="rc-team">New Orleans Saints vs GB</span></div>
+          </div>
+          <div class="rc-call">
+            <span class="rc-side over">OVER 64.5 yds</span>
+            <span class="rc-price">-108</span>
+          </div>
+          <div class="rc-nums">
+            <span>Leo: <b>82 yds</b></span>
+            <span>Gap: <b>+17.5 yds</b></span>
+            <span>Pre-kickoff</span>
+          </div>
+          <div class="rc-live" data-rec-live="2026-12-06|NO|chrisolave"></div>
+        </article><article class="rc-card" data-rec-key="2026-12-06|NE|mackhollins">
+          <div class="rc-top">
+            <span class="rc-depth wr1">WR1</span>
+            <span class="rc-game"><a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</span>
+          </div>
+          <div class="rc-who">
+            <img src="/img/nfl/NE.png" alt="" width="34" height="34" loading="lazy">
+            <div><h3>Mack Hollins</h3><span class="rc-team">New England Patriots vs BUF</span></div>
+          </div>
+          <div class="rc-call">
+            <span class="rc-side over">OVER 26.5 yds</span>
+            <span class="rc-price">-110</span>
+          </div>
+          <div class="rc-nums">
+            <span>Leo: <b>41 yds</b></span>
+            <span>Gap: <b>+14.5 yds</b></span>
+            <span>Pre-kickoff</span>
+          </div>
+          <div class="rc-live" data-rec-live="2026-12-06|NE|mackhollins"></div>
+        </article><article class="rc-card" data-rec-key="2026-12-06|ARI|harrisonwallace">
+          <div class="rc-top">
+            <span class="rc-depth wr1">WR1</span>
+            <span class="rc-game"><a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</span>
+          </div>
+          <div class="rc-who">
+            <img src="/img/nfl/ARI.png" alt="" width="34" height="34" loading="lazy">
+            <div><h3>Harrison Wallace III</h3><span class="rc-team">Arizona Cardinals vs PHI</span></div>
+          </div>
+          <div class="rc-call">
+            <span class="rc-side over">OVER 24.5 yds</span>
+            <span class="rc-price">-113</span>
+          </div>
+          <div class="rc-nums">
+            <span>Leo: <b>38 yds</b></span>
+            <span>Gap: <b>+13.5 yds</b></span>
+            <span>Pre-kickoff</span>
+          </div>
+          <div class="rc-live" data-rec-live="2026-12-06|ARI|harrisonwallace"></div>
+        </article></div>
 
   <section class="jf-box" id="juice-fade-box" aria-label="NFL Heavy-Juice Fade Watch (Tracked Separately)">
     <div class="jf-eye">Heavy-Juice Fade Watch (Tracked Separately) &middot; Sun, Dec 6</div>
-    <h2 class="jf-head">Waiting for game-day two-sided odds</h2>
-    <div class="jf-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">NFL Heavy-Juice Fades populate automatically once game-day two-sided sportsbook prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6).</div></div>
+    <h2 class="jf-head">No Heavy-Juice Fades on this slate</h2>
+    <div class="jf-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside Official Calls.</div></div>
     <p class="jf-foot">
       <span>Tracked separately from Official Calls starting <strong>Dec 6</strong> &middot; opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/day).</span>
       <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nfl/results/#juice-fade" style="font-weight:700;color:#7A5D14;text-decoration:none">Separate ledger &rarr;</a></span>
@@ -137,7 +229,412 @@
   <div class="rc-tbl-wrap">
     <table class="rc-tbl" id="rec-tbl">
       <thead><tr><th>Receiver</th><th>Depth</th><th class="num">Leo Proj</th><th class="num">Book Line</th><th class="num">Gap</th><th class="num">Exp Tgts</th><th class="num">YPT</th><th class="num">Opp Adj</th></tr></thead>
-      <tbody><tr data-depth="WR1" data-game="DAL @ SEA" data-search="jaxon smith-njigba sea dal @ sea">
+      <tbody><tr data-depth="WR1" data-game="HOU @ PIT" data-search="dk metcalf pit hou @ pit" class="is-off">
+      <td><b>DK Metcalf</b> <span class="tag-off">Official Call</span><div class="sub-td">PIT &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>53</b></td>
+      <td class="num">31.5</td>
+      <td class="num"><span class="pos">+21.5 (Over)</span></td>
+      <td class="num">7</td>
+      <td class="num">7.3</td>
+      <td class="num">+3.7%</td>
+    </tr><tr data-depth="WR1" data-game="CAR @ MIN" data-search="justin jefferson min car @ min" class="is-off">
+      <td><b>Justin Jefferson</b> <span class="tag-off">Official Call</span><div class="sub-td">MIN &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>64</b></td>
+      <td class="num">84.5</td>
+      <td class="num"><span class="neg">-20.5 (Under)</span></td>
+      <td class="num">8.6</td>
+      <td class="num">7.4</td>
+      <td class="num">-0.1%</td>
+    </tr><tr data-depth="WR1" data-game="GB @ NO" data-search="chris olave no gb @ no" class="is-off">
+      <td><b>Chris Olave</b> <span class="tag-off">Official Call</span><div class="sub-td">NO &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>82</b></td>
+      <td class="num">64.5</td>
+      <td class="num"><span class="pos">+17.5 (Over)</span></td>
+      <td class="num">10.2</td>
+      <td class="num">8.2</td>
+      <td class="num">-2.5%</td>
+    </tr><tr data-depth="WR1" data-game="BUF @ NE" data-search="mack hollins ne buf @ ne" class="is-off">
+      <td><b>Mack Hollins</b> <span class="tag-off">Official Call</span><div class="sub-td">NE &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>41</b></td>
+      <td class="num">26.5</td>
+      <td class="num"><span class="pos">+14.5 (Over)</span></td>
+      <td class="num">4.8</td>
+      <td class="num">8.6</td>
+      <td class="num">+0.3%</td>
+    </tr><tr data-depth="WR1" data-game="PHI @ ARI" data-search="harrison wallace iii ari phi @ ari" class="is-off">
+      <td><b>Harrison Wallace III</b> <span class="tag-off">Official Call</span><div class="sub-td">ARI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>38</b></td>
+      <td class="num">24.5</td>
+      <td class="num"><span class="pos">+13.5 (Over)</span></td>
+      <td class="num">5</td>
+      <td class="num">7.5</td>
+      <td class="num">+1.9%</td>
+    </tr><tr data-depth="WR2" data-game="CIN @ CLE" data-search="tee higgins cin cin @ cle">
+      <td><b>Tee Higgins</b><div class="sub-td">CIN &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>67</b></td>
+      <td class="num">48.5</td>
+      <td class="num"><span class="pos">+18.5 (Over)</span></td>
+      <td class="num">7.1</td>
+      <td class="num">9.7</td>
+      <td class="num">-3.7%</td>
+    </tr><tr data-depth="WR2" data-game="HOU @ PIT" data-search="germie bernard pit hou @ pit">
+      <td><b>Germie Bernard</b><div class="sub-td">PIT &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>39</b></td>
+      <td class="num">23.5</td>
+      <td class="num"><span class="pos">+15.5 (Over)</span></td>
+      <td class="num">5.4</td>
+      <td class="num">7</td>
+      <td class="num">+3.7%</td>
+    </tr><tr data-depth="WR1" data-game="SF @ NYG" data-search="malik nabers nyg sf @ nyg">
+      <td><b>Malik Nabers</b><div class="sub-td">NYG &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>74</b></td>
+      <td class="num">60.5</td>
+      <td class="num"><span class="pos">+13.5 (Over)</span></td>
+      <td class="num">9.2</td>
+      <td class="num">8</td>
+      <td class="num">+0.6%</td>
+    </tr><tr data-depth="WR1" data-game="HOU @ PIT" data-search="nico collins hou hou @ pit">
+      <td><b>Nico Collins</b><div class="sub-td">HOU &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>72</b></td>
+      <td class="num">58.5</td>
+      <td class="num"><span class="pos">+13.5 (Over)</span></td>
+      <td class="num">7.8</td>
+      <td class="num">9</td>
+      <td class="num">+1.6%</td>
+    </tr><tr data-depth="WR2" data-game="MIA @ DEN" data-search="courtland sutton den mia @ den">
+      <td><b>Courtland Sutton</b><div class="sub-td">DEN &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>38</b></td>
+      <td class="num">24.5</td>
+      <td class="num"><span class="pos">+13.5 (Over)</span></td>
+      <td class="num">5.5</td>
+      <td class="num">7</td>
+      <td class="num">-1.6%</td>
+    </tr><tr data-depth="WR2" data-game="BUF @ NE" data-search="demario douglas ne buf @ ne">
+      <td><b>DeMario Douglas</b><div class="sub-td">NE &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>37</b></td>
+      <td class="num">23.5</td>
+      <td class="num"><span class="pos">+13.5 (Over)</span></td>
+      <td class="num">4.3</td>
+      <td class="num">8.6</td>
+      <td class="num">+0.3%</td>
+    </tr><tr data-depth="WR2" data-game="HOU @ PIT" data-search="xavier hutchinson hou hou @ pit">
+      <td><b>Xavier Hutchinson</b><div class="sub-td">HOU &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>36</b></td>
+      <td class="num">23.5</td>
+      <td class="num"><span class="pos">+12.5 (Over)</span></td>
+      <td class="num">5.1</td>
+      <td class="num">7</td>
+      <td class="num">+1.6%</td>
+    </tr><tr data-depth="WR1" data-game="PHI @ ARI" data-search="devonta smith phi phi @ ari">
+      <td><b>DeVonta Smith</b><div class="sub-td">PHI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>84</b></td>
+      <td class="num">72.5</td>
+      <td class="num"><span class="pos">+11.5 (Over)</span></td>
+      <td class="num">10</td>
+      <td class="num">8.4</td>
+      <td class="num">+0.2%</td>
+    </tr><tr data-depth="WR1" data-game="WAS @ TEN" data-search="carnell tate ten was @ ten">
+      <td><b>Carnell Tate</b><div class="sub-td">TEN &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>63</b></td>
+      <td class="num">51.5</td>
+      <td class="num"><span class="pos">+11.5 (Over)</span></td>
+      <td class="num">6.9</td>
+      <td class="num">8.8</td>
+      <td class="num">+4.4%</td>
+    </tr><tr data-depth="WR1" data-game="WAS @ TEN" data-search="stefon diggs was was @ ten">
+      <td><b>Stefon Diggs</b><div class="sub-td">WAS &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>58</b></td>
+      <td class="num">47.5</td>
+      <td class="num"><span class="pos">+10.5 (Over)</span></td>
+      <td class="num">6.6</td>
+      <td class="num">8</td>
+      <td class="num">+10.0%</td>
+    </tr><tr data-depth="WR1" data-game="MIA @ DEN" data-search="caleb douglas mia mia @ den">
+      <td><b>Caleb Douglas</b><div class="sub-td">MIA &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>49</b></td>
+      <td class="num">38.5</td>
+      <td class="num"><span class="pos">+10.5 (Over)</span></td>
+      <td class="num">5.9</td>
+      <td class="num">8.2</td>
+      <td class="num">+1.7%</td>
+    </tr><tr data-depth="WR1" data-game="MIA @ DEN" data-search="jaylen waddle den mia @ den">
+      <td><b>Jaylen Waddle</b><div class="sub-td">DEN &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>49</b></td>
+      <td class="num">39.5</td>
+      <td class="num"><span class="pos">+9.5 (Over)</span></td>
+      <td class="num">6.4</td>
+      <td class="num">7.9</td>
+      <td class="num">-1.6%</td>
+    </tr><tr data-depth="WR2" data-game="LAC @ TB" data-search="chris godwin jr. tb lac @ tb">
+      <td><b>Chris Godwin Jr.</b><div class="sub-td">TB &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>32</b></td>
+      <td class="num">22.5</td>
+      <td class="num"><span class="pos">+9.5 (Over)</span></td>
+      <td class="num">4.7</td>
+      <td class="num">6.8</td>
+      <td class="num">-0.3%</td>
+    </tr><tr data-depth="WR2" data-game="JAX @ CHI" data-search="brian thomas jr. jax jax @ chi">
+      <td><b>Brian Thomas Jr.</b><div class="sub-td">JAX &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>28</b></td>
+      <td class="num">19.5</td>
+      <td class="num"><span class="pos">+8.5 (Over)</span></td>
+      <td class="num">3.7</td>
+      <td class="num">7.4</td>
+      <td class="num">+1.6%</td>
+    </tr><tr data-depth="WR1" data-game="DET @ ATL" data-search="amon-ra st. brown det det @ atl">
+      <td><b>Amon-Ra St. Brown</b><div class="sub-td">DET &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>84</b></td>
+      <td class="num">76.5</td>
+      <td class="num"><span class="pos">+7.5 (Over)</span></td>
+      <td class="num">9.8</td>
+      <td class="num">8.3</td>
+      <td class="num">+2.6%</td>
+    </tr><tr data-depth="WR2" data-game="BUF @ NE" data-search="khalil shakir buf buf @ ne">
+      <td><b>Khalil Shakir</b><div class="sub-td">BUF &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>47</b></td>
+      <td class="num">39.5</td>
+      <td class="num"><span class="pos">+7.5 (Over)</span></td>
+      <td class="num">5.6</td>
+      <td class="num">8.2</td>
+      <td class="num">+3.3%</td>
+    </tr><tr data-depth="WR2" data-game="WAS @ TEN" data-search="treylon burks was was @ ten">
+      <td><b>Treylon Burks</b><div class="sub-td">WAS &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>32</b></td>
+      <td class="num">24.5</td>
+      <td class="num"><span class="pos">+7.5 (Over)</span></td>
+      <td class="num">3.3</td>
+      <td class="num">8.7</td>
+      <td class="num">+10.0%</td>
+    </tr><tr data-depth="WR1" data-game="GB @ NO" data-search="matthew golden gb gb @ no">
+      <td><b>Matthew Golden</b><div class="sub-td">GB &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>67</b></td>
+      <td class="num">73.5</td>
+      <td class="num"><span class="neg">-6.5 (Under)</span></td>
+      <td class="num">8</td>
+      <td class="num">8.3</td>
+      <td class="num">+0.0%</td>
+    </tr><tr data-depth="WR2" data-game="DET @ ATL" data-search="jameson williams det det @ atl">
+      <td><b>Jameson Williams</b><div class="sub-td">DET &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>61</b></td>
+      <td class="num">54.5</td>
+      <td class="num"><span class="pos">+6.5 (Over)</span></td>
+      <td class="num">6</td>
+      <td class="num">9.9</td>
+      <td class="num">+2.6%</td>
+    </tr><tr data-depth="WR2" data-game="WAS @ TEN" data-search="elic ayomanor ten was @ ten">
+      <td><b>Elic Ayomanor</b><div class="sub-td">TEN &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>32</b></td>
+      <td class="num">25.5</td>
+      <td class="num"><span class="pos">+6.5 (Over)</span></td>
+      <td class="num">4.3</td>
+      <td class="num">7.2</td>
+      <td class="num">+4.4%</td>
+    </tr><tr data-depth="WR2" data-game="MIA @ DEN" data-search="chris bell mia mia @ den">
+      <td><b>Chris Bell</b><div class="sub-td">MIA &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>24</b></td>
+      <td class="num">17.5</td>
+      <td class="num"><span class="pos">+6.5 (Over)</span></td>
+      <td class="num">3.4</td>
+      <td class="num">6.9</td>
+      <td class="num">+1.7%</td>
+    </tr><tr data-depth="WR1" data-game="CIN @ CLE" data-search="ja&#39;marr chase cin cin @ cle">
+      <td><b>Ja&#39;Marr Chase</b><div class="sub-td">CIN &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>77</b></td>
+      <td class="num">71.5</td>
+      <td class="num"><span class="pos">+5.5 (Over)</span></td>
+      <td class="num">9.7</td>
+      <td class="num">8.3</td>
+      <td class="num">-3.7%</td>
+    </tr><tr data-depth="WR2" data-game="JAX @ CHI" data-search="rome odunze chi jax @ chi">
+      <td><b>Rome Odunze</b><div class="sub-td">CHI &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>55</b></td>
+      <td class="num">49.5</td>
+      <td class="num"><span class="pos">+5.5 (Over)</span></td>
+      <td class="num">6.2</td>
+      <td class="num">8.9</td>
+      <td class="num">+0.0%</td>
+    </tr><tr data-depth="WR1" data-game="JAX @ CHI" data-search="jakobi meyers jax jax @ chi">
+      <td><b>Jakobi Meyers</b><div class="sub-td">JAX &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>49</b></td>
+      <td class="num">54.5</td>
+      <td class="num"><span class="neg">-5.5 (Under)</span></td>
+      <td class="num">5.9</td>
+      <td class="num">8.2</td>
+      <td class="num">+1.6%</td>
+    </tr><tr data-depth="WR1" data-game="BUF @ NE" data-search="dj moore buf buf @ ne">
+      <td><b>DJ Moore</b><div class="sub-td">BUF &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>48</b></td>
+      <td class="num">53.5</td>
+      <td class="num"><span class="neg">-5.5 (Under)</span></td>
+      <td class="num">5.5</td>
+      <td class="num">8.4</td>
+      <td class="num">+3.3%</td>
+    </tr><tr data-depth="WR1" data-game="CIN @ CLE" data-search="kc concepcion cle cin @ cle">
+      <td><b>KC Concepcion</b><div class="sub-td">CLE &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>45</b></td>
+      <td class="num">39.5</td>
+      <td class="num"><span class="pos">+5.5 (Over)</span></td>
+      <td class="num">6</td>
+      <td class="num">7.5</td>
+      <td class="num">+1.8%</td>
+    </tr><tr data-depth="WR2" data-game="SF @ NYG" data-search="malachi fields nyg sf @ nyg">
+      <td><b>Malachi Fields</b><div class="sub-td">NYG &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>41</b></td>
+      <td class="num">45.5</td>
+      <td class="num"><span class="neg">-4.5 (Under)</span></td>
+      <td class="num">4.5</td>
+      <td class="num">9.2</td>
+      <td class="num">+0.6%</td>
+    </tr><tr data-depth="WR2" data-game="SF @ NYG" data-search="keenan allen sf sf @ nyg">
+      <td><b>Keenan Allen</b><div class="sub-td">SF &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>36</b></td>
+      <td class="num">31.5</td>
+      <td class="num"><span class="pos">+4.5 (Over)</span></td>
+      <td class="num">5.6</td>
+      <td class="num">6.7</td>
+      <td class="num">-5.7%</td>
+    </tr><tr data-depth="WR1" data-game="CAR @ MIN" data-search="tetairoa mcmillan car car @ min">
+      <td><b>Tetairoa McMillan</b><div class="sub-td">CAR &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>63</b></td>
+      <td class="num">59.5</td>
+      <td class="num"><span class="pos">+3.5 (Over)</span></td>
+      <td class="num">8.2</td>
+      <td class="num">8.4</td>
+      <td class="num">-7.7%</td>
+    </tr><tr data-depth="WR1" data-game="SF @ NYG" data-search="mike evans sf sf @ nyg">
+      <td><b>Mike Evans</b><div class="sub-td">SF &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>57</b></td>
+      <td class="num">60.5</td>
+      <td class="num"><span class="neg">-3.5 (Under)</span></td>
+      <td class="num">7</td>
+      <td class="num">8.6</td>
+      <td class="num">-5.7%</td>
+    </tr><tr data-depth="WR1" data-game="LAC @ TB" data-search="emeka egbuka tb lac @ tb">
+      <td><b>Emeka Egbuka</b><div class="sub-td">TB &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>45</b></td>
+      <td class="num">41.5</td>
+      <td class="num"><span class="pos">+3.5 (Over)</span></td>
+      <td class="num">6.7</td>
+      <td class="num">6.8</td>
+      <td class="num">-0.3%</td>
+    </tr><tr data-depth="WR2" data-game="PHI @ ARI" data-search="makai lemon phi phi @ ari">
+      <td><b>Makai Lemon</b><div class="sub-td">PHI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>34</b></td>
+      <td class="num">37.5</td>
+      <td class="num"><span class="neg">-3.5 (Under)</span></td>
+      <td class="num">5.2</td>
+      <td class="num">6.5</td>
+      <td class="num">+0.2%</td>
+    </tr><tr data-depth="WR1" data-game="LAC @ TB" data-search="tre harris lac lac @ tb">
+      <td><b>Tre Harris</b><div class="sub-td">LAC &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>38</b></td>
+      <td class="num">35.5</td>
+      <td class="num"><span class="pos">+2.5 (Over)</span></td>
+      <td class="num">4.6</td>
+      <td class="num">8.1</td>
+      <td class="num">+1.0%</td>
+    </tr><tr data-depth="WR1" data-game="DET @ ATL" data-search="drake london atl det @ atl">
+      <td><b>Drake London</b><div class="sub-td">ATL &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>81</b></td>
+      <td class="num">82.5</td>
+      <td class="num"><span class="neg">-1.5 (Under)</span></td>
+      <td class="num">8.3</td>
+      <td class="num">9.1</td>
+      <td class="num">+6.7%</td>
+    </tr><tr data-depth="WR2" data-game="GB @ NO" data-search="christian watson gb gb @ no">
+      <td><b>Christian Watson</b><div class="sub-td">GB &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>75</b></td>
+      <td class="num">73.5</td>
+      <td class="num"><span class="pos">+1.5 (Over)</span></td>
+      <td class="num">7</td>
+      <td class="num">10.7</td>
+      <td class="num">+0.0%</td>
+    </tr><tr data-depth="WR1" data-game="JAX @ CHI" data-search="luther burden iii chi jax @ chi">
+      <td><b>Luther Burden III</b><div class="sub-td">CHI &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr1">WR1</span></td>
+      <td class="num"><b>57</b></td>
+      <td class="num">58.5</td>
+      <td class="num"><span class="neg">-1.5 (Under)</span></td>
+      <td class="num">6.3</td>
+      <td class="num">9</td>
+      <td class="num">+0.0%</td>
+    </tr><tr data-depth="WR2" data-game="CAR @ MIN" data-search="jalen coker car car @ min">
+      <td><b>Jalen Coker</b><div class="sub-td">CAR &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>49</b></td>
+      <td class="num">47.5</td>
+      <td class="num"><span class="pos">+1.5 (Over)</span></td>
+      <td class="num">6.2</td>
+      <td class="num">8.6</td>
+      <td class="num">-7.7%</td>
+    </tr><tr data-depth="WR2" data-game="CAR @ MIN" data-search="jordan addison min car @ min">
+      <td><b>Jordan Addison</b><div class="sub-td">MIN &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>44</b></td>
+      <td class="num">45.5</td>
+      <td class="num"><span class="neg">-1.5 (Under)</span></td>
+      <td class="num">5.6</td>
+      <td class="num">7.9</td>
+      <td class="num">-0.1%</td>
+    </tr><tr data-depth="WR2" data-game="LAC @ TB" data-search="ladd mcconkey lac lac @ tb">
+      <td><b>Ladd McConkey</b><div class="sub-td">LAC &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>41</b></td>
+      <td class="num">41.5</td>
+      <td class="num"><span class="neg">-0.5 (Under)</span></td>
+      <td class="num">5</td>
+      <td class="num">8.2</td>
+      <td class="num">+1.0%</td>
+    </tr><tr data-depth="WR2" data-game="GB @ NO" data-search="jordyn tyson no gb @ no">
+      <td><b>Jordyn Tyson</b><div class="sub-td">NO &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
+      <td><span class="rc-depth wr2">WR2</span></td>
+      <td class="num"><b>39</b></td>
+      <td class="num">38.5</td>
+      <td class="num"><span class="pos">+0.5 (Over)</span></td>
+      <td class="num">5.9</td>
+      <td class="num">6.9</td>
+      <td class="num">-2.5%</td>
+    </tr><tr data-depth="WR1" data-game="DAL @ SEA" data-search="jaxon smith-njigba sea dal @ sea">
       <td><b>Jaxon Smith-Njigba</b><div class="sub-td">SEA &middot; <a href="/nfl/matchups/cowboys-vs-seahawks/">DAL @ SEA</a> &middot; Mon, Dec 7</div></td>
       <td><span class="rc-depth wr1">WR1</span></td>
       <td class="num"><b>117</b></td>
@@ -155,78 +652,6 @@
       <td class="num">11.3</td>
       <td class="num">8.7</td>
       <td class="num">-10.0%</td>
-    </tr><tr data-depth="WR1" data-game="DET @ ATL" data-search="amon-ra st. brown det det @ atl">
-      <td><b>Amon-Ra St. Brown</b><div class="sub-td">DET &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>84</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">9.8</td>
-      <td class="num">8.3</td>
-      <td class="num">+2.6%</td>
-    </tr><tr data-depth="WR1" data-game="PHI @ ARI" data-search="devonta smith phi phi @ ari">
-      <td><b>DeVonta Smith</b><div class="sub-td">PHI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>84</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">10</td>
-      <td class="num">8.4</td>
-      <td class="num">+0.2%</td>
-    </tr><tr data-depth="WR1" data-game="GB @ NO" data-search="chris olave no gb @ no">
-      <td><b>Chris Olave</b><div class="sub-td">NO &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>82</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">10.2</td>
-      <td class="num">8.2</td>
-      <td class="num">-2.5%</td>
-    </tr><tr data-depth="WR1" data-game="DET @ ATL" data-search="drake london atl det @ atl">
-      <td><b>Drake London</b><div class="sub-td">ATL &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>81</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">8.3</td>
-      <td class="num">9.1</td>
-      <td class="num">+6.7%</td>
-    </tr><tr data-depth="WR1" data-game="CIN @ CLE" data-search="ja&#39;marr chase cin cin @ cle">
-      <td><b>Ja&#39;Marr Chase</b><div class="sub-td">CIN &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>77</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">9.7</td>
-      <td class="num">8.3</td>
-      <td class="num">-3.7%</td>
-    </tr><tr data-depth="WR2" data-game="GB @ NO" data-search="christian watson gb gb @ no">
-      <td><b>Christian Watson</b><div class="sub-td">GB &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>75</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">7</td>
-      <td class="num">10.7</td>
-      <td class="num">+0.0%</td>
-    </tr><tr data-depth="WR1" data-game="SF @ NYG" data-search="malik nabers nyg sf @ nyg">
-      <td><b>Malik Nabers</b><div class="sub-td">NYG &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>74</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">9.2</td>
-      <td class="num">8</td>
-      <td class="num">+0.6%</td>
-    </tr><tr data-depth="WR1" data-game="HOU @ PIT" data-search="nico collins hou hou @ pit">
-      <td><b>Nico Collins</b><div class="sub-td">HOU &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>72</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">7.8</td>
-      <td class="num">9</td>
-      <td class="num">+1.6%</td>
     </tr><tr data-depth="WR2" data-game="DAL @ SEA" data-search="george pickens dal dal @ sea">
       <td><b>George Pickens</b><div class="sub-td">DAL &middot; <a href="/nfl/matchups/cowboys-vs-seahawks/">DAL @ SEA</a> &middot; Mon, Dec 7</div></td>
       <td><span class="rc-depth wr2">WR2</span></td>
@@ -236,114 +661,6 @@
       <td class="num">8.8</td>
       <td class="num">9.1</td>
       <td class="num">-10.0%</td>
-    </tr><tr data-depth="WR2" data-game="CIN @ CLE" data-search="tee higgins cin cin @ cle">
-      <td><b>Tee Higgins</b><div class="sub-td">CIN &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>67</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">7.1</td>
-      <td class="num">9.7</td>
-      <td class="num">-3.7%</td>
-    </tr><tr data-depth="WR1" data-game="GB @ NO" data-search="matthew golden gb gb @ no">
-      <td><b>Matthew Golden</b><div class="sub-td">GB &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>67</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">8</td>
-      <td class="num">8.3</td>
-      <td class="num">+0.0%</td>
-    </tr><tr data-depth="WR1" data-game="CAR @ MIN" data-search="justin jefferson min car @ min">
-      <td><b>Justin Jefferson</b><div class="sub-td">MIN &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>64</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">8.6</td>
-      <td class="num">7.4</td>
-      <td class="num">-0.1%</td>
-    </tr><tr data-depth="WR1" data-game="WAS @ TEN" data-search="carnell tate ten was @ ten">
-      <td><b>Carnell Tate</b><div class="sub-td">TEN &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>63</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.9</td>
-      <td class="num">8.8</td>
-      <td class="num">+4.4%</td>
-    </tr><tr data-depth="WR1" data-game="CAR @ MIN" data-search="tetairoa mcmillan car car @ min">
-      <td><b>Tetairoa McMillan</b><div class="sub-td">CAR &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>63</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">8.2</td>
-      <td class="num">8.4</td>
-      <td class="num">-7.7%</td>
-    </tr><tr data-depth="WR2" data-game="DET @ ATL" data-search="jameson williams det det @ atl">
-      <td><b>Jameson Williams</b><div class="sub-td">DET &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>61</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6</td>
-      <td class="num">9.9</td>
-      <td class="num">+2.6%</td>
-    </tr><tr data-depth="WR1" data-game="WAS @ TEN" data-search="stefon diggs was was @ ten">
-      <td><b>Stefon Diggs</b><div class="sub-td">WAS &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>58</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.6</td>
-      <td class="num">8</td>
-      <td class="num">+10.0%</td>
-    </tr><tr data-depth="WR1" data-game="JAX @ CHI" data-search="luther burden iii chi jax @ chi">
-      <td><b>Luther Burden III</b><div class="sub-td">CHI &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>57</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.3</td>
-      <td class="num">9</td>
-      <td class="num">+0.0%</td>
-    </tr><tr data-depth="WR1" data-game="SF @ NYG" data-search="mike evans sf sf @ nyg">
-      <td><b>Mike Evans</b><div class="sub-td">SF &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>57</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">7</td>
-      <td class="num">8.6</td>
-      <td class="num">-5.7%</td>
-    </tr><tr data-depth="WR2" data-game="JAX @ CHI" data-search="rome odunze chi jax @ chi">
-      <td><b>Rome Odunze</b><div class="sub-td">CHI &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>55</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.2</td>
-      <td class="num">8.9</td>
-      <td class="num">+0.0%</td>
-    </tr><tr data-depth="WR1" data-game="HOU @ PIT" data-search="dk metcalf pit hou @ pit">
-      <td><b>DK Metcalf</b><div class="sub-td">PIT &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>53</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">7</td>
-      <td class="num">7.3</td>
-      <td class="num">+3.7%</td>
-    </tr><tr data-depth="WR1" data-game="JAX @ CHI" data-search="jakobi meyers jax jax @ chi">
-      <td><b>Jakobi Meyers</b><div class="sub-td">JAX &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>49</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.9</td>
-      <td class="num">8.2</td>
-      <td class="num">+1.6%</td>
     </tr><tr data-depth="WR2" data-game="CIN @ CLE" data-search="denzel boston cle cin @ cle">
       <td><b>Denzel Boston</b><div class="sub-td">CLE &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
       <td><span class="rc-depth wr2">WR2</span></td>
@@ -353,213 +670,6 @@
       <td class="num">5.8</td>
       <td class="num">8.4</td>
       <td class="num">+1.8%</td>
-    </tr><tr data-depth="WR1" data-game="MIA @ DEN" data-search="caleb douglas mia mia @ den">
-      <td><b>Caleb Douglas</b><div class="sub-td">MIA &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>49</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.9</td>
-      <td class="num">8.2</td>
-      <td class="num">+1.7%</td>
-    </tr><tr data-depth="WR1" data-game="MIA @ DEN" data-search="jaylen waddle den mia @ den">
-      <td><b>Jaylen Waddle</b><div class="sub-td">DEN &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>49</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.4</td>
-      <td class="num">7.9</td>
-      <td class="num">-1.6%</td>
-    </tr><tr data-depth="WR2" data-game="CAR @ MIN" data-search="jalen coker car car @ min">
-      <td><b>Jalen Coker</b><div class="sub-td">CAR &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>49</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.2</td>
-      <td class="num">8.6</td>
-      <td class="num">-7.7%</td>
-    </tr><tr data-depth="WR1" data-game="BUF @ NE" data-search="dj moore buf buf @ ne">
-      <td><b>DJ Moore</b><div class="sub-td">BUF &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>48</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.5</td>
-      <td class="num">8.4</td>
-      <td class="num">+3.3%</td>
-    </tr><tr data-depth="WR2" data-game="BUF @ NE" data-search="khalil shakir buf buf @ ne">
-      <td><b>Khalil Shakir</b><div class="sub-td">BUF &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>47</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.6</td>
-      <td class="num">8.2</td>
-      <td class="num">+3.3%</td>
-    </tr><tr data-depth="WR1" data-game="CIN @ CLE" data-search="kc concepcion cle cin @ cle">
-      <td><b>KC Concepcion</b><div class="sub-td">CLE &middot; <a href="/nfl/matchups/bengals-vs-browns/">CIN @ CLE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>45</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6</td>
-      <td class="num">7.5</td>
-      <td class="num">+1.8%</td>
-    </tr><tr data-depth="WR1" data-game="LAC @ TB" data-search="emeka egbuka tb lac @ tb">
-      <td><b>Emeka Egbuka</b><div class="sub-td">TB &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>45</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">6.7</td>
-      <td class="num">6.8</td>
-      <td class="num">-0.3%</td>
-    </tr><tr data-depth="WR2" data-game="CAR @ MIN" data-search="jordan addison min car @ min">
-      <td><b>Jordan Addison</b><div class="sub-td">MIN &middot; <a href="/nfl/matchups/panthers-vs-vikings/">CAR @ MIN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>44</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.6</td>
-      <td class="num">7.9</td>
-      <td class="num">-0.1%</td>
-    </tr><tr data-depth="WR2" data-game="SF @ NYG" data-search="malachi fields nyg sf @ nyg">
-      <td><b>Malachi Fields</b><div class="sub-td">NYG &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>41</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">4.5</td>
-      <td class="num">9.2</td>
-      <td class="num">+0.6%</td>
-    </tr><tr data-depth="WR2" data-game="LAC @ TB" data-search="ladd mcconkey lac lac @ tb">
-      <td><b>Ladd McConkey</b><div class="sub-td">LAC &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>41</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5</td>
-      <td class="num">8.2</td>
-      <td class="num">+1.0%</td>
-    </tr><tr data-depth="WR1" data-game="BUF @ NE" data-search="mack hollins ne buf @ ne">
-      <td><b>Mack Hollins</b><div class="sub-td">NE &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>41</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">4.8</td>
-      <td class="num">8.6</td>
-      <td class="num">+0.3%</td>
-    </tr><tr data-depth="WR2" data-game="GB @ NO" data-search="jordyn tyson no gb @ no">
-      <td><b>Jordyn Tyson</b><div class="sub-td">NO &middot; <a href="/nfl/matchups/packers-vs-saints/">GB @ NO</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>39</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.9</td>
-      <td class="num">6.9</td>
-      <td class="num">-2.5%</td>
-    </tr><tr data-depth="WR2" data-game="HOU @ PIT" data-search="germie bernard pit hou @ pit">
-      <td><b>Germie Bernard</b><div class="sub-td">PIT &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>39</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.4</td>
-      <td class="num">7</td>
-      <td class="num">+3.7%</td>
-    </tr><tr data-depth="WR1" data-game="LAC @ TB" data-search="tre harris lac lac @ tb">
-      <td><b>Tre Harris</b><div class="sub-td">LAC &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>38</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">4.6</td>
-      <td class="num">8.1</td>
-      <td class="num">+1.0%</td>
-    </tr><tr data-depth="WR1" data-game="PHI @ ARI" data-search="harrison wallace iii ari phi @ ari">
-      <td><b>Harrison Wallace III</b><div class="sub-td">ARI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr1">WR1</span></td>
-      <td class="num"><b>38</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5</td>
-      <td class="num">7.5</td>
-      <td class="num">+1.9%</td>
-    </tr><tr data-depth="WR2" data-game="MIA @ DEN" data-search="courtland sutton den mia @ den">
-      <td><b>Courtland Sutton</b><div class="sub-td">DEN &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>38</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.5</td>
-      <td class="num">7</td>
-      <td class="num">-1.6%</td>
-    </tr><tr data-depth="WR2" data-game="BUF @ NE" data-search="demario douglas ne buf @ ne">
-      <td><b>DeMario Douglas</b><div class="sub-td">NE &middot; <a href="/nfl/matchups/bills-vs-patriots/">BUF @ NE</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>37</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">4.3</td>
-      <td class="num">8.6</td>
-      <td class="num">+0.3%</td>
-    </tr><tr data-depth="WR2" data-game="SF @ NYG" data-search="keenan allen sf sf @ nyg">
-      <td><b>Keenan Allen</b><div class="sub-td">SF &middot; <a href="/nfl/matchups/49ers-vs-giants/">SF @ NYG</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>36</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.6</td>
-      <td class="num">6.7</td>
-      <td class="num">-5.7%</td>
-    </tr><tr data-depth="WR2" data-game="HOU @ PIT" data-search="xavier hutchinson hou hou @ pit">
-      <td><b>Xavier Hutchinson</b><div class="sub-td">HOU &middot; <a href="/nfl/matchups/steelers-vs-texans/">HOU @ PIT</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>36</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.1</td>
-      <td class="num">7</td>
-      <td class="num">+1.6%</td>
-    </tr><tr data-depth="WR2" data-game="PHI @ ARI" data-search="makai lemon phi phi @ ari">
-      <td><b>Makai Lemon</b><div class="sub-td">PHI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>34</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">5.2</td>
-      <td class="num">6.5</td>
-      <td class="num">+0.2%</td>
-    </tr><tr data-depth="WR2" data-game="LAC @ TB" data-search="chris godwin jr. tb lac @ tb">
-      <td><b>Chris Godwin Jr.</b><div class="sub-td">TB &middot; <a href="/nfl/matchups/buccaneers-vs-chargers/">LAC @ TB</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>32</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">4.7</td>
-      <td class="num">6.8</td>
-      <td class="num">-0.3%</td>
-    </tr><tr data-depth="WR2" data-game="WAS @ TEN" data-search="treylon burks was was @ ten">
-      <td><b>Treylon Burks</b><div class="sub-td">WAS &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>32</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">3.3</td>
-      <td class="num">8.7</td>
-      <td class="num">+10.0%</td>
-    </tr><tr data-depth="WR2" data-game="WAS @ TEN" data-search="elic ayomanor ten was @ ten">
-      <td><b>Elic Ayomanor</b><div class="sub-td">TEN &middot; <a href="/nfl/matchups/commanders-vs-titans/">WAS @ TEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>32</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">4.3</td>
-      <td class="num">7.2</td>
-      <td class="num">+4.4%</td>
     </tr><tr data-depth="WR2" data-game="DAL @ SEA" data-search="rashid shaheed sea dal @ sea">
       <td><b>Rashid Shaheed</b><div class="sub-td">SEA &middot; <a href="/nfl/matchups/cowboys-vs-seahawks/">DAL @ SEA</a> &middot; Mon, Dec 7</div></td>
       <td><span class="rc-depth wr2">WR2</span></td>
@@ -569,15 +679,6 @@
       <td class="num">3.9</td>
       <td class="num">7</td>
       <td class="num">+5.4%</td>
-    </tr><tr data-depth="WR2" data-game="JAX @ CHI" data-search="brian thomas jr. jax jax @ chi">
-      <td><b>Brian Thomas Jr.</b><div class="sub-td">JAX &middot; <a href="/nfl/matchups/bears-vs-jaguars/">JAX @ CHI</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>28</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">3.7</td>
-      <td class="num">7.4</td>
-      <td class="num">+1.6%</td>
     </tr><tr data-depth="WR2" data-game="PHI @ ARI" data-search="reggie virgil ari phi @ ari">
       <td><b>Reggie Virgil</b><div class="sub-td">ARI &middot; <a href="/nfl/matchups/cardinals-vs-eagles/">PHI @ ARI</a> &middot; Sun, Dec 6</div></td>
       <td><span class="rc-depth wr2">WR2</span></td>
@@ -587,15 +688,6 @@
       <td class="num">3.5</td>
       <td class="num">7.5</td>
       <td class="num">+1.9%</td>
-    </tr><tr data-depth="WR2" data-game="MIA @ DEN" data-search="chris bell mia mia @ den">
-      <td><b>Chris Bell</b><div class="sub-td">MIA &middot; <a href="/nfl/matchups/broncos-vs-dolphins/">MIA @ DEN</a> &middot; Sun, Dec 6</div></td>
-      <td><span class="rc-depth wr2">WR2</span></td>
-      <td class="num"><b>24</b></td>
-      <td class="num"><span class="mut">Game day</span></td>
-      <td class="num"><span class="mut">&mdash;</span></td>
-      <td class="num">3.4</td>
-      <td class="num">6.9</td>
-      <td class="num">+1.7%</td>
     </tr><tr data-depth="WR2" data-game="DET @ ATL" data-search="olamide zaccheaus atl det @ atl">
       <td><b>Olamide Zaccheaus</b><div class="sub-td">ATL &middot; <a href="/nfl/matchups/falcons-vs-lions/">DET @ ATL</a> &middot; Sun, Dec 6</div></td>
       <td><span class="rc-depth wr2">WR2</span></td>
@@ -630,7 +722,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
   [q,dp,gm].forEach(el=>el&&el.addEventListener("input",filter));
   [dp,gm].forEach(el=>el&&el.addEventListener("change",filter));
 
-  const CALLS=[];
+  const CALLS=[{"date":"2026-12-06","game_id":"2026_13_HOU_PIT","matchup":"HOU @ PIT","kickoff_utc":"2026-12-07T01:20:00.000Z","player":"DK Metcalf","team":"PIT","opponent":"HOU","depth":"WR1","side":"over","line":31.5,"projection":53,"gap":21.5,"price":-110,"books":6,"model_version":"leo-nflprop-v3","read_at":"2026-12-06T13:42:39.735Z","price_at":"2026-12-06T13:42:41.717Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-06","game_id":"2026_13_CAR_MIN","matchup":"CAR @ MIN","kickoff_utc":"2026-12-06T21:25:00.000Z","player":"Justin Jefferson","team":"MIN","opponent":"CAR","depth":"WR1","side":"under","line":84.5,"projection":64,"gap":-20.5,"price":-114,"books":6,"model_version":"leo-nflprop-v3","read_at":"2026-12-06T13:42:39.735Z","price_at":"2026-12-06T13:42:41.717Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-06","game_id":"2026_13_GB_NO","matchup":"GB @ NO","kickoff_utc":"2026-12-06T18:00:00.000Z","player":"Chris Olave","team":"NO","opponent":"GB","depth":"WR1","side":"over","line":64.5,"projection":82,"gap":17.5,"price":-108,"books":6,"model_version":"leo-nflprop-v3","read_at":"2026-12-06T13:42:39.735Z","price_at":"2026-12-06T13:42:41.717Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-06","game_id":"2026_13_BUF_NE","matchup":"BUF @ NE","kickoff_utc":"2026-12-06T21:25:00.000Z","player":"Mack Hollins","team":"NE","opponent":"BUF","depth":"WR1","side":"over","line":26.5,"projection":41,"gap":14.5,"price":-110,"books":6,"model_version":"leo-nflprop-v3","read_at":"2026-12-06T13:42:39.735Z","price_at":"2026-12-06T13:42:41.717Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-06","game_id":"2026_13_PHI_ARI","matchup":"PHI @ ARI","kickoff_utc":"2026-12-06T21:05:00.000Z","player":"Harrison Wallace III","team":"ARI","opponent":"PHI","depth":"WR1","side":"over","line":24.5,"projection":38,"gap":13.5,"price":-113,"books":6,"model_version":"leo-nflprop-v3","read_at":"2026-12-06T13:42:39.735Z","price_at":"2026-12-06T13:42:41.717Z","actual":null,"result":null,"units":null,"frozen":false}];
   const JF_CALLS=[];
   let REC_LIVE={}, REC_SUM=null;
   const shareSlot=document.getElementById("rec-share-slot");
