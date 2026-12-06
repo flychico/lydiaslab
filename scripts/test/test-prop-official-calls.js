@@ -60,9 +60,25 @@ const tdChalk = TD.selectDay([
   { player: "Fourth", chance: 0.48, price: 145 },
 ], 3, "2026-12-03");
 assert.strictEqual(tdChalk.length, 3, "NFL TD must cap at 3 per day");
-assert.strictEqual(tdChalk[0].player, "Heavy Chalk", "Dec 3+ allows any price and ranks by chance");
+assert.strictEqual(tdChalk[0].player, "Heavy Chalk", "Dec 3-5 allows any price and ranks by chance");
 assert.strictEqual(TD.summaryFor("2026-11-30"), TD.RULE_SUMMARY_GAP);
-assert.strictEqual(TD.summaryFor("2026-12-03"), TD.RULE_SUMMARY);
+assert.strictEqual(TD.summaryFor("2026-12-03"), TD.RULE_SUMMARY_TOP3_ANY);
+assert.strictEqual(TD.summaryFor("2026-12-06"), TD.RULE_SUMMARY);
+
+// 7. Dec 6+ (TOP3_CAP_FROM): rejects heavy chalk past -180 (e.g. -425 Gibbs, -230 CMC) and > +350 longshots
+const tdCapped = TD.selectDay([
+  { player: "Jahmyr Gibbs", chance: 0.72, price: -425 },
+  { player: "James Cook", chance: 0.67, price: -165 },
+  { player: "Christian McCaffrey", chance: 0.666, price: -230 },
+  { player: "Chuba Hubbard", chance: 0.624, price: -117 },
+  { player: "D'Andre Swift", chance: 0.575, price: 110 },
+  { player: "Ghost Longshot", chance: 0.60, price: 500 },
+], 3, "2026-12-06");
+assert.deepStrictEqual(
+  tdCapped.map(x => x.player),
+  ["James Cook", "Chuba Hubbard", "D'Andre Swift"],
+  "Dec 6+ must reject -425/-230 heavy chalk and +500 longshots, keeping top 3 priced -180 to +350"
+);
 
 // --- NBA Player Prop Official Calls ---
 const basePlayer = {

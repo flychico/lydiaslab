@@ -33,9 +33,17 @@
   const MAX_PER_DAY = 3;
 
   const TOP3_FROM = "2026-12-03";
+  const TOP3_CAP_FROM = "2026-12-06";
+  const TOP3_MIN_PRICE = -180;
+  const TOP3_MAX_PRICE = 350;
   const RULE_SUMMARY_GAP = "35%+ chance, +3 pts edge, priced -150 to +350, red-zone confirmed, up to 3/day";
-  const RULE_SUMMARY = "Leo's 3 likeliest scorers of the game day, at any price, frozen at the first kickoff";
-  const summaryFor = date => (date && date < TOP3_FROM ? RULE_SUMMARY_GAP : RULE_SUMMARY);
+  const RULE_SUMMARY_TOP3_ANY = "Leo's 3 likeliest scorers of the game day, at any price, frozen at the first kickoff";
+  const RULE_SUMMARY = "Leo's 3 likeliest scorers of the game day priced -180 or better (to +350), frozen at the first kickoff";
+  const summaryFor = date => {
+    if (date && date < TOP3_FROM) return RULE_SUMMARY_GAP;
+    if (date && date < TOP3_CAP_FROM) return RULE_SUMMARY_TOP3_ANY;
+    return RULE_SUMMARY;
+  };
 
   function impliedProb(am) {
     if (am == null || !Number.isFinite(+am) || +am === 0) return null;
@@ -106,14 +114,27 @@
    */
   function selectDay(candidates, maxCount, date) {
     const cap = maxCount == null ? MAX_PER_DAY : maxCount;
-    if (!date || date >= TOP3_FROM) return selectTop3(candidates, cap);
-    return selectGap(candidates, cap);
+    if (date && date < TOP3_FROM) return selectGap(candidates, cap);
+    const applyCap = !date || date >= TOP3_CAP_FROM;
+    return selectTop3(candidates, cap, { applyCap });
   }
-  /** From TOP3_FROM: Leo's 3 highest chances of the day, one per player, sidelined players out, any price. */
-  function selectTop3(candidates, cap) {
+  /**
+   * From TOP3_FROM: Leo's 3 highest chances of the day, one per player, sidelined players out.
+   * From TOP3_CAP_FROM (2026-12-06, Lynold): priced -180 or better (to +350) so -425/-230 heavy chalk
+   * is never sent as an official bet.
+   */
+  function selectTop3(candidates, cap, opts) {
+    const applyCap = !!(opts && opts.applyCap);
     const seen = new Set(), out = [];
-    const list = (candidates || []).filter(c => c && !c.sidelined && Number.isFinite(Number(c.chance)))
-      .sort((a, b) => Number(b.chance) - Number(a.chance) || String(a.player || "").localeCompare(String(b.player || "")));
+    const active = (candidates || []).filter(c => c && !c.sidelined && Number.isFinite(Number(c.chance)));
+    const hasAnyPrice = active.some(c => c.price != null && Number.isFinite(Number(c.price)));
+    const eligible = applyCap && hasAnyPrice
+      ? active.filter(c => {
+          const p = c.price == null ? null : Number(c.price);
+          return p != null && Number.isFinite(p) && p >= TOP3_MIN_PRICE && p <= TOP3_MAX_PRICE;
+        })
+      : active;
+    const list = eligible.sort((a, b) => Number(b.chance) - Number(a.chance) || String(a.player || "").localeCompare(String(b.player || "")));
     for (const c of list) {
       const key = String(c.player || "").toLowerCase();
       if (seen.has(key)) continue;
@@ -150,7 +171,9 @@
 
   const api = {
     OFFICIAL_FROM, MIN_CHANCE, MIN_EDGE, MIN_PRICE, MAX_PRICE,
-    MIN_GAMES, MIN_RZ_PG, MIN_I10_PG, MAX_PER_DAY, RULE_SUMMARY, RULE_SUMMARY_GAP, TOP3_FROM, summaryFor,
+    MIN_GAMES, MIN_RZ_PG, MIN_I10_PG, MAX_PER_DAY,
+    RULE_SUMMARY, RULE_SUMMARY_GAP, RULE_SUMMARY_TOP3_ANY,
+    TOP3_FROM, TOP3_CAP_FROM, TOP3_MIN_PRICE, TOP3_MAX_PRICE, summaryFor,
     impliedProb, payout, fmtPrice, evaluate, selectDay, selectTop3, selectGap
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
