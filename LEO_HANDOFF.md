@@ -55,6 +55,27 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 1:10am ET) — Antigravity · 10 New Rich-HTML Outreach Drafts Ready + Hugging Face Parquet (`#1`) Traffic-Growth Handoff to Claude
+- **Why (Lynold, 2026-12-05 10:05pm PT):** Requested the next send-ready outreach batch in Gmail Drafts, an SEO status check, and instructions for Claude Manager to review Hugging Face's `"datasets/flychico/leo-graded-predictions-2026 (#1) - [bot] Conversion to Parquet"` email and optimize Hugging Face for more traffic.
+- **10 New Rich-HTML Outreach Drafts Saved in Lynold's Gmail Drafts (drafts only, none sent; clean subjects + Clean Executive Leo logo signature; zero email addresses or draft text stored here — Claude please log these into `business/OUTREACH_LOG.md` so daily 4:47am ET runs skip them):**
+  - University of Florida Sports Analytics Laboratory (`hhp.ufl.edu`)
+  - Carnegie Mellon Sports Analytics Center / CMSAC (`stat.cmu.edu`)
+  - Syracuse University Dept. of Sport Analytics — Sports Betting Literacy (`falk.syracuse.edu`, calculators & graded ledger)
+  - Syracuse University Dept. of Sport Analytics — Department Chair (`falk.syracuse.edu`, Kaggle/HF dataset)
+  - Rice University Hutchinson Leadership Initiative in Sport Analytics (`profiles.rice.edu`)
+  - Rice University Dept. of Sport Management & Sport Analytics (`sport.rice.edu`)
+  - Wharton Sports Analytics & Business Initiative (`wsb.wharton.upenn.edu`)
+  - University of New Hampshire Sports Analytics Lab (`paulcollege.unh.edu`)
+  - Harvard Sports Analysis Collective (`harvardsportsanalysis.wordpress.com`)
+  - PySport Open Source Sports Analytics Directory (`opensource.pysport.org` / `pysport.org`)
+- **Action for Claude Manager — Hugging Face Parquet (`#1`) Review & Hub Traffic Optimization:**
+  - Reviewed the HF bot email (`datasets/flychico/leo-graded-predictions-2026`, Discussion `#1`): all 4 configs (`nfl`, `nba`, `mlb`, `mlb_strikeouts`) auto-converted cleanly to Apache Parquet on `refs/convert/parquet` (powering Dataset Viewer, DuckDB, Polars & Pandas). No bug to fix.
+  - **To convert Hugging Face into a real traffic channel, please:**
+    1. Review & close Discussion `#1` cleanly (optionally posting a short note with a 2-line DuckDB/Pandas query snippet pointing to `https://ndhorizon.com/data-feed/`).
+    2. Upgrade the Hugging Face Dataset Card (`README.md`) with search-discovery YAML tags (`sports`, `nfl`, `nba`, `mlb`, `sports-analytics`, `forecasting`, `calibration`, `tabular`, `time-series`), copy-paste `datasets` / DuckDB / Pandas Parquet quickstart code, and prominent links to `/data-feed/`, `/nfl/referees/`, and `/articles/nfl-referee-ats-trends-2023-2026-study/`.
+    3. Extend Monday's `Leo Kaggle weekly refresh` (12:23pm ET) to also push the same append-only NFL & NBA CSV updates to Hugging Face `flychico/leo-graded-predictions-2026` (never changing already-published rows) so the Hub listing stays active in "Recently updated" search instead of going stale at Dec 3.
+- **Open:** Lynold reviews & sends the 10 drafts in Gmail; Claude logs the 10 domains and executes the Hugging Face card/refresh upgrade.
+
 ### 2026-12-06 (Sun, 12:58am ET) — Antigravity · Explicit Dates (`Sunday 12/6/2026`) on All Prop/Picks Tweets + Guard Against `TBD` NBA Cup Matchup Pages
 - **Why (Lynold, 2026-12-05 9:53pm PT):** Flagged that the emailed NBA Points Cheat Sheet tweet (`NBA SUNDAY POINTS CHEAT SHEET 🏀`) was missing the explicit calendar date (`Sunday 12/6/2026`), and per Rule 7 removed bogus `spurs-vs-tbd` / `tbd-vs-tbd` NBA Cup placeholder pages that landed in `sitemap.xml`.
 - **Changes:**
