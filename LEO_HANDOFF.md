@@ -56,6 +56,29 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 8:50am ET) — Antigravity · Game-Day Audit & Fixes (NFL Week 13 + NBA Sunday Live Before 1:00 PM ET)
+- **Root causes found & fixed (Rule 7):**
+  1. **`NBA publish card` failure (`47640445010`, `10:48Z`) fixed (`3c7770de5`):** `scripts/render-share-cards.js` modified `nfl/matchups/*/index.html` outside the NBA `git add` list, so `git pull --rebase --autostash -X theirs` hit an unmerged autostash pop conflict against concurrent NFL/Claude pushes and aborted all 5 retries — leaving `data/nba/picks-2026-12-06.json` stuck on `early: true`. Added `git checkout -- .` right after `git commit` and removed `--autostash` in both `.github/workflows/nba-publish.yml` and `.github/workflows/nba-grade.yml`.
+  2. **Unified NFL pipeline lock (`3c7770de5`):** Changed `.github/workflows/nfl-prepare-slate.yml` `concurrency.group` from `nfl-prepare-slate` to `nfl-pipeline` so NFL gather, publish, and grade never race on game days.
+  3. **Recovered dropped Sunday morning NFL crons:** GitHub Actions dropped both the `5:53 AM EST` and `7:53 AM EST` Sunday `nfl-prepare-slate` runs, leaving `picks-today.json` on Thursday Dec 3 (1 game) and Sunday Dec 6 props/TDs/WRs/Juice Fades unbuilt. Manually dispatched & verified green: `NBA publish card` (`47656489888` → `fb2803b91`), `NFL prepare slate` (`47656493098` → `d11a697f1`), and `NFL publish picks` (`47656641341` → `e774480fa`), plus `Prerender hub pages` (`47656851621`).
+- **Verified Live Game-Day Card (`2026-12-06`, all 9 unit tests + NFL 31/31 & NBA 0-fail healthchecks + Playwright across 8 pages & `/x-live/` 14/14 Website PNGs):**
+  - **NFL Week 13 (12 games, 359/375 = 96% prop line coverage, 621 odds entries):**
+    - **Moneyline (1):** `Cardinals ML +174` (`PHI @ ARI`, 4:05 PM ET, `58.2%` Leo, boosted by John Hussey home ATS tailwind).
+    - **Spread (1):** `Buccaneers -7` (`LAC @ TB`, 1:00 PM ET, Clay Martin neutral). *(Note: `DET @ ATL` Tuesday lock removed by Bill Vinovich ref headwind; `CIN @ CLE` Tuesday lock removed by injury movement crossing `-7`.)*
+    - **Official Anytime TD Calls (3):** Jahmyr Gibbs (`DET`, 72% @ `-425`), James Cook (`BUF`, 67% @ `-165`), Christian McCaffrey (`SF`, 67% @ `-220`).
+    - **Official WR1/WR2 Receiving Yards (5 — debut Sunday):** DK Metcalf (`PIT WR1`) Over 31.5 (`-110`, Leo 53), Justin Jefferson (`MIN WR1`) Under 84.5 (`-114`, Leo 64), Chris Olave (`NO WR1`) Over 64.5 (`-108`, Leo 82), Mack Hollins (`NE WR1`) Over 26.5 (`-110`, Leo 41), Harrison Wallace III (`ARI WR1`) Over 24.5 (`-113`, Leo 38).
+    - **NFL Heavy-Juice Fades (0 so far — verified not a bug):** Heaviest yardage juice across all 243 entries at 8:42 AM ET is `-131` (threshold `-135+` / `+100+`). Re-check after 11:30 AM ET inactives (`nfl-prepare-slate.yml` → `nfl-publish-picks.yml`).
+  - **NBA Sunday (7 games, `early: false`, injuries as of `13:42Z`, first tip `PHX @ HOU` 3:30 PM ET):**
+    - **Moneyline / Value Dog:** 0 calls right now (Leo & market tightly aligned across all 7 games; re-evaluates at 12:47 PM / 2:47 PM / 5:47 PM ET injury refreshes).
+    - **Official Player Props (5, Season `17-11, +3.63u`):** Terrence Shannon Jr. (`MIN`) Under 3.5 REB (`+100`), Anthony Black (`ORL`) Over 3.5 AST (`-122`), Darius Acuff Jr. (`SAC`) Under 7.5 AST (`-122`), Jonathan Kuminga (`MIN`) Under 16.5 PTS (`-118`), Alex Sarr (`WSH`) Over 8.5 PTS (`-110`).
+    - **NBA Heavy-Juice Fades (3, Season `2-1, +1.28u`):** Quentin Grimes (`LAL`) Over 2.5 AST (`+136` vs `-180`), Josh Hart (`NY`) Under 7.5 REB (`+107` vs `-142`), Jake LaRavia (`LAL`) Over 1.5 AST (`+106` vs `-140`).
+- **Action items for Claude today (Sunday Dec 6):**
+  1. Confirm **Leo X auto-poster** runs hourly off **`https://ndhorizon.com/x-live/`** (2x Retina Website First Light PNG cards only; zero dark confetti graphics, zero static `data/x-queue/`), posting live sweats during 1pm/4pm NFL & 3:30pm+ NBA and upcoming hype beforehand.
+  2. Post Sunday **Week 13 NFL Referee Crew X post** (Rule 8: NO Reddit — highlight John Hussey boosting `ARI +174` and Bill Vinovich removing `ATL` spread lock).
+  3. Watch the **11:30 AM ET (`nfl-prepare-slate`) → 11:45 AM ET (`nfl-publish-picks`)** final pre-kickoff NFL wave (captures 11:30 AM inactives + late heavy juice `-135+` for NFL Juice Fades before 1:00 PM ET kickoff; dispatch manually via runner if GitHub drops the cron) and the **12:47 PM / 2:47 PM / 5:47 PM ET** NBA injury refreshes.
+  4. Run **GSC Request Indexing** after ~12:50 PM ET once quota resets (`/methodology/`, `/tools/`, `/articles/nba-back-to-back-travel-jet-lag-study/`, 3 new calculators, top NBA star pages).
+  5. Monitor evening wave grading (`nfl-grade-results.yml` + `nba-grade.yml`) and weekly GA4 read (`11:23 PM ET`).
+
 ### 2026-12-06 (Sun, 8:44am ET) — Antigravity · Audit of Claude Overnight GEO/SEO Sprint + Site-Wide Footer & `/tools/` Nav Polish
 - **Audit result (A+):** Verified all 6 overnight commits (`b4d822b5f` → `6b72b7f57`) across desktop (`1280×900`) & mobile (`390×844`) in Playwright (`16/16` pages `0` JS errors, `0px` horizontal overflow, `0` bad JSON-LD, `1` H1 each), `9/9` unit tests passing, `sitemap.xml` clean (`335` URLs, `0` dead, `0` missing), `0` forbidden strings in `llms-full.txt`, `/methodology/`, `/tools/`, and `README.md`, and `/x-live/` Sunday feed live (`14` cards ready, `0` errors).
 - **3 Polish Fixes Shipped (Standing Rule 7):**
