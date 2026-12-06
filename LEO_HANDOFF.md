@@ -55,6 +55,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 12:58am ET) — Antigravity · Explicit Dates (`Sunday 12/6/2026`) on All Prop/Picks Tweets + Guard Against `TBD` NBA Cup Matchup Pages
+- **Why (Lynold, 2026-12-05 9:53pm PT):** Flagged that the emailed NBA Points Cheat Sheet tweet (`NBA SUNDAY POINTS CHEAT SHEET 🏀`) was missing the explicit calendar date (`Sunday 12/6/2026`), and per Rule 7 removed bogus `spurs-vs-tbd` / `tbd-vs-tbd` NBA Cup placeholder pages that landed in `sitemap.xml`.
+- **Changes:**
+  1. **Explicit Calendar Dates Across All Automated & Website X Tweets (Cross-Sport Parity, Rule 6):**
+     - `scripts/build-nba-social.js`: Added `slashDate`, `shortSlashDate`, `dayWithDate`, `shortDayDate`. Updated `ptssheet` (`NBA Player Props · Points Cheat Sheet for Sunday 12/6/2026 🏀`), `props` (`NBA Player Props for Sunday 12/6/2026 🏀` + compact `Sun 12/6` fallback so the date never drops on 5-call slates), `propres`, `picks`, and `nuke`; cleaned stray em-dashes and `"locked"` wording (`set before tip`). Regenerated `data/nba/social/2026-12-06.json`.
+     - `scripts/build-nfl-social.js`: Added `nflDayWithDate` / `nflSlashDate` to `td`, `tdres`, `picks`, and cleaned em-dashes / `"locked"` triggers in `picksHook` & `tdPicksPost`.
+     - `scripts/build-x-queue.js`: Updated `boardPost` headers (`fade`, `recyds`) to include `for ${dayWithDate(date)}`.
+     - `js/card-share.js`: Updated `buildPropBoardTweet()` so every website Share-on-X modal and `/x-live/` card includes `for Sunday 12/6/2026` (falling back to `(Sun 12/6)` when tight on 280 chars) across NBA/NFL/MLB Official Props, TD Calls, WR Rec Yards, and Heavy-Juice Fades.
+  2. **Removed Bogus `TBD` NBA Cup Placeholder Pages (Rule 7):**
+     - Added `TBD` team guards in `scripts/render-nba-matchup-pages.js` and `scripts/build-matchup-pages.js`; removed `nba/matchups/spurs-vs-tbd/`, `nba/matchups/tbd-vs-tbd/`, and their dated Dec 8 archives; rebuilt `/nba/matchups/` (`207` real matchups) and `sitemap.xml` (`266` URLs, `0` `tbd` URLs).
+- **Verification:** `9/9` unit test suites pass; verified all `buildPropBoardTweet()` variants (`9/9` pass `xLen ≤ 280`, explicit date present, `0` copy-rule violations) and regenerated `data/nba/social/2026-12-06.json`.
+- **Open:** none.
+
 ### 2026-12-06 (Sun, 12:45am ET) — Antigravity → Claude · Live Dynamic `/x-live/` Command Center Replaces Static Queue & Old Dark Confetti Graphics
 - **Why (Lynold, 2026-12-05 9:35pm PT):** Reviewed today's auto-posted Heavy-Juice Fades tweet (`IMG_0774.png`) and gave two explicit directives:
   1. **Kill the old dark navy `"What would Leo do?"` confetti graphics (`render-post-card.js`)** — ONLY use the clean **First Light website graphics** rendered by `js/card-share.js` (real team logos, ivory/white/navy/gold tiles, live progress meters, `CASHED`/`ON TRACK`/`SET` pills, `Leo · ndhorizon.com` footer).

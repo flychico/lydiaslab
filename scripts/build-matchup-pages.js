@@ -226,7 +226,7 @@ function nba() {
     const date = f.slice(6, 16); if (date < SEASON_FROM.nba) continue;
     const card = readJson(path.join(dir, f)) || {};
     for (const g of card.games || []) {
-      if (!g.leo) continue;
+      if (!g.leo || !g.away || !g.home || /^tbd$/i.test(g.away) || /^tbd$/i.test(g.home) || /^tbd$/i.test(g.away_name || "") || /^tbd$/i.test(g.home_name || "")) continue;
       const url = `/nba/${URLS.gameSlug(g)}/`;
       games.push({ ...g, date, url, _generated_at: card.generated_at || null });
     }

@@ -99,7 +99,9 @@ function copyCheck(s) {
 const MKT = { pts: "PTS", reb: "REB", ast: "AST", WR_REC_YARDS: "REC YDS", rec_yds: "REC YDS" };
 const price = p => (p == null || p === "" ? "" : (+p > 0 ? `+${+p}` : `${+p}`));
 const side = s => (/^o/i.test(s) ? "Over" : /^u/i.test(s) ? "Under" : String(s || ""));
-const dayName = date => new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" }).toUpperCase();
+const dayName = date => new Date(date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+const slashDate = d => { const [y, m, day] = String(d || "").split("-").map(Number); return y && m && day ? `${m}/${day}/${y}` : String(d || ""); };
+const dayWithDate = date => `${dayName(date)} ${slashDate(date)}`;
 
 /** A board post (receiving yards calls or heavy juice fades) in the same shape as the social posts. */
 function boardPost(id, date, calls, opts) {
@@ -110,7 +112,7 @@ function boardPost(id, date, calls, opts) {
     return { line: `${c.player} ${side(c.side)[0]} ${c.line} ${mk} ${price(c.price)}`.trim(),
       text: `${emoji} ${c.player} ${side(c.side)} ${c.line} ${mk} ${price(c.price)}${proj != null ? `, Leo ${proj}` : ""}` };
   });
-  const header = `${sport.toUpperCase()} ${dayName(date)} ${opts.title} ${emoji}`;
+  const header = `${sport.toUpperCase()} ${opts.title} for ${dayWithDate(date)} ${emoji}`;
   const text = [header, "", opts.intro, "", ...rows.map(r => r.text)].join("\n");
   return { id, kind: "picks", hero: opts.hero, note: opts.note, header, lines: rows.map(r => r.line), record: "",
     facts: [], hashtags: [], pages: [], text, link: opts.link, reply_lead: opts.reply_lead,

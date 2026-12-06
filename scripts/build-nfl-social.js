@@ -133,13 +133,16 @@ function cheatTitle(date, week) {
 }
 function slateEmoji(date) { const o = slateOcc(date); return (o && OCC_EMOJI[o[0]]) || "🏈"; }
 function slateWhen(date, games) { return games.every(g => Number(String(g.kickoff).split(":")[0]) >= 19) ? "tonight" : "today"; }
+const nflWeekday = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+const nflSlashDate = d => { const [y, m, day] = String(d || "").split("-").map(Number); return y && m && day ? `${m}/${day}/${y}` : String(d || ""); };
+const nflDayWithDate = d => `${nflWeekday(d)} ${nflSlashDate(d)}`;
 /** One hook line from Leo's own calls (Nov 26). Never "lock", never an ask to bet. */
 function picksHook(date, games, n, nTeams, nGames, nMl) {
   const when = slateWhen(date, games);
-  if (n === 1) return `🚨 Leo's one official call ${when} — locked before kickoff:`;
+  if (n === 1) return `🚨 Leo's one official call ${when}, set before kickoff:`;
   if (nTeams === 1) return `🔥 One team, ${EX.word(n)} ways to attack it ${when}:`;
-  if (nMl === n) return `🔥 ${EX.Word(n)} official moneyline calls locked before kickoff ${when}:`;
-  return `🔥 ${EX.Word(n)} official calls across ${EX.word(nGames)} games locked before kickoff ${when}:`;
+  if (nMl === n) return `🔥 ${EX.Word(n)} official moneyline calls set before kickoff ${when}:`;
+  return `🔥 ${EX.Word(n)} official calls across ${EX.word(nGames)} games set before kickoff ${when}:`;
 }
 /** The touchdown hub link with the week in it (?w=12). X keeps the preview card it first saw for an address for days,
  * so a bare /nfl/anytime-touchdowns/ link showed the old plain Leo card after the hub got its own weekly card
@@ -157,7 +160,7 @@ function tdPost(date) {
   if (!first || NOW() >= Date.parse(first)) return null;
   const td = tdReads(date).slice(0, 3);
   if (td.length < 2) return null;
-  const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN WATCH ${slateEmoji(date)}`;
+  const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN WATCH (${nflDayWithDate(date)}) ${slateEmoji(date)}`;
   const lines = td.map(r => `${r.player} ${pct(r.chance)}%`);
   const link = tdHub(date);   // the touchdown page (Lynold, 2026-11-27)
   return { id: "td", kind: "reads", hero: "Most likely to score", note: "Anytime touchdown chances, not picks", created_at: new Date(NOW()).toISOString(),
@@ -182,15 +185,15 @@ function tdPicksPost(date, existing) {
   if (NOW() >= Date.parse(first)) return existing || null;
   const top = ((tdPicksFile(date) || {}).picks || {}).official || [];
   if (!top.length) return existing || null;
-  const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN CALLS ${slateEmoji(date)}`;
+  const week = picks[0].week, title = `${cheatTitle(date, week)} TOUCHDOWN CALLS · ${nflDayWithDate(date)} ${slateEmoji(date)}`;
   const when = slateWhen(date, picks);
   const P = tdPublic();
   const recBit = P && P.graded > 0 && P.units > 0 ? ` (${P.won}-${P.lost}, ${signedU(P.units)})` : "";
   const hook = date >= TD_CALLS.TOP3_FROM
-    ? (top.length === 1 ? `🔥 Leo's #1 likeliest TD scorer ${when}${recBit}:` : `🔥 Leo's ${EX.word(top.length)} likeliest TD scorers ${when}${recBit} — locked before kickoff:`)
+    ? (top.length === 1 ? `🔥 Leo's #1 likeliest TD scorer ${when}${recBit}:` : `🔥 Leo's ${EX.word(top.length)} likeliest TD scorers ${when}${recBit}, set before kickoff:`)
     : top.length === 1
       ? `🔥 Leo's official anytime TD call ${when}${recBit}:`
-      : `🔥 ${EX.Word(top.length)} official anytime TD calls ${when}${recBit} — locked before kickoff:`;
+      : `🔥 ${EX.Word(top.length)} official anytime TD calls ${when}${recBit}, set before kickoff:`;
   const nickOf = a => TEAMS.nick(a);
   const lines = top.map(p => `${p.player} TD ${fmtPrice(p.price) || `${pct(p.chance)}%`}`);   // the graphic
   const full = top.map(p => `🏈 ${p.player} (${nickOf(p.team)}) Anytime TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} · Leo ${pct(p.chance)}%`);
@@ -223,7 +226,7 @@ function tdResultsPost(date) {
   const lines = day.picks.slice().sort((a, b) => rank[a.result] - rank[b.result]).map(p =>
     p.result === "void" ? `${p.player} did not play, void` : `${p.player} TD${fmtPrice(p.price) ? " " + fmtPrice(p.price) : ""} ${MARK[p.result]}`);
   const picks = readJson(path.join(DIR, `picks-${date}.json`)) || [{}];
-  const header = `${cheatTitle(date, picks[0].week)} TOUCHDOWN CALLS ${slateEmoji(date)}`, open = EX.opener(day.won, day.lost, "DAY");
+  const header = `${cheatTitle(date, picks[0].week)} TOUCHDOWN CALLS · ${nflDayWithDate(date)} ${slateEmoji(date)}`, open = EX.opener(day.won, day.lost, "DAY");
   const gradedN = Number(P.graded) || (P.won + P.lost);
   const sampleNote = gradedN < 50 ? `${gradedN} of 50 graded` : `${gradedN} graded`;
   const since = `${P.won}-${P.lost}, ${signedU(P.units)}, ${sampleNote}`;
@@ -274,7 +277,8 @@ function picksPost(date, existing) {
   // Leo's own calls, full team names with emoji bullets, "🔥 if you're with Leo"; no hashtags or link in the post
   // (the link goes in the first reply); touchdown chances move to their own post (id td).
   const em = slateEmoji(date);
-  const title = lines.length === 1 ? `${cheatTitle(date, week)} NUKE ☢️` : lines.length ? `${cheatTitle(date, week)} CHEAT SHEET ${em}` : `${cheatTitle(date, week)} ${em}`;
+  const dt = nflSlashDate(date);
+  const title = lines.length === 1 ? `${cheatTitle(date, week)} NUKE (${dt}) ☢️` : lines.length ? `${cheatTitle(date, week)} CHEAT SHEET (${dt}) ${em}` : `${cheatTitle(date, week)} (${dt}) ${em}`;
   const body = [title, ""];
   if (lines.length) body.push(picksHook(date, games, lines.length, new Set(teams).size, callGames.size, mlCalls.length), "", ...fullLines.map(l => `🏈 ${l}`), "", EX.WITH_LEO);
   else body.push("No picks from Leo on this one.");

@@ -49,6 +49,10 @@ function readCsv(file) {
 }
 const pct = p => `${Math.round(p * 100)}%`;
 const weekday = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+const slashDate = d => { const [y, m, day] = String(d || "").split("-").map(Number); return y && m && day ? `${m}/${day}/${y}` : String(d || ""); };
+const shortSlashDate = d => { const [, m, day] = String(d || "").split("-").map(Number); return m && day ? `${m}/${day}` : String(d || ""); };
+const dayWithDate = d => `${weekday(d)} ${slashDate(d)}`;
+const shortDayDate = d => `${weekday(d).slice(0, 3)} ${shortSlashDate(d)}`;
 const TAGS = readJson(path.join(SDIR, "hashtags.json"), { picks_tag: "#NBAPicks", teams: {} });
 const MARK = { win: "✅", loss: "❌", push: "➖" };
 const fmtPrice = x => (+x > 0 ? "+" : "") + Math.round(+x);
@@ -127,8 +131,9 @@ function picksPost() {
   // Hype voice (Lynold, Nov 20, DEC-20261120-05): one pick is the night's NUKE; two or more are the
   // cheat sheet (the strongest also gets its own nuke post); "🔥 if you're with Leo" under the picks.
   const DAY = weekday(DATE).toUpperCase();
+  const DT = slashDate(DATE);
   const nPicks = items.filter(i => i.type === "pick").length;
-  const title = nPicks === 1 ? `NBA ${DAY} NUKE ☢️` : nPicks ? `NBA ${DAY} CHEAT SHEET 🏀` : `NBA ${DAY} 🏀`;
+  const title = nPicks === 1 ? `NBA ${DAY} NUKE (${DT}) ☢️` : nPicks ? `NBA ${DAY} CHEAT SHEET (${DT}) 🏀` : `NBA ${DAY} (${DT}) 🏀`;
   const header = title;
   // The price shown is the locked price the pick is graded at (DEC-20261116-30); the % is Leo's chance to win.
   // Lynold, 2026-11-18: "start being more human like. not so much of a bot." Picks only, no chance or notes.
@@ -156,7 +161,7 @@ function picksPost() {
     // with emoji bullets, no hashtags or link in the post (the link goes in the first reply). lines stay short for the graphic.
     text: EXV.fitAll(kind === "picks"
       ? [
-          [title, "", nPicks === 1 ? "🚨 Leo's one locked pick tonight:" : `🔥 ${EXV.Word(nPicks)} official Leo picks locked before tip:`, "",
+          [title, "", nPicks === 1 ? "🚨 Leo's one official pick tonight:" : `🔥 ${EXV.Word(nPicks)} official Leo picks set before tip:`, "",
             ...items.map(i => `🏀 ${i.full} ML ${fmtPrice(i.price)} (${pct(i.p)} Leo)`), "", EXV.WITH_LEO],
           [title, "", ...items.map(i => `🏀 ${i.full} ML ${fmtPrice(i.price)}`), "", EXV.WITH_LEO]
         ]
@@ -316,17 +321,16 @@ function propsPicksPost(existing) {
   if (existing && firstPropTip && NOW.getTime() >= firstPropTip) return existing;
   if (firstPropTip && NOW.getTime() >= firstPropTip) return existing || null;
 
-  const DAY = weekday(DATE).toUpperCase();
-  const title = `NBA ${DAY} PROP CALLS 🏀`;
+  const title = `NBA Player Props for ${dayWithDate(DATE)} 🏀`;
   const recDoc = readJson(path.join(DIR, "prop-picks", "record.json"), null);
   const recBit = recDoc && recDoc.graded > 0 && recDoc.units > 0
     ? `${recDoc.won}-${recDoc.lost}${recDoc.push ? `-${recDoc.push}` : ""} (${fmtU(recDoc.units)})`
     : "";
   const hook = recBit
-    ? `🔥 ${recBit} on Official NBA Props — ${EXV.word(calls.length)} call${calls.length === 1 ? "" : "s"} locked before tip:`
+    ? `🔥 ${recBit} on Official NBA Props. ${EXV.Word(calls.length)} call${calls.length === 1 ? "" : "s"} set before tip:`
     : calls.length === 1
-      ? "🔥 Leo's one official NBA prop call tonight — locked before tip:"
-      : `🔥 ${EXV.Word(calls.length)} official NBA prop calls locked before tip:`;
+      ? "🔥 Leo's one official NBA prop call set before tip:"
+      : `🔥 ${EXV.Word(calls.length)} official NBA prop calls set before tip:`;
   const lines = calls.map(c => `${c.player} ${c.side === "over" ? "O" : "U"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}`);
   const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}, Leo ${c.proj}`);
   const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "props");
@@ -354,7 +358,8 @@ function propsPicksPost(existing) {
 // Every call stays in the post; the wording gets shorter until it fits 280 (EXV.fitAll).
 function propsText(title, hook, calls, recBit) {
   const mk = c => PROP_MK[c.market] || c.market.toUpperCase();
-  const shortHead = recBit ? `🔥 ${recBit} · NBA PROP CALLS 🏀` : title;
+  const fullHead = recBit ? `🔥 ${recBit} · NBA Props (${dayWithDate(DATE)}) 🏀` : title;
+  const shortHead = recBit ? `🔥 ${recBit} · NBA Props ${shortDayDate(DATE)} 🏀` : `NBA Props (${shortDayDate(DATE)}) 🏀`;
   const cta = "Which one is your favorite? Drop a 🔥 if you're riding 👇";
   const ctaShort = "Which one is your favorite? 👇";
   const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${mk(c)} ${fmtPrice(c.price)} · Leo ${c.proj}`);
@@ -364,6 +369,8 @@ function propsText(title, hook, calls, recBit) {
   return EXV.fitAll([
     [title, "", hook, "", ...full, "", cta],
     [title, "", hook, "", ...mid, "", ctaShort],
+    [fullHead, "", ...short, "", ctaShort],
+    [fullHead, "", ...short],
     [shortHead, "", ...short, "", ctaShort],
     [shortHead, "", ...short],
     [shortHead, "", ...bare, "", ctaShort],
@@ -382,8 +389,7 @@ function propsResultsPost() {
     if (c.result === "void") return `${c.player} ${sd} ${c.line} ${mk} void (DNP)`;
     return `${c.player} ${sd} ${c.line} ${mk} ${fmtPrice(c.price)} ${PROP_MARK[c.result] || ""}${c.actual != null ? ` (${c.actual})` : ""}`;
   });
-  const DAY = weekday(DATE).toUpperCase();
-  const header = `NBA ${DAY} PROP CALLS 🏀`;
+  const header = `NBA Player Props Results · ${dayWithDate(DATE)} 🏀`;
   const open = EXV.opener(day.won, day.lost, "NIGHT");
   const gradedN = Number(R.graded) || (R.won + R.lost + (R.push || 0));
   const sampleNote = gradedN < 50 ? `${gradedN} of 50 graded` : `${gradedN} graded`;
@@ -437,8 +443,7 @@ function pointsCheatSheetPost(existing) {
   }
   if (picks.length < 4) return existing || null;
 
-  const DAY = weekday(DATE).toUpperCase();
-  const title = `NBA ${DAY} POINTS CHEAT SHEET 🏀`;
+  const title = `NBA Player Props · Points Cheat Sheet for ${dayWithDate(DATE)} 🏀`;
   const lines = picks.map(x => `${x.player} ${x.floor}+ PTS`);
   const bullets = picks.map(x => `• ${x.player} ${x.floor}+ PTS`);
   const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "ptssheet");
@@ -496,7 +501,7 @@ if (!isPropsOnly && ONLY !== "results" && (!has("nuke") || (firstTip && NOW < fi
   const picksOnly = pk ? (pk.items || []).filter(i => i.type === "pick") : [];
   if (picksOnly.length >= 2) {
     const top = picksOnly.slice().sort((a, b) => b.p - a.p)[0];
-    const np = EXV.nukePost({ title: `NBA ${weekday(DATE).toUpperCase()} NUKE ☢️`, line: `${top.team} ML ${fmtPrice(top.price)}`, textLine: `${top.full || top.team} ML ${fmtPrice(top.price)}`, emoji: "🏀", pages: [(card.games.find(g => String(g.game_id) === String(top.game_id)) || {}).url].filter(Boolean), link: tagged(`https://ndhorizon.com/nba/predictions/${DATE}/`, "nuke"),
+    const np = EXV.nukePost({ title: `NBA ${weekday(DATE).toUpperCase()} NUKE (${slashDate(DATE)}) ☢️`, line: `${top.team} ML ${fmtPrice(top.price)}`, textLine: `${top.full || top.team} ML ${fmtPrice(top.price)}`, emoji: "🏀", pages: [(card.games.find(g => String(g.game_id) === String(top.game_id)) || {}).url].filter(Boolean), link: tagged(`https://ndhorizon.com/nba/predictions/${DATE}/`, "nuke"),
       tags: hashtags([top.code]), now: NOW.toISOString(), tip: (byGame.get(top.game_id) || {}).tip_utc });
     const old = doc.posts.find(p => p.id === "nuke");
     if (!old || JSON.stringify(old.lines) !== JSON.stringify(np.lines)) { doc.posts = doc.posts.filter(p => p.id !== "nuke"); doc.posts.splice(1, 0, np); changed.push("nuke"); }

@@ -1029,6 +1029,24 @@
           ? "NFL WR Rec Yards"
           : (sportTag + " Official Props");
     const whenTag = d.whenLabel || "tonight";
+    const fmtFullDate = (iso) => {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return "";
+      const dt = new Date(iso + "T12:00:00Z");
+      const wd = dt.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+      return wd + " " + Number(m[2]) + "/" + Number(m[3]) + "/" + m[1];
+    };
+    const fmtCompactDate = (iso) => {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return "";
+      const dt = new Date(iso + "T12:00:00Z");
+      const wd = dt.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+      return wd + " " + Number(m[2]) + "/" + Number(m[3]);
+    };
+    const fullDateStr = fmtFullDate(d.date);
+    const shortDateStr = fmtCompactDate(d.date);
+    const forDate = fullDateStr ? (" for " + fullDateStr) : (" " + whenTag);
+    const forShortDate = shortDateStr ? (" (" + shortDateStr + ")") : "";
     const s = d.summary || null;
     const settled = s ? ((s.won || 0) + (s.lost || 0) + (s.push || 0) + (s.scored || 0) + (s.missed || 0)) : 0;
     const anyLive = !!(s && s.anyLive);
@@ -1050,59 +1068,59 @@
         const bits = [];
         if (settled > 0) bits.push(wlStr);
         if (activeN > 0) bits.push(activeN + " live");
-        head = kindTitle + " " + whenTag + ": " + bits.join(", ") + recStr;
+        head = kindTitle + forDate + ": " + bits.join(", ") + recStr;
       } else {
-        head = kindTitle + " " + whenTag + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
+        head = kindTitle + forDate + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
       }
-      headShort = kindShort + ": " + (settled ? wlStr : (calls.length + " calls"));
+      headShort = kindShort + forShortDate + ": " + (settled ? wlStr : (calls.length + " calls"));
       cta = "Set before " + startW + ", graded in public.";
       ctaShort = "Graded in public.";
     } else if (settled > 0 || anyLive) {
       if (settled > 0 && lostN === 0 && activeN === 0) {
-        head = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + whenTag + "'s " + kindShort + recStr + ".";
-        headShort = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + ".";
-        cta = "Who rode with Leo " + whenTag + "? Full graded log in reply \uD83D\uDC47";
+        head = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + forDate + recStr + ".";
+        headShort = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + forShortDate + ".";
+        cta = "Who rode with Leo? Full graded log in reply \uD83D\uDC47";
         ctaShort = "Who rode? Log in reply \uD83D\uDC47";
       } else if (wonN > lostN && activeN > 0) {
-        head = "\uD83D\uDD25 " + wlStr + " and rolling: " + activeN + " still live on " + kindShort + ":";
-        headShort = "\uD83D\uDD25 " + wlStr + ", " + activeN + " still live:";
+        head = "\uD83D\uDD25 " + wlStr + " and rolling: " + activeN + " still live on " + kindShort + forShortDate + ":";
+        headShort = "\uD83D\uDD25 " + wlStr + ", " + activeN + " live" + forShortDate + ":";
         cta = "Sweating the rest live? Real-time board in reply \uD83D\uDC47";
         ctaShort = "Live board in reply \uD83D\uDC47";
       } else if (wonN > lostN && activeN === 0) {
-        head = "\uD83D\uDD25 " + wlStr + " on " + whenTag + "'s " + kindShort + recStr + ":";
-        headShort = "\uD83D\uDD25 " + wlStr + " on " + kindShort + ":";
-        cta = "Who cashed with Leo " + whenTag + "? Full record in reply \uD83D\uDC47";
+        head = "\uD83D\uDD25 " + wlStr + " on " + kindShort + forDate + recStr + ":";
+        headShort = "\uD83D\uDD25 " + wlStr + " on " + kindShort + forShortDate + ":";
+        cta = "Who cashed with Leo? Full record in reply \uD83D\uDC47";
         ctaShort = "Full record in reply \uD83D\uDC47";
       } else if (activeN > 0) {
-        head = "\u26A1 Live sweat on " + kindShort + " (" + (settled ? wlStr + ", " : "") + activeN + " live):";
-        headShort = "\u26A1 Live sweat (" + activeN + " live):";
+        head = "\u26A1 Live sweat on " + kindShort + forShortDate + " (" + (settled ? wlStr + ", " : "") + activeN + " live):";
+        headShort = "\u26A1 Live sweat" + forShortDate + " (" + activeN + " live):";
         cta = "Which leg cashes next? Live tracker in reply \uD83D\uDC47";
         ctaShort = "Live tracker in reply \uD83D\uDC47";
       } else {
-        head = "\uD83D\uDCCA Final on " + kindShort + ": " + wlStr + recStr + ". Every miss stays on the record:";
-        headShort = "\uD83D\uDCCA Final " + kindShort + ": " + wlStr;
+        head = "\uD83D\uDCCA Final on " + kindShort + forDate + ": " + wlStr + recStr + ". Every miss stays on the record:";
+        headShort = "\uD83D\uDCCA Final " + kindShort + forShortDate + ": " + wlStr;
         cta = "Full transparent log in reply \uD83D\uDC47";
         ctaShort = "Full log in reply \uD83D\uDC47";
       }
     } else if (isFade) {
       head = mode === "debate"
-        ? ("\uD83D\uDCB0 One side priced -135 or heavier: riding Leo's plus-money " + sportTag + " fades?")
-        : ("\uD83D\uDCB0 Plus-Money Heavy-Juice Fades (" + sportTag + "): one side priced -135+, Leo backs the value:");
-      headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades (tracked separately):";
+        ? ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, riding Leo's plus-money side?")
+        : ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, Leo backs the value:");
+      headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forShortDate + ":";
       cta = "Tracked separately from Official Calls. Which plus-money dog do you like? Full board in reply \uD83D\uDC47";
       ctaShort = "Which plus-money fade? Board in reply \uD83D\uDC47";
     } else if (mode === "debate") {
-      head = "\uD83D\uDC40 " + (d.recordShort ? ("Leo is " + d.recordShort + " on " + kindShort + ". ") : "") + "Which " + whenTag + " pick is your favorite (or fade)?";
-      headShort = "\uD83D\uDC40 Ride or fade " + kindShort + "?";
+      head = "\uD83D\uDC40 " + kindShort + forDate + (d.recordShort ? (" (Season " + d.recordShort + ")") : "") + ". Which call is your favorite (or fade)?";
+      headShort = "\uD83D\uDC40 Ride or fade " + kindShort + forShortDate + "?";
       cta = "Drop your favorite below \uD83D\uDC47 Full live board in reply";
       ctaShort = "Ride or fade? Live board in reply \uD83D\uDC47";
     } else {
       head = d.recordShort
-        ? ("\uD83D\uDD25 " + d.recordShort + " on " + kindShort + ": " + whenTag + "'s " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
-        : (em + " " + kindShort + " (" + whenTag + "): " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":");
+        ? ("\uD83D\uDD25 " + kindShort + forDate + " (" + d.recordShort + "): " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
+        : (em + " " + kindShort + forDate + ": " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":");
       headShort = d.recordShort
-        ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + " (" + calls.length + "):")
-        : (em + " " + kindShort + " (" + calls.length + " calls):");
+        ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + forShortDate + ":")
+        : (em + " " + kindShort + forShortDate + " (" + calls.length + " calls):");
       cta = "Which one is your favorite? Drop a \uD83D\uDD25 if you're riding (live board in reply \uD83D\uDC47)";
       ctaShort = "Which one is your favorite? Board in reply \uD83D\uDC47";
     }

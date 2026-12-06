@@ -466,7 +466,7 @@ function main() {
     if (!fs.existsSync(f)) { console.log(`No NBA card for ${date}.`); continue; }
     const CARD = JSON.parse(fs.readFileSync(f, "utf8")); GEN = CARD.generated_at || null;
     for (const g of CARD.games) {
-      if (!g.leo) continue;
+      if (!g.leo || !g.away || !g.home || /^tbd$/i.test(g.away) || /^tbd$/i.test(g.home) || /^tbd$/i.test(g.away_name || "") || /^tbd$/i.test(g.home_name || "")) continue;
       const dir = path.join(ROOT, "nba", slug(g));
       fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, "index.html"), SEO.withReadTime(page(g, RES[g.game_id], { evergreen: false, generatedAt: GEN })));
