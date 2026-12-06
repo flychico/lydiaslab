@@ -110,6 +110,18 @@
     <div class="kpi"><small>WR receiving MAE (2026 OOS)</small><b>26.12 yds</b><span>&minus;2.11 yds vs season avg &middot; &minus;3.30 vs L3</span></div>
   </div>
 
+  <div class="callout" id="key-findings">
+    <p><strong>Key findings</strong></p>
+    <ul style="margin:6px 0 8px 18px;padding:0">
+      <li>4,274 NFL player games tested strictly out of sample: 2,612 in the 2025 season and 1,662 in 2026 Weeks 1 to 12.</li>
+      <li><code>leo-nflprop-v3</code> beat both the player&rsquo;s season average and his last three games at every position in both seasons.</li>
+      <li>2026 mean absolute error: QB passing 58.54 yards (season average 66.64, last three 70.07), RB rushing 24.92 (25.75, 26.41), WR receiving 26.12 (28.23, 29.42).</li>
+      <li>A player&rsquo;s last three games was the worst baseline at every position; heavy shrinkage toward season and league priors cut error.</li>
+      <li>The biggest gains came from season-only opponent pass defense, opponent yards per carry allowed, and air yards with shrunk yards per target. No sportsbook prop lines were inputs.</li>
+    </ul>
+    <p class="small" style="margin:0">Cite as: Rivera, L. (2026). <em>What Actually Predicts NFL Player Props? A 4,274-Game Walk-Forward Study (2025 to 2026).</em> Leo by New Dawn Horizon. https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/ (CC BY 4.0). <a href="/methodology/">Methodology</a></p>
+  </div>
+
   <h2>1. Study Design: Strict Walk-Forward, Zero Leakage</h2>
   <p>Every projection in this study was generated strictly before kickoff using only games completed <em>prior</em> to that week—matching the exact code that powers Leo&rsquo;s live <a href="/nfl/receiving-yards/">NFL WR Receiving Yards</a> board and public <a href="/nfl/tools/model-tuner/">Model Tuner</a>. No sportsbook lines, no closing prop numbers, and no future stats entered any projection.</p>
   <ul>

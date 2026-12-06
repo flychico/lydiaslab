@@ -135,6 +135,18 @@
     <div class="kpi"><small>Status</small><b>Live from Week 13</b><span>Backtest before Dec 6, 2026; graded in public after</span></div>
   </div>
 
+  <div class="callout" id="key-findings">
+    <p><strong>Key findings</strong></p>
+    <ul style="margin:6px 0 8px 18px;padding:0">
+      <li>Before each game, a head referee&rsquo;s lean comes only from his prior four seasons of true-home results against the spread (minimum 20 games): 55% or higher is a home lean, 45% or lower a road lean.</li>
+      <li>The lean is a filter on Leo&rsquo;s NFL calls, never a model input; sportsbook lines never enter Leo&rsquo;s equations.</li>
+      <li>Backtest 2023 to 2026: moneyline calls 140-86 (+5.08u) without the filter and 131-72 (+13.30u) with it; agree spread calls 143-124 (+6.00u) without and 120-96 (+13.09u) with it.</li>
+      <li>Agree spread calls aligned with the crew&rsquo;s lean went 42-23 (+15.18u); calls into a crew headwind went 23-28 (-7.09u).</li>
+      <li>Caveats: 2023 to 2025 are backtested calls, the cutoffs were chosen on the same seasons, and each crew has only about 60 games since 2023. Live and graded in public from Week 13 (December 6, 2026).</li>
+    </ul>
+    <p class="small" style="margin:0">Cite as: Rivera, L. (2026). <em>Do NFL Referees Move Point Spreads? A 4-Season Walk-Forward ATS Study.</em> Leo by New Dawn Horizon. https://ndhorizon.com/articles/nfl-referee-ats-trends-2023-2026-study/ (CC BY 4.0). <a href="/methodology/">Methodology</a></p>
+  </div>
+
   <h2>1. The Methodology: Zero Lookahead, Zero Lines Inside the Model</h2>
   <p>To prevent data leakage, every game in our walk-forward test followed four strict rules:</p>
   <ol>
