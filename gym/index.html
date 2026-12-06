@@ -3588,12 +3588,13 @@ function vo2Near(date){ const ks = Object.keys(S.hk || {}).sort().filter(d => S.
 function roadmap(){
   const start = (S.roadmap && S.roadmap.start) || S.fresh || (S.profile && S.profile.started) || today();
   const sv = S.roadmap || {}, wAny = bwNear(start) || (bwSorted().length ? bwSorted()[0].lbs : null);
+  const months = sv.months && +sv.months >= 1 && +sv.months <= 12 ? Math.round(+sv.months) : 6;
   const w0 = sv.w0 || (wAny != null ? Math.round(wAny * 10) / 10 : null), w1 = sv.w1 || (S.profile && S.profile.goalW) || null;
   const v0 = sv.vo20 || vo2Near(start) || null, v1 = sv.vo21 || (v0 ? Math.round(v0 * 1.15 * 2) / 2 : null);
   // No goal set: keep the numbers finite (flat line) and flag it so the card says so instead of inventing a target.
-  const r = { ...sv, start, end: addMonths(start, 6), w0: w0 != null ? w0 : 0, w1: w0 != null && w1 != null ? w1 : (w0 != null ? w0 : 0), noW: w0 == null || w1 == null, vo20: v0 != null ? v0 : 0, vo21: v0 != null ? v1 : 0, noV: v0 == null };
-  r.total = daysBetween(r.start, r.end); r.el = Math.max(0, Math.min(r.total, daysBetween(r.start, today())));
-  r.frac = r.el / r.total; r.month = Math.min(6, Math.floor(r.el / (r.total / 6)) + 1);
+  const r = { ...sv, start, months, end: addMonths(start, months), w0: w0 != null ? w0 : 0, w1: w0 != null && w1 != null ? w1 : (w0 != null ? w0 : 0), noW: w0 == null || w1 == null, vo20: v0 != null ? v0 : 0, vo21: v0 != null ? v1 : 0, noV: v0 == null };
+  r.total = Math.max(1, daysBetween(r.start, r.end)); r.el = Math.max(0, Math.min(r.total, daysBetween(r.start, today())));
+  r.frac = r.el / r.total; r.month = Math.min(months, Math.floor(r.el / (r.total / months)) + 1);
   r.expW = r.w0 + (r.w1 - r.w0) * r.frac; r.expV = r.vo20 + (r.vo21 - r.vo20) * r.frac;
   return r;
 }
@@ -3626,11 +3627,12 @@ function roadmapCard(){
   const row = (icon, label, now, aim, ok, okTxt, badTxt) => `<div class="rmrow"><div><b>${icon} ${label}</b><div class="dim small">${now}${aim ? ` · ${aim}` : ""}</div></div>${st(ok, ok == null ? "" : ok ? okTxt : badTxt)}</div>`;
   const wIns = bwSorted().filter(w => w.date > shiftDate(today(), -7)).length;
   const wOk = wNow == null || wIns < 4 || r.noW ? null : wNow <= r.expW + 0.5;
-  const marks = Array.from({ length: 6 }, (_, i) => { const d = addMonths(r.start, i + 1); return { d, w: r.noW ? "—" : Math.round(r.w0 + (r.w1 - r.w0) * (i + 1) / 6) + " lb", v: r.noV ? "—" : (r.vo20 + (r.vo21 - r.vo20) * (i + 1) / 6).toFixed(1), past: d <= td, cur: i + 1 === r.month }; });
+  const marks = Array.from({ length: r.months }, (_, i) => { const d = addMonths(r.start, i + 1); return { d, w: r.noW ? "—" : Math.round(r.w0 + (r.w1 - r.w0) * (i + 1) / r.months) + " lb", v: r.noV ? "—" : (r.vo20 + (r.vo21 - r.vo20) * (i + 1) / r.months).toFixed(1), past: d <= td, cur: i + 1 === r.month }; });
   const fmtD = d => new Date(d + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const rmTitle = r.months === 3 ? "90-day roadmap" : r.months + "-month roadmap";
   return `<div class="card rmcard" id="pg-road">
-    <div class="exhead"><h3>6-month roadmap</h3><span class="small"><b>Month ${r.month} of 6</b> <span class="dim">· day ${r.el + 1}</span></span></div>
-    <div class="rmbar">${marks.map((m, i) => `<div class="${m.past ? "done" : m.cur ? "cur" : ""}"><span style="width:${m.past ? 100 : m.cur ? Math.round((r.el - i * r.total / 6) / (r.total / 6) * 100) : 0}%"></span></div>`).join("")}</div>
+    <div class="exhead"><h3>${rmTitle}</h3><span class="small"><b>Month ${r.month} of ${r.months}</b> <span class="dim">· day ${r.el + 1} of ${r.total}</span></span></div>
+    <div class="rmbar">${marks.map((m, i) => `<div class="${m.past ? "done" : m.cur ? "cur" : ""}"><span style="width:${m.past ? 100 : m.cur ? Math.round((r.el - i * r.total / r.months) / (r.total / r.months) * 100) : 0}%"></span></div>`).join("")}</div>
     <div class="dim small" style="display:flex;justify-content:space-between;margin:4px 0 10px"><span>${fmtD(r.start)}</span><span>${fmtD(r.end)} · ${r.total - r.el} days left</span></div>
     ${row("⚖️", "Body weight", wNow != null ? `${wNow.toFixed(1)} lb (7-day avg)` : "No weigh-ins yet", r.noW ? "no goal weight set: add one under “change goals”" : `on pace: ${r.expW.toFixed(1)} · goal ${r.w1}${wIns < 4 ? ` · only ${wIns} weigh-in${wIns === 1 ? "" : "s"} this week, need 4 to judge` : ""}`, wOk, "On pace", wNow == null ? "" : `${(wNow - r.expW).toFixed(1)} lb behind`)}
     ${row("🏋️", "Training", `${trainedDays} day${trainedDays === 1 ? "" : "s"} trained`, `should be ${needDays}`, r.el < 2 ? null : trainedDays >= needDays, "On pace", `${needDays - trainedDays} behind`)}
@@ -3984,6 +3986,7 @@ async function coachInbox(){
     }
     if (it.type === "state" && it.set && typeof it.set === "object") {
       ["roadmap", "targets", "standards"].forEach(k => { if (it.set[k] && typeof it.set[k] === "object") S[k] = { ...(S[k] || {}), ...it.set[k] }; });
+      if (typeof it.set.fresh === "string" && /^\d{4}-\d{2}-\d{2}$/.test(it.set.fresh)) S.fresh = it.set.fresh;
       if (typeof it.set.wake === "string") S.wake = it.set.wake;
       got.push(it.label || "Settings restored");
     }
