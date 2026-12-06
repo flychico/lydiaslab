@@ -31,7 +31,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nba-grade
+  group: nba-pipeline
   cancel-in-progress: false
 
 jobs:
@@ -189,8 +189,10 @@ jobs:
           # Retry: on busy days other workflows push between our checkout and our push (Nov 15 12:41pm card lost).
           # On a sitemap.xml clash keep ours, then rebuild the sitemap from the merged tree.
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash -X theirs && node scripts/generate-sitemap.js \
-               && { git add sitemap.xml; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+            if git pull --rebase --autostash -X theirs \
+               && node -e 'require("./scripts/build-nba-prop-picks").record(); require("./scripts/build-nba-juice-fade").record();' \
+               && node scripts/generate-sitemap.js \
+               && { git add sitemap.xml data/nba/prop-picks/record.json data/nba/juice-fade/record.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
                && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             echo "Push attempt $i failed, retrying."; sleep $((i * 6))

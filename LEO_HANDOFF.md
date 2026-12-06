@@ -55,6 +55,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 1:11am ET) — Antigravity · Fixed NBA Juice Fade (`1-0 → 2-1, +1.28u`) & Official Props (`15-11 → 17-11, +3.63u`) Concurrent Workflow Rebase Bug
+- **Why (Lynold, 2026-12-05 10:06pm PT):** Spotted that `/nba/tools/player-props/` showed `1-0, +1.21u (1 of 50 graded)` for Heavy-Juice Fades when last night (`2026-12-05`) actually went **`2-1, +1.28u`** (Daniss Jenkins U4.5 AST `W +1.21u`, Zach Edey O8.5 PTS `W +1.07u`, Toumani Camara U4.5 REB `L -1.00u`).
+- **Root Causes Found & Fixed (Standing Rule 7):**
+  1. **Concurrent GitHub Actions rebase race (`05:48:47Z` vs `05:49:14Z`):** `nba-grade.yml` (`group: nba-grade`) and `nba-publish.yml` (`group: nba-publish`) ran simultaneously and both pushed `data/nba/juice-fade/record.json` & `data/nba/prop-picks/record.json`. When `nba-publish.yml` ran `git pull --rebase --autostash -X theirs`, git line-merged the JSON files, overwriting top-level `graded/won/lost` with stale pre-grade counts (`1-0` instead of `2-1`, and `15-11` instead of `17-11`) while keeping the newly graded `days[]` and `units`.
+  2. **Stale snapshot on `/nba/tools/player-props/`:** The page displayed `FEED.juice_fade_record` & `FEED.official_record` baked into `data/nba/props-today.json` instead of live `/data/nba/*/record.json`.
+- **Changes:**
+  - Rebuilt authoritative rollups: `data/nba/juice-fade/record.json` (**`2-1, +1.28u`, `3 of 50 graded`, `+42.7%` ROI**) and `data/nba/prop-picks/record.json` (**`17-11, +3.63u`, `28 graded`, `+13.0%` ROI**); synced `data/nba/props-today.json` and `data/nba/props-2026-12-06.json`.
+  - `nba/tools/player-props/index.html`: Now fetches live `/data/nba/prop-picks/record.json` and `/data/nba/juice-fade/record.json` alongside `props-today.json` and overlays them onto `FEED` (plus updated SSR prerender strings) so `/nba/tools/player-props/` can never lag behind `/nba/results/`.
+  - `.github/workflows/nba-publish.yml` & `.github/workflows/nba-grade.yml`: Unified under shared concurrency group **`nba-pipeline`** (`cancel-in-progress: false`) AND re-derive both `record.json` rollups post-rebase inside the push retry loop so git can never line-merge corrupted JSON totals again.
+  - `.github/workflows/nfl-publish-picks.yml` & `.github/workflows/nfl-grade-results.yml` (Rule 6 cross-sport parity): Unified under shared concurrency group **`nfl-pipeline`** (`cancel-in-progress: false`).
+- **Verification:** Playwright-verified `/nba/tools/player-props/` (`2-1, +1.28u (3 of 50 graded)` + `17-11, +3.63u (+13% ROI)`) and `/nba/results/` (`2-1 +1.28u 3 of 50 graded`, `0` JS errors); all `9/9` unit test suites + `check-conflict-markers.sh` pass.
+
 ### 2026-12-06 (Sun, 1:10am ET) — Antigravity · 10 New Rich-HTML Outreach Drafts Ready + Hugging Face Parquet (`#1`) Traffic-Growth Handoff to Claude
 - **Why (Lynold, 2026-12-05 10:05pm PT):** Requested the next send-ready outreach batch in Gmail Drafts, an SEO status check, and instructions for Claude Manager to review Hugging Face's `"datasets/flychico/leo-graded-predictions-2026 (#1) - [bot] Conversion to Parquet"` email and optimize Hugging Face for more traffic.
 - **10 New Rich-HTML Outreach Drafts Saved in Lynold's Gmail Drafts (drafts only, none sent; clean subjects + Clean Executive Leo logo signature; zero email addresses or draft text stored here — Claude please log these into `business/OUTREACH_LOG.md` so daily 4:47am ET runs skip them):**
