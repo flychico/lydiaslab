@@ -301,15 +301,19 @@ jobs:
           git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA card ${{ steps.d.outputs.date }}"
+          # Discard unstaged edits outside the NBA commit (e.g. render-share-cards.js touching nfl/matchups/)
+          # so git pull --rebase never hits an autostash pop conflict (failed run 47640445010 on 2026-12-06).
+          git checkout -- .
           # Retry: on busy days other workflows push between our checkout and our push (Nov 15 12:41pm card lost).
           # On a sitemap.xml clash keep ours, then rebuild the sitemap from the merged tree.
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash -X theirs \
+            if git pull --rebase -X theirs \
                && node -e 'require("./scripts/build-nba-prop-picks").record(); require("./scripts/build-nba-juice-fade").record();' \
                && node scripts/generate-sitemap.js \
                && { git add sitemap.xml data/nba/prop-picks/record.json data/nba/juice-fade/record.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
                && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
+            git checkout -- . 2>/dev/null || true
             echo "Push attempt $i failed, retrying."; sleep $((i * 6))
           done
           exit 1

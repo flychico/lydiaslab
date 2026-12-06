@@ -61,9 +61,9 @@ on:
 permissions:
   contents: write
 
-# Never let two gathers overlap -- they write the same files.
+# Never let NFL gather, publish, or grade overlap -- they share the same data/nfl/ files.
 concurrency:
-  group: nfl-prepare-slate
+  group: nfl-pipeline
   cancel-in-progress: false
 
 jobs:
