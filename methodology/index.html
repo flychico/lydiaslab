@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo Model Methodology: Independent NFL, NBA &amp; MLB Forecasting | New Dawn Horizon</title>
+<meta name="description" content="How Leo forecasts NFL, NBA and MLB games without sportsbook lines as inputs: frozen pre-game reads, public grading with every miss kept, the live models, calibration metrics and open data.">
+<link rel="canonical" href="https://ndhorizon.com/methodology/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="Leo Model Methodology: Independent NFL, NBA &amp; MLB Forecasting">
+<meta property="og:description" content="No sportsbook lines as inputs, every read frozen before the start, every call graded in public with misses kept. The models, the metrics and the open data.">
+<meta property="og:url" content="https://ndhorizon.com/methodology/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Leo Model Methodology | New Dawn Horizon"><meta name="twitter:description" content="How Leo builds, freezes and grades every NFL, NBA and MLB forecast, with no sportsbook lines as model inputs."><meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://ndhorizon.com/methodology/#article",
+      "headline": "Leo Model Methodology: Independent NFL, NBA and MLB Forecasting",
+      "description": "How Leo by New Dawn Horizon forecasts NFL, NBA and MLB games without sportsbook lines as model inputs, freezes every read before the start, and grades every official call in public with misses kept.",
+      "url": "https://ndhorizon.com/methodology/",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "inLanguage": "en",
+      "author": { "@id": "https://ndhorizon.com/writers/lynold/#person" },
+      "publisher": { "@id": "https://ndhorizon.com/#organization" },
+      "about": ["Sports forecasting", "Probability calibration", "NFL", "NBA", "MLB"],
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://ndhorizon.com/#organization",
+      "name": "New Dawn Horizon",
+      "alternateName": ["ND Horizon", "Leo by New Dawn Horizon"],
+      "url": "https://ndhorizon.com",
+      "logo": "https://ndhorizon.com/apple-touch-icon.png",
+      "founder": { "@id": "https://ndhorizon.com/writers/lynold/#person" },
+      "sameAs": [
+        "https://github.com/flychico/lydiaslab",
+        "https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026",
+        "https://huggingface.co/datasets/flychico/leo-graded-predictions-2026",
+        "https://x.com/Kid_lynold"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ndhorizon.com/writers/lynold/#person",
+      "name": "Lynold Rivera",
+      "jobTitle": "Founder",
+      "url": "https://ndhorizon.com/writers/lynold/",
+      "worksFor": { "@id": "https://ndhorizon.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ndhorizon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://ndhorizon.com/methodology/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Leo use sportsbook lines or odds as model inputs?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Leo's win probability, margin, total and player prop models are built only from game, player, schedule and injury data. Market prices are used after the model has produced its number: to compare against it, to decide which games qualify for an official call, and to grade each call at the price captured before the game." }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I verify that Leo's predictions were made before the game?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every read is committed to the public GitHub repository flychico/lydiaslab with a timestamp before kickoff, tip or first pitch, and the graded datasets on Kaggle and Hugging Face carry both read_saved_utc and start_utc for every row. In the published 2026 files every read was saved before the start." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are losing calls removed from Leo's record?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every official call is graded at 1 unit flat and stays on the NFL, NBA and MLB results pages with a written miss reason. Rule changes take effect from a stated date and never rewrite calls made before it." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Leo evaluated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Game forecasts are scored on every game with Brier score, log loss, right winner rate and average margin miss, compared with the closing market on the same games. Official calls are graded in units at the captured price, with closing line value tracked where prices are saved. A record under 50 graded calls is reported with its count as an early sample." }
+        },
+        {
+          "@type": "Question",
+          "name": "Has Leo beaten the betting market?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not on game forecasts across full seasons so far: the closing market has a slightly better Brier score and margin error. Leo publishes that comparison openly. The official calls are a small, filtered subset graded separately, and most are still early samples." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+.study{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+.bc{font-size:.8rem;color:var(--text-dim);margin:0 0 8px}
+.bc a{color:var(--accent2);font-weight:700;text-decoration:none}
+.study h1{font-family:'EB Garamond',Georgia,serif;font-size:clamp(2rem,4.2vw,2.85rem);line-height:1.08;color:var(--accent2);margin:6px 0 10px}
+.study .lede{font-size:1.03rem;line-height:1.62;color:#3B362E;margin:0 0 20px}
+.study h2{font-family:'EB Garamond',Georgia,serif;font-size:1.65rem;color:var(--accent2);margin:30px 0 10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.study h3{font-size:1.05rem;color:var(--accent2);margin:18px 0 6px}
+.study p,.study li{font-size:.95rem;line-height:1.66;color:#2E2A24}
+.study a{color:var(--accent2);font-weight:700}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+@media(max-width:720px){.kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;margin-bottom:4px}
+.kpi .v{font-family:'EB Garamond',Georgia,serif;font-size:1.45rem;font-weight:700;color:#fff;line-height:1.1}
+.kpi .s{font-size:.74rem;color:rgba(245,240,232,.78);margin-top:4px}
+.tbl-wrap{overflow-x:auto;margin:14px 0 20px;background:#FFFDF9;border:1px solid #E5DEC9;border-radius:14px}
+.study table{width:100%;border-collapse:collapse;font-size:.88rem}
+.study th,.study td{padding:10px 12px;border-bottom:1px solid #ECE6D8;text-align:left;vertical-align:top}
+.study th{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6E6659;background:#F8F4EC;white-space:nowrap}
+.study td code{white-space:nowrap}
+.callout{background:#F8F4EC;border:1px solid #E5DEC9;border-left:4px solid #C9A84C;border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.92rem;line-height:1.6}
+.cite{background:#FFFDF9;border:1px solid #E5DEC9;border-radius:12px;padding:12px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.55;white-space:pre-wrap;overflow-x:auto;color:#2E2A24}
+.faq dt{font-weight:800;color:var(--accent2);margin:14px 0 4px}
+.faq dd{margin:0 0 6px;font-size:.95rem;line-height:1.62;color:#2E2A24}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="study">
+  <div class="bc"><a href="/">Home</a> &rsaquo; Methodology</div>
+  <p style="font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin:0">Methodology &middot; Leo by New Dawn Horizon</p>
+  <h1>How Leo Forecasts NFL, NBA &amp; MLB Games</h1>
+  <p class="lede">Leo is an independent sports forecasting model built by <a href="/writers/lynold/">Lynold Rivera</a> at <a href="/about/">New Dawn Horizon</a>. It publishes a win probability, projected margin and projected total for every NFL and NBA game (and every MLB game in season), plus player prop projections and a small set of official calls. Three rules hold for all of it: no sportsbook number goes into a model, every read is frozen before the start, and every call is graded in public with the misses kept.</p>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">Model inputs</div><div class="v">0 lines</div><div class="s">No odds or spreads inside any model</div></div>
+    <div class="kpi"><div class="l">Frozen</div><div class="v">Before start</div><div class="s">Timestamped in a public repo</div></div>
+    <div class="kpi"><div class="l">Grading</div><div class="v">1 unit flat</div><div class="s">At the captured price, misses kept</div></div>
+    <div class="kpi"><div class="l">Open data</div><div class="v">CC BY 4.0</div><div class="s">CSV feeds, Kaggle, Hugging Face</div></div>
+  </div>
+
+  <h2>1. Core rule: no sportsbook lines as inputs</h2>
+  <p>Leo's models learn from game results, team and player statistics, schedules, rest and travel, and injury reports. Point spreads, totals, moneylines and prop lines are never features. This matters for two reasons. First, a model that copies the market can only ever match it; a model built without it can disagree, and that disagreement is the thing worth measuring. Second, it keeps the grading honest: when Leo is compared with the closing market, the two numbers were produced independently.</p>
+  <p>Market prices are used only after the model has produced its number, for three jobs: to show the comparison on each game page, to decide which games qualify for an official call (Leo's number must differ from the market by a set amount), and to grade each call at the price captured before the game.</p>
+
+  <h2>2. Frozen before the start, graded in public</h2>
+  <ul>
+    <li><strong>Frozen reads.</strong> Every prediction is saved before kickoff, tip or first pitch and committed to the public GitHub repository <a href="https://github.com/flychico/lydiaslab" rel="noopener">flychico/lydiaslab</a>. The last read saved before the start is the one that is graded. Reads made days ahead are labeled early reads and are not graded until the game-day read replaces them.</li>
+    <li><strong>Timestamps you can check.</strong> The graded datasets carry <code>read_saved_utc</code> and <code>start_utc</code> on every row, so anyone can confirm the read came first. In the published 2026 files every read was saved before the start.</li>
+    <li><strong>Misses kept.</strong> Every official call is graded after the final at 1 unit flat and stays on the <a href="/nfl/results/">NFL</a>, <a href="/nba/results/">NBA</a> and <a href="/results/">MLB</a> results pages with a written miss reason (injury input, blowout, overtime, variance, model error and so on).</li>
+    <li><strong>Dated rule changes.</strong> When a call rule or model changes, it takes effect from a stated date. Calls made before that date keep the rule they were made under, and their grades never change.</li>
+  </ul>
+
+  <h2>3. The live models</h2>
+  <p>Each model is changed one piece at a time and only after a walk-forward backtest, where every prediction uses only data available before that game. Live results are then tracked from the day a change goes live.</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Model</th><th>What it forecasts</th><th>Inputs (no market lines)</th><th>Evidence and ledger</th></tr></thead>
+      <tbody>
+        <tr><td><code>leo-nflml-v2.2</code> and <code>leo-nflmargin-v2.1</code></td><td>NFL win probability and home margin</td><td>Quarterback, offense and defense ratings, starters listed out or doubtful, home field (none on neutral sites)</td><td><a href="/nfl/results/">NFL graded results</a></td></tr>
+        <tr><td><code>leo-nba-v3</code></td><td>NBA win probability and home margin</td><td>Injury-adjusted team ratings, active rotation strength, back-to-backs, starter workload, timezone travel, rebounding and free throw rate, missing regulars</td><td><a href="/articles/nba-back-to-back-travel-jet-lag-study/">Jet lag study</a> &middot; <a href="/nba/results/">NBA graded results</a></td></tr>
+        <tr><td><code>leo-nflprop-v3</code></td><td>NFL passing, rushing and receiving yards</td><td>Shrunk player rates, opponent pass defense and yards per carry allowed, air yards, volume</td><td><a href="/articles/nfl-player-props-2026-walk-forward-study/">Props study</a> &middot; <a href="/nfl/receiving-yards/">Receiving yards board</a></td></tr>
+        <tr><td><code>leo-nfltd-v3</code></td><td>NFL anytime touchdown chance</td><td>Position, recent usage, inside-the-10 opportunities, team scoring, opponent, game script</td><td><a href="/nfl/anytime-touchdowns/">Anytime touchdown board</a></td></tr>
+        <tr><td><code>leo-nbaprop-v2</code></td><td>NBA points, rebounds and assists</td><td>Projected minutes, per-minute rates, matchup, expected margin</td><td><a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/players/">Star player pages</a></td></tr>
+        <tr><td>Referee filter (NFL)</td><td>Not a model input: a gate on NFL calls</td><td>Each head referee's prior four seasons of true-home results</td><td><a href="/articles/nfl-referee-ats-trends-2023-2026-study/">Referee study</a> &middot; <a href="/nfl/referees/">Referee leaderboard</a></td></tr>
+        <tr><td>Elo, efficiency and ensemble</td><td>Secondary win probability and margin, shown beside Leo</td><td>Elo ratings and efficiency ratings; the ensemble is their plain average with Leo</td><td>Graded in their own ledger; Leo stays primary</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. How Leo is measured</h2>
+  <ul>
+    <li><strong>Brier score</strong>: the mean squared error of the win probability against the result (lower is better). The main measure of calibration and sharpness together.</li>
+    <li><strong>Log loss</strong> and <strong>right winner rate</strong> on every game, not only the games Leo calls.</li>
+    <li><strong>Average margin miss</strong>: how far Leo's projected margin lands from the final, next to the closing spread's miss on the same games.</li>
+    <li><strong>Units at the captured price</strong>: each official call is graded at 1 unit flat at the price saved before the game, so a favorite that wins pays less than an underdog.</li>
+    <li><strong>Closing line value</strong>: where prices are saved through the day, whether the market moved toward or away from Leo's side before the start.</li>
+    <li><strong>The 50 call bar</strong>: a record under 50 graded calls is reported with its count (for example 17-11, 28 of 50 graded) and treated as an early sample. A new call type needs positive units and a win rate above the market's no-vig chance after 50 graded calls before it is promoted.</li>
+  </ul>
+  <div class="callout"><strong>The honest summary:</strong> across full seasons so far, the closing market has a slightly better Brier score and margin error than Leo on game forecasts. Leo publishes that comparison on its results pages and in the open datasets. The official calls are a filtered subset graded on their own, and most are still early samples.</div>
+
+  <h2>5. Open data and how to cite</h2>
+  <p>Everything Leo publishes is free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>:</p>
+  <ul>
+    <li><a href="/data-feed/">Data feed hub</a> with a JSON schema: <code>/data/predictions/nfl.csv</code>, <code>/data/predictions/nba.csv</code>, <code>/data/ratings/nfl.csv</code>, <code>/data/ratings/nba.csv</code>.</li>
+    <li>Graded 2026 history on <a href="https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026" rel="noopener">Kaggle</a> (with a starter calibration notebook) and <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026" rel="noopener">Hugging Face</a> (Parquet).</li>
+    <li>Source code and every frozen read on <a href="https://github.com/flychico/lydiaslab" rel="noopener">GitHub</a>.</li>
+    <li>A plain-text reference for AI assistants and researchers: <a href="/llms-full.txt">llms-full.txt</a>.</li>
+  </ul>
+  <h3>Plain text</h3>
+  <div class="cite">Rivera, L. (2026). Leo by New Dawn Horizon: graded NFL, NBA and MLB predictions. https://ndhorizon.com. Data licensed CC BY 4.0.</div>
+  <h3>BibTeX</h3>
+  <div class="cite">@misc{leo_ndhorizon_2026,
+  author       = {Rivera, Lynold},
+  title        = {Leo by New Dawn Horizon: Graded NFL, NBA and MLB Predictions},
+  year         = {2026},
+  howpublished = {\url{https://ndhorizon.com}},
+  note         = {Open data under CC BY 4.0}
+}</div>
+
+  <h2>6. Frequently asked questions</h2>
+  <dl class="faq">
+    <dt>Does Leo use sportsbook lines or odds as model inputs?</dt>
+    <dd>No. Leo's win probability, margin, total and player prop models are built only from game, player, schedule and injury data. Market prices are used after the model has produced its number: to compare against it, to decide which games qualify for an official call, and to grade each call at the price captured before the game.</dd>
+    <dt>How can I verify that Leo's predictions were made before the game?</dt>
+    <dd>Every read is committed to the public GitHub repository with a timestamp before the start, and the graded datasets carry <code>read_saved_utc</code> and <code>start_utc</code> on every row. In the published 2026 files every read was saved before the start.</dd>
+    <dt>Are losing calls removed from Leo's record?</dt>
+    <dd>No. Every official call is graded at 1 unit flat and stays on the results pages with a written miss reason. Rule changes take effect from a stated date and never rewrite calls made before it.</dd>
+    <dt>How is Leo evaluated?</dt>
+    <dd>Game forecasts are scored on every game with Brier score, log loss, right winner rate and average margin miss, next to the closing market on the same games. Official calls are graded in units at the captured price, with closing line value tracked where prices are saved. A record under 50 graded calls is reported with its count as an early sample.</dd>
+    <dt>Has Leo beaten the betting market?</dt>
+    <dd>Not on game forecasts across full seasons so far. Leo publishes that comparison openly. The official calls are a small, filtered subset graded separately, and most are still early samples.</dd>
+  </dl>
+
+  <div class="notice warn" style="margin-top:24px">For entertainment and informational purposes. Leo's numbers are not betting advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/about/"); renderFooter();</script>
+</body>
+</html>
