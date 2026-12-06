@@ -155,9 +155,9 @@ function xlen(t) {
 }
 
 // ---------- hype voice (Lynold, Nov 20, DEC-20261120-05: "example of what i want our voice to sound like") ----------
-// Results opener on picks: a perfect night "TOO EASY.", more wins "WINNING NIGHT.", even "SPLIT.", more losses "NOT TONIGHT."
+// Results opener on picks: a perfect night "CLEAN SWEEP." (never "too easy": Lynold, 2026-12-06 "i never want to see us tweet \"too easy\""), more wins "WINNING NIGHT.", even "SPLIT.", more losses "NOT TONIGHT."
 function opener(w, l, unit = "NIGHT") {
-  if (w > 0 && l === 0) return "CLEAN SWEEP. TOO EASY. 🧹";
+  if (w > 0 && l === 0) return "CLEAN SWEEP. 🧹";
   if (w > l) return `WINNING ${unit}. 🔥`;
   if (w === l) return "SPLIT. 📊";
   return "NOT TONIGHT. 📊";
