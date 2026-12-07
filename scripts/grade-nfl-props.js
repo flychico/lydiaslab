@@ -195,8 +195,20 @@ function main() {
   let graded = 0, excluded = 0, noActual = 0;
 
   let skipped = 0;
+  // A game with no stat line for ANY of its players has not been posted yet
+  // (Sunday and Monday night games post a day late). Writing it would mark
+  // every player "did not play" and void their calls for good (2026-12-06:
+  // the Sunday night Texans at Steelers game, DK Metcalf's 59 yards voided).
+  // Leave the whole game for the next run.
+  const gameKey = p => p.game_id || `${DATE}|${p.matchup}`;
+  const postedGames = new Set();
   for (const p of props) {
-    const gKey = p.game_id || `${DATE}|${p.matchup}`;
+    if (byKey.get(`${p.team}|${keyFull(p.player)}`) || byKey.get(`${p.team}|${keyInitialLast(p.player)}`)) postedGames.add(gameKey(p));
+  }
+  let waiting = 0;
+  for (const p of props) {
+    const gKey = gameKey(p);
+    if (!postedGames.has(gKey)) { waiting++; continue; }
     if (alreadyGraded.has(`${gKey}|${p.market}|${p.player}`)) { skipped++; continue; }
     const stat = byKey.get(`${p.team}|${keyFull(p.player)}`)
               || byKey.get(`${p.team}|${keyInitialLast(p.player)}`);
@@ -288,6 +300,7 @@ function main() {
   console.log(`  excluded (injury)  ${excluded}`);
   console.log(`  no stat line       ${noActual}`);
   if (skipped) console.log(`  already graded     ${skipped} (skipped, not re-counted)`);
+  if (waiting) console.log(`  game not posted    ${waiting} (left for the next run)`);
 
   /*
     DO NOT RECORD A SLATE THAT HAS NOT BEEN PLAYED.
