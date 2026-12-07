@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T21:49:49.704Z",
+  "generated_at": "2026-12-07T00:48:30.973Z",
   "first_graded": "2026-09-20",
-  "through": "2026-12-03",
-  "slates": 37,
+  "through": "2026-12-06",
+  "slates": 38,
   "weeks": [
     "2",
     "3",
@@ -69,26 +69,26 @@
       }
     },
     "moneyline": {
-      "w": 39,
+      "w": 40,
       "l": 18,
       "p": 1,
-      "decided": 57,
-      "win_pct": 68.42,
-      "beat": 31,
-      "compared": 58,
-      "beat_pct": 53.45,
+      "decided": 58,
+      "win_pct": 68.97,
+      "beat": 32,
+      "compared": 59,
+      "beat_pct": 54.24,
       "mae": null,
       "line_mae": null
     },
     "moneyline_v2": {
-      "w": 32,
+      "w": 33,
       "l": 11,
       "p": 1,
-      "decided": 43,
-      "win_pct": 74.42,
-      "beat": 24,
-      "compared": 44,
-      "beat_pct": 54.55,
+      "decided": 44,
+      "win_pct": 75,
+      "beat": 25,
+      "compared": 45,
+      "beat_pct": 55.56,
       "mae": null,
       "line_mae": null
     },
@@ -110,10 +110,10 @@
       "p": 4,
       "decided": 103,
       "win_pct": 46.6,
-      "beat": 75,
-      "compared": 169,
-      "beat_pct": 44.38,
-      "mae": 9.77,
+      "beat": 77,
+      "compared": 173,
+      "beat_pct": 44.51,
+      "mae": 9.78,
       "line_mae": 9.15
     },
     "total": {
@@ -122,11 +122,11 @@
       "p": 0,
       "decided": 59,
       "win_pct": 38.98,
-      "beat": 64,
-      "compared": 169,
-      "beat_pct": 37.87,
-      "mae": 11.24,
-      "line_mae": 10.34
+      "beat": 68,
+      "compared": 173,
+      "beat_pct": 39.31,
+      "mae": 11.28,
+      "line_mae": 10.45
     },
     "anytime_td": {
       "n": 2247,
@@ -168,12 +168,12 @@
   },
   "counts": {
     "prop_calls": 1369,
-    "games": 58,
+    "games": 59,
     "excluded": 427,
     "no_line": 122,
     "no_call": 2587,
-    "spread_games": 169,
-    "total_games": 169,
+    "spread_games": 173,
+    "total_games": 173,
     "td_players": 2247
   },
   "scores": {
@@ -924,6 +924,22 @@
     "13|WAS @ TEN": {
       "away": 20,
       "home": 27
+    },
+    "13|PHI @ ARI": {
+      "away": 38,
+      "home": 39
+    },
+    "13|MIA @ DEN": {
+      "away": 10,
+      "home": 41
+    },
+    "13|CAR @ MIN": {
+      "away": 17,
+      "home": 30
+    },
+    "13|BUF @ NE": {
+      "away": 24,
+      "home": 26
     }
   },
   "props": [
@@ -28310,6 +28326,28 @@
   ],
   "games": [
     {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "PHI @ ARI",
+      "away": "PHI",
+      "home": "ARI",
+      "model_version": "leo-nflml-v2.2",
+      "pick": "ARI",
+      "leo_prob": 0.582,
+      "market_prob": 0.351,
+      "price": 174,
+      "price_is_implied": false,
+      "edge": 0.231,
+      "winner": "ARI",
+      "result": "W",
+      "beat": "Y",
+      "brier": 0.175,
+      "score": {
+        "away": 38,
+        "home": 39
+      }
+    },
+    {
       "date": "2026-11-29",
       "week": "12",
       "matchup": "SEA @ SF",
@@ -29590,6 +29628,48 @@
     {
       "date": "2026-12-06",
       "week": "13",
+      "matchup": "BUF @ NE",
+      "away": "BUF",
+      "home": "NE",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": -4.7,
+      "line": -8.5,
+      "actual": 2,
+      "result": "",
+      "err": 6.7,
+      "lerr": 10.5,
+      "beat": "Y",
+      "score": {
+        "away": 24,
+        "home": 26
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "CAR @ MIN",
+      "away": "CAR",
+      "home": "MIN",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 1.7,
+      "line": 6.5,
+      "actual": 13,
+      "result": "",
+      "err": 11.3,
+      "lerr": 6.5,
+      "beat": "N",
+      "score": {
+        "away": 17,
+        "home": 30
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
       "matchup": "CIN @ CLE",
       "away": "CIN",
       "home": "CLE",
@@ -29690,6 +29770,48 @@
       "score": {
         "away": 12,
         "home": 20
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "MIA @ DEN",
+      "away": "MIA",
+      "home": "DEN",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 9.7,
+      "line": 16.5,
+      "actual": 31,
+      "result": "",
+      "err": 21.3,
+      "lerr": 14.5,
+      "beat": "N",
+      "score": {
+        "away": 10,
+        "home": 41
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "PHI @ ARI",
+      "away": "PHI",
+      "home": "ARI",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 2.3,
+      "line": -3.5,
+      "actual": 1,
+      "result": "",
+      "err": 1.3,
+      "lerr": 4.5,
+      "beat": "Y",
+      "score": {
+        "away": 38,
+        "home": 39
       }
     },
     {
@@ -33142,6 +33264,48 @@
     {
       "date": "2026-12-06",
       "week": "13",
+      "matchup": "BUF @ NE",
+      "away": "BUF",
+      "home": "NE",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 45.9,
+      "line": 44.5,
+      "actual": 50,
+      "result": "",
+      "err": 4.1,
+      "lerr": 5.5,
+      "beat": "Y",
+      "score": {
+        "away": 24,
+        "home": 26
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "CAR @ MIN",
+      "away": "CAR",
+      "home": "MIN",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 46.9,
+      "line": 44.5,
+      "actual": 47,
+      "result": "",
+      "err": 0.1,
+      "lerr": 2.5,
+      "beat": "Y",
+      "score": {
+        "away": 17,
+        "home": 30
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
       "matchup": "CIN @ CLE",
       "away": "CIN",
       "home": "CLE",
@@ -33242,6 +33406,48 @@
       "score": {
         "away": 12,
         "home": 20
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "MIA @ DEN",
+      "away": "MIA",
+      "home": "DEN",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 38.8,
+      "line": 36.5,
+      "actual": 51,
+      "result": "",
+      "err": 12.2,
+      "lerr": 14.5,
+      "beat": "Y",
+      "score": {
+        "away": 10,
+        "home": 41
+      }
+    },
+    {
+      "date": "2026-12-06",
+      "week": "13",
+      "matchup": "PHI @ ARI",
+      "away": "PHI",
+      "home": "ARI",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 41.6,
+      "line": 38.5,
+      "actual": 77,
+      "result": "",
+      "err": 35.4,
+      "lerr": 38.5,
+      "beat": "Y",
+      "score": {
+        "away": 38,
+        "home": 39
       }
     },
     {
