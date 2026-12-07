@@ -340,12 +340,12 @@ function review(rv, date) {
 
 // Free card call to action (Lynold, 2026-11-22, from the outside review): one clear ask, the $10 week, and after a
 // winning day one line on it.
-function upsell(winLine = "") {
-  // Two lines (Lynold, 2026-11-23): the reasoning and the miss reviews are for members.
-  const line = "Members get the reasoning behind every call and every miss explained the next morning.";
+function upsell(winLine = "", memberToday = "") {
+  const line = memberToday || "Members get the reasoning behind every call and every miss explained the next morning.";
+  const cta = "Start a 7 day free trial (then $10 a week)";
   return {
-    html: E.panel("Leo members", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${winLine ? `<b>${esc(winLine)}</b><br>` : ""}${esc(line)}<br><a href="${MEMBERSHIP}" style="color:${T.navy};font-weight:800;text-decoration:none">Try a week for $10 &rarr;</a></div>`),
-    text: `${winLine ? winLine + "\n" : ""}${line}\nTry a week for $10: ${MEMBERSHIP}`
+    html: E.panel("Members got this today", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${winLine ? `<b>${esc(winLine)}</b><br>` : ""}${esc(line)}<br><a href="${MEMBERSHIP}" style="color:${T.navy};font-weight:800;text-decoration:none">${cta} &rarr;</a></div>`),
+    text: `${winLine ? winLine + "\n" : ""}${line}\n${cta}: ${MEMBERSHIP}`
   };
 }
 

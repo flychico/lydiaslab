@@ -96,7 +96,12 @@ function watchNote(games) {
 // Free card vs member split (Lynold, 2026-11-23): the free card is win chances, the calls, one watch note and this
 // two-line ask; the reasoning per game and the next-morning miss reviews are for members.
 const MEMBER_LINE = "Members get the reasoning behind every call and every miss explained the next morning.";
-const MEMBER_CTA = "Try a week for $10";
+const MEMBER_CTA = "Start a 7 day free trial (then $10 a week)";
+function memberTodayLine(games, picks) {
+  const gCount = games.length;
+  const pCount = picks.length;
+  return `Members got this today: the full breakdown, active injury weights, and line comparison on ${gCount === 1 ? "the game" : `all ${gCount} games`}${pCount ? ` (${pCount} official pick${pCount === 1 ? "" : "s"})` : ""}, plus tomorrow morning's miss review.`;
+}
 
 function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
   const date = doc.date;
@@ -139,7 +144,7 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
     (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:15px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
     games.map(g => card(g, date, why)).join(""),
     // Free list only (HO-0061 item 3): one line pointing to the member emails.
-    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${MEMBER_LINE}<br><a href="${SITE}/membership/" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
+    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks))}<br><a href="${SITE}/membership/" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
     E.footer({
       links: [[`${SITE}/nba/scoreboard/`, "Live scores and every card"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"]],
       note: "Every number is frozen before tip and graded on the site, wins and losses alike."
@@ -153,7 +158,7 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
     "",
     ...games.map(g => { const L = g.leo, mk = g.market || {}, W = why ? why.why(g) : null;
       return `${tip(g.tip_utc)}  ${g.away} at ${g.home}  ${[PKS.pickText(g) && PKS.pickText(g).ok ? PKS.pickText(g).badge.toUpperCase() : "", L.lean ? `LEAN ${L.lean.team} ${sgn(L.lean.line)}` : ""].filter(Boolean).join("  ") || "No call"}\n  Leo win chance: ${g.away} ${Math.round(L.p_away * 100)}%, ${g.home} ${Math.round(L.p_home * 100)}%\n  ${pageUrl(g, date)}\n`; }),
-    ...(memberLine ? ["", ...(winLine ? [winLine] : []), MEMBER_LINE, `${MEMBER_CTA}: ${SITE}/membership/`] : []),
+    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks), `${MEMBER_CTA}: ${SITE}/membership/`] : []),
     "", `Every card: ${SITE}/nba/scoreboard/`, "Leo Picks are a public test, not bets. Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []), 'Reply "unsubscribe" to stop these.'].join("\n").replace(/&mdash;/g, "-").replace(/&rsquo;/g, "'");
   return { subject, html, text, leans: leanList };

@@ -61,7 +61,7 @@ const LISTS = {
   "free-preview": "signups/free.csv"
 };
 const DEFAULT_LIST = "newsletter";
-const HEADER = "submitted_at,list,name,email,phone,sms_consent,source,subscription_id,unsub_token";
+const HEADER = "submitted_at,list,name,email,phone,sms_consent,source,subscription_id,unsub_token,welcomed_at";
 const UNSUB_PATH = "signups/unsubscribed.csv";
 const UNSUB_HEADER = "email,unsubscribed_at";
 const SELF = "https://leo-signup.lynoldmercado.workers.dev";
@@ -71,6 +71,22 @@ const UA = "leo-signup-worker";
 function isValidEmail(e) {
   const s = String(e || "").trim();
   return s.length <= 254 && /^[^\s@,"]+@[^\s@,"]+\.[^\s@,"]+$/.test(s);
+}
+
+function emailTypoSuggestion(e) {
+  const m = String(e || "").trim().match(/^([^@\s]+)@([^@\s]+)$/);
+  if (!m) return "";
+  const local = m[1], dom = m[2].toLowerCase();
+  const FIX = {
+    "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmal.com": "gmail.com", "gmaill.com": "gmail.com",
+    "gmail.con": "gmail.com", "gmail.cmo": "gmail.com", "gmail.ocm": "gmail.com", "gmail.co": "gmail.com",
+    "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.con": "yahoo.com", "yahoo.co": "yahoo.com",
+    "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com",
+    "icoud.com": "icloud.com", "icloud.con": "icloud.com", "aol.con": "aol.com", "proton.m": "proton.me"
+  };
+  if (FIX[dom]) return `${local}@${FIX[dom]}`;
+  if (/\.(con|cmo|ocm)$/i.test(dom)) return `${local}@${dom.replace(/\.(con|cmo|ocm)$/i, ".com")}`;
+  return "";
 }
 
 // One line of plain text, trimmed and capped. Control characters removed.
@@ -205,11 +221,11 @@ async function saveSignup(env, path, row) {
     if (!lines.length || !/^submitted_at,/.test(lines[0])) lines.unshift(HEADER);
     lines[0] = HEADER;
 
-    let result = "added", token = "";
+    let result = "added", token = "", welcomed_at = "";
     const at = lines.findIndex((l, i) => i > 0 && (parseCsvLine(l)[3] || "").trim().toLowerCase() === emailLower);
     if (at > 0) {
       const f = parseCsvLine(lines[at]);
-      while (f.length < 9) f.push("");
+      while (f.length < 10) f.push("");
       let changed = !f[8];
       if (!f[8]) f[8] = newToken();
       if (!f[2] && row.name) { f[2] = row.name; changed = true; }
@@ -217,22 +233,45 @@ async function saveSignup(env, path, row) {
       if (f[5] !== "yes" && row.sms_consent === "yes" && row.phone) { f[4] = row.phone; f[5] = "yes"; changed = true; }
       if (!f[7] && row.subscription_id) { f[7] = row.subscription_id; changed = true; }
       token = f[8];
-      if (!changed) return { duplicate: true, token };
+      welcomed_at = f[9] || "";
+      if (!changed) return { duplicate: true, token, welcomed_at };
       lines[at] = f.map(csv).join(",");
       result = "updated";
     } else {
       token = newToken();
-      lines.push([new Date().toISOString(), row.list, row.name, row.email, row.phone, row.sms_consent, row.source, row.subscription_id, token].map(csv).join(","));
+      lines.push([new Date().toISOString(), row.list, row.name, row.email, row.phone, row.sms_consent, row.source, row.subscription_id, token, ""].map(csv).join(","));
     }
     fillTokens(lines, 8);
 
     const body = { message: `Sign-up (${row.list})`, content: toBase64(lines.join("\n") + "\n"), branch: BRANCH };
     if (existing) body.sha = existing.sha;
     const put = await gh(env, path, { method: "PUT", body: JSON.stringify(body) });
-    if (put.ok) return { [result]: true, token };
+    if (put.ok) return { [result]: true, token, welcomed_at };
     if (put.status !== 409 && put.status !== 422) throw new Error(`GitHub write failed: HTTP ${put.status}`);
   }
   throw new Error("GitHub write failed: file kept changing");
+}
+
+// Records welcomed_at on a free.csv row so the free-reader welcome goes out once.
+async function setFreeWelcomed(env, path, email, value) {
+  const emailLower = email.toLowerCase();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const existing = await getFile(env, path);
+    if (!existing) return;
+    const lines = existing.content.split("\n").filter(l => l.trim());
+    const at = lines.findIndex((l, i) => i > 0 && (parseCsvLine(l)[3] || "").trim().toLowerCase() === emailLower);
+    if (at < 0) return;
+    const f = parseCsvLine(lines[at]);
+    while (f.length < 10) f.push("");
+    if (f[9] === value) return;
+    f[9] = value;
+    lines[at] = f.map(csv).join(",");
+    lines[0] = HEADER;
+    const body = { message: "Free welcome", content: toBase64(lines.join("\n") + "\n"), branch: BRANCH, sha: existing.sha };
+    const put = await gh(env, path, { method: "PUT", body: JSON.stringify(body) });
+    if (put.ok) return;
+    if (put.status !== 409 && put.status !== 422) throw new Error(`GitHub write failed: HTTP ${put.status}`);
+  }
 }
 
 // ---------- Unsubscribe ----------
@@ -350,7 +389,7 @@ function hiLine(name) {
   return first ? `Hi ${first},` : "Hi,";
 }
 
-// Free list: what they joined.
+// Free list: what they joined (immediate confirmation).
 function sendConfirmation(env, row, token) {
   return sendEmail(env, row.email, token, "You are on the Leo list", "You are on the list", [
     t(hiLine(row.name)),
@@ -358,6 +397,103 @@ function sendConfirmation(env, row, token) {
     { html: `Every call Leo makes is graded in public, misses included: <a href="${SITE}/" style="${A}">ndhorizon.com</a>.`,
       text: `Every call Leo makes is graded in public, misses included: ${SITE}/` }
   ]);
+}
+
+// Free list: separate welcome email scheduled 5 minutes later (sent once per reader, tracked via welcomed_at).
+// Styled with Leo's email-theme.js First Light palette (cream ground, navy CTA, gold wordmark).
+async function sendFreeWelcome(env, row, token) {
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM || !token || !isValidEmail(row.email)) return false;
+  const unsub = unsubLink(row.email, token);
+  const addr = String(env.EMAIL_POSTAL_ADDRESS || "").trim();
+  const utm = "?utm_source=leo_card&utm_medium=email&utm_campaign=free_welcome";
+  const hi = hiLine(row.name);
+  const subject = "Welcome to Leo: how the free card works and where the record lives";
+  const preheader = "When your free card arrives, where every call is graded in public, and what members get on top.";
+  const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+  const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#F5F0E8;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F5F0E8">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#F5F0E8">
+<tr><td align="center" style="padding:18px 10px 28px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse:separate;max-width:600px">
+<tr><td>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
+    <tr>
+      <td style="padding:2px 4px 14px;font-family:${SANS};font-size:24px;font-weight:800;letter-spacing:-.02em;color:#C9A84C"><a href="${SITE}/${utm}" style="color:#C9A84C;text-decoration:none">Leo</a></td>
+      <td align="right" style="padding:2px 4px 14px;font-family:${SANS}"><span style="display:inline-block;font-size:12px;font-weight:700;padding:5px 12px;border-radius:9px;background:#C9A84C;color:#ffffff">Free card</span></td>
+    </tr>
+  </table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background-color:#F3ECDE;background-image:linear-gradient(135deg,#FBF7EF 0%,#F3ECDE 52%,#EDE3CE 100%);border:1px solid rgba(26,37,53,.25);border-radius:22px;margin:0 0 14px">
+    <tr><td style="padding:24px 22px 18px;font-family:${SANS}">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A5D14">Welcome to Leo</div>
+      <div style="font-family:${SERIF};font-size:30px;line-height:1.08;font-weight:600;color:#2A2620;margin:8px 0 10px">What arrives in your inbox and when</div>
+      <div style="font-size:15px;line-height:1.55;color:#675D4F">${esc(hi)} Thanks for joining Leo. Every number is frozen before the game and graded in public after it, wins and losses alike.</div>
+    </td></tr>
+  </table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
+    <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">Your free card</div>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55"><strong>NBA:</strong> daily before tipoff, once the evening injury report is in.</p>
+      <p style="margin:0;font-size:14px;line-height:1.55"><strong>NFL:</strong> every game day before kickoff, with Leo's win chances, calls, and one matchup to watch.</p>
+    </td></tr>
+  </table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
+    <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">The public graded record</div>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">You never have to take Leo's word for anything. Every call is logged before kickoff or tip and graded the next morning:</p>
+      <p style="margin:0;font-size:14px;line-height:1.7">
+        <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:700">NFL graded record</a> &middot;
+        <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:700">NBA graded record</a> &middot;
+        <a href="${SITE}/data-feed/${utm}" style="color:#1A2535;font-weight:700">Public data feed</a>
+      </p>
+    </td></tr>
+  </table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 16px">
+    <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">What members get on top</div>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number), the morning after review explaining every miss, and the Tuesday weekly note.</p>
+      <p style="margin:0 0 14px;font-size:14px;line-height:1.55">Try it free for 7 days, then $10 a week. Cancel anytime before day 7 and pay nothing.</p>
+      <p style="margin:0"><a href="${SITE}/membership/${utm}" style="display:inline-block;background:#1A2535;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px">Start your 7 day free trial &rarr;</a></p>
+    </td></tr>
+  </table>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
+    <tr><td style="padding:6px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:#8C8273;border-top:1px solid #DED4C2;padding-top:14px">
+      Leo provides analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).<br>
+      ${addr ? esc(addr) + "<br>" : ""}You are getting this because you signed up at ndhorizon.com. <a href="${unsub}" style="color:#8C8273">Unsubscribe</a>.
+    </td></tr>
+  </table>
+</td></tr></table>
+</td></tr></table></body></html>`;
+  const text = [
+    hi, "",
+    "Thanks for joining Leo. Here is what arrives in your inbox and when.", "",
+    "YOUR FREE CARD",
+    "NBA: daily before tipoff, once the evening injury report is in.",
+    "NFL: every game day before kickoff, with Leo's win chances, calls, and one matchup to watch.", "",
+    "THE PUBLIC GRADED RECORD",
+    `NFL record: ${SITE}/nfl/results/${utm}`,
+    `NBA record: ${SITE}/nba/results/${utm}`,
+    `Public data feed: ${SITE}/data-feed/${utm}`, "",
+    "WHAT MEMBERS GET ON TOP",
+    "Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number), the morning after review explaining every miss, and the Tuesday weekly note.",
+    `Start your 7 day free trial (then $10 a week, cancel anytime before day 7): ${SITE}/membership/${utm}`, "",
+    "Analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).",
+    ...(addr ? [addr] : []),
+    `Unsubscribe: ${unsub}`
+  ].join("\n");
+  const scheduled_at = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM, to: [row.email], reply_to: "support@ndhorizon.com", subject, html, text, scheduled_at,
+      headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+    })
+  });
+  if (!res.ok) console.error(`Free welcome email failed: HTTP ${res.status}`);
+  return res.ok;
 }
 
 // New paid member: what arrives and when (sent once per subscription).
@@ -626,6 +762,10 @@ export default {
     if (!isValidEmail(email)) {
       return respond(wantsJson, origin, allowedOrigin, 400, { ok: false, error: "Enter a valid email address." });
     }
+    const typo = emailTypoSuggestion(email);
+    if (typo) {
+      return respond(wantsJson, origin, allowedOrigin, 400, { ok: false, error: `Check your email address. Did you mean ${typo}?` });
+    }
 
     const listKey = clean(body.list || body["form-name"] || DEFAULT_LIST, 40).toLowerCase();
     const list = LISTS[listKey] ? listKey : DEFAULT_LIST;
@@ -664,6 +804,10 @@ export default {
           }
         } else if (saved.added || wasOff) {
           emailed = await sendConfirmation(env, row, saved.token);
+          if (saved.added && !saved.welcomed_at) {
+            const welcomed = await sendFreeWelcome(env, row, saved.token);
+            if (welcomed) await setFreeWelcomed(env, LISTS[list], email, new Date().toISOString());
+          }
         }
       } catch (e) { console.error("Confirmation email error: " + String(e.message || e)); }
     } catch (err) {

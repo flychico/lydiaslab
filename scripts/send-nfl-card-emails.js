@@ -148,7 +148,7 @@ function cardHtml(games, rows, props, nice, week, subject) {
         cta: "Full preview: injuries, props and why"
       });
     }),
-    M.upsell(lastWin()).html,
+    M.upsell(lastWin(), `Members got this today: the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.`).html,
     E.footer({
       links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"]],
       note: "Leo&rsquo;s top touchdown pick in a game scored 47% of the time in 2023 to 2025. These are chances, not promises."
@@ -188,7 +188,7 @@ function build(games) {
   const text = [`Leo's NFL card, Week ${week}, ${nice}`, "",
     ...rows.map(({ m, g, top, winner }) => `${TEAMS.full(m.away)} at ${TEAMS.full(m.home)} (${clock(m.kickoff)})\n  Leo: ${winner}\n  Leo total: ${g && g.proj_total != null ? g.proj_total : "n/a"}\n  Most likely TD: ${top.map(x => `${x.player} ${pct(x.prob)}`).join(", ") || "n/a"}\n  ${SITE}${m.url}`),
     ...(watchNote(rows) ? ["", "One to watch: " + watchNote(rows)] : []),
-    "", M.upsell(lastWin()).text, "", `Full card: ${SITE}/nfl/week/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].join("\n");
+    "", M.upsell(lastWin(), `Members got this today: the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.`).text, "", `Full card: ${SITE}/nfl/week/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].join("\n");
   return { subject, html, text };
 }
 
