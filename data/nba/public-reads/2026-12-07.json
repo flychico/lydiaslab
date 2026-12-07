@@ -1,0 +1,512 @@
+{
+ "date": "2026-12-07",
+ "games": {
+  "401937103": {
+   "captured_at": "2026-12-07T22:48:19.016Z",
+   "leo": {
+    "home_margin": 0.3,
+    "home_spread": -0.5,
+    "p_home": 0.509,
+    "p_away": 0.491,
+    "rating": {
+     "home": 0.5,
+     "away": 1.2,
+     "home_court": 1
+    },
+    "rest": {
+     "home": 4,
+     "away": 4
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Quenton Jackson",
+       "id": "4592829",
+       "mpg": 20.2,
+       "value": 3.1,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Fracture"
+      },
+      {
+       "name": "Ben Sheppard",
+       "id": "4433076",
+       "mpg": 12,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      }
+     ],
+     "away": [
+      {
+       "name": "Giannis Antetokounmpo",
+       "id": "3032977",
+       "mpg": 32,
+       "value": 19.9,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Toe Soreness"
+      }
+     ]
+    },
+    "lost": {
+     "home": 4.8,
+     "away": 7.4
+    },
+    "edge_pts": -3.2,
+    "lean": null,
+    "parts": {
+     "home_court": 1.6,
+     "ratings": -0.6,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": 0.5,
+     "active_lineup": -1,
+     "workload": 0,
+     "jet_lag": 0,
+     "rebounding": 0,
+     "free_throws": -0.2,
+     "blowout_rest": 0
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 0.3,
+      "p_home": 0.509
+     },
+     "elo": {
+      "home_margin": -3.8,
+      "p_home": 0.392
+     },
+     "eff": {
+      "home_margin": -2.1,
+      "p_home": 0.439
+     },
+     "ensemble": {
+      "home_margin": -1.9,
+      "p_home": 0.446,
+      "pick": {
+       "side": "away",
+       "team": "MIA",
+       "p": 0.554,
+       "price": 133,
+       "ok": true,
+       "why": ""
+      }
+     }
+    },
+    "projected": {
+     "total": 236,
+     "home": 118,
+     "away": 118
+    },
+    "pick": {
+     "side": "away",
+     "team": "MIA",
+     "p": 0.491,
+     "price": 133,
+     "ok": false,
+     "why": "Value Dog / Lotto (Leo ≤50%, tracked separately)",
+     "edge": 0.0618,
+     "v3": true,
+     "lotto": true
+    },
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "MIA",
+      "players": [
+       {
+        "name": "Giannis Antetokounmpo",
+        "status": "day-to-day",
+        "detail": "Toe Soreness",
+        "value": 19.9,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.4913403837286431,
+       "price": 133
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.5334,
+       "price": 133,
+       "p_team": 0.5334
+      },
+      "home_margin": -1.16,
+      "text": "Depends on Giannis Antetokounmpo (day-to-day, toe). If he plays, Leo moves to 53% on the Heat at +133 and this is a Leo Pick."
+     }
+    ]
+   }
+  },
+  "401937104": {
+   "captured_at": "2026-12-07T22:48:19.016Z",
+   "leo": {
+    "home_margin": 3.6,
+    "home_spread": -4,
+    "p_home": 0.602,
+    "p_away": 0.398,
+    "rating": {
+     "home": 2.1,
+     "away": -1.7,
+     "home_court": 1
+    },
+    "rest": {
+     "home": 4,
+     "away": 4
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Kawhi Leonard",
+       "id": "6450",
+       "mpg": 26,
+       "value": 9.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Inflammation"
+      },
+      {
+       "name": "RJ Barrett",
+       "id": "4395625",
+       "mpg": 35.3,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Not Injury Related"
+      }
+     ],
+     "away": [
+      {
+       "name": "Coby White",
+       "id": "4395651",
+       "mpg": 25.7,
+       "value": 9.5,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Back Soreness"
+      }
+     ]
+    },
+    "lost": {
+     "home": 16.4,
+     "away": 3.5
+    },
+    "edge_pts": -2.9,
+    "lean": null,
+    "parts": {
+     "home_court": 1.6,
+     "ratings": 3,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": -2.6,
+     "active_lineup": 3,
+     "workload": 0,
+     "jet_lag": -0.6,
+     "rebounding": -0.5,
+     "free_throws": -0.3,
+     "blowout_rest": 0
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.6,
+      "p_home": 0.602
+     },
+     "elo": {
+      "home_margin": 1.2,
+      "p_home": 0.536
+     },
+     "eff": {
+      "home_margin": 1.3,
+      "p_home": 0.539
+     },
+     "ensemble": {
+      "home_margin": 2,
+      "p_home": 0.559,
+      "pick": null
+     }
+    },
+    "projected": {
+     "total": 214,
+     "home": 109,
+     "away": 105
+    },
+    "pick": null
+   }
+  },
+  "401937105": {
+   "captured_at": "2026-12-07T22:48:19.016Z",
+   "leo": {
+    "home_margin": 5.1,
+    "home_spread": -5,
+    "p_home": 0.645,
+    "p_away": 0.355,
+    "rating": {
+     "home": -2.2,
+     "away": -6.3,
+     "home_court": 1
+    },
+    "rest": {
+     "home": 4,
+     "away": 4
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Norman Powell",
+       "id": "2595516",
+       "mpg": 29.6,
+       "value": 7.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Caleb Wilson",
+       "id": "5095151",
+       "mpg": 30.7,
+       "value": 6.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hand"
+      }
+     ],
+     "away": [
+      {
+       "name": "Nolan Traore",
+       "id": "5279130",
+       "mpg": 24.2,
+       "value": 5.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Moritz Wagner",
+       "id": "3150844",
+       "mpg": 15.9,
+       "value": 3.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      }
+     ]
+    },
+    "lost": {
+     "home": 14.2,
+     "away": 9.7
+    },
+    "edge_pts": 2.6,
+    "lean": null,
+    "parts": {
+     "home_court": 1.6,
+     "ratings": 3.3,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": -0.9,
+     "active_lineup": 1,
+     "workload": 0,
+     "jet_lag": 0,
+     "rebounding": 0.2,
+     "free_throws": -0.1,
+     "blowout_rest": 0
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 5.1,
+      "p_home": 0.645
+     },
+     "elo": {
+      "home_margin": 3.7,
+      "p_home": 0.607
+     },
+     "eff": {
+      "home_margin": 3.8,
+      "p_home": 0.61
+     },
+     "ensemble": {
+      "home_margin": 4.2,
+      "p_home": 0.621,
+      "pick": {
+       "side": "home",
+       "team": "CHI",
+       "p": 0.621,
+       "price": -148,
+       "ok": false,
+       "why": "edge +2.4%, under +3%"
+      }
+     }
+    },
+    "projected": {
+     "total": 238,
+     "home": 122,
+     "away": 117
+    },
+    "pick": {
+     "side": "home",
+     "team": "CHI",
+     "p": 0.645,
+     "price": -148,
+     "ok": true,
+     "why": "",
+     "edge": 0.0482,
+     "v3": true
+    }
+   }
+  },
+  "401937106": {
+   "captured_at": "2026-12-07T22:48:19.016Z",
+   "leo": {
+    "home_margin": 3,
+    "home_spread": -2.5,
+    "p_home": 0.586,
+    "p_away": 0.414,
+    "rating": {
+     "home": -3.5,
+     "away": -0.2,
+     "home_court": 1
+    },
+    "rest": {
+     "home": 4,
+     "away": 4
+    },
+    "back_to_back": {
+     "home": 0,
+     "away": 0
+    },
+    "missing": {
+     "home": [
+      {
+       "name": "Dejounte Murray",
+       "id": "3907497",
+       "mpg": 31.4,
+       "value": 4.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Not Injury Related"
+      },
+      {
+       "name": "Bennedict Mathurin",
+       "id": "4683634",
+       "mpg": 13.6,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Karlo Matkovic",
+       "id": "4997538",
+       "mpg": 13.5,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Achilles Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Stephen Curry",
+       "id": "3975",
+       "mpg": 26.5,
+       "value": 17.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Abdomen"
+      },
+      {
+       "name": "Gary Payton II",
+       "id": "3134903",
+       "mpg": 14.7,
+       "value": 1.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    },
+    "lost": {
+     "home": 4.6,
+     "away": 18.4
+    },
+    "edge_pts": 5.5,
+    "lean": null,
+    "parts": {
+     "home_court": 1.6,
+     "ratings": -2.7,
+     "back_to_back": 0,
+     "rest": 0,
+     "missing_players": 2.7,
+     "active_lineup": 0.2,
+     "workload": 0,
+     "jet_lag": 1.1,
+     "rebounding": 0.2,
+     "free_throws": -0.1,
+     "blowout_rest": 0
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3,
+      "p_home": 0.586
+     },
+     "elo": {
+      "home_margin": 1.3,
+      "p_home": 0.537
+     },
+     "eff": {
+      "home_margin": 1.7,
+      "p_home": 0.55
+     },
+     "ensemble": {
+      "home_margin": 2,
+      "p_home": 0.557,
+      "pick": {
+       "side": "home",
+       "team": "NO",
+       "p": 0.557,
+       "price": 125,
+       "ok": true,
+       "why": ""
+      }
+     }
+    },
+    "projected": {
+     "total": 231,
+     "home": 117,
+     "away": 114
+    },
+    "pick": {
+     "side": "home",
+     "team": "NO",
+     "p": 0.586,
+     "price": 125,
+     "ok": true,
+     "why": "",
+     "edge": 0.1416,
+     "v3": true
+    }
+   }
+  }
+ }
+}

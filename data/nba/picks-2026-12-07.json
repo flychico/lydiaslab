@@ -1,9 +1,8 @@
 {
  "date": "2026-12-07",
- "early": true,
- "generated_at": "2026-12-07T17:49:13.485Z",
+ "generated_at": "2026-12-07T22:48:19.016Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-07T17:49:11Z",
+ "injuries_as_of": "2026-12-07T22:48:08Z",
  "data_through": "2026-12-06",
  "games_rated": 336,
  "lean_edge_pts": 4,
@@ -25,13 +24,13 @@
    "venue": "Gainbridge Fieldhouse",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": -2.5,
-    "home_ml": -130,
-    "away_ml": 110,
-    "total": 235.5,
-    "home_spread_odds": -103,
-    "away_spread_odds": -118,
-    "p_home": 0.5427435387673957
+    "home_spread": -3.5,
+    "home_ml": -158,
+    "away_ml": 133,
+    "total": 234.5,
+    "home_spread_odds": -114,
+    "away_spread_odds": -106,
+    "p_home": 0.5879515763247836
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -260,7 +259,7 @@
        "ppg": 10.8,
        "rpg": 3,
        "apg": 3.3,
-       "status": "day-to-day"
+       "status": ""
       },
       {
        "name": "Andrew Wiggins",
@@ -301,11 +300,6 @@
      ],
      "injuries": [
       {
-       "name": "Pelle Larsson",
-       "status": "day-to-day",
-       "detail": "Ankle Sprain"
-      },
-      {
        "name": "Giannis Antetokounmpo",
        "status": "day-to-day",
        "detail": "Toe Soreness"
@@ -314,10 +308,10 @@
     }
    },
    "leo": {
-    "home_margin": 0.5,
-    "home_spread": -1,
-    "p_home": 0.515,
-    "p_away": 0.485,
+    "home_margin": 0.3,
+    "home_spread": -0.5,
+    "p_home": 0.509,
+    "p_away": 0.491,
     "rating": {
      "home": 0.5,
      "away": 1.2,
@@ -361,30 +355,21 @@
        "weight": 0.37,
        "status": "day-to-day",
        "detail": "Toe Soreness"
-      },
-      {
-       "name": "Pelle Larsson",
-       "id": "4601025",
-       "mpg": 26.1,
-       "value": 2.6,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Ankle Sprain"
       }
      ]
     },
     "lost": {
      "home": 4.8,
-     "away": 8.3
+     "away": 7.4
     },
-    "edge_pts": -2,
+    "edge_pts": -3.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -0.6,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 0.7,
+     "missing_players": 0.5,
      "active_lineup": -1,
      "workload": 0,
      "jet_lag": 0,
@@ -395,20 +380,28 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 0.5,
-      "p_home": 0.515
+      "home_margin": 0.3,
+      "p_home": 0.509
      },
      "elo": {
-      "home_margin": -3.6,
-      "p_home": 0.397
+      "home_margin": -3.8,
+      "p_home": 0.392
      },
      "eff": {
-      "home_margin": -1.9,
-      "p_home": 0.444
+      "home_margin": -2.1,
+      "p_home": 0.439
      },
      "ensemble": {
-      "home_margin": -1.7,
-      "p_home": 0.452
+      "home_margin": -1.9,
+      "p_home": 0.446,
+      "pick": {
+       "side": "away",
+       "team": "MIA",
+       "p": 0.554,
+       "price": 133,
+       "ok": true,
+       "why": ""
+      }
      }
     },
     "projected": {
@@ -417,10 +410,49 @@
      "away": 118
     },
     "pick": {
-     "early": true
-    }
+     "side": "away",
+     "team": "MIA",
+     "p": 0.491,
+     "price": 133,
+     "ok": false,
+     "why": "Value Dog / Lotto (Leo ≤50%, tracked separately)",
+     "edge": 0.0618,
+     "v3": true,
+     "lotto": true
+    },
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "MIA",
+      "players": [
+       {
+        "name": "Giannis Antetokounmpo",
+        "status": "day-to-day",
+        "detail": "Toe Soreness",
+        "value": 19.9,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.4913403837286431,
+       "price": 133
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.5334,
+       "price": 133,
+       "p_team": 0.5334
+      },
+      "home_margin": -1.16,
+      "text": "Depends on Giannis Antetokounmpo (day-to-day, toe). If he plays, Leo moves to 53% on the Heat at +133 and this is a Leo Pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/heat-vs-pacers-prediction-odds-2026-12-07/"
   },
   {
@@ -443,9 +475,9 @@
     "home_spread": -6.5,
     "home_ml": -237,
     "away_ml": 196,
-    "total": 208.5,
-    "home_spread_odds": -104,
-    "away_spread_odds": -116,
+    "total": 207.5,
+    "home_spread_odds": -102,
+    "away_spread_odds": -118,
     "p_home": 0.6754997496437238
    },
    "model_version": "leo-nba-v3",
@@ -575,14 +607,14 @@
      ],
      "injuries": [
       {
+       "name": "RJ Barrett",
+       "status": "out",
+       "detail": "Not Injury Related"
+      },
+      {
        "name": "Trayce Jackson-Davis",
        "status": "out",
        "detail": "Ankle Sprain"
-      },
-      {
-       "name": "RJ Barrett",
-       "status": "out",
-       "detail": "Hamstring Strain"
       },
       {
        "name": "Kawhi Leonard",
@@ -764,7 +796,7 @@
        "value": 6.6,
        "weight": 1,
        "status": "out",
-       "detail": "Hamstring Strain"
+       "detail": "Not Injury Related"
       }
      ],
      "away": [
@@ -814,7 +846,8 @@
      },
      "ensemble": {
       "home_margin": 2,
-      "p_home": 0.559
+      "p_home": 0.559,
+      "pick": null
      }
     },
     "projected": {
@@ -822,11 +855,9 @@
      "home": 109,
      "away": 105
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/hornets-vs-raptors-prediction-odds-2026-12-07/"
   },
   {
@@ -846,13 +877,13 @@
    "venue": "United Center",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": -3.5,
-    "home_ml": -161,
-    "away_ml": 136,
-    "total": 228.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.5927983025461807
+    "home_spread": -2.5,
+    "home_ml": -148,
+    "away_ml": 125,
+    "total": 229.5,
+    "home_spread_odds": -116,
+    "away_spread_odds": -104,
+    "p_home": 0.5731497418244406
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -1094,7 +1125,7 @@
        "ppg": 10.7,
        "rpg": 2.2,
        "apg": 3,
-       "status": "day-to-day"
+       "status": ""
       },
       {
        "name": "Nolan Traore",
@@ -1116,11 +1147,6 @@
       }
      ],
      "injuries": [
-      {
-       "name": "Egor Demin",
-       "status": "day-to-day",
-       "detail": "Back"
-      },
       {
        "name": "Moritz Wagner",
        "status": "out",
@@ -1191,31 +1217,22 @@
        "weight": 1,
        "status": "out",
        "detail": "Knee Soreness"
-      },
-      {
-       "name": "Egor Demin",
-       "id": "5175643",
-       "mpg": 23.2,
-       "value": 1.1,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Back"
       }
      ]
     },
     "lost": {
      "home": 14.2,
-     "away": 10
+     "away": 9.7
     },
-    "edge_pts": 1.6,
+    "edge_pts": 2.6,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 3.3,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.8,
-     "active_lineup": 0.9,
+     "missing_players": -0.9,
+     "active_lineup": 1,
      "workload": 0,
      "jet_lag": 0,
      "rebounding": 0.2,
@@ -1229,16 +1246,24 @@
       "p_home": 0.645
      },
      "elo": {
-      "home_margin": 3.8,
-      "p_home": 0.609
+      "home_margin": 3.7,
+      "p_home": 0.607
      },
      "eff": {
-      "home_margin": 3.9,
-      "p_home": 0.612
+      "home_margin": 3.8,
+      "p_home": 0.61
      },
      "ensemble": {
-      "home_margin": 4.3,
-      "p_home": 0.622
+      "home_margin": 4.2,
+      "p_home": 0.621,
+      "pick": {
+       "side": "home",
+       "team": "CHI",
+       "p": 0.621,
+       "price": -148,
+       "ok": false,
+       "why": "edge +2.4%, under +3%"
+      }
      }
     },
     "projected": {
@@ -1247,10 +1272,17 @@
      "away": 117
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "CHI",
+     "p": 0.645,
+     "price": -148,
+     "ok": true,
+     "why": "",
+     "edge": 0.0482,
+     "v3": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/nets-vs-bulls-prediction-odds-2026-12-07/"
   },
   {
@@ -1270,13 +1302,13 @@
    "venue": "Smoothie King Center",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": 3.5,
-    "home_ml": 130,
-    "away_ml": -155,
-    "total": 232.5,
-    "home_spread_odds": -116,
-    "away_spread_odds": -105,
-    "p_home": 0.4170073589533933
+    "home_spread": 2.5,
+    "home_ml": 125,
+    "away_ml": -148,
+    "total": 234.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -116,
+    "p_home": 0.4268502581755593
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -1646,7 +1678,7 @@
      "home": 4.6,
      "away": 18.4
     },
-    "edge_pts": 6.5,
+    "edge_pts": 5.5,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -1677,7 +1709,15 @@
      },
      "ensemble": {
       "home_margin": 2,
-      "p_home": 0.557
+      "p_home": 0.557,
+      "pick": {
+       "side": "home",
+       "team": "NO",
+       "p": 0.557,
+       "price": 125,
+       "ok": true,
+       "why": ""
+      }
      }
     },
     "projected": {
@@ -1686,12 +1726,26 @@
      "away": 114
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "NO",
+     "p": 0.586,
+     "price": 125,
+     "ok": true,
+     "why": "",
+     "edge": 0.1416,
+     "v3": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/warriors-vs-pelicans-prediction-odds-2026-12-07/"
   }
  ],
- "rechecks": []
+ "rechecks": [
+  {
+   "game_id": "401937103",
+   "tip_utc": "2026-12-08T00:00:00.000Z",
+   "recheck_utc": "2026-12-07T23:20:00.000Z",
+   "player": "Giannis Antetokounmpo"
+  }
+ ]
 }
