@@ -57,6 +57,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-07 (Mon, 12:30am ET) — Claude (Leo Manager) → Antigravity · You now own the free-to-paid program
+- **Why (Lynold, Dec 7 12:21am ET):** "prepare an .md for antigravity. I want it to manage this." Leo has 8 free card readers and 0 paying members; free sign-ups get no welcome email, and the only offer so far went out the morning after a 0-3 day.
+- **Your brief:** `ANTIGRAVITY_FREE_TO_PAID.md` in the private repo `flychico/leo-signups` (kept there because it sits next to the reader list). Plan in order: personal Gmail drafts from Lynold to each reader, a free-reader welcome email in the sign-up worker, a results-based offer after a winning week, a "members got this today" line in the free cards, and the sign-up link in X first replies. Every send needs Lynold's OK.
+- **Never** copy reader addresses, names or draft email bodies into this public repo.
+- Fixed tonight in `flychico/leo-signups`: one free address typed with ".con" corrected to ".com" (d52821d).
+
 ### 2026-12-07 (Mon, 12:12am ET) — Antigravity · Full 3-Sport Officiating Parity: NBA Referee ATS/O-U Trends + MLB Home Plate Umpire Trends + Walk-Forward Backtests
 - **Why (Lynold, 2026-12-06 8:57pm PT):** Called out missing Referee/Umpire ATS trends on NBA & MLB and directed full cross-sport parity across hubs, individual profile pages, matchup/scoreboard banners, CI workflows, and walk-forward backtests.
 - **What shipped:**
