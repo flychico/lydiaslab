@@ -81,7 +81,7 @@ async function buttondownActive(key) {
 // counts as monthly. A cancelled member keeps the emails until the period they paid for runs out, as the
 // Refunds page promises. PayPal's cancel notice does not say when the last payment was, so the period is
 // counted from the cancel (at most one extra period, never one short).
-const WEEKLY_PLANS = new Set(["P-18G97695SN277030TNMA4N6Y"]);   // Leo Member Weekly. Monthly: P-80K39906HM965882KNMA4OWA
+const WEEKLY_PLANS = new Set(["P-18G97695SN277030TNMA4N6Y", "P-9V0708598B332941FNMLRRZY"]);   // Leo Member Weekly (old, no trial) and Leo Member Weekly with a 7 day free trial (2026-12-07). Monthly: P-80K39906HM965882KNMA4OWA
 function inPaidPeriod(m) {
   if (m.status !== "cancelled") return false;
   const at = Date.parse(m.updated_at || "");
