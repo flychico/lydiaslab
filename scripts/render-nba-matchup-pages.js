@@ -279,10 +279,44 @@ function analysis(g, res) {
   const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const shareBtn = `<button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(nm(g.away))} vs ${esc(nm(g.home))} card on X">${xSvg}<span>Share on X</span></button>`;
   const hasLiveProps = gProps.length > 0 || gFades.length > 0;
+  const refBanner = nbaRefBanner(g, fav);
   return SEO.analysisBox({ eyebrow: `Leo's analysis · ${nm(g.away)} vs ${nm(g.home)}`, headline, sub,
+    banner: refBanner,
     liveBarId: hasLiveProps ? "nba-game-live-bar" : "",
     chips, bullets,
-    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a>${hasLiveProps ? ' &middot; <a href="/nba/tools/player-props/">All NBA player props &rarr;</a>' : ""}${shareBtn}` });
+    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a> &middot; <a href="/nba/referees/">NBA Referee Trends &rarr;</a>${hasLiveProps ? ' &middot; <a href="/nba/tools/player-props/">All NBA player props &rarr;</a>' : ""}${shareBtn}` });
+}
+
+let _nbaRefDoc = undefined;
+function getNbaRefDoc() {
+  if (_nbaRefDoc !== undefined) return _nbaRefDoc;
+  try {
+    const f = path.join(DIR, "referees.json");
+    _nbaRefDoc = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+  } catch (e) { _nbaRefDoc = null; }
+  return _nbaRefDoc;
+}
+function nbaRefBanner(g, fav) {
+  const doc = getNbaRefDoc();
+  if (!doc || !g) return "";
+  const rg = (doc.games && g.game_id && doc.games[String(g.game_id)])
+    || (doc.today && Array.isArray(doc.today.games) && doc.today.games.find(x => x.date === g.date && x.away === g.away && x.home === g.home))
+    || null;
+  if (!rg || !rg.crew_chief) return "";
+  const cs = rg.crew_stats || {};
+  const lean = rg.lean || cs.lean || "neutral";
+  const favSide = fav === g.home ? "home" : "away";
+  const isTail = lean !== "neutral" && lean === favSide;
+  const isHead = lean !== "neutral" && lean !== favSide;
+  const cls = isTail ? "tailwind" : isHead ? "headwind" : "neutral";
+  const tag = isTail ? "REFEREE CREW TAILWIND" : isHead ? "REFEREE CREW HEADWIND" : (rg.ou_lean === "over" ? "OVER-LEANING CREW" : rg.ou_lean === "under" ? "UNDER-LEANING CREW" : "REFEREE CREW");
+  const slug = String(rg.crew_chief).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const stats = [];
+  if (cs.avg_home_ats_pct != null) stats.push(`Crew Home ATS ${(cs.avg_home_ats_pct * 100).toFixed(1)}%`);
+  if (cs.avg_over_pct != null) stats.push(`Over ${(cs.avg_over_pct * 100).toFixed(1)}%`);
+  if (cs.avg_fouls != null) stats.push(`${cs.avg_fouls} fouls/g`);
+  const crewLine = (rg.crew || []).length > 1 ? `Crew: ${rg.crew.join(" · ")}` : "";
+  return `<div class="lx-ref ${cls}"><div><span class="lx-ref-tag">&#x1F993; ${esc(tag)}</span><strong>${esc(rg.crew_chief)} (Crew Chief)</strong>${stats.length ? ` &middot; ${esc(stats.join(" · "))}` : ""}${crewLine ? `<div style="margin-top:3px;opacity:.9">${esc(crewLine)}</div>` : ""}</div><a href="/nba/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
 }
 
 /* The panel's reasons in numbers people know, paired with Leo's actual takeaway

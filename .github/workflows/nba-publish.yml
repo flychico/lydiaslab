@@ -204,6 +204,8 @@ jobs:
 
       - name: Matchup pages
         run: |
+          node scripts/build-nba-referees.js || true   # 9 AM ET official.nba.com crews + ESPN history
+          node scripts/build-nba-referees-page.js || true   # /nba/referees/ ATS hub & official profiles
           node scripts/render-nba-matchup-pages.js ${{ steps.d.outputs.dates }}
           # Night pages for today, yesterday and every early-read date: early game pages link their night page,
           # which used to 404 until game day (Lynold, 2026-11-27: /nba/predictions/2026-11-29/ "what the hell?").

@@ -133,6 +133,13 @@ jobs:
         if: steps.slate.outputs.games != '0'
         run: node scripts/update-moneyline-odds.js --date "${{ steps.slate_date.outputs.date }}" --if-changed
 
+      - name: Sync MLB Home Plate umpires
+        if: steps.slate.outputs.games != '0'
+        continue-on-error: true
+        run: |
+          node scripts/build-mlb-umpires.js || true
+          node scripts/build-mlb-umpires-page.js || true
+
       - name: Commit and push if changed
         if: steps.slate.outputs.games != '0'
         run: |

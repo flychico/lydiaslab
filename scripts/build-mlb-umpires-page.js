@@ -1,0 +1,382 @@
+#!/usr/bin/env node
+/**
+ * Build the MLB Home Plate Umpire Trends Hub & individual profile pages:
+ *   /umpires/index.html
+ *   /umpires/<slug>/index.html
+ *
+ * Reads data/mlb/umpires.json (built by scripts/build-mlb-umpires.js).
+ * Pure display script.
+ *
+ * Usage: node scripts/build-mlb-umpires-page.js
+ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { GA_HEAD } = require("./lib/ga");
+
+const ROOT = path.resolve(__dirname, "..");
+const ORIGIN = "https://ndhorizon.com";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct1 = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+const uFmt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "u";
+const sgn2 = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2);
+const slugify = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const mlbGameHref = (aShort, hShort, date) => `/mlb/${slugify(aShort)}-vs-${slugify(hShort)}-prediction-odds-${date}/`;
+
+const SHARED_CSS = `
+.ref-shell{max-width:1120px;margin:0 auto;}
+.ref-hero{margin:4px 0 18px;}
+.ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
+.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
+.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+@media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
+.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
+.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.spot-card.navy .spot-k{color:#E4C878;}
+.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;}
+.spot-card.navy .spot-v{color:#fff;}
+.spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
+.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
+.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;margin:0 0 20px;}
+.asgn-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 15px;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;}
+.asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);}
+.ac-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
+.ac-match{font-weight:800;color:var(--accent2);font-size:.96rem;text-decoration:none;}
+.ac-ref{font-size:.88rem;color:var(--text);}
+.ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.ac-stats b{color:var(--text);}
+.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+.rb.home{background:rgba(47,110,74,.13);color:var(--good);}
+.rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
+.rb.over{background:#FBF5E4;border:1px solid #E7D8AC;color:#8A6816;}
+.rb.under{background:rgba(26,37,53,.10);color:var(--accent2);}
+.rb.neut{background:var(--bg-elev);color:var(--text-dim);}
+.bt-box{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 60px);border:1px solid #E7D8AC;border-radius:14px;padding:14px 16px;margin:0 0 18px;}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
+.bt-item{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.bt-item .bk{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+.bt-item .bv{font-size:1.15rem;font-weight:900;color:var(--accent2);margin-top:2px;}
+.bt-item .bs{font-size:.74rem;color:var(--text-dim);margin-top:2px;}
+.ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
+.ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.tbl-scroll{overflow-x:auto;}
+table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
+table.ref-tbl th.sortable{cursor:pointer;}
+table.ref-tbl th.sortable:hover{color:var(--accent2);}
+table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.ref-tbl tbody tr:hover{background:#F8F4EC;}
+table.ref-tbl tbody tr:last-child td{border-bottom:0;}
+.pos{color:var(--good);font-weight:700;}
+.neg{color:var(--danger);font-weight:700;}
+.hidden{display:none !important;}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px;}
+.other-ref{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:var(--text);font-size:.82rem;font-weight:700;}
+.other-ref:hover{border-color:var(--accent2);}
+@media(max-width:760px){.hide-md{display:none;}}
+@media(max-width:520px){.hide-sm{display:none;}}
+`;
+
+function build() {
+  const inPath = path.join(ROOT, "data", "mlb", "umpires.json");
+  if (!fs.existsSync(inPath)) {
+    console.log("No data/mlb/umpires.json found.");
+    return;
+  }
+  const doc = JSON.parse(fs.readFileSync(inPath, "utf8"));
+  const umpMap = doc.umpires || {};
+  const lg = doc.league_baseline || { avg_runs: 8.8, home_win_pct: 0.535 };
+  const bt = doc.backtest || {};
+  const latest = doc.latest_slate || { date: "", games: [] };
+
+  const umpHref = name => `/umpires/${slugify(name)}/`;
+  const rows = Object.entries(umpMap).map(([name, d]) => {
+    const o = d.overall || {};
+    return {
+      name,
+      slug: slugify(name),
+      href: umpHref(name),
+      n: o.n || 0,
+      lean: o.lean === "home" ? "home_ml" : o.lean === "away" ? "road_ml" : "neutral",
+      zoneLean: o.zone_lean || "neutral",
+      homeMl: o.home_ml || "—",
+      homeWinPct: o.home_win_pct != null ? Number(o.home_win_pct) : null,
+      homeVsLg: o.home_vs_lg != null ? Number(o.home_vs_lg) : null,
+      avgRuns: o.avg_runs != null ? Number(o.avg_runs) : null,
+      runsVsLg: o.runs_vs_lg != null ? Number(o.runs_vs_lg) : null,
+      ou: o.over_under || "—",
+      overPct: o.over_pct != null ? Number(o.over_pct) : null,
+      overU: o.over_units != null ? Number(o.over_units) : null,
+      bySeason: d.by_season || {},
+      recent: d.recent_games || []
+    };
+  }).filter(r => r.n >= 20).sort((a, b) => (b.runsVsLg ?? 0) - (a.runsVsLg ?? 0));
+
+  const qual = rows.filter(r => r.n >= 45);
+  const mostOver = qual[0] || rows[0];
+  const mostUnder = qual[qual.length - 1] || rows[rows.length - 1];
+  const mostHome = qual.slice().sort((a, b) => (b.homeWinPct ?? 0) - (a.homeWinPct ?? 0))[0];
+
+  const zoneBadge = z => z === "over" ? '<span class="rb over">Hitter Zone</span>' : z === "under" ? '<span class="rb under">Pitcher Zone</span>' : '<span class="rb neut">Neutral Zone</span>';
+  const sideBadge = l => l === "home_ml" ? '<span class="rb home">Home Lean</span>' : l === "road_ml" ? '<span class="rb road">Road Lean</span>' : "";
+
+  const latestCards = (latest.games || []).length
+    ? `<div class="asgn-grid">${latest.games.slice(0, 15).map(g => {
+        const st = g.stats || {};
+        const found = rows.find(x => x.name === g.umpire);
+        const href = mlbGameHref(g.away_short, g.home_short, g.date);
+        return `<div class="asgn-card">
+          <div class="ac-top"><span>${esc(g.date)}</span><span>${zoneBadge(st.zone_lean || "neutral")} ${sideBadge(st.lean === "home" ? "home_ml" : st.lean === "away" ? "road_ml" : "neutral")}</span></div>
+          <a class="ac-match" href="${esc(href)}">${esc(g.away_short)} @ ${esc(g.home_short)} (${g.as}-${g.hs})</a>
+          <div class="ac-ref">HP: ${found ? `<a href="${esc(found.href)}" style="color:var(--accent2);font-weight:800">${esc(g.umpire)}</a>` : `<b>${esc(g.umpire)}</b>`}</div>
+          <div class="ac-stats">${st.n ? `Avg <b>${st.avg_runs}</b> runs (${sgn2(st.runs_vs_lg)} vs lg) &middot; Home ML <b>${pct1(st.home_win_pct)}</b> (${st.n} GP)` : "Sample building"}</div>
+        </div>`;
+      }).join("")}</div>`
+    : `<div class="card small dim">Daily Home Plate Umpire assignments sync automatically before first pitch once Opening Day 2027 begins.</div>`;
+
+  const btHtml = bt.hitters_zone_over ? `<section class="bt-box" aria-label="Walk-forward backtest">
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816">Strictly Out-of-Sample Walk-Forward Backtest (2024 to 2026)</div>
+    <p style="margin:4px 0 0;font-size:.82rem;color:var(--text-dim);line-height:1.45">Each game is evaluated using only prior games for that Home Plate umpire (zero lookahead). League baseline: <b>${lg.avg_runs}</b> runs/game, <b>${pct1(lg.home_win_pct)}</b> home win rate.</p>
+    <div class="bt-grid">
+      <div class="bt-item"><div class="bk">Hitter&rsquo;s Zone (&ge;+0.40 runs)</div><div class="bv">${bt.hitters_zone_over.actual_avg_runs ?? "—"} runs/g (${sgn2(bt.hitters_zone_over.run_diff)})</div><div class="bs">${bt.hitters_zone_over.n_games} OOS games &middot; 2026 O/U ${esc(bt.hitters_zone_over.ou_record)}</div></div>
+      <div class="bt-item"><div class="bk">Pitcher&rsquo;s Zone (&le;-0.40 runs)</div><div class="bv">${bt.pitchers_zone_under.actual_avg_runs ?? "—"} runs/g (${sgn2(bt.pitchers_zone_under.run_diff)})</div><div class="bs">${bt.pitchers_zone_under.n_games} OOS games &middot; 2026 Under ${esc(bt.pitchers_zone_under.ou_record)}</div></div>
+      <div class="bt-item"><div class="bk">Home-Leaning Umps</div><div class="bv">${esc(bt.home_leaning_umps.record)} (${pct1(bt.home_leaning_umps.pct)})</div><div class="bs">vs ${pct1(lg.home_win_pct)} league avg</div></div>
+      <div class="bt-item"><div class="bk">Road-Leaning Umps</div><div class="bv">${esc(bt.road_leaning_umps.record)} (${pct1(bt.road_leaning_umps.pct)})</div><div class="bs">Home win rate when ump leans road</div></div>
+    </div>
+  </section>` : "";
+
+  const tableRows = rows.map(r => {
+    const rCls = r.runsVsLg >= 0.40 ? "pos" : r.runsVsLg <= -0.40 ? "neg" : "";
+    const hCls = r.homeVsLg >= 0.045 ? "pos" : r.homeVsLg <= -0.045 ? "neg" : "";
+    return `<tr data-zone="${esc(r.zoneLean)}" data-lean="${esc(r.lean)}" data-search="${esc(r.name.toLowerCase())}" data-name="${esc(r.name)}" data-n="${r.n}" data-runs="${(r.avgRuns ?? 0).toFixed(2)}" data-rvslg="${(r.runsVsLg ?? 0).toFixed(2)}" data-hpct="${(r.homeWinPct ?? 0).toFixed(4)}" data-overpct="${(r.overPct ?? -1).toFixed(4)}">
+      <td><a href="${esc(r.href)}" style="color:var(--accent2);font-weight:800">${esc(r.name)}</a></td>
+      <td class="num">${r.n}</td>
+      <td class="num"><span class="${rCls}"><b>${r.avgRuns != null ? r.avgRuns.toFixed(2) : "—"}</b> (${sgn2(r.runsVsLg)})</span></td>
+      <td class="num"><span class="${hCls}"><b>${esc(r.homeMl)}</b> (${pct1(r.homeWinPct)})</span></td>
+      <td class="num hide-md">${esc(r.ou)}${r.overPct != null ? ` (${pct1(r.overPct)})` : ""}</td>
+      <td>${zoneBadge(r.zoneLean)} ${sideBadge(r.lean)}</td>
+    </tr>`;
+  }).join("");
+
+  const title = `MLB Home Plate Umpire Trends, Run Totals & Home Win Rates (2024 to 2026) | Leo`;
+  const desc = `Every active MLB Home Plate umpire's average total runs vs league average, Home Win %, and Over/Under tendencies across ${doc.total_games_analyzed.toLocaleString()} regular-season games (${rows.length} umpires).`;
+  const url = "/umpires/";
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${GA_HEAD}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${ORIGIN}${url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${ORIGIN}${url}"><meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>${SHARED_CSS}</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="ref-shell">
+  <header class="ref-hero">
+    <p class="eyebrow">MLB Officiating Intelligence &middot; ${esc(doc.seasons)} &middot; ${doc.total_games_analyzed.toLocaleString()} Games</p>
+    <h1>MLB Home Plate Umpire Trends &amp; Run Environments</h1>
+    <p class="subtitle">Track every active MLB Home Plate umpire&rsquo;s scoring environment vs. the ${lg.avg_runs}-run league baseline, Home Win %, and 2026 Over/Under splits across ${doc.total_games_analyzed.toLocaleString()} games. Live pre-game sync turns on automatically for Opening Day 2027.</p>
+  </header>
+
+  <section class="spot-grid" aria-label="MLB umpire highlights">
+    <a class="spot-card navy" href="${mostOver ? esc(mostOver.href) : url}" style="text-decoration:none;display:block">
+      <span class="spot-k">Top Hitter&rsquo;s Zone (Over)</span>
+      <div class="spot-v">${mostOver ? esc(mostOver.name) : "—"}</div>
+      <div class="spot-s">${mostOver ? `Avg <b>${mostOver.avgRuns.toFixed(2)}</b> runs/g (${sgn2(mostOver.runsVsLg)} vs lg) in ${mostOver.n} games` : ""}</div>
+    </a>
+    <a class="spot-card" href="${mostUnder ? esc(mostUnder.href) : url}" style="text-decoration:none;display:block">
+      <span class="spot-k">Top Pitcher&rsquo;s Zone (Under)</span>
+      <div class="spot-v">${mostUnder ? esc(mostUnder.name) : "—"}</div>
+      <div class="spot-s">${mostUnder ? `Avg <b>${mostUnder.avgRuns.toFixed(2)}</b> runs/g (${sgn2(mostUnder.runsVsLg)} vs lg) in ${mostUnder.n} games` : ""}</div>
+    </a>
+    <a class="spot-card" href="${mostHome ? esc(mostHome.href) : url}" style="text-decoration:none;display:block">
+      <span class="spot-k">Highest Home Win % Ump</span>
+      <div class="spot-v">${mostHome ? esc(mostHome.name) : "—"}</div>
+      <div class="spot-s">${mostHome ? `Home ML <b>${esc(mostHome.homeMl)}</b> (${pct1(mostHome.homeWinPct)}) across ${mostHome.n} games` : ""}</div>
+    </a>
+    <a class="spot-card" href="/scoreboard/" style="text-decoration:none;display:block">
+      <span class="spot-k">3-Season Coverage</span>
+      <div class="spot-v">${rows.length} Umpires</div>
+      <div class="spot-s">Synced directly from MLB StatsAPI &middot; Open MLB Scoreboard &rarr;</div>
+    </a>
+  </section>
+
+  ${btHtml}
+
+  <h2 class="sec-h">Latest Regular-Season Home Plate Assignments (${esc(latest.date || "2026")})</h2>
+  ${latestCards}
+
+  <h2 class="sec-h">Full ${esc(doc.seasons)} MLB Home Plate Umpire Leaderboard</h2>
+  <div class="ref-bar">
+    <div class="ref-pills">
+      <button type="button" class="ref-pill active" data-rf="all">All Umpires (${rows.length})</button>
+      <button type="button" class="ref-pill" data-rf="over">Hitter Zone (Over)</button>
+      <button type="button" class="ref-pill" data-rf="under">Pitcher Zone (Under)</button>
+      <button type="button" class="ref-pill" data-rf="home_ml">Home Lean</button>
+      <button type="button" class="ref-pill" data-rf="road_ml">Road Lean</button>
+    </div>
+    <input id="ref-q" class="ref-search" type="search" placeholder="Search umpire name…" aria-label="Search MLB umpire">
+  </div>
+  <div class="tbl-shell"><div class="tbl-scroll">
+    <table class="ref-tbl" id="ref-tbl">
+      <thead><tr>
+        <th class="sortable" data-k="name" data-dir="asc">Home Plate Umpire</th>
+        <th class="num sortable" data-k="n" data-dir="desc">Games</th>
+        <th class="num sortable" data-k="rvslg" data-dir="desc">Avg Runs (vs Lg)</th>
+        <th class="num sortable" data-k="hpct" data-dir="desc">Home Win %</th>
+        <th class="num sortable hide-md" data-k="overpct" data-dir="desc">2026 O/U</th>
+        <th>Signal</th>
+      </tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+  </div></div>
+
+  <section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">All Three Sports &middot; Officiating Parity</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Daily Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">NFL, NBA, and Opening Day 2027 MLB projections, props, and officiating splits delivered free by email.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More officiating hubs: <a href="/nfl/referees/" style="color:#E4C878;font-weight:700">NFL Referee Trends</a> &middot; <a href="/nba/referees/" style="color:#E4C878;font-weight:700">NBA Referee Trends</a> &middot; <a href="/tools/strikeout-projections/" style="color:#E4C878;font-weight:700">MLB Strikeout Projections</a></p></section>
+
+  <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Umpire trends are historical sample data, not guarantees. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>
+renderNav("/umpires/"); renderFooter();
+(function(){
+  const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
+  const qEl = document.getElementById("ref-q");
+  if (!tbody) return;
+  let flt = "all", sk = "rvslg", asc = false;
+  function apply() {
+    const q = (qEl ? qEl.value : "").trim().toLowerCase();
+    for (const r of tbody.querySelectorAll("tr")) {
+      let ok = true;
+      if (flt === "over" || flt === "under") ok = r.dataset.zone === flt;
+      else if (flt === "home_ml" || flt === "road_ml") ok = r.dataset.lean === flt;
+      if (ok && q && !r.dataset.search.includes(q)) ok = false;
+      r.classList.toggle("hidden", !ok);
+    }
+  }
+  document.querySelectorAll(".ref-pill[data-rf]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); flt = b.dataset.rf; apply();
+  }));
+  if (qEl) qEl.addEventListener("input", apply);
+  tbl.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.k;
+    if (sk === k) asc = !asc; else { sk = k; asc = th.dataset.dir === "asc"; }
+    const trs = [...tbody.querySelectorAll("tr")];
+    trs.sort((a, b) => {
+      const av = a.dataset[k], bv = b.dataset[k], an = Number(av), bn = Number(bv);
+      if (Number.isFinite(an) && Number.isFinite(bn)) return asc ? an - bn : bn - an;
+      return asc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+    });
+    trs.forEach(tr => tbody.appendChild(tr));
+  }));
+})();
+</script>
+</body>
+</html>`;
+
+  const outDir = path.join(ROOT, "umpires");
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, "index.html"), html);
+
+  // Build individual SEO profile pages (/umpires/<slug>/index.html)
+  let profileCount = 0;
+  for (const r of rows) {
+    const pTitle = `${r.name} MLB Umpire Trends, Run Totals & Home Win % (2024 to 2026) | Leo`;
+    const pDesc = `${r.name} MLB Home Plate umpire profile (${doc.seasons}): ${r.avgRuns != null ? r.avgRuns.toFixed(2) : "—"} runs/game (${sgn2(r.runsVsLg)} vs league avg), Home ML ${r.homeMl} (${pct1(r.homeWinPct)}) across ${r.n} games.`;
+    const seasonRows = Object.entries(r.bySeason).sort((a, b) => Number(b[0]) - Number(a[0])).map(([yr, sv]) => `<tr>
+      <td><b>${esc(yr)}</b></td>
+      <td class="num">${sv.n}</td>
+      <td class="num">${sv.avg_runs != null ? sv.avg_runs.toFixed(2) : "—"} (${sgn2(sv.runs_vs_lg)})</td>
+      <td class="num">${esc(sv.home_ml)} (${pct1(sv.home_win_pct)})</td>
+      <td class="num">${esc(sv.over_under)}</td>
+    </tr>`).join("");
+
+    const gameRows = r.recent.slice(0, 20).map(g => `<tr>
+      <td>${esc(g.date)}</td>
+      <td><a href="${esc(mlbGameHref(g.away, g.home, g.date))}" style="color:var(--accent2);font-weight:700">${esc(g.away)} @ ${esc(g.home)}</a></td>
+      <td class="num">${g.as}-${g.hs}</td>
+      <td class="num">${g.as + g.hs}</td>
+      <td class="num">${g.total_line != null ? g.total_line : "—"}</td>
+    </tr>`).join("");
+
+    const otherLinks = rows.filter(x => x.slug !== r.slug).slice(0, 24).map(x =>
+      `<a class="other-ref" href="${esc(x.href)}"><span>${esc(x.name)}</span><span class="dim">${x.avgRuns != null ? x.avgRuns.toFixed(2) : "—"} r/g</span></a>`
+    ).join("");
+
+    const pHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${GA_HEAD}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(pTitle)}</title>
+<meta name="description" content="${esc(pDesc)}">
+<link rel="canonical" href="${ORIGIN}${r.href}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="${esc(pTitle)}"><meta property="og:description" content="${esc(pDesc)}">
+<meta property="og:url" content="${ORIGIN}${r.href}"><meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>${SHARED_CSS}</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="ref-shell">
+  <p style="font-size:.82rem;margin:0 0 8px"><a href="/umpires/" style="color:var(--accent2);font-weight:700">&larr; All MLB Umpires</a></p>
+  <header class="ref-hero">
+    <p class="eyebrow">MLB Home Plate Umpire Profile &middot; ${esc(doc.seasons)}</p>
+    <h1>${esc(r.name)} MLB Umpire Trends</h1>
+    <p class="subtitle">Scoring environment, Home Win %, and Over/Under splits across ${r.n} games behind home plate. ${zoneBadge(r.zoneLean)} ${sideBadge(r.lean)}</p>
+  </header>
+  <section class="spot-grid">
+    <div class="spot-card navy"><span class="spot-k">Run Environment (${r.n} GP)</span><div class="spot-v">${r.avgRuns != null ? r.avgRuns.toFixed(2) : "—"} runs/g</div><div class="spot-s">${sgn2(r.runsVsLg)} vs ${lg.avg_runs} league average</div></div>
+    <div class="spot-card"><span class="spot-k">Home Win %</span><div class="spot-v">${esc(r.homeMl)} (${pct1(r.homeWinPct)})</div><div class="spot-s">${r.homeVsLg != null ? ((r.homeVsLg > 0 ? "+" : "") + (r.homeVsLg * 100).toFixed(1) + "% vs lg") : ""}</div></div>
+    <div class="spot-card"><span class="spot-k">2026 Over / Under</span><div class="spot-v">${esc(r.ou)}</div><div class="spot-s">${r.overPct != null ? pct1(r.overPct) + " Overs (" + uFmt(r.overU) + ")" : "Tracked on posted totals"}</div></div>
+    <div class="spot-card"><span class="spot-k">Zone Classification</span><div class="spot-v">${r.zoneLean === "over" ? "Hitter Zone" : r.zoneLean === "under" ? "Pitcher Zone" : "Neutral"}</div><div class="spot-s">Threshold: &plusmn;0.40 runs/g vs league</div></div>
+  </section>
+
+  <h2 class="sec-h">Season Breakdown</h2>
+  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Season</th><th class="num">Games</th><th class="num">Avg Runs (vs Lg)</th><th class="num">Home ML</th><th class="num">O/U</th></tr></thead><tbody>${seasonRows}</tbody></table></div></div>
+
+  <h2 class="sec-h">Recent Home Plate Games</h2>
+  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Date</th><th>Matchup</th><th class="num">Score</th><th class="num">Total Runs</th><th class="num">Posted O/U</th></tr></thead><tbody>${gameRows}</tbody></table></div></div>
+
+  <h2 class="sec-h">More Active MLB Umpires</h2>
+  <div class="other-grid">${otherLinks}</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/umpires/"); renderFooter();</script>
+</body>
+</html>`;
+
+    const pDir = path.join(outDir, r.slug);
+    fs.mkdirSync(pDir, { recursive: true });
+    fs.writeFileSync(path.join(pDir, "index.html"), pHtml);
+    profileCount++;
+  }
+  console.log(`Built /umpires/ hub + ${profileCount} MLB umpire profile pages.`);
+}
+
+build();

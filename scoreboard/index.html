@@ -214,19 +214,21 @@ async function loadScoreboard(options = {}) {
   }
 
   const date = datePick.value;
-  const scheduleUrl = `https://statsapi.mlb.com/api/v1/schedule?sportId=1&date=${date}&hydrate=probablePitcher,linescore`;
+  const scheduleUrl = `https://statsapi.mlb.com/api/v1/schedule?sportId=1&date=${date}&hydrate=probablePitcher,linescore,officials`;
   const oddsUrl = ApiKey.get()
     ? `https://api.the-odds-api.com/v4/sports/baseball_mlb/odds/?apiKey=${encodeURIComponent(ApiKey.get())}&regions=us&markets=h2h,totals&oddsFormat=american`
     : null;
 
   try {
-    const [scheduleResponse, oddsResponse, brief, totals, manifest] = await Promise.all([
+    const [scheduleResponse, oddsResponse, brief, totals, manifest, umpDoc] = await Promise.all([
       fetch(scheduleUrl),
       oddsUrl ? fetch(oddsUrl).catch(() => null) : Promise.resolve(null),
       loadJson(`/data/member-brief/${date}.json`),
       loadJson(`/data/totals/${date}.json`),
-      loadJson(`/data/matchup-pages/${date}.json`)
+      loadJson(`/data/matchup-pages/${date}.json`),
+      window.__MLB_UMPS ? Promise.resolve(window.__MLB_UMPS) : loadJson(`/data/mlb/umpires.json`)
     ]);
+    if (umpDoc) window.__MLB_UMPS = umpDoc;
 
     if (!scheduleResponse.ok) throw new Error(`Schedule HTTP ${scheduleResponse.status}`);
     const schedule = await scheduleResponse.json();
@@ -550,6 +552,22 @@ function renderGameCard(item) {
       </div>
 
       <div class="pitcher-line">⚾ <span>${pitcherOfficialLink(pitcherAway, pitcherAwayId)}${awayBullpenGame ? " " + bullpenBadge("Bullpen") : ""} vs ${pitcherOfficialLink(pitcherHome, pitcherHomeId)}${homeBullpenGame ? " " + bullpenBadge("Bullpen") : ""}</span></div>
+      ${(() => {
+        const hp = (game.officials || []).find(o => String(o.officialType || "").toLowerCase() === "home plate");
+        const uName = hp && hp.official && hp.official.fullName ? hp.official.fullName.trim() : "";
+        if (!uName) return "";
+        const uDoc = window.__MLB_UMPS && window.__MLB_UMPS.umpires && window.__MLB_UMPS.umpires[uName];
+        const st = uDoc && uDoc.overall ? uDoc.overall : null;
+        const z = st ? st.zone_lean : "neutral";
+        const bg = z === "over" ? "#FBF5E4" : z === "under" ? "#E8F5EE" : "#F6F2E8";
+        const bd = z === "over" ? "#C9A84C" : z === "under" ? "#2F6E4A" : "#D7CAA8";
+        const fg = z === "over" ? "#6D4F0C" : z === "under" ? "#144229" : "#4A3E24";
+        const pillBg = z === "over" ? "#8A6816" : z === "under" ? "#2F6E4A" : "#1A2535";
+        const tag = z === "over" ? "HITTER ZONE · OVER LEAN" : z === "under" ? "PITCHER ZONE · UNDER LEAN" : (st && st.lean === "home" ? "HOME-LEANING UMP" : st && st.lean === "away" ? "ROAD-LEANING UMP" : "HOME PLATE UMP");
+        const slug = slugify(uName);
+        const meta = st ? [`Avg ${st.avg_runs.toFixed(2)} runs/g (${st.runs_vs_lg > 0 ? "+" : ""}${st.runs_vs_lg.toFixed(2)} vs lg)`, `Home ML ${(st.home_win_pct * 100).toFixed(1)}%`] : [];
+        return `<div onclick="event.stopPropagation()" style="margin-top:8px;padding:7px 10px;border-radius:10px;background:${bg};border:1.5px solid ${bd};color:${fg};font-size:.78rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><span style="display:inline-block;padding:2px 6px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:${pillBg};color:#fff;margin-right:6px">&#x1F993; ${escapeHtml(tag)}</span><b>${escapeHtml(uName)}</b>${meta.length ? ` &middot; ${escapeHtml(meta.join(" · "))}` : ""}</div><a href="/umpires/${escapeHtml(slug)}/" style="font-weight:800;color:${fg};text-decoration:none;white-space:nowrap">Splits &rarr;</a></div>`;
+      })()}
       ${(() => {
         const shareKey = "mlb-" + String(game.gamePk || (away.team.id + "-" + home.team.id));
         const aNick = TEAM_SHORT[away.team.name] || away.team.name;

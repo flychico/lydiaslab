@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MLB Home Plate Umpire Trends, Run Totals &amp; Home Win Rates (2024 to 2026) | Leo</title>
+<meta name="description" content="Every active MLB Home Plate umpire&#39;s average total runs vs league average, Home Win %, and Over/Under tendencies across 7,296 regular-season games (91 umpires).">
+<link rel="canonical" href="https://ndhorizon.com/umpires/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Leo">
+<meta property="og:title" content="MLB Home Plate Umpire Trends, Run Totals &amp; Home Win Rates (2024 to 2026) | Leo"><meta property="og:description" content="Every active MLB Home Plate umpire&#39;s average total runs vs league average, Home Win %, and Over/Under tendencies across 7,296 regular-season games (91 umpires).">
+<meta property="og:url" content="https://ndhorizon.com/umpires/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.ref-shell{max-width:1120px;margin:0 auto;}
+.ref-hero{margin:4px 0 18px;}
+.ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
+.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
+.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+@media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
+.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
+.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.spot-card.navy .spot-k{color:#E4C878;}
+.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;}
+.spot-card.navy .spot-v{color:#fff;}
+.spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
+.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
+.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;margin:0 0 20px;}
+.asgn-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 15px;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;}
+.asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);}
+.ac-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
+.ac-match{font-weight:800;color:var(--accent2);font-size:.96rem;text-decoration:none;}
+.ac-ref{font-size:.88rem;color:var(--text);}
+.ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.ac-stats b{color:var(--text);}
+.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+.rb.home{background:rgba(47,110,74,.13);color:var(--good);}
+.rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
+.rb.over{background:#FBF5E4;border:1px solid #E7D8AC;color:#8A6816;}
+.rb.under{background:rgba(26,37,53,.10);color:var(--accent2);}
+.rb.neut{background:var(--bg-elev);color:var(--text-dim);}
+.bt-box{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 60px);border:1px solid #E7D8AC;border-radius:14px;padding:14px 16px;margin:0 0 18px;}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
+.bt-item{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.bt-item .bk{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+.bt-item .bv{font-size:1.15rem;font-weight:900;color:var(--accent2);margin-top:2px;}
+.bt-item .bs{font-size:.74rem;color:var(--text-dim);margin-top:2px;}
+.ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
+.ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.tbl-scroll{overflow-x:auto;}
+table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
+table.ref-tbl th.sortable{cursor:pointer;}
+table.ref-tbl th.sortable:hover{color:var(--accent2);}
+table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.ref-tbl tbody tr:hover{background:#F8F4EC;}
+table.ref-tbl tbody tr:last-child td{border-bottom:0;}
+.pos{color:var(--good);font-weight:700;}
+.neg{color:var(--danger);font-weight:700;}
+.hidden{display:none !important;}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px;}
+.other-ref{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:var(--text);font-size:.82rem;font-weight:700;}
+.other-ref:hover{border-color:var(--accent2);}
+@media(max-width:760px){.hide-md{display:none;}}
+@media(max-width:520px){.hide-sm{display:none;}}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main class="ref-shell">
+  <header class="ref-hero">
+    <p class="eyebrow">MLB Officiating Intelligence &middot; 2024 to 2026 &middot; 7,296 Games</p>
+    <h1>MLB Home Plate Umpire Trends &amp; Run Environments</h1>
+    <p class="subtitle">Track every active MLB Home Plate umpire&rsquo;s scoring environment vs. the 8.88-run league baseline, Home Win %, and 2026 Over/Under splits across 7,296 games. Live pre-game sync turns on automatically for Opening Day 2027.</p>
+  </header>
+
+  <section class="spot-grid" aria-label="MLB umpire highlights">
+    <a class="spot-card navy" href="/umpires/andy-fletcher/" style="text-decoration:none;display:block">
+      <span class="spot-k">Top Hitter&rsquo;s Zone (Over)</span>
+      <div class="spot-v">Andy Fletcher</div>
+      <div class="spot-s">Avg <b>11.11</b> runs/g (+2.23 vs lg) in 85 games</div>
+    </a>
+    <a class="spot-card" href="/umpires/jacob-metz/" style="text-decoration:none;display:block">
+      <span class="spot-k">Top Pitcher&rsquo;s Zone (Under)</span>
+      <div class="spot-v">Jacob Metz</div>
+      <div class="spot-s">Avg <b>7.67</b> runs/g (-1.21 vs lg) in 51 games</div>
+    </a>
+    <a class="spot-card" href="/umpires/adam-hamari/" style="text-decoration:none;display:block">
+      <span class="spot-k">Highest Home Win % Ump</span>
+      <div class="spot-v">Adam Hamari</div>
+      <div class="spot-s">Home ML <b>65-30</b> (68.4%) across 95 games</div>
+    </a>
+    <a class="spot-card" href="/scoreboard/" style="text-decoration:none;display:block">
+      <span class="spot-k">3-Season Coverage</span>
+      <div class="spot-v">91 Umpires</div>
+      <div class="spot-s">Synced directly from MLB StatsAPI &middot; Open MLB Scoreboard &rarr;</div>
+    </a>
+  </section>
+
+  <section class="bt-box" aria-label="Walk-forward backtest">
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816">Strictly Out-of-Sample Walk-Forward Backtest (2024 to 2026)</div>
+    <p style="margin:4px 0 0;font-size:.82rem;color:var(--text-dim);line-height:1.45">Each game is evaluated using only prior games for that Home Plate umpire (zero lookahead). League baseline: <b>8.88</b> runs/game, <b>53.1%</b> home win rate.</p>
+    <div class="bt-grid">
+      <div class="bt-item"><div class="bk">Hitter&rsquo;s Zone (&ge;+0.40 runs)</div><div class="bv">9.01 runs/g (+0.19)</div><div class="bs">1358 OOS games &middot; 2026 O/U 119-133-8</div></div>
+      <div class="bt-item"><div class="bk">Pitcher&rsquo;s Zone (&le;-0.40 runs)</div><div class="bv">8.92 runs/g (+0.10)</div><div class="bs">1255 OOS games &middot; 2026 Under 94-107-6</div></div>
+      <div class="bt-item"><div class="bk">Home-Leaning Umps</div><div class="bv">747-633 (54.1%)</div><div class="bs">vs 53.1% league avg</div></div>
+      <div class="bt-item"><div class="bk">Road-Leaning Umps</div><div class="bv">653-580 (53.0%)</div><div class="bs">Home win rate when ump leans road</div></div>
+    </div>
+  </section>
+
+  <h2 class="sec-h">Latest Regular-Season Home Plate Assignments (2026-09-27)</h2>
+  <div class="asgn-grid"><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/mets-vs-nationals-prediction-odds-2026-09-27/">Mets @ Nationals (4-6)</a>
+          <div class="ac-ref">HP: <b>Jen Pawol</b></div>
+          <div class="ac-stats">Avg <b>10.21</b> runs (+1.33 vs lg) &middot; Home ML <b>63.2%</b> (19 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></span></div>
+          <a class="ac-match" href="/mlb/rays-vs-phillies-prediction-odds-2026-09-27/">Rays @ Phillies (3-7)</a>
+          <div class="ac-ref">HP: <a href="/umpires/carlos-torres/" style="color:var(--accent2);font-weight:800">Carlos Torres</a></div>
+          <div class="ac-stats">Avg <b>8.72</b> runs (-0.16 vs lg) &middot; Home ML <b>61.8%</b> (89 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb over">Hitter Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/cubs-vs-red-sox-prediction-odds-2026-09-27/">Cubs @ Red Sox (6-2)</a>
+          <div class="ac-ref">HP: <a href="/umpires/emil-jimenez/" style="color:var(--accent2);font-weight:800">Emil Jimenez</a></div>
+          <div class="ac-stats">Avg <b>9.65</b> runs (+0.77 vs lg) &middot; Home ML <b>49.5%</b> (91 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/astros-vs-athletics-prediction-odds-2026-09-27/">Astros @ Athletics (9-0)</a>
+          <div class="ac-ref">HP: <a href="/umpires/ryan-additon/" style="color:var(--accent2);font-weight:800">Ryan Additon</a></div>
+          <div class="ac-stats">Avg <b>9.22</b> runs (+0.34 vs lg) &middot; Home ML <b>50.0%</b> (88 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></span></div>
+          <a class="ac-match" href="/mlb/dodgers-vs-giants-prediction-odds-2026-09-27/">Dodgers @ Giants (5-1)</a>
+          <div class="ac-ref">HP: <a href="/umpires/ryan-blakney/" style="color:var(--accent2);font-weight:800">Ryan Blakney</a></div>
+          <div class="ac-stats">Avg <b>8.4</b> runs (-0.48 vs lg) &middot; Home ML <b>61.0%</b> (82 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb under">Pitcher Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/reds-vs-blue-jays-prediction-odds-2026-09-27/">Reds @ Blue Jays (1-5)</a>
+          <div class="ac-ref">HP: <a href="/umpires/john-bacon/" style="color:var(--accent2);font-weight:800">John Bacon</a></div>
+          <div class="ac-stats">Avg <b>8.4</b> runs (-0.48 vs lg) &middot; Home ML <b>56.2%</b> (73 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></span></div>
+          <a class="ac-match" href="/mlb/guardians-vs-royals-prediction-odds-2026-09-27/">Guardians @ Royals (2-3)</a>
+          <div class="ac-ref">HP: <a href="/umpires/ron-kulpa/" style="color:var(--accent2);font-weight:800">Ron Kulpa</a></div>
+          <div class="ac-stats">Avg <b>8.17</b> runs (-0.71 vs lg) &middot; Home ML <b>44.7%</b> (47 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/pirates-vs-tigers-prediction-odds-2026-09-27/">Pirates @ Tigers (4-2)</a>
+          <div class="ac-ref">HP: <a href="/umpires/tyler-jones/" style="color:var(--accent2);font-weight:800">Tyler Jones</a></div>
+          <div class="ac-stats">Avg <b>7.97</b> runs (-0.91 vs lg) &middot; Home ML <b>62.1%</b> (29 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/diamondbacks-vs-padres-prediction-odds-2026-09-27/">Diamondbacks @ Padres (4-9)</a>
+          <div class="ac-ref">HP: <a href="/umpires/john-tumpane/" style="color:var(--accent2);font-weight:800">John Tumpane</a></div>
+          <div class="ac-stats">Avg <b>8.72</b> runs (-0.15 vs lg) &middot; Home ML <b>50.6%</b> (87 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/angels-vs-mariners-prediction-odds-2026-09-27/">Angels @ Mariners (3-7)</a>
+          <div class="ac-ref">HP: <b>Dillon Wilson</b></div>
+          <div class="ac-stats">Avg <b>7.73</b> runs (-1.15 vs lg) &middot; Home ML <b>63.6%</b> (11 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></span></div>
+          <a class="ac-match" href="/mlb/rangers-vs-twins-prediction-odds-2026-09-27/">Rangers @ Twins (4-6)</a>
+          <div class="ac-ref">HP: <a href="/umpires/nestor-ceja/" style="color:var(--accent2);font-weight:800">Nestor Ceja</a></div>
+          <div class="ac-stats">Avg <b>8.84</b> runs (-0.04 vs lg) &middot; Home ML <b>58.4%</b> (89 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></span></div>
+          <a class="ac-match" href="/mlb/rockies-vs-white-sox-prediction-odds-2026-09-27/">Rockies @ White Sox (2-4)</a>
+          <div class="ac-ref">HP: <a href="/umpires/dan-bellino/" style="color:var(--accent2);font-weight:800">Dan Bellino</a></div>
+          <div class="ac-stats">Avg <b>9.2</b> runs (+0.33 vs lg) &middot; Home ML <b>60.2%</b> (93 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb over">Hitter Zone</span> <span class="rb home">Home Lean</span></span></div>
+          <a class="ac-match" href="/mlb/braves-vs-marlins-prediction-odds-2026-09-27/">Braves @ Marlins (3-5)</a>
+          <div class="ac-ref">HP: <a href="/umpires/james-jean/" style="color:var(--accent2);font-weight:800">James Jean</a></div>
+          <div class="ac-stats">Avg <b>9.82</b> runs (+0.94 vs lg) &middot; Home ML <b>62.5%</b> (56 GP)</div>
+        </div><div class="asgn-card">
+          <div class="ac-top"><span>2026-09-27</span><span><span class="rb over">Hitter Zone</span> </span></div>
+          <a class="ac-match" href="/mlb/cardinals-vs-brewers-prediction-odds-2026-09-27/">Cardinals @ Brewers (4-6)</a>
+          <div class="ac-ref">HP: <a href="/umpires/derek-thomas/" style="color:var(--accent2);font-weight:800">Derek Thomas</a></div>
+          <div class="ac-stats">Avg <b>9.55</b> runs (+0.67 vs lg) &middot; Home ML <b>52.0%</b> (75 GP)</div>
+        </div></div>
+
+  <h2 class="sec-h">Full 2024 to 2026 MLB Home Plate Umpire Leaderboard</h2>
+  <div class="ref-bar">
+    <div class="ref-pills">
+      <button type="button" class="ref-pill active" data-rf="all">All Umpires (91)</button>
+      <button type="button" class="ref-pill" data-rf="over">Hitter Zone (Over)</button>
+      <button type="button" class="ref-pill" data-rf="under">Pitcher Zone (Under)</button>
+      <button type="button" class="ref-pill" data-rf="home_ml">Home Lean</button>
+      <button type="button" class="ref-pill" data-rf="road_ml">Road Lean</button>
+    </div>
+    <input id="ref-q" class="ref-search" type="search" placeholder="Search umpire name…" aria-label="Search MLB umpire">
+  </div>
+  <div class="tbl-shell"><div class="tbl-scroll">
+    <table class="ref-tbl" id="ref-tbl">
+      <thead><tr>
+        <th class="sortable" data-k="name" data-dir="asc">Home Plate Umpire</th>
+        <th class="num sortable" data-k="n" data-dir="desc">Games</th>
+        <th class="num sortable" data-k="rvslg" data-dir="desc">Avg Runs (vs Lg)</th>
+        <th class="num sortable" data-k="hpct" data-dir="desc">Home Win %</th>
+        <th class="num sortable hide-md" data-k="overpct" data-dir="desc">2026 O/U</th>
+        <th>Signal</th>
+      </tr></thead>
+      <tbody><tr data-zone="over" data-lean="home_ml" data-search="andy fletcher" data-name="Andy Fletcher" data-n="85" data-runs="11.11" data-rvslg="2.23" data-hpct="0.5760" data-overpct="0.6150">
+      <td><a href="/umpires/andy-fletcher/" style="color:var(--accent2);font-weight:800">Andy Fletcher</a></td>
+      <td class="num">85</td>
+      <td class="num"><span class="pos"><b>11.11</b> (+2.23)</span></td>
+      <td class="num"><span class="pos"><b>49-36</b> (57.6%)</span></td>
+      <td class="num hide-md">8-5 (61.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="adrian johnson" data-name="Adrian Johnson" data-n="83" data-runs="9.88" data-rvslg="1.00" data-hpct="0.5300" data-overpct="0.7000">
+      <td><a href="/umpires/adrian-johnson/" style="color:var(--accent2);font-weight:800">Adrian Johnson</a></td>
+      <td class="num">83</td>
+      <td class="num"><span class="pos"><b>9.88</b> (+1.00)</span></td>
+      <td class="num"><span class=""><b>44-39</b> (53.0%)</span></td>
+      <td class="num hide-md">7-3 (70.0%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="malachi moore" data-name="Malachi Moore" data-n="90" data-runs="9.87" data-rvslg="0.99" data-hpct="0.5560" data-overpct="0.5450">
+      <td><a href="/umpires/malachi-moore/" style="color:var(--accent2);font-weight:800">Malachi Moore</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class="pos"><b>9.87</b> (+0.99)</span></td>
+      <td class="num"><span class=""><b>50-40</b> (55.6%)</span></td>
+      <td class="num hide-md">6-5 (54.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="home_ml" data-search="ben may" data-name="Ben May" data-n="86" data-runs="9.84" data-rvslg="0.96" data-hpct="0.5930" data-overpct="0.4550">
+      <td><a href="/umpires/ben-may/" style="color:var(--accent2);font-weight:800">Ben May</a></td>
+      <td class="num">86</td>
+      <td class="num"><span class="pos"><b>9.84</b> (+0.96)</span></td>
+      <td class="num"><span class="pos"><b>51-35</b> (59.3%)</span></td>
+      <td class="num hide-md">5-6-1 (45.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="over" data-lean="home_ml" data-search="james jean" data-name="James Jean" data-n="56" data-runs="9.82" data-rvslg="0.94" data-hpct="0.6250" data-overpct="0.6000">
+      <td><a href="/umpires/james-jean/" style="color:var(--accent2);font-weight:800">James Jean</a></td>
+      <td class="num">56</td>
+      <td class="num"><span class="pos"><b>9.82</b> (+0.94)</span></td>
+      <td class="num"><span class="pos"><b>35-21</b> (62.5%)</span></td>
+      <td class="num hide-md">6-4-1 (60.0%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="clint vondrak" data-name="Clint Vondrak" data-n="90" data-runs="9.79" data-rvslg="0.91" data-hpct="0.5440" data-overpct="0.4620">
+      <td><a href="/umpires/clint-vondrak/" style="color:var(--accent2);font-weight:800">Clint Vondrak</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class="pos"><b>9.79</b> (+0.91)</span></td>
+      <td class="num"><span class=""><b>49-41</b> (54.4%)</span></td>
+      <td class="num hide-md">6-7 (46.2%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="road_ml" data-search="mark wegner" data-name="Mark Wegner" data-n="84" data-runs="9.73" data-rvslg="0.85" data-hpct="0.4640" data-overpct="0.4550">
+      <td><a href="/umpires/mark-wegner/" style="color:var(--accent2);font-weight:800">Mark Wegner</a></td>
+      <td class="num">84</td>
+      <td class="num"><span class="pos"><b>9.73</b> (+0.85)</span></td>
+      <td class="num"><span class="neg"><b>39-45</b> (46.4%)</span></td>
+      <td class="num hide-md">5-6 (45.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="alfonso márquez" data-name="Alfonso Márquez" data-n="90" data-runs="9.69" data-rvslg="0.81" data-hpct="0.5110" data-overpct="0.4000">
+      <td><a href="/umpires/alfonso-m-rquez/" style="color:var(--accent2);font-weight:800">Alfonso Márquez</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class="pos"><b>9.69</b> (+0.81)</span></td>
+      <td class="num"><span class=""><b>46-44</b> (51.1%)</span></td>
+      <td class="num hide-md">4-6 (40.0%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="emil jimenez" data-name="Emil Jimenez" data-n="91" data-runs="9.65" data-rvslg="0.77" data-hpct="0.4950" data-overpct="0.6150">
+      <td><a href="/umpires/emil-jimenez/" style="color:var(--accent2);font-weight:800">Emil Jimenez</a></td>
+      <td class="num">91</td>
+      <td class="num"><span class="pos"><b>9.65</b> (+0.77)</span></td>
+      <td class="num"><span class=""><b>45-46</b> (49.5%)</span></td>
+      <td class="num hide-md">8-5 (61.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="road_ml" data-search="willie traynor" data-name="Willie Traynor" data-n="47" data-runs="9.60" data-rvslg="0.72" data-hpct="0.4680" data-overpct="0.5380">
+      <td><a href="/umpires/willie-traynor/" style="color:var(--accent2);font-weight:800">Willie Traynor</a></td>
+      <td class="num">47</td>
+      <td class="num"><span class="pos"><b>9.60</b> (+0.72)</span></td>
+      <td class="num"><span class="neg"><b>22-25</b> (46.8%)</span></td>
+      <td class="num hide-md">7-6 (53.8%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="bruce dreckman" data-name="Bruce Dreckman" data-n="80" data-runs="9.59" data-rvslg="0.71" data-hpct="0.4880" data-overpct="0.2220">
+      <td><a href="/umpires/bruce-dreckman/" style="color:var(--accent2);font-weight:800">Bruce Dreckman</a></td>
+      <td class="num">80</td>
+      <td class="num"><span class="pos"><b>9.59</b> (+0.71)</span></td>
+      <td class="num"><span class=""><b>39-41</b> (48.8%)</span></td>
+      <td class="num hide-md">2-7 (22.2%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="derek thomas" data-name="Derek Thomas" data-n="75" data-runs="9.55" data-rvslg="0.67" data-hpct="0.5200" data-overpct="0.6000">
+      <td><a href="/umpires/derek-thomas/" style="color:var(--accent2);font-weight:800">Derek Thomas</a></td>
+      <td class="num">75</td>
+      <td class="num"><span class="pos"><b>9.55</b> (+0.67)</span></td>
+      <td class="num"><span class=""><b>39-36</b> (52.0%)</span></td>
+      <td class="num hide-md">6-4 (60.0%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="road_ml" data-search="tom hanahan" data-name="Tom Hanahan" data-n="85" data-runs="9.47" data-rvslg="0.59" data-hpct="0.4710" data-overpct="0.5450">
+      <td><a href="/umpires/tom-hanahan/" style="color:var(--accent2);font-weight:800">Tom Hanahan</a></td>
+      <td class="num">85</td>
+      <td class="num"><span class="pos"><b>9.47</b> (+0.59)</span></td>
+      <td class="num"><span class="neg"><b>40-45</b> (47.1%)</span></td>
+      <td class="num hide-md">6-5 (54.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="erich bacchus" data-name="Erich Bacchus" data-n="86" data-runs="9.44" data-rvslg="0.56" data-hpct="0.5350" data-overpct="0.4170">
+      <td><a href="/umpires/erich-bacchus/" style="color:var(--accent2);font-weight:800">Erich Bacchus</a></td>
+      <td class="num">86</td>
+      <td class="num"><span class="pos"><b>9.44</b> (+0.56)</span></td>
+      <td class="num"><span class=""><b>46-40</b> (53.5%)</span></td>
+      <td class="num hide-md">5-7 (41.7%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="home_ml" data-search="mike muchlinski" data-name="Mike Muchlinski" data-n="89" data-runs="9.44" data-rvslg="0.56" data-hpct="0.6180" data-overpct="0.4550">
+      <td><a href="/umpires/mike-muchlinski/" style="color:var(--accent2);font-weight:800">Mike Muchlinski</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class="pos"><b>9.44</b> (+0.56)</span></td>
+      <td class="num"><span class="pos"><b>55-34</b> (61.8%)</span></td>
+      <td class="num hide-md">5-6-1 (45.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="brian walsh" data-name="Brian Walsh" data-n="93" data-runs="9.41" data-rvslg="0.53" data-hpct="0.5480" data-overpct="0.5450">
+      <td><a href="/umpires/brian-walsh/" style="color:var(--accent2);font-weight:800">Brian Walsh</a></td>
+      <td class="num">93</td>
+      <td class="num"><span class="pos"><b>9.41</b> (+0.53)</span></td>
+      <td class="num"><span class=""><b>51-42</b> (54.8%)</span></td>
+      <td class="num hide-md">6-5-1 (54.5%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="neutral" data-search="sean barber" data-name="Sean Barber" data-n="88" data-runs="9.35" data-rvslg="0.47" data-hpct="0.5680" data-overpct="0.5000">
+      <td><a href="/umpires/sean-barber/" style="color:var(--accent2);font-weight:800">Sean Barber</a></td>
+      <td class="num">88</td>
+      <td class="num"><span class="pos"><b>9.35</b> (+0.47)</span></td>
+      <td class="num"><span class=""><b>50-38</b> (56.8%)</span></td>
+      <td class="num hide-md">6-6-1 (50.0%)</td>
+      <td><span class="rb over">Hitter Zone</span> </td>
+    </tr><tr data-zone="over" data-lean="home_ml" data-search="chris guccione" data-name="Chris Guccione" data-n="77" data-runs="9.34" data-rvslg="0.46" data-hpct="0.5970" data-overpct="0.6000">
+      <td><a href="/umpires/chris-guccione/" style="color:var(--accent2);font-weight:800">Chris Guccione</a></td>
+      <td class="num">77</td>
+      <td class="num"><span class="pos"><b>9.34</b> (+0.46)</span></td>
+      <td class="num"><span class="pos"><b>46-31</b> (59.7%)</span></td>
+      <td class="num hide-md">6-4 (60.0%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="over" data-lean="road_ml" data-search="lance barrett" data-name="Lance Barrett" data-n="94" data-runs="9.32" data-rvslg="0.44" data-hpct="0.4150" data-overpct="0.1820">
+      <td><a href="/umpires/lance-barrett/" style="color:var(--accent2);font-weight:800">Lance Barrett</a></td>
+      <td class="num">94</td>
+      <td class="num"><span class="pos"><b>9.32</b> (+0.44)</span></td>
+      <td class="num"><span class="neg"><b>39-55</b> (41.5%)</span></td>
+      <td class="num hide-md">2-9 (18.2%)</td>
+      <td><span class="rb over">Hitter Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="scott barry" data-name="Scott Barry" data-n="79" data-runs="9.24" data-rvslg="0.36" data-hpct="0.5060" data-overpct="0.4550">
+      <td><a href="/umpires/scott-barry/" style="color:var(--accent2);font-weight:800">Scott Barry</a></td>
+      <td class="num">79</td>
+      <td class="num"><span class=""><b>9.24</b> (+0.36)</span></td>
+      <td class="num"><span class=""><b>40-39</b> (50.6%)</span></td>
+      <td class="num hide-md">5-6 (45.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="tripp gibson" data-name="Tripp Gibson" data-n="85" data-runs="9.24" data-rvslg="0.36" data-hpct="0.5760" data-overpct="0.3640">
+      <td><a href="/umpires/tripp-gibson/" style="color:var(--accent2);font-weight:800">Tripp Gibson</a></td>
+      <td class="num">85</td>
+      <td class="num"><span class=""><b>9.24</b> (+0.36)</span></td>
+      <td class="num"><span class="pos"><b>49-36</b> (57.6%)</span></td>
+      <td class="num hide-md">4-7-1 (36.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="vic carapazza" data-name="Vic Carapazza" data-n="99" data-runs="9.24" data-rvslg="0.36" data-hpct="0.4240" data-overpct="0.5450">
+      <td><a href="/umpires/vic-carapazza/" style="color:var(--accent2);font-weight:800">Vic Carapazza</a></td>
+      <td class="num">99</td>
+      <td class="num"><span class=""><b>9.24</b> (+0.36)</span></td>
+      <td class="num"><span class="neg"><b>42-57</b> (42.4%)</span></td>
+      <td class="num hide-md">6-5-1 (54.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="ryan additon" data-name="Ryan Additon" data-n="88" data-runs="9.22" data-rvslg="0.34" data-hpct="0.5000" data-overpct="0.6360">
+      <td><a href="/umpires/ryan-additon/" style="color:var(--accent2);font-weight:800">Ryan Additon</a></td>
+      <td class="num">88</td>
+      <td class="num"><span class=""><b>9.22</b> (+0.34)</span></td>
+      <td class="num"><span class=""><b>44-44</b> (50.0%)</span></td>
+      <td class="num hide-md">7-4 (63.6%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="dan bellino" data-name="Dan Bellino" data-n="93" data-runs="9.20" data-rvslg="0.33" data-hpct="0.6020" data-overpct="0.4290">
+      <td><a href="/umpires/dan-bellino/" style="color:var(--accent2);font-weight:800">Dan Bellino</a></td>
+      <td class="num">93</td>
+      <td class="num"><span class=""><b>9.20</b> (+0.33)</span></td>
+      <td class="num"><span class="pos"><b>56-37</b> (60.2%)</span></td>
+      <td class="num hide-md">6-8 (42.9%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="jeremie rehak" data-name="Jeremie Rehak" data-n="80" data-runs="9.21" data-rvslg="0.33" data-hpct="0.6130" data-overpct="0.6670">
+      <td><a href="/umpires/jeremie-rehak/" style="color:var(--accent2);font-weight:800">Jeremie Rehak</a></td>
+      <td class="num">80</td>
+      <td class="num"><span class=""><b>9.21</b> (+0.33)</span></td>
+      <td class="num"><span class="pos"><b>49-31</b> (61.3%)</span></td>
+      <td class="num hide-md">4-2-1 (66.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="alan porter" data-name="Alan Porter" data-n="89" data-runs="9.18" data-rvslg="0.30" data-hpct="0.4940" data-overpct="0.6670">
+      <td><a href="/umpires/alan-porter/" style="color:var(--accent2);font-weight:800">Alan Porter</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class=""><b>9.18</b> (+0.30)</span></td>
+      <td class="num"><span class=""><b>44-45</b> (49.4%)</span></td>
+      <td class="num hide-md">6-3-2 (66.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="dan iassogna" data-name="Dan Iassogna" data-n="89" data-runs="9.15" data-rvslg="0.27" data-hpct="0.5510" data-overpct="0.4440">
+      <td><a href="/umpires/dan-iassogna/" style="color:var(--accent2);font-weight:800">Dan Iassogna</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class=""><b>9.15</b> (+0.27)</span></td>
+      <td class="num"><span class=""><b>49-40</b> (55.1%)</span></td>
+      <td class="num hide-md">4-5 (44.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="james hoye" data-name="James Hoye" data-n="88" data-runs="9.14" data-rvslg="0.26" data-hpct="0.5340" data-overpct="0.6360">
+      <td><a href="/umpires/james-hoye/" style="color:var(--accent2);font-weight:800">James Hoye</a></td>
+      <td class="num">88</td>
+      <td class="num"><span class=""><b>9.14</b> (+0.26)</span></td>
+      <td class="num"><span class=""><b>47-41</b> (53.4%)</span></td>
+      <td class="num hide-md">7-4 (63.6%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="chad fairchild" data-name="Chad Fairchild" data-n="84" data-runs="9.11" data-rvslg="0.23" data-hpct="0.3690" data-overpct="0.4440">
+      <td><a href="/umpires/chad-fairchild/" style="color:var(--accent2);font-weight:800">Chad Fairchild</a></td>
+      <td class="num">84</td>
+      <td class="num"><span class=""><b>9.11</b> (+0.23)</span></td>
+      <td class="num"><span class="neg"><b>31-53</b> (36.9%)</span></td>
+      <td class="num hide-md">4-5-1 (44.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="jansen visconti" data-name="Jansen Visconti" data-n="90" data-runs="9.07" data-rvslg="0.19" data-hpct="0.5220" data-overpct="0.7270">
+      <td><a href="/umpires/jansen-visconti/" style="color:var(--accent2);font-weight:800">Jansen Visconti</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class=""><b>9.07</b> (+0.19)</span></td>
+      <td class="num"><span class=""><b>47-43</b> (52.2%)</span></td>
+      <td class="num hide-md">8-3 (72.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="junior valentine" data-name="Junior Valentine" data-n="77" data-runs="9.01" data-rvslg="0.13" data-hpct="0.5190" data-overpct="0.3330">
+      <td><a href="/umpires/junior-valentine/" style="color:var(--accent2);font-weight:800">Junior Valentine</a></td>
+      <td class="num">77</td>
+      <td class="num"><span class=""><b>9.01</b> (+0.13)</span></td>
+      <td class="num"><span class=""><b>40-37</b> (51.9%)</span></td>
+      <td class="num hide-md">2-4-1 (33.3%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="ryan wills" data-name="Ryan Wills" data-n="88" data-runs="8.99" data-rvslg="0.11" data-hpct="0.4430" data-overpct="0.6000">
+      <td><a href="/umpires/ryan-wills/" style="color:var(--accent2);font-weight:800">Ryan Wills</a></td>
+      <td class="num">88</td>
+      <td class="num"><span class=""><b>8.99</b> (+0.11)</span></td>
+      <td class="num"><span class="neg"><b>39-49</b> (44.3%)</span></td>
+      <td class="num hide-md">6-4-1 (60.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="brian o&#39;nora" data-name="Brian O&#39;Nora" data-n="70" data-runs="8.94" data-rvslg="0.06" data-hpct="0.5430" data-overpct="0.3330">
+      <td><a href="/umpires/brian-o-nora/" style="color:var(--accent2);font-weight:800">Brian O&#39;Nora</a></td>
+      <td class="num">70</td>
+      <td class="num"><span class=""><b>8.94</b> (+0.06)</span></td>
+      <td class="num"><span class=""><b>38-32</b> (54.3%)</span></td>
+      <td class="num hide-md">1-2 (33.3%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="adam hamari" data-name="Adam Hamari" data-n="95" data-runs="8.93" data-rvslg="0.05" data-hpct="0.6840" data-overpct="0.7270">
+      <td><a href="/umpires/adam-hamari/" style="color:var(--accent2);font-weight:800">Adam Hamari</a></td>
+      <td class="num">95</td>
+      <td class="num"><span class=""><b>8.93</b> (+0.05)</span></td>
+      <td class="num"><span class="pos"><b>65-30</b> (68.4%)</span></td>
+      <td class="num hide-md">8-3-1 (72.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="mark ripperger" data-name="Mark Ripperger" data-n="94" data-runs="8.91" data-rvslg="0.04" data-hpct="0.5210" data-overpct="0.5450">
+      <td><a href="/umpires/mark-ripperger/" style="color:var(--accent2);font-weight:800">Mark Ripperger</a></td>
+      <td class="num">94</td>
+      <td class="num"><span class=""><b>8.91</b> (+0.04)</span></td>
+      <td class="num"><span class=""><b>49-45</b> (52.1%)</span></td>
+      <td class="num hide-md">6-5 (54.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="adam beck" data-name="Adam Beck" data-n="89" data-runs="8.89" data-rvslg="0.01" data-hpct="0.4610" data-overpct="0.6000">
+      <td><a href="/umpires/adam-beck/" style="color:var(--accent2);font-weight:800">Adam Beck</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class=""><b>8.89</b> (+0.01)</span></td>
+      <td class="num"><span class="neg"><b>41-48</b> (46.1%)</span></td>
+      <td class="num hide-md">6-4 (60.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="nick mahrley" data-name="Nick Mahrley" data-n="83" data-runs="8.89" data-rvslg="0.01" data-hpct="0.4820" data-overpct="0.7500">
+      <td><a href="/umpires/nick-mahrley/" style="color:var(--accent2);font-weight:800">Nick Mahrley</a></td>
+      <td class="num">83</td>
+      <td class="num"><span class=""><b>8.89</b> (+0.01)</span></td>
+      <td class="num"><span class="neg"><b>40-43</b> (48.2%)</span></td>
+      <td class="num hide-md">9-3 (75.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="bill miller" data-name="Bill Miller" data-n="93" data-runs="8.89" data-rvslg="0.01" data-hpct="0.5160" data-overpct="0.6000">
+      <td><a href="/umpires/bill-miller/" style="color:var(--accent2);font-weight:800">Bill Miller</a></td>
+      <td class="num">93</td>
+      <td class="num"><span class=""><b>8.89</b> (+0.01)</span></td>
+      <td class="num"><span class=""><b>48-45</b> (51.6%)</span></td>
+      <td class="num hide-md">6-4 (60.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="brock ballou" data-name="Brock Ballou" data-n="57" data-runs="8.88" data-rvslg="0.00" data-hpct="0.4390" data-overpct="0.5560">
+      <td><a href="/umpires/brock-ballou/" style="color:var(--accent2);font-weight:800">Brock Ballou</a></td>
+      <td class="num">57</td>
+      <td class="num"><span class=""><b>8.88</b> (0.00)</span></td>
+      <td class="num"><span class="neg"><b>25-32</b> (43.9%)</span></td>
+      <td class="num hide-md">5-4 (55.6%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="david rackley" data-name="David Rackley" data-n="90" data-runs="8.86" data-rvslg="-0.02" data-hpct="0.5890" data-overpct="0.5560">
+      <td><a href="/umpires/david-rackley/" style="color:var(--accent2);font-weight:800">David Rackley</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class=""><b>8.86</b> (-0.02)</span></td>
+      <td class="num"><span class="pos"><b>53-37</b> (58.9%)</span></td>
+      <td class="num hide-md">5-4 (55.6%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="laz diaz" data-name="Laz Diaz" data-n="92" data-runs="8.85" data-rvslg="-0.03" data-hpct="0.6300" data-overpct="0.4550">
+      <td><a href="/umpires/laz-diaz/" style="color:var(--accent2);font-weight:800">Laz Diaz</a></td>
+      <td class="num">92</td>
+      <td class="num"><span class=""><b>8.85</b> (-0.03)</span></td>
+      <td class="num"><span class="pos"><b>58-34</b> (63.0%)</span></td>
+      <td class="num hide-md">5-6-1 (45.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="shane livensparger" data-name="Shane Livensparger" data-n="66" data-runs="8.85" data-rvslg="-0.03" data-hpct="0.5300" data-overpct="0.5450">
+      <td><a href="/umpires/shane-livensparger/" style="color:var(--accent2);font-weight:800">Shane Livensparger</a></td>
+      <td class="num">66</td>
+      <td class="num"><span class=""><b>8.85</b> (-0.03)</span></td>
+      <td class="num"><span class=""><b>35-31</b> (53.0%)</span></td>
+      <td class="num hide-md">6-5-1 (54.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="nestor ceja" data-name="Nestor Ceja" data-n="89" data-runs="8.84" data-rvslg="-0.04" data-hpct="0.5840" data-overpct="0.6670">
+      <td><a href="/umpires/nestor-ceja/" style="color:var(--accent2);font-weight:800">Nestor Ceja</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class=""><b>8.84</b> (-0.04)</span></td>
+      <td class="num"><span class="pos"><b>52-37</b> (58.4%)</span></td>
+      <td class="num hide-md">8-4 (66.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="chad whitson" data-name="Chad Whitson" data-n="76" data-runs="8.84" data-rvslg="-0.04" data-hpct="0.6180" data-overpct="0.7780">
+      <td><a href="/umpires/chad-whitson/" style="color:var(--accent2);font-weight:800">Chad Whitson</a></td>
+      <td class="num">76</td>
+      <td class="num"><span class=""><b>8.84</b> (-0.04)</span></td>
+      <td class="num"><span class="pos"><b>47-29</b> (61.8%)</span></td>
+      <td class="num hide-md">7-2 (77.8%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="doug eddings" data-name="Doug Eddings" data-n="96" data-runs="8.81" data-rvslg="-0.07" data-hpct="0.5630" data-overpct="0.4170">
+      <td><a href="/umpires/doug-eddings/" style="color:var(--accent2);font-weight:800">Doug Eddings</a></td>
+      <td class="num">96</td>
+      <td class="num"><span class=""><b>8.81</b> (-0.07)</span></td>
+      <td class="num"><span class=""><b>54-42</b> (56.3%)</span></td>
+      <td class="num hide-md">5-7 (41.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="nate tomlinson" data-name="Nate Tomlinson" data-n="86" data-runs="8.79" data-rvslg="-0.09" data-hpct="0.5350" data-overpct="0.4000">
+      <td><a href="/umpires/nate-tomlinson/" style="color:var(--accent2);font-weight:800">Nate Tomlinson</a></td>
+      <td class="num">86</td>
+      <td class="num"><span class=""><b>8.79</b> (-0.09)</span></td>
+      <td class="num"><span class=""><b>46-40</b> (53.5%)</span></td>
+      <td class="num hide-md">4-6-1 (40.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="jordan baker" data-name="Jordan Baker" data-n="90" data-runs="8.78" data-rvslg="-0.10" data-hpct="0.4670" data-overpct="0.3000">
+      <td><a href="/umpires/jordan-baker/" style="color:var(--accent2);font-weight:800">Jordan Baker</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class=""><b>8.78</b> (-0.10)</span></td>
+      <td class="num"><span class="neg"><b>42-48</b> (46.7%)</span></td>
+      <td class="num hide-md">3-7 (30.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="charlie ramos" data-name="Charlie Ramos" data-n="87" data-runs="8.78" data-rvslg="-0.10" data-hpct="0.4830" data-overpct="0.5450">
+      <td><a href="/umpires/charlie-ramos/" style="color:var(--accent2);font-weight:800">Charlie Ramos</a></td>
+      <td class="num">87</td>
+      <td class="num"><span class=""><b>8.78</b> (-0.10)</span></td>
+      <td class="num"><span class="neg"><b>42-45</b> (48.3%)</span></td>
+      <td class="num hide-md">6-5 (54.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="dan merzel" data-name="Dan Merzel" data-n="88" data-runs="8.75" data-rvslg="-0.13" data-hpct="0.5230" data-overpct="0.3640">
+      <td><a href="/umpires/dan-merzel/" style="color:var(--accent2);font-weight:800">Dan Merzel</a></td>
+      <td class="num">88</td>
+      <td class="num"><span class=""><b>8.75</b> (-0.13)</span></td>
+      <td class="num"><span class=""><b>46-42</b> (52.3%)</span></td>
+      <td class="num hide-md">4-7 (36.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="lance barksdale" data-name="Lance Barksdale" data-n="93" data-runs="8.73" data-rvslg="-0.15" data-hpct="0.5590" data-overpct="0.1000">
+      <td><a href="/umpires/lance-barksdale/" style="color:var(--accent2);font-weight:800">Lance Barksdale</a></td>
+      <td class="num">93</td>
+      <td class="num"><span class=""><b>8.73</b> (-0.15)</span></td>
+      <td class="num"><span class=""><b>52-41</b> (55.9%)</span></td>
+      <td class="num hide-md">1-9 (10.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="john tumpane" data-name="John Tumpane" data-n="87" data-runs="8.72" data-rvslg="-0.15" data-hpct="0.5060" data-overpct="0.5830">
+      <td><a href="/umpires/john-tumpane/" style="color:var(--accent2);font-weight:800">John Tumpane</a></td>
+      <td class="num">87</td>
+      <td class="num"><span class=""><b>8.72</b> (-0.15)</span></td>
+      <td class="num"><span class=""><b>44-43</b> (50.6%)</span></td>
+      <td class="num hide-md">7-5 (58.3%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="ramon de jesus" data-name="Ramon De Jesus" data-n="89" data-runs="8.73" data-rvslg="-0.15" data-hpct="0.4380" data-overpct="0.3640">
+      <td><a href="/umpires/ramon-de-jesus/" style="color:var(--accent2);font-weight:800">Ramon De Jesus</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class=""><b>8.73</b> (-0.15)</span></td>
+      <td class="num"><span class="neg"><b>39-50</b> (43.8%)</span></td>
+      <td class="num hide-md">4-7 (36.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="carlos torres" data-name="Carlos Torres" data-n="89" data-runs="8.72" data-rvslg="-0.16" data-hpct="0.6180" data-overpct="0.2500">
+      <td><a href="/umpires/carlos-torres/" style="color:var(--accent2);font-weight:800">Carlos Torres</a></td>
+      <td class="num">89</td>
+      <td class="num"><span class=""><b>8.72</b> (-0.16)</span></td>
+      <td class="num"><span class="pos"><b>55-34</b> (61.8%)</span></td>
+      <td class="num hide-md">3-9 (25.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="cb bucknor" data-name="CB Bucknor" data-n="59" data-runs="8.71" data-rvslg="-0.17" data-hpct="0.6440" data-overpct="-1.0000">
+      <td><a href="/umpires/cb-bucknor/" style="color:var(--accent2);font-weight:800">CB Bucknor</a></td>
+      <td class="num">59</td>
+      <td class="num"><span class=""><b>8.71</b> (-0.17)</span></td>
+      <td class="num"><span class="pos"><b>38-21</b> (64.4%)</span></td>
+      <td class="num hide-md">—</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="jim wolf" data-name="Jim Wolf" data-n="81" data-runs="8.69" data-rvslg="-0.19" data-hpct="0.5930" data-overpct="0.6000">
+      <td><a href="/umpires/jim-wolf/" style="color:var(--accent2);font-weight:800">Jim Wolf</a></td>
+      <td class="num">81</td>
+      <td class="num"><span class=""><b>8.69</b> (-0.19)</span></td>
+      <td class="num"><span class="pos"><b>48-33</b> (59.3%)</span></td>
+      <td class="num hide-md">6-4-1 (60.0%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="chris conroy" data-name="Chris Conroy" data-n="78" data-runs="8.69" data-rvslg="-0.19" data-hpct="0.5640" data-overpct="0.4440">
+      <td><a href="/umpires/chris-conroy/" style="color:var(--accent2);font-weight:800">Chris Conroy</a></td>
+      <td class="num">78</td>
+      <td class="num"><span class=""><b>8.69</b> (-0.19)</span></td>
+      <td class="num"><span class=""><b>44-34</b> (56.4%)</span></td>
+      <td class="num hide-md">4-5 (44.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="stu scheurwater" data-name="Stu Scheurwater" data-n="92" data-runs="8.66" data-rvslg="-0.22" data-hpct="0.5430" data-overpct="0.4620">
+      <td><a href="/umpires/stu-scheurwater/" style="color:var(--accent2);font-weight:800">Stu Scheurwater</a></td>
+      <td class="num">92</td>
+      <td class="num"><span class=""><b>8.66</b> (-0.22)</span></td>
+      <td class="num"><span class=""><b>50-42</b> (54.3%)</span></td>
+      <td class="num hide-md">6-7 (46.2%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="road_ml" data-search="edwin jimenez" data-name="Edwin Jimenez" data-n="66" data-runs="8.65" data-rvslg="-0.23" data-hpct="0.4550" data-overpct="0.6670">
+      <td><a href="/umpires/edwin-jimenez/" style="color:var(--accent2);font-weight:800">Edwin Jimenez</a></td>
+      <td class="num">66</td>
+      <td class="num"><span class=""><b>8.65</b> (-0.23)</span></td>
+      <td class="num"><span class="neg"><b>30-36</b> (45.5%)</span></td>
+      <td class="num hide-md">6-3-1 (66.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="larry vanover" data-name="Larry Vanover" data-n="28" data-runs="8.61" data-rvslg="-0.27" data-hpct="0.5360" data-overpct="-1.0000">
+      <td><a href="/umpires/larry-vanover/" style="color:var(--accent2);font-weight:800">Larry Vanover</a></td>
+      <td class="num">28</td>
+      <td class="num"><span class=""><b>8.61</b> (-0.27)</span></td>
+      <td class="num"><span class=""><b>15-13</b> (53.6%)</span></td>
+      <td class="num hide-md">—</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="alex tosi" data-name="Alex Tosi" data-n="91" data-runs="8.57" data-rvslg="-0.31" data-hpct="0.5160" data-overpct="0.5450">
+      <td><a href="/umpires/alex-tosi/" style="color:var(--accent2);font-weight:800">Alex Tosi</a></td>
+      <td class="num">91</td>
+      <td class="num"><span class=""><b>8.57</b> (-0.31)</span></td>
+      <td class="num"><span class=""><b>47-44</b> (51.6%)</span></td>
+      <td class="num hide-md">6-5-1 (54.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="quinn wolcott" data-name="Quinn Wolcott" data-n="90" data-runs="8.54" data-rvslg="-0.33" data-hpct="0.5000" data-overpct="0.4550">
+      <td><a href="/umpires/quinn-wolcott/" style="color:var(--accent2);font-weight:800">Quinn Wolcott</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class=""><b>8.54</b> (-0.33)</span></td>
+      <td class="num"><span class=""><b>45-45</b> (50.0%)</span></td>
+      <td class="num hide-md">5-6 (45.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="todd tichenor" data-name="Todd Tichenor" data-n="90" data-runs="8.53" data-rvslg="-0.35" data-hpct="0.5220" data-overpct="0.3080">
+      <td><a href="/umpires/todd-tichenor/" style="color:var(--accent2);font-weight:800">Todd Tichenor</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class=""><b>8.53</b> (-0.35)</span></td>
+      <td class="num"><span class=""><b>47-43</b> (52.2%)</span></td>
+      <td class="num hide-md">4-9 (30.8%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="chris segal" data-name="Chris Segal" data-n="87" data-runs="8.53" data-rvslg="-0.35" data-hpct="0.5750" data-overpct="0.2730">
+      <td><a href="/umpires/chris-segal/" style="color:var(--accent2);font-weight:800">Chris Segal</a></td>
+      <td class="num">87</td>
+      <td class="num"><span class=""><b>8.53</b> (-0.35)</span></td>
+      <td class="num"><span class=""><b>50-37</b> (57.5%)</span></td>
+      <td class="num hide-md">3-8 (27.3%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="home_ml" data-search="edwin moscoso" data-name="Edwin Moscoso" data-n="92" data-runs="8.50" data-rvslg="-0.38" data-hpct="0.5870" data-overpct="0.3330">
+      <td><a href="/umpires/edwin-moscoso/" style="color:var(--accent2);font-weight:800">Edwin Moscoso</a></td>
+      <td class="num">92</td>
+      <td class="num"><span class=""><b>8.50</b> (-0.38)</span></td>
+      <td class="num"><span class="pos"><b>54-38</b> (58.7%)</span></td>
+      <td class="num hide-md">3-6-1 (33.3%)</td>
+      <td><span class="rb neut">Neutral Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="jonathan parra" data-name="Jonathan Parra" data-n="43" data-runs="8.49" data-rvslg="-0.39" data-hpct="0.5120" data-overpct="0.3750">
+      <td><a href="/umpires/jonathan-parra/" style="color:var(--accent2);font-weight:800">Jonathan Parra</a></td>
+      <td class="num">43</td>
+      <td class="num"><span class=""><b>8.49</b> (-0.39)</span></td>
+      <td class="num"><span class=""><b>22-21</b> (51.2%)</span></td>
+      <td class="num hide-md">3-5 (37.5%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="steven jaschinski" data-name="Steven Jaschinski" data-n="23" data-runs="8.48" data-rvslg="-0.40" data-hpct="0.6090" data-overpct="0.2860">
+      <td><a href="/umpires/steven-jaschinski/" style="color:var(--accent2);font-weight:800">Steven Jaschinski</a></td>
+      <td class="num">23</td>
+      <td class="num"><span class="neg"><b>8.48</b> (-0.40)</span></td>
+      <td class="num"><span class="pos"><b>14-9</b> (60.9%)</span></td>
+      <td class="num hide-md">2-5-1 (28.6%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="dexter kelley" data-name="Dexter Kelley" data-n="25" data-runs="8.48" data-rvslg="-0.40" data-hpct="0.4000" data-overpct="0.3640">
+      <td><a href="/umpires/dexter-kelley/" style="color:var(--accent2);font-weight:800">Dexter Kelley</a></td>
+      <td class="num">25</td>
+      <td class="num"><span class="neg"><b>8.48</b> (-0.40)</span></td>
+      <td class="num"><span class="neg"><b>10-15</b> (40.0%)</span></td>
+      <td class="num hide-md">4-7 (36.4%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="roberto ortiz" data-name="Roberto Ortiz" data-n="86" data-runs="8.44" data-rvslg="-0.44" data-hpct="0.5230" data-overpct="0.3330">
+      <td><a href="/umpires/roberto-ortiz/" style="color:var(--accent2);font-weight:800">Roberto Ortiz</a></td>
+      <td class="num">86</td>
+      <td class="num"><span class="neg"><b>8.44</b> (-0.44)</span></td>
+      <td class="num"><span class=""><b>45-41</b> (52.3%)</span></td>
+      <td class="num hide-md">3-6-2 (33.3%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="home_ml" data-search="manny gonzalez" data-name="Manny Gonzalez" data-n="82" data-runs="8.43" data-rvslg="-0.45" data-hpct="0.5980" data-overpct="0.3000">
+      <td><a href="/umpires/manny-gonzalez/" style="color:var(--accent2);font-weight:800">Manny Gonzalez</a></td>
+      <td class="num">82</td>
+      <td class="num"><span class="neg"><b>8.43</b> (-0.45)</span></td>
+      <td class="num"><span class="pos"><b>49-33</b> (59.8%)</span></td>
+      <td class="num hide-md">3-7-1 (30.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="hunter wendelstedt" data-name="Hunter Wendelstedt" data-n="64" data-runs="8.42" data-rvslg="-0.46" data-hpct="0.5310" data-overpct="0.5450">
+      <td><a href="/umpires/hunter-wendelstedt/" style="color:var(--accent2);font-weight:800">Hunter Wendelstedt</a></td>
+      <td class="num">64</td>
+      <td class="num"><span class="neg"><b>8.42</b> (-0.46)</span></td>
+      <td class="num"><span class=""><b>34-30</b> (53.1%)</span></td>
+      <td class="num hide-md">6-5 (54.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="home_ml" data-search="ryan blakney" data-name="Ryan Blakney" data-n="82" data-runs="8.40" data-rvslg="-0.48" data-hpct="0.6100" data-overpct="0.8000">
+      <td><a href="/umpires/ryan-blakney/" style="color:var(--accent2);font-weight:800">Ryan Blakney</a></td>
+      <td class="num">82</td>
+      <td class="num"><span class="neg"><b>8.40</b> (-0.48)</span></td>
+      <td class="num"><span class="pos"><b>50-32</b> (61.0%)</span></td>
+      <td class="num hide-md">4-1-1 (80.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="john bacon" data-name="John Bacon" data-n="73" data-runs="8.40" data-rvslg="-0.48" data-hpct="0.5620" data-overpct="0.6250">
+      <td><a href="/umpires/john-bacon/" style="color:var(--accent2);font-weight:800">John Bacon</a></td>
+      <td class="num">73</td>
+      <td class="num"><span class="neg"><b>8.40</b> (-0.48)</span></td>
+      <td class="num"><span class=""><b>41-32</b> (56.2%)</span></td>
+      <td class="num hide-md">5-3 (62.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="home_ml" data-search="d.j. reyburn" data-name="D.J. Reyburn" data-n="86" data-runs="8.33" data-rvslg="-0.55" data-hpct="0.5810" data-overpct="0.4550">
+      <td><a href="/umpires/d-j-reyburn/" style="color:var(--accent2);font-weight:800">D.J. Reyburn</a></td>
+      <td class="num">86</td>
+      <td class="num"><span class="neg"><b>8.33</b> (-0.55)</span></td>
+      <td class="num"><span class="pos"><b>50-36</b> (58.1%)</span></td>
+      <td class="num hide-md">5-6-1 (45.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="paul clemons" data-name="Paul Clemons" data-n="91" data-runs="8.33" data-rvslg="-0.55" data-hpct="0.5490" data-overpct="0.5000">
+      <td><a href="/umpires/paul-clemons/" style="color:var(--accent2);font-weight:800">Paul Clemons</a></td>
+      <td class="num">91</td>
+      <td class="num"><span class="neg"><b>8.33</b> (-0.55)</span></td>
+      <td class="num"><span class=""><b>50-41</b> (54.9%)</span></td>
+      <td class="num hide-md">6-6 (50.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="nic lentz" data-name="Nic Lentz" data-n="92" data-runs="8.33" data-rvslg="-0.55" data-hpct="0.5220" data-overpct="0.5710">
+      <td><a href="/umpires/nic-lentz/" style="color:var(--accent2);font-weight:800">Nic Lentz</a></td>
+      <td class="num">92</td>
+      <td class="num"><span class="neg"><b>8.33</b> (-0.55)</span></td>
+      <td class="num"><span class=""><b>48-44</b> (52.2%)</span></td>
+      <td class="num hide-md">8-6 (57.1%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="will little" data-name="Will Little" data-n="79" data-runs="8.32" data-rvslg="-0.56" data-hpct="0.5060" data-overpct="0.4550">
+      <td><a href="/umpires/will-little/" style="color:var(--accent2);font-weight:800">Will Little</a></td>
+      <td class="num">79</td>
+      <td class="num"><span class="neg"><b>8.32</b> (-0.56)</span></td>
+      <td class="num"><span class=""><b>40-39</b> (50.6%)</span></td>
+      <td class="num hide-md">5-6 (45.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="home_ml" data-search="marvin hudson" data-name="Marvin Hudson" data-n="78" data-runs="8.28" data-rvslg="-0.60" data-hpct="0.5770" data-overpct="0.3750">
+      <td><a href="/umpires/marvin-hudson/" style="color:var(--accent2);font-weight:800">Marvin Hudson</a></td>
+      <td class="num">78</td>
+      <td class="num"><span class="neg"><b>8.28</b> (-0.60)</span></td>
+      <td class="num"><span class="pos"><b>45-33</b> (57.7%)</span></td>
+      <td class="num hide-md">3-5-1 (37.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="alex mackay" data-name="Alex MacKay" data-n="85" data-runs="8.26" data-rvslg="-0.62" data-hpct="0.5650" data-overpct="0.4000">
+      <td><a href="/umpires/alex-mackay/" style="color:var(--accent2);font-weight:800">Alex MacKay</a></td>
+      <td class="num">85</td>
+      <td class="num"><span class="neg"><b>8.26</b> (-0.62)</span></td>
+      <td class="num"><span class=""><b>48-37</b> (56.5%)</span></td>
+      <td class="num hide-md">4-6 (40.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="road_ml" data-search="john libka" data-name="John Libka" data-n="91" data-runs="8.22" data-rvslg="-0.66" data-hpct="0.4290" data-overpct="0.5000">
+      <td><a href="/umpires/john-libka/" style="color:var(--accent2);font-weight:800">John Libka</a></td>
+      <td class="num">91</td>
+      <td class="num"><span class="neg"><b>8.22</b> (-0.66)</span></td>
+      <td class="num"><span class="neg"><b>39-52</b> (42.9%)</span></td>
+      <td class="num hide-md">6-6-1 (50.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="gabe morales" data-name="Gabe Morales" data-n="92" data-runs="8.20" data-rvslg="-0.68" data-hpct="0.4890" data-overpct="0.5450">
+      <td><a href="/umpires/gabe-morales/" style="color:var(--accent2);font-weight:800">Gabe Morales</a></td>
+      <td class="num">92</td>
+      <td class="num"><span class="neg"><b>8.20</b> (-0.68)</span></td>
+      <td class="num"><span class=""><b>45-47</b> (48.9%)</span></td>
+      <td class="num hide-md">6-5 (54.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="road_ml" data-search="ron kulpa" data-name="Ron Kulpa" data-n="47" data-runs="8.17" data-rvslg="-0.71" data-hpct="0.4470" data-overpct="0.4170">
+      <td><a href="/umpires/ron-kulpa/" style="color:var(--accent2);font-weight:800">Ron Kulpa</a></td>
+      <td class="num">47</td>
+      <td class="num"><span class="neg"><b>8.17</b> (-0.71)</span></td>
+      <td class="num"><span class="neg"><b>21-26</b> (44.7%)</span></td>
+      <td class="num hide-md">5-7 (41.7%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="tony randazzo" data-name="Tony Randazzo" data-n="56" data-runs="8.16" data-rvslg="-0.72" data-hpct="0.5000" data-overpct="-1.0000">
+      <td><a href="/umpires/tony-randazzo/" style="color:var(--accent2);font-weight:800">Tony Randazzo</a></td>
+      <td class="num">56</td>
+      <td class="num"><span class="neg"><b>8.16</b> (-0.72)</span></td>
+      <td class="num"><span class=""><b>28-28</b> (50.0%)</span></td>
+      <td class="num hide-md">—</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="mark carlson" data-name="Mark Carlson" data-n="34" data-runs="8.09" data-rvslg="-0.79" data-hpct="0.5000" data-overpct="-1.0000">
+      <td><a href="/umpires/mark-carlson/" style="color:var(--accent2);font-weight:800">Mark Carlson</a></td>
+      <td class="num">34</td>
+      <td class="num"><span class="neg"><b>8.09</b> (-0.79)</span></td>
+      <td class="num"><span class=""><b>17-17</b> (50.0%)</span></td>
+      <td class="num hide-md">—</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="road_ml" data-search="austin jones" data-name="Austin Jones" data-n="57" data-runs="8.04" data-rvslg="-0.84" data-hpct="0.3860" data-overpct="0.4290">
+      <td><a href="/umpires/austin-jones/" style="color:var(--accent2);font-weight:800">Austin Jones</a></td>
+      <td class="num">57</td>
+      <td class="num"><span class="neg"><b>8.04</b> (-0.84)</span></td>
+      <td class="num"><span class="neg"><b>22-35</b> (38.6%)</span></td>
+      <td class="num hide-md">3-4 (42.9%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="under" data-lean="neutral" data-search="rob drake" data-name="Rob Drake" data-n="63" data-runs="8.03" data-rvslg="-0.85" data-hpct="0.5240" data-overpct="0.5000">
+      <td><a href="/umpires/rob-drake/" style="color:var(--accent2);font-weight:800">Rob Drake</a></td>
+      <td class="num">63</td>
+      <td class="num"><span class="neg"><b>8.03</b> (-0.85)</span></td>
+      <td class="num"><span class=""><b>33-30</b> (52.4%)</span></td>
+      <td class="num hide-md">6-6 (50.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> </td>
+    </tr><tr data-zone="neutral" data-lean="neutral" data-search="tyler jones" data-name="Tyler Jones" data-n="29" data-runs="7.97" data-rvslg="-0.91" data-hpct="0.6210" data-overpct="0.4170">
+      <td><a href="/umpires/tyler-jones/" style="color:var(--accent2);font-weight:800">Tyler Jones</a></td>
+      <td class="num">29</td>
+      <td class="num"><span class="neg"><b>7.97</b> (-0.91)</span></td>
+      <td class="num"><span class="pos"><b>18-11</b> (62.1%)</span></td>
+      <td class="num hide-md">5-7 (41.7%)</td>
+      <td><span class="rb neut">Neutral Zone</span> </td>
+    </tr><tr data-zone="under" data-lean="road_ml" data-search="cory blaser" data-name="Cory Blaser" data-n="85" data-runs="7.92" data-rvslg="-0.96" data-hpct="0.4820" data-overpct="0.8000">
+      <td><a href="/umpires/cory-blaser/" style="color:var(--accent2);font-weight:800">Cory Blaser</a></td>
+      <td class="num">85</td>
+      <td class="num"><span class="neg"><b>7.92</b> (-0.96)</span></td>
+      <td class="num"><span class="neg"><b>41-44</b> (48.2%)</span></td>
+      <td class="num hide-md">8-2-1 (80.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="under" data-lean="home_ml" data-search="mike estabrook" data-name="Mike Estabrook" data-n="90" data-runs="7.90" data-rvslg="-0.98" data-hpct="0.5890" data-overpct="0.3640">
+      <td><a href="/umpires/mike-estabrook/" style="color:var(--accent2);font-weight:800">Mike Estabrook</a></td>
+      <td class="num">90</td>
+      <td class="num"><span class="neg"><b>7.90</b> (-0.98)</span></td>
+      <td class="num"><span class="pos"><b>53-37</b> (58.9%)</span></td>
+      <td class="num hide-md">4-7 (36.4%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="under" data-lean="road_ml" data-search="brennan miller" data-name="Brennan Miller" data-n="91" data-runs="7.89" data-rvslg="-0.99" data-hpct="0.4730" data-overpct="0.6150">
+      <td><a href="/umpires/brennan-miller/" style="color:var(--accent2);font-weight:800">Brennan Miller</a></td>
+      <td class="num">91</td>
+      <td class="num"><span class="neg"><b>7.89</b> (-0.99)</span></td>
+      <td class="num"><span class="neg"><b>43-48</b> (47.3%)</span></td>
+      <td class="num hide-md">8-5 (61.5%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr><tr data-zone="under" data-lean="home_ml" data-search="phil cuzzi" data-name="Phil Cuzzi" data-n="61" data-runs="7.72" data-rvslg="-1.16" data-hpct="0.6560" data-overpct="-1.0000">
+      <td><a href="/umpires/phil-cuzzi/" style="color:var(--accent2);font-weight:800">Phil Cuzzi</a></td>
+      <td class="num">61</td>
+      <td class="num"><span class="neg"><b>7.72</b> (-1.16)</span></td>
+      <td class="num"><span class="pos"><b>40-21</b> (65.6%)</span></td>
+      <td class="num hide-md">—</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb home">Home Lean</span></td>
+    </tr><tr data-zone="under" data-lean="road_ml" data-search="jacob metz" data-name="Jacob Metz" data-n="51" data-runs="7.67" data-rvslg="-1.21" data-hpct="0.4710" data-overpct="0.4000">
+      <td><a href="/umpires/jacob-metz/" style="color:var(--accent2);font-weight:800">Jacob Metz</a></td>
+      <td class="num">51</td>
+      <td class="num"><span class="neg"><b>7.67</b> (-1.21)</span></td>
+      <td class="num"><span class="neg"><b>24-27</b> (47.1%)</span></td>
+      <td class="num hide-md">4-6-1 (40.0%)</td>
+      <td><span class="rb under">Pitcher Zone</span> <span class="rb road">Road Lean</span></td>
+    </tr></tbody>
+    </table>
+  </div></div>
+
+  <section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">All Three Sports &middot; Officiating Parity</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Daily Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">NFL, NBA, and Opening Day 2027 MLB projections, props, and officiating splits delivered free by email.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More officiating hubs: <a href="/nfl/referees/" style="color:#E4C878;font-weight:700">NFL Referee Trends</a> &middot; <a href="/nba/referees/" style="color:#E4C878;font-weight:700">NBA Referee Trends</a> &middot; <a href="/tools/strikeout-projections/" style="color:#E4C878;font-weight:700">MLB Strikeout Projections</a></p></section>
+
+  <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Umpire trends are historical sample data, not guarantees. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
+</main>
+<footer id="footer"></footer>
+<script src="/js/app.js"></script>
+<script>
+renderNav("/umpires/"); renderFooter();
+(function(){
+  const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
+  const qEl = document.getElementById("ref-q");
+  if (!tbody) return;
+  let flt = "all", sk = "rvslg", asc = false;
+  function apply() {
+    const q = (qEl ? qEl.value : "").trim().toLowerCase();
+    for (const r of tbody.querySelectorAll("tr")) {
+      let ok = true;
+      if (flt === "over" || flt === "under") ok = r.dataset.zone === flt;
+      else if (flt === "home_ml" || flt === "road_ml") ok = r.dataset.lean === flt;
+      if (ok && q && !r.dataset.search.includes(q)) ok = false;
+      r.classList.toggle("hidden", !ok);
+    }
+  }
+  document.querySelectorAll(".ref-pill[data-rf]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); flt = b.dataset.rf; apply();
+  }));
+  if (qEl) qEl.addEventListener("input", apply);
+  tbl.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.k;
+    if (sk === k) asc = !asc; else { sk = k; asc = th.dataset.dir === "asc"; }
+    const trs = [...tbody.querySelectorAll("tr")];
+    trs.sort((a, b) => {
+      const av = a.dataset[k], bv = b.dataset[k], an = Number(av), bn = Number(bv);
+      if (Number.isFinite(an) && Number.isFinite(bn)) return asc ? an - bn : bn - an;
+      return asc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+    });
+    trs.forEach(tr => tbody.appendChild(tr));
+  }));
+})();
+</script>
+</body>
+</html>

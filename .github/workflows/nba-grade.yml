@@ -87,6 +87,8 @@ jobs:
       - name: Matchup pages
         run: |
           if [ "${{ github.event.inputs.wave }}" = "true" ]; then node scripts/render-nba-matchup-pages.js "${{ steps.g.outputs.date }}"; else
+          node scripts/build-nba-referees.js || true
+          node scripts/build-nba-referees-page.js || true
           node scripts/render-nba-matchup-pages.js $(for k in 1 2 3; do TZ=America/New_York date -d "-$k day" +%F; done); fi
           node scripts/build-nba-daily-pages.js "$(TZ=America/New_York date +%F)" "$(TZ=America/New_York date -d '-1 day' +%F)" || node scripts/build-nba-daily-pages.js
           node scripts/build-game-archives.js nba
