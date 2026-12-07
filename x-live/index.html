@@ -272,13 +272,19 @@ renderNav("/"); renderFooter();
   }
 
   function makeReply(lead, urlPath, date) {
-    let full = urlPath;
+    const raw = String(urlPath || "");
+    const isNfl = /^\/nfl\b/i.test(raw) || /\/nfl\//i.test(raw);
+    const isNba = /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw);
+    const boardPath = isNfl ? "/nfl/scoreboard/" : isNba ? "/nba/scoreboard/" : "/scoreboard/";
+    const sportLabel = isNfl ? "NFL" : isNba ? "NBA" : "MLB";
+    let full = "https://ndhorizon.com" + boardPath + "#signup";
     try {
-      const u = new URL(urlPath, "https://ndhorizon.com");
+      const u = new URL(boardPath, "https://ndhorizon.com");
       if (/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) u.searchParams.set("d", date.slice(5, 7) + date.slice(8, 10));
+      u.hash = "signup";
       full = u.toString();
     } catch (e) {}
-    return lead + "\n" + full.replace(/^https?:\/\//, "");
+    return "Get the free " + sportLabel + " card by email and live scoreboard:\n" + full.replace(/^https?:\/\//, "");
   }
 
   let ALL_ITEMS = [];

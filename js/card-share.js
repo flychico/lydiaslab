@@ -481,11 +481,16 @@
   }
 
   function buildReplyLink(d) {
-    const raw = d.matchupUrl || window.location.href;
+    const raw = String((d && d.matchupUrl) || window.location.pathname || "/");
+    const sport = String((d && d.sport) || "").toLowerCase();
+    let boardPath = "/scoreboard/";
+    if (sport === "nfl" || /^\/nfl\b/i.test(raw) || /\/nfl\//i.test(raw)) boardPath = "/nfl/scoreboard/";
+    else if (sport === "nba" || /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw)) boardPath = "/nba/scoreboard/";
     let u;
-    try { u = new URL(raw, window.location.origin); } catch (e) { return raw; }
-    const dt = String(d.date || "");
+    try { u = new URL(boardPath, "https://ndhorizon.com"); } catch (e) { return "https://ndhorizon.com" + boardPath + "#signup"; }
+    const dt = String((d && d.date) || "");
     if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) u.searchParams.set("d", dt.slice(5, 7) + dt.slice(8, 10));
+    u.hash = "signup";
     return u.toString();
   }
 

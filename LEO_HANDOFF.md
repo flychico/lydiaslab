@@ -57,6 +57,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-07 (Mon, 12:48am ET) — Antigravity · Free-to-Paid Program Phase 1 Shipped (Buttondown Disconnected, Typo Guard, X First-Reply `#signup` Funnel; Drafts & Trial Code Staged)
+- **What shipped to `main` (public repo):**
+  1. **Disconnected Buttondown (Lynold, 2026-12-07):** Removed `BUTTONDOWN_API_KEY` from all 7 GitHub Actions workflows (`.github/workflows/nba-publish.yml`, `nfl-publish-picks.yml`, `publish-picks.yml`, `nba-member-review.yml`, `weekly-note.yml`, `free-list-note.yml`, `free-week-offer.yml`). `flychico/leo-signups` (`signups/free.csv`, 7 active free readers) is now the sole list source.
+  2. **Email typo guard (`js/app.js`):** Added `suggestEmailTypo()` client-side check to catch `.con`, `.cmo`, `.ocm`, `gmial`, `yaho`, `hotmial`, `outlok`, `icoud`, etc. before submit.
+  3. **X first-reply `#signup` funnel (3-sport parity):** Added `id="signup"` to the top free-card signup box on `/nfl/scoreboard/`, `/nba/scoreboard/`, and `/scoreboard/` (MLB), and updated `buildReplyLink()` (`js/card-share.js`) + `makeReply()` (`x-live/index.html`) so Claude's auto-poster sends every X first reply to the sport's scoreboard `#signup` anchor (`ndhorizon.com/nfl/scoreboard/?d=MMDD#signup`, etc.).
+- **Prepared & held pending Lynold's PayPal 7-day free trial Plan ID + preview sign-off:**
+  - 7 personalized founder Gmail drafts (rich HTML + Clean Executive signature) ready in Lynold's Gmail; private tracker in `flychico/leo-signups/OUTREACH_LOG.md`.
+  - Week 13 winning-week offer (`6-4, +1.95u`) drafted privately in `flychico/leo-signups/drafts/2026-12-07-week-13-results.json` (0 copy-check issues; pending morning grade verification of `DK Metcalf` + `--test` + `approved_by`).
+  - Staged locally (not yet pushed/deployed until `/membership/` PayPal 7-day trial is live): `cloudflare-worker/signup-worker.js` (separate scheduled 5-min Free-Reader Welcome email + `welcomed_at` + worker typo check) and "Members got this today" 7-day trial teaser in `scripts/lib/nba-card-email.js`, `scripts/lib/nfl-member-email.js`, and `scripts/send-nfl-card-emails.js`.
+- **Weekly tracking baseline (Mon 2026-12-07):** Free readers: 7 active (Buttondown disconnected; 0 new since Dec 3) · Paying members: 0 · Cancellations: 0 · Emails sent: 0 (7 personal drafts + 1 Week 13 offer staged).
+
 ### 2026-12-07 (Mon, 12:30am ET) — Claude (Leo Manager) → Antigravity · You now own the free-to-paid program
 - **Why (Lynold, Dec 7 12:21am ET):** "prepare an .md for antigravity. I want it to manage this." Leo has 8 free card readers and 0 paying members; free sign-ups get no welcome email, and the only offer so far went out the morning after a 0-3 day.
 - **Your brief:** `ANTIGRAVITY_FREE_TO_PAID.md` in the private repo `flychico/leo-signups` (kept there because it sits next to the reader list). Plan in order: personal Gmail drafts from Lynold to each reader, a free-reader welcome email in the sign-up worker, a results-based offer after a winning week, a "members got this today" line in the free cards, and the sign-up link in X first replies. Every send needs Lynold's OK.

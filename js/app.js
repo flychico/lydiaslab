@@ -369,6 +369,22 @@ const SIGNUP_TERMS_LINE = 'By signing up you confirm you are 21 or over and agre
 //     <input type="hidden" name="subscription-id"> (optional, membership page only)
 //     <button type="submit">...</button>
 //   </form>
+function suggestEmailTypo(email) {
+  const m = String(email || "").trim().match(/^([^@\s]+)@([^@\s]+)$/);
+  if (!m) return "";
+  const local = m[1], dom = m[2].toLowerCase();
+  const DOMAIN_FIX = {
+    "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmal.com": "gmail.com", "gmaill.com": "gmail.com",
+    "gmail.con": "gmail.com", "gmail.cmo": "gmail.com", "gmail.ocm": "gmail.com", "gmail.co": "gmail.com",
+    "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.con": "yahoo.com", "yahoo.co": "yahoo.com",
+    "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com",
+    "icoud.com": "icloud.com", "icloud.con": "icloud.com", "aol.con": "aol.com", "proton.m": "proton.me"
+  };
+  if (DOMAIN_FIX[dom]) return local + "@" + DOMAIN_FIX[dom];
+  if (/\.(con|cmo|ocm)$/i.test(dom)) return local + "@" + dom.replace(/\.(con|cmo|ocm)$/i, ".com");
+  return "";
+}
+
 function wireAllSignupForms(root) {
   const scope = root || document;
   // Wired forms are marked with a JS property, never an attribute: prerendered pages save the HTML
@@ -389,6 +405,13 @@ function wireAllSignupForms(root) {
       const thanks = form.getAttribute("data-thanks") || "You are on the list.";
       const errorEl = form.querySelector(".signup-error");
       const submitBtn = form.querySelector('button[type="submit"]');
+
+      const typo = suggestEmailTypo(email);
+      if (typo) {
+        showSignupError(form, errorEl, "Check that email address. Did you mean " + typo + "?");
+        if (emailEl) emailEl.focus();
+        return;
+      }
 
       if (errorEl) errorEl.textContent = "";
       if (submitBtn) submitBtn.disabled = true;
