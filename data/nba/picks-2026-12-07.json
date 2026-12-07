@@ -1,8 +1,8 @@
 {
  "date": "2026-12-07",
- "generated_at": "2026-12-07T22:48:19.016Z",
+ "generated_at": "2026-12-07T23:27:58.091Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-07T22:48:08Z",
+ "injuries_as_of": "2026-12-07T23:27:48Z",
  "data_through": "2026-12-06",
  "games_rated": 336,
  "lean_edge_pts": 4,
@@ -23,14 +23,14 @@
    "neutral": false,
    "venue": "Gainbridge Fieldhouse",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": -3.5,
-    "home_ml": -158,
-    "away_ml": 133,
-    "total": 234.5,
-    "home_spread_odds": -114,
-    "away_spread_odds": -106,
-    "p_home": 0.5879515763247836
+    "provider": "DraftKings",
+    "home_spread": -4.5,
+    "home_ml": -170,
+    "away_ml": 143,
+    "total": 233.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.6047430830039525
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -250,7 +250,7 @@
        "ppg": 28.5,
        "rpg": 12.9,
        "apg": 5.1,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Pelle Larsson",
@@ -301,7 +301,7 @@
      "injuries": [
       {
        "name": "Giannis Antetokounmpo",
-       "status": "day-to-day",
+       "status": "out",
        "detail": "Toe Soreness"
       }
      ]
@@ -452,6 +452,72 @@
      }
     ]
    },
+   "latest": {
+    "captured_at": "2026-12-07T23:27:58.091Z",
+    "p_home": 0.605,
+    "home_margin": 3.7,
+    "home_spread": -4,
+    "missing": {
+     "home": [
+      {
+       "name": "Quenton Jackson",
+       "id": "4592829",
+       "mpg": 20.2,
+       "value": 3.1,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot Fracture"
+      },
+      {
+       "name": "Ben Sheppard",
+       "id": "4433076",
+       "mpg": 12,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      }
+     ],
+     "away": [
+      {
+       "name": "Giannis Antetokounmpo",
+       "id": "3032977",
+       "mpg": 32,
+       "value": 19.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Toe Soreness"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.7,
+      "p_home": 0.605
+     },
+     "elo": {
+      "home_margin": -1.3,
+      "p_home": 0.462
+     },
+     "eff": {
+      "home_margin": 0.4,
+      "p_home": 0.511
+     },
+     "ensemble": {
+      "home_margin": 0.9,
+      "p_home": 0.526,
+      "pick": {
+       "side": "away",
+       "team": "MIA",
+       "p": 0.474,
+       "price": 143,
+       "ok": false,
+       "why": "Value Dog / Lotto (Leo ≤50%, tracked separately)"
+      }
+     }
+    }
+   },
    "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/heat-vs-pacers-prediction-odds-2026-12-07/"
   },
@@ -471,13 +537,13 @@
    "neutral": false,
    "venue": "Scotiabank Arena",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": -6.5,
+    "provider": "DraftKings",
+    "home_spread": -5.5,
     "home_ml": -237,
     "away_ml": 196,
     "total": 207.5,
-    "home_spread_odds": -102,
-    "away_spread_odds": -118,
+    "home_spread_odds": -119,
+    "away_spread_odds": -102,
     "p_home": 0.6754997496437238
    },
    "model_version": "leo-nba-v3",
@@ -609,7 +675,7 @@
       {
        "name": "RJ Barrett",
        "status": "out",
-       "detail": "Not Injury Related"
+       "detail": "Hamstring"
       },
       {
        "name": "Trayce Jackson-Davis",
@@ -857,6 +923,65 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-07T23:27:58.091Z",
+    "p_home": 0.602,
+    "home_margin": 3.6,
+    "home_spread": -4,
+    "missing": {
+     "home": [
+      {
+       "name": "Kawhi Leonard",
+       "id": "6450",
+       "mpg": 26,
+       "value": 9.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Inflammation"
+      },
+      {
+       "name": "RJ Barrett",
+       "id": "4395625",
+       "mpg": 35.3,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring"
+      }
+     ],
+     "away": [
+      {
+       "name": "Coby White",
+       "id": "4395651",
+       "mpg": 25.7,
+       "value": 9.5,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Back Soreness"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.6,
+      "p_home": 0.602
+     },
+     "elo": {
+      "home_margin": 1.2,
+      "p_home": 0.536
+     },
+     "eff": {
+      "home_margin": 1.3,
+      "p_home": 0.539
+     },
+     "ensemble": {
+      "home_margin": 2,
+      "p_home": 0.559,
+      "pick": null
+     }
+    }
+   },
    "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/hornets-vs-raptors-prediction-odds-2026-12-07/"
   },
@@ -876,14 +1001,14 @@
    "neutral": false,
    "venue": "United Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -2.5,
-    "home_ml": -148,
-    "away_ml": 125,
-    "total": 229.5,
-    "home_spread_odds": -116,
-    "away_spread_odds": -104,
-    "p_home": 0.5731497418244406
+    "home_ml": -132,
+    "away_ml": 111,
+    "total": 227.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.5455613883883099
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -971,7 +1096,7 @@
        "ppg": 10.3,
        "rpg": 6.3,
        "apg": 9.2,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Jalen Smith",
@@ -1011,6 +1136,11 @@
       }
      ],
      "injuries": [
+      {
+       "name": "Josh Giddey",
+       "status": "day-to-day",
+       "detail": "Hamstring"
+      },
       {
        "name": "Norman Powell",
        "status": "out",
@@ -1282,6 +1412,90 @@
      "v3": true
     }
    },
+   "latest": {
+    "captured_at": "2026-12-07T23:27:58.091Z",
+    "p_home": 0.632,
+    "home_margin": 4.7,
+    "home_spread": -4.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Norman Powell",
+       "id": "2595516",
+       "mpg": 29.6,
+       "value": 7.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Caleb Wilson",
+       "id": "5095151",
+       "mpg": 30.7,
+       "value": 6.3,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hand"
+      },
+      {
+       "name": "Josh Giddey",
+       "id": "4871145",
+       "mpg": 29.4,
+       "value": 6.2,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Hamstring"
+      }
+     ],
+     "away": [
+      {
+       "name": "Nolan Traore",
+       "id": "5279130",
+       "mpg": 24.2,
+       "value": 5.8,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Moritz Wagner",
+       "id": "3150844",
+       "mpg": 15.9,
+       "value": 3.9,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee Soreness"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 4.7,
+      "p_home": 0.632
+     },
+     "elo": {
+      "home_margin": 3.3,
+      "p_home": 0.594
+     },
+     "eff": {
+      "home_margin": 3.4,
+      "p_home": 0.597
+     },
+     "ensemble": {
+      "home_margin": 3.8,
+      "p_home": 0.608,
+      "pick": {
+       "side": "home",
+       "team": "CHI",
+       "p": 0.608,
+       "price": -132,
+       "ok": true,
+       "why": ""
+      }
+     }
+    }
+   },
    "public_at": "2026-12-07T22:48:19.016Z",
    "url": "/nba/nets-vs-bulls-prediction-odds-2026-12-07/"
   },
@@ -1301,7 +1515,7 @@
    "neutral": false,
    "venue": "Smoothie King Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": 2.5,
     "home_ml": 125,
     "away_ml": -148,
@@ -1734,6 +1948,90 @@
      "why": "",
      "edge": 0.1416,
      "v3": true
+    }
+   },
+   "latest": {
+    "captured_at": "2026-12-07T23:27:58.091Z",
+    "p_home": 0.586,
+    "home_margin": 3,
+    "home_spread": -2.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Dejounte Murray",
+       "id": "3907497",
+       "mpg": 31.4,
+       "value": 4.6,
+       "weight": 1,
+       "status": "out",
+       "detail": "Not Injury Related"
+      },
+      {
+       "name": "Bennedict Mathurin",
+       "id": "4683634",
+       "mpg": 13.6,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Foot"
+      },
+      {
+       "name": "Karlo Matkovic",
+       "id": "4997538",
+       "mpg": 13.5,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "detail": "Achilles Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Stephen Curry",
+       "id": "3975",
+       "mpg": 26.5,
+       "value": 17.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Abdomen"
+      },
+      {
+       "name": "Gary Payton II",
+       "id": "3134903",
+       "mpg": 14.7,
+       "value": 1.2,
+       "weight": 1,
+       "status": "out",
+       "detail": "Knee"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3,
+      "p_home": 0.586
+     },
+     "elo": {
+      "home_margin": 1.3,
+      "p_home": 0.537
+     },
+     "eff": {
+      "home_margin": 1.7,
+      "p_home": 0.55
+     },
+     "ensemble": {
+      "home_margin": 2,
+      "p_home": 0.557,
+      "pick": {
+       "side": "home",
+       "team": "NO",
+       "p": 0.557,
+       "price": 125,
+       "ok": true,
+       "why": ""
+      }
+     }
     }
    },
    "public_at": "2026-12-07T22:48:19.016Z",
