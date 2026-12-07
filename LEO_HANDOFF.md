@@ -56,6 +56,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 10:55pm ET) — Antigravity · Cross-Sport Marquee Breakdowns Strip (NFL, NBA, MLB) & NBA Scoreboard Controls Parity
+- **Why (Lynold, 2026-12-06 7:45pm PT):** Shared screenshot of `/nfl/scoreboard/` showing the gold `Marquee Breakdowns` 3-card strip and controls bar, noting NBA and MLB did not have it. Also caught stale hardcoded `"Official Call: CIN -7"` lingering in the static Week 13 marquee strips on `/nfl/scoreboard/` and `/nfl/previews/` (Rule 7 auto-fix).
+- **What shipped:**
+  1. **NBA Scoreboard (`nba/scoreboard/index.html`):**
+     - Added dynamic gold **`MARQUEE BREAKDOWNS`** 3-card strip (`#marquee-strip`) above `.score-controls`, auto-ranking the top 3 marquee matchups for any selected Leo card date (prioritizing Official Moneyline Picks, Value Dogs, Official Prop Calls, Heavy-Juice Fades, and Leo vs. market spread splits) with one-line hooks linking straight to each matchup page.
+     - Brought `.score-controls` into 100% parity with NFL & MLB by adding **`Today`**, **`Refresh`**, and **`All / Pregame / Live / Final`** filter controls (working across Leo cards, live polling, live prop updates, and schedule-only days).
+     - Added **Heavy-Juice Fades** badges & live-tracked prop boxes directly onto NBA scoreboard cards (while keeping the `Official Prop Calls` KPI & tally bar scoped strictly to Official Prop Calls).
+  2. **MLB Scoreboard (`scoreboard/index.html`):**
+     - Added matching dynamic gold **`MARQUEE BREAKDOWNS`** 3-card strip (`#marquee-strip`) above `.score-controls`, auto-ranking top MLB matchups for any selected date (Official Calls, Postseason clashes, Value Watch, Leo vs. market flips, Lab Ratings, and named starter duels) linking directly to each MLB matchup page.
+  3. **NFL Scoreboard & Previews (`nfl/scoreboard/index.html`, `nfl/previews/index.html`):**
+     - Replaced both static hardcoded Week 13 strips (which still displayed removed `Official Call: CIN -7`) with dynamic `renderMarquee()` renderers powered by live `NFL_CALLS.calls(leo)`, Official TD/WR Calls, Referee Tailwind/Headwind alignments, and `spotlights.json`. Automatically stays accurate across all future weeks and playoffs.
+  4. **Prerendered & Verified:** Re-ran `scripts/prerender-hubs.js` for `/nfl/scoreboard/`, `/nfl/previews/`, `/nba/scoreboard/`. Verified all 4 pages in Playwright on desktop (`1280×900`) and mobile (`390×844`) with `0` JS errors, `0px` horizontal overflow, `0` stale `CIN -7` text, and live marquee cards rendering across NFL, NBA, and MLB (both World Series and 15-game regular season slates).
+
 ### 2026-12-06 (Sun, 10:25pm ET) — Antigravity · Live Prop Tracker Parity (NFL TDs/WRs/Fades), Official Bets on All Matchup Pages (NBA + NFL), & High-Contrast Referee Banners
 - **Why (Lynold, 2026-12-06 7:15pm PT):** Requested (1) live prop tracker on NFL prop pages matching `/nba/tools/player-props/`, (2) all official bets shown directly on matchup pages, and (3) NFL referee calls made much more noticeable.
 - **What shipped:**
