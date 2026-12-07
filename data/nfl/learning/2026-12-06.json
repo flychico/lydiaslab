@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-07T04:23:16.969Z",
+  "generated_at": "2026-12-07T10:49:02.912Z",
   "through": "2026-12-06",
   "slates": 40,
-  "graded_rows": 4432,
+  "graded_rows": 4463,
   "markets": [
     {
       "market": "QB_PASS_YARDS",
       "label": "QB passing",
-      "n": 335,
+      "n": 337,
       "rate_unit": "yards per attempt",
       "volume_unit": "attempts",
       "projection": {
-        "mae": 64.52,
-        "bias": 6.45
+        "mae": 64.66,
+        "bias": 6.81
       },
       "rate": {
         "projected": 7.18,
@@ -21,20 +21,20 @@
         "mae": 1.65
       },
       "volume": {
-        "projected": 31.53,
-        "actual": 31.34,
-        "bias": -0.19,
+        "projected": 31.49,
+        "actual": 31.36,
+        "bias": -0.14,
         "mae": 7.22
       },
       "attribution": {
-        "rate_yards": 46,
-        "volume_yards": 51.98,
+        "rate_yards": 46.13,
+        "volume_yards": 52.01,
         "dominant": "volume"
       },
       "opponent_adjustment": {
         "mean": 1,
-        "mae_with": 64.52,
-        "mae_without": 63.12,
+        "mae_with": 64.66,
+        "mae_without": 63.28,
         "helps": false
       },
       "by_sample": [
@@ -50,54 +50,54 @@
         },
         {
           "bucket": "3-4 games",
-          "n": 74,
-          "mae": 70
+          "n": 75,
+          "mae": 71.16
         },
         {
           "bucket": "5+ games",
-          "n": 171,
-          "mae": 62.16
+          "n": 172,
+          "mae": 61.92
         }
       ],
       "vs_line": {
         "beat": 118,
-        "compared": 331,
-        "beat_pct": 35.65,
-        "our_mae": 64,
-        "line_mae": 57.31
+        "compared": 333,
+        "beat_pct": 35.44,
+        "our_mae": 64.15,
+        "line_mae": 57.4
       }
     },
     {
       "market": "RB_RUSH_YARDS",
       "label": "RB rushing",
-      "n": 624,
+      "n": 628,
       "rate_unit": "yards per carry",
       "volume_unit": "carries",
       "projection": {
-        "mae": 25.34,
-        "bias": -1.32
+        "mae": 25.3,
+        "bias": -1.42
       },
       "rate": {
         "projected": 4.29,
-        "actual": 3.95,
-        "bias": -0.35,
-        "mae": 1.53
+        "actual": 3.94,
+        "bias": -0.36,
+        "mae": 1.54
       },
       "volume": {
-        "projected": 10.75,
-        "actual": 11.31,
-        "bias": 0.55,
-        "mae": 4.06
+        "projected": 10.76,
+        "actual": 11.29,
+        "bias": 0.53,
+        "mae": 4.07
       },
       "attribution": {
         "rate_yards": 14.56,
-        "volume_yards": 17.46,
+        "volume_yards": 17.47,
         "dominant": "volume"
       },
       "opponent_adjustment": {
         "mean": 1,
-        "mae_with": 25.34,
-        "mae_without": 25.16,
+        "mae_with": 25.3,
+        "mae_without": 25.13,
         "helps": false
       },
       "by_sample": [
@@ -118,49 +118,49 @@
         },
         {
           "bucket": "5+ games",
-          "n": 317,
-          "mae": 27.52
+          "n": 321,
+          "mae": 27.41
         }
       ],
       "vs_line": {
-        "beat": 243,
-        "compared": 586,
-        "beat_pct": 41.47,
-        "our_mae": 25.76,
-        "line_mae": 22.1
+        "beat": 246,
+        "compared": 590,
+        "beat_pct": 41.69,
+        "our_mae": 25.71,
+        "line_mae": 22.11
       }
     },
     {
       "market": "WR_REC_YARDS",
       "label": "WR receiving",
-      "n": 954,
+      "n": 960,
       "rate_unit": "yards per target",
       "volume_unit": "targets",
       "projection": {
         "mae": 27.68,
-        "bias": 0.94
+        "bias": 0.88
       },
       "rate": {
         "projected": 7.87,
-        "actual": 8.22,
-        "bias": 0.35,
-        "mae": 4.48
+        "actual": 8.23,
+        "bias": 0.36,
+        "mae": 4.5
       },
       "volume": {
         "projected": 5.39,
         "actual": 5.71,
-        "bias": 0.33,
-        "mae": 2.3
+        "bias": 0.32,
+        "mae": 2.29
       },
       "attribution": {
-        "rate_yards": 21.74,
-        "volume_yards": 18.45,
+        "rate_yards": 21.75,
+        "volume_yards": 18.41,
         "dominant": "rate"
       },
       "opponent_adjustment": {
         "mean": 1,
         "mae_with": 27.68,
-        "mae_without": 27.71,
+        "mae_without": 27.7,
         "helps": true
       },
       "by_sample": [
@@ -181,16 +181,16 @@
         },
         {
           "bucket": "5+ games",
-          "n": 506,
+          "n": 512,
           "mae": 26.91
         }
       ],
       "vs_line": {
-        "beat": 401,
-        "compared": 886,
-        "beat_pct": 45.26,
-        "our_mae": 28.44,
-        "line_mae": 26.58
+        "beat": 404,
+        "compared": 892,
+        "beat_pct": 45.29,
+        "our_mae": 28.43,
+        "line_mae": 26.6
       }
     }
   ],
@@ -198,12 +198,12 @@
     {
       "market": "QB passing",
       "title": "Where the error lives",
-      "read": "Volume is the larger source of error (51.98 yds from volume vs 46 from rate). Fix the volume model first; tuning the other half cannot recover this."
+      "read": "Volume is the larger source of error (52.01 yds from volume vs 46.13 from rate). Fix the volume model first; tuning the other half cannot recover this."
     },
     {
       "market": "QB passing",
       "title": "Volume bias",
-      "read": "We OVER-project attempts by 0.19 per player (projected 31.53, actual 31.34)."
+      "read": "We OVER-project attempts by 0.14 per player (projected 31.49, actual 31.36)."
     },
     {
       "market": "QB passing",
@@ -213,57 +213,57 @@
     {
       "market": "QB passing",
       "title": "Opponent adjustment is costing accuracy",
-      "read": "Error with the adjustment 64.52, without it 63.12. Removing it would be more accurate on this sample."
+      "read": "Error with the adjustment 64.66, without it 63.28. Removing it would be more accurate on this sample."
     },
     {
       "market": "QB passing",
       "title": "Against the closing line",
-      "read": "Beat the line on 118/331 (35.65%). Our MAE 64 vs the line's 57.31. The book is the better projection."
+      "read": "Beat the line on 118/333 (35.44%). Our MAE 64.15 vs the line's 57.4. The book is the better projection."
     },
     {
       "market": "RB rushing",
       "title": "Where the error lives",
-      "read": "Volume is the larger source of error (17.46 yds from volume vs 14.56 from rate). Fix the volume model first; tuning the other half cannot recover this."
+      "read": "Volume is the larger source of error (17.47 yds from volume vs 14.56 from rate). Fix the volume model first; tuning the other half cannot recover this."
     },
     {
       "market": "RB rushing",
       "title": "Volume bias",
-      "read": "We under-project carries by 0.55 per player (projected 10.75, actual 11.31)."
+      "read": "We under-project carries by 0.53 per player (projected 10.76, actual 11.29)."
     },
     {
       "market": "RB rushing",
       "title": "Rate bias",
-      "read": "yards per carry is over-projected by 0.35 (projected 4.29, actual 3.95)."
+      "read": "yards per carry is over-projected by 0.36 (projected 4.29, actual 3.94)."
     },
     {
       "market": "RB rushing",
       "title": "Opponent adjustment is costing accuracy",
-      "read": "Error with the adjustment 25.34, without it 25.16. Removing it would be more accurate on this sample."
+      "read": "Error with the adjustment 25.3, without it 25.13. Removing it would be more accurate on this sample."
     },
     {
       "market": "RB rushing",
       "title": "Against the closing line",
-      "read": "Beat the line on 243/586 (41.47%). Our MAE 25.76 vs the line's 22.1. The book is the better projection."
+      "read": "Beat the line on 246/590 (41.69%). Our MAE 25.71 vs the line's 22.11. The book is the better projection."
     },
     {
       "market": "WR receiving",
       "title": "Where the error lives",
-      "read": "Rate is the larger source of error (18.45 yds from volume vs 21.74 from rate). Fix the rate model first; tuning the other half cannot recover this."
+      "read": "Rate is the larger source of error (18.41 yds from volume vs 21.75 from rate). Fix the rate model first; tuning the other half cannot recover this."
     },
     {
       "market": "WR receiving",
       "title": "Volume bias",
-      "read": "We under-project targets by 0.33 per player (projected 5.39, actual 5.71)."
+      "read": "We under-project targets by 0.32 per player (projected 5.39, actual 5.71)."
     },
     {
       "market": "WR receiving",
       "title": "Rate bias",
-      "read": "yards per target is under-projected by 0.35 (projected 7.87, actual 8.22)."
+      "read": "yards per target is under-projected by 0.36 (projected 7.87, actual 8.23)."
     },
     {
       "market": "WR receiving",
       "title": "Against the closing line",
-      "read": "Beat the line on 401/886 (45.26%). Our MAE 28.44 vs the line's 26.58. The book is the better projection."
+      "read": "Beat the line on 404/892 (45.29%). Our MAE 28.43 vs the line's 26.6. The book is the better projection."
     }
   ]
 }
