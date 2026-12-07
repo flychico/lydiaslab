@@ -490,6 +490,8 @@
     try { u = new URL(boardPath, "https://ndhorizon.com"); } catch (e) { return "https://ndhorizon.com" + boardPath + "#signup"; }
     const dt = String((d && d.date) || "");
     if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) u.searchParams.set("d", dt.slice(5, 7) + dt.slice(8, 10));
+    // c=2: scoreboards share the dated night card from Dec 7; a new address makes X fetch it fresh (Lynold, 2026-12-07).
+    u.searchParams.set("c", "2");
     u.hash = "signup";
     return u.toString();
   }

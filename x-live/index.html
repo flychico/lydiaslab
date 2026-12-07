@@ -281,6 +281,9 @@ renderNav("/"); renderFooter();
     try {
       const u = new URL(boardPath, "https://ndhorizon.com");
       if (/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) u.searchParams.set("d", date.slice(5, 7) + date.slice(8, 10));
+      // c=2: the scoreboards share the dated night card from Dec 7 (e0b5e62e6); a new address makes X fetch it
+      // fresh instead of the plain Leo card it saved for the old ?d= links (Lynold, 2026-12-07).
+      u.searchParams.set("c", "2");
       u.hash = "signup";
       full = u.toString();
     } catch (e) {}
