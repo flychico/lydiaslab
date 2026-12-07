@@ -429,7 +429,7 @@ async function sendFreeWelcome(env, row, token) {
     <tr><td style="padding:24px 22px 18px;font-family:${SANS}">
       <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A5D14">Welcome to Leo</div>
       <div style="font-family:${SERIF};font-size:30px;line-height:1.08;font-weight:600;color:#2A2620;margin:8px 0 10px">What arrives in your inbox and when</div>
-      <div style="font-size:15px;line-height:1.55;color:#675D4F">${esc(hi)} Thanks for joining Leo. Every number is frozen before the game and graded in public after it, wins and losses alike.</div>
+      <div style="font-size:15px;line-height:1.55;color:#675D4F">${esc(hi)} thanks for joining Leo. Every call is set before the game and graded in public after it, wins and losses alike.</div>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
