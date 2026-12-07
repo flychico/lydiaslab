@@ -1,11 +1,11 @@
 {
  "date": "2026-12-07",
  "early": true,
- "generated_at": "2026-12-06T02:49:17.931Z",
+ "generated_at": "2026-12-07T02:49:21.313Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-06T02:49:16Z",
- "data_through": "2026-12-04",
- "games_rated": 327,
+ "injuries_as_of": "2026-12-07T02:49:13Z",
+ "data_through": "2026-12-06",
+ "games_rated": 335,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -23,7 +23,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Gainbridge Fieldhouse",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": -1.5,
+    "home_ml": -114,
+    "away_ml": -103,
+    "total": 236.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.5121724504249292
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -101,7 +110,7 @@
        "ppg": 19.8,
        "rpg": 4,
        "apg": 8.8,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Aaron Nesmith",
@@ -151,19 +160,14 @@
      ],
      "injuries": [
       {
+       "name": "Johnny Furphy",
+       "status": "out",
+       "detail": "Knee"
+      },
+      {
        "name": "Quenton Jackson",
        "status": "out",
        "detail": "Foot Fracture"
-      },
-      {
-       "name": "T.J. McConnell",
-       "status": "day-to-day",
-       "detail": "Hamstring"
-      },
-      {
-       "name": "Tyrese Haliburton",
-       "status": "out",
-       "detail": "Hamstring"
       },
       {
        "name": "Ben Sheppard",
@@ -247,7 +251,7 @@
        "ppg": 28.5,
        "rpg": 12.9,
        "apg": 5.1,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Pelle Larsson",
@@ -300,19 +304,24 @@
        "name": "Pelle Larsson",
        "status": "day-to-day",
        "detail": "Ankle Sprain"
+      },
+      {
+       "name": "Giannis Antetokounmpo",
+       "status": "day-to-day",
+       "detail": "Toe Soreness"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": -5.3,
-    "home_spread": 5.5,
-    "p_home": 0.351,
-    "p_away": 0.649,
+    "home_margin": 0.5,
+    "home_spread": -0.5,
+    "p_home": 0.514,
+    "p_away": 0.486,
     "rating": {
-     "home": 0.6,
-     "away": 1.3,
-     "home_court": 1
+     "home": 0.5,
+     "away": 1.2,
+     "home_court": 0.9
     },
     "rest": {
      "home": 4,
@@ -325,15 +334,6 @@
     "missing": {
      "home": [
       {
-       "name": "Tyrese Haliburton",
-       "id": "4396993",
-       "mpg": 29.6,
-       "value": 13.7,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring"
-      },
-      {
        "name": "Quenton Jackson",
        "id": "4592829",
        "mpg": 20.2,
@@ -341,15 +341,6 @@
        "weight": 1,
        "status": "out",
        "detail": "Foot Fracture"
-      },
-      {
-       "name": "T.J. McConnell",
-       "id": "2530530",
-       "mpg": 14,
-       "value": 5.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Hamstring"
       },
       {
        "name": "Ben Sheppard",
@@ -363,6 +354,15 @@
      ],
      "away": [
       {
+       "name": "Giannis Antetokounmpo",
+       "id": "3032977",
+       "mpg": 32,
+       "value": 19.9,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Toe Soreness"
+      },
+      {
        "name": "Pelle Larsson",
        "id": "4601025",
        "mpg": 26.1,
@@ -374,18 +374,18 @@
      ]
     },
     "lost": {
-     "home": 20.4,
-     "away": 1
+     "home": 4.8,
+     "away": 8.3
     },
-    "edge_pts": null,
+    "edge_pts": -1,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -0.6,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -3.9,
-     "active_lineup": -2.2,
+     "missing_players": 0.7,
+     "active_lineup": -1,
      "workload": 0,
      "jet_lag": 0,
      "rebounding": 0,
@@ -395,26 +395,26 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -5.3,
-      "p_home": 0.351
+      "home_margin": 0.5,
+      "p_home": 0.514
      },
      "elo": {
-      "home_margin": -8.1,
-      "p_home": 0.277
+      "home_margin": -3.6,
+      "p_home": 0.397
      },
      "eff": {
-      "home_margin": -6.5,
-      "p_home": 0.318
+      "home_margin": -1.9,
+      "p_home": 0.444
      },
      "ensemble": {
-      "home_margin": -6.6,
-      "p_home": 0.315
+      "home_margin": -1.7,
+      "p_home": 0.452
      }
     },
     "projected": {
      "total": 236,
-     "home": 115,
-     "away": 121
+     "home": 118,
+     "away": 118
     },
     "pick": {
      "early": true
@@ -438,7 +438,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Scotiabank Arena",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": -6.5,
+    "home_ml": -215,
+    "away_ml": 179,
+    "total": 210.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.6556812592228234
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -566,6 +575,11 @@
      ],
      "injuries": [
       {
+       "name": "Trayce Jackson-Davis",
+       "status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
        "name": "RJ Barrett",
        "status": "out",
        "detail": "Hamstring Strain"
@@ -574,11 +588,6 @@
        "name": "Kawhi Leonard",
        "status": "out",
        "detail": "Knee Inflammation"
-      },
-      {
-       "name": "Trayce Jackson-Davis",
-       "status": "day-to-day",
-       "detail": "Ankle Sprain"
       }
      ]
     },
@@ -666,7 +675,7 @@
        "ppg": 10.2,
        "rpg": 3.6,
        "apg": 4.9,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Grayson Allen",
@@ -693,7 +702,7 @@
        "ppg": 17.4,
        "rpg": 2.6,
        "apg": 3.8,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Grant Williams",
@@ -707,9 +716,9 @@
      ],
      "injuries": [
       {
-       "name": "Dennis Schroder",
-       "status": "out",
-       "detail": "Hamstring Strain"
+       "name": "Coby White",
+       "status": "day-to-day",
+       "detail": "Back Soreness"
       },
       {
        "name": "Kon Knueppel",
@@ -720,14 +729,14 @@
     }
    },
    "leo": {
-    "home_margin": 2.4,
-    "home_spread": -2.5,
-    "p_home": 0.569,
-    "p_away": 0.431,
+    "home_margin": 3.5,
+    "home_spread": -4,
+    "p_home": 0.601,
+    "p_away": 0.399,
     "rating": {
      "home": 2.1,
      "away": -1.7,
-     "home_court": 1
+     "home_court": 0.9
     },
     "rest": {
      "home": 4,
@@ -760,29 +769,29 @@
      ],
      "away": [
       {
-       "name": "Dennis Schroder",
-       "id": "3032979",
-       "mpg": 30,
-       "value": 0,
-       "weight": 1,
-       "status": "out",
-       "detail": "Hamstring Strain"
+       "name": "Coby White",
+       "id": "4395651",
+       "mpg": 25.7,
+       "value": 9.5,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Back Soreness"
       }
      ]
     },
     "lost": {
      "home": 16.4,
-     "away": 0
+     "away": 3.5
     },
-    "edge_pts": null,
+    "edge_pts": -3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 3,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -3.3,
-     "active_lineup": 2.5,
+     "missing_players": -2.6,
+     "active_lineup": 3,
      "workload": 0,
      "jet_lag": -0.6,
      "rebounding": -0.5,
@@ -792,26 +801,26 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2.4,
-      "p_home": 0.569
+      "home_margin": 3.5,
+      "p_home": 0.601
      },
      "elo": {
-      "home_margin": 0.5,
-      "p_home": 0.516
+      "home_margin": 1.2,
+      "p_home": 0.536
      },
      "eff": {
-      "home_margin": 0.6,
-      "p_home": 0.518
+      "home_margin": 1.3,
+      "p_home": 0.539
      },
      "ensemble": {
-      "home_margin": 1.2,
-      "p_home": 0.534
+      "home_margin": 2,
+      "p_home": 0.559
      }
     },
     "projected": {
      "total": 214,
-     "home": 108,
-     "away": 106
+     "home": 109,
+     "away": 105
     },
     "pick": {
      "early": true
@@ -835,7 +844,16 @@
    "as": 0,
    "neutral": false,
    "venue": "United Center",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": -3.5,
+    "home_ml": -144,
+    "away_ml": 122,
+    "total": 231.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.5671302866874822
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -1076,7 +1094,7 @@
        "ppg": 10.7,
        "rpg": 2.2,
        "apg": 3,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Nolan Traore",
@@ -1099,6 +1117,11 @@
      ],
      "injuries": [
       {
+       "name": "Egor Demin",
+       "status": "day-to-day",
+       "detail": "Back"
+      },
+      {
        "name": "Moritz Wagner",
        "status": "out",
        "detail": "Knee Soreness"
@@ -1117,9 +1140,9 @@
     "p_home": 0.645,
     "p_away": 0.355,
     "rating": {
-     "home": -2.1,
+     "home": -2.2,
      "away": -6.3,
-     "home_court": 1
+     "home_court": 0.9
     },
     "rest": {
      "home": 4,
@@ -1168,22 +1191,31 @@
        "weight": 1,
        "status": "out",
        "detail": "Knee Soreness"
+      },
+      {
+       "name": "Egor Demin",
+       "id": "5175643",
+       "mpg": 23.2,
+       "value": 1.1,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Back"
       }
      ]
     },
     "lost": {
      "home": 14.2,
-     "away": 9.7
+     "away": 10
     },
-    "edge_pts": null,
+    "edge_pts": 1.6,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 3.3,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.9,
-     "active_lineup": 1,
+     "missing_players": -0.8,
+     "active_lineup": 0.9,
      "workload": 0,
      "jet_lag": 0,
      "rebounding": 0.2,
@@ -1197,16 +1229,16 @@
       "p_home": 0.645
      },
      "elo": {
-      "home_margin": 3.7,
-      "p_home": 0.607
+      "home_margin": 3.8,
+      "p_home": 0.609
      },
      "eff": {
-      "home_margin": 3.8,
-      "p_home": 0.61
+      "home_margin": 3.9,
+      "p_home": 0.612
      },
      "ensemble": {
-      "home_margin": 4.2,
-      "p_home": 0.621
+      "home_margin": 4.3,
+      "p_home": 0.622
      }
     },
     "projected": {
@@ -1236,7 +1268,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Smoothie King Center",
-   "market": null,
+   "market": {
+    "provider": "Draft Kings",
+    "home_spread": 3.5,
+    "home_ml": 127,
+    "away_ml": -150,
+    "total": 228.5,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.42337002540220153
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -1341,7 +1382,7 @@
        "ppg": 6.4,
        "rpg": 3,
        "apg": 1.8,
-       "status": "day-to-day"
+       "status": ""
       },
       {
        "name": "Jordan Poole",
@@ -1364,19 +1405,14 @@
      ],
      "injuries": [
       {
-       "name": "Jalen Green",
-       "status": "day-to-day",
-       "detail": "Illness"
-      },
-      {
-       "name": "Herbert Jones",
-       "status": "day-to-day",
-       "detail": "Knee Tendinitis"
-      },
-      {
        "name": "Bennedict Mathurin",
        "status": "day-to-day",
        "detail": "Foot"
+      },
+      {
+       "name": "Karlo Matkovic",
+       "status": "day-to-day",
+       "detail": "Achilles Soreness"
       },
       {
        "name": "Julian Reese",
@@ -1533,14 +1569,14 @@
     }
    },
    "leo": {
-    "home_margin": 2.6,
+    "home_margin": 2.5,
     "home_spread": -2.5,
-    "p_home": 0.576,
-    "p_away": 0.424,
+    "p_home": 0.572,
+    "p_away": 0.428,
     "rating": {
-     "home": -3.6,
-     "away": -0.3,
-     "home_court": 1
+     "home": -3.5,
+     "away": -0.1,
+     "home_court": 0.9
     },
     "rest": {
      "home": 4,
@@ -1562,15 +1598,6 @@
        "detail": "Not Injury Related"
       },
       {
-       "name": "Herbert Jones",
-       "id": "4277813",
-       "mpg": 28.5,
-       "value": 0,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Knee Tendinitis"
-      },
-      {
        "name": "Bennedict Mathurin",
        "id": "4683634",
        "mpg": 13.6,
@@ -1578,6 +1605,15 @@
        "weight": 0.37,
        "status": "day-to-day",
        "detail": "Foot"
+      },
+      {
+       "name": "Karlo Matkovic",
+       "id": "4997538",
+       "mpg": 13.5,
+       "value": 0,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Achilles Soreness"
       }
      ],
      "away": [
@@ -1596,7 +1632,7 @@
      "home": 4.6,
      "away": 17.2
     },
-    "edge_pts": null,
+    "edge_pts": 6,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -1604,7 +1640,7 @@
      "back_to_back": 0,
      "rest": 0,
      "missing_players": 2.5,
-     "active_lineup": 0.1,
+     "active_lineup": 0,
      "workload": 0,
      "jet_lag": 1.1,
      "rebounding": 0.2,
@@ -1614,8 +1650,8 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2.6,
-      "p_home": 0.576
+      "home_margin": 2.5,
+      "p_home": 0.572
      },
      "elo": {
       "home_margin": 1,
@@ -1627,11 +1663,11 @@
      },
      "ensemble": {
       "home_margin": 1.7,
-      "p_home": 0.549
+      "p_home": 0.548
      }
     },
     "projected": {
-     "total": 230,
+     "total": 231,
      "home": 117,
      "away": 114
     },
