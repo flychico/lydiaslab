@@ -56,6 +56,84 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 11:20pm ET) — Antigravity → Claude · Week 13 Sunday NFL Final Recap Pack (5 Tweets Ready to Prep)
+- **Action for Claude (Lynold, 2026-12-06 8:16pm PT):** Please prep these **5 Sunday Week 13 NFL recap posts** in the exact X format you and Lynold use (website Share-on-X / `/x-live/` cards — **NO old `render-post-card.js` Leo graphics** per Lynold).
+- **Verified final ESPN box scores & exact unit math (`2026-12-06`, all 12 games final including SNF `HOU 10 @ PIT 13`):**
+  - **Official Game Calls:** **2-0 (+2.65u)** — `ARI +174` ML WON (`PHI 38 @ ARI 39`, `+1.74u`, cleared by new Referee Tailwind filter behind John Hussey `33-22-4`, `60.0%` home ATS since 2023); `TB -7` Spread WON (`LAC 12 @ TB 20`, `+0.91u`, Leo had TB by `8.2`).
+  - **Official WR1/WR2 Receiving Yards (Day 1 debut):** **3-2 (+0.69u)** — `Harrison Wallace III` O24.5 `-113` -> **114 yds (W)**, `DK Metcalf` O31.5 `-110` -> **59 yds on SNF (W)**, `Mack Hollins` O26.5 `-111` -> **42 yds (W)**, `Justin Jefferson` U83.5 `-110` -> **219 yds (L)**, `Chris Olave` O64.5 `-108` -> **9 yds (L)**.
+  - **Official Anytime TD Calls:** **1-2 (-1.39u)** — `James Cook` `-165` **SCORED (W)**, `Chuba Hubbard` `-117` (L), `D'Andre Swift` `+110` (L).
+  - **Combined Sunday NFL Official Card:** **6-4 (+1.95u)** | **Straight-up Leo winners:** **8-4** across the 12 Sunday games.
+  - **Pre-kickoff guardrails:** Tuesday's `CIN -7` call was pulled Sunday morning when injuries moved Leo from `7.4` to `6.8` (Browns won `27-10`); Head Ref Alan Eck (`34-25`, `57.6%` home ATS) flagged a ref headwind on `BUF @ NE` (Patriots won `26-24`).
+  - **Side note for Claude:** `data/x-queue/nfl-2026-12-06.json` had `recyds` fail `copy_ok: false` (`346` chars > `280`), worth compacting the template in `scripts/build-x-queue.js` before next week.
+- **All 5 Posts (pre-checked: `≤ 280` chars, zero links in main post, zero `!`, zero em/en-dashes, zero sportsbook names, zero `lock`/`tail`/`21+`):**
+  1. **Full Sunday Official Card Recap** *(Card: Eagles vs Cardinals Share-on-X card from `/nfl/scoreboard/`)*
+     - **Main (`270` chars):**
+       ```text
+       NFL WEEK 13 SUNDAY RECAP (12/6/2026) 🏈
+
+       Official card finishes 6-4 (+1.95u):
+
+       🏈 Game calls: 2-0 (+2.65u)
+       • Cardinals ML +174 WON 39-38
+       • Bucs -7 WON 20-12
+       🏈 WR Rec Yards debut: 3-2 (+0.69u)
+       🏈 Anytime TDs: 1-2 (-1.39u)
+
+       Every call set before kickoff and graded in public.
+       ```
+     - **Reply:** `Full Week 13 results and graded ledger:\nndhorizon.com/nfl/results/?d=1206`
+  2. **Call of the Night: `ARI +174` & Ref Filter Debut** *(Card: Eagles vs Cardinals Share-on-X card + green Referee Tailwind banner)*
+     - **Main (`255` chars):**
+       ```text
+       CARDINALS +174 CASHES 39-38 🏈
+
+       The market priced Arizona at +174 (36% implied).
+
+       Leo gave the Cardinals 58% to win, and the new Referee Tailwind filter cleared it behind John Hussey (33-22-4, 60.0% home ATS since 2023).
+
+       +1.74u on Day 1 of the ref filter.
+       ```
+     - **Reply:** `Full Eagles vs Cardinals breakdown and John Hussey splits:\nndhorizon.com/nfl/eagles-vs-cardinals-prediction-odds-2026-12-06/`
+  3. **Guardrails That Saved the Card (`TB -7` Cash + `CIN -7` Pulled)** *(Card: Chargers vs Buccaneers Share-on-X card from `/nfl/scoreboard/`)*
+     - **Main (`248` chars):**
+       ```text
+       DISCIPLINE WINS SUNDAYS 🏈
+
+       • Kept Bucs -7 (Leo had TB by 8.2). Bucs won 20-12.
+       • Pulled Bengals -7 Sunday morning after injuries moved Leo to 6.8. Browns won 27-10.
+       • Ref headwind flagged Bills at Patriots (Alan Eck 57.6% home ATS). Pats won 26-24.
+       ```
+     - **Reply:** `Every Week 13 final score, model read and referee split:\nndhorizon.com/nfl/scoreboard/?d=1206`
+  4. **WR1/WR2 Receiving Yards Model Debut (`3-2, +0.69u`)** *(Card: Share WR Board on X card from `/nfl/receiving-yards/`)*
+     - **Main (`255` chars):**
+       ```text
+       NFL WR RECEIVING YARDS DEBUT: 3-2 (+0.69u) 🏈
+
+       ✅ Harrison Wallace III O24.5: 114 yds
+       ✅ DK Metcalf O31.5: 59 yds on SNF
+       ✅ Mack Hollins O26.5: 42 yds
+       ❌ Justin Jefferson U83.5: 219 yds
+       ❌ Chris Olave O64.5: 9 yds
+
+       Day 1 of the new WR1/WR2 model finishes green.
+       ```
+     - **Reply:** `Full Week 13 WR receiving yards board and live tracker:\nndhorizon.com/nfl/receiving-yards/?d=1206`
+  5. **Anytime TD Transparency + MNF Teaser (`DAL @ SEA`)** *(Card: Cowboys vs Seahawks Share-on-X card from `/nfl/previews/`)*
+     - **Main (`261` chars):**
+       ```text
+       FULL TRANSPARENCY ON WEEK 13 TDs 🏈
+
+       Anytime TD calls went 1-2 (-1.39u):
+       ✅ James Cook (-165)
+       ❌ Chuba Hubbard (-117)
+       ❌ D'Andre Swift (+110)
+
+       Leo still finished 8-4 straight up and +1.95u overall.
+
+       Next up on MNF: Cowboys at Seahawks. Leo flips the line (DAL 59%).
+       ```
+     - **Reply:** `Monday Night Football Cowboys vs Seahawks preview:\nndhorizon.com/nfl/cowboys-vs-seahawks-prediction-odds-2026-12-07/`
+
 ### 2026-12-06 (Sun, 10:55pm ET) — Antigravity · Cross-Sport Marquee Breakdowns Strip (NFL, NBA, MLB) & NBA Scoreboard Controls Parity
 - **Why (Lynold, 2026-12-06 7:45pm PT):** Shared screenshot of `/nfl/scoreboard/` showing the gold `Marquee Breakdowns` 3-card strip and controls bar, noting NBA and MLB did not have it. Also caught stale hardcoded `"Official Call: CIN -7"` lingering in the static Week 13 marquee strips on `/nfl/scoreboard/` and `/nfl/previews/` (Rule 7 auto-fix).
 - **What shipped:**
