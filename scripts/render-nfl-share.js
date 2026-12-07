@@ -135,5 +135,7 @@ async function main() {
     console.log(`nfl share: wrote ${d.image}`);
   } finally { await b.close(); srv.close(); }
   if (patchHead(path.join(ROOT, "nfl/previews/index.html"), d.image)) console.log(`nfl share: /nfl/previews/ now shares ${d.image}`);
+  // X first replies link /nfl/scoreboard/?d=MMDD#signup, so the scoreboard shares the same dated card (Lynold, 2026-12-07).
+  if (patchHead(path.join(ROOT, "nfl/scoreboard/index.html"), d.image)) console.log(`nfl share: /nfl/scoreboard/ now shares ${d.image}`);
 }
 main().catch(e => { console.error("nfl share: " + e.message); });

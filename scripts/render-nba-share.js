@@ -127,5 +127,8 @@ async function main() {
   // The picks page leads with the next night that still has games to play (as its page script does).
   const lead = cards.find(c => c.left > 0) || cards[0];
   if (patchHead(path.join(ROOT, "nba/previews/index.html"), lead.image)) console.log(`nba share: /nba/previews/ now shares ${lead.image}`);
+  // X first replies link /nba/scoreboard/?d=MMDD#signup (free card box at the top), so the scoreboard shares the
+  // same dated card; img/leo-card.png made every reply show the plain Leo card (Lynold, 2026-12-07).
+  if (patchHead(path.join(ROOT, "nba/scoreboard/index.html"), lead.image)) console.log(`nba share: /nba/scoreboard/ now shares ${lead.image}`);
 }
 main().catch(e => { console.error("nba share: " + e.message); });
