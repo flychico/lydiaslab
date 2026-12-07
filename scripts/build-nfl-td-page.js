@@ -977,22 +977,39 @@ ${CARD_LINE}
     week: W.week, season: W.season, image, updated: `Updated ${new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" })}`,
     top: best.map(p => ({ player: p.player, team: p.team, chance: p.projection, meta: `${p.position || ""} · ${TEAMS.nick(p.team)} ${matchup(p)}` }))
   };
-  const liveDay = shownDays[0] || null;
-  const liveCalls = (liveDay && Array.isArray(liveDay.top) && liveDay.top.length)
-    ? liveDay.top.map(p => ({ date: liveDay.date, player: p.player, team: p.team, pos: p.position || "", chance: p.projection != null ? p.projection : null, matchup: matchup(p), price: p.market != null ? p.market : null, result: /^[WL]$/.test(p.result || "") ? p.result : null, units: p.units != null ? p.units : null }))
-    : [];
-  const liveTdScript = liveCalls.length ? `<script>
+  const liveDays = shownDays
+    .filter(d => Array.isArray(d.top) && d.top.length)
+    .map(d => ({
+      date: d.date,
+      boxId: "top-" + d.date,
+      calls: d.top.map(p => ({
+        date: d.date,
+        game_id: (p.g && p.g.m && p.g.m.game_id) || p.game_id || "",
+        player: p.player,
+        team: p.team,
+        pos: p.position || "",
+        chance: p.projection != null ? p.projection : null,
+        matchup: matchup(p),
+        price: p.market != null ? p.market : null,
+        result: /^[WL]$/.test(p.result || "") ? p.result : null,
+        units: p.units != null ? p.units : null
+      }))
+    }));
+  const liveTdScript = liveDays.length ? `<script>
 (function(){
-  const calls = ${JSON.stringify(liveCalls).replace(/</g, "\\u003c")};
-  const boxId = ${JSON.stringify("top-" + liveDay.date)};
+  const days = ${JSON.stringify(liveDays).replace(/</g, "\\u003c")};
   const weekNum = ${JSON.stringify(W.week)};
-  let TD_LIVE = {}, TD_SUM = null;
-  window.__leoShareNflTdBoard = function(){
-    if(!window.LeoCardShare || !calls.length) return;
+  const liveByDate = {};
+  const sumByDate = {};
+  window.__leoShareNflTdBoard = function(dateStr){
+    if(!window.LeoCardShare) return;
+    const target = (dateStr && days.find(d => d.date === dateStr)) || days[days.length - 1] || days[0];
+    if(!target || !target.calls.length) return;
     const fmtAm = v => v == null ? "" : (v > 0 ? "+" + v : String(v));
-    const cards = calls.map(c => {
+    const byKey = liveByDate[target.date] || {};
+    const cards = target.calls.map(c => {
       const k = window.LeoLiveProps ? LeoLiveProps.nflKey(c) : "";
-      const lv = TD_LIVE[k] || null;
+      const lv = byKey[k] || null;
       const chTxt = c.chance != null ? ("Leo " + Math.round(c.chance * 100) + "%") : "";
       return {
         kind: "td", player: c.player, team: c.team,
@@ -1003,59 +1020,64 @@ ${CARD_LINE}
         subText: (c.team + (c.matchup ? " " + c.matchup : "")) + (chTxt ? " · " + chTxt : ""),
         status: lv ? lv.status : "pre",
         label: lv && lv.status !== "pre" ? lv.label : "",
-        badgeLabel: lv && lv.status !== "pre" ? lv.label : "Top 3",
+        badgeLabel: lv && lv.status !== "pre" ? lv.label : "Official Call",
         statShort: lv && lv.status === "scored" ? "TD" : "",
         meterStat: lv && lv.status !== "pre" ? lv.label : "Upcoming",
         meterRight: lv && lv.clock ? lv.clock : "",
         clock: lv ? lv.clock : "",
-        pct: lv && lv.status === "scored" ? 100 : (lv && lv.status === "live" ? 35 : 0)
+        pct: lv && lv.status === "scored" ? 100 : (lv && lv.status === "live" ? 38 : 0)
       };
     });
     LeoCardShare.openPropBoard({
-      sport: "nfl", boardKind: "td", date: calls[0].date,
+      sport: "nfl", boardKind: "td", date: target.date,
       whenLabel: "Week " + weekNum,
       eyebrow: "OFFICIAL NFL ANYTIME TD CALLS · WEEK " + weekNum,
-      headline: "Top " + calls.length + " Anytime TD Calls",
-      recordShort: "", recordLine: "Leo's Top 3 TD chances · Locked before kickoff",
-      summary: TD_SUM, calls: cards, boardUrl: "/nfl/anytime-touchdowns/"
+      headline: "Top " + target.calls.length + " Anytime TD Calls",
+      recordShort: "", recordLine: "Leo's top 3 TD chances (-180 or better) · Frozen at kickoff",
+      summary: sumByDate[target.date] || null, calls: cards, boardUrl: "/nfl/anytime-touchdowns/"
     });
   };
   function start(){
-    const box = document.getElementById(boxId);
-    if(box && window.LeoCardShare && !box.querySelector(".td-share-wrap")){
-      const chips = box.querySelector(".lx-chips");
-      if(chips){
-        const w = document.createElement("div");
-        w.className = "td-share-wrap";
-        w.style.cssText = "margin:8px 0 4px;display:flex;justify-content:flex-end";
-        w.innerHTML = LeoCardShare.boardButtonHtml("__leoShareNflTdBoard", "Share TD Board on X");
-        chips.parentNode.insertBefore(w, chips);
-      }
-    }
-    if(!window.LeoLiveProps) return;
-    LeoLiveProps.watchNflTds(calls, ({ byKey, summary }) => {
-      TD_LIVE = byKey; TD_SUM = summary;
-      if(box){
-        let bar = box.querySelector("#td-live-bar");
-        if(!bar){
-          const chips = box.querySelector(".lx-chips");
-          if(chips){ bar = document.createElement("div"); bar.id = "td-live-bar"; chips.parentNode.insertBefore(bar, chips); }
+    days.forEach((day, dIdx) => {
+      const box = document.getElementById(day.boxId);
+      if(box && window.LeoCardShare && !box.querySelector(".td-share-wrap")){
+        const chips = box.querySelector(".lx-chips");
+        if(chips){
+          const fnName = "__leoShareNflTdBoard_" + dIdx;
+          window[fnName] = () => window.__leoShareNflTdBoard(day.date);
+          const w = document.createElement("div");
+          w.className = "td-share-wrap";
+          w.style.cssText = "margin:8px 0 4px;display:flex;justify-content:flex-end";
+          w.innerHTML = LeoCardShare.boardButtonHtml(fnName, "Share TD Board on X");
+          chips.parentNode.insertBefore(w, chips);
         }
-        if(bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true });
-        const chipNodes = box.querySelectorAll(".lx-chip");
-        calls.forEach((c, idx) => {
-          const lv = byKey[LeoLiveProps.nflKey(c)];
-          const ch = chipNodes[idx];
-          if(!ch || !lv || lv.status === "pre") return;
-          let slot = ch.querySelector(".td-chip-live");
-          if(!slot){ slot = document.createElement("div"); slot.className = "td-chip-live"; slot.style.marginTop = "4px"; ch.appendChild(slot); }
-          slot.innerHTML = LeoLiveProps.nflTdBadge(lv);
-        });
       }
-      document.querySelectorAll("[data-td-key]").forEach(el => {
-        const k = el.getAttribute("data-td-key");
-        const lv = byKey[k];
-        if(lv && lv.status !== "pre") el.innerHTML = LeoLiveProps.nflTdBadge(lv);
+      if(!window.LeoLiveProps) return;
+      LeoLiveProps.watchNflTds(day.calls, ({ byKey, summary }) => {
+        liveByDate[day.date] = byKey;
+        sumByDate[day.date] = summary;
+        if(box){
+          let bar = box.querySelector(".td-live-bar");
+          if(!bar){
+            const chips = box.querySelector(".lx-chips");
+            if(chips){ bar = document.createElement("div"); bar.className = "td-live-bar"; chips.parentNode.insertBefore(bar, chips); }
+          }
+          if(bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true, alwaysShow: true });
+          const chipNodes = box.querySelectorAll(".lx-chip");
+          day.calls.forEach((c, idx) => {
+            const lv = byKey[LeoLiveProps.nflKey(c)];
+            const ch = chipNodes[idx];
+            if(!ch || !lv) return;
+            let slot = ch.querySelector(".lx-live-slot");
+            if(!slot){ slot = document.createElement("div"); slot.className = "lx-live-slot"; ch.appendChild(slot); }
+            slot.innerHTML = LeoLiveProps.nflTdMeter(c, lv);
+          });
+        }
+        document.querySelectorAll("[data-td-key]").forEach(el => {
+          const k = el.getAttribute("data-td-key");
+          const lv = byKey[k];
+          if(lv && lv.status !== "pre") el.innerHTML = LeoLiveProps.nflTdBadge(lv);
+        });
       });
     });
   }

@@ -172,32 +172,117 @@ function finalBlock(g, res) {
     </ul></div>`;
 }
 
-/* Leo's analysis panel (Lynold, 2026-11-25): the verdict, the pick and the
-   reasons in one dark panel near the top, so a skimming reader finds it. */
+const _nbaPropCache = new Map();
+const _nbaJfCache = new Map();
+function nbaPropsForGame(g) {
+  if (!g || !g.date || !g.game_id) return [];
+  if (!_nbaPropCache.has(g.date)) {
+    let arr = [];
+    try {
+      const f = path.join(DIR, "prop-picks", `${g.date}.json`);
+      if (fs.existsSync(f)) {
+        const d = JSON.parse(fs.readFileSync(f, "utf8"));
+        if (Array.isArray(d.calls)) arr = d.calls;
+      }
+    } catch (e) {}
+    _nbaPropCache.set(g.date, arr);
+  }
+  return _nbaPropCache.get(g.date).filter(c => String(c.game_id) === String(g.game_id));
+}
+function nbaFadesForGame(g) {
+  if (!g || !g.date || !g.game_id) return [];
+  if (!_nbaJfCache.has(g.date)) {
+    let arr = [];
+    try {
+      const f = path.join(DIR, "juice-fade", `${g.date}.json`);
+      if (fs.existsSync(f)) {
+        const d = JSON.parse(fs.readFileSync(f, "utf8"));
+        if (Array.isArray(d.calls)) arr = d.calls;
+      }
+    } catch (e) {}
+    _nbaJfCache.set(g.date, arr);
+  }
+  return _nbaJfCache.get(g.date).filter(c => String(c.game_id) === String(g.game_id));
+}
+const nbaMktShort = m => ({ pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" }[String(m || "").toLowerCase()] || String(m || "").toUpperCase());
+const nbaNormName = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
+const nbaLiveKey = c => `${c.player_id || nbaNormName(c.player)}|${String(c.market || "").toLowerCase()}`;
+
+/* Leo's analysis panel (Lynold, 2026-11-25 & 2026-12-06): the verdict, every
+   official bet in this game (ML, Official Props, Heavy-Juice Fades, Value Dog)
+   with live progress meters, and the reasons in one dark panel near the top. */
 function analysis(g, res) {
   const L = g.leo, NM = COPY.names(g), nm = ab => URLS.nick(ab, ab === g.home ? g.home_name : g.away_name);
   const fav = L.p_home >= 0.5 ? g.home : g.away, p = Math.max(L.p_home, 1 - L.p_home), P = Math.round(p * 100) + "%";
   const pk = (L.pick !== undefined) ? L.pick : PKS.pickForGame(g), cb = PKS.callBox(g), PT = PKS.pickText(g);
+  const lt = PKS.lottoPick ? PKS.lottoPick(g) : null;
+  const gProps = nbaPropsForGame(g);
+  const gFades = nbaFadesForGame(g);
   const LS = WHY.leoLine(g), lbl = c => URLS.nick(c, c === g.home ? g.home_name : g.away_name);
   let headline, sub;
   if (res && res.home_score != null) {
     const W = res.home_score > res.away_score ? g.home : g.away;
     headline = `Final: ${nm(g.away)} ${res.away_score}, ${nm(g.home)} ${res.home_score}`;
     sub = `Leo had the ${nm(fav)} at ${P}: ${W === fav ? "right winner" : "wrong winner"}.`;
-  } else if (pk && pk.ok) { headline = `Leo Pick: ${nm(fav)} to win`; sub = `Leo gives them ${P}, at ${PKS.fmtPrice(pk.price)}. Tracked in units, not a bet.`; }
-  else if (pk && pk.early) { headline = `Leo has the ${nm(fav)} at ${P}`; sub = "Early read. Leo Picks come with the graded card, after the 5pm ET injury report on game day."; }
-  else { headline = `No pick: Leo has the ${nm(fav)} at ${P}`; sub = PT ? NM(PT.line).replace(/^No pick: [^,]*, (but )?/, "").replace(/^./, c => c.toUpperCase()) : cb.sub; }
+  } else if (pk && pk.ok) {
+    headline = `Leo Pick: ${nm(fav)} to win`;
+    sub = `Leo gives them ${P}, at ${PKS.fmtPrice(pk.price)}. Tracked in units, not a bet.`;
+  } else if (gProps.length || gFades.length) {
+    const parts = [];
+    if (gProps.length) parts.push(gProps.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", "));
+    if (!gProps.length && gFades.length) parts.push(`Juice Fade: ${gFades.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", ")}`);
+    headline = `${gProps.length ? "Official Prop Call" : "Heavy-Juice Fade"} — ${parts.join(" · ")}`;
+    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read — ML picks lock before afternoon tip." : ". Early read — ML picks lock after the 5pm ET injury report.") : "."}`;
+  } else if (pk && pk.early) {
+    headline = `Leo has the ${nm(fav)} at ${P}`;
+    sub = PKS.isEarlyTip && PKS.isEarlyTip(g)
+      ? "Early read. For afternoon tips, Leo Picks lock on the midday graded card before tipoff."
+      : "Early read. Leo Picks come with the graded card, after the 5pm ET injury report on game day.";
+  } else {
+    headline = `No pick: Leo has the ${nm(fav)} at ${P}`;
+    sub = PT ? NM(PT.line).replace(/^No pick: [^,]*, (but )?/, "").replace(/^./, c => c.toUpperCase()) : cb.sub;
+  }
   const pr = res && res.pick_result && !res.pick_replay ? (res.pick_result === "win" ? "W" : res.pick_result === "loss" || res.pick_result === "lose" ? "L" : res.pick_result === "push" ? "P" : "L") : "";
+  const propChips = gProps.map(c => ({
+    label: "Official Prop Call",
+    value: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`,
+    note: `Leo ${c.proj} · ${PKS.fmtPrice(c.price)}`,
+    on: true,
+    result: c.result === "W" ? "W" : c.result === "L" ? "L" : c.result === "P" ? "P" : "",
+    liveAttr: `data-nba-live="${esc(nbaLiveKey(c))}"`
+  }));
+  const fadeChips = gFades.map(c => ({
+    label: "Heavy-Juice Fade (Separate)",
+    value: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`,
+    note: `Fade ${c.juiced_side === "under" ? "Under" : "Over"} ${PKS.fmtPrice(c.juiced_price)} · ${PKS.fmtPrice(c.price)} · Leo ${c.proj}`,
+    on: false,
+    fade: true,
+    result: c.result === "W" ? "W" : c.result === "L" ? "L" : c.result === "P" ? "P" : "",
+    liveAttr: `data-nba-fade-live="${esc(nbaLiveKey(c))}"`
+  }));
+  const lottoChip = lt && lt.lotto ? {
+    label: "Value Dog / Lotto (Separate)",
+    value: `${nm(lt.team)} ${PKS.fmtPrice(lt.price)}`,
+    note: `Leo ${Math.round(lt.prob * 100)}% vs ${Math.round(lt.implied * 100)}% market (+${Math.round(lt.edge * 100)}% edge)`,
+    on: false,
+    fade: true
+  } : null;
   const chips = [
     { label: "Leo win chance", value: `${nm(fav)} ${P}`, on: false },
     { label: "Leo spread", value: WHY.favLine(g, LS, lbl), on: false },
-    { label: "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr }
-  ];
+    { label: "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
+    lottoChip,
+    ...propChips,
+    ...fadeChips
+  ].filter(Boolean);
   const bullets = nbaReasons(g, fav, P);
   const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const shareBtn = `<button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(nm(g.away))} vs ${esc(nm(g.home))} card on X">${xSvg}<span>Share on X</span></button>`;
-  return SEO.analysisBox({ eyebrow: `Leo's analysis · ${nm(g.away)} vs ${nm(g.home)}`, headline, sub, chips, bullets,
-    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a>${shareBtn}` });
+  const hasLiveProps = gProps.length > 0 || gFades.length > 0;
+  return SEO.analysisBox({ eyebrow: `Leo's analysis · ${nm(g.away)} vs ${nm(g.home)}`, headline, sub,
+    liveBarId: hasLiveProps ? "nba-game-live-bar" : "",
+    chips, bullets,
+    foot: `<a href="/nba/results/">Graded NBA record &rarr;</a>${hasLiveProps ? ' &middot; <a href="/nba/tools/player-props/">All NBA player props &rarr;</a>' : ""}${shareBtn}` });
 }
 
 /* The panel's reasons in numbers people know, paired with Leo's actual takeaway
@@ -301,6 +386,7 @@ function page(g, res, opts = {}) {
 <meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="canonical" href="${canonicalUrl}">${noindex ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .mx{max-width:900px;margin:0 auto;padding:26px 16px 40px}
 .mx h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0 4px}
@@ -403,7 +489,36 @@ ${staticNav("nba")}
   </div>
 ${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/tools/player-props/","NBA player props"],["/nba/matchups/","All NBA matchups"],["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
 </main>
-${staticFooter()}<script src="/js/app.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+(function(){
+  const propCalls = ${JSON.stringify(nbaPropsForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
+  const fadeCalls = ${JSON.stringify(nbaFadesForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  if (propCalls.length) {
+    LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-game-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
+      propCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (fadeCalls.length) {
+    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
+      if (!propCalls.length) {
+        const bar = document.getElementById("nba-game-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
+      }
+      fadeCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+})();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open(${JSON.stringify((() => {

@@ -125,12 +125,14 @@ function occasion(sport, date, hhmm) {
   o: { id, eyebrow, headline, sub, chips: [{ label, value, note, on, result }], bullets: [], foot (html) }
 */
 function analysisBox(o) {
-  const chip = c => `<div class="lx-chip${c.on ? " on" : ""}"><span class="lx-l">${escHtml(c.label)}</span><span class="lx-v">${escHtml(c.value)}${c.result ? ` <span class="lx-r ${c.result === "W" ? "w" : c.result === "L" ? "l" : "p"}">${c.result === "W" ? "RIGHT" : c.result === "L" ? "WRONG" : "PUSH"}</span>` : ""}</span>${c.note ? `<span class="lx-n">${escHtml(c.note)}</span>` : ""}</div>`;
+  const chip = c => `<div class="lx-chip${c.on ? " on" : ""}${c.fade ? " fade" : ""}"><span class="lx-l">${escHtml(c.label)}</span><span class="lx-v">${escHtml(c.value)}${c.result ? ` <span class="lx-r ${c.result === "W" ? "w" : c.result === "L" ? "l" : "p"}">${c.result === "W" ? "RIGHT" : c.result === "L" ? "WRONG" : "PUSH"}</span>` : ""}</span>${c.note ? `<span class="lx-n">${escHtml(c.note)}</span>` : ""}${c.liveAttr ? `<div class="lx-live-slot" ${c.liveAttr}></div>` : ""}</div>`;
   const bl = (o.bullets || []).filter(Boolean);
   return `<section class="lx" id="${o.id || "pick"}">
   <p class="lx-eye">${escHtml(o.eyebrow || "Leo's analysis")}</p>
   <h2 class="lx-h">${escHtml(o.headline)}</h2>
   ${o.sub ? `<p class="lx-sub">${escHtml(o.sub)}</p>` : ""}
+  ${o.banner || ""}
+  ${o.liveBarId ? `<div id="${escHtml(o.liveBarId)}"></div>` : ""}
   ${(o.chips || []).length ? `<div class="lx-chips">${o.chips.map(chip).join("")}</div>` : ""}
   ${bl.length ? `<p class="lx-why">Why</p><ul class="lx-list">${bl.map(b => `<li>${escHtml(b)}</li>`).join("")}</ul>` : ""}
   ${o.foot ? `<p class="lx-foot">${o.foot}</p>` : ""}
@@ -140,13 +142,29 @@ function analysisBox(o) {
 .lx-eye{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C}
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
-.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+.lx-ref{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 14px;border-radius:12px;font-size:.86rem;line-height:1.42}
+.lx-ref.tailwind{background:rgba(47,110,74,.24);border:1.5px solid #48B077;color:#EBF8F0}
+.lx-ref.headwind{background:rgba(166,58,46,.24);border:1.5px solid #E57368;color:#FDECEB}
+.lx-ref.neutral{background:rgba(245,240,232,.07);border:1px solid rgba(201,168,76,.35);color:#E4DCCB}
+.lx-ref-tag{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.lx-ref.tailwind .lx-ref-tag{background:#2F6E4A;color:#fff}
+.lx-ref.headwind .lx-ref-tag{background:#B42318;color:#fff}
+.lx-ref.neutral .lx-ref-tag{background:rgba(201,168,76,.22);color:#E8CF86}
+.lx-ref a{color:#E8CF86;font-weight:800;white-space:nowrap;text-decoration:none}
+.lx-ref a:hover{text-decoration:underline}
+.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:4px 0 14px}
 @media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
+.lx-chip.fade{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08)}
+.lx-live-slot{margin-top:6px}
+.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px}
+.lx-live-slot .lp-stat{color:#F5F0E8}
+.lx-live-slot .lp-stat span,.lx-live-slot .lp-meter-bot{color:#CFC6B4}
+.lx-live-slot .lp-track{background:rgba(245,240,232,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
-.lx-v{font-size:1.2rem;font-weight:800;color:#F5F0E8}
-.lx-chip:not(.on) .lx-v{color:#B9B2A4}
+.lx-v{font-size:1.15rem;font-weight:800;color:#F5F0E8}
+.lx-chip:not(.on):not(.fade) .lx-v{color:#B9B2A4}
 .lx-n{font-size:.76rem;color:#CFC6B4}
 .lx-r{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .lx-r.w{background:#2F6E4A;color:#fff}.lx-r.l{background:#A63A2E;color:#fff}.lx-r.p{background:#5b6470;color:#fff}

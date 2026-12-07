@@ -56,6 +56,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-06 (Sun, 10:25pm ET) — Antigravity · Live Prop Tracker Parity (NFL TDs/WRs/Fades), Official Bets on All Matchup Pages (NBA + NFL), & High-Contrast Referee Banners
+- **Why (Lynold, 2026-12-06 7:15pm PT):** Requested (1) live prop tracker on NFL prop pages matching `/nba/tools/player-props/`, (2) all official bets shown directly on matchup pages, and (3) NFL referee calls made much more noticeable.
+- **What shipped:**
+  1. **Live Prop Tracker Parity (`js/live-props.js`, `scripts/build-nfl-td-page.js`, `scripts/build-nfl-rec-page.js`):**
+     - Fixed `/nfl/anytime-touchdowns/` bug where `liveDay = shownDays[0]` only watched Thursday Dec 3 (skipping Sunday Dec 6 & Monday Dec 7) and omitted `game_id` from `liveCalls`. Now watches **every active day in the week** with full NBA-style `.lp-meter` progress meters (`LeoLiveProps.nflTdMeter`), live tally bars (`nflTallyBar(..., { dark: true, alwaysShow: true })` with signed units), and per-day `Share TD Board on X` buttons.
+     - Extended `js/live-props.js` with `watchNflYards()` (covering `QB_PASS_YARDS`, `RB_RUSH_YARDS`, and `WR_REC_YARDS`) and wired live progress bars/meters onto both Official WR Calls and **NFL Heavy-Juice Fades** on `/nfl/receiving-yards/`.
+  2. **All Official Bets + Live Prop Meters on Matchup Pages (`scripts/render-nba-matchup-pages.js`, `scripts/render-nfl-matchup-pages.js`, `scripts/lib/game-page-seo.js`):**
+     - **NBA matchup pages:** Now load `data/nba/prop-picks/<date>.json` and `data/nba/juice-fade/<date>.json` and render every **Official Prop Call**, **Heavy-Juice Fade**, and **Value Dog / Lotto** right in the top `analysisBox()` with live ESPN progress meters (`/css/live-props.css` + `/js/live-props.js` `watchNba`), elevating the headline whenever a game has official prop/fade calls.
+     - **NFL matchup pages:** Added **NFL Heavy-Juice Fade** chips alongside ML, Spread, Official TD Calls, and Official WR Receiving Yards Calls inside `pickBox()`, plus live ESPN progress meters (`watchNflTds` & `watchNflYards`) right inside each chip.
+  3. **High-Contrast Referee Callout Banners (`scripts/render-nfl-matchup-pages.js`, `scripts/lib/game-page-seo.js`, `nfl/previews/index.html`, `nfl/scoreboard/index.html`):**
+     - Upgraded muted gray referee text into bold, color-coded **Referee Tailwind (emerald/gold)**, **Referee Headwind (crimson)**, and **Referee Crew** callout banners at the top of every NFL matchup page (`pickBox`), on `/nfl/previews/` (plus `🦓 Ref Boosted` pill on top-board calls like `ARI +174`), and on `/nfl/scoreboard/`, each linking directly to `/nfl/referees/<slug>/`.
+- **Verified:** All 9/9 unit tests passing + Playwright desktop & mobile (`390px`) verification across `/nfl/anytime-touchdowns/`, `/nfl/receiving-yards/`, NFL & NBA matchup pages, `/nfl/previews/`, and `/nfl/scoreboard/` (`0` JS errors, `0` horizontal overflow).
+
 ### 2026-12-06 (Sun, 9:30am ET) — Claude (Leo Manager) · Bengals vs Browns spotlight: Bengals -7 call shown as removed
 - **Why (Lynold, Dec 6 ~9:25am ET):** the spotlight still read "Why Leo Makes Bengals -7 an Official Spread Call" after the 8:43am ET NFL prepare slate run removed that call (injury report change; Leo now Cincinnati 72.7%, by 6.8 against a 7 line, spread `call:null`). Lynold chose "Rewrite it now".
 - **Changed (4233bf3cf):** `data/nfl/spotlights.json` entry `2026_13_CIN_CLE` (seo_desc, headline, pills, call section, the "official pick" FAQ, first storyline, share line); rerendered `nfl/matchups/bengals-vs-browns/` and applied the same lines to the dated page; cross-link kickers on the Bears/Jaguars and Panthers/Vikings pages; one sentence on `/moneyline-vs-spread/`.

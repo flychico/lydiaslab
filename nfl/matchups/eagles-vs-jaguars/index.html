@@ -27,6 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .mh{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:6px 0 4px}
 .mh .t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
@@ -622,8 +623,48 @@ table.bx tr:last-child td{border-bottom:0}
 </section>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script>
+<script src="/js/live-props.js"></script>
 <script src="/js/card-share.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();
+(function(){
+  const tdCalls = [];
+  const recCalls = [];
+  const jfCalls = [];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  if (tdCalls.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar && !recCalls.length) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true, alwaysShow: true });
+      tdCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-td-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (recCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(recCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE PROP TRACKER" });
+      recCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-rec-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (jfCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
+      jfCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+})();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open({"sport":"nfl","date":"2026-10-11","time":"9:30 AM ET","venue":"Tottenham Hotspur Stadium","state":"pre","clock":"","away":{"abbr":"PHI","name":"Philadelphia Eagles","nick":"Eagles","score":null,"ml":"","leoPct":50,"logo":"/img/nfl/PHI.png"},"home":{"abbr":"JAX","name":"Jacksonville Jaguars","nick":"Jaguars","score":null,"ml":"","leoPct":50,"logo":"/img/nfl/JAX.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Spread","value":"JAX -7.5","sub":""},{"label":"Leo Total","value":"n/a","sub":"Line 41.5"},{"label":"Leo","value":"—","sub":""}],"props":[],"officialCallSummary":null,"matchupUrl":"/nfl/matchups/eagles-vs-jaguars/"});

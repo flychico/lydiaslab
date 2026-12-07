@@ -98,6 +98,25 @@ function officialRecCallsForGame(m){
   if(!m||!m.date||!m.game_id) return [];
   return officialRecCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
 }
+const _jfDayCache=new Map();
+function officialJuiceFadeForDate(date){
+  if(!date) return [];
+  if(_jfDayCache.has(date)) return _jfDayCache.get(date);
+  let out=[];
+  try{
+    const f=path.join(ROOT,"data/nfl/juice-fade",`${date}.json`);
+    if(fs.existsSync(f)){
+      const doc=JSON.parse(fs.readFileSync(f,"utf8"));
+      if(doc&&Array.isArray(doc.calls)) out=doc.calls;
+    }
+  }catch(e){}
+  _jfDayCache.set(date,out);
+  return out;
+}
+function officialJuiceFadeForGame(m){
+  if(!m||!m.date||!m.game_id) return [];
+  return officialJuiceFadeForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
+}
 
 /* Leo's two most likely scorers in the game, from the frozen TD props.
    2023-25 backtest (data/nfl/backtest-td.json): the top pick scored 47% of the
@@ -678,6 +697,37 @@ function spotlightSection(m){
     ${others?`<div class="sp-more"><span class="sp-mlab">More Week ${v(m.week,"")} Marquee Breakdowns</span><div class="sp-mgrid">${others}</div></div>`:""}
   </section>`;
 }
+function refBannerHtml(m, C){
+  const r = m.referee;
+  if(!r || !r.name) return "";
+  const s = r.since_2023 || null;
+  const slug = String(r.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const rec = s && s.n ? `${s.home_ats} home ATS (${(s.home_ats_pct*100).toFixed(1)}% across ${s.n} games since 2023)` : "";
+  const mlAl = C && C.ml && C.ml.ref_alignment;
+  const spAl = C && C.spread && C.spread.ref_alignment;
+  const mlBoost = C && C.ml && C.ml.ref_boosted;
+  const mlBlocked = mlAl === "headwind" && C && C.ml && /referee headwind/i.test(String(C.ml.pass||""));
+  const spBlocked = spAl === "headwind" && C && C.spread && /referee headwind/i.test(String(C.spread.pass||""));
+  let cls = "neutral", tag = "REFEREE CREW", detail = "";
+  if(mlBoost || mlAl === "tailwind" || spAl === "tailwind"){
+    cls = "tailwind";
+    tag = mlBoost ? "REFEREE TAILWIND · CALL UNLOCKED" : "REFEREE TAILWIND";
+    detail = mlBoost
+      ? `Lowered Leo's ML threshold from 60% to 56% — unlocked ${nickLabel(m, C.ml.label)}.`
+      : (r.lean === "home" ? `Favors home side (${TEAMS.nick(m.home)}).` : r.lean === "away" ? `Favors road side (${TEAMS.nick(m.away)}).` : "");
+  } else if(mlBlocked || spBlocked || mlAl === "headwind" || spAl === "headwind"){
+    cls = "headwind";
+    tag = (mlBlocked || spBlocked) ? "REFEREE HEADWIND · CALL BLOCKED" : "REFEREE HEADWIND";
+    detail = spBlocked
+      ? `Removed Tuesday's spread call before kickoff due to ${r.name}'s ATS split.`
+      : mlBlocked
+        ? `Blocked Leo's ML call due to ${r.name}'s opposing ATS split.`
+        : (r.lean === "home" ? `Home-leaning crew (${TEAMS.nick(m.home)}) works against road side.` : r.lean === "away" ? `Road-leaning crew (${TEAMS.nick(m.away)}) works against home side.` : "");
+  } else {
+    detail = r.lean === "home" ? `Home lean (${TEAMS.nick(m.home)}).` : r.lean === "away" ? `Road lean (${TEAMS.nick(m.away)}).` : "Neutral ATS split (45%–55% home ATS).";
+  }
+  return `<div class="lx-ref ${cls}"><div><span class="lx-ref-tag">&#x1F993; ${esc(tag)}</span><strong>${esc(r.name)}</strong>${rec ? ` &middot; ${esc(rec)}` : ""}${detail ? `<div style="margin-top:3px;opacity:.92">${esc(detail)}</div>` : ""}</div><a href="/nfl/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
+}
 function pickBox(m){
   const g=m.leo&&m.leo.game; if(!g) return "";
   const C=g.calls, F=m.final_report, A=TEAMS.nick(m.away), H=TEAMS.nick(m.home), P=TEAMS.nick(g.pick);
@@ -690,7 +740,8 @@ function pickBox(m){
   };
   const tdCalls=officialTdCallsForGame(m);
   const recCalls=officialRecCallsForGame(m);
-  const anyCall=(C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call)))||tdCalls.length>0||recCalls.length>0;
+  const jfCalls=officialJuiceFadeForGame(m);
+  const anyCall=(C&&((C.ml&&C.ml.call)||(C.spread&&C.spread.call)))||tdCalls.length>0||recCalls.length>0||jfCalls.length>0;
   const rawSpread=g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?+g.proj_spread:null;
   const absSpread=rawSpread!=null?Math.abs(rawSpread):null;
   const marginTeam=rawSpread==null||absSpread<0.5?null:(rawSpread>0?m.home:m.away);
@@ -709,37 +760,54 @@ function pickBox(m){
   } else if(hasSideCall){
     headline=`Leo likes the ${P}`;
     sub=`${pTxt} to win${marginAgrees&&margin?`, by about ${margin} points`:""}.${m.leo.early?" Early read; it updates until kickoff.":""}`;
-  } else if(tdCalls.length || recCalls.length){
+  } else if(tdCalls.length || recCalls.length || jfCalls.length){
     const parts=[];
     if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
     if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
-    headline=`Official Prop Call — ${parts.join(" · ")}`;
+    if(!tdCalls.length && !recCalls.length && jfCalls.length) parts.push(`Juice Fade: ${jfCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
+    headline=`${(tdCalls.length||recCalls.length)?"Official Prop Call":"Heavy-Juice Fade"} — ${parts.join(" · ")}`;
     sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; prop calls lock at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pTxt}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   }
-  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":""):String(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
+  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?"Referee tailwind unlocked":"")):String(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
   const tdChips=tdCalls.map(c=>({
     label:c.frozen?"Official TD Call":"Official TD Call (Early)",
     value:c.player,
     note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · locks at kickoff")].filter(Boolean).join(" · "),
     on:true,
-    result:c.result==="W"?"W":c.result==="L"?"L":""
+    result:c.result==="W"?"W":c.result==="L"?"L":"",
+    liveAttr:`data-nfl-td-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
   }));
   const recChips=recCalls.map(c=>({
     label:c.frozen?`Official WR Rec Call (${c.depth})`:`Official WR Rec Call (${c.depth}, Early)`,
     value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`,
     note:[`Leo ${c.projection} yds`,c.price!=null?REC_CALLS.fmtPrice(c.price):null].filter(Boolean).join(" · "),
     on:true,
-    result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":""
+    result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
+    liveAttr:`data-nfl-rec-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
   }));
-  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips].filter(Boolean);
+  const MK_JF={QB_PASS_YARDS:"Pass Yds",RB_RUSH_YARDS:"Rush Yds",WR_REC_YARDS:"Rec Yds"};
+  const jfChips=jfCalls.map(c=>({
+    label:"Heavy-Juice Fade (Separate)",
+    value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line} ${MK_JF[c.market]||c.market}`,
+    note:`Fade ${c.juiced_side==="over"?"Over":"Under"} ${c.juiced_price>0?"+"+c.juiced_price:c.juiced_price} · +${c.price} · Leo ${c.projection}`,
+    on:false,
+    fade:true,
+    result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
+    liveAttr:`data-nfl-jf-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
+  }));
+  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips,...jfChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const shareBtn=`<button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(A)} vs ${esc(H)} card on X">${xSvg}<span>Share on X</span></button>`;
-  return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub, chips, bullets,
+  const hasLiveProps = tdCalls.length > 0 || recCalls.length > 0 || jfCalls.length > 0;
+  return SEO.analysisBox({ eyebrow:`Leo's analysis · ${A} vs ${H}`, headline, sub,
+    banner: refBannerHtml(m, C),
+    liveBarId: hasLiveProps ? "nfl-game-live-bar" : "",
+    chips, bullets,
     foot: `<a href="/nfl/results/">Graded NFL record &rarr;</a>${shareBtn}` });
 }
 /* The panel's reasons in numbers people know, paired with Leo's actual takeaway
@@ -883,6 +951,7 @@ ${require("./lib/ga").GA_HEAD}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .mh{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:6px 0 4px}
 .mh .t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
@@ -1164,8 +1233,48 @@ ${staticNav("nfl")}
 ${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/receiving-yards/","WR Receiving Yards"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
+<script src="/js/live-props.js"></script>
 <script src="/js/card-share.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();
+(function(){
+  const tdCalls = ${JSON.stringify(officialTdCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
+  const recCalls = ${JSON.stringify(officialRecCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
+  const jfCalls = ${JSON.stringify(officialJuiceFadeForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  if (tdCalls.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar && !recCalls.length) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true, alwaysShow: true });
+      tdCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-td-live="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (recCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(recCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE PROP TRACKER" });
+      recCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-rec-live="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (jfCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
+      jfCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+})();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open(${JSON.stringify((() => {

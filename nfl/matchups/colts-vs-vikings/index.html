@@ -27,6 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .mh{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:6px 0 4px}
 .mh .t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
@@ -250,6 +251,8 @@ table.bx tr:last-child td{border-bottom:0}
   <p class="lx-eye">Leo&#39;s analysis · Colts vs Vikings</p>
   <h2 class="lx-h">Final: Colts 10, Vikings 16</h2>
   <p class="lx-sub">Leo had the Vikings at 56%: right winner.</p>
+  
+  
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Vikings 56%</span><span class="lx-n">by about 8.6 points</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>What keeps it close: the Colts offense, rated 49 out of 100 in Leo&#39;s model against a Vikings defense at 77. The Colts average 24 points (327 yds/g) against a Vikings defense allowing 12.8 (282 yds/g) — so Leo expects the Colts on the lower end of their scoring range, around 17 points (7 below their season pace).</li><li>On the other side, the Vikings average 21.8 points (304 yds/g) against a Colts defense allowing 27.3 (363 yds/g) — putting Leo&#39;s projection for the Vikings right near their season pace at around 25.6 points.</li><li>Leo expects the Vikings to win by 8.6. The betting line has them favored by 6.5. That 2.1-point disagreement sits outside Leo&#39;s official spread-call band, so Leo passes.</li><li>The Vikings come off their bye; the Colts played 7 days ago.</li></ul>
   <p class="lx-foot"><a href="/nfl/results/">Graded NFL record &rarr;</a><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Colts vs Vikings card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></p>
@@ -259,13 +262,29 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-eye{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C}
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
-.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+.lx-ref{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 14px;border-radius:12px;font-size:.86rem;line-height:1.42}
+.lx-ref.tailwind{background:rgba(47,110,74,.24);border:1.5px solid #48B077;color:#EBF8F0}
+.lx-ref.headwind{background:rgba(166,58,46,.24);border:1.5px solid #E57368;color:#FDECEB}
+.lx-ref.neutral{background:rgba(245,240,232,.07);border:1px solid rgba(201,168,76,.35);color:#E4DCCB}
+.lx-ref-tag{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.lx-ref.tailwind .lx-ref-tag{background:#2F6E4A;color:#fff}
+.lx-ref.headwind .lx-ref-tag{background:#B42318;color:#fff}
+.lx-ref.neutral .lx-ref-tag{background:rgba(201,168,76,.22);color:#E8CF86}
+.lx-ref a{color:#E8CF86;font-weight:800;white-space:nowrap;text-decoration:none}
+.lx-ref a:hover{text-decoration:underline}
+.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:4px 0 14px}
 @media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
+.lx-chip.fade{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08)}
+.lx-live-slot{margin-top:6px}
+.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px}
+.lx-live-slot .lp-stat{color:#F5F0E8}
+.lx-live-slot .lp-stat span,.lx-live-slot .lp-meter-bot{color:#CFC6B4}
+.lx-live-slot .lp-track{background:rgba(245,240,232,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
-.lx-v{font-size:1.2rem;font-weight:800;color:#F5F0E8}
-.lx-chip:not(.on) .lx-v{color:#B9B2A4}
+.lx-v{font-size:1.15rem;font-weight:800;color:#F5F0E8}
+.lx-chip:not(.on):not(.fade) .lx-v{color:#B9B2A4}
 .lx-n{font-size:.76rem;color:#CFC6B4}
 .lx-r{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .lx-r.w{background:#2F6E4A;color:#fff}.lx-r.l{background:#A63A2E;color:#fff}.lx-r.p{background:#5b6470;color:#fff}
@@ -770,8 +789,48 @@ table.bx tr:last-child td{border-bottom:0}
 </section>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script>
+<script src="/js/live-props.js"></script>
 <script src="/js/card-share.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();
+(function(){
+  const tdCalls = [];
+  const recCalls = [];
+  const jfCalls = [];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  if (tdCalls.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar && !recCalls.length) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true, alwaysShow: true });
+      tdCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-td-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (recCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(recCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE PROP TRACKER" });
+      recCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-rec-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (jfCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-game-live-bar");
+      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
+      jfCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+})();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open({"sport":"nfl","date":"2026-10-25","time":"1:00 PM ET","venue":"U.S. Bank Stadium","state":"pre","clock":"","away":{"abbr":"IND","name":"Indianapolis Colts","nick":"Colts","score":null,"ml":"","leoPct":44,"logo":"/img/nfl/IND.png"},"home":{"abbr":"MIN","name":"Minnesota Vikings","nick":"Vikings","score":null,"ml":"","leoPct":56,"logo":"/img/nfl/MIN.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Spread","value":"MIN -6.5","sub":""},{"label":"Leo Total","value":"42.6","sub":"Line 41.5"},{"label":"Leo","value":"MIN 56%","sub":""}],"props":[],"officialCallSummary":null,"matchupUrl":"/nfl/matchups/colts-vs-vikings/"});

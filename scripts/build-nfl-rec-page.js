@@ -165,7 +165,7 @@ function buildHtml() {
         const gapTxt = (c.gap > 0 ? "+" : "") + Number(c.gap).toFixed(1) + " yds";
         const parts = String(c.matchup || "").split(/\s*@\s*/);
         const mUrl = parts.length === 2 ? URLS.matchupUrl(parts[0], parts[1]) : "/nfl/matchups/";
-        const key = `${c.date}|${c.team}|${norm(c.player)}`;
+        const key = `${c.game_id || c.date || ""}|${norm(c.player)}`;
         return `<article class="rc-card" data-rec-key="${esc(key)}">
           <div class="rc-top">
             <span class="rc-depth ${c.depth === "WR1" ? "wr1" : "wr2"}">${esc(c.depth)}</span>
@@ -341,6 +341,7 @@ ${staticNav("nfl")}
   <section class="jf-box" id="juice-fade-box" aria-label="NFL Heavy-Juice Fade Watch (Tracked Separately)">
     <div class="jf-eye">Heavy-Juice Fade Watch (Tracked Separately)${activeDates[0] ? ` &middot; ${esc(niceDate(activeDates[0]))}` : ""}</div>
     <h2 class="jf-head">${juiceFadeCalls.length ? esc(juiceFadeCalls.map(c => String(c.player || "").split(" ").slice(-1)[0]).join(", ")) : (hasTwoSidedForActive ? "No Heavy-Juice Fades on this slate" : "Waiting for game-day two-sided odds")}</h2>
+    <div id="jf-live-bar"></div>
     <div class="jf-chips">${juiceFadeCalls.length ? juiceFadeCalls.map(c => {
       const MK_SHORT = { QB_PASS_YARDS: "Pass Yds", RB_RUSH_YARDS: "Rush Yds", WR_REC_YARDS: "Rec Yds" };
       const sideLabel = c.side === "over" ? "Over" : "Under";
@@ -350,10 +351,12 @@ ${staticNav("nfl")}
       const pay50 = (50 * dec).toFixed(2);
       const edgePct = c.edge != null ? `+${(c.edge * 100).toFixed(1)} pts` : "";
       const resTag = c.result === "W" ? ` · Won (+${Number(c.units || 0).toFixed(2)}u)` : c.result === "L" ? " · Lost (-1.00u)" : c.result === "P" ? " · Push (0.00u)" : c.result === "void" ? " · Void" : "";
+      const jKey = `${c.game_id || c.date || ""}|${norm(c.player)}`;
       return `<article class="jf-chip">
         <div class="jf-chip-top"><img src="/img/nfl/${encodeURIComponent(c.team)}.png" alt="" loading="lazy"><span class="jf-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="jf-badge">Fade ${jLabel} ${esc(JF.fmtPrice(c.juiced_price))}</span></div>
         <div class="jf-val">${sideLabel} ${esc(c.line)} ${esc(mk)} &middot; ${esc(JF.fmtPrice(c.price))}</div>
         <div class="jf-note">Leo proj ${esc(c.projection)} (${Math.round((c.model_p || 0.5) * 100)}%, ${esc(edgePct)}) &middot; $50 pays $${pay50}${esc(resTag)}</div>
+        <div class="rc-live" data-jf-live="${esc(jKey)}"></div>
       </article>`;
     }).join("") : `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">${hasTwoSidedForActive ? "No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside Official Calls." : "NFL Heavy-Juice Fades populate automatically once game-day two-sided sportsbook prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6)."}</div>`}</div>
     <p class="jf-foot">
@@ -540,10 +543,21 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
     LeoLiveProps.watchNflRec(CALLS, ({byKey, summary})=>{
       REC_LIVE=byKey; REC_SUM=summary;
       const bar=document.getElementById("rec-live-bar");
-      if(bar) bar.innerHTML=LeoLiveProps.nflRecTallyBar(summary);
+      if(bar) bar.innerHTML=LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true });
       for(const c of CALLS){
         const k=LeoLiveProps.nflKey(c);
         const slot=document.querySelector('[data-rec-live="'+k.replace(/"/g,'\\"')+'"]');
+        if(slot) slot.innerHTML=LeoLiveProps.nflRecMeter(c, byKey[k]);
+      }
+    });
+  }
+  if(JF_CALLS.length && window.LeoLiveProps && LeoLiveProps.watchNflYards){
+    LeoLiveProps.watchNflYards(JF_CALLS, ({byKey, summary})=>{
+      const bar=document.getElementById("jf-live-bar");
+      if(bar) bar.innerHTML=LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
+      for(const c of JF_CALLS){
+        const k=LeoLiveProps.nflKey(c);
+        const slot=document.querySelector('[data-jf-live="'+k.replace(/"/g,'\\"')+'"]');
         if(slot) slot.innerHTML=LeoLiveProps.nflRecMeter(c, byKey[k]);
       }
     });
