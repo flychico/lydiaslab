@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://ndhorizon.com/nba/matchups/heat-vs-wizards/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="canonical" href="https://ndhorizon.com/nba/matchups/heat-vs-wizards/">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .mx{max-width:900px;margin:0 auto;padding:26px 16px 40px}
 .mx h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0 4px}
@@ -69,22 +70,40 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Wizards vs Heat</p>
   <h2 class="lx-h">Final: Wizards 121, Heat 125</h2>
   <p class="lx-sub">Leo had the Heat at 79%: right winner.</p>
-  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Heat 79%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Heat -11</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No +3% edge in -180..+180</span></div></div>
+  
+  <div id="nba-game-live-bar"></div>
+  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Heat 79%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Heat -11</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No +3% edge in -180..+180</span></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Alex Sarr Over 8.5 PTS <span class="lx-r l">WRONG</span></span><span class="lx-n">Leo 11.8 · -120</span><div class="lx-live-slot" data-nba-live="5160992|pts"></div></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Andrew Wiggins Over 7.5 PTS <span class="lx-r w">RIGHT</span></span><span class="lx-n">Leo 9.7 · -131</span><div class="lx-live-slot" data-nba-live="3059319|pts"></div></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Bam Adebayo Under 9.5 REB <span class="lx-r l">WRONG</span></span><span class="lx-n">Leo 8.7 · -103</span><div class="lx-live-slot" data-nba-live="4066261|reb"></div></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 79%: the Heat rate about 5.4 points a game stronger in Leo&#39;s model. The Heat (13-7) average 118.6 points a game against a Wizards defense allowing 116.1, putting their projected scoring right near their season pace at around 117.4 points.</li><li>The Wizards (7-14) average 109.3 points a game against a Heat defense allowing 117.3, so Leo expects the Wizards above their usual scoring pace around 113.3 points (+4 over their average).</li><li>Justin Champagnie is out for the Wizards (foot), pulling 7.3 PPG out of their rotation (4 games).</li><li>Leo expects the Heat to win by 11, compared to the market line at 10.5. Leo and the market line are closely aligned here, leaving minimal spread discrepancy.</li></ul>
-  <p class="lx-foot"><a href="/nba/results/">Graded NBA record &rarr;</a><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Wizards vs Heat card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></p>
+  <p class="lx-foot"><a href="/nba/results/">Graded NBA record &rarr;</a> &middot; <a href="/nba/tools/player-props/">All NBA player props &rarr;</a><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Wizards vs Heat card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></p>
 </section>
 <style>
 .lx{background:#1A2535;color:#F5F0E8;border-radius:18px;padding:20px 20px 16px;margin:18px 0 10px;box-shadow:0 10px 28px rgba(26,37,53,.28);border-top:4px solid #C9A84C}
 .lx-eye{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C}
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
-.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+.lx-ref{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 14px;border-radius:12px;font-size:.86rem;line-height:1.42}
+.lx-ref.tailwind{background:rgba(47,110,74,.24);border:1.5px solid #48B077;color:#EBF8F0}
+.lx-ref.headwind{background:rgba(166,58,46,.24);border:1.5px solid #E57368;color:#FDECEB}
+.lx-ref.neutral{background:rgba(245,240,232,.07);border:1px solid rgba(201,168,76,.35);color:#E4DCCB}
+.lx-ref-tag{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.lx-ref.tailwind .lx-ref-tag{background:#2F6E4A;color:#fff}
+.lx-ref.headwind .lx-ref-tag{background:#B42318;color:#fff}
+.lx-ref.neutral .lx-ref-tag{background:rgba(201,168,76,.22);color:#E8CF86}
+.lx-ref a{color:#E8CF86;font-weight:800;white-space:nowrap;text-decoration:none}
+.lx-ref a:hover{text-decoration:underline}
+.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:4px 0 14px}
 @media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
+.lx-chip.fade{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08)}
+.lx-live-slot{margin-top:6px}
+.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px}
+.lx-live-slot .lp-stat{color:#F5F0E8}
+.lx-live-slot .lp-stat span,.lx-live-slot .lp-meter-bot{color:#CFC6B4}
+.lx-live-slot .lp-track{background:rgba(245,240,232,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
-.lx-v{font-size:1.2rem;font-weight:800;color:#F5F0E8}
-.lx-chip:not(.on) .lx-v{color:#B9B2A4}
+.lx-v{font-size:1.15rem;font-weight:800;color:#F5F0E8}
+.lx-chip:not(.on):not(.fade) .lx-v{color:#B9B2A4}
 .lx-n{font-size:.76rem;color:#CFC6B4}
 .lx-r{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .lx-r.w{background:#2F6E4A;color:#fff}.lx-r.l{background:#A63A2E;color:#fff}.lx-r.p{background:#5b6470;color:#fff}
@@ -160,13 +179,13 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td class="">114.5</td><th>Defensive rating<span>25th / 20th</span></th><td class="lead">112.6</td></tr>
     <tr><td>101.4</td><th>Pace</th><td>104.5</td></tr>
     
-    <tr><td class="">45.7%</td><th>Field goal %</th><td class="lead">47.5%</td></tr>
-    <tr><td class="">34.2%</td><th>Three point %</th><td class="lead">35.1%</td></tr>
-    <tr><td class="">11.4</td><th>Threes made / g</th><td class="lead">14.0</td></tr>
-    <tr><td class="lead">78.7%</td><th>Free throw %</th><td class="">73.4%</td></tr>
+    <tr><td class="">45.9%</td><th>Field goal %</th><td class="lead">47.5%</td></tr>
+    <tr><td class="">34.4%</td><th>Three point %</th><td class="lead">35.1%</td></tr>
+    <tr><td class="">11.3</td><th>Threes made / g</th><td class="lead">14.0</td></tr>
+    <tr><td class="lead">78.2%</td><th>Free throw %</th><td class="">73.4%</td></tr>
     <tr><td class="">42.6</td><th>Rebounds / g</th><td class="lead">42.7</td></tr>
-    <tr><td class="">24.5</td><th>Assists / g</th><td class="lead">29.1</td></tr>
-    <tr><td class="lead">13.2</td><th>Turnovers / g</th><td class="">13.9</td></tr>
+    <tr><td class="">24.6</td><th>Assists / g</th><td class="lead">29.1</td></tr>
+    <tr><td class="lead">13.1</td><th>Turnovers / g</th><td class="">13.9</td></tr>
     <tr><td>-5.0 <span class="dim">(27th)</span></td><th>Leo rating</th><td>+2.3 <span class="dim">(10th)</span></td></tr>
   </tbody></table></div>
   <p class="dim">The Wizards offense (25th) faces the Heat defense (20th). Heat play faster by 3.1 possessions. <a href="/nba/stats/">Team stats</a></p>
@@ -208,7 +227,36 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div><h3 style="margin:0 0 6px;font-size:1rem">More Washington Wizards games</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li><a href="/nba/teams/wizards/">All Washington Wizards predictions this season</a></li><li><a href="/nba/wizards-vs-knicks-prediction-odds-2026-12-06/">Wizards vs Knicks Prediction, Dec 6</a></li><li><a href="/nba/wizards-vs-hornets-prediction-odds-2026-11-30/">Wizards vs Hornets Prediction, Nov 30</a></li><li><a href="/nba/magic-vs-wizards-prediction-odds-2026-11-28/">Magic vs Wizards Prediction, Nov 28</a></li><li><a href="/nba/celtics-vs-wizards-prediction-odds-2026-11-24/">Celtics vs Wizards Prediction, Nov 24</a></li></ul></div><div><h3 style="margin:0 0 6px;font-size:1rem">More Miami Heat games</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li><a href="/nba/teams/heat/">All Miami Heat predictions this season</a></li><li><a href="/nba/heat-vs-pacers-prediction-odds-2026-12-07/">Heat vs Pacers Prediction, Dec 7</a></li><li><a href="/nba/hawks-vs-heat-prediction-odds-2026-12-01/">Hawks vs Heat Prediction, Dec 1</a></li><li><a href="/nba/heat-vs-cavaliers-prediction-odds-2026-11-29/">Heat vs Cavaliers Prediction, Nov 29</a></li><li><a href="/nba/heat-vs-knicks-prediction-odds-2026-11-27/">Heat vs Knicks Prediction, Nov 27</a></li></ul></div></div>
 </section>
 </main>
-<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script><script src="/js/live-props.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+(function(){
+  const propCalls = [{"game_id":"401910086","tip_utc":"2026-12-04T00:30:00.000Z","player_id":"5160992","player":"Alex Sarr","team":"WSH","opp":"MIA","home":false,"market":"pts","side":"over","line":8.5,"proj":11.8,"gap":3.3,"price":-120,"model_p":0.681,"book_p":0.545,"fair_am":-213,"edge":0.1354,"minutes":26.2,"games":20,"close_line":8.5,"clv":0,"locked_at":"2026-12-03T12:09:38.298Z","actual":4,"actual_minutes":29,"result":"L","units":-1},{"game_id":"401910086","tip_utc":"2026-12-04T00:30:00.000Z","player_id":"3059319","player":"Andrew Wiggins","team":"MIA","opp":"WSH","home":true,"market":"pts","side":"over","line":7.5,"proj":9.7,"gap":2.2,"price":-131,"model_p":0.696,"book_p":0.567,"fair_am":-229,"edge":0.1289,"minutes":25.9,"games":20,"close_line":7.5,"clv":0,"locked_at":"2026-12-03T12:09:38.298Z","actual":8,"actual_minutes":18,"result":"W","units":0.76},{"game_id":"401910086","tip_utc":"2026-12-04T00:30:00.000Z","player_id":"4066261","player":"Bam Adebayo","team":"MIA","opp":"WSH","home":true,"market":"reb","side":"under","line":9.5,"proj":8.7,"gap":-0.8,"price":-103,"model_p":0.601,"book_p":0.507,"fair_am":-150,"edge":0.0932,"minutes":33.7,"games":20,"close_line":9.5,"clv":0,"locked_at":"2026-12-03T12:09:38.298Z","actual":13,"actual_minutes":35,"result":"L","units":-1}];
+  const fadeCalls = [];
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  if (propCalls.length) {
+    LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-game-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
+      propCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (fadeCalls.length) {
+    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
+      if (!propCalls.length) {
+        const bar = document.getElementById("nba-game-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
+      }
+      fadeCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+})();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open({"sport":"nba","date":"2026-12-03","time":"7:30 PM ET","venue":"Kaseya Center","state":"post","clock":"Final","away":{"abbr":"WSH","name":"Washington Wizards","nick":"Wizards","score":121,"ml":"+348","leoPct":21,"logo":"/img/nba/WSH.png"},"home":{"abbr":"MIA","name":"Miami Heat","nick":"Heat","score":125,"ml":"-449","leoPct":79,"logo":"/img/nba/MIA.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Heat -11","sub":"Line MIA -10.5"},{"label":"Leo Pick","value":"No call","sub":"No +3% edge in -180..+180"},{"label":"Total","value":"232.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Alex Sarr","team":"WSH","callText":"Over 8.5 PTS","price":"-120","leoText":"Leo 11.8","statText":"4 PTS","status":"miss","label":"Miss","clock":"","pct":0},{"kind":"nba","player":"Andrew Wiggins","team":"MIA","callText":"Over 7.5 PTS","price":"-131","leoText":"Leo 9.7","statText":"8 PTS","status":"hit","label":"Hit","clock":"","pct":100},{"kind":"nba","player":"Bam Adebayo","team":"MIA","callText":"Under 9.5 REB","price":"-103","leoText":"Leo 8.7","statText":"13 REB","status":"miss","label":"Miss","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/heat-vs-wizards/"});

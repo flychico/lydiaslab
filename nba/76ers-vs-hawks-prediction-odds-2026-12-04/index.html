@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://ndhorizon.com/nba/matchups/76ers-vs-hawks/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="canonical" href="https://ndhorizon.com/nba/matchups/76ers-vs-hawks/">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/live-props.css">
 <style>
 .mx{max-width:900px;margin:0 auto;padding:26px 16px 40px}
 .mx h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0 4px}
@@ -69,22 +70,40 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · 76ers vs Hawks</p>
   <h2 class="lx-h">Final: 76ers 98, Hawks 107</h2>
   <p class="lx-sub">Leo had the Hawks at 52%: right winner.</p>
-  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Hawks 52%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Hawks -0.5</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No +3% edge on Leo&#39;s winner (-180..+180)</span></div></div>
+  
+  <div id="nba-game-live-bar"></div>
+  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Hawks 52%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Hawks -0.5</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No +3% edge on Leo&#39;s winner (-180..+180)</span></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Kentavious Caldwell-Pope Over 4.5 PTS <span class="lx-r l">WRONG</span></span><span class="lx-n">Leo 7 · -118</span><div class="lx-live-slot" data-nba-live="2581018|pts"></div></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Dyson Daniels Under 6.5 AST <span class="lx-r w">RIGHT</span></span><span class="lx-n">Leo 5.6 · -105</span><div class="lx-live-slot" data-nba-live="4869342|ast"></div></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Jalen Johnson Under 23.5 PTS <span class="lx-r w">RIGHT</span></span><span class="lx-n">Leo 20.6 · -125</span><div class="lx-live-slot" data-nba-live="4701230|pts"></div></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>The teams rate close, so home court tips it to the Hawks.</li><li>The Hawks (13-8) average 115.3 points a game against a 76ers defense allowing 111.5, putting their projected scoring right near their season pace at around 113.4 points.</li><li>CJ McCollum is out for the Hawks (calf strain), pulling 14.5 PPG out of their rotation (14 games).</li><li>Leo expects the Hawks to win by 0.5, while the line makes the 76ers 1.5-point favorites. That 2-point gap is a modest lean rather than a major market mismatch.</li></ul>
-  <p class="lx-foot"><a href="/nba/results/">Graded NBA record &rarr;</a><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share 76ers vs Hawks card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></p>
+  <p class="lx-foot"><a href="/nba/results/">Graded NBA record &rarr;</a> &middot; <a href="/nba/tools/player-props/">All NBA player props &rarr;</a><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share 76ers vs Hawks card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></p>
 </section>
 <style>
 .lx{background:#1A2535;color:#F5F0E8;border-radius:18px;padding:20px 20px 16px;margin:18px 0 10px;box-shadow:0 10px 28px rgba(26,37,53,.28);border-top:4px solid #C9A84C}
 .lx-eye{margin:0;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#C9A84C}
 .lx .lx-h{font-size:clamp(1.35rem,4.6vw,1.75rem);line-height:1.2;margin:6px 0 4px;color:#F5F0E8;border:0;padding:0}
 .lx-sub{margin:0 0 12px;font-size:1rem;color:#E4DCCB}
-.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 14px}
+.lx-ref{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 14px;border-radius:12px;font-size:.86rem;line-height:1.42}
+.lx-ref.tailwind{background:rgba(47,110,74,.24);border:1.5px solid #48B077;color:#EBF8F0}
+.lx-ref.headwind{background:rgba(166,58,46,.24);border:1.5px solid #E57368;color:#FDECEB}
+.lx-ref.neutral{background:rgba(245,240,232,.07);border:1px solid rgba(201,168,76,.35);color:#E4DCCB}
+.lx-ref-tag{display:inline-flex;align-items:center;gap:6px;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.lx-ref.tailwind .lx-ref-tag{background:#2F6E4A;color:#fff}
+.lx-ref.headwind .lx-ref-tag{background:#B42318;color:#fff}
+.lx-ref.neutral .lx-ref-tag{background:rgba(201,168,76,.22);color:#E8CF86}
+.lx-ref a{color:#E8CF86;font-weight:800;white-space:nowrap;text-decoration:none}
+.lx-ref a:hover{text-decoration:underline}
+.lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:4px 0 14px}
 @media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
 .lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
+.lx-chip.fade{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08)}
+.lx-live-slot{margin-top:6px}
+.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px}
+.lx-live-slot .lp-stat{color:#F5F0E8}
+.lx-live-slot .lp-stat span,.lx-live-slot .lp-meter-bot{color:#CFC6B4}
+.lx-live-slot .lp-track{background:rgba(245,240,232,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
-.lx-v{font-size:1.2rem;font-weight:800;color:#F5F0E8}
-.lx-chip:not(.on) .lx-v{color:#B9B2A4}
+.lx-v{font-size:1.15rem;font-weight:800;color:#F5F0E8}
+.lx-chip:not(.on):not(.fade) .lx-v{color:#B9B2A4}
 .lx-n{font-size:.76rem;color:#CFC6B4}
 .lx-r{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .lx-r.w{background:#2F6E4A;color:#fff}.lx-r.l{background:#A63A2E;color:#fff}.lx-r.p{background:#5b6470;color:#fff}
@@ -205,10 +224,39 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <h2 style="margin:0 0 8px;font-size:1.15rem">Keep reading</h2>
   <a href="/nba/predictions/2026-12-04/" style="display:block;margin:0 0 12px;padding:12px 14px;border:1px solid var(--accent,#C9A84C);border-radius:12px;background:var(--bg-elev,#EDE6D9);text-decoration:none;color:inherit"><b style="font-size:1.05rem">December 4 NBA slate &rarr;</b></a>
   <p style="margin:0 0 10px"><a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/matchups/">All NBA matchups</a> &middot; <a href="/nba/scoreboard/">Scoreboard</a> &middot; <a href="/nba/previews/">Picks</a> &middot; <a href="/nba/results/">Results</a> &middot; <a href="/nba/stats/">Stats</a></p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div><h3 style="margin:0 0 6px;font-size:1rem">More Philadelphia 76ers games</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li><a href="/nba/teams/76ers/">All Philadelphia 76ers predictions this season</a></li><li><a href="/nba/nuggets-vs-76ers-prediction-odds-2026-12-02/">Nuggets vs 76ers Prediction, Dec 2</a></li><li><a href="/nba/grizzlies-vs-76ers-prediction-odds-2026-12-01/">Grizzlies vs 76ers Prediction, Dec 1</a></li><li><a href="/nba/76ers-vs-rockets-prediction-odds-2026-11-28/">76ers vs Rockets Prediction, Nov 28</a></li><li><a href="/nba/76ers-vs-pacers-prediction-odds-2026-11-27/">76ers vs Pacers Prediction, Nov 27</a></li></ul></div><div><h3 style="margin:0 0 6px;font-size:1rem">More Atlanta Hawks games</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li><a href="/nba/teams/hawks/">All Atlanta Hawks predictions this season</a></li><li><a href="/nba/pacers-vs-hawks-prediction-odds-2026-12-02/">Pacers vs Hawks Prediction, Dec 2</a></li><li><a href="/nba/hawks-vs-heat-prediction-odds-2026-12-01/">Hawks vs Heat Prediction, Dec 1</a></li><li><a href="/nba/hawks-vs-knicks-prediction-odds-2026-11-29/">Hawks vs Knicks Prediction, Nov 29</a></li><li><a href="/nba/hawks-vs-celtics-prediction-odds-2026-11-27/">Hawks vs Celtics Prediction, Nov 27</a></li></ul></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><div><h3 style="margin:0 0 6px;font-size:1rem">More Philadelphia 76ers games</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li><a href="/nba/teams/76ers/">All Philadelphia 76ers predictions this season</a></li><li><a href="/nba/nuggets-vs-76ers-prediction-odds-2026-12-02/">Nuggets vs 76ers Prediction, Dec 2</a></li><li><a href="/nba/grizzlies-vs-76ers-prediction-odds-2026-12-01/">Grizzlies vs 76ers Prediction, Dec 1</a></li><li><a href="/nba/76ers-vs-rockets-prediction-odds-2026-11-28/">76ers vs Rockets Prediction, Nov 28</a></li><li><a href="/nba/76ers-vs-pacers-prediction-odds-2026-11-27/">76ers vs Pacers Prediction, Nov 27</a></li></ul></div><div><h3 style="margin:0 0 6px;font-size:1rem">More Atlanta Hawks games</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li><a href="/nba/teams/hawks/">All Atlanta Hawks predictions this season</a></li><li><a href="/nba/celtics-vs-hawks-prediction-odds-2026-12-08/">Celtics vs Hawks Prediction, Dec 8</a></li><li><a href="/nba/pacers-vs-hawks-prediction-odds-2026-12-02/">Pacers vs Hawks Prediction, Dec 2</a></li><li><a href="/nba/hawks-vs-heat-prediction-odds-2026-12-01/">Hawks vs Heat Prediction, Dec 1</a></li><li><a href="/nba/hawks-vs-knicks-prediction-odds-2026-11-29/">Hawks vs Knicks Prediction, Nov 29</a></li></ul></div></div>
 </section>
 </main>
-<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script><script src="/js/live-props.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+(function(){
+  const propCalls = [{"game_id":"401909450","tip_utc":"2026-12-05T00:00:00.000Z","player_id":"2581018","player":"Kentavious Caldwell-Pope","team":"PHI","opp":"ATL","home":false,"market":"pts","side":"over","line":4.5,"proj":7,"gap":2.5,"price":-118,"model_p":0.754,"book_p":0.541,"fair_am":-307,"edge":0.2132,"minutes":24.5,"games":23,"close_line":4.5,"clv":0,"locked_at":"2026-12-04T05:48:23.057Z","actual":4,"actual_minutes":24,"result":"L","units":-1},{"game_id":"401909450","tip_utc":"2026-12-05T00:00:00.000Z","player_id":"4869342","player":"Dyson Daniels","team":"ATL","opp":"PHI","home":true,"market":"ast","side":"under","line":6.5,"proj":5.6,"gap":-0.9,"price":-105,"model_p":0.649,"book_p":0.512,"fair_am":-185,"edge":0.1369,"minutes":33.5,"games":21,"close_line":5.5,"clv":1,"locked_at":"2026-12-04T05:48:23.057Z","actual":3,"actual_minutes":38,"result":"W","units":0.95},{"game_id":"401909450","tip_utc":"2026-12-05T00:00:00.000Z","player_id":"4701230","player":"Jalen Johnson","team":"ATL","opp":"PHI","home":true,"market":"pts","side":"under","line":23.5,"proj":20.6,"gap":-2.9,"price":-125,"model_p":0.681,"book_p":0.556,"fair_am":-214,"edge":0.1255,"minutes":34.4,"games":18,"close_line":23.5,"clv":0,"locked_at":"2026-12-04T05:48:23.057Z","actual":23,"actual_minutes":34,"result":"W","units":0.8}];
+  const fadeCalls = [];
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  if (propCalls.length) {
+    LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-game-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
+      propCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (fadeCalls.length) {
+    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
+      if (!propCalls.length) {
+        const bar = document.getElementById("nba-game-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
+      }
+      fadeCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+})();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open({"sport":"nba","date":"2026-12-04","time":"7:00 PM ET","venue":"State Farm Arena","state":"post","clock":"Final","away":{"abbr":"PHI","name":"Philadelphia 76ers","nick":"76ers","score":98,"ml":"-110","leoPct":49,"logo":"/img/nba/PHI.png"},"home":{"abbr":"ATL","name":"Atlanta Hawks","nick":"Hawks","score":107,"ml":"-108","leoPct":52,"logo":"/img/nba/ATL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Hawks -0.5","sub":"Line ATL +1.5"},{"label":"Leo Pick","value":"No call","sub":"No +3% edge on Leo's winner (-180..+180)"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Kentavious Caldwell-Pope","team":"PHI","callText":"Over 4.5 PTS","price":"-118","leoText":"Leo 7","statText":"4 PTS","status":"miss","label":"Miss","clock":"","pct":0},{"kind":"nba","player":"Dyson Daniels","team":"ATL","callText":"Under 6.5 AST","price":"-105","leoText":"Leo 5.6","statText":"3 AST","status":"hit","label":"Hit","clock":"","pct":100},{"kind":"nba","player":"Jalen Johnson","team":"ATL","callText":"Under 23.5 PTS","price":"-125","leoText":"Leo 20.6","statText":"23 PTS","status":"hit","label":"Hit","clock":"","pct":100}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/76ers-vs-hawks/"});
