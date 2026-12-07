@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-07 (Mon) Daily Debrief
+- Regime: chop (SPX 7,222.54, −1.0%, under its 200-day 7,369; VIX 23.26). The S&P's 14/30 direction turned DOWN at the close: no new call ideas.
+- SPX levels: ceiling 7,364–7,369 (drop's 50% + 200-day), 7,266 (Dec 7 high), floor 7,219–7,250 (closed 3 points over 7,219), then 7,155 and 7,091.
+- Day: Tesla −10.4% (SpaceX merger talks ended), Nvidia −5.7% (late 10-Q, target cuts), AI hardware sold on a $515B cut to a 2027–30 AI capex forecast.
+- Desk ideas: HOOD Jan 15 $70 put entered intraday; new watching SPY Dec 31 $695 put (level failure put) and INTC Jan 15 $55 put (trend continuation put); BA Jan 15 $165 put blocked as RICH. All six active ideas are puts into the Fed (Wed) and CPI (Thu).
+- Docs changed: play scorecard (marks, two new ideas, blocked BA), desk rules (Edge Registry counts, log), themes (evidence for AI capex, Musk complex, rates, retail trading).
+- Market Desk: Daily Debrief — Monday, December 7, 2026 (commit 697d900).
+
 ### 2026-12-06 (Sun) Week Ahead — Week of Dec 7, 2026
 - Regime chop: SPX 7,297.07 under its 200-day (7,367.26), VIX 21.7 at the Dec 4 close; S&P 14/30 direction none. Floor zone 7,219–7,250 (the Nov 20 → Dec 2 rally's 38.2% and the Oct–Nov drop's 38.2%); ceiling 7,364–7,367 (50% of the drop + 200-day). SPY weekly implied move ±2.1%.
 - Week's events: FOMC Wed Dec 9 (25bp about 95% priced), CPI Thu Dec 10, Nvidia 10-Q due by Dec 9, Broadcom and Adobe Wed after the close.
