@@ -61,7 +61,7 @@ function upsetPost({ emoji, dayTitle, games, link, tags, now }) {
   const all = [...dogs.map(g => lineOf(g, true)), ...flips.map(g => lineOf(g, false))];
   const lines = all.map(x => x.card), short = all.map(x => x.short);
   const sub = dogs.length && flips.length ? "Leo sees live underdogs and coin flips on this board:"
-    : dogs.length ? (dogs.length === 1 ? "Books made them the dog. Leo has them winning:" : "Books made them underdogs. Leo has them winning:") : "Games too close to call:";
+    : dogs.length ? (dogs.length === 1 ? "The market has them as the underdog. Leo has them winning:" : "The market has them as underdogs. Leo has them winning:") : "Games too close to call:";
   const title = `UPSET WATCH 🚨`;
   const codes = [...dogs, ...flips].map(g => fav(g).code);
   const cta = dogs.length ? "Which underdog actually pulls it off? Drop yours below 👇" : "Who survives the coin flip? 👇";
