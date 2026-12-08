@@ -101,21 +101,21 @@ Active NFL head referees, home team results since 2023 (18 crews, sorted by home
 
 URL: https://ndhorizon.com/articles/nfl-player-props-2026-walk-forward-study/
 
-2025 full season, 2612 player games, model leo-nflprop-v3. Mean absolute error in yards (lower is better):
+2025 full season, 2617 player games, model leo-nflprop-v4. Mean absolute error in yards (lower is better):
 
 | Market | Games | Leo MAE | Season average MAE | Last 3 games MAE |
 |---|---|---|---|---|
-| QB passing yards | 445 | 59.30 | 65.23 | 70.38 |
-| RB rushing yards | 857 | 24.99 | 25.84 | 27.59 |
-| WR receiving yards | 1310 | 25.18 | 26.70 | 28.01 |
+| QB passing yards | 445 | 59.87 | 65.23 | 70.38 |
+| RB rushing yards | 862 | 24.79 | 25.69 | 27.50 |
+| WR receiving yards | 1310 | 25.16 | 26.70 | 28.01 |
 
-2026 out of sample (Weeks 1 to 12), 1662 player games, model leo-nflprop-v3. Mean absolute error in yards (lower is better):
+2026 out of sample (Weeks 1 to 12), 1798 player games, model leo-nflprop-v4. Mean absolute error in yards (lower is better):
 
 | Market | Games | Leo MAE | Season average MAE | Last 3 games MAE |
 |---|---|---|---|---|
-| QB passing yards | 293 | 58.54 | 66.64 | 70.07 |
-| RB rushing yards | 535 | 24.92 | 25.75 | 26.41 |
-| WR receiving yards | 834 | 26.12 | 28.23 | 29.42 |
+| QB passing yards | 316 | 59.30 | 66.98 | 69.93 |
+| RB rushing yards | 582 | 25.07 | 26.34 | 27.12 |
+| WR receiving yards | 900 | 26.49 | 28.48 | 29.83 |
 
 - Finding: a player's last three games was the worst baseline at every position; heavy shrinkage toward season and league priors cut error. No sportsbook prop lines were inputs.
 - Anytime touchdown model leo-nfltd-v3: out-of-sample Brier score 0.1504 on 13,778 player games (test seasons 2023, 2024, 2025). Leo's top-rated scorer in a game scored 47.5% of the time across 768 games.
