@@ -241,6 +241,13 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   TC.forEach((v, k) => { const t = k.split("|")[0]; (teamGames.get(t) || teamGames.set(t, []).get(t)).push(v); });
   TP.forEach((v, k) => { const t = k.split("|")[0]; (priorTeam.get(t) || priorTeam.set(t, []).get(t)).push(v); });
   const lgTeamTgt = mean([...TP.values()]);
+  // Team passing yards per game (for v4 WR backup-QB downside guard).
+  const teamPass = rows => { const m = new Map(); rows.forEach(r => { const k = `${r.team}|${n(r.week)}`; m.set(k, (m.get(k) || 0) + n(r.passing_yards)); }); return m; };
+  const PC = teamPass(wk26Pre), PP = teamPass(wk25.filter(r => !r.season_type || r.season_type === "REG"));
+  const teamPassGames = new Map(), priorTeamPass = new Map();
+  PC.forEach((v, k) => { const t = k.split("|")[0]; (teamPassGames.get(t) || teamPassGames.set(t, []).get(t)).push(v); });
+  PP.forEach((v, k) => { const t = k.split("|")[0]; (priorTeamPass.get(t) || priorTeamPass.set(t, []).get(t)).push(v); });
+  const lgTeamPass = mean([...PP.values()]);
   const qbLeague = PROPS.qbLeagueBaseline(
     [...logs.values()].filter(e => e.pos === "QB").flatMap(e => e.prior));
 
@@ -290,18 +297,31 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   }
 
   // ---- pick real starters by actual usage ----------------------------------
+  const ewMean = (arr, decay) => {
+    if (!arr.length) return 0;
+    let s = 0, ws = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const w = Math.pow(decay, arr.length - 1 - i);
+      s += w * arr[i]; ws += w;
+    }
+    return ws ? s / ws : 0;
+  };
   function starters(team, g) {
     const onTeam = [...logs.values()]
       .filter(e => e.team === team && e.cur.length && isActive(e.name, e) && !sidelinedIds.has(e.id));
-    const top = (pos, field, count) => onTeam
+    const top = (pos, field, count, decay = 1.0) => onTeam
       .filter(e => e.pos === pos)
-      .map(e => ({ name: e.name, e, use: mean(e.cur.map(g => g[field])) }))
+      .map(e => {
+        const vals = e.cur.filter(x => x.tm === team).map(x => x[field]);
+        const arr = vals.length ? vals : e.cur.map(x => x[field]);
+        return { name: e.name, e, use: decay < 1 ? ewMean(arr, decay) : mean(arr) };
+      })
       .filter(x => x.use > 0)
       .sort((a, b) => b.use - a.use)
       .slice(0, count);
     const named = g ? namedQb(team, g) : null;
     return { qb: named ? [named] : top("QB", "att", 1), qb_source: named ? "depth_chart" : "usage",
-             rb: top("RB", "car", 2), wr: top("WR", "tgt", 3) };
+             rb: top("RB", "car", 2, PROPS.RB_SHARE_DECAY), wr: top("WR", "tgt", 3) };
   }
 
   // Team points scored / allowed before this week, shrunk toward last season.
@@ -323,14 +343,20 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       const d = def.get(opp) || { pass: [], rush: [], totRush: 0, totCar: 0 };
       const adjPass = PROPS.oppPassAdj(mean(d.pass), leaguePass, d.pass.length);
       const adjRush = PROPS.oppRushAdj(d.totRush, d.totCar, leagueYpc);
+      // Zero-odds pre-game scoring environment (v4)
+      const env = PROPS.gameEnv(tdScoring(team), tdScoring(opp), team === g.home_team);
+      const qbScript = PROPS.qbScriptAdj(env.margin, env.ptsDiff);
+      const rbScript = PROPS.rbScriptAdj(env.margin);
 
+      let starterQbProj = null;
       for (const [i, { name, e }] of s.qb.entries()) {
-        // v3 (2026-11-30): QB_PRIOR_GAMES=4 + season-only shrunk oppPassAdj.
+        // v4 (2026-12-07): filter cur real starts (att >= 15) + zero-odds qbScriptAdj + cal -3.0.
         const q = PROPS.qbProjection(e.cur, e.prior, qbLeague);
-        const ypa = q.rate, att = q.att;
-        const proj = (ypa * att * adjPass) + CALIBRATION.QB_PASS_YARDS;
+        const ypa = q.rate, att = q.att * qbScript;
+        const proj = Math.max(0, (ypa * att * adjPass) + CALIBRATION.QB_PASS_YARDS);
+        if (i === 0) starterQbProj = proj;
         push(g, { name, pos: "QB", depth: `QB${i + 1}`, team, opp, gp: e.cur.length, adj: adjPass },
-             "QB_PASS_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypa), expected_volume: r1(att), model_version: PROPS.MODEL_VERSION });
+             "QB_PASS_YARDS", Math.round(proj), { rate_used: r1(ypa), expected_volume: r1(att), model_version: PROPS.MODEL_VERSION });
       }
       // Backfield shares: who is out, and who is left to absorb the carries.
       const rbRoom = [...logs.values()].filter(x => x.team === team && x.pos === "RB" && x.cur.length && isActive(x.name, x));
@@ -351,24 +377,29 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       }
 
       for (const [i, { name, e }] of s.rb.entries()) {
+        // v4 (2026-12-07): recency-decayed carry share (0.82) + zero-odds rbScriptAdj + right-skew median scale (0.96).
         const q = PROPS.rbCarries(e.cur.filter(x => x.tm === team), e.prior,
                                   teamCarGames.get(team) || [], rbPriorAvg, rbLeagueRate,
                                   shareOut, shareAvailable, rbRookieShare);
-        const ypc = q.rate, car = q.carries;
-        const proj = (ypc * car * adjRush) + CALIBRATION.RB_RUSH_YARDS;
+        const ypc = q.rate, car = q.carries * rbScript * PROPS.RB_MEDIAN_SCALE;
+        const proj = Math.max(0, (ypc * car * adjRush) + CALIBRATION.RB_RUSH_YARDS);
         push(g, { name, pos: "RB", depth: `RB${i + 1}`, team, opp, gp: e.cur.length, adj: adjRush },
-             "RB_RUSH_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypc), expected_volume: r1(car), model_version: PROPS.MODEL_VERSION });
+             "RB_RUSH_YARDS", Math.round(proj), { rate_used: r1(ypc), expected_volume: r1(car), model_version: PROPS.MODEL_VERSION });
       }
+      // Team shrunk passing yards average for v4 WR backup-QB downside guard.
+      const tpg = teamPassGames.get(team) || [];
+      const priorPassAvg = priorTeamPass.has(team) ? mean(priorTeamPass.get(team)) : lgTeamPass;
+      const teamPassAvg = (tpg.reduce((a, b) => a + b, 0) + PROPS.TEAM_PASS_PRIOR_GAMES * priorPassAvg) / (tpg.length + PROPS.TEAM_PASS_PRIOR_GAMES);
+      const wrQbMult = PROPS.wrQbAdj(starterQbProj, teamPassAvg);
       for (const [i, { name, e }] of s.wr.entries()) {
-        // v3 (2026-11-30): volume-weighted EB-shrunk YPT with air-yards aDOT prior
-        // + rookie target-share shrinkage + season-only oppPassAdj.
-        const ypt = PROPS.wrRate(e.cur, e.prior, wrLeague);
+        // v4 (2026-12-07): v3 EB-shrunk YPT + aDOT prior + target share + downside-only backup-QB guard.
+        const ypt = PROPS.wrRate(e.cur, e.prior, wrLeague) * wrQbMult;
         const tgt = PROPS.wrTargets(e.cur.filter(x => x.tm === team), e.prior, teamGames.get(team) || [],
                                     priorTeam.has(team) ? mean(priorTeam.get(team)) : lgTeamTgt,
                                     wrLeague.rookieShare).targets;
-        const proj = (ypt * tgt * adjPass) + CALIBRATION.WR_REC_YARDS;
+        const proj = Math.max(0, (ypt * tgt * adjPass) + CALIBRATION.WR_REC_YARDS);
         push(g, { name, pos: "WR", depth: `WR${i + 1}`, team, opp, gp: e.cur.length, adj: adjPass },
-             "WR_REC_YARDS", Math.max(0, Math.round(proj)), { rate_used: r1(ypt), expected_volume: r1(tgt), model_version: PROPS.MODEL_VERSION });
+             "WR_REC_YARDS", Math.round(proj), { rate_used: r1(ypt), expected_volume: r1(tgt), model_version: PROPS.MODEL_VERSION });
       }
 
       // ---- anytime TD: RB1-3, WR1-4, TE1-2, QB1 (leo-nfltd-v2) -------------

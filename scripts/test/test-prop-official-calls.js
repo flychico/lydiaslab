@@ -63,9 +63,10 @@ assert.strictEqual(tdChalk.length, 3, "NFL TD must cap at 3 per day");
 assert.strictEqual(tdChalk[0].player, "Heavy Chalk", "Dec 3-5 allows any price and ranks by chance");
 assert.strictEqual(TD.summaryFor("2026-11-30"), TD.RULE_SUMMARY_GAP);
 assert.strictEqual(TD.summaryFor("2026-12-03"), TD.RULE_SUMMARY_TOP3_ANY);
-assert.strictEqual(TD.summaryFor("2026-12-06"), TD.RULE_SUMMARY);
+assert.strictEqual(TD.summaryFor("2026-12-06"), TD.RULE_SUMMARY_TOP3_CAP);
+assert.strictEqual(TD.summaryFor("2026-12-08"), TD.RULE_SUMMARY);
 
-// 7. Dec 6+ (TOP3_CAP_FROM): rejects heavy chalk past -180 (e.g. -425 Gibbs, -230 CMC) and > +350 longshots
+// 7. Dec 6-7 (TOP3_CAP_FROM): rejects heavy chalk past -180 (e.g. -425 Gibbs, -230 CMC) and > +350 longshots
 const tdCapped = TD.selectDay([
   { player: "Jahmyr Gibbs", chance: 0.72, price: -425 },
   { player: "James Cook", chance: 0.67, price: -165 },
@@ -77,7 +78,23 @@ const tdCapped = TD.selectDay([
 assert.deepStrictEqual(
   tdCapped.map(x => x.player),
   ["James Cook", "Chuba Hubbard", "D'Andre Swift"],
-  "Dec 6+ must reject -425/-230 heavy chalk and +500 longshots, keeping top 3 priced -180 to +350"
+  "Dec 6-7 must reject -425/-230 heavy chalk and +500 longshots, keeping top 3 priced -180 to +350"
+);
+
+// 8. Dec 8+ (EDGE_GATE_FROM): requires 35%+ chance, -180 to +350, AND +3% to +12% edge over market implied
+assert.strictEqual(TD.EDGE_GATE_FROM, "2026-12-08");
+const tdEdgeGated = TD.selectDay([
+  { player: "Kenneth Walker III", chance: 0.603, price: -125 }, // implied 55.6%, edge +4.7% -> PASS
+  { player: "Kyren Williams", chance: 0.529, price: 155 },      // implied 39.2%, edge +13.7% -> TRAP CAP BLOCKED
+  { player: "Blake Corum", chance: 0.352, price: -115 },        // implied 53.5%, edge -18.3% -> NEGATIVE EDGE BLOCKED
+  { player: "CeeDee Lamb", chance: 0.491, price: 120 },         // implied 45.5%, edge +3.6% -> PASS
+  { player: "Emanuel Wilson", chance: 0.430, price: 350 },      // implied 22.2%, edge +20.8% -> TRAP CAP BLOCKED
+  { player: "Low Chance Guy", chance: 0.310, price: 300 },      // < 35% chance -> BLOCKED
+], 3, "2026-12-08");
+assert.deepStrictEqual(
+  tdEdgeGated.map(x => x.player),
+  ["Kenneth Walker III", "CeeDee Lamb"],
+  "Dec 8+ must keep only 35%+ scorers with +3% to +12% edge and skip negative-edge / >+12% trap picks"
 );
 
 // --- NBA Player Prop Official Calls ---

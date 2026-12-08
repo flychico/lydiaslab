@@ -17,7 +17,9 @@
 const { execFileSync } = require("child_process");
 const fs=require("fs"), path=require("path");
 const PROPS=require("./lib/nfl-props-model");
+const TDM=require("./lib/nfl-td-model");
 const REL="https://github.com/nflverse/nflverse-data/releases/download";
+const FEED="https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv";
 const argv=process.argv.slice(2);
 const flag=(n,d)=>{const i=argv.indexOf("--"+n);return i>=0?argv[i+1]:d;};
 const SEASON=Number(flag("season",2025)), PRIOR=SEASON-1;
@@ -43,6 +45,7 @@ const get=u=>parseCSV(execFileSync("curl",["-sSL","--fail","--max-time","180",u]
   {maxBuffer:1024*1024*512,encoding:"utf8"}));
 const n=v=>{const x=parseFloat(v);return Number.isFinite(x)?x:0;};
 const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const ewMean=(a,d)=>{if(!a.length)return 0;let s=0,ws=0;for(let i=0;i<a.length;i++){const w=Math.pow(d,a.length-1-i);s+=w*a[i];ws+=w;}return ws?s/ws:0;};
 const shrink=(o,nn,p,k=K_PSEUDO)=>nn?((nn*o)+(k*p))/(nn+k):p;
 function blend(cur,pri){
   const w=weights(cur.length);
@@ -59,6 +62,7 @@ const MARKETS=[
 
 (function main(){
   console.log(`\nNFL PROPS BACKTEST — ${SEASON}, walk-forward, no lookahead\n${"=".repeat(62)}`);
+  const games=get(FEED);
   const cur=get(`${REL}/stats_player/stats_player_week_${SEASON}.csv`);
   const pri=get(`${REL}/stats_player/stats_player_week_${PRIOR}.csv`);
   // Injury report as published before each game: sidelined players are never
@@ -66,6 +70,8 @@ const MARKETS=[
   let inj=[]; try{ inj=get(`${REL}/injuries/injuries_${SEASON}.csv`); }catch(e){ console.log("injuries unavailable: "+e.message); }
   const sidelined=new Set(inj.filter(r=>(!r.game_type||r.game_type==="REG")&&PROPS.SIDELINED.test(r.report_status||""))
                                .map(r=>r.team+"|"+n(r.week)+"|"+r.gsis_id));
+  const homeByWkTeam={};
+  for(const g of games){if(n(g.season)!==SEASON)continue;homeByWkTeam[n(g.week)+"|"+g.home_team]=true;homeByWkTeam[n(g.week)+"|"+g.away_team]=false;}
   console.log(`weekly rows: ${SEASON}=${cur.length}  ${PRIOR}=${pri.length}`);
 
   const norm=r=>({id:r.player_id,player:r.player_display_name,pos:r.position,team:r.team,opp:r.opponent_team,
@@ -76,15 +82,20 @@ const MARKETS=[
   const REG=r=>!r.season_type||r.season_type==="REG";
   const C=cur.filter(REG).map(norm), P=pri.filter(REG).map(norm);
   const qbLeague=PROPS.qbLeagueBaseline(P.filter(r=>r.pos==="QB"));
-  // team targets per game, both seasons; attached to every player-game row
+  // team targets, carries, and passing yards per game, both seasons
   const teamTgt=rows=>{const m={};rows.forEach(r=>{const k=r.team+"|"+r.week;m[k]=(m[k]||0)+r.tgt;});return m;};
   const teamCar=rows=>{const m={};rows.forEach(r=>{const k=r.team+"|"+r.week;m[k]=(m[k]||0)+r.car;});return m;};
+  const teamPass=rows=>{const m={};rows.forEach(r=>{const k=r.team+"|"+r.week;m[k]=(m[k]||0)+r.pyds;});return m;};
   const TC=teamTgt(C), TP=teamTgt(P);
   const CC=teamCar(C), CP=teamCar(P);
+  const PC=teamPass(C), PP=teamPass(P);
   C.forEach(r=>r.team_car=CC[r.team+"|"+r.week]||0); P.forEach(r=>r.team_car=CP[r.team+"|"+r.week]||0);
   const priorTeamCarAvg={}; { const acc={}; Object.entries(CP).forEach(([k,v])=>{const t=k.split("|")[0];(acc[t]=acc[t]||[]).push(v);});
     Object.entries(acc).forEach(([t,a])=>priorTeamCarAvg[t]=mean(a)); }
   const lgTeamCar=mean(Object.values(CP));
+  const priorTeamPassAvg={}; { const acc={}; Object.entries(PP).forEach(([k,v])=>{const t=k.split("|")[0];(acc[t]=acc[t]||[]).push(v);});
+    Object.entries(acc).forEach(([t,a])=>priorTeamPassAvg[t]=mean(a)); }
+  const lgTeamPass=mean(Object.values(PP));
   const rbPrior=P.filter(r=>r.pos==="RB");
   const rbLeagueRate=PROPS.rbLeagueRate(rbPrior);
   const rbRookieShare=PROPS.rbRookieShare(rbPrior);
@@ -102,6 +113,7 @@ const MARKETS=[
     const hist=C.filter(r=>r.week<wk);
     const slate=C.filter(r=>r.week===wk);
     if(!hist.length) continue;
+    const tdScoring=TDM.teamScoring(games,SEASON,wk);
     // defensive yards & rush YPC allowed, per week, from history only
     const dw={}; hist.forEach(r=>{const k=r.opp+"|"+r.week;(dw[k]=dw[k]||{opp:r.opp,wk:r.week,pass:0,rush:0,car:0});dw[k].pass+=r.pyds;dw[k].rush+=r.ryds;dw[k].car+=r.car;});
     const def={}; Object.values(dw).sort((a,b)=>a.wk-b.wk).forEach(v=>{const d=def[v.opp]||(def[v.opp]={pass:[],rush:[],totRush:0,totCar:0});d.pass.push(v.pass);d.rush.push(v.rush);d.totRush+=v.rush;d.totCar+=v.car;});
@@ -112,18 +124,20 @@ const MARKETS=[
     const histBy={}; hist.forEach(r=>{(histBy[r.player]=histBy[r.player]||[]).push(r);});
     Object.values(histBy).forEach(a=>a.sort((x,y)=>x.week-y.week));
     // Starters exactly as the live model picks them: by usage on his current
-    // team so far, skipping anyone listed Out or Doubtful for this week.
+    // team so far (recency-decayed for RB), skipping anyone Out or Doubtful.
     const qbStarter={}, wrStarters={}, rbStarters={}; { const cand={QB:{},WR:{},RB:{}};
       Object.entries(histBy).forEach(([pl,gs])=>{ const last=gs[gs.length-1]; if(!cand[last.pos]) return;
         if(sidelined.has(last.team+"|"+wk+"|"+last.id)) return;
         const onTeam=gs.filter(x=>x.team===last.team);
-        const use=mean(onTeam.map(x=>last.pos==="QB"?x.att:(last.pos==="RB"?x.car:x.tgt))); if(use<=0) return;
+        const vals=onTeam.map(x=>last.pos==="QB"?x.att:(last.pos==="RB"?x.car:x.tgt));
+        const use=last.pos==="RB"?ewMean(vals,PROPS.RB_SHARE_DECAY):mean(vals); if(use<=0) return;
         (cand[last.pos][last.team]=cand[last.pos][last.team]||[]).push([pl,use]); });
       Object.entries(cand.QB).forEach(([t,a])=>qbStarter[t]=a.sort((x,y)=>y[1]-x[1])[0][0]);
       Object.entries(cand.WR).forEach(([t,a])=>wrStarters[t]=new Set(a.sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0])));
       Object.entries(cand.RB).forEach(([t,a])=>rbStarters[t]=new Set(a.sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>x[0]))); }
     const teamGames={}; Object.entries(TC).forEach(([k,v])=>{const [t,w]=k.split("|");if(Number(w)<wk)(teamGames[t]=teamGames[t]||[]).push(v);});
     const teamCarGames={}; Object.entries(CC).forEach(([k,v])=>{const [t,w]=k.split("|");if(Number(w)<wk)(teamCarGames[t]=teamCarGames[t]||[]).push(v);});
+    const teamPassGames={}; Object.entries(PC).forEach(([k,v])=>{const [t,w]=k.split("|");if(Number(w)<wk)(teamPassGames[t]=teamPassGames[t]||[]).push(v);});
     // backfield shares per team, mirroring the live model
     const rbShares={};
     { const byTeam={};
@@ -141,6 +155,17 @@ const MARKETS=[
         }
         rbShares[t]={out,avail};
       }); }
+    // Precompute team starting QB projection for v4 WR backup-QB downside guard
+    const oppOfTeam={}; slate.forEach(g=>{oppOfTeam[g.team]=g.opp;});
+    const teamQbProj={};
+    for(const [t,pl] of Object.entries(qbStarter)){
+      const opp=oppOfTeam[t]; if(!opp) continue;
+      const d=def[opp]||{pass:[]};
+      const adj=PROPS.oppPassAdj(mean(d.pass),lgPass,d.pass.length);
+      const env=PROPS.gameEnv(tdScoring(t),tdScoring(opp),homeByWkTeam[wk+"|"+t]===true);
+      const q=PROPS.qbProjection(histBy[pl]||[],priorBy[pl]||[],qbLeague);
+      teamQbProj[t]=Math.max(0, q.rate*(q.att*PROPS.qbScriptAdj(env.margin,env.ptsDiff))*adj + (PROPS.CALIBRATION.QB_PASS_YARDS||0));
+    }
 
     for(const g of slate){
       for(const m of MARKETS){
@@ -155,18 +180,22 @@ const MARKETS=[
         if(m.vol(g)<=0) continue;                       // did not participate in that market
         const d=def[g.opp]||{pass:[],rush:[],totRush:0,totCar:0};
         const adj=m.def==="pass"?PROPS.oppPassAdj(mean(d.pass),lgPass,d.pass.length):PROPS.oppRushAdj(d.totRush,d.totCar,lgYpc);
+        const env=PROPS.gameEnv(tdScoring(g.team),tdScoring(g.opp),homeByWkTeam[wk+"|"+g.team]===true);
         const pr=priorBy[g.player]||[];
         let rate, vol;
-        if(m.key==="QB_PASS_YARDS"){            // v3: shared with the live model
-          const q=PROPS.qbProjection(h,pr,qbLeague); rate=q.rate; vol=q.att;
-        } else if(m.key==="WR_REC_YARDS"){      // v3: shrunk YPT + aDOT prior + target share w/ rookie shrinkage
-          rate=PROPS.wrRate(h,pr,wrLeague);
+        if(m.key==="QB_PASS_YARDS"){            // v4: cur att>=15 filter + zero-odds qbScriptAdj
+          const q=PROPS.qbProjection(h,pr,qbLeague); rate=q.rate; vol=q.att*PROPS.qbScriptAdj(env.margin,env.ptsDiff);
+        } else if(m.key==="WR_REC_YARDS"){      // v4: shrunk YPT + aDOT prior + target share + backup-QB guard
+          const tpg=teamPassGames[g.team]||[];
+          const priorPass=priorTeamPassAvg[g.team]||lgTeamPass;
+          const teamPassAvg=(tpg.reduce((a,b)=>a+b,0)+PROPS.TEAM_PASS_PRIOR_GAMES*priorPass)/(tpg.length+PROPS.TEAM_PASS_PRIOR_GAMES);
+          rate=PROPS.wrRate(h,pr,wrLeague)*PROPS.wrQbAdj(teamQbProj[g.team],teamPassAvg);
           vol=PROPS.wrTargets(h.filter(x=>x.team===g.team),pr,teamGames[g.team]||[],priorTeamAvg[g.team]||lgTeamTgt,wrLeague.rookieShare).targets;
-        } else if(m.key==="RB_RUSH_YARDS"){      // v3: backfield share w/ rookie shrinkage + heavier YPC shrinkage
+        } else if(m.key==="RB_RUSH_YARDS"){      // v4: recency-decayed share + rbScriptAdj + median scale
           const sh=rbShares[g.team]||{out:0,avail:0};
           const q=PROPS.rbCarries(h.filter(x=>x.team===g.team),pr,teamCarGames[g.team]||[],
                                   priorTeamCarAvg[g.team]||lgTeamCar,rbLeagueRate,sh.out,sh.avail,rbRookieShare);
-          rate=q.rate; vol=q.carries;
+          rate=q.rate; vol=q.carries*PROPS.rbScriptAdj(env.margin)*PROPS.RB_MEDIAN_SCALE;
         } else {
           rate=blend(h.map(m.rate), pr.map(m.rate));
           vol =blend(h.map(m.vol),  pr.map(m.vol));

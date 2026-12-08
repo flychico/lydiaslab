@@ -30,17 +30,36 @@
  *      - Removed the Oct 3 WR +3.6 bump (which overfit 78 rows and hurt OOS MAE) and
  *        zeroed RB +1.4; QB set to -5.0.
  *
+ * v4 UPGRADES (2026-12-07, walk-forward backtested on 2025 full season + 2026 Weeks 1-13 OOS + 2026 live lined ledger):
+ *   1. QB passing yards:
+ *      - Filter current-season `cur` logs to real starts (att >= QB_REAL_START_ATT=15), matching `prior`.
+ *        Fixes relief/mop-up snap distortion on mid-season/backup starters (e.g. Shedeur Sanders, Mason Rudolph, Tommy DeVito).
+ *      - Add zero-odds game-environment multiplier `qbScriptAdj(margin, ptsDiff)` (pure pre-game scoring diff,
+ *        no sportsbook lines) and re-center `CALIBRATION.QB_PASS_YARDS` to -3.0.
+ *        2026 LIVE MAE 61.16->60.31, beat-line 43.5%->45.3%, lean 46.5%->50.8%, [10-30] gap 39.5%->53.0%.
+ *   2. RB rushing yards:
+ *      - Exponentially decay current-season backfield carry share (`RB_SHARE_DECAY=0.82`) so mid-season role flips
+ *        (e.g. Corum over Kyren) register promptly while YPC remains heavily shrunk (k=120).
+ *      - Add zero-odds projected-margin script multiplier `rbScriptAdj(margin)` (+0.012/pt, clamped [0.88, 1.12])
+ *        and right-skew median scale (`RB_MEDIAN_SCALE=0.96`).
+ *        Cuts MAE across all 3 sets: 2025 25.36->25.33, 2026 26.03->25.56, LIVE 24.85->24.41 (beat-line 41.6%->43.9%).
+ *   3. WR receiving yards:
+ *      - Add downside-only backup-QB guard `wrQbAdj(qbProj, teamPassAvg)` when starting QB projection falls
+ *        below 88% of team shrunk passing average (scale 0.50, clamped [0.78, 1.0]), preventing backup-QB
+ *        over-projections without perturbing normal WR1/WR2 reads.
+ *        Improves 2025 MAE (25.40->25.37) and LIVE lean (53.4%->53.6%) while keeping WR1/WR2 [10-30] at 55.5%.
+ *
  * Pure: no network, filesystem or clock reads.
  */
 (function () {
 'use strict';
 
-const MODEL_VERSION = "leo-nflprop-v3";
+const MODEL_VERSION = "leo-nflprop-v4";
 
-// Measured on 2025 walk-forward, verified OOS on 2026 Weeks 1-12.
+// Measured on 2025 walk-forward, verified OOS on 2026 Weeks 1-13 + live lined ledger.
 // Re-derive with scripts/backtest-nfl-props.js.
 const CALIBRATION = {
-  QB_PASS_YARDS: -5.0,
+  QB_PASS_YARDS: -3.0,
   RB_RUSH_YARDS:  0.0,
   WR_REC_YARDS:   0.0,
   ANYTIME_TD:     0.0
@@ -54,23 +73,42 @@ const OPP_RUSH_YPC_PRIOR_CARRIES = 100;
 const OPP_RUSH_LO = 0.88;
 const OPP_RUSH_HI = 1.12;
 
-// QB passing yards constants (v3)
+// Zero-odds game-environment script constants (v4)
+const LEAGUE_TEAM_PPG = 22.5;
+const HOME_MARGIN_PTS = 2.0;
+const HOME_TEAM_PTS = 1.0;
+const SCRIPT_MARGIN_CAP = 14.0;
+const QB_SCRIPT_MARGIN_BETA = 0.004;
+const QB_SCRIPT_PTS_BETA = 0.008;
+const QB_SCRIPT_LO = 0.92;
+const QB_SCRIPT_HI = 1.08;
+const RB_SCRIPT_MARGIN_BETA = 0.012;
+const RB_SCRIPT_LO = 0.88;
+const RB_SCRIPT_HI = 1.12;
+
+// QB passing yards constants (v3/v4)
 const QB_PRIOR_GAMES = 4;       // anchors early-season noise longer (v2 was 2)
-const QB_REAL_START_ATT = 15;   // a prior game counts only if he threw 15+
+const QB_REAL_START_ATT = 15;   // a game counts as a real start only if he threw 15+
 const QB_MIN_PRIOR_STARTS = 4;  // fewer than this -> league starter average
 
-// WR receiving yards constants (v3)
+// WR receiving yards constants (v3/v4)
 const WR_SHARE_PRIOR_GAMES = 3;
 const WR_ROOKIE_PRIOR_GAMES = 2;
 const TEAM_TARGETS_PRIOR_GAMES = 3;
+const TEAM_PASS_PRIOR_GAMES = 3;
 const WR_YPT_PRIOR_TARGETS = 45;
 const WR_PRIOR_WEIGHT = 0.5;
 const WR_ADOT_PRIOR_TARGETS = 25;
 const WR_ADOT_SLOPE = 0.15;
+const WR_QB_DOWN_THRESH = 0.88;
+const WR_QB_DOWN_SCALE = 0.50;
+const WR_QB_DOWN_LO = 0.78;
 
-// RB rushing yards constants (v3)
+// RB rushing yards constants (v3/v4)
 const RB_SHARE_PRIOR_GAMES = 1;      // last season's share = 1 game of evidence
 const RB_ROOKIE_PRIOR_GAMES = 1;     // rookie share shrinks toward league RB share
+const RB_SHARE_DECAY = 0.82;         // exponential per-game decay on current-season carry share (v4)
+const RB_MEDIAN_SCALE = 0.96;        // right-skew mean->median alignment for RB rushing yards (v4)
 const RB_RATE_PRIOR_CARRIES = 120;   // YPC is noisy week-to-week; shrink heavier toward league back
 const TEAM_CARRIES_PRIOR_GAMES = 2;
 const RB_ROLE_MIN_CARRIES = 8;       // a prior game counts as a real role at 8+
@@ -82,6 +120,51 @@ const SIDELINED = /^(out|doubtful)$/i;
 const sum = a => a.reduce((s, x) => s + x, 0);
 const mean = a => a.length ? sum(a) / a.length : 0;
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+
+/**
+ * Zero-odds pre-game scoring environment from shrunk team PPG scored/allowed.
+ * teamScoring / oppScoring: { ppg, allowed } strictly from weeks < slateWeek.
+ * Returns { margin, ptsDiff } where margin is projected team point margin
+ * (clamped [-14, +14]) and ptsDiff is projected team points minus league avg (22.5).
+ */
+function gameEnv(teamScoring, oppScoring, isHome) {
+  if (!teamScoring || !oppScoring) return { margin: 0, ptsDiff: 0 };
+  const tPpg = Number.isFinite(teamScoring.ppg) ? teamScoring.ppg : LEAGUE_TEAM_PPG;
+  const tAll = Number.isFinite(teamScoring.allowed) ? teamScoring.allowed : LEAGUE_TEAM_PPG;
+  const oPpg = Number.isFinite(oppScoring.ppg) ? oppScoring.ppg : LEAGUE_TEAM_PPG;
+  const oAll = Number.isFinite(oppScoring.allowed) ? oppScoring.allowed : LEAGUE_TEAM_PPG;
+  const margin = clamp((tPpg - tAll) - (oPpg - oAll) + (isHome ? HOME_MARGIN_PTS : -HOME_MARGIN_PTS), -SCRIPT_MARGIN_CAP, SCRIPT_MARGIN_CAP);
+  const teamExpPts = (tPpg + oAll) / 2 + (isHome ? HOME_TEAM_PTS : -HOME_TEAM_PTS);
+  return { margin, ptsDiff: teamExpPts - LEAGUE_TEAM_PPG };
+}
+
+/** Zero-odds QB game-environment multiplier from projected margin and team points. */
+function qbScriptAdj(margin, ptsDiff) {
+  const m = Number.isFinite(margin) ? margin : 0;
+  const p = Number.isFinite(ptsDiff) ? ptsDiff : 0;
+  const mMult = clamp(1 + QB_SCRIPT_MARGIN_BETA * m, QB_SCRIPT_LO, QB_SCRIPT_HI);
+  const pMult = clamp(1 + QB_SCRIPT_PTS_BETA * p, QB_SCRIPT_LO, QB_SCRIPT_HI);
+  return clamp(mMult * pMult, QB_SCRIPT_LO, QB_SCRIPT_HI);
+}
+
+/** Zero-odds RB game-script multiplier: projected favorites run more, heavy underdogs less. */
+function rbScriptAdj(margin) {
+  const m = Number.isFinite(margin) ? margin : 0;
+  return clamp(1 + RB_SCRIPT_MARGIN_BETA * m, RB_SCRIPT_LO, RB_SCRIPT_HI);
+}
+
+/**
+ * Downside-only backup-QB guard for WR receiving yards (v4).
+ * Only triggers when starting QB's projected passing yards drop below 88% of the
+ * team's shrunk passing average (e.g. a backup QB stepping in), scaling WR yards
+ * down smoothly without altering normal starter projections.
+ */
+function wrQbAdj(qbProj, teamPassAvg) {
+  if (!Number.isFinite(qbProj) || !Number.isFinite(teamPassAvg) || teamPassAvg <= 0 || qbProj <= 0) return 1.0;
+  const ratio = qbProj / teamPassAvg;
+  if (ratio >= WR_QB_DOWN_THRESH) return 1.0;
+  return clamp(1 + WR_QB_DOWN_SCALE * (ratio - WR_QB_DOWN_THRESH), WR_QB_DOWN_LO, 1.0);
+}
 
 /**
  * Season-only opponent pass defense multiplier (QB & WR).
@@ -113,18 +196,20 @@ function qbLeagueBaseline(priorGames) {
 /**
  * cur: this season's games [{att,pyds}], prior: last season's regular-season
  * games, league: qbLeagueBaseline(). Returns {yds, att, rate} before the
- * opponent adjustment and calibration. rate x att === yds, so the frozen
- * rate_used / expected_volume columns still multiply back to the projection.
+ * opponent adjustment, script adjustment, and calibration.
+ * v4 filters `cur` to real starts (att >= QB_REAL_START_ATT) just like `prior`
+ * so relief/mop-up appearances never crater a mid-season starter's projection.
  */
 function qbProjection(cur, prior, league) {
-  const real = prior.filter(g => g.att >= QB_REAL_START_ATT);
-  const base = real.length >= QB_MIN_PRIOR_STARTS
-    ? { yds: mean(real.map(g => g.pyds)), att: mean(real.map(g => g.att)) }
+  const realPrior = prior.filter(g => g.att >= QB_REAL_START_ATT);
+  const base = realPrior.length >= QB_MIN_PRIOR_STARTS
+    ? { yds: mean(realPrior.map(g => g.pyds)), att: mean(realPrior.map(g => g.att)) }
     : league;
-  const k = QB_PRIOR_GAMES, n = cur.length;
-  const yds = (k * base.yds + sum(cur.map(g => g.pyds))) / (k + n);
-  const att = (k * base.att + sum(cur.map(g => g.att))) / (k + n);
-  return { yds, att, rate: att ? yds / att : 0, prior_source: real.length >= QB_MIN_PRIOR_STARTS ? "player" : "league" };
+  const realCur = cur.filter(g => g.att >= QB_REAL_START_ATT);
+  const k = QB_PRIOR_GAMES, n = realCur.length;
+  const yds = (k * base.yds + sum(realCur.map(g => g.pyds))) / (k + n);
+  const att = (k * base.att + sum(realCur.map(g => g.att))) / (k + n);
+  return { yds, att, rate: att ? yds / att : 0, real_starts: n, prior_source: realPrior.length >= QB_MIN_PRIOR_STARTS ? "player" : "league" };
 }
 
 /**
@@ -216,22 +301,30 @@ function rbRookieShare(priorGames) {
 }
 
 /**
- * games/prior: [{car, ryds, team_car}] this season / last season (REG).
+ * games/prior: [{car, ryds, team_car}] this season / last season (REG), oldest first.
  * teamGames: this team's carries per game this season. teamPriorAvg: last
  * season's team average. shareOut: combined share of backfield mates newly
  * listed Out or Doubtful; shareAvailable: combined share of those playing.
  * leagueRate: league yards per carry among real-role backs.
  * rookieShare: optional fallback carry-share prior for rookies without prior-season logs.
+ * v4 applies exponential recency decay (RB_SHARE_DECAY=0.82) to current-season carry share
+ * so mid-season backfield flips update quickly while YPC remains heavily shrunk (k=120).
  * Returns {share, team_carries, carries, rate}.
  */
 function rbCarries(games, prior, teamGames, teamPriorAvg, leagueRate, shareOut = 0, shareAvailable = 0, rookieShare = null) {
   const tMean = teamGames.length ? mean(teamGames) : teamPriorAvg;
-  const car = sum(games.map(g => g.car)), tt = sum(games.map(g => g.team_car));
+  const car = sum(games.map(g => g.car));
   const ptt = sum(prior.map(g => g.team_car));
   const hasPrior = ptt > 0;
   const pShare = hasPrior ? sum(prior.map(g => g.car)) / ptt : rookieShare;
   const K = hasPrior ? RB_SHARE_PRIOR_GAMES : (pShare != null ? RB_ROOKIE_PRIOR_GAMES : 0);
-  let share = pShare != null && K > 0 ? (car + K * pShare * tMean) / (tt + K * tMean) : (tt > 0 ? car / tt : 0);
+  let wCar = 0, wTt = 0;
+  for (let i = 0; i < games.length; i++) {
+    const w = Math.pow(RB_SHARE_DECAY, games.length - 1 - i);
+    wCar += w * (games[i].car || 0);
+    wTt += w * (games[i].team_car || 0);
+  }
+  let share = pShare != null && K > 0 ? (wCar + K * pShare * tMean) / (wTt + K * tMean) : (wTt > 0 ? wCar / wTt : 0);
   if (shareOut > 0 && shareAvailable > 0) share *= 1 + RB_MATE_OUT_STRENGTH * (shareOut / shareAvailable);
 
   const KT = TEAM_CARRIES_PRIOR_GAMES;
@@ -251,9 +344,16 @@ const api = {
   OPP_PASS_PRIOR_GAMES, OPP_PASS_LO, OPP_PASS_HI,
   OPP_RUSH_YPC_PRIOR_CARRIES, OPP_RUSH_LO, OPP_RUSH_HI,
   oppPassAdj, oppRushAdj,
-  RB_SHARE_PRIOR_GAMES, RB_ROOKIE_PRIOR_GAMES, RB_RATE_PRIOR_CARRIES, TEAM_CARRIES_PRIOR_GAMES, RB_ROLE_MIN_CARRIES, RB_MATE_OUT_STRENGTH,
+  LEAGUE_TEAM_PPG, HOME_MARGIN_PTS, HOME_TEAM_PTS, SCRIPT_MARGIN_CAP,
+  QB_SCRIPT_MARGIN_BETA, QB_SCRIPT_PTS_BETA, QB_SCRIPT_LO, QB_SCRIPT_HI,
+  RB_SCRIPT_MARGIN_BETA, RB_SCRIPT_LO, RB_SCRIPT_HI,
+  gameEnv, qbScriptAdj, rbScriptAdj, wrQbAdj,
+  RB_SHARE_PRIOR_GAMES, RB_ROOKIE_PRIOR_GAMES, RB_SHARE_DECAY, RB_MEDIAN_SCALE,
+  RB_RATE_PRIOR_CARRIES, TEAM_CARRIES_PRIOR_GAMES, RB_ROLE_MIN_CARRIES, RB_MATE_OUT_STRENGTH,
   rbCarries, rbLeagueRate, rbRookieShare,
-  WR_SHARE_PRIOR_GAMES, WR_ROOKIE_PRIOR_GAMES, TEAM_TARGETS_PRIOR_GAMES, WR_YPT_PRIOR_TARGETS, WR_PRIOR_WEIGHT, WR_ADOT_PRIOR_TARGETS, WR_ADOT_SLOPE,
+  WR_SHARE_PRIOR_GAMES, WR_ROOKIE_PRIOR_GAMES, TEAM_TARGETS_PRIOR_GAMES, TEAM_PASS_PRIOR_GAMES,
+  WR_YPT_PRIOR_TARGETS, WR_PRIOR_WEIGHT, WR_ADOT_PRIOR_TARGETS, WR_ADOT_SLOPE,
+  WR_QB_DOWN_THRESH, WR_QB_DOWN_SCALE, WR_QB_DOWN_LO,
   wrLeagueBaseline, wrTargets, wrRate,
   SIDELINED,
   QB_PRIOR_GAMES, QB_REAL_START_ATT, QB_MIN_PRIOR_STARTS, qbLeagueBaseline, qbProjection

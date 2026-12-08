@@ -94,15 +94,45 @@ for (const p of feed.players) {
   }
 }
 
-// 5. NFL Props v3 (oppPassAdj, oppRushAdj, wrRate air-yards aDOT prior, rookie shrinkage)
+// 5. NFL Props v4 (QB cur real-start filter, RB recency decay + median scale, zero-odds gameEnv/script, WR backup-QB guard)
 const NP = require("../lib/nfl-props-model");
-assert.strictEqual(NP.MODEL_VERSION, "leo-nflprop-v3");
+assert.strictEqual(NP.MODEL_VERSION, "leo-nflprop-v4");
+assert.strictEqual(NP.CALIBRATION.QB_PASS_YARDS, -3.0);
 assert.strictEqual(NP.QB_PRIOR_GAMES, 4);
 assert.strictEqual(NP.RB_RATE_PRIOR_CARRIES, 120);
+assert.strictEqual(NP.RB_SHARE_DECAY, 0.82);
+assert.strictEqual(NP.RB_MEDIAN_SCALE, 0.96);
 assert.ok(NP.oppPassAdj(280, 220, 10) > 1.0 && NP.oppPassAdj(280, 220, 10) <= NP.OPP_PASS_HI);
 assert.ok(NP.oppPassAdj(150, 220, 10) < 1.0 && NP.oppPassAdj(150, 220, 10) >= NP.OPP_PASS_LO);
 assert.ok(NP.oppRushAdj(600, 100, 4.3) > 1.0 && NP.oppRushAdj(600, 100, 4.3) <= NP.OPP_RUSH_HI);
 assert.ok(NP.oppRushAdj(300, 100, 4.3) < 1.0 && NP.oppRushAdj(300, 100, 4.3) >= NP.OPP_RUSH_LO);
+// QB v4: relief/mop-up appearances (att < 15) in current season must be excluded from qbProjection
+const qbLg = { yds: 225, att: 32 };
+const qbWithRelief = NP.qbProjection([{ att: 3, pyds: 15 }, { att: 5, pyds: 28 }, { att: 28, pyds: 210 }], [], qbLg);
+const qbClean = NP.qbProjection([{ att: 28, pyds: 210 }], [], qbLg);
+assert.strictEqual(qbWithRelief.real_starts, 1, "QB real_starts must ignore <15-att relief games");
+assert.ok(Math.abs(qbWithRelief.yds - qbClean.yds) < 1e-9, "relief snaps must not drag down QB projection");
+// RB v4: exponential decay weights recent backfield takeover higher than early-season starter
+const rbRising = NP.rbCarries(
+  [{ car: 4, ryds: 16, team_car: 25 }, { car: 6, ryds: 24, team_car: 25 }, { car: 18, ryds: 80, team_car: 25 }],
+  [], [25, 25, 25], 25, 4.3, 0, 0, 0.25
+);
+const rbFading = NP.rbCarries(
+  [{ car: 18, ryds: 80, team_car: 25 }, { car: 6, ryds: 24, team_car: 25 }, { car: 4, ryds: 16, team_car: 25 }],
+  [], [25, 25, 25], 25, 4.3, 0, 0, 0.25
+);
+assert.ok(rbRising.share > rbFading.share, "RB recency decay must weight rising carry share above fading share");
+// Zero-odds gameEnv + script multipliers
+const favEnv = NP.gameEnv({ ppg: 28, allowed: 18 }, { ppg: 18, allowed: 26 }, true);
+const dogEnv = NP.gameEnv({ ppg: 18, allowed: 26 }, { ppg: 28, allowed: 18 }, false);
+assert.ok(favEnv.margin > 0 && dogEnv.margin < 0, "favorite must have positive projected margin, underdog negative");
+assert.ok(NP.rbScriptAdj(favEnv.margin) > 1.0 && NP.rbScriptAdj(dogEnv.margin) < 1.0, "RB script boosts favorites and trims underdogs");
+assert.ok(NP.qbScriptAdj(favEnv.margin, favEnv.ptsDiff) > 1.0 && NP.qbScriptAdj(dogEnv.margin, dogEnv.ptsDiff) < 1.0, "QB script reflects scoring environment");
+// WR v4: downside-only backup-QB guard triggers below 88% ratio, leaves normal starters untouched
+assert.strictEqual(NP.wrQbAdj(220, 230), 1.0, "normal starter (96% ratio) must not be scaled");
+assert.strictEqual(NP.wrQbAdj(260, 230), 1.0, "above-average QB must not be scaled up");
+const backupWrMult = NP.wrQbAdj(150, 225);
+assert.ok(backupWrMult < 1.0 && backupWrMult >= NP.WR_QB_DOWN_LO, "backup QB (67% ratio) must trim WR yards within bounds");
 const wrLg = { ypt: 8.2, adot: 11.0, rookieShare: 0.14 };
 const deepWr = NP.wrRate([{ tgt: 5, recy: 40, rair: 90 }], [], wrLg);
 const slotWr = NP.wrRate([{ tgt: 5, recy: 40, rair: 25 }], [], wrLg);

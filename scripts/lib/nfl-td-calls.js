@@ -34,14 +34,20 @@
 
   const TOP3_FROM = "2026-12-03";
   const TOP3_CAP_FROM = "2026-12-06";
+  const EDGE_GATE_FROM = "2026-12-08";
   const TOP3_MIN_PRICE = -180;
   const TOP3_MAX_PRICE = 350;
+  const EDGE_GATE_MIN_CHANCE = 0.35;
+  const EDGE_GATE_MIN_EDGE = 0.03;
+  const EDGE_GATE_MAX_EDGE = 0.12;
   const RULE_SUMMARY_GAP = "35%+ chance, +3 pts edge, priced -150 to +350, red-zone confirmed, up to 3/day";
   const RULE_SUMMARY_TOP3_ANY = "Leo's 3 likeliest scorers of the game day, at any price, frozen at the first kickoff";
-  const RULE_SUMMARY = "Leo's 3 likeliest scorers of the game day priced -180 or better (to +350), frozen at the first kickoff";
+  const RULE_SUMMARY_TOP3_CAP = "Leo's 3 likeliest scorers of the game day priced -180 or better (to +350), frozen at the first kickoff";
+  const RULE_SUMMARY = "Up to 3 likeliest scorers of the game day (35%+ chance, +3 to +12 pts edge, priced -180 to +350), frozen at the first kickoff";
   const summaryFor = date => {
     if (date && date < TOP3_FROM) return RULE_SUMMARY_GAP;
     if (date && date < TOP3_CAP_FROM) return RULE_SUMMARY_TOP3_ANY;
+    if (date && date < EDGE_GATE_FROM) return RULE_SUMMARY_TOP3_CAP;
     return RULE_SUMMARY;
   };
 
@@ -116,24 +122,37 @@
     const cap = maxCount == null ? MAX_PER_DAY : maxCount;
     if (date && date < TOP3_FROM) return selectGap(candidates, cap);
     const applyCap = !date || date >= TOP3_CAP_FROM;
-    return selectTop3(candidates, cap, { applyCap });
+    const applyEdgeGate = !date || date >= EDGE_GATE_FROM;
+    return selectTop3(candidates, cap, { applyCap, applyEdgeGate });
   }
   /**
-   * From TOP3_FROM: Leo's 3 highest chances of the day, one per player, sidelined players out.
+   * From TOP3_FROM (2026-12-03): Leo's 3 highest chances of the day, one per player, sidelined players out.
    * From TOP3_CAP_FROM (2026-12-06, Lynold): priced -180 or better (to +350) so -425/-230 heavy chalk
    * is never sent as an official bet.
+   * From EDGE_GATE_FROM (2026-12-08, walk-forward verified +35.5% ROI across 2026 priced TDs):
+   * requires 35%+ Leo chance and +3% to +12% edge over market implied so 1-game primetime slates never
+   * force negative-edge bets (e.g. -18.3% edge) or >+12% stale-role/backup traps.
    */
   function selectTop3(candidates, cap, opts) {
     const applyCap = !!(opts && opts.applyCap);
+    const applyEdgeGate = !!(opts && opts.applyEdgeGate);
     const seen = new Set(), out = [];
     const active = (candidates || []).filter(c => c && !c.sidelined && Number.isFinite(Number(c.chance)));
     const hasAnyPrice = active.some(c => c.price != null && Number.isFinite(Number(c.price)));
-    const eligible = applyCap && hasAnyPrice
-      ? active.filter(c => {
-          const p = c.price == null ? null : Number(c.price);
-          return p != null && Number.isFinite(p) && p >= TOP3_MIN_PRICE && p <= TOP3_MAX_PRICE;
-        })
-      : active;
+    const eligible = active.filter(c => {
+      const chance = Number(c.chance);
+      if (applyEdgeGate && chance < EDGE_GATE_MIN_CHANCE) return false;
+      if (!hasAnyPrice) return true;
+      const p = c.price == null ? null : Number(c.price);
+      if (applyCap && (p == null || !Number.isFinite(p) || p < TOP3_MIN_PRICE || p > TOP3_MAX_PRICE)) return false;
+      if (applyEdgeGate) {
+        const bookP = c.book_chance != null && Number.isFinite(Number(c.book_chance)) ? Number(c.book_chance) : impliedProb(p);
+        if (bookP == null) return false;
+        const edge = Math.round((chance - bookP) * 10000) / 10000;
+        if (edge < EDGE_GATE_MIN_EDGE || edge > EDGE_GATE_MAX_EDGE) return false;
+      }
+      return true;
+    });
     const list = eligible.sort((a, b) => Number(b.chance) - Number(a.chance) || String(a.player || "").localeCompare(String(b.player || "")));
     for (const c of list) {
       const key = String(c.player || "").toLowerCase();
@@ -172,8 +191,9 @@
   const api = {
     OFFICIAL_FROM, MIN_CHANCE, MIN_EDGE, MIN_PRICE, MAX_PRICE,
     MIN_GAMES, MIN_RZ_PG, MIN_I10_PG, MAX_PER_DAY,
-    RULE_SUMMARY, RULE_SUMMARY_GAP, RULE_SUMMARY_TOP3_ANY,
-    TOP3_FROM, TOP3_CAP_FROM, TOP3_MIN_PRICE, TOP3_MAX_PRICE, summaryFor,
+    RULE_SUMMARY, RULE_SUMMARY_GAP, RULE_SUMMARY_TOP3_ANY, RULE_SUMMARY_TOP3_CAP,
+    TOP3_FROM, TOP3_CAP_FROM, EDGE_GATE_FROM, TOP3_MIN_PRICE, TOP3_MAX_PRICE,
+    EDGE_GATE_MIN_CHANCE, EDGE_GATE_MIN_EDGE, EDGE_GATE_MAX_EDGE, summaryFor,
     impliedProb, payout, fmtPrice, evaluate, selectDay, selectTop3, selectGap
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
