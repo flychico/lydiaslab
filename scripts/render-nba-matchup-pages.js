@@ -216,6 +216,7 @@ function analysis(g, res) {
   const fav = L.p_home >= 0.5 ? g.home : g.away, p = Math.max(L.p_home, 1 - L.p_home), P = Math.round(p * 100) + "%";
   const pk = (L.pick !== undefined) ? L.pick : PKS.pickForGame(g), cb = PKS.callBox(g), PT = PKS.pickText(g);
   const lt = PKS.lottoPick ? PKS.lottoPick(g) : null;
+  const up = PKS.upsetPlay ? PKS.upsetPlay(g) : null;
   const gProps = nbaPropsForGame(g);
   const gFades = nbaFadesForGame(g);
   const LS = WHY.leoLine(g), lbl = c => URLS.nick(c, c === g.home ? g.home_name : g.away_name);
@@ -227,12 +228,15 @@ function analysis(g, res) {
   } else if (pk && pk.ok) {
     headline = `Leo Pick: ${nm(fav)} to win`;
     sub = `Leo gives them ${P}, at ${PKS.fmtPrice(pk.price)}. Tracked in units, not a bet.`;
+  } else if (up && !(pk && pk.early)) {
+    headline = `Upset Watch: Leo favors ${nm(up.team)} (${Math.round(up.p * 100)}%)`;
+    sub = NM(up.line);
   } else if (gProps.length || gFades.length) {
     const parts = [];
     if (gProps.length) parts.push(gProps.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", "));
     if (!gProps.length && gFades.length) parts.push(`Juice Fade: ${gFades.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", ")}`);
-    headline = `${gProps.length ? "Official Prop Call" : "Heavy-Juice Fade"} — ${parts.join(" · ")}`;
-    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read — ML picks lock before afternoon tip." : ". Early read — ML picks lock after the 5pm ET injury report.") : "."}`;
+    headline = `${gProps.length ? "Official Prop Call" : "Heavy-Juice Fade"}: ${parts.join(" · ")}`;
+    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read: ML picks lock before afternoon tip." : ". Early read: ML picks lock after the 5pm ET injury report.") : "."}`;
   } else if (pk && pk.early) {
     headline = `Leo has the ${nm(fav)} at ${P}`;
     sub = PKS.isEarlyTip && PKS.isEarlyTip(g)
@@ -260,6 +264,13 @@ function analysis(g, res) {
     result: c.result === "W" ? "W" : c.result === "L" ? "L" : c.result === "P" ? "P" : "",
     liveAttr: `data-nba-fade-live="${esc(nbaLiveKey(c))}"`
   }));
+  const upsetChip = up ? {
+    label: "Upset Play Options",
+    value: up.spread != null && up.spread > 0 ? `${nm(up.team)} +${up.spread} (${PKS.fmtPrice(up.spread_odds)})` : `${nm(up.team)} ML ${PKS.fmtPrice(up.ml)}`,
+    note: up.spread != null && up.spread > 0 && up.ml != null ? `Spread cushion or ML ${PKS.fmtPrice(up.ml)} (or split)` : `Leo ${Math.round(up.p * 100)}% outright`,
+    on: false,
+    fade: true
+  } : null;
   const lottoChip = lt && lt.lotto ? {
     label: "Value Dog / Lotto (Separate)",
     value: `${nm(lt.team)} ${PKS.fmtPrice(lt.price)}`,
@@ -270,7 +281,8 @@ function analysis(g, res) {
   const chips = [
     { label: "Leo win chance", value: `${nm(fav)} ${P}`, on: false },
     { label: "Leo spread", value: WHY.favLine(g, LS, lbl), on: false },
-    { label: "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
+    { label: cb.upset ? "Upset Options" : "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
+    !cb.upset ? upsetChip : null,
     lottoChip,
     ...propChips,
     ...fadeChips

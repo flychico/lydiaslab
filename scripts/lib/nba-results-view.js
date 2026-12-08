@@ -137,7 +137,7 @@ function make(nick) {
     const kpiHtml = '<section class="kpi-grid" aria-label="NBA running record">' +
       kpiCard("Leo Picks (ML) &middot; since " + esc(dayShort(P.from).replace(/^\w+, /, "")), P.n ? rec(P) : "0-0",
         '<span class="kpi-unit ' + uCls(P.units || 0) + '">' + u(P.units || 0) + '</span>',
-        (P.n < 50 ? P.n + " of 50 graded calls" : P.n + " graded calls") + " &middot; &gt;50% &amp; +3% edge", "navy") +
+        (P.n < 50 ? P.n + " of 50 graded calls" : P.n + " graded calls") + " &middot; 65%+ fav (-230 to -115, guarded)", "navy") +
       (PC ? kpiCard("Official Prop Calls &middot; since Nov 30", pcRec,
         '<span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span>',
         pcSample + " &middot; PTS/REB/AST", PC.units > 0.004 ? "good" : PC.units < -0.004 ? "bad" : "accent") : "") +
@@ -146,7 +146,7 @@ function make(nick) {
         ltSample + " &middot; &le;50% +3% edge", "accent") +
       kpiCard("Straight-Up Winners", S.games ? (S.right + "-" + (S.games - S.right)) : "0-0",
         '<span class="kpi-unit ' + (winPct >= 60 ? "pos" : "flat") + '">' + winPct + '%</span>',
-        "<b>" + S.right + " of " + S.games + "</b> vs DK fav " + S.mkt_right + "/" + S.mkt_games, "") +
+        "<b>" + S.right + " of " + S.games + "</b> vs market fav " + S.mkt_right + "/" + S.mkt_games, "") +
       '</section>';
 
     // Separate logs strip (Official Prop Calls log + Value Dog / Lotto log)

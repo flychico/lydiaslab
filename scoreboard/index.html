@@ -551,6 +551,17 @@ function renderGameCard(item) {
         </div>
       </div>
 
+      ${(() => {
+        if (!model) return "";
+        const favAway = model.away > model.home;
+        const favP = favAway ? model.away : model.home;
+        const favMl = favAway ? awayPrice : homePrice;
+        if (!(favP > 0.5) || !Number.isFinite(favMl) || favMl < 100) return "";
+        const favNm = escapeHtml(modelFavoriteName || (favAway ? away.team.name : home.team.name));
+        const mlTxt = "+" + Math.round(favMl);
+        return `<div onclick="event.stopPropagation()" style="margin-top:8px;padding:8px 11px;border-radius:10px;background:#FBF5E4;border:1.5px solid #C9A84C;color:#1A2535;font-size:.8rem;line-height:1.45"><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#1A2535;color:#C9A84C;margin-right:6px">UPSET PLAY OPTIONS</span><b>${favNm} +1.5 Run Line</b> for the cushion, <b>${favNm} ML ${mlTxt}</b> for the outright upset, or split both <span style="color:#4A3E24">(Leo ${Math.round(favP * 100)}% to win)</span></div>`;
+      })()}
+
       <div class="pitcher-line">⚾ <span>${pitcherOfficialLink(pitcherAway, pitcherAwayId)}${awayBullpenGame ? " " + bullpenBadge("Bullpen") : ""} vs ${pitcherOfficialLink(pitcherHome, pitcherHomeId)}${homeBullpenGame ? " " + bullpenBadge("Bullpen") : ""}</span></div>
       ${(() => {
         const hp = (game.officials || []).find(o => String(o.officialType || "").toLowerCase() === "home plate");

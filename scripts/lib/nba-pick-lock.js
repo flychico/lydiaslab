@@ -39,7 +39,9 @@ function apply(date, gameId, pk, opt = {}) {
   // Pick Safety Gate (Lynold, 2026-11-23): the last read before tip found a top two player of the favoured team out
   // with under 3 games this season. Applies to locked picks too; the read that clears it brings the pick back.
   const G = (load(date).gates || {})[String(gameId)];
-  const lockedOk = !!(L && L.side === pk.side && pk.p >= 0.6);
+  const blockedV4 = !!(pk.steam_guard || pk.dtd_star || pk.ens_disagree || pk.trap_edge || pk.upset);
+  const minP = PK.pickProbFor ? PK.pickProbFor(date) : 0.6;
+  const lockedOk = !!(L && L.side === pk.side && pk.p >= minP && !blockedV4);
   if (!opt.ignoreGate && (pk.ok || lockedOk) && G && G.side === pk.side) return { ...pk, ok: false, gate: true, why: G.why };
   if (!lockedOk) return pk;
   return { ...pk, price: L.price, ok: true, why: "", locked: true };

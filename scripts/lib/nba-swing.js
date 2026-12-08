@@ -68,8 +68,10 @@ function check(g, model) {
     if (ps.length > 1) sets.push({ scope: "team", team: side, players: ps });
   }
   const flags = [];
+  // In v3, a sitting player impacts both lost_d (-0.198) and active_bpm_d (+0.133); scale swing accordingly.
+  const effLostCoef = c.lost_d - (c.active_bpm_d ? 0.55 * Math.abs(c.active_bpm_d) : 0);
   for (const s of sets) for (const to of [1, 0]) {
-    const d = s.players.reduce((acc, p) => acc + c.lost_d * (to - p.weight) * p.value * (p.side === "home" ? 1 : -1), 0);
+    const d = s.players.reduce((acc, p) => acc + effLostCoef * (to - p.weight) * p.value * (p.side === "home" ? 1 : -1), 0);
     const pH = normCdf((base + d) / sd), pk = pickOf(g, pH);
     const after = { ok: !!(pk && pk.ok), side: pk ? pk.side : (pH >= 0.5 ? "home" : "away"), p: pk ? pk.p : Math.max(pH, 1 - pH), price: pk ? pk.price : null,
       p_team: before.side ? (before.side === "home" ? pH : 1 - pH) : Math.max(pH, 1 - pH) };

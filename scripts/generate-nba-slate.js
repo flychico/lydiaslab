@@ -219,6 +219,41 @@ function readHistory() {
   const prevFile = path.join(DIR, `picks-${DATE}.json`);
   if (EARLY && fs.existsSync(prevFile) && !JSON.parse(fs.readFileSync(prevFile, "utf8")).early) { console.log(`NBA ${DATE}: game-day card already exists; early read skipped`); return; }
   const previous = fs.existsSync(prevFile) ? Object.fromEntries(JSON.parse(fs.readFileSync(prevFile, "utf8")).games.map(g => [g.game_id, g])) : {};
+  // Load earliest non-null opening spread/ML for DATE (early-reads first, then prediction-history fallback) for Steam Guard.
+  const openMarketByGame = new Map();
+  try {
+    const ef = path.join(DIR, "early-reads", `${DATE}.json`);
+    if (fs.existsSync(ef)) {
+      const edoc = JSON.parse(fs.readFileSync(ef, "utf8"));
+      for (const rd of edoc.reads || []) {
+        for (const eg of rd.games || []) {
+          const gid = String(eg.game_id);
+          if (openMarketByGame.has(gid)) continue;
+          if (eg.home_spread != null || (eg.home_ml != null && eg.away_ml != null)) {
+            openMarketByGame.set(gid, {
+              home_spread: eg.home_spread ?? null,
+              home_ml: eg.home_ml ?? null,
+              away_ml: eg.away_ml ?? null,
+              captured_at: rd.captured_at || null
+            });
+          }
+        }
+      }
+    }
+    for (const hr of readHistory()) {
+      if (hr.date !== DATE) continue;
+      const gid = String(hr.game_id);
+      if (openMarketByGame.has(gid)) continue;
+      if (hr.mkt_home_spread !== "" || (hr.home_ml !== "" && hr.away_ml !== "")) {
+        openMarketByGame.set(gid, {
+          home_spread: hr.mkt_home_spread !== "" ? num(hr.mkt_home_spread) : null,
+          home_ml: hr.home_ml !== "" ? num(hr.home_ml) : null,
+          away_ml: hr.away_ml !== "" ? num(hr.away_ml) : null,
+          captured_at: hr.captured_at || null
+        });
+      }
+    }
+  } catch (e) { console.log(`NBA ${DATE}: open market lookup skipped (${e.message})`); }
   const now = new Date().toISOString();
   const out = [], hist = [];
   let locksChanged = false, publicChanged = false;
@@ -263,12 +298,14 @@ function readHistory() {
       f.blowW_d = ch.blowW - ca.blowW;
     }
     const { margin, p_home } = M.predict(model, f);
+    const openMk = openMarketByGame.get(String(g.game_id)) || null;
+    if (g.market && openMk) g.market.open_market = openMk;
     const mk = g.market && g.market.home_spread != null ? g.market : null;
     // Leo (single), the Elo model, the Efficiency model and their average. Same injury input as Leo.
     let models = null;
     if (ENSM) try {
       models = ENS.liveModels(ENSM, ENS_STATE, model.coef.lost_d, g, f, { home_margin: margin, p_home });
-      if (!EARLY) { const ep = PK.pick({ p_home: models.ensemble.p_home, home_ml: g.market && g.market.home_ml, away_ml: g.market && g.market.away_ml, home: g.home, away: g.away, date: DATE });
+      if (!EARLY) { const ep = PK.pick({ p_home: models.ensemble.p_home, home_ml: g.market && g.market.home_ml, away_ml: g.market && g.market.away_ml, home: g.home, away: g.away, date: DATE, home_spread: g.market && g.market.home_spread, open_home_spread: openMk && openMk.home_spread, open_home_ml: openMk && openMk.home_ml, open_away_ml: openMk && openMk.away_ml });
         models.ensemble.pick = ep ? { side: ep.side, team: ep.team, p: +ep.p.toFixed(4), price: ep.price, ok: ep.ok, why: ep.why } : null; }
     } catch (e) { models = null; console.log(`Secondary models skipped on ${g.game_id}: ${e.message}`); }
     const edge = mk ? margin - (-mk.home_spread) : null;
@@ -317,7 +354,7 @@ function readHistory() {
       game.leo = PUB.leo; game.public_at = PUB.captured_at;
     }
     else { let pk = LOCK.apply(DATE, g.game_id, PK.pickForGame(game), { ignoreHold: true, ignoreGate: true });
-      const shape = x => x ? { side: x.side, team: x.team, p: +x.p.toFixed(4), price: x.price, ok: x.ok, why: x.why, ...(x.edge != null ? { edge: +x.edge.toFixed(4) } : {}), ...(x.v3 ? { v3: true } : {}), ...(x.lotto ? { lotto: true } : {}), ...(x.under ? { under: true } : {}), ...(x.locked ? { locked: true } : {}), ...(x.held ? { held: true } : {}), ...(x.monday ? { monday: true } : {}), ...(x.gate ? { gate: true } : {}) } : null;
+      const shape = x => x ? { side: x.side, team: x.team, p: +x.p.toFixed(4), price: x.price, ok: x.ok, why: x.why, ...(x.edge != null ? { edge: +x.edge.toFixed(4) } : {}), ...(x.v4 ? { v4: true } : {}), ...(x.v3 ? { v3: true } : {}), ...(x.upset ? { upset: true } : {}), ...(x.trap_edge ? { trap_edge: true } : {}), ...(x.steam_guard ? { steam_guard: true } : {}), ...(x.dtd_star ? { dtd_star: true } : {}), ...(x.ens_disagree ? { ens_disagree: true } : {}), ...(x.lotto ? { lotto: true } : {}), ...(x.under ? { under: true } : {}), ...(x.locked ? { locked: true } : {}), ...(x.held ? { held: true } : {}), ...(x.monday ? { monday: true } : {}), ...(x.gate ? { gate: true } : {}) } : null;
       game.leo.pick = shape(pk);
       const sw = SW.check(game, model); if (sw.flags.length) game.leo.depends = sw.flags;
       // Option B (Lynold, 2026-11-16, HO-0097): a pick that rests on an open day-to-day status is not made.

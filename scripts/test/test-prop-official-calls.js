@@ -307,4 +307,51 @@ const mlbJfMany = ["Alpha Arm", "Bravo Arm", "Charlie Arm", "Delta Arm"].map(nam
 }));
 assert.strictEqual(MLB_JF.selectJuiceFadeSlate(mlbJfMany).length, 3, "MLB Heavy-Juice Fade must cap at 3/day");
 
+// --- NBA ML v4 Guardrails + Cross-Sport Upset Play Options (effective 2026-12-08) ---
+assert.strictEqual(ML.RULE_V4_FROM, "2026-12-08");
+// High-conviction 67% favorite at -185 (edge +2.1%, clean guards) qualifies!
+const v4Ok = ML.pick({
+  p_home: 0.67, home_ml: -185, away_ml: 155, home: "BOS", away: "CHI", date: "2026-12-08",
+  home_spread: -4.5, open_home_spread: -4.5, open_home_ml: -185, open_away_ml: 155, ens_p_home: 0.64
+});
+assert.strictEqual(v4Ok && v4Ok.ok && v4Ok.v4 && v4Ok.team === "BOS", true, "v4 67% fav at -185 passes");
+// Below 65% bar is skipped
+assert.strictEqual(ML.pick({ p_home: 0.63, home_ml: -165, away_ml: 140, home: "BOS", away: "CHI", date: "2026-12-08" }), null, "v4 rejects 63% under 65% bar");
+// Trap Cap (> +7% edge): 67% at -130 (56.5% implied => +10.5% trap edge) is blocked
+const v4Trap = ML.pick({ p_home: 0.67, home_ml: -130, away_ml: 110, home: "CHI", away: "BKN", date: "2026-12-08" });
+assert.strictEqual(v4Trap && v4Trap.ok === false && v4Trap.trap_edge === true, true, "v4 Trap Cap blocks +10.5% edge");
+// Steam Guard: CHI opened -5.0, moved to -2.5 (2.5 pts against Leo) -> blocked!
+const v4Steam = ML.pick({
+  p_home: 0.67, home_ml: -175, away_ml: 145, home: "CHI", away: "BKN", date: "2026-12-08",
+  home_spread: -2.5, open_home_spread: -5.0, open_home_ml: -205, open_away_ml: 170
+});
+assert.strictEqual(v4Steam && v4Steam.ok === false && v4Steam.steam_guard === true, true, "v4 Steam Guard blocks >=1.5 pt move against Leo");
+// DTD Star Guard: key starter (value >= 6.0) day-to-day -> blocked!
+const v4Dtd = ML.pick({
+  p_home: 0.67, home_ml: -185, away_ml: 155, home: "IND", away: "MIA", date: "2026-12-08",
+  dtd_star: [{ name: "Giannis Antetokounmpo", value: 19.9, status: "day-to-day" }]
+});
+assert.strictEqual(v4Dtd && v4Dtd.ok === false && v4Dtd.dtd_star === true, true, "v4 DTD Star Guard blocks DTD star >= 6.0");
+// Ensemble Agreement Gate: ensemble disagrees on winner -> blocked!
+const v4Ens = ML.pick({
+  p_home: 0.67, home_ml: -185, away_ml: 155, home: "IND", away: "MIA", date: "2026-12-08",
+  ens_p_home: 0.48
+});
+assert.strictEqual(v4Ens && v4Ens.ok === false && v4Ens.ens_disagree === true, true, "v4 Ensemble Gate blocks ensemble disagreement");
+// Upset lean (Leo 59% on +125 / +2.5 market dog): NOT naked ML-only Official Pick; routes to upsetPlay()
+const v4Upset = ML.pick({ p_home: 0.59, home_ml: 125, away_ml: -150, home: "NO", away: "GS", date: "2026-12-08" });
+assert.strictEqual(v4Upset && v4Upset.ok === false && v4Upset.upset === true, true, "v4 routes favored dog to upset options instead of naked ML");
+const nbaUp = ML.upsetPlay({
+  date: "2026-12-08", home: "NO", away: "GS",
+  leo: { p_home: 0.586, p_away: 0.414 },
+  market: { home_spread: 2.5, home_ml: 125, away_ml: -150, home_spread_odds: -110 }
+});
+assert.strictEqual(nbaUp && nbaUp.team === "NO" && nbaUp.spread === 2.5 && nbaUp.ml === 125, true, "NBA upsetPlay surfaces NO +2.5 and ML +125");
+assert.ok(nbaUp.line.includes("NO +2.5 (-110)") && nbaUp.line.includes("NO ML +125"), "NBA upsetPlay copy includes both spread cushion and ML");
+// NFL Upset Play Options parity (e.g., ARI +3.5 / ML +174 when Leo has ARI 58%)
+const NFLC = require("../lib/nfl-calls");
+const nflUp = NFLC.upsetPlay({ home: "ARI", away: "PHI", pick: "ARI", model_prob: 0.58, spread_line: -3.5, price: 174 });
+assert.strictEqual(nflUp && nflUp.team === "ARI" && nflUp.spread === 3.5 && nflUp.ml === 174, true, "NFL upsetPlay surfaces ARI +3.5 and ML +174");
+assert.ok(nflUp.line.includes("ARI +3.5 (-110)") && nflUp.line.includes("ARI ML +174"), "NFL upsetPlay copy includes both spread cushion and ML");
+
 console.log("test-prop-official-calls: all assertions passed");

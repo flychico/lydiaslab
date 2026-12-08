@@ -798,7 +798,15 @@ function pickBox(m){
     result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
     liveAttr:`data-nfl-jf-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
   }));
-  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),...tdChips,...recChips,...jfChips].filter(Boolean);
+  const upNfl=CALLS&&CALLS.upsetPlay?CALLS.upsetPlay({ ...g, home:m.home, away:m.away, model_prob:g.prob }):null;
+  const upsetChip=upNfl?{
+    label:"Upset Play Options",
+    value:upNfl.spread!=null&&upNfl.spread>0?`${TEAMS.nick(upNfl.team)} +${upNfl.spread} (-110)`:`${TEAMS.nick(upNfl.team)} ML ${upNfl.ml>0?"+":""}${upNfl.ml}`,
+    note:upNfl.spread!=null&&upNfl.spread>0&&upNfl.ml!=null?`Spread cushion or ML ${upNfl.ml>0?"+":""}${upNfl.ml} (or split)`:`Leo ${Math.round(upNfl.prob*100)}% outright`,
+    on:false,
+    fade:true
+  }:null;
+  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),upsetChip,...tdChips,...recChips,...jfChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';

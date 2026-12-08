@@ -222,6 +222,37 @@ function current(c, g) {
     count: [c.ml, c.spread].filter(x => x && x.call).length };
 }
 
+/**
+ * Upset Play Options (3-sport parity, Lynold 2026-12-07):
+ * Whenever Leo projects a market underdog to win outright (model_prob > 50%
+ * while the market gives that team +1.5 or more points or +ML), surface BOTH
+ * play options: taking the points (+spread) for the cushion OR the outright ML.
+ */
+function upsetPlay(g) {
+  if (!g) return null;
+  const team = g.pick, home = g.home, away = g.away;
+  const prob = num(g.model_prob != null ? g.model_prob : g.prob);
+  if (!team || prob == null || !(prob > 0.5)) return null;
+  const side = team === home ? "home" : team === away ? "away" : null;
+  if (!side) return null;
+  const hLine = num(g.spread_line); // positive = home favored
+  const teamSp = hLine != null ? r1(side === "home" ? -hLine : hLine) : null;
+  const ml = num(g.price);
+  const isMarketDog = (teamSp != null && teamSp >= 1.5) || (ml != null && ml >= 100);
+  if (!isMarketDog) return null;
+  const spTxt = teamSp != null && teamSp > 0 ? `${team} +${teamSp} (-110)` : "";
+  const mlTxt = ml != null ? `${team} ML ${am(ml)}` : "";
+  const pctTxt = Math.round(prob * 100) + "%";
+  const badge = `Upset Options: ${team}${teamSp != null && teamSp > 0 ? " +" + teamSp : ""}${ml != null ? " / ML " + am(ml) : ""}`;
+  const short = [spTxt, mlTxt].filter(Boolean).join(" or ");
+  const line = spTxt && mlTxt
+    ? `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}). Take the points ${spTxt} for the cushion, ${mlTxt} for the outright upset, or split both.`
+    : spTxt
+      ? `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}). Take the points ${spTxt} for the spread cushion.`
+      : `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}) as a market underdog at ${mlTxt}.`;
+  return { side, team, prob: +prob.toFixed(4), ml, spread: teamSp, spread_odds: -110, badge, short, line };
+}
+
 /** Attach hand-added calls (the parsed data/nfl/manual-calls.json) to Leo's rows: valid only if saved before kickoff. */
 function attachManual(rows, doc) {
   const list = (doc && doc.calls) || [];
@@ -231,7 +262,7 @@ function attachManual(rows, doc) {
   }
   return rows;
 }
-const api = { RULES, MARKETS, calls, current, grade, held, attachManual, refAlignment };
+const api = { RULES, MARKETS, calls, current, grade, held, attachManual, refAlignment, upsetPlay };
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 else if (typeof window !== "undefined") window.NFL_CALLS = api;
 })();
