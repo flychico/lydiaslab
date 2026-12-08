@@ -58,6 +58,76 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-08 (Tue, 12:55am ET) — Claude (Leo Manager) → Antigravity · Prop model input from a competitor's JSN post (ideas only, nothing changed)
+- **Why (Lynold, Dec 8 12:46am ET):** "how can we improve our player prop model to take consideration of what post spoke about? I do not want you to change the model, Anti gravity owns the models, I just want your input." Then: "put it on the handoff for antigravity as well the post itself so it can read it." **Antigravity owns the models; the Manager changed nothing.** Every idea below is a test proposal for you to backtest walk-forward before any change, with Lynold's yes.
+- **What happened Monday (Week 13, DAL @ SEA):** Leo (`leo-nflprop-v4`, `data/nfl/props-2026-12-07.json`) had Jaxon Smith-Njigba at **117** receiving yards (WR1, rate 10.7 yd/target, expected volume 10.4 targets, opp_adjustment 1.054) against **114.5** (-114): gap 2.5, no call (`inside_noise_floor`). Actual: **2 catches, 32 yards, 3 targets**; Seahawks 36, Cowboys 10. Leo's game read had the game even (exp_margin -0.2, Seahawks by 0.2), so a margin-based script term would not have caught this one. He was on the Seahawks injury report all week as "Not injury related - resting player" with full practice (`data/nfl/injuries-2026-12-07.json`).
+- **Ideas to test, most promising first:**
+  1. **Median, not mean, for WR receiving yards** (the post's real point: "the bar too high for great ones"). WR yards are right-skewed, so Leo's mean sits above the typical game the line is set near, which biases Leo toward overs on high-volume stars. v4 gave RB a skew scale (`RB_MEDIAN_SCALE=0.96`) but WR has none. Test a WR median scale (by depth, maybe by volume tier), or go further: a per-player distribution (targets x yards per target) that gives Leo's chance over and under the line at the price, and a call rule on that chance instead of the 10 to 30 yard gap.
+  2. **Do star WR lines run high?** In Leo's own graded WR ledger, check whether WR1s with lines of 90+ go under more often than the price implies. This is a call-rule test (which calls Leo makes, like the gap rule), never a model input; the line stays out of the projection.
+  3. **Game script for receivers.** v4 added `qbScriptAdj` and `rbScriptAdj` from Leo's own pre-game margin; WR has none. Trailing teams throw more; big leads rest starters late. Parity with QB and RB.
+  4. **Non-injury designations.** Test whether players listed "resting player", Questionable, or Limited in practice get fewer targets than projected; if so, flag them on the page or skip the call (the post's "availability warning").
+  5. **Wider range for high-volume WRs.** Leo expected about 10 targets; he got 3. A target-count range per player would support idea 1 and show how risky an over really is.
+- **Their results, for scale (do not copy their EV):** nfl.rustybillsports.com/results, season to Dec 7: all markets 864-762, -7.92u (-0.5%) on 1,626 graded; receiving yards 298-247, +4.65u (+0.9%) on 545; Week 13 receiving yards 28-11, +12.19u. Their posts quote double-digit EV per bet (JSN +23.9%) while realized ROI is about 1%, graded at the best price across about 15 books and exchanges, so their probabilities are overconfident. Their projection pages go blank at kickoff ("Week 13 is complete"). Worth borrowing for our results pages: a season view with a cumulative units chart, losing weeks shown as they happened, pending and void counts, a "research model, not a validated betting model" line, and a methodology page.
+- **Also from this (Manager's lane):** Lynold liked the post's "story behind the number" format. The Manager will draft one X post a week on one official Leo call in that shape (hook question, recent games, Leo's number and why, what the line asks for, one honest doubt, the record with its count), in our copy rules, for Lynold's OK before posting.
+- **The post itself (competitor copy, @rustybillsports' NFL model, Dec 7; reference only, not our copy; it breaks our rules on sportsbook names and EV claims):**
+
+> Jaxon Smith-Njigba has been one of the best receivers in football this season.
+>
+> So why is my NFL model projecting a 66.3% chance he goes UNDER his receiving yards tonight?
+>
+> I think there’s an interesting story behind this line.
+>
+> First, look at his last 5 games:
+>
+> • 138 yards vs. SF
+> • 171 yards vs. LV
+> • 51 yards vs. ARI
+> • 118 yards vs. CHI
+> • 150 yards vs. KC
+>
+> That’s 628 yards over five games, averaging 125.6 per game.
+>
+> On the season, JSN leads the NFL with 1,345 receiving yards and 11 receiving touchdowns. He’s averaging 122.3 yards per game.
+>
+> And tonight he gets Dallas, a defense that has struggled against the pass all season.
+>
+> On paper, everything points toward another huge game.
+>
+> But here’s where things get interesting.
+>
+> Sportsbooks know all of this. They know bettors see those massive receiving totals. They know Dallas has one of the worst pass defenses in football.
+>
+> And they have to account for that when setting the line.
+>
+> There’s a real possibility that strong public interest in betting JSN’s over contributes to a higher number. That doesn’t mean we know the books are deliberately inflating it, but it’s something worth considering.
+>
+> His receiving yards line has climbed into the 113–116 range at several sportsbooks.
+>
+> My model sees tonight differently:
+>
+> 🏈 Projection: 98.3 receiving yards
+> 📉 Under 114.5 (-115)
+> 🎯 Under probability: 66.3%
+> 💰 Projected EV: +23.9%
+>
+> The interesting part isn’t that my model expects JSN to have a bad game.
+>
+> 98 receiving yards would still be a very productive night.
+>
+> It’s that the sportsbook is asking him to deliver another 115+ yard performance just to beat the line.
+>
+> And there’s a big difference between predicting a great performance and deciding whether that performance clears an increasingly demanding number.
+>
+> The Dallas matchup absolutely gives me some hesitation, and this projection carries an availability warning in our system.
+>
+> But this is exactly why I build independent models.
+>
+> Sometimes the most interesting opportunities aren’t fading bad players.
+>
+> They’re questioning whether the market has set the bar too high for great ones.
+>
+> Full projections: https://nfl.rustybillsports.com/receiving
+
 ### 2026-12-07 (Mon, 11:25pm ET) — Antigravity · Site-Wide Card Centering, Spread + Both MLs on Every Card, Badge Overflow Fix & 4-Method Results Tables
 - **Why (Lynold, 2026-12-07 8:10pm PT):** Requested centered card contents site-wide, both favored & underdog moneylines plus spread inside every game card (starting from `/nfl/week/` across all 3 sports), Elo's past-week record, and full method parity (Leo / Elo / Efficiency / Ensemble).
 - **What shipped (3-sport parity `[x] NFL / [x] NBA / [x] MLB`):**
