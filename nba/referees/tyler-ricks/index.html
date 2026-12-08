@@ -11,64 +11,117 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tyler Ricks NBA Referee ATS Record, Over/Under &amp; Foul Trends | Leo</title>
-<meta name="description" content="Tyler Ricks NBA referee betting trends (2025-26 to 2026-27): Home ATS 18-22 (45.0%), Over/Under 23-17 (57.5% Overs), 41.4 fouls/game across 40 games.">
+<title>Tyler Ricks NBA Referee ATS Record, Over/Under, Foul &amp; FTA Splits | Leo</title>
+<meta name="description" content="Tyler Ricks NBA referee betting trends (2025-26 to 2026-27): Home ATS 18-22 (45.0%), Over/Under 23-17 (57.5% Overs), 41.4 fouls/g, +1.5 Home FTA diff across 40 games.">
 <link rel="canonical" href="https://ndhorizon.com/nba/referees/tyler-ricks/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Leo">
-<meta property="og:title" content="Tyler Ricks NBA Referee ATS Record, Over/Under &amp; Foul Trends | Leo"><meta property="og:description" content="Tyler Ricks NBA referee betting trends (2025-26 to 2026-27): Home ATS 18-22 (45.0%), Over/Under 23-17 (57.5% Overs), 41.4 fouls/game across 40 games.">
+<meta property="og:title" content="Tyler Ricks NBA Referee ATS Record, Over/Under, Foul &amp; FTA Splits | Leo"><meta property="og:description" content="Tyler Ricks NBA referee betting trends (2025-26 to 2026-27): Home ATS 18-22 (45.0%), Over/Under 23-17 (57.5% Overs), 41.4 fouls/g, +1.5 Home FTA diff across 40 games.">
 <meta property="og:url" content="https://ndhorizon.com/nba/referees/tyler-ricks/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-.ref-shell{max-width:1120px;margin:0 auto;}
-.ref-hero{margin:4px 0 18px;}
+.ref-shell{max-width:1140px;margin:0 auto;}
+.ref-hero{margin:4px 0 18px;text-align:center;}
 .ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
 .ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
-.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
-.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0 auto;line-height:1.55;}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 14px;}
 @media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
-.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow-sm);text-align:center;transition:transform .12s,border-color .12s;}
+.spot-card:hover{transform:translateY(-1px);border-color:var(--accent2);}
 .spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
-.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.spot-k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
 .spot-card.navy .spot-k{color:#E4C878;}
-.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;}
+.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 3px;font-variant-numeric:tabular-nums;}
 .spot-card.navy .spot-v{color:#fff;}
 .spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
-.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
-.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin:0 0 20px;}
-.asgn-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 15px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;}
+.spot-card.navy .spot-s{color:rgba(245,240,232,.84);}
+
+.whistle-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px;}
+@media(max-width:900px){.whistle-strip{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.whistle-strip{grid-template-columns:1fr;}}
+.ws-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:10px 12px;text-align:center;text-decoration:none;color:inherit;display:block;}
+.ws-item:hover{border-color:var(--accent2);}
+.ws-k{font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);}
+.ws-v{font-size:.96rem;font-weight:900;color:var(--accent2);margin:2px 0;}
+.ws-s{font-size:.73rem;color:var(--text-dim);}
+
+.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+.sec-h small{font-family:inherit;font-size:.82rem;font-weight:500;color:var(--text-dim);}
+
+.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:14px;margin:0 0 22px;}
+@media(max-width:520px){.asgn-grid{grid-template-columns:1fr;}}
+.asgn-card{display:flex;flex-direction:column;gap:8px;background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--border);border-radius:16px;padding:15px 16px;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;}
+.asgn-card.hot{border-top-color:#C9A84C;}
+.asgn-card.cold{border-top-color:#1A2535;}
 .asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);}
-.ac-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
-.ac-match{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--accent2);font-size:.96rem;text-decoration:none;}
-.ac-match img{width:22px;height:22px;object-fit:contain;}
-.ac-ref{font-size:.86rem;color:var(--text);line-height:1.4;}
-.ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.ac-stats b{color:var(--text);}
-.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+.ac-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.7rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
+.ac-badges{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}
+.ac-match{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;color:var(--accent2);font-size:1.05rem;text-decoration:none;padding:2px 0;}
+.ac-match img{width:24px;height:24px;object-fit:contain;}
+.odds-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;}
+.os-chip{background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;padding:3px 8px;font-size:.72rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+.os-chip b{color:var(--accent2);}
+.ac-align{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-radius:10px;font-size:.77rem;font-weight:700;text-align:center;background:var(--bg-elev);color:var(--text);}
+.ac-align.tailwind{background:rgba(47,110,74,.12);color:var(--good);}
+.ac-align.headwind{background:rgba(166,58,46,.11);color:var(--danger);}
+.crew-mini{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:2px;}
+.crew-mini th,.crew-mini td{padding:4px 5px;border-bottom:1px solid var(--border);text-align:left;font-variant-numeric:tabular-nums;}
+.crew-mini th{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);font-weight:800;background:transparent;}
+.crew-mini th.n,.crew-mini td.n{text-align:right;white-space:nowrap;}
+.crew-mini tr:last-child td{border-bottom:0;}
+.crew-mini a{color:var(--accent2);font-weight:800;text-decoration:none;}
+.crew-mini a:hover{text-decoration:underline;}
+.ac-foot{display:flex;flex-direction:column;gap:5px;padding-top:6px;border-top:1px dashed var(--border);font-size:.74rem;color:var(--text-dim);text-align:center;}
+.ac-foot b{color:var(--text);}
+.ac-props{background:#FBF5E4;border:1px solid #E7D8AC;border-radius:9px;padding:6px 9px;font-size:.73rem;color:#5E460E;text-align:center;}
+.ac-props a{color:#1A2535;font-weight:800;text-decoration:none;}
+
+.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
 .rb.home{background:rgba(47,110,74,.13);color:var(--good);}
 .rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
 .rb.over{background:#FBF5E4;border:1px solid #E7D8AC;color:#8A6816;}
 .rb.under{background:rgba(26,37,53,.10);color:var(--accent2);}
+.rb.hot{background:rgba(196,81,34,.13);color:#A83A12;}
+.rb.cold{background:rgba(36,89,140,.12);color:#1E4E79;}
 .rb.neut{background:var(--bg-elev);color:var(--text-dim);}
-.bt-box{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 60px);border:1px solid #E7D8AC;border-radius:14px;padding:14px 16px;margin:0 0 18px;}
-.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
-.bt-item{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
-.bt-item .bk{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
-.bt-item .bv{font-size:1.15rem;font-weight:900;color:var(--accent2);margin-top:2px;}
-.bt-item .bs{font-size:.74rem;color:var(--text-dim);margin-top:2px;}
+
+.bt-box{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 70px);border:1px solid #E7D8AC;border-radius:16px;padding:16px 18px;margin:0 0 22px;text-align:center;}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:12px;}
+.bt-item{background:var(--bg-card);border:1px solid var(--border);border-radius:11px;padding:10px 12px;text-align:center;}
+.bt-item .bk{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+.bt-item .bv{font-size:1.12rem;font-weight:900;color:var(--accent2);margin-top:3px;font-variant-numeric:tabular-nums;}
+.bt-item .bs{font-size:.72rem;color:var(--text-dim);margin-top:2px;}
+
+.lookup-box{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent2);border-radius:16px;padding:16px 18px;margin:0 0 22px;box-shadow:var(--shadow-sm);}
+.lookup-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+.lookup-head h3{font-family:"EB Garamond",Georgia,serif;font-size:1.3rem;margin:0;color:var(--accent2);}
+.lookup-sel{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:7px 12px;font-size:.86rem;font-weight:800;font-family:inherit;min-width:210px;}
+.lookup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+@media(max-width:860px){.lookup-grid{grid-template-columns:1fr;}}
+.lookup-col{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px;}
+.lookup-col h4{margin:0 0 8px;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);text-align:center;}
+.lk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:.8rem;}
+.lk-row:last-child{border-bottom:0;}
+.lk-row a{color:var(--accent2);font-weight:800;text-decoration:none;}
+.lk-row a:hover{text-decoration:underline;}
+
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}
+.mode-btn{border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-dim);border-radius:10px;padding:7px 13px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.mode-btn.active{background:var(--accent);color:#141D29;border-color:var(--accent);}
 .ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
 .ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
-.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
 .ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
-.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+
+.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
-table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
-table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
-table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
+table.ref-tbl{width:100%;border-collapse:collapse;font-size:.84rem;}
+table.ref-tbl th,table.ref-tbl td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+table.ref-tbl th{background:var(--bg-elev);font-size:.65rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
 table.ref-tbl th.sortable{cursor:pointer;}
 table.ref-tbl th.sortable:hover{color:var(--accent2);}
 table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -76,13 +129,29 @@ table.ref-tbl tbody tr:hover{background:#F8F4EC;}
 table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 .pos{color:var(--good);font-weight:700;}
 .neg{color:var(--danger);font-weight:700;}
+.dtag{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 5px;border-radius:5px;margin-left:3px;}
+.dtag.up{background:rgba(196,81,34,.12);color:#A83A12;}
+.dtag.dn{background:rgba(36,89,140,.12);color:#1E4E79;}
+.mbar{width:54px;height:5px;background:var(--bg-elev);border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px;}
+.mbar-f{height:100%;border-radius:999px;}
 .hidden{display:none !important;}
+
+.pct-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px;}
+@media(max-width:860px){.pct-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.pct-grid{grid-template-columns:1fr;}}
+.pct-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;text-align:center;}
+.pct-k{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);}
+.pct-v{font-size:1.12rem;font-weight:900;color:var(--accent2);margin:3px 0 6px;font-variant-numeric:tabular-nums;}
+.pct-track{height:7px;background:var(--bg-elev);border-radius:999px;overflow:hidden;margin:0 0 4px;}
+.pct-fill{height:100%;background:linear-gradient(90deg,#1A2535,#C9A84C);border-radius:999px;}
+.pct-s{font-size:.72rem;color:var(--text-dim);}
+
 .asgn-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:var(--accent2);border-top:3px solid var(--accent);border-radius:16px;padding:16px 20px;margin:14px 0 18px;}
 .other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px;}
 .other-ref{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:var(--text);font-size:.82rem;font-weight:700;}
 .other-ref:hover{border-color:var(--accent2);}
-@media(max-width:760px){.hide-md{display:none;}}
-@media(max-width:520px){.hide-sm{display:none;}}
+@media(max-width:840px){.hide-md{display:none;}}
+@media(max-width:560px){.hide-sm{display:none;}}
 </style>
 </head>
 <body>
@@ -90,9 +159,9 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 <main class="ref-shell">
   <p style="font-size:.82rem;margin:0 0 8px"><a href="/nba/referees/" style="color:var(--accent2);font-weight:700">&larr; All NBA Referees</a></p>
   <header class="ref-hero">
-    <p class="eyebrow">NBA Official Profile &middot; 2025-26 to 2026-27</p>
+    <p class="eyebrow">NBA Official Intelligence Profile &middot; 2025-26 to 2026-27</p>
     <h1>Tyler Ricks NBA Referee Trends</h1>
-    <p class="subtitle">Home ATS, Over/Under, foul rate, and free-throw volume across 40 tracked NBA games. <span class="rb road">Road ATS Lean</span> <span class="rb over">Over Lean</span></p>
+    <p class="subtitle">Home ATS, Over/Under margin, foul volume, and Home vs. Road FTA splits across 40 tracked NBA games. <span class="rb road">Road ATS</span> <span class="rb over">Over Lean</span> <span class="rb hot">Hot Whistle +1.8 FTA</span></p>
   </header>
   <div class="asgn-banner">
       <div>
@@ -104,170 +173,396 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
     </div>
   <section class="spot-grid">
     <div class="spot-card navy"><span class="spot-k">Home ATS (40 GP)</span><div class="spot-v">18-22 (45.0%)</div><div class="spot-s">Units: -5.64u &middot; Fav 8-13 / Dog 10-9</div></div>
-    <div class="spot-card"><span class="spot-k">Over / Under</span><div class="spot-v">23-17 (57.5%)</div><div class="spot-s">Over units: +3.91u &middot; Avg 230.6 pts/g</div></div>
-    <div class="spot-card"><span class="spot-k">Whistle Volume</span><div class="spot-v">41.4 Fouls</div><div class="spot-s">48.3 free-throw attempts/game</div></div>
+    <div class="spot-card"><span class="spot-k">Over / Under</span><div class="spot-v">23-17 (57.5%)</div><div class="spot-s">Over units: +3.91u &middot; +0.2 pts vs total</div></div>
+    <div class="spot-card"><span class="spot-k">Home vs Road Whistle</span><div class="spot-v">+1.5 H-FTA</div><div class="spot-s">-0.8 Home foul diff (lg: +0.6 FTA)</div></div>
     <div class="spot-card"><span class="spot-k">Home Moneyline</span><div class="spot-v">22-18 (55.0%)</div><div class="spot-s">All crew appearances</div></div>
   </section>
 
-  <h2 class="sec-h">Season Breakdown</h2>
-  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Season</th><th class="num">Games</th><th class="num">Home ATS</th><th class="num">ATS Units</th><th class="num">Over / Under</th><th class="num">Fouls/G</th></tr></thead><tbody><tr>
-      <td><b>2026-27</b></td>
+  <h2 class="sec-h">Whistle Profile &amp; League Percentiles</h2>
+  <section class="pct-grid">
+    <div class="pct-card">
+      <div class="pct-k">Fouls / Game</div>
+      <div class="pct-v">41.4</div>
+      <div class="pct-track"><div class="pct-fill" style="width:93%"></div></div>
+      <div class="pct-s">93th percentile &middot; lg avg 39.8</div>
+    </div>
+    <div class="pct-card">
+      <div class="pct-k">Free Throws / Game</div>
+      <div class="pct-v">48.3</div>
+      <div class="pct-track"><div class="pct-fill" style="width:87%"></div></div>
+      <div class="pct-s">87th percentile &middot; lg avg 46.5</div>
+    </div>
+    <div class="pct-card">
+      <div class="pct-k">Total Points / Game</div>
+      <div class="pct-v">230.6</div>
+      <div class="pct-track"><div class="pct-fill" style="width:70%"></div></div>
+      <div class="pct-s">70th percentile &middot; lg avg 229.2</div>
+    </div>
+    <div class="pct-card">
+      <div class="pct-k">Home FTA Advantage</div>
+      <div class="pct-v">+1.5</div>
+      <div class="pct-track"><div class="pct-fill" style="width:77%"></div></div>
+      <div class="pct-s">77th percentile &middot; lg avg +0.6</div>
+    </div>
+  </section>
+
+  <h2 class="sec-h">Season, Crew Chief &amp; Recent Form Splits</h2>
+  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Split</th><th class="num">GP</th><th class="num">Home ATS</th><th class="num">ATS Units</th><th class="num">Over / Under</th><th class="num">Fouls/G</th><th class="num">H-FTA Diff</th></tr></thead><tbody><tr>
+      <td><b>2026-27 Season</b></td>
       <td class="num">9</td>
       <td class="num">5-4 (55.6%)</td>
       <td class="num pos">+0.55u</td>
       <td class="num">7-2 (77.8%)</td>
       <td class="num">47.2</td>
+      <td class="num">-0.6</td>
     </tr><tr>
-      <td><b>2025-26</b></td>
+      <td><b>2025-26 Season</b></td>
       <td class="num">31</td>
       <td class="num">13-18 (41.9%)</td>
       <td class="num neg">-6.18u</td>
       <td class="num">16-15 (51.6%)</td>
       <td class="num">39.7</td>
+      <td class="num">+2.1</td>
+    </tr><tr>
+      <td><b>Last 10 Games</b></td>
+      <td class="num">10</td>
+      <td class="num">5-5 (50.0%)</td>
+      <td class="num neg">-0.45u</td>
+      <td class="num">7-3 (70.0%)</td>
+      <td class="num">46.6</td>
+      <td class="num">-1.1</td>
     </tr></tbody></table></div></div>
 
-  <h2 class="sec-h">Recent Tracked Games</h2>
-  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Date</th><th>Matchup</th><th class="num">Score</th><th class="num">Home Line</th><th class="num">Total</th><th>Role</th></tr></thead><tbody><tr>
-      <td>2026-12-07</td>
-      <td><a href="/nba/warriors-vs-pelicans-prediction-odds-2026-12-07/" style="color:var(--accent2);font-weight:700">Warriors @ Pelicans</a></td>
-      <td class="num">120-119</td>
-      <td class="num">+2.5</td>
-      <td class="num">234.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-12-02</td>
-      <td><a href="/nba/knicks-vs-bucks-prediction-odds-2026-12-02/" style="color:var(--accent2);font-weight:700">Knicks @ Bucks</a></td>
-      <td class="num">103-114</td>
-      <td class="num">+7.5</td>
-      <td class="num">224.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-11-20</td>
-      <td><a href="/nba/pacers-vs-cavaliers-prediction-odds-2026-11-20/" style="color:var(--accent2);font-weight:700">Pacers @ Cavaliers</a></td>
-      <td class="num">119-128</td>
-      <td class="num">-5.5</td>
-      <td class="num">234.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-11-18</td>
-      <td><a href="/nba/bucks-vs-heat-prediction-odds-2026-11-18/" style="color:var(--accent2);font-weight:700">Bucks @ Heat</a></td>
-      <td class="num">130-137</td>
-      <td class="num">-11.5</td>
-      <td class="num">235.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-11-16</td>
-      <td><a href="/nba/grizzlies-vs-wizards-prediction-odds-2026-11-16/" style="color:var(--accent2);font-weight:700">Grizzlies @ Wizards</a></td>
-      <td class="num">136-120</td>
-      <td class="num">+4.5</td>
-      <td class="num">231.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-11-12</td>
-      <td><a href="/nba/raptors-vs-76ers-prediction-odds-2026-11-12/" style="color:var(--accent2);font-weight:700">Raptors @ 76ers</a></td>
-      <td class="num">112-123</td>
-      <td class="num">-7.5</td>
-      <td class="num">223.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-10-30</td>
-      <td><a href="/nba/orl-vs-tor-prediction-odds-2026-10-30/" style="color:var(--accent2);font-weight:700">Magic @ Raptors</a></td>
-      <td class="num">121-114</td>
-      <td class="num">-5.5</td>
-      <td class="num">226.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-10-28</td>
-      <td><a href="/nba/cha-vs-det-prediction-odds-2026-10-28/" style="color:var(--accent2);font-weight:700">Hornets @ Pistons</a></td>
-      <td class="num">89-97</td>
-      <td class="num">-7.5</td>
-      <td class="num">212.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-10-26</td>
-      <td><a href="/nba/min-vs-cle-prediction-odds-2026-10-26/" style="color:var(--accent2);font-weight:700">Timberwolves @ Cavaliers</a></td>
-      <td class="num">125-127</td>
-      <td class="num">-3.5</td>
-      <td class="num">234.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-04-07</td>
-      <td><a href="/nba/chi-vs-wsh-prediction-odds-2026-04-07/" style="color:var(--accent2);font-weight:700">Bulls @ Wizards</a></td>
-      <td class="num">129-98</td>
-      <td class="num">+5.5</td>
-      <td class="num">249.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-04-01</td>
-      <td><a href="/nba/atl-vs-orl-prediction-odds-2026-04-01/" style="color:var(--accent2);font-weight:700">Hawks @ Magic</a></td>
-      <td class="num">130-101</td>
-      <td class="num">+2.5</td>
-      <td class="num">235.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-29</td>
-      <td><a href="/nba/gs-vs-den-prediction-odds-2026-03-29/" style="color:var(--accent2);font-weight:700">Warriors @ Nuggets</a></td>
-      <td class="num">93-116</td>
-      <td class="num">-11.5</td>
-      <td class="num">238.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-27</td>
-      <td><a href="/nba/dal-vs-por-prediction-odds-2026-03-27/" style="color:var(--accent2);font-weight:700">Mavericks @ Trail Blazers</a></td>
-      <td class="num">100-93</td>
-      <td class="num">-10.5</td>
-      <td class="num">240.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-25</td>
-      <td><a href="/nba/wsh-vs-utah-prediction-odds-2026-03-25/" style="color:var(--accent2);font-weight:700">Wizards @ Jazz</a></td>
-      <td class="num">133-110</td>
-      <td class="num">-3.5</td>
-      <td class="num">239.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-20</td>
-      <td><a href="/nba/gs-vs-det-prediction-odds-2026-03-20/" style="color:var(--accent2);font-weight:700">Warriors @ Pistons</a></td>
-      <td class="num">101-115</td>
-      <td class="num">-6.5</td>
-      <td class="num">219.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-17</td>
-      <td><a href="/nba/okc-vs-orl-prediction-odds-2026-03-17/" style="color:var(--accent2);font-weight:700">Thunder @ Magic</a></td>
-      <td class="num">113-108</td>
-      <td class="num">+9.5</td>
-      <td class="num">224.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-14</td>
-      <td><a href="/nba/bkn-vs-phi-prediction-odds-2026-03-14/" style="color:var(--accent2);font-weight:700">Nets @ 76ers</a></td>
-      <td class="num">97-104</td>
-      <td class="num">-8.5</td>
-      <td class="num">217.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-03-11</td>
-      <td><a href="/nba/tor-vs-no-prediction-odds-2026-03-11/" style="color:var(--accent2);font-weight:700">Raptors @ Pelicans</a></td>
-      <td class="num">111-122</td>
-      <td class="num">+2.5</td>
-      <td class="num">235.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-02-27</td>
-      <td><a href="/nba/cle-vs-det-prediction-odds-2026-02-27/" style="color:var(--accent2);font-weight:700">Cavaliers @ Pistons</a></td>
-      <td class="num">119-122</td>
-      <td class="num">-8.5</td>
-      <td class="num">227.5</td>
-      <td>Official</td>
-    </tr><tr>
-      <td>2026-02-23</td>
-      <td><a href="/nba/sac-vs-mem-prediction-odds-2026-02-23/" style="color:var(--accent2);font-weight:700">Kings @ Grizzlies</a></td>
-      <td class="num">123-114</td>
-      <td class="num">-2.5</td>
-      <td class="num">233.5</td>
-      <td>Official</td>
-    </tr></tbody></table></div></div>
+  <h2 class="sec-h">Team-by-Team Records With Tyler Ricks</h2>
+  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Team</th><th class="num">GP</th><th class="num">SU</th><th class="num">Team ATS</th><th class="num">O/U</th><th class="num">Team FTA Diff</th></tr></thead><tbody><tr>
+        <td><b>Wizards</b> <span class="dim">(WSH)</span></td>
+        <td class="num">5</td>
+        <td class="num">2-3</td>
+        <td class="num pos"><b>3-2</b> (60.0%)</td>
+        <td class="num">4-1 (80.0%)</td>
+        <td class="num ">+0.2</td>
+      </tr><tr>
+        <td><b>Magic</b> <span class="dim">(ORL)</span></td>
+        <td class="num">5</td>
+        <td class="num">2-3</td>
+        <td class="num pos"><b>3-2</b> (60.0%)</td>
+        <td class="num">2-3 (40.0%)</td>
+        <td class="num ">+1.8</td>
+      </tr><tr>
+        <td><b>Cavaliers</b> <span class="dim">(CLE)</span></td>
+        <td class="num">5</td>
+        <td class="num">4-1</td>
+        <td class="num pos"><b>3-2</b> (60.0%)</td>
+        <td class="num">5-0 (100.0%)</td>
+        <td class="num neg">-3.0</td>
+      </tr><tr>
+        <td><b>76ers</b> <span class="dim">(PHI)</span></td>
+        <td class="num">5</td>
+        <td class="num">2-3</td>
+        <td class="num neg"><b>2-3</b> (40.0%)</td>
+        <td class="num">4-1 (80.0%)</td>
+        <td class="num pos">+6.0</td>
+      </tr><tr>
+        <td><b>Warriors</b> <span class="dim">(GS)</span></td>
+        <td class="num">5</td>
+        <td class="num">2-3</td>
+        <td class="num neg"><b>1-4</b> (20.0%)</td>
+        <td class="num">3-2 (60.0%)</td>
+        <td class="num ">-0.8</td>
+      </tr><tr>
+        <td><b>Pistons</b> <span class="dim">(DET)</span></td>
+        <td class="num">4</td>
+        <td class="num">4-0</td>
+        <td class="num pos"><b>3-1</b> (75.0%)</td>
+        <td class="num">2-2 (50.0%)</td>
+        <td class="num ">+0.5</td>
+      </tr><tr>
+        <td><b>Grizzlies</b> <span class="dim">(MEM)</span></td>
+        <td class="num">4</td>
+        <td class="num">2-2</td>
+        <td class="num "><b>2-2</b> (50.0%)</td>
+        <td class="num">3-1 (75.0%)</td>
+        <td class="num neg">-5.7</td>
+      </tr><tr>
+        <td><b>Nets</b> <span class="dim">(BKN)</span></td>
+        <td class="num">3</td>
+        <td class="num">2-1</td>
+        <td class="num pos"><b>3-0</b> (100.0%)</td>
+        <td class="num">2-1 (66.7%)</td>
+        <td class="num neg">-5.3</td>
+      </tr><tr>
+        <td><b>Thunder</b> <span class="dim">(OKC)</span></td>
+        <td class="num">3</td>
+        <td class="num">3-0</td>
+        <td class="num pos"><b>2-1</b> (66.7%)</td>
+        <td class="num">0-3 (0.0%)</td>
+        <td class="num pos">+9.3</td>
+      </tr><tr>
+        <td><b>Pelicans</b> <span class="dim">(NO)</span></td>
+        <td class="num">3</td>
+        <td class="num">1-2</td>
+        <td class="num pos"><b>2-1</b> (66.7%)</td>
+        <td class="num">1-2 (33.3%)</td>
+        <td class="num neg">-6.3</td>
+      </tr><tr>
+        <td><b>Bucks</b> <span class="dim">(MIL)</span></td>
+        <td class="num">3</td>
+        <td class="num">1-2</td>
+        <td class="num pos"><b>2-1</b> (66.7%)</td>
+        <td class="num">2-1 (66.7%)</td>
+        <td class="num neg">-4.3</td>
+      </tr><tr>
+        <td><b>Timberwolves</b> <span class="dim">(MIN)</span></td>
+        <td class="num">3</td>
+        <td class="num">2-1</td>
+        <td class="num pos"><b>2-1</b> (66.7%)</td>
+        <td class="num">2-1 (66.7%)</td>
+        <td class="num ">0.0</td>
+      </tr><tr>
+        <td><b>Hawks</b> <span class="dim">(ATL)</span></td>
+        <td class="num">3</td>
+        <td class="num">2-1</td>
+        <td class="num neg"><b>1-2</b> (33.3%)</td>
+        <td class="num">2-1 (66.7%)</td>
+        <td class="num neg">-7.3</td>
+      </tr><tr>
+        <td><b>Hornets</b> <span class="dim">(CHA)</span></td>
+        <td class="num">3</td>
+        <td class="num">1-2</td>
+        <td class="num neg"><b>1-2</b> (33.3%)</td>
+        <td class="num">2-1 (66.7%)</td>
+        <td class="num pos">+4.7</td>
+      </tr><tr>
+        <td><b>Bulls</b> <span class="dim">(CHI)</span></td>
+        <td class="num">3</td>
+        <td class="num">1-2</td>
+        <td class="num neg"><b>1-2</b> (33.3%)</td>
+        <td class="num">2-1 (66.7%)</td>
+        <td class="num ">-1.3</td>
+      </tr></tbody></table></div></div>
+
+  <h2 class="sec-h">Recent Tracked Games (Graded ATS, O/U &amp; Boxscore Whistle)</h2>
+  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Date</th><th>Matchup</th><th class="num">Score</th><th class="num">H-Line</th><th>ATS</th><th class="num">Total</th><th>O/U</th><th class="num hide-md">Fouls (A-H)</th><th class="num hide-md">FTA (A-H)</th><th class="hide-sm">Role</th></tr></thead><tbody><tr>
+        <td>2026-12-07</td>
+        <td><a href="/nba/warriors-vs-pelicans-prediction-odds-2026-12-07/" style="color:var(--accent2);font-weight:700">Warriors @ Pelicans</a></td>
+        <td class="num">120-119</td>
+        <td class="num">+2.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">234.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">53 <span class="dim">(23-30)</span></td>
+        <td class="num hide-md">68 <span class="dim">(37-31)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-12-02</td>
+        <td><a href="/nba/knicks-vs-bucks-prediction-odds-2026-12-02/" style="color:var(--accent2);font-weight:700">Knicks @ Bucks</a></td>
+        <td class="num">103-114</td>
+        <td class="num">+7.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">224.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">35 <span class="dim">(17-18)</span></td>
+        <td class="num hide-md">32 <span class="dim">(17-15)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-11-20</td>
+        <td><a href="/nba/pacers-vs-cavaliers-prediction-odds-2026-11-20/" style="color:var(--accent2);font-weight:700">Pacers @ Cavaliers</a></td>
+        <td class="num">119-128</td>
+        <td class="num">-5.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">234.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">42 <span class="dim">(19-23)</span></td>
+        <td class="num hide-md">47 <span class="dim">(27-20)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-11-18</td>
+        <td><a href="/nba/bucks-vs-heat-prediction-odds-2026-11-18/" style="color:var(--accent2);font-weight:700">Bucks @ Heat</a></td>
+        <td class="num">130-137</td>
+        <td class="num">-11.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">235.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">60 <span class="dim">(35-25)</span></td>
+        <td class="num hide-md">83 <span class="dim">(39-44)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-11-16</td>
+        <td><a href="/nba/grizzlies-vs-wizards-prediction-odds-2026-11-16/" style="color:var(--accent2);font-weight:700">Grizzlies @ Wizards</a></td>
+        <td class="num">136-120</td>
+        <td class="num">+4.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">231.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">46 <span class="dim">(25-21)</span></td>
+        <td class="num hide-md">53 <span class="dim">(17-36)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-11-12</td>
+        <td><a href="/nba/raptors-vs-76ers-prediction-odds-2026-11-12/" style="color:var(--accent2);font-weight:700">Raptors @ 76ers</a></td>
+        <td class="num">112-123</td>
+        <td class="num">-7.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">223.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">42 <span class="dim">(23-19)</span></td>
+        <td class="num hide-md">47 <span class="dim">(24-23)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-10-30</td>
+        <td><a href="/nba/orl-vs-tor-prediction-odds-2026-10-30/" style="color:var(--accent2);font-weight:700">Magic @ Raptors</a></td>
+        <td class="num">121-114</td>
+        <td class="num">-5.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">226.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">54 <span class="dim">(21-33)</span></td>
+        <td class="num hide-md">44 <span class="dim">(29-15)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-10-28</td>
+        <td><a href="/nba/cha-vs-det-prediction-odds-2026-10-28/" style="color:var(--accent2);font-weight:700">Hornets @ Pistons</a></td>
+        <td class="num">89-97</td>
+        <td class="num">-7.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">212.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">47 <span class="dim">(23-24)</span></td>
+        <td class="num hide-md">39 <span class="dim">(19-20)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-10-26</td>
+        <td><a href="/nba/min-vs-cle-prediction-odds-2026-10-26/" style="color:var(--accent2);font-weight:700">Timberwolves @ Cavaliers</a></td>
+        <td class="num">125-127</td>
+        <td class="num">-3.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">234.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">46 <span class="dim">(22-24)</span></td>
+        <td class="num hide-md">46 <span class="dim">(23-23)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-04-07</td>
+        <td><a href="/nba/chi-vs-wsh-prediction-odds-2026-04-07/" style="color:var(--accent2);font-weight:700">Bulls @ Wizards</a></td>
+        <td class="num">129-98</td>
+        <td class="num">+5.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">249.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">41 <span class="dim">(22-19)</span></td>
+        <td class="num hide-md">48 <span class="dim">(27-21)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-04-01</td>
+        <td><a href="/nba/atl-vs-orl-prediction-odds-2026-04-01/" style="color:var(--accent2);font-weight:700">Hawks @ Magic</a></td>
+        <td class="num">130-101</td>
+        <td class="num">+2.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">235.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">53 <span class="dim">(29-24)</span></td>
+        <td class="num hide-md">58 <span class="dim">(27-31)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-29</td>
+        <td><a href="/nba/gs-vs-den-prediction-odds-2026-03-29/" style="color:var(--accent2);font-weight:700">Warriors @ Nuggets</a></td>
+        <td class="num">93-116</td>
+        <td class="num">-11.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">238.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">36 <span class="dim">(18-18)</span></td>
+        <td class="num hide-md">23 <span class="dim">(11-12)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-27</td>
+        <td><a href="/nba/dal-vs-por-prediction-odds-2026-03-27/" style="color:var(--accent2);font-weight:700">Mavericks @ Trail Blazers</a></td>
+        <td class="num">100-93</td>
+        <td class="num">-10.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">240.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">45 <span class="dim">(22-23)</span></td>
+        <td class="num hide-md">63 <span class="dim">(30-33)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-25</td>
+        <td><a href="/nba/wsh-vs-utah-prediction-odds-2026-03-25/" style="color:var(--accent2);font-weight:700">Wizards @ Jazz</a></td>
+        <td class="num">133-110</td>
+        <td class="num">-3.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">239.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">43 <span class="dim">(26-17)</span></td>
+        <td class="num hide-md">49 <span class="dim">(24-25)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-20</td>
+        <td><a href="/nba/gs-vs-det-prediction-odds-2026-03-20/" style="color:var(--accent2);font-weight:700">Warriors @ Pistons</a></td>
+        <td class="num">101-115</td>
+        <td class="num">-6.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">219.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">37 <span class="dim">(17-20)</span></td>
+        <td class="num hide-md">55 <span class="dim">(26-29)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-17</td>
+        <td><a href="/nba/okc-vs-orl-prediction-odds-2026-03-17/" style="color:var(--accent2);font-weight:700">Thunder @ Magic</a></td>
+        <td class="num">113-108</td>
+        <td class="num">+9.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">224.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">35 <span class="dim">(16-19)</span></td>
+        <td class="num hide-md">47 <span class="dim">(27-20)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-14</td>
+        <td><a href="/nba/bkn-vs-phi-prediction-odds-2026-03-14/" style="color:var(--accent2);font-weight:700">Nets @ 76ers</a></td>
+        <td class="num">97-104</td>
+        <td class="num">-8.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">217.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">38 <span class="dim">(22-16)</span></td>
+        <td class="num hide-md">52 <span class="dim">(21-31)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-03-11</td>
+        <td><a href="/nba/tor-vs-no-prediction-odds-2026-03-11/" style="color:var(--accent2);font-weight:700">Raptors @ Pelicans</a></td>
+        <td class="num">111-122</td>
+        <td class="num">+2.5</td>
+        <td><span class="rb home">Home Cover</span></td>
+        <td class="num">235.5</td>
+        <td><span class="rb under">Under</span></td>
+        <td class="num hide-md">33 <span class="dim">(17-16)</span></td>
+        <td class="num hide-md">49 <span class="dim">(25-24)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-02-27</td>
+        <td><a href="/nba/cle-vs-det-prediction-odds-2026-02-27/" style="color:var(--accent2);font-weight:700">Cavaliers @ Pistons</a></td>
+        <td class="num">119-122</td>
+        <td class="num">-8.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">227.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">51 <span class="dim">(24-27)</span></td>
+        <td class="num hide-md">60 <span class="dim">(27-33)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr><tr>
+        <td>2026-02-23</td>
+        <td><a href="/nba/sac-vs-mem-prediction-odds-2026-02-23/" style="color:var(--accent2);font-weight:700">Kings @ Grizzlies</a></td>
+        <td class="num">123-114</td>
+        <td class="num">-2.5</td>
+        <td><span class="rb road">Road Cover</span></td>
+        <td class="num">233.5</td>
+        <td><span class="rb over">Over</span></td>
+        <td class="num hide-md">33 <span class="dim">(15-18)</span></td>
+        <td class="num hide-md">45 <span class="dim">(25-20)</span></td>
+        <td class="hide-sm">Official</td>
+      </tr></tbody></table></div></div>
 
   <h2 class="sec-h">More Active NBA Referees</h2>
   <div class="other-grid"><a class="other-ref" href="/nba/referees/pat-o-connell/"><span>Pat O&#39;Connell</span><span class="dim">29-13</span></a><a class="other-ref" href="/nba/referees/matt-kallio/"><span>Matt Kallio</span><span class="dim">28-14</span></a><a class="other-ref" href="/nba/referees/michael-smith/"><span>Michael Smith</span><span class="dim">24-12</span></a><a class="other-ref" href="/nba/referees/john-conley/"><span>John Conley</span><span class="dim">24-13</span></a><a class="other-ref" href="/nba/referees/aaron-smith/"><span>Aaron Smith</span><span class="dim">20-11</span></a><a class="other-ref" href="/nba/referees/eric-lewis/"><span>Eric Lewis</span><span class="dim">17-10</span></a><a class="other-ref" href="/nba/referees/mitchell-ervin/"><span>Mitchell Ervin</span><span class="dim">41-27</span></a><a class="other-ref" href="/nba/referees/dannica-baroody/"><span>Dannica Baroody</span><span class="dim">25-17</span></a><a class="other-ref" href="/nba/referees/tony-brothers/"><span>Tony Brothers</span><span class="dim">35-26</span></a><a class="other-ref" href="/nba/referees/sean-corbin/"><span>Sean Corbin</span><span class="dim">36-27</span></a><a class="other-ref" href="/nba/referees/zach-zarba/"><span>Zach Zarba</span><span class="dim">38-29</span></a><a class="other-ref" href="/nba/referees/pat-fraher/"><span>Pat Fraher</span><span class="dim">30-23</span></a><a class="other-ref" href="/nba/referees/scott-twardoski/"><span>Scott Twardoski</span><span class="dim">30-23</span></a><a class="other-ref" href="/nba/referees/natalie-sago/"><span>Natalie Sago</span><span class="dim">36-28</span></a><a class="other-ref" href="/nba/referees/john-goble/"><span>John Goble</span><span class="dim">35-28</span></a><a class="other-ref" href="/nba/referees/eric-dalen/"><span>Eric Dalen</span><span class="dim">36-29</span></a><a class="other-ref" href="/nba/referees/rodney-mott/"><span>Rodney Mott</span><span class="dim">27-22</span></a><a class="other-ref" href="/nba/referees/brandon-adair/"><span>Brandon Adair</span><span class="dim">24-20</span></a><a class="other-ref" href="/nba/referees/scott-foster/"><span>Scott Foster</span><span class="dim">36-30</span></a><a class="other-ref" href="/nba/referees/mark-lindsay/"><span>Mark Lindsay</span><span class="dim">37-31</span></a><a class="other-ref" href="/nba/referees/curtis-blair/"><span>Curtis Blair</span><span class="dim">33-28</span></a><a class="other-ref" href="/nba/referees/tyler-ford/"><span>Tyler Ford</span><span class="dim">34-29</span></a><a class="other-ref" href="/nba/referees/j-t-orr/"><span>J.T. Orr</span><span class="dim">22-19</span></a><a class="other-ref" href="/nba/referees/courtney-kirkland/"><span>Courtney Kirkland</span><span class="dim">30-26</span></a></div>

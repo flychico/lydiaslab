@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Build the NFL Referee Crew ATS & Home ML Trends Hub:
+ * Build the 10x NFL Referee Crew ATS, Home ML & O/U Trends Hub + individual profile pages:
  *   /nfl/referees/index.html
+ *   /nfl/referees/<slug>/index.html
  *
  * Reads data/nfl/referees.json (2023-2026 regular-season crew history) and
  * active week assignments from data/nfl/picks-<date>.json. Pure display script.
@@ -13,13 +14,14 @@ const fs = require("fs");
 const path = require("path");
 const { GA_HEAD } = require("./lib/ga");
 const TEAMS = require("./lib/nfl-teams");
-const URLS = require("./lib/nfl-urls");
 
 const ROOT = path.resolve(__dirname, "..");
 const ORIGIN = "https://ndhorizon.com";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pct1 = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
 const uFmt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "u";
+const mlFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Math.round(Number(v));
+const spFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Number(v);
 const slugify = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const pairHref = (a, h) => `/nfl/matchups/${[slugify(TEAMS.nick(a)), slugify(TEAMS.nick(h))].sort().join("-vs-")}/`;
 
@@ -27,6 +29,28 @@ function loadActiveWeekGames() {
   const dir = path.join(ROOT, "data/nfl");
   const now = Date.now();
   const all = [];
+  const gradedByGameId = new Map();
+  // Load graded game results from data/nfl/nfl-graded.csv (if present) for profile game logs
+  const gradedPath = path.join(dir, "nfl-graded.csv");
+  if (fs.existsSync(gradedPath)) {
+    const lines = fs.readFileSync(gradedPath, "utf8").trim().split(/\r?\n/);
+    const head = (lines.shift() || "").split(",");
+    const idx = k => head.indexOf(k);
+    const iGid = idx("game_id"), iMkt = idx("market"), iLine = idx("line"), iAs = idx("away_score"), iHs = idx("home_score");
+    for (const l of lines) {
+      const cols = l.split(",");
+      const gid = cols[iGid]; if (!gid) continue;
+      const rec = gradedByGameId.get(gid) || { as: null, hs: null, spread: null, total: null };
+      const as = Number(cols[iAs]), hs = Number(cols[iHs]);
+      if (Number.isFinite(as) && Number.isFinite(hs)) { rec.as = as; rec.hs = hs; }
+      const mkt = cols[iMkt], lv = Number(cols[iLine]);
+      if (Number.isFinite(lv)) {
+        if (mkt === "spread") rec.spread = lv;
+        else if (mkt === "total") rec.total = lv;
+      }
+      gradedByGameId.set(gid, rec);
+    }
+  }
   for (const f of fs.readdirSync(dir)) {
     const m = f.match(/^picks-(\d{4}-\d{2}-\d{2})\.json$/);
     if (!m) continue;
@@ -40,8 +64,106 @@ function loadActiveWeekGames() {
   const weeks = [...new Set(all.map(g => Number(g.week)).filter(Number.isFinite))].sort((a, b) => a - b);
   const activeWeek = weeks.find(w => all.some(g => Number(g.week) === w && Date.parse(`${g.date}T23:59:00Z`) >= now - 864e5)) || weeks[weeks.length - 1] || null;
   const games = activeWeek ? all.filter(g => Number(g.week) === activeWeek).sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.kickoff || "").localeCompare(String(b.kickoff || ""))) : [];
-  return { week: activeWeek, games };
+  return { week: activeWeek, games, gradedByGameId };
 }
+
+function packNflView(s) {
+  if (!s || !s.n) return null;
+  const rawLean = s.lean || "neutral";
+  const lean = rawLean === "home" ? "home_ats" : rawLean === "away" ? "road_ats" : rawLean;
+  const overPct = s.over_pct != null ? Number(s.over_pct) : null;
+  const ouLean = (s.n >= 15 && overPct != null) ? (overPct >= 0.56 ? "over" : overPct <= 0.44 ? "under" : "neutral") : "neutral";
+  return {
+    n: s.n || 0,
+    lean,
+    ouLean,
+    homeAts: s.home_ats || "—",
+    homeAtsPct: s.home_ats_pct != null ? Number(s.home_ats_pct) : null,
+    homeAtsU: s.home_ats_units != null ? Number(s.home_ats_units) : null,
+    homeMl: s.home_ml || "—",
+    homeMlPct: s.home_ml_pct != null ? Number(s.home_ml_pct) : null,
+    homeMlU: s.home_ml_units != null ? Number(s.home_ml_units) : null,
+    favAts: s.home_fav_ats || "—",
+    dogAts: s.home_dog_ats || "—",
+    ou: s.over_under || "—",
+    overPct
+  };
+}
+
+const SHARED_CSS = `
+.ref-shell{max-width:1140px;margin:0 auto;}
+.ref-hero{margin:4px 0 18px;text-align:center;}
+.ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
+.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
+.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0 auto;line-height:1.55;}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+@media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
+.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow-sm);text-align:center;transition:transform .12s,border-color .12s;}
+.spot-card:hover{transform:translateY(-1px);border-color:var(--accent2);}
+.spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
+.spot-k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.spot-card.navy .spot-k{color:#E4C878;}
+.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+.spot-card.navy .spot-v{color:#fff;}
+.spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.spot-card.navy .spot-s{color:rgba(245,240,232,.82);}
+.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+.sec-h small{font-family:inherit;font-size:.82rem;font-weight:500;color:var(--text-dim);}
+.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px;margin:0 0 22px;}
+.asgn-card{display:flex;flex-direction:column;gap:7px;background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;text-align:center;}
+.asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);text-decoration:none;}
+.ac-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
+.ac-match{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;color:var(--accent2);font-size:1.02rem;}
+.ac-match img{width:23px;height:23px;object-fit:contain;}
+.odds-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.os-chip{background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;padding:3px 8px;font-size:.72rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+.os-chip b{color:var(--accent2);}
+.ac-ref{font-size:.9rem;color:var(--text);}
+.ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.ac-stats b{color:var(--text);}
+.ac-sig{font-size:.76rem;padding:5px 9px;border-radius:9px;background:var(--bg-elev);color:var(--text);font-weight:700;}
+.ac-sig.tailwind{background:rgba(47,110,74,.12);color:var(--good);}
+.ac-sig.headwind{background:rgba(166,58,46,.1);color:var(--danger);}
+.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+.rb.home{background:rgba(47,110,74,.13);color:var(--good);}
+.rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
+.rb.over{background:#FBF5E4;border:1px solid #E7D8AC;color:#8A6816;}
+.rb.under{background:rgba(26,37,53,.10);color:var(--accent2);}
+.rb.neut{background:var(--bg-elev);color:var(--text-dim);}
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}
+.mode-btn{border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-dim);border-radius:10px;padding:7px 13px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.mode-btn.active{background:var(--accent);color:#141D29;border-color:var(--accent);}
+.ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
+.ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+.tbl-scroll{overflow-x:auto;}
+table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
+table.ref-tbl th.sortable{cursor:pointer;}
+table.ref-tbl th.sortable:hover{color:var(--accent2);}
+table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.ref-tbl tbody tr:hover{background:#F8F4EC;}
+table.ref-tbl tbody tr:last-child td{border-bottom:0;}
+.mbar{width:54px;height:5px;background:var(--bg-elev);border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px;}
+.mbar-f{height:100%;border-radius:999px;}
+.pos{color:var(--good);font-weight:700;}
+.neg{color:var(--danger);font-weight:700;}
+.hidden{display:none !important;}
+.asgn-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:14px;padding:16px 20px;margin:0 0 18px;box-shadow:var(--shadow-sm);}
+.info-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:.9rem;line-height:1.6;color:var(--text);}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0 22px;}
+.other-ref{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--accent2);font-size:.82rem;font-weight:700;}
+.other-ref:hover{border-color:var(--accent2);text-decoration:none;}
+.bc{font-size:.8rem;color:var(--text-dim);margin:2px 0 10px;}
+.bc a{color:var(--accent2);font-weight:700;text-decoration:none;}
+@media(max-width:760px){.hide-md{display:none;}}
+@media(max-width:520px){.hide-sm{display:none;}}
+`;
 
 function build() {
   const refPath = path.join(ROOT, "data/nfl/referees.json");
@@ -51,7 +173,7 @@ function build() {
   }
   const doc = JSON.parse(fs.readFileSync(refPath, "utf8"));
   const refMap = doc.referees || {};
-  const { week, games } = loadActiveWeekGames();
+  const { week, games, gradedByGameId } = loadActiveWeekGames();
 
   const refHref = name => `/nfl/referees/${slugify(name)}/`;
   const gamesByRef = {};
@@ -66,26 +188,18 @@ function build() {
   const rows = Object.entries(refMap).map(([name, d]) => {
     const s = d.since_2023 || {};
     const r4 = d.rolling_4y || s;
-    const rawLean = (r4 && r4.lean) || s.lean || "neutral";
+    const vAll = packNflView({ ...s, lean: (r4 && r4.lean) || s.lean || "neutral" });
+    const vR4 = packNflView(r4);
+    const v26 = packNflView((d.by_season || {})["2026"]);
     return {
       name,
       slug: slugify(name),
       href: refHref(name),
-      n: s.n || 0,
-      lean: rawLean === "home" ? "home_ats" : rawLean === "away" ? "road_ats" : rawLean,
-      homeAts: s.home_ats || "—",
-      homeAtsPct: s.home_ats_pct != null ? Number(s.home_ats_pct) : null,
-      homeAtsU: s.home_ats_units != null ? Number(s.home_ats_units) : null,
-      homeMl: s.home_ml || "—",
-      homeMlPct: s.home_ml_pct != null ? Number(s.home_ml_pct) : null,
-      homeMlU: s.home_ml_units != null ? Number(s.home_ml_units) : null,
-      favAts: s.home_fav_ats || "—",
-      dogAts: s.home_dog_ats || "—",
-      ou: s.over_under || "—",
-      overPct: s.over_pct != null ? Number(s.over_pct) : null,
+      ...vAll,
       rolling4y: r4,
       bySeason: d.by_season || {},
       games2026: gamesByRef[name] || [],
+      views: { all: vAll, r4: vR4, cur: v26 }
     };
   }).filter(r => r.n >= 10).sort((a, b) => (b.homeAtsPct ?? 0) - (a.homeAtsPct ?? 0));
 
@@ -93,12 +207,16 @@ function build() {
   const mostHome = qual[0] || rows[0];
   const mostRoad = qual[qual.length - 1] || rows[rows.length - 1];
   const mostOver = qual.slice().sort((a, b) => (b.overPct ?? 0) - (a.overPct ?? 0))[0];
+  const mostUnder = qual.slice().sort((a, b) => (a.overPct ?? 1) - (b.overPct ?? 1))[0];
   const assignedGames = games.filter(g => g.referee);
 
-  const leanBadge = l => {
-    if (l === "home_ats") return '<span class="rb home">Home ATS Lean</span>';
-    if (l === "road_ats") return '<span class="rb road">Road ATS Lean</span>';
-    return '<span class="rb neut">Neutral</span>';
+  const leanBadge = l => l === "home_ats" ? '<span class="rb home">Home ATS Lean</span>' : l === "road_ats" ? '<span class="rb road">Road ATS Lean</span>' : '<span class="rb neut">Neutral</span>';
+  const ouBadge = l => l === "over" ? '<span class="rb over">Over Lean</span>' : l === "under" ? '<span class="rb under">Under Lean</span>' : "";
+  const renderBar = p => {
+    if (p == null) return "";
+    const w = Math.max(8, Math.min(100, Math.round(p * 100)));
+    const col = p >= 0.56 ? "#2F6E4A" : p <= 0.44 ? "#A63A2E" : "#A79E8D";
+    return `<span class="mbar"><span class="mbar-f" style="width:${w}%;background:${col}"></span></span>`;
   };
 
   const assignCards = assignedGames.length
@@ -107,36 +225,61 @@ function build() {
         const align = g.calls && g.calls.spread && g.calls.spread.ref_alignment ? g.calls.spread.ref_alignment : (g.calls && g.calls.ml && g.calls.ml.ref_alignment) || "neutral";
         const day = new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
         const href = pairHref(g.away, g.home);
+        const hSp = g.spread_line != null ? -Number(g.spread_line) : (g.market && g.market.home_spread != null ? Number(g.market.home_spread) : null);
+        const tot = g.total_line != null ? g.total_line : (g.market && g.market.total != null ? g.market.total : null);
+        const aMl = g.away_ml != null ? g.away_ml : (g.market && g.market.away_ml != null ? g.market.away_ml : null);
+        const hMl = g.home_ml != null ? g.home_ml : (g.market && g.market.home_ml != null ? g.market.home_ml : null);
+        const oddsStrip = (hSp != null || tot != null || hMl != null)
+          ? `<div class="odds-strip">
+              ${hSp != null ? `<span class="os-chip">Spread <b>${esc(g.home)} ${spFmt(hSp)}</b></span>` : ""}
+              ${tot != null ? `<span class="os-chip">O/U <b>${tot}</b></span>` : ""}
+              ${aMl != null ? `<span class="os-chip">${esc(g.away)} <b>${mlFmt(aMl)}</b></span>` : ""}
+              ${hMl != null ? `<span class="os-chip">${esc(g.home)} <b>${mlFmt(hMl)}</b></span>` : ""}
+            </div>`
+          : "";
         return `<div class="asgn-card">
-          <div class="ac-top"><span>${esc(day)}</span>${r ? leanBadge(r.lean) : ""}</div>
+          <div class="ac-top"><span>${esc(day)}</span><span>${r ? leanBadge(r.lean) : ""} ${r ? ouBadge(r.ouLean) : ""}</span></div>
           <a class="ac-match" href="${esc(href)}" style="text-decoration:none;color:var(--accent2)">
-            <img src="/img/nfl/${encodeURIComponent(g.away)}.png" alt="" width="22" height="22" loading="lazy">
+            <img src="/img/nfl/${encodeURIComponent(g.away)}.png" alt="" width="23" height="23" loading="lazy">
             <span>${esc(TEAMS.nick(g.away))} @ ${esc(TEAMS.nick(g.home))}</span>
-            <img src="/img/nfl/${encodeURIComponent(g.home)}.png" alt="" width="22" height="22" loading="lazy">
+            <img src="/img/nfl/${encodeURIComponent(g.home)}.png" alt="" width="23" height="23" loading="lazy">
           </a>
+          ${oddsStrip}
           <div class="ac-ref">${r ? `<a href="${esc(r.href)}" style="color:var(--accent2);font-weight:800">${esc(g.referee)}</a>` : `<b>${esc(g.referee)}</b>`}</div>
           <div class="ac-stats">${r
-            ? `Home ATS <b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)}) &middot; Home ML <b>${esc(r.homeMl)}</b> (${pct1(r.homeMlPct)}) &middot; O/U ${esc(r.ou)}`
+            ? `Home ATS <b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)}) &middot; Home ML <b>${esc(r.homeMl)}</b> (${pct1(r.homeMlPct)}) &middot; O/U <b>${esc(r.ou)}</b>`
             : "Crew history pending"}</div>
-          ${align !== "neutral" ? `<div class="ac-sig ${align}">Leo spread gate: <b>${align === "tailwind" ? "Tailwind" : "Headwind"}</b></div>` : ""}
+          ${align !== "neutral" ? `<div class="ac-sig ${align}">Leo Spread/ML Gate: <b>${align === "tailwind" ? "TAILWIND" : "HEADWIND"}</b></div>` : ""}
         </div>`;
       }).join("")}</div>`
-    : `<div class="card small dim">Week ${week || ""} referee assignments appear here as soon as the NFL posts official crews (typically Wednesday/Thursday).</div>`;
+    : `<div class="card small dim" style="text-align:center">Week ${week || ""} referee assignments appear here as soon as the NFL posts official crews (typically Wednesday/Thursday).</div>`;
+
+  const tablePayload = rows.map(r => {
+    const assigned = assignedGames.find(g => g.referee === r.name);
+    return {
+      name: r.name,
+      href: r.href,
+      assigned: assigned ? 1 : 0,
+      wkText: assigned ? `${TEAMS.nick(assigned.away)} @ ${TEAMS.nick(assigned.home)}` : "",
+      wkHref: assigned ? pairHref(assigned.away, assigned.home) : "",
+      views: r.views
+    };
+  });
 
   const tableRows = rows.map(r => {
     const atsCls = r.homeAtsPct >= 0.56 ? "pos" : r.homeAtsPct <= 0.44 ? "neg" : "";
     const ouCls = r.overPct >= 0.56 ? "pos" : r.overPct <= 0.44 ? "neg" : "";
     const assigned = assignedGames.find(g => g.referee === r.name);
     const wkCell = assigned ? `<a href="${esc(pairHref(assigned.away, assigned.home))}">${esc(TEAMS.nick(assigned.away))} @ ${esc(TEAMS.nick(assigned.home))}</a>` : '<span class="dim">—</span>';
-    return `<tr data-lean="${esc(r.lean)}" data-assigned="${assigned ? "1" : "0"}" data-search="${esc(r.name.toLowerCase())}" data-name="${esc(r.name)}" data-n="${r.n}" data-atspct="${(r.homeAtsPct ?? 0).toFixed(4)}" data-atsu="${(r.homeAtsU ?? 0).toFixed(2)}" data-mlpct="${(r.homeMlPct ?? 0).toFixed(4)}" data-overpct="${(r.overPct ?? 0).toFixed(4)}">
+    return `<tr>
       <td><a href="${esc(r.href)}" style="color:var(--accent2);font-weight:800">${esc(r.name)}</a></td>
       <td class="num">${r.n}</td>
-      <td class="num"><span class="${atsCls}"><b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)})</span></td>
+      <td class="num"><span class="${atsCls}"><b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)})</span>${renderBar(r.homeAtsPct)}</td>
       <td class="num ${r.homeAtsU > 0 ? "pos" : r.homeAtsU < 0 ? "neg" : ""}">${uFmt(r.homeAtsU)}</td>
       <td class="num">${esc(r.homeMl)} (${pct1(r.homeMlPct)})</td>
       <td class="num hide-md">${esc(r.favAts)} / ${esc(r.dogAts)}</td>
       <td class="num ${ouCls}">${esc(r.ou)} (${pct1(r.overPct)})</td>
-      <td>${leanBadge(r.lean)}</td>
+      <td>${leanBadge(r.lean)} ${ouBadge(r.ouLean)}</td>
       <td class="hide-sm">${wkCell}</td>
     </tr>`;
   }).join("");
@@ -161,7 +304,7 @@ function build() {
         mainEntity: [
           { "@type": "Question", name: "Which NFL referees are best for road teams ATS since 2023?", acceptedAnswer: { "@type": "Answer", text: mostRoad ? `${mostRoad.name} has the most road-friendly ATS profile among active high-sample crews since 2023: home teams are ${mostRoad.homeAts} (${pct1(mostRoad.homeAtsPct)}) ATS in his ${mostRoad.n} games.` : "See the sortable leaderboard above." } },
           { "@type": "Question", name: "Which NFL referees favor home teams ATS since 2023?", acceptedAnswer: { "@type": "Answer", text: mostHome ? `${mostHome.name} leads active crews for home team ATS rate since 2023 at ${mostHome.homeAts} (${pct1(mostHome.homeAtsPct)}) across ${mostHome.n} games.` : "See the sortable leaderboard above." } },
-          { "@type": "Question", name: "How does Leo use NFL referee trends?", acceptedAnswer: { "@type": "Answer", text: "Leo treats strong multi-season referee Home/Road ATS skews (35+ games) as a spread filter: blocking official spread calls that run directly into a crew headwind, while preserving every matchup's pure model projection." } }
+          { "@type": "Question", name: "How does Leo use NFL referee trends?", acceptedAnswer: { "@type": "Answer", text: "Leo treats strong multi-season referee Home/Road ATS skews (20+ games) as a spread/ML filter: blocking official calls that run directly into a crew headwind, while preserving every matchup's pure model projection." } }
         ]
       }
     ]
@@ -183,108 +326,57 @@ ${GA_HEAD}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, "\\u003c")}</script>
-<style>
-.ref-shell{max-width:1120px;margin:0 auto;}
-.ref-hero{margin:4px 0 18px;}
-.ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
-.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
-.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
-.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
-@media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
-.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
-.spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
-.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
-.spot-card.navy .spot-k{color:#E4C878;}
-.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;}
-.spot-card.navy .spot-v{color:#fff;}
-.spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
-
-.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
-.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;margin:0 0 20px;}
-.asgn-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 15px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;}
-.asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);text-decoration:none;}
-.ac-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
-.ac-match{display:flex;align-items:center;gap:7px;font-weight:800;color:var(--accent2);font-size:.96rem;}
-.ac-match img{width:22px;height:22px;object-fit:contain;}
-.ac-ref{font-size:.9rem;color:var(--text);}
-.ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.ac-stats b{color:var(--text);}
-.ac-sig{font-size:.74rem;padding:4px 8px;border-radius:8px;background:var(--bg-elev);color:var(--text);}
-.ac-sig.tailwind{background:rgba(47,110,74,.12);color:var(--good);}
-.ac-sig.headwind{background:rgba(166,58,46,.1);color:var(--danger);}
-
-.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
-.rb.home{background:rgba(47,110,74,.13);color:var(--good);}
-.rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
-.rb.neut{background:var(--bg-elev);color:var(--text-dim);}
-
-.ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
-.ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
-.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
-.ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
-.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
-
-.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.tbl-scroll{overflow-x:auto;}
-table.ref-tbl{width:100%;border-collapse:collapse;font-size:.86rem;}
-table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
-table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
-table.ref-tbl th.sortable{cursor:pointer;}
-table.ref-tbl th.sortable:hover{color:var(--accent2);}
-table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
-table.ref-tbl tbody tr:hover{background:#F8F4EC;}
-table.ref-tbl tbody tr:last-child td{border-bottom:0;}
-.pos{color:var(--good);font-weight:700;}
-.neg{color:var(--danger);font-weight:700;}
-.hidden{display:none !important;}
-@media(max-width:760px){.hide-md{display:none;}}
-@media(max-width:520px){.hide-sm{display:none;}}
-</style>
+<style>${SHARED_CSS}</style>
 </head>
 <body>
 <nav id="nav"></nav>
 <main class="ref-shell">
   <header class="ref-hero">
-    <p class="eyebrow">NFL Officiating Intelligence &middot; 2023 to 2026 Regular Season</p>
+    <p class="eyebrow">NFL Officiating Intelligence &middot; 2023 to 2026 Regular Season &middot; ${rows.length} Active Crews</p>
     <h1>NFL Referee ATS Trends &amp; Home ML Records</h1>
     <p class="subtitle">Track every active NFL head referee&rsquo;s against-the-spread (ATS), moneyline, and Over/Under tendencies since 2023, plus ${week ? `Week ${week}` : "this week&rsquo;s"} crew assignments and Leo&rsquo;s spread tailwind/headwind gate.</p>
   </header>
 
   <section class="spot-grid" aria-label="Referee highlights">
-    <a class="spot-card navy" href="${mostRoad ? esc(mostRoad.href) : "/nfl/referees/"}" style="text-decoration:none;display:block">
+    <a class="spot-card navy" href="${mostRoad ? esc(mostRoad.href) : url}" style="text-decoration:none;display:block">
       <span class="spot-k">Most Road-Friendly ATS</span>
       <div class="spot-v">${mostRoad ? esc(mostRoad.name) : "—"}</div>
-      <div class="spot-s">${mostRoad ? `Home ATS <b>${esc(mostRoad.homeAts)}</b> (${pct1(mostRoad.homeAtsPct)}) in ${mostRoad.n} games &middot; Home ML ${esc(mostRoad.homeMl)}` : ""}</div>
+      <div class="spot-s">${mostRoad ? `Home ATS <b>${esc(mostRoad.homeAts)}</b> (${pct1(mostRoad.homeAtsPct)}) in ${mostRoad.n} GP &middot; ${uFmt(mostRoad.homeAtsU)}` : ""}</div>
     </a>
-    <a class="spot-card" href="${mostHome ? esc(mostHome.href) : "/nfl/referees/"}" style="text-decoration:none;display:block">
+    <a class="spot-card" href="${mostHome ? esc(mostHome.href) : url}" style="text-decoration:none;display:block">
       <span class="spot-k">Most Home-Friendly ATS</span>
       <div class="spot-v">${mostHome ? esc(mostHome.name) : "—"}</div>
-      <div class="spot-s">${mostHome ? `Home ATS <b>${esc(mostHome.homeAts)}</b> (${pct1(mostHome.homeAtsPct)}) in ${mostHome.n} games &middot; ${uFmt(mostHome.homeAtsU)}` : ""}</div>
+      <div class="spot-s">${mostHome ? `Home ATS <b>${esc(mostHome.homeAts)}</b> (${pct1(mostHome.homeAtsPct)}) in ${mostHome.n} GP &middot; ${uFmt(mostHome.homeAtsU)}` : ""}</div>
     </a>
-    <a class="spot-card" href="${mostOver ? esc(mostOver.href) : "/nfl/referees/"}" style="text-decoration:none;display:block">
+    <a class="spot-card" href="${mostOver ? esc(mostOver.href) : url}" style="text-decoration:none;display:block">
       <span class="spot-k">Highest Over % Crew</span>
       <div class="spot-v">${mostOver ? esc(mostOver.name) : "—"}</div>
-      <div class="spot-s">${mostOver ? `Over/Under <b>${esc(mostOver.ou)}</b> (${pct1(mostOver.overPct)} Overs) across ${mostOver.n} games` : ""}</div>
+      <div class="spot-s">${mostOver ? `O/U <b>${esc(mostOver.ou)}</b> (${pct1(mostOver.overPct)} Overs) across ${mostOver.n} GP` : ""}</div>
     </a>
-    <a class="spot-card" href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="text-decoration:none;display:block">
-      <span class="spot-k">4-Season Walk-Forward Study</span>
-      <div class="spot-v">${rows.length} Referees</div>
-      <div class="spot-s">${assignedGames.length} Week ${week || ""} assignments loaded &middot; Read the 2023 to 2026 Referee ATS Study &rarr;</div>
+    <a class="spot-card" href="${mostUnder ? esc(mostUnder.href) : url}" style="text-decoration:none;display:block">
+      <span class="spot-k">Highest Under % Crew</span>
+      <div class="spot-v">${mostUnder ? esc(mostUnder.name) : "—"}</div>
+      <div class="spot-s">${mostUnder ? `O/U <b>${esc(mostUnder.ou)}</b> (${pct1(mostUnder.overPct)} Overs) across ${mostUnder.n} GP` : ""}</div>
     </a>
   </section>
 
-  <h2 class="sec-h">${week ? `Week ${week}` : "This Week&rsquo;s"} Referee Crew Assignments</h2>
+  <h2 class="sec-h"><span>${week ? `Week ${week}` : "This Week&rsquo;s"} Referee Crew Assignments</span><small><a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:var(--accent2);font-weight:700">Read 4-Season Walk-Forward Study &rarr;</a></small></h2>
   ${assignCards}
 
-  <h2 class="sec-h">Full 2023 to 2026 NFL Referee Leaderboard</h2>
+  <h2 class="sec-h"><span>Full 2023 to 2026 NFL Referee Leaderboard</span><small>Toggle multi-season vs. 2026 current form</small></h2>
+  <div class="mode-bar" role="tablist" aria-label="NFL sample view switcher">
+    <button type="button" class="mode-btn active" data-mode="all">Since 2023 (4 Seasons)</button>
+    <button type="button" class="mode-btn" data-mode="cur">2026 Season Only</button>
+    <button type="button" class="mode-btn" data-mode="r4">4-Yr Rolling True Home</button>
+  </div>
   <div class="ref-bar">
     <div class="ref-pills">
       <button type="button" class="ref-pill active" data-rf="all">All Crews (${rows.length})</button>
       <button type="button" class="ref-pill" data-rf="assigned">Working Wk ${week || ""}</button>
       <button type="button" class="ref-pill" data-rf="home_ats">Home ATS Lean</button>
       <button type="button" class="ref-pill" data-rf="road_ats">Road ATS Lean</button>
+      <button type="button" class="ref-pill" data-rf="over">Over Lean</button>
+      <button type="button" class="ref-pill" data-rf="under">Under Lean</button>
     </div>
     <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NFL referee">
   </div>
@@ -293,8 +385,8 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <thead><tr>
         <th class="sortable" data-k="name" data-dir="asc">Head Official</th>
         <th class="num sortable" data-k="n" data-dir="desc">Games</th>
-        <th class="num sortable" data-k="atspct" data-dir="desc">Home ATS (2023+)</th>
-        <th class="num sortable" data-k="atsu" data-dir="desc">Home ATS Units</th>
+        <th class="num sortable" data-k="atspct" data-dir="desc">Home ATS</th>
+        <th class="num sortable" data-k="atsu" data-dir="desc">ATS Units</th>
         <th class="num sortable" data-k="mlpct" data-dir="desc">Home ML</th>
         <th class="num hide-md">Home Fav / Dog ATS</th>
         <th class="num sortable" data-k="overpct" data-dir="desc">Over / Under</th>
@@ -305,7 +397,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
     </table>
   </div></div>
 
-  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Weekly NFL Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff, with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More NFL edges: <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:#E4C878;font-weight:700">4-Season Referee Study</a> &middot; <a href="/nfl/week/" style="color:#E4C878;font-weight:700">Week ${week || ""} Card</a> &middot; <a href="/nfl/teams/" style="color:#E4C878;font-weight:700">Team Edge Explorer</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E4C878;font-weight:700">Anytime TDs</a> &middot; <a href="/nfl/receiving-yards/" style="color:#E4C878;font-weight:700">WR Receiving Yards</a></p></section><!--/leo-guide-cta-->
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Weekly NFL Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff, with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More officiating hubs: <a href="/nba/referees/" style="color:#E4C878;font-weight:700">NBA Referee Trends</a> &middot; <a href="/umpires/" style="color:#E4C878;font-weight:700">MLB Umpire Trends</a> &middot; <a href="/nfl/week/" style="color:#E4C878;font-weight:700">Week ${week || ""} Card</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E4C878;font-weight:700">Anytime TDs</a></p></section><!--/leo-guide-cta-->
 
   <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Referee trends are historical sample data, not guarantees. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
@@ -314,35 +406,82 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 <script>
 renderNav("/nfl/referees/"); renderFooter();
 (function(){
+  const DATA = ${JSON.stringify(tablePayload).replace(/</g, "\\u003c")};
+  const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
+  const uFmt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "u";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
   const qEl = document.getElementById("ref-q");
   if (!tbody) return;
-  let flt = "all", sk = "atspct", asc = false;
-  function apply() {
+  let mode = "all", flt = "all", sk = "atspct", asc = false;
+  const mbar = p => {
+    if (p == null) return "";
+    const w = Math.max(8, Math.min(100, Math.round(p * 100)));
+    const col = p >= 0.56 ? "#2F6E4A" : p <= 0.44 ? "#A63A2E" : "#A79E8D";
+    return '<span class="mbar"><span class="mbar-f" style="width:' + w + '%;background:' + col + '"></span></span>';
+  };
+  const badgeHtml = v => (v.lean === "home_ats" ? '<span class="rb home">Home ATS Lean</span>' : v.lean === "road_ats" ? '<span class="rb road">Road ATS Lean</span>' : '<span class="rb neut">Neutral</span>') +
+    (v.ouLean === "over" ? ' <span class="rb over">Over Lean</span>' : v.ouLean === "under" ? ' <span class="rb under">Under Lean</span>' : "");
+
+  function renderTable() {
     const q = (qEl ? qEl.value : "").trim().toLowerCase();
-    for (const r of tbody.querySelectorAll("tr")) {
-      let ok = true;
-      if (flt === "assigned") ok = r.dataset.assigned === "1";
-      else if (flt !== "all") ok = r.dataset.lean === flt;
-      if (ok && q && !r.dataset.search.includes(q)) ok = false;
-      r.classList.toggle("hidden", !ok);
+    const list = [];
+    for (const row of DATA) {
+      const v = row.views[mode];
+      if (!v || !v.n) continue;
+      if (flt === "assigned" && !row.assigned) continue;
+      if (flt === "home_ats" && v.lean !== "home_ats") continue;
+      if (flt === "road_ats" && v.lean !== "road_ats") continue;
+      if (flt === "over" && v.ouLean !== "over") continue;
+      if (flt === "under" && v.ouLean !== "under") continue;
+      if (q && !row.name.toLowerCase().includes(q)) continue;
+      list.push({ row, v });
     }
+    const valOf = ({ row, v }) => {
+      if (sk === "name") return row.name;
+      if (sk === "n") return v.n;
+      if (sk === "atspct") return v.homeAtsPct ?? -1;
+      if (sk === "atsu") return v.homeAtsU ?? -999;
+      if (sk === "mlpct") return v.homeMlPct ?? -1;
+      if (sk === "overpct") return v.overPct ?? -1;
+      return v.homeAtsPct ?? -1;
+    };
+    list.sort((a, b) => {
+      const av = valOf(a), bv = valOf(b);
+      if (typeof av === "string") return asc ? av.localeCompare(bv) : bv.localeCompare(av);
+      return asc ? av - bv : bv - av;
+    });
+    tbody.innerHTML = list.map(({ row, v }) => {
+      const atsCls = v.homeAtsPct >= 0.56 ? "pos" : v.homeAtsPct <= 0.44 ? "neg" : "";
+      const ouCls = v.overPct >= 0.56 ? "pos" : v.overPct <= 0.44 ? "neg" : "";
+      const uCls = v.homeAtsU > 0 ? "pos" : v.homeAtsU < 0 ? "neg" : "";
+      const wkCell = row.wkText ? '<a href="' + esc(row.wkHref) + '">' + esc(row.wkText) + '</a>' : '<span class="dim">—</span>';
+      return '<tr>' +
+        '<td><a href="' + esc(row.href) + '" style="color:var(--accent2);font-weight:800">' + esc(row.name) + '</a></td>' +
+        '<td class="num">' + v.n + '</td>' +
+        '<td class="num"><span class="' + atsCls + '"><b>' + esc(v.homeAts) + '</b> (' + pct(v.homeAtsPct) + ')</span>' + mbar(v.homeAtsPct) + '</td>' +
+        '<td class="num ' + uCls + '">' + uFmt(v.homeAtsU) + '</td>' +
+        '<td class="num">' + esc(v.homeMl) + ' (' + pct(v.homeMlPct) + ')</td>' +
+        '<td class="num hide-md">' + esc(v.favAts) + ' / ' + esc(v.dogAts) + '</td>' +
+        '<td class="num ' + ouCls + '">' + esc(v.ou) + ' (' + pct(v.overPct) + ')</td>' +
+        '<td>' + badgeHtml(v) + '</td>' +
+        '<td class="hide-sm">' + wkCell + '</td>' +
+      '</tr>';
+    }).join("") || '<tr><td colspan="9" style="text-align:center;padding:18px;color:var(--text-dim)">No crews match this filter.</td></tr>';
   }
+  document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".mode-btn[data-mode]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); mode = b.dataset.mode; renderTable();
+  }));
   document.querySelectorAll(".ref-pill[data-rf]").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.remove("active"));
-    b.classList.add("active"); flt = b.dataset.rf; apply();
+    b.classList.add("active"); flt = b.dataset.rf; renderTable();
   }));
-  if (qEl) qEl.addEventListener("input", apply);
+  if (qEl) qEl.addEventListener("input", renderTable);
   tbl.querySelectorAll("th.sortable").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.k;
     if (sk === k) asc = !asc; else { sk = k; asc = th.dataset.dir === "asc"; }
-    const trs = [...tbody.querySelectorAll("tr")];
-    trs.sort((a, b) => {
-      const av = a.dataset[k], bv = b.dataset[k], an = Number(av), bn = Number(bv);
-      if (Number.isFinite(an) && Number.isFinite(bn)) return asc ? an - bn : bn - an;
-      return asc ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-    });
-    trs.forEach(tr => tbody.appendChild(tr));
+    renderTable();
   }));
 })();
 </script>
@@ -377,16 +516,33 @@ renderNav("/nfl/referees/"); renderFooter();
         <td class="num ${sv.home_ats_units > 0 ? "pos" : sv.home_ats_units < 0 ? "neg" : ""}">${uFmt(sv.home_ats_units)}</td>
         <td class="num">${esc(sv.home_ml || "—")}</td>
         <td class="num ${sv.home_ml_units > 0 ? "pos" : sv.home_ml_units < 0 ? "neg" : ""}">${uFmt(sv.home_ml_units)}</td>
+        <td class="num">${esc(sv.over_under || "—")} (${pct1(sv.over_pct)})</td>
       </tr>`).join("");
 
     const gameLogRows = r.games2026.map(g => {
       const mHref = pairHref(g.away, g.home);
       const isNeu = g.location === "Neutral";
+      const gr = gradedByGameId.get(g.game_id) || null;
+      const scoreStr = gr && gr.as != null && gr.hs != null ? `${gr.as}-${gr.hs}` : "—";
+      let atsBadge = "—", ouB = "—";
+      if (gr && gr.as != null && gr.hs != null) {
+        if (gr.spread != null) {
+          const d = (gr.hs - gr.as) + gr.spread;
+          atsBadge = d > 0 ? '<span class="rb home">Home Cover</span>' : d < 0 ? '<span class="rb road">Road Cover</span>' : '<span class="rb neut">Push</span>';
+        }
+        if (gr.total != null) {
+          const tot = gr.as + gr.hs;
+          ouB = tot > gr.total ? '<span class="rb over">Over</span>' : tot < gr.total ? '<span class="rb under">Under</span>' : '<span class="rb neut">Push</span>';
+        }
+      }
       return `<tr>
         <td class="num">Wk ${esc(g.week)}</td>
         <td>${esc(g.date || "")}</td>
         <td><a href="${esc(mHref)}" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/${encodeURIComponent(g.away)}.png" alt="" width="18" height="18" loading="lazy">${esc(TEAMS.nick(g.away))} @ <img src="/img/nfl/${encodeURIComponent(g.home)}.png" alt="" width="18" height="18" loading="lazy">${esc(TEAMS.nick(g.home))}</a></td>
-        <td>${isNeu ? '<span class="rb neut">Neutral</span>' : '<span class="dim">True Home</span>'}</td>
+        <td class="num">${scoreStr}</td>
+        <td>${atsBadge}</td>
+        <td>${ouB}</td>
+        <td class="hide-sm">${isNeu ? '<span class="rb neut">Neutral</span>' : '<span class="dim">True Home</span>'}</td>
       </tr>`;
     }).join("");
 
@@ -443,45 +599,7 @@ ${GA_HEAD}
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">${JSON.stringify(pLd).replace(/</g, "\\u003c")}</script>
-<style>
-.ref-shell{max-width:1040px;margin:0 auto;}
-.bc{font-size:.8rem;color:var(--text-dim);margin:2px 0 10px;}
-.bc a{color:var(--accent2);font-weight:700;text-decoration:none;}
-.ref-hero{margin:0 0 16px;}
-.ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
-.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.7rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
-.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
-.asgn-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:14px;padding:16px 20px;margin:0 0 18px;box-shadow:var(--shadow-sm);}
-.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px;}
-@media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
-.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
-.spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
-.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
-.spot-card.navy .spot-k{color:#E4C878;}
-.spot-v{font-size:1.35rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
-.spot-card.navy .spot-v{color:#fff;}
-.spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
-.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
-.rb{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;}
-.rb.home{background:rgba(47,110,74,.14);color:var(--good);}
-.rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
-.rb.neut{background:var(--bg-elev);color:var(--text-dim);}
-.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
-.tbl-scroll{overflow-x:auto;}
-table.ref-tbl{width:100%;border-collapse:collapse;font-size:.86rem;}
-table.ref-tbl th,table.ref-tbl td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
-table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;}
-table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
-table.ref-tbl tbody tr:last-child td{border-bottom:0;}
-.pos{color:var(--good);font-weight:700;}
-.neg{color:var(--danger);font-weight:700;}
-.info-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:.9rem;line-height:1.6;color:var(--text);}
-.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0 22px;}
-.other-ref{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--accent2);font-size:.82rem;font-weight:700;}
-.other-ref:hover{border-color:var(--accent2);text-decoration:none;}
-</style>
+<style>${SHARED_CSS}</style>
 </head>
 <body>
 <nav id="nav"></nav>
@@ -489,7 +607,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/nfl/referees/">NFL Referees</a> &rsaquo; ${esc(r.name)}</div>
   <header class="ref-hero">
     <p class="eyebrow">NFL Head Official Profile &middot; 2023 to 2026 Regular Season</p>
-    <h1>${esc(r.name)} ${leanBadge(r.lean)}</h1>
+    <h1>${esc(r.name)} ${leanBadge(r.lean)} ${ouBadge(r.ouLean)}</h1>
     <p class="subtitle">Historical against-the-spread (ATS), moneyline, and Over/Under betting profile for NFL referee ${esc(r.name)} across ${r.n} regular-season games since 2023 (4-season rolling true-home filter: ${esc(r4.home_ats || r.homeAts)}, ${r4.n || r.n} games).</p>
   </header>
 
@@ -528,7 +646,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl">
       <thead><tr>
-        <th>Season</th><th class="num">Games</th><th class="num">Home ATS</th><th class="num">Home ATS Units</th><th class="num">Home ML</th><th class="num">Home ML Units</th>
+        <th>Season</th><th class="num">Games</th><th class="num">Home ATS</th><th class="num">Home ATS Units</th><th class="num">Home ML</th><th class="num">Home ML Units</th><th class="num">O/U</th>
       </tr></thead>
       <tbody>${seasonRows}</tbody>
     </table>
@@ -537,7 +655,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   ${gameLogRows ? `<h2 class="sec-h">2026 NFL Games Officiated by ${esc(r.name)} (${r.games2026.length})</h2>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl">
-      <thead><tr><th class="num">Week</th><th>Date</th><th>Matchup</th><th>Site</th></tr></thead>
+      <thead><tr><th class="num">Week</th><th>Date</th><th>Matchup</th><th class="num">Score</th><th>ATS</th><th>O/U</th><th class="hide-sm">Site</th></tr></thead>
       <tbody>${gameLogRows}</tbody>
     </table>
   </div></div>` : ""}
@@ -560,7 +678,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
     fs.writeFileSync(path.join(pDir, "index.html"), pHtml);
     profileCount++;
   }
-  console.log(`NFL Referees hub + ${profileCount} individual crew pages written (${assignedGames.length} Week ${week || ""} assignments)`);
+  console.log(`NFL Referees 10x hub + ${profileCount} individual crew pages written (${assignedGames.length} Week ${week || ""} assignments)`);
 }
 
 if (require.main === module) build();

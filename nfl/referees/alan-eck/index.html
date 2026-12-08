@@ -22,43 +22,78 @@
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL Referees","item":"https://ndhorizon.com/nfl/referees/"},{"@type":"ListItem","position":3,"name":"Alan Eck","item":"https://ndhorizon.com/nfl/referees/alan-eck/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Alan Eck's NFL Home ATS record since 2023?","acceptedAnswer":{"@type":"Answer","text":"In 60 NFL games officiated by Alan Eck since 2023, home teams are 35-25 (58.3%) against the spread (+6.82u) and 41-19 (68.3%) straight up on the moneyline."}},{"@type":"Question","name":"What is Alan Eck's Over/Under record since 2023?","acceptedAnswer":{"@type":"Answer","text":"Games officiated by Alan Eck since 2023 have gone 28-32 to the Over/Under (46.7% Overs across 60 games)."}},{"@type":"Question","name":"Does Alan Eck favor home or road teams ATS?","acceptedAnswer":{"@type":"Answer","text":"Alan Eck qualifies as a Home ATS Lean crew under Leo's rolling 4-season true-home ATS filter (35-25, 58.3% across 60 games)."}}]}]}</script>
 <style>
-.ref-shell{max-width:1040px;margin:0 auto;}
-.bc{font-size:.8rem;color:var(--text-dim);margin:2px 0 10px;}
-.bc a{color:var(--accent2);font-weight:700;text-decoration:none;}
-.ref-hero{margin:0 0 16px;}
+.ref-shell{max-width:1140px;margin:0 auto;}
+.ref-hero{margin:4px 0 18px;text-align:center;}
 .ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
-.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.7rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
-.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
-.asgn-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:14px;padding:16px 20px;margin:0 0 18px;box-shadow:var(--shadow-sm);}
-.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px;}
+.ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
+.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0 auto;line-height:1.55;}
+.spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
 @media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
-.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow-sm);text-align:center;transition:transform .12s,border-color .12s;}
+.spot-card:hover{transform:translateY(-1px);border-color:var(--accent2);}
 .spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
-.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.spot-k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
 .spot-card.navy .spot-k{color:#E4C878;}
-.spot-v{font-size:1.35rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
+.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
 .spot-card.navy .spot-v{color:#fff;}
 .spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
-.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.5rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
-.rb{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;}
-.rb.home{background:rgba(47,110,74,.14);color:var(--good);}
+.spot-card.navy .spot-s{color:rgba(245,240,232,.82);}
+.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+.sec-h small{font-family:inherit;font-size:.82rem;font-weight:500;color:var(--text-dim);}
+.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px;margin:0 0 22px;}
+.asgn-card{display:flex;flex-direction:column;gap:7px;background:var(--bg-card);border:1px solid var(--border);border-radius:15px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;text-align:center;}
+.asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);text-decoration:none;}
+.ac-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
+.ac-match{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;color:var(--accent2);font-size:1.02rem;}
+.ac-match img{width:23px;height:23px;object-fit:contain;}
+.odds-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.os-chip{background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;padding:3px 8px;font-size:.72rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+.os-chip b{color:var(--accent2);}
+.ac-ref{font-size:.9rem;color:var(--text);}
+.ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
+.ac-stats b{color:var(--text);}
+.ac-sig{font-size:.76rem;padding:5px 9px;border-radius:9px;background:var(--bg-elev);color:var(--text);font-weight:700;}
+.ac-sig.tailwind{background:rgba(47,110,74,.12);color:var(--good);}
+.ac-sig.headwind{background:rgba(166,58,46,.1);color:var(--danger);}
+.rb{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.65rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+.rb.home{background:rgba(47,110,74,.13);color:var(--good);}
 .rb.road{background:rgba(166,58,46,.12);color:var(--danger);}
+.rb.over{background:#FBF5E4;border:1px solid #E7D8AC;color:#8A6816;}
+.rb.under{background:rgba(26,37,53,.10);color:var(--accent2);}
 .rb.neut{background:var(--bg-elev);color:var(--text-dim);}
-.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}
+.mode-btn{border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-dim);border-radius:10px;padding:7px 13px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.mode-btn.active{background:var(--accent);color:#141D29;border-color:var(--accent);}
+.ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
+.ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
+.ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
-table.ref-tbl{width:100%;border-collapse:collapse;font-size:.86rem;}
-table.ref-tbl th,table.ref-tbl td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
-table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;}
+table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
+table.ref-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);white-space:nowrap;user-select:none;}
+table.ref-tbl th.sortable{cursor:pointer;}
+table.ref-tbl th.sortable:hover{color:var(--accent2);}
 table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+table.ref-tbl tbody tr:hover{background:#F8F4EC;}
 table.ref-tbl tbody tr:last-child td{border-bottom:0;}
+.mbar{width:54px;height:5px;background:var(--bg-elev);border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px;}
+.mbar-f{height:100%;border-radius:999px;}
 .pos{color:var(--good);font-weight:700;}
 .neg{color:var(--danger);font-weight:700;}
+.hidden{display:none !important;}
+.asgn-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:14px;padding:16px 20px;margin:0 0 18px;box-shadow:var(--shadow-sm);}
 .info-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:.9rem;line-height:1.6;color:var(--text);}
 .other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:10px 0 22px;}
 .other-ref{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--accent2);font-size:.82rem;font-weight:700;}
 .other-ref:hover{border-color:var(--accent2);text-decoration:none;}
+.bc{font-size:.8rem;color:var(--text-dim);margin:2px 0 10px;}
+.bc a{color:var(--accent2);font-weight:700;text-decoration:none;}
+@media(max-width:760px){.hide-md{display:none;}}
+@media(max-width:520px){.hide-sm{display:none;}}
 </style>
 </head>
 <body>
@@ -67,7 +102,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/nfl/referees/">NFL Referees</a> &rsaquo; Alan Eck</div>
   <header class="ref-hero">
     <p class="eyebrow">NFL Head Official Profile &middot; 2023 to 2026 Regular Season</p>
-    <h1>Alan Eck <span class="rb home">Home ATS Lean</span></h1>
+    <h1>Alan Eck <span class="rb home">Home ATS Lean</span> </h1>
     <p class="subtitle">Historical against-the-spread (ATS), moneyline, and Over/Under betting profile for NFL referee Alan Eck across 60 regular-season games since 2023 (4-season rolling true-home filter: 35-25, 60 games).</p>
   </header>
 
@@ -113,7 +148,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl">
       <thead><tr>
-        <th>Season</th><th class="num">Games</th><th class="num">Home ATS</th><th class="num">Home ATS Units</th><th class="num">Home ML</th><th class="num">Home ML Units</th>
+        <th>Season</th><th class="num">Games</th><th class="num">Home ATS</th><th class="num">Home ATS Units</th><th class="num">Home ML</th><th class="num">Home ML Units</th><th class="num">O/U</th>
       </tr></thead>
       <tbody><tr>
         <td><b>2026</b></td>
@@ -122,6 +157,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
         <td class="num pos">+1.45u</td>
         <td class="num">7-3</td>
         <td class="num pos">+4.02u</td>
+        <td class="num">— (—)</td>
       </tr><tr>
         <td><b>2025</b></td>
         <td class="num">17</td>
@@ -129,6 +165,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
         <td class="num neg">-1.73u</td>
         <td class="num">9-8</td>
         <td class="num neg">-4.54u</td>
+        <td class="num">— (—)</td>
       </tr><tr>
         <td><b>2024</b></td>
         <td class="num">16</td>
@@ -136,6 +173,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
         <td class="num pos">+1.18u</td>
         <td class="num">11-5</td>
         <td class="num pos">+0.82u</td>
+        <td class="num">— (—)</td>
       </tr><tr>
         <td><b>2023</b></td>
         <td class="num">17</td>
@@ -143,6 +181,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
         <td class="num pos">+5.91u</td>
         <td class="num">14-3</td>
         <td class="num pos">+4.69u</td>
+        <td class="num">— (—)</td>
       </tr></tbody>
     </table>
   </div></div>
@@ -150,62 +189,95 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
   <h2 class="sec-h">2026 NFL Games Officiated by Alan Eck (11)</h2>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl">
-      <thead><tr><th class="num">Week</th><th>Date</th><th>Matchup</th><th>Site</th></tr></thead>
+      <thead><tr><th class="num">Week</th><th>Date</th><th>Matchup</th><th class="num">Score</th><th>ATS</th><th>O/U</th><th class="hide-sm">Site</th></tr></thead>
       <tbody><tr>
         <td class="num">Wk 13</td>
         <td>2026-12-06</td>
         <td><a href="/nfl/matchups/bills-vs-patriots/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/BUF.png" alt="" width="18" height="18" loading="lazy">Bills @ <img src="/img/nfl/NE.png" alt="" width="18" height="18" loading="lazy">Patriots</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 12</td>
         <td>2026-11-25</td>
         <td><a href="/nfl/matchups/packers-vs-rams/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/GB.png" alt="" width="18" height="18" loading="lazy">Packers @ <img src="/img/nfl/LA.png" alt="" width="18" height="18" loading="lazy">Rams</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 10</td>
         <td>2026-11-15</td>
         <td><a href="/nfl/matchups/chiefs-vs-falcons/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/KC.png" alt="" width="18" height="18" loading="lazy">Chiefs @ <img src="/img/nfl/ATL.png" alt="" width="18" height="18" loading="lazy">Falcons</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 9</td>
         <td>2026-11-08</td>
         <td><a href="/nfl/matchups/broncos-vs-panthers/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/DEN.png" alt="" width="18" height="18" loading="lazy">Broncos @ <img src="/img/nfl/CAR.png" alt="" width="18" height="18" loading="lazy">Panthers</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 8</td>
         <td>2026-11-01</td>
         <td><a href="/nfl/matchups/buccaneers-vs-falcons/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/ATL.png" alt="" width="18" height="18" loading="lazy">Falcons @ <img src="/img/nfl/TB.png" alt="" width="18" height="18" loading="lazy">Buccaneers</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 7</td>
         <td>2026-10-22</td>
         <td><a href="/nfl/matchups/bears-vs-patriots/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/NE.png" alt="" width="18" height="18" loading="lazy">Patriots @ <img src="/img/nfl/CHI.png" alt="" width="18" height="18" loading="lazy">Bears</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 6</td>
         <td>2026-10-18</td>
         <td><a href="/nfl/matchups/chargers-vs-chiefs/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/LAC.png" alt="" width="18" height="18" loading="lazy">Chargers @ <img src="/img/nfl/KC.png" alt="" width="18" height="18" loading="lazy">Chiefs</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 4</td>
         <td>2026-10-04</td>
         <td><a href="/nfl/matchups/colts-vs-commanders/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/IND.png" alt="" width="18" height="18" loading="lazy">Colts @ <img src="/img/nfl/WAS.png" alt="" width="18" height="18" loading="lazy">Commanders</a></td>
-        <td><span class="rb neut">Neutral</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="rb neut">Neutral</span></td>
       </tr><tr>
         <td class="num">Wk 3</td>
         <td>2026-09-27</td>
         <td><a href="/nfl/matchups/giants-vs-titans/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/TEN.png" alt="" width="18" height="18" loading="lazy">Titans @ <img src="/img/nfl/NYG.png" alt="" width="18" height="18" loading="lazy">Giants</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 2</td>
         <td>2026-09-20</td>
         <td><a href="/nfl/matchups/cardinals-vs-seahawks/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/SEA.png" alt="" width="18" height="18" loading="lazy">Seahawks @ <img src="/img/nfl/ARI.png" alt="" width="18" height="18" loading="lazy">Cardinals</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr><tr>
         <td class="num">Wk 1</td>
         <td>2026-09-13</td>
         <td><a href="/nfl/matchups/lions-vs-saints/" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/NO.png" alt="" width="18" height="18" loading="lazy">Saints @ <img src="/img/nfl/DET.png" alt="" width="18" height="18" loading="lazy">Lions</a></td>
-        <td><span class="dim">True Home</span></td>
+        <td class="num">—</td>
+        <td>—</td>
+        <td>—</td>
+        <td class="hide-sm"><span class="dim">True Home</span></td>
       </tr></tbody>
     </table>
   </div></div>

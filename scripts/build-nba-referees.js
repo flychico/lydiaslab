@@ -167,15 +167,18 @@ function loadJsonlLines(file) {
 function summarize(list) {
   let atsW = 0, atsL = 0, atsP = 0, atsUnits = 0, atsDiff = 0, atsN = 0;
   let mlW = 0, mlL = 0, mlUnits = 0, mlExp = 0;
-  let ovW = 0, ovL = 0, ovP = 0, ovUnits = 0;
+  let ovW = 0, ovL = 0, ovP = 0, ovUnits = 0, ouDiff = 0, ouN = 0;
   let favW = 0, favL = 0, dogW = 0, dogL = 0;
   let ptsSum = 0, foulSum = 0, foulN = 0, ftaSum = 0, ftaN = 0;
+  let hFoulDiffSum = 0, hFoulDiffN = 0, hFtaDiffSum = 0, hFtaDiffN = 0;
   for (const g of list) {
     const margin = g.hs - g.as;
     const tot = g.hs + g.as;
     ptsSum += tot;
     if (g.fouls != null) { foulSum += g.fouls; foulN++; }
     if (g.fta != null) { ftaSum += g.fta; ftaN++; }
+    if (g.home_fouls != null && g.away_fouls != null) { hFoulDiffSum += (g.home_fouls - g.away_fouls); hFoulDiffN++; }
+    if (g.home_fta != null && g.away_fta != null) { hFtaDiffSum += (g.home_fta - g.away_fta); hFtaDiffN++; }
     if (g.home_spread != null) {
       // home_spread is standard betting notation (e.g. -5.5 = home favored by 5.5)
       const d = margin + g.home_spread;
@@ -194,6 +197,8 @@ function summarize(list) {
       mlExp += ih / (ih + ia);
     } else mlExp += 0.5;
     if (g.total != null) {
+      ouDiff += (tot - g.total);
+      ouN++;
       if (tot > g.total) { ovW++; ovUnits += 100 / 110; }
       else if (tot < g.total) { ovL++; ovUnits -= 1; }
       else ovP++;
@@ -228,49 +233,72 @@ function summarize(list) {
     home_ml_units: r2(mlUnits),
     home_fav_ats: `${favW}-${favL}`,
     home_dog_ats: `${dogW}-${dogL}`,
+    home_fav_w: favW, home_fav_l: favL,
+    home_dog_w: dogW, home_dog_l: dogL,
     over_under: `${ovW}-${ovL}${ovP ? "-" + ovP : ""}`,
     over_w: ovW, over_l: ovL, over_p: ovP,
     over_pct: r3(ovPct),
     over_units: r2(ovUnits),
+    avg_ou_diff: ouN ? r2(ouDiff / ouN) : null,
     avg_total_pts: n ? r1(ptsSum / n) : null,
     avg_fouls: foulN ? r1(foulSum / foulN) : null,
-    avg_fta: ftaN ? r1(ftaSum / ftaN) : null
+    avg_fta: ftaN ? r1(ftaSum / ftaN) : null,
+    avg_home_foul_diff: hFoulDiffN ? r2(hFoulDiffSum / hFoulDiffN) : null,
+    avg_home_fta_diff: hFtaDiffN ? r2(hFtaDiffSum / hFtaDiffN) : null
   };
 }
 
-function parseBoxTeamStat(teams, statName) {
-  let sum = 0, ok = 0;
+function parseBoxTeamSplit(teams, statName) {
+  let homeVal = null, awayVal = null;
   for (const t of teams || []) {
     const s = (t.statistics || []).find(x => x.name === statName || String(x.label || "").toLowerCase() === statName);
     if (!s) continue;
     const val = String(s.displayValue || "");
+    let v = null;
     if (statName === "freeThrowsMade-freeThrowsAttempted") {
       const m = val.match(/\d+\s*-\s*(\d+)/);
-      if (m) { sum += Number(m[1]); ok++; }
+      if (m) v = Number(m[1]);
     } else {
-      const v = num(val);
-      if (v != null) { sum += v; ok++; }
+      v = num(val);
     }
+    if (v == null) continue;
+    if (t.homeAway === "home") homeVal = v;
+    else if (t.homeAway === "away") awayVal = v;
   }
-  return ok === 2 ? sum : null;
+  const total = homeVal != null && awayVal != null ? homeVal + awayVal : null;
+  return { total, home: homeVal, away: awayVal };
 }
 
-function crewStats(crew, refSummaryMap) {
+function crewStats(crew, refSummaryMap, leagueAvg) {
   const members = (crew || []).map(nm => ({ name: nm, stats: refSummaryMap[nm] || null })).filter(x => x.stats && x.stats.n >= 10);
   if (!members.length) return null;
   const atsWAvg = members.reduce((s, m) => s + m.stats.home_ats_pct, 0) / members.length;
   const ovWAvg = members.reduce((s, m) => s + m.stats.over_pct, 0) / members.length;
   const fVals = members.map(m => m.stats.avg_fouls).filter(v => v != null);
   const ftaVals = members.map(m => m.stats.avg_fta).filter(v => v != null);
+  const ftaDiffVals = members.map(m => m.stats.avg_home_fta_diff).filter(v => v != null);
+  const ouDiffVals = members.map(m => m.stats.avg_ou_diff).filter(v => v != null);
   const totN = members.reduce((s, m) => s + m.stats.n, 0);
   const lean = totN >= 60 ? (atsWAvg >= 0.54 ? "home" : atsWAvg <= 0.46 ? "away" : "neutral") : "neutral";
   const ouLean = totN >= 60 ? (ovWAvg >= 0.54 ? "over" : ovWAvg <= 0.46 ? "under" : "neutral") : "neutral";
+  const avgFouls = fVals.length ? r1(fVals.reduce((a, b) => a + b, 0) / fVals.length) : null;
+  const avgFta = ftaVals.length ? r1(ftaVals.reduce((a, b) => a + b, 0) / ftaVals.length) : null;
+  const foulsDelta = avgFouls != null && leagueAvg && leagueAvg.avg_fouls != null ? r1(avgFouls - leagueAvg.avg_fouls) : null;
+  const ftaDelta = avgFta != null && leagueAvg && leagueAvg.avg_fta != null ? r1(avgFta - leagueAvg.avg_fta) : null;
+  let whistleTier = "avg";
+  if ((foulsDelta != null && foulsDelta >= 1.2) || (ftaDelta != null && ftaDelta >= 1.8)) whistleTier = "hot";
+  else if ((foulsDelta != null && foulsDelta <= -1.2) || (ftaDelta != null && ftaDelta <= -1.8)) whistleTier = "cold";
   return {
     n_members: members.length,
     avg_home_ats_pct: r3(atsWAvg),
     avg_over_pct: r3(ovWAvg),
-    avg_fouls: fVals.length ? r1(fVals.reduce((a, b) => a + b, 0) / fVals.length) : null,
-    avg_fta: ftaVals.length ? r1(ftaVals.reduce((a, b) => a + b, 0) / ftaVals.length) : null,
+    avg_ou_diff: ouDiffVals.length ? r2(ouDiffVals.reduce((a, b) => a + b, 0) / ouDiffVals.length) : null,
+    avg_fouls: avgFouls,
+    avg_fta: avgFta,
+    fouls_delta: foulsDelta,
+    fta_delta: ftaDelta,
+    avg_home_fta_diff: ftaDiffVals.length ? r2(ftaDiffVals.reduce((a, b) => a + b, 0) / ftaDiffVals.length) : null,
+    whistle_tier: whistleTier,
     lean,
     ou_lean: ouLean
   };
@@ -280,13 +308,17 @@ function runWalkForwardBacktest(completedGames, resultsByGameId) {
   // Strictly chronological expanding window: before each game date d, compute
   // every official's prior stats (strictly < d, zero lookahead).
   const sorted = completedGames.slice().sort((a, b) => a.date.localeCompare(b.date) || a.game_id.localeCompare(b.game_id));
-  const priorByRef = {}; // name -> { atsW, atsL, ovW, ovL }
+  const priorByRef = {}; // name -> { atsW, atsL, ovW, ovL, ftaSum, ftaN }
+  let cumFtaSum = 0, cumFtaN = 0;
   const dates = [...new Set(sorted.map(g => g.date))];
 
   const buckets = {
     crew_ats_follow: { w: 0, l: 0, p: 0, u: 0 },
     chief_ats_follow: { w: 0, l: 0, p: 0, u: 0 },
     crew_ou_follow: { w: 0, l: 0, p: 0, u: 0 },
+    unanimous_ou_follow: { w: 0, l: 0, p: 0, u: 0 },
+    whistle_ou_follow: { w: 0, l: 0, p: 0, u: 0 },
+    chief_road_dog_fade: { w: 0, l: 0, p: 0, u: 0 },
     leo_ml_tailwind: { w: 0, l: 0, u: 0 },
     leo_ml_neutral: { w: 0, l: 0, u: 0 },
     leo_ml_headwind: { w: 0, l: 0, u: 0 }
@@ -294,6 +326,7 @@ function runWalkForwardBacktest(completedGames, resultsByGameId) {
 
   for (const dt of dates) {
     const dayGames = sorted.filter(g => g.date === dt);
+    const lgFtaPrior = cumFtaN >= 60 ? cumFtaSum / cumFtaN : null;
     // Evaluate dayGames using ONLY priorByRef (strictly < dt)
     for (const g of dayGames) {
       if (!g.crew || !g.crew.length) continue;
@@ -309,6 +342,13 @@ function runWalkForwardBacktest(completedGames, resultsByGameId) {
           if (d === 0) buckets.chief_ats_follow.p++;
           else if ((side === "home" && d > 0) || (side === "away" && d < 0)) { buckets.chief_ats_follow.w++; buckets.chief_ats_follow.u += 100 / 110; }
           else { buckets.chief_ats_follow.l++; buckets.chief_ats_follow.u -= 1; }
+        }
+        // Conditional angle: Road-leaning Crew Chief (<=45% Home ATS) on a Home Underdog -> back Road Favorite ATS
+        if (hp <= 0.45 && g.home_spread > 0) {
+          const d = (g.hs - g.as) + g.home_spread;
+          if (d === 0) buckets.chief_road_dog_fade.p++;
+          else if (d < 0) { buckets.chief_road_dog_fade.w++; buckets.chief_road_dog_fade.u += 100 / 110; }
+          else { buckets.chief_road_dog_fade.l++; buckets.chief_road_dog_fade.u -= 1; }
         }
       }
 
@@ -326,20 +366,43 @@ function runWalkForwardBacktest(completedGames, resultsByGameId) {
         }
       }
 
-      // 3. 3-man Crew O/U follow
+      // 3. 3-man Crew O/U follow + Unanimous 3-man O/U Agreement
       const ouMems = g.crew.map(nm => priorByRef[nm]).filter(s => s && (s.ovW + s.ovL) >= 20);
       if (ouMems.length >= 2 && g.total != null) {
-        const avgOv = ouMems.reduce((s, m) => s + m.ovW / (m.ovW + m.ovL), 0) / ouMems.length;
+        const ovPcts = ouMems.map(m => m.ovW / (m.ovW + m.ovL));
+        const avgOv = ovPcts.reduce((a, b) => a + b, 0) / ovPcts.length;
         const side = avgOv >= 0.54 ? "over" : avgOv <= 0.46 ? "under" : null;
         if (side) {
           const tot = g.hs + g.as;
           if (tot === g.total) buckets.crew_ou_follow.p++;
           else if ((side === "over" && tot > g.total) || (side === "under" && tot < g.total)) { buckets.crew_ou_follow.w++; buckets.crew_ou_follow.u += 100 / 110; }
           else { buckets.crew_ou_follow.l++; buckets.crew_ou_follow.u -= 1; }
+          if (ouMems.length === 3) {
+            const allOver = side === "over" && ovPcts.every(p => p > 0.50);
+            const allUnder = side === "under" && ovPcts.every(p => p < 0.50);
+            if (allOver || allUnder) {
+              if (tot === g.total) buckets.unanimous_ou_follow.p++;
+              else if ((side === "over" && tot > g.total) || (side === "under" && tot < g.total)) { buckets.unanimous_ou_follow.w++; buckets.unanimous_ou_follow.u += 100 / 110; }
+              else { buckets.unanimous_ou_follow.l++; buckets.unanimous_ou_follow.u -= 1; }
+            }
+          }
         }
       }
 
-      // 4. Leo live graded ML picks vs crew ATS lean
+      // 4. Whistle-driven O/U follow (high FTA crew >= lg+1.5 -> Over; low FTA crew <= lg-1.5 -> Under)
+      const ftaMems = g.crew.map(nm => priorByRef[nm]).filter(s => s && s.ftaN >= 20);
+      if (lgFtaPrior != null && ftaMems.length >= 2 && g.total != null) {
+        const avgFta = ftaMems.reduce((s, m) => s + m.ftaSum / m.ftaN, 0) / ftaMems.length;
+        const side = avgFta >= lgFtaPrior + 1.5 ? "over" : avgFta <= lgFtaPrior - 1.5 ? "under" : null;
+        if (side) {
+          const tot = g.hs + g.as;
+          if (tot === g.total) buckets.whistle_ou_follow.p++;
+          else if ((side === "over" && tot > g.total) || (side === "under" && tot < g.total)) { buckets.whistle_ou_follow.w++; buckets.whistle_ou_follow.u += 100 / 110; }
+          else { buckets.whistle_ou_follow.l++; buckets.whistle_ou_follow.u -= 1; }
+        }
+      }
+
+      // 5. Leo live graded ML picks vs crew ATS lean
       const res = resultsByGameId[g.game_id];
       if (res && res.pick_team && (res.pick_result === "win" || res.pick_result === "loss")) {
         const pickSide = res.pick_team === g.home ? "home" : "away";
@@ -353,10 +416,12 @@ function runWalkForwardBacktest(completedGames, resultsByGameId) {
     for (const g of dayGames) {
       const margin = g.hs - g.as, tot = g.hs + g.as;
       const d = g.home_spread != null ? margin + g.home_spread : null;
+      if (g.fta != null) { cumFtaSum += g.fta; cumFtaN++; }
       for (const nm of g.crew || []) {
-        const st = priorByRef[nm] || (priorByRef[nm] = { atsW: 0, atsL: 0, ovW: 0, ovL: 0 });
+        const st = priorByRef[nm] || (priorByRef[nm] = { atsW: 0, atsL: 0, ovW: 0, ovL: 0, ftaSum: 0, ftaN: 0 });
         if (d != null) { if (d > 0) st.atsW++; else if (d < 0) st.atsL++; }
         if (g.total != null) { if (tot > g.total) st.ovW++; else if (tot < g.total) st.ovL++; }
+        if (g.fta != null) { st.ftaSum += g.fta; st.ftaN++; }
       }
     }
   }
@@ -375,6 +440,9 @@ function runWalkForwardBacktest(completedGames, resultsByGameId) {
     crew_ats_follow: fmt(buckets.crew_ats_follow),
     chief_ats_follow: fmt(buckets.chief_ats_follow),
     crew_ou_follow: fmt(buckets.crew_ou_follow),
+    unanimous_ou_follow: fmt(buckets.unanimous_ou_follow),
+    whistle_ou_follow: fmt(buckets.whistle_ou_follow),
+    chief_road_dog_fade: fmt(buckets.chief_road_dog_fade),
     leo_ml_by_alignment: {
       tailwind: fmt(buckets.leo_ml_tailwind),
       neutral: fmt(buckets.leo_ml_neutral),
@@ -393,7 +461,8 @@ async function main() {
   for (const [k, v] of loadJsonlLines(path.join(NBA_DIR, "lines-2026.jsonl"))) lineMap.set(k, { ...v, season: 2026 });
   for (const [k, v] of loadJsonlLines(path.join(NBA_DIR, "lines-2027.jsonl"))) lineMap.set(k, { ...v, season: 2027 });
 
-  const pickMeta = new Map(); // game_id -> { date, away, home, market }
+  const pickMeta = new Map(); // game_id -> { date, away, home, market, leo }
+  const pickByDateMatchup = new Map();
   for (const f of fs.readdirSync(NBA_DIR)) {
     const m = f.match(/^picks-(\d{4}-\d{2}-\d{2})\.json$/);
     if (!m) continue;
@@ -401,9 +470,16 @@ async function main() {
       const doc = JSON.parse(fs.readFileSync(path.join(NBA_DIR, f), "utf8"));
       for (const g of doc.games || []) {
         const gid = String(g.game_id || "");
-        if (!gid) continue;
-        pickMeta.set(gid, { date: doc.date || m[1], away: g.away, home: g.home, market: g.market || null });
-        if (g.market && (g.market.home_spread != null || g.market.total != null)) {
+        const dt = doc.date || m[1];
+        const info = {
+          date: dt, away: g.away, home: g.home,
+          market: g.market || null,
+          leo: g.leo || null,
+          ensemble: g.ensemble || null
+        };
+        if (gid) pickMeta.set(gid, info);
+        pickByDateMatchup.set(`${dt}|${g.away} @ ${g.home}`, info);
+        if (gid && g.market && (g.market.home_spread != null || g.market.total != null)) {
           const prevL = lineMap.get(gid) || { season: 2027 };
           lineMap.set(gid, {
             season: 2027,
@@ -416,6 +492,10 @@ async function main() {
       }
     } catch (e) {}
   }
+
+  // Load today's NBA player props for High-Whistle / FT-Volume prop watch callouts
+  let propsToday = null;
+  try { propsToday = JSON.parse(fs.readFileSync(path.join(NBA_DIR, "props-today.json"), "utf8")); } catch (e) {}
 
   const schedById = new Map();
   const schedByDateMatchup = new Map();
@@ -438,10 +518,9 @@ async function main() {
     for (const g of resDoc.games || []) resultsByGameId[String(g.game_id)] = g;
   } catch (e) {}
 
-  // Build list of completed game IDs needing ESPN summary backfill (officials + scores + fouls/FTA)
+  // Build list of completed game IDs needing ESPN summary backfill (officials + scores + home/away fouls & FTA)
   const targetIds = new Set();
   for (const gid of lineMap.keys()) {
-    // Only backfill games that are either 2025-26 or completed/past in 2026-27
     const sc = schedById.get(gid);
     const pm = pickMeta.get(gid);
     const l = lineMap.get(gid);
@@ -452,10 +531,11 @@ async function main() {
     if (sc.final) targetIds.add(gid);
   }
 
-  const needFetch = [...targetIds].filter(gid => !espnCache[gid] || !espnCache[gid].completed);
+  // Re-fetch any cached game missing home_fta / home_fouls split (one-time fast parallel backfill)
+  const needFetch = [...targetIds].filter(gid => !espnCache[gid] || !espnCache[gid].completed || espnCache[gid].home_fta === undefined);
   console.log(`NBA referees: ${targetIds.size} target games, ${needFetch.length} to fetch from ESPN...`);
   let fetched = 0, failed = 0;
-  const CONC = 30;
+  const CONC = 45;
   for (let i = 0; i < needFetch.length; i += CONC) {
     const batch = needFetch.slice(i, i + CONC);
     await Promise.all(batch.map(async gid => {
@@ -474,8 +554,8 @@ async function main() {
         const dtIso = comp.date || (d.header && d.header.date) || "";
         const date = dtIso ? new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(dtIso)) : "";
         const teamsBox = (d.boxscore && d.boxscore.teams) || [];
-        const fouls = parseBoxTeamStat(teamsBox, "fouls");
-        const fta = parseBoxTeamStat(teamsBox, "freeThrowsMade-freeThrowsAttempted");
+        const foulsSp = parseBoxTeamSplit(teamsBox, "fouls");
+        const ftaSp = parseBoxTeamSplit(teamsBox, "freeThrowsMade-freeThrowsAttempted");
         const season = Number((d.header && d.header.season && d.header.season.year) || (date >= "2026-09-01" ? 2027 : 2026));
         const completed = !!st.completed || st.state === "post";
         if (completed && home && away && offs.length) {
@@ -487,8 +567,12 @@ async function main() {
             as: Number(away.score),
             hs: Number(home.score),
             crew: offs,
-            fouls,
-            fta,
+            fouls: foulsSp.total,
+            home_fouls: foulsSp.home,
+            away_fouls: foulsSp.away,
+            fta: ftaSp.total,
+            home_fta: ftaSp.home,
+            away_fta: ftaSp.away,
             completed: true
           };
           fetched++;
@@ -516,7 +600,11 @@ async function main() {
       crew: c.crew,
       crew_chief: c.crew[0],
       fouls: c.fouls != null ? c.fouls : null,
+      home_fouls: c.home_fouls != null ? c.home_fouls : null,
+      away_fouls: c.away_fouls != null ? c.away_fouls : null,
       fta: c.fta != null ? c.fta : null,
+      home_fta: c.home_fta != null ? c.home_fta : null,
+      away_fta: c.away_fta != null ? c.away_fta : null,
       home_spread,
       total: l.total != null ? l.total : null,
       home_ml: l.home_ml != null ? l.home_ml : null,
@@ -525,12 +613,31 @@ async function main() {
   }
   completedGames.sort((a, b) => a.date.localeCompare(b.date) || a.game_id.localeCompare(b.game_id));
 
-  // 3. Aggregate per-official stats (all games worked + crew_chief subset + by_season)
+  // Compute true game-level league averages
+  const lgFoulGs = completedGames.filter(g => g.fouls != null);
+  const lgFtaGs = completedGames.filter(g => g.fta != null);
+  const lgHFDGs = completedGames.filter(g => g.home_fouls != null && g.away_fouls != null);
+  const lgHFTDGs = completedGames.filter(g => g.home_fta != null && g.away_fta != null);
+  const leagueAvg = {
+    avg_total_pts: completedGames.length ? r1(completedGames.reduce((s, g) => s + g.hs + g.as, 0) / completedGames.length) : null,
+    avg_fouls: lgFoulGs.length ? r1(lgFoulGs.reduce((s, g) => s + g.fouls, 0) / lgFoulGs.length) : null,
+    avg_fta: lgFtaGs.length ? r1(lgFtaGs.reduce((s, g) => s + g.fta, 0) / lgFtaGs.length) : null,
+    avg_home_foul_diff: lgHFDGs.length ? r2(lgHFDGs.reduce((s, g) => s + (g.home_fouls - g.away_fouls), 0) / lgHFDGs.length) : null,
+    avg_home_fta_diff: lgHFTDGs.length ? r2(lgHFTDGs.reduce((s, g) => s + (g.home_fta - g.away_fta), 0) / lgHFTDGs.length) : null
+  };
+
+  // 3. Aggregate per-official stats (overall + crew_chief + last10 + by_season + team_splits)
   const byRef = {};
   const byRefChief = {};
   const byRefSeason = {};
   const recentByRef = {};
+  const byRefTeam = {}; // ref -> team -> { n, w, l, atsW, atsL, ouW, ouL, ftaDiffSum, ftaDiffN }
   for (const g of completedGames) {
+    const margin = g.hs - g.as;
+    const tot = g.hs + g.as;
+    const atsDiff = g.home_spread != null ? margin + g.home_spread : null;
+    const atsRes = atsDiff == null ? null : (atsDiff > 0 ? "H" : atsDiff < 0 ? "A" : "P");
+    const ouRes = g.total == null ? null : (tot > g.total ? "O" : tot < g.total ? "U" : "P");
     for (let idx = 0; idx < g.crew.length; idx++) {
       const nm = g.crew[idx];
       (byRef[nm] = byRef[nm] || []).push(g);
@@ -540,8 +647,26 @@ async function main() {
       (recentByRef[nm] = recentByRef[nm] || []).push({
         game_id: g.game_id, date: g.date, season: g.season, away: g.away, home: g.home,
         as: g.as, hs: g.hs, role: idx === 0 ? "Crew Chief" : "Official",
-        home_spread: g.home_spread, total: g.total, fouls: g.fouls, fta: g.fta
+        home_spread: g.home_spread, total: g.total, ats_res: atsRes, ou_res: ouRes,
+        fouls: g.fouls, home_fouls: g.home_fouls, away_fouls: g.away_fouls,
+        fta: g.fta, home_fta: g.home_fta, away_fta: g.away_fta
       });
+      // Team-level splits (for Team x Ref lookup and profile team table)
+      byRefTeam[nm] = byRefTeam[nm] || {};
+      for (const [tm, isHome] of [[g.home, true], [g.away, false]]) {
+        const ts = byRefTeam[nm][tm] || (byRefTeam[nm][tm] = { n: 0, su_w: 0, su_l: 0, ats_w: 0, ats_l: 0, ou_w: 0, ou_l: 0, fta_diff_sum: 0, fta_diff_n: 0 });
+        ts.n++;
+        const won = isHome ? margin > 0 : margin < 0;
+        if (won) ts.su_w++; else ts.su_l++;
+        if (atsRes === "H") { if (isHome) ts.ats_w++; else ts.ats_l++; }
+        else if (atsRes === "A") { if (!isHome) ts.ats_w++; else ts.ats_l++; }
+        if (ouRes === "O") ts.ou_w++;
+        else if (ouRes === "U") ts.ou_l++;
+        if (g.home_fta != null && g.away_fta != null) {
+          ts.fta_diff_sum += isHome ? (g.home_fta - g.away_fta) : (g.away_fta - g.home_fta);
+          ts.fta_diff_n++;
+        }
+      }
     }
   }
 
@@ -551,10 +676,110 @@ async function main() {
     const overall = summarize(list);
     flatSummary[nm] = overall;
     const chief = byRefChief[nm] && byRefChief[nm].length ? summarize(byRefChief[nm]) : null;
+    const last10 = list.length >= 5 ? summarize(list.slice(-10)) : null;
     const seasons = {};
     for (const [yr, sl] of Object.entries(byRefSeason[nm] || {})) seasons[yr] = summarize(sl);
     const recent = (recentByRef[nm] || []).slice(-25).reverse();
-    referees[nm] = { overall, crew_chief: chief, by_season: seasons, recent_games: recent };
+    const teamSplits = {};
+    for (const [tm, ts] of Object.entries(byRefTeam[nm] || {})) {
+      if (ts.n < 2) continue;
+      const dec = ts.ats_w + ts.ats_l;
+      const ouDec = ts.ou_w + ts.ou_l;
+      teamSplits[tm] = {
+        n: ts.n,
+        su: `${ts.su_w}-${ts.su_l}`,
+        ats: `${ts.ats_w}-${ts.ats_l}`,
+        ats_w: ts.ats_w, ats_l: ts.ats_l,
+        ats_pct: dec ? r3(ts.ats_w / dec) : null,
+        ou: `${ts.ou_w}-${ts.ou_l}`,
+        over_pct: ouDec ? r3(ts.ou_w / ouDec) : null,
+        fta_diff: ts.fta_diff_n ? r1(ts.fta_diff_sum / ts.fta_diff_n) : null
+      };
+    }
+    referees[nm] = { overall, crew_chief: chief, last10, by_season: seasons, team_splits: teamSplits, recent_games: recent };
+  }
+
+  // Compute percentile ranks (0..100) among qualified officials (>= 20 games) for fouls, FTA, pts, home_fta_diff
+  const qualRefs = Object.entries(referees).filter(([, d]) => (d.overall.n || 0) >= 20);
+  const pctile = (val, sortedAsc) => {
+    if (val == null || !sortedAsc.length) return null;
+    let lo = 0;
+    for (const x of sortedAsc) if (x < val) lo++;
+    return Math.round((lo / Math.max(1, sortedAsc.length - 1)) * 100);
+  };
+  const foulArr = qualRefs.map(([, d]) => d.overall.avg_fouls).filter(v => v != null).sort((a, b) => a - b);
+  const ftaArr = qualRefs.map(([, d]) => d.overall.avg_fta).filter(v => v != null).sort((a, b) => a - b);
+  const ptsArr = qualRefs.map(([, d]) => d.overall.avg_total_pts).filter(v => v != null).sort((a, b) => a - b);
+  const hftArr = qualRefs.map(([, d]) => d.overall.avg_home_fta_diff).filter(v => v != null).sort((a, b) => a - b);
+  for (const [, d] of Object.entries(referees)) {
+    const o = d.overall;
+    o.fouls_delta = o.avg_fouls != null && leagueAvg.avg_fouls != null ? r1(o.avg_fouls - leagueAvg.avg_fouls) : null;
+    o.fta_delta = o.avg_fta != null && leagueAvg.avg_fta != null ? r1(o.avg_fta - leagueAvg.avg_fta) : null;
+    o.fouls_pctile = pctile(o.avg_fouls, foulArr);
+    o.fta_pctile = pctile(o.avg_fta, ftaArr);
+    o.pts_pctile = pctile(o.avg_total_pts, ptsArr);
+    o.home_fta_diff_pctile = pctile(o.avg_home_fta_diff, hftArr);
+    o.whistle_tier = (o.fouls_delta != null && o.fouls_delta >= 1.2) || (o.fta_delta != null && o.fta_delta >= 1.8)
+      ? "hot"
+      : ((o.fouls_delta != null && o.fouls_delta <= -1.2) || (o.fta_delta != null && o.fta_delta <= -1.8) ? "cold" : "avg");
+  }
+
+  // Helper to enrich a slate game entry with market lines, Leo projection, alignment, chief team splits & prop spotlight
+  function enrichSlateEntry(entry) {
+    const pm = (entry.game_id && pickMeta.get(entry.game_id)) || pickByDateMatchup.get(`${entry.date}|${entry.matchup}`) || null;
+    const mkt = pm && pm.market ? pm.market : (entry.game_id ? lineMap.get(entry.game_id) : null);
+    const leo = pm && pm.leo ? pm.leo : null;
+    const chiefRec = referees[entry.crew_chief];
+    const awayChief = chiefRec && chiefRec.team_splits ? chiefRec.team_splits[entry.away] || null : null;
+    const homeChief = chiefRec && chiefRec.team_splits ? chiefRec.team_splits[entry.home] || null : null;
+    let alignment = null;
+    if (leo && leo.p_home != null) {
+      const leoSide = leo.p_home >= 0.5 ? "home" : "away";
+      const leoTeam = leoSide === "home" ? entry.home : entry.away;
+      const leoProb = leoSide === "home" ? leo.p_home : (1 - leo.p_home);
+      const refLean = entry.lean !== "neutral" ? entry.lean : (entry.chief_stats && entry.chief_stats.lean !== "neutral" ? entry.chief_stats.lean : "neutral");
+      const status = refLean === "neutral" ? "neutral" : (refLean === leoSide ? "tailwind" : "headwind");
+      alignment = { leo_team: leoTeam, leo_side: leoSide, leo_prob: r3(leoProb), status, basis: entry.lean !== "neutral" ? "crew" : (refLean !== "neutral" ? "chief" : "none") };
+    }
+    // Top projected scorers in this game (from props-today.json) for High-Whistle / Over prop watch
+    let propWatch = [];
+    if (propsToday && Array.isArray(propsToday.players)) {
+      propWatch = propsToday.players
+        .filter(p => (p.team === entry.away || p.team === entry.home) && p.markets && p.markets.pts && p.markets.pts.proj != null)
+        .sort((a, b) => (b.markets.pts.proj || 0) - (a.markets.pts.proj || 0))
+        .slice(0, 3)
+        .map(p => ({ player: p.player, team: p.team, pts_proj: r1(p.markets.pts.proj), pts_line: p.markets.pts.line ?? null }));
+    }
+    const crewMembers = (entry.crew || []).map((nm, i) => {
+      const st = flatSummary[nm] || null;
+      return {
+        name: nm,
+        role: i === 0 ? "CC" : "Ref",
+        n: st ? st.n : 0,
+        home_ats: st ? st.home_ats : "—",
+        home_ats_pct: st ? st.home_ats_pct : null,
+        over_under: st ? st.over_under : "—",
+        over_pct: st ? st.over_pct : null,
+        avg_fouls: st ? st.avg_fouls : null,
+        avg_fta: st ? st.avg_fta : null,
+        avg_home_fta_diff: st ? st.avg_home_fta_diff : null,
+        lean: st ? st.lean : "neutral",
+        ou_lean: st ? st.ou_lean : "neutral"
+      };
+    });
+    return {
+      ...entry,
+      market: mkt ? {
+        home_spread: mkt.home_spread ?? null,
+        total: mkt.total ?? null,
+        home_ml: mkt.home_ml ?? null,
+        away_ml: mkt.away_ml ?? null
+      } : null,
+      alignment,
+      chief_team_splits: { away: awayChief, home: homeChief },
+      crew_members: crewMembers,
+      prop_watch: propWatch
+    };
   }
 
   // 4. Fetch today's official NBA assignments (9 AM ET daily)
@@ -566,7 +791,7 @@ async function main() {
   // Populate gamesMap for all 2026-27 completed games first
   for (const g of completedGames) {
     if (g.season !== 2027) continue;
-    const cs = crewStats(g.crew, flatSummary);
+    const cs = crewStats(g.crew, flatSummary, leagueAvg);
     gamesMap[g.game_id] = {
       date: g.date,
       matchup: `${g.away} @ ${g.home}`,
@@ -590,8 +815,8 @@ async function main() {
       || schedByDateMatchup.get(`${nyToday()}|${a.matchup}`)
       || schedByDateMatchup.get(`${nyYesterday}|${a.matchup}`)
       || null;
-    const cs = crewStats(a.crew, flatSummary);
-    const entry = {
+    const cs = crewStats(a.crew, flatSummary, leagueAvg);
+    const entry = enrichSlateEntry({
       game_id: sc ? sc.game_id : null,
       date: sc ? sc.date : assignDate,
       matchup: a.matchup,
@@ -604,7 +829,7 @@ async function main() {
       crew_stats: cs,
       lean: cs ? cs.lean : "neutral",
       ou_lean: cs ? cs.ou_lean : "neutral"
-    };
+    });
     todayAssignments.push(entry);
     if (entry.game_id) gamesMap[entry.game_id] = entry;
   }
@@ -617,7 +842,7 @@ async function main() {
       todayDateFinal = latestDate;
       todaySource = "espn_latest_slate";
       for (const [gid, g] of Object.entries(gamesMap)) {
-        if (g.date === latestDate) todayAssignments.push({ game_id: gid, ...g });
+        if (g.date === latestDate) todayAssignments.push(enrichSlateEntry({ game_id: gid, ...g }));
       }
     }
   }
@@ -630,6 +855,7 @@ async function main() {
     seasons: "2025-26 to 2026-27",
     total_games_analyzed: completedGames.length,
     total_officials: Object.keys(referees).length,
+    league_avg: leagueAvg,
     rule_thresholds: {
       min_games: MIN_GAMES,
       home_ats_lean: HOME_LEAN_PCT,
@@ -653,6 +879,7 @@ async function main() {
 
   fs.writeFileSync(OUT, JSON.stringify(outDoc, null, 1));
   console.log(`Wrote ${OUT}: ${completedGames.length} games, ${Object.keys(referees).length} officials, ${todayAssignments.length} today assignments (${assignDate})`);
+  console.log("League avg:", JSON.stringify(leagueAvg));
   console.log("Walk-forward backtest:", JSON.stringify(backtest, null, 2));
 }
 

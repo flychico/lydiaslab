@@ -21,28 +21,30 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-.ref-shell{max-width:1120px;margin:0 auto;}
-.ref-hero{margin:4px 0 18px;}
+.ref-shell{max-width:1140px;margin:0 auto;}
+.ref-hero{margin:4px 0 18px;text-align:center;}
 .ref-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;}
 .ref-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.75rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08;}
-.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0;line-height:1.55;}
+.ref-hero .subtitle{color:var(--text-dim);font-size:.96rem;max-width:780px;margin:0 auto;line-height:1.55;}
 .spot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
 @media(max-width:900px){.spot-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:500px){.spot-grid{grid-template-columns:1fr;}}
-.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);}
+.spot-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow-sm);text-align:center;transition:transform .12s,border-color .12s;}
+.spot-card:hover{transform:translateY(-1px);border-color:var(--accent2);}
 .spot-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
-.spot-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
+.spot-k{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);}
 .spot-card.navy .spot-k{color:#E4C878;}
-.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;}
+.spot-v{font-size:1.3rem;font-weight:900;color:var(--accent2);margin:4px 0 2px;font-variant-numeric:tabular-nums;}
 .spot-card.navy .spot-v{color:#fff;}
 .spot-s{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
-.spot-card.navy .spot-s{color:rgba(245,240,232,.8);}
-.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);}
-.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;margin:0 0 20px;}
-.asgn-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 15px;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;}
+.spot-card.navy .spot-s{color:rgba(245,240,232,.82);}
+.sec-h{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;color:var(--accent2);margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;}
+.sec-h small{font-family:inherit;font-size:.82rem;font-weight:500;color:var(--text-dim);}
+.asgn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin:0 0 20px;}
+.asgn-card{display:flex;flex-direction:column;gap:6px;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 15px;color:inherit;box-shadow:var(--shadow-sm);transition:border-color .12s,transform .12s;text-align:center;}
 .asgn-card:hover{border-color:var(--accent2);transform:translateY(-1px);}
 .ac-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:.72rem;font-weight:800;color:var(--text-dim);text-transform:uppercase;}
-.ac-match{font-weight:800;color:var(--accent2);font-size:.96rem;text-decoration:none;}
+.ac-match{font-weight:900;color:var(--accent2);font-size:.98rem;text-decoration:none;}
 .ac-ref{font-size:.88rem;color:var(--text);}
 .ac-stats{font-size:.78rem;color:var(--text-dim);line-height:1.4;}
 .ac-stats b{color:var(--text);}
@@ -52,18 +54,33 @@
 .rb.over{background:#FBF5E4;border:1px solid #E7D8AC;color:#8A6816;}
 .rb.under{background:rgba(26,37,53,.10);color:var(--accent2);}
 .rb.neut{background:var(--bg-elev);color:var(--text-dim);}
-.bt-box{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 60px);border:1px solid #E7D8AC;border-radius:14px;padding:14px 16px;margin:0 0 18px;}
-.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px;}
-.bt-item{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.bt-box{background:linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 60px);border:1px solid #E7D8AC;border-radius:16px;padding:15px 18px;margin:0 0 20px;text-align:center;}
+.bt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px;}
+.bt-item{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center;}
 .bt-item .bk{font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
-.bt-item .bv{font-size:1.15rem;font-weight:900;color:var(--accent2);margin-top:2px;}
+.bt-item .bv{font-size:1.15rem;font-weight:900;color:var(--accent2);margin-top:2px;font-variant-numeric:tabular-nums;}
 .bt-item .bs{font-size:.74rem;color:var(--text-dim);margin-top:2px;}
+.lookup-box{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent2);border-radius:16px;padding:16px 18px;margin:0 0 22px;box-shadow:var(--shadow-sm);}
+.lookup-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;}
+.lookup-head h3{font-family:"EB Garamond",Georgia,serif;font-size:1.3rem;margin:0;color:var(--accent2);}
+.lookup-sel{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:7px 12px;font-size:.86rem;font-weight:800;font-family:inherit;min-width:220px;}
+.lookup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+@media(max-width:860px){.lookup-grid{grid-template-columns:1fr;}}
+.lookup-col{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px;}
+.lookup-col h4{margin:0 0 8px;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim);text-align:center;}
+.lk-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:.8rem;}
+.lk-row:last-child{border-bottom:0;}
+.lk-row a{color:var(--accent2);font-weight:800;text-decoration:none;}
+.lk-row a:hover{text-decoration:underline;}
+.mode-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;}
+.mode-btn{border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-dim);border-radius:10px;padding:7px 13px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.mode-btn.active{background:var(--accent);color:#141D29;border-color:var(--accent);}
 .ref-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:0 0 12px;}
 .ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
 .ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
-.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
 table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
 table.ref-tbl th,table.ref-tbl td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;}
@@ -73,6 +90,8 @@ table.ref-tbl th.sortable:hover{color:var(--accent2);}
 table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 table.ref-tbl tbody tr:hover{background:#F8F4EC;}
 table.ref-tbl tbody tr:last-child td{border-bottom:0;}
+.mbar{width:54px;height:5px;background:var(--bg-elev);border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px;}
+.mbar-f{height:100%;border-radius:999px;}
 .pos{color:var(--good);font-weight:700;}
 .neg{color:var(--danger);font-weight:700;}
 .hidden{display:none !important;}
@@ -120,128 +139,168 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num">—</td>
     </tr></tbody></table></div></div>
 
-  <h2 class="sec-h">Recent Home Plate Games</h2>
-  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Date</th><th>Matchup</th><th class="num">Score</th><th class="num">Total Runs</th><th class="num">Posted O/U</th></tr></thead><tbody><tr>
-      <td>2026-09-26</td>
-      <td><a href="/mlb/reds-vs-blue-jays-prediction-odds-2026-09-26/" style="color:var(--accent2);font-weight:700">Reds @ Blue Jays</a></td>
-      <td class="num">5-1</td>
-      <td class="num">6</td>
-      <td class="num">8.5</td>
-    </tr><tr>
-      <td>2026-09-23</td>
-      <td><a href="/mlb/guardians-vs-red-sox-prediction-odds-2026-09-23/" style="color:var(--accent2);font-weight:700">Guardians @ Red Sox</a></td>
-      <td class="num">0-1</td>
-      <td class="num">1</td>
-      <td class="num">2.5</td>
-    </tr><tr>
-      <td>2026-09-18</td>
-      <td><a href="/mlb/phillies-vs-mets-prediction-odds-2026-09-18/" style="color:var(--accent2);font-weight:700">Phillies @ Mets</a></td>
-      <td class="num">3-6</td>
-      <td class="num">9</td>
-      <td class="num">8</td>
-    </tr><tr>
-      <td>2026-09-14</td>
-      <td><a href="/mlb/braves-vs-cubs-prediction-odds-2026-09-14/" style="color:var(--accent2);font-weight:700">Braves @ Cubs</a></td>
-      <td class="num">3-7</td>
-      <td class="num">10</td>
-      <td class="num">8.5</td>
-    </tr><tr>
-      <td>2026-09-03</td>
-      <td><a href="/mlb/red-sox-vs-orioles-prediction-odds-2026-09-03/" style="color:var(--accent2);font-weight:700">Red Sox @ Orioles</a></td>
-      <td class="num">6-5</td>
-      <td class="num">11</td>
-      <td class="num">8.5</td>
-    </tr><tr>
-      <td>2026-08-30</td>
-      <td><a href="/mlb/royals-vs-guardians-prediction-odds-2026-08-30/" style="color:var(--accent2);font-weight:700">Royals @ Guardians</a></td>
-      <td class="num">1-11</td>
-      <td class="num">12</td>
-      <td class="num">11.5</td>
-    </tr><tr>
-      <td>2026-08-25</td>
-      <td><a href="/mlb/rays-vs-tigers-prediction-odds-2026-08-25/" style="color:var(--accent2);font-weight:700">Rays @ Tigers</a></td>
-      <td class="num">1-4</td>
-      <td class="num">5</td>
-      <td class="num">8</td>
-    </tr><tr>
-      <td>2026-08-14</td>
-      <td><a href="/mlb/cardinals-vs-cubs-prediction-odds-2026-08-14/" style="color:var(--accent2);font-weight:700">Cardinals @ Cubs</a></td>
-      <td class="num">0-3</td>
-      <td class="num">3</td>
-      <td class="num">9</td>
-    </tr><tr>
-      <td>2026-08-09</td>
-      <td><a href="/mlb/tigers-vs-giants-prediction-odds-2026-08-09/" style="color:var(--accent2);font-weight:700">Tigers @ Giants</a></td>
-      <td class="num">3-1</td>
-      <td class="num">4</td>
-      <td class="num">7.5</td>
-    </tr><tr>
-      <td>2026-08-04</td>
-      <td><a href="/mlb/padres-vs-diamondbacks-prediction-odds-2026-08-04/" style="color:var(--accent2);font-weight:700">Padres @ Diamondbacks</a></td>
-      <td class="num">9-4</td>
-      <td class="num">13</td>
-      <td class="num">9.5</td>
-    </tr><tr>
-      <td>2026-07-25</td>
-      <td><a href="/mlb/blue-jays-vs-red-sox-prediction-odds-2026-07-25/" style="color:var(--accent2);font-weight:700">Blue Jays @ Red Sox</a></td>
-      <td class="num">6-0</td>
-      <td class="num">6</td>
-      <td class="num">8</td>
-    </tr><tr>
-      <td>2026-07-20</td>
-      <td><a href="/mlb/pirates-vs-yankees-prediction-odds-2026-07-20/" style="color:var(--accent2);font-weight:700">Pirates @ Yankees</a></td>
-      <td class="num">5-8</td>
-      <td class="num">13</td>
-      <td class="num">9</td>
-    </tr><tr>
-      <td>2026-07-09</td>
-      <td><a href="/mlb/cubs-vs-orioles-prediction-odds-2026-07-09/" style="color:var(--accent2);font-weight:700">Cubs @ Orioles</a></td>
-      <td class="num">2-3</td>
-      <td class="num">5</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-07-03</td>
-      <td><a href="/mlb/blue-jays-vs-mariners-prediction-odds-2026-07-03/" style="color:var(--accent2);font-weight:700">Blue Jays @ Mariners</a></td>
-      <td class="num">2-0</td>
-      <td class="num">2</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-06-29</td>
-      <td><a href="/mlb/marlins-vs-rockies-prediction-odds-2026-06-29/" style="color:var(--accent2);font-weight:700">Marlins @ Rockies</a></td>
-      <td class="num">10-7</td>
-      <td class="num">17</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-06-25</td>
-      <td><a href="/mlb/athletics-vs-giants-prediction-odds-2026-06-25/" style="color:var(--accent2);font-weight:700">Athletics @ Giants</a></td>
-      <td class="num">9-6</td>
-      <td class="num">15</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-06-20</td>
-      <td><a href="/mlb/red-sox-vs-mariners-prediction-odds-2026-06-20/" style="color:var(--accent2);font-weight:700">Red Sox @ Mariners</a></td>
-      <td class="num">5-1</td>
-      <td class="num">6</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-06-15</td>
-      <td><a href="/mlb/tigers-vs-astros-prediction-odds-2026-06-15/" style="color:var(--accent2);font-weight:700">Tigers @ Astros</a></td>
-      <td class="num">9-3</td>
-      <td class="num">12</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-06-11</td>
-      <td><a href="/mlb/diamondbacks-vs-marlins-prediction-odds-2026-06-11/" style="color:var(--accent2);font-weight:700">Diamondbacks @ Marlins</a></td>
-      <td class="num">0-2</td>
-      <td class="num">2</td>
-      <td class="num">—</td>
-    </tr><tr>
-      <td>2026-06-06</td>
-      <td><a href="/mlb/pirates-vs-braves-prediction-odds-2026-06-06/" style="color:var(--accent2);font-weight:700">Pirates @ Braves</a></td>
-      <td class="num">3-6</td>
-      <td class="num">9</td>
-      <td class="num">—</td>
-    </tr></tbody></table></div></div>
+  <h2 class="sec-h">Recent Home Plate Games (Graded Side &amp; O/U)</h2>
+  <div class="tbl-shell"><div class="tbl-scroll"><table class="ref-tbl"><thead><tr><th>Date</th><th>Matchup</th><th class="num">Score</th><th>Winner</th><th class="num">Total</th><th class="num">Line</th><th>O/U</th></tr></thead><tbody><tr>
+        <td>2026-09-26</td>
+        <td><a href="/mlb/reds-vs-blue-jays-prediction-odds-2026-09-26/" style="color:var(--accent2);font-weight:700">Reds @ Blue Jays</a></td>
+        <td class="num">5-1</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">6</td>
+        <td class="num">8.5</td>
+        <td><span class="rb under">Under</span></td>
+      </tr><tr>
+        <td>2026-09-23</td>
+        <td><a href="/mlb/guardians-vs-red-sox-prediction-odds-2026-09-23/" style="color:var(--accent2);font-weight:700">Guardians @ Red Sox</a></td>
+        <td class="num">0-1</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">1</td>
+        <td class="num">2.5</td>
+        <td><span class="rb under">Under</span></td>
+      </tr><tr>
+        <td>2026-09-18</td>
+        <td><a href="/mlb/phillies-vs-mets-prediction-odds-2026-09-18/" style="color:var(--accent2);font-weight:700">Phillies @ Mets</a></td>
+        <td class="num">3-6</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">9</td>
+        <td class="num">8</td>
+        <td><span class="rb over">Over</span></td>
+      </tr><tr>
+        <td>2026-09-14</td>
+        <td><a href="/mlb/braves-vs-cubs-prediction-odds-2026-09-14/" style="color:var(--accent2);font-weight:700">Braves @ Cubs</a></td>
+        <td class="num">3-7</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">10</td>
+        <td class="num">8.5</td>
+        <td><span class="rb over">Over</span></td>
+      </tr><tr>
+        <td>2026-09-03</td>
+        <td><a href="/mlb/red-sox-vs-orioles-prediction-odds-2026-09-03/" style="color:var(--accent2);font-weight:700">Red Sox @ Orioles</a></td>
+        <td class="num">6-5</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">11</td>
+        <td class="num">8.5</td>
+        <td><span class="rb over">Over</span></td>
+      </tr><tr>
+        <td>2026-08-30</td>
+        <td><a href="/mlb/royals-vs-guardians-prediction-odds-2026-08-30/" style="color:var(--accent2);font-weight:700">Royals @ Guardians</a></td>
+        <td class="num">1-11</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">12</td>
+        <td class="num">11.5</td>
+        <td><span class="rb over">Over</span></td>
+      </tr><tr>
+        <td>2026-08-25</td>
+        <td><a href="/mlb/rays-vs-tigers-prediction-odds-2026-08-25/" style="color:var(--accent2);font-weight:700">Rays @ Tigers</a></td>
+        <td class="num">1-4</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">5</td>
+        <td class="num">8</td>
+        <td><span class="rb under">Under</span></td>
+      </tr><tr>
+        <td>2026-08-14</td>
+        <td><a href="/mlb/cardinals-vs-cubs-prediction-odds-2026-08-14/" style="color:var(--accent2);font-weight:700">Cardinals @ Cubs</a></td>
+        <td class="num">0-3</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">3</td>
+        <td class="num">9</td>
+        <td><span class="rb under">Under</span></td>
+      </tr><tr>
+        <td>2026-08-09</td>
+        <td><a href="/mlb/tigers-vs-giants-prediction-odds-2026-08-09/" style="color:var(--accent2);font-weight:700">Tigers @ Giants</a></td>
+        <td class="num">3-1</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">4</td>
+        <td class="num">7.5</td>
+        <td><span class="rb under">Under</span></td>
+      </tr><tr>
+        <td>2026-08-04</td>
+        <td><a href="/mlb/padres-vs-diamondbacks-prediction-odds-2026-08-04/" style="color:var(--accent2);font-weight:700">Padres @ Diamondbacks</a></td>
+        <td class="num">9-4</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">13</td>
+        <td class="num">9.5</td>
+        <td><span class="rb over">Over</span></td>
+      </tr><tr>
+        <td>2026-07-25</td>
+        <td><a href="/mlb/blue-jays-vs-red-sox-prediction-odds-2026-07-25/" style="color:var(--accent2);font-weight:700">Blue Jays @ Red Sox</a></td>
+        <td class="num">6-0</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">6</td>
+        <td class="num">8</td>
+        <td><span class="rb under">Under</span></td>
+      </tr><tr>
+        <td>2026-07-20</td>
+        <td><a href="/mlb/pirates-vs-yankees-prediction-odds-2026-07-20/" style="color:var(--accent2);font-weight:700">Pirates @ Yankees</a></td>
+        <td class="num">5-8</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">13</td>
+        <td class="num">9</td>
+        <td><span class="rb over">Over</span></td>
+      </tr><tr>
+        <td>2026-07-09</td>
+        <td><a href="/mlb/cubs-vs-orioles-prediction-odds-2026-07-09/" style="color:var(--accent2);font-weight:700">Cubs @ Orioles</a></td>
+        <td class="num">2-3</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">5</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-07-03</td>
+        <td><a href="/mlb/blue-jays-vs-mariners-prediction-odds-2026-07-03/" style="color:var(--accent2);font-weight:700">Blue Jays @ Mariners</a></td>
+        <td class="num">2-0</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">2</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-06-29</td>
+        <td><a href="/mlb/marlins-vs-rockies-prediction-odds-2026-06-29/" style="color:var(--accent2);font-weight:700">Marlins @ Rockies</a></td>
+        <td class="num">10-7</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">17</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-06-25</td>
+        <td><a href="/mlb/athletics-vs-giants-prediction-odds-2026-06-25/" style="color:var(--accent2);font-weight:700">Athletics @ Giants</a></td>
+        <td class="num">9-6</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">15</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-06-20</td>
+        <td><a href="/mlb/red-sox-vs-mariners-prediction-odds-2026-06-20/" style="color:var(--accent2);font-weight:700">Red Sox @ Mariners</a></td>
+        <td class="num">5-1</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">6</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-06-15</td>
+        <td><a href="/mlb/tigers-vs-astros-prediction-odds-2026-06-15/" style="color:var(--accent2);font-weight:700">Tigers @ Astros</a></td>
+        <td class="num">9-3</td>
+        <td><span class="rb road">Road W</span></td>
+        <td class="num">12</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-06-11</td>
+        <td><a href="/mlb/diamondbacks-vs-marlins-prediction-odds-2026-06-11/" style="color:var(--accent2);font-weight:700">Diamondbacks @ Marlins</a></td>
+        <td class="num">0-2</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">2</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr><tr>
+        <td>2026-06-06</td>
+        <td><a href="/mlb/pirates-vs-braves-prediction-odds-2026-06-06/" style="color:var(--accent2);font-weight:700">Pirates @ Braves</a></td>
+        <td class="num">3-6</td>
+        <td><span class="rb home">Home W</span></td>
+        <td class="num">9</td>
+        <td class="num">—</td>
+        <td>—</td>
+      </tr></tbody></table></div></div>
 
   <h2 class="sec-h">More Active MLB Umpires</h2>
   <div class="other-grid"><a class="other-ref" href="/umpires/andy-fletcher/"><span>Andy Fletcher</span><span class="dim">11.11 r/g</span></a><a class="other-ref" href="/umpires/adrian-johnson/"><span>Adrian Johnson</span><span class="dim">9.88 r/g</span></a><a class="other-ref" href="/umpires/malachi-moore/"><span>Malachi Moore</span><span class="dim">9.87 r/g</span></a><a class="other-ref" href="/umpires/ben-may/"><span>Ben May</span><span class="dim">9.84 r/g</span></a><a class="other-ref" href="/umpires/james-jean/"><span>James Jean</span><span class="dim">9.82 r/g</span></a><a class="other-ref" href="/umpires/clint-vondrak/"><span>Clint Vondrak</span><span class="dim">9.79 r/g</span></a><a class="other-ref" href="/umpires/mark-wegner/"><span>Mark Wegner</span><span class="dim">9.73 r/g</span></a><a class="other-ref" href="/umpires/alfonso-m-rquez/"><span>Alfonso Márquez</span><span class="dim">9.69 r/g</span></a><a class="other-ref" href="/umpires/emil-jimenez/"><span>Emil Jimenez</span><span class="dim">9.65 r/g</span></a><a class="other-ref" href="/umpires/willie-traynor/"><span>Willie Traynor</span><span class="dim">9.60 r/g</span></a><a class="other-ref" href="/umpires/bruce-dreckman/"><span>Bruce Dreckman</span><span class="dim">9.59 r/g</span></a><a class="other-ref" href="/umpires/derek-thomas/"><span>Derek Thomas</span><span class="dim">9.55 r/g</span></a><a class="other-ref" href="/umpires/tom-hanahan/"><span>Tom Hanahan</span><span class="dim">9.47 r/g</span></a><a class="other-ref" href="/umpires/erich-bacchus/"><span>Erich Bacchus</span><span class="dim">9.44 r/g</span></a><a class="other-ref" href="/umpires/mike-muchlinski/"><span>Mike Muchlinski</span><span class="dim">9.44 r/g</span></a><a class="other-ref" href="/umpires/brian-walsh/"><span>Brian Walsh</span><span class="dim">9.41 r/g</span></a><a class="other-ref" href="/umpires/sean-barber/"><span>Sean Barber</span><span class="dim">9.35 r/g</span></a><a class="other-ref" href="/umpires/chris-guccione/"><span>Chris Guccione</span><span class="dim">9.34 r/g</span></a><a class="other-ref" href="/umpires/lance-barrett/"><span>Lance Barrett</span><span class="dim">9.32 r/g</span></a><a class="other-ref" href="/umpires/scott-barry/"><span>Scott Barry</span><span class="dim">9.24 r/g</span></a><a class="other-ref" href="/umpires/tripp-gibson/"><span>Tripp Gibson</span><span class="dim">9.24 r/g</span></a><a class="other-ref" href="/umpires/vic-carapazza/"><span>Vic Carapazza</span><span class="dim">9.24 r/g</span></a><a class="other-ref" href="/umpires/ryan-additon/"><span>Ryan Additon</span><span class="dim">9.22 r/g</span></a><a class="other-ref" href="/umpires/dan-bellino/"><span>Dan Bellino</span><span class="dim">9.20 r/g</span></a></div>
