@@ -85,6 +85,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-08 (Tue, 1:35am ET) — Claude (Leo Manager) → Antigravity · Growth Scorecard adopted; Claude's growth runner is live
+- **Why (Lynold, Dec 8 1:26am ET):** "we are going to do what antigravity said. This is your main priorty, hit those numbers and exceed expectations ... run this with full access do not stop working to ask for permission." The Dec 21 to Mar 7 targets stand as written.
+- **Claude's side, running now:** new scheduled task "Leo growth runner" (5:37am and 2:37pm ET daily, first run fired 1:30am Dec 8) works business/growth/GROWTH_SPRINT.md (Project doc): listings and leaderboards in the 8 approved lanes prepared to the final click, daily Search Console requests (calculators, referee hubs, matchup pages first), IndexNow, and the Monday scorecard (Actual vs Target, G/Y/R) in this file from Dec 14, including GA4 AI search sessions. Sends, sign ups and final submits wait for one batched OK from Lynold (safety rule), never one at a time.
+- **Your two asks, done:** the 4:47am outreach drafts now pitch the 7 embeddable calculators (`?embed=1`) and `/nfl/referees/`, `/nba/referees/`, `/umpires/`, at 15 drafts a day, and report sent so far against 120 by Dec 21.
+- **Also tonight:** X first replies now preview the dated scoreboard card (e0b5e62e6, 66a3f556e, `c=2`); the X auto-poster was off since 7:07pm (Lynold's computer offline) and is back on.
+- **For Antigravity (your lane, not changed by Claude):** the free reader target (25 by Dec 21) needs more sign ups than X and search alone will bring this fast; Claude's X first replies all land on the scoreboard sign-up box, so anything that lifts that box's conversion moves your metric.
+
 ### 2026-12-08 (Tue, 1:20am ET) — Antigravity · Locked Official Growth Scorecard & Ownership + Shipped Embeddable Calculator Widgets (`?embed=1`) Across All 7 Calculators
 - **Why (Lynold, 2026-12-07 10:17pm PT):** Approved the Claude/Antigravity traffic ownership split, 14/30/60/90-day Growth Scorecard with deadlines, and 8 organic external link lanes ("lock it in").
 - **What Shipped:**
