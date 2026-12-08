@@ -133,7 +133,34 @@ const SHARED_CSS = `
 .ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
-.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.ref-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ref-select{border:1.5px solid var(--accent2);background:var(--bg);color:var(--accent2);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:190px;}
+
+.ga-box{background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow-sm);}
+.ga-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px;}
+.ga-title{display:flex;align-items:center;gap:8px;font-family:"EB Garamond",Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;}
+.ga-title img{width:24px;height:24px;object-fit:contain;}
+.ga-eyebrow{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:2px;}
+.ga-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.ga-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:6px 11px;font-size:.76rem;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit;}
+.ga-btn.gold{background:#C9A84C;color:#141D29;border-color:#C9A84C;}
+.ga-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 13px;}
+.ga-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:4px 10px;font-size:.76rem;font-weight:700;color:#F5F0E8;}
+.ga-chip b{color:#E4C878;}
+.ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 13px;}
+@media(max-width:760px){.ga-grid{grid-template-columns:1fr;}}
+.ga-play{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 13px;text-align:center;}
+.ga-play.strong{background:rgba(201,168,76,.16);border-color:#C9A84C;}
+.ga-play-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;}
+.ga-play-v{font-size:1.08rem;font-weight:900;color:#fff;margin:4px 0 3px;}
+.ga-play-s{font-size:.76rem;color:rgba(245,240,232,.84);line-height:1.4;}
+.ga-notes{margin:0 0 11px;padding-left:18px;font-size:.82rem;color:rgba(245,240,232,.9);line-height:1.5;}
+.ga-notes li{margin-bottom:3px;}
+.ga-verdict{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.45);border-radius:11px;padding:10px 13px;font-size:.84rem;color:#fff;line-height:1.48;}
+.ga-verdict b{color:#E4C878;}
+.ac-analyze{margin-top:4px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);border-radius:8px;padding:5px 10px;font-size:.73rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ac-analyze:hover{background:var(--accent2);color:#fff;}
 
 .tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
@@ -335,6 +362,7 @@ function build() {
               ? `Crew Avg: Home ATS <b>${pct1(cs.avg_home_ats_pct)}</b> &middot; Over <b>${pct1(cs.avg_over_pct)}</b> &middot; <b>${cs.avg_fouls ?? "—"}</b> fls (${sgn1(cs.fouls_delta)}) &middot; <b>${cs.avg_fta ?? "—"}</b> FTA`
               : "Crew history building"}</div>
             ${teamNotes.length ? `<div>${teamNotes.join(" &middot; ")}</div>` : ""}
+            <div><button type="button" class="ac-analyze" data-pick-game="${esc(g.matchup)}">Filter Crew &amp; Bet Analysis &rarr;</button></div>
           </div>
         </div>`;
       }).join("")}</div>`
@@ -353,15 +381,64 @@ function build() {
     </div>
   </section>` : "";
 
-  // Build compact client-side data payloads for (1) Season/Role table switcher & (2) Team x Referee lookup
+  // Build compact client-side data payloads for (1) Season/Role table switcher, (2) Team x Referee lookup, (3) Game Filter + Crew Betting Analysis
   const tablePayload = rows.map(r => ({
     name: r.name,
     href: r.href,
     assigned: r.tonight ? 1 : 0,
+    gameKey: r.tonight ? `${r.tonight.away} @ ${r.tonight.home}` : "",
     tnText: r.tonight ? `${r.tonight.away} @ ${r.tonight.home}` : "",
     tnHref: r.tonight ? gameHref(r.tonight.away, r.tonight.home, r.tonight.date || todayDoc.date) : "",
     views: r.views
   }));
+
+  const gamesPayload = {};
+  for (const g of sortedToday) {
+    const key = `${g.away} @ ${g.home}`;
+    const members = (g.crew || []).map((nm, i) => {
+      const found = rows.find(x => x.name === nm);
+      return {
+        name: nm,
+        role: i === 0 ? "Crew Chief" : "Official",
+        href: found ? found.href : refHref(nm),
+        n: found ? found.n : 0,
+        homeAts: found ? found.homeAts : "—",
+        homeAtsPct: found ? found.homeAtsPct : null,
+        ou: found ? found.ou : "—",
+        overPct: found ? found.overPct : null,
+        avgFouls: found ? found.avgFouls : null,
+        fDelta: found ? found.fDelta : null,
+        avgFta: found ? found.avgFta : null,
+        ftaDelta: found ? found.ftaDelta : null,
+        hFtaDiff: found ? found.hFtaDiff : null,
+        lean: found ? found.lean : "neutral",
+        ouLean: found ? found.ouLean : "neutral",
+        wTier: found ? found.wTier : "avg"
+      };
+    });
+    gamesPayload[key] = {
+      key,
+      date: g.date || todayDoc.date,
+      away: g.away,
+      home: g.home,
+      awayNick: nick(g.away),
+      homeNick: nick(g.home),
+      awayLogo: logo(g.away),
+      homeLogo: logo(g.home),
+      href: gameHref(g.away, g.home, g.date || todayDoc.date),
+      crewChief: g.crew_chief,
+      market: g.market || null,
+      alignment: g.alignment || null,
+      crewStats: g.crew_stats || null,
+      chiefTeamSplits: g.chief_team_splits || null,
+      propWatch: g.prop_watch || [],
+      members
+    };
+  }
+  const gameFilterOptions = sortedToday.map(g => {
+    const key = `${g.away} @ ${g.home}`;
+    return `<option value="${esc(key)}">${esc(nick(g.away))} @ ${esc(nick(g.home))} (${esc(key)})</option>`;
+  }).join("");
 
   const teamLookupPayload = {};
   for (const abbr of Object.keys(NBA_NICKS).sort()) {
@@ -394,10 +471,11 @@ function build() {
     const atsCls = r.homeAtsPct >= 0.55 ? "pos" : r.homeAtsPct <= 0.45 ? "neg" : "";
     const ouCls = r.overPct >= 0.55 ? "pos" : r.overPct <= 0.45 ? "neg" : "";
     const hftCls = r.hFtaDiff != null ? (r.hFtaDiff >= 2.0 ? "pos" : r.hFtaDiff <= -1.0 ? "neg" : "") : "";
+    const tnKey = r.tonight ? `${r.tonight.away} @ ${r.tonight.home}` : "";
     const tnCell = r.tonight
-      ? `<a href="${esc(gameHref(r.tonight.away, r.tonight.home, r.tonight.date || todayDoc.date))}">${esc(r.tonight.away)} @ ${esc(r.tonight.home)}</a>`
+      ? `<a href="#ref-tbl" data-pick-game="${esc(tnKey)}" style="color:var(--accent2);font-weight:700">${esc(tnKey)}</a>`
       : '<span class="dim">—</span>';
-    return `<tr data-lean="${esc(r.lean)}" data-ou="${esc(r.ouLean)}" data-wt="${esc(r.wTier)}" data-assigned="${r.tonight ? "1" : "0"}" data-search="${esc(r.name.toLowerCase())}" data-name="${esc(r.name)}" data-n="${r.n}" data-atspct="${(r.homeAtsPct ?? 0).toFixed(4)}" data-atsu="${(r.homeAtsU ?? 0).toFixed(2)}" data-overpct="${(r.overPct ?? 0).toFixed(4)}" data-fouls="${(r.avgFouls ?? 0).toFixed(2)}" data-fta="${(r.avgFta ?? 0).toFixed(2)}" data-hftadiff="${(r.hFtaDiff ?? 0).toFixed(2)}">
+    return `<tr data-lean="${esc(r.lean)}" data-ou="${esc(r.ouLean)}" data-wt="${esc(r.wTier)}" data-assigned="${r.tonight ? "1" : "0"}" data-game="${esc(tnKey)}" data-search="${esc(r.name.toLowerCase())}" data-name="${esc(r.name)}" data-n="${r.n}" data-atspct="${(r.homeAtsPct ?? 0).toFixed(4)}" data-atsu="${(r.homeAtsU ?? 0).toFixed(2)}" data-overpct="${(r.overPct ?? 0).toFixed(4)}" data-fouls="${(r.avgFouls ?? 0).toFixed(2)}" data-fta="${(r.avgFta ?? 0).toFixed(2)}" data-hftadiff="${(r.hFtaDiff ?? 0).toFixed(2)}">
       <td><a href="${esc(r.href)}" style="color:var(--accent2);font-weight:800">${esc(r.name)}</a></td>
       <td class="num">${r.n}</td>
       <td class="num"><span class="${atsCls}"><b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)})</span>${renderBar(r.homeAtsPct, "#2F6E4A", "#A63A2E")}</td>
@@ -467,7 +545,7 @@ ${GA_HEAD}
   <header class="ref-hero">
     <p class="eyebrow">NBA Officiating Intelligence &middot; ${esc(doc.seasons)} &middot; ${doc.total_games_analyzed.toLocaleString()} Games &middot; ${rows.length} Active Officials</p>
     <h1>NBA Referee ATS Trends, Over/Under &amp; Whistle Intelligence</h1>
-    <p class="subtitle">Track every active NBA official&rsquo;s Home ATS record, Over/Under margin, foul volume, Home vs. Road FTA whistle edge, and Team &times; Referee splits — synced daily at 9:00 AM ET with Leo&rsquo;s projections.</p>
+    <p class="subtitle">Track every active NBA official&rsquo;s Home ATS record, Over/Under margin, foul volume, Home vs. Road FTA whistle edge, and Team &times; Referee splits, synced daily at 9:00 AM ET with Leo&rsquo;s projections.</p>
   </header>
 
   <section class="spot-grid" aria-label="NBA referee ATS and O/U highlights">
@@ -532,7 +610,7 @@ ${GA_HEAD}
 
   ${btHtml}
 
-  <h2 class="sec-h"><span>Full ${esc(doc.seasons)} NBA Referee Leaderboard</span><small>League avg: ${lg.avg_fouls} fouls/g &middot; ${lg.avg_fta} FTA/g &middot; ${sgn1(lg.avg_home_fta_diff)} Home FTA</small></h2>
+  <h2 class="sec-h" id="leaderboard"><span>Full ${esc(doc.seasons)} NBA Referee Leaderboard</span><small>Filter by game to generate a Spread, ML &amp; Total crew betting read</small></h2>
   <div class="mode-bar" role="tablist" aria-label="Sample view switcher">
     <button type="button" class="mode-btn active" data-mode="all">All (${esc(doc.seasons)})</button>
     <button type="button" class="mode-btn" data-mode="cur">2026-27 Season Only</button>
@@ -550,8 +628,15 @@ ${GA_HEAD}
       <button type="button" class="ref-pill" data-rf="hot">Hot Whistle</button>
       <button type="button" class="ref-pill" data-rf="cold">Let &rsquo;Em Play</button>
     </div>
-    <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NBA referee">
+    <div class="ref-controls">
+      <select id="game-flt" class="ref-select" aria-label="Filter by game">
+        <option value="">All Games (${sortedToday.length} active)</option>
+        ${gameFilterOptions}
+      </select>
+      <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NBA referee">
+    </div>
   </div>
+  <div id="game-analysis" class="hidden" aria-live="polite"></div>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl" id="ref-tbl">
       <thead><tr>
@@ -564,7 +649,7 @@ ${GA_HEAD}
         <th class="num sortable hide-md" data-k="fta" data-dir="desc">FTA/G</th>
         <th class="num sortable hide-md" data-k="hftadiff" data-dir="desc">H-FTA Diff</th>
         <th>Signal</th>
-        <th class="hide-sm">Slate</th>
+        <th class="hide-sm">Game</th>
       </tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
@@ -580,11 +665,14 @@ ${GA_HEAD}
 renderNav("/nba/referees/"); renderFooter();
 (function(){
   const DATA = ${JSON.stringify(tablePayload).replace(/</g, "\\u003c")};
+  const GAMES = ${JSON.stringify(gamesPayload).replace(/</g, "\\u003c")};
   const TEAMS = ${JSON.stringify(teamLookupPayload).replace(/</g, "\\u003c")};
   const DEFAULT_TM = ${JSON.stringify(defaultTeam)};
   const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
   const uFmt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "u";
   const sgn1 = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(1);
+  const spFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Number(v);
+  const mlFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Math.round(Number(v));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
   // 1. Team x Referee Explorer
@@ -610,11 +698,178 @@ renderNav("/nba/referees/"); renderFooter();
     tmSel.addEventListener("change", () => renderTeam(tmSel.value));
   }
 
-  // 2. Interactive Leaderboard with Season / Crew Chief / Last-10 Mode Switcher
+  // 2. Game Filter + Dynamic Spread / ML / Total Crew Betting Analysis
+  const gaBox = document.getElementById("game-analysis");
+  const gameFltEl = document.getElementById("game-flt");
   const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
   const qEl = document.getElementById("ref-q");
   if (!tbody) return;
-  let mode = "all", flt = "all", sk = "atspct", asc = false;
+  let mode = "all", flt = "all", gameKey = "", sk = "atspct", asc = false;
+
+  function renderGameAnalysis(gk) {
+    if (!gaBox) return;
+    const g = gk ? GAMES[gk] : null;
+    if (!g) { gaBox.classList.add("hidden"); gaBox.innerHTML = ""; return; }
+    const mkt = g.market || {};
+    const cs = g.crewStats || {};
+    const align = g.alignment || null;
+    const hSp = mkt.home_spread != null ? Number(mkt.home_spread) : null;
+    const aSp = hSp != null ? -hSp : null;
+    const tot = mkt.total != null ? Number(mkt.total) : null;
+    const hMl = mkt.home_ml != null ? Number(mkt.home_ml) : null;
+    const aMl = mkt.away_ml != null ? Number(mkt.away_ml) : null;
+
+    // Score Spread, Total, and Moneyline transparently from the 3 officials + crew stats + Leo
+    let spScore = 0, ouScore = 0;
+    const spHomeReasons = [], spAwayReasons = [], ouOverReasons = [], ouUnderReasons = [], memberBullets = [];
+    for (const m of g.members || []) {
+      const isCC = m.role === "Crew Chief";
+      const w = isCC ? 2.2 : 1.8;
+      const traits = [];
+      if (m.lean === "home_ats") { spScore += w; spHomeReasons.push(m.name + " Home ATS (" + m.homeAts + ", " + pct(m.homeAtsPct) + ")"); traits.push("<b>Home ATS lean</b> (" + m.homeAts + ", " + pct(m.homeAtsPct) + ")"); }
+      else if (m.lean === "road_ats") { spScore -= w; spAwayReasons.push(m.name + " Road ATS (" + m.homeAts + " home, " + pct(m.homeAtsPct) + ")"); traits.push("<b>Road ATS lean</b> (" + m.homeAts + " home)"); }
+      if (m.ouLean === "over") { ouScore += w; ouOverReasons.push(m.name + " Over lean (" + m.ou + ", " + pct(m.overPct) + ")"); traits.push("<b>Over lean</b> (" + m.ou + ", " + pct(m.overPct) + ")"); }
+      else if (m.ouLean === "under") { ouScore -= w; ouUnderReasons.push(m.name + " Under lean (" + m.ou + ", " + pct(m.overPct) + ")"); traits.push("<b>Under lean</b> (" + m.ou + ", " + pct(m.overPct) + ")"); }
+      if (m.wTier === "hot") { ouScore += 1.3; ouOverReasons.push(m.name + " Hot Whistle (" + (m.avgFouls != null ? m.avgFouls.toFixed(1) : "—") + " fls, " + (m.avgFta != null ? m.avgFta.toFixed(1) : "—") + " FTA)"); traits.push("<b>Hot Whistle</b> (" + (m.avgFouls != null ? m.avgFouls.toFixed(1) : "—") + " fls/g, " + (m.avgFta != null ? m.avgFta.toFixed(1) : "—") + " FTA/g)"); }
+      else if (m.wTier === "cold") { ouScore -= 1.3; ouUnderReasons.push(m.name + " Let 'Em Play whistle (" + (m.avgFouls != null ? m.avgFouls.toFixed(1) : "—") + " fls)"); traits.push("<b>Let &rsquo;Em Play</b> (" + (m.avgFouls != null ? m.avgFouls.toFixed(1) : "—") + " fls/g)"); }
+      if (m.hFtaDiff != null && m.hFtaDiff >= 1.8) traits.push("<b>" + sgn1(m.hFtaDiff) + " Home FTA edge</b>");
+      else if (m.hFtaDiff != null && m.hFtaDiff <= -1.2) traits.push("<b>" + sgn1(m.hFtaDiff) + " Road FTA edge</b>");
+      if (!traits.length) traits.push("Neutral profile (" + m.homeAts + " H-ATS, " + m.ou + " O/U)");
+      memberBullets.push("<li><b>" + esc(m.name) + "</b> (" + esc(m.role) + "): " + traits.join(" &middot; ") + "</li>");
+    }
+    if (cs.avg_home_ats_pct != null) {
+      if (cs.avg_home_ats_pct >= 0.54) spScore += 1.2;
+      else if (cs.avg_home_ats_pct <= 0.46) spScore -= 1.2;
+      else if (cs.avg_home_ats_pct >= 0.52) spScore += 0.5;
+      else if (cs.avg_home_ats_pct <= 0.48) spScore -= 0.5;
+    }
+    if (cs.avg_home_fta_diff != null) {
+      if (cs.avg_home_fta_diff >= 1.4) { spScore += 1.2; spHomeReasons.push("Crew gives home " + sgn1(cs.avg_home_fta_diff) + " FTA/g"); }
+      else if (cs.avg_home_fta_diff <= -0.5) { spScore -= 1.2; spAwayReasons.push("Crew gives road " + sgn1(-cs.avg_home_fta_diff) + " FTA/g"); }
+    }
+    if (cs.whistle_tier === "hot") { ouScore += 1.4; ouOverReasons.push("Crew Hot Whistle (" + cs.avg_fouls + " fls, " + cs.avg_fta + " FTA)"); }
+    else if (cs.whistle_tier === "cold") { ouScore -= 1.4; ouUnderReasons.push("Crew Let 'Em Play (" + cs.avg_fouls + " fls, " + cs.avg_fta + " FTA)"); }
+    if (cs.avg_over_pct != null) {
+      if (cs.avg_over_pct >= 0.54) ouScore += 1.2;
+      else if (cs.avg_over_pct <= 0.46) ouScore -= 1.2;
+    }
+    const cts = g.chiefTeamSplits || {};
+    if (cts.home && cts.home.n >= 3 && cts.home.ats_pct >= 0.65) {
+      spScore += 1.0;
+      spHomeReasons.push(g.homeNick + " are " + cts.home.ats + " ATS w/ " + g.crewChief);
+    }
+    if (cts.away && cts.away.n >= 3 && cts.away.ats_pct >= 0.65) {
+      spScore -= 1.0;
+      spAwayReasons.push(g.awayNick + " are " + cts.away.ats + " ATS w/ " + g.crewChief);
+    }
+    if (align && align.leo_prob >= 0.55) {
+      if (align.leo_side === "home") { spScore += 1.1; spHomeReasons.push("Leo backs " + g.homeNick + " (" + Math.round(align.leo_prob * 100) + "%)"); }
+      else { spScore -= 1.1; spAwayReasons.push("Leo backs " + g.awayNick + " (" + Math.round(align.leo_prob * 100) + "%)"); }
+    }
+
+    // Build Spread Call
+    let spTitle = "Pass / Neutral", spSub = "Crew ATS & whistle splits are balanced.", spStrong = false, spSide = null;
+    if (spScore >= 1.5) {
+      spSide = "home"; spStrong = true;
+      spTitle = g.homeNick + (hSp != null ? " " + spFmt(hSp) : " ATS");
+      spSub = spHomeReasons.slice(0, 3).join(" · ");
+    } else if (spScore <= -1.5) {
+      spSide = "away"; spStrong = true;
+      spTitle = g.awayNick + (aSp != null ? " " + spFmt(aSp) : " ATS");
+      spSub = spAwayReasons.slice(0, 3).join(" · ");
+    }
+
+    // Build Total Call
+    let ouTitle = "Pass / Neutral", ouSub = "No strong crew O/U or whistle tilt.", ouStrong = false, ouSide = null;
+    if (ouScore >= 1.8) {
+      ouSide = "over"; ouStrong = true;
+      ouTitle = "OVER " + (tot != null ? tot : "Total");
+      ouSub = ouOverReasons.slice(0, 3).join(" · ");
+    } else if (ouScore <= -1.8) {
+      ouSide = "under"; ouStrong = true;
+      ouTitle = "UNDER " + (tot != null ? tot : "Total");
+      ouSub = ouUnderReasons.slice(0, 3).join(" · ");
+    }
+
+    // Build Moneyline Call
+    let mlTitle = "Pass / Spread Preferred", mlSub = "Take the spread cushion unless Leo holds a strong ML edge.", mlStrong = false;
+    if (align && align.leo_prob != null) {
+      const leoMl = align.leo_side === "home" ? hMl : aMl;
+      const leoNick = align.leo_side === "home" ? g.homeNick : g.awayNick;
+      const leoSp = align.leo_side === "home" ? hSp : aSp;
+      const agrees = spSide === align.leo_side;
+      const opposes = spSide && spSide !== align.leo_side;
+      if (opposes) {
+        mlTitle = "Pass ML (Crew Headwind)";
+        mlSub = "Leo favors " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%), but this crew leans " + (spSide === "home" ? g.homeNick : g.awayNick) + ".";
+      } else if (leoMl != null && leoMl > 0 && align.leo_prob >= 0.52 && agrees) {
+        mlStrong = true;
+        mlTitle = leoNick + " ML " + mlFmt(leoMl);
+        mlSub = "Upset value with Leo (" + Math.round(align.leo_prob * 100) + "%) + crew tailwind; pair with " + leoNick + (leoSp != null ? " " + spFmt(leoSp) : "") + " cushion.";
+      } else if (leoMl != null && leoMl >= -200 && align.leo_prob >= 0.60 && !opposes) {
+        mlStrong = true;
+        mlTitle = leoNick + " ML " + mlFmt(leoMl);
+        mlSub = "Leo " + Math.round(align.leo_prob * 100) + "% win chance with " + (agrees ? "crew tailwind" : "neutral crew") + ".";
+      } else {
+        mlSub = "Leo has " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%)" + (leoMl != null ? " at " + mlFmt(leoMl) : "") + "; spread offers cleaner value.";
+      }
+    } else if (spStrong) {
+      const sideMl = spSide === "home" ? hMl : aMl;
+      const sideNick = spSide === "home" ? g.homeNick : g.awayNick;
+      mlSub = sideMl != null && sideMl > 0 ? "Optional sprinkle on " + sideNick + " ML " + mlFmt(sideMl) + " alongside the spread." : "Spread is preferred over laying ML juice.";
+    }
+
+    // Bottom-line Verdict
+    const picks = [];
+    if (spStrong) picks.push("<b>" + esc(spTitle) + "</b>");
+    if (ouStrong) picks.push("<b>" + esc(ouTitle) + "</b>");
+    if (mlStrong) picks.push("<b>" + esc(mlTitle) + "</b>");
+    const verdict = picks.length
+      ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> Based on the lines and all three officials, the strongest angles are " + picks.join(" and ") + "." + (ouSide === "over" && g.propWatch && g.propWatch.length ? " High-whistle games also boost points/FT props (" + g.propWatch.map(p => esc(p.player)).join(", ") + ")." : "")
+      : "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> This crew&rsquo;s signals cancel out across ATS, O/U, and whistle volume, so stick strictly to Leo&rsquo;s pure model edge rather than forcing a ref angle.";
+
+    const lineChips = [
+      hSp != null ? '<span class="ga-chip">Spread <b>' + esc(g.home) + ' ' + spFmt(hSp) + '</b></span>' : "",
+      tot != null ? '<span class="ga-chip">Total <b>O/U ' + tot + '</b></span>' : "",
+      aMl != null ? '<span class="ga-chip">' + esc(g.away) + ' ML <b>' + mlFmt(aMl) + '</b></span>' : "",
+      hMl != null ? '<span class="ga-chip">' + esc(g.home) + ' ML <b>' + mlFmt(hMl) + '</b></span>' : "",
+      align ? '<span class="ga-chip">Leo <b>' + esc(align.leo_team) + ' ' + Math.round(align.leo_prob * 100) + '%</b></span>' : ""
+    ].filter(Boolean).join("");
+
+    gaBox.classList.remove("hidden");
+    gaBox.innerHTML =
+      '<div class="ga-head">' +
+        '<div><div class="ga-eyebrow">Filtered Game Crew Betting Analysis &middot; ' + esc(g.date) + '</div>' +
+        '<div class="ga-title"><img src="' + esc(g.awayLogo) + '" alt=""><span>' + esc(g.awayNick) + ' @ ' + esc(g.homeNick) + '</span><img src="' + esc(g.homeLogo) + '" alt=""></div></div>' +
+        '<div class="ga-actions"><a class="ga-btn gold" href="' + esc(g.href) + '">Full Matchup Page &rarr;</a><button type="button" class="ga-btn" id="ga-clear">Clear Filter &times;</button></div>' +
+      '</div>' +
+      (lineChips ? '<div class="ga-lines">' + lineChips + '</div>' : '') +
+      '<div class="ga-grid">' +
+        '<div class="ga-play' + (spStrong ? ' strong' : '') + '"><div class="ga-play-k">Spread Read</div><div class="ga-play-v">' + esc(spTitle) + '</div><div class="ga-play-s">' + esc(spSub) + '</div></div>' +
+        '<div class="ga-play' + (ouStrong ? ' strong' : '') + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div></div>' +
+        '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Moneyline Read</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
+      '</div>' +
+      '<ul class="ga-notes">' + memberBullets.join("") + '</ul>' +
+      '<div class="ga-verdict">' + verdict + '</div>';
+
+    const clr = document.getElementById("ga-clear");
+    if (clr) clr.addEventListener("click", () => selectGame("", false));
+  }
+
+  function selectGame(gk, scrollToPanel) {
+    gameKey = gk || "";
+    if (gameFltEl) gameFltEl.value = gameKey;
+    if (gameKey) {
+      flt = "all";
+      document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.toggle("active", x.dataset.rf === "all"));
+      if (qEl) qEl.value = "";
+    }
+    renderGameAnalysis(gameKey);
+    renderTable();
+    if (scrollToPanel && gaBox && gameKey) {
+      gaBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
   const badgeHtml = (v) => {
     const b1 = v.lean === "home_ats" ? '<span class="rb home">Home ATS</span>' : v.lean === "road_ats" ? '<span class="rb road">Road ATS</span>' : '<span class="rb neut">Neutral</span>';
@@ -636,6 +891,7 @@ renderNav("/nba/referees/"); renderFooter();
     for (const row of DATA) {
       const v = row.views[mode];
       if (!v || !v.n) continue;
+      if (gameKey && row.gameKey !== gameKey) continue;
       if (flt === "assigned" && !row.assigned) continue;
       if (flt === "home_ats" && v.lean !== "home_ats") continue;
       if (flt === "road_ats" && v.lean !== "road_ats") continue;
@@ -667,7 +923,7 @@ renderNav("/nba/referees/"); renderFooter();
       const ouCls = v.overPct >= 0.55 ? "pos" : v.overPct <= 0.45 ? "neg" : "";
       const uCls = v.homeAtsU > 0 ? "pos" : v.homeAtsU < 0 ? "neg" : "";
       const hftCls = v.hFtaDiff != null ? (v.hFtaDiff >= 2.0 ? "pos" : v.hFtaDiff <= -1.0 ? "neg" : "") : "";
-      const tnCell = row.tnText ? '<a href="' + esc(row.tnHref) + '">' + esc(row.tnText) + '</a>' : '<span class="dim">—</span>';
+      const tnCell = row.tnText ? '<a href="#leaderboard" data-pick-game="' + esc(row.gameKey) + '" style="color:var(--accent2);font-weight:700">' + esc(row.tnText) + '</a>' : '<span class="dim">—</span>';
       return '<tr>' +
         '<td><a href="' + esc(row.href) + '" style="color:var(--accent2);font-weight:800">' + esc(row.name) + '</a></td>' +
         '<td class="num">' + v.n + '</td>' +
@@ -683,6 +939,13 @@ renderNav("/nba/referees/"); renderFooter();
     }).join("") || '<tr><td colspan="10" style="text-align:center;padding:18px;color:var(--text-dim)">No officials match this filter in the selected view.</td></tr>';
   }
 
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-pick-game]");
+    if (!btn) return;
+    e.preventDefault();
+    selectGame(btn.dataset.pickGame, true);
+  });
+  if (gameFltEl) gameFltEl.addEventListener("change", () => selectGame(gameFltEl.value, false));
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".mode-btn[data-mode]").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); mode = b.dataset.mode; renderTable();

@@ -69,7 +69,31 @@
 .ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
-.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.ref-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ref-select{border:1.5px solid var(--accent2);background:var(--bg);color:var(--accent2);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:190px;}
+.ga-box{background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow-sm);}
+.ga-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px;}
+.ga-title{display:flex;align-items:center;gap:8px;font-family:"EB Garamond",Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;}
+.ga-title img{width:24px;height:24px;object-fit:contain;}
+.ga-eyebrow{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:2px;}
+.ga-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.ga-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:6px 11px;font-size:.76rem;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit;}
+.ga-btn.gold{background:#C9A84C;color:#141D29;border-color:#C9A84C;}
+.ga-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 13px;}
+.ga-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:4px 10px;font-size:.76rem;font-weight:700;color:#F5F0E8;}
+.ga-chip b{color:#E4C878;}
+.ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 13px;}
+@media(max-width:760px){.ga-grid{grid-template-columns:1fr;}}
+.ga-play{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 13px;text-align:center;}
+.ga-play.strong{background:rgba(201,168,76,.16);border-color:#C9A84C;}
+.ga-play-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;}
+.ga-play-v{font-size:1.08rem;font-weight:900;color:#fff;margin:4px 0 3px;}
+.ga-play-s{font-size:.76rem;color:rgba(245,240,232,.84);line-height:1.4;}
+.ga-verdict{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.45);border-radius:11px;padding:10px 13px;font-size:.84rem;color:#fff;line-height:1.48;}
+.ga-verdict b{color:#E4C878;}
+.ac-analyze{margin-top:4px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);border-radius:8px;padding:5px 10px;font-size:.73rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ac-analyze:hover{background:var(--accent2);color:#fff;}
 .tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
 table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
@@ -145,6 +169,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/bill-vinovich/" style="color:var(--accent2);font-weight:800">Bill Vinovich</a></div>
           <div class="ac-stats">Home ATS <b>23-35-2</b> (39.7%) &middot; Home ML <b>24-36</b> (40.0%) &middot; O/U <b>31-28-1</b></div>
           <div class="ac-sig tailwind">Leo Spread/ML Gate: <b>TAILWIND</b></div>
+          <div><button type="button" class="ac-analyze" data-pick-game="DET @ ATL">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/bears-vs-jaguars/" style="text-decoration:none;color:var(--accent2)">
@@ -161,6 +186,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/alex-kemp/" style="color:var(--accent2);font-weight:800">Alex Kemp</a></div>
           <div class="ac-stats">Home ATS <b>30-29-3</b> (50.8%) &middot; Home ML <b>34-28</b> (54.8%) &middot; O/U <b>27-33-2</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="JAX @ CHI">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/bengals-vs-browns/" style="text-decoration:none;color:var(--accent2)">
@@ -177,6 +203,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/alex-moore/" style="color:var(--accent2);font-weight:800">Alex Moore</a></div>
           <div class="ac-stats">Home ATS <b>12-13</b> (48.0%) &middot; Home ML <b>12-13</b> (48.0%) &middot; O/U <b>13-12</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="CIN @ CLE">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/packers-vs-saints/" style="text-decoration:none;color:var(--accent2)">
@@ -193,6 +220,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/craig-wrolstad/" style="color:var(--accent2);font-weight:800">Craig Wrolstad</a></div>
           <div class="ac-stats">Home ATS <b>29-32-1</b> (47.5%) &middot; Home ML <b>34-28</b> (54.8%) &middot; O/U <b>33-29</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="GB @ NO">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb road">Road ATS Lean</span> <span class="rb over">Over Lean</span></span></div>
           <a class="ac-match" href="/nfl/matchups/49ers-vs-giants/" style="text-decoration:none;color:var(--accent2)">
@@ -209,6 +237,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/land-clark/" style="color:var(--accent2);font-weight:800">Land Clark</a></div>
           <div class="ac-stats">Home ATS <b>21-38-1</b> (35.6%) &middot; Home ML <b>19-41</b> (31.7%) &middot; O/U <b>35-25</b></div>
           <div class="ac-sig tailwind">Leo Spread/ML Gate: <b>TAILWIND</b></div>
+          <div><button type="button" class="ac-analyze" data-pick-game="SF @ NYG">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/buccaneers-vs-chargers/" style="text-decoration:none;color:var(--accent2)">
@@ -225,6 +254,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/clay-martin/" style="color:var(--accent2);font-weight:800">Clay Martin</a></div>
           <div class="ac-stats">Home ATS <b>30-29-2</b> (50.8%) &middot; Home ML <b>31-30</b> (50.8%) &middot; O/U <b>31-29-1</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="LAC @ TB">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/commanders-vs-titans/" style="text-decoration:none;color:var(--accent2)">
@@ -241,6 +271,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/shawn-hochuli/" style="color:var(--accent2);font-weight:800">Shawn Hochuli</a></div>
           <div class="ac-stats">Home ATS <b>29-30-1</b> (49.2%) &middot; Home ML <b>34-26</b> (56.7%) &middot; O/U <b>28-32</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="WAS @ TEN">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb home">Home ATS Lean</span> <span class="rb over">Over Lean</span></span></div>
           <a class="ac-match" href="/nfl/matchups/cardinals-vs-eagles/" style="text-decoration:none;color:var(--accent2)">
@@ -257,6 +288,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/john-hussey/" style="color:var(--accent2);font-weight:800">John Hussey</a></div>
           <div class="ac-stats">Home ATS <b>34-22-4</b> (60.7%) &middot; Home ML <b>40-20</b> (66.7%) &middot; O/U <b>33-25-2</b></div>
           <div class="ac-sig tailwind">Leo Spread/ML Gate: <b>TAILWIND</b></div>
+          <div><button type="button" class="ac-analyze" data-pick-game="PHI @ ARI">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb home">Home ATS Lean</span> <span class="rb over">Over Lean</span></span></div>
           <a class="ac-match" href="/nfl/matchups/broncos-vs-dolphins/" style="text-decoration:none;color:var(--accent2)">
@@ -273,6 +305,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/shawn-smith/" style="color:var(--accent2);font-weight:800">Shawn Smith</a></div>
           <div class="ac-stats">Home ATS <b>36-21-2</b> (63.2%) &middot; Home ML <b>33-26</b> (55.9%) &middot; O/U <b>34-25</b></div>
           <div class="ac-sig tailwind">Leo Spread/ML Gate: <b>TAILWIND</b></div>
+          <div><button type="button" class="ac-analyze" data-pick-game="MIA @ DEN">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/panthers-vs-vikings/" style="text-decoration:none;color:var(--accent2)">
@@ -289,6 +322,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/ron-torbert/" style="color:var(--accent2);font-weight:800">Ron Torbert</a></div>
           <div class="ac-stats">Home ATS <b>26-34</b> (43.3%) &middot; Home ML <b>31-28-1</b> (52.5%) &middot; O/U <b>30-30</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="CAR @ MIN">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb home">Home ATS Lean</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/bills-vs-patriots/" style="text-decoration:none;color:var(--accent2)">
@@ -305,6 +339,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/alan-eck/" style="color:var(--accent2);font-weight:800">Alan Eck</a></div>
           <div class="ac-stats">Home ATS <b>35-25</b> (58.3%) &middot; Home ML <b>41-19</b> (68.3%) &middot; O/U <b>28-32</b></div>
           <div class="ac-sig headwind">Leo Spread/ML Gate: <b>HEADWIND</b></div>
+          <div><button type="button" class="ac-analyze" data-pick-game="BUF @ NE">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Sun, Dec 6</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/steelers-vs-texans/" style="text-decoration:none;color:var(--accent2)">
@@ -321,6 +356,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/scott-novak/" style="color:var(--accent2);font-weight:800">Scott Novak</a></div>
           <div class="ac-stats">Home ATS <b>29-28-2</b> (50.9%) &middot; Home ML <b>32-27</b> (54.2%) &middot; O/U <b>31-28</b></div>
           <div class="ac-sig headwind">Leo Spread/ML Gate: <b>HEADWIND</b></div>
+          <div><button type="button" class="ac-analyze" data-pick-game="HOU @ PIT">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div><div class="asgn-card">
           <div class="ac-top"><span>Mon, Dec 7</span><span><span class="rb neut">Neutral</span> </span></div>
           <a class="ac-match" href="/nfl/matchups/cowboys-vs-seahawks/" style="text-decoration:none;color:var(--accent2)">
@@ -337,9 +373,10 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-ref"><a href="/nfl/referees/brad-rogers/" style="color:var(--accent2);font-weight:800">Brad Rogers</a></div>
           <div class="ac-stats">Home ATS <b>32-26-2</b> (55.2%) &middot; Home ML <b>38-22</b> (63.3%) &middot; O/U <b>27-33</b></div>
           
+          <div><button type="button" class="ac-analyze" data-pick-game="DAL @ SEA">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div></div>
 
-  <h2 class="sec-h"><span>Full 2023 to 2026 NFL Referee Leaderboard</span><small>Toggle multi-season vs. 2026 current form</small></h2>
+  <h2 class="sec-h" id="leaderboard"><span>Full 2023 to 2026 NFL Referee Leaderboard</span><small>Filter by game to generate a Spread, ML &amp; Total crew betting read</small></h2>
   <div class="mode-bar" role="tablist" aria-label="NFL sample view switcher">
     <button type="button" class="mode-btn active" data-mode="all">Since 2023 (4 Seasons)</button>
     <button type="button" class="mode-btn" data-mode="cur">2026 Season Only</button>
@@ -354,8 +391,15 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <button type="button" class="ref-pill" data-rf="over">Over Lean</button>
       <button type="button" class="ref-pill" data-rf="under">Under Lean</button>
     </div>
-    <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NFL referee">
+    <div class="ref-controls">
+      <select id="game-flt" class="ref-select" aria-label="Filter by NFL game">
+        <option value="">All Games (13 active)</option>
+        <option value="DET @ ATL">Lions @ Falcons (DET @ ATL)</option><option value="JAX @ CHI">Jaguars @ Bears (JAX @ CHI)</option><option value="CIN @ CLE">Bengals @ Browns (CIN @ CLE)</option><option value="GB @ NO">Packers @ Saints (GB @ NO)</option><option value="SF @ NYG">49ers @ Giants (SF @ NYG)</option><option value="LAC @ TB">Chargers @ Buccaneers (LAC @ TB)</option><option value="WAS @ TEN">Commanders @ Titans (WAS @ TEN)</option><option value="PHI @ ARI">Eagles @ Cardinals (PHI @ ARI)</option><option value="MIA @ DEN">Dolphins @ Broncos (MIA @ DEN)</option><option value="CAR @ MIN">Panthers @ Vikings (CAR @ MIN)</option><option value="BUF @ NE">Bills @ Patriots (BUF @ NE)</option><option value="HOU @ PIT">Texans @ Steelers (HOU @ PIT)</option><option value="DAL @ SEA">Cowboys @ Seahawks (DAL @ SEA)</option>
+      </select>
+      <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NFL referee">
+    </div>
   </div>
+  <div id="game-analysis" class="hidden" aria-live="polite"></div>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl" id="ref-tbl">
       <thead><tr>
@@ -367,7 +411,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
         <th class="num hide-md">Home Fav / Dog ATS</th>
         <th class="num sortable" data-k="overpct" data-dir="desc">Over / Under</th>
         <th>Signal</th>
-        <th class="hide-sm">Wk 13 Game</th>
+        <th class="hide-sm">Game</th>
       </tr></thead>
       <tbody><tr>
       <td><a href="/nfl/referees/shawn-smith/" style="color:var(--accent2);font-weight:800">Shawn Smith</a></td>
@@ -378,7 +422,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">17-13 / 19-8</td>
       <td class="num pos">34-25 (57.6%)</td>
       <td><span class="rb home">Home ATS Lean</span> <span class="rb over">Over Lean</span></td>
-      <td class="hide-sm"><a href="/nfl/matchups/broncos-vs-dolphins/">Dolphins @ Broncos</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="MIA @ DEN" style="color:var(--accent2);font-weight:700">Dolphins @ Broncos</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/carl-cheffers/" style="color:var(--accent2);font-weight:800">Carl Cheffers</a></td>
       <td class="num">60</td>
@@ -398,7 +442,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">20-10 / 14-12</td>
       <td class="num pos">33-25-2 (56.9%)</td>
       <td><span class="rb home">Home ATS Lean</span> <span class="rb over">Over Lean</span></td>
-      <td class="hide-sm"><a href="/nfl/matchups/cardinals-vs-eagles/">Eagles @ Cardinals</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="PHI @ ARI" style="color:var(--accent2);font-weight:700">Eagles @ Cardinals</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/alan-eck/" style="color:var(--accent2);font-weight:800">Alan Eck</a></td>
       <td class="num">60</td>
@@ -408,7 +452,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">30-14 / 5-11</td>
       <td class="num ">28-32 (46.7%)</td>
       <td><span class="rb home">Home ATS Lean</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/bills-vs-patriots/">Bills @ Patriots</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="BUF @ NE" style="color:var(--accent2);font-weight:700">Bills @ Patriots</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/brad-rogers/" style="color:var(--accent2);font-weight:800">Brad Rogers</a></td>
       <td class="num">60</td>
@@ -418,7 +462,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">25-20 / 7-6</td>
       <td class="num ">27-33 (45.0%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/cowboys-vs-seahawks/">Cowboys @ Seahawks</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="DAL @ SEA" style="color:var(--accent2);font-weight:700">Cowboys @ Seahawks</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/clete-blakeman/" style="color:var(--accent2);font-weight:800">Clete Blakeman</a></td>
       <td class="num">61</td>
@@ -448,7 +492,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">18-16 / 11-12</td>
       <td class="num ">31-28 (52.5%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/steelers-vs-texans/">Texans @ Steelers</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="HOU @ PIT" style="color:var(--accent2);font-weight:700">Texans @ Steelers</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/alex-kemp/" style="color:var(--accent2);font-weight:800">Alex Kemp</a></td>
       <td class="num">62</td>
@@ -458,7 +502,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">24-14 / 6-15</td>
       <td class="num ">27-33-2 (45.0%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/bears-vs-jaguars/">Jaguars @ Bears</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="JAX @ CHI" style="color:var(--accent2);font-weight:700">Jaguars @ Bears</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/clay-martin/" style="color:var(--accent2);font-weight:800">Clay Martin</a></td>
       <td class="num">61</td>
@@ -468,7 +512,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">14-18 / 16-11</td>
       <td class="num ">31-29-1 (51.7%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/buccaneers-vs-chargers/">Chargers @ Buccaneers</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="LAC @ TB" style="color:var(--accent2);font-weight:700">Chargers @ Buccaneers</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/shawn-hochuli/" style="color:var(--accent2);font-weight:800">Shawn Hochuli</a></td>
       <td class="num">60</td>
@@ -478,7 +522,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">19-20 / 10-10</td>
       <td class="num ">28-32 (46.7%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/commanders-vs-titans/">Commanders @ Titans</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="WAS @ TEN" style="color:var(--accent2);font-weight:700">Commanders @ Titans</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/alex-moore/" style="color:var(--accent2);font-weight:800">Alex Moore</a></td>
       <td class="num">25</td>
@@ -488,7 +532,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">7-8 / 5-5</td>
       <td class="num ">13-12 (52.0%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/bengals-vs-browns/">Bengals @ Browns</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="CIN @ CLE" style="color:var(--accent2);font-weight:700">Bengals @ Browns</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/craig-wrolstad/" style="color:var(--accent2);font-weight:800">Craig Wrolstad</a></td>
       <td class="num">62</td>
@@ -498,7 +542,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">17-16 / 12-16</td>
       <td class="num ">33-29 (53.2%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/packers-vs-saints/">Packers @ Saints</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="GB @ NO" style="color:var(--accent2);font-weight:700">Packers @ Saints</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/ron-torbert/" style="color:var(--accent2);font-weight:800">Ron Torbert</a></td>
       <td class="num">60</td>
@@ -508,7 +552,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">19-20 / 7-14</td>
       <td class="num ">30-30 (50.0%)</td>
       <td><span class="rb neut">Neutral</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/panthers-vs-vikings/">Panthers @ Vikings</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="CAR @ MIN" style="color:var(--accent2);font-weight:700">Panthers @ Vikings</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/bill-vinovich/" style="color:var(--accent2);font-weight:800">Bill Vinovich</a></td>
       <td class="num">60</td>
@@ -518,7 +562,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">12-21 / 11-14</td>
       <td class="num ">31-28-1 (52.5%)</td>
       <td><span class="rb road">Road ATS Lean</span> </td>
-      <td class="hide-sm"><a href="/nfl/matchups/falcons-vs-lions/">Lions @ Falcons</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="DET @ ATL" style="color:var(--accent2);font-weight:700">Lions @ Falcons</a></td>
     </tr><tr>
       <td><a href="/nfl/referees/tra-blake/" style="color:var(--accent2);font-weight:800">Tra Blake</a></td>
       <td class="num">31</td>
@@ -548,7 +592,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
       <td class="num hide-md">8-18 / 13-20</td>
       <td class="num pos">35-25 (58.3%)</td>
       <td><span class="rb road">Road ATS Lean</span> <span class="rb over">Over Lean</span></td>
-      <td class="hide-sm"><a href="/nfl/matchups/49ers-vs-giants/">49ers @ Giants</a></td>
+      <td class="hide-sm"><a href="#leaderboard" data-pick-game="SF @ NYG" style="color:var(--accent2);font-weight:700">49ers @ Giants</a></td>
     </tr></tbody>
     </table>
   </div></div>
@@ -562,14 +606,146 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
 <script>
 renderNav("/nfl/referees/"); renderFooter();
 (function(){
-  const DATA = [{"name":"Shawn Smith","href":"/nfl/referees/shawn-smith/","assigned":1,"wkText":"Dolphins @ Broncos","wkHref":"/nfl/matchups/broncos-vs-dolphins/","views":{"all":{"n":59,"lean":"home_ats","ouLean":"over","homeAts":"36-21-2","homeAtsPct":0.632,"homeAtsU":11.73,"homeMl":"33-26","homeMlPct":0.559,"homeMlU":1.99,"favAts":"17-13","dogAts":"19-8","ou":"34-25","overPct":0.576},"r4":{"n":75,"lean":"home_ats","ouLean":"neutral","homeAts":"45-28-2","homeAtsPct":0.616,"homeAtsU":12.91,"homeMl":"43-32","homeMlPct":0.573,"homeMlU":6.25,"favAts":"21-17","dogAts":"24-11","ou":"40-35","overPct":0.533},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"8-4","homeAtsPct":0.667,"homeAtsU":3.27,"homeMl":"8-4","homeMlPct":null,"homeMlU":0.42,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Carl Cheffers","href":"/nfl/referees/carl-cheffers/","assigned":0,"wkText":"","wkHref":"","views":{"all":{"n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"36-22-2","homeAtsPct":0.621,"homeAtsU":10.73,"homeMl":"38-22","homeMlPct":0.633,"homeMlU":11.02,"favAts":"22-14","dogAts":"14-8","ou":"32-28","overPct":0.533},"r4":{"n":77,"lean":"home_ats","ouLean":"neutral","homeAts":"44-31-2","homeAtsPct":0.587,"homeAtsU":9,"homeMl":"48-29","homeMlPct":0.623,"homeMlU":10.3,"favAts":"27-20","dogAts":"17-11","ou":"39-38","overPct":0.506},"cur":{"n":11,"lean":"neutral","ouLean":"neutral","homeAts":"7-4","homeAtsPct":0.636,"homeAtsU":2.36,"homeMl":"7-4","homeMlPct":null,"homeMlU":4.12,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"John Hussey","href":"/nfl/referees/john-hussey/","assigned":1,"wkText":"Eagles @ Cardinals","wkHref":"/nfl/matchups/cardinals-vs-eagles/","views":{"all":{"n":60,"lean":"home_ats","ouLean":"over","homeAts":"34-22-4","homeAtsPct":0.607,"homeAtsU":8.91,"homeMl":"40-20","homeMlPct":0.667,"homeMlU":11.02,"favAts":"20-10","dogAts":"14-12","ou":"33-25-2","overPct":0.569},"r4":{"n":76,"lean":"home_ats","ouLean":"neutral","homeAts":"43-29-4","homeAtsPct":0.597,"homeAtsU":10.09,"homeMl":"51-25","homeMlPct":0.671,"homeMlU":11.08,"favAts":"27-15","dogAts":"16-14","ou":"38-35-3","overPct":0.521},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"4-6","homeAtsPct":0.4,"homeAtsU":-2.36,"homeMl":"4-6","homeMlPct":null,"homeMlU":-2.48,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Alan Eck","href":"/nfl/referees/alan-eck/","assigned":1,"wkText":"Bills @ Patriots","wkHref":"/nfl/matchups/bills-vs-patriots/","views":{"all":{"n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"35-25","homeAtsPct":0.583,"homeAtsU":6.82,"homeMl":"41-19","homeMlPct":0.683,"homeMlU":4.98,"favAts":"30-14","dogAts":"5-11","ou":"28-32","overPct":0.467},"r4":{"n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"35-25","homeAtsPct":0.583,"homeAtsU":6.82,"homeMl":"41-19","homeMlPct":0.683,"homeMlU":4.98,"favAts":"30-14","dogAts":"5-11","ou":"28-32","overPct":0.467},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"6-4","homeAtsPct":0.6,"homeAtsU":1.45,"homeMl":"7-3","homeMlPct":null,"homeMlU":4.02,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Brad Rogers","href":"/nfl/referees/brad-rogers/","assigned":1,"wkText":"Cowboys @ Seahawks","wkHref":"/nfl/matchups/cowboys-vs-seahawks/","views":{"all":{"n":60,"lean":"neutral","ouLean":"neutral","homeAts":"32-26-2","homeAtsPct":0.552,"homeAtsU":3.09,"homeMl":"38-22","homeMlPct":0.633,"homeMlU":-2.97,"favAts":"25-20","dogAts":"7-6","ou":"27-33","overPct":0.45},"r4":{"n":76,"lean":"neutral","ouLean":"under","homeAts":"39-34-3","homeAtsPct":0.534,"homeAtsU":1.45,"homeMl":"45-31","homeMlPct":0.592,"homeMlU":-6.52,"favAts":"29-26","dogAts":"10-8","ou":"33-43","overPct":0.434},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"5-5-2","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"8-4","homeMlPct":null,"homeMlU":-0.52,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Clete Blakeman","href":"/nfl/referees/clete-blakeman/","assigned":0,"wkText":"","wkHref":"","views":{"all":{"n":61,"lean":"neutral","ouLean":"neutral","homeAts":"31-29-1","homeAtsPct":0.517,"homeAtsU":-0.82,"homeMl":"34-26-1","homeMlPct":0.567,"homeMlU":0.21,"favAts":"20-18","dogAts":"11-11","ou":"29-32","overPct":0.475},"r4":{"n":77,"lean":"neutral","ouLean":"neutral","homeAts":"40-35-2","homeAtsPct":0.533,"homeAtsU":1.36,"homeMl":"45-31-1","homeMlPct":0.592,"homeMlU":1.45,"favAts":"27-23","dogAts":"13-12","ou":"37-40","overPct":0.481},"cur":{"n":11,"lean":"neutral","ouLean":"neutral","homeAts":"6-5","homeAtsPct":0.545,"homeAtsU":0.45,"homeMl":"7-3-1","homeMlPct":null,"homeMlU":0.82,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Adrian Hill","href":"/nfl/referees/adrian-hill/","assigned":0,"wkText":"","wkHref":"","views":{"all":{"n":58,"lean":"neutral","ouLean":"neutral","homeAts":"29-28-1","homeAtsPct":0.509,"homeAtsU":-1.64,"homeMl":"30-28","homeMlPct":0.517,"homeMlU":-6.94,"favAts":"16-19","dogAts":"13-9","ou":"30-28","overPct":0.517},"r4":{"n":73,"lean":"neutral","ouLean":"neutral","homeAts":"34-38-1","homeAtsPct":0.472,"homeAtsU":-7.09,"homeMl":"38-35","homeMlPct":0.521,"homeMlU":-10.58,"favAts":"20-25","dogAts":"14-13","ou":"38-35","overPct":0.521},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"3-6-1","homeAtsPct":0.333,"homeAtsU":-3.27,"homeMl":"6-4","homeMlPct":null,"homeMlU":-2.11,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Scott Novak","href":"/nfl/referees/scott-novak/","assigned":1,"wkText":"Texans @ Steelers","wkHref":"/nfl/matchups/steelers-vs-texans/","views":{"all":{"n":59,"lean":"neutral","ouLean":"neutral","homeAts":"29-28-2","homeAtsPct":0.509,"homeAtsU":-1.64,"homeMl":"32-27","homeMlPct":0.542,"homeMlU":-4.04,"favAts":"18-16","dogAts":"11-12","ou":"31-28","overPct":0.525},"r4":{"n":75,"lean":"neutral","ouLean":"neutral","homeAts":"33-40-2","homeAtsPct":0.452,"homeAtsU":-10,"homeMl":"39-36","homeMlPct":0.52,"homeMlU":-7.89,"favAts":"20-23","dogAts":"13-17","ou":"36-39","overPct":0.48},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"6-5-1","homeAtsPct":0.545,"homeAtsU":0.45,"homeMl":"6-6","homeMlPct":null,"homeMlU":-3.59,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Alex Kemp","href":"/nfl/referees/alex-kemp/","assigned":1,"wkText":"Jaguars @ Bears","wkHref":"/nfl/matchups/bears-vs-jaguars/","views":{"all":{"n":62,"lean":"neutral","ouLean":"neutral","homeAts":"30-29-3","homeAtsPct":0.508,"homeAtsU":-1.73,"homeMl":"34-28","homeMlPct":0.548,"homeMlU":-7.04,"favAts":"24-14","dogAts":"6-15","ou":"27-33-2","overPct":0.45},"r4":{"n":78,"lean":"neutral","ouLean":"neutral","homeAts":"37-38-3","homeAtsPct":0.493,"homeAtsU":-4.36,"homeMl":"43-35","homeMlPct":0.551,"homeMlU":-8.21,"favAts":"28-19","dogAts":"9-19","ou":"36-40-2","overPct":0.474},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"3-5-2","homeAtsPct":0.375,"homeAtsU":-2.27,"homeMl":"4-6","homeMlPct":null,"homeMlU":-3.66,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Clay Martin","href":"/nfl/referees/clay-martin/","assigned":1,"wkText":"Chargers @ Buccaneers","wkHref":"/nfl/matchups/buccaneers-vs-chargers/","views":{"all":{"n":61,"lean":"neutral","ouLean":"neutral","homeAts":"30-29-2","homeAtsPct":0.508,"homeAtsU":-1.73,"homeMl":"31-30","homeMlPct":0.508,"homeMlU":-4.75,"favAts":"14-18","dogAts":"16-11","ou":"31-29-1","overPct":0.517},"r4":{"n":78,"lean":"neutral","ouLean":"neutral","homeAts":"39-37-2","homeAtsPct":0.513,"homeAtsU":-1.55,"homeMl":"42-36","homeMlPct":0.538,"homeMlU":-0.04,"favAts":"17-23","dogAts":"22-14","ou":"40-37-1","overPct":0.519},"cur":{"n":11,"lean":"neutral","ouLean":"neutral","homeAts":"9-2","homeAtsPct":0.818,"homeAtsU":6.18,"homeMl":"7-4","homeMlPct":null,"homeMlU":3.44,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Shawn Hochuli","href":"/nfl/referees/shawn-hochuli/","assigned":1,"wkText":"Commanders @ Titans","wkHref":"/nfl/matchups/commanders-vs-titans/","views":{"all":{"n":60,"lean":"neutral","ouLean":"neutral","homeAts":"29-30-1","homeAtsPct":0.492,"homeAtsU":-3.64,"homeMl":"34-26","homeMlPct":0.567,"homeMlU":-2.24,"favAts":"19-20","dogAts":"10-10","ou":"28-32","overPct":0.467},"r4":{"n":77,"lean":"neutral","ouLean":"neutral","homeAts":"37-37-3","homeAtsPct":0.5,"homeAtsU":-3.36,"homeMl":"46-31","homeMlPct":0.597,"homeMlU":-0.36,"favAts":"23-25","dogAts":"14-12","ou":"35-42","overPct":0.455},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"5-5","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"8-2","homeMlPct":null,"homeMlU":4.27,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Alex Moore","href":"/nfl/referees/alex-moore/","assigned":1,"wkText":"Bengals @ Browns","wkHref":"/nfl/matchups/bengals-vs-browns/","views":{"all":{"n":25,"lean":"neutral","ouLean":"neutral","homeAts":"12-13","homeAtsPct":0.48,"homeAtsU":-2.09,"homeMl":"12-13","homeMlPct":0.48,"homeMlU":-4.79,"favAts":"7-8","dogAts":"5-5","ou":"13-12","overPct":0.52},"r4":{"n":25,"lean":"neutral","ouLean":"neutral","homeAts":"12-13","homeAtsPct":0.48,"homeAtsU":-2.09,"homeMl":"12-13","homeMlPct":0.48,"homeMlU":-4.79,"favAts":"7-8","dogAts":"5-5","ou":"13-12","overPct":0.52},"cur":{"n":9,"lean":"neutral","ouLean":"neutral","homeAts":"2-7","homeAtsPct":0.222,"homeAtsU":-5.18,"homeMl":"2-7","homeMlPct":null,"homeMlU":-3.68,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Craig Wrolstad","href":"/nfl/referees/craig-wrolstad/","assigned":1,"wkText":"Packers @ Saints","wkHref":"/nfl/matchups/packers-vs-saints/","views":{"all":{"n":62,"lean":"neutral","ouLean":"neutral","homeAts":"29-32-1","homeAtsPct":0.475,"homeAtsU":-5.64,"homeMl":"34-28","homeMlPct":0.548,"homeMlU":0.68,"favAts":"17-16","dogAts":"12-16","ou":"33-29","overPct":0.532},"r4":{"n":78,"lean":"neutral","ouLean":"neutral","homeAts":"37-40-1","homeAtsPct":0.481,"homeAtsU":-6.36,"homeMl":"41-37","homeMlPct":0.526,"homeMlU":0.41,"favAts":"21-21","dogAts":"16-19","ou":"38-40","overPct":0.487},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"5-5","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"6-4","homeMlPct":null,"homeMlU":0.84,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Ron Torbert","href":"/nfl/referees/ron-torbert/","assigned":1,"wkText":"Panthers @ Vikings","wkHref":"/nfl/matchups/panthers-vs-vikings/","views":{"all":{"n":60,"lean":"neutral","ouLean":"neutral","homeAts":"26-34","homeAtsPct":0.433,"homeAtsU":-10.36,"homeMl":"31-28-1","homeMlPct":0.525,"homeMlU":-6.87,"favAts":"19-20","dogAts":"7-14","ou":"30-30","overPct":0.5},"r4":{"n":77,"lean":"neutral","ouLean":"neutral","homeAts":"36-40-1","homeAtsPct":0.474,"homeAtsU":-7.27,"homeMl":"42-34-1","homeMlPct":0.553,"homeMlU":-4.54,"favAts":"24-23","dogAts":"12-17","ou":"37-40","overPct":0.481},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"5-5","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"5-5","homeMlPct":null,"homeMlU":-2.24,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Bill Vinovich","href":"/nfl/referees/bill-vinovich/","assigned":1,"wkText":"Lions @ Falcons","wkHref":"/nfl/matchups/falcons-vs-lions/","views":{"all":{"n":60,"lean":"road_ats","ouLean":"neutral","homeAts":"23-35-2","homeAtsPct":0.397,"homeAtsU":-14.09,"homeMl":"24-36","homeMlPct":0.4,"homeMlU":-19.3,"favAts":"12-21","dogAts":"11-14","ou":"31-28-1","overPct":0.525},"r4":{"n":77,"lean":"road_ats","ouLean":"neutral","homeAts":"30-45-2","homeAtsPct":0.4,"homeAtsU":-17.73,"homeMl":"33-44","homeMlPct":0.429,"homeMlU":-20.78,"favAts":"16-29","dogAts":"14-16","ou":"38-37-2","overPct":0.507},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"4-6","homeAtsPct":0.4,"homeAtsU":-2.36,"homeMl":"4-6","homeMlPct":null,"homeMlU":-1.93,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Tra Blake","href":"/nfl/referees/tra-blake/","assigned":0,"wkText":"","wkHref":"","views":{"all":{"n":31,"lean":"neutral","ouLean":"over","homeAts":"12-19","homeAtsPct":0.387,"homeAtsU":-8.09,"homeMl":"14-17","homeMlPct":0.452,"homeMlU":-8.23,"favAts":"6-11","dogAts":"6-8","ou":"19-12","overPct":0.613},"r4":{"n":47,"lean":"neutral","ouLean":"over","homeAts":"21-25-1","homeAtsPct":0.457,"homeAtsU":-5.91,"homeMl":"25-22","homeMlPct":0.532,"homeMlU":-3.33,"favAts":"11-17","dogAts":"10-8","ou":"27-20","overPct":0.574},"cur":null}},{"name":"Brad Allen","href":"/nfl/referees/brad-allen/","assigned":0,"wkText":"","wkHref":"","views":{"all":{"n":56,"lean":"road_ats","ouLean":"neutral","homeAts":"20-35-1","homeAtsPct":0.364,"homeAtsU":-16.82,"homeMl":"32-24","homeMlPct":0.571,"homeMlU":0.65,"favAts":"9-21","dogAts":"11-14","ou":"27-29","overPct":0.482},"r4":{"n":73,"lean":"road_ats","ouLean":"neutral","homeAts":"29-43-1","homeAtsPct":0.403,"homeAtsU":-16.64,"homeMl":"41-31-1","homeMlPct":0.569,"homeMlU":1.66,"favAts":"14-26","dogAts":"15-17","ou":"37-35-1","overPct":0.514},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"3-7","homeAtsPct":0.3,"homeAtsU":-4.27,"homeMl":"5-5","homeMlPct":null,"homeMlU":-2.25,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Land Clark","href":"/nfl/referees/land-clark/","assigned":1,"wkText":"49ers @ Giants","wkHref":"/nfl/matchups/49ers-vs-giants/","views":{"all":{"n":60,"lean":"road_ats","ouLean":"over","homeAts":"21-38-1","homeAtsPct":0.356,"homeAtsU":-18.91,"homeMl":"19-41","homeMlPct":0.317,"homeMlU":-25.99,"favAts":"8-18","dogAts":"13-20","ou":"35-25","overPct":0.583},"r4":{"n":76,"lean":"road_ats","ouLean":"neutral","homeAts":"27-46-3","homeAtsPct":0.37,"homeAtsU":-21.45,"homeMl":"24-51-1","homeMlPct":0.32,"homeMlU":-28.73,"favAts":"10-23","dogAts":"17-23","ou":"42-34","overPct":0.553},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"2-10","homeAtsPct":0.167,"homeAtsU":-8.18,"homeMl":"2-10","homeMlPct":null,"homeMlU":-7.22,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}}];
+  const DATA = [{"name":"Shawn Smith","href":"/nfl/referees/shawn-smith/","assigned":1,"gameKey":"MIA @ DEN","wkText":"Dolphins @ Broncos","wkHref":"/nfl/matchups/broncos-vs-dolphins/","views":{"all":{"n":59,"lean":"home_ats","ouLean":"over","homeAts":"36-21-2","homeAtsPct":0.632,"homeAtsU":11.73,"homeMl":"33-26","homeMlPct":0.559,"homeMlU":1.99,"favAts":"17-13","dogAts":"19-8","ou":"34-25","overPct":0.576},"r4":{"n":75,"lean":"home_ats","ouLean":"neutral","homeAts":"45-28-2","homeAtsPct":0.616,"homeAtsU":12.91,"homeMl":"43-32","homeMlPct":0.573,"homeMlU":6.25,"favAts":"21-17","dogAts":"24-11","ou":"40-35","overPct":0.533},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"8-4","homeAtsPct":0.667,"homeAtsU":3.27,"homeMl":"8-4","homeMlPct":null,"homeMlU":0.42,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Carl Cheffers","href":"/nfl/referees/carl-cheffers/","assigned":0,"gameKey":"","wkText":"","wkHref":"","views":{"all":{"n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"36-22-2","homeAtsPct":0.621,"homeAtsU":10.73,"homeMl":"38-22","homeMlPct":0.633,"homeMlU":11.02,"favAts":"22-14","dogAts":"14-8","ou":"32-28","overPct":0.533},"r4":{"n":77,"lean":"home_ats","ouLean":"neutral","homeAts":"44-31-2","homeAtsPct":0.587,"homeAtsU":9,"homeMl":"48-29","homeMlPct":0.623,"homeMlU":10.3,"favAts":"27-20","dogAts":"17-11","ou":"39-38","overPct":0.506},"cur":{"n":11,"lean":"neutral","ouLean":"neutral","homeAts":"7-4","homeAtsPct":0.636,"homeAtsU":2.36,"homeMl":"7-4","homeMlPct":null,"homeMlU":4.12,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"John Hussey","href":"/nfl/referees/john-hussey/","assigned":1,"gameKey":"PHI @ ARI","wkText":"Eagles @ Cardinals","wkHref":"/nfl/matchups/cardinals-vs-eagles/","views":{"all":{"n":60,"lean":"home_ats","ouLean":"over","homeAts":"34-22-4","homeAtsPct":0.607,"homeAtsU":8.91,"homeMl":"40-20","homeMlPct":0.667,"homeMlU":11.02,"favAts":"20-10","dogAts":"14-12","ou":"33-25-2","overPct":0.569},"r4":{"n":76,"lean":"home_ats","ouLean":"neutral","homeAts":"43-29-4","homeAtsPct":0.597,"homeAtsU":10.09,"homeMl":"51-25","homeMlPct":0.671,"homeMlU":11.08,"favAts":"27-15","dogAts":"16-14","ou":"38-35-3","overPct":0.521},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"4-6","homeAtsPct":0.4,"homeAtsU":-2.36,"homeMl":"4-6","homeMlPct":null,"homeMlU":-2.48,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Alan Eck","href":"/nfl/referees/alan-eck/","assigned":1,"gameKey":"BUF @ NE","wkText":"Bills @ Patriots","wkHref":"/nfl/matchups/bills-vs-patriots/","views":{"all":{"n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"35-25","homeAtsPct":0.583,"homeAtsU":6.82,"homeMl":"41-19","homeMlPct":0.683,"homeMlU":4.98,"favAts":"30-14","dogAts":"5-11","ou":"28-32","overPct":0.467},"r4":{"n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"35-25","homeAtsPct":0.583,"homeAtsU":6.82,"homeMl":"41-19","homeMlPct":0.683,"homeMlU":4.98,"favAts":"30-14","dogAts":"5-11","ou":"28-32","overPct":0.467},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"6-4","homeAtsPct":0.6,"homeAtsU":1.45,"homeMl":"7-3","homeMlPct":null,"homeMlU":4.02,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Brad Rogers","href":"/nfl/referees/brad-rogers/","assigned":1,"gameKey":"DAL @ SEA","wkText":"Cowboys @ Seahawks","wkHref":"/nfl/matchups/cowboys-vs-seahawks/","views":{"all":{"n":60,"lean":"neutral","ouLean":"neutral","homeAts":"32-26-2","homeAtsPct":0.552,"homeAtsU":3.09,"homeMl":"38-22","homeMlPct":0.633,"homeMlU":-2.97,"favAts":"25-20","dogAts":"7-6","ou":"27-33","overPct":0.45},"r4":{"n":76,"lean":"neutral","ouLean":"under","homeAts":"39-34-3","homeAtsPct":0.534,"homeAtsU":1.45,"homeMl":"45-31","homeMlPct":0.592,"homeMlU":-6.52,"favAts":"29-26","dogAts":"10-8","ou":"33-43","overPct":0.434},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"5-5-2","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"8-4","homeMlPct":null,"homeMlU":-0.52,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Clete Blakeman","href":"/nfl/referees/clete-blakeman/","assigned":0,"gameKey":"","wkText":"","wkHref":"","views":{"all":{"n":61,"lean":"neutral","ouLean":"neutral","homeAts":"31-29-1","homeAtsPct":0.517,"homeAtsU":-0.82,"homeMl":"34-26-1","homeMlPct":0.567,"homeMlU":0.21,"favAts":"20-18","dogAts":"11-11","ou":"29-32","overPct":0.475},"r4":{"n":77,"lean":"neutral","ouLean":"neutral","homeAts":"40-35-2","homeAtsPct":0.533,"homeAtsU":1.36,"homeMl":"45-31-1","homeMlPct":0.592,"homeMlU":1.45,"favAts":"27-23","dogAts":"13-12","ou":"37-40","overPct":0.481},"cur":{"n":11,"lean":"neutral","ouLean":"neutral","homeAts":"6-5","homeAtsPct":0.545,"homeAtsU":0.45,"homeMl":"7-3-1","homeMlPct":null,"homeMlU":0.82,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Adrian Hill","href":"/nfl/referees/adrian-hill/","assigned":0,"gameKey":"","wkText":"","wkHref":"","views":{"all":{"n":58,"lean":"neutral","ouLean":"neutral","homeAts":"29-28-1","homeAtsPct":0.509,"homeAtsU":-1.64,"homeMl":"30-28","homeMlPct":0.517,"homeMlU":-6.94,"favAts":"16-19","dogAts":"13-9","ou":"30-28","overPct":0.517},"r4":{"n":73,"lean":"neutral","ouLean":"neutral","homeAts":"34-38-1","homeAtsPct":0.472,"homeAtsU":-7.09,"homeMl":"38-35","homeMlPct":0.521,"homeMlU":-10.58,"favAts":"20-25","dogAts":"14-13","ou":"38-35","overPct":0.521},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"3-6-1","homeAtsPct":0.333,"homeAtsU":-3.27,"homeMl":"6-4","homeMlPct":null,"homeMlU":-2.11,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Scott Novak","href":"/nfl/referees/scott-novak/","assigned":1,"gameKey":"HOU @ PIT","wkText":"Texans @ Steelers","wkHref":"/nfl/matchups/steelers-vs-texans/","views":{"all":{"n":59,"lean":"neutral","ouLean":"neutral","homeAts":"29-28-2","homeAtsPct":0.509,"homeAtsU":-1.64,"homeMl":"32-27","homeMlPct":0.542,"homeMlU":-4.04,"favAts":"18-16","dogAts":"11-12","ou":"31-28","overPct":0.525},"r4":{"n":75,"lean":"neutral","ouLean":"neutral","homeAts":"33-40-2","homeAtsPct":0.452,"homeAtsU":-10,"homeMl":"39-36","homeMlPct":0.52,"homeMlU":-7.89,"favAts":"20-23","dogAts":"13-17","ou":"36-39","overPct":0.48},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"6-5-1","homeAtsPct":0.545,"homeAtsU":0.45,"homeMl":"6-6","homeMlPct":null,"homeMlU":-3.59,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Alex Kemp","href":"/nfl/referees/alex-kemp/","assigned":1,"gameKey":"JAX @ CHI","wkText":"Jaguars @ Bears","wkHref":"/nfl/matchups/bears-vs-jaguars/","views":{"all":{"n":62,"lean":"neutral","ouLean":"neutral","homeAts":"30-29-3","homeAtsPct":0.508,"homeAtsU":-1.73,"homeMl":"34-28","homeMlPct":0.548,"homeMlU":-7.04,"favAts":"24-14","dogAts":"6-15","ou":"27-33-2","overPct":0.45},"r4":{"n":78,"lean":"neutral","ouLean":"neutral","homeAts":"37-38-3","homeAtsPct":0.493,"homeAtsU":-4.36,"homeMl":"43-35","homeMlPct":0.551,"homeMlU":-8.21,"favAts":"28-19","dogAts":"9-19","ou":"36-40-2","overPct":0.474},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"3-5-2","homeAtsPct":0.375,"homeAtsU":-2.27,"homeMl":"4-6","homeMlPct":null,"homeMlU":-3.66,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Clay Martin","href":"/nfl/referees/clay-martin/","assigned":1,"gameKey":"LAC @ TB","wkText":"Chargers @ Buccaneers","wkHref":"/nfl/matchups/buccaneers-vs-chargers/","views":{"all":{"n":61,"lean":"neutral","ouLean":"neutral","homeAts":"30-29-2","homeAtsPct":0.508,"homeAtsU":-1.73,"homeMl":"31-30","homeMlPct":0.508,"homeMlU":-4.75,"favAts":"14-18","dogAts":"16-11","ou":"31-29-1","overPct":0.517},"r4":{"n":78,"lean":"neutral","ouLean":"neutral","homeAts":"39-37-2","homeAtsPct":0.513,"homeAtsU":-1.55,"homeMl":"42-36","homeMlPct":0.538,"homeMlU":-0.04,"favAts":"17-23","dogAts":"22-14","ou":"40-37-1","overPct":0.519},"cur":{"n":11,"lean":"neutral","ouLean":"neutral","homeAts":"9-2","homeAtsPct":0.818,"homeAtsU":6.18,"homeMl":"7-4","homeMlPct":null,"homeMlU":3.44,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Shawn Hochuli","href":"/nfl/referees/shawn-hochuli/","assigned":1,"gameKey":"WAS @ TEN","wkText":"Commanders @ Titans","wkHref":"/nfl/matchups/commanders-vs-titans/","views":{"all":{"n":60,"lean":"neutral","ouLean":"neutral","homeAts":"29-30-1","homeAtsPct":0.492,"homeAtsU":-3.64,"homeMl":"34-26","homeMlPct":0.567,"homeMlU":-2.24,"favAts":"19-20","dogAts":"10-10","ou":"28-32","overPct":0.467},"r4":{"n":77,"lean":"neutral","ouLean":"neutral","homeAts":"37-37-3","homeAtsPct":0.5,"homeAtsU":-3.36,"homeMl":"46-31","homeMlPct":0.597,"homeMlU":-0.36,"favAts":"23-25","dogAts":"14-12","ou":"35-42","overPct":0.455},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"5-5","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"8-2","homeMlPct":null,"homeMlU":4.27,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Alex Moore","href":"/nfl/referees/alex-moore/","assigned":1,"gameKey":"CIN @ CLE","wkText":"Bengals @ Browns","wkHref":"/nfl/matchups/bengals-vs-browns/","views":{"all":{"n":25,"lean":"neutral","ouLean":"neutral","homeAts":"12-13","homeAtsPct":0.48,"homeAtsU":-2.09,"homeMl":"12-13","homeMlPct":0.48,"homeMlU":-4.79,"favAts":"7-8","dogAts":"5-5","ou":"13-12","overPct":0.52},"r4":{"n":25,"lean":"neutral","ouLean":"neutral","homeAts":"12-13","homeAtsPct":0.48,"homeAtsU":-2.09,"homeMl":"12-13","homeMlPct":0.48,"homeMlU":-4.79,"favAts":"7-8","dogAts":"5-5","ou":"13-12","overPct":0.52},"cur":{"n":9,"lean":"neutral","ouLean":"neutral","homeAts":"2-7","homeAtsPct":0.222,"homeAtsU":-5.18,"homeMl":"2-7","homeMlPct":null,"homeMlU":-3.68,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Craig Wrolstad","href":"/nfl/referees/craig-wrolstad/","assigned":1,"gameKey":"GB @ NO","wkText":"Packers @ Saints","wkHref":"/nfl/matchups/packers-vs-saints/","views":{"all":{"n":62,"lean":"neutral","ouLean":"neutral","homeAts":"29-32-1","homeAtsPct":0.475,"homeAtsU":-5.64,"homeMl":"34-28","homeMlPct":0.548,"homeMlU":0.68,"favAts":"17-16","dogAts":"12-16","ou":"33-29","overPct":0.532},"r4":{"n":78,"lean":"neutral","ouLean":"neutral","homeAts":"37-40-1","homeAtsPct":0.481,"homeAtsU":-6.36,"homeMl":"41-37","homeMlPct":0.526,"homeMlU":0.41,"favAts":"21-21","dogAts":"16-19","ou":"38-40","overPct":0.487},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"5-5","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"6-4","homeMlPct":null,"homeMlU":0.84,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Ron Torbert","href":"/nfl/referees/ron-torbert/","assigned":1,"gameKey":"CAR @ MIN","wkText":"Panthers @ Vikings","wkHref":"/nfl/matchups/panthers-vs-vikings/","views":{"all":{"n":60,"lean":"neutral","ouLean":"neutral","homeAts":"26-34","homeAtsPct":0.433,"homeAtsU":-10.36,"homeMl":"31-28-1","homeMlPct":0.525,"homeMlU":-6.87,"favAts":"19-20","dogAts":"7-14","ou":"30-30","overPct":0.5},"r4":{"n":77,"lean":"neutral","ouLean":"neutral","homeAts":"36-40-1","homeAtsPct":0.474,"homeAtsU":-7.27,"homeMl":"42-34-1","homeMlPct":0.553,"homeMlU":-4.54,"favAts":"24-23","dogAts":"12-17","ou":"37-40","overPct":0.481},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"5-5","homeAtsPct":0.5,"homeAtsU":-0.45,"homeMl":"5-5","homeMlPct":null,"homeMlU":-2.24,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Bill Vinovich","href":"/nfl/referees/bill-vinovich/","assigned":1,"gameKey":"DET @ ATL","wkText":"Lions @ Falcons","wkHref":"/nfl/matchups/falcons-vs-lions/","views":{"all":{"n":60,"lean":"road_ats","ouLean":"neutral","homeAts":"23-35-2","homeAtsPct":0.397,"homeAtsU":-14.09,"homeMl":"24-36","homeMlPct":0.4,"homeMlU":-19.3,"favAts":"12-21","dogAts":"11-14","ou":"31-28-1","overPct":0.525},"r4":{"n":77,"lean":"road_ats","ouLean":"neutral","homeAts":"30-45-2","homeAtsPct":0.4,"homeAtsU":-17.73,"homeMl":"33-44","homeMlPct":0.429,"homeMlU":-20.78,"favAts":"16-29","dogAts":"14-16","ou":"38-37-2","overPct":0.507},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"4-6","homeAtsPct":0.4,"homeAtsU":-2.36,"homeMl":"4-6","homeMlPct":null,"homeMlU":-1.93,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Tra Blake","href":"/nfl/referees/tra-blake/","assigned":0,"gameKey":"","wkText":"","wkHref":"","views":{"all":{"n":31,"lean":"neutral","ouLean":"over","homeAts":"12-19","homeAtsPct":0.387,"homeAtsU":-8.09,"homeMl":"14-17","homeMlPct":0.452,"homeMlU":-8.23,"favAts":"6-11","dogAts":"6-8","ou":"19-12","overPct":0.613},"r4":{"n":47,"lean":"neutral","ouLean":"over","homeAts":"21-25-1","homeAtsPct":0.457,"homeAtsU":-5.91,"homeMl":"25-22","homeMlPct":0.532,"homeMlU":-3.33,"favAts":"11-17","dogAts":"10-8","ou":"27-20","overPct":0.574},"cur":null}},{"name":"Brad Allen","href":"/nfl/referees/brad-allen/","assigned":0,"gameKey":"","wkText":"","wkHref":"","views":{"all":{"n":56,"lean":"road_ats","ouLean":"neutral","homeAts":"20-35-1","homeAtsPct":0.364,"homeAtsU":-16.82,"homeMl":"32-24","homeMlPct":0.571,"homeMlU":0.65,"favAts":"9-21","dogAts":"11-14","ou":"27-29","overPct":0.482},"r4":{"n":73,"lean":"road_ats","ouLean":"neutral","homeAts":"29-43-1","homeAtsPct":0.403,"homeAtsU":-16.64,"homeMl":"41-31-1","homeMlPct":0.569,"homeMlU":1.66,"favAts":"14-26","dogAts":"15-17","ou":"37-35-1","overPct":0.514},"cur":{"n":10,"lean":"neutral","ouLean":"neutral","homeAts":"3-7","homeAtsPct":0.3,"homeAtsU":-4.27,"homeMl":"5-5","homeMlPct":null,"homeMlU":-2.25,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}},{"name":"Land Clark","href":"/nfl/referees/land-clark/","assigned":1,"gameKey":"SF @ NYG","wkText":"49ers @ Giants","wkHref":"/nfl/matchups/49ers-vs-giants/","views":{"all":{"n":60,"lean":"road_ats","ouLean":"over","homeAts":"21-38-1","homeAtsPct":0.356,"homeAtsU":-18.91,"homeMl":"19-41","homeMlPct":0.317,"homeMlU":-25.99,"favAts":"8-18","dogAts":"13-20","ou":"35-25","overPct":0.583},"r4":{"n":76,"lean":"road_ats","ouLean":"neutral","homeAts":"27-46-3","homeAtsPct":0.37,"homeAtsU":-21.45,"homeMl":"24-51-1","homeMlPct":0.32,"homeMlU":-28.73,"favAts":"10-23","dogAts":"17-23","ou":"42-34","overPct":0.553},"cur":{"n":12,"lean":"neutral","ouLean":"neutral","homeAts":"2-10","homeAtsPct":0.167,"homeAtsU":-8.18,"homeMl":"2-10","homeMlPct":null,"homeMlU":-7.22,"favAts":"—","dogAts":"—","ou":"—","overPct":null}}}];
+  const GAMES = {"DET @ ATL":{"key":"DET @ ATL","week":13,"date":"2026-12-06","away":"DET","home":"ATL","awayNick":"Lions","homeNick":"Falcons","awayLogo":"/img/nfl/DET.png","homeLogo":"/img/nfl/ATL.png","href":"/nfl/matchups/falcons-vs-lions/","align":"tailwind","market":{"home_spread":6.5,"total":54.5,"away_ml":-318,"home_ml":258},"leo":{"team":"DET","side":"away","prob":0.685,"projTotal":49.1},"ref":{"name":"Bill Vinovich","href":"/nfl/referees/bill-vinovich/","n":60,"lean":"road_ats","ouLean":"neutral","homeAts":"23-35-2","homeAtsPct":0.397,"homeAtsU":-14.09,"homeMl":"24-36","homeMlPct":0.4,"favAts":"12-21","dogAts":"11-14","ou":"31-28-1","overPct":0.525}},"JAX @ CHI":{"key":"JAX @ CHI","week":13,"date":"2026-12-06","away":"JAX","home":"CHI","awayNick":"Jaguars","homeNick":"Bears","awayLogo":"/img/nfl/JAX.png","homeLogo":"/img/nfl/CHI.png","href":"/nfl/matchups/bears-vs-jaguars/","align":"neutral","market":{"home_spread":-3,"total":42.5,"away_ml":145,"home_ml":-173},"leo":{"team":"JAX","side":"away","prob":0.529,"projTotal":48.8},"ref":{"name":"Alex Kemp","href":"/nfl/referees/alex-kemp/","n":62,"lean":"neutral","ouLean":"neutral","homeAts":"30-29-3","homeAtsPct":0.508,"homeAtsU":-1.73,"homeMl":"34-28","homeMlPct":0.548,"favAts":"24-14","dogAts":"6-15","ou":"27-33-2","overPct":0.45}},"CIN @ CLE":{"key":"CIN @ CLE","week":13,"date":"2026-12-06","away":"CIN","home":"CLE","awayNick":"Bengals","homeNick":"Browns","awayLogo":"/img/nfl/CIN.png","homeLogo":"/img/nfl/CLE.png","href":"/nfl/matchups/bengals-vs-browns/","align":"neutral","market":{"home_spread":7,"total":39.5,"away_ml":-349,"home_ml":280},"leo":{"team":"CIN","side":"away","prob":0.727,"projTotal":44.6},"ref":{"name":"Alex Moore","href":"/nfl/referees/alex-moore/","n":25,"lean":"neutral","ouLean":"neutral","homeAts":"12-13","homeAtsPct":0.48,"homeAtsU":-2.09,"homeMl":"12-13","homeMlPct":0.48,"favAts":"7-8","dogAts":"5-5","ou":"13-12","overPct":0.52}},"GB @ NO":{"key":"GB @ NO","week":13,"date":"2026-12-06","away":"GB","home":"NO","awayNick":"Packers","homeNick":"Saints","awayLogo":"/img/nfl/GB.png","homeLogo":"/img/nfl/NO.png","href":"/nfl/matchups/packers-vs-saints/","align":"neutral","market":{"home_spread":6.5,"total":44.5,"away_ml":-300,"home_ml":244},"leo":{"team":"GB","side":"away","prob":0.64,"projTotal":45.8},"ref":{"name":"Craig Wrolstad","href":"/nfl/referees/craig-wrolstad/","n":62,"lean":"neutral","ouLean":"neutral","homeAts":"29-32-1","homeAtsPct":0.475,"homeAtsU":-5.64,"homeMl":"34-28","homeMlPct":0.548,"favAts":"17-16","dogAts":"12-16","ou":"33-29","overPct":0.532}},"SF @ NYG":{"key":"SF @ NYG","week":13,"date":"2026-12-06","away":"SF","home":"NYG","awayNick":"49ers","homeNick":"Giants","awayLogo":"/img/nfl/SF.png","homeLogo":"/img/nfl/NYG.png","href":"/nfl/matchups/49ers-vs-giants/","align":"tailwind","market":{"home_spread":7,"total":47.5,"away_ml":-354,"home_ml":284},"leo":{"team":"SF","side":"away","prob":0.768,"projTotal":49.2},"ref":{"name":"Land Clark","href":"/nfl/referees/land-clark/","n":60,"lean":"road_ats","ouLean":"over","homeAts":"21-38-1","homeAtsPct":0.356,"homeAtsU":-18.91,"homeMl":"19-41","homeMlPct":0.317,"favAts":"8-18","dogAts":"13-20","ou":"35-25","overPct":0.583}},"LAC @ TB":{"key":"LAC @ TB","week":13,"date":"2026-12-06","away":"LAC","home":"TB","awayNick":"Chargers","homeNick":"Buccaneers","awayLogo":"/img/nfl/LAC.png","homeLogo":"/img/nfl/TB.png","href":"/nfl/matchups/buccaneers-vs-chargers/","align":"neutral","market":{"home_spread":-6,"total":41.5,"away_ml":232,"home_ml":-284},"leo":{"team":"TB","side":"home","prob":0.707,"projTotal":39.2},"ref":{"name":"Clay Martin","href":"/nfl/referees/clay-martin/","n":61,"lean":"neutral","ouLean":"neutral","homeAts":"30-29-2","homeAtsPct":0.508,"homeAtsU":-1.73,"homeMl":"31-30","homeMlPct":0.508,"favAts":"14-18","dogAts":"16-11","ou":"31-29-1","overPct":0.517}},"WAS @ TEN":{"key":"WAS @ TEN","week":13,"date":"2026-12-06","away":"WAS","home":"TEN","awayNick":"Commanders","homeNick":"Titans","awayLogo":"/img/nfl/WAS.png","homeLogo":"/img/nfl/TEN.png","href":"/nfl/matchups/commanders-vs-titans/","align":"neutral","market":{"home_spread":3.5,"total":41.5,"away_ml":-207,"home_ml":173},"leo":{"team":"WAS","side":"away","prob":0.599,"projTotal":46.5},"ref":{"name":"Shawn Hochuli","href":"/nfl/referees/shawn-hochuli/","n":60,"lean":"neutral","ouLean":"neutral","homeAts":"29-30-1","homeAtsPct":0.492,"homeAtsU":-3.64,"homeMl":"34-26","homeMlPct":0.567,"favAts":"19-20","dogAts":"10-10","ou":"28-32","overPct":0.467}},"PHI @ ARI":{"key":"PHI @ ARI","week":13,"date":"2026-12-06","away":"PHI","home":"ARI","awayNick":"Eagles","homeNick":"Cardinals","awayLogo":"/img/nfl/PHI.png","homeLogo":"/img/nfl/ARI.png","href":"/nfl/matchups/cardinals-vs-eagles/","align":"tailwind","market":{"home_spread":3.5,"total":38.5,"away_ml":-208,"home_ml":174},"leo":{"team":"ARI","side":"home","prob":0.582,"projTotal":41.6},"ref":{"name":"John Hussey","href":"/nfl/referees/john-hussey/","n":60,"lean":"home_ats","ouLean":"over","homeAts":"34-22-4","homeAtsPct":0.607,"homeAtsU":8.91,"homeMl":"40-20","homeMlPct":0.667,"favAts":"20-10","dogAts":"14-12","ou":"33-25-2","overPct":0.569}},"MIA @ DEN":{"key":"MIA @ DEN","week":13,"date":"2026-12-06","away":"MIA","home":"DEN","awayNick":"Dolphins","homeNick":"Broncos","awayLogo":"/img/nfl/MIA.png","homeLogo":"/img/nfl/DEN.png","href":"/nfl/matchups/broncos-vs-dolphins/","align":"tailwind","market":{"home_spread":-16.5,"total":36.5,"away_ml":1000,"home_ml":-1880},"leo":{"team":"DEN","side":"home","prob":0.754,"projTotal":38.8},"ref":{"name":"Shawn Smith","href":"/nfl/referees/shawn-smith/","n":59,"lean":"home_ats","ouLean":"over","homeAts":"36-21-2","homeAtsPct":0.632,"homeAtsU":11.73,"homeMl":"33-26","homeMlPct":0.559,"favAts":"17-13","dogAts":"19-8","ou":"34-25","overPct":0.576}},"CAR @ MIN":{"key":"CAR @ MIN","week":13,"date":"2026-12-06","away":"CAR","home":"MIN","awayNick":"Panthers","homeNick":"Vikings","awayLogo":"/img/nfl/CAR.png","homeLogo":"/img/nfl/MIN.png","href":"/nfl/matchups/panthers-vs-vikings/","align":"neutral","market":{"home_spread":-6.5,"total":44.5,"away_ml":239,"home_ml":-293},"leo":{"team":"MIN","side":"home","prob":0.507,"projTotal":46.9},"ref":{"name":"Ron Torbert","href":"/nfl/referees/ron-torbert/","n":60,"lean":"neutral","ouLean":"neutral","homeAts":"26-34","homeAtsPct":0.433,"homeAtsU":-10.36,"homeMl":"31-28-1","homeMlPct":0.525,"favAts":"19-20","dogAts":"7-14","ou":"30-30","overPct":0.5}},"BUF @ NE":{"key":"BUF @ NE","week":13,"date":"2026-12-06","away":"BUF","home":"NE","awayNick":"Bills","homeNick":"Patriots","awayLogo":"/img/nfl/BUF.png","homeLogo":"/img/nfl/NE.png","href":"/nfl/matchups/bills-vs-patriots/","align":"headwind","market":{"home_spread":8.5,"total":44.5,"away_ml":-460,"home_ml":357},"leo":{"team":"BUF","side":"away","prob":0.664,"projTotal":45.9},"ref":{"name":"Alan Eck","href":"/nfl/referees/alan-eck/","n":60,"lean":"home_ats","ouLean":"neutral","homeAts":"35-25","homeAtsPct":0.583,"homeAtsU":6.82,"homeMl":"41-19","homeMlPct":0.683,"favAts":"30-14","dogAts":"5-11","ou":"28-32","overPct":0.467}},"HOU @ PIT":{"key":"HOU @ PIT","week":13,"date":"2026-12-06","away":"HOU","home":"PIT","awayNick":"Texans","homeNick":"Steelers","awayLogo":"/img/nfl/HOU.png","homeLogo":"/img/nfl/PIT.png","href":"/nfl/matchups/steelers-vs-texans/","align":"headwind","market":{"home_spread":2.5,"total":36.5,"away_ml":-131,"home_ml":111},"leo":{"team":"PIT","side":"home","prob":0.5,"projTotal":43.2},"ref":{"name":"Scott Novak","href":"/nfl/referees/scott-novak/","n":59,"lean":"neutral","ouLean":"neutral","homeAts":"29-28-2","homeAtsPct":0.509,"homeAtsU":-1.64,"homeMl":"32-27","homeMlPct":0.542,"favAts":"18-16","dogAts":"11-12","ou":"31-28","overPct":0.525}},"DAL @ SEA":{"key":"DAL @ SEA","week":13,"date":"2026-12-07","away":"DAL","home":"SEA","awayNick":"Cowboys","homeNick":"Seahawks","awayLogo":"/img/nfl/DAL.png","homeLogo":"/img/nfl/SEA.png","href":"/nfl/matchups/cowboys-vs-seahawks/","align":"neutral","market":{"home_spread":-6,"total":51.5,"away_ml":224,"home_ml":-273},"leo":{"team":"DAL","side":"away","prob":0.589,"projTotal":48.8},"ref":{"name":"Brad Rogers","href":"/nfl/referees/brad-rogers/","n":60,"lean":"neutral","ouLean":"neutral","homeAts":"32-26-2","homeAtsPct":0.552,"homeAtsU":3.09,"homeMl":"38-22","homeMlPct":0.633,"favAts":"25-20","dogAts":"7-6","ou":"27-33","overPct":0.45}}};
   const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
   const uFmt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "u";
+  const spFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Number(v);
+  const mlFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Math.round(Number(v));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const gaBox = document.getElementById("game-analysis");
+  const gameFltEl = document.getElementById("game-flt");
   const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
   const qEl = document.getElementById("ref-q");
   if (!tbody) return;
-  let mode = "all", flt = "all", sk = "atspct", asc = false;
+  let mode = "all", flt = "all", gameKey = "", sk = "atspct", asc = false;
+
+  function renderGameAnalysis(gk) {
+    if (!gaBox) return;
+    const g = gk ? GAMES[gk] : null;
+    if (!g) { gaBox.classList.add("hidden"); gaBox.innerHTML = ""; return; }
+    const r = g.ref || {};
+    const mkt = g.market || {};
+    const leo = g.leo || null;
+    const hSp = mkt.home_spread != null ? Number(mkt.home_spread) : null;
+    const aSp = hSp != null ? -hSp : null;
+    const tot = mkt.total != null ? Number(mkt.total) : null;
+    const hMl = mkt.home_ml != null ? Number(mkt.home_ml) : null;
+    const aMl = mkt.away_ml != null ? Number(mkt.away_ml) : null;
+
+    let spScore = 0, ouScore = 0;
+    const spReasons = [], ouReasons = [];
+    if (r.lean === "home_ats") { spScore += 2.4; spReasons.push(r.name + " Home ATS lean (" + r.homeAts + ", " + pct(r.homeAtsPct) + ")"); }
+    else if (r.lean === "road_ats") { spScore -= 2.4; spReasons.push(r.name + " Road ATS lean (" + r.homeAts + " home, " + pct(r.homeAtsPct) + ")"); }
+    else if (r.homeAtsPct != null && r.homeAtsPct >= 0.54) { spScore += 0.9; spReasons.push(r.name + " mild home lean (" + r.homeAts + ")"); }
+    else if (r.homeAtsPct != null && r.homeAtsPct <= 0.46) { spScore -= 0.9; spReasons.push(r.name + " mild road lean (" + r.homeAts + " home)"); }
+
+    if (r.ouLean === "over") { ouScore += 2.2; ouReasons.push(r.name + " Over lean (" + r.ou + ", " + pct(r.overPct) + ")"); }
+    else if (r.ouLean === "under") { ouScore -= 2.2; ouReasons.push(r.name + " Under lean (" + r.ou + ", " + pct(r.overPct) + ")"); }
+
+    if (leo && leo.prob >= 0.56) {
+      if (leo.side === "home") { spScore += 1.1; spReasons.push("Leo backs " + g.homeNick + " (" + Math.round(leo.prob * 100) + "%)"); }
+      else { spScore -= 1.1; spReasons.push("Leo backs " + g.awayNick + " (" + Math.round(leo.prob * 100) + "%)"); }
+    }
+    if (leo && leo.projTotal != null && tot != null) {
+      const diff = leo.projTotal - tot;
+      if (diff >= 2.5) { ouScore += 1.0; ouReasons.push("Leo projects " + leo.projTotal.toFixed(1) + " vs " + tot + " line"); }
+      else if (diff <= -2.5) { ouScore -= 1.0; ouReasons.push("Leo projects " + leo.projTotal.toFixed(1) + " vs " + tot + " line"); }
+    }
+
+    let spTitle = "Pass / Neutral", spSub = "Crew ATS profile is balanced (" + (r.homeAts || "—") + ").", spStrong = false, spSide = null;
+    if (spScore >= 1.5) {
+      spSide = "home"; spStrong = true;
+      spTitle = g.homeNick + (hSp != null ? " " + spFmt(hSp) : " ATS");
+      spSub = spReasons.join(" · ");
+    } else if (spScore <= -1.5) {
+      spSide = "away"; spStrong = true;
+      spTitle = g.awayNick + (aSp != null ? " " + spFmt(aSp) : " ATS");
+      spSub = spReasons.join(" · ");
+    }
+
+    let ouTitle = "Pass / Neutral", ouSub = "No strong crew O/U tilt (" + (r.ou || "—") + ").", ouStrong = false;
+    if (ouScore >= 1.6) {
+      ouStrong = true;
+      ouTitle = "OVER " + (tot != null ? tot : "Total");
+      ouSub = ouReasons.join(" · ");
+    } else if (ouScore <= -1.6) {
+      ouStrong = true;
+      ouTitle = "UNDER " + (tot != null ? tot : "Total");
+      ouSub = ouReasons.join(" · ");
+    }
+
+    let mlTitle = "Pass / Spread Preferred", mlSub = "Use the spread unless Leo has a clear ML edge with no crew headwind.", mlStrong = false;
+    if (leo) {
+      const leoMl = leo.side === "home" ? hMl : aMl;
+      const leoNick = leo.side === "home" ? g.homeNick : g.awayNick;
+      const agrees = spSide === leo.side;
+      const opposes = (spSide && spSide !== leo.side) || g.align === "headwind";
+      if (opposes) {
+        mlTitle = "Pass ML (Crew Headwind)";
+        mlSub = "Leo leans " + leoNick + " (" + Math.round(leo.prob * 100) + "%), but " + r.name + " historically leans the other side.";
+      } else if (leoMl != null && leoMl > 0 && leo.prob >= 0.52 && agrees) {
+        mlStrong = true;
+        mlTitle = leoNick + " ML " + mlFmt(leoMl);
+        mlSub = "Underdog ML value with Leo (" + Math.round(leo.prob * 100) + "%) plus crew tailwind.";
+      } else if (leoMl != null && leoMl >= -230 && leo.prob >= 0.60) {
+        mlStrong = true;
+        mlTitle = leoNick + " ML " + mlFmt(leoMl);
+        mlSub = "Leo " + Math.round(leo.prob * 100) + "% win chance with " + (agrees ? "crew tailwind" : "neutral crew") + ".";
+      } else {
+        mlSub = "Leo has " + leoNick + " (" + Math.round(leo.prob * 100) + "%)" + (leoMl != null ? " at " + mlFmt(leoMl) : "") + "; spread gives better protection.";
+      }
+    }
+
+    const picks = [];
+    if (spStrong) picks.push("<b>" + esc(spTitle) + "</b>");
+    if (ouStrong) picks.push("<b>" + esc(ouTitle) + "</b>");
+    if (mlStrong) picks.push("<b>" + esc(mlTitle) + "</b>");
+    const verdict = picks.length
+      ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> With " + esc(r.name) + " (" + esc(r.homeAts || "—") + " Home ATS, " + esc(r.ou || "—") + " O/U), the strongest angles are " + picks.join(" and ") + "."
+      : "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> " + esc(r.name) + " grades neutral across ATS and totals, so stick strictly to Leo&rsquo;s matchup edge.";
+
+    const lineChips = [
+      hSp != null ? '<span class="ga-chip">Spread <b>' + esc(g.home) + ' ' + spFmt(hSp) + '</b></span>' : "",
+      tot != null ? '<span class="ga-chip">Total <b>O/U ' + tot + '</b></span>' : "",
+      aMl != null ? '<span class="ga-chip">' + esc(g.away) + ' ML <b>' + mlFmt(aMl) + '</b></span>' : "",
+      hMl != null ? '<span class="ga-chip">' + esc(g.home) + ' ML <b>' + mlFmt(hMl) + '</b></span>' : "",
+      leo ? '<span class="ga-chip">Leo <b>' + esc(leo.team) + ' ' + Math.round(leo.prob * 100) + '%</b></span>' : "",
+      r.name ? '<span class="ga-chip">Ref <b>' + esc(r.name) + '</b></span>' : ""
+    ].filter(Boolean).join("");
+
+    gaBox.classList.remove("hidden");
+    gaBox.innerHTML =
+      '<div class="ga-head">' +
+        '<div><div class="ga-eyebrow">Filtered Game Crew Betting Analysis &middot; Week ' + esc(g.week) + ' &middot; ' + esc(g.date) + '</div>' +
+        '<div class="ga-title"><img src="' + esc(g.awayLogo) + '" alt=""><span>' + esc(g.awayNick) + ' @ ' + esc(g.homeNick) + '</span><img src="' + esc(g.homeLogo) + '" alt=""></div></div>' +
+        '<div class="ga-actions"><a class="ga-btn gold" href="' + esc(g.href) + '">Full Matchup Page &rarr;</a><button type="button" class="ga-btn" id="ga-clear">Clear Filter &times;</button></div>' +
+      '</div>' +
+      (lineChips ? '<div class="ga-lines">' + lineChips + '</div>' : '') +
+      '<div class="ga-grid">' +
+        '<div class="ga-play' + (spStrong ? ' strong' : '') + '"><div class="ga-play-k">Spread Read</div><div class="ga-play-v">' + esc(spTitle) + '</div><div class="ga-play-s">' + esc(spSub) + '</div></div>' +
+        '<div class="ga-play' + (ouStrong ? ' strong' : '') + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div></div>' +
+        '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Moneyline Read</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
+      '</div>' +
+      '<div class="ga-verdict">' + verdict + '</div>';
+
+    const clr = document.getElementById("ga-clear");
+    if (clr) clr.addEventListener("click", () => selectGame("", false));
+  }
+
+  function selectGame(gk, scrollToPanel) {
+    gameKey = gk || "";
+    if (gameFltEl) gameFltEl.value = gameKey;
+    if (gameKey) {
+      flt = "all";
+      document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.toggle("active", x.dataset.rf === "all"));
+      if (qEl) qEl.value = "";
+    }
+    renderGameAnalysis(gameKey);
+    renderTable();
+    if (scrollToPanel && gaBox && gameKey) gaBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const mbar = p => {
     if (p == null) return "";
     const w = Math.max(8, Math.min(100, Math.round(p * 100)));
@@ -585,6 +761,7 @@ renderNav("/nfl/referees/"); renderFooter();
     for (const row of DATA) {
       const v = row.views[mode];
       if (!v || !v.n) continue;
+      if (gameKey && row.gameKey !== gameKey) continue;
       if (flt === "assigned" && !row.assigned) continue;
       if (flt === "home_ats" && v.lean !== "home_ats") continue;
       if (flt === "road_ats" && v.lean !== "road_ats") continue;
@@ -611,7 +788,7 @@ renderNav("/nfl/referees/"); renderFooter();
       const atsCls = v.homeAtsPct >= 0.56 ? "pos" : v.homeAtsPct <= 0.44 ? "neg" : "";
       const ouCls = v.overPct >= 0.56 ? "pos" : v.overPct <= 0.44 ? "neg" : "";
       const uCls = v.homeAtsU > 0 ? "pos" : v.homeAtsU < 0 ? "neg" : "";
-      const wkCell = row.wkText ? '<a href="' + esc(row.wkHref) + '">' + esc(row.wkText) + '</a>' : '<span class="dim">—</span>';
+      const wkCell = row.wkText ? '<a href="#leaderboard" data-pick-game="' + esc(row.gameKey) + '" style="color:var(--accent2);font-weight:700">' + esc(row.wkText) + '</a>' : '<span class="dim">—</span>';
       return '<tr>' +
         '<td><a href="' + esc(row.href) + '" style="color:var(--accent2);font-weight:800">' + esc(row.name) + '</a></td>' +
         '<td class="num">' + v.n + '</td>' +
@@ -625,6 +802,13 @@ renderNav("/nfl/referees/"); renderFooter();
       '</tr>';
     }).join("") || '<tr><td colspan="9" style="text-align:center;padding:18px;color:var(--text-dim)">No crews match this filter.</td></tr>';
   }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-pick-game]");
+    if (!btn) return;
+    e.preventDefault();
+    selectGame(btn.dataset.pickGame, true);
+  });
+  if (gameFltEl) gameFltEl.addEventListener("change", () => selectGame(gameFltEl.value, false));
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".mode-btn[data-mode]").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); mode = b.dataset.mode; renderTable();

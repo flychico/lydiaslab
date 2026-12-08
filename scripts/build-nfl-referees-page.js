@@ -138,7 +138,31 @@ const SHARED_CSS = `
 .ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
-.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.ref-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ref-select{border:1.5px solid var(--accent2);background:var(--bg);color:var(--accent2);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:190px;}
+.ga-box{background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow-sm);}
+.ga-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px;}
+.ga-title{display:flex;align-items:center;gap:8px;font-family:"EB Garamond",Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;}
+.ga-title img{width:24px;height:24px;object-fit:contain;}
+.ga-eyebrow{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:2px;}
+.ga-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.ga-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:6px 11px;font-size:.76rem;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit;}
+.ga-btn.gold{background:#C9A84C;color:#141D29;border-color:#C9A84C;}
+.ga-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 13px;}
+.ga-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:4px 10px;font-size:.76rem;font-weight:700;color:#F5F0E8;}
+.ga-chip b{color:#E4C878;}
+.ga-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 13px;}
+@media(max-width:760px){.ga-grid{grid-template-columns:1fr;}}
+.ga-play{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 13px;text-align:center;}
+.ga-play.strong{background:rgba(201,168,76,.16);border-color:#C9A84C;}
+.ga-play-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;}
+.ga-play-v{font-size:1.08rem;font-weight:900;color:#fff;margin:4px 0 3px;}
+.ga-play-s{font-size:.76rem;color:rgba(245,240,232,.84);line-height:1.4;}
+.ga-verdict{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.45);border-radius:11px;padding:10px 13px;font-size:.84rem;color:#fff;line-height:1.48;}
+.ga-verdict b{color:#E4C878;}
+.ac-analyze{margin-top:4px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);border-radius:8px;padding:5px 10px;font-size:.73rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ac-analyze:hover{background:var(--accent2);color:#fff;}
 .tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
 table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
@@ -225,6 +249,7 @@ function build() {
         const align = g.calls && g.calls.spread && g.calls.spread.ref_alignment ? g.calls.spread.ref_alignment : (g.calls && g.calls.ml && g.calls.ml.ref_alignment) || "neutral";
         const day = new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
         const href = pairHref(g.away, g.home);
+        const gk = `${g.away} @ ${g.home}`;
         const hSp = g.spread_line != null ? -Number(g.spread_line) : (g.market && g.market.home_spread != null ? Number(g.market.home_spread) : null);
         const tot = g.total_line != null ? g.total_line : (g.market && g.market.total != null ? g.market.total : null);
         const aMl = g.away_ml != null ? g.away_ml : (g.market && g.market.away_ml != null ? g.market.away_ml : null);
@@ -250,16 +275,72 @@ function build() {
             ? `Home ATS <b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)}) &middot; Home ML <b>${esc(r.homeMl)}</b> (${pct1(r.homeMlPct)}) &middot; O/U <b>${esc(r.ou)}</b>`
             : "Crew history pending"}</div>
           ${align !== "neutral" ? `<div class="ac-sig ${align}">Leo Spread/ML Gate: <b>${align === "tailwind" ? "TAILWIND" : "HEADWIND"}</b></div>` : ""}
+          <div><button type="button" class="ac-analyze" data-pick-game="${esc(gk)}">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div>`;
       }).join("")}</div>`
     : `<div class="card small dim" style="text-align:center">Week ${week || ""} referee assignments appear here as soon as the NFL posts official crews (typically Wednesday/Thursday).</div>`;
 
+  const gamesPayload = {};
+  for (const g of assignedGames) {
+    const key = `${g.away} @ ${g.home}`;
+    const r = rows.find(x => x.name === g.referee) || null;
+    const align = g.calls && g.calls.spread && g.calls.spread.ref_alignment ? g.calls.spread.ref_alignment : (g.calls && g.calls.ml && g.calls.ml.ref_alignment) || "neutral";
+    const hSp = g.spread_line != null ? -Number(g.spread_line) : (g.market && g.market.home_spread != null ? Number(g.market.home_spread) : null);
+    const tot = g.total_line != null ? Number(g.total_line) : (g.market && g.market.total != null ? Number(g.market.total) : null);
+    const aMl = g.away_ml != null ? Number(g.away_ml) : (g.market && g.market.away_ml != null ? Number(g.market.away_ml) : null);
+    const hMl = g.home_ml != null ? Number(g.home_ml) : (g.market && g.market.home_ml != null ? Number(g.market.home_ml) : null);
+    const leoTeam = (g.calls && g.calls.ml && g.calls.ml.team) || g.pick || null;
+    const leoProb = (g.calls && g.calls.ml && g.calls.ml.prob != null) ? Number(g.calls.ml.prob) : (g.model_prob != null ? Number(g.model_prob) : null);
+    gamesPayload[key] = {
+      key,
+      week: week || "",
+      date: g.date || "",
+      away: g.away,
+      home: g.home,
+      awayNick: TEAMS.nick(g.away),
+      homeNick: TEAMS.nick(g.home),
+      awayLogo: `/img/nfl/${encodeURIComponent(g.away)}.png`,
+      homeLogo: `/img/nfl/${encodeURIComponent(g.home)}.png`,
+      href: pairHref(g.away, g.home),
+      align,
+      market: { home_spread: hSp, total: tot, away_ml: aMl, home_ml: hMl },
+      leo: leoTeam && leoProb != null ? {
+        team: leoTeam,
+        side: leoTeam === g.home ? "home" : "away",
+        prob: leoProb,
+        projTotal: g.proj_total != null ? Number(g.proj_total) : null
+      } : null,
+      ref: r ? {
+        name: r.name,
+        href: r.href,
+        n: r.n,
+        lean: r.lean,
+        ouLean: r.ouLean,
+        homeAts: r.homeAts,
+        homeAtsPct: r.homeAtsPct,
+        homeAtsU: r.homeAtsU,
+        homeMl: r.homeMl,
+        homeMlPct: r.homeMlPct,
+        favAts: r.favAts,
+        dogAts: r.dogAts,
+        ou: r.ou,
+        overPct: r.overPct
+      } : { name: g.referee, href: "", n: 0, lean: "neutral", ouLean: "neutral" }
+    };
+  }
+  const gameFilterOptions = assignedGames.map(g => {
+    const key = `${g.away} @ ${g.home}`;
+    return `<option value="${esc(key)}">${esc(TEAMS.nick(g.away))} @ ${esc(TEAMS.nick(g.home))} (${esc(key)})</option>`;
+  }).join("");
+
   const tablePayload = rows.map(r => {
     const assigned = assignedGames.find(g => g.referee === r.name);
+    const gk = assigned ? `${assigned.away} @ ${assigned.home}` : "";
     return {
       name: r.name,
       href: r.href,
       assigned: assigned ? 1 : 0,
+      gameKey: gk,
       wkText: assigned ? `${TEAMS.nick(assigned.away)} @ ${TEAMS.nick(assigned.home)}` : "",
       wkHref: assigned ? pairHref(assigned.away, assigned.home) : "",
       views: r.views
@@ -270,7 +351,8 @@ function build() {
     const atsCls = r.homeAtsPct >= 0.56 ? "pos" : r.homeAtsPct <= 0.44 ? "neg" : "";
     const ouCls = r.overPct >= 0.56 ? "pos" : r.overPct <= 0.44 ? "neg" : "";
     const assigned = assignedGames.find(g => g.referee === r.name);
-    const wkCell = assigned ? `<a href="${esc(pairHref(assigned.away, assigned.home))}">${esc(TEAMS.nick(assigned.away))} @ ${esc(TEAMS.nick(assigned.home))}</a>` : '<span class="dim">—</span>';
+    const gk = assigned ? `${assigned.away} @ ${assigned.home}` : "";
+    const wkCell = assigned ? `<a href="#leaderboard" data-pick-game="${esc(gk)}" style="color:var(--accent2);font-weight:700">${esc(TEAMS.nick(assigned.away))} @ ${esc(TEAMS.nick(assigned.home))}</a>` : '<span class="dim">—</span>';
     return `<tr>
       <td><a href="${esc(r.href)}" style="color:var(--accent2);font-weight:800">${esc(r.name)}</a></td>
       <td class="num">${r.n}</td>
@@ -363,7 +445,7 @@ ${GA_HEAD}
   <h2 class="sec-h"><span>${week ? `Week ${week}` : "This Week&rsquo;s"} Referee Crew Assignments</span><small><a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:var(--accent2);font-weight:700">Read 4-Season Walk-Forward Study &rarr;</a></small></h2>
   ${assignCards}
 
-  <h2 class="sec-h"><span>Full 2023 to 2026 NFL Referee Leaderboard</span><small>Toggle multi-season vs. 2026 current form</small></h2>
+  <h2 class="sec-h" id="leaderboard"><span>Full 2023 to 2026 NFL Referee Leaderboard</span><small>Filter by game to generate a Spread, ML &amp; Total crew betting read</small></h2>
   <div class="mode-bar" role="tablist" aria-label="NFL sample view switcher">
     <button type="button" class="mode-btn active" data-mode="all">Since 2023 (4 Seasons)</button>
     <button type="button" class="mode-btn" data-mode="cur">2026 Season Only</button>
@@ -378,8 +460,15 @@ ${GA_HEAD}
       <button type="button" class="ref-pill" data-rf="over">Over Lean</button>
       <button type="button" class="ref-pill" data-rf="under">Under Lean</button>
     </div>
-    <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NFL referee">
+    <div class="ref-controls">
+      <select id="game-flt" class="ref-select" aria-label="Filter by NFL game">
+        <option value="">All Games (${assignedGames.length} active)</option>
+        ${gameFilterOptions}
+      </select>
+      <input id="ref-q" class="ref-search" type="search" placeholder="Search referee name…" aria-label="Search NFL referee">
+    </div>
   </div>
+  <div id="game-analysis" class="hidden" aria-live="polite"></div>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl" id="ref-tbl">
       <thead><tr>
@@ -391,7 +480,7 @@ ${GA_HEAD}
         <th class="num hide-md">Home Fav / Dog ATS</th>
         <th class="num sortable" data-k="overpct" data-dir="desc">Over / Under</th>
         <th>Signal</th>
-        <th class="hide-sm">Wk ${week || ""} Game</th>
+        <th class="hide-sm">Game</th>
       </tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
@@ -407,13 +496,145 @@ ${GA_HEAD}
 renderNav("/nfl/referees/"); renderFooter();
 (function(){
   const DATA = ${JSON.stringify(tablePayload).replace(/</g, "\\u003c")};
+  const GAMES = ${JSON.stringify(gamesPayload).replace(/</g, "\\u003c")};
   const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
   const uFmt = v => v == null ? "—" : (v > 0 ? "+" : "") + Number(v).toFixed(2) + "u";
+  const spFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Number(v);
+  const mlFmt = v => v == null ? "—" : (Number(v) > 0 ? "+" : "") + Math.round(Number(v));
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const gaBox = document.getElementById("game-analysis");
+  const gameFltEl = document.getElementById("game-flt");
   const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
   const qEl = document.getElementById("ref-q");
   if (!tbody) return;
-  let mode = "all", flt = "all", sk = "atspct", asc = false;
+  let mode = "all", flt = "all", gameKey = "", sk = "atspct", asc = false;
+
+  function renderGameAnalysis(gk) {
+    if (!gaBox) return;
+    const g = gk ? GAMES[gk] : null;
+    if (!g) { gaBox.classList.add("hidden"); gaBox.innerHTML = ""; return; }
+    const r = g.ref || {};
+    const mkt = g.market || {};
+    const leo = g.leo || null;
+    const hSp = mkt.home_spread != null ? Number(mkt.home_spread) : null;
+    const aSp = hSp != null ? -hSp : null;
+    const tot = mkt.total != null ? Number(mkt.total) : null;
+    const hMl = mkt.home_ml != null ? Number(mkt.home_ml) : null;
+    const aMl = mkt.away_ml != null ? Number(mkt.away_ml) : null;
+
+    let spScore = 0, ouScore = 0;
+    const spReasons = [], ouReasons = [];
+    if (r.lean === "home_ats") { spScore += 2.4; spReasons.push(r.name + " Home ATS lean (" + r.homeAts + ", " + pct(r.homeAtsPct) + ")"); }
+    else if (r.lean === "road_ats") { spScore -= 2.4; spReasons.push(r.name + " Road ATS lean (" + r.homeAts + " home, " + pct(r.homeAtsPct) + ")"); }
+    else if (r.homeAtsPct != null && r.homeAtsPct >= 0.54) { spScore += 0.9; spReasons.push(r.name + " mild home lean (" + r.homeAts + ")"); }
+    else if (r.homeAtsPct != null && r.homeAtsPct <= 0.46) { spScore -= 0.9; spReasons.push(r.name + " mild road lean (" + r.homeAts + " home)"); }
+
+    if (r.ouLean === "over") { ouScore += 2.2; ouReasons.push(r.name + " Over lean (" + r.ou + ", " + pct(r.overPct) + ")"); }
+    else if (r.ouLean === "under") { ouScore -= 2.2; ouReasons.push(r.name + " Under lean (" + r.ou + ", " + pct(r.overPct) + ")"); }
+
+    if (leo && leo.prob >= 0.56) {
+      if (leo.side === "home") { spScore += 1.1; spReasons.push("Leo backs " + g.homeNick + " (" + Math.round(leo.prob * 100) + "%)"); }
+      else { spScore -= 1.1; spReasons.push("Leo backs " + g.awayNick + " (" + Math.round(leo.prob * 100) + "%)"); }
+    }
+    if (leo && leo.projTotal != null && tot != null) {
+      const diff = leo.projTotal - tot;
+      if (diff >= 2.5) { ouScore += 1.0; ouReasons.push("Leo projects " + leo.projTotal.toFixed(1) + " vs " + tot + " line"); }
+      else if (diff <= -2.5) { ouScore -= 1.0; ouReasons.push("Leo projects " + leo.projTotal.toFixed(1) + " vs " + tot + " line"); }
+    }
+
+    let spTitle = "Pass / Neutral", spSub = "Crew ATS profile is balanced (" + (r.homeAts || "—") + ").", spStrong = false, spSide = null;
+    if (spScore >= 1.5) {
+      spSide = "home"; spStrong = true;
+      spTitle = g.homeNick + (hSp != null ? " " + spFmt(hSp) : " ATS");
+      spSub = spReasons.join(" · ");
+    } else if (spScore <= -1.5) {
+      spSide = "away"; spStrong = true;
+      spTitle = g.awayNick + (aSp != null ? " " + spFmt(aSp) : " ATS");
+      spSub = spReasons.join(" · ");
+    }
+
+    let ouTitle = "Pass / Neutral", ouSub = "No strong crew O/U tilt (" + (r.ou || "—") + ").", ouStrong = false;
+    if (ouScore >= 1.6) {
+      ouStrong = true;
+      ouTitle = "OVER " + (tot != null ? tot : "Total");
+      ouSub = ouReasons.join(" · ");
+    } else if (ouScore <= -1.6) {
+      ouStrong = true;
+      ouTitle = "UNDER " + (tot != null ? tot : "Total");
+      ouSub = ouReasons.join(" · ");
+    }
+
+    let mlTitle = "Pass / Spread Preferred", mlSub = "Use the spread unless Leo has a clear ML edge with no crew headwind.", mlStrong = false;
+    if (leo) {
+      const leoMl = leo.side === "home" ? hMl : aMl;
+      const leoNick = leo.side === "home" ? g.homeNick : g.awayNick;
+      const agrees = spSide === leo.side;
+      const opposes = (spSide && spSide !== leo.side) || g.align === "headwind";
+      if (opposes) {
+        mlTitle = "Pass ML (Crew Headwind)";
+        mlSub = "Leo leans " + leoNick + " (" + Math.round(leo.prob * 100) + "%), but " + r.name + " historically leans the other side.";
+      } else if (leoMl != null && leoMl > 0 && leo.prob >= 0.52 && agrees) {
+        mlStrong = true;
+        mlTitle = leoNick + " ML " + mlFmt(leoMl);
+        mlSub = "Underdog ML value with Leo (" + Math.round(leo.prob * 100) + "%) plus crew tailwind.";
+      } else if (leoMl != null && leoMl >= -230 && leo.prob >= 0.60) {
+        mlStrong = true;
+        mlTitle = leoNick + " ML " + mlFmt(leoMl);
+        mlSub = "Leo " + Math.round(leo.prob * 100) + "% win chance with " + (agrees ? "crew tailwind" : "neutral crew") + ".";
+      } else {
+        mlSub = "Leo has " + leoNick + " (" + Math.round(leo.prob * 100) + "%)" + (leoMl != null ? " at " + mlFmt(leoMl) : "") + "; spread gives better protection.";
+      }
+    }
+
+    const picks = [];
+    if (spStrong) picks.push("<b>" + esc(spTitle) + "</b>");
+    if (ouStrong) picks.push("<b>" + esc(ouTitle) + "</b>");
+    if (mlStrong) picks.push("<b>" + esc(mlTitle) + "</b>");
+    const verdict = picks.length
+      ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> With " + esc(r.name) + " (" + esc(r.homeAts || "—") + " Home ATS, " + esc(r.ou || "—") + " O/U), the strongest angles are " + picks.join(" and ") + "."
+      : "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> " + esc(r.name) + " grades neutral across ATS and totals, so stick strictly to Leo&rsquo;s matchup edge.";
+
+    const lineChips = [
+      hSp != null ? '<span class="ga-chip">Spread <b>' + esc(g.home) + ' ' + spFmt(hSp) + '</b></span>' : "",
+      tot != null ? '<span class="ga-chip">Total <b>O/U ' + tot + '</b></span>' : "",
+      aMl != null ? '<span class="ga-chip">' + esc(g.away) + ' ML <b>' + mlFmt(aMl) + '</b></span>' : "",
+      hMl != null ? '<span class="ga-chip">' + esc(g.home) + ' ML <b>' + mlFmt(hMl) + '</b></span>' : "",
+      leo ? '<span class="ga-chip">Leo <b>' + esc(leo.team) + ' ' + Math.round(leo.prob * 100) + '%</b></span>' : "",
+      r.name ? '<span class="ga-chip">Ref <b>' + esc(r.name) + '</b></span>' : ""
+    ].filter(Boolean).join("");
+
+    gaBox.classList.remove("hidden");
+    gaBox.innerHTML =
+      '<div class="ga-head">' +
+        '<div><div class="ga-eyebrow">Filtered Game Crew Betting Analysis &middot; Week ' + esc(g.week) + ' &middot; ' + esc(g.date) + '</div>' +
+        '<div class="ga-title"><img src="' + esc(g.awayLogo) + '" alt=""><span>' + esc(g.awayNick) + ' @ ' + esc(g.homeNick) + '</span><img src="' + esc(g.homeLogo) + '" alt=""></div></div>' +
+        '<div class="ga-actions"><a class="ga-btn gold" href="' + esc(g.href) + '">Full Matchup Page &rarr;</a><button type="button" class="ga-btn" id="ga-clear">Clear Filter &times;</button></div>' +
+      '</div>' +
+      (lineChips ? '<div class="ga-lines">' + lineChips + '</div>' : '') +
+      '<div class="ga-grid">' +
+        '<div class="ga-play' + (spStrong ? ' strong' : '') + '"><div class="ga-play-k">Spread Read</div><div class="ga-play-v">' + esc(spTitle) + '</div><div class="ga-play-s">' + esc(spSub) + '</div></div>' +
+        '<div class="ga-play' + (ouStrong ? ' strong' : '') + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div></div>' +
+        '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Moneyline Read</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
+      '</div>' +
+      '<div class="ga-verdict">' + verdict + '</div>';
+
+    const clr = document.getElementById("ga-clear");
+    if (clr) clr.addEventListener("click", () => selectGame("", false));
+  }
+
+  function selectGame(gk, scrollToPanel) {
+    gameKey = gk || "";
+    if (gameFltEl) gameFltEl.value = gameKey;
+    if (gameKey) {
+      flt = "all";
+      document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.toggle("active", x.dataset.rf === "all"));
+      if (qEl) qEl.value = "";
+    }
+    renderGameAnalysis(gameKey);
+    renderTable();
+    if (scrollToPanel && gaBox && gameKey) gaBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const mbar = p => {
     if (p == null) return "";
     const w = Math.max(8, Math.min(100, Math.round(p * 100)));
@@ -429,6 +650,7 @@ renderNav("/nfl/referees/"); renderFooter();
     for (const row of DATA) {
       const v = row.views[mode];
       if (!v || !v.n) continue;
+      if (gameKey && row.gameKey !== gameKey) continue;
       if (flt === "assigned" && !row.assigned) continue;
       if (flt === "home_ats" && v.lean !== "home_ats") continue;
       if (flt === "road_ats" && v.lean !== "road_ats") continue;
@@ -455,7 +677,7 @@ renderNav("/nfl/referees/"); renderFooter();
       const atsCls = v.homeAtsPct >= 0.56 ? "pos" : v.homeAtsPct <= 0.44 ? "neg" : "";
       const ouCls = v.overPct >= 0.56 ? "pos" : v.overPct <= 0.44 ? "neg" : "";
       const uCls = v.homeAtsU > 0 ? "pos" : v.homeAtsU < 0 ? "neg" : "";
-      const wkCell = row.wkText ? '<a href="' + esc(row.wkHref) + '">' + esc(row.wkText) + '</a>' : '<span class="dim">—</span>';
+      const wkCell = row.wkText ? '<a href="#leaderboard" data-pick-game="' + esc(row.gameKey) + '" style="color:var(--accent2);font-weight:700">' + esc(row.wkText) + '</a>' : '<span class="dim">—</span>';
       return '<tr>' +
         '<td><a href="' + esc(row.href) + '" style="color:var(--accent2);font-weight:800">' + esc(row.name) + '</a></td>' +
         '<td class="num">' + v.n + '</td>' +
@@ -469,6 +691,13 @@ renderNav("/nfl/referees/"); renderFooter();
       '</tr>';
     }).join("") || '<tr><td colspan="9" style="text-align:center;padding:18px;color:var(--text-dim)">No crews match this filter.</td></tr>';
   }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-pick-game]");
+    if (!btn) return;
+    e.preventDefault();
+    selectGame(btn.dataset.pickGame, true);
+  });
+  if (gameFltEl) gameFltEl.addEventListener("change", () => selectGame(gameFltEl.value, false));
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".mode-btn[data-mode]").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); mode = b.dataset.mode; renderTable();

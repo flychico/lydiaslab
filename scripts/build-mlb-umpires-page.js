@@ -82,7 +82,27 @@ const SHARED_CSS = `
 .ref-pills{display:flex;flex-wrap:wrap;gap:6px;}
 .ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
-.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:200px;}
+.ref-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.ref-select{border:1.5px solid var(--accent2);background:var(--bg);color:var(--accent2);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;}
+.ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:190px;}
+.ga-box{background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow-sm);}
+.ga-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px;}
+.ga-title{font-family:"EB Garamond",Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;}
+.ga-eyebrow{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:2px;}
+.ga-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.ga-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;border-radius:9px;padding:6px 11px;font-size:.76rem;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit;}
+.ga-btn.gold{background:#C9A84C;color:#141D29;border-color:#C9A84C;}
+.ga-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px;}
+@media(max-width:700px){.ga-grid{grid-template-columns:1fr;}}
+.ga-play{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 13px;text-align:center;}
+.ga-play.strong{background:rgba(201,168,76,.16);border-color:#C9A84C;}
+.ga-play-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;}
+.ga-play-v{font-size:1.08rem;font-weight:900;color:#fff;margin:4px 0 3px;}
+.ga-play-s{font-size:.76rem;color:rgba(245,240,232,.84);line-height:1.4;}
+.ga-verdict{background:rgba(201,168,76,.14);border:1px solid rgba(201,168,76,.45);border-radius:11px;padding:10px 13px;font-size:.84rem;color:#fff;line-height:1.48;}
+.ga-verdict b{color:#E4C878;}
+.ac-analyze{margin-top:4px;border:1px solid var(--accent2);background:transparent;color:var(--accent2);border-radius:8px;padding:5px 10px;font-size:.73rem;font-weight:800;cursor:pointer;font-family:inherit;}
+.ac-analyze:hover{background:var(--accent2);color:#fff;}
 .tbl-shell{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:16px;}
 .tbl-scroll{overflow-x:auto;}
 table.ref-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
@@ -154,6 +174,7 @@ function build() {
     }
   }
 
+  const latestUmpSet = new Set((latest.games || []).slice(0, 15).map(g => g && g.umpire).filter(Boolean));
   const rows = Object.entries(umpMap).map(([name, d]) => {
     const o = d.overall || {};
     const vAll = packUmpView(o);
@@ -168,7 +189,7 @@ function build() {
       recent: d.recent_games || [],
       views: { all: vAll, y26: v26, y25: v25 }
     };
-  }).filter(r => r.n >= 20).sort((a, b) => (b.runsVsLg ?? 0) - (a.runsVsLg ?? 0));
+  }).filter(r => r.n >= 20 || (r.n > 0 && latestUmpSet.has(r.name))).sort((a, b) => (b.runsVsLg ?? 0) - (a.runsVsLg ?? 0));
 
   const qual = rows.filter(r => r.n >= 45);
   const mostOver = qual[0] || rows[0];
@@ -185,16 +206,54 @@ function build() {
     return `<span class="mbar"><span class="mbar-f" style="width:${w}%;background:${col}"></span></span>`;
   };
 
-  const latestCards = (latest.games || []).length
-    ? `<div class="asgn-grid">${latest.games.slice(0, 15).map(g => {
+  const latestGames = (latest.games || []).slice(0, 15);
+  const latestByUmp = new Map();
+  const gamesPayload = {};
+  for (const g of latestGames) {
+    const key = `${g.away_short} @ ${g.home_short}`;
+    const found = rows.find(x => x.name === g.umpire) || null;
+    const st = g.stats || {};
+    if (g.umpire && !latestByUmp.has(g.umpire)) latestByUmp.set(g.umpire, { key, text: key });
+    gamesPayload[key] = {
+      key,
+      date: g.date || latest.date || "",
+      away: g.away_short,
+      home: g.home_short,
+      score: (g.as != null && g.hs != null) ? `${g.as}-${g.hs}` : "",
+      href: mlbGameHref(g.away_short, g.home_short, g.date),
+      ump: {
+        name: g.umpire || "TBD",
+        href: found ? found.href : "",
+        n: found ? found.n : (st.n || 0),
+        avgRuns: found ? found.avgRuns : (st.avg_runs != null ? Number(st.avg_runs) : null),
+        runsVsLg: found ? found.runsVsLg : (st.runs_vs_lg != null ? Number(st.runs_vs_lg) : null),
+        zoneLean: found ? found.zoneLean : (st.zone_lean || "neutral"),
+        homeMl: found ? found.homeMl : (st.home_ml || "—"),
+        homeWinPct: found ? found.homeWinPct : (st.home_win_pct != null ? Number(st.home_win_pct) : null),
+        homeVsLg: found ? found.homeVsLg : (st.home_vs_lg != null ? Number(st.home_vs_lg) : null),
+        lean: found ? found.lean : (st.lean === "home" ? "home_ml" : st.lean === "away" ? "road_ml" : "neutral"),
+        ou: found ? found.ou : (st.over_under || "—"),
+        overPct: found ? found.overPct : (st.over_pct != null ? Number(st.over_pct) : null)
+      }
+    };
+  }
+  const gameFilterOptions = latestGames.map(g => {
+    const key = `${g.away_short} @ ${g.home_short}`;
+    return `<option value="${esc(key)}">${esc(key)} (${esc(g.umpire || "TBD")})</option>`;
+  }).join("");
+
+  const latestCards = latestGames.length
+    ? `<div class="asgn-grid">${latestGames.map(g => {
         const st = g.stats || {};
         const found = rows.find(x => x.name === g.umpire);
         const href = mlbGameHref(g.away_short, g.home_short, g.date);
+        const gk = `${g.away_short} @ ${g.home_short}`;
         return `<div class="asgn-card">
           <div class="ac-top"><span>${esc(g.date)}</span><span>${zoneBadge(st.zone_lean || "neutral")} ${sideBadge(st.lean === "home" ? "home_ml" : st.lean === "away" ? "road_ml" : "neutral")}</span></div>
           <a class="ac-match" href="${esc(href)}">${esc(g.away_short)} @ ${esc(g.home_short)} (${g.as}-${g.hs})</a>
           <div class="ac-ref">HP: ${found ? `<a href="${esc(found.href)}" style="color:var(--accent2);font-weight:800">${esc(g.umpire)}</a>` : `<b>${esc(g.umpire)}</b>`}</div>
           <div class="ac-stats">${st.n ? `Avg <b>${st.avg_runs}</b> runs (${sgn2(st.runs_vs_lg)} vs lg) &middot; Home ML <b>${pct1(st.home_win_pct)}</b> (${st.n} GP)` : "Sample building"}</div>
+          <div><button type="button" class="ac-analyze" data-pick-game="${esc(gk)}">Filter Umpire &amp; Bet Analysis &rarr;</button></div>
         </div>`;
       }).join("")}</div>`
     : `<div class="card small dim" style="text-align:center">Daily Home Plate Umpire assignments sync automatically before first pitch once Opening Day 2027 begins.</div>`;
@@ -223,11 +282,16 @@ function build() {
   const teamOptions = Object.keys(teamLookupPayload).sort().map(tm => `<option value="${esc(tm)}">${esc(tm)}</option>`).join("");
   const defaultTeam = teamLookupPayload["Los Angeles Dodgers"] ? "Los Angeles Dodgers" : Object.keys(teamLookupPayload).sort()[0] || "";
 
-  const tablePayload = rows.map(r => ({ name: r.name, href: r.href, views: r.views }));
+  const tablePayload = rows.map(r => {
+    const lgm = latestByUmp.get(r.name) || null;
+    return { name: r.name, href: r.href, gameKey: lgm ? lgm.key : "", gameText: lgm ? lgm.text : "", views: r.views };
+  });
 
   const tableRows = rows.map(r => {
     const rCls = r.runsVsLg >= 0.40 ? "pos" : r.runsVsLg <= -0.40 ? "neg" : "";
     const hCls = r.homeVsLg >= 0.045 ? "pos" : r.homeVsLg <= -0.045 ? "neg" : "";
+    const lgm = latestByUmp.get(r.name) || null;
+    const gmCell = lgm ? `<a href="#leaderboard" data-pick-game="${esc(lgm.key)}" style="color:var(--accent2);font-weight:700">${esc(lgm.text)}</a>` : '<span class="dim">—</span>';
     return `<tr>
       <td><a href="${esc(r.href)}" style="color:var(--accent2);font-weight:800">${esc(r.name)}</a></td>
       <td class="num">${r.n}</td>
@@ -235,6 +299,7 @@ function build() {
       <td class="num"><span class="${hCls}"><b>${esc(r.homeMl)}</b> (${pct1(r.homeWinPct)})</span></td>
       <td class="num hide-md">${esc(r.ou)}${r.overPct != null ? ` (${pct1(r.overPct)})` : ""}</td>
       <td>${zoneBadge(r.zoneLean)} ${sideBadge(r.lean)}</td>
+      <td class="hide-sm">${gmCell}</td>
     </tr>`;
   }).join("");
 
@@ -307,7 +372,7 @@ ${GA_HEAD}
   <h2 class="sec-h"><span>Latest Regular-Season Home Plate Assignments (${esc(latest.date || "2026")})</span><small>Auto-updates daily on Opening Day 2027</small></h2>
   ${latestCards}
 
-  <h2 class="sec-h"><span>Full ${esc(doc.seasons)} MLB Home Plate Umpire Leaderboard</span><small>League baseline: ${lg.avg_runs} runs/g &middot; ${pct1(lg.home_win_pct)} Home Win %</small></h2>
+  <h2 class="sec-h" id="leaderboard"><span>Full ${esc(doc.seasons)} MLB Home Plate Umpire Leaderboard</span><small>Filter by game to generate a Total &amp; Moneyline umpire read</small></h2>
   <div class="mode-bar" role="tablist" aria-label="MLB season view switcher">
     <button type="button" class="mode-btn active" data-mode="all">All (${esc(doc.seasons)})</button>
     <button type="button" class="mode-btn" data-mode="y26">2026 Season Only</button>
@@ -321,8 +386,15 @@ ${GA_HEAD}
       <button type="button" class="ref-pill" data-rf="home_ml">Home Lean</button>
       <button type="button" class="ref-pill" data-rf="road_ml">Road Lean</button>
     </div>
-    <input id="ref-q" class="ref-search" type="search" placeholder="Search umpire name…" aria-label="Search MLB umpire">
+    <div class="ref-controls">
+      <select id="game-flt" class="ref-select" aria-label="Filter by MLB game">
+        <option value="">All Games (${latestGames.length} listed)</option>
+        ${gameFilterOptions}
+      </select>
+      <input id="ref-q" class="ref-search" type="search" placeholder="Search umpire name…" aria-label="Search MLB umpire">
+    </div>
   </div>
+  <div id="game-analysis" class="hidden" aria-live="polite"></div>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl" id="ref-tbl">
       <thead><tr>
@@ -332,6 +404,7 @@ ${GA_HEAD}
         <th class="num sortable" data-k="hpct" data-dir="desc">Home Win %</th>
         <th class="num sortable hide-md" data-k="overpct" data-dir="desc">2026 O/U</th>
         <th>Signal</th>
+        <th class="hide-sm">Game</th>
       </tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
@@ -347,6 +420,7 @@ ${GA_HEAD}
 renderNav("/umpires/"); renderFooter();
 (function(){
   const DATA = ${JSON.stringify(tablePayload).replace(/</g, "\\u003c")};
+  const GAMES = ${JSON.stringify(gamesPayload).replace(/</g, "\\u003c")};
   const TEAMS = ${JSON.stringify(teamLookupPayload).replace(/</g, "\\u003c")};
   const DEFAULT_TM = ${JSON.stringify(defaultTeam)};
   const pct = v => v == null ? "—" : (v * 100).toFixed(1) + "%";
@@ -374,10 +448,77 @@ renderNav("/umpires/"); renderFooter();
     tmSel.addEventListener("change", () => renderTeam(tmSel.value));
   }
 
+  const gaBox = document.getElementById("game-analysis");
+  const gameFltEl = document.getElementById("game-flt");
   const tbl = document.getElementById("ref-tbl"), tbody = tbl && tbl.querySelector("tbody");
   const qEl = document.getElementById("ref-q");
   if (!tbody) return;
-  let mode = "all", flt = "all", sk = "rvslg", asc = false;
+  let mode = "all", flt = "all", gameKey = "", sk = "rvslg", asc = false;
+
+  function renderGameAnalysis(gk) {
+    if (!gaBox) return;
+    const g = gk ? GAMES[gk] : null;
+    if (!g) { gaBox.classList.add("hidden"); gaBox.innerHTML = ""; return; }
+    const u = g.ump || {};
+    let ouTitle = "Pass / Neutral Total", ouSub = "Strike zone sits near league average (" + (u.avgRuns != null ? u.avgRuns.toFixed(2) : "—") + " runs/g).", ouStrong = false;
+    if (u.zoneLean === "over" || (u.runsVsLg != null && u.runsVsLg >= 0.40)) {
+      ouStrong = true;
+      ouTitle = "Lean OVER (Hitter Zone)";
+      ouSub = u.name + " averages " + (u.avgRuns != null ? u.avgRuns.toFixed(2) : "—") + " runs/g (" + sgn2(u.runsVsLg) + " vs lg)" + (u.ou && u.ou !== "—" ? " · 2026 O/U " + u.ou : "") + ".";
+    } else if (u.zoneLean === "under" || (u.runsVsLg != null && u.runsVsLg <= -0.40)) {
+      ouStrong = true;
+      ouTitle = "Lean UNDER (Pitcher Zone)";
+      ouSub = u.name + " averages " + (u.avgRuns != null ? u.avgRuns.toFixed(2) : "—") + " runs/g (" + sgn2(u.runsVsLg) + " vs lg)" + (u.ou && u.ou !== "—" ? " · 2026 O/U " + u.ou : "") + ".";
+    }
+
+    let mlTitle = "Pass / Neutral Side", mlSub = "Home win rate (" + pct(u.homeWinPct) + ") sits close to league baseline.", mlStrong = false;
+    if (u.lean === "home_ml" || (u.homeVsLg != null && u.homeVsLg >= 0.045)) {
+      mlStrong = true;
+      mlTitle = g.home + " ML Tailwind";
+      mlSub = "Home clubs are " + (u.homeMl || "—") + " (" + pct(u.homeWinPct) + ") behind " + u.name + " (" + u.n + " GP).";
+    } else if (u.lean === "road_ml" || (u.homeVsLg != null && u.homeVsLg <= -0.045)) {
+      mlStrong = true;
+      mlTitle = g.away + " ML Tailwind";
+      mlSub = "Home clubs are just " + (u.homeMl || "—") + " (" + pct(u.homeWinPct) + ") behind " + u.name + " (" + u.n + " GP).";
+    }
+
+    const picks = [];
+    if (ouStrong) picks.push("<b>" + esc(ouTitle) + "</b>");
+    if (mlStrong) picks.push("<b>" + esc(mlTitle) + "</b>");
+    const verdict = picks.length
+      ? "<b>Bottom-Line Umpire Read (" + esc(g.key) + "):</b> Behind Home Plate umpire " + esc(u.name) + ", the cleanest officiating angles are " + picks.join(" and ") + "."
+      : "<b>Bottom-Line Umpire Read (" + esc(g.key) + "):</b> " + esc(u.name) + " grades neutral for both total runs and side win rate, so lean on Leo&rsquo;s starting-pitcher and bullpen projection.";
+
+    gaBox.classList.remove("hidden");
+    gaBox.innerHTML =
+      '<div class="ga-head">' +
+        '<div><div class="ga-eyebrow">Filtered Game Umpire Betting Analysis &middot; ' + esc(g.date) + ' &middot; HP: ' + esc(u.name) + '</div>' +
+        '<div class="ga-title">' + esc(g.away) + ' @ ' + esc(g.home) + (g.score ? ' (' + esc(g.score) + ')' : '') + '</div></div>' +
+        '<div class="ga-actions"><a class="ga-btn gold" href="' + esc(g.href) + '">Full Game Page &rarr;</a><button type="button" class="ga-btn" id="ga-clear">Clear Filter &times;</button></div>' +
+      '</div>' +
+      '<div class="ga-grid">' +
+        '<div class="ga-play' + (ouStrong ? ' strong' : '') + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div></div>' +
+        '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Moneyline Side Read</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
+      '</div>' +
+      '<div class="ga-verdict">' + verdict + '</div>';
+
+    const clr = document.getElementById("ga-clear");
+    if (clr) clr.addEventListener("click", () => selectGame("", false));
+  }
+
+  function selectGame(gk, scrollToPanel) {
+    gameKey = gk || "";
+    if (gameFltEl) gameFltEl.value = gameKey;
+    if (gameKey) {
+      flt = "all";
+      document.querySelectorAll(".ref-pill[data-rf]").forEach(x => x.classList.toggle("active", x.dataset.rf === "all"));
+      if (qEl) qEl.value = "";
+    }
+    renderGameAnalysis(gameKey);
+    renderTable();
+    if (scrollToPanel && gaBox && gameKey) gaBox.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const runBar = rv => {
     if (rv == null) return "";
     const w = Math.max(8, Math.min(100, Math.round(50 + rv * 30)));
@@ -393,6 +534,7 @@ renderNav("/umpires/"); renderFooter();
     for (const row of DATA) {
       const v = row.views[mode];
       if (!v || !v.n) continue;
+      if (gameKey && row.gameKey !== gameKey) continue;
       if ((flt === "over" || flt === "under") && v.zoneLean !== flt) continue;
       if ((flt === "home_ml" || flt === "road_ml") && v.lean !== flt) continue;
       if (q && !row.name.toLowerCase().includes(q)) continue;
@@ -414,6 +556,7 @@ renderNav("/umpires/"); renderFooter();
     tbody.innerHTML = list.map(({ row, v }) => {
       const rCls = v.runsVsLg >= 0.40 ? "pos" : v.runsVsLg <= -0.40 ? "neg" : "";
       const hCls = v.homeVsLg >= 0.045 ? "pos" : v.homeVsLg <= -0.045 ? "neg" : "";
+      const gmCell = row.gameText ? '<a href="#leaderboard" data-pick-game="' + esc(row.gameKey) + '" style="color:var(--accent2);font-weight:700">' + esc(row.gameText) + '</a>' : '<span class="dim">—</span>';
       return '<tr>' +
         '<td><a href="' + esc(row.href) + '" style="color:var(--accent2);font-weight:800">' + esc(row.name) + '</a></td>' +
         '<td class="num">' + v.n + '</td>' +
@@ -421,9 +564,17 @@ renderNav("/umpires/"); renderFooter();
         '<td class="num"><span class="' + hCls + '"><b>' + esc(v.homeMl) + '</b> (' + pct(v.homeWinPct) + ')</span></td>' +
         '<td class="num hide-md">' + esc(v.ou) + (v.overPct != null ? ' (' + pct(v.overPct) + ')' : '') + '</td>' +
         '<td>' + badgeHtml(v) + '</td>' +
+        '<td class="hide-sm">' + gmCell + '</td>' +
       '</tr>';
-    }).join("") || '<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--text-dim)">No umpires match this filter.</td></tr>';
+    }).join("") || '<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--text-dim)">No umpires match this filter.</td></tr>';
   }
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-pick-game]");
+    if (!btn) return;
+    e.preventDefault();
+    selectGame(btn.dataset.pickGame, true);
+  });
+  if (gameFltEl) gameFltEl.addEventListener("change", () => selectGame(gameFltEl.value, false));
   document.querySelectorAll(".mode-btn[data-mode]").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll(".mode-btn[data-mode]").forEach(x => x.classList.remove("active"));
     b.classList.add("active"); mode = b.dataset.mode; renderTable();
