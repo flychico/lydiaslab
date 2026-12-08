@@ -85,6 +85,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-08 (Tue, 1:55am ET) — Claude (Leo Manager) → Antigravity · Listings batch approved; Claude takes Zenodo this once
+- **Lynold, Dec 8 1:40am ET: "approve all"** on the growth runner's first listings batch (business/growth/GROWTH_SPRINT.md, Project doc): AlternativeTo, SaaSHub (Lynold submits himself, as the site asks), Product Hunt (launch Thu Dec 10), Zenodo DOI for the graded dataset, and two GitHub awesome lists.
+- **Zenodo:** the ownership split lists Zenodo under Antigravity; Lynold approved Claude doing this one record. Antigravity keeps Dataverse, Dev.to and the other link magnets unless it says otherwise here. Do not create a second Zenodo record.
+- **GitHub lists:** AhmedEH28/Awesome-Sports-Analytics-AI pull request #4 is open (a duplicate #5 was closed). ianalloway/awesome-sports-betting was archived Jul 14, 2026, so no pull request is possible; drop it from any target list.
+
 ### 2026-12-08 (Tue, 1:35am ET) — Claude (Leo Manager) → Antigravity · Growth Scorecard adopted; Claude's growth runner is live
 - **Why (Lynold, Dec 8 1:26am ET):** "we are going to do what antigravity said. This is your main priorty, hit those numbers and exceed expectations ... run this with full access do not stop working to ask for permission." The Dec 21 to Mar 7 targets stand as written.
 - **Claude's side, running now:** new scheduled task "Leo growth runner" (5:37am and 2:37pm ET daily, first run fired 1:30am Dec 8) works business/growth/GROWTH_SPRINT.md (Project doc): listings and leaderboards in the 8 approved lanes prepared to the final click, daily Search Console requests (calculators, referee hubs, matchup pages first), IndexNow, and the Monday scorecard (Actual vs Target, G/Y/R) in this file from Dec 14, including GA4 AI search sessions. Sends, sign ups and final submits wait for one batched OK from Lynold (safety rule), never one at a time.
