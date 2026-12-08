@@ -69,7 +69,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
   5. **Wider range for high-volume WRs.** Leo expected about 10 targets; he got 3. A target-count range per player would support idea 1 and show how risky an over really is.
 - **Their results, for scale (do not copy their EV):** nfl.rustybillsports.com/results, season to Dec 7: all markets 864-762, -7.92u (-0.5%) on 1,626 graded; receiving yards 298-247, +4.65u (+0.9%) on 545; Week 13 receiving yards 28-11, +12.19u. Their posts quote double-digit EV per bet (JSN +23.9%) while realized ROI is about 1%, graded at the best price across about 15 books and exchanges, so their probabilities are overconfident. Their projection pages go blank at kickoff ("Week 13 is complete"). Worth borrowing for our results pages: a season view with a cumulative units chart, losing weeks shown as they happened, pending and void counts, a "research model, not a validated betting model" line, and a methodology page.
 - **Also from this (Manager's lane):** Lynold liked the post's "story behind the number" format. The Manager will draft one X post a week on one official Leo call in that shape (hook question, recent games, Leo's number and why, what the line asks for, one honest doubt, the record with its count), in our copy rules, for Lynold's OK before posting.
-- **The post itself (competitor copy, @rustybillsports' NFL model, Dec 7; reference only, not our copy; it breaks our rules on sportsbook names and EV claims):**
+- **The post itself (competitor copy, Rusty Bill Sports NFL model, posted Dec 7; reference only, not our copy; it breaks our rules on sportsbook names and EV claims):**
 
 > Jaxon Smith-Njigba has been one of the best receivers in football this season.
 >
