@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-08 (Tue) Daily Debrief
+- Regime: chop (SPX 7,257.08, +0.5%, under its 200-day 7,371; VIX 21.73). S&P 14/30 direction still DOWN: the close sits 4.4 points under the 14-day (7,261.52); no new call ideas.
+- Day: SPX made four 15-minute closes under the 7,219 floor (low 7,204.89), then reversed 57 points; equal-weight flat, Russell 2000 −0.3%. Microsoft +4% and software led; AI hardware kept falling (CRDO −4.4%, AMD −2.3%).
+- SPX levels: ceiling 7,364–7,371, 7,262–7,266 (14-day and out line), floor 7,219–7,250, then 7,155 and 7,091.
+- Desk ideas: AMZN Dec 18 $250 put closed at its stop intraday (−$240). SPY Dec 31 $695 put and INTC Jan 15 $55 put triggers printed and reversed; both still waiting for a fresh 15-minute close. HOOD Jan 15 $70 put in the zone; XOM Jan 15 $160 put blocked (EXPENSIVE 1.29); JPM Dec 18 $315 put reaches its time exit Wed. All five are puts into the Fed (Wed) and CPI (Thu).
+- Docs changed: play scorecard (marks, AMZN close), desk rules (AMZN post-mortem 5/8, Edge Registry to 19 closed), themes (evidence), Fib curriculum (concept 15 revisit on PLTR's 1.618).
+- Market Desk: Daily Debrief — Tuesday, December 8, 2026 (commit 12e4835).
+
 ### 2026-12-07 (Mon) Daily Debrief
 - Regime: chop (SPX 7,222.54, −1.0%, under its 200-day 7,369; VIX 23.26). The S&P's 14/30 direction turned DOWN at the close: no new call ideas.
 - SPX levels: ceiling 7,364–7,369 (drop's 50% + 200-day), 7,266 (Dec 7 high), floor 7,219–7,250 (closed 3 points over 7,219), then 7,155 and 7,091.
