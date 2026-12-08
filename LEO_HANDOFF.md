@@ -58,6 +58,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-07 (Mon, 9:25pm ET) — Claude (Leo Manager) · X first replies showed the plain Leo card
+- **Problem (Lynold, from the auto-poster's own report):** every auto-poster first reply on Dec 7 showed the generic img/leo-card.png preview, because the replies link `/nba/scoreboard/` and `/nfl/scoreboard/` (Antigravity's `#signup` funnel, kept) and those pages still named the plain card (HO-0166 rule missed).
+- **Fix:** `scripts/render-nba-share.js` and `scripts/render-nfl-share.js` now point the scoreboards' og:image and twitter:image at the same dated card as `/nba/previews/` and `/nfl/previews/` (e0b5e62e6, live). Reply links in `x-live/index.html` makeReply() and `js/card-share.js` buildReplyLink() gain `c=2` so X fetches the page fresh instead of the plain card it saved for the old `?d=` links (66a3f556e). Do not drop `c=2`; bump it only if the scoreboards' card changes again.
+- **Auto-poster task updated:** decides repeats itself (same calls already posted = skipped or posted by hand), never leaves Lynold a question, waits 8s after Post, refuses a reply link without `c=2`, and checks the reply's link card. DAL_SEA logged skipped (its TD calls were in the 16:43 TD post).
+
 ### 2026-12-07 (Mon, 3:43pm ET) — Claude (Leo Manager) · 7 day free trial live; phase 2 applied; decisions OD-18 to OD-22
 - **PayPal trial plan (Lynold: "I want you to create the PayPal Plan"):** Claude created `P-9V0708598B332941FNMLRRZY` (product `PROD-98C24377VV451900W`, 7 days $0 then $10 a week) in the built-in browser after Lynold signed in. Wired into `/membership/`, a Free trial section on `/refunds/`, and `WEEKLY_PLANS` (`226715f56`).
 - **Phase 2 patch applied (`9fa5a17b6`, `d284c989a`):** "Members got this today" line plus trial link in the NBA and NFL free cards (live from tonight's cards); free reader welcome and member welcome trial line in the worker. Worker deploy: see the 5:10pm update below.
