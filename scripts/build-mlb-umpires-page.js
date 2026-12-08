@@ -83,7 +83,7 @@ const SHARED_CSS = `
 .ref-pill{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
 .ref-pill.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2);}
 .ref-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
-.ref-select{border:1.5px solid var(--accent2);background:var(--bg);color:var(--accent2);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;}
+.ref-select{width:auto;max-width:100%;border:1.5px solid var(--accent2);background:var(--bg);color:var(--accent2);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:800;font-family:inherit;cursor:pointer;}
 .ref-search{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 13px;font-size:.84rem;width:190px;}
 .ga-box{background:var(--accent2);color:#F5F0E8;border-top:3px solid var(--accent);border-radius:16px;padding:18px 20px;margin:0 0 14px;box-shadow:var(--shadow-sm);}
 .ga-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:12px;}
@@ -394,7 +394,7 @@ ${GA_HEAD}
       <input id="ref-q" class="ref-search" type="search" placeholder="Search umpire name…" aria-label="Search MLB umpire">
     </div>
   </div>
-  <div id="game-analysis" class="hidden" aria-live="polite"></div>
+  <div id="game-analysis" class="ga-box hidden" aria-live="polite"></div>
   <div class="tbl-shell"><div class="tbl-scroll">
     <table class="ref-tbl" id="ref-tbl">
       <thead><tr>
