@@ -612,7 +612,7 @@
             "total_td": 24,
             "scrim_td": 2,
             "epa": 72.8,
-            "leo_rating": 69.8
+            "leo_rating": 70
           },
           "rb1": {
             "name": "Bhayshul Tuten",
@@ -1138,11 +1138,11 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-08T02:41:35.810Z",
+      "captured_at": "2026-12-08T07:49:00.363Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "JAX",
-        "prob": 0.677,
+        "prob": 0.678,
         "market_prob": 0.7,
         "price": -268,
         "call": "leo_pick",
@@ -1150,17 +1150,21 @@
           "ml": {
             "call": null,
             "team": "JAX",
-            "prob": 0.677,
+            "prob": 0.678,
             "price": -268,
             "ref_alignment": "neutral",
             "pass": "JAX -268, too expensive (limit -230)",
             "short": "JAX -268, past -230"
           },
           "spread": {
-            "call": null,
+            "call": "JAX",
             "gap": 0.2,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "line": "-6.5",
+            "lineValue": 6.5,
+            "locked": true,
+            "lockedAt": "2026-12-08T07:48:52.616Z",
+            "ref_alignment": "neutral",
+            "label": "JAX -6.5"
           },
           "total": {
             "call": null,
@@ -1171,19 +1175,19 @@
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 0
+          "count": 1
         },
         "proj_total": 44.4,
         "total_line": 40.5,
         "total_side": null,
         "proj_spread": 6.7,
         "spread_line": 6.5,
-        "spread_side": null,
+        "spread_side": "JAX",
         "exp_margin": 6.7,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.677,
+            "home_prob": 0.678,
             "margin": 6.7
           },
           "elo": {
@@ -1206,10 +1210,10 @@
           "team": "PIT",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 141,
-          "rate": 7.6,
-          "volume": 19.3,
-          "adj": 0.998,
+          "projection": 202,
+          "rate": 7.7,
+          "volume": 26.5,
+          "adj": 0.9990000000000001,
           "games_played": 5
         },
         {
@@ -1217,9 +1221,9 @@
           "team": "PIT",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 62,
+          "projection": 52,
           "rate": 4.6,
-          "volume": 14.3,
+          "volume": 12.1,
           "adj": 0.93,
           "games_played": 12
         },
@@ -1228,9 +1232,9 @@
           "team": "PIT",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 33,
+          "projection": 27,
           "rate": 4.5,
-          "volume": 7.8,
+          "volume": 6.5,
           "adj": 0.93,
           "games_played": 9
         },
@@ -1242,7 +1246,7 @@
           "projection": 52,
           "rate": 7.3,
           "volume": 7,
-          "adj": 0.998,
+          "adj": 0.9990000000000001,
           "games_played": 12
         },
         {
@@ -1253,7 +1257,7 @@
           "projection": 35,
           "rate": 6.9,
           "volume": 5.1,
-          "adj": 0.998,
+          "adj": 0.9990000000000001,
           "games_played": 11
         },
         {
@@ -1264,7 +1268,7 @@
           "projection": 31,
           "rate": 8.5,
           "volume": 3.6,
-          "adj": 0.998,
+          "adj": 0.9990000000000001,
           "games_played": 8
         },
         {
@@ -1272,9 +1276,9 @@
           "team": "JAX",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 245,
-          "rate": 7.8,
-          "volume": 31.7,
+          "projection": 262,
+          "rate": 7.6,
+          "volume": 34.6,
           "adj": 1.015,
           "games_played": 12
         },
@@ -1283,9 +1287,9 @@
           "team": "JAX",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 27,
+          "projection": 31,
           "rate": 4.3,
-          "volume": 7,
+          "volume": 8.3,
           "adj": 0.884,
           "games_played": 12
         },
@@ -1294,9 +1298,9 @@
           "team": "JAX",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 15,
+          "projection": 21,
           "rate": 4.4,
-          "volume": 3.8,
+          "volume": 5.4,
           "adj": 0.884,
           "games_played": 11
         },
@@ -1305,9 +1309,9 @@
           "team": "JAX",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 53,
+          "projection": 49,
           "rate": 8,
-          "volume": 6.5,
+          "volume": 6,
           "adj": 1.015,
           "games_played": 12
         },
@@ -1316,9 +1320,9 @@
           "team": "JAX",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 27,
+          "projection": 25,
           "rate": 7.3,
-          "volume": 3.6,
+          "volume": 3.3,
           "adj": 1.015,
           "games_played": 11
         },
@@ -1327,9 +1331,9 @@
           "team": "JAX",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 25,
+          "projection": 23,
           "rate": 8,
-          "volume": 3.1,
+          "volume": 2.8,
           "adj": 1.015,
           "games_played": 12
         }
@@ -1387,7 +1391,7 @@
           "team": "PIT",
           "games": 12,
           "qb_rating": 46.5,
-          "off_rating": 48.1,
+          "off_rating": 48.2,
           "def_rating": 61.2,
           "overall": 54.7,
           "ints_thrown_pg": 0.58,
@@ -1408,17 +1412,17 @@
           "def_int_rate": 0.014,
           "def_yards_per_play": 5.39,
           "_z": {
-            "qb": -0.2337153854685063,
-            "off": -0.12343212769268073,
-            "def": 0.7493487332810727
+            "qb": -0.2313176668032202,
+            "off": -0.12084815803475685,
+            "def": 0.746139217133473
           }
         },
         "home": {
           "team": "JAX",
           "games": 12,
-          "qb_rating": 59.5,
-          "off_rating": 62.5,
-          "def_rating": 62,
+          "qb_rating": 59.6,
+          "off_rating": 62.6,
+          "def_rating": 61.9,
           "overall": 62.3,
           "ints_thrown_pg": 0.83,
           "ints_caught_pg": 1,
@@ -1438,9 +1442,9 @@
           "def_int_rate": 0.017,
           "def_yards_per_play": 5.36,
           "_z": {
-            "qb": 0.633329457894708,
-            "off": 0.8349629938797162,
-            "def": 0.8016447902863884
+            "qb": 0.6383007295559131,
+            "off": 0.841891700872041,
+            "def": 0.7917159431113856
           }
         }
       },
@@ -1507,9 +1511,9 @@
         }
       },
       "h2h": {
-        "home_attack": 0.043,
-        "away_attack": -0.463,
-        "qb_edge_home": 0.867,
+        "home_attack": 0.048,
+        "away_attack": -0.456,
+        "qb_edge_home": 0.87,
         "turnover_edge_home": -0.5,
         "net_home": 0.451
       }
