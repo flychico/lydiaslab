@@ -1,11 +1,11 @@
 {
  "date": "2026-12-08",
  "early": true,
- "generated_at": "2026-12-07T02:49:21.894Z",
+ "generated_at": "2026-12-08T02:48:52.246Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-07T02:49:13Z",
- "data_through": "2026-12-06",
- "games_rated": 335,
+ "injuries_as_of": "2026-12-08T02:48:49Z",
+ "data_through": "2026-12-07",
+ "games_rated": 337,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -24,14 +24,14 @@
    "neutral": false,
    "venue": "State Farm Arena",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": 3.5,
-    "home_ml": 139,
-    "away_ml": -166,
-    "total": 214.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.4013640341612095
+    "provider": "DraftKings",
+    "home_spread": 5.5,
+    "home_ml": 160,
+    "away_ml": -192,
+    "total": 216.5,
+    "home_spread_odds": -115,
+    "away_spread_odds": -105,
+    "p_home": 0.3690596562184025
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -146,7 +146,7 @@
        "ppg": 9.8,
        "rpg": 3,
        "apg": 1.3,
-       "status": "day-to-day"
+       "status": "out"
       },
       {
        "name": "Kingston Flemings",
@@ -161,8 +161,8 @@
      "injuries": [
       {
        "name": "Luguentz Dort",
-       "status": "day-to-day",
-       "detail": "Shoulder Bruise"
+       "status": "out",
+       "detail": "Shoulder Sprain"
       },
       {
        "name": "Asa Newell",
@@ -313,14 +313,14 @@
     }
    },
    "leo": {
-    "home_margin": -1.8,
-    "home_spread": 2,
-    "p_home": 0.447,
-    "p_away": 0.553,
+    "home_margin": -2.1,
+    "home_spread": 2.5,
+    "p_home": 0.44,
+    "p_away": 0.56,
     "rating": {
      "home": 1.4,
      "away": 3.2,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 4,
@@ -346,9 +346,9 @@
        "id": "4397020",
        "mpg": 24,
        "value": 2.4,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "detail": "Shoulder Bruise"
+       "weight": 1,
+       "status": "out",
+       "detail": "Shoulder Sprain"
       },
       {
        "name": "Asa Newell",
@@ -363,17 +363,17 @@
      "away": []
     },
     "lost": {
-     "home": 6.3,
+     "home": 7.8,
      "away": 0
     },
-    "edge_pts": 1.7,
+    "edge_pts": 3.4,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -1.4,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -1.3,
+     "missing_players": -1.6,
      "active_lineup": -1.1,
      "workload": 0.3,
      "jet_lag": 0,
@@ -384,24 +384,24 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -1.8,
-      "p_home": 0.447
-     },
-     "elo": {
       "home_margin": -2.1,
       "p_home": 0.44
      },
+     "elo": {
+      "home_margin": -2.4,
+      "p_home": 0.432
+     },
      "eff": {
-      "home_margin": -2.8,
-      "p_home": 0.42
+      "home_margin": -3,
+      "p_home": 0.412
      },
      "ensemble": {
-      "home_margin": -2.2,
-      "p_home": 0.436
+      "home_margin": -2.5,
+      "p_home": 0.428
      }
     },
     "projected": {
-     "total": 218,
+     "total": 217,
      "home": 108,
      "away": 110
     },
@@ -428,14 +428,14 @@
    "neutral": false,
    "venue": "FedExForum",
    "market": {
-    "provider": "Draft Kings",
-    "home_spread": 7.5,
-    "home_ml": 234,
-    "away_ml": -287,
-    "total": 220.5,
-    "home_spread_odds": -105,
-    "away_spread_odds": -115,
-    "p_home": 0.2876083176028181
+    "provider": "DraftKings",
+    "home_spread": 8.5,
+    "home_ml": 283,
+    "away_ml": -354,
+    "total": 219.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.2508536760561824
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -505,7 +505,7 @@
        "ppg": 21.9,
        "rpg": 3.4,
        "apg": 4.8,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Cedric Coward",
@@ -514,7 +514,7 @@
        "ppg": 15.6,
        "rpg": 8,
        "apg": 3.2,
-       "status": ""
+       "status": "day-to-day"
       },
       {
        "name": "Jaylen Wells",
@@ -564,19 +564,29 @@
      ],
      "injuries": [
       {
+       "name": "Cedric Coward",
+       "status": "day-to-day",
+       "detail": "Calf Soreness"
+      },
+      {
+       "name": "Jerami Grant",
+       "status": "out",
+       "detail": "Calf Strain"
+      },
+      {
        "name": "Scotty Pippen Jr.",
        "status": "out",
        "detail": "Back Soreness"
       },
       {
+       "name": "Ty Jerome",
+       "status": "day-to-day",
+       "detail": "Hamstring"
+      },
+      {
        "name": "Cameron Boozer",
        "status": "out",
        "detail": "Ankle Sprain"
-      },
-      {
-       "name": "Jerami Grant",
-       "status": "out",
-       "detail": "Calf Not Specified"
       },
       {
        "name": "GG Jackson",
@@ -728,14 +738,14 @@
     }
    },
    "leo": {
-    "home_margin": -10,
-    "home_spread": 9.5,
-    "p_home": 0.235,
-    "p_away": 0.765,
+    "home_margin": -11.3,
+    "home_spread": 11,
+    "p_home": 0.206,
+    "p_away": 0.794,
     "rating": {
      "home": 2.7,
      "away": 7.3,
-     "home_court": 0.9
+     "home_court": 1
     },
     "rest": {
      "home": 3,
@@ -763,7 +773,25 @@
        "value": 4.6,
        "weight": 1,
        "status": "out",
-       "detail": "Calf Not Specified"
+       "detail": "Calf Strain"
+      },
+      {
+       "name": "Cedric Coward",
+       "id": "4903027",
+       "mpg": 29.2,
+       "value": 7,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Calf Soreness"
+      },
+      {
+       "name": "Ty Jerome",
+       "id": "4065733",
+       "mpg": 27.8,
+       "value": 5.9,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Hamstring"
       },
       {
        "name": "Scotty Pippen Jr.",
@@ -787,18 +815,18 @@
      "away": []
     },
     "lost": {
-     "home": 15.3,
+     "home": 20.1,
      "away": 0
     },
-    "edge_pts": -2.5,
+    "edge_pts": -2.8,
     "lean": null,
     "parts": {
      "home_court": 1.6,
-     "ratings": -3.7,
+     "ratings": -3.6,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -3,
-     "active_lineup": -2.8,
+     "missing_players": -4,
+     "active_lineup": -3.3,
      "workload": -0.3,
      "jet_lag": -1.1,
      "rebounding": 0,
@@ -808,25 +836,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -10,
-      "p_home": 0.235
+      "home_margin": -11.3,
+      "p_home": 0.206
      },
      "elo": {
-      "home_margin": -6.7,
-      "p_home": 0.314
+      "home_margin": -7.6,
+      "p_home": 0.289
      },
      "eff": {
-      "home_margin": -8,
-      "p_home": 0.281
+      "home_margin": -8.9,
+      "p_home": 0.258
      },
      "ensemble": {
-      "home_margin": -8.2,
-      "p_home": 0.276
+      "home_margin": -9.3,
+      "p_home": 0.251
      }
     },
     "projected": {
      "total": 225,
-     "home": 108,
+     "home": 107,
      "away": 118
     },
     "pick": {
