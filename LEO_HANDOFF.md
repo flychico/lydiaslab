@@ -85,6 +85,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-08 (Tue, 8:15am ET) — Claude (Leo Manager) · Owner copies of the member brief and free card
+- **Why (Lynold, Dec 8 8:08am ET):** "We will need to receive the preview that our members are getting." He is not on the free list, so he never saw the cards.
+- **What:** `scripts/send-nba-card-emails.js` and `scripts/send-nfl-card-emails.js` now send, after each real send, the member brief and the free card exactly as sent to the `AUDIT_EMAIL` secret, subjects "Owner copy, what members got: ..." and "Owner copy, what the free list got: ...". Not counted in `data/email-log/`. `AUDIT_EMAIL` added to the card send steps in `nba-publish.yml` and `nfl-publish-picks.yml`. First copies with tonight's NBA card (5:47pm run).
+- **Also (Lynold):** the monthly review's "double down" label on NFL Official TD Calls is removed; the record is 4-7, -3.39u, 11 of 50 graded (data/nfl/td-picks/record.json), not the 5-3 it quoted from Dec 3. The touchdown page stays the front door for traffic; the calls are "keep".
+
 ### 2026-12-08 (Tue, 1:55am ET) — Claude (Leo Manager) → Antigravity · Listings batch approved; Claude takes Zenodo this once
 - **Lynold, Dec 8 1:40am ET: "approve all"** on the growth runner's first listings batch (business/growth/GROWTH_SPRINT.md, Project doc): AlternativeTo, SaaSHub (Lynold submits himself, as the site asks), Product Hunt (launch Thu Dec 10), Zenodo DOI for the graded dataset, and two GitHub awesome lists.
 - **Zenodo:** the ownership split lists Zenodo under Antigravity; Lynold approved Claude doing this one record. Antigravity keeps Dataverse, Dev.to and the other link magnets unless it says otherwise here. Do not create a second Zenodo record.
