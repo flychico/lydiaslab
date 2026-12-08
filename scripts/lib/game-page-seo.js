@@ -154,18 +154,19 @@ function analysisBox(o) {
 .lx-ref a:hover{text-decoration:underline}
 .lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:4px 0 14px}
 @media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
-.lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
+.lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;background:rgba(245,240,232,.04);min-width:0;overflow:hidden}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
 .lx-chip.fade{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08)}
-.lx-live-slot{margin-top:6px}
-.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px}
+.lx-live-slot{margin-top:6px;width:100%;min-width:0}
+.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px;width:100%}
+.lx-live-slot .lp-meter-top{flex-wrap:wrap;justify-content:center;gap:4px 6px}
 .lx-live-slot .lp-stat{color:#F5F0E8}
 .lx-live-slot .lp-stat span,.lx-live-slot .lp-meter-bot{color:#CFC6B4}
 .lx-live-slot .lp-track{background:rgba(245,240,232,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
-.lx-v{font-size:1.15rem;font-weight:800;color:#F5F0E8}
+.lx-v{font-size:1.12rem;font-weight:800;color:#F5F0E8;overflow-wrap:anywhere}
 .lx-chip:not(.on):not(.fade) .lx-v{color:#B9B2A4}
-.lx-n{font-size:.76rem;color:#CFC6B4}
+.lx-n{font-size:.76rem;color:#CFC6B4;line-height:1.35}
 .lx-r{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .lx-r.w{background:#2F6E4A;color:#fff}.lx-r.l{background:#A63A2E;color:#fff}.lx-r.p{background:#5b6470;color:#fff}
 .lx-why{margin:0 0 4px;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9A84C}

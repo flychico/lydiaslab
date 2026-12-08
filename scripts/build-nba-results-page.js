@@ -83,7 +83,9 @@ function ensembleDoc() {
   const right = k => rs.filter(r => +r[k + "_winner_correct"] === 1).length, avg = k => n ? +(rs.reduce((t, r) => t + +r[k], 0) / n).toFixed(4) : null;
   const pk = rs.filter(r => r.ens_pick_result), w = pk.filter(r => r.ens_pick_result === "win").length;
   return { n, from: n ? rs.map(r => r.date).sort()[0] : null, right: right("ens"), single_right: right("leo"), elo_right: right("elo"), eff_right: right("eff"),
-    brier: avg("ens_brier"), single_brier: avg("leo_brier"), miss: n ? +avg("ens_miss").toFixed(2) : null, single_miss: n ? +avg("leo_miss").toFixed(2) : null,
+    brier: avg("ens_brier"), single_brier: avg("leo_brier"), elo_brier: avg("elo_brier"), eff_brier: avg("eff_brier"),
+    miss: n ? +avg("ens_miss").toFixed(2) : null, single_miss: n ? +avg("leo_miss").toFixed(2) : null,
+    elo_miss: n ? +avg("elo_miss").toFixed(2) : null, eff_miss: n ? +avg("eff_miss").toFixed(2) : null,
     picks: { w, l: pk.length - w, p: 0, n: pk.length, units: +pk.reduce((t, r) => t + +r.ens_pick_units, 0).toFixed(2) } };
 }
 

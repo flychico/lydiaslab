@@ -536,6 +536,17 @@ function renderGameCard(item) {
 
       ${probabilityCompare}
 
+      ${(() => {
+        if (!Number.isFinite(awayPrice) || !Number.isFinite(homePrice)) return "";
+        const hf = homePrice < awayPrice;
+        const aNm = escapeHtml(TEAM_SHORT[away.team.name] || away.team.name);
+        const hNm = escapeHtml(TEAM_SHORT[home.team.name] || home.team.name);
+        const fAm = v => (v > 0 ? "+" : "") + Math.round(v);
+        const favNm = hf ? hNm : aNm, dogNm = hf ? aNm : hNm;
+        const favP = hf ? homePrice : awayPrice, dogP = hf ? awayPrice : homePrice;
+        return `<div class="odds-strip"><span><span class="os-k">Run Line</span><b>${favNm} -1.5</b> / <b>${dogNm} +1.5</b></span><span><span class="os-k">ML</span><b>${favNm} ${fAm(favP)}</b> &middot; <b>${dogNm} ${fAm(dogP)}</b></span></div>`;
+      })()}
+
       <div class="market-grid">
         <div class="market-box">
           <span class="market-label">Moneyline read</span>

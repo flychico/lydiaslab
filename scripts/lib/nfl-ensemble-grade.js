@@ -80,12 +80,29 @@ function summarize(rows) {
   const avg = key => { const v = rows.map(r => num(r[key])).filter(x => x != null); return v.length ? Math.round(1000 * v.reduce((s, x) => s + x, 0) / v.length) / 1000 : null; };
   const ml = rec("ens_ml_result"), spread = rec("ens_spread_result");
   const calls = ml.w + ml.l + ml.p + spread.w + spread.l + spread.p;
+  const sideStats = (pCol, mCol) => {
+    let w = 0, l = 0, bSum = 0, bN = 0, mSum = 0, mN = 0;
+    for (const r of rows) {
+      const hs = num(r.home_score), as = num(r.away_score), p = num(r[pCol]), m = num(r[mCol]);
+      if (hs == null || as == null || hs === as) continue;
+      const y = hs > as ? 1 : 0;
+      if (p != null) {
+        if ((p >= 0.5 ? 1 : 0) === y) w++; else l++;
+        bSum += (p - y) ** 2; bN++;
+      }
+      if (m != null) { mSum += Math.abs(m - (hs - as)); mN++; }
+    }
+    const n = w + l;
+    return { w, l, n, winner_right: n ? Math.round(1000 * w / n) / 1000 : null, brier: bN ? Math.round(1000 * bSum / bN) / 1000 : null, margin_miss: mN ? Math.round(1000 * mSum / mN) / 1000 : null };
+  };
   return {
     model: "leo-nfl-ens-v1", games: rows.length, graded_calls: calls,
     early_read: calls < EARLY_UNTIL, label: calls < EARLY_UNTIL ? `${calls} of ${EARLY_UNTIL} graded` : `${calls} graded calls`,
     moneyline: ml, spread,
     ensemble: { winner_right: avg("ens_winner_right"), brier: avg("ens_brier"), margin_miss: avg("ens_margin_miss") },
-    single_same_games: { winner_right: avg("single_winner_right"), brier: avg("single_brier"), margin_miss: avg("single_margin_miss") }
+    single_same_games: { winner_right: avg("single_winner_right"), brier: avg("single_brier"), margin_miss: avg("single_margin_miss") },
+    elo: sideStats("elo_home_prob", "elo_margin"),
+    eff: sideStats("eff_home_prob", "eff_margin")
   };
 }
 

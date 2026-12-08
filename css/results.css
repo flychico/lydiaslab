@@ -21,14 +21,14 @@
 /* Primary KPI Scorecard Grid */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px;}
 @media(max-width:860px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-.kpi-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--border);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--shadow-sm);}
+.kpi-card{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--border);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;box-shadow:var(--shadow-sm);}
 .kpi-card.accent{border-top-color:var(--accent);}
 .kpi-card.good{border-top-color:var(--good);}
 .kpi-card.bad{border-top-color:var(--danger);}
 .kpi-card.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8;}
 .kpi-lab{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);}
 .kpi-card.navy .kpi-lab{color:#E4C878;}
-.kpi-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.kpi-top{display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;}
 .kpi-big{font-size:1.6rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--accent2);}
 .kpi-card.navy .kpi-big{color:#fff;}
 .kpi-unit{font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;white-space:nowrap;}

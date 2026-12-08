@@ -35,7 +35,7 @@
 .mh .t b{font-size:1.02rem}
 .mh .at{color:var(--text-dim);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
 .mkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.mkt .box{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow-sm)}
+.mkt .box{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .mkt .lbl{display:block;color:var(--text-dim);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .mkt .val{font-size:1.28rem;font-weight:800;display:block}
 .mkt .sub{color:var(--text-dim);font-size:.75rem}
@@ -140,7 +140,7 @@ table.bx tr:last-child td{border-bottom:0}
 @media(max-width:820px){.grid2,.tdgrid{grid-template-columns:1fr}}
 /* pre-game read + final report */
 .leo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 12px}
-.leo-grid .box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}
+.leo-grid .box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
 .leo-grid .lbl{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim)}
 .leo-grid .val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
 .leo-grid .lbl2{font-size:.74rem;color:var(--text-dim)}
@@ -253,7 +253,7 @@ table.bx tr:last-child td{border-bottom:0}
   <p class="lx-sub">Leo has the Bills at 55% to win. Early read; prop calls lock at kickoff.</p>
   
   <div id="nfl-game-live-bar"></div>
-  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Bills 55%</span><span class="lx-n">by about 1.9 points</span></div><div class="lx-chip"><span class="lx-l">Moneyline</span><span class="lx-v">No call</span><span class="lx-n">under 60%</span></div><div class="lx-chip"><span class="lx-l">Spread</span><span class="lx-v">No call</span><span class="lx-n">call comes Tuesday</span></div><div class="lx-chip on"><span class="lx-l">Official TD Call (Early)</span><span class="lx-v">James Cook</span><span class="lx-n">66% · Leo&#39;s top 3 · locks at kickoff</span><div class="lx-live-slot" data-nfl-td-live="2026_14_BUF_GB|jamescook"></div></div></div>
+  <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Bills 55%</span><span class="lx-n">by about 1.9 points</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Bills -2.5</span><span class="lx-n">BUF -149 · GB +126</span></div><div class="lx-chip"><span class="lx-l">Moneyline</span><span class="lx-v">No call</span><span class="lx-n">under 60%</span></div><div class="lx-chip"><span class="lx-l">Spread</span><span class="lx-v">No call</span><span class="lx-n">call comes Tuesday</span></div><div class="lx-chip on"><span class="lx-l">Official TD Call (Early)</span><span class="lx-v">James Cook</span><span class="lx-n">66% · Leo&#39;s top 3 · locks at kickoff</span><div class="lx-live-slot" data-nfl-td-live="2026_14_BUF_GB|jamescook"></div></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 55%: the Bills offense, rated 66 out of 100 in Leo&#39;s model against a Packers defense at 58. The Bills average 29.2 points (386 yds/g) against a Packers defense allowing 22.3 (345 yds/g) — so Leo expects the Bills on the lower end of their scoring range, around 24.8 points (4.4 below their season pace).</li><li>On the other side, the Packers average 22.7 points (350 yds/g) against a Bills defense allowing 20.3 (334 yds/g) — putting Leo&#39;s projection for the Packers right near their season pace at around 22.9 points.</li><li>Leo expects the Bills to win by 1.9. The betting line has them favored by 2.5. Leo and sportsbooks see this matchup nearly the same way, leaving little spread value.</li></ul>
   <p class="lx-foot"><a href="/nfl/results/">Graded NFL record &rarr;</a><button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Bills vs Packers card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share on X</span></button></p>
 </section>
@@ -274,18 +274,19 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-ref a:hover{text-decoration:underline}
 .lx-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:4px 0 14px}
 @media (max-width:520px){.lx-chips{grid-template-columns:1fr 1fr}.lx-chips .lx-chip:nth-child(3):last-child{grid-column:1/-1}}
-.lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:rgba(245,240,232,.04)}
+.lx-chip{border:1px solid rgba(245,240,232,.22);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;background:rgba(245,240,232,.04);min-width:0;overflow:hidden}
 .lx-chip.on{border-color:#C9A84C;background:rgba(201,168,76,.14)}
 .lx-chip.fade{border-color:rgba(201,168,76,.6);background:rgba(201,168,76,.08)}
-.lx-live-slot{margin-top:6px}
-.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px}
+.lx-live-slot{margin-top:6px;width:100%;min-width:0}
+.lx-live-slot .lp-meter{margin-top:4px;border-top:1px solid rgba(245,240,232,.14);padding-top:6px;width:100%}
+.lx-live-slot .lp-meter-top{flex-wrap:wrap;justify-content:center;gap:4px 6px}
 .lx-live-slot .lp-stat{color:#F5F0E8}
 .lx-live-slot .lp-stat span,.lx-live-slot .lp-meter-bot{color:#CFC6B4}
 .lx-live-slot .lp-track{background:rgba(245,240,232,.14)}
 .lx-l{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
-.lx-v{font-size:1.15rem;font-weight:800;color:#F5F0E8}
+.lx-v{font-size:1.12rem;font-weight:800;color:#F5F0E8;overflow-wrap:anywhere}
 .lx-chip:not(.on):not(.fade) .lx-v{color:#B9B2A4}
-.lx-n{font-size:.76rem;color:#CFC6B4}
+.lx-n{font-size:.76rem;color:#CFC6B4;line-height:1.35}
 .lx-r{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle}
 .lx-r.w{background:#2F6E4A;color:#fff}.lx-r.l{background:#A63A2E;color:#fff}.lx-r.p{background:#5b6470;color:#fff}
 .lx-why{margin:0 0 4px;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9A84C}

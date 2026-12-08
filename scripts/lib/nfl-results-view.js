@@ -119,13 +119,24 @@ function ensemble(E) {
   };
   const p = x => x == null ? "n/a" : Math.round(100 * x) + "%";
   const f = x => x == null ? "n/a" : x.toFixed(1);
+  const f3 = x => x == null ? "n/a" : x.toFixed(3);
+  const methodRows = [
+    ["Leo (single)", E.single_same_games],
+    ["Elo model", E.elo],
+    ["Efficiency model", E.eff],
+    ["Ensemble (average of all 3)", E.ensemble]
+  ].filter(([, d]) => d && d.winner_right != null).map(([nm, d]) => {
+    const wl = (d.w != null && d.l != null) ? (d.w + "-" + d.l) : (Math.round(d.winner_right * E.games) + "-" + (E.games - Math.round(d.winner_right * E.games)));
+    return '<tr><td><b>' + nm + '</b></td><td class="n">' + wl + ' (' + p(d.winner_right) + ')</td><td class="n">' + f(d.margin_miss) + ' pts</td><td class="n">' + f3(d.brier) + '</td></tr>';
+  }).join("");
+  const methodTable = methodRows ? '<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Method (' + E.games + ' games)</th><th class="n">Straight-Up</th><th class="n">Avg Margin Miss</th><th class="n">Brier</th></tr></thead><tbody>' + methodRows + '</tbody></table></div>' : "";
   return '<p class="small dim" style="margin:0 0 10px">Simple average of three models (Leo single, Elo, Efficiency), tracked separately on the exact same frozen games.</p>' +
     '<div class="kpi-grid">' +
     t("Ensemble Moneyline", E.moneyline) +
     t("Ensemble Spread", E.spread) +
     kpiCard("Ensemble Winners (" + E.games + "g)", p(E.ensemble.winner_right), "",
       "Leo (single) <b>" + p(E.single_same_games.winner_right) + "</b> same games &middot; avg miss " + f(E.ensemble.margin_miss) + " vs " + f(E.single_same_games.margin_miss), "accent") +
-    '</div>';
+    '</div>' + methodTable;
 }
 
 /* ---- What Leo is learning ----------------------------------------------- */

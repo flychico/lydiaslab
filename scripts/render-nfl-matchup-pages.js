@@ -798,6 +798,20 @@ function pickBox(m){
     result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
     liveAttr:`data-nfl-jf-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
   }));
+  const lineChip=(()=>{
+    const sp=m.spread_line!=null&&Number.isFinite(+m.spread_line)?+m.spread_line:(g&&g.spread_line!=null&&Number.isFinite(+g.spread_line)?+g.spread_line:null);
+    const aMl=m.away_moneyline!=null&&Number.isFinite(+m.away_moneyline)?+m.away_moneyline:null;
+    const hMl=m.home_moneyline!=null&&Number.isFinite(+m.home_moneyline)?+m.home_moneyline:null;
+    if(sp==null&&aMl==null&&hMl==null) return null;
+    const fAm=v=>(v>0?"+":"")+Math.round(v);
+    const spT=sp==null?"Market line":(sp===0?"PK":`${TEAMS.nick(sp>0?m.home:m.away)} -${Math.abs(sp)}`);
+    let mlN="";
+    if(aMl!=null&&hMl!=null){
+      const hf=hMl<aMl;
+      mlN=`${hf?m.home:m.away} ${fAm(hf?hMl:aMl)} · ${hf?m.away:m.home} ${fAm(hf?aMl:hMl)}`;
+    }
+    return {label:"The Line",value:spT,note:mlN,on:false};
+  })();
   const upNfl=CALLS&&CALLS.upsetPlay?CALLS.upsetPlay({ ...g, home:m.home, away:m.away, model_prob:g.prob }):null;
   const upsetChip=upNfl?{
     label:"Upset Play Options",
@@ -806,7 +820,7 @@ function pickBox(m){
     on:false,
     fade:true
   }:null;
-  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),upsetChip,...tdChips,...recChips,...jfChips].filter(Boolean);
+  const chips=[{label:"Leo win chance",value:`${P} ${pTxt}`,note:marginNote,on:false},lineChip,chip("Moneyline",C&&C.ml,"ml"),chip("Spread",C&&C.spread,"spread"),upsetChip,...tdChips,...recChips,...jfChips].filter(Boolean);
   const stk=EX.statToKnow(m), bullets=[...reasonLines(m), lineVsLeo(m), /^Leo rates/.test(stk)?"":stk];
   if(C&&C.spread&&C.spread.manual) bullets.push(`The ${nickLabel(m,C.spread.label)} call was added by hand by Lynold before kickoff. Leo's own rule made no spread call here (${C.spread.leo_pass||"too close to the line"}). It is graded with Leo's spread calls.`);   // the rating line would repeat the first reason
   const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
@@ -967,7 +981,7 @@ ${require("./lib/ga").GA_HEAD}
 .mh .t b{font-size:1.02rem}
 .mh .at{color:var(--text-dim);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.1em}
 .mkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.mkt .box{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow-sm)}
+.mkt .box{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .mkt .lbl{display:block;color:var(--text-dim);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .mkt .val{font-size:1.28rem;font-weight:800;display:block}
 .mkt .sub{color:var(--text-dim);font-size:.75rem}
@@ -1072,7 +1086,7 @@ table.bx tr:last-child td{border-bottom:0}
 @media(max-width:820px){.grid2,.tdgrid{grid-template-columns:1fr}}
 /* pre-game read + final report */
 .leo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 12px}
-.leo-grid .box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:2px}
+.leo-grid .box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px}
 .leo-grid .lbl{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim)}
 .leo-grid .val{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
 .leo-grid .lbl2{font-size:.74rem;color:var(--text-dim)}

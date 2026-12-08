@@ -278,9 +278,24 @@ function analysis(g, res) {
     on: false,
     fade: true
   } : null;
+  const lineChip = (() => {
+    const mk = g.market || {};
+    const sp = mk.home_spread != null && Number.isFinite(+mk.home_spread) ? +mk.home_spread : null;
+    const aMl = mk.away_ml != null && Number.isFinite(+mk.away_ml) ? +mk.away_ml : null;
+    const hMl = mk.home_ml != null && Number.isFinite(+mk.home_ml) ? +mk.home_ml : null;
+    if (sp == null && aMl == null && hMl == null) return null;
+    const spT = sp != null ? WHY.favLine(g, sp, lbl) : "Market line";
+    let mlN = "";
+    if (aMl != null && hMl != null) {
+      const hf = hMl < aMl;
+      mlN = `${hf ? g.home : g.away} ${PKS.fmtPrice(hf ? hMl : aMl)} · ${hf ? g.away : g.home} ${PKS.fmtPrice(hf ? aMl : hMl)}`;
+    }
+    return { label: "The Line", value: spT, note: mlN, on: false };
+  })();
   const chips = [
     { label: "Leo win chance", value: `${nm(fav)} ${P}`, on: false },
     { label: "Leo spread", value: WHY.favLine(g, LS, lbl), on: false },
+    lineChip,
     { label: cb.upset ? "Upset Options" : "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
     !cb.upset ? upsetChip : null,
     lottoChip,
@@ -445,7 +460,7 @@ function page(g, res, opts = {}) {
 .tm b{font-size:.95rem}.tm .p{font-size:1.5rem;font-weight:800}
 .mid{text-align:center;font-size:.8rem;color:var(--text-dim)}
 .boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 12px}
+.box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .box .l{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
 .box .v{font-size:1.15rem;font-weight:800;margin-top:3px}.box .s{font-size:.76rem;color:var(--text-dim)}
 .lean{margin-top:10px;background:rgba(47,110,74,.1);border:1px solid rgba(47,110,74,.35);border-radius:10px;padding:9px 12px;font-size:.88rem}

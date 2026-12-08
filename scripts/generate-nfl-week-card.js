@@ -167,14 +167,40 @@ function gameCard(m) {
     const lean = r.lean === "home" ? " &middot; Home lean" : r.lean === "away" ? " &middot; Away lean" : "";
     return `<p class="wc-why" style="margin-top:6px"><b>Ref:</b> ${esc(r.name)}${rec}${lean}</p>`;
   })();
+  const fmtAm = v => (v == null || !Number.isFinite(+v) || +v === 0) ? "" : (+v > 0 ? "+" : "") + Math.round(+v);
+  const oddsStrip = (() => {
+    const sp = m.spread_line != null && Number.isFinite(+m.spread_line) ? +m.spread_line
+      : (g && g.spread_line != null && Number.isFinite(+g.spread_line) ? +g.spread_line : null);
+    const aMl = m.away_moneyline != null && Number.isFinite(+m.away_moneyline) ? +m.away_moneyline : (g && g.away_ml != null ? +g.away_ml : null);
+    const hMl = m.home_moneyline != null && Number.isFinite(+m.home_moneyline) ? +m.home_moneyline : (g && g.home_ml != null ? +g.home_ml : null);
+    if (sp == null && aMl == null && hMl == null) return "";
+    const spTxt = sp == null ? "" : (sp === 0 ? "PK" : `${TEAMS.nick(sp > 0 ? m.home : m.away)} -${Math.abs(sp)}`);
+    let mlHtml = "";
+    if (aMl != null && hMl != null) {
+      const homeFav = hMl < aMl;
+      const favT = homeFav ? m.home : m.away, dogT = homeFav ? m.away : m.home;
+      const favP = homeFav ? hMl : aMl, dogP = homeFav ? aMl : hMl;
+      mlHtml = `<span><span class="os-k">ML</span><b>${esc(TEAMS.nick(favT))} ${esc(fmtAm(favP))}</b> &middot; <b>${esc(TEAMS.nick(dogT))} ${esc(fmtAm(dogP))}</b></span>`;
+    }
+    return `<div class="odds-strip">${spTxt ? `<span><span class="os-k">Spread</span><b>${esc(spTxt)}</b></span>` : ""}${mlHtml}</div>`;
+  })();
+  const upsetHtml = (() => {
+    const up = g && CALLS.upsetPlay ? CALLS.upsetPlay({ ...g, home: m.home, away: m.away, model_prob: g.prob, spread_line: m.spread_line ?? g.spread_line }) : null;
+    if (!up) return "";
+    const spTxt = up.spread != null && up.spread > 0 ? `${esc(TEAMS.nick(up.team))} +${up.spread} (-110)` : "";
+    const mlTxt = up.ml != null ? `${esc(TEAMS.nick(up.team))} ML ${esc(fmtAm(up.ml))}` : "";
+    return `<div style="padding:8px 11px;border-radius:10px;background:#FBF5E4;border:1.5px solid #C9A84C;color:#1A2535;font-size:.78rem;line-height:1.45;text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:.6rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#1A2535;color:#C9A84C;margin-right:6px">UPSET OPTIONS</span>${spTxt && mlTxt ? `<b>${spTxt}</b> cushion or <b>${mlTxt}</b>` : `<b>${spTxt || mlTxt}</b>`} <span style="color:#4A3E24">(Leo ${Math.round(up.prob * 100)}%)</span></div>`;
+  })();
   return `<article class="wc">
     <div class="wc-stripe" style="background:linear-gradient(90deg,${ac} 0 50%,${hc} 50% 100%)"></div>
     <div class="wc-top"><span>${esc(dayLabel(m.date))} &middot; ${esc(clock(m.kickoff))}${m.stadium ? " &middot; " + esc(m.stadium) : ""}</span>${badge}</div>
     ${side(m.away)}
     ${side(m.home)}
     ${pHome != null ? `<div class="wc-bar" role="img" aria-label="Leo win chance: ${esc(TEAMS.nick(m.away))} ${pct(1 - pHome)}, ${esc(TEAMS.nick(m.home))} ${pct(pHome)}"><i style="width:${Math.round((1 - pHome) * 100)}%;background:${ac}"></i><i style="width:${100 - Math.round((1 - pHome) * 100)}%;background:${hc}"></i></div>` : '<p class="dim small">No pre-game read yet.</p>'}
+    ${oddsStrip}
     ${ensLine(m)}
     ${C ? `<div class="wc-boxes">${box("ml")}${box("spread")}${box("total")}</div>` : ""}
+    ${upsetHtml}
     ${refLine}
     ${why || miss ? `<p class="wc-why">${esc(why)}${esc(miss)}</p>` : ""}
     <a class="btn wc-btn" href="${esc(URLS.matchupUrl(m.away, m.home))}">Full matchup &amp; props &rarr;</a>
@@ -384,16 +410,16 @@ ${GA_HEAD}
 .wc-num{text-align:right;display:flex;flex-direction:column;align-items:flex-end}.wc-num b{font-size:1.25rem}.wc-num span{font-weight:800;font-size:.95rem}
 .wc-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--border)}.wc-bar i{display:block;height:100%}
 .wc-boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wc-box{border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wc-box{border:1px solid var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-width:0}
 .wc-box b{font-size:.92rem;overflow-wrap:anywhere}.wc-box.on{border-color:var(--good)}.wc-box.win{background:rgba(46,125,50,.08)}.wc-box.loss{border-color:var(--danger);background:rgba(198,40,40,.06)}
 .wc-k{color:var(--text-dim);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .wc-s{color:var(--text-dim);font-size:.74rem;line-height:1.3}
 .wc-tag{font-weight:800}.wc-tag.ok{color:var(--good)}.wc-tag.no{color:var(--danger)}
 .wc-why{margin:0;font-size:.9rem;line-height:1.5}
-.wc-ens{margin:0;font-size:.82rem;color:var(--text-dim);font-variant-numeric:tabular-nums}.wc-ens b{color:var(--text)}.wc-ens .wc-k{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.62rem}.wc-ens-tag{font-size:.62rem;border:1px solid var(--border);border-radius:999px;padding:1px 7px;margin-left:4px}
+.wc-ens{margin:0;font-size:.82rem;color:var(--text-dim);font-variant-numeric:tabular-nums;text-align:center}.wc-ens b{color:var(--text)}.wc-ens .wc-k{font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.62rem}.wc-ens-tag{font-size:.62rem;border:1px solid var(--border);border-radius:999px;padding:1px 7px;margin-left:4px}
 .wc-btn{align-self:stretch;text-align:center;margin-top:auto}
-.wc-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.wc-tile{border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:.8rem}.wc-tile b{font-size:1.4rem}
+.wc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.wc-tile{border:1px solid var(--border);border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;font-size:.8rem}.wc-tile b{font-size:1.4rem}
 .ok{color:var(--good);font-weight:800}.no{color:var(--danger);font-weight:800}.dim{color:var(--text-dim)}
 .wk-rec{margin:8px 0 0}
 details.wk-more{margin-top:24px}details.wk-more summary{cursor:pointer;font-weight:800}
@@ -404,7 +430,7 @@ details.wk-more{margin-top:24px}details.wk-more summary{cursor:pointer;font-weig
 @media (max-width:640px){.nfl-signup{grid-template-columns:1fr}.wc-list{grid-template-columns:1fr}.wc-tile{padding:8px}}
 ${CTA.CSS}
 .gl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
-.gl-cell{background:#1A2535;color:#F5F0E8;border-radius:14px;padding:12px 14px;border-top:3px solid #C9A84C;display:flex;flex-direction:column;gap:2px;min-width:0}
+.gl-cell{background:#1A2535;color:#F5F0E8;border-radius:14px;padding:12px 14px;border-top:3px solid #C9A84C;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-width:0}
 .gl-k{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C}
 .gl-cell b{font-size:1.5rem;line-height:1.1}
 .gl-cell span{font-size:.85rem;color:rgba(245,240,232,.75)}
