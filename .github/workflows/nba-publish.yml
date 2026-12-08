@@ -240,6 +240,7 @@ jobs:
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
           EMAIL_POSTAL_ADDRESS: ${{ secrets.EMAIL_POSTAL_ADDRESS }}
+          AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
         run: node scripts/send-nba-card-emails.js "${{ steps.d.outputs.date }}"
 
       # Lynold's X post graphics (Leo Manager, 2026-11-18): each new post in

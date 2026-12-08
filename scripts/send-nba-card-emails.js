@@ -100,6 +100,16 @@ async function main() {
     }
     await new Promise(r => setTimeout(r, 600));   // Resend rate limit
   }
+  // Owner copies (Lynold, 2026-12-08: "We will need to receive the preview that our members are getting"):
+  // the member brief and the free card, exactly as sent, to the AUDIT_EMAIL secret. Not counted in the log.
+  const owner = (process.env.AUDIT_EMAIL || "").trim();
+  if (owner) {
+    for (const [label, e] of [["what members got", brief], ["what the free list got", email]]) {
+      const r = await sendOne({ from: EMAIL_FROM, to: [owner], reply_to: EMAIL_REPLY_TO || undefined, subject: `Owner copy, ${label}: ${e.subject}`, html: e.html, text: e.text }, { key: RESEND_API_KEY });
+      console.log(`  owner copy (${label}): ${r.ok ? "sent" : "failed " + r.status}`);
+      await new Promise(r => setTimeout(r, 600));
+    }
+  }
   fs.mkdirSync(path.dirname(LOG), { recursive: true });
   fs.writeFileSync(LOG, JSON.stringify({ date: DATE, sent_at: new Date().toISOString(), games: games.length, picks: brief.picks,
     members: members.length, free: free.length, sent, failed, ...(errors.length ? { errors } : {}),

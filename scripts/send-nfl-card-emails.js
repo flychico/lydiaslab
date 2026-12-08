@@ -253,6 +253,21 @@ async function main() {
     res.ok ? sent++ : (failed++, console.warn(`  send failed: HTTP ${res.status}`));
     await new Promise(r => setTimeout(r, 600));   // Resend rate limit
   }
+  // Owner copies (Lynold, 2026-12-08: "We will need to receive the preview that our members are getting"):
+  // the member brief and the free card, exactly as sent, to the AUDIT_EMAIL secret. Not counted in the log.
+  const owner = (process.env.AUDIT_EMAIL || "").trim();
+  if (owner) {
+    for (const [label, email] of [["what members got", memberEmail], ["what the free list got", freeEmail]]) {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: EMAIL_FROM, to: [owner], reply_to: EMAIL_REPLY_TO || undefined,
+                               subject: `Owner copy, ${label}: ${email.subject}`, html: email.html, text: email.text })
+      });
+      console.log(`  owner copy (${label}): HTTP ${res.status}`);
+      await new Promise(r => setTimeout(r, 600));
+    }
+  }
   fs.mkdirSync(path.dirname(LOG), { recursive: true });
   fs.writeFileSync(LOG, JSON.stringify({ date: DATE, sent_at: new Date().toISOString(), games: games.length,
     members: members.length, free: free.length, sent, failed }, null, 2) + "\n");
