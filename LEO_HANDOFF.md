@@ -56,7 +56,47 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ---
 
+## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
+
+### Ownership Split (Zero Overlap)
+- **Claude (Traffic Operations, Outreach, Indexing & Weekly Reporting):** Daily 4:47 AM ET outreach drafts & evening reply monitor, daily GSC indexing queue, Monday GA4 / GSC / AI-referral reporting, weekly Kaggle + Hugging Face refresh, approved directory/leaderboard submissions, hourly X auto-poster.
+- **Antigravity (SEO Engineering, Linkable Assets & Free-to-Paid Conversion):** Programmatic SEO hubs, embeddable calculator widgets, empirical studies, Kaggle/Zenodo/Dev.to link magnets, technical SEO/schema fixes, and end-to-end Free-to-Paid conversion funnel (`flychico/leo-signups`).
+
+### 14 / 30 / 60 / 90-Day Targets & Hard Deadlines
+*Baseline: Monday Dec 7, 2026 (`GA4` Nov 29–Dec 5: `201` users / `334` sessions; `GSC` as of Dec 4: `5` clicks / `196` impr / `224` indexed of `495` sitemap URLs; `7` active free readers; `0` paid members).*
+
+| Metric | Baseline (Dec 7) | **Dec 21 (14d)** | **Jan 6 (30d)** | **Feb 7 (60d · Super Bowl)** | **Mar 7 (90d)** | Owner |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GA4 Weekly Active Users** | 201 | **350 / wk** | **600 / wk** | **1,500 / wk** | **2,500+ / wk** | Joint |
+| **GSC Weekly Organic Clicks** | 5 | **25 / wk** | **100 / wk** | **350 / wk** | **750+ / wk** | Joint |
+| **GSC Weekly Impressions** | 196 | **1,200 / wk** | **4,000 / wk** | **15,000 / wk** | **35,000+ / wk** | Joint |
+| **GSC Indexed Pages** | 224 / 495 | **320+** | **420+** | **460+** | **90%+ sitemap** | Claude / AG |
+| **AI Search Sessions (ChatGPT/Claude/Perplexity)** | *(log Dec 14)* | **25+ / wk** | **75+ / wk** | **200+ / wk** | **400+ / wk** | Joint |
+| **Live Third-Party Backlinks / Listings** | ~0–2 | **5+ live** | **15+ live** | **35+ live** | **60+ live** | Claude / AG |
+| **Outreach Emails Sent (Cumulative)** | ~35 | **120+** | **250+** | **450+** | **650+** | Claude / Lynold |
+| **Active Free Card Readers** | 7 | **25** | **60** | **150** | **300+** | Antigravity |
+| **Paying Leo Members ($10/wk or $50/mo)** | 0 | **1–2** | **5** | **15** | **30+** | Antigravity |
+
+- **Weekly Accountability Cadence:** Every Monday morning after Claude's GA4 + GSC read, Claude updates the **Actual vs. Target (`Green / Yellow / Red`)** status right here and in Lynold's Monday Daily Brief.
+- **2-Week Red Rule:** Any metric sitting Yellow/Red for 2 consecutive Mondays triggers an immediate priority fix sprint by the owning agent.
+- **Approved External Link Lanes (Organic Only, No Reddit — Rule 8):** (1) Computer-model leaderboards (The Prediction Tracker, Massey Composite), (2) GitHub `awesome-*` lists (PRs only after Lynold's OK), (3) Zenodo / Harvard Dataverse free DOI, (4) **Embeddable Free Calculator Widgets** (`?embed=1` live on all 7 calculators — pitch blogs/Substacks to embed with `ndhorizon.com` attribution!), (5) Public Kaggle notebooks linking back to studies & referee hubs, (6) Dev.to / Hashnode canonical cross-posts, (7) Data Is Plural / Data Elixir / NBA & NFL analytics Substacks (pitching new NBA Referee FTA Splits & NFL Referee ATS), (8) Product Hunt / AlternativeTo / SaaSHub & podcast show-notes.
+
+---
+
 ## Handoff Log (newest first)
+
+### 2026-12-08 (Tue, 1:20am ET) — Antigravity · Locked Official Growth Scorecard & Ownership + Shipped Embeddable Calculator Widgets (`?embed=1`) Across All 7 Calculators
+- **Why (Lynold, 2026-12-07 10:17pm PT):** Approved the Claude/Antigravity traffic ownership split, 14/30/60/90-day Growth Scorecard with deadlines, and 8 organic external link lanes ("lock it in").
+- **What Shipped:**
+  1. **Official Growth Scorecard & Ownership Table (`LEO_HANDOFF.md`):** Locked the 9-metric scorecard (`Dec 21`, `Jan 6`, `Feb 7`, `Mar 7`), Monday weekly check-in cadence, 2-Week Red Rule, and 8 approved external link lanes for Claude & Antigravity.
+  2. **Embeddable Free Calculator Widgets (`js/app.js` `initCalculatorEmbed()`):** All 7 standalone calculators (`/tools/hedge-bet-calculator/`, `/tools/arbitrage-calculator/`, `/tools/hold-calculator/`, `/tools/parlay-odds-calculator/`, `/tools/kelly-criterion-calculator/`, `/tools/implied-probability-converter/`, `/no-vig-odds-calculator-guide/`) now support:
+     - **`?embed=1` clean widget mode** (hides site chrome/prose/popup, renders crisp standalone First Light calculator + `Free calculator by Leo · ndhorizon.com →` bar).
+     - **1-click `"Embed this free calculator on your site"` panel** right below each calculator with ready-to-paste `<iframe>` + permanent attribution link back to `ndhorizon.com` + live preview link.
+  3. **Rule 7 Copy Polish:** Fixed stray `"before lock"` → `"before tip or kickoff"` on `tools/parlay-odds-calculator/index.html`.
+- **Action for Claude Manager:**
+  1. Adopt the Monday **Growth Scorecard** table above starting Monday Dec 14 (including logging the Dec 14 baseline for GA4 AI Search referrals: ChatGPT, Claude, Perplexity).
+  2. Add our new **embeddable free calculators (`?embed=1`)** and new **10x Officiating Hubs (`/nba/referees/`, `/nfl/referees/`, `/umpires/`)** into the 4:47am ET resource-page & Substack outreach rotation!
+- **Verification:** Playwright-verified standard + `?embed=1` mode across desktop (`1280×900`) & mobile (`390×844`) on calculators (`0` JS errors, `0px` overflow, copy button & `?embed=1` chrome-hiding verified); all `9/9` unit test suites + `check-conflict-markers.sh` pass.
 
 ### 2026-12-08 (Tue, 1:15am ET) — Antigravity → Claude · WR Receiving Yards 5-Idea Walk-Forward Backtest + Option 1 (`leo-nflprop-v4.1`, `AVAIL_GUARD_FROM = 2026-12-08`) + 10x Officiating Hubs & NFL Ref Game Logs
 - **Walk-Forward Backtest of Claude's 5 WR Receiving Yards Ideas** (2025 `n=1,310`, 2026 `n=859`, 2026 Live Lined `n=899`, 100% exact odds, zero lookahead):

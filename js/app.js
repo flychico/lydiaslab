@@ -718,3 +718,82 @@ async function gameWeather(homeTeam, gameIso) {
 // This script tag is placed at the end of <body>, after the page's own HTML,
 // so the forms are already in the DOM by the time this line runs.
 wireAllSignupForms();
+
+// ---------- Embeddable Free Calculator Widgets (?embed=1 + 1-click copy box) ----------
+(function initCalculatorEmbed() {
+  try {
+    const p = String(location.pathname || "").toLowerCase();
+    const CALC_META = {
+      "/tools/hedge-bet-calculator/": { name: "Leo Free Hedge Bet Calculator", h: 640 },
+      "/tools/arbitrage-calculator/": { name: "Leo Free Arbitrage Calculator", h: 640 },
+      "/tools/hold-calculator/": { name: "Leo Free Hold & Vig Calculator", h: 620 },
+      "/tools/parlay-odds-calculator/": { name: "Leo Free Parlay Odds & Hold Calculator", h: 720 },
+      "/tools/kelly-criterion-calculator/": { name: "Leo Free Kelly Criterion Calculator", h: 640 },
+      "/tools/implied-probability-converter/": { name: "Leo Free Odds & Implied Probability Converter", h: 620 },
+      "/no-vig-odds-calculator-guide/": { name: "Leo Free No-Vig Fair Odds & +EV Calculator", h: 700 }
+    };
+    const meta = CALC_META[p];
+    if (!meta) return;
+    const shell = document.querySelector(".calc-shell, .nv-shell");
+    if (!shell) return;
+
+    const isEmbed = new URLSearchParams(location.search).get("embed") === "1";
+    const fullUrl = "https://ndhorizon.com" + p;
+    const embedUrl = fullUrl + "?embed=1";
+
+    if (isEmbed) {
+      document.documentElement.classList.add("leo-embed");
+      const st = document.createElement("style");
+      st.textContent = [
+        "html.leo-embed,html.leo-embed body{background:#F5F0E8!important;margin:0;padding:0}",
+        "html.leo-embed #nav,html.leo-embed #footer,html.leo-embed .calc-hero,html.leo-embed .bc,html.leo-embed .crumbs,html.leo-embed .leo-popup-backdrop{display:none!important}",
+        "html.leo-embed main{max-width:860px!important;margin:0 auto!important;padding:10px!important}",
+        "html.leo-embed main > *:not(.calc-shell):not(.nv-shell):not(.post):not(.leo-embed-credit){display:none!important}",
+        "html.leo-embed article.post > *:not(.nv-shell):not(.leo-embed-credit){display:none!important}",
+        "html.leo-embed .calc-shell,html.leo-embed .nv-shell{margin:0!important}",
+        ".leo-embed-credit{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 2px;padding:8px 12px;background:#1A2535;color:#F5F0E8;border-radius:10px;font-size:.76rem}",
+        ".leo-embed-credit a{color:#E4C878;font-weight:800;text-decoration:none}"
+      ].join("");
+      document.head.appendChild(st);
+      const bar = document.createElement("div");
+      bar.className = "leo-embed-credit";
+      bar.innerHTML = '<span>Free ad-free calculator by <strong>Leo (New Dawn Horizon)</strong></span><a href="' + fullUrl + '" target="_blank" rel="noopener">Open full tool on ndhorizon.com &rarr;</a>';
+      shell.insertAdjacentElement("afterend", bar);
+      return;
+    }
+
+    const snippet = '<iframe src="' + embedUrl + '" title="' + meta.name + '" width="100%" height="' + meta.h + '" style="border:1px solid #E5DEC9;border-radius:14px;max-width:860px" loading="lazy"></iframe>\n<p style="font-size:12px;margin:6px 0 0">Free calculator by <a href="' + fullUrl + '" target="_blank" rel="noopener">' + meta.name + ' (ndhorizon.com)</a></p>';
+    const box = document.createElement("details");
+    box.className = "leo-embed-box";
+    box.style.cssText = "margin:14px 0 22px;background:#FFFDF9;border:1px solid #E5DEC9;border-radius:12px;padding:10px 14px";
+    box.innerHTML =
+      '<summary style="cursor:pointer;font-size:.82rem;font-weight:800;color:#1A2535;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px">'
+      + '<span>&lt;/&gt; Embed this free calculator on your blog, Substack or website</span>'
+      + '<span style="font-size:.74rem;color:#7A5D14">Free &middot; Zero ads</span>'
+      + '</summary>'
+      + '<div style="margin-top:10px">'
+      + '<p class="small dim" style="margin:0 0 8px">Copy and paste this HTML snippet to embed an interactive, ad-free version on any page.</p>'
+      + '<textarea readonly rows="3" aria-label="Calculator embed code" style="width:100%;box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;padding:8px 10px;border:1px solid #D8CEB8;border-radius:8px;background:#F8F4EC;color:#1A2535"></textarea>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">'
+      + '<button type="button" class="btn secondary leo-copy-embed" style="font-size:.8rem;padding:6px 12px">Copy Embed Code</button>'
+      + '<a href="' + p + '?embed=1" target="_blank" rel="noopener" class="small" style="font-weight:700;color:#1A2535">Preview clean embed &rarr;</a>'
+      + '</div></div>';
+    const ta = box.querySelector("textarea");
+    ta.value = snippet;
+    const btn = box.querySelector(".leo-copy-embed");
+    btn.addEventListener("click", function () {
+      ta.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(function () {
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = "Copy Embed Code"; }, 1800);
+        }).catch(function () { document.execCommand("copy"); btn.textContent = "Copied!"; });
+      } else {
+        document.execCommand("copy");
+        btn.textContent = "Copied!";
+        setTimeout(function () { btn.textContent = "Copy Embed Code"; }, 1800);
+      }
+    });
+    shell.insertAdjacentElement("afterend", box);
+  } catch (e) {}
+})();
