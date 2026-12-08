@@ -301,7 +301,13 @@ async function main() {
       const sub = arr.filter(x => x.season === yr);
       if (sub.length) {
         const s = summarize(sub);
-        bySeason[yr] = { n: s.n, home_ats: s.home_ats, home_ats_pct: s.home_ats_pct, home_ats_units: s.home_ats_units, home_ml: s.home_ml, home_ml_units: s.home_ml_units };
+        bySeason[yr] = {
+          n: s.n,
+          home_ats: s.home_ats, home_ats_pct: s.home_ats_pct, home_ats_units: s.home_ats_units,
+          home_ml: s.home_ml, home_ml_pct: s.home_ml_pct, home_ml_units: s.home_ml_units,
+          home_fav_ats: s.home_fav_ats, home_dog_ats: s.home_dog_ats,
+          over_under: s.over_under, over_pct: s.over_pct
+        };
       }
     }
     referees[ref] = {
@@ -328,7 +334,8 @@ async function main() {
     else if (fzRef) { ref = fzRef; source = "footballzebras"; }
     else if (prevRef) { ref = prevRef; source = (prev.games[g.game_id].source || "cached"); }
     if (!ref) continue;
-    if (g.home_score === "") pregameAssigned++;
+    const hasScore = g.home_score !== "" && g.away_score !== "";
+    if (!hasScore) pregameAssigned++;
     const neutral = g.location === "Neutral";
     const prof = profileAsOf(ref, g.gameday, SEASON);
     gamesOut[g.game_id] = {
@@ -337,6 +344,10 @@ async function main() {
       date: g.gameday,
       away: g.away_team,
       home: g.home_team,
+      away_score: hasScore ? Number(g.away_score) : null,
+      home_score: hasScore ? Number(g.home_score) : null,
+      spread_line: num(g.spread_line),
+      total_line: num(g.total_line),
       location: g.location || "Home",
       referee: ref,
       source,

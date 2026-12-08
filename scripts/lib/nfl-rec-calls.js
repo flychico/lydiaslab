@@ -23,6 +23,7 @@
   "use strict";
 
   const OFFICIAL_FROM = "2026-12-06";
+  const AVAIL_GUARD_FROM = "2026-12-08"; // blocks Over calls on Questionable or Rest/NIR WRs (Option 1, Lynold 2026-12-07)
   const ELIGIBLE_DEPTHS = ["WR1", "WR2"];
   const MIN_GAP = 10;
   const MAX_GAP = 30;
@@ -31,8 +32,9 @@
   const MIN_GAMES = 3;
   const MAX_OVER_WIND_MPH = 15;
   const MAX_PER_DAY = 5;
+  const REST_RE = /\b(rest|resting|not injury related|load management|personal)\b/i;
 
-  const RULE_SUMMARY = "WR1/WR2 only, 10-30 yd gap vs book line, priced -135 to +150, WR1 priority, up to 5/day, frozen at first kickoff";
+  const RULE_SUMMARY = "WR1/WR2 only, 10-30 yd gap vs book line, priced -135 to +150, no Q/Rest or 15+ mph wind Overs, WR1 priority, up to 5/day, frozen at first kickoff";
 
   function payout(price) {
     if (price == null || !Number.isFinite(+price) || +price === 0) return null;
@@ -47,7 +49,8 @@
 
   /**
    * Evaluate one NFL WR Receiving Yards candidate.
-   * Accepts: { depth, projection, line, over_price, under_price, price, sidelined, games_played, wind_mph }
+   * Accepts: { date, depth, projection, line, over_price, under_price, price, sidelined,
+   *            games_played, wind_mph, blocks_wr_over, availability_flag, injury_status, injury_note }
    * Returns: { ok, side, gap, absGap, price, why }
    */
   function evaluate(c) {
@@ -91,6 +94,16 @@
     if (side === "over" && wind != null && Number.isFinite(wind) && wind >= MAX_OVER_WIND_MPH) {
       return { ok: false, side, gap, absGap, price: rawPrice, why: `high wind (${Math.round(wind)} mph) blocks Over` };
     }
+    const dateStr = c.date ? String(c.date) : "";
+    if (side === "over" && (!dateStr || dateStr >= AVAIL_GUARD_FROM)) {
+      const flag = String(c.availability_flag || "").toLowerCase();
+      const isQ = flag === "questionable" || /questionable/i.test(String(c.injury_status || ""));
+      const isRest = flag === "rest" || REST_RE.test(String(c.injury_note || ""));
+      if (c.blocks_wr_over || isQ || isRest) {
+        const tag = isQ ? "Questionable" : isRest ? "Rest/NIR" : "Availability flag";
+        return { ok: false, side, gap, absGap, price: rawPrice, why: `${tag} blocks Over call` };
+      }
+    }
     return { ok: true, side, gap, absGap, price: Math.round(rawPrice), why: "" };
   }
 
@@ -133,6 +146,7 @@
 
   const api = {
     OFFICIAL_FROM,
+    AVAIL_GUARD_FROM,
     ELIGIBLE_DEPTHS,
     MIN_GAP,
     MAX_GAP,

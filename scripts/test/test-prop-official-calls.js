@@ -257,6 +257,25 @@ assert.strictEqual(recDay.length, 5, "WR Rec Yards capped at 5 per day");
 assert.strictEqual(recDay[0].player, "WR1 Big", "WR1 ranked ahead of WR2 even with smaller gap");
 assert.strictEqual(recDay[1].player, "WR1 Modest", "second WR1 ahead of WR2");
 assert.strictEqual(recDay[2].player, "WR2 Huge", "largest WR2 gap ranks #3");
+// Date-gated Availability Guard (AVAIL_GUARD_FROM = 2026-12-08, Option 1)
+assert.strictEqual(REC.AVAIL_GUARD_FROM, "2026-12-08");
+assert.strictEqual(REC.evaluate({ date: "2026-12-08", depth: "WR1", projection: 78, line: 64.5, over_price: -110, under_price: -110, games_played: 10, injury_status: "Questionable" }).ok, false, "Questionable blocks WR Over from Dec 8");
+assert.strictEqual(REC.evaluate({ date: "2026-12-08", depth: "WR1", projection: 78, line: 64.5, over_price: -110, under_price: -110, games_played: 10, injury_note: "Not injury related - resting player" }).ok, false, "Rest/NIR blocks WR Over from Dec 8");
+assert.strictEqual(REC.evaluate({ date: "2026-12-08", depth: "WR1", projection: 50, line: 64.5, over_price: -110, under_price: -110, games_played: 10, injury_status: "Questionable" }).ok, true, "Questionable still allows WR Under");
+assert.strictEqual(REC.evaluate({ date: "2026-12-06", depth: "WR1", projection: 78, line: 64.5, over_price: -110, under_price: -110, games_played: 10, injury_status: "Questionable" }).ok, true, "Pre-Dec-8 historical WR calls stay untouched");
+// leo-nflprop-v4.1 helpers (zero-odds big-fav blowout trim, wrRange, classifyAvailability)
+const NPM = require("../lib/nfl-props-model");
+assert.strictEqual(NPM.MODEL_VERSION, "leo-nflprop-v4.1");
+assert.strictEqual(NPM.wrScriptAdj(6.5), 1.0, "wrScriptAdj leaves margin < +7 untouched");
+assert.strictEqual(NPM.wrScriptAdj(-10), 1.0, "wrScriptAdj never boosts big underdogs");
+assert.strictEqual(NPM.wrScriptAdj(7.0), 0.92, "wrScriptAdj trims big favorites >= +7 by 8%");
+assert.strictEqual(NPM.classifyAvailability({ status: "Questionable", practice: "Limited", injury: "Hamstring" }).blocks_wr_over, true);
+assert.strictEqual(NPM.classifyAvailability({ status: "", practice: "Full Participation", injury: "Not injury related - resting player" }).blocks_wr_over, true);
+assert.strictEqual(NPM.classifyAvailability({ status: "", practice: "Limited Participation", injury: "Knee" }).flag, "limited");
+assert.strictEqual(NPM.classifyAvailability({ status: "", practice: "Limited Participation", injury: "Knee" }).blocks_wr_over, false);
+const wrR = NPM.wrRange(10.4, 117);
+assert.ok(wrR.targets.p10 < wrR.targets.p50 && wrR.targets.p50 < wrR.targets.p90, "wrRange targets monotonic");
+assert.ok(wrR.yards.p10 < wrR.yards.p50 && wrR.yards.p50 < wrR.yards.p90, "wrRange yards monotonic");
 
 // --- NFL Heavy-Juice Fade Separate Tracker (effective 2026-12-06) ---
 const NFL_JF = require("../lib/nfl-juice-fade");

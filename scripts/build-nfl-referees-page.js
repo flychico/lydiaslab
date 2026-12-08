@@ -751,24 +751,30 @@ renderNav("/nfl/referees/"); renderFooter();
     const gameLogRows = r.games2026.map(g => {
       const mHref = pairHref(g.away, g.home);
       const isNeu = g.location === "Neutral";
-      const gr = gradedByGameId.get(g.game_id) || null;
-      const scoreStr = gr && gr.as != null && gr.hs != null ? `${gr.as}-${gr.hs}` : "—";
-      let atsBadge = "—", ouB = "—";
-      if (gr && gr.as != null && gr.hs != null) {
-        if (gr.spread != null) {
-          const d = (gr.hs - gr.as) + gr.spread;
-          atsBadge = d > 0 ? '<span class="rb home">Home Cover</span>' : d < 0 ? '<span class="rb road">Road Cover</span>' : '<span class="rb neut">Push</span>';
+      const as = g.away_score != null ? Number(g.away_score) : null;
+      const hs = g.home_score != null ? Number(g.home_score) : null;
+      const sp = g.spread_line != null ? Number(g.spread_line) : null; // nflverse: positive = home favored
+      const tl = g.total_line != null ? Number(g.total_line) : null;
+      const scoreStr = as != null && hs != null ? `${as}-${hs}` : "—";
+      let atsBadge = '<span class="dim">—</span>', ouB = '<span class="dim">—</span>';
+      if (as != null && hs != null) {
+        if (sp != null) {
+          const d = (hs - as) - sp;
+          const hLine = -sp;
+          const lineTag = ` <span class="dim" style="font-size:.72rem">(${esc(g.home)} ${spFmt(hLine)})</span>`;
+          atsBadge = (d > 0 ? '<span class="rb home">Home Cover</span>' : d < 0 ? '<span class="rb road">Road Cover</span>' : '<span class="rb neut">Push</span>') + lineTag;
         }
-        if (gr.total != null) {
-          const tot = gr.as + gr.hs;
-          ouB = tot > gr.total ? '<span class="rb over">Over</span>' : tot < gr.total ? '<span class="rb under">Under</span>' : '<span class="rb neut">Push</span>';
+        if (tl != null) {
+          const tot = as + hs;
+          const totTag = ` <span class="dim" style="font-size:.72rem">(${tot} vs ${tl})</span>`;
+          ouB = (tot > tl ? '<span class="rb over">Over</span>' : tot < tl ? '<span class="rb under">Under</span>' : '<span class="rb neut">Push</span>') + totTag;
         }
       }
       return `<tr>
         <td class="num">Wk ${esc(g.week)}</td>
         <td>${esc(g.date || "")}</td>
         <td><a href="${esc(mHref)}" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent2);font-weight:700"><img src="/img/nfl/${encodeURIComponent(g.away)}.png" alt="" width="18" height="18" loading="lazy">${esc(TEAMS.nick(g.away))} @ <img src="/img/nfl/${encodeURIComponent(g.home)}.png" alt="" width="18" height="18" loading="lazy">${esc(TEAMS.nick(g.home))}</a></td>
-        <td class="num">${scoreStr}</td>
+        <td class="num"><b>${scoreStr}</b></td>
         <td>${atsBadge}</td>
         <td>${ouB}</td>
         <td class="hide-sm">${isNeu ? '<span class="rb neut">Neutral</span>' : '<span class="dim">True Home</span>'}</td>

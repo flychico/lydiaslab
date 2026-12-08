@@ -94,9 +94,9 @@ for (const p of feed.players) {
   }
 }
 
-// 5. NFL Props v4 (QB cur real-start filter, RB recency decay + median scale, zero-odds gameEnv/script, WR backup-QB guard)
+// 5. NFL Props v4.1 (QB cur real-start filter, RB recency decay + median scale, zero-odds gameEnv/script, WR backup-QB guard + big-fav blowout trim + availability/range)
 const NP = require("../lib/nfl-props-model");
-assert.strictEqual(NP.MODEL_VERSION, "leo-nflprop-v4");
+assert.strictEqual(NP.MODEL_VERSION, "leo-nflprop-v4.1");
 assert.strictEqual(NP.CALIBRATION.QB_PASS_YARDS, -3.0);
 assert.strictEqual(NP.QB_PRIOR_GAMES, 4);
 assert.strictEqual(NP.RB_RATE_PRIOR_CARRIES, 120);

@@ -54,7 +54,7 @@
 (function () {
 'use strict';
 
-const MODEL_VERSION = "leo-nflprop-v4";
+const MODEL_VERSION = "leo-nflprop-v4.1";
 
 // Measured on 2025 walk-forward, verified OOS on 2026 Weeks 1-13 + live lined ledger.
 // Re-derive with scripts/backtest-nfl-props.js.
@@ -73,7 +73,7 @@ const OPP_RUSH_YPC_PRIOR_CARRIES = 100;
 const OPP_RUSH_LO = 0.88;
 const OPP_RUSH_HI = 1.12;
 
-// Zero-odds game-environment script constants (v4)
+// Zero-odds game-environment script constants (v4 / v4.1)
 const LEAGUE_TEAM_PPG = 22.5;
 const HOME_MARGIN_PTS = 2.0;
 const HOME_TEAM_PTS = 1.0;
@@ -85,6 +85,8 @@ const QB_SCRIPT_HI = 1.08;
 const RB_SCRIPT_MARGIN_BETA = 0.012;
 const RB_SCRIPT_LO = 0.88;
 const RB_SCRIPT_HI = 1.12;
+const WR_BIG_FAV_MARGIN = 7.0;  // asymmetric big-favorite blowout trim (v4.1, zero sportsbook lines)
+const WR_BIG_FAV_MULT = 0.92;
 
 // QB passing yards constants (v3/v4)
 const QB_PRIOR_GAMES = 4;       // anchors early-season noise longer (v2 was 2)
@@ -116,6 +118,7 @@ const RB_MATE_OUT_STRENGTH = 0.5;    // half of an absent mate's share transfers
 
 /** Statuses that mean "will not play": never project, never pick as a starter. */
 const SIDELINED = /^(out|doubtful)$/i;
+const REST_INJURY_RE = /\b(rest|resting|not injury related|load management|personal)\b/i;
 
 const sum = a => a.reduce((s, x) => s + x, 0);
 const mean = a => a.length ? sum(a) / a.length : 0;
@@ -154,6 +157,17 @@ function rbScriptAdj(margin) {
 }
 
 /**
+ * Zero-odds WR asymmetric big-favorite blowout trim (v4.1).
+ * Walk-forward 2025+2026 showed big favorites (margin >= +7) drop -0.37 targets/g
+ * from late clock-killing / resting starters, whereas linear dog boosts hurt MAE.
+ * Trims WR receiving yards by 8% only when zero-odds projected margin >= +7.0.
+ */
+function wrScriptAdj(margin) {
+  const m = Number.isFinite(margin) ? margin : 0;
+  return m >= WR_BIG_FAV_MARGIN ? WR_BIG_FAV_MULT : 1.0;
+}
+
+/**
  * Downside-only backup-QB guard for WR receiving yards (v4).
  * Only triggers when starting QB's projected passing yards drop below 88% of the
  * team's shrunk passing average (e.g. a backup QB stepping in), scaling WR yards
@@ -164,6 +178,57 @@ function wrQbAdj(qbProj, teamPassAvg) {
   const ratio = qbProj / teamPassAvg;
   if (ratio >= WR_QB_DOWN_THRESH) return 1.0;
   return clamp(1 + WR_QB_DOWN_SCALE * (ratio - WR_QB_DOWN_THRESH), WR_QB_DOWN_LO, 1.0);
+}
+
+/**
+ * Classify pre-game injury/practice availability for WR props (v4.1).
+ * Accepts { status, practice, injury } (from data/nfl/injuries-<date>.json or nflverse).
+ * Questionable or Rest/Not-injury-related designations flag `blocks_wr_over: true`.
+ */
+function classifyAvailability(inj) {
+  if (!inj) return { flag: null, label: "", blocks_wr_over: false, status: "", practice: "", injury: "" };
+  const status = String(inj.status || inj.report_status || "").trim();
+  const practice = String(inj.practice || inj.practice_status || "").trim();
+  const injury = String(inj.injury || inj.report_primary_injury || inj.practice_primary_injury || "").trim();
+  if (/questionable/i.test(status)) {
+    return { flag: "questionable", label: "Questionable", blocks_wr_over: true, status, practice, injury };
+  }
+  if (REST_INJURY_RE.test(injury)) {
+    return { flag: "rest", label: "Rest", blocks_wr_over: true, status, practice, injury };
+  }
+  if (/limited|did not participate/i.test(practice)) {
+    return { flag: "limited", label: "Limited", blocks_wr_over: false, status, practice, injury };
+  }
+  return { flag: null, label: "", blocks_wr_over: false, status, practice, injury };
+}
+
+/**
+ * Empirical P10-P50-P90 target & yardage range for WR receiving yards (v4.1).
+ * Calibrated from 2025+2026 walk-forward WR dispersion (n=2,169) by projected
+ * target/yardage tier; purely informational display of tail risk (never alters proj).
+ */
+function wrRange(expTgt, proj) {
+  const t = Number.isFinite(expTgt) && expTgt > 0 ? expTgt : 0;
+  const p = Number.isFinite(proj) && proj > 0 ? proj : 0;
+  // Target SD by volume tier (2025+2026 walk-forward empirical)
+  const tSd = t >= 9 ? 3.85 : t >= 7 ? 3.42 : t >= 5 ? 2.88 : 2.42;
+  const tP10 = Math.max(1, Math.round(t - 1.15 * tSd));
+  const tP50 = Math.max(1, Math.round(t * 0.95));
+  const tP90 = Math.max(tP50 + 1, Math.round(t + 1.25 * tSd));
+  // Yardage quantile ratios by projected yardage tier (2025-fit Gamma shape k=1/CV^2)
+  let r10, r50, r90;
+  if (p >= 85)      { r10 = 0.36; r50 = 0.91; r90 = 1.66; }
+  else if (p >= 65) { r10 = 0.29; r50 = 0.89; r90 = 1.72; }
+  else if (p >= 40) { r10 = 0.20; r50 = 0.84; r90 = 1.85; }
+  else              { r10 = 0.05; r50 = 0.72; r90 = 2.15; }
+  return {
+    targets: { p10: tP10, p50: tP50, p90: tP90 },
+    yards: {
+      p10: Math.max(0, Math.round(p * r10)),
+      p50: Math.max(0, Math.round(p * r50)),
+      p90: Math.max(Math.round(p), Math.round(p * r90))
+    }
+  };
 }
 
 /**
@@ -347,7 +412,8 @@ const api = {
   LEAGUE_TEAM_PPG, HOME_MARGIN_PTS, HOME_TEAM_PTS, SCRIPT_MARGIN_CAP,
   QB_SCRIPT_MARGIN_BETA, QB_SCRIPT_PTS_BETA, QB_SCRIPT_LO, QB_SCRIPT_HI,
   RB_SCRIPT_MARGIN_BETA, RB_SCRIPT_LO, RB_SCRIPT_HI,
-  gameEnv, qbScriptAdj, rbScriptAdj, wrQbAdj,
+  WR_BIG_FAV_MARGIN, WR_BIG_FAV_MULT,
+  gameEnv, qbScriptAdj, rbScriptAdj, wrScriptAdj, wrQbAdj, wrRange, classifyAvailability,
   RB_SHARE_PRIOR_GAMES, RB_ROOKIE_PRIOR_GAMES, RB_SHARE_DECAY, RB_MEDIAN_SCALE,
   RB_RATE_PRIOR_CARRIES, TEAM_CARRIES_PRIOR_GAMES, RB_ROLE_MIN_CARRIES, RB_MATE_OUT_STRENGTH,
   rbCarries, rbLeagueRate, rbRookieShare,
@@ -355,7 +421,7 @@ const api = {
   WR_YPT_PRIOR_TARGETS, WR_PRIOR_WEIGHT, WR_ADOT_PRIOR_TARGETS, WR_ADOT_SLOPE,
   WR_QB_DOWN_THRESH, WR_QB_DOWN_SCALE, WR_QB_DOWN_LO,
   wrLeagueBaseline, wrTargets, wrRate,
-  SIDELINED,
+  SIDELINED, REST_INJURY_RE,
   QB_PRIOR_GAMES, QB_REAL_START_ATT, QB_MIN_PRIOR_STARTS, qbLeagueBaseline, qbProjection
 };
 if (typeof module === 'object' && module.exports) module.exports = api;

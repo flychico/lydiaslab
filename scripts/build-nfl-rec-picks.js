@@ -117,6 +117,14 @@ function build(date) {
   const activeKeys = Array.isArray(liveProps) && liveProps.length
     ? new Set(liveProps.filter(x => x.market === "WR_REC_YARDS" && !x.sidelined).map(x => `${x.game_id}|${norm(x.player)}`))
     : null;
+  const PROPS_MODEL = require("./lib/nfl-props-model");
+  const injList = readJson(path.join(DIR, `injuries-${date}.json`));
+  const injByTeamPlayer = new Map();
+  if (Array.isArray(injList)) {
+    for (const r of injList) {
+      if (r && r.player) injByTeamPlayer.set(`${r.team}|${norm(r.player)}`, r);
+    }
+  }
   const liveByKey = new Map();
   if (Array.isArray(liveProps)) {
     for (const x of liveProps) {
@@ -138,6 +146,9 @@ function build(date) {
       const line = od.line != null ? od.line : num(lp.line);
       const over_price = od.over_price != null ? od.over_price : num(lp.over_price);
       const under_price = od.under_price != null ? od.under_price : num(lp.under_price);
+      const avail = lp.availability_flag !== undefined
+        ? { flag: lp.availability_flag, label: lp.availability_label || "", blocks_wr_over: !!lp.blocks_wr_over, status: lp.injury_status || "", injury: lp.injury_note || "" }
+        : PROPS_MODEL.classifyAvailability(injByTeamPlayer.get(`${r.team}|${norm(r.player)}`));
       return {
         date,
         game_id: r.game_id,
@@ -148,7 +159,7 @@ function build(date) {
         opponent: r.opponent,
         position: r.position || "WR",
         depth: r.depth || lp.depth || "",
-        model_version: r.model_version || lp.model_version || "leo-nflprop-v3",
+        model_version: r.model_version || lp.model_version || PROPS_MODEL.MODEL_VERSION,
         projection: Math.round(r.projection * 10) / 10,
         rate_used: num(r.rate_used),
         expected_volume: num(r.expected_volume),
@@ -160,7 +171,12 @@ function build(date) {
         books: od.books || num(lp.books),
         read_at: r.captured_at,
         price_at: od.price_at || lp.line_captured_at || null,
-        sidelined: !!lp.sidelined
+        sidelined: !!lp.sidelined,
+        availability_flag: avail.flag,
+        availability_label: avail.label,
+        injury_status: avail.status,
+        injury_note: avail.injury,
+        blocks_wr_over: !!avail.blocks_wr_over
       };
     });
     const selected = REC_CALLS.selectDay(candidates);

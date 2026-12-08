@@ -185,12 +185,12 @@ const MARKETS=[
         let rate, vol;
         if(m.key==="QB_PASS_YARDS"){            // v4: cur att>=15 filter + zero-odds qbScriptAdj
           const q=PROPS.qbProjection(h,pr,qbLeague); rate=q.rate; vol=q.att*PROPS.qbScriptAdj(env.margin,env.ptsDiff);
-        } else if(m.key==="WR_REC_YARDS"){      // v4: shrunk YPT + aDOT prior + target share + backup-QB guard
+        } else if(m.key==="WR_REC_YARDS"){      // v4.1: shrunk YPT + aDOT prior + target share + backup-QB guard + big-fav blowout trim
           const tpg=teamPassGames[g.team]||[];
           const priorPass=priorTeamPassAvg[g.team]||lgTeamPass;
           const teamPassAvg=(tpg.reduce((a,b)=>a+b,0)+PROPS.TEAM_PASS_PRIOR_GAMES*priorPass)/(tpg.length+PROPS.TEAM_PASS_PRIOR_GAMES);
           rate=PROPS.wrRate(h,pr,wrLeague)*PROPS.wrQbAdj(teamQbProj[g.team],teamPassAvg);
-          vol=PROPS.wrTargets(h.filter(x=>x.team===g.team),pr,teamGames[g.team]||[],priorTeamAvg[g.team]||lgTeamTgt,wrLeague.rookieShare).targets;
+          vol=PROPS.wrTargets(h.filter(x=>x.team===g.team),pr,teamGames[g.team]||[],priorTeamAvg[g.team]||lgTeamTgt,wrLeague.rookieShare).targets*PROPS.wrScriptAdj(env.margin);
         } else if(m.key==="RB_RUSH_YARDS"){      // v4: recency-decayed share + rbScriptAdj + median scale
           const sh=rbShares[g.team]||{out:0,avail:0};
           const q=PROPS.rbCarries(h.filter(x=>x.team===g.team),pr,teamCarGames[g.team]||[],

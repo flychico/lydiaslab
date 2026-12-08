@@ -20,6 +20,7 @@ const path = require("path");
 const TEAMS = require("./lib/nfl-teams");
 const URLS = require("./lib/nfl-urls");
 const REC_CALLS = require("./lib/nfl-rec-calls");
+const PROPS_MODEL = require("./lib/nfl-props-model");
 const JF = require("./lib/nfl-juice-fade");
 const { staticNav, staticFooter } = require("./lib/static-chrome");
 
@@ -79,18 +80,37 @@ function loadUpcomingSlate() {
     const mDoc = readJson(path.join(NFL_DIR, "matchups", `${dt}.json`));
     if (Array.isArray(mDoc) && mDoc[0] && mDoc[0].week && weekNum == null) weekNum = mDoc[0].week;
     const kickoffById = new Map((Array.isArray(mDoc) ? mDoc : []).map(m => [m.game_id, m.kickoff || ""]));
+    const injDoc = readJson(path.join(NFL_DIR, `injuries-${dt}.json`));
+    const injByTp = new Map();
+    if (Array.isArray(injDoc)) {
+      for (const r of injDoc) if (r && r.player) injByTp.set(`${r.team}|${norm(r.player)}`, r);
+    }
     // Keep only games from the primary active week if multiple weeks appear in the 8-day window
     for (const p of entry.props) {
       const m = (Array.isArray(mDoc) ? mDoc : []).find(x => x.game_id === p.game_id);
       const wk = m && m.week ? m.week : weekNum;
       if (weekNum != null && wk != null && wk !== weekNum) continue;
       if (p.depth !== "WR1" && p.depth !== "WR2") continue;
+      const avail = p.availability_flag !== undefined
+        ? { flag: p.availability_flag, label: p.availability_label || "", blocks_wr_over: !!p.blocks_wr_over, status: p.injury_status || "", practice: p.practice_status || "", injury: p.injury_note || "" }
+        : PROPS_MODEL.classifyAvailability(injByTp.get(`${p.team}|${norm(p.player)}`));
+      const rng = (p.yards_range && p.target_range)
+        ? { yards: p.yards_range, targets: p.target_range }
+        : PROPS_MODEL.wrRange(p.expected_volume, p.projection);
       rows.push({
         ...p,
         date: dt,
         week: wk,
         early: entry.early,
-        kickoff: kickoffById.get(p.game_id) || ""
+        kickoff: kickoffById.get(p.game_id) || "",
+        availability_flag: avail.flag,
+        availability_label: avail.label,
+        injury_status: avail.status,
+        practice_status: avail.practice,
+        injury_note: avail.injury,
+        blocks_wr_over: avail.blocks_wr_over,
+        target_range: rng.targets,
+        yards_range: rng.yards
       });
     }
   }
@@ -139,8 +159,8 @@ function buildHtml() {
   };
 
   const wkLabel = weekNum ? `Week ${weekNum}` : "This Week";
-  const title = `NFL WR1 & WR2 Receiving Yards Props & Official Calls — ${wkLabel} | Leo`;
-  const desc = `Free NFL WR1 and WR2 receiving yards projections (leo-nflprop-v3) and Official Calls for ${wkLabel}: 10-30 yard gap vs book lines, WR1 priority, up to 5 calls per slate, live Sunday yardage tracking.`;
+  const title = `NFL WR1 & WR2 Receiving Yards Props & Official Calls (${wkLabel}) | Leo`;
+  const desc = `Free NFL WR1 and WR2 receiving yards projections (${PROPS_MODEL.MODEL_VERSION}) and Official Calls for ${wkLabel}: 10-30 yard gap vs market lines, Questionable/Rest Over guard, P10-P90 target and yardage ranges, and live Sunday tracking.`;
   const canonical = "https://ndhorizon.com/nfl/receiving-yards/";
 
   const offKeySet = new Set(officialCalls.map(c => `${c.game_id}|${norm(c.player)}`));
@@ -157,6 +177,13 @@ function buildHtml() {
   const uFmt = v => (v > 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
   const recStr = record.graded ? `${record.won}-${record.lost}${record.push ? "-" + record.push : ""}` : "0-0";
   const recSub = record.graded ? `${uFmt(record.units)} · ${record.graded < 50 ? record.graded + " of 50 graded" : record.graded + " graded"}` : "Launches Week 13 Sun (Dec 6)";
+  const availBadgeHtml = r => {
+    if (!r || !r.availability_flag) return "";
+    const tip = [r.injury_status, r.injury_note, r.practice_status].filter(Boolean).join(" · ");
+    const cls = r.availability_flag === "questionable" ? "av-q" : r.availability_flag === "rest" ? "av-rest" : "av-lim";
+    const lbl = r.availability_label || (r.availability_flag === "questionable" ? "Questionable" : r.availability_flag === "rest" ? "Rest" : "Limited");
+    return ` <span class="av-tag ${cls}" title="${esc(tip || lbl)}">${esc(lbl)}</span>`;
+  };
 
   const callsHtml = officialCalls.length
     ? `<div class="rec-calls-grid" id="rec-calls-grid">${officialCalls.map(c => {
@@ -166,6 +193,10 @@ function buildHtml() {
         const parts = String(c.matchup || "").split(/\s*@\s*/);
         const mUrl = parts.length === 2 ? URLS.matchupUrl(parts[0], parts[1]) : "/nfl/matchups/";
         const key = `${c.game_id || c.date || ""}|${norm(c.player)}`;
+        const matchRow = sortedRows.find(r => r.game_id === c.game_id && norm(r.player) === norm(c.player)) || c;
+        const rng = (matchRow.yards_range && matchRow.target_range)
+          ? { yards: matchRow.yards_range, targets: matchRow.target_range }
+          : PROPS_MODEL.wrRange(matchRow.expected_volume, matchRow.projection);
         return `<article class="rc-card" data-rec-key="${esc(key)}">
           <div class="rc-top">
             <span class="rc-depth ${c.depth === "WR1" ? "wr1" : "wr2"}">${esc(c.depth)}</span>
@@ -173,7 +204,7 @@ function buildHtml() {
           </div>
           <div class="rc-who">
             <img src="/img/nfl/${encodeURIComponent(c.team)}.png" alt="" width="34" height="34" loading="lazy">
-            <div><h3>${esc(c.player)}</h3><span class="rc-team">${esc(TEAMS.full(c.team))} vs ${esc(c.opponent || "")}</span></div>
+            <div><h3>${esc(c.player)}${availBadgeHtml(matchRow)}</h3><span class="rc-team">${esc(TEAMS.full(c.team))} vs ${esc(c.opponent || "")}</span></div>
           </div>
           <div class="rc-call">
             <span class="rc-side ${sideCls}">${sideLabel} ${esc(c.line)} yds</span>
@@ -184,12 +215,13 @@ function buildHtml() {
             <span>Gap: <b>${esc(gapTxt)}</b></span>
             <span>${c.frozen ? "Locked" : "Pre-kickoff"}</span>
           </div>
+          <div class="rc-range">P10&ndash;P90 Range: <b>${rng.yards.p10}&ndash;${rng.yards.p90} yds</b> &middot; <b>${rng.targets.p10}&ndash;${rng.targets.p90} tgts</b></div>
           <div class="rc-live" data-rec-live="${esc(key)}"></div>
         </article>`;
       }).join("")}</div>`
     : `<div class="rc-empty">
         <h3>Official WR1 / WR2 Receiving Yards Calls lock on game day</h3>
-        <p>${activeDates.length ? `Upcoming slate: <b>${activeDates.map(niceDate).join(" &middot; ")}</b> (${sortedRows.length} WR1 &amp; WR2 projections ready below).` : "No active slate right now."} Sportsbook receiving yards lines post on game morning — up to <b>5 Official Calls</b> lock automatically at first kickoff when Leo's <code>leo-nflprop-v3</code> projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Overs in 15+ mph wind).</p>
+        <p>${activeDates.length ? `Upcoming slate: <b>${activeDates.map(niceDate).join(" &middot; ")}</b> (${sortedRows.length} WR1 &amp; WR2 projections ready below).` : "No active slate right now."} Market receiving yards lines post on game morning. Up to <b>5 Official Calls</b> lock automatically at first kickoff when Leo's <code>${esc(PROPS_MODEL.MODEL_VERSION)}</code> projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Questionable/Rest Overs and 15+ mph wind Overs).</p>
       </div>`;
 
   const gamesList = [...new Set(sortedRows.map(r => r.matchup))].sort();
@@ -200,12 +232,15 @@ function buildHtml() {
     const parts = String(r.matchup || "").split(/\s*@\s*/);
     const mUrl = parts.length === 2 ? URLS.matchupUrl(parts[0], parts[1]) : "/nfl/matchups/";
     const oppPct = r.opp_adjustment != null ? `${r.opp_adjustment >= 1 ? "+" : ""}${((r.opp_adjustment - 1) * 100).toFixed(1)}%` : "—";
+    const yr = r.yards_range || PROPS_MODEL.wrRange(r.expected_volume, r.projection).yards;
+    const tr = r.target_range || PROPS_MODEL.wrRange(r.expected_volume, r.projection).targets;
     return `<tr data-depth="${esc(r.depth)}" data-game="${esc(r.matchup)}" data-search="${esc((r.player + " " + r.team + " " + r.matchup).toLowerCase())}"${isOff ? ' class="is-off"' : ""}>
-      <td><b>${esc(r.player)}</b>${isOff ? ' <span class="tag-off">Official Call</span>' : ""}<div class="sub-td">${esc(r.team)} &middot; <a href="${esc(mUrl)}">${esc(r.matchup)}</a> &middot; ${esc(niceDate(r.date))}</div></td>
+      <td><b>${esc(r.player)}</b>${isOff ? ' <span class="tag-off">Official Call</span>' : ""}${availBadgeHtml(r)}<div class="sub-td">${esc(r.team)} &middot; <a href="${esc(mUrl)}">${esc(r.matchup)}</a> &middot; ${esc(niceDate(r.date))}</div></td>
       <td><span class="rc-depth ${r.depth === "WR1" ? "wr1" : "wr2"}">${esc(r.depth)}</span></td>
       <td class="num"><b>${esc(r.projection)}</b></td>
       <td class="num">${r.line != null ? esc(r.line) : '<span class="mut">Game day</span>'}</td>
       <td class="num">${gap != null ? `<span class="${gap > 0 ? "pos" : "neg"}">${gap > 0 ? "+" : ""}${gap} (${lean})</span>` : '<span class="mut">&mdash;</span>'}</td>
+      <td class="num"><b>${yr.p10}&ndash;${yr.p90} yds</b><div class="sub-td">${tr.p10}&ndash;${tr.p90} tgts</div></td>
       <td class="num">${r.expected_volume != null ? esc(r.expected_volume) : "—"}</td>
       <td class="num">${r.rate_used != null ? esc(r.rate_used) : "—"}</td>
       <td class="num">${esc(oppPct)}</td>
@@ -219,7 +254,7 @@ function buildHtml() {
       {
         "@type": "Question",
         name: "How does Leo pick Official NFL WR Receiving Yards Calls?",
-        acceptedAnswer: { "@type": "Answer", text: `Leo evaluates WR1 and WR2 wide receivers only using the leo-nflprop-v3 model (zero sportsbook line inputs). Official Calls fire when Leo's projection sits 10 to 30 yards off the posted line at -135 to +150, skipping Overs in 15+ mph outdoor wind, ranked WR1 ahead of WR2, capped at 5 calls per game day and frozen at first kickoff.` }
+        acceptedAnswer: { "@type": "Answer", text: `Leo evaluates WR1 and WR2 wide receivers only using ${PROPS_MODEL.MODEL_VERSION} (zero sportsbook line inputs). Official Calls fire when Leo's projection sits 10 to 30 yards off the posted line at -135 to +150, skipping Questionable/Rest Overs and Overs in 15+ mph outdoor wind, ranked WR1 ahead of WR2, capped at 5 calls per game day and frozen at first kickoff.` }
       },
       {
         "@type": "Question",
@@ -284,11 +319,17 @@ function buildHtml() {
   .rc-side.under{color:#b45309}
   .rc-price{font-weight:800;font-size:.92rem;color:var(--text)}
   .rc-nums{display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-dim)}
-  .rc-empty{background:var(--bg-card);border:1px dashed var(--border);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+  .rc-range{margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);font-size:.76rem;color:var(--text-dim);text-align:center}
+  .rc-range b{color:var(--text)}
+  .av-tag{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;font-size:.66rem;font-weight:800;letter-spacing:.03em;vertical-align:middle}
+  .av-tag.av-q{background:rgba(166,58,46,.12);color:#A63A2E;border:1px solid rgba(166,58,46,.35)}
+  .av-tag.av-rest{background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .av-tag.av-lim{background:rgba(26,37,53,.09);color:#1A2535;border:1px solid rgba(26,37,53,.22)}
+  .rc-empty{background:var(--bg-card);border:1px dashed var(--border);border-radius:16px;padding:18px 20px;margin-bottom:18px;text-align:center}
   .rc-empty h3{margin:0 0 6px;font-size:1rem}
   .rc-empty p{margin:0;color:var(--text-dim);font-size:.9rem;line-height:1.55}
   .rc-controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px}
-  .rc-controls input,.rc-controls select{padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text);font-size:.88rem}
+  .rc-controls input,.rc-controls select{width:auto;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text);font-size:.88rem}
   .rc-controls input{flex:1 1 220px}
   .rc-tbl-wrap{overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:16px}
   .rc-tbl{width:100%;border-collapse:collapse;font-size:.88rem}
@@ -321,16 +362,16 @@ function buildHtml() {
 ${staticNav("nfl")}
 <main class="rc-wrap">
   <section class="rc-hero">
-    <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} &middot; leo-nflprop-v3</p>
-    <h1>WR1 &amp; WR2 Receiving Yards — Official Calls &amp; Projections</h1>
+    <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} &middot; ${esc(PROPS_MODEL.MODEL_VERSION)}</p>
+    <h1>WR1 &amp; WR2 Receiving Yards: Official Calls &amp; Projections</h1>
     <p>Leo's highest-edge NFL player prop market. Live 2026 tracking (Weeks 2&ndash;12): <b>WR1/WR2 calls inside the 10&ndash;30 yd gap band went 58&ndash;40 (59.2%, +12.7u)</b> capped at Top 5/day, and <b>136&ndash;100 (57.6%, +23.6u)</b> uncapped. Zero sportsbook inputs enter Leo's projection.</p>
   </section>
 
   <section class="rc-kpis" aria-label="Receiving yards summary">
-    <article class="rc-kpi"><div class="lbl">Official Calls (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
-    <article class="rc-kpi"><div class="lbl">Official Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>
-    <article class="rc-kpi"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">${sortedRows.length}</div><div class="sub">${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2 projected</div></article>
-    <article class="rc-kpi"><div class="lbl">Rule Gate</div><div class="val">10&ndash;30 yds</div><div class="sub">-135 to +150 &middot; no 15+ mph wind Overs</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Official Calls (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Official Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">${sortedRows.length}</div><div class="sub">${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2 projected</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Rule Gate</div><div class="val">10&ndash;30 yds</div><div class="sub">-135 to +150 &middot; no Q/Rest or 15+ mph wind Overs</div></article>
   </section>
 
   <div id="rec-live-bar"></div>
@@ -358,7 +399,7 @@ ${staticNav("nfl")}
         <div class="jf-note">Leo proj ${esc(c.projection)} (${Math.round((c.model_p || 0.5) * 100)}%, ${esc(edgePct)}) &middot; $50 pays $${pay50}${esc(resTag)}</div>
         <div class="rc-live" data-jf-live="${esc(jKey)}"></div>
       </article>`;
-    }).join("") : `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">${hasTwoSidedForActive ? "No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside Official Calls." : "NFL Heavy-Juice Fades populate automatically once game-day two-sided sportsbook prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6)."}</div>`}</div>
+    }).join("") : `<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">${hasTwoSidedForActive ? "No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside Official Calls." : "NFL Heavy-Juice Fades populate automatically once game-day two-sided market prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6)."}</div>`}</div>
     <p class="jf-foot">
       <span>${jfRecord.graded > 0 ? `NFL Juice Fades since Dec 6 (separate): <strong>${jfRecord.won}-${jfRecord.lost}${jfRecord.push ? "-" + jfRecord.push : ""}, ${uFmt(jfRecord.units)}</strong> (${jfRecord.graded < 50 ? `${jfRecord.graded} of 50 graded` : `${jfRecord.graded} graded`})` : "Tracked separately from Official Calls starting <strong>Dec 6</strong> &middot; opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/day)."}</span>
       <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nfl/results/#juice-fade" style="font-weight:700;color:#7A5D14;text-decoration:none">Separate ledger &rarr;</a>${juiceFadeCalls.length ? '<span id="jf-share-slot"></span>' : ""}</span>
@@ -386,12 +427,12 @@ ${staticNav("nfl")}
   </div>
   <div class="rc-tbl-wrap">
     <table class="rc-tbl" id="rec-tbl">
-      <thead><tr><th>Receiver</th><th>Depth</th><th class="num">Leo Proj</th><th class="num">Book Line</th><th class="num">Gap</th><th class="num">Exp Tgts</th><th class="num">YPT</th><th class="num">Opp Adj</th></tr></thead>
-      <tbody>${tableRows || '<tr><td colspan="8" class="mut" style="text-align:center;padding:24px">No WR1/WR2 projections loaded yet for this week.</td></tr>'}</tbody>
+      <thead><tr><th>Receiver</th><th>Depth</th><th class="num">Leo Proj</th><th class="num">Market Line</th><th class="num">Gap</th><th class="num">P10&ndash;P90 Range</th><th class="num">Exp Tgts</th><th class="num">YPT</th><th class="num">Opp Adj</th></tr></thead>
+      <tbody>${tableRows || '<tr><td colspan="9" class="mut" style="text-align:center;padding:24px">No WR1/WR2 projections loaded yet for this week.</td></tr>'}</tbody>
     </table>
   </div>
 
-  <p class="small dim" style="margin-top:16px"><b>Method:</b> Projections use <code>leo-nflprop-v3</code> (volume-weighted empirical-Bayes shrunk yards per target, air-yards aDOT prior, rookie share shrinkage, and opponent pass-yards adjustment). Explore <a href="/nfl/anytime-touchdowns/">Anytime TDs</a> &middot; <a href="/nfl/teams/">Team Edge Explorer</a> &middot; <a href="/nfl/referees/">Referee ATS Trends</a> &middot; <a href="/nfl/results/">NFL Results</a>.</p>
+  <p class="small dim" style="margin-top:16px"><b>Method:</b> Projections use <code>${esc(PROPS_MODEL.MODEL_VERSION)}</code> (volume-weighted empirical-Bayes shrunk yards per target, air-yards aDOT prior, rookie share shrinkage, zero-odds big-favorite blowout trim, backup-QB downside guard, and opponent pass-yards adjustment). P10&ndash;P90 target and yardage ranges show empirical floor-to-ceiling tail risk; Questionable and Rest designations skip Over calls. Explore <a href="/nfl/anytime-touchdowns/">Anytime TDs</a> &middot; <a href="/nfl/teams/">Team Edge Explorer</a> &middot; <a href="/nfl/referees/">Referee ATS Trends</a> &middot; <a href="/nfl/results/">NFL Results</a>.</p>
 </main>
 ${staticFooter()}
 <script src="/js/app.js"></script>
