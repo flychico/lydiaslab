@@ -212,47 +212,180 @@ function driversWith(MODEL, m, r) {
 function why(m) {
   const g = m.leo && m.leo.game;
   if (!g || !g.pick) return "";
+  const EX = require("./nfl-page-extras");
   const D = driversAny(m);
-  const items = [];
-  const push = (label, p, words) => {
-    if (p == null) return;
-    const team = p > 0 ? m.home : m.away, n = Math.abs(p);
-    const k = Math.round(n);
-    items.push(`<li><b>${esc(label)}:</b> ${esc(words)}${n < 1 ? " Barely moves Leo's number." : ` Adds about ${k}% to the ${esc(TEAMS.nick(team))}' win chance.`}</li>`);
-  };
-  if (D) {
-    const hq = D.row.home_qb_name || m.home_qb_name, aq = D.row.away_qb_name || m.away_qb_name;
-    const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-    const better = (x, h, a) => Math.abs(x) < 0.15 ? `${cap(h)} and ${a} rate about the same in Leo's model.` : `${cap(x > 0 ? h : a)} rates ahead of ${x > 0 ? a : h} in Leo's model.`;
-    push("Home field", D.pts.home, `${TEAMS.nick(m.home)} at home${m.div_game ? " in a division game" : ""}.`);
-    push("Quarterback", D.pts.qb_diff, hq && aq ? better(Number(D.row.qb_diff), hq, aq) : "Starting quarterbacks compared.");
-    push("Offense", D.pts.off_diff, better(Number(D.row.off_diff), `the ${TEAMS.nick(m.home)} offense`, `the ${TEAMS.nick(m.away)} offense`));
-    push("Defense", D.pts.def_diff, better(Number(D.row.def_diff), `the ${TEAMS.nick(m.home)} defense`, `the ${TEAMS.nick(m.away)} defense`));
-    // leo-nflml-v2.2 (Dec 3 reads): regular starters beyond the QB listed out or doubtful. injr_all_d is home minus away,
-    // so a positive value means the home team is missing more.
-    if (D.pts.injr_all_d != null && Number.isFinite(D.pts.injr_all_d)) {
-      const ij = Number(D.row.injr_all_d);
-      push("Injuries", D.pts.injr_all_d, Math.abs(ij) < 0.15 ? "Both teams are missing about the same from their regular starters." : `The ${TEAMS.nick(ij > 0 ? m.home : m.away)} are missing more regular starters (beyond the quarterback) than the ${TEAMS.nick(ij > 0 ? m.away : m.home)}.`);
+  const A = city(m.away), H = city(m.home);
+  const fav = g.pick, dog = fav === m.home ? m.away : m.home;
+  const favNick = city(fav), dogNick = city(dog);
+  const R = m.ratings && m.ratings.this_season;
+  const rA = R && R.away, rH = R && R.home;
+  const rFav = fav === m.home ? rH : rA, rDog = fav === m.home ? rA : rH;
+  const sA = EX.scoring(m.away, m.date), sH = EX.scoring(m.home, m.date);
+  const sFav = fav === m.home ? sH : sA, sDog = fav === m.home ? sA : sH;
+  const sideOf = t => m.sides && m.sides[t === m.home ? "home" : "away"];
+  const offYpg = t => { const o = sideOf(t) && sideOf(t).team_offense && sideOf(t).team_offense.this_season; return o && o.pass_ypg != null && o.rush_ypg != null ? Math.round(o.pass_ypg + o.rush_ypg) : null; };
+  const defYpg = t => { const d = sideOf(t) && sideOf(t).team_defense && sideOf(t).team_defense.this_season; return d && d.pass_ypg != null && d.rush_ypg != null ? Math.round(d.pass_ypg + d.rush_ypg) : null; };
+  const qbObj = t => sideOf(t) && sideOf(t).this_season && sideOf(t).this_season.qb;
+  const fSgn = (x, dec = 3) => x == null || !Number.isFinite(+x) ? null : `${+x > 0 ? "+" : ""}${(+x).toFixed(dec)}`;
+  const fPct = x => x == null || !Number.isFinite(+x) ? null : `${(Number(x) * 100).toFixed(1)}%`;
+
+  // 1. Model Consensus check (Leo single vs Elo vs Efficiency vs Ensemble)
+  const M = g.models;
+  let consensusPill = "";
+  if (M && M.single && M.elo && M.eff) {
+    const pickOf = x => x && x.home_prob != null ? (x.home_prob >= 0.5 ? m.home : m.away) : null;
+    const agreeCnt = [M.single, M.elo, M.eff].filter(x => pickOf(x) === fav).length;
+    const eloP = M.elo.home_prob != null ? `${city(pickOf(M.elo))} ${Math.round(Math.max(M.elo.home_prob, 1 - M.elo.home_prob) * 100)}%` : "";
+    const effP = M.eff.home_prob != null ? `${city(pickOf(M.eff))} ${Math.round(Math.max(M.eff.home_prob, 1 - M.eff.home_prob) * 100)}%` : "";
+    const ensP = M.ensemble && M.ensemble.home_prob != null ? `${city(pickOf(M.ensemble))} ${Math.round(Math.max(M.ensemble.home_prob, 1 - M.ensemble.home_prob) * 100)}%` : "";
+    const cls = agreeCnt === 3 ? "agree" : "split";
+    const head = agreeCnt === 3 ? `All 3 Models Agree on ${favNick}` : `${agreeCnt} of 3 Models Back ${favNick}`;
+    consensusPill = `<div class="case-cons ${cls}"><b>${esc(head)}</b><span>Leo ${pct(g.prob)} &middot; Efficiency ${esc(effP)} &middot; Elo ${esc(eloP)}${ensP ? ` &middot; Ensemble ${esc(ensP)}` : ""}</span></div>`;
+  }
+
+  // 2. Factor-by-factor quantitative evidence cards
+  const cards = [];
+  const addCard = (title, ptsVal, body) => {
+    let badge = "Even", bCls = "even";
+    if (ptsVal != null && Math.abs(ptsVal) >= 1) {
+      const t = ptsVal > 0 ? m.home : m.away;
+      badge = `+${Math.round(Math.abs(ptsVal))}% ${city(t)}`;
+      bCls = t === fav ? "fav" : "dog";
     }
+    cards.push(`<div class="case-item"><div class="case-it-top"><b>${esc(title)}</b><span class="case-pill ${bCls}">${esc(badge)}</span></div><p>${body}</p></div>`);
+  };
+
+  const hq = (D && D.row.home_qb_name) || m.home_qb_name || "Home QB";
+  const aq = (D && D.row.away_qb_name) || m.away_qb_name || "Away QB";
+  const favQbName = fav === m.home ? hq : aq, dogQbName = fav === m.home ? aq : hq;
+  const qFav = qbObj(fav), qDog = qbObj(dog);
+  const favQbRtg = (qFav && qFav.leo_rating != null) ? Math.round(qFav.leo_rating) : (rFav && rFav.qb_rating != null ? Math.round(rFav.qb_rating) : null);
+  const dogQbRtg = (qDog && qDog.leo_rating != null) ? Math.round(qDog.leo_rating) : (rDog && rDog.qb_rating != null ? Math.round(rDog.qb_rating) : null);
+
+  if (D) {
+    // Quarterback evidence
+    const qbBits = [];
+    if (favQbRtg != null && dogQbRtg != null) {
+      qbBits.push(`<b>${esc(favQbName)}</b> (Leo QB <b>${favQbRtg}</b>) vs <b>${esc(dogQbName)}</b> (Leo QB <b>${dogQbRtg}</b>).`);
+    } else {
+      qbBits.push(`<b>${esc(favQbName)}</b> (${esc(favNick)}) vs <b>${esc(dogQbName)}</b> (${esc(dogNick)}).`);
+    }
+    if (rFav && rDog && rFav.epa_per_dropback != null && rDog.epa_per_dropback != null) {
+      qbBits.push(`${esc(favNick)} passing averages <b>${fSgn(rFav.epa_per_dropback, 3)} EPA/dropback</b>${rFav.cpoe != null ? ` (${fSgn(rFav.cpoe, 1)} CPOE` : ""}${rFav.sack_rate_taken != null ? `, ${fPct(rFav.sack_rate_taken)} sack rate taken)` : rFav.cpoe != null ? ")" : ""} vs ${esc(dogNick)} at <b>${fSgn(rDog.epa_per_dropback, 3)} EPA/dropback</b>${rDog.cpoe != null ? ` (${fSgn(rDog.cpoe, 1)} CPOE` : ""}${rDog.sack_rate_taken != null ? `, ${fPct(rDog.sack_rate_taken)} sack rate taken)` : rDog.cpoe != null ? ")" : ""}.`);
+    }
+    addCard("Quarterback Matchup", D.pts.qb_diff, qbBits.join(" "));
+
+    // Offense evidence
+    const offBits = [];
+    if (rFav && rDog && rFav.off_rating != null && rDog.off_rating != null) {
+      offBits.push(`${esc(favNick)} offense rates <b>${Math.round(rFav.off_rating)}/100</b> vs ${esc(dogNick)} at <b>${Math.round(rDog.off_rating)}/100</b>.`);
+    }
+    if (sFav && sDog) {
+      const fY = offYpg(fav), dY = offYpg(dog);
+      offBits.push(`Scoring pace: ${esc(favNick)} average <b>${r1(sFav.pf)} PPG</b>${fY ? ` (${fY} yds/g)` : ""} compared to ${esc(dogNick)} at <b>${r1(sDog.pf)} PPG</b>${dY ? ` (${dY} yds/g)` : ""}.`);
+    }
+    if (rFav && rDog && rFav.rush_epa_per_carry != null && rDog.rush_epa_per_carry != null) {
+      offBits.push(`On the ground and on big plays: ${esc(favNick)} post <b>${fSgn(rFav.rush_epa_per_carry, 3)} rush EPA/car</b> (${fPct(rFav.explosive_rate)} explosive) vs ${esc(dogNick)} at <b>${fSgn(rDog.rush_epa_per_carry, 3)}</b> (${fPct(rDog.explosive_rate)}).`);
+    }
+    addCard("Offensive Output & Efficiency", D.pts.off_diff, offBits.join(" "));
+
+    // Defense evidence
+    const defBits = [];
+    if (rFav && rDog && rFav.def_rating != null && rDog.def_rating != null) {
+      defBits.push(`${esc(favNick)} defense rates <b>${Math.round(rFav.def_rating)}/100</b> vs ${esc(dogNick)} at <b>${Math.round(rDog.def_rating)}/100</b>.`);
+    }
+    if (sFav && sDog) {
+      const fDy = defYpg(fav), dDy = defYpg(dog);
+      defBits.push(`${esc(favNick)} allow <b>${r1(sFav.pa)} PPG</b>${fDy ? ` (${fDy} yds/g)` : ""} while ${esc(dogNick)} allow <b>${r1(sDog.pa)} PPG</b>${dDy ? ` (${dDy} yds/g)` : ""}.`);
+    }
+    if (rFav && rDog && rFav.def_epa_per_play != null && rDog.def_epa_per_play != null) {
+      defBits.push(`Per play allowed: ${esc(favNick)} sit at <b>${fSgn(rFav.def_epa_per_play, 3)} Def EPA</b> (${rFav.def_yards_per_play} yds/play) vs ${esc(dogNick)} at <b>${fSgn(rDog.def_epa_per_play, 3)}</b> (${rDog.def_yards_per_play} yds/play).`);
+    }
+    addCard("Defensive Matchup", D.pts.def_diff, defBits.join(" "));
+
+    // Home field + Injuries card
+    const sitBits = [`<b>${esc(H)}</b> play at ${esc(m.stadium || "home")}${m.div_game ? " in a division matchup" : ""}.`];
+    const SKILL = /^(QB|RB|WR|TE)$/;
+    const outs = side => ((m.injuries && m.injuries[side] && m.injuries[side].listed) || []).filter(p => SKILL.test(p.pos) && /^(Out|Doubtful)$/i.test(p.status));
+    const missing = ["away", "home"].map(side => { const o = outs(side); return o.length ? `${city(side === "away" ? m.away : m.home)}: ${list(o.map(p => `${p.pos} ${p.player}${/doubtful/i.test(p.status) ? " (doubtful)" : ""}`))}` : null; }).filter(Boolean);
+    if (missing.length) sitBits.push(`Key absences: <b>${esc(missing.join("; "))}</b>.`);
+    else if (D.pts.injr_all_d != null && Math.abs(Number(D.row.injr_all_d || 0)) >= 0.15) {
+      const hurt = Number(D.row.injr_all_d) > 0 ? m.home : m.away;
+      sitBits.push(`The ${esc(city(hurt))} are missing more regular starters beyond the quarterback.`);
+    } else {
+      sitBits.push("Both rosters enter with roughly even starter availability.");
+    }
+    const combPts = (D.pts.home || 0) + (Number.isFinite(D.pts.injr_all_d) ? D.pts.injr_all_d : 0);
+    addCard("Home Field & Availability", combPts, sitBits.join(" "));
   } else {
-    items.push(`<li>Leo's win chance comes from five things: home field, the starting quarterbacks, each offense, each defense and the regular starters who are out, all measured from games before this one.</li>`);
+    addCard("Core Model Inputs", null, "Leo's win chance combines five zero-line inputs measured strictly before kickoff: home field, starting quarterbacks, team offense, team defense, and missing regular starters.");
   }
-  const SKILL = /^(QB|RB|WR|TE)$/;
-  const outs = side => ((m.injuries && m.injuries[side] && m.injuries[side].listed) || []).filter(p => SKILL.test(p.pos) && /^(Out|Doubtful)$/i.test(p.status));
-  const missing = ["away", "home"].map(side => { const o = outs(side); return o.length ? `${city(side === "away" ? m.away : m.home)}: ${list(o.map(p => `${p.pos} ${p.player}${/doubtful/i.test(p.status) ? " (doubtful)" : ""}`))}` : null; }).filter(Boolean);
-  if (missing.length) items.push(`<li><b>Who is out:</b> ${esc(missing.join("; "))}.</li>`);
+
+  // 3. What Could Flip This Game (Underdog Counter-Case / Risk Audit)
+  const risks = [];
+  if (rDog && rFav) {
+    if (rDog.turnover_diff_pg != null && rFav.turnover_diff_pg != null && Number(rDog.turnover_diff_pg) > Number(rFav.turnover_diff_pg) + 0.15) {
+      risks.push(`<b>Turnover edge leans ${esc(dogNick)}:</b> ${esc(dogNick)} sit at <b>${fSgn(rDog.turnover_diff_pg, 2)}/g</b> turnover margin (${rDog.takeaways_pg != null ? `${Number(rDog.takeaways_pg).toFixed(2)} takeaways/g` : "ball hawking"}) vs ${esc(favNick)} at ${fSgn(rFav.turnover_diff_pg, 2)}/g${rDog.int_rate != null && rFav.int_rate != null && rDog.int_rate < rFav.int_rate ? `, and protect the ball better (${fPct(rDog.int_rate)} INT rate vs ${fPct(rFav.int_rate)})` : ""}.`);
+    }
+    if (rDog.def_sack_rate != null && rFav.def_sack_rate != null && Number(rDog.def_sack_rate) > Number(rFav.def_sack_rate) + 0.008) {
+      risks.push(`<b>Pass-rush disruption:</b> ${esc(dogNick)} generate sacks on <b>${fPct(rDog.def_sack_rate)}</b> of dropbacks compared to ${esc(favNick)} at ${fPct(rFav.def_sack_rate)}.`);
+    }
+    if (rDog.rush_epa_per_carry != null && rFav.rush_epa_per_carry != null && Number(rDog.rush_epa_per_carry) > Number(rFav.rush_epa_per_carry) + 0.02) {
+      risks.push(`<b>Ground-game control:</b> ${esc(dogNick)} hold the rushing efficiency edge (${fSgn(rDog.rush_epa_per_carry, 3)} vs ${fSgn(rFav.rush_epa_per_carry, 3)} EPA/carry), which can shorten the game.`);
+    }
+  }
+  const fFavW = games().filter(x => x.date < m.date && (x.home === fav || x.away === fav)).slice(-3).filter(x => (x.home === fav ? x.home_score > x.away_score : x.away_score > x.home_score)).length;
+  const fDogW = games().filter(x => x.date < m.date && (x.home === dog || x.away === dog)).slice(-3).filter(x => (x.home === dog ? x.home_score > x.away_score : x.away_score > x.home_score)).length;
+  if (fDogW > fFavW) {
+    risks.push(`<b>Recent momentum:</b> ${esc(dogNick)} enter <b>${fDogW}-${3 - fDogW}</b> over their last three games while ${esc(favNick)} are <b>${fFavW}-${3 - fFavW}</b>.`);
+  }
+  const ref = m.referee;
+  if (ref && ref.name && ref.lean && ref.lean !== "neutral") {
+    const refFavorsFav = (ref.lean === "home") === (fav === m.home);
+    if (!refFavorsFav) {
+      const sideStr = ref.lean === "home" ? `Home team (${H})` : `Away team (${A})`;
+      risks.push(`<b>Officiating split:</b> Ref ${esc(ref.name)} favors ${esc(sideStr)} historically, working against ${esc(favNick)}.`);
+    }
+  }
   const marginTeam = g.proj_spread > 0 ? m.home : g.proj_spread < 0 ? m.away : null;
-  let note = "";
   if (g.proj_spread != null && (marginTeam !== g.pick || Math.abs(g.proj_spread) < 1.5)) {
-    const C = g.calls;
-    note = `<p class="dim" style="margin:8px 0 0">Leo's win chance and its expected margin come from two separate models. Here the win chance favours ${esc(the(g.pick))} at ${pct(g.prob)}, while the margin model has ${marginTeam ? esc(byTeam(m, g.proj_spread)) : "an even game"}. Read it as a closer game than ${pct(g.prob)} suggests${C && C.spread && !C.spread.call ? ", which is why Leo makes no spread call" : ""}.</p>`;
+    risks.push(`<b>Close margin signal:</b> Leo's separate margin model has ${marginTeam ? esc(byTeam(m, g.proj_spread)) : "an even game"}, tighter than the ${pct(g.prob)} win chance suggests.`);
   }
+  if (m.weather && (m.weather.wind >= 15 || m.weather.temp <= 32)) {
+    risks.push(`<b>Outdoor weather:</b> Kickoff forecast is ${m.weather.temp}&deg;F with ${m.weather.wind} mph wind at ${esc(m.stadium || "the stadium")}, which can compress passing efficiency.`);
+  }
+
+  // 4. Bottom-line call verdict
+  const cleanRef = s => {
+    const t = String(s || "");
+    if (!/ref(eree)? headwind/i.test(t)) return t;
+    const favSide = m.referee && m.referee.lean === "home" ? "Ref favors Home team" : m.referee && m.referee.lean === "away" ? "Ref favors Away team" : "Ref favors other team";
+    return t.replace(/blocked by referee headwind/ig, `blocked: ${favSide}`).replace(/\bref(eree)? headwind\b/ig, favSide);
+  };
+  const C = g.calls;
+  const verdictBits = [];
+  if (C) {
+    if (C.ml && C.ml.call) verdictBits.push(`<b>Moneyline:</b> Official Call on ${esc(nickLabel(m, C.ml.label))}.`);
+    else if (C.ml) verdictBits.push(`<b>Moneyline:</b> No call (${esc(cleanRef(C.ml.pass || C.ml.short || "outside rules"))}).`);
+    if (C.spread && C.spread.call) verdictBits.push(`<b>Spread:</b> Official Call on ${esc(nickLabel(m, C.spread.label))}.`);
+    else if (C.spread) verdictBits.push(`<b>Spread:</b> No call (${esc(cleanRef(C.spread.pass || C.spread.short || "outside rules"))}).`);
+    if (g.proj_total != null) verdictBits.push(`<b>Total:</b> Leo ${g.proj_total}${m.total_line != null ? ` vs ${m.total_line} line` : ""} (information only).`);
+  }
+
   const when = m.leo.captured_at ? new Date(m.leo.captured_at).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET" : "";
   return `
-  <h2 class="sec">Why Leo has the ${esc(TEAMS.nick(g.pick))} at ${pct(g.prob)}</h2>
-  <p class="sub">What moved ${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))} away from a coin flip${m.leo.early ? ", early read" : ""}.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7">${items.join("")}</ul>${note}
-  <p class="dim" style="margin:8px 0 0">As of ${esc(when || "the last read")}. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>`;
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the ${esc(favNick)} at ${pct(g.prob)}${g.proj_spread != null && marginTeam === fav ? ` (by ${r1(Math.abs(g.proj_spread))})` : ""}</h2>
+      <p class="case-sub">Every factor that moved ${esc(A)} at ${esc(H)} away from a 50/50 coin flip, backed by the underlying efficiency numbers${m.leo.early ? " (early read; updates until kickoff)" : ""}.</p>
+      ${consensusPill}
+    </div>
+    <div class="case-grid">${cards.join("")}</div>
+    ${risks.length ? `<div class="case-risk"><div class="case-risk-h">What Could Flip This Game (${esc(dogNick)} Path)</div><ul>${risks.slice(0, 4).map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}
+    ${verdictBits.length ? `<div class="case-verdict"><b>Bottom-Line Call Verdict:</b> ${verdictBits.join(" &middot; ")}</div>` : ""}
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of ${esc(when || "the last update")}. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>`;
 }
 
 // drivers() with the picks file's ml_inputs as a fallback, so early reads

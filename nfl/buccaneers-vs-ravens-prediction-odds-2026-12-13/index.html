@@ -19,11 +19,11 @@
 <meta property="og:title" content="Buccaneers vs Ravens Prediction, Odds, Props &amp; Touchdown Scorers, Week 14 2026 | Leo by ND Horizon">
 <meta property="og:description" content="Leo gives the Ravens a 56% chance against the Buccaneers (Dec 13, 2026) — Baker Mayfield vs. Jacoby Brissett. Projected total 44, player props, anytime TD scorers and injury report, graded after the game.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/">
-<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_TB_BAL.jpg">
+<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_TB_BAL.jpg?v=20261213">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Buccaneers vs Ravens Prediction, Odds, Props &amp; Touchdown Scorers, Week 14 2026 | Leo by ND Horizon">
 <meta name="twitter:description" content="Leo gives the Ravens a 56% chance against the Buccaneers (Dec 13, 2026) — Baker Mayfield vs. Jacoby Brissett. Projected total 44, player props, anytime TD scorers and injury report, graded after the game.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_TB_BAL.jpg">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_TB_BAL.jpg?v=20261213">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
@@ -221,6 +221,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/#article","headline":"Buccaneers vs Ravens Prediction, Odds, Props & Touchdown Scorers, Week 14 2026","description":"Leo gives the Ravens a 56% chance against the Buccaneers (Dec 13, 2026) — Baker Mayfield vs. Jacoby Brissett. Projected total 44, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/#event"},"dateModified":"2026-12-09T13:48:51.420Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/#event","name":"Tampa Bay Buccaneers at Baltimore Ravens","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/","homeTeam":{"@type":"SportsTeam","name":"Baltimore Ravens"},"awayTeam":{"@type":"SportsTeam","name":"Tampa Bay Buccaneers"},"competitor":[{"@type":"SportsTeam","name":"Tampa Bay Buccaneers"},{"@type":"SportsTeam","name":"Baltimore Ravens"}],"startDate":"2026-12-13T18:00:00Z","location":{"@type":"Place","name":"M&T Bank Stadium"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Tampa Bay Buccaneers at Baltimore Ravens","item":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-ravens/#faq","mainEntity":[{"@type":"Question","name":"Who is favored in Buccaneers vs Ravens?","acceptedAnswer":{"@type":"Answer","text":"Leo gives the Ravens a 56% win chance by 1.5."}},{"@type":"Question","name":"What is the Buccaneers vs Ravens spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Ravens -2.5. Leo projection: Ravens by 1.5."}},{"@type":"Question","name":"What is the Buccaneers vs Ravens over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 43.5. Leo projection: 44."}},{"@type":"Question","name":"Who are the starting QBs for Buccaneers vs Ravens?","acceptedAnswer":{"@type":"Answer","text":"Buccaneers: Baker Mayfield. Ravens: Jacoby Brissett."}},{"@type":"Question","name":"Top anytime TD scorers in Buccaneers vs Ravens?","acceptedAnswer":{"@type":"Answer","text":"Bucky Irving (Buccaneers, 60%) and Derrick Henry (Ravens, 58%)."}},{"@type":"Question","name":"What is the Buccaneers vs Ravens series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Buccaneers 0, Ravens 3. Last: Oct 21, 2024, Ravens 41-31."}},{"@type":"Question","name":"Who is the referee for Buccaneers vs Ravens?","acceptedAnswer":{"@type":"Answer","text":"Scott Novak is the head referee for Buccaneers at Ravens. Since 2023 (59 true-home games), home teams are 29-28-2 ATS (50.9%) and 32-27 ML (54.2%) under Scott Novak."}},{"@type":"Question","name":"When is Buccaneers vs Ravens?","acceptedAnswer":{"@type":"Answer","text":"Sunday, December 13, 1:00 PM ET at M&T Bank Stadium (Week 14)."}}]}]}</script>
 </head>
@@ -245,13 +296,13 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">43.5</span></div>
   </section>
   <h1 class="mh-title">Tampa Bay Buccaneers at Baltimore Ravens<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 14 Prediction, Odds &amp; Props · Baker Mayfield vs. Jacoby Brissett</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Dec 9, 8:48 AM ET &middot; 8 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Dec 9, 8:48 AM ET &middot; 11 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-14/">Week 14 card &rarr;</a> &nbsp;&middot;&nbsp; <a class="wk-link" href="/nfl/matchups/buccaneers-vs-ravens/">Permanent Buccaneers vs Ravens hub &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Buccaneers vs Ravens</p>
   <h2 class="lx-h">No call: Leo has the Ravens at 56%</h2>
   <p class="lx-sub">Not far enough from the line for a call. Early read; it updates until kickoff.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Scott Novak</strong> &middot; 29-28-2 home ATS (50.9% across 59 games since 2023)<div style="margin-top:3px;opacity:.92">Neutral ATS split (45%–55% home ATS).</div></div><a href="/nfl/referees/scott-novak/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Scott Novak</strong> &middot; 29-28-2 home ATS (50.9% across 59 games since 2023)<div style="margin-top:3px;opacity:.92">Neutral ATS split (45% to 55% home ATS).</div></div><a href="/nfl/referees/scott-novak/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Ravens 56%</span><span class="lx-n">by about 1.5 points</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Ravens -2.5</span><span class="lx-n">BAL -136 · TB +115</span></div><div class="lx-chip"><span class="lx-l">Moneyline</span><span class="lx-v">No call</span><span class="lx-n">under 60%</span></div><div class="lx-chip"><span class="lx-l">Spread</span><span class="lx-v">No call</span><span class="lx-n">too far from the line</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>The teams rate close, so home field tips it to the Ravens.</li><li>The Ravens average 22.1 points (354 yds/g) against a Buccaneers defense allowing 21.6 (325 yds/g) — putting Leo&#39;s projection for the Ravens right near their season pace at around 22.8 points.</li><li>Leo expects the Ravens to win by 1.5. The betting line has them favored by 2.5. Leo and sportsbooks see this matchup nearly the same way, leaving little spread value.</li><li>The Ravens have won the last 3 meetings with the Buccaneers, every game since 2016.</li></ul>
@@ -299,7 +350,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#referee" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referee</a><a href="#weather" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Weather</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Touchdowns</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#referee" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referee</a><a href="#weather" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Weather</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -308,6 +359,207 @@ table.bx tr:last-child td{border-bottom:0}
 </section>
 
   
+
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the Ravens at 56% (by 1.5)</h2>
+      <p class="case-sub">Every factor that moved Buccaneers at Ravens away from a 50/50 coin flip, backed by the underlying efficiency numbers (early read; updates until kickoff).</p>
+      <div class="case-cons split"><b>2 of 3 Models Back Ravens</b><span>Leo 56% &middot; Efficiency Ravens 56% &middot; Elo Buccaneers 55% &middot; Ensemble Ravens 52%</span></div>
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill fav">+4% Ravens</span></div><p><b>Jacoby Brissett</b> (Leo QB <b>54</b>) vs <b>Baker Mayfield</b> (Leo QB <b>47</b>). Ravens passing averages <b>+0.035 EPA/dropback</b> (+1.0 CPOE, 7.6% sack rate taken) vs Buccaneers at <b>-0.090 EPA/dropback</b> (-2.5 CPOE, 8.8% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill fav">+2% Ravens</span></div><p>Ravens offense rates <b>52/100</b> vs Buccaneers at <b>42/100</b>. Scoring pace: Ravens average <b>22.1 PPG</b> (354 yds/g) compared to Buccaneers at <b>21.9 PPG</b> (335 yds/g). On the ground and on big plays: Ravens post <b>+0.012 rush EPA/car</b> (6.0% explosive) vs Buccaneers at <b>+0.026</b> (5.1%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill dog">+4% Buccaneers</span></div><p>Ravens defense rates <b>43/100</b> vs Buccaneers at <b>59/100</b>. Ravens allow <b>26.7 PPG</b> (349 yds/g) while Buccaneers allow <b>21.6 PPG</b> (325 yds/g). Per play allowed: Ravens sit at <b>+0.038 Def EPA</b> (5.61 yds/play) vs Buccaneers at <b>-0.031</b> (5.72 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill fav">+4% Ravens</span></div><p><b>Ravens</b> play at M&amp;T Bank Stadium. Both rosters enter with roughly even starter availability.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Buccaneers Path)</div><ul><li><b>Turnover edge leans Buccaneers:</b> Buccaneers sit at <b>+0.50/g</b> turnover margin (2.00 takeaways/g) vs Ravens at +0.08/g.</li><li><b>Recent momentum:</b> Buccaneers enter <b>1-2</b> over their last three games while Ravens are <b>0-3</b>.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Call Verdict:</b> <b>Moneyline:</b> No call (BAL 56%, under 60%). &middot; <b>Spread:</b> No call (No spread call from Tuesday&#39;s read: too far from the line). &middot; <b>Total:</b> Leo 44 vs 43.5 line (information only).</div>
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Dec 9, 8:48 AM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>
+
+  
+  <section class="h2h-card" id="h2h" aria-label="Buccaneers vs Ravens head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/TB.png" alt="" width="44" height="44" loading="lazy"><span><b>Buccaneers</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>0 &ndash; 3</strong><span>Ravens lead 3-0 &middot; 3 meetings</span></div>
+        <div class="h2h-tm right"><span><b>Ravens</b><small>Home</small></span><img src="/img/nfl/BAL.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:0%"></i><i class="h" style="width:100%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Ravens 41-31 (Oct 21, 2024)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>51 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Ravens won last 3</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Road teams have owned this matchup lately (2-1 across the last 3 meetings). The last 3 meetings averaged 51 combined points, above this game&#39;s 43.5 market total (Leo projects 44), with an average margin of 7.7 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Oct 21, 2024</td>
+    <td class="h2h-res"><img src="/img/nfl/BAL.png" alt="" width="20" height="20" loading="lazy"><b>Ravens</b> def. Buccaneers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">41-31</span></td>
+    <td class="h2h-loc hide-sm">Road win at Buccaneers</td>
+    <td class="h2h-num hide-sm">+10</td>
+    <td class="h2h-num">72</td>
+  </tr><tr>
+    <td class="h2h-dt">Oct 27, 2022</td>
+    <td class="h2h-res"><img src="/img/nfl/BAL.png" alt="" width="20" height="20" loading="lazy"><b>Ravens</b> def. Buccaneers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">27-22</span></td>
+    <td class="h2h-loc hide-sm">Road win at Buccaneers</td>
+    <td class="h2h-num hide-sm">+5</td>
+    <td class="h2h-num">49</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 16, 2018</td>
+    <td class="h2h-res"><img src="/img/nfl/BAL.png" alt="" width="20" height="20" loading="lazy"><b>Ravens</b> def. Buccaneers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">20-12</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+8</td>
+    <td class="h2h-num">32</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Ravens rest edge (+7 days)</span></div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/TB.png" alt="" width="22" height="22" loading="lazy"><b>Tampa Bay Buccaneers</b></div><p><b>7 days since last game.</b></p><p class="mut">Last: vs Chargers, Week 13, won 20-12. Next: vs Saints, Dec 20, 2026.</p></div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/BAL.png" alt="" width="22" height="22" loading="lazy"><b>Baltimore Ravens</b></div><p><b>14 days since last game.</b> Coming off the bye.</p><p class="mut">Last: at Texans, Week 12, lost 26-23. Next: at Steelers, Dec 20, 2026.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
+
+  
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">Buccaneers vs Ravens anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week 14 Anytime Touchdowns board</a> &middot; early read, updates on game day.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week 14 TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      <p class="takeaway" style="margin:10px 0 12px"><b>Bucky Irving</b> (Buccaneers RB) leads the board at <b>60%</b> (fair -150) after scoring 12 TDs in 12 games on 5.0 red-zone touches/g (2.0 inside the 10). <b>Derrick Henry</b> (Ravens, 58%) ranks second.</p>
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th><th class="num">Season TDs</th><th class="hide-sm">Last 5</th><th class="num hide-sm">Red zone / g</th><th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp. allows</th></tr></thead>
+        <tbody><tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/TB.png" alt="" width="24" height="24" loading="lazy"><div><strong>Bucky Irving</strong> <span class="dim">RB, Buccaneers</span></div></div></td>
+        <td class="num"><strong>60%</strong> <span class="dim small">-150</span><span class="td-bar"><span style="width:75%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">12<div class="dim small">scored in 8 of 12</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 13 vs LAC: 1 TD">1</span><span class="td-dot y" title="Week 12 vs CAR: 2 TD">2</span><span class="td-dot y" title="Week 11 vs DET: 1 TD">1</span><span class="td-dot y" title="Week 9 vs CHI: 2 TD">2</span><span class="td-dot y" title="Week 8 vs ATL: 1 TD">1</span></span></td>
+        <td class="num hide-sm"><strong>5.0 RZ</strong><div class="dim small">2.0 inside 10</div></td>
+        <td class="num hide-sm"><strong>22.3 / g</strong><div class="dim small">19.2 car &middot; 3.1 tgt</div></td>
+        <td class="num hide-sm">1.00</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/BAL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Derrick Henry</strong> <span class="dim">RB, Ravens</span></div></div></td>
+        <td class="num"><strong>58%</strong> <span class="dim small">-140</span><span class="td-bar"><span style="width:73%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">12<div class="dim small">scored in 8 of 12</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 12 vs HOU: 0 TD"></span><span class="td-dot y" title="Week 11 vs CAR: 1 TD">1</span><span class="td-dot y" title="Week 10 vs LAC: 2 TD">2</span><span class="td-dot" title="Week 9 vs JAX: 0 TD"></span><span class="td-dot y" title="Week 8 vs BUF: 1 TD">1</span></span></td>
+        <td class="num hide-sm"><strong>4.7 RZ</strong><div class="dim small">2.7 inside 10</div></td>
+        <td class="num hide-sm"><strong>20.5 / g</strong><div class="dim small">18.2 car &middot; 2.3 tgt</div></td>
+        <td class="num hide-sm">0.67</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/TB.png" alt="" width="24" height="24" loading="lazy"><div><strong>Emeka Egbuka</strong> <span class="dim">WR, Buccaneers</span></div></div></td>
+        <td class="num"><strong>36%</strong> <span class="dim small">+180</span><span class="td-bar"><span style="width:45%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">4<div class="dim small">scored in 4 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 13 vs LAC: 0 TD"></span><span class="td-dot y" title="Week 12 vs CAR: 1 TD">1</span><span class="td-dot" title="Week 11 vs DET: 0 TD"></span><span class="td-dot" title="Week 9 vs CHI: 0 TD"></span><span class="td-dot y" title="Week 6 vs PIT: 1 TD">1</span></span></td>
+        <td class="num hide-sm"><strong>1.2 RZ</strong><div class="dim small">0.7 inside 10</div></td>
+        <td class="num hide-sm"><strong>7.5 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.75</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/BAL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Zay Flowers</strong> <span class="dim">WR, Ravens</span></div></div></td>
+        <td class="num"><strong>35%</strong> <span class="dim small">+185</span><span class="td-bar"><span style="width:44%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">4<div class="dim small">scored in 4 of 11</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 12 vs HOU: 1 TD">1</span><span class="td-dot" title="Week 11 vs CAR: 0 TD"></span><span class="td-dot" title="Week 10 vs LAC: 0 TD"></span><span class="td-dot" title="Week 9 vs JAX: 0 TD"></span><span class="td-dot" title="Week 8 vs BUF: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.1 RZ</strong><div class="dim small">0.2 inside 10</div></td>
+        <td class="num hide-sm"><strong>8.9 / g</strong><div class="dim small">0.8 car &middot; 8.1 tgt</div></td>
+        <td class="num hide-sm">0.83</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/BAL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Mark Andrews</strong> <span class="dim">TE, Ravens</span></div></div></td>
+        <td class="num"><strong>20%</strong> <span class="dim small">+400</span><span class="td-bar"><span style="width:25%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">1<div class="dim small">scored in 1 of 12</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 12 vs HOU: 0 TD"></span><span class="td-dot" title="Week 11 vs CAR: 0 TD"></span><span class="td-dot" title="Week 10 vs LAC: 0 TD"></span><span class="td-dot" title="Week 9 vs JAX: 0 TD"></span><span class="td-dot" title="Week 8 vs BUF: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>0.8 RZ</strong><div class="dim small">0.4 inside 10</div></td>
+        <td class="num hide-sm"><strong>4.8 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.50</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/BAL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Ja&#39;Kobi Lane</strong> <span class="dim">WR, Ravens</span></div></div></td>
+        <td class="num"><strong>19%</strong> <span class="dim small">+415</span><span class="td-bar"><span style="width:24%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">0<div class="dim small">scored in 0 of 6</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 10 vs LAC: 0 TD"></span><span class="td-dot" title="Week 9 vs JAX: 0 TD"></span><span class="td-dot" title="Week 8 vs BUF: 0 TD"></span><span class="td-dot" title="Week 7 vs CIN: 0 TD"></span><span class="td-dot" title="Week 6 vs CLE: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.2 RZ</strong><div class="dim small">0.3 inside 10</div></td>
+        <td class="num hide-sm"><strong>4.2 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.83</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/TB.png" alt="" width="24" height="24" loading="lazy"><div><strong>Chris Godwin Jr.</strong> <span class="dim">WR, Buccaneers</span></div></div></td>
+        <td class="num"><strong>19%</strong> <span class="dim small">+425</span><span class="td-bar"><span style="width:24%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">0<div class="dim small">scored in 0 of 12</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 13 vs LAC: 0 TD"></span><span class="td-dot" title="Week 12 vs CAR: 0 TD"></span><span class="td-dot" title="Week 11 vs DET: 0 TD"></span><span class="td-dot" title="Week 9 vs CHI: 0 TD"></span><span class="td-dot" title="Week 8 vs ATL: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>0.5 RZ</strong><div class="dim small">0.2 inside 10</div></td>
+        <td class="num hide-sm"><strong>4.5 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.75</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/TB.png" alt="" width="24" height="24" loading="lazy"><div><strong>Cade Otton</strong> <span class="dim">TE, Buccaneers</span></div></div></td>
+        <td class="num"><strong>19%</strong> <span class="dim small">+435</span><span class="td-bar"><span style="width:23%"></span></span></td>
+        <td class="num hide-sm"><span class="dim">game day</span></td>
+        <td class="num">0<div class="dim small">scored in 0 of 11</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 13 vs LAC: 0 TD"></span><span class="td-dot" title="Week 12 vs CAR: 0 TD"></span><span class="td-dot" title="Week 11 vs DET: 0 TD"></span><span class="td-dot" title="Week 9 vs CHI: 0 TD"></span><span class="td-dot" title="Week 7 vs CAR: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>0.7 RZ</strong><div class="dim small">0.3 inside 10</div></td>
+        <td class="num hide-sm"><strong>4.8 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.67</td>
+      </tr></tbody>
+      </table></div></div>
+    </section>
 
   
 
@@ -371,12 +623,6 @@ table.bx tr:last-child td{border-bottom:0}
       <td><b>27</b></td></tr></tbody></table></div>
 
   
-  <h2 class="sec">Why Leo has the Ravens at 56%</h2>
-  <p class="sub">What moved Buccaneers at Ravens away from a coin flip, early read.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7"><li><b>Home field:</b> Ravens at home. Adds about 5% to the Ravens' win chance.</li><li><b>Quarterback:</b> Jacoby Brissett rates ahead of Baker Mayfield in Leo&#39;s model. Adds about 4% to the Ravens' win chance.</li><li><b>Offense:</b> The Ravens offense rates ahead of the Buccaneers offense in Leo&#39;s model. Adds about 2% to the Ravens' win chance.</li><li><b>Defense:</b> The Buccaneers defense rates ahead of the Ravens defense in Leo&#39;s model. Adds about 4% to the Buccaneers' win chance.</li><li><b>Injuries:</b> Both teams are missing about the same from their regular starters. Barely moves Leo's number.</li></ul>
-  <p class="dim" style="margin:8px 0 0">As of Dec 9, 8:48 AM ET. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>
-
-  
   <div class="nfl-signup" id="free-card">
     <div><b>Buccaneers at Ravens &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
@@ -403,21 +649,21 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">31-28</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">52.5% over &middot; 59 games</span></div>
     <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">33-40-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">45.2% &middot; 75 games</span></div>
   </div>
-  <p class="sub" style="margin-top:8px">Used in Leo&#39;s bet filter (not a model input): Leo blocks moneyline &amp; spread calls facing a headwind referee and lowers the moneyline bar from 60% to 56% on a tailwind referee (4-season rolling true-home ATS, min 20 games).</p>
+  <p class="sub" style="margin-top:8px">Used in Leo&#39;s bet filter (not a model input): Leo blocks moneyline &amp; spread calls when the assigned ref favors the opposing team, and lowers the moneyline bar from 60% to 56% when the ref favors Leo&#39;s side (4-season rolling true-home ATS, min 20 games).</p>
 
   
   <h2 class="sec" id="weather">Buccaneers vs Ravens weather</h2>
-  <p class="sub">Forecast for kickoff at M&amp;T Bank Stadium, open air. Source: Open-Meteo, Dec 9, 8:48 AM ET. Leo's number does not use the weather.</p>
-  <div class="mkt" style="margin:8px 0 0"><div class="box"><span class="lbl">Temperature</span><span class="val">52&deg;F</span></div>
-  <div class="box"><span class="lbl">Wind</span><span class="val">9 mph</span></div>
+  <p class="sub">Forecast for kickoff at M&amp;T Bank Stadium, open air. Source: Open-Meteo, Dec 9, 2:49 PM ET. Leo's number does not use the weather.</p>
+  <div class="mkt" style="margin:8px 0 0"><div class="box"><span class="lbl">Temperature</span><span class="val">55&deg;F</span></div>
+  <div class="box"><span class="lbl">Wind</span><span class="val">10 mph</span></div>
   <div class="box"><span class="lbl">Chance of rain</span><span class="val">0%</span></div>
-  <div class="box"><span class="lbl">Sky</span><span class="val" style="font-size:1rem">Partly cloudy</span></div></div>
+  <div class="box"><span class="lbl">Sky</span><span class="val" style="font-size:1rem">Clear</span></div></div>
   
 
   
   <h2 class="sec" id="ratings">Buccaneers vs Ravens ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
-
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>quarterback</b>, where the Ravens lead 50 to 33 (+17 pts on Leo&rsquo;s 0&ndash;100 scale). Buccaneers hold the overall edge (50 vs 48).</p>
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/TB.png" alt=""><b>TB</b></span>
@@ -457,22 +703,8 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <h2 class="sec">Buccaneers vs Ravens turnovers</h2>
-  <table class="vs">
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/TB.png" alt="">TB</span></th>
-    <th class="vsband">Per game</th>
-    <th><span class="vst vsr">BAL<img src="/img/nfl/BAL.png" alt=""></span></th></tr>
-    <tr><td class="">1.00</td><th>INT thrown</th><td class="lead">0.58</td></tr>
-    <tr><td class="lead">1.50</td><th>INT caught</th><td class="">0.42</td></tr>
-    <tr><td class="lead">0.50</td><th>Fumbles lost</th><td class="">0.67</td></tr>
-    <tr><td class="">0.50</td><th>Fumbles forced</th><td class="lead">0.92</td></tr>
-    <tr><td class="lead">2.00</td><th>Takeaways</th><td class="">1.33</td></tr>
-    <tr><td class="">1.50</td><th>Giveaways</th><td class="lead">1.25</td></tr>
-    <tr><td class="lead">+0.5</td><th>Turnover margin</th><td class="">+0.08</td></tr>
-  </table>
-
   <h2 class="sec">Buccaneers vs Ravens efficiency</h2>
+  <p class="takeaway"><b>Efficiency takeaway:</b> The Ravens hold the cleaner passing efficiency (+0.035 vs -0.090 EPA/dropback), while the Buccaneers have been tougher per snap defensively (-0.031 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/TB.png" alt="">TB</span></th>
@@ -494,7 +726,24 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">2.3%</td><th>Def INT%</th><td class="">0.8%</td></tr>
   </table>
 
+  <h2 class="sec">Buccaneers vs Ravens turnovers</h2>
+  <p class="takeaway"><b>Turnover swing factor:</b> The Buccaneers own a <b>+0.5/g</b> turnover margin (2.00 takeaways vs 1.50 giveaways) compared to the Ravens at +0.08/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
+  <table class="vs">
+    <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/TB.png" alt="">TB</span></th>
+    <th class="vsband">Per game</th>
+    <th><span class="vst vsr">BAL<img src="/img/nfl/BAL.png" alt=""></span></th></tr>
+    <tr><td class="">1.00</td><th>INT thrown</th><td class="lead">0.58</td></tr>
+    <tr><td class="lead">1.50</td><th>INT caught</th><td class="">0.42</td></tr>
+    <tr><td class="lead">0.50</td><th>Fumbles lost</th><td class="">0.67</td></tr>
+    <tr><td class="">0.50</td><th>Fumbles forced</th><td class="lead">0.92</td></tr>
+    <tr><td class="lead">2.00</td><th>Takeaways</th><td class="">1.33</td></tr>
+    <tr><td class="">1.50</td><th>Giveaways</th><td class="lead">1.25</td></tr>
+    <tr><td class="lead">+0.5</td><th>Turnover margin</th><td class="">+0.08</td></tr>
+  </table>
+
   <h2 class="sec" id="stats">Buccaneers vs Ravens stats</h2>
+  <p class="takeaway"><b>Yardage profile:</b> The Ravens move the ball at a higher volume (354 vs 335 total yds/g), while the Buccaneers surrender fewer total yards (325 vs 349 yds/g).</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/TB.png" alt="">TB</span></th>
@@ -504,9 +753,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">180.6</td><th>Pass yards/g</th><td class="lead">225.8</td></tr>
     <tr><td class="lead">154.6</td><th>Rush yards/g</th><td class="">128.4</td></tr>
     <tr><td class="">10</td><th>Passing TD</th><td class="lead">12</td></tr>
-    <tr><td class="lead">12</td><th>Interceptions thrown</th><td class="">7</td></tr>
-    <tr><td class="">234.3</td><th>Pass yards allowed/g</th><td class="lead">242.2</td></tr>
-    <tr><td class="">90.2</td><th>Rush yards allowed/g</th><td class="lead">106.8</td></tr>
+    <tr><td class="">12</td><th>Interceptions thrown</th><td class="lead">7</td></tr>
+    <tr><td class="lead">234.3</td><th>Pass yards allowed/g</th><td class="">242.2</td></tr>
+    <tr><td class="lead">90.2</td><th>Rush yards allowed/g</th><td class="">106.8</td></tr>
     <tr><td class="lead">18</td><th>Interceptions forced</th><td class="">5</td></tr>
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/TB.png" alt="">TB</span></th>
@@ -516,8 +765,8 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">114.5</td><th>Rush yards/g</th><td class="lead">156.6</td></tr>
     <tr><td class="lead">26</td><th>Passing TD</th><td class="">23</td></tr>
     <tr><td class="">11</td><th>Interceptions thrown</th><td class="">11</td></tr>
-    <tr><td class="">254.8</td><th>Pass yards allowed/g</th><td class="lead">259</td></tr>
-    <tr><td class="">99.1</td><th>Rush yards allowed/g</th><td class="lead">106.6</td></tr>
+    <tr><td class="lead">254.8</td><th>Pass yards allowed/g</th><td class="">259</td></tr>
+    <tr><td class="lead">99.1</td><th>Rush yards allowed/g</th><td class="">106.6</td></tr>
   </table>
 
   <h2 class="sec" id="leaders">Buccaneers &amp; Ravens 2026 leaders</h2>
@@ -637,43 +886,6 @@ table.bx tr:last-child td{border-bottom:0}
     <td>24.8</td><td>5</td></tr></tbody></table></div>
     </div>
   </div></div>
-
-  
-  <h2 class="sec" id="h2h">Buccaneers vs Ravens head to head</h2>
-  <p class="sub">Buccaneers and Ravens since 2016, playoffs included: <b>Ravens lead 3-0</b>, 3 games.</p>
-  <p class="sub" style="margin:6px 0 0"><a href="/nfl/matchups/buccaneers-vs-ravens/">Every Buccaneers vs Ravens game Leo has read &rarr;</a></p>
-  <p class="sub" style="margin-top:8px">Every meeting:</p><ul class="h2h"><li><span class="mut">Oct 21, 2024</span> Ravens beat the Buccaneers 41-31 on the road</li><li><span class="mut">Oct 27, 2022</span> Ravens beat the Buccaneers 27-22 on the road</li><li><span class="mut">Dec 16, 2018</span> Ravens beat the Buccaneers 20-12 at home</li></ul>
-  <h2 class="sec" id="rest">Buccaneers and Ravens rest</h2>
-  <div class="grid2"><div class="restbox"><b>Tampa Bay Buccaneers</b><p><b>7 days since the last game.</b></p><p class="mut">Last game: vs Chargers, Week 13, won 20-12. Next: vs Saints, Dec 20, 2026.</p></div><div class="restbox"><b>Baltimore Ravens</b><p><b>14 days since the last game.</b> Coming off the bye.</p><p class="mut">Last game: at Texans, Week 12, lost 26-23. Next: at Steelers, Dec 20, 2026.</p></div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>
-
-  
-  <h2 class="sec" id="touchdowns">Buccaneers vs Ravens anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week 14 TD board &rarr;</a></p>
-  <div class="top2">Most likely: <b>Bucky Irving</b> (TB, 60%) &middot; <b>Derrick Henry</b> (BAL, 58%)</div>
-  <div class="tdgrid"><div class="tdcard"><div class="td-head"><img src="/img/nfl/TB.png" alt=""><b>TB</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Bucky Irving</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">60%</span>
-        <span class="tdd"></span></li><li><span class="tdn">Emeka Egbuka</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">36%</span>
-        <span class="tdd"></span></li><li><span class="tdn">Chris Godwin Jr.</span>
-        <span class="tdp">WR2</span>
-        <span class="tdc">19%</span>
-        <span class="tdd"></span></li></ol></div><div class="tdcard"><div class="td-head"><img src="/img/nfl/BAL.png" alt=""><b>BAL</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Derrick Henry</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">58%</span>
-        <span class="tdd"></span></li><li><span class="tdn">Zay Flowers</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">35%</span>
-        <span class="tdd"></span></li><li><span class="tdn">Mark Andrews</span>
-        <span class="tdp">TE1</span>
-        <span class="tdc">20%</span>
-        <span class="tdd"></span></li></ol></div></div>
 
   
 

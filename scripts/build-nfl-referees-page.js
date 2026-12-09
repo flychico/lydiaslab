@@ -274,7 +274,7 @@ function build() {
           <div class="ac-stats">${r
             ? `Home ATS <b>${esc(r.homeAts)}</b> (${pct1(r.homeAtsPct)}) &middot; Home ML <b>${esc(r.homeMl)}</b> (${pct1(r.homeMlPct)}) &middot; O/U <b>${esc(r.ou)}</b>`
             : "Crew history pending"}</div>
-          ${align !== "neutral" ? `<div class="ac-sig ${align}">Leo Spread/ML Gate: <b>${align === "tailwind" ? "TAILWIND" : "HEADWIND"}</b></div>` : ""}
+          ${r && r.lean === "home_ats" ? `<div class="ac-sig ${align}"><b>Ref favors Home team (${esc(g.home)})</b></div>` : r && r.lean === "road_ats" ? `<div class="ac-sig ${align}"><b>Ref favors Away team (${esc(g.away)})</b></div>` : ""}
           <div><button type="button" class="ac-analyze" data-pick-game="${esc(gk)}">Filter Crew &amp; Bet Analysis &rarr;</button></div>
         </div>`;
       }).join("")}</div>`
@@ -367,7 +367,7 @@ function build() {
   }).join("");
 
   const title = `NFL Referee ATS Trends & Home ML Records (2023 to 2026)${week ? ` · Week ${week} Crews` : ""} | Leo`;
-  const desc = `Every active NFL head referee's Home ATS, Home Moneyline, and Over/Under record since 2023 (${rows.length} crews), plus Week ${week || ""} crew assignments and Leo spread tailwind/headwind signals.`;
+  const desc = `Every active NFL head referee's Home ATS, Home Moneyline, and Over/Under record since 2023 (${rows.length} crews), plus Week ${week || ""} crew assignments and whether each ref favors the Home or Away team.`;
   const url = "/nfl/referees/";
 
   const faqLd = {
@@ -386,7 +386,7 @@ function build() {
         mainEntity: [
           { "@type": "Question", name: "Which NFL referees are best for road teams ATS since 2023?", acceptedAnswer: { "@type": "Answer", text: mostRoad ? `${mostRoad.name} has the most road-friendly ATS profile among active high-sample crews since 2023: home teams are ${mostRoad.homeAts} (${pct1(mostRoad.homeAtsPct)}) ATS in his ${mostRoad.n} games.` : "See the sortable leaderboard above." } },
           { "@type": "Question", name: "Which NFL referees favor home teams ATS since 2023?", acceptedAnswer: { "@type": "Answer", text: mostHome ? `${mostHome.name} leads active crews for home team ATS rate since 2023 at ${mostHome.homeAts} (${pct1(mostHome.homeAtsPct)}) across ${mostHome.n} games.` : "See the sortable leaderboard above." } },
-          { "@type": "Question", name: "How does Leo use NFL referee trends?", acceptedAnswer: { "@type": "Answer", text: "Leo treats strong multi-season referee Home/Road ATS skews (20+ games) as a spread/ML filter: blocking official calls that run directly into a crew headwind, while preserving every matchup's pure model projection." } }
+          { "@type": "Question", name: "How does Leo use NFL referee trends?", acceptedAnswer: { "@type": "Answer", text: "Leo treats strong multi-season referee Home/Away ATS skews (20+ games) as a spread/ML filter: blocking official calls when the assigned ref favors the opposing team, while preserving every matchup's pure model projection." } }
         ]
       }
     ]
@@ -416,7 +416,7 @@ ${GA_HEAD}
   <header class="ref-hero">
     <p class="eyebrow">NFL Officiating Intelligence &middot; 2023 to 2026 Regular Season &middot; ${rows.length} Active Crews</p>
     <h1>NFL Referee ATS Trends &amp; Home ML Records</h1>
-    <p class="subtitle">Track every active NFL head referee&rsquo;s against-the-spread (ATS), moneyline, and Over/Under tendencies since 2023, plus ${week ? `Week ${week}` : "this week&rsquo;s"} crew assignments and Leo&rsquo;s spread tailwind/headwind gate.</p>
+    <p class="subtitle">Track every active NFL head referee&rsquo;s against-the-spread (ATS), moneyline, and Over/Under tendencies since 2023, plus ${week ? `Week ${week}` : "this week&rsquo;s"} crew assignments and whether the ref favors the Home or Away team.</p>
   </header>
 
   <section class="spot-grid" aria-label="Referee highlights">
@@ -486,7 +486,7 @@ ${GA_HEAD}
     </table>
   </div></div>
 
-  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Weekly NFL Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff, with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More officiating hubs: <a href="/nba/referees/" style="color:#E4C878;font-weight:700">NBA Referee Trends</a> &middot; <a href="/umpires/" style="color:#E4C878;font-weight:700">MLB Umpire Trends</a> &middot; <a href="/nfl/week/" style="color:#E4C878;font-weight:700">Week ${week || ""} Card</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E4C878;font-weight:700">Anytime TDs</a></p></section><!--/leo-guide-cta-->
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:26px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Daily Delivery &middot; 10 AM ET</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Weekly NFL Card Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls delivered before kickoff, with opposing referee splits already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form><p style="font-size:.76rem;color:rgba(245,240,232,.7);margin:10px 0 0">More officiating hubs: <a href="/nba/referees/" style="color:#E4C878;font-weight:700">NBA Referee Trends</a> &middot; <a href="/umpires/" style="color:#E4C878;font-weight:700">MLB Umpire Trends</a> &middot; <a href="/nfl/week/" style="color:#E4C878;font-weight:700">Week ${week || ""} Card</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E4C878;font-weight:700">Anytime TDs</a></p></section><!--/leo-guide-cta-->
 
   <div class="notice warn" style="margin-top:20px">For entertainment and informational purposes. Referee trends are historical sample data, not guarantees. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
@@ -564,23 +564,24 @@ renderNav("/nfl/referees/"); renderFooter();
       ouSub = ouReasons.join(" · ");
     }
 
-    let mlTitle = "Pass / Spread Preferred", mlSub = "Use the spread unless Leo has a clear ML edge with no crew headwind.", mlStrong = false;
+    let mlTitle = "Pass / Spread Preferred", mlSub = "Use the spread unless Leo has a clear ML edge and the ref does not favor the other side.", mlStrong = false;
     if (leo) {
       const leoMl = leo.side === "home" ? hMl : aMl;
       const leoNick = leo.side === "home" ? g.homeNick : g.awayNick;
       const agrees = spSide === leo.side;
       const opposes = (spSide && spSide !== leo.side) || g.align === "headwind";
+      const refFavTxt = spSide === "home" ? ("Ref favors Home team (" + g.home + ")") : spSide === "away" ? ("Ref favors Away team (" + g.away + ")") : (leo.side === "home" ? ("Ref favors Away team (" + g.away + ")") : ("Ref favors Home team (" + g.home + ")"));
       if (opposes) {
-        mlTitle = "Pass ML (Crew Headwind)";
-        mlSub = "Leo leans " + leoNick + " (" + Math.round(leo.prob * 100) + "%), but " + r.name + " historically leans the other side.";
+        mlTitle = "Pass ML (" + refFavTxt + ")";
+        mlSub = "Leo leans " + leoNick + " (" + Math.round(leo.prob * 100) + "%), but " + refFavTxt + ".";
       } else if (leoMl != null && leoMl > 0 && leo.prob >= 0.52 && agrees) {
         mlStrong = true;
         mlTitle = leoNick + " ML " + mlFmt(leoMl);
-        mlSub = "Underdog ML value with Leo (" + Math.round(leo.prob * 100) + "%) plus crew tailwind.";
+        mlSub = "Underdog ML value with Leo (" + Math.round(leo.prob * 100) + "%) plus " + refFavTxt + ".";
       } else if (leoMl != null && leoMl >= -230 && leo.prob >= 0.60) {
         mlStrong = true;
         mlTitle = leoNick + " ML " + mlFmt(leoMl);
-        mlSub = "Leo " + Math.round(leo.prob * 100) + "% win chance with " + (agrees ? "crew tailwind" : "neutral crew") + ".";
+        mlSub = "Leo " + Math.round(leo.prob * 100) + "% win chance with " + (agrees ? refFavTxt : "neutral ref crew") + ".";
       } else {
         mlSub = "Leo has " + leoNick + " (" + Math.round(leo.prob * 100) + "%)" + (leoMl != null ? " at " + mlFmt(leoMl) : "") + "; spread gives better protection.";
       }
@@ -731,10 +732,10 @@ renderNav("/nfl/referees/"); renderFooter();
     const pDesc = `${r.name} NFL head referee betting trends since 2023: Home ATS ${r.homeAts} (${pct1(r.homeAtsPct)}), Home ML ${r.homeMl} (${pct1(r.homeMlPct)}), Over/Under ${r.ou} (${pct1(r.overPct)} Overs) across ${r.n} games.${assigned ? ` Assigned to Week ${week} ${TEAMS.nick(assigned.away)} at ${TEAMS.nick(assigned.home)}.` : ""}`;
     const pUrl = r.href;
     const leanText = r.lean === "home_ats"
-      ? `${r.name} qualifies as a Home ATS Lean crew under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts}, ${pct1(r4.home_ats_pct ?? r.homeAtsPct)} across ${r4.n || r.n} games).`
+      ? `Ref favors Home team: ${r.name} qualifies under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts}, ${pct1(r4.home_ats_pct ?? r.homeAtsPct)} across ${r4.n || r.n} games).`
       : r.lean === "road_ats"
-        ? `${r.name} qualifies as a Road ATS Lean crew under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts} home ATS, ${pct1(roadAtsPct)} road cover rate across ${r4.n || r.n} games).`
-        : `${r.name} currently grades as Neutral under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts}, ${pct1(r4.home_ats_pct ?? r.homeAtsPct)} across ${r4.n || r.n} games), meaning Leo applies no referee tailwind or headwind adjustment.`;
+        ? `Ref favors Away team: ${r.name} qualifies under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts} home ATS, ${pct1(roadAtsPct)} road cover rate across ${r4.n || r.n} games).`
+        : `${r.name} currently grades as Neutral under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts}, ${pct1(r4.home_ats_pct ?? r.homeAtsPct)} across ${r4.n || r.n} games), meaning Leo applies no referee adjustment.`;
 
     const seasonRows = Object.entries(r.bySeason)
       .sort((a, b) => Number(b[0]) - Number(a[0]))
@@ -874,7 +875,7 @@ ${GA_HEAD}
   <h2 class="sec-h">How Leo&rsquo;s Model Uses ${esc(r.name)}&rsquo;s Profile</h2>
   <div class="info-card">
     <p style="margin:0 0 10px">${esc(leanText)}</p>
-    <p style="margin:0">Sportsbook lines and referee identities are never model inputs inside Leo. Instead, Leo uses each official&rsquo;s strictly prior 4-season rolling true-home ATS rate (minimum 20 games; neutral on international/neutral sites) as a pre-kickoff call filter: blocking official moneyline and spread calls running into a crew headwind, and lowering the moneyline threshold from 60% to 56% on a crew tailwind. <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:var(--accent2);font-weight:800">Read our full 4-season walk-forward referee study &rarr;</a></p>
+    <p style="margin:0">Sportsbook lines and referee identities are never model inputs inside Leo. Instead, Leo uses each official&rsquo;s strictly prior 4-season rolling true-home ATS rate (minimum 20 games; neutral on international/neutral sites) as a pre-kickoff call filter: blocking official moneyline and spread calls when the assigned ref favors the opposing team, and lowering the moneyline threshold from 60% to 56% when the ref favors Leo&rsquo;s side. <a href="/articles/nfl-referee-ats-trends-2023-2026-study/" style="color:var(--accent2);font-weight:800">Read our full 4-season walk-forward referee study &rarr;</a></p>
   </div>
 
   ${seasonRows ? `<h2 class="sec-h">Season-by-Season Record (${esc(r.name)})</h2>
@@ -895,7 +896,7 @@ ${GA_HEAD}
     </table>
   </div></div>` : ""}
 
-  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:24px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Weekly Delivery &middot; Before Kickoff</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s NFL Card &amp; Referee Filter Alerts Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls with referee headwinds already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form></section><!--/leo-guide-cta-->
+  <!--leo-guide-cta--><section aria-label="Free Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:20px 22px;margin:24px 0 18px;box-shadow:0 8px 24px rgba(42,38,32,.1)"><div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Weekly Delivery &middot; Before Kickoff</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s NFL Card &amp; Referee Filter Alerts Free</h2><p style="font-size:.86rem;color:rgba(245,240,232,.82);margin:0 0 12px;line-height:1.5">Official moneyline, spread, Anytime TD, and WR Receiving Yards calls with opposing referee splits already filtered out.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next Morning Edge card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap"><input type="hidden" name="bot-field"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:9px;padding:10px 13px;background:#fff;color:#2A2620"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;font-weight:900;cursor:pointer">Send Free Card</button></form></section><!--/leo-guide-cta-->
 
   <h2 class="sec-h">Other Active NFL Referees (2023 to 2026)</h2>
   <div class="other-grid">${otherLinks}</div>

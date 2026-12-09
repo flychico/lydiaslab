@@ -87,8 +87,8 @@ function apply(dir, picks, opts = {}) {
       }
       if (!why && CALLS.refAlignment && CALLS.refAlignment(p, g.side) === "headwind") {
         const pct = num(p.ref_home_ats_pct);
-        const stat = p.ref_home_ats && pct != null ? `${p.ref_home_ats} (${r1(pct * 100)}% home ATS)` : "away/home ATS lean";
-        why = `referee headwind (${p.referee || "assigned official"}, ${stat})`;
+        const stat = p.ref_home_ats && pct != null ? `${p.ref_home_ats} (${r1(pct * 100)}% home ATS)` : (p.ref_lean === "home" ? "favors Home team" : "favors Away team");
+        why = `Ref favors ${p.ref_lean === "home" ? "Home" : "Away"} team (${p.referee || "assigned official"}, ${stat})`;
       }
       if (why) { g.status = "removed"; g.reason = why; g.removed_at = new Date(now).toISOString(); changed.add(wk); }
     }

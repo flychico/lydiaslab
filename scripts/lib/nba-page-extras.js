@@ -127,34 +127,139 @@ function restOf(team, date) {
   return { prev, next, rest: prev ? day(date) - day(prev.date) - 1 : null, week, b2bNext: next ? day(next.date) - day(date) === 1 : false };
 }
 
-function meetLine(x) {
-  const aw = x.as > x.hs, W = URLS.nick(aw ? x.away : x.home), Lz = URLS.nick(aw ? x.home : x.away);
+function meetRow(x) {
+  const aw = x.as > x.hs;
+  const winCode = aw ? x.away : x.home;
+  const W = URLS.nick(winCode), Lz = URLS.nick(aw ? x.home : x.away);
   const yr = new Date(x.date + "T12:00:00Z").getUTCFullYear();
-  return `<li><span class="dim">${esc(short(x.date))}, ${yr}</span> ${esc(W)} beat the ${esc(Lz)} ${Math.max(x.hs, x.as)}-${Math.min(x.hs, x.as)} ${aw ? "on the road" : "at home"}</li>`;
+  const hi = Math.max(x.hs, x.as), lo = Math.min(x.hs, x.as);
+  const tot = x.hs + x.as, margin = hi - lo;
+  return `<tr>
+    <td class="h2h-dt">${esc(short(x.date))}, ${yr}</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/${encodeURIComponent(String(winCode).toLowerCase())}.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>${esc(W)}</b> def. ${esc(Lz)}</td>
+    <td><span class="h2h-score-pill">${hi}-${lo}</span></td>
+    <td class="h2h-loc hide-sm">${aw ? `Road win at ${esc(URLS.nick(x.home))}` : "Home win"}</td>
+    <td class="h2h-num hide-sm">+${margin}</td>
+    <td class="h2h-num">${tot}</td>
+  </tr>`;
 }
 
 function h2hRest(g) {
   const M = meetings(g), NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  const all = [...M.now, ...M.last].sort((a, b) => b.date.localeCompare(a.date));
   const wins = (list, ab) => list.filter(x => (x.home === ab ? x.hs > x.as : x.as > x.hs)).length;
-  const sum = (list, label) => {
-    if (!list.length) return `<p class="dim">No meetings ${label}.</p>`;
-    const a = wins(list, g.away), h = list.length - a;
-    return `<p><b>${a === h ? `Split ${a}-${h}` : `${esc(a > h ? NA : NH)} ${Math.max(a, h)}-${Math.min(a, h)}`}</b> ${label}</p><ul class="last5">${list.map(x => meetLine(x)).join("")}</ul>`;
-  };
-  const side = ab => {
-    const R = restOf(ab, g.date), nm = esc(URLS.nick(ab));
+  const aW = wins(all, g.away), hW = all.length - aW;
+  const aPct = all.length ? Math.round((aW / all.length) * 100) : 50;
+  const hPct = 100 - aPct;
+  const lead = aW === hW ? `Series tied ${aW}-${hW}` : `${aW > hW ? NA : NH} lead ${Math.max(aW, hW)}-${Math.min(aW, hW)}`;
+  const last6 = all.slice(0, 6);
+
+  let avgTot = null, avgMargin = null, homeWins = 0, roadWins = 0, trendTxt = "Split recent series";
+  if (last6.length) {
+    avgTot = Math.round((last6.reduce((s, x) => s + x.hs + x.as, 0) / last6.length) * 10) / 10;
+    avgMargin = Math.round((last6.reduce((s, x) => s + Math.abs(x.hs - x.as), 0) / last6.length) * 10) / 10;
+    for (const x of last6) { if (x.hs > x.as) homeWins++; else roadWins++; }
+    const wCode = x => x.hs > x.as ? x.home : x.away;
+    const firstW = wCode(last6[0]); let st = 0;
+    while (st < last6.length && wCode(last6[st]) === firstW) st++;
+    if (st >= 2) trendTxt = `${URLS.nick(firstW)} won last ${st}`;
+    else trendTxt = `Home ${homeWins}-${roadWins} in last ${last6.length}`;
+  }
+  const lastG = last6[0] || null;
+  const lastSummary = lastG ? (() => {
+    const aw = lastG.as > lastG.hs;
+    return `${URLS.nick(aw ? lastG.away : lastG.home)} ${Math.max(lastG.hs, lastG.as)}-${Math.min(lastG.hs, lastG.as)} (${short(lastG.date)})`;
+  })() : "No recent meetings";
+
+  const notes = [];
+  if (last6.length) {
+    const mktTot = g.market && g.market.total != null ? Number(g.market.total) : null;
+    const cmp = mktTot != null ? (avgTot > mktTot + 4 ? `above tonight's ${mktTot} total` : avgTot < mktTot - 4 ? `below tonight's ${mktTot} total` : `in line with tonight's ${mktTot} total`) : "";
+    notes.push(`Across the last ${last6.length} meetings, ${NA} and ${NH} averaged ${avgTot} combined points${cmp ? ` (${cmp})` : ""} with an average margin of ${avgMargin} points.`);
+    if (homeWins >= last6.length - 1 && last6.length >= 3 && homeWins > roadWins) notes.push(`The home team has won ${homeWins} of the last ${last6.length} matchups.`);
+    else if (roadWins >= last6.length - 1 && last6.length >= 3 && roadWins > homeWins) notes.push(`Road teams have taken ${roadWins} of the last ${last6.length} matchups.`);
+  }
+
+  const ra = restOf(g.away, g.date), rh = restOf(g.home, g.date);
+  const restPill = (ra.rest != null && rh.rest != null)
+    ? (ra.rest === rh.rest ? `Even rest (${ra.rest}d each)` : `${ra.rest > rh.rest ? NA : NH} rest edge (${ra.rest}d vs ${rh.rest}d)`)
+    : "";
+
+  const side = (ab, R) => {
     if (!R.prev) return `<p class="dim">Season opener.</p>`;
     const p = R.prev, home = p.home === ab, opp = URLS.nick(home ? p.away : p.home);
     const res = p.final && p.hs != null ? (() => { const us = home ? p.hs : p.as, them = home ? p.as : p.hs; return `, ${us > them ? "W" : "L"} ${Math.max(us, them)}-${Math.min(us, them)}`; })() : "";
     const restTxt = R.rest === 0 ? "<b>Back-to-back (2nd night).</b>" : `<b>${R.rest} ${R.rest === 1 ? "day" : "days"} rest.</b>`;
     const nx = R.next ? `Next: ${R.next.home === ab ? "vs" : "at"} ${esc(URLS.nick(R.next.home === ab ? R.next.away : R.next.home))} (${esc(short(R.next.date))}${R.b2bNext ? ", B2B" : ""}).` : "";
-    return `<p>${restTxt}</p><p class="dim">Prev: ${home ? "vs" : "at"} ${esc(opp)} ${esc(short(p.date))}${esc(res)} &middot; ${R.week} in 7d. ${nx}</p>`;
+    return `<p style="margin:4px 0 0;font-size:.86rem">${restTxt}</p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: ${home ? "vs" : "at"} ${esc(opp)} ${esc(short(p.date))}${esc(res)} &middot; ${R.week} in 7d. ${nx}</p>`;
   };
-  return `<h2 id="h2h">${esc(NA)} vs ${esc(NH)} head to head</h2>
-  <p class="dim" style="margin:0 0 8px"><a href="${require("../build-matchup-pages").matchupUrl("nba", NA, NH)}">${esc(NA)} vs ${esc(NH)} history &rarr;</a></p>
-  <div class="two"><div><b>This season</b>${sum(M.now, "this season")}</div><div><b>Last season</b>${M.lastSeason ? sum(M.last, "last season") : `<p class="dim">Not loaded.</p>`}</div></div>
-  <h2 id="rest">${esc(NA)} and ${esc(NH)} rest</h2>
-  <div class="two"><div><b>${esc(g.away_name)}</b>${side(g.away)}</div><div><b>${esc(g.home_name)}</b>${side(g.home)}</div></div>`;
+  const logoUrl = ab => `https://a.espncdn.com/i/teamlogos/nba/500/${encodeURIComponent(String(ab).toLowerCase())}.png`;
+  return `
+  <section class="h2h-card" id="h2h" aria-label="${esc(NA)} vs ${esc(NH)} head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; This Season &amp; Last Season</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="${logoUrl(g.away)}" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(NA)}</b><small>Away</small></span></div>
+        <div class="h2h-tally">${all.length ? `<strong>${aW} &ndash; ${hW}</strong><span>${esc(lead)} &middot; ${all.length} ${all.length === 1 ? "game" : "games"}</span>` : `<strong>0 &ndash; 0</strong><span>No recent meetings</span>`}</div>
+        <div class="h2h-tm right"><span><b>${esc(NH)}</b><small>Home</small></span><img src="${logoUrl(g.home)}" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      ${all.length ? `<div class="h2h-bar" aria-hidden="true"><i class="a" style="width:${aPct}%"></i><i class="h" style="width:${hPct}%"></i></div>` : ""}
+    </div>
+    <div class="h2h-body">
+      ${all.length ? `<div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>${esc(lastSummary)}</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>${avgTot != null ? `${avgTot} PPG` : "&mdash;"}</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>${esc(trendTxt)}</b></div>
+      </div>` : ""}
+      ${notes.length ? `<p class="h2h-take"><b>What the series shows:</b> ${esc(notes.join(" "))}</p>` : ""}
+      ${last6.length ? `<div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody>${last6.map(x => meetRow(x)).join("")}</tbody>
+      </table></div>` : `<p class="dim" style="margin:6px 0 0">No head-to-head finals recorded in this window.</p>`}
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b>${restPill ? `<span class="h2h-rest-pill">${esc(restPill)}</span>` : ""}</div>
+        <div class="two"><div class="restbox"><b>${esc(g.away_name)}</b>${side(g.away, ra)}</div><div class="restbox"><b>${esc(g.home_name)}</b>${side(g.home, rh)}</div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:24px 0 12px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>`;
 }
 
 /* ---------- FAQ ---------- */

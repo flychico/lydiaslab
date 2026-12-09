@@ -221,6 +221,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/#article","headline":"Seahawks vs Broncos Prediction, Odds, Props & Touchdown Scorers: Thursday Night Football, Week 6 2026","description":"Leo gives the Seahawks a 59% chance against the Broncos (Oct 15, 2026) — Drew Lock vs. Bo Nix. Projected total 44.6, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/#event"},"dateModified":"2026-10-15T17:26:31.884Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/#event","name":"Seattle Seahawks at Denver Broncos","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/","homeTeam":{"@type":"SportsTeam","name":"Denver Broncos"},"awayTeam":{"@type":"SportsTeam","name":"Seattle Seahawks"},"competitor":[{"@type":"SportsTeam","name":"Seattle Seahawks"},{"@type":"SportsTeam","name":"Denver Broncos"}],"startDate":"2026-10-16T00:15:00Z","location":{"@type":"Place","name":"Empower Field at Mile High"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Seattle Seahawks at Denver Broncos","item":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-seahawks/#faq","mainEntity":[{"@type":"Question","name":"Who won Seahawks vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Broncos won 17-14 (pregame Leo: Seahawks 59%)."}},{"@type":"Question","name":"What is the Seahawks vs Broncos spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Seahawks -2.5. Leo projection: Seahawks by 5."}},{"@type":"Question","name":"What is the Seahawks vs Broncos over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 40.5. Leo projection: 44.6."}},{"@type":"Question","name":"Who are the starting QBs for Seahawks vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Seahawks: Drew Lock. Broncos: Bo Nix."}},{"@type":"Question","name":"Who is out for Seahawks vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Seahawks: Zach Charbonnet (RB), Chazz Surratt (LB), Drake Thomas (LB). Broncos: Pat Surtain II (CB), Talanoa Hufanga (S)."}},{"@type":"Question","name":"Top anytime TD scorers in Seahawks vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Jaxon Smith-Njigba (Seahawks, 63%) and Emanuel Wilson (Seahawks, 31%)."}},{"@type":"Question","name":"What is the Seahawks vs Broncos series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Seahawks 2, Broncos 1. Last: Sep 8, 2024, Seahawks 26-20."}},{"@type":"Question","name":"Who is the referee for Seahawks vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Brad Rogers is the head referee for Seahawks at Broncos. Since 2023 (53 true-home games), home teams are 29-22-2 ATS (56.9%) and 32-21 ML (60.4%) under Brad Rogers."}},{"@type":"Question","name":"When is Seahawks vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Thursday, October 15, 8:15 PM ET at Empower Field at Mile High (Week 6)."}}]}]}</script>
 </head>
@@ -245,7 +296,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">40.5</span></div>
   </section>
   <h1 class="mh-title">Seattle Seahawks at Denver Broncos<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Thursday Night Football Prediction, Odds &amp; Props · Drew Lock vs. Bo Nix</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 15, 1:26 PM ET &middot; 10 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 15, 1:26 PM ET &middot; 11 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-6/">Week 6 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Seahawks vs Broncos</p>
@@ -299,7 +350,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Touchdowns</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -311,6 +362,175 @@ table.bx tr:last-child td{border-bottom:0}
   <h2 class="sec" style="margin-top:0">What happened</h2>
   <p style="margin:0">Final: Broncos 17, Seahawks 14 in overtime. Leo gave the Seattle Seahawks a 59% chance, so the winner read was wrong. The Seahawks and Broncos combined for 31 points against Leo&#39;s 44.6 and the posted 40.5. Touchdowns: George Holani, J.K. Dobbins and RJ Harvey.</p><p style="margin:10px 0 0"><b>Why Leo missed: Injury input.</b> Leo&#39;s read had Drew Lock at quarterback for the Seahawks. Sam Darnold played instead. <a href="/nfl/results/">Leo&rsquo;s record</a></p>
 </section>
+
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the Seahawks at 59% (by 5)</h2>
+      <p class="case-sub">Every factor that moved Seahawks at Broncos away from a 50/50 coin flip, backed by the underlying efficiency numbers.</p>
+      
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill fav">+8% Seahawks</span></div><p><b>Drew Lock</b> (Leo QB <b>58</b>) vs <b>Bo Nix</b> (Leo QB <b>46</b>). Seahawks passing averages <b>+0.097 EPA/dropback</b> (+4.1 CPOE, 6.3% sack rate taken) vs Broncos at <b>0.000 EPA/dropback</b> (-2.2 CPOE, 3.6% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill even">Even</span></div><p>Seahawks offense rates <b>48/100</b> vs Broncos at <b>43/100</b>. Scoring pace: Seahawks average <b>26.8 PPG</b> (344 yds/g) compared to Broncos at <b>19.4 PPG</b> (275 yds/g). On the ground and on big plays: Seahawks post <b>-0.163 rush EPA/car</b> (6.4% explosive) vs Broncos at <b>-0.076</b> (4.5%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill fav">+4% Seahawks</span></div><p>Seahawks defense rates <b>75/100</b> vs Broncos at <b>62/100</b>. Seahawks allow <b>21 PPG</b> (267 yds/g) while Broncos allow <b>22.2 PPG</b> (366 yds/g). Per play allowed: Seahawks sit at <b>-0.127 Def EPA</b> (4.69 yds/play) vs Broncos at <b>-0.046</b> (5.22 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill dog">+5% Broncos</span></div><p><b>Broncos</b> play at Empower Field at Mile High. Key absences: <b>Seahawks: RB Zach Charbonnet</b>.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Broncos Path)</div><ul><li><b>Turnover edge leans Broncos:</b> Broncos sit at <b>+0.80/g</b> turnover margin (1.80 takeaways/g) vs Seahawks at 0.00/g, and protect the ball better (1.9% INT rate vs 3.1%).</li><li><b>Ground-game control:</b> Broncos hold the rushing efficiency edge (-0.076 vs -0.163 EPA/carry), which can shorten the game.</li><li><b>Recent momentum:</b> Broncos enter <b>2-1</b> over their last three games while Seahawks are <b>1-2</b>.</li></ul></div>
+    
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Oct 15, 1:26 PM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>
+
+  
+  <section class="h2h-card" id="h2h" aria-label="Seahawks vs Broncos head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/SEA.png" alt="" width="44" height="44" loading="lazy"><span><b>Seahawks</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>2 &ndash; 1</strong><span>Seahawks lead 2-1 &middot; 3 meetings</span></div>
+        <div class="h2h-tm right"><span><b>Broncos</b><small>Home</small></span><img src="/img/nfl/DEN.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:67%"></i><i class="h" style="width:33%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Seahawks 26-20 (Sep 8, 2024)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>43.3 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Seahawks won last 2</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Home-field advantage has held up in this series (3-0 across the last 3 meetings). The last 3 meetings averaged 43.3 combined points, above this game&#39;s 40.5 market total (Leo projects 44.6), with an average margin of 3.3 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Sep 8, 2024</td>
+    <td class="h2h-res"><img src="/img/nfl/SEA.png" alt="" width="20" height="20" loading="lazy"><b>Seahawks</b> def. Broncos</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">26-20</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+6</td>
+    <td class="h2h-num">46</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 12, 2022</td>
+    <td class="h2h-res"><img src="/img/nfl/SEA.png" alt="" width="20" height="20" loading="lazy"><b>Seahawks</b> def. Broncos</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">17-16</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+1</td>
+    <td class="h2h-num">33</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 9, 2018</td>
+    <td class="h2h-res"><img src="/img/nfl/DEN.png" alt="" width="20" height="20" loading="lazy"><b>Broncos</b> def. Seahawks</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">27-24</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+3</td>
+    <td class="h2h-num">51</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Even rest (4 days each)</span></div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/SEA.png" alt="" width="22" height="22" loading="lazy"><b>Seattle Seahawks</b></div><p><b>4 days since last game.</b> Short week.</p><p class="mut">Last: vs 49ers, Week 5, lost 32-29. Next: vs Chiefs, Oct 25, 2026.</p></div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/DEN.png" alt="" width="22" height="22" loading="lazy"><b>Denver Broncos</b></div><p><b>4 days since last game.</b> Short week.</p><p class="mut">Last: at Chargers, Week 5, won 23-17. Next: at Cardinals, Oct 25, 2026.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
+
+  
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">Seahawks vs Broncos anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week 6 Anytime Touchdowns board</a>.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week 6 TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      <p class="takeaway" style="margin:10px 0 12px"><b>Jaxon Smith-Njigba</b> (Seahawks WR) leads the board at <b>63%</b> (fair -175). <b>Emanuel Wilson</b> (Seahawks, 31%) ranks second.</p>
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th></tr></thead>
+        <tbody><tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jaxon Smith-Njigba</strong> <span class="dim">WR, Seahawks</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>63%</strong> <span class="dim small">-175</span><span class="td-bar"><span style="width:79%"></span></span></td>
+        <td class="num hide-sm">+110</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>Emanuel Wilson</strong> <span class="dim">RB, Seahawks</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>31%</strong> <span class="dim small">+225</span><span class="td-bar"><span style="width:39%"></span></span></td>
+        <td class="num hide-sm">+120</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>J.K. Dobbins</strong> <span class="dim">RB, Broncos</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>24%</strong> <span class="dim small">+315</span><span class="td-bar"><span style="width:30%"></span></span></td>
+        <td class="num hide-sm">+195</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Courtland Sutton</strong> <span class="dim">WR, Broncos</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>22%</strong> <span class="dim small">+360</span><span class="td-bar"><span style="width:27%"></span></span></td>
+        <td class="num hide-sm">+280</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jaylen Waddle</strong> <span class="dim">WR, Broncos</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>21%</strong> <span class="dim small">+380</span><span class="td-bar"><span style="width:26%"></span></span></td>
+        <td class="num hide-sm">+280</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>RJ Harvey</strong> <span class="dim">RB, Broncos</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>18%</strong> <span class="dim small">+470</span><span class="td-bar"><span style="width:22%"></span></span></td>
+        <td class="num hide-sm">+310</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>Cooper Kupp</strong> <span class="dim">WR, Seahawks</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>17%</strong> <span class="dim small">+485</span><span class="td-bar"><span style="width:21%"></span></span></td>
+        <td class="num hide-sm">+460</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>George Holani</strong> <span class="dim">RB, Seahawks</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>10%</strong> <span class="dim small">+910</span><span class="td-bar"><span style="width:12%"></span></span></td>
+        <td class="num hide-sm">+550</td>
+        
+      </tr></tbody>
+      </table></div></div>
+    </section>
 
   
 
@@ -366,12 +586,6 @@ table.bx tr:last-child td{border-bottom:0}
       <td><b>10</b></td></tr></tbody></table></div>
 
   
-  <h2 class="sec">Why Leo has the Seahawks at 59%</h2>
-  <p class="sub">What moved Seahawks at Broncos away from a coin flip.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7"><li><b>Home field:</b> Broncos at home. Adds about 5% to the Broncos' win chance.</li><li><b>Quarterback:</b> Drew Lock rates ahead of Bo Nix in Leo&#39;s model. Adds about 8% to the Seahawks' win chance.</li><li><b>Offense:</b> The Broncos offense and the Seahawks offense rate about the same in Leo&#39;s model. Barely moves Leo's number.</li><li><b>Defense:</b> The Seahawks defense rates ahead of the Broncos defense in Leo&#39;s model. Adds about 4% to the Seahawks' win chance.</li><li><b>Who is out:</b> Seahawks: RB Zach Charbonnet.</li></ul>
-  <p class="dim" style="margin:8px 0 0">As of Oct 15, 1:26 PM ET. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>
-
-  
   <div class="nfl-signup" id="free-card">
     <div><b>Seahawks at Broncos &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
@@ -414,14 +628,14 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">25-28</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">47.2% over &middot; 53 games</span></div>
     <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">36-30-3</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">54.5% &middot; 69 games</span></div>
   </div>
-  <p class="sub" style="margin-top:8px">Used in Leo&#39;s bet filter (not a model input): Leo blocks moneyline &amp; spread calls facing a headwind referee and lowers the moneyline bar from 60% to 56% on a tailwind referee (4-season rolling true-home ATS, min 20 games).</p>
+  <p class="sub" style="margin-top:8px">Used in Leo&#39;s bet filter (not a model input): Leo blocks moneyline &amp; spread calls when the assigned ref favors the opposing team, and lowers the moneyline bar from 60% to 56% when the ref favors Leo&#39;s side (4-season rolling true-home ATS, min 20 games).</p>
 
   
 
   
   <h2 class="sec" id="ratings">Seahawks vs Broncos ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
-
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>defense</b>, where the Seahawks lead 75 to 62 (+13 pts on Leo&rsquo;s 0&ndash;100 scale). Seahawks hold the overall edge (62 vs 53).</p>
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/SEA.png" alt=""><b>SEA</b></span>
@@ -461,22 +675,8 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <h2 class="sec">Seahawks vs Broncos turnovers</h2>
-  <table class="vs">
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
-    <th class="vsband">Per game</th>
-    <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
-    <tr><td class="">1.00</td><th>INT thrown</th><td class="lead">0.60</td></tr>
-    <tr><td class="lead">1.40</td><th>INT caught</th><td class="">1.00</td></tr>
-    <tr><td class="">0.80</td><th>Fumbles lost</th><td class="lead">0.40</td></tr>
-    <tr><td class="">0.40</td><th>Fumbles forced</th><td class="lead">0.80</td></tr>
-    <tr><td class="">1.80</td><th>Takeaways</th><td class="">1.80</td></tr>
-    <tr><td class="">1.80</td><th>Giveaways</th><td class="lead">1.00</td></tr>
-    <tr><td class="">0</td><th>Turnover margin</th><td class="lead">+0.8</td></tr>
-  </table>
-
   <h2 class="sec">Seahawks vs Broncos efficiency</h2>
+  <p class="takeaway"><b>Efficiency takeaway:</b> The Seahawks hold the cleaner passing efficiency (+0.097 vs 0.000 EPA/dropback), while the Seahawks have been tougher per snap defensively (-0.127 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
@@ -498,7 +698,24 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">2.0%</td><th>Def INT%</th><td class="">1.3%</td></tr>
   </table>
 
+  <h2 class="sec">Seahawks vs Broncos turnovers</h2>
+  <p class="takeaway"><b>Turnover swing factor:</b> The Broncos own a <b>+0.8/g</b> turnover margin (1.80 takeaways vs 1.00 giveaways) compared to the Seahawks at 0/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
+  <table class="vs">
+    <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
+    <th class="vsband">Per game</th>
+    <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
+    <tr><td class="">1.00</td><th>INT thrown</th><td class="lead">0.60</td></tr>
+    <tr><td class="lead">1.40</td><th>INT caught</th><td class="">1.00</td></tr>
+    <tr><td class="">0.80</td><th>Fumbles lost</th><td class="lead">0.40</td></tr>
+    <tr><td class="">0.40</td><th>Fumbles forced</th><td class="lead">0.80</td></tr>
+    <tr><td class="">1.80</td><th>Takeaways</th><td class="">1.80</td></tr>
+    <tr><td class="">1.80</td><th>Giveaways</th><td class="lead">1.00</td></tr>
+    <tr><td class="">0</td><th>Turnover margin</th><td class="lead">+0.8</td></tr>
+  </table>
+
   <h2 class="sec" id="stats">Seahawks vs Broncos stats</h2>
+  <p class="takeaway"><b>Yardage profile:</b> The Seahawks move the ball at a higher volume (344 vs 275 total yds/g), while the Seahawks surrender fewer total yards (267 vs 366 yds/g).</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
@@ -508,9 +725,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">238.2</td><th>Pass yards/g</th><td class="">188.4</td></tr>
     <tr><td class="lead">106</td><th>Rush yards/g</th><td class="">86.2</td></tr>
     <tr><td class="lead">11</td><th>Passing TD</th><td class="">6</td></tr>
-    <tr><td class="lead">5</td><th>Interceptions thrown</th><td class="">3</td></tr>
-    <tr><td class="">166.8</td><th>Pass yards allowed/g</th><td class="lead">220.4</td></tr>
-    <tr><td class="">100.4</td><th>Rush yards allowed/g</th><td class="lead">145.2</td></tr>
+    <tr><td class="">5</td><th>Interceptions thrown</th><td class="lead">3</td></tr>
+    <tr><td class="lead">166.8</td><th>Pass yards allowed/g</th><td class="">220.4</td></tr>
+    <tr><td class="lead">100.4</td><th>Rush yards allowed/g</th><td class="">145.2</td></tr>
     <tr><td class="lead">7</td><th>Interceptions forced</th><td class="">5</td></tr>
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
@@ -519,9 +736,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">236.8</td><th>Pass yards/g</th><td class="">228.6</td></tr>
     <tr><td class="lead">124.4</td><th>Rush yards/g</th><td class="">114.1</td></tr>
     <tr><td class="lead">30</td><th>Passing TD</th><td class="">29</td></tr>
-    <tr><td class="lead">15</td><th>Interceptions thrown</th><td class="">13</td></tr>
-    <tr><td class="lead">221.6</td><th>Pass yards allowed/g</th><td class="">209.2</td></tr>
-    <tr><td class="">93.2</td><th>Rush yards allowed/g</th><td class="lead">98.5</td></tr>
+    <tr><td class="">15</td><th>Interceptions thrown</th><td class="lead">13</td></tr>
+    <tr><td class="">221.6</td><th>Pass yards allowed/g</th><td class="lead">209.2</td></tr>
+    <tr><td class="lead">93.2</td><th>Rush yards allowed/g</th><td class="">98.5</td></tr>
   </table>
 
   <h2 class="sec" id="leaders">Seahawks &amp; Broncos 2026 leaders</h2>
@@ -641,43 +858,6 @@ table.bx tr:last-child td{border-bottom:0}
     <td>27.1</td><td>1</td></tr></tbody></table></div>
     </div>
   </div></div>
-
-  
-  <h2 class="sec" id="h2h">Seahawks vs Broncos head to head</h2>
-  <p class="sub">Seahawks and Broncos since 2016, playoffs included: <b>Seahawks lead 2-1</b>, 3 games.</p>
-  <p class="sub" style="margin:6px 0 0"><a href="/nfl/matchups/broncos-vs-seahawks/">Every Seahawks vs Broncos game Leo has read &rarr;</a></p>
-  <p class="sub" style="margin-top:8px">Every meeting:</p><ul class="h2h"><li><span class="mut">Sep 8, 2024</span> Seahawks beat the Broncos 26-20 at home</li><li><span class="mut">Sep 12, 2022</span> Seahawks beat the Broncos 17-16 at home</li><li><span class="mut">Sep 9, 2018</span> Broncos beat the Seahawks 27-24 at home</li></ul>
-  <h2 class="sec" id="rest">Seahawks and Broncos rest</h2>
-  <div class="grid2"><div class="restbox"><b>Seattle Seahawks</b><p><b>4 days since the last game.</b> Short week.</p><p class="mut">Last game: vs 49ers, Week 5, lost 32-29. Next: vs Chiefs, Oct 25, 2026.</p></div><div class="restbox"><b>Denver Broncos</b><p><b>4 days since the last game.</b> Short week.</p><p class="mut">Last game: at Chargers, Week 5, won 23-17. Next: at Cardinals, Oct 25, 2026.</p></div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>
-
-  
-  <h2 class="sec" id="touchdowns">Seahawks vs Broncos anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week 6 TD board &rarr;</a></p>
-  <div class="top2">Most likely: <b>Jaxon Smith-Njigba</b> (SEA, 63%) &middot; <b>Emanuel Wilson</b> (SEA, 31%)</div>
-  <div class="tdgrid"><div class="tdcard"><div class="td-head"><img src="/img/nfl/SEA.png" alt=""><b>SEA</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Jaxon Smith-Njigba</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">63%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Emanuel Wilson</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">31%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Cooper Kupp</span>
-        <span class="tdp">WR3</span>
-        <span class="tdc">17%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div><div class="tdcard"><div class="td-head"><img src="/img/nfl/DEN.png" alt=""><b>DEN</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">J.K. Dobbins</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">24%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">Courtland Sutton</span>
-        <span class="tdp">WR2</span>
-        <span class="tdc">22%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Jaylen Waddle</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">21%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div></div>
 
   
   <section class="final">

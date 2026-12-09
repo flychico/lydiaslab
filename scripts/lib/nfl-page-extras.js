@@ -60,11 +60,25 @@ function restOf(m, side) {
   return { prev, next, rest };
 }
 
-function meetLine(g) {
-  const tie = g.as === g.hs, aw = g.as > g.hs, W = nick(aw ? g.away : g.home), Lz = nick(aw ? g.home : g.away);
-  const tag = g.type !== "REG" ? ` <span class="tag">${esc(TYPE[g.type] || "Playoffs")}</span>` : "";
-  return `<li><span class="mut">${esc(short(g.date))}</span> ${tie ? `${esc(nick(g.away))} and ${esc(nick(g.home))} tied ${g.as}-${g.hs}`
-    : `${esc(W)} beat the ${esc(Lz)} ${Math.max(g.as, g.hs)}-${Math.min(g.as, g.hs)}${g.ot ? " in overtime" : ""} ${aw ? "on the road" : "at home"}`}${tag}</li>`;
+function meetRow(g, m) {
+  const tie = g.as === g.hs, aw = g.as > g.hs;
+  const winCode = tie ? null : fr(aw ? g.away : g.home);
+  const loseCode = tie ? null : fr(aw ? g.home : g.away);
+  const W = winCode ? nick(winCode) : `${nick(g.away)} / ${nick(g.home)}`;
+  const Lz = loseCode ? nick(loseCode) : "";
+  const hi = Math.max(g.as, g.hs), lo = Math.min(g.as, g.hs);
+  const tot = g.as + g.hs, margin = hi - lo;
+  const tag = g.type !== "REG" ? ` <span class="h2h-tag">${esc(TYPE[g.type] || "Playoffs")}</span>` : "";
+  const otTag = g.ot ? ' <span class="h2h-tag">OT</span>' : "";
+  const loc = tie ? "Tie" : (aw ? `Road win at ${esc(nick(g.home))}` : `Home win`);
+  return `<tr>
+    <td class="h2h-dt">${esc(short(g.date))}</td>
+    <td class="h2h-res">${winCode ? `<img src="/img/nfl/${encodeURIComponent(winCode)}.png" alt="" width="20" height="20" loading="lazy">` : ""}<b>${esc(W)}</b>${tie ? " tied" : ` def. ${esc(Lz)}`}${tag}${otTag}</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">${hi}-${lo}</span></td>
+    <td class="h2h-loc hide-sm">${loc}</td>
+    <td class="h2h-num hide-sm">${margin === 0 ? "0" : `+${margin}`}</td>
+    <td class="h2h-num">${tot}</td>
+  </tr>`;
 }
 
 function record(list, m) {
@@ -74,25 +88,143 @@ function record(list, m) {
 
 function h2hRest(m) {
   const list = meetings(m), R = record(list, m), A = TEAMS.nick(m.away), H = TEAMS.nick(m.home);
-  const lead = R.a === R.h ? `Even, ${R.a}-${R.h}` : `${R.a > R.h ? A : H} lead ${Math.max(R.a, R.h)}-${Math.min(R.a, R.h)}`;
+  const lead = R.a === R.h ? `Series tied ${R.a}-${R.h}` : `${R.a > R.h ? A : H} lead ${Math.max(R.a, R.h)}-${Math.min(R.a, R.h)}`;
   const last5 = list.slice(0, 5);
-  const side = sd => {
-    const t = m[sd], X = restOf(m, sd);
+  const totalGames = Math.max(1, R.a + R.h + R.t);
+  const aPct = Math.round((R.a / totalGames) * 100);
+  const hPct = Math.max(0, 100 - aPct);
+
+  // Series analytics across recent meetings
+  let avgTot = null, avgMargin = null, roadWins = 0, homeWins = 0, streakTxt = "Split recent series";
+  if (last5.length) {
+    avgTot = Math.round((last5.reduce((s, g) => s + g.as + g.hs, 0) / last5.length) * 10) / 10;
+    avgMargin = Math.round((last5.reduce((s, g) => s + Math.abs(g.hs - g.as), 0) / last5.length) * 10) / 10;
+    for (const g of last5) {
+      if (g.as > g.hs) roadWins++;
+      else if (g.hs > g.as) homeWins++;
+    }
+    const wCode = g => g.as === g.hs ? null : fr(g.as > g.hs ? g.away : g.home);
+    const firstW = wCode(last5[0]);
+    let st = 0;
+    while (firstW && st < last5.length && wCode(last5[st]) === firstW) st++;
+    if (st >= 2) streakTxt = `${nick(firstW)} won last ${st}`;
+    else if (roadWins === last5.length && last5.length >= 3) streakTxt = `Road team ${roadWins}-0 in last ${last5.length}`;
+    else if (homeWins === last5.length && last5.length >= 3) streakTxt = `Home team ${homeWins}-0 in last ${last5.length}`;
+    else streakTxt = `Home ${homeWins}-${roadWins} in last ${last5.length}`;
+  }
+
+  const lastG = last5[0] || null;
+  const lastSummary = lastG ? (() => {
+    const tie = lastG.as === lastG.hs, aw = lastG.as > lastG.hs;
+    const wn = tie ? "Tie" : nick(aw ? lastG.away : lastG.home);
+    return `${wn} ${Math.max(lastG.as, lastG.hs)}-${Math.min(lastG.as, lastG.hs)} (${short(lastG.date)})`;
+  })() : "No meetings since 2016";
+
+  // Analytical H2H takeaway sentence
+  const h2hNotes = [];
+  if (list.length) {
+    if (roadWins >= last5.length - 1 && last5.length >= 3 && roadWins > homeWins) {
+      h2hNotes.push(`Road teams have owned this matchup lately (${roadWins}-${homeWins} across the last ${last5.length} meetings).`);
+    } else if (homeWins >= last5.length - 1 && last5.length >= 3 && homeWins > roadWins) {
+      h2hNotes.push(`Home-field advantage has held up in this series (${homeWins}-${roadWins} across the last ${last5.length} meetings).`);
+    }
+    if (avgTot != null) {
+      const mktTot = m.total_line != null && m.total_line !== "" ? Number(m.total_line) : null;
+      const leoTot = m.leo && m.leo.game && m.leo.game.proj_total != null ? Number(m.leo.game.proj_total) : null;
+      const cmp = mktTot != null
+        ? (avgTot > mktTot + 2 ? `above this game's ${mktTot} market total` : avgTot < mktTot - 2 ? `below this game's ${mktTot} market total` : `right in line with this game's ${mktTot} market total`)
+        : "";
+      h2hNotes.push(`The last ${last5.length} meetings averaged ${avgTot} combined points${cmp ? `, ${cmp}` : ""}${leoTot != null ? ` (Leo projects ${leoTot})` : ""}, with an average margin of ${avgMargin} points.`);
+    }
+    if (m.div_game === "True" || m.div_game === "1" || m.div_game === true) {
+      h2hNotes.push("As division rivals meeting twice a year, familiarity tends to tighten margins.");
+    }
+  }
+
+  const ra = restOf(m, "away"), rh = restOf(m, "home");
+  const restEdgeTxt = (ra.rest != null && rh.rest != null)
+    ? (ra.rest === rh.rest ? `Even rest (${ra.rest} days each)` : `${ra.rest > rh.rest ? A : H} rest edge (+${Math.abs(ra.rest - rh.rest)} days)`)
+    : "";
+
+  const side = (sd, X) => {
+    const t = m[sd];
     if (!X.prev) return `<p class="mut">First game of the season.</p>`;
     const p = X.prev, home = fr(p.home) === t, us = home ? p.hs : p.as, them = home ? p.as : p.hs, opp = nick(home ? p.away : p.home);
     const res = final(p) ? `, ${us > them ? "won" : us < them ? "lost" : "tied"} ${Math.max(us, them)}-${Math.min(us, them)}` : "";
     const r = X.rest, tag = r == null ? "" : r >= 13 ? " Coming off the bye." : r <= 5 ? " Short week." : r >= 9 ? " Extra rest." : "";
     const nx = X.next ? `Next: ${fr(X.next.home) === t ? "vs" : "at"} ${esc(nick(fr(X.next.home) === t ? X.next.away : X.next.home))}, ${esc(short(X.next.date))}.` : "";
-    return `<p><b>${r == null ? "" : `${r} days since the last game.`}</b>${esc(tag)}</p><p class="mut">Last game: ${home ? "vs" : "at"} ${esc(opp)}, Week ${p.week}${esc(res)}. ${nx}</p>`;
+    return `<p><b>${r == null ? "" : `${r} days since last game.`}</b>${esc(tag)}</p><p class="mut">Last: ${home ? "vs" : "at"} ${esc(opp)}, Week ${p.week}${esc(res)}. ${nx}</p>`;
   };
   return `
-  <h2 class="sec" id="h2h">${esc(A)} vs ${esc(H)} head to head</h2>
-  <p class="sub">${list.length ? `${esc(A)} and ${esc(H)} since 2016, playoffs included: <b>${esc(lead)}</b>${R.t ? `, ${R.t} tied` : ""}, ${list.length} ${list.length === 1 ? "game" : "games"}.${m.div_game === "True" || m.div_game === "1" ? " Division rivals, so they meet twice a season." : ""}` : `No meetings since 2016.`}</p>
-  <p class="sub" style="margin:6px 0 0"><a href="${require("../build-matchup-pages").matchupUrl("nfl", A, H)}">Every ${esc(A)} vs ${esc(H)} game Leo has read &rarr;</a></p>
-  ${last5.length ? `<p class="sub" style="margin-top:8px">${list.length > 5 ? "The last 5 meetings:" : list.length === 1 ? "The meeting:" : "Every meeting:"}</p><ul class="h2h">${last5.map(meetLine).join("")}</ul>` : ""}
-  <h2 class="sec" id="rest">${esc(A)} and ${esc(H)} rest</h2>
-  <div class="grid2"><div class="restbox"><b>${esc(TEAMS.full(m.away))}</b>${side("away")}</div><div class="restbox"><b>${esc(TEAMS.full(m.home))}</b>${side("home")}</div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>`;
+  <section class="h2h-card" id="h2h" aria-label="${esc(A)} vs ${esc(H)} head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt="" width="44" height="44" loading="lazy"><span><b>${esc(A)}</b><small>Away</small></span></div>
+        <div class="h2h-tally">${list.length ? `<strong>${R.a} &ndash; ${R.h}</strong><span>${esc(lead)}${R.t ? ` (${R.t} tie)` : ""} &middot; ${list.length} ${list.length === 1 ? "meeting" : "meetings"}</span>` : `<strong>0 &ndash; 0</strong><span>First meeting since 2016</span>`}</div>
+        <div class="h2h-tm right"><span><b>${esc(H)}</b><small>Home</small></span><img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      ${list.length ? `<div class="h2h-bar" aria-hidden="true"><i class="a" style="width:${aPct}%"></i><i class="h" style="width:${hPct}%"></i></div>` : ""}
+    </div>
+    <div class="h2h-body">
+      ${list.length ? `<div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>${esc(lastSummary)}</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>${avgTot != null ? `${avgTot} PPG` : "&mdash;"}</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>${esc(streakTxt)}</b></div>
+      </div>` : ""}
+      ${h2hNotes.length ? `<p class="h2h-take"><b>What the series shows:</b> ${esc(h2hNotes.join(" "))}</p>` : ""}
+      ${last5.length ? `<div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody>${last5.map(g => meetRow(g, m)).join("")}</tbody>
+      </table></div>` : `<p class="mut" style="margin:8px 0 0">These teams have not met since 2016.</p>`}
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b>${restEdgeTxt ? `<span class="h2h-rest-pill">${esc(restEdgeTxt)}</span>` : ""}</div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt="" width="22" height="22" loading="lazy"><b>${esc(TEAMS.full(m.away))}</b></div>${side("away", ra)}</div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt="" width="22" height="22" loading="lazy"><b>${esc(TEAMS.full(m.home))}</b></div>${side("home", rh)}</div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>`;
 }
 
 const kick = m => {
@@ -243,20 +375,21 @@ function refereeHtml(m) {
   const u = v => (v > 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
   const pct = v => (Number(v || 0) * 100).toFixed(1) + "%";
   const srcLabel = r.source === "footballzebras" ? "Football Zebras" : r.source === "espn" ? "ESPN" : "nflverse";
-  const leanTxt = r.lean === "home" ? `Home lean (${H})` : r.lean === "away" ? `Away lean (${A})` : "Neutral";
+  const leanTxt = r.lean === "home" ? `Ref favors Home team (${H})` : r.lean === "away" ? `Ref favors Away team (${A})` : "Neutral";
   const leanStyle = r.lean === "home"
     ? "background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)"
     : r.lean === "away"
       ? "background:rgba(180,83,9,.12);color:#b45309;border:1px solid rgba(180,83,9,.28)"
       : "background:rgba(100,116,139,.1);color:var(--text-dim);border:1px solid var(--border)";
   const g = m.leo && m.leo.game;
-  let impactNote = "Used in Leo's bet filter (not a model input): Leo blocks moneyline & spread calls facing a headwind referee and lowers the moneyline bar from 60% to 56% on a tailwind referee (4-season rolling true-home ATS, min 20 games).";
+  let impactNote = "Used in Leo's bet filter (not a model input): Leo blocks moneyline & spread calls when the assigned ref favors the opposing team, and lowers the moneyline bar from 60% to 56% when the ref favors Leo's side (4-season rolling true-home ATS, min 20 games).";
   if (g && g.pick && r.lean !== "neutral") {
     const align = (r.lean === "home") === (g.pick === m.home) ? "tailwind" : "headwind";
+    const favSide = r.lean === "home" ? `Ref favors Home team (${H})` : `Ref favors Away team (${A})`;
     const pickNick = TEAMS.nick(g.pick);
     impactNote = align === "tailwind"
-      ? `Referee tailwind for ${pickNick}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) aligns with Leo's ${pickNick} side.`
-      : `Referee headwind against ${pickNick}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) opposes Leo's ${pickNick} side — Leo blocks calls into referee headwinds.`;
+      ? `${favSide}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) aligns with Leo's ${pickNick} side.`
+      : `${favSide}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) opposes Leo's ${pickNick} side, so Leo blocks calls into an opposing ref split.`;
   }
   const refSlug = String(r.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return `

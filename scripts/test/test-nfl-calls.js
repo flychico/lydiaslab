@@ -57,8 +57,8 @@ assert.strictEqual(C.calls({ ...t0, date: "2026-11-23", exp_margin: 10 }).spread
 // Head referee filter (from 2026-12-06): headwind blocks ML & spread calls, tailwind lowers ML bar to >56%; prior dates untouched.
 const rBase = { date: "2026-12-06", away: "DET", home: "ATL", pick: "ATL", model_prob: 0.64, price: -150, exp_margin: -5.1, spread_line: -5.5,
   spread_lock_status: "locked", spread_lock_side: "ATL", spread_lock_line: -5.5, referee: "Bill Vinovich", ref_lean: "away", ref_home_ats: "30-44-2", ref_home_ats_pct: 0.405 };
-assert.strictEqual(C.calls(rBase).ml.call, null, "ML blocked by ref headwind");
-assert.strictEqual(C.calls(rBase).ml.short, "ref headwind");
+assert.strictEqual(C.calls(rBase).ml.call, null, "ML blocked when ref favors opposing team");
+assert.strictEqual(C.calls(rBase).ml.short, "Ref favors Away");
 assert.strictEqual(C.calls(rBase).spread.call, null, "locked spread blocked by ref headwind");
 assert.strictEqual(C.calls({ ...rBase, _plain: true }).spread.call, null, "plain spread blocked by ref headwind");
 assert.strictEqual(C.calls({ ...rBase, pick: "DET", model_prob: 0.58, price: -150 }).ml.call, "DET", "56-60% ML unlocked by ref tailwind");

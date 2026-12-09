@@ -474,11 +474,11 @@ renderNav("/umpires/"); renderFooter();
     let mlTitle = "Pass / Neutral Side", mlSub = "Home win rate (" + pct(u.homeWinPct) + ") sits close to league baseline.", mlStrong = false;
     if (u.lean === "home_ml" || (u.homeVsLg != null && u.homeVsLg >= 0.045)) {
       mlStrong = true;
-      mlTitle = g.home + " ML Tailwind";
+      mlTitle = "Umpire favors Home team (" + g.home + ")";
       mlSub = "Home clubs are " + (u.homeMl || "—") + " (" + pct(u.homeWinPct) + ") behind " + u.name + " (" + u.n + " GP).";
     } else if (u.lean === "road_ml" || (u.homeVsLg != null && u.homeVsLg <= -0.045)) {
       mlStrong = true;
-      mlTitle = g.away + " ML Tailwind";
+      mlTitle = "Umpire favors Away team (" + g.away + ")";
       mlSub = "Home clubs are just " + (u.homeMl || "—") + " (" + pct(u.homeWinPct) + ") behind " + u.name + " (" + u.n + " GP).";
     }
 

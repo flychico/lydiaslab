@@ -254,7 +254,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-align headwind">
               <span>Leo: <b>Spurs 81%</b></span>
               <span>&middot;</span>
-              <span>Ref Gate: <b>HEADWIND</b> (Chief)</span>
+              <span><b>Ref: Neutral</b> (Chief)</span>
             </div>
           <table class="crew-mini"><thead><tr><th>Official</th><th class="n">H-ATS</th><th class="n">Over%</th><th class="n">Fls</th><th class="n">H-FTA</th></tr></thead><tbody><tr>
             <td><a href="/nba/referees/tony-brothers/">Tony Brothers</a> <span class="dim">(CC)</span></td>
@@ -297,7 +297,7 @@ table.ref-tbl tbody tr:last-child td{border-bottom:0;}
           <div class="ac-align headwind">
               <span>Leo: <b>Celtics 56%</b></span>
               <span>&middot;</span>
-              <span>Ref Gate: <b>HEADWIND</b></span>
+              <span><b>Ref favors Home team (ATL)</b></span>
             </div>
           <table class="crew-mini"><thead><tr><th>Official</th><th class="n">H-ATS</th><th class="n">Over%</th><th class="n">Fls</th><th class="n">H-FTA</th></tr></thead><tbody><tr>
             <td><a href="/nba/referees/ben-taylor/">Ben Taylor</a> <span class="dim">(CC)</span></td>
@@ -1343,16 +1343,19 @@ renderNav("/nba/referees/"); renderFooter();
       const agrees = spSide === align.leo_side;
       const opposes = spSide && spSide !== align.leo_side;
       if (opposes) {
-        mlTitle = "Pass ML (Crew Headwind)";
-        mlSub = "Leo favors " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%), but this crew leans " + (spSide === "home" ? g.homeNick : g.awayNick) + ".";
+        const oppSideTxt = spSide === "home" ? ("Ref favors Home team (" + g.home + ")") : ("Ref favors Away team (" + g.away + ")");
+        mlTitle = "Pass ML (" + oppSideTxt + ")";
+        mlSub = "Leo favors " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%), but " + oppSideTxt + ".";
       } else if (leoMl != null && leoMl > 0 && align.leo_prob >= 0.52 && agrees) {
+        const agTxt = spSide === "home" ? "Ref favors Home team" : "Ref favors Away team";
         mlStrong = true;
         mlTitle = leoNick + " ML " + mlFmt(leoMl);
-        mlSub = "Upset value with Leo (" + Math.round(align.leo_prob * 100) + "%) + crew tailwind; pair with " + leoNick + (leoSp != null ? " " + spFmt(leoSp) : "") + " cushion.";
+        mlSub = "Upset value with Leo (" + Math.round(align.leo_prob * 100) + "%) + " + agTxt + "; pair with " + leoNick + (leoSp != null ? " " + spFmt(leoSp) : "") + " cushion.";
       } else if (leoMl != null && leoMl >= -200 && align.leo_prob >= 0.60 && !opposes) {
+        const agTxt = spSide === "home" ? "Ref favors Home team" : spSide === "away" ? "Ref favors Away team" : "neutral ref crew";
         mlStrong = true;
         mlTitle = leoNick + " ML " + mlFmt(leoMl);
-        mlSub = "Leo " + Math.round(align.leo_prob * 100) + "% win chance with " + (agrees ? "crew tailwind" : "neutral crew") + ".";
+        mlSub = "Leo " + Math.round(align.leo_prob * 100) + "% win chance with " + (agrees ? agTxt : "neutral ref crew") + ".";
       } else {
         mlSub = "Leo has " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%)" + (leoMl != null ? " at " + mlFmt(leoMl) : "") + "; spread offers cleaner value.";
       }

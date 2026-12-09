@@ -221,6 +221,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/#article","headline":"Lions vs Cardinals Prediction, Odds, Props & Touchdown Scorers, Week 5 2026","description":"Leo gives the Lions a 65% chance against the Cardinals (Oct 11, 2026) — Jared Goff vs. Jacoby Brissett. Projected total 53, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/#event"},"dateModified":"2026-10-11T18:57:27.990Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/#event","name":"Detroit Lions at Arizona Cardinals","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/","homeTeam":{"@type":"SportsTeam","name":"Arizona Cardinals"},"awayTeam":{"@type":"SportsTeam","name":"Detroit Lions"},"competitor":[{"@type":"SportsTeam","name":"Detroit Lions"},{"@type":"SportsTeam","name":"Arizona Cardinals"}],"startDate":"2026-10-11T20:25:00Z","location":{"@type":"Place","name":"State Farm Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Detroit Lions at Arizona Cardinals","item":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-lions/#faq","mainEntity":[{"@type":"Question","name":"Who won Lions vs Cardinals?","acceptedAnswer":{"@type":"Answer","text":"Lions won 45-21 (pregame Leo: Lions 65%)."}},{"@type":"Question","name":"What is the Lions vs Cardinals spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Lions -5.5. Leo projection: Lions by 4.6."}},{"@type":"Question","name":"What is the Lions vs Cardinals over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 55.5. Leo projection: 53."}},{"@type":"Question","name":"Who are the starting QBs for Lions vs Cardinals?","acceptedAnswer":{"@type":"Answer","text":"Lions: Jared Goff. Cardinals: Jacoby Brissett."}},{"@type":"Question","name":"Who is out for Lions vs Cardinals?","acceptedAnswer":{"@type":"Answer","text":"Lions: Ben Bartch (G), Cade Mays (C), Rock Ya-Sin (CB), Brian Branch (S). Cardinals: Isaiah Adams (G), Andrew Wingard (S)."}},{"@type":"Question","name":"Top anytime TD scorers in Lions vs Cardinals?","acceptedAnswer":{"@type":"Answer","text":"Jahmyr Gibbs (Lions, 64%) and Amon-Ra St. Brown (Lions, 61%)."}},{"@type":"Question","name":"What is the Lions vs Cardinals series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Lions 5, Cardinals 0, 1 tied. Last: Sep 22, 2024, Lions 20-13."}},{"@type":"Question","name":"Who is the referee for Lions vs Cardinals?","acceptedAnswer":{"@type":"Answer","text":"Carl Cheffers is the head referee for Lions at Cardinals. Since 2023 (53 true-home games), home teams are 33-18-2 ATS (64.7%) and 35-18 ML (66.0%) under Carl Cheffers."}},{"@type":"Question","name":"When is Lions vs Cardinals?","acceptedAnswer":{"@type":"Answer","text":"Sunday, October 11, 4:25 PM ET at State Farm Stadium (Week 5)."}}]}]}</script>
 </head>
@@ -245,7 +296,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">55.5</span></div>
   </section>
   <h1 class="mh-title">Detroit Lions at Arizona Cardinals<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 5 Prediction, Odds &amp; Props · Jared Goff vs. Jacoby Brissett</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 11, 2:57 PM ET &middot; 10 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 11, 2:57 PM ET &middot; 11 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-5/">Week 5 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Lions vs Cardinals</p>
@@ -299,7 +350,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Touchdowns</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -311,6 +362,189 @@ table.bx tr:last-child td{border-bottom:0}
   <h2 class="sec" style="margin-top:0">What happened</h2>
   <p style="margin:0">Final: Lions 45, Cardinals 21. Leo gave the Detroit Lions a 65% chance, so the winner read was right. The Lions and Cardinals combined for 66 points against Leo&#39;s 53 and the posted 55.5. Touchdowns: Jared Goff, Jameson Williams (2), Sam LaPorta, Jahmyr Gibbs (2), Teagan Quitoriano (2) and Trey McBride.</p><p style="margin:10px 0 0"><b>Why Leo missed: Blowout.</b> Decided by 24. Leo missed the margin by 19.4 and the closing line missed by 18.5. <a href="/nfl/results/">Leo&rsquo;s record</a></p>
 </section>
+
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the Lions at 65% (by 4.6)</h2>
+      <p class="case-sub">Every factor that moved Lions at Cardinals away from a 50/50 coin flip, backed by the underlying efficiency numbers.</p>
+      
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill fav">+10% Lions</span></div><p><b>Jared Goff</b> (Leo QB <b>67</b>) vs <b>Jacoby Brissett</b> (Leo QB <b>47</b>). Lions passing averages <b>+0.228 EPA/dropback</b> (+1.6 CPOE, 5.5% sack rate taken) vs Cardinals at <b>-0.019 EPA/dropback</b> (+1.7 CPOE, 6.4% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill fav">+9% Lions</span></div><p>Lions offense rates <b>66/100</b> vs Cardinals at <b>43/100</b>. Scoring pace: Lions average <b>29.8 PPG</b> (406 yds/g) compared to Cardinals at <b>21.8 PPG</b> (305 yds/g). On the ground and on big plays: Lions post <b>-0.063 rush EPA/car</b> (6.4% explosive) vs Cardinals at <b>-0.044</b> (3.6%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill fav">+1% Lions</span></div><p>Lions defense rates <b>44/100</b> vs Cardinals at <b>40/100</b>. Lions allow <b>31.8 PPG</b> (447 yds/g) while Cardinals allow <b>29.3 PPG</b> (365 yds/g). Per play allowed: Lions sit at <b>+0.076 Def EPA</b> (5.95 yds/play) vs Cardinals at <b>+0.071</b> (6.07 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill dog">+4% Cardinals</span></div><p><b>Cardinals</b> play at State Farm Stadium. Both rosters enter with roughly even starter availability.</p></div></div>
+    
+    
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Oct 11, 2:57 PM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>
+
+  
+  <section class="h2h-card" id="h2h" aria-label="Lions vs Cardinals head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/DET.png" alt="" width="44" height="44" loading="lazy"><span><b>Lions</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>5 &ndash; 0</strong><span>Lions lead 5-0 (1 tie) &middot; 6 meetings</span></div>
+        <div class="h2h-tm right"><span><b>Cardinals</b><small>Home</small></span><img src="/img/nfl/ARI.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:83%"></i><i class="h" style="width:17%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Lions 20-13 (Sep 22, 2024)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>39.6 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Lions won last 3</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> The last 5 meetings averaged 39.6 combined points, below this game&#39;s 55.5 market total (Leo projects 53), with an average margin of 8.4 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Sep 22, 2024</td>
+    <td class="h2h-res"><img src="/img/nfl/DET.png" alt="" width="20" height="20" loading="lazy"><b>Lions</b> def. Cardinals</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">20-13</span></td>
+    <td class="h2h-loc hide-sm">Road win at Cardinals</td>
+    <td class="h2h-num hide-sm">+7</td>
+    <td class="h2h-num">33</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 19, 2021</td>
+    <td class="h2h-res"><img src="/img/nfl/DET.png" alt="" width="20" height="20" loading="lazy"><b>Lions</b> def. Cardinals</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">30-12</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+18</td>
+    <td class="h2h-num">42</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 27, 2020</td>
+    <td class="h2h-res"><img src="/img/nfl/DET.png" alt="" width="20" height="20" loading="lazy"><b>Lions</b> def. Cardinals</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">26-23</span></td>
+    <td class="h2h-loc hide-sm">Road win at Cardinals</td>
+    <td class="h2h-num hide-sm">+3</td>
+    <td class="h2h-num">49</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 8, 2019</td>
+    <td class="h2h-res"><b>Lions / Cardinals</b> tied <span class="h2h-tag">OT</span></td>
+    <td class="h2h-sc"><span class="h2h-score-pill">27-27</span></td>
+    <td class="h2h-loc hide-sm">Tie</td>
+    <td class="h2h-num hide-sm">0</td>
+    <td class="h2h-num">54</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 9, 2018</td>
+    <td class="h2h-res"><img src="/img/nfl/DET.png" alt="" width="20" height="20" loading="lazy"><b>Lions</b> def. Cardinals</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">17-3</span></td>
+    <td class="h2h-loc hide-sm">Road win at Cardinals</td>
+    <td class="h2h-num hide-sm">+14</td>
+    <td class="h2h-num">20</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Even rest (7 days each)</span></div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/DET.png" alt="" width="22" height="22" loading="lazy"><b>Detroit Lions</b></div><p><b>7 days since last game.</b></p><p class="mut">Last: at Panthers, Week 4, lost 32-26. Next: vs Packers, Oct 25, 2026.</p></div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/ARI.png" alt="" width="22" height="22" loading="lazy"><b>Arizona Cardinals</b></div><p><b>7 days since last game.</b></p><p class="mut">Last: at Giants, Week 4, lost 36-24. Next: at Rams, Oct 18, 2026.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
+
+  
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">Lions vs Cardinals anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week 5 Anytime Touchdowns board</a>.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week 5 TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      <p class="takeaway" style="margin:10px 0 12px"><b>Jahmyr Gibbs</b> (Lions RB) leads the board at <b>69%</b> (fair -225). <b>Amon-Ra St. Brown</b> (Lions, 58%) ranks second.</p>
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th></tr></thead>
+        <tbody><tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DET.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jahmyr Gibbs</strong> <span class="dim">RB, Lions</span> <span class="td-res w">Scored 2</span></div></div></td>
+        <td class="num"><strong>69%</strong> <span class="dim small">-225</span><span class="td-bar"><span style="width:86%"></span></span></td>
+        <td class="num hide-sm">-350</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DET.png" alt="" width="24" height="24" loading="lazy"><div><strong>Amon-Ra St. Brown</strong> <span class="dim">WR, Lions</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>58%</strong> <span class="dim small">-135</span><span class="td-bar"><span style="width:72%"></span></span></td>
+        <td class="num hide-sm">-135</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DET.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jameson Williams</strong> <span class="dim">WR, Lions</span> <span class="td-res w">Scored 2</span></div></div></td>
+        <td class="num"><strong>34%</strong> <span class="dim small">+190</span><span class="td-bar"><span style="width:43%"></span></span></td>
+        <td class="num hide-sm">+180</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ARI.png" alt="" width="24" height="24" loading="lazy"><div><strong>Michael Wilson</strong> <span class="dim">WR, Cardinals</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>28%</strong> <span class="dim small">+260</span><span class="td-bar"><span style="width:35%"></span></span></td>
+        <td class="num hide-sm">+160</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ARI.png" alt="" width="24" height="24" loading="lazy"><div><strong>Tyler Allgeier</strong> <span class="dim">RB, Cardinals</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>24%</strong> <span class="dim small">+310</span><span class="td-bar"><span style="width:31%"></span></span></td>
+        <td class="num hide-sm">+240</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ARI.png" alt="" width="24" height="24" loading="lazy"><div><strong>Reggie Virgil</strong> <span class="dim">WR, Cardinals</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>24%</strong> <span class="dim small">+315</span><span class="td-bar"><span style="width:30%"></span></span></td>
+        <td class="num hide-sm">+1399</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ARI.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jeremiyah Love</strong> <span class="dim">RB, Cardinals</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>22%</strong> <span class="dim small">+350</span><span class="td-bar"><span style="width:28%"></span></span></td>
+        <td class="num hide-sm">-110</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DET.png" alt="" width="24" height="24" loading="lazy"><div><strong>Isaac TeSlaa</strong> <span class="dim">WR, Lions</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>17%</strong> <span class="dim small">+490</span><span class="td-bar"><span style="width:21%"></span></span></td>
+        <td class="num hide-sm">+425</td>
+        
+      </tr></tbody>
+      </table></div></div>
+    </section>
 
   
 
@@ -366,12 +600,6 @@ table.bx tr:last-child td{border-bottom:0}
       <td><b>33</b></td></tr></tbody></table></div>
 
   
-  <h2 class="sec">Why Leo has the Lions at 65%</h2>
-  <p class="sub">What moved Lions at Cardinals away from a coin flip.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7"><li><b>Home field:</b> Cardinals at home. Adds about 4% to the Cardinals' win chance.</li><li><b>Quarterback:</b> Jared Goff rates ahead of Jacoby Brissett in Leo&#39;s model. Adds about 10% to the Lions' win chance.</li><li><b>Offense:</b> The Lions offense rates ahead of the Cardinals offense in Leo&#39;s model. Adds about 9% to the Lions' win chance.</li><li><b>Defense:</b> The Lions defense rates ahead of the Cardinals defense in Leo&#39;s model. Adds about 1% to the Lions' win chance.</li></ul>
-  <p class="dim" style="margin:8px 0 0">As of Oct 11, 2:57 PM ET. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>
-
-  
   <div class="nfl-signup" id="free-card">
     <div><b>Lions at Cardinals &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
@@ -413,21 +641,21 @@ table.bx tr:last-child td{border-bottom:0}
 
   
   <h2 class="sec" id="referee">Lions vs Cardinals head referee</h2>
-  <p class="sub">Assigned official: <a href="/nfl/referees/carl-cheffers/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Carl Cheffers</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Home lean (Cardinals)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
+  <p class="sub">Assigned official: <a href="/nfl/referees/carl-cheffers/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Carl Cheffers</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Ref favors Home team (Cardinals)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
   <div class="mkt" style="margin:8px 0 0">
     <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">33-18-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">64.7% &middot; +12.00u</span></div>
     <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">35-18</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">66.0% &middot; +12.46u</span></div>
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">29-24</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">54.7% over &middot; 53 games</span></div>
     <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">41-27-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">60.3% &middot; 70 games</span></div>
   </div>
-  <p class="sub" style="margin-top:8px">Referee headwind against Lions: Carl Cheffers&#39;s 4-season rolling true-home ATS (41-27-2, 60.3%) opposes Leo&#39;s Lions side — Leo blocks calls into referee headwinds.</p>
+  <p class="sub" style="margin-top:8px">Ref favors Home team (Cardinals): Carl Cheffers&#39;s 4-season rolling true-home ATS (41-27-2, 60.3%) opposes Leo&#39;s Lions side, so Leo blocks calls into an opposing ref split.</p>
 
   
 
   
   <h2 class="sec" id="ratings">Lions vs Cardinals ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
-
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>offense</b>, where the Lions lead 66 to 43 (+24 pts on Leo&rsquo;s 0&ndash;100 scale). Lions hold the overall edge (55 vs 41).</p>
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/DET.png" alt=""><b>DET</b></span>
@@ -467,22 +695,8 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <h2 class="sec">Lions vs Cardinals turnovers</h2>
-  <table class="vs">
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/DET.png" alt="">DET</span></th>
-    <th class="vsband">Per game</th>
-    <th><span class="vst vsr">ARI<img src="/img/nfl/ARI.png" alt=""></span></th></tr>
-    <tr><td class="lead">0.00</td><th>INT thrown</th><td class="">1.00</td></tr>
-    <tr><td class="">0.50</td><th>INT caught</th><td class="lead">0.75</td></tr>
-    <tr><td class="">0.25</td><th>Fumbles lost</th><td class="lead">0.00</td></tr>
-    <tr><td class="">1.00</td><th>Fumbles forced</th><td class="">1.00</td></tr>
-    <tr><td class="">1.50</td><th>Takeaways</th><td class="lead">1.75</td></tr>
-    <tr><td class="lead">0.25</td><th>Giveaways</th><td class="">1.00</td></tr>
-    <tr><td class="lead">+1.25</td><th>Turnover margin</th><td class="">+0.75</td></tr>
-  </table>
-
   <h2 class="sec">Lions vs Cardinals efficiency</h2>
+  <p class="takeaway"><b>Efficiency takeaway:</b> The Lions hold the cleaner passing efficiency (+0.228 vs -0.019 EPA/dropback), while the Cardinals have been tougher per snap defensively (0.071 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/DET.png" alt="">DET</span></th>
@@ -504,7 +718,24 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">1.0%</td><th>Def INT%</th><td class="lead">1.1%</td></tr>
   </table>
 
+  <h2 class="sec">Lions vs Cardinals turnovers</h2>
+  <p class="takeaway"><b>Turnover swing factor:</b> The Lions own a <b>+1.25/g</b> turnover margin (1.50 takeaways vs 0.25 giveaways) compared to the Cardinals at +0.75/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
+  <table class="vs">
+    <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/DET.png" alt="">DET</span></th>
+    <th class="vsband">Per game</th>
+    <th><span class="vst vsr">ARI<img src="/img/nfl/ARI.png" alt=""></span></th></tr>
+    <tr><td class="lead">0.00</td><th>INT thrown</th><td class="">1.00</td></tr>
+    <tr><td class="">0.50</td><th>INT caught</th><td class="lead">0.75</td></tr>
+    <tr><td class="">0.25</td><th>Fumbles lost</th><td class="lead">0.00</td></tr>
+    <tr><td class="">1.00</td><th>Fumbles forced</th><td class="">1.00</td></tr>
+    <tr><td class="">1.50</td><th>Takeaways</th><td class="lead">1.75</td></tr>
+    <tr><td class="lead">0.25</td><th>Giveaways</th><td class="">1.00</td></tr>
+    <tr><td class="lead">+1.25</td><th>Turnover margin</th><td class="">+0.75</td></tr>
+  </table>
+
   <h2 class="sec" id="stats">Lions vs Cardinals stats</h2>
+  <p class="takeaway"><b>Yardage profile:</b> The Lions move the ball at a higher volume (406 vs 305 total yds/g), while the Cardinals surrender fewer total yards (365 vs 447 yds/g).</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/DET.png" alt="">DET</span></th>
@@ -514,9 +745,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">303.5</td><th>Pass yards/g</th><td class="">204.5</td></tr>
     <tr><td class="lead">102</td><th>Rush yards/g</th><td class="">100.5</td></tr>
     <tr><td class="lead">9</td><th>Passing TD</th><td class="">6</td></tr>
-    <tr><td class="">0</td><th>Interceptions thrown</th><td class="lead">4</td></tr>
-    <tr><td class="lead">327</td><th>Pass yards allowed/g</th><td class="">247.8</td></tr>
-    <tr><td class="lead">119.8</td><th>Rush yards allowed/g</th><td class="">117.5</td></tr>
+    <tr><td class="lead">0</td><th>Interceptions thrown</th><td class="">4</td></tr>
+    <tr><td class="">327</td><th>Pass yards allowed/g</th><td class="lead">247.8</td></tr>
+    <tr><td class="">119.8</td><th>Rush yards allowed/g</th><td class="lead">117.5</td></tr>
     <tr><td class="">2</td><th>Interceptions forced</th><td class="lead">3</td></tr>
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/DET.png" alt="">DET</span></th>
@@ -525,9 +756,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">268.6</td><th>Pass yards/g</th><td class="">256.1</td></tr>
     <tr><td class="lead">120.1</td><th>Rush yards/g</th><td class="">93.1</td></tr>
     <tr><td class="lead">35</td><th>Passing TD</th><td class="">29</td></tr>
-    <tr><td class="">8</td><th>Interceptions thrown</th><td class="lead">11</td></tr>
-    <tr><td class="">236.9</td><th>Pass yards allowed/g</th><td class="lead">242.8</td></tr>
-    <tr><td class="">114.5</td><th>Rush yards allowed/g</th><td class="lead">126.9</td></tr>
+    <tr><td class="lead">8</td><th>Interceptions thrown</th><td class="">11</td></tr>
+    <tr><td class="lead">236.9</td><th>Pass yards allowed/g</th><td class="">242.8</td></tr>
+    <tr><td class="lead">114.5</td><th>Rush yards allowed/g</th><td class="">126.9</td></tr>
   </table>
 
   <h2 class="sec" id="leaders">Lions &amp; Cardinals 2026 leaders</h2>
@@ -647,43 +878,6 @@ table.bx tr:last-child td{border-bottom:0}
     <td>72.9</td><td>11</td></tr></tbody></table></div>
     </div>
   </div></div>
-
-  
-  <h2 class="sec" id="h2h">Lions vs Cardinals head to head</h2>
-  <p class="sub">Lions and Cardinals since 2016, playoffs included: <b>Lions lead 5-0</b>, 1 tied, 6 games.</p>
-  <p class="sub" style="margin:6px 0 0"><a href="/nfl/matchups/cardinals-vs-lions/">Every Lions vs Cardinals game Leo has read &rarr;</a></p>
-  <p class="sub" style="margin-top:8px">The last 5 meetings:</p><ul class="h2h"><li><span class="mut">Sep 22, 2024</span> Lions beat the Cardinals 20-13 on the road</li><li><span class="mut">Dec 19, 2021</span> Lions beat the Cardinals 30-12 at home</li><li><span class="mut">Sep 27, 2020</span> Lions beat the Cardinals 26-23 on the road</li><li><span class="mut">Sep 8, 2019</span> Lions and Cardinals tied 27-27</li><li><span class="mut">Dec 9, 2018</span> Lions beat the Cardinals 17-3 on the road</li></ul>
-  <h2 class="sec" id="rest">Lions and Cardinals rest</h2>
-  <div class="grid2"><div class="restbox"><b>Detroit Lions</b><p><b>7 days since the last game.</b></p><p class="mut">Last game: at Panthers, Week 4, lost 32-26. Next: vs Packers, Oct 25, 2026.</p></div><div class="restbox"><b>Arizona Cardinals</b><p><b>7 days since the last game.</b></p><p class="mut">Last game: at Giants, Week 4, lost 36-24. Next: at Rams, Oct 18, 2026.</p></div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>
-
-  
-  <h2 class="sec" id="touchdowns">Lions vs Cardinals anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week 5 TD board &rarr;</a></p>
-  <div class="top2">Most likely: <b>Jahmyr Gibbs</b> (DET, 64%) &middot; <b>Amon-Ra St. Brown</b> (DET, 61%)</div>
-  <div class="tdgrid"><div class="tdcard"><div class="td-head"><img src="/img/nfl/DET.png" alt=""><b>DET</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Jahmyr Gibbs</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">64%</span>
-        <span class="tdd"><span class="td-hit">scored 2</span></span></li><li><span class="tdn">Amon-Ra St. Brown</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">61%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Isaac TeSlaa</span>
-        <span class="tdp">WR3</span>
-        <span class="tdc">18%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div><div class="tdcard"><div class="td-head"><img src="/img/nfl/ARI.png" alt=""><b>ARI</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Tyler Allgeier</span>
-        <span class="tdp">RB2</span>
-        <span class="tdc">31%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Michael Wilson</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">31%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Jeremiyah Love</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">28%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div></div>
 
   
   <section class="final">

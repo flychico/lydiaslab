@@ -221,6 +221,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/#article","headline":"Broncos vs Panthers Prediction, Odds, Props & Touchdown Scorers, Week 9 2026","description":"Leo gives the Panthers a 51% chance against the Broncos (Nov 8, 2026) — Bo Nix vs. Bryce Young. Projected total 44.3, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/#event"},"dateModified":"2026-11-08T17:00:12.135Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/#event","name":"Denver Broncos at Carolina Panthers","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/","homeTeam":{"@type":"SportsTeam","name":"Carolina Panthers"},"awayTeam":{"@type":"SportsTeam","name":"Denver Broncos"},"competitor":[{"@type":"SportsTeam","name":"Denver Broncos"},{"@type":"SportsTeam","name":"Carolina Panthers"}],"startDate":"2026-11-08T18:00:00Z","location":{"@type":"Place","name":"Bank of America Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Denver Broncos at Carolina Panthers","item":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-panthers/#faq","mainEntity":[{"@type":"Question","name":"Who won Broncos vs Panthers?","acceptedAnswer":{"@type":"Answer","text":"Broncos won 26-21 (pregame Leo: Panthers 51%)."}},{"@type":"Question","name":"What is the Broncos vs Panthers spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Broncos -3. Leo projection: Broncos by 2."}},{"@type":"Question","name":"What is the Broncos vs Panthers over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 44.5. Leo projection: 44.3."}},{"@type":"Question","name":"Who are the starting QBs for Broncos vs Panthers?","acceptedAnswer":{"@type":"Answer","text":"Broncos: Bo Nix. Panthers: Bryce Young."}},{"@type":"Question","name":"Who is out for Broncos vs Panthers?","acceptedAnswer":{"@type":"Answer","text":"Broncos: Eyioma Uwazurike (DE), Kris Abrams-Draine (CB), Brandon Jones (S). Panthers: Damien Lewis (G), Bobby Okereke (LB), Jaelan Phillips (LB), Will Lee III (CB)."}},{"@type":"Question","name":"Top anytime TD scorers in Broncos vs Panthers?","acceptedAnswer":{"@type":"Answer","text":"Chuba Hubbard (Panthers, 50%) and Tetairoa McMillan (Panthers, 37%)."}},{"@type":"Question","name":"What is the Broncos vs Panthers series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Broncos 3, Panthers 1. Last: Oct 27, 2024, Broncos 28-14."}},{"@type":"Question","name":"Who is the referee for Broncos vs Panthers?","acceptedAnswer":{"@type":"Answer","text":"Alan Eck is the head referee for Broncos at Panthers. Since 2023 (56 true-home games), home teams are 33-23 ATS (58.9%) and 39-17 ML (69.6%) under Alan Eck."}},{"@type":"Question","name":"When is Broncos vs Panthers?","acceptedAnswer":{"@type":"Answer","text":"Sunday, November 8, 1:00 PM ET at Bank of America Stadium (Week 9)."}}]}]}</script>
 </head>
@@ -245,7 +296,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">44.5</span></div>
   </section>
   <h1 class="mh-title">Denver Broncos at Carolina Panthers<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 9 Prediction, Odds &amp; Props · Bo Nix vs. Bryce Young</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 8, 12:00 PM ET &middot; 10 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 8, 12:00 PM ET &middot; 12 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-9/">Week 9 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Broncos vs Panthers</p>
@@ -299,7 +350,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Touchdowns</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -311,6 +362,182 @@ table.bx tr:last-child td{border-bottom:0}
   <h2 class="sec" style="margin-top:0">What happened</h2>
   <p style="margin:0">Final: Broncos 26, Panthers 21. Leo gave the Carolina Panthers a 51% chance, so the winner read was wrong. The Broncos and Panthers combined for 47 points against Leo&#39;s 44.3 and the posted 44.5. Touchdowns: Courtland Sutton, Pat Bryant, Jonah Coleman, Darren Waller, Tommy Tremble and Tetairoa McMillan.</p><p style="margin:10px 0 0"><b>Why Leo missed: Variance.</b> Leo missed the margin by 3. The closing line missed by 2, about as much. <a href="/nfl/results/">Leo&rsquo;s record</a></p>
 </section>
+
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the Panthers at 51%</h2>
+      <p class="case-sub">Every factor that moved Broncos at Panthers away from a 50/50 coin flip, backed by the underlying efficiency numbers.</p>
+      
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill even">Even</span></div><p><b>Bryce Young</b> (Leo QB <b>49</b>) vs <b>Bo Nix</b> (Leo QB <b>48</b>). Panthers passing averages <b>+0.019 EPA/dropback</b> (+0.1 CPOE, 7.2% sack rate taken) vs Broncos at <b>+0.014 EPA/dropback</b> (-2.3 CPOE, 3.8% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill fav">+2% Panthers</span></div><p>Panthers offense rates <b>49/100</b> vs Broncos at <b>46/100</b>. Scoring pace: Panthers average <b>25.4 PPG</b> (383 yds/g) compared to Broncos at <b>21.5 PPG</b> (279 yds/g). On the ground and on big plays: Panthers post <b>-0.053 rush EPA/car</b> (5.5% explosive) vs Broncos at <b>-0.045</b> (4.7%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill dog">+6% Broncos</span></div><p>Panthers defense rates <b>41/100</b> vs Broncos at <b>61/100</b>. Panthers allow <b>27.6 PPG</b> (360 yds/g) while Broncos allow <b>20.6 PPG</b> (375 yds/g). Per play allowed: Panthers sit at <b>+0.052 Def EPA</b> (5.58 yds/play) vs Broncos at <b>-0.040</b> (5.21 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill fav">+5% Panthers</span></div><p><b>Panthers</b> play at Bank of America Stadium. Both rosters enter with roughly even starter availability.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Broncos Path)</div><ul><li><b>Turnover edge leans Broncos:</b> Broncos sit at <b>+1.00/g</b> turnover margin (1.63 takeaways/g) vs Panthers at +0.43/g, and protect the ball better (1.4% INT rate vs 2.0%).</li><li><b>Pass-rush disruption:</b> Broncos generate sacks on <b>4.9%</b> of dropbacks compared to Panthers at 2.4%.</li><li><b>Recent momentum:</b> Broncos enter <b>3-0</b> over their last three games while Panthers are <b>1-2</b>.</li><li><b>Close margin signal:</b> Leo's separate margin model has Broncos by 2, tighter than the 51% win chance suggests.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Call Verdict:</b> <b>Moneyline:</b> No call (CAR 51%, under 60%). &middot; <b>Spread:</b> No call (Leo&#39;s models disagree on the winner). &middot; <b>Total:</b> Leo 44.3 vs 44.5 line (information only).</div>
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Nov 8, 12:00 PM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>
+
+  
+  <section class="h2h-card" id="h2h" aria-label="Broncos vs Panthers head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/DEN.png" alt="" width="44" height="44" loading="lazy"><span><b>Broncos</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>3 &ndash; 1</strong><span>Broncos lead 3-1 &middot; 4 meetings</span></div>
+        <div class="h2h-tm right"><span><b>Panthers</b><small>Home</small></span><img src="/img/nfl/CAR.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:75%"></i><i class="h" style="width:25%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Broncos 28-14 (Oct 27, 2024)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>43.8 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 3-1 in last 4</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Home-field advantage has held up in this series (3-1 across the last 4 meetings). The last 4 meetings averaged 43.8 combined points, right in line with this game&#39;s 44.5 market total (Leo projects 44.3), with an average margin of 8.3 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Oct 27, 2024</td>
+    <td class="h2h-res"><img src="/img/nfl/DEN.png" alt="" width="20" height="20" loading="lazy"><b>Broncos</b> def. Panthers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">28-14</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+14</td>
+    <td class="h2h-num">42</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 27, 2022</td>
+    <td class="h2h-res"><img src="/img/nfl/CAR.png" alt="" width="20" height="20" loading="lazy"><b>Panthers</b> def. Broncos</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">23-10</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+13</td>
+    <td class="h2h-num">33</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 13, 2020</td>
+    <td class="h2h-res"><img src="/img/nfl/DEN.png" alt="" width="20" height="20" loading="lazy"><b>Broncos</b> def. Panthers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">32-27</span></td>
+    <td class="h2h-loc hide-sm">Road win at Panthers</td>
+    <td class="h2h-num hide-sm">+5</td>
+    <td class="h2h-num">59</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 8, 2016</td>
+    <td class="h2h-res"><img src="/img/nfl/DEN.png" alt="" width="20" height="20" loading="lazy"><b>Broncos</b> def. Panthers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">21-20</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+1</td>
+    <td class="h2h-num">41</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Panthers rest edge (+3 days)</span></div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/DEN.png" alt="" width="22" height="22" loading="lazy"><b>Denver Broncos</b></div><p><b>7 days since last game.</b></p><p class="mut">Last: vs Chiefs, Week 8, won 28-24. Next: vs Raiders, Nov 22, 2026.</p></div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/CAR.png" alt="" width="22" height="22" loading="lazy"><b>Carolina Panthers</b></div><p><b>10 days since last game.</b> Extra rest.</p><p class="mut">Last: at Packers, Week 8, lost 27-19. Next: at Saints, Nov 15, 2026.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
+
+  
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">Broncos vs Panthers anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week 9 Anytime Touchdowns board</a>.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week 9 TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      <p class="takeaway" style="margin:10px 0 12px"><b>Chuba Hubbard</b> (Panthers RB) leads the board at <b>49%</b> (fair +105). <b>Tetairoa McMillan</b> (Panthers, 37%) ranks second.</p>
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th></tr></thead>
+        <tbody><tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/CAR.png" alt="" width="24" height="24" loading="lazy"><div><strong>Chuba Hubbard</strong> <span class="dim">RB, Panthers</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>49%</strong> <span class="dim small">+105</span><span class="td-bar"><span style="width:61%"></span></span></td>
+        <td class="num hide-sm">-111</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/CAR.png" alt="" width="24" height="24" loading="lazy"><div><strong>Tetairoa McMillan</strong> <span class="dim">WR, Panthers</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>37%</strong> <span class="dim small">+165</span><span class="td-bar"><span style="width:47%"></span></span></td>
+        <td class="num hide-sm">+185</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jonah Coleman</strong> <span class="dim">RB, Broncos</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>34%</strong> <span class="dim small">+200</span><span class="td-bar"><span style="width:42%"></span></span></td>
+        <td class="num hide-sm">-100</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jaylen Waddle</strong> <span class="dim">WR, Broncos</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>30%</strong> <span class="dim small">+235</span><span class="td-bar"><span style="width:37%"></span></span></td>
+        <td class="num hide-sm">+215</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/CAR.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jalen Coker</strong> <span class="dim">WR, Panthers</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>25%</strong> <span class="dim small">+295</span><span class="td-bar"><span style="width:32%"></span></span></td>
+        <td class="num hide-sm">+225</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>J.K. Dobbins</strong> <span class="dim">RB, Broncos</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>25%</strong> <span class="dim small">+300</span><span class="td-bar"><span style="width:31%"></span></span></td>
+        <td class="num hide-sm">+285</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/CAR.png" alt="" width="24" height="24" loading="lazy"><div><strong>Darren Waller</strong> <span class="dim">TE, Panthers</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>24%</strong> <span class="dim small">+310</span><span class="td-bar"><span style="width:30%"></span></span></td>
+        <td class="num hide-sm">+450</td>
+        
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/DEN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Courtland Sutton</strong> <span class="dim">WR, Broncos</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>22%</strong> <span class="dim small">+345</span><span class="td-bar"><span style="width:28%"></span></span></td>
+        <td class="num hide-sm">+225</td>
+        
+      </tr></tbody>
+      </table></div></div>
+    </section>
 
   
 
@@ -366,12 +593,6 @@ table.bx tr:last-child td{border-bottom:0}
       <td><b>26</b></td></tr></tbody></table></div>
 
   
-  <h2 class="sec">Why Leo has the Panthers at 51%</h2>
-  <p class="sub">What moved Broncos at Panthers away from a coin flip.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7"><li><b>Home field:</b> Panthers at home. Adds about 5% to the Panthers' win chance.</li><li><b>Quarterback:</b> Bryce Young and Bo Nix rate about the same in Leo&#39;s model. Barely moves Leo's number.</li><li><b>Offense:</b> The Panthers offense rates ahead of the Broncos offense in Leo&#39;s model. Adds about 2% to the Panthers' win chance.</li><li><b>Defense:</b> The Broncos defense rates ahead of the Panthers defense in Leo&#39;s model. Adds about 6% to the Broncos' win chance.</li></ul><p class="dim" style="margin:8px 0 0">Leo's win chance and its expected margin come from two separate models. Here the win chance favours the Carolina Panthers at 51%, while the margin model has Broncos by 2. Read it as a closer game than 51% suggests, which is why Leo makes no spread call.</p>
-  <p class="dim" style="margin:8px 0 0">As of Nov 8, 12:00 PM ET. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>
-
-  
   <div class="nfl-signup" id="free-card">
     <div><b>Broncos at Panthers &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
@@ -421,21 +642,21 @@ table.bx tr:last-child td{border-bottom:0}
 
   
   <h2 class="sec" id="referee">Broncos vs Panthers head referee</h2>
-  <p class="sub">Assigned official: <a href="/nfl/referees/alan-eck/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Alan Eck</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Home lean (Panthers)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
+  <p class="sub">Assigned official: <a href="/nfl/referees/alan-eck/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Alan Eck</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Ref favors Home team (Panthers)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
   <div class="mkt" style="margin:8px 0 0">
     <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">33-23</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">58.9% &middot; +7.00u</span></div>
     <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">39-17</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">69.6% &middot; +2.67u</span></div>
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">25-31</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">44.6% over &middot; 56 games</span></div>
     <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">33-23</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">58.9% &middot; 56 games</span></div>
   </div>
-  <p class="sub" style="margin-top:8px">Referee tailwind for Panthers: Alan Eck&#39;s 4-season rolling true-home ATS (33-23, 58.9%) aligns with Leo&#39;s Panthers side.</p>
+  <p class="sub" style="margin-top:8px">Ref favors Home team (Panthers): Alan Eck&#39;s 4-season rolling true-home ATS (33-23, 58.9%) aligns with Leo&#39;s Panthers side.</p>
 
   
 
   
   <h2 class="sec" id="ratings">Broncos vs Panthers ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
-
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>defense</b>, where the Broncos lead 61 to 41 (+20 pts on Leo&rsquo;s 0&ndash;100 scale). Broncos hold the overall edge (54 vs 45).</p>
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/DEN.png" alt=""><b>DEN</b></span>
@@ -475,22 +696,8 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <h2 class="sec">Broncos vs Panthers turnovers</h2>
-  <table class="vs">
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/DEN.png" alt="">DEN</span></th>
-    <th class="vsband">Per game</th>
-    <th><span class="vst vsr">CAR<img src="/img/nfl/CAR.png" alt=""></span></th></tr>
-    <tr><td class="lead">0.38</td><th>INT thrown</th><td class="">0.71</td></tr>
-    <tr><td class="lead">0.88</td><th>INT caught</th><td class="">0.57</td></tr>
-    <tr><td class="lead">0.25</td><th>Fumbles lost</th><td class="">0.29</td></tr>
-    <tr><td class="">0.75</td><th>Fumbles forced</th><td class="lead">0.86</td></tr>
-    <tr><td class="lead">1.63</td><th>Takeaways</th><td class="">1.43</td></tr>
-    <tr><td class="lead">0.63</td><th>Giveaways</th><td class="">1.00</td></tr>
-    <tr><td class="lead">+1</td><th>Turnover margin</th><td class="">+0.43</td></tr>
-  </table>
-
   <h2 class="sec">Broncos vs Panthers efficiency</h2>
+  <p class="takeaway"><b>Efficiency takeaway:</b> The Panthers hold the cleaner passing efficiency (+0.019 vs +0.014 EPA/dropback), while the Broncos have been tougher per snap defensively (-0.040 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/DEN.png" alt="">DEN</span></th>
@@ -512,7 +719,24 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">1.2%</td><th>Def INT%</th><td class="">1.1%</td></tr>
   </table>
 
+  <h2 class="sec">Broncos vs Panthers turnovers</h2>
+  <p class="takeaway"><b>Turnover swing factor:</b> The Broncos own a <b>+1/g</b> turnover margin (1.63 takeaways vs 0.63 giveaways) compared to the Panthers at +0.43/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
+  <table class="vs">
+    <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/DEN.png" alt="">DEN</span></th>
+    <th class="vsband">Per game</th>
+    <th><span class="vst vsr">CAR<img src="/img/nfl/CAR.png" alt=""></span></th></tr>
+    <tr><td class="lead">0.38</td><th>INT thrown</th><td class="">0.71</td></tr>
+    <tr><td class="lead">0.88</td><th>INT caught</th><td class="">0.57</td></tr>
+    <tr><td class="lead">0.25</td><th>Fumbles lost</th><td class="">0.29</td></tr>
+    <tr><td class="">0.75</td><th>Fumbles forced</th><td class="lead">0.86</td></tr>
+    <tr><td class="lead">1.63</td><th>Takeaways</th><td class="">1.43</td></tr>
+    <tr><td class="lead">0.63</td><th>Giveaways</th><td class="">1.00</td></tr>
+    <tr><td class="lead">+1</td><th>Turnover margin</th><td class="">+0.43</td></tr>
+  </table>
+
   <h2 class="sec" id="stats">Broncos vs Panthers stats</h2>
+  <p class="takeaway"><b>Yardage profile:</b> The Panthers move the ball at a higher volume (383 vs 279 total yds/g), while the Panthers surrender fewer total yards (360 vs 375 yds/g).</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/DEN.png" alt="">DEN</span></th>
@@ -522,9 +746,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">186.6</td><th>Pass yards/g</th><td class="lead">281.1</td></tr>
     <tr><td class="">92.6</td><th>Rush yards/g</th><td class="lead">102</td></tr>
     <tr><td class="">9</td><th>Passing TD</th><td class="lead">13</td></tr>
-    <tr><td class="">3</td><th>Interceptions thrown</th><td class="lead">5</td></tr>
-    <tr><td class="lead">246.6</td><th>Pass yards allowed/g</th><td class="">219.6</td></tr>
-    <tr><td class="">127.9</td><th>Rush yards allowed/g</th><td class="lead">140.7</td></tr>
+    <tr><td class="lead">3</td><th>Interceptions thrown</th><td class="">5</td></tr>
+    <tr><td class="">246.6</td><th>Pass yards allowed/g</th><td class="lead">219.6</td></tr>
+    <tr><td class="lead">127.9</td><th>Rush yards allowed/g</th><td class="">140.7</td></tr>
     <tr><td class="lead">7</td><th>Interceptions forced</th><td class="">4</td></tr>
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/DEN.png" alt="">DEN</span></th>
@@ -534,8 +758,8 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">114.1</td><th>Rush yards/g</th><td class="lead">114.4</td></tr>
     <tr><td class="lead">29</td><th>Passing TD</th><td class="">25</td></tr>
     <tr><td class="">13</td><th>Interceptions thrown</th><td class="">13</td></tr>
-    <tr><td class="">209.2</td><th>Pass yards allowed/g</th><td class="lead">220.1</td></tr>
-    <tr><td class="">98.5</td><th>Rush yards allowed/g</th><td class="lead">122.9</td></tr>
+    <tr><td class="lead">209.2</td><th>Pass yards allowed/g</th><td class="">220.1</td></tr>
+    <tr><td class="lead">98.5</td><th>Rush yards allowed/g</th><td class="">122.9</td></tr>
   </table>
 
   <h2 class="sec" id="leaders">Broncos &amp; Panthers 2026 leaders</h2>
@@ -655,43 +879,6 @@ table.bx tr:last-child td{border-bottom:0}
     <td>16.9</td><td>2</td></tr></tbody></table></div>
     </div>
   </div></div>
-
-  
-  <h2 class="sec" id="h2h">Broncos vs Panthers head to head</h2>
-  <p class="sub">Broncos and Panthers since 2016, playoffs included: <b>Broncos lead 3-1</b>, 4 games.</p>
-  <p class="sub" style="margin:6px 0 0"><a href="/nfl/matchups/broncos-vs-panthers/">Every Broncos vs Panthers game Leo has read &rarr;</a></p>
-  <p class="sub" style="margin-top:8px">Every meeting:</p><ul class="h2h"><li><span class="mut">Oct 27, 2024</span> Broncos beat the Panthers 28-14 at home</li><li><span class="mut">Nov 27, 2022</span> Panthers beat the Broncos 23-10 at home</li><li><span class="mut">Dec 13, 2020</span> Broncos beat the Panthers 32-27 on the road</li><li><span class="mut">Sep 8, 2016</span> Broncos beat the Panthers 21-20 at home</li></ul>
-  <h2 class="sec" id="rest">Broncos and Panthers rest</h2>
-  <div class="grid2"><div class="restbox"><b>Denver Broncos</b><p><b>7 days since the last game.</b></p><p class="mut">Last game: vs Chiefs, Week 8, won 28-24. Next: vs Raiders, Nov 22, 2026.</p></div><div class="restbox"><b>Carolina Panthers</b><p><b>10 days since the last game.</b> Extra rest.</p><p class="mut">Last game: at Packers, Week 8, lost 27-19. Next: at Saints, Nov 15, 2026.</p></div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>
-
-  
-  <h2 class="sec" id="touchdowns">Broncos vs Panthers anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week 9 TD board &rarr;</a></p>
-  <div class="top2">Most likely: <b>Chuba Hubbard</b> (CAR, 50%) &middot; <b>Tetairoa McMillan</b> (CAR, 37%)</div>
-  <div class="tdgrid"><div class="tdcard"><div class="td-head"><img src="/img/nfl/DEN.png" alt=""><b>DEN</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">J.K. Dobbins</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">34%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Jaylen Waddle</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">31%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Jonah Coleman</span>
-        <span class="tdp">RB2</span>
-        <span class="tdc">22%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li></ol></div><div class="tdcard"><div class="td-head"><img src="/img/nfl/CAR.png" alt=""><b>CAR</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Chuba Hubbard</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">50%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Tetairoa McMillan</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">37%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">Jalen Coker</span>
-        <span class="tdp">WR2</span>
-        <span class="tdc">26%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div></div>
 
   
   <section class="final">

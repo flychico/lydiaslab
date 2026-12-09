@@ -70,6 +70,78 @@ function officialTdCallsForGame(m){
   if(!m||!m.date||!m.game_id) return [];
   return officialTdCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
 }
+function fairTdOdds(p){
+  if(!(p>0 && p<1)) return "";
+  const v = p>=0.5 ? -100*p/(1-p) : 100*(1-p)/p;
+  const r = Math.round(v/5)*5;
+  return r>0 ? `+${r}` : String(r);
+}
+const amFromProb = p => !(p>0 && p<1) ? null : p>=0.5 ? Math.round(-100*p/(1-p)) : Math.round(100*(1-p)/p);
+let _tdOddsRows = null;
+function tdMarketOddsMap(){
+  if(_tdOddsRows) return _tdOddsRows;
+  _tdOddsRows = new Map();
+  try{
+    const f = path.join(ROOT,"data/nfl/odds-history-props.csv");
+    if(!fs.existsSync(f)) return _tdOddsRows;
+    const lines = fs.readFileSync(f,"utf8").split(/\r?\n/);
+    const head = (lines.shift()||"").split(",");
+    const idx = k => head.indexOf(k);
+    const iM = idx("market"), iD = idx("date"), iP = idx("player"), iC = idx("captured_at"), iR = idx("implied_prob_raw"), iI = idx("implied_prob");
+    for(const l of lines){
+      if(!l) continue;
+      const c = l.split(",");
+      if(c[iM]!=="ANYTIME_TD") continue;
+      const key = `${c[iD]}|${normTdName(c[iP])}`;
+      const t = Date.parse(c[iC]||"");
+      const pr = +(c[iR]||c[iI]);
+      if(!(pr>0 && pr<1) || !Number.isFinite(t)) continue;
+      if(!_tdOddsRows.has(key)) _tdOddsRows.set(key,[]);
+      _tdOddsRows.get(key).push({t, p:pr});
+    }
+  }catch(e){}
+  return _tdOddsRows;
+}
+function tdMarketPriceFor(date, player, kickIso){
+  const list = tdMarketOddsMap().get(`${date}|${normTdName(player)}`);
+  if(!list||!list.length) return null;
+  const ko = kickIso ? Date.parse(kickIso) : Infinity;
+  let best = null;
+  for(const o of list){
+    if(Number.isFinite(ko) && !(o.t<=ko)) continue;
+    if(!best || o.t>best.t) best = o;
+  }
+  return best ? { price: amFromProb(best.p), p: best.p } : null;
+}
+const _fullTdCache = new Map();
+function fullTdRowsForGame(m){
+  if(!m||!m.date||!m.game_id) return [];
+  const cKey = `${m.date}|${m.game_id}`;
+  if(_fullTdCache.has(cKey)) return _fullTdCache.get(cKey);
+  let rows = [], source = "game day";
+  try{
+    const gdPath = path.join(ROOT,"data/nfl",`props-${m.date}.json`);
+    const earlyPath = path.join(ROOT,"data/nfl/td-early",`${m.date}.json`);
+    if(fs.existsSync(gdPath)){
+      const arr = JSON.parse(fs.readFileSync(gdPath,"utf8"));
+      if(Array.isArray(arr)) rows = arr.filter(p=>p.market==="ANYTIME_TD" && String(p.game_id)===String(m.game_id) && p.projection>0);
+    }
+    const earlyDoc = fs.existsSync(earlyPath) ? JSON.parse(fs.readFileSync(earlyPath,"utf8")) : null;
+    const earlyRows = earlyDoc && Array.isArray(earlyDoc.props) ? earlyDoc.props.filter(p=>String(p.game_id)===String(m.game_id) && p.projection>0) : [];
+    if(!rows.length && earlyRows.length){ rows = earlyRows; source = "early"; }
+    else if(rows.length && earlyRows.length){
+      const stMap = new Map(earlyRows.filter(p=>p.td_stats).map(p=>[normTdName(p.player), p.td_stats]));
+      rows = rows.map(p=>p.td_stats ? p : { ...p, td_stats: stMap.get(normTdName(p.player)) || null });
+    }
+  }catch(e){}
+  const ko = SEO.easternToIso(m.date, m.kickoff || "13:00");
+  const out = rows.sort((a,b)=>b.projection-a.projection).slice(0,8).map(p=>{
+    const mk = tdMarketPriceFor(m.date, p.player, ko);
+    return { ...p, source, leo_odds: fairTdOdds(p.projection), market: mk ? mk.price : (p.price ?? null), market_p: mk ? mk.p : (p.book_chance ?? null) };
+  });
+  _fullTdCache.set(cKey, out);
+  return out;
+}
 const _recDayCache=new Map();
 function officialRecCallsForDate(date){
   if(!date || date < REC_CALLS.OFFICIAL_FROM) return [];
@@ -276,12 +348,51 @@ function ratingsSection(m){
   const cur=R.this_season, pri=R.last_season;
   if(!cur||!cur.away||!cur.home) return "";
   const A=cur.away, H=cur.home, Ap=pri&&pri.away, Hp=pri&&pri.home;
+  const AN=TEAMS.nick(m.away), HN=TEAMS.nick(m.home);
   const pc=x=>x==null?"—":(x*100).toFixed(1)+"%";
   const sg=x=>x==null?"—":(x>0?"+":"")+x;
-  return `
-  <h2 class="sec" id="ratings">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
 
+  // Ratings analytical takeaway
+  const rParts = [
+    { k: "quarterback", a: A.qb_rating, h: H.qb_rating },
+    { k: "offense", a: A.off_rating, h: H.off_rating },
+    { k: "defense", a: A.def_rating, h: H.def_rating }
+  ].filter(x => x.a != null && x.h != null).sort((x, y) => Math.abs(y.a - y.h) - Math.abs(x.a - x.h));
+  let ratingsTake = "";
+  if (rParts.length) {
+    const top = rParts[0], gap = Math.round(Math.abs(top.a - top.h));
+    const hiT = top.a > top.h ? AN : HN, loT = top.a > top.h ? HN : AN;
+    const ovLead = A.overall != null && H.overall != null ? (Math.abs(A.overall - H.overall) < 2 ? "Overall team strength is nearly even" : `${A.overall > H.overall ? AN : HN} hold the overall edge (${Math.round(Math.max(A.overall, H.overall))} vs ${Math.round(Math.min(A.overall, H.overall))})`) : "";
+    ratingsTake = gap >= 4
+      ? `<p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>${top.k}</b>, where the ${esc(hiT)} lead ${Math.round(Math.max(top.a, top.h))} to ${Math.round(Math.min(top.a, top.h))} (+${gap} pts on Leo&rsquo;s 0&ndash;100 scale).${ovLead ? ` ${esc(ovLead)}.` : ""}</p>`
+      : ovLead ? `<p class="takeaway"><b>What the ratings show:</b> ${esc(ovLead)}, with both rosters grading close across all three phases.</p>` : "";
+  }
+
+  // Turnover analytical takeaway
+  let toTake = "";
+  if (A.turnover_diff_pg != null && H.turnover_diff_pg != null) {
+    const diff = Number(A.turnover_diff_pg) - Number(H.turnover_diff_pg);
+    if (Math.abs(diff) >= 0.25) {
+      const leadT = diff > 0 ? AN : HN, leadV = diff > 0 ? A : H, oppT = diff > 0 ? HN : AN, oppV = diff > 0 ? H : A;
+      toTake = `<p class="takeaway"><b>Turnover swing factor:</b> The ${esc(leadT)} own a <b>${sg(leadV.turnover_diff_pg)}/g</b> turnover margin (${d2(leadV.takeaways_pg)} takeaways vs ${d2(leadV.giveaways_pg)} giveaways) compared to the ${esc(oppT)} at ${sg(oppV.turnover_diff_pg)}/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>`;
+    } else {
+      toTake = `<p class="takeaway"><b>Turnover outlook:</b> Both teams post similar turnover margins (${esc(AN)} ${sg(A.turnover_diff_pg)}/g vs ${esc(HN)} ${sg(H.turnover_diff_pg)}/g), making ball security a live variance variable rather than a structural mismatch.</p>`;
+    }
+  }
+
+  // Efficiency analytical takeaway
+  let effTake = "";
+  if (A.epa_per_dropback != null && H.epa_per_dropback != null) {
+    const passHi = A.epa_per_dropback > H.epa_per_dropback ? AN : HN;
+    const passHiV = Math.max(A.epa_per_dropback, H.epa_per_dropback), passLoV = Math.min(A.epa_per_dropback, H.epa_per_dropback);
+    const defHi = A.def_epa_per_play != null && H.def_epa_per_play != null ? (A.def_epa_per_play < H.def_epa_per_play ? AN : HN) : null;
+    effTake = `<p class="takeaway"><b>Efficiency takeaway:</b> The ${esc(passHi)} hold the cleaner passing efficiency (${passHiV > 0 ? "+" : ""}${passHiV.toFixed(3)} vs ${passLoV > 0 ? "+" : ""}${passLoV.toFixed(3)} EPA/dropback)${defHi ? `, while the ${esc(defHi)} have been tougher per snap defensively (${Math.min(A.def_epa_per_play, H.def_epa_per_play).toFixed(3)} Def EPA/play)` : ""}. Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>`;
+  }
+
+  return `
+  <h2 class="sec" id="ratings">${esc(AN)} vs ${esc(HN)} ratings</h2>
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  ${ratingsTake}
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt=""><b>${esc(m.away)}</b></span>
@@ -301,19 +412,8 @@ function ratingsSection(m){
     </div>`:""}
   </div>
 
-  <h2 class="sec">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} turnovers</h2>
-  <table class="vs">
-    ${vsHead(m, "Per game")}
-    ${statRow("INT thrown", A.ints_thrown_pg, H.ints_thrown_pg, d2, true)}
-    ${statRow("INT caught", A.ints_caught_pg, H.ints_caught_pg, d2)}
-    ${statRow("Fumbles lost", A.fum_lost_pg, H.fum_lost_pg, d2, true)}
-    ${statRow("Fumbles forced", A.fum_forced_pg, H.fum_forced_pg, d2)}
-    ${statRow("Takeaways", A.takeaways_pg, H.takeaways_pg, d2)}
-    ${statRow("Giveaways", A.giveaways_pg, H.giveaways_pg, d2, true)}
-    ${statRow("Turnover margin", A.turnover_diff_pg, H.turnover_diff_pg, sg)}
-  </table>
-
-  <h2 class="sec">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} efficiency</h2>
+  <h2 class="sec">${esc(AN)} vs ${esc(HN)} efficiency</h2>
+  ${effTake}
   <table class="vs">
     ${vsHead(m, "Offense")}
     ${statRow("EPA / dropback", A.epa_per_dropback, H.epa_per_dropback, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
@@ -327,6 +427,19 @@ function ratingsSection(m){
     ${statRow("Yds / play allowed", A.def_yards_per_play, H.def_yards_per_play, v, true)}
     ${statRow("Def Sack%", A.def_sack_rate, H.def_sack_rate, pc)}
     ${statRow("Def INT%", A.def_int_rate, H.def_int_rate, pc)}
+  </table>
+
+  <h2 class="sec">${esc(AN)} vs ${esc(HN)} turnovers</h2>
+  ${toTake}
+  <table class="vs">
+    ${vsHead(m, "Per game")}
+    ${statRow("INT thrown", A.ints_thrown_pg, H.ints_thrown_pg, d2, true)}
+    ${statRow("INT caught", A.ints_caught_pg, H.ints_caught_pg, d2)}
+    ${statRow("Fumbles lost", A.fum_lost_pg, H.fum_lost_pg, d2, true)}
+    ${statRow("Fumbles forced", A.fum_forced_pg, H.fum_forced_pg, d2)}
+    ${statRow("Takeaways", A.takeaways_pg, H.takeaways_pg, d2)}
+    ${statRow("Giveaways", A.giveaways_pg, H.giveaways_pg, d2, true)}
+    ${statRow("Turnover margin", A.turnover_diff_pg, H.turnover_diff_pg, sg)}
   </table>`;
 }
 
@@ -517,21 +630,104 @@ function injurySection(m){
   <div class="tdgrid">${injCard(I.away)}${injCard(I.home)}</div>`;
 }
 
+function tdLast5Html(st){
+  if(!st || !Array.isArray(st.last5) || !st.last5.length) return "";
+  return `<span class="td-dots">${st.last5.map(x=>`<span class="td-dot${x.td?" y":""}" title="Week ${esc(x.wk)}${x.opp?" vs "+esc(x.opp):""}: ${x.td} TD">${x.td||""}</span>`).join("")}</span>`;
+}
 function tdSection(m){
-  const T=m.td_props;
+  const AN = TEAMS.nick(m.away), HN = TEAMS.nick(m.home);
+  const full = fullTdRowsForGame(m);
+  const T = m.td_props;
+  const F = m.final_report, scoredMap = F && F.td_scored || null;
+  const offSet = new Set(officialTdCallsForGame(m).map(c=>normTdName(c.player)));
+  const fmtUsage = st => {
+    if(!st || !st.games) return "";
+    const c = st.car_pg || 0, t = st.tgt_pg || 0;
+    if(c>=0.5 && t>=0.5) return `<strong>${r1(c+t)} / g</strong><div class="dim small">${r1(c)} car &middot; ${r1(t)} tgt</div>`;
+    if(t>=0.5) return `<strong>${r1(t)} tgt</strong><div class="dim small">per game</div>`;
+    return `<strong>${r1(c)} car</strong><div class="dim small">per game</div>`;
+  };
+  const barHtml = p => `<span class="td-bar"><span style="width:${Math.min(100,Math.round(p*125))}%"></span></span>`;
+
+  // Use rich full game TD rows when available (matches /nfl/anytime-touchdowns/ 1-to-1)
+  if(full.length){
+    const hasStats = full.some(p=>p.td_stats && p.td_stats.games);
+    const hasRz = full.some(p=>p.td_stats && p.td_stats.rz_pg != null);
+    const top1 = full[0], top2 = full[1];
+    const rzLead = hasRz ? full.slice().filter(p=>p.td_stats && p.td_stats.rz_pg != null).sort((a,b)=>b.td_stats.rz_pg-a.td_stats.rz_pg)[0] : null;
+    const whyParts = [];
+    if(top1){
+      const st1 = top1.td_stats || {};
+      whyParts.push(`<b>${esc(top1.player)}</b> (${esc(TEAMS.nick(top1.team))} ${esc(top1.position||"")}) leads the board at <b>${Math.round(top1.projection*100)}%</b> (fair ${esc(top1.leo_odds)})${st1.games?` after scoring ${st1.tds} TDs in ${st1.games} games`:""}${st1.rz_pg!=null?` on ${Number(st1.rz_pg).toFixed(1)} red-zone touches/g (${Number(st1.i10_pg||0).toFixed(1)} inside the 10)`:""}.`);
+    }
+    if(top2){
+      whyParts.push(`<b>${esc(top2.player)}</b> (${esc(TEAMS.nick(top2.team))}, ${Math.round(top2.projection*100)}%) ranks second.`);
+    }
+    if(rzLead && top1 && rzLead.player !== top1.player && rzLead.td_stats.rz_pg >= 1.5){
+      whyParts.push(`${esc(rzLead.player)} carries the heaviest red-zone workload at ${Number(rzLead.td_stats.rz_pg).toFixed(1)} RZ touches/g.`);
+    }
+    const rowsHtml = full.map(p=>{
+      const st = p.td_stats || {};
+      const isOff = offSet.has(normTdName(p.player));
+      const nSc = scoredMap ? (scoredMap[p.player]||0) : null;
+      const resTag = nSc==null ? "" : (nSc>0 ? `<span class="td-res w">Scored${nSc>1?" "+nSc:""}</span>` : `<span class="td-res l">No TD</span>`);
+      const offTag = isOff ? ' <span class="td-off-badge">Official Call</span>' : "";
+      return `<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/${encodeURIComponent(p.team)}.png" alt="" width="24" height="24" loading="lazy"><div><strong>${esc(p.player)}</strong> <span class="dim">${esc(p.position||"")}, ${esc(TEAMS.nick(p.team))}</span>${offTag}${resTag?" "+resTag:""}</div></div></td>
+        <td class="num"><strong>${Math.round(p.projection*100)}%</strong> <span class="dim small">${esc(p.leo_odds)}</span>${barHtml(p.projection)}</td>
+        <td class="num hide-sm">${p.market!=null ? esc(fmtAm(p.market)) : '<span class="dim">game day</span>'}</td>
+        ${hasStats ? `<td class="num">${st.games ? `${st.tds}<div class="dim small">scored in ${st.td_games} of ${st.games}</div>` : ""}</td>
+        <td class="hide-sm">${tdLast5Html(st)}</td>
+        ${hasRz ? `<td class="num hide-sm">${st.rz_pg!=null ? `<strong>${Number(st.rz_pg).toFixed(1)} RZ</strong><div class="dim small">${Number(st.i10_pg||0).toFixed(1)} inside 10</div>` : ""}</td>` : ""}
+        <td class="num hide-sm">${fmtUsage(st)}</td>
+        <td class="num hide-sm">${st.opp_allowed_pg!=null ? Number(st.opp_allowed_pg).toFixed(2) : ""}</td>` : ""}
+      </tr>`;
+    }).join("\n");
+    return `
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">${esc(AN)} vs ${esc(HN)} anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week ${v(m.week,"")} Anytime Touchdowns board</a>${full[0].source==="early"?" &middot; early read, updates on game day":""}.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week ${v(m.week,"")} TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      ${whyParts.length ? `<p class="takeaway" style="margin:10px 0 12px">${whyParts.join(" ")}</p>` : ""}
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th>${hasStats ? `<th class="num">Season TDs</th><th class="hide-sm">Last 5</th>${hasRz ? '<th class="num hide-sm">Red zone / g</th>' : ""}<th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp. allows</th>` : ""}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div></div>
+    </section>`;
+  }
+
+  // Fallback for older archived pages without td-early/props-<date>.json: still use aligned .td-table layout
   if(!T) return `
-  <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} touchdown leaders</h2>
+  <h2 class="sec" id="touchdowns">${esc(AN)} vs ${esc(HN)} touchdown leaders</h2>
   <p class="sub"><a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} TD board &rarr;</a></p>
   <div class="tdgrid">${scorers(m.sides.away,m.date.slice(0,4))}${scorers(m.sides.home,m.date.slice(0,4))}</div>`;
-  const a=T[m.away]||[], h=T[m.home]||[];
-  if(!a.length && !h.length) return "";
-  const top=topScorers(m);
-  const topLine=top.length?`<div class="top2">Most likely: ${top.map(x=>`<b>${esc(x.player)}</b> (${esc(x.team)}, ${Math.round(x.prob*100)}%)`).join(" &middot; ")}</div>`:"";
+  const comb = [...(T[m.away]||[]),...(T[m.home]||[])].filter(x=>x.prob!=null).sort((a,b)=>b.prob-a.prob);
+  if(!comb.length) return "";
+  const fbRows = comb.map(x=>{
+    const isOff = offSet.has(normTdName(x.player));
+    const nSc = scoredMap ? (scoredMap[x.player]||0) : null;
+    const resTag = nSc==null ? "" : (nSc>0 ? `<span class="td-res w">Scored${nSc>1?" "+nSc:""}</span>` : `<span class="td-res l">No TD</span>`);
+    const offTag = isOff ? ' <span class="td-off-badge">Official Call</span>' : "";
+    return `<tr>
+      <td><div class="td-pl"><img class="td-logo" src="/img/nfl/${encodeURIComponent(x.team)}.png" alt="" width="24" height="24" loading="lazy"><div><strong>${esc(x.player)}</strong> <span class="dim">${esc(x.depth||"")}, ${esc(TEAMS.nick(x.team))}</span>${offTag}${resTag?" "+resTag:""}</div></div></td>
+      <td class="num"><strong>${Math.round(x.prob*100)}%</strong> <span class="dim small">${esc(fairTdOdds(x.prob))}</span>${barHtml(x.prob)}</td>
+    </tr>`;
+  }).join("\n");
   return `
-  <h2 class="sec" id="touchdowns">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} TD board &rarr;</a></p>
-  ${topLine}
-  <div class="tdgrid">${tdCard(m,m.away,a)}${tdCard(m,m.home,h)}</div>`;
+  <section class="td-board-sec" id="touchdowns">
+    <div class="td-sec-hdr">
+      <div><h2 class="sec" style="margin:0">${esc(AN)} vs ${esc(HN)} anytime touchdown odds</h2><p class="sub" style="margin:4px 0 0"><a href="/nfl/anytime-touchdowns/">Week ${v(m.week,"")} TD board &rarr;</a></p></div>
+      <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week ${v(m.week,"")} TD Board &rarr;</a>
+    </div>
+    <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+      <thead><tr><th>Player</th><th class="num">Leo chance</th></tr></thead>
+      <tbody>${fbRows}</tbody>
+    </table></div></div>
+  </section>`;
 }
 
 /* The morning-after box score: what the quarterbacks, backs and receivers did. */
@@ -706,25 +902,26 @@ function refBannerHtml(m, C){
   const mlAl = C && C.ml && C.ml.ref_alignment;
   const spAl = C && C.spread && C.spread.ref_alignment;
   const mlBoost = C && C.ml && C.ml.ref_boosted;
-  const mlBlocked = mlAl === "headwind" && C && C.ml && /referee headwind/i.test(String(C.ml.pass||""));
-  const spBlocked = spAl === "headwind" && C && C.spread && /referee headwind/i.test(String(C.spread.pass||""));
-  let cls = "neutral", tag = "REFEREE CREW", detail = "";
+  const mlBlocked = mlAl === "headwind" && C && C.ml && /referee headwind|ref favors (home|away)/i.test(String(C.ml.pass||""));
+  const spBlocked = spAl === "headwind" && C && C.spread && /referee headwind|ref favors (home|away)/i.test(String(C.spread.pass||""));
+  const favorLabel = r.lean === "home" ? `REF FAVORS HOME TEAM (${TEAMS.nick(m.home).toUpperCase()})` : r.lean === "away" ? `REF FAVORS AWAY TEAM (${TEAMS.nick(m.away).toUpperCase()})` : "REFEREE CREW";
+  let cls = "neutral", tag = favorLabel, detail = "";
   if(mlBoost || mlAl === "tailwind" || spAl === "tailwind"){
     cls = "tailwind";
-    tag = mlBoost ? "REFEREE TAILWIND · CALL UNLOCKED" : "REFEREE TAILWIND";
+    tag = mlBoost ? `${favorLabel} · CALL UNLOCKED` : favorLabel;
     detail = mlBoost
-      ? `Lowered Leo's ML threshold from 60% to 56% — unlocked ${nickLabel(m, C.ml.label)}.`
-      : (r.lean === "home" ? `Favors home side (${TEAMS.nick(m.home)}).` : r.lean === "away" ? `Favors road side (${TEAMS.nick(m.away)}).` : "");
+      ? `Ref favors Leo's side, lowering the ML threshold from 60% to 56% and unlocking ${nickLabel(m, C.ml.label)}.`
+      : (r.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)}) and backs Leo's side.` : r.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)}) and backs Leo's side.` : "");
   } else if(mlBlocked || spBlocked || mlAl === "headwind" || spAl === "headwind"){
     cls = "headwind";
-    tag = (mlBlocked || spBlocked) ? "REFEREE HEADWIND · CALL BLOCKED" : "REFEREE HEADWIND";
+    tag = (mlBlocked || spBlocked) ? `${favorLabel} · CALL BLOCKED` : favorLabel;
     detail = spBlocked
-      ? `Removed Tuesday's spread call before kickoff due to ${r.name}'s ATS split.`
+      ? `Removed Tuesday's spread call before kickoff because ${r.name} favors the other side.`
       : mlBlocked
-        ? `Blocked Leo's ML call due to ${r.name}'s opposing ATS split.`
-        : (r.lean === "home" ? `Home-leaning crew (${TEAMS.nick(m.home)}) works against road side.` : r.lean === "away" ? `Road-leaning crew (${TEAMS.nick(m.away)}) works against home side.` : "");
+        ? `Blocked Leo's ML call because ${r.name} favors the other side.`
+        : (r.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)}), opposing Leo's road side.` : r.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)}), opposing Leo's home side.` : "");
   } else {
-    detail = r.lean === "home" ? `Home lean (${TEAMS.nick(m.home)}).` : r.lean === "away" ? `Road lean (${TEAMS.nick(m.away)}).` : "Neutral ATS split (45%–55% home ATS).";
+    detail = r.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)}).` : r.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)}).` : "Neutral ATS split (45% to 55% home ATS).";
   }
   return `<div class="lx-ref ${cls}"><div><span class="lx-ref-tag">&#x1F993; ${esc(tag)}</span><strong>${esc(r.name)}</strong>${rec ? ` &middot; ${esc(rec)}` : ""}${detail ? `<div style="margin-top:3px;opacity:.92">${esc(detail)}</div>` : ""}</div><a href="/nfl/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
 }
@@ -765,13 +962,19 @@ function pickBox(m){
     if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
     if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
     if(!tdCalls.length && !recCalls.length && jfCalls.length) parts.push(`Juice Fade: ${jfCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
-    headline=`${(tdCalls.length||recCalls.length)?"Official Prop Call":"Heavy-Juice Fade"} — ${parts.join(" · ")}`;
+    headline=`${(tdCalls.length||recCalls.length)?"Official Prop Call":"Heavy-Juice Fade"}: ${parts.join(" · ")}`;
     sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; prop calls lock at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pTxt}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   }
-  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?"Referee tailwind unlocked":"")):String(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
+  const cleanRefTxt = s => {
+    const t = String(s || "");
+    if (!/ref(eree)? headwind/i.test(t)) return t;
+    const fav = m.referee && m.referee.lean === "home" ? "Ref favors Home" : m.referee && m.referee.lean === "away" ? "Ref favors Away" : "Ref favors other team";
+    return t.replace(/blocked by referee headwind/ig, `blocked: ${fav} team`).replace(/\bref(eree)? headwind\b/ig, fav);
+  };
+  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?(m.referee&&m.referee.lean==="home"?"Ref favors Home · unlocked":"Ref favors Away · unlocked"):"")):cleanRefTxt(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
   const tdChips=tdCalls.map(c=>({
     label:c.frozen?"Official TD Call":"Official TD Call (Early)",
     value:c.player,
@@ -1167,6 +1370,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 ${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:allFaq})}
 </head>
@@ -1194,17 +1448,21 @@ ${staticNav("nfl")}
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
   ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,SP?["spotlight","Breakdown"]:null,m.leo?["read","Leo's numbers"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,["stats","Stats"],["h2h","Head to head"],["touchdowns","Touchdowns"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],SP?["spotlight","Breakdown"]:null,m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings & Efficiency"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${spotlightSection(m)}
   ${COPY.summary(m,{short:true})}
 
   ${COPY.whatHappened(m)}
 
+  ${COPY.why(m)}
+
+  ${EX.h2hRest(m)}
+
+  ${tdSection(m)}
+
   ${isThanksgivingWeek(m.season || 2026, m.week) ? signupBox(m) : ""}
 
   ${leoSection(m)}
-
-  ${COPY.why(m)}
 
   ${isThanksgivingWeek(m.season || 2026, m.week) ? "" : signupBox(m)}
 
@@ -1217,23 +1475,33 @@ ${staticNav("nfl")}
   ${ratingsSection(m)}
 
   <h2 class="sec" id="stats">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} stats</h2>
+  ${(() => {
+    const aTot = ao.this_season && ao.this_season.pass_ypg != null && ao.this_season.rush_ypg != null ? Math.round(ao.this_season.pass_ypg + ao.this_season.rush_ypg) : null;
+    const hTot = ho.this_season && ho.this_season.pass_ypg != null && ho.this_season.rush_ypg != null ? Math.round(ho.this_season.pass_ypg + ho.this_season.rush_ypg) : null;
+    const aDef = ad.this_season && ad.this_season.pass_ypg != null && ad.this_season.rush_ypg != null ? Math.round(ad.this_season.pass_ypg + ad.this_season.rush_ypg) : null;
+    const hDef = hd.this_season && hd.this_season.pass_ypg != null && hd.this_season.rush_ypg != null ? Math.round(hd.this_season.pass_ypg + hd.this_season.rush_ypg) : null;
+    if (aTot == null || hTot == null) return "";
+    const offLead = aTot > hTot ? TEAMS.nick(m.away) : TEAMS.nick(m.home);
+    const defLead = aDef != null && hDef != null ? (aDef < hDef ? TEAMS.nick(m.away) : TEAMS.nick(m.home)) : null;
+    return `<p class="takeaway"><b>Yardage profile:</b> The ${esc(offLead)} move the ball at a higher volume (${Math.max(aTot, hTot)} vs ${Math.min(aTot, hTot)} total yds/g)${defLead ? `, while the ${esc(defLead)} surrender fewer total yards (${Math.min(aDef, hDef)} vs ${Math.max(aDef, hDef)} yds/g)` : ""}.</p>`;
+  })()}
   <table class="vs">
     ${vsHead(m, "This season")}
     ${cmp("Games", ao.this_season.games, ho.this_season.games)}
     ${cmp("Pass yards/g", ao.this_season.pass_ypg, ho.this_season.pass_ypg)}
     ${cmp("Rush yards/g", ao.this_season.rush_ypg, ho.this_season.rush_ypg)}
     ${cmp("Passing TD", ao.this_season.pass_td, ho.this_season.pass_td)}
-    ${cmp("Interceptions thrown", ao.this_season.ints, ho.this_season.ints)}
-    ${cmp("Pass yards allowed/g", ad.this_season.pass_ypg, hd.this_season.pass_ypg)}
-    ${cmp("Rush yards allowed/g", ad.this_season.rush_ypg, hd.this_season.rush_ypg)}
+    ${statRow("Interceptions thrown", ao.this_season.ints, ho.this_season.ints, v, true)}
+    ${statRow("Pass yards allowed/g", ad.this_season.pass_ypg, hd.this_season.pass_ypg, v, true)}
+    ${statRow("Rush yards allowed/g", ad.this_season.rush_ypg, hd.this_season.rush_ypg, v, true)}
     ${cmp("Interceptions forced", ad.this_season.ints_forced, hd.this_season.ints_forced)}
     ${vsHead(m, "Last season")}
     ${cmp("Pass yards/g", ao.last_season.pass_ypg, ho.last_season.pass_ypg)}
     ${cmp("Rush yards/g", ao.last_season.rush_ypg, ho.last_season.rush_ypg)}
     ${cmp("Passing TD", ao.last_season.pass_td, ho.last_season.pass_td)}
-    ${cmp("Interceptions thrown", ao.last_season.ints, ho.last_season.ints)}
-    ${cmp("Pass yards allowed/g", ad.last_season.pass_ypg, hd.last_season.pass_ypg)}
-    ${cmp("Rush yards allowed/g", ad.last_season.rush_ypg, hd.last_season.rush_ypg)}
+    ${statRow("Interceptions thrown", ao.last_season.ints, ho.last_season.ints, v, true)}
+    ${statRow("Pass yards allowed/g", ad.last_season.pass_ypg, hd.last_season.pass_ypg, v, true)}
+    ${statRow("Rush yards allowed/g", ad.last_season.rush_ypg, hd.last_season.rush_ypg, v, true)}
   </table>
 
   <h2 class="sec" id="leaders">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${m.date.slice(0,4)} leaders</h2>
@@ -1241,10 +1509,6 @@ ${staticNav("nfl")}
 
   <h2 class="sec">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${String(Number(m.date.slice(0,4))-1)} leaders</h2>
   <div class="grid2">${sideBlock(A,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.away)}${sideBlock(H,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.home)}</div>
-
-  ${EX.h2hRest(m)}
-
-  ${tdSection(m)}
 
   ${finalReport(m)}
 

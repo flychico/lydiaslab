@@ -108,11 +108,72 @@ const MODEL = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, "m
 function whyBlock(g) {
   const w = WHY.why(g, { lostCoef: MODEL.coef && MODEL.coef.lost_d, leanPts: MODEL.lean_edge_pts });
   if (!w.leo) return "";
-  const nm = COPY.names(g);
-  return `<h2 id="why">Why Leo has ${esc(nm(w.leo))}</h2>
-  <div class="card why">
-  ${w.drivers.length ? `<ol>${w.drivers.map(d => `<li>${esc(nm(d.text))}.</li>`).join("")}</ol>` : ""}
-  ${w.swing.length ? `<p class="dim"><b>Swing factor:</b> ${w.swing.map(x => esc(nm(x))).join(" ")}</p>` : ""}</div>`;
+  const nm = COPY.names(g), L = g.leo || {}, mk = g.market || {};
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  const favHome = L.p_home >= 0.5;
+  const favCode = favHome ? g.home : g.away, dogCode = favHome ? g.away : g.home;
+  const favNick = favHome ? NH : NA, dogNick = favHome ? NA : NH;
+  const favPct = Math.round(Math.max(L.p_home, 1 - L.p_home) * 100);
+
+  // Model consensus (Leo + Elo + Efficiency + Ensemble)
+  const M = MV.models(g);
+  let consHtml = "";
+  if (M && M.single && M.elo && M.eff) {
+    const pickOf = x => x && x.p_home != null ? (x.p_home >= 0.5 ? g.home : g.away) : null;
+    const agreeCnt = [M.single, M.elo, M.eff].filter(x => pickOf(x) === favCode).length;
+    const fmtM = x => x && x.p_home != null ? `${URLS.nick(pickOf(x))} ${Math.round(Math.max(x.p_home, 1 - x.p_home) * 100)}%` : "";
+    const cls = agreeCnt === 3 ? "agree" : "split";
+    const head = agreeCnt === 3 ? `All 3 Models Agree on ${favNick}` : `${agreeCnt} of 3 Models Back ${favNick}`;
+    consHtml = `<div class="case-cons ${cls}"><b>${esc(head)}</b><span>Leo ${favPct}% &middot; Efficiency ${esc(fmtM(M.eff))} &middot; Elo ${esc(fmtM(M.elo))}${M.ensemble ? ` &middot; Ensemble ${esc(fmtM(M.ensemble))}` : ""}</span></div>`;
+  }
+
+  // Factor cards from Leo's margin drivers
+  const cards = (w.drivers || []).slice(0, 4).map(d => {
+    const pts = Math.abs(Number(d.pts) || 0);
+    const bCls = pts < 0.4 ? "even" : (d.team === favCode ? "fav" : "dog");
+    const badge = pts < 0.4 ? "Even" : `+${pts.toFixed(1)} pts ${URLS.nick(d.team)}`;
+    const titles = { ratings: "Team Strength & Rating Edge", missing_players: "Injuries & Rotation Impact", home_court: "Home-Court Edge", back_to_back: "Back-to-Back Fatigue", rest: "Rest & Schedule Edge" };
+    return `<div class="case-item"><div class="case-it-top"><b>${esc(titles[d.key] || "Key Model Driver")}</b><span class="case-pill ${bCls}">${esc(badge)}</span></div><p>${esc(nm(d.text))}.</p></div>`;
+  });
+
+  // What Could Flip This Game (Counter-Case Risk Audit)
+  const risks = [];
+  if (w.swing && w.swing.length) {
+    risks.push(`<b>Injury / swing alert:</b> ${w.swing.map(x => esc(nm(x))).join(" ")}`);
+  }
+  const fFav = g.context && g.context[favHome ? "home" : "away"] && g.context[favHome ? "home" : "away"].form;
+  const fDog = g.context && g.context[favHome ? "away" : "home"] && g.context[favHome ? "away" : "home"].form;
+  if (fDog && fFav && Array.isArray(fDog.last5) && Array.isArray(fFav.last5)) {
+    const dw = fDog.last5.filter(x => x.won).length, fw = fFav.last5.filter(x => x.won).length;
+    if (dw > fw) risks.push(`<b>Recent form leans ${esc(dogNick)}:</b> ${esc(dogNick)} are <b>${dw}-${fDog.last5.length - dw}</b> over their last ${fDog.last5.length} games while ${esc(favNick)} are <b>${fw}-${fFav.last5.length - fw}</b>.`);
+  }
+  const ra = EX.restOf(g.away, g.date), rh = EX.restOf(g.home, g.date);
+  const favRest = favHome ? rh : ra, dogRest = favHome ? ra : rh;
+  if (favRest && favRest.rest === 0 && dogRest && dogRest.rest > 0) {
+    risks.push(`<b>Fatigue risk:</b> ${esc(favNick)} are on the second night of a back-to-back while ${esc(dogNick)} had ${dogRest.rest} ${dogRest.rest === 1 ? "day" : "days"} off.`);
+  }
+  const refDoc = getNbaRefDoc();
+  const rg = refDoc && ((refDoc.games && g.game_id && refDoc.games[String(g.game_id)]) || (refDoc.today && Array.isArray(refDoc.today.games) && refDoc.today.games.find(x => x.date === g.date && x.away === g.away && x.home === g.home)));
+  if (rg && rg.crew_chief) {
+    const rl = rg.lean || (rg.crew_stats && rg.crew_stats.lean) || "neutral";
+    if (rl !== "neutral" && rl !== (favHome ? "home" : "away")) {
+      risks.push(`<b>Officiating split:</b> Crew chief ${esc(rg.crew_chief)} favors ${rl === "home" ? `Home team (${esc(NH)})` : `Away team (${esc(NA)})`} historically.`);
+    }
+  }
+  const PT = PKS.pickText(g);
+  const verdict = PT && PT.line ? nm(PT.line) : `Leo projects ${nm(w.leo)} (${favPct}% win chance).`;
+  return `
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h" style="border:0;padding:0;margin:5px 0 6px">Why Leo has ${esc(nm(w.leo))} (${favPct}%)</h2>
+      <p class="case-sub">Every factor driving Leo&rsquo;s projection for ${esc(NA)} at ${esc(NH)}, built from zero sportsbook inputs.</p>
+      ${consHtml}
+    </div>
+    ${cards.length ? `<div class="case-grid">${cards.join("")}</div>` : ""}
+    ${risks.length ? `<div class="case-risk"><div class="case-risk-h">What Could Flip This Game (${esc(dogNick)} Path)</div><ul>${risks.slice(0, 4).map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}
+    <div class="case-verdict"><b>Bottom-Line Read:</b> ${esc(verdict)}</div>
+  </section>`;
 }
 
 function partsTable(g) {
@@ -336,7 +397,7 @@ function nbaRefBanner(g, fav) {
   const isTail = lean !== "neutral" && lean === favSide;
   const isHead = lean !== "neutral" && lean !== favSide;
   const cls = isTail ? "tailwind" : isHead ? "headwind" : "neutral";
-  const tag = isTail ? "REFEREE CREW TAILWIND" : isHead ? "REFEREE CREW HEADWIND" : (rg.ou_lean === "over" ? "OVER-LEANING CREW" : rg.ou_lean === "under" ? "UNDER-LEANING CREW" : "REFEREE CREW");
+  const tag = lean === "home" ? `REF FAVORS HOME TEAM (${g.home})` : lean === "away" ? `REF FAVORS AWAY TEAM (${g.away})` : (rg.ou_lean === "over" ? "OVER-LEANING CREW" : rg.ou_lean === "under" ? "UNDER-LEANING CREW" : "REFEREE CREW");
   const slug = String(rg.crew_chief).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const stats = [];
   if (cs.avg_home_ats_pct != null) stats.push(`Crew Home ATS ${(cs.avg_home_ats_pct * 100).toFixed(1)}%`);
@@ -487,6 +548,30 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
 .nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
 .nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
 ${MV.CSS}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
@@ -502,7 +587,10 @@ ${staticNav("nba")}
   ${latestNote(g)}
 
   ${analysis(g, res)}
+  ${SEO.jumpBar([["pick", "Pick"], ["why", "Why Leo Picked"], ["h2h", "Head to Head"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${finalBlock(g, res)}
+  ${whyBlock(g)}
+  ${EX.h2hRest(g)}
   <h2 id="numbers">${esc(NA)} vs ${esc(NH)}: Leo&rsquo;s numbers</h2>
   <div class="hdr">
     ${(() => { const hp = Math.round(L.p_home * 100), ap = 100 - hp; return `<div class="tm"><img src="${logo(A)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.away_name)}</b><span class="p">${ap}%</span><span class="dim">Leo win chance</span></div>
@@ -517,9 +605,7 @@ ${staticNav("nba")}
   ${!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : ""}
   ${lede.length ? `<p class="lede">${lede.slice(0, lede.indexOf(null)).map(esc).join(" ")}</p><p class="lede2">${lede.slice(lede.indexOf(null) + 1).map(esc).join(" ")}</p>` : ""}
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
-  ${SEO.jumpBar([["pick", "Pick"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, ["why", "Why"], MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], ["h2h", "Head to head"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${boxBlock(g, res)}
-  ${whyBlock(g)}
   ${partsTable(g)}
   ${MV.section(g, { name: c => URLS.nick(c, c === g.home ? g.home_name : g.away_name), record: ENS_REC, results: "/nba/results/#ensemble", how: HOW })}
 
@@ -533,8 +619,6 @@ ${staticNav("nba")}
 
   <h2 id="players">${esc(NA)} and ${esc(NH)} key players</h2>
   <div class="two"><div><b>${esc(g.away_name)}</b>${playersBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${playersBlock(g, "home")}</div></div>
-
-  ${EX.h2hRest(g)}
 
   ${opts.historyHtml || ""}
 

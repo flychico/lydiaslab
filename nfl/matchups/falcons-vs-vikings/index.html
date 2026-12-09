@@ -221,6 +221,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/#article","headline":"Falcons vs Vikings Prediction, Odds, Props & Touchdown Scorers, Week 12 2026","description":"Leo gives the Vikings a 61% chance against the Falcons (Nov 29, 2026) — Michael Penix Jr. vs. Kirk Cousins. Projected total 44.5, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/#event"},"dateModified":"2026-11-29T17:48:08.099Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/#event","name":"Atlanta Falcons at Minnesota Vikings","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/","homeTeam":{"@type":"SportsTeam","name":"Minnesota Vikings"},"awayTeam":{"@type":"SportsTeam","name":"Atlanta Falcons"},"competitor":[{"@type":"SportsTeam","name":"Atlanta Falcons"},{"@type":"SportsTeam","name":"Minnesota Vikings"}],"startDate":"2026-11-29T18:00:00Z","location":{"@type":"Place","name":"U.S. Bank Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Atlanta Falcons at Minnesota Vikings","item":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/falcons-vs-vikings/#faq","mainEntity":[{"@type":"Question","name":"Who won Falcons vs Vikings?","acceptedAnswer":{"@type":"Answer","text":"Vikings won 28-14 (pregame Leo: Vikings 61%)."}},{"@type":"Question","name":"What is the Falcons vs Vikings spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Vikings -6.5. Leo projection: Vikings by 4.3."}},{"@type":"Question","name":"What is the Falcons vs Vikings over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 41.5. Leo projection: 44.5."}},{"@type":"Question","name":"Who are the starting QBs for Falcons vs Vikings?","acceptedAnswer":{"@type":"Answer","text":"Falcons: Michael Penix Jr.. Vikings: Kirk Cousins."}},{"@type":"Question","name":"Who is out for Falcons vs Vikings?","acceptedAnswer":{"@type":"Answer","text":"Falcons: Jahan Dotson (WR), Zachariah Branch (WR), Matthew Bergeron (G), Billy Bowman Jr. (CB), DeMarcco Hellams (S). Vikings: Jordan Addison (WR), Christian Darrisaw (T), Isaiah Rodgers (CB)."}},{"@type":"Question","name":"Top anytime TD scorers in Falcons vs Vikings?","acceptedAnswer":{"@type":"Answer","text":"Bijan Robinson (Falcons, 46%) and Justin Jefferson (Vikings, 39%)."}},{"@type":"Question","name":"What is the Falcons vs Vikings series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Falcons 2, Vikings 4. Last: Sep 14, 2025, Falcons 22-6."}},{"@type":"Question","name":"Who is the referee for Falcons vs Vikings?","acceptedAnswer":{"@type":"Answer","text":"Shawn Smith is the head referee for Falcons at Vikings. Since 2023 (57 true-home games), home teams are 34-21-2 ATS (61.8%) and 31-26 ML (54.4%) under Shawn Smith."}},{"@type":"Question","name":"When is Falcons vs Vikings?","acceptedAnswer":{"@type":"Answer","text":"Sunday, November 29, 1:00 PM ET at U.S. Bank Stadium (Week 12)."}}]}]}</script>
 </head>
@@ -245,7 +296,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">41.5</span></div>
   </section>
   <h1 class="mh-title">Atlanta Falcons at Minnesota Vikings<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 12 Prediction, Odds &amp; Props · Michael Penix Jr. vs. Kirk Cousins</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 29, 12:48 PM ET &middot; 10 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 29, 12:48 PM ET &middot; 13 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-12/">Week 12 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Falcons vs Vikings</p>
@@ -299,7 +350,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Touchdowns</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -311,6 +362,221 @@ table.bx tr:last-child td{border-bottom:0}
   <h2 class="sec" style="margin-top:0">What happened</h2>
   <p style="margin:0">Final: Vikings 28, Falcons 14. Leo gave the Minnesota Vikings a 61% chance, so the winner read was right. The Falcons and Vikings combined for 42 points against Leo&#39;s 44.5 and the posted 41.5. Touchdowns: Bijan Robinson, Michael Penix Jr., Aaron Jones, T.J. Hockenson and Jordan Mason.</p><p style="margin:10px 0 0">No miss for Leo in this game. <a href="/nfl/results/">Leo&rsquo;s record</a></p>
 </section>
+
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the Vikings at 61% (by 4.3)</h2>
+      <p class="case-sub">Every factor that moved Falcons at Vikings away from a 50/50 coin flip, backed by the underlying efficiency numbers.</p>
+      <div class="case-cons agree"><b>All 3 Models Agree on Vikings</b><span>Leo 61% &middot; Efficiency Vikings 67% &middot; Elo Vikings 76% &middot; Ensemble Vikings 68%</span></div>
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill fav">+9% Vikings</span></div><p><b>Kirk Cousins</b> (Leo QB <b>66</b>) vs <b>Michael Penix Jr.</b> (Leo QB <b>49</b>). Vikings passing averages <b>-0.091 EPA/dropback</b> (-1.8 CPOE, 9.1% sack rate taken) vs Falcons at <b>-0.107 EPA/dropback</b> (-6.1 CPOE, 5.6% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill dog">+10% Falcons</span></div><p>Vikings offense rates <b>35/100</b> vs Falcons at <b>42/100</b>. Scoring pace: Vikings average <b>18.6 PPG</b> (295 yds/g) compared to Falcons at <b>20.1 PPG</b> (339 yds/g). On the ground and on big plays: Vikings post <b>-0.067 rush EPA/car</b> (5.0% explosive) vs Falcons at <b>+0.020</b> (6.2%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill fav">+8% Vikings</span></div><p>Vikings defense rates <b>70/100</b> vs Falcons at <b>45/100</b>. Vikings allow <b>16.1 PPG</b> (308 yds/g) while Falcons allow <b>25.8 PPG</b> (371 yds/g). Per play allowed: Vikings sit at <b>-0.068 Def EPA</b> (5.13 yds/play) vs Falcons at <b>+0.027</b> (5.73 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill fav">+5% Vikings</span></div><p><b>Vikings</b> play at U.S. Bank Stadium. Key absences: <b>Falcons: WR Jahan Dotson and WR Zachariah Branch; Vikings: WR Jordan Addison</b>.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Falcons Path)</div><ul><li><b>Ground-game control:</b> Falcons hold the rushing efficiency edge (+0.020 vs -0.067 EPA/carry), which can shorten the game.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Call Verdict:</b> <b>Moneyline:</b> No call (MIN -316, too expensive (limit -230)). &middot; <b>Spread:</b> No call (No spread call from Tuesday&#39;s read: models disagree). &middot; <b>Total:</b> Leo 44.5 vs 41.5 line (information only).</div>
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Nov 29, 12:48 PM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>
+
+  
+  <section class="h2h-card" id="h2h" aria-label="Falcons vs Vikings head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/ATL.png" alt="" width="44" height="44" loading="lazy"><span><b>Falcons</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>2 &ndash; 4</strong><span>Vikings lead 4-2 &middot; 6 meetings</span></div>
+        <div class="h2h-tm right"><span><b>Vikings</b><small>Home</small></span><img src="/img/nfl/MIN.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:33%"></i><i class="h" style="width:67%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Falcons 22-6 (Sep 14, 2025)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>50.6 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 2-3 in last 5</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> The last 5 meetings averaged 50.6 combined points, above this game&#39;s 41.5 market total (Leo projects 44.5), with an average margin of 14.6 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Sep 14, 2025</td>
+    <td class="h2h-res"><img src="/img/nfl/ATL.png" alt="" width="20" height="20" loading="lazy"><b>Falcons</b> def. Vikings</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">22-6</span></td>
+    <td class="h2h-loc hide-sm">Road win at Vikings</td>
+    <td class="h2h-num hide-sm">+16</td>
+    <td class="h2h-num">28</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 8, 2024</td>
+    <td class="h2h-res"><img src="/img/nfl/MIN.png" alt="" width="20" height="20" loading="lazy"><b>Vikings</b> def. Falcons</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">42-21</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+21</td>
+    <td class="h2h-num">63</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 5, 2023</td>
+    <td class="h2h-res"><img src="/img/nfl/MIN.png" alt="" width="20" height="20" loading="lazy"><b>Vikings</b> def. Falcons</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">31-28</span></td>
+    <td class="h2h-loc hide-sm">Road win at Falcons</td>
+    <td class="h2h-num hide-sm">+3</td>
+    <td class="h2h-num">59</td>
+  </tr><tr>
+    <td class="h2h-dt">Oct 18, 2020</td>
+    <td class="h2h-res"><img src="/img/nfl/ATL.png" alt="" width="20" height="20" loading="lazy"><b>Falcons</b> def. Vikings</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">40-23</span></td>
+    <td class="h2h-loc hide-sm">Road win at Vikings</td>
+    <td class="h2h-num hide-sm">+17</td>
+    <td class="h2h-num">63</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 8, 2019</td>
+    <td class="h2h-res"><img src="/img/nfl/MIN.png" alt="" width="20" height="20" loading="lazy"><b>Vikings</b> def. Falcons</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">28-12</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+16</td>
+    <td class="h2h-num">40</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Falcons rest edge (+7 days)</span></div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/ATL.png" alt="" width="22" height="22" loading="lazy"><b>Atlanta Falcons</b></div><p><b>14 days since last game.</b> Coming off the bye.</p><p class="mut">Last: vs Chiefs, Week 10, lost 35-13. Next: vs Lions, Dec 6, 2026.</p></div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/MIN.png" alt="" width="22" height="22" loading="lazy"><b>Minnesota Vikings</b></div><p><b>7 days since last game.</b></p><p class="mut">Last: at 49ers, Week 11, lost 35-10. Next: vs Panthers, Dec 6, 2026.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
+
+  
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">Falcons vs Vikings anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week 12 Anytime Touchdowns board</a>.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week 12 TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      <p class="takeaway" style="margin:10px 0 12px"><b>Bijan Robinson</b> (Falcons RB) leads the board at <b>46%</b> (fair +120) after scoring 7 TDs in 10 games on 3.7 red-zone touches/g (1.3 inside the 10). <b>Justin Jefferson</b> (Vikings, 39%) ranks second.</p>
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th><th class="num">Season TDs</th><th class="hide-sm">Last 5</th><th class="num hide-sm">Red zone / g</th><th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp. allows</th></tr></thead>
+        <tbody><tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ATL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Bijan Robinson</strong> <span class="dim">RB, Falcons</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>46%</strong> <span class="dim small">+120</span><span class="td-bar"><span style="width:57%"></span></span></td>
+        <td class="num hide-sm">-120</td>
+        <td class="num">7<div class="dim small">scored in 5 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 10 vs KC: 1 TD">1</span><span class="td-dot y" title="Week 9 vs CIN: 1 TD">1</span><span class="td-dot" title="Week 8 vs TB: 0 TD"></span><span class="td-dot" title="Week 7 vs SF: 0 TD"></span><span class="td-dot" title="Week 6 vs CHI: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>3.7 RZ</strong><div class="dim small">1.3 inside 10</div></td>
+        <td class="num hide-sm"><strong>23 / g</strong><div class="dim small">18.5 car &middot; 4.5 tgt</div></td>
+        <td class="num hide-sm">0.60</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/MIN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Justin Jefferson</strong> <span class="dim">WR, Vikings</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>39%</strong> <span class="dim small">+155</span><span class="td-bar"><span style="width:49%"></span></span></td>
+        <td class="num hide-sm">-100</td>
+        <td class="num">4<div class="dim small">scored in 3 of 9</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 11 vs SF: 0 TD"></span><span class="td-dot" title="Week 10 vs GB: 0 TD"></span><span class="td-dot" title="Week 9 vs BUF: 0 TD"></span><span class="td-dot y" title="Week 8 vs DET: 1 TD">1</span><span class="td-dot" title="Week 7 vs IND: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.2 RZ</strong><div class="dim small">0.6 inside 10</div></td>
+        <td class="num hide-sm"><strong>8.1 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">1.00</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/MIN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Aaron Jones</strong> <span class="dim">RB, Vikings</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>34%</strong> <span class="dim small">+190</span><span class="td-bar"><span style="width:43%"></span></span></td>
+        <td class="num hide-sm">+180</td>
+        <td class="num">4<div class="dim small">scored in 4 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 11 vs SF: 1 TD">1</span><span class="td-dot y" title="Week 10 vs GB: 1 TD">1</span><span class="td-dot" title="Week 9 vs BUF: 0 TD"></span><span class="td-dot" title="Week 8 vs DET: 0 TD"></span><span class="td-dot" title="Week 7 vs IND: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>2.2 RZ</strong><div class="dim small">0.8 inside 10</div></td>
+        <td class="num hide-sm"><strong>15.8 / g</strong><div class="dim small">13.4 car &middot; 2.4 tgt</div></td>
+        <td class="num hide-sm">1.30</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ATL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Drake London</strong> <span class="dim">WR, Falcons</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>28%</strong> <span class="dim small">+250</span><span class="td-bar"><span style="width:36%"></span></span></td>
+        <td class="num hide-sm">+220</td>
+        <td class="num">1<div class="dim small">scored in 1 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 10 vs KC: 0 TD"></span><span class="td-dot" title="Week 9 vs CIN: 0 TD"></span><span class="td-dot" title="Week 8 vs TB: 0 TD"></span><span class="td-dot y" title="Week 7 vs SF: 1 TD">1</span><span class="td-dot" title="Week 6 vs CHI: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>0.6 RZ</strong><div class="dim small">0.2 inside 10</div></td>
+        <td class="num hide-sm"><strong>7.9 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.60</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/MIN.png" alt="" width="24" height="24" loading="lazy"><div><strong>T.J. Hockenson</strong> <span class="dim">TE, Vikings</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>25%</strong> <span class="dim small">+300</span><span class="td-bar"><span style="width:31%"></span></span></td>
+        <td class="num hide-sm">+185</td>
+        <td class="num">3<div class="dim small">scored in 3 of 9</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 11 vs SF: 0 TD"></span><span class="td-dot" title="Week 9 vs BUF: 0 TD"></span><span class="td-dot y" title="Week 8 vs DET: 1 TD">1</span><span class="td-dot y" title="Week 7 vs IND: 1 TD">1</span><span class="td-dot" title="Week 5 vs NO: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.0 RZ</strong><div class="dim small">0.4 inside 10</div></td>
+        <td class="num hide-sm"><strong>5.7 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.40</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/MIN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jordan Mason</strong> <span class="dim">RB, Vikings</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>22%</strong> <span class="dim small">+350</span><span class="td-bar"><span style="width:28%"></span></span></td>
+        <td class="num hide-sm">+205</td>
+        <td class="num">1<div class="dim small">scored in 1 of 6</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 11 vs SF: 0 TD"></span><span class="td-dot" title="Week 10 vs GB: 0 TD"></span><span class="td-dot" title="Week 9 vs BUF: 0 TD"></span><span class="td-dot" title="Week 8 vs DET: 0 TD"></span><span class="td-dot" title="Week 7 vs IND: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.3 RZ</strong><div class="dim small">0.5 inside 10</div></td>
+        <td class="num hide-sm"><strong>13 / g</strong><div class="dim small">11.8 car &middot; 1.2 tgt</div></td>
+        <td class="num hide-sm">1.30</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ATL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Kyle Pitts</strong> <span class="dim">TE, Falcons</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>20%</strong> <span class="dim small">+405</span><span class="td-bar"><span style="width:25%"></span></span></td>
+        <td class="num hide-sm">+380</td>
+        <td class="num">4<div class="dim small">scored in 3 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 10 vs KC: 0 TD"></span><span class="td-dot" title="Week 9 vs CIN: 0 TD"></span><span class="td-dot" title="Week 8 vs TB: 0 TD"></span><span class="td-dot y" title="Week 7 vs SF: 1 TD">1</span><span class="td-dot y" title="Week 6 vs CHI: 2 TD">2</span></span></td>
+        <td class="num hide-sm"><strong>0.8 RZ</strong><div class="dim small">0.4 inside 10</div></td>
+        <td class="num hide-sm"><strong>4.2 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.30</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/MIN.png" alt="" width="24" height="24" loading="lazy"><div><strong>Tai Felton</strong> <span class="dim">WR, Vikings</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>17%</strong> <span class="dim small">+485</span><span class="td-bar"><span style="width:21%"></span></span></td>
+        <td class="num hide-sm">+430</td>
+        <td class="num">0<div class="dim small">scored in 0 of 6</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 11 vs SF: 0 TD"></span><span class="td-dot" title="Week 10 vs GB: 0 TD"></span><span class="td-dot" title="Week 7 vs IND: 0 TD"></span><span class="td-dot" title="Week 5 vs NO: 0 TD"></span><span class="td-dot" title="Week 4 vs MIA: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>0.3 RZ</strong><div class="dim small">0.0 inside 10</div></td>
+        <td class="num hide-sm"><strong>4 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">1.00</td>
+      </tr></tbody>
+      </table></div></div>
+    </section>
 
   
 
@@ -374,12 +640,6 @@ table.bx tr:last-child td{border-bottom:0}
       <td><b>5</b></td></tr></tbody></table></div>
 
   
-  <h2 class="sec">Why Leo has the Vikings at 61%</h2>
-  <p class="sub">What moved Falcons at Vikings away from a coin flip.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7"><li><b>Home field:</b> Vikings at home. Adds about 5% to the Vikings' win chance.</li><li><b>Quarterback:</b> Kirk Cousins rates ahead of Michael Penix Jr. in Leo&#39;s model. Adds about 9% to the Vikings' win chance.</li><li><b>Offense:</b> The Falcons offense rates ahead of the Vikings offense in Leo&#39;s model. Adds about 10% to the Falcons' win chance.</li><li><b>Defense:</b> The Vikings defense rates ahead of the Falcons defense in Leo&#39;s model. Adds about 8% to the Vikings' win chance.</li><li><b>Who is out:</b> Falcons: WR Jahan Dotson and WR Zachariah Branch; Vikings: WR Jordan Addison.</li></ul>
-  <p class="dim" style="margin:8px 0 0">As of Nov 29, 12:48 PM ET. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>
-
-  
   <div class="nfl-signup" id="free-card">
     <div><b>Falcons at Vikings &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
@@ -421,21 +681,21 @@ table.bx tr:last-child td{border-bottom:0}
 
   
   <h2 class="sec" id="referee">Falcons vs Vikings head referee</h2>
-  <p class="sub">Assigned official: <a href="/nfl/referees/shawn-smith/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Shawn Smith</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Home lean (Vikings)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
+  <p class="sub">Assigned official: <a href="/nfl/referees/shawn-smith/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Shawn Smith</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Ref favors Home team (Vikings)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
   <div class="mkt" style="margin:8px 0 0">
     <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">34-21-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">61.8% &middot; +9.91u</span></div>
     <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">31-26</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">54.4% &middot; +1.62u</span></div>
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">32-25</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">56.1% over &middot; 57 games</span></div>
     <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">43-28-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">60.6% &middot; 73 games</span></div>
   </div>
-  <p class="sub" style="margin-top:8px">Referee tailwind for Vikings: Shawn Smith&#39;s 4-season rolling true-home ATS (43-28-2, 60.6%) aligns with Leo&#39;s Vikings side.</p>
+  <p class="sub" style="margin-top:8px">Ref favors Home team (Vikings): Shawn Smith&#39;s 4-season rolling true-home ATS (43-28-2, 60.6%) aligns with Leo&#39;s Vikings side.</p>
 
   
 
   
   <h2 class="sec" id="ratings">Falcons vs Vikings ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
-
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>defense</b>, where the Vikings lead 70 to 45 (+25 pts on Leo&rsquo;s 0&ndash;100 scale). Vikings hold the overall edge (53 vs 44).</p>
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/ATL.png" alt=""><b>ATL</b></span>
@@ -475,22 +735,8 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <h2 class="sec">Falcons vs Vikings turnovers</h2>
-  <table class="vs">
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/ATL.png" alt="">ATL</span></th>
-    <th class="vsband">Per game</th>
-    <th><span class="vst vsr">MIN<img src="/img/nfl/MIN.png" alt=""></span></th></tr>
-    <tr><td class="">1.30</td><th>INT thrown</th><td class="lead">0.70</td></tr>
-    <tr><td class="">0.30</td><th>INT caught</th><td class="lead">1.00</td></tr>
-    <tr><td class="">0.40</td><th>Fumbles lost</th><td class="">0.40</td></tr>
-    <tr><td class="lead">1.00</td><th>Fumbles forced</th><td class="">0.70</td></tr>
-    <tr><td class="">1.30</td><th>Takeaways</th><td class="lead">1.70</td></tr>
-    <tr><td class="">1.70</td><th>Giveaways</th><td class="lead">1.10</td></tr>
-    <tr><td class="">-0.4</td><th>Turnover margin</th><td class="lead">+0.6</td></tr>
-  </table>
-
   <h2 class="sec">Falcons vs Vikings efficiency</h2>
+  <p class="takeaway"><b>Efficiency takeaway:</b> The Vikings hold the cleaner passing efficiency (-0.091 vs -0.107 EPA/dropback), while the Vikings have been tougher per snap defensively (-0.068 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/ATL.png" alt="">ATL</span></th>
@@ -512,7 +758,24 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">0.8%</td><th>Def INT%</th><td class="lead">1.4%</td></tr>
   </table>
 
+  <h2 class="sec">Falcons vs Vikings turnovers</h2>
+  <p class="takeaway"><b>Turnover swing factor:</b> The Vikings own a <b>+0.6/g</b> turnover margin (1.70 takeaways vs 1.10 giveaways) compared to the Falcons at -0.4/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
+  <table class="vs">
+    <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/ATL.png" alt="">ATL</span></th>
+    <th class="vsband">Per game</th>
+    <th><span class="vst vsr">MIN<img src="/img/nfl/MIN.png" alt=""></span></th></tr>
+    <tr><td class="">1.30</td><th>INT thrown</th><td class="lead">0.70</td></tr>
+    <tr><td class="">0.30</td><th>INT caught</th><td class="lead">1.00</td></tr>
+    <tr><td class="">0.40</td><th>Fumbles lost</th><td class="">0.40</td></tr>
+    <tr><td class="lead">1.00</td><th>Fumbles forced</th><td class="">0.70</td></tr>
+    <tr><td class="">1.30</td><th>Takeaways</th><td class="lead">1.70</td></tr>
+    <tr><td class="">1.70</td><th>Giveaways</th><td class="lead">1.10</td></tr>
+    <tr><td class="">-0.4</td><th>Turnover margin</th><td class="lead">+0.6</td></tr>
+  </table>
+
   <h2 class="sec" id="stats">Falcons vs Vikings stats</h2>
+  <p class="takeaway"><b>Yardage profile:</b> The Falcons move the ball at a higher volume (339 vs 295 total yds/g), while the Vikings surrender fewer total yards (308 vs 371 yds/g).</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/ATL.png" alt="">ATL</span></th>
@@ -522,9 +785,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">205.2</td><th>Pass yards/g</th><td class="">190.8</td></tr>
     <tr><td class="lead">133.5</td><th>Rush yards/g</th><td class="">104.6</td></tr>
     <tr><td class="lead">11</td><th>Passing TD</th><td class="">10</td></tr>
-    <tr><td class="lead">13</td><th>Interceptions thrown</th><td class="">7</td></tr>
-    <tr><td class="lead">251.9</td><th>Pass yards allowed/g</th><td class="">197.8</td></tr>
-    <tr><td class="lead">119.1</td><th>Rush yards allowed/g</th><td class="">109.7</td></tr>
+    <tr><td class="">13</td><th>Interceptions thrown</th><td class="lead">7</td></tr>
+    <tr><td class="">251.9</td><th>Pass yards allowed/g</th><td class="lead">197.8</td></tr>
+    <tr><td class="">119.1</td><th>Rush yards allowed/g</th><td class="lead">109.7</td></tr>
     <tr><td class="">3</td><th>Interceptions forced</th><td class="lead">10</td></tr>
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/ATL.png" alt="">ATL</span></th>
@@ -533,9 +796,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">217.8</td><th>Pass yards/g</th><td class="">188.7</td></tr>
     <tr><td class="lead">125.8</td><th>Rush yards/g</th><td class="">108.3</td></tr>
     <tr><td class="lead">19</td><th>Passing TD</th><td class="">18</td></tr>
-    <tr><td class="">8</td><th>Interceptions thrown</th><td class="lead">21</td></tr>
-    <tr><td class="lead">221.9</td><th>Pass yards allowed/g</th><td class="">177.7</td></tr>
-    <tr><td class="lead">126.2</td><th>Rush yards allowed/g</th><td class="">124.1</td></tr>
+    <tr><td class="lead">8</td><th>Interceptions thrown</th><td class="">21</td></tr>
+    <tr><td class="">221.9</td><th>Pass yards allowed/g</th><td class="lead">177.7</td></tr>
+    <tr><td class="">126.2</td><th>Rush yards allowed/g</th><td class="lead">124.1</td></tr>
   </table>
 
   <h2 class="sec" id="leaders">Falcons &amp; Vikings 2026 leaders</h2>
@@ -655,43 +918,6 @@ table.bx tr:last-child td{border-bottom:0}
     <td>29.2</td><td>3</td></tr></tbody></table></div>
     </div>
   </div></div>
-
-  
-  <h2 class="sec" id="h2h">Falcons vs Vikings head to head</h2>
-  <p class="sub">Falcons and Vikings since 2016, playoffs included: <b>Vikings lead 4-2</b>, 6 games.</p>
-  <p class="sub" style="margin:6px 0 0"><a href="/nfl/matchups/falcons-vs-vikings/">Every Falcons vs Vikings game Leo has read &rarr;</a></p>
-  <p class="sub" style="margin-top:8px">The last 5 meetings:</p><ul class="h2h"><li><span class="mut">Sep 14, 2025</span> Falcons beat the Vikings 22-6 on the road</li><li><span class="mut">Dec 8, 2024</span> Vikings beat the Falcons 42-21 at home</li><li><span class="mut">Nov 5, 2023</span> Vikings beat the Falcons 31-28 on the road</li><li><span class="mut">Oct 18, 2020</span> Falcons beat the Vikings 40-23 on the road</li><li><span class="mut">Sep 8, 2019</span> Vikings beat the Falcons 28-12 at home</li></ul>
-  <h2 class="sec" id="rest">Falcons and Vikings rest</h2>
-  <div class="grid2"><div class="restbox"><b>Atlanta Falcons</b><p><b>14 days since the last game.</b> Coming off the bye.</p><p class="mut">Last game: vs Chiefs, Week 10, lost 35-13. Next: vs Lions, Dec 6, 2026.</p></div><div class="restbox"><b>Minnesota Vikings</b><p><b>7 days since the last game.</b></p><p class="mut">Last game: at 49ers, Week 11, lost 35-10. Next: vs Panthers, Dec 6, 2026.</p></div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>
-
-  
-  <h2 class="sec" id="touchdowns">Falcons vs Vikings anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week 12 TD board &rarr;</a></p>
-  <div class="top2">Most likely: <b>Bijan Robinson</b> (ATL, 46%) &middot; <b>Justin Jefferson</b> (MIN, 39%)</div>
-  <div class="tdgrid"><div class="tdcard"><div class="td-head"><img src="/img/nfl/ATL.png" alt=""><b>ATL</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Bijan Robinson</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">46%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">Drake London</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">28%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Kyle Pitts</span>
-        <span class="tdp">TE1</span>
-        <span class="tdc">20%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div><div class="tdcard"><div class="td-head"><img src="/img/nfl/MIN.png" alt=""><b>MIN</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Justin Jefferson</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">39%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Aaron Jones</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">34%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">T.J. Hockenson</span>
-        <span class="tdp">TE1</span>
-        <span class="tdc">25%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li></ol></div></div>
 
   
   <section class="final">

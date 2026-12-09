@@ -88,18 +88,26 @@ function refTag(g) {
   return name;
 }
 
+function refFavorSide(g) {
+  const lean = String((g && g.ref_lean) || "").toLowerCase();
+  if (lean === "home") return { full: "Ref favors Home team", short: "Ref favors Home" };
+  if (lean === "away") return { full: "Ref favors Away team", short: "Ref favors Away" };
+  return { full: "Ref neutral", short: "ref neutral" };
+}
+
 function calls(g) {
   const away = g.away, home = g.home;
   const prob = num(g.model_prob), price = num(g.price);
   const margin = num(g.exp_margin != null && g.exp_margin !== "" ? g.exp_margin : g.proj_spread);
   const sLine = num(g.spread_line), proj = num(g.proj_total), tLine = num(g.total_line);
   const out = {};
+  const rf = refFavorSide(g);
 
   // ---- moneyline ----------------------------------------------------------
   const mlRef = refAlignment(g, g.pick);
   const mlMin = mlRef === "tailwind" ? RULES.REF_ML_TAILWIND_PROB : RULES.ML_MIN_PROB;
   if (prob == null || !g.pick) out.ml = { call: null, pass: "No read yet" };
-  else if (mlRef === "headwind") out.ml = { call: null, team: g.pick, prob, price, ref_alignment: "headwind", pass: `${g.pick} ${Math.round(prob * 100)}%, blocked by referee headwind (${refTag(g)})`, short: "ref headwind" };
+  else if (mlRef === "headwind") out.ml = { call: null, team: g.pick, prob, price, ref_alignment: "headwind", pass: `${g.pick} ${Math.round(prob * 100)}%, blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
   else if (!(prob > mlMin)) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100) >= Math.round(mlMin * 100) ? (prob * 100).toFixed(1) : Math.round(prob * 100)}%, under ${Math.round(mlMin * 100)}%`, short: `under ${Math.round(mlMin * 100)}%` };
   else if (price == null) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100)}%, no price yet`, short: "no price yet" };
   else if (price <= RULES.ML_PRICE_LIMIT) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${am(price)}, too expensive (limit -230)`, short: `${g.pick} ${am(price)}, past -230` };
@@ -114,12 +122,12 @@ function calls(g) {
     if (lst === "locked" && lSide && lLine != null) {
       const spRef = refAlignment(g, lSide);
       if (spRef === "headwind")
-        out.spread = { call: null, gap: gapNow, ref_alignment: "headwind", pass: `Tuesday's spread call blocked by referee headwind (${refTag(g)})`, short: "ref headwind" };
+        out.spread = { call: null, gap: gapNow, ref_alignment: "headwind", pass: `Tuesday's spread call blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
       else
         out.spread = { call: lSide, gap: gapNow, line: teamLine(lSide, home, lLine), lineValue: lLine, locked: true, lockedAt: g.spread_lock_at || null, ref_alignment: spRef,
           label: `${lSide} ${teamLine(lSide, home, lLine)}` };
     }
-    else if (lst === "removed") out.spread = { call: null, gap: gapNow, pass: `Tuesday's spread call removed before kickoff: ${g.spread_lock_reason || "injury change"}`, short: /referee/i.test(g.spread_lock_reason || "") ? "ref headwind" : "removed before kickoff" };
+    else if (lst === "removed") out.spread = { call: null, gap: gapNow, pass: `Tuesday's spread call removed before kickoff: ${g.spread_lock_reason || "injury change"}`, short: /referee|ref favors/i.test(g.spread_lock_reason || "") ? rf.short : "removed before kickoff" };
     else if (lst === "none") out.spread = { call: null, gap: gapNow, pass: `No spread call from Tuesday's read: ${g.spread_lock_reason || "no edge"}`, short: g.spread_lock_reason || "no Tuesday call" };
     else out.spread = { call: null, gap: margin != null && sLine != null ? r1(margin - sLine) : null, pass: "The spread call is made from Tuesday's read", short: "call comes Tuesday" };
   }
@@ -134,7 +142,7 @@ function calls(g) {
       const aside = gap > 0 ? home : gap < 0 ? away : (g.pick || (margin >= 0 ? home : away));
       const spRef = refAlignment(g, aside);
       if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX) out.spread = { call: null, gap: r1(gap), pass: `Leo ${r1(Math.abs(gap))} points off the line; spread calls need Leo within ${RULES.SPREAD_AGREE_MAX} point of it`, short: "too far from the line" };
-      else if (spRef === "headwind") out.spread = { call: null, gap: r1(gap), ref_alignment: "headwind", pass: `${aside} blocked by referee headwind (${refTag(g)})`, short: "ref headwind" };
+      else if (spRef === "headwind") out.spread = { call: null, gap: r1(gap), ref_alignment: "headwind", pass: `${aside} blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
       else out.spread = { call: aside, gap: r1(gap), line: teamLine(aside, home, sLine), ref_alignment: spRef, label: `${aside} ${teamLine(aside, home, sLine)}` };
     }
     else if (v2) {

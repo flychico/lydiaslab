@@ -221,6 +221,57 @@ table.bx tr:last-child td{border-bottom:0}
 .sp-other:hover{border-color:#C9A84C}
 .sp-other b{display:block;font-size:.86rem;color:var(--text)}
 .sp-other span{display:block;font-size:.76rem;color:var(--text-dim);margin-top:2px}
+/* Indisputable Decision Case Card */
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:22px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;margin:5px 0 6px;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-item p b{color:var(--text)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.takeaway{margin:0 0 12px;padding:10px 14px;background:var(--bg-elev);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:10px;font-size:.89rem;line-height:1.52;color:var(--text)}
+/* Aligned Anytime Touchdowns Table (matches /nfl/anytime-touchdowns/) */
+.td-board-sec{margin:28px 0 10px}
+.td-sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.td-board-cta{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#1A2535;color:#F5F0E8!important;font-size:.8rem;font-weight:800;text-decoration:none!important;border:1.5px solid #C9A84C;white-space:nowrap}
+.td-board-cta:hover{background:#C9A84C;color:#1A2535!important}
+.td-board-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.td-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.td-table th,.td-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.td-table th{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
+.td-table tbody tr:last-child td{border-bottom:0}
+.td-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.td-table .small{font-size:.74rem;line-height:1.3}
+.td-pl{display:flex;gap:8px;align-items:center}
+.td-pl .td-logo{width:24px;height:24px;object-fit:contain;flex:none}
+.td-bar{display:block;height:4px;border-radius:2px;background:var(--border);margin-top:5px;min-width:56px;overflow:hidden}
+.td-bar span{display:block;height:100%;background:#C9A84C}
+.td-dots{display:inline-flex;gap:3px}
+.td-dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:#1A2535}
+.td-dot.y{background:#C9A84C;border-color:#C9A84C;color:#1A2535}
+.td-res{font-size:.64rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
+.td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
+@media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/#article","headline":"Seahawks vs 49ers Prediction, Odds, Props & Touchdown Scorers, Week 12 2026","description":"Leo gives the 49ers a 66% chance against the Seahawks (Nov 29, 2026) — Sam Darnold vs. Mac Jones. Projected total 44.1, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/#event"},"dateModified":"2026-11-29T21:15:03.417Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/#event","name":"Seattle Seahawks at San Francisco 49ers","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/","homeTeam":{"@type":"SportsTeam","name":"San Francisco 49ers"},"awayTeam":{"@type":"SportsTeam","name":"Seattle Seahawks"},"competitor":[{"@type":"SportsTeam","name":"Seattle Seahawks"},{"@type":"SportsTeam","name":"San Francisco 49ers"}],"startDate":"2026-11-29T21:25:00Z","location":{"@type":"Place","name":"Levi's Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Seattle Seahawks at San Francisco 49ers","item":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/49ers-vs-seahawks/#faq","mainEntity":[{"@type":"Question","name":"Who won Seahawks vs 49ers?","acceptedAnswer":{"@type":"Answer","text":"49ers won 20-17 (pregame Leo: 49ers 66%)."}},{"@type":"Question","name":"What is the Seahawks vs 49ers spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Seahawks -1.5. Leo projection: 49ers by 6."}},{"@type":"Question","name":"What is the Seahawks vs 49ers over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 40.5. Leo projection: 44.1."}},{"@type":"Question","name":"Who are the starting QBs for Seahawks vs 49ers?","acceptedAnswer":{"@type":"Answer","text":"Seahawks: Sam Darnold. 49ers: Mac Jones."}},{"@type":"Question","name":"Who is out for Seahawks vs 49ers?","acceptedAnswer":{"@type":"Answer","text":"Seahawks: Abraham Lucas (T), Quenton Nelson (G), Jarran Reed (DT). 49ers: Brock Purdy (QB), Jordan Watkins (WR)."}},{"@type":"Question","name":"Top anytime TD scorers in Seahawks vs 49ers?","acceptedAnswer":{"@type":"Answer","text":"Christian McCaffrey (49ers, 67%) and Jaxon Smith-Njigba (Seahawks, 47%)."}},{"@type":"Question","name":"What is the Seahawks vs 49ers series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Seahawks 13, 49ers 10. Last: Oct 11, 2026, 49ers 32-29."}},{"@type":"Question","name":"Who is the referee for Seahawks vs 49ers?","acceptedAnswer":{"@type":"Answer","text":"Carl Cheffers is the head referee for Seahawks at 49ers. Since 2023 (58 true-home games), home teams are 35-21-2 ATS (62.5%) and 37-21 ML (63.8%) under Carl Cheffers."}},{"@type":"Question","name":"When is Seahawks vs 49ers?","acceptedAnswer":{"@type":"Answer","text":"Sunday, November 29, 4:25 PM ET at Levi's Stadium (Week 12)."}}]}]}</script>
 </head>
@@ -245,7 +296,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">40.5</span></div>
   </section>
   <h1 class="mh-title">Seattle Seahawks at San Francisco 49ers<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 12 Prediction, Odds &amp; Props · Sam Darnold vs. Mac Jones</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 29, 4:15 PM ET &middot; 11 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 29, 4:15 PM ET &middot; 13 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-12/">Week 12 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Seahawks vs 49ers</p>
@@ -299,7 +350,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Touchdowns</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -311,6 +362,221 @@ table.bx tr:last-child td{border-bottom:0}
   <h2 class="sec" style="margin-top:0">What happened</h2>
   <p style="margin:0">Final: 49ers 20, Seahawks 17. Leo gave the San Francisco 49ers a 66% chance, so the winner read was right. The Seahawks and 49ers combined for 37 points against Leo&#39;s 44.1 and the posted 40.5. Leo&#39;s calls: moneyline 49ers -102 right. Touchdowns: Cooper Kupp, Jaxon Smith-Njigba, Christian McCaffrey and George Kittle.</p><p style="margin:10px 0 0">No miss for Leo in this game. <a href="/nfl/results/">Leo&rsquo;s record</a></p>
 </section>
+
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h">Why Leo has the 49ers at 66% (by 6)</h2>
+      <p class="case-sub">Every factor that moved Seahawks at 49ers away from a 50/50 coin flip, backed by the underlying efficiency numbers.</p>
+      <div class="case-cons split"><b>2 of 3 Models Back 49ers</b><span>Leo 66% &middot; Efficiency 49ers 69% &middot; Elo Seahawks 57% &middot; Ensemble 49ers 60%</span></div>
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill fav">+5% 49ers</span></div><p><b>Mac Jones</b> (Leo QB <b>62</b>) vs <b>Sam Darnold</b> (Leo QB <b>53</b>). 49ers passing averages <b>+0.270 EPA/dropback</b> (+6.0 CPOE, 4.6% sack rate taken) vs Seahawks at <b>+0.070 EPA/dropback</b> (+1.3 CPOE, 6.4% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill fav">+14% 49ers</span></div><p>49ers offense rates <b>75/100</b> vs Seahawks at <b>48/100</b>. Scoring pace: 49ers average <b>31.6 PPG</b> (402 yds/g) compared to Seahawks at <b>22.3 PPG</b> (348 yds/g). On the ground and on big plays: 49ers post <b>+0.061 rush EPA/car</b> (6.5% explosive) vs Seahawks at <b>-0.080</b> (5.8%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill dog">+7% Seahawks</span></div><p>49ers defense rates <b>47/100</b> vs Seahawks at <b>71/100</b>. 49ers allow <b>20.6 PPG</b> (320 yds/g) while Seahawks allow <b>17.5 PPG</b> (253 yds/g). Per play allowed: 49ers sit at <b>+0.017 Def EPA</b> (5.25 yds/play) vs Seahawks at <b>-0.079</b> (4.5 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill fav">+4% 49ers</span></div><p><b>49ers</b> play at Levi&#39;s Stadium in a division matchup. Key absences: <b>49ers: QB Brock Purdy and WR Jordan Watkins</b>.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Seahawks Path)</div><ul><li><b>Pass-rush disruption:</b> Seahawks generate sacks on <b>4.5%</b> of dropbacks compared to 49ers at 2.5%.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Call Verdict:</b> <b>Moneyline:</b> Official Call on 49ers -102. &middot; <b>Spread:</b> No call (Tuesday&#39;s spread call removed before kickoff: SF starting quarterback changed (Brock Purdy to Mac Jones)). &middot; <b>Total:</b> Leo 44.1 vs 40.5 line (information only).</div>
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Nov 29, 4:15 PM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+  </section>
+
+  
+  <section class="h2h-card" id="h2h" aria-label="Seahawks vs 49ers head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; Since 2016 (Playoffs Included)</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="/img/nfl/SEA.png" alt="" width="44" height="44" loading="lazy"><span><b>Seahawks</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>13 &ndash; 10</strong><span>Seahawks lead 13-10 &middot; 23 meetings</span></div>
+        <div class="h2h-tm right"><span><b>49ers</b><small>Home</small></span><img src="/img/nfl/SF.png" alt="" width="44" height="44" loading="lazy"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:57%"></i><i class="h" style="width:43%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>49ers 32-29 (Oct 11, 2026)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>38.2 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 1-4 in last 5</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Road teams have owned this matchup lately (4-1 across the last 5 meetings). The last 5 meetings averaged 38.2 combined points, below this game&#39;s 40.5 market total (Leo projects 44.1), with an average margin of 11 points. As division rivals meeting twice a year, familiarity tends to tighten margins.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Oct 11, 2026</td>
+    <td class="h2h-res"><img src="/img/nfl/SF.png" alt="" width="20" height="20" loading="lazy"><b>49ers</b> def. Seahawks</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">32-29</span></td>
+    <td class="h2h-loc hide-sm">Road win at Seahawks</td>
+    <td class="h2h-num hide-sm">+3</td>
+    <td class="h2h-num">61</td>
+  </tr><tr>
+    <td class="h2h-dt">Jan 17, 2026</td>
+    <td class="h2h-res"><img src="/img/nfl/SEA.png" alt="" width="20" height="20" loading="lazy"><b>Seahawks</b> def. 49ers <span class="h2h-tag">Divisional round</span></td>
+    <td class="h2h-sc"><span class="h2h-score-pill">41-6</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+35</td>
+    <td class="h2h-num">47</td>
+  </tr><tr>
+    <td class="h2h-dt">Jan 3, 2026</td>
+    <td class="h2h-res"><img src="/img/nfl/SEA.png" alt="" width="20" height="20" loading="lazy"><b>Seahawks</b> def. 49ers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">13-3</span></td>
+    <td class="h2h-loc hide-sm">Road win at 49ers</td>
+    <td class="h2h-num hide-sm">+10</td>
+    <td class="h2h-num">16</td>
+  </tr><tr>
+    <td class="h2h-dt">Sep 7, 2025</td>
+    <td class="h2h-res"><img src="/img/nfl/SF.png" alt="" width="20" height="20" loading="lazy"><b>49ers</b> def. Seahawks</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">17-13</span></td>
+    <td class="h2h-loc hide-sm">Road win at Seahawks</td>
+    <td class="h2h-num hide-sm">+4</td>
+    <td class="h2h-num">30</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 17, 2024</td>
+    <td class="h2h-res"><img src="/img/nfl/SEA.png" alt="" width="20" height="20" loading="lazy"><b>Seahawks</b> def. 49ers</td>
+    <td class="h2h-sc"><span class="h2h-score-pill">20-17</span></td>
+    <td class="h2h-loc hide-sm">Road win at 49ers</td>
+    <td class="h2h-num hide-sm">+3</td>
+    <td class="h2h-num">37</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Seahawks rest edge (+7 days)</span></div>
+        <div class="grid2"><div class="restbox"><div class="rest-tm"><img src="/img/nfl/SEA.png" alt="" width="22" height="22" loading="lazy"><b>Seattle Seahawks</b></div><p><b>14 days since last game.</b> Coming off the bye.</p><p class="mut">Last: at Raiders, Week 10, won 21-13. Next: vs Cowboys, Dec 7, 2026.</p></div><div class="restbox"><div class="rest-tm"><img src="/img/nfl/SF.png" alt="" width="22" height="22" loading="lazy"><b>San Francisco 49ers</b></div><p><b>7 days since last game.</b></p><p class="mut">Last: vs Vikings, Week 11, won 35-10. Next: at Giants, Dec 6, 2026.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:26px 0 10px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--accent2)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .rest-tm{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+  .rest-tm img{width:22px;height:22px;object-fit:contain}
+  .restbox p{margin:4px 0 0;font-size:.86rem;line-height:1.45}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
+
+  
+    <section class="td-board-sec" id="touchdowns">
+      <div class="td-sec-hdr">
+        <div>
+          <h2 class="sec" style="margin:0">Seahawks vs 49ers anytime touchdown odds</h2>
+          <p class="sub" style="margin:4px 0 0">Aligned with <a href="/nfl/anytime-touchdowns/">Leo&rsquo;s Week 12 Anytime Touchdowns board</a>.</p>
+        </div>
+        <a class="td-board-cta" href="/nfl/anytime-touchdowns/">Full Week 12 TD Board &amp; EV Calc &rarr;</a>
+      </div>
+      <p class="takeaway" style="margin:10px 0 12px"><b>Christian McCaffrey</b> (49ers RB) leads the board at <b>67%</b> (fair -205) after scoring 14 TDs in 10 games on 4.0 red-zone touches/g (2.1 inside the 10). <b>Jaxon Smith-Njigba</b> (Seahawks, 47%) ranks second.</p>
+      <div class="td-board-card"><div class="table-wrap"><table class="td-table">
+        <thead><tr><th>Player</th><th class="num">Leo chance</th><th class="num hide-sm">Market</th><th class="num">Season TDs</th><th class="hide-sm">Last 5</th><th class="num hide-sm">Red zone / g</th><th class="num hide-sm">Touches / g</th><th class="num hide-sm">Opp. allows</th></tr></thead>
+        <tbody><tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SF.png" alt="" width="24" height="24" loading="lazy"><div><strong>Christian McCaffrey</strong> <span class="dim">RB, 49ers</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>67%</strong> <span class="dim small">-205</span><span class="td-bar"><span style="width:84%"></span></span></td>
+        <td class="num hide-sm">-125</td>
+        <td class="num">14<div class="dim small">scored in 9 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 11 vs MIN: 1 TD">1</span><span class="td-dot y" title="Week 10 vs DAL: 3 TD">3</span><span class="td-dot y" title="Week 9 vs LV: 2 TD">2</span><span class="td-dot y" title="Week 7 vs ATL: 1 TD">1</span><span class="td-dot y" title="Week 6 vs WAS: 2 TD">2</span></span></td>
+        <td class="num hide-sm"><strong>4.0 RZ</strong><div class="dim small">2.1 inside 10</div></td>
+        <td class="num hide-sm"><strong>17.9 / g</strong><div class="dim small">12.7 car &middot; 5.2 tgt</div></td>
+        <td class="num hide-sm">0.90</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>Jaxon Smith-Njigba</strong> <span class="dim">WR, Seahawks</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>47%</strong> <span class="dim small">+115</span><span class="td-bar"><span style="width:59%"></span></span></td>
+        <td class="num hide-sm">+115</td>
+        <td class="num">10<div class="dim small">scored in 7 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 10 vs LV: 1 TD">1</span><span class="td-dot" title="Week 9 vs ARI: 0 TD"></span><span class="td-dot y" title="Week 8 vs CHI: 1 TD">1</span><span class="td-dot y" title="Week 7 vs KC: 1 TD">1</span><span class="td-dot" title="Week 6 vs DEN: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.3 RZ</strong><div class="dim small">0.7 inside 10</div></td>
+        <td class="num hide-sm"><strong>10.9 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">1.10</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>Emanuel Wilson</strong> <span class="dim">RB, Seahawks</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>36%</strong> <span class="dim small">+175</span><span class="td-bar"><span style="width:45%"></span></span></td>
+        <td class="num hide-sm">+1900</td>
+        <td class="num">4<div class="dim small">scored in 3 of 7</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 7 vs KC: 1 TD">1</span><span class="td-dot" title="Week 6 vs DEN: 0 TD"></span><span class="td-dot y" title="Week 5 vs SF: 1 TD">1</span><span class="td-dot y" title="Week 4 vs LAC: 2 TD">2</span><span class="td-dot" title="Week 3 vs WAS: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>2.6 RZ</strong><div class="dim small">1.7 inside 10</div></td>
+        <td class="num hide-sm"><strong>17.2 / g</strong><div class="dim small">15.9 car &middot; 1.3 tgt</div></td>
+        <td class="num hide-sm">0.50</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SF.png" alt="" width="24" height="24" loading="lazy"><div><strong>George Kittle</strong> <span class="dim">TE, 49ers</span> <span class="td-res w">Scored</span></div></div></td>
+        <td class="num"><strong>36%</strong> <span class="dim small">+175</span><span class="td-bar"><span style="width:45%"></span></span></td>
+        <td class="num hide-sm">+270</td>
+        <td class="num">7<div class="dim small">scored in 5 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 11 vs MIN: 2 TD">2</span><span class="td-dot" title="Week 10 vs DAL: 0 TD"></span><span class="td-dot" title="Week 9 vs LV: 0 TD"></span><span class="td-dot" title="Week 7 vs ATL: 0 TD"></span><span class="td-dot y" title="Week 6 vs WAS: 1 TD">1</span></span></td>
+        <td class="num hide-sm"><strong>1.4 RZ</strong><div class="dim small">0.8 inside 10</div></td>
+        <td class="num hide-sm"><strong>6.5 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.20</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SF.png" alt="" width="24" height="24" loading="lazy"><div><strong>Keenan Allen</strong> <span class="dim">WR, 49ers</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>33%</strong> <span class="dim small">+200</span><span class="td-bar"><span style="width:42%"></span></span></td>
+        <td class="num hide-sm">+550</td>
+        <td class="num">1<div class="dim small">scored in 1 of 10</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 11 vs MIN: 0 TD"></span><span class="td-dot" title="Week 10 vs DAL: 0 TD"></span><span class="td-dot" title="Week 9 vs DAL: 0 TD"></span><span class="td-dot" title="Week 8 vs JAX: 0 TD"></span><span class="td-dot" title="Week 7 vs MIN: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>0.5 RZ</strong><div class="dim small">0.5 inside 10</div></td>
+        <td class="num hide-sm"><strong>6.9 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.50</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SF.png" alt="" width="24" height="24" loading="lazy"><div><strong>Mike Evans</strong> <span class="dim">WR, 49ers</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>33%</strong> <span class="dim small">+205</span><span class="td-bar"><span style="width:41%"></span></span></td>
+        <td class="num hide-sm">+280</td>
+        <td class="num">4<div class="dim small">scored in 4 of 7</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 11 vs MIN: 1 TD">1</span><span class="td-dot" title="Week 6 vs WAS: 0 TD"></span><span class="td-dot y" title="Week 5 vs SEA: 1 TD">1</span><span class="td-dot" title="Week 4 vs DEN: 0 TD"></span><span class="td-dot y" title="Week 3 vs ARI: 1 TD">1</span></span></td>
+        <td class="num hide-sm"><strong>1.1 RZ</strong><div class="dim small">0.7 inside 10</div></td>
+        <td class="num hide-sm"><strong>6.6 tgt</strong><div class="dim small">per game</div></td>
+        <td class="num hide-sm">0.50</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SEA.png" alt="" width="24" height="24" loading="lazy"><div><strong>Zach Charbonnet</strong> <span class="dim">RB, Seahawks</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>27%</strong> <span class="dim small">+265</span><span class="td-bar"><span style="width:34%"></span></span></td>
+        <td class="num hide-sm">+140</td>
+        <td class="num">0<div class="dim small">scored in 0 of 3</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 10 vs LV: 0 TD"></span><span class="td-dot" title="Week 9 vs ARI: 0 TD"></span><span class="td-dot" title="Week 8 vs CHI: 0 TD"></span></span></td>
+        <td class="num hide-sm"><strong>1.7 RZ</strong><div class="dim small">0.7 inside 10</div></td>
+        <td class="num hide-sm"><strong>16 / g</strong><div class="dim small">14 car &middot; 2 tgt</div></td>
+        <td class="num hide-sm">0.50</td>
+      </tr>
+<tr>
+        <td><div class="td-pl"><img class="td-logo" src="/img/nfl/SF.png" alt="" width="24" height="24" loading="lazy"><div><strong>Deebo Samuel Sr.</strong> <span class="dim">WR, 49ers</span> <span class="td-res l">No TD</span></div></div></td>
+        <td class="num"><strong>22%</strong> <span class="dim small">+355</span><span class="td-bar"><span style="width:28%"></span></span></td>
+        <td class="num hide-sm">+400</td>
+        <td class="num">5<div class="dim small">scored in 4 of 7</div></td>
+        <td class="hide-sm"><span class="td-dots"><span class="td-dot" title="Week 11 vs MIN: 0 TD"></span><span class="td-dot y" title="Week 10 vs DAL: 2 TD">2</span><span class="td-dot" title="Week 5 vs SEA: 0 TD"></span><span class="td-dot y" title="Week 4 vs DEN: 1 TD">1</span><span class="td-dot y" title="Week 3 vs ARI: 1 TD">1</span></span></td>
+        <td class="num hide-sm"><strong>0.9 RZ</strong><div class="dim small">0.6 inside 10</div></td>
+        <td class="num hide-sm"><strong>5.9 / g</strong><div class="dim small">2 car &middot; 3.9 tgt</div></td>
+        <td class="num hide-sm">0.50</td>
+      </tr></tbody>
+      </table></div></div>
+    </section>
 
   
 
@@ -374,12 +640,6 @@ table.bx tr:last-child td{border-bottom:0}
       <td><b>23</b></td></tr></tbody></table></div>
 
   
-  <h2 class="sec">Why Leo has the 49ers at 66%</h2>
-  <p class="sub">What moved Seahawks at 49ers away from a coin flip.</p>
-  <ul style="margin:0 0 6px;padding-left:20px;line-height:1.7"><li><b>Home field:</b> 49ers at home in a division game. Adds about 4% to the 49ers' win chance.</li><li><b>Quarterback:</b> Mac Jones rates ahead of Sam Darnold in Leo&#39;s model. Adds about 5% to the 49ers' win chance.</li><li><b>Offense:</b> The 49ers offense rates ahead of the Seahawks offense in Leo&#39;s model. Adds about 14% to the 49ers' win chance.</li><li><b>Defense:</b> The Seahawks defense rates ahead of the 49ers defense in Leo&#39;s model. Adds about 7% to the Seahawks' win chance.</li><li><b>Who is out:</b> 49ers: QB Brock Purdy and WR Jordan Watkins.</li></ul>
-  <p class="dim" style="margin:8px 0 0">As of Nov 29, 4:15 PM ET. <a href="/nfl/how-leo-works/#read">What Leo knows</a></p>
-
-  
   <div class="nfl-signup" id="free-card">
     <div><b>Seahawks at 49ers &middot; NFL card</b>
     <p>Delivered before kickoff.</p></div>
@@ -423,21 +683,21 @@ table.bx tr:last-child td{border-bottom:0}
 
   
   <h2 class="sec" id="referee">Seahawks vs 49ers head referee</h2>
-  <p class="sub">Assigned official: <a href="/nfl/referees/carl-cheffers/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Carl Cheffers</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Home lean (49ers)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
+  <p class="sub">Assigned official: <a href="/nfl/referees/carl-cheffers/" style="color:var(--accent2);font-weight:800;text-decoration:underline">Carl Cheffers</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)">Ref favors Home team (49ers)</span> &middot; Source: ESPN &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
   <div class="mkt" style="margin:8px 0 0">
     <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">35-21-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">62.5% &middot; +10.82u</span></div>
     <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">37-21</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">63.8% &middot; +11.04u</span></div>
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">32-26</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">55.2% over &middot; 58 games</span></div>
     <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">43-30-2</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">58.9% &middot; 75 games</span></div>
   </div>
-  <p class="sub" style="margin-top:8px">Referee tailwind for 49ers: Carl Cheffers&#39;s 4-season rolling true-home ATS (43-30-2, 58.9%) aligns with Leo&#39;s 49ers side.</p>
+  <p class="sub" style="margin-top:8px">Ref favors Home team (49ers): Carl Cheffers&#39;s 4-season rolling true-home ATS (43-30-2, 58.9%) aligns with Leo&#39;s 49ers side.</p>
 
   
 
   
   <h2 class="sec" id="ratings">Seahawks vs 49ers ratings</h2>
-  <p class="sub">0–100 scale (50 = average).</p>
-
+  <p class="sub">0&ndash;100 scale (50 = league average).</p>
+  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>offense</b>, where the 49ers lead 75 to 48 (+27 pts on Leo&rsquo;s 0&ndash;100 scale). Overall team strength is nearly even.</p>
   <div class="rcard">
     <div class="rhead">
       <span class="rt"><img src="/img/nfl/SEA.png" alt=""><b>SEA</b></span>
@@ -477,22 +737,8 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
   </div>
 
-  <h2 class="sec">Seahawks vs 49ers turnovers</h2>
-  <table class="vs">
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
-    <th class="vsband">Per game</th>
-    <th><span class="vst vsr">SF<img src="/img/nfl/SF.png" alt=""></span></th></tr>
-    <tr><td class="">0.90</td><th>INT thrown</th><td class="lead">0.50</td></tr>
-    <tr><td class="">0.80</td><th>INT caught</th><td class="">0.80</td></tr>
-    <tr><td class="">0.70</td><th>Fumbles lost</th><td class="lead">0.40</td></tr>
-    <tr><td class="">0.60</td><th>Fumbles forced</th><td class="lead">1.40</td></tr>
-    <tr><td class="">1.40</td><th>Takeaways</th><td class="lead">2.20</td></tr>
-    <tr><td class="">1.60</td><th>Giveaways</th><td class="lead">0.90</td></tr>
-    <tr><td class="">-0.2</td><th>Turnover margin</th><td class="lead">+1.3</td></tr>
-  </table>
-
   <h2 class="sec">Seahawks vs 49ers efficiency</h2>
+  <p class="takeaway"><b>Efficiency takeaway:</b> The 49ers hold the cleaner passing efficiency (+0.270 vs +0.070 EPA/dropback), while the Seahawks have been tougher per snap defensively (-0.079 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
@@ -514,7 +760,24 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="lead">1.4%</td><th>Def INT%</th><td class="">1.1%</td></tr>
   </table>
 
+  <h2 class="sec">Seahawks vs 49ers turnovers</h2>
+  <p class="takeaway"><b>Turnover swing factor:</b> The 49ers own a <b>+1.3/g</b> turnover margin (2.20 takeaways vs 0.90 giveaways) compared to the Seahawks at -0.2/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
+  <table class="vs">
+    <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
+    <th class="vsband">Per game</th>
+    <th><span class="vst vsr">SF<img src="/img/nfl/SF.png" alt=""></span></th></tr>
+    <tr><td class="">0.90</td><th>INT thrown</th><td class="lead">0.50</td></tr>
+    <tr><td class="">0.80</td><th>INT caught</th><td class="">0.80</td></tr>
+    <tr><td class="">0.70</td><th>Fumbles lost</th><td class="lead">0.40</td></tr>
+    <tr><td class="">0.60</td><th>Fumbles forced</th><td class="lead">1.40</td></tr>
+    <tr><td class="">1.40</td><th>Takeaways</th><td class="lead">2.20</td></tr>
+    <tr><td class="">1.60</td><th>Giveaways</th><td class="lead">0.90</td></tr>
+    <tr><td class="">-0.2</td><th>Turnover margin</th><td class="lead">+1.3</td></tr>
+  </table>
+
   <h2 class="sec" id="stats">Seahawks vs 49ers stats</h2>
+  <p class="takeaway"><b>Yardage profile:</b> The 49ers move the ball at a higher volume (402 vs 348 total yds/g), while the Seahawks surrender fewer total yards (253 vs 320 yds/g).</p>
   <table class="vs">
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
@@ -524,9 +787,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">232.9</td><th>Pass yards/g</th><td class="lead">262.9</td></tr>
     <tr><td class="">114.7</td><th>Rush yards/g</th><td class="lead">138.6</td></tr>
     <tr><td class="">17</td><th>Passing TD</th><td class="lead">23</td></tr>
-    <tr><td class="lead">9</td><th>Interceptions thrown</th><td class="">5</td></tr>
-    <tr><td class="">166.2</td><th>Pass yards allowed/g</th><td class="lead">239</td></tr>
-    <tr><td class="lead">86.7</td><th>Rush yards allowed/g</th><td class="">81.2</td></tr>
+    <tr><td class="">9</td><th>Interceptions thrown</th><td class="lead">5</td></tr>
+    <tr><td class="lead">166.2</td><th>Pass yards allowed/g</th><td class="">239</td></tr>
+    <tr><td class="">86.7</td><th>Rush yards allowed/g</th><td class="lead">81.2</td></tr>
     <tr><td class="">8</td><th>Interceptions forced</th><td class="">8</td></tr>
     <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/SEA.png" alt="">SEA</span></th>
@@ -535,9 +798,9 @@ table.bx tr:last-child td{border-bottom:0}
     <tr><td class="">236.8</td><th>Pass yards/g</th><td class="lead">250.2</td></tr>
     <tr><td class="lead">124.4</td><th>Rush yards/g</th><td class="">105.3</td></tr>
     <tr><td class="">30</td><th>Passing TD</th><td class="lead">36</td></tr>
-    <tr><td class="">15</td><th>Interceptions thrown</th><td class="lead">19</td></tr>
-    <tr><td class="">221.6</td><th>Pass yards allowed/g</th><td class="lead">231.7</td></tr>
-    <tr><td class="">93.2</td><th>Rush yards allowed/g</th><td class="lead">113.1</td></tr>
+    <tr><td class="lead">15</td><th>Interceptions thrown</th><td class="">19</td></tr>
+    <tr><td class="lead">221.6</td><th>Pass yards allowed/g</th><td class="">231.7</td></tr>
+    <tr><td class="lead">93.2</td><th>Rush yards allowed/g</th><td class="">113.1</td></tr>
   </table>
 
   <h2 class="sec" id="leaders">Seahawks &amp; 49ers 2026 leaders</h2>
@@ -657,43 +920,6 @@ table.bx tr:last-child td{border-bottom:0}
     <td>52.8</td><td>7</td></tr></tbody></table></div>
     </div>
   </div></div>
-
-  
-  <h2 class="sec" id="h2h">Seahawks vs 49ers head to head</h2>
-  <p class="sub">Seahawks and 49ers since 2016, playoffs included: <b>Seahawks lead 13-10</b>, 23 games.</p>
-  <p class="sub" style="margin:6px 0 0"><a href="/nfl/matchups/49ers-vs-seahawks/">Every Seahawks vs 49ers game Leo has read &rarr;</a></p>
-  <p class="sub" style="margin-top:8px">The last 5 meetings:</p><ul class="h2h"><li><span class="mut">Oct 11, 2026</span> 49ers beat the Seahawks 32-29 on the road</li><li><span class="mut">Jan 17, 2026</span> Seahawks beat the 49ers 41-6 at home <span class="tag">Divisional round</span></li><li><span class="mut">Jan 3, 2026</span> Seahawks beat the 49ers 13-3 on the road</li><li><span class="mut">Sep 7, 2025</span> 49ers beat the Seahawks 17-13 on the road</li><li><span class="mut">Nov 17, 2024</span> Seahawks beat the 49ers 20-17 on the road</li></ul>
-  <h2 class="sec" id="rest">Seahawks and 49ers rest</h2>
-  <div class="grid2"><div class="restbox"><b>Seattle Seahawks</b><p><b>14 days since the last game.</b> Coming off the bye.</p><p class="mut">Last game: at Raiders, Week 10, won 21-13. Next: vs Cowboys, Dec 7, 2026.</p></div><div class="restbox"><b>San Francisco 49ers</b><p><b>7 days since the last game.</b></p><p class="mut">Last game: vs Vikings, Week 11, won 35-10. Next: at Giants, Dec 6, 2026.</p></div></div>
-  <style>.h2h{margin:6px 0 0;padding-left:18px;line-height:1.7;font-size:.92rem}.h2h .mut{margin-right:4px}.restbox{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}.restbox p{margin:6px 0 0;font-size:.9rem;line-height:1.5}</style>
-
-  
-  <h2 class="sec" id="touchdowns">Seahawks vs 49ers anytime touchdowns</h2>
-  <p class="sub"><a href="/nfl/anytime-touchdowns/">Week 12 TD board &rarr;</a></p>
-  <div class="top2">Most likely: <b>Christian McCaffrey</b> (SF, 67%) &middot; <b>Jaxon Smith-Njigba</b> (SEA, 47%)</div>
-  <div class="tdgrid"><div class="tdcard"><div class="td-head"><img src="/img/nfl/SEA.png" alt=""><b>SEA</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Jaxon Smith-Njigba</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">47%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">Emanuel Wilson</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">36%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li><li><span class="tdn">Zach Charbonnet</span>
-        <span class="tdp">RB2</span>
-        <span class="tdc">27%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div><div class="tdcard"><div class="td-head"><img src="/img/nfl/SF.png" alt=""><b>SF</b>
-      <span class="sc-season">Leo&rsquo;s chance</span></div>
-    <ol class="tdlist tdprops"><li><span class="tdn">Christian McCaffrey</span>
-        <span class="tdp">RB1</span>
-        <span class="tdc">67%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">George Kittle</span>
-        <span class="tdp">TE1</span>
-        <span class="tdc">36%</span>
-        <span class="tdd"><span class="td-hit">scored</span></span></li><li><span class="tdn">Keenan Allen</span>
-        <span class="tdp">WR1</span>
-        <span class="tdc">33%</span>
-        <span class="tdd"><span class="td-miss">no TD</span></span></li></ol></div></div>
 
   
   <section class="final">

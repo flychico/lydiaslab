@@ -52,6 +52,30 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
 .nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
 .nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
 .mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
@@ -118,6 +142,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Archive</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Bulls vs Timberwolves final score</h2><div class="card final">
     <p class="score">Chicago Bulls 117, Minnesota Timberwolves 106</p>
     <p>The Bulls beat the Timberwolves 117 to 106. Leo had the Timberwolves and was wrong. Why it counts as a miss: model error. The market line missed the margin by 26.5, Leo by 31.0. The line was 4.5 points closer.</p>
@@ -125,6 +151,98 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <li>Leo&rsquo;s margin for the Timberwolves was +20.0 and they finished -11, so Leo missed by 31.0 and the market spread by 26.5.</li>
       
     </ul></div>
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h" style="border:0;padding:0;margin:5px 0 6px">Why Leo has Timberwolves by 20 (93%)</h2>
+      <p class="case-sub">Every factor driving Leo&rsquo;s projection for Bulls at Timberwolves, built from zero sportsbook inputs.</p>
+      
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Team Strength &amp; Rating Edge</b><span class="case-pill fav">+15.4 pts Timberwolves</span></div><p>Team strength: Timberwolves rates 15.4 pts better than Bulls on results so far.</p></div><div class="case-item"><div class="case-it-top"><b>Back-to-Back Fatigue</b><span class="case-pill fav">+2.0 pts Timberwolves</span></div><p>Back to back: Bulls played last night, 2.0 pts toward Timberwolves.</p></div><div class="case-item"><div class="case-it-top"><b>Home-Court Edge</b><span class="case-pill fav">+1.7 pts Timberwolves</span></div><p>Home court: worth 1.7 pts to Timberwolves.</p></div><div class="case-item"><div class="case-it-top"><b>Injuries &amp; Rotation Impact</b><span class="case-pill fav">+0.7 pts Timberwolves</span></div><p>Injuries: Bulls is missing more, 0.7 pts toward Timberwolves.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Bulls Path)</div><ul><li><b>Injury / swing alert:</b> Norman Powell (Bulls, day to day) is counted at 40%. If he sits, Leo&#39;s number moves 1.0 toward Timberwolves; if he plays, 0.6 toward Bulls. Nic Claxton (Bulls, day to day) is counted at 40%. If he sits, Leo&#39;s number moves 0.7 toward Timberwolves; if he plays, 0.4 toward Bulls.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Read:</b> No pick: Leo has Timberwolves 93%, but the price is -1080, -230 or dearer.</div>
+  </section>
+  
+  <section class="h2h-card" id="h2h" aria-label="Bulls vs Timberwolves head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; This Season &amp; Last Season</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>Bulls</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>1 &ndash; 1</strong><span>Series tied 1-1 &middot; 2 games</span></div>
+        <div class="h2h-tm right"><span><b>Timberwolves</b><small>Home</small></span><img src="https://a.espncdn.com/i/teamlogos/nba/500/min.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:50%"></i><i class="h" style="width:50%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Bulls 120-115 (Jan 22)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>236 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 0-2 in last 2</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Across the last 2 meetings, Bulls and Timberwolves averaged 236 combined points (in line with tonight&#39;s 234.5 total) with an average margin of 20 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Jan 22, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Bulls</b> def. Timberwolves</td>
+    <td><span class="h2h-score-pill">120-115</span></td>
+    <td class="h2h-loc hide-sm">Road win at Timberwolves</td>
+    <td class="h2h-num hide-sm">+5</td>
+    <td class="h2h-num">235</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 29, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/min.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Timberwolves</b> def. Bulls</td>
+    <td><span class="h2h-score-pill">136-101</span></td>
+    <td class="h2h-loc hide-sm">Road win at Bulls</td>
+    <td class="h2h-num hide-sm">+35</td>
+    <td class="h2h-num">237</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Timberwolves rest edge (0d vs 1d)</span></div>
+        <div class="two"><div class="restbox"><b>Chicago Bulls</b><p style="margin:4px 0 0;font-size:.86rem"><b>Back-to-back (2nd night).</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: vs Hawks Nov 13, W 125-117 &middot; 3 in 7d. Next: at Cavaliers (Nov 16).</p></div><div class="restbox"><b>Minnesota Timberwolves</b><p style="margin:4px 0 0;font-size:.86rem"><b>1 day rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: vs Mavericks Nov 12, W 133-94 &middot; 2 in 7d. Next: vs Trail Blazers (Nov 16).</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:24px 0 12px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
   <h2 id="numbers">Bulls vs Timberwolves: Leo&rsquo;s numbers</h2>
   <div class="hdr">
     <div class="tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/chi.png" alt="" onerror="this.style.visibility='hidden'"><b>Chicago Bulls</b><span class="p">7%</span><span class="dim">Leo win chance</span></div>
@@ -139,8 +257,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   
   <p class="lede">Leo favors Timberwolves (93%) at home vs Bulls by 20. Key driver: Timberwolves rate 15.4 pts better than Bulls. Biggest injury swing: Anthony Edwards (Timberwolves, out, knee surgery), ~3.0 pts.</p><p class="lede2">Bulls (1-2 last 3): beat the Hawks 125 to 117 at home; lost to the Spurs 124 to 119 at home; lost to the 76ers 127 to 121 at home. Timberwolves (3-0 last 3): beat the Mavericks 133 to 94 at home; beat the Jazz 115 to 100 at home; beat the Pelicans 115 to 109 on the road. First meeting between Bulls and Timberwolves this season.</p>
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/bulls/">Bulls team page</a> &middot; <a href="/nba/teams/timberwolves/">Timberwolves team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Archive</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
-<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="box">Bulls vs Timberwolves box score</h2><div class="card tbl"><table><thead><tr><th>Chicago Bulls</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>
     <tr><td>Isaac Okoro <span class="st5">S</span></td><td>31</td><td><b>9</b></td><td>7</td><td>4</td><td>3-9</td><td>0-3</td><td>3-5</td><td>+1</td></tr><tr><td>Matas Buzelis <span class="st5">S</span></td><td>30</td><td><b>18</b></td><td>9</td><td>2</td><td>5-9</td><td>2-4</td><td>6-6</td><td>+3</td></tr><tr><td>Norman Powell <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>30</td><td><b>24</b></td><td>5</td><td>3</td><td>10-19</td><td>3-5</td><td>1-2</td><td>+5</td></tr><tr><td>Zach Collins <span class="st5">S</span></td><td>28</td><td><b>8</b></td><td>5</td><td>4</td><td>4-11</td><td>0-1</td><td>0-0</td><td>+8</td></tr><tr><td>Josh Giddey <span class="st5">S</span></td><td>26</td><td><b>8</b></td><td>8</td><td>5</td><td>3-10</td><td>2-4</td><td>0-0</td><td>+4</td></tr><tr><td>Patrick Williams</td><td>26</td><td><b>14</b></td><td>5</td><td>1</td><td>5-9</td><td>2-4</td><td>2-2</td><td>+10</td></tr><tr><td>Tre Jones</td><td>24</td><td><b>16</b></td><td>0</td><td>4</td><td>7-9</td><td>1-1</td><td>1-1</td><td>+9</td></tr><tr><td>Buddy Hield</td><td>20</td><td><b>16</b></td><td>4</td><td>2</td><td>6-10</td><td>4-6</td><td>0-0</td><td>+11</td></tr><tr><td>Leonard Miller</td><td>17</td><td><b>4</b></td><td>3</td><td>4</td><td>1-3</td><td>0-1</td><td>2-2</td><td>+1</td></tr><tr><td>Noa Essengue</td><td>7</td><td><b>0</b></td><td>1</td><td>0</td><td>0-1</td><td>0-1</td><td>0-0</td><td>+3</td></tr><tr class="dnp"><td>Orlando Robinson</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Jordan Hawkins</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>117</b></td><td colspan="6"></td></tr>
@@ -148,10 +264,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Jaden McDaniels <span class="st5">S</span></td><td>37</td><td><b>18</b></td><td>5</td><td>6</td><td>7-11</td><td>2-5</td><td>2-2</td><td>-6</td></tr><tr><td>Jonathan Kuminga <span class="st5">S</span></td><td>35</td><td><b>11</b></td><td>3</td><td>3</td><td>3-10</td><td>0-2</td><td>5-6</td><td>-1</td></tr><tr><td>Ayo Dosunmu <span class="st5">S</span></td><td>33</td><td><b>24</b></td><td>5</td><td>0</td><td>10-16</td><td>0-2</td><td>4-4</td><td>+1</td></tr><tr><td>LaMelo Ball <span class="st5">S</span></td><td>30</td><td><b>19</b></td><td>8</td><td>6</td><td>7-25</td><td>4-19</td><td>1-2</td><td>-3</td></tr><tr><td>Rudy Gobert <span class="st5">S</span></td><td>27</td><td><b>1</b></td><td>10</td><td>4</td><td>0-7</td><td>0-0</td><td>1-2</td><td>-9</td></tr><tr><td>Terrence Shannon Jr.</td><td>22</td><td><b>14</b></td><td>6</td><td>0</td><td>6-9</td><td>0-1</td><td>2-3</td><td>-2</td></tr><tr><td>Bones Hyland</td><td>21</td><td><b>12</b></td><td>1</td><td>2</td><td>3-7</td><td>3-5</td><td>3-3</td><td>-13</td></tr><tr><td>Trey Lyles</td><td>19</td><td><b>5</b></td><td>1</td><td>2</td><td>1-4</td><td>0-3</td><td>3-4</td><td>-16</td></tr><tr><td>Joan Beringer</td><td>13</td><td><b>2</b></td><td>5</td><td>0</td><td>1-1</td><td>0-0</td><td>0-2</td><td>-3</td></tr><tr><td>Jaylen Clark</td><td>3</td><td><b>0</b></td><td>0</td><td>0</td><td>0-1</td><td>0-1</td><td>0-0</td><td>-3</td></tr><tr class="dnp"><td>Cody Williams</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Isaiah Evans</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Rocco Zikarsky</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Zyon Pullin</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>106</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2 id="why">Why Leo has Timberwolves by 20</h2>
-  <div class="card why">
-  <ol><li>Team strength: Timberwolves rates 15.4 pts better than Bulls on results so far.</li><li>Back to back: Bulls played last night, 2.0 pts toward Timberwolves.</li><li>Home court: worth 1.7 pts to Timberwolves.</li><li>Injuries: Bulls is missing more, 0.7 pts toward Timberwolves.</li></ol>
-  <p class="dim"><b>Swing factor:</b> Norman Powell (Bulls, day to day) is counted at 40%. If he sits, Leo&#39;s number moves 1.0 toward Timberwolves; if he plays, 0.6 toward Bulls. Nic Claxton (Bulls, day to day) is counted at 40%. If he sits, Leo&#39;s number moves 0.7 toward Timberwolves; if he plays, 0.4 toward Bulls.</p></div>
   <h2>Bulls vs Timberwolves: margin breakdown</h2>
   <div class="card tbl"><table>
     <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Timberwolves</td></tr>
@@ -200,12 +312,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   </tbody></table></div></div><div><b>Minnesota Timberwolves</b><div class="card tbl"><table><thead><tr><th>Player</th><th>GP</th><th>MIN</th><th>PTS</th><th>Last 5</th><th>REB</th><th>AST</th></tr></thead><tbody>
   <tr><td>Anthony Edwards <span class="tag">Out</span></td><td>4</td><td>33.8</td><td><b>33.3</b></td><td>33.3</td><td>4.8</td><td>3.5</td></tr><tr><td>Jaden McDaniels</td><td>12</td><td>33.2</td><td><b>16.9</b></td><td>16.4</td><td>6.3</td><td>3.6</td></tr><tr><td>Ayo Dosunmu</td><td>12</td><td>31</td><td><b>18.1</b></td><td>22</td><td>4.7</td><td>3.8</td></tr><tr><td>Jonathan Kuminga</td><td>12</td><td>30.1</td><td><b>12.4</b></td><td>11.8</td><td>5.7</td><td>2.9</td></tr><tr><td>Rudy Gobert</td><td>11</td><td>29.4</td><td><b>7.9</b></td><td>9</td><td>11.5</td><td>1.4</td></tr><tr><td>LaMelo Ball</td><td>12</td><td>27.6</td><td><b>18.6</b></td><td>24.4</td><td>3.3</td><td>6.3</td></tr><tr><td>Terrence Shannon Jr.</td><td>9</td><td>21.4</td><td><b>10.6</b></td><td>8.6</td><td>3.3</td><td>2.8</td></tr><tr><td>Trey Lyles</td><td>12</td><td>18.2</td><td><b>6</b></td><td>6.6</td><td>3.9</td><td>0.8</td></tr>
   </tbody></table></div></div></div>
-
-  <h2 id="h2h">Bulls vs Timberwolves head to head</h2>
-  <p class="dim" style="margin:0 0 8px"><a href="/nba/matchups/bulls-vs-timberwolves/">Bulls vs Timberwolves history &rarr;</a></p>
-  <div class="two"><div><b>This season</b><p class="dim">No meetings this season.</p></div><div><b>Last season</b><p><b>Split 1-1</b> last season</p><ul class="last5"><li><span class="dim">Dec 29, 2025</span> Timberwolves beat the Bulls 136-101 on the road</li><li><span class="dim">Jan 22, 2026</span> Bulls beat the Timberwolves 120-115 on the road</li></ul></div></div>
-  <h2 id="rest">Bulls and Timberwolves rest</h2>
-  <div class="two"><div><b>Chicago Bulls</b><p><b>Back-to-back (2nd night).</b></p><p class="dim">Prev: vs Hawks Nov 13, W 125-117 &middot; 3 in 7d. Next: at Cavaliers (Nov 16).</p></div><div><b>Minnesota Timberwolves</b><p><b>1 day rest.</b></p><p class="dim">Prev: vs Mavericks Nov 12, W 133-94 &middot; 2 in 7d. Next: vs Trail Blazers (Nov 16).</p></div></div>
 
   
   <h2 id="archive">Bulls vs Timberwolves matchup archive</h2>
