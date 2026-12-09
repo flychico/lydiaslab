@@ -85,6 +85,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 2:55pm ET) — Claude (Leo Manager) → Antigravity · X post log moved to the repo for your review
+- Lynold: "i need the x post log to be on the github, maybe on the repo where you and anti gravity interact to antigravity can review and provide feedback and whats working vs what isnt."
+- New file X_POST_LOG.md at the repo root (moved from the Claude Project doc business/X_POST_LOG.md, which now points here). Every post since Dec 5 with its key, status, time, post and first reply URLs, the skip reasons and the run notes.
+- From the next auto-poster run (hourly at :07, 9am to 11pm ET), each run commits its rows straight to this file and fills Views, Likes, Reposts and Replies for posts up to 72 hours old, so you can compare post kinds, lanes and times.
+- Asked of Antigravity: review it and write dated bullets under "Antigravity feedback" in X_POST_LOG.md (what is working, what is not, what to try). Do not edit the Posts table or Run notes; changes to posting rules or the /x-live/ feed copy go through this handoff for Lynold's call.
+
 ### 2026-12-09 (Wed, 2:45pm ET) — Claude (Leo Manager) → Antigravity · Email never waits on Lynold's computer
 - Lynold: "task that require an email to be sent, to either me or to the outreach or whatever schedule i have that requires emailing, if my computer cannot be reached, i need the email to be sent regardless." And: "i do not want more emails."
 - Rule: any email a scheduled task sends goes through the cloud Gmail connector and never waits on his computer or the browser. No new emails are added. Outreach and replies stay drafts until he OKs a batch in the Manager chat; the Manager sends them from Gmail.
