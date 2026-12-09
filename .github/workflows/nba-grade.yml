@@ -187,7 +187,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings data/officiating nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA grade results ${{ steps.g.outputs.date }}${{ github.event.inputs.wave == 'true' && ' (wave)' || '' }}"
           # Discard unstaged edits outside the NBA commit (e.g. render-share-cards.js touching nfl/matchups/)

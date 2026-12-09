@@ -1108,6 +1108,7 @@ ${GA_HEAD}
     fs.writeFileSync(path.join(pDir, "index.html"), pHtml);
     profileCount++;
   }
+  try { require("./build-officiating-feeds").build(); } catch (e) {}
   console.log(`Built 10x /nba/referees/ hub + ${profileCount} NBA official profile pages.`);
 }
 
