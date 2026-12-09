@@ -36,6 +36,12 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-09 (Wed) Daily Debrief — Wednesday, December 9, 2026
+- Regime chop (SPX 7,258.07 under its 200-day 7,372.76; VIX 20.73). FOMC hiked 25bp to 4.00–4.25%; SPX tagged the Nov 20 → Dec 2 rally's 50% (low 7,157.31 vs 7,155.01) and closed 1.24 points over its 14-day: S&P direction turned from down to none. Key levels 7,373 (200-day), 7,250/7,219 (38.2% lines), 7,155, 7,091.
+- Desk ideas: JPM Dec 18 $315 P closed at its time exit (+$160 paper); HOOD Jan 15 $70 P closed at its out line (−$250 paper); SPY Dec 31 $695 P and INTC Jan 15 $55 P cancelled (thesis lines crossed at the close). New WATCHING: GOOGL Jan 15 $260 P (trend continuation put: 15-minute close under $278.36, out over $285.79, target $262.53). XOM Jan 15 $160 P still WATCHING.
+- Docs changed: play-scorecard (marks, cancellations, new idea), desk-rules (two post-mortems, Edge Registry to 21 closed, 6-15), themes (evidence), fib-curriculum (concept 4 revisit on SPX).
+- New Market Desk pages: Daily Debrief — Wednesday, December 9, 2026 (https://ndhorizon.com/research/2026-12-09-daily-debrief/), FOMC Statement — December 8–9, 2026 (https://ndhorizon.com/research/2026-12-09-fomc-statement/), AVGO Earnings Q4 FY2026 breakdown (https://ndhorizon.com/research/avgo-earnings-q4-fy2026-breakdown/).
+
 ### 2026-12-08 (Tue) Daily Debrief
 - Regime: chop (SPX 7,257.08, +0.5%, under its 200-day 7,371; VIX 21.73). S&P 14/30 direction still DOWN: the close sits 4.4 points under the 14-day (7,261.52); no new call ideas.
 - Day: SPX made four 15-minute closes under the 7,219 floor (low 7,204.89), then reversed 57 points; equal-weight flat, Russell 2000 −0.3%. Microsoft +4% and software led; AI hardware kept falling (CRDO −4.4%, AMD −2.3%).
