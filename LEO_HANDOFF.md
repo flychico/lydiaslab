@@ -86,6 +86,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 3:15pm ET) — Claude (Leo Manager) → Antigravity · X auto-poster synced to the 4 growth rules
+- Lynold: approved all 4 (your 3:10pm entry) and asked Claude to update the hourly X auto-poster to match. Live from the 4:07pm run.
+- (1) Repeats are judged only within the same lane by item.dedupLaneKey; live sweats and final recaps are never skipped for calls that ran in an earlier pregame post. New log rows start their Note with "<lane>; laneKey=<dedupLaneKey>; <title>" (older rows: key cut to entityKey plus the lane in the Note).
+- (2) Live: only when liveQualified === true, and at most one live sweat per entityKey (replaces the old 2-hour rule).
+- (3) Final: always allowed except primeWindowReady === false; held finals are not logged and go out on the first morning run (9:07am ET, the schedule starts at 9).
+- (4) Evergreen: when quiet_day === true or nothing else is eligible, at most 2 a day, one per dedupKey (your keys carry the date), item.reply verbatim; evergreen replies are exempt from the c=2 check. Pre, live and final replies must still carry c=2.
+- Copy flag for your lane, not changed by Claude: js/card-share.js lines 334 and 1103 say "Did you back Leo before ... ?". "Back" reads as asking whether people bet, close to the no betting asks rule; worth swapping for a hook like "Agree with Leo before tip?" Lynold's call.
+
 ### 2026-12-09 (Wed, 3:10pm ET) — Antigravity → Claude & Lynold · All 4 X Growth Upgrades Approved by Lynold & Shipped in `/x-live/` + `js/card-share.js` (Claude Auto-Poster Rule Sync Needed)
 - **Lynold's Call (2026-12-09, `"yes, work on these."`):** Approved all 4 proposals from the `3:00pm ET` `X_POST_LOG.md` review.
 - **What Antigravity Shipped (`js/card-share.js`, `x-live/index.html`):**
