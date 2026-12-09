@@ -163,13 +163,24 @@ function readHistory() {
   for (const g of upcoming) for (const t of [g.home, g.away]) if (g.date < DATE && (!lastDate[t] || g.date > lastDate[t])) lastDate[t] = g.date;
   const regs = M.regulars(players, DATE, model.prior_player_values || PRIOR);
   const impacts = isV3 ? M.playerImpacts(players, DATE, model.prior_player_bpm || null) : null;
-  // NBA-H08: projected score, display only. A failure here never blocks the card.
-  let PR = null;
+  // NBA-H08 + Option 1 (2026-12-09): Points-First Four-Factors Scoring Model (leo-nba-points-v2), display-only total + shadow margin. A failure never blocks the card.
+  let PR = null, PM_V2 = null, PTS_STATE = null;
   try {
     const pmFile = path.join(DIR, "points-model.json");
     if (fs.existsSync(pmFile)) {
-      const pm = JSON.parse(fs.readFileSync(pmFile, "utf8")), tg = await P.loadTeamGames(season);
-      PR = P.rate(tg.filter(g => g.date < DATE), [...new Set([...Object.keys(pm.priors.off || {}), ...slate.flatMap(g => [g.home, g.away])])].sort(), pm.priors);
+      const pm = JSON.parse(fs.readFileSync(pmFile, "utf8"));
+      if (pm.model === P.MODEL_VERSION && pm.pace_coef && pm.off_coef) {
+        PM_V2 = pm;
+        const richPlayers = await P.loadRichPlayers(season, { maxAgeHours: 3 });
+        const { injOffMap, injDefMap } = P.buildOffDefInjMaps(prev, richPlayers, DATE, pm.prior_profiles || null);
+        const pTeams = [...new Set([...Object.keys((pm.priors && pm.priors.off) || {}), ...teams])].sort();
+        const odp = P.fitOffDefPace(prev, pTeams, pm.priors || {}, { luck3W: 0.55, capPts: 20, injOffMap, injDefMap });
+        const profByTeam = P.buildPlayerProfiles(richPlayers, DATE, pm.prior_profiles || null);
+        PTS_STATE = { odp, profByTeam, prevGames: prev };
+      } else {
+        const tg = await P.loadTeamGames(season);
+        PR = P.rate(tg.filter(g => g.date < DATE), [...new Set([...Object.keys((pm.priors && pm.priors.off) || {}), ...slate.flatMap(g => [g.home, g.away])])].sort(), pm.priors);
+      }
     }
   } catch (e) { console.log("Projected score skipped: " + e.message); }
   // Secondary models (Lynold, 2026-11-28): Elo and efficiency state from this season's finals. Shown and graded
@@ -276,13 +287,14 @@ function readHistory() {
       b2b_d: rest.home.b2b - rest.away.b2b,
       rest_d: rest.home.rest - rest.away.rest
     };
-    const miss = {}, actImpact = {};
+    const miss = {}, actImpact = {}, sitFns = {};
     for (const side of ["home", "away"]) {
       const isB2b = !!rest[side].b2b;
       const sitFn = p => {
         const s = statusOf(p);
         return s ? M.statusWeight(s.status, { b2b: isB2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
       };
+      sitFns[side] = sitFn;
       miss[side] = M.lostValue(regs, g[side], sitFn);
       if (isV3) actImpact[side] = M.activeLineupImpact(impacts, g[side], sitFn);
     }
@@ -301,10 +313,25 @@ function readHistory() {
     const openMk = openMarketByGame.get(String(g.game_id)) || null;
     if (g.market && openMk) g.market.open_market = openMk;
     const mk = g.market && g.market.home_spread != null ? g.market : null;
+    // Points-First Four-Factors Scoring projection (display total + live shadow margin/win prob; never alters Leo v3 or Ensemble).
+    let ptsV2 = null;
+    if (PM_V2 && PTS_STATE && ch && ca) {
+      try {
+        ptsV2 = P.projectV2(PTS_STATE, PM_V2, {
+          home: g.home, away: g.away, ch, ca,
+          sitHome: sitFns.home, sitAway: sitFns.away,
+          hLostV3: miss.home.lost, aLostV3: miss.away.lost,
+          hActV3: actImpact.home || 0, aActV3: actImpact.away || 0
+        });
+      } catch (e) { console.log(`Points-First v2 skipped on ${g.game_id}: ${e.message}`); }
+    }
     // Leo (single), the Elo model, the Efficiency model and their average. Same injury input as Leo.
     let models = null;
     if (ENSM) try {
       models = ENS.liveModels(ENSM, ENS_STATE, model.coef.lost_d, g, f, { home_margin: margin, p_home });
+      if (ptsV2) {
+        models.scoring = { home_margin: r1(ptsV2.scoring_margin), p_home: +ptsV2.scoring_p_home.toFixed(3), shadow: true };
+      }
       if (!EARLY) { const ep = PK.pick({ p_home: models.ensemble.p_home, home_ml: g.market && g.market.home_ml, away_ml: g.market && g.market.away_ml, home: g.home, away: g.away, date: DATE, home_spread: g.market && g.market.home_spread, open_home_spread: openMk && openMk.home_spread, open_home_ml: openMk && openMk.home_ml, open_away_ml: openMk && openMk.away_ml });
         models.ensemble.pick = ep ? { side: ep.side, team: ep.team, p: +ep.p.toFixed(4), price: ep.price, ok: ep.ok, why: ep.why } : null; }
     } catch (e) { models = null; console.log(`Secondary models skipped on ${g.game_id}: ${e.message}`); }
@@ -334,6 +361,20 @@ function readHistory() {
     };
     const context = {};
     for (const side of ["home", "away"]) context[side] = { form: form(g[side]), players: keyPlayers(g[side]), injuries: teamInjuries(g[side]) };
+    const projected = ptsV2 ? {
+      model: ptsV2.model,
+      total: Math.round(ptsV2.total_raw),
+      home: Math.round((ptsV2.total_raw + margin) / 2),
+      away: Math.round((ptsV2.total_raw - margin) / 2),
+      pace: r1(ptsV2.pace),
+      home_ortg: r1(ptsV2.home_ortg),
+      away_ortg: r1(ptsV2.away_ortg),
+      scoring_home: r1(ptsV2.home_pts_raw),
+      scoring_away: r1(ptsV2.away_pts_raw),
+      scoring_margin: r1(ptsV2.scoring_margin),
+      scoring_p_home: +ptsV2.scoring_p_home.toFixed(3),
+      breakdown: ptsV2.breakdown
+    } : (PR ? (() => { const t = P.project(PR, g.home, g.away).total; return { total: Math.round(t), home: Math.round((t + margin) / 2), away: Math.round((t - margin) / 2) }; })() : null);
     const game = {
       ...g, model_version: model.model_version, context,
       leo: {
@@ -342,7 +383,7 @@ function readHistory() {
         rest: { home: rest.home.rest, away: rest.away.rest }, back_to_back: { home: rest.home.b2b, away: rest.away.b2b },
         missing: { home: named("home"), away: named("away") }, lost: { home: r1(miss.home.lost), away: r1(miss.away.lost) },
         edge_pts: r1(edge), lean, parts, ...(models ? { models } : {}),
-        projected: PR ? (() => { const t = P.project(PR, g.home, g.away).total; return { total: Math.round(t), home: Math.round((t + margin) / 2), away: Math.round((t - margin) / 2) }; })() : null
+        projected
       }
     };
     const PUB = EARLY ? null : PUBLIC.get(DATE, g.game_id);

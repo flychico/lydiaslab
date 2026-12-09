@@ -231,6 +231,54 @@ function partsTable(g) {
   </section>`;
 }
 
+function scoringBlock(g) {
+  const pr = g.leo && g.leo.projected;
+  if (!pr || !pr.breakdown || !pr.breakdown.home || !pr.breakdown.away) return "";
+  const Hraw = URLS.nick(g.home, g.home_name), AWraw = URLS.nick(g.away, g.away_name);
+  const H = esc(Hraw), AW = esc(AWraw);
+  const bh = pr.breakdown.home, ba = pr.breakdown.away;
+  const sg1 = v => v == null ? "&mdash;" : (v > 0 ? "+" : "") + Number(v).toFixed(1);
+  const mkTot = g.market && g.market.total != null ? Number(g.market.total) : null;
+  const sideCard = (abbr, nickTxt, b, oppNick) => `
+    <div class="sc-col">
+      <div class="sc-top">
+        <span class="sc-tm"><img src="${logo(abbr)}" alt="" width="26" height="26" loading="lazy" onerror="this.style.visibility='hidden'"><b>${esc(nickTxt)}</b></span>
+        <span class="sc-pts">${Number(b.pts).toFixed(1)} <small>pts</small></span>
+      </div>
+      <div class="sc-eq">${Number(pr.pace).toFixed(1)} poss &times; ${Number(b.ortg).toFixed(1)} pts/100</div>
+      <table class="sc-tbl"><tbody>
+        <tr><td>League baseline</td><td class="num">${Number(b.base_lg).toFixed(1)}</td></tr>
+        <tr><td>${esc(nickTxt)} Adj OffRtg (${Number(b.off_rtg_raw).toFixed(1)})</td><td class="num"><b>${sg1(b.team_off)}</b></td></tr>
+        <tr><td>vs ${esc(oppNick)} Adj DefRtg (${Number(b.opp_def_raw).toFixed(1)})</td><td class="num"><b>${sg1(b.opp_def)}</b></td></tr>
+        <tr><td>Four Factors (eFG/TOV/ORB/FTR)</td><td class="num"><b>${sg1(b.four_factors)}</b></td></tr>
+        <tr><td>Scorer &amp; opp defender injuries</td><td class="num"><b>${sg1(b.injuries)}</b></td></tr>
+        <tr><td>Active lineup BPM</td><td class="num"><b>${sg1(b.active_lineup)}</b></td></tr>
+        <tr><td>Home court, B2B &amp; travel</td><td class="num"><b>${sg1((b.home_court || 0) + (b.fatigue_travel || 0))}</b></td></tr>
+        <tr class="tot"><td>Projected Pts / 100 poss</td><td class="num"><b>${Number(b.ortg).toFixed(1)}</b></td></tr>
+      </tbody></table>
+    </div>`;
+  const sm = Number(pr.scoring_margin || 0);
+  const smFav = sm >= 0 ? Hraw : AWraw;
+  const totNote = mkTot != null
+    ? `Points-First projects <b>${pr.total} total points</b> (${AWraw} ${Number(ba.pts).toFixed(1)}, ${Hraw} ${Number(bh.pts).toFixed(1)} at ${Number(pr.pace).toFixed(1)} possessions) vs the ${mkTot} market total (totals are information only).`
+    : `Points-First projects <b>${pr.total} total points</b> (${AWraw} ${Number(ba.pts).toFixed(1)}, ${Hraw} ${Number(bh.pts).toFixed(1)} at ${Number(pr.pace).toFixed(1)} possessions; totals are information only).`;
+  return `
+  <section class="an-card" id="scoring-breakdown" aria-label="${AW} vs ${H} projected scoring math">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Points-First Scoring Math (Pace &times; Efficiency)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">How Leo projects ${AW} vs ${H} points</h2>
+      </div>
+      <span class="an-pill fav">Total ${pr.total} &middot; Pace ${Number(pr.pace).toFixed(1)}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact basketball mechanics behind each team&rsquo;s projected score: expected possessions (pace) multiplied by opponent-adjusted scoring efficiency (Pts/100), Four Factors matchups (eFG%, TOV%, ORB% vs DRB%, FTR), role-split scorer/defender injuries, and B2B/travel fatigue. Tracked as a shadow model beside Leo v3.</p>
+      <div class="two">${sideCard(g.away, AWraw, ba, Hraw)}${sideCard(g.home, Hraw, bh, AWraw)}</div>
+      <div class="an-verdict"><b>Scoring Takeaway:</b> ${totNote} Shadow scoring margin: <b>${esc(smFav)} by ${Math.abs(sm).toFixed(1)}</b> (${Math.round(Math.max(pr.scoring_p_home, 1 - pr.scoring_p_home) * 100)}%).</div>
+    </div>
+  </section>`;
+}
+
 function injuries(g, side) {
   const c = g.context && g.context[side];
   const counted = new Map(((g.leo.missing || {})[side] || []).map(p => [p.name, p]));
@@ -635,6 +683,17 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .case-risk li+li{margin-top:4px}
 .case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
 .case-verdict b{color:#E8CF86}
+.sc-col{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sc-tm{display:flex;align-items:center;gap:8px;font-size:.96rem}
+.sc-tm img{width:26px;height:26px;object-fit:contain}
+.sc-pts{font-size:1.35rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+.sc-pts small{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--text-dim)}
+.sc-eq{font-size:.74rem;font-weight:700;color:#8A6816;margin-bottom:8px}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.sc-tbl td{padding:5px 2px;border-top:1px solid var(--border);color:var(--text-dim)}
+.sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
+.sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
 ${MV.CSS}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
@@ -650,7 +709,7 @@ ${staticNav("nba")}
   ${latestNote(g)}
 
   ${analysis(g, res)}
-  ${SEO.jumpBar([["pick", "Pick"], ["why", "Why Leo Picked"], ["h2h", "Head to Head"], ["numbers", "Leo's numbers"], res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
+  ${SEO.jumpBar([["pick", "Pick"], ["why", "Why Leo Picked"], ["h2h", "Head to Head"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${finalBlock(g, res)}
   ${whyBlock(g)}
   ${EX.h2hRest(g)}
@@ -669,6 +728,7 @@ ${staticNav("nba")}
   ${lede.length ? `<p class="lede">${lede.slice(0, lede.indexOf(null)).map(esc).join(" ")}</p><p class="lede2">${lede.slice(lede.indexOf(null) + 1).map(esc).join(" ")}</p>` : ""}
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
   ${boxBlock(g, res)}
+  ${scoringBlock(g)}
   ${partsTable(g)}
   ${MV.section(g, { name: c => URLS.nick(c, c === g.home ? g.home_name : g.away_name), record: ENS_REC, results: "/nba/results/#ensemble", how: HOW })}
 
