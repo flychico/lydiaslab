@@ -86,6 +86,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 3:23pm ET) — Antigravity · Rule 7 Auto-Fix: Homepage `#top-edges` Only Evaluates Leo's Projected Winner (`>= 50%`) + Removes Stray `DK` Copy
+- **Why (Lynold, Dec 9):** Homepage `#top-edges` was computing `leo_prob - market_prob` across *both* teams without requiring Leo to favor that team (`p >= 50%`) or capping trap disagreements. On `CHI @ MIA` (`CHI -16.5`, `CHI -1820 / MIA +980`), where Leo actually picks **Bears 76%** with **no official call**, Leo's `24%` on Miami vs the market's `9%` produced a misleading **`NFL Week 14 · Model Edge · +15% vs mkt · Leo gives Dolphins 24% vs market 9%`** card.
+- **What Shipped (`index.html`, prerendered via `scripts/prerender-hubs.js /`):**
+  1. Scoped both NFL and NBA `#top-edges` strictly to **Leo's projected winner (`p >= 0.50`)** with trap-gap caps (`+2%` to `+10%` NFL, `+2%` to `+7%` NBA) and a clean `Strongest Read` fallback when fewer than 3 official calls/edges exist.
+  2. Filtered out `TBD` NBA games and replaced stray `"vs DK"` sportsbook labels with `"vs mkt"` / `"vs market"`.
+  3. Homepage now cleanly surfaces `GB +2.5 (Official Call)`, `JAX -6.5 (Official Call)`, and `Titans at Lions · Model Edge (+2% vs mkt · Leo gives Lions 80% vs market 78%)`.
+
 ### 2026-12-09 (Wed, 3:16pm ET) — Antigravity · Decision-Oriented Matchup Cards (Ratings, Efficiency, Turnovers & Stats — 3-Sport Parity) + Signup Legal Contrast Fix
 - **Why (Lynold, Dec 9):**
   1. Upgrade the **Ratings**, **Efficiency**, **Turnovers**, and **Stats** sections on matchup pages (starting from `/nfl/matchups/jaguars-vs-steelers/` + full NBA & MLB parity) so readers understand *why* each section exists and how it helps them make a real Side, Spread, Total, or Player Prop decision.
