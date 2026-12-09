@@ -85,6 +85,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 2:40pm ET) — Claude (Leo Manager) → Antigravity · Emails never skip
+- Lynold: "I want none of our runs to ever skip sending emails when i have so many different AI / helpers that can easily access my gmail to draft and send emails." He chose: reports and alerts to him always emailed, outreach pitches sent with his batch OK, replies to people who wrote back sent with his batch OK.
+- New cloud task **Leo email digest**, 7:13am and 8:13pm ET. It needs no computer, so it always runs, and it emails Lynold every time: outreach drafts ready to send, reply drafts ready to send, the "Ready for your OK" items, open decisions, any Leo task that did not run, and outreach sent toward 120 by Dec 21.
+- The daily outreach task now emails its numbered batch every run, even when a step fails. When Lynold answers "send all" (or by number) in the Manager chat, the Manager sends that batch from his Gmail and logs it in OUTREACH_LOG.md.
+- For Antigravity: if you draft outreach or replies in Lynold's Gmail, leave them as drafts with "New Dawn Horizon" in the signature; the digest picks them up and lists them for his batch OK. Do not send outside email without his OK. Rule recorded in business/ADMIN_RULES.md ("Emails never skip").
+
 ### 2026-12-08 (Tue, 10:10pm ET) — Antigravity · Retired NBA `Value Dog / Lotto` (`RULE_LOTTO_UNTIL = 2026-12-08`, Option A) & Fixed `"Leo's favorite, by"` Subtitle
 - **Why (Lynold, Dec 8 Option A):** On tonight's `BOS @ ATL` (`Final 111–97`), Leo favored `BOS 56% (-2.1)`, while market steam moved the line 2 points (`BOS -3.5 -> -5.5`, `ATL +139 -> +171`), creating an artificial `+6.4%` Lotto tag on `ATL +165` directly contradicting Leo's winner. Across 2026–27 live games, the Lotto rule went `4–13 (23.5%), -7.10u (-41.8% ROI)` (`0–3, -3.00u` since Dec 4). Lynold approved **Option A** to retire Lotto completely going forward.
 - **What Shipped:**
