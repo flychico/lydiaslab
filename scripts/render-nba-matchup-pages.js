@@ -184,12 +184,26 @@ function partsTable(g) {
   const L = g.leo;
   const favNick = L.home_margin < 0 ? AWraw : Hraw;
   const absM = Math.abs(L.home_margin || 0);
+  const v3Rows = [
+    p.active_lineup != null ? row("Active lineup strength", p.active_lineup, "healthy rotation BPM & plus-minus") : "",
+    p.rebounding != null ? row("Offensive rebounding", p.rebounding, "12-game ORB% differential") : "",
+    p.free_throws != null ? row("Free-throw pressure", p.free_throws, "12-game FTR differential") : "",
+    p.workload != null ? row("4-day minutes workload", p.workload, "starter minutes fatigue") : "",
+    p.jet_lag != null ? row("Travel & jet lag", p.jet_lag, "timezone shift differential") : "",
+    p.blowout_rest != null && Math.abs(p.blowout_rest) >= 0.05 ? row("Fresh legs (blowout win)", p.blowout_rest, "coming off 16+ pt win") : ""
+  ].filter(Boolean).join("\n        ");
   const comps = [
     ["Team ratings", p.ratings],
     ["Missing players", p.missing_players],
+    ["Active lineup strength", p.active_lineup],
     ["Home court", p.home_court],
     ["Back-to-back fatigue", p.back_to_back],
-    ["Rest edge", p.rest]
+    ["Rest edge", p.rest],
+    ["Offensive rebounding", p.rebounding],
+    ["Free-throw pressure", p.free_throws],
+    ["4-day workload", p.workload],
+    ["Travel & jet lag", p.jet_lag],
+    ["Blowout rest", p.blowout_rest]
   ].filter(x => x[1] != null && Math.abs(x[1]) >= 0.3).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
   const topDriver = comps[0] ? `${comps[0][0]} (${comps[0][1] > 0 ? Hraw : AWraw} ${comps[0][1] > 0 ? "+" : ""}${comps[0][1].toFixed(1)} pts)` : "balanced factors";
   return `
@@ -202,13 +216,14 @@ function partsTable(g) {
       <span class="an-pill ${absM >= 2 ? "fav" : "even"}">${esc(favNick)} by ${absM.toFixed(1)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo model input from ${H}&rsquo;s perspective (positive = helps ${H}, negative = helps ${AW}). Zero sportsbook lines enter this calculation.</p>
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo v3 model input from ${H}&rsquo;s perspective (positive = helps ${H}, negative = helps ${AW}). Zero sportsbook lines enter this calculation.</p>
       <div class="card tbl" style="box-shadow:none"><table>
         ${row("Home court", p.home_court, H)}
-        ${row("Team ratings", p.ratings, `${H} ${sgn(L.rating && L.rating.home)}, ${AW} ${sgn(L.rating && L.rating.away)}`)}
+        ${row("Team ratings", p.ratings, `${H} ${sgn(L.rating && L.rating.home)}, ${AW} ${sgn(L.rating && L.rating.away)} (injury &amp; 3PT-luck adjusted)`)}
+        ${row("Missing players", p.missing_players, `Injured value: ${H} ${L.lost.home}, ${AW} ${L.lost.away}`)}
         ${row("Back to back", p.back_to_back, L.back_to_back ? [L.back_to_back.home ? H + " B2B" : "", L.back_to_back.away ? AW + " B2B" : ""].filter(Boolean).join(", ") || "None" : "")}
         ${row("Rest", p.rest, L.rest ? `${H} ${L.rest.home}d, ${AW} ${L.rest.away}d` : "")}
-        ${row("Missing players", p.missing_players, `${H} ${L.lost.home}, ${AW} ${L.lost.away}`)}
+        ${v3Rows}
         <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>${(L.home_margin > 0 ? "+" : "") + L.home_margin}</b></td><td class="dim">${L.home_margin < 0 ? AW : H} by ${Math.abs(L.home_margin)}</td></tr>
       </table></div>
       <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is ${esc(topDriver)}, summing to a projected margin of ${esc(favNick)} by ${absM.toFixed(1)} points.</div>

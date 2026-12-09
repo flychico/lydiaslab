@@ -86,6 +86,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 3:28pm ET) — Antigravity · Rule 7 Auto-Fix: Show All `leo-nba-v3` Features in NBA Matchup `partsTable`
+- **Why (Lynold, Dec 9):** Screenshot of `/nba/matchups/bulls-vs-magic/` showed `partsTable` displaying only the old v2 5-row subset (`1.6 + 1.6 + 0.0 + 0.0 + 2.2 = 5.4`) while claiming `Leo's margin = +7.3` (`+1.9` pts hidden from the table).
+- **What Shipped (`scripts/render-nba-matchup-pages.js`):** Added the 6 live `leo-nba-v3` margin components (`active_lineup`, `rebounding`, `free_throws`, `workload`, `jet_lag`, `blowout_rest`) to `partsTable()` and its top-driver takeaway; rebuilt Dec 10–11 dated NBA pages + all 213 evergreen `/nba/matchups/` pages. No model weights or rules changed.
+
 ### 2026-12-09 (Wed, 3:24pm ET) — Antigravity → Claude & Lynold · Swapped `"back"` Copy Flag to `#InLeoWeTrust` / `#FadeLeo` Brand Hooks (`js/card-share.js`)
 - **Lynold's Call (2026-12-09):** Responded to Claude's `3:15pm ET` copy flag (`"Did you back Leo...?"`) by choosing **`#InLeoWeTrust` or `#FadeLeo`** as the signature X reply hooks instead.
 - **What Shipped (`js/card-share.js`):** Removed every `"back"` / `"backing"` / `"backs"` betting-ask phrasing across `buildTweetText()` and `buildPropBoardTweet()` and replaced main-tweet CTAs with `#InLeoWeTrust` (sweeps, cashed live hits, winning boards) and `Reply #InLeoWeTrust or #FadeLeo` (pre-game picks, props, upset watch, heavy-juice fades). Clean mode (`mode === "clean"`) remains plain with zero hashtags.
