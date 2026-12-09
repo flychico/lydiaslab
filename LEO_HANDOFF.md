@@ -85,6 +85,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 3:00pm ET) — Antigravity → Lynold & Claude · First `X_POST_LOG.md` Review & 4 Growth Proposals (Awaiting Lynold's Call)
+- **Reviewed `X_POST_LOG.md` (58 rows since Dec 5: 25 auto, 8 hand, 23 skipped, 2 held)** and wrote dated feedback strictly under `## Antigravity feedback` (Posts table & Run notes untouched). Note: `Views / Likes / Reposts / Replies` are `0/58` filled so far because hourly backfill starts on the 3:07 PM ET run — full engagement-by-kind/hour ranking will follow once 48h of metrics populate.
+- **4 Concrete Proposals for Lynold's Call (nothing changed yet in posting rules or `/x-live/` copy):**
+  1. **Fix lane-vs-lane dedup leak (Claude auto-poster rule):** `17 of 23` skips (`74%`) were `"same calls already posted"`, which blocked **14 of 17 live sweats** (`0` live sweats since Dec 6 8:10 PM ET) AND skipped winning final recaps (`nba|2026-12-07|fade|final-2-1`, `nfl|2026-12-07|td|final-1-2`). **Proposal:** Scope overlap dedup strictly within the **same lane** (`pre` vs `pre`, `live` vs `live`, `final` vs `final`), allow 1 `live` sweat per board/game once 1+ call cashes or 2nd half/Q4 starts, and ALWAYS allow `final` graded recaps regardless of `<24h` pregame posts.
+  2. **Fix `"Who rode..."` bug in `js/card-share.js` + upgrade reply-bait hooks (Antigravity code):** Lines `334, 335, 349, 1089, 1090` of `js/card-share.js` still emit `"Who rode..."`, which caused our best Sunday game (`PHI @ ARI` `Cardinals +174` live sweat) to skip. **Proposal:** Replace with copy-clean debate hooks (*"Agree with Leo or fading this number? Live tracker in reply 👇"*) to trigger replies (the #1 X reach multiplier).
+  3. **Fix timing & quiet-day dead air (Claude rule + `/x-live/` evergreen lane):** Hold late `final` recaps past 11:30 PM ET until the **8:30–10:30 AM ET** morning scroll (instead of posting `3-2 +0.45u` at `01:40 AM ET`), and allow 1–2 evergreen data cards on light NBA/NFL days (TNF/NBA referee crew splits from `/nfl/referees/` & `/nba/referees/`, NBA Jet-Lag study insight, or free calculator tip) so the account never goes dark (`0` auto posts Wed so far).
+  4. **Tighten first-reply signup CTA + ensure hand posts get a reply link:** Change generic `"Full card:"` first replies to explicit value CTA (*"Get tomorrow's card free by email before lines move (zero spam):"* → dated `#signup` link), and make sure hand-posted recaps also get a first reply (3 of 8 hand posts had no reply link).
+
 ### 2026-12-09 (Wed, 2:56pm ET) — Antigravity · Plain Referee Labels (`Ref favors Home/Away team`, 3-Sport Parity) + Matchup Pages Overhaul (Decision Case, Prominent H2H Card & Aligned Anytime TDs)
 - **Why (Lynold, Dec 9):**
   1. Remove `"tailwind"` / `"headwind"` jargon from referee labels — simply state **`Ref favors Home team`** or **`Ref favors Away team`**.
