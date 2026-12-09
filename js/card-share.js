@@ -331,12 +331,12 @@
       } else if (state === "post") {
         if (hits === n) {
           hook = "\uD83E\uDDF9 CLEAN SWEEP in " + scoreLine + ": " + (n === 1 ? "Leo's prop cashed." : "all " + n + " Leo props cashed.");
-          cta = "Who rode with Leo on this one? Full graded log in reply \uD83D\uDC47";
-          ctaShort = "Who rode with Leo? Log in reply \uD83D\uDC47";
+          cta = "Did you back Leo before " + startW + " or pass? Full graded log in reply \uD83D\uDC47";
+          ctaShort = "Back Leo or pass? Log in reply \uD83D\uDC47";
         } else if (hits > misses) {
           hook = "\uD83D\uDD25 " + hits + "-" + misses + " on Leo Official Props in " + scoreLine + ":";
-          cta = "Every line set before " + startW + ". Full log in reply \uD83D\uDC47";
-          ctaShort = "Full graded log in reply \uD83D\uDC47";
+          cta = "Every number set before " + startW + ". Which call did you like best? Full log in reply \uD83D\uDC47";
+          ctaShort = "Which call hit best? Log in reply \uD83D\uDC47";
         } else {
           hook = "\uD83D\uDCCA Final (" + scoreLine + "): " + hits + "-" + misses + " on Leo Official Props:";
           cta = "Every win and miss stays on the public record. Full log in reply \uD83D\uDC47";
@@ -346,29 +346,29 @@
         const clkBit = clk ? " (" + clk + ")" : "";
         if (hits === n) {
           hook = "\u2705 CASHED: " + (n === 1 ? "prop already hit" : "all " + n + " props hit") + " in " + scoreLine + clkBit + ":";
-          cta = "Who rode before " + startW + "? Live tracker in reply \uD83D\uDC47";
-          ctaShort = "Live tracker in reply \uD83D\uDC47";
+          cta = "Did you catch this before " + startW + "? Live tracker in reply \uD83D\uDC47";
+          ctaShort = "Catch it pre-" + startW + "? Tracker in reply \uD83D\uDC47";
         } else if (hits > 0 || onTrack === n) {
           const prog = hits > 0
             ? (hits + " cashed" + (onTrack > 0 ? ", " + onTrack + " on track" : ""))
             : (n === 1 ? "On track" : onTrack + " of " + n + " on track");
           hook = "\uD83D\uDD25 " + prog + " in " + scoreLine + clkBit + ":";
-          cta = "Sweating these live? Real-time tracker in reply \uD83D\uDC47";
-          ctaShort = "Live tracker in reply \uD83D\uDC47";
+          cta = "Sweating the rest live? Drop your read below (tracker in reply \uD83D\uDC47)";
+          ctaShort = "Sweating live? Tracker in reply \uD83D\uDC47";
         } else {
           hook = "\u26A1 Live sweat in " + scoreLine + clkBit + ":";
-          cta = "Tracking every play live. Full card in reply \uD83D\uDC47";
-          ctaShort = "Live tracker in reply \uD83D\uDC47";
+          cta = "Holding or sweating this finish? Live tracker in reply \uD83D\uDC47";
+          ctaShort = "Holding or sweating? Tracker in reply \uD83D\uDC47";
         }
       } else {
         if (mode === "debate") {
           hook = "\uD83D\uDC40 " + matchupWhen + ": with or against Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
-          cta = "Drop your favorite leg below \uD83D\uDC47 Full projections in reply";
+          cta = "Drop your favorite leg (or fade) below \uD83D\uDC47 Full projections in reply";
           ctaShort = "With Leo or against? Full card in reply \uD83D\uDC47";
         } else {
           hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " set for " + matchupWhen + ":";
-          cta = "Which one do you like? \uD83D\uDD25 if you're with Leo (live tracker in reply \uD83D\uDC47)";
-          ctaShort = "With Leo or against? Live tracker in reply \uD83D\uDC47";
+          cta = "Agree with Leo or fading one of these numbers? Live tracker in reply \uD83D\uDC47";
+          ctaShort = "Agree or fading Leo? Tracker in reply \uD83D\uDC47";
         }
       }
 
@@ -431,8 +431,8 @@
         ? ("\uD83D\uDC40 " + matchupWhen + ": Leo's official call is " + callClean + ". With Leo or against?")
         : ("\uD83D\uDEA8 OFFICIAL " + spLbl + " CALL: " + callClean);
       const mid = matchupWhen + (favPct > 0 ? " \u00b7 Leo gives the " + favName + " " + Math.round(favPct) + "% to win." : "");
-      const cta = "Who do you have: " + aName + " or " + hName + "? Drop a \uD83D\uDD25 if you're with Leo (full breakdown in reply \uD83D\uDC47)";
-      const ctaShort = "With Leo or against? Full breakdown in reply \uD83D\uDC47";
+      const cta = "Agree with Leo on the " + favName + " or taking the " + oppName + "? Full breakdown in reply \uD83D\uDC47";
+      const ctaShort = "Agree or fading Leo? Breakdown in reply \uD83D\uDC47";
       return fitFirst([
         hook + "\n\n" + mid + "\n\n" + cta,
         hook + "\n\n" + mid + "\n\n" + ctaShort,
@@ -471,7 +471,7 @@
       : (em + " " + matchupWhen + ": Leo gives the " + favName + " " + Math.round(favPct) + "% to win.");
     const cta = mode === "debate"
       ? "Drop your pick below \uD83D\uDC47 Full model breakdown in reply"
-      : ("Who do you have: " + favName + " or " + oppName + "? Full model breakdown in reply \uD83D\uDC47");
+      : ("Agree with Leo on the " + favName + " or taking the " + oppName + "? Full breakdown in reply \uD83D\uDC47");
     const ctaShort = "Who takes it? Breakdown in reply \uD83D\uDC47";
     return fitFirst([
       head + "\n\n" + cta,
@@ -494,6 +494,20 @@
     u.searchParams.set("c", "2");
     u.hash = "signup";
     return u.toString();
+  }
+
+  function buildReplyText(d) {
+    const link = buildReplyLink(d);
+    const sp = sportLabel(d && d.sport);
+    const lane = (d && d.lane) || (d && d.state === "post" ? "final" : d && d.state === "in" ? "live" : "upcoming");
+    const clean = link.replace(/^https?:\/\//, "");
+    if (lane === "final") {
+      return "Get tomorrow's free " + sp + " card by email before lines move (+ full graded log):\n" + clean;
+    }
+    if (lane === "live") {
+      return "Track live & get tomorrow's free " + sp + " card by email before lines move:\n" + clean;
+    }
+    return "Get Leo's free " + sp + " card by email before lines move (+ live tracker):\n" + clean;
   }
 
   /* ---------------- 2x RETINA CANVAS RENDERER ---------------- */
@@ -1086,18 +1100,18 @@
       if (settled > 0 && lostN === 0 && activeN === 0) {
         head = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + forDate + recStr + ".";
         headShort = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + forShortDate + ".";
-        cta = "Who rode with Leo? Full graded log in reply \uD83D\uDC47";
-        ctaShort = "Who rode? Log in reply \uD83D\uDC47";
+        cta = "Did you back Leo before " + startW + "? Full graded log in reply \uD83D\uDC47";
+        ctaShort = "Back Leo or pass? Log in reply \uD83D\uDC47";
       } else if (wonN > lostN && activeN > 0) {
         head = "\uD83D\uDD25 " + wlStr + " and rolling: " + activeN + " still live on " + kindShort + forShortDate + ":";
         headShort = "\uD83D\uDD25 " + wlStr + ", " + activeN + " live" + forShortDate + ":";
-        cta = "Sweating the rest live? Real-time board in reply \uD83D\uDC47";
-        ctaShort = "Live board in reply \uD83D\uDC47";
+        cta = "Which remaining leg hits next? Live tracker in reply \uD83D\uDC47";
+        ctaShort = "Which leg hits next? Board in reply \uD83D\uDC47";
       } else if (wonN > lostN && activeN === 0) {
         head = "\uD83D\uDD25 " + wlStr + " on " + kindShort + forDate + recStr + ":";
         headShort = "\uD83D\uDD25 " + wlStr + " on " + kindShort + forShortDate + ":";
-        cta = "Who cashed with Leo? Full record in reply \uD83D\uDC47";
-        ctaShort = "Full record in reply \uD83D\uDC47";
+        cta = "Which call was your favorite? Full graded record in reply \uD83D\uDC47";
+        ctaShort = "Favorite call? Record in reply \uD83D\uDC47";
       } else if (activeN > 0) {
         head = "\u26A1 Live sweat on " + kindShort + forShortDate + " (" + (settled ? wlStr + ", " : "") + activeN + " live):";
         headShort = "\u26A1 Live sweat" + forShortDate + " (" + activeN + " live):";
@@ -1119,7 +1133,7 @@
     } else if (mode === "debate") {
       head = "\uD83D\uDC40 " + kindShort + forDate + (d.recordShort ? (" (Season " + d.recordShort + ")") : "") + ". Which call is your favorite (or fade)?";
       headShort = "\uD83D\uDC40 With Leo or against: " + kindShort + forShortDate + "?";
-      cta = "Drop your favorite below \uD83D\uDC47 Full live board in reply";
+      cta = "Drop your favorite (or fade) below \uD83D\uDC47 Full live board in reply";
       ctaShort = "With Leo or against? Live board in reply \uD83D\uDC47";
     } else {
       head = d.recordShort
@@ -1128,8 +1142,8 @@
       headShort = d.recordShort
         ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + forShortDate + ":")
         : (em + " " + kindShort + forShortDate + " (" + calls.length + " calls):");
-      cta = "Which one is your favorite? \uD83D\uDD25 if you're with Leo (live board in reply \uD83D\uDC47)";
-      ctaShort = "Which one is your favorite? Board in reply \uD83D\uDC47";
+      cta = "Agree with Leo or fading one of these numbers? Live board in reply \uD83D\uDC47";
+      ctaShort = "Agree or fading Leo? Board in reply \uD83D\uDC47";
     }
 
     const compactCall = (txt) => String(txt || "")
@@ -1267,7 +1281,7 @@
         alignRight: true, fontSize: 21, height: 46, padX: 18
       });
     } else {
-      drawPill(ctx, calls.length + " LOCKED CALL" + (calls.length === 1 ? "" : "S"), innerX + innerW, y + 26, {
+      drawPill(ctx, calls.length + " OFFICIAL CALL" + (calls.length === 1 ? "" : "S"), innerX + innerW, y + 26, {
         bg: C.propBg, color: C.goldDeep, border: C.gold,
         alignRight: true, fontSize: 20, height: 44, padX: 16
       });
@@ -1322,7 +1336,7 @@
       }
 
       // Status pill on top-right
-      const stLabel = c.badgeLabel || c.label || (c.status && c.status !== "pre" ? c.status : "LOCKED");
+      const stLabel = c.badgeLabel || c.label || (c.status && c.status !== "pre" ? c.status : "SET");
       const pc = c.status && c.status !== "pre" ? pillColorsForStatus(c.status) : { bg: C.propBg, color: C.goldDeep };
       drawPill(ctx, String(stLabel).toUpperCase(), rightEdge, ry + 16, {
         bg: pc.bg, color: pc.color,
@@ -1415,12 +1429,244 @@
     ctx.textAlign = "right";
     ctx.fillStyle = C.muted;
     ctx.font = "600 21px " + FONT_SANS;
-    const tagRight = "Locked before " + sportStart(d.sport) + "  \u00b7  Graded in public";
+    const tagRight = "Set before " + sportStart(d.sport) + "  \u00b7  Graded in public";
     ctx.fillText(tagRight, innerX + innerW, fy + 15);
 
     return new Promise((resolve, reject) => {
       canvas.toBlob(blob => {
         if (!blob) return reject(new Error("Could not render board image"));
+        resolve(blob);
+      }, "image/png");
+    });
+  }
+
+  /* ---------------- EVERGREEN DATA CARD PNG & TWEET (QUIET-DAY GROWTH) ---------------- */
+
+  function buildEvergreenTweet(d, style) {
+    const mode = style || "timeline";
+    const rows = Array.isArray(d.rows) ? d.rows : [];
+    const hTimeline = d.tweetHook || d.headline || "Leo Data Note";
+    const hDebate = d.tweetDebate || hTimeline;
+    const hClean = d.tweetClean || d.headline || "Leo Data Note";
+    const ctaTimeline = d.tweetCta || "Do you use this in your handicap? Full data in reply \uD83D\uDC47";
+    const ctaDebate = d.tweetDebateCta || "Drop your take below \uD83D\uDC47 Full hub in reply";
+    const ctaClean = d.tweetCleanCta || "Full interactive tracker in reply \uD83D\uDC47";
+    const ctaShort = d.tweetCtaShort || "Full hub in reply \uD83D\uDC47";
+
+    const head = mode === "debate" ? hDebate : mode === "clean" ? hClean : hTimeline;
+    const cta = mode === "debate" ? ctaDebate : mode === "clean" ? ctaClean : ctaTimeline;
+    const bullet = mode === "clean" ? "\u2022" : (d.bulletEmoji || "\u25AA\uFE0F");
+
+    const build = (maxRows, compact, footer) => {
+      const lines = rows.slice(0, maxRows).map(r => {
+        const txt = compact && r.shortTweetLine ? r.shortTweetLine : (r.tweetLine || (r.title + ": " + (r.metric || r.badge || "")));
+        return bullet + " " + txt;
+      });
+      return [head, lines.join("\n"), footer].filter(Boolean).join("\n\n");
+    };
+
+    return fitFirst([
+      build(4, false, cta),
+      build(4, true, cta),
+      build(4, true, ctaShort),
+      build(3, true, ctaShort),
+      build(3, true, "")
+    ], 278);
+  }
+
+  async function renderEvergreenCardPng(d) {
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) {}
+    }
+    const rows = Array.isArray(d.rows) ? d.rows.slice(0, 4) : [];
+    const brandImg = await loadImage("/brand/logos/ndh-icon-gold.svg");
+
+    const W = 1080;
+    const padOuter = 32;
+    const cardX = padOuter;
+    const cardW = W - padOuter * 2;
+    const innerX = cardX + 36;
+    const innerW = cardW - 72;
+
+    const headerH = 122;
+    const rowH = 124;
+    const rowGap = 16;
+    const footerH = 84;
+    const rowsBlockH = rows.length ? (rows.length * rowH + (rows.length - 1) * rowGap) : 120;
+    const totalCardH = 26 + headerH + rowsBlockH + 26 + footerH;
+    const H = totalCardH + padOuter * 2;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 1. Warm ivory outer frame
+    ctx.fillStyle = C.canvasBg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Main card
+    ctx.save();
+    ctx.shadowColor = "rgba(26, 37, 53, 0.12)";
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 10;
+    roundRect(ctx, cardX, padOuter, cardW, totalCardH, 34);
+    ctx.fillStyle = C.cardBg;
+    ctx.fill();
+    ctx.restore();
+
+    roundRect(ctx, cardX, padOuter, cardW, totalCardH, 34);
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Gold + Navy top bar
+    ctx.save();
+    roundRect(ctx, cardX, padOuter, cardW, totalCardH, 34);
+    ctx.clip();
+    ctx.fillStyle = C.navy;
+    ctx.fillRect(cardX, padOuter, cardW * 0.65, 12);
+    ctx.fillStyle = C.gold;
+    ctx.fillRect(cardX + cardW * 0.65, padOuter, cardW * 0.35, 12);
+    ctx.restore();
+
+    let y = padOuter + 36;
+
+    // 3. Header
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = C.goldDeep;
+    ctx.font = "800 21px " + FONT_SANS;
+    ctx.fillText(String(d.eyebrow || "LEO RESEARCH & TOOLS").toUpperCase(), innerX, y);
+
+    ctx.fillStyle = C.navy;
+    ctx.font = "700 37px " + FONT_SERIF;
+    ctx.fillText(d.headline || "Leo Data Report", innerX, y + 30);
+
+    if (d.subtitle) {
+      ctx.fillStyle = C.muted;
+      ctx.font = "600 20px " + FONT_SANS;
+      ctx.fillText(d.subtitle, innerX, y + 78);
+    }
+
+    if (d.headerPill) {
+      drawPill(ctx, String(d.headerPill).toUpperCase(), innerX + innerW, y + 24, {
+        bg: C.navy, color: "#F5F0E8",
+        alignRight: true, fontSize: 19, height: 42, padX: 16
+      });
+    }
+
+    y += headerH;
+
+    // 4. Stacked Data Rows
+    const toneStyle = (tone) => {
+      if (tone === "good") return { bg: C.goodBg, color: C.good, border: null };
+      if (tone === "warn") return { bg: C.warnBg, color: C.warn, border: null };
+      if (tone === "navy") return { bg: C.navy, color: "#F5F0E8", border: null };
+      return { bg: C.propBg, color: C.goldDeep, border: C.gold };
+    };
+
+    rows.forEach((r, idx) => {
+      const ry = y + idx * (rowH + rowGap);
+      roundRect(ctx, innerX, ry, innerW, rowH, 22);
+      ctx.fillStyle = C.tileBg;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Left numbered / code chip (auto-fit single line or stack away@home cleanly)
+      const cx = innerX + 20, cy = ry + 24, cs = 74;
+      roundRect(ctx, cx, cy, cs, cs, 16);
+      ctx.fillStyle = C.navy;
+      ctx.fill();
+      ctx.fillStyle = C.gold;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const rawTag = String(r.tag || ("#" + (idx + 1))).trim();
+      if (rawTag.includes("@")) {
+        const [tTop, tBot] = rawTag.split("@");
+        ctx.font = "800 17px " + FONT_SANS;
+        ctx.fillText(tTop.slice(0, 4), cx + cs / 2, cy + cs / 2 - 11);
+        ctx.fillStyle = "#E7D8AC";
+        ctx.font = "700 16px " + FONT_SANS;
+        ctx.fillText("@" + (tBot || "").slice(0, 4), cx + cs / 2, cy + cs / 2 + 12);
+      } else {
+        const lbl = rawTag.slice(0, 5);
+        const fs = lbl.length >= 5 ? 16 : lbl.length === 4 ? 18 : 22;
+        ctx.font = "800 " + fs + "px " + FONT_SANS;
+        ctx.fillText(lbl, cx + cs / 2, cy + cs / 2 + 1);
+      }
+
+      const tx = cx + cs + 22;
+      const rightEdge = innerX + innerW - 22;
+
+      // Top line: Title + right pill
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = C.navy;
+      ctx.font = "800 28px " + FONT_SANS;
+      ctx.fillText(r.title || "", tx, ry + 20);
+
+      if (r.badge) {
+        const ts = toneStyle(r.tone);
+        drawPill(ctx, String(r.badge).toUpperCase(), rightEdge, ry + 18, {
+          bg: ts.bg, color: ts.color, border: ts.border,
+          alignRight: true, fontSize: 17, height: 34, padX: 14
+        });
+      }
+
+      // Middle line: Bold stat / metric
+      if (r.metric) {
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = C.ink;
+        ctx.font = "800 23px " + FONT_SANS;
+        ctx.fillText(r.metric, tx, ry + 56);
+      }
+
+      // Bottom line: Context / subline
+      if (r.sub) {
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = C.muted;
+        ctx.font = "500 20px " + FONT_SANS;
+        ctx.fillText(r.sub, tx, ry + 88);
+      }
+    });
+
+    y += rowsBlockH + 26;
+
+    // 5. Editorial Leo Footer
+    ctx.strokeStyle = "#ECE6D8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(innerX, y);
+    ctx.lineTo(innerX + innerW, y);
+    ctx.stroke();
+
+    const fy = y + 26;
+    if (brandImg) {
+      ctx.drawImage(brandImg, innerX, fy - 4, 38, 38);
+    }
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = C.navy;
+    ctx.font = "700 26px " + FONT_SERIF;
+    const brandX = brandImg ? innerX + 48 : innerX;
+    ctx.fillText("Leo", brandX, fy + 15);
+    ctx.fillStyle = C.muted;
+    ctx.font = "600 22px " + FONT_SANS;
+    ctx.fillText("  \u00b7  ndhorizon.com", brandX + 44, fy + 15);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.muted;
+    ctx.font = "600 21px " + FONT_SANS;
+    ctx.fillText(d.footerRight || "Open research  \u00b7  Free tools & daily cards", innerX + innerW, fy + 15);
+
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (!blob) return reject(new Error("Could not render evergreen card image"));
         resolve(blob);
       }, "image/png");
     });
@@ -1467,7 +1713,8 @@
     injectStyles();
     closeModal();
 
-    const { filename, tweetText, tweetVariants, replyUrl, renderBlob, title, subtitle } = cfg;
+    const { filename, tweetText, tweetVariants, replyUrl, replyText, renderBlob, title, subtitle } = cfg;
+    const firstReplyCopy = replyText || replyUrl;
     const initLen = xLen(tweetText);
     const stylePills = tweetVariants
       ? `<div class="lcs-styles" role="group" aria-label="Post style">
@@ -1570,7 +1817,7 @@
     if (blob) {
       btns.push('<button type="button" class="lcs-btn" data-act="download">Save Card PNG</button>');
     }
-    btns.push('<button type="button" class="lcs-btn" data-act="copy-reply">Copy Reply Link</button>');
+    btns.push('<button type="button" class="lcs-btn" data-act="copy-reply">Copy First Reply</button>');
     actionsEl.innerHTML = btns.join("");
 
     actionsEl.addEventListener("click", async (e) => {
@@ -1596,7 +1843,7 @@
       } else if (act === "post-x") {
         if (blob && canCopyImg && !canNativeShare) {
           try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch (_) {}
-          showToast("Opening X with your text \u2014 press Paste (Cmd+V / Ctrl+V) to drop the card image right in!");
+          showToast("Opening X with your text: press Paste (Cmd+V / Ctrl+V) to drop the card image right in!");
         } else {
           showToast("Opening X composer with your automated post text.");
         }
@@ -1619,10 +1866,10 @@
         showToast("Saved " + filename + ".");
       } else if (act === "copy-reply") {
         try {
-          await copyText(replyUrl);
-          showToast("Reply link copied! Drop this in the first reply under your post.");
+          await copyText(firstReplyCopy);
+          showToast("First reply copied! Drop this right under your post so readers can claim the free card.");
         } catch (err) {
-          showToast(replyUrl, false);
+          showToast(firstReplyCopy, false);
         }
       }
     });
@@ -1641,6 +1888,7 @@
       tweetText: variants.timeline,
       tweetVariants: variants,
       replyUrl: buildReplyLink(payload),
+      replyText: buildReplyText(payload),
       renderBlob: () => renderCardPng(payload),
       title: "Share Card to X",
       subtitle: "High-res card image + timeline-ready post text (switch style in 1 tap)."
@@ -1654,11 +1902,16 @@
       debate: buildPropBoardTweet(payload, "debate"),
       clean: buildPropBoardTweet(payload, "clean")
     };
+    const sum = payload && payload.summary;
+    const settled = sum ? ((sum.won || 0) + (sum.lost || 0) + (sum.push || 0) + (sum.scored || 0) + (sum.missed || 0)) : 0;
+    const lane = sum && sum.anyLive ? "live" : (settled > 0 && (!sum.pre || sum.pre === 0) ? "final" : "upcoming");
+    const replyPayload = { sport: payload.sport, matchupUrl: payload.boardUrl || window.location.pathname, date: payload.date, lane };
     return openModal({
       filename: "leo-" + tag + "-" + (payload.date || "board") + ".png",
       tweetText: variants.timeline,
       tweetVariants: variants,
-      replyUrl: buildReplyLink({ matchupUrl: payload.boardUrl || window.location.pathname, date: payload.date }),
+      replyUrl: buildReplyLink(replyPayload),
+      replyText: buildReplyText(replyPayload),
       renderBlob: () => renderPropBoardPng(payload),
       title: "Share Official Prop Board to X",
       subtitle: "Full live board PNG + timeline-ready post text (switch style in 1 tap)."
@@ -1687,9 +1940,12 @@
     openPropBoard,
     renderCardPng,
     renderPropBoardPng,
+    renderEvergreenCardPng,
     buildTweetText,
     buildPropBoardTweet,
+    buildEvergreenTweet,
     buildReplyLink,
+    buildReplyText,
     xLen,
     buttonHtml,
     boardButtonHtml

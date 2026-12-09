@@ -18,6 +18,7 @@
   .xl-pill.live{background:#FEECEB;border-color:#F5C2C7;color:#B42318}
   .xl-pill.final{background:#E3F4EA;border-color:#B7E4C7;color:#1F6E43}
   .xl-pill.up{background:#FDFBF5;border-color:#E7D8AC;color:#7A5D14}
+  .xl-pill.ev{background:#EDF1F7;border-color:#C7D2E2;color:#1A2535}
   .xl-dot{width:8px;height:8px;border-radius:50%;background:#B42318;display:inline-block}
   .xl-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .xl-filter{appearance:none;border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:999px;padding:6px 13px;font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
@@ -28,11 +29,13 @@
   .xl-card.lane-live{border-color:#F5C2C7;border-top:3px solid #B42318}
   .xl-card.lane-final{border-color:#B7E4C7;border-top:3px solid #1F6E43}
   .xl-card.lane-upcoming{border-top:3px solid #C9A84C}
+  .xl-card.lane-evergreen{border-color:#C7D2E2;border-top:3px solid #1A2535}
   .xl-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
   .xl-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
   .xl-badge.live{background:#FEECEB;color:#B42318}
   .xl-badge.final{background:#E3F4EA;color:#1F6E43}
   .xl-badge.upcoming{background:#FBF5E4;color:#7A5D14;border:1px solid #E7D8AC}
+  .xl-badge.evergreen{background:#1A2535;color:#F5F0E8}
   .xl-rank{font-size:.72rem;font-weight:800;color:var(--text-dim)}
   .xl-card-title{margin:2px 0 0;font-size:1.05rem;font-weight:800;color:#1A2535}
   .xl-card-meta{font-size:.76rem;color:var(--text-dim);margin-top:2px}
@@ -63,13 +66,14 @@
       <div>
         <p class="eyebrow" style="margin:0">Live Dynamic X Feed &middot; Website First Light Cards Only</p>
         <h1>Leo Live X Command Center</h1>
-        <p>Zero static queue. Computes live ESPN prop sweats, just-cashed finals, and hottest upcoming game hype cards in real time every time it opens.</p>
+        <p>Zero static queue. Computes live ESPN prop sweats, just-cashed finals, hottest upcoming game hype, and quiet-day evergreen data cards in real time.</p>
       </div>
       <div class="xl-controls">
         <button type="button" class="xl-filter active" data-lane="all">All</button>
         <button type="button" class="xl-filter" data-lane="live">Live Now</button>
         <button type="button" class="xl-filter" data-lane="final">Final</button>
         <button type="button" class="xl-filter" data-lane="upcoming">Upcoming Hype</button>
+        <button type="button" class="xl-filter" data-lane="evergreen">Evergreen</button>
         <button type="button" class="xl-filter" id="xl-refresh">&#x21bb; Refresh Live</button>
       </div>
     </div>
@@ -271,8 +275,33 @@ renderNav("/"); renderFooter();
     return { byId, byMatch };
   }
 
-  function makeReply(lead, urlPath, date) {
+  function etClockParts() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", hour12: false, hour: "2-digit", minute: "2-digit"
+    }).formatToParts(new Date());
+    const h = Number((parts.find(p => p.type === "hour") || {}).value || 12) % 24;
+    const m = Number((parts.find(p => p.type === "minute") || {}).value || 0);
+    return { hour: h, minute: m, hhmm: String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") };
+  }
+  function isPrimeRecapWindow(et) {
+    // Hold late-night final recaps past 11:30 PM ET until 8:30 AM ET morning scroll (Lynold, 2026-12-09)
+    const mins = et.hour * 60 + et.minute;
+    return mins >= (8 * 60 + 30) && mins < (23 * 60 + 30);
+  }
+  function isLateLiveClock(clock) {
+    const s = String(clock || "");
+    return /\b(half|halftime|3rd|4th|q3|q4|ot|2ot|3ot|end of 2nd)\b/i.test(s);
+  }
+
+  function makeReply(lead, urlPath, date, opts) {
     const raw = String(urlPath || "");
+    const o = opts || {};
+    if (o.direct) {
+      let directUrl = "https://ndhorizon.com" + (raw.startsWith("/") ? raw : "/" + raw);
+      try { directUrl = new URL(raw, "https://ndhorizon.com").toString(); } catch (e) {}
+      const cleanDirect = directUrl.replace(/^https?:\/\//, "");
+      return (lead || "Explore Leo's full interactive hub & free daily card:") + "\n" + cleanDirect;
+    }
     const isNfl = /^\/nfl\b/i.test(raw) || /\/nfl\//i.test(raw);
     const isNba = /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw);
     const boardPath = isNfl ? "/nfl/scoreboard/" : isNba ? "/nba/scoreboard/" : "/scoreboard/";
@@ -287,7 +316,17 @@ renderNav("/"); renderFooter();
       u.hash = "signup";
       full = u.toString();
     } catch (e) {}
-    return "Get the free " + sportLabel + " card by email and live scoreboard:\n" + full.replace(/^https?:\/\//, "");
+    const clean = full.replace(/^https?:\/\//, "");
+    const lane = o.lane || "upcoming";
+    const todayIso = etDateOffset(0);
+    if (lane === "final") {
+      return "Get tomorrow's free " + sportLabel + " card by email before lines move (+ full graded log):\n" + clean;
+    }
+    if (lane === "live") {
+      return "Track live & get tomorrow's free " + sportLabel + " card by email before lines move:\n" + clean;
+    }
+    const whenWord = (date && date > todayIso) ? "tomorrow's" : "today's";
+    return "Get " + whenWord + " free " + sportLabel + " card by email before lines move (+ live tracker):\n" + clean;
   }
 
   let ALL_ITEMS = [];
@@ -307,14 +346,18 @@ renderNav("/"); renderFooter();
     const plus2 = etDateOffset(2);
     const candidateDates = [yesterday, today, tomorrow, plus2];
     const nowMs = Date.now();
+    const etNow = etClockParts();
+    const primeRecapOk = isPrimeRecapWindow(etNow);
 
-    // Load season records + candidate date files in parallel
-    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec] = await Promise.all([
+    // Load season records + referee hubs + candidate date files in parallel
+    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData] = await Promise.all([
       getJson("/data/nba/prop-picks/record.json"),
       getJson("/data/nba/juice-fade/record.json"),
       getJson("/data/nfl/td-picks/record.json"),
       getJson("/data/nfl/rec-picks/record.json"),
-      getJson("/data/nfl/juice-fade/record.json")
+      getJson("/data/nfl/juice-fade/record.json"),
+      getJson("/data/nfl/referees.json"),
+      getJson("/data/nba/referees.json")
     ]);
 
     const nbaDates = [yesterday, today, tomorrow];
@@ -765,13 +808,293 @@ renderNav("/"); renderFooter();
       }
     }
 
-    // Sort highest priority first and cap upcoming hype cards cleanly at top 14 overall
+    /* ---------------- 3. EVERGREEN DATA CARDS (QUIET-DAY GROWTH) ---------------- */
+    const evergreenItems = [];
+    const todayLiveOrPre = items.filter(x => x.lane === "live" || (x.lane === "upcoming" && x.date === today)).length;
+    const isQuietDay = todayLiveOrPre === 0;
+    const evBasePrio = isQuietDay ? 74 : 44;
+    const dayIdx = Number(today.slice(8, 10)) || 1;
+
+    // 3A. Live NFL Week Referee Crew Report (from data/nfl/referees.json)
+    if (nflRefData && nflRefData.games) {
+      const leaned = Object.values(nflRefData.games)
+        .filter(g => g && g.away_score == null && g.referee && (g.lean === "home" || g.lean === "away") && g.rolling_4y && g.rolling_4y.n >= 20)
+        .sort((a, b) => {
+          const aSoon = a.date && a.date <= plus2 ? 0 : 1;
+          const bSoon = b.date && b.date <= plus2 ? 0 : 1;
+          if (aSoon !== bSoon) return aSoon - bSoon;
+          return Math.abs((b.rolling_4y.home_ats_pct || 0.5) - 0.5) - Math.abs((a.rolling_4y.home_ats_pct || 0.5) - 0.5);
+        });
+      if (leaned.length >= 2) {
+        const topRefs = leaned.slice(0, 4);
+        const wkNum = topRefs[0].week || "";
+        const refRows = topRefs.map(g => {
+          const r4 = g.rolling_4y;
+          const favHome = g.lean === "home";
+          const sideTeam = favHome ? (NFL_NAMES[g.home] ? nickOnly(NFL_NAMES[g.home], g.home) : g.home) : (NFL_NAMES[g.away] ? nickOnly(NFL_NAMES[g.away], g.away) : g.away);
+          const covPct = Math.round((favHome ? r4.home_ats_pct : (1 - r4.home_ats_pct)) * 100);
+          const recTxt = favHome ? r4.home_ats : (r4.home_ats_l + "-" + r4.home_ats_w + (r4.home_ats_p ? "-" + r4.home_ats_p : ""));
+          const badgeTxt = favHome ? "Ref favors Home team" : "Ref favors Away team";
+          const dtLbl = g.date ? new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) : "";
+          return {
+            tag: g.away + "@" + g.home,
+            title: g.referee + " (" + g.away + " at " + g.home + ")",
+            metric: (favHome ? "Home teams " : "Road teams ") + recTxt + " ATS (" + covPct + "%, " + r4.n + " games)",
+            sub: (dtLbl ? dtLbl + " · " : "") + "4-season rolling split favors " + sideTeam,
+            badge: badgeTxt,
+            tone: favHome ? "good" : "warn",
+            tweetLine: g.away + " at " + g.home + " (" + g.referee + "): " + badgeTxt + " (" + covPct + "% ATS, " + r4.n + "g)",
+            shortTweetLine: g.away + "@" + g.home + " " + g.referee.split(" ").pop() + ": " + badgeTxt + " (" + covPct + "%)"
+          };
+        });
+        evergreenItems.push({
+          id: "ev-nfl-refs-" + today,
+          dedupKey: "evergreen|" + today + "|nfl-refs",
+          lane: "evergreen", priority: evBasePrio + 2,
+          sport: "nfl", date: today, kind: "evergreen",
+          badgeText: "NFL REFEREE REPORT",
+          title: "NFL Week " + wkNum + " Referee Crew Splits",
+          meta: topRefs.length + " crews with strong 4-year ATS leans · updated live",
+          filename: "leo-nfl-referees-week-" + (wkNum || today) + ".png",
+          payload: {
+            eyebrow: "NFL WEEK " + wkNum + " OFFICIATING REPORT · 4-SEASON ROLLING ATS",
+            headline: "Crews With the Biggest Week " + wkNum + " Splits",
+            subtitle: "Leo blocks opposing-referee calls before kickoff. Plain 4-year ATS splits below.",
+            headerPill: "WEEK " + wkNum + " REFS",
+            bulletEmoji: "\uD83D\uDCE3",
+            tweetHook: "\uD83D\uDCE3 NFL Week " + wkNum + " referee assignments are out. Biggest 4-year ATS splits:",
+            tweetDebate: "\uD83D\uDC40 Do you factor NFL referees into your Week " + wkNum + " card? Strongest 4-year ATS crews:",
+            tweetClean: "NFL Week " + wkNum + " referee report (4-season rolling ATS, min 20 games):",
+            tweetCta: "Do you check the ref crew before picking a side? Full Week " + wkNum + " hub in reply \uD83D\uDC47",
+            tweetDebateCta: "Factoring officials or ignoring them? Full Week " + wkNum + " hub in reply \uD83D\uDC47",
+            tweetCtaShort: "Factoring refs? Week " + wkNum + " hub in reply \uD83D\uDC47",
+            footerRight: "Live NFL Referee Hub  ·  ndhorizon.com/nfl/referees/",
+            rows: refRows
+          },
+          replyUrl: "https://ndhorizon.com/nfl/referees/",
+          reply: makeReply("Full Week " + wkNum + " NFL referee hub + get Leo's free NFL card by email before kickoff:", "/nfl/referees/", today, { direct: true })
+        });
+      }
+    }
+
+    // 3B. Rotating NBA Data Card: NBA Referee Whistle/Totals Report OR NBA Back-to-Back & Jet-Lag Study
+    const preferNbaRefs = (dayIdx % 2 === 1) && nbaRefData && nbaRefData.referees;
+    if (preferNbaRefs) {
+      const qualified = Object.entries(nbaRefData.referees)
+        .map(([name, obj]) => ({ name, ov: obj && obj.overall }))
+        .filter(r => r.ov && r.ov.n >= 30 && r.ov.over_pct != null);
+      const topOvers = qualified.filter(r => r.ov.over_pct > 0.5).sort((a, b) => b.ov.over_pct - a.ov.over_pct).slice(0, 2);
+      const topUnders = qualified.filter(r => r.ov.over_pct < 0.5).sort((a, b) => a.ov.over_pct - b.ov.over_pct).slice(0, 2);
+      const refList = topOvers.concat(topUnders);
+      if (refList.length >= 3) {
+        const totalG = nbaRefData.total_games_analyzed || 1320;
+        const rows = refList.map(r => {
+          const ov = r.ov;
+          const isOver = ov.over_pct >= 0.5;
+          const pct = Math.round((isOver ? ov.over_pct : (1 - ov.over_pct)) * 100);
+          const dir = isOver ? "Over" : "Under";
+          const diffSign = ov.avg_ou_diff >= 0 ? "+" : "";
+          return {
+            tag: dir.toUpperCase().slice(0, 5),
+            title: r.name + " (" + ov.n + " games)",
+            metric: "O/U " + ov.over_under + " (" + pct + "% " + dir + ") · " + diffSign + Number(ov.avg_ou_diff || 0).toFixed(1) + " pts vs total",
+            sub: "Avg " + Number(ov.avg_total_pts || 0).toFixed(1) + " pts · " + Number(ov.avg_fouls || 0).toFixed(1) + " fouls · " + Number(ov.avg_fta || 0).toFixed(1) + " FTA/g",
+            badge: dir + " lean (" + pct + "%)",
+            tone: isOver ? "good" : "navy",
+            tweetLine: r.name + ": " + ov.over_under + " O/U (" + pct + "% " + dir + ", " + diffSign + Number(ov.avg_ou_diff || 0).toFixed(1) + " vs total)",
+            shortTweetLine: (r.name.split(" ").length > 1 ? (r.name.split(" ")[0][0] + ". " + r.name.split(" ").slice(1).join(" ")) : r.name) + ": " + pct + "% " + dir + " (" + ov.over_under + ")"
+          };
+        });
+        evergreenItems.push({
+          id: "ev-nba-refs-" + today,
+          dedupKey: "evergreen|" + today + "|nba-refs",
+          lane: "evergreen", priority: evBasePrio + 1,
+          sport: "nba", date: today, kind: "evergreen",
+          badgeText: "NBA REFEREE TRENDS",
+          title: "NBA Officials Moving Totals Most (" + totalG + " Games)",
+          meta: "Live whistle, FTA & O/U splits across 2025-26 to 2026-27",
+          filename: "leo-nba-referees-" + today + ".png",
+          payload: {
+            eyebrow: "NBA OFFICIATING RESEARCH · " + totalG + " GAMES TRACKED",
+            headline: "NBA Crews Moving Game Totals the Most",
+            subtitle: "Verified ESPN boxscore whistle, free-throw, and Over/Under splits.",
+            headerPill: totalG + " GAMES",
+            bulletEmoji: "\uD83C\uDFC0",
+            tweetHook: "\uD83C\uDFC0 Across " + totalG + " NBA games, officials moving game totals the most:",
+            tweetDebate: "\uD83D\uDC40 Do you check the NBA referee crew before playing a total? Biggest O/U splits across " + totalG + " games:",
+            tweetClean: "NBA referee totals report (" + totalG + " games, min 30 games):",
+            tweetCta: "Do you factor whistle crews into NBA totals or pass? Full tracker in reply \uD83D\uDC47",
+            tweetDebateCta: "Checking NBA crews or ignoring them? Full 73-ref hub in reply \uD83D\uDC47",
+            tweetCtaShort: "Full NBA ref hub in reply \uD83D\uDC47",
+            footerRight: "Live NBA Referee Hub  ·  ndhorizon.com/nba/referees/",
+            rows
+          },
+          replyUrl: "https://ndhorizon.com/nba/referees/",
+          reply: makeReply("Search all 73 NBA referees + get Leo's free nightly NBA card by email before tip:", "/nba/referees/", today, { direct: true })
+        });
+      }
+    } else {
+      // NBA Back-to-Back & Timezone Jet-Lag Empirical Study Card
+      const studyRows = [
+        {
+          tag: "TZ",
+          title: "Timezone Jet-Lag Penalty",
+          metric: "-0.57 pts per timezone crossed vs market",
+          sub: "Verified across 2025-26 & 2026-27 games (t = -1.98 vs closing line)",
+          badge: "TRAVEL EDGE",
+          tone: "warn",
+          tweetLine: "Timezone travel: -0.57 pts per timezone crossed vs the market line",
+          shortTweetLine: "Timezone shift: -0.57 pts/zone vs market"
+        },
+        {
+          tag: "B2B",
+          title: "Heavy-Minutes Back-to-Backs",
+          metric: "Starter 4-day workload fatigue compounds 0-rest legs",
+          sub: "Especially road teams crossing east-to-west or playing 3 in 4 nights",
+          badge: "FATIGUE",
+          tone: "navy",
+          tweetLine: "Heavy-minute B2Bs + 3-in-4 stretches drag late-game shooting & defense",
+          shortTweetLine: "Heavy B2Bs drag 4th-quarter legs"
+        },
+        {
+          tag: "3PT",
+          title: "55% 3-Point Luck Regression",
+          metric: "Opponent 3PT% variance regresses fast over 12 games",
+          sub: "Leo v3 strips out shooting noise & blowout padding (+/-20 cap)",
+          badge: "NOISE CUT",
+          tone: "good",
+          tweetLine: "3PT luck: stripping 55% shooting noise cuts margin error by 0.23 pts/game",
+          shortTweetLine: "55% 3PT luck regression cuts error"
+        },
+        {
+          tag: "OOS",
+          title: "Verified Live Walk-Forward Proof",
+          metric: "NBA v3: 10.844 MAE & 0.2072 Brier on 213 live games",
+          sub: "Zero sportsbook lines used inside the model. Every pick graded public.",
+          badge: "ZERO LINES",
+          tone: "gold",
+          tweetLine: "213 live 2026-27 games: Leo v3 cut MAE 11.07 -> 10.84 with zero odds input",
+          shortTweetLine: "213 live games: MAE 11.07 -> 10.84"
+        }
+      ];
+      evergreenItems.push({
+        id: "ev-nba-jetlag-" + today,
+        dedupKey: "evergreen|" + today + "|nba-jetlag",
+        lane: "evergreen", priority: evBasePrio + 1,
+        sport: "nba", date: today, kind: "evergreen",
+        badgeText: "NBA FATIGUE STUDY",
+        title: "NBA Back-to-Back & Jet-Lag Study",
+        meta: "How travel, rest & 3PT luck move NBA spreads · open research",
+        filename: "leo-nba-jetlag-study-" + today + ".png",
+        payload: {
+          eyebrow: "LEO EMPIRICAL NBA STUDY · 2025-26 TO 2026-27",
+          headline: "What Actually Moves NBA Margins: Travel & Rest",
+          subtitle: "Zero market lines inside the model. Built on real pre-tip injury & schedule data.",
+          headerPill: "OPEN STUDY",
+          bulletEmoji: "\u2708\uFE0F",
+          tweetHook: "\u2708\uFE0F Most fans watch team records, not NBA travel fatigue. What Leo's 2025-27 schedule study found:",
+          tweetDebate: "\uD83D\uDC40 Which NBA spot do you fade fastest: road back-to-backs, 3-in-4 nights, or cross-country jet lag? What the data shows:",
+          tweetClean: "Leo NBA back-to-back & timezone jet-lag study findings (2025-26 to 2026-27):",
+          tweetCta: "Which schedule spot do you fade first? Full study + free NBA card in reply \uD83D\uDC47",
+          tweetDebateCta: "Which fatigue spot hits hardest? Full data breakdown in reply \uD83D\uDC47",
+          tweetCtaShort: "Full NBA travel study in reply \uD83D\uDC47",
+          footerRight: "Read the full study  ·  ndhorizon.com/articles/",
+          rows: studyRows
+        },
+        replyUrl: "https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/",
+        reply: makeReply("Read the full NBA Jet-Lag study + get tomorrow's free NBA card before tipoff:", "/articles/nba-back-to-back-travel-jet-lag-study/", today, { direct: true })
+      });
+    }
+
+    // 3C. Fallback Evergreen Card: 7 Free Betting Math Calculators (when fewer than 2 evergreen cards exist)
+    if (evergreenItems.length < 2) {
+      evergreenItems.push({
+        id: "ev-tools-" + today,
+        dedupKey: "evergreen|" + today + "|tools",
+        lane: "evergreen", priority: evBasePrio,
+        sport: "all", date: today, kind: "evergreen",
+        badgeText: "FREE BETTING TOOLS",
+        title: "7 Free Betting Math Calculators",
+        meta: "No-Vig, Hold, Hedge, Arbitrage, Parlay EV, Kelly & Odds",
+        filename: "leo-free-calculators-" + today + ".png",
+        payload: {
+          eyebrow: "LEO BETTING MATH HUB · 100% FREE & EMBEDDABLE",
+          headline: "7 Calculators Every Sharp Uses Before Betting",
+          subtitle: "Instant browser math with zero login, zero ads, and 1-click embed.",
+          headerPill: "7 FREE TOOLS",
+          bulletEmoji: "\uD83E\uDDEE",
+          tweetHook: "\uD83E\uDDEE Before placing a bet, check the true math. 4 free tools we built at New Dawn Horizon:",
+          tweetDebate: "\uD83D\uDC40 Do you calculate no-vig fair odds and hold before playing a prop, or eyeball the price?",
+          tweetClean: "Free sports betting math calculators at ndhorizon.com/tools/:",
+          tweetCta: "Which calculator do you use most? All 7 free tools in reply \uD83D\uDC47",
+          tweetDebateCta: "Checking vig first or winging it? Free toolkit in reply \uD83D\uDC47",
+          tweetCtaShort: "All 7 free calculators in reply \uD83D\uDC47",
+          footerRight: "Free Toolkit  ·  ndhorizon.com/tools/",
+          rows: [
+            { tag: "NVIG", title: "No-Vig Fair Odds Calculator", metric: "Strips book margin to expose true win probability", sub: "Know if -115 / -105 is actually positive EV", badge: "FAIR ODDS", tone: "good", tweetLine: "No-Vig Fair Odds: strip out the juice to see true probability", shortTweetLine: "No-Vig Fair Odds calculator" },
+            { tag: "HOLD", title: "Sportsbook Hold & Vig Calculator", metric: "Measures exact house edge on any 2-way or 3-way market", sub: "Spot 7%+ tax traps on player props instantly", badge: "VIG CHECK", tone: "warn", tweetLine: "Hold / Vig Check: spot 7%+ tax traps on props instantly", shortTweetLine: "Hold / Vig tax checker" },
+            { tag: "HDGE", title: "Hedge & Arbitrage Calculators", metric: "Exact stake sizing to guarantee profit or split upside", sub: "Built for live futures & final-leg parlay decisions", badge: "HEDGE + ARB", tone: "navy", tweetLine: "Hedge & Arbitrage: exact stake sizing for live spots", shortTweetLine: "Hedge & Arbitrage sizing" },
+            { tag: "KLY", title: "Kelly Criterion & Parlay EV", metric: "Size bets by real edge instead of gut feel", sub: "Half-Kelly, Quarter-Kelly & true multi-leg parlay EV", badge: "BANKROLL", tone: "gold", tweetLine: "Kelly & Parlay EV: size stakes by real mathematical edge", shortTweetLine: "Kelly & Parlay EV math" }
+          ]
+        },
+        replyUrl: "https://ndhorizon.com/tools/",
+        reply: makeReply("Use all 7 free calculators + grab tomorrow's free card by email:", "/tools/", today, { direct: true })
+      });
+    }
+
+    items.push(...evergreenItems.slice(0, 2));
+
+    // Post-process every item: conversion-first lane-aware reply + lane-scoped dedup & prime-time metadata
+    for (const item of items) {
+      if (item.kind !== "evergreen") {
+        item.reply = makeReply("", item.payload && (item.payload.boardUrl || item.payload.matchupUrl) || ("/" + item.sport + "/scoreboard/"), item.date, { lane: item.lane });
+      }
+      const keyParts = String(item.dedupKey || "").split("|");
+      item.entityKey = keyParts.length >= 4 && item.kind === "game"
+        ? keyParts.slice(0, 4).join("|")
+        : keyParts.length >= 3
+          ? keyParts.slice(0, 3).join("|")
+          : item.id;
+      item.dedupLaneKey = item.entityKey + "|" + item.lane;
+
+      // Live qualification: 1+ call already cashed OR 2nd half / Q3 / Q4 / OT game sweat
+      if (item.lane === "live") {
+        if (item.kind === "board") {
+          const s = item.payload && item.payload.summary;
+          const cashed = s ? ((s.won || 0) + (s.scored || 0)) : 0;
+          const anyLate = Array.isArray(item.payload && item.payload.calls) && item.payload.calls.some(c => isLateLiveClock(c.clock));
+          item.liveQualified = cashed >= 1 || anyLate;
+        } else {
+          const anyPropHit = Array.isArray(item.payload && item.payload.props) && item.payload.props.some(p => p.status === "won" || p.status === "scored" || p.status === "cashed");
+          item.liveQualified = anyPropHit || isLateLiveClock(item.payload && item.payload.clock);
+        }
+      } else {
+        item.liveQualified = false;
+      }
+
+      // Prime-time recap window: hold late-night finals past 11:30 PM ET until 8:30 AM ET morning scroll
+      if (item.lane === "final") {
+        item.primeWindowReady = primeRecapOk;
+        item.holdUntilEt = primeRecapOk ? null : "08:30 ET";
+      } else {
+        item.primeWindowReady = true;
+        item.holdUntilEt = null;
+      }
+    }
+
+    // Sort highest priority first and cap cleanly at top 16 overall (keeps evergreen cards visible even on busy slates)
     items.sort((a, b) => b.priority - a.priority || a.date.localeCompare(b.date));
-    const topItems = items.slice(0, 14);
+    const nonEv = items.filter(x => x.lane !== "evergreen").slice(0, 14);
+    const evOnly = items.filter(x => x.lane === "evergreen").slice(0, 2);
+    const topItems = nonEv.concat(evOnly).sort((a, b) => b.priority - a.priority || a.date.localeCompare(b.date));
 
     // Precompute tweet variants + render genuine 2x Retina Website PNGs via LeoCardShare
     for (const item of topItems) {
-      const fn = item.kind === "board" ? LeoCardShare.buildPropBoardTweet : LeoCardShare.buildTweetText;
+      const fn = item.kind === "board"
+        ? LeoCardShare.buildPropBoardTweet
+        : item.kind === "evergreen"
+          ? LeoCardShare.buildEvergreenTweet
+          : LeoCardShare.buildTweetText;
       item.variants = {
         timeline: fn(item.payload, "timeline"),
         debate: fn(item.payload, "debate"),
@@ -789,7 +1112,9 @@ renderNav("/"); renderFooter();
       try {
         const blob = item.kind === "board"
           ? await LeoCardShare.renderPropBoardPng(item.payload)
-          : await LeoCardShare.renderCardPng(item.payload);
+          : item.kind === "evergreen"
+            ? await LeoCardShare.renderEvergreenCardPng(item.payload)
+            : await LeoCardShare.renderCardPng(item.payload);
         item.blob = blob;
         item.objectUrl = URL.createObjectURL(blob);
         item.dataUrl = await blobToDataUrl(blob);
@@ -806,10 +1131,12 @@ renderNav("/"); renderFooter();
     const liveN = topItems.filter(x => x.lane === "live").length;
     const finalN = topItems.filter(x => x.lane === "final").length;
     const upN = topItems.filter(x => x.lane === "upcoming").length;
+    const evN = topItems.filter(x => x.lane === "evergreen").length;
     pillsEl.innerHTML =
       '<span class="xl-pill live"><span class="xl-dot"></span>' + liveN + ' Live Now</span>' +
       '<span class="xl-pill final">' + finalN + ' Final Recaps</span>' +
       '<span class="xl-pill up">' + upN + ' Upcoming Hype</span>' +
+      '<span class="xl-pill ev">' + evN + ' Evergreen</span>' +
       '<span class="xl-pill">Updated ' + esc(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })) + '</span>';
     statusEl.style.display = topItems.length ? "none" : "block";
     if (!topItems.length) statusEl.textContent = "No active NBA or NFL games found for this window.";
@@ -817,15 +1144,24 @@ renderNav("/"); renderFooter();
     const exportFeed = {
       ready: true,
       generated_at: new Date().toISOString(),
+      et_time: etNow.hhmm + " ET",
+      prime_recap_window: primeRecapOk,
+      quiet_day: isQuietDay,
       live_count: liveN,
       final_count: finalN,
       upcoming_count: upN,
+      evergreen_count: evN,
       items: topItems.map((x, idx) => ({
         index: idx,
         id: x.id,
         dedupKey: x.dedupKey,
+        entityKey: x.entityKey,
+        dedupLaneKey: x.dedupLaneKey,
         lane: x.lane,
         priority: x.priority,
+        liveQualified: x.liveQualified,
+        primeWindowReady: x.primeWindowReady,
+        holdUntilEt: x.holdUntilEt,
         sport: x.sport,
         date: x.date,
         kind: x.kind,
