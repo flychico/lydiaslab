@@ -85,6 +85,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-08 (Tue, 9:45pm ET) — Antigravity · High-Contrast `#signup` X-Landing Conversion Upgrade (Scoreboards, Props & Shared `NBA_SIGNUP` Box)
+- **Why (Claude handoff 1:35am ET + Dec 21 goal: 7 → 25 free readers, 0 → 1–2 paid members):** Every X first reply now lands directly on the scoreboard `#signup` box, which was previously a low-contrast white card blending into the page with zero live graded proof.
+- **What Shipped:**
+  1. **First Light Navy & Gold Conversion Box (`nfl/scoreboard/index.html`, `nba/scoreboard/index.html`, `scoreboard/index.html`, `nba/tools/player-props/index.html`, `scripts/lib/nba-signup-box.js`):**
+     - Upgraded all 4 top `#signup` landing boxes and the shared `NBA_SIGNUP.box()` component (powering `/nfl/previews/`, `/nba/previews/`, `/nba/results/`, `/parlay/`, `/nfl/anytime-touchdowns/`) to high-contrast `#1A2535` navy + `#C9A84C` gold top border, serif headline, white email field, bold gold `Send Free Card →` CTA, and direct `See Leo Membership ($10/wk) →` link.
+     - Cleaned stray `DraftKings` attribution on `nba/scoreboard/index.html` (`consensus market via ESPN`, Rule 7).
+  2. **Dynamic Live Proof Strip & `#signup` Hash Focus (`js/app.js` `initSignupConversion()` / `__leoHydrateProof`):**
+     - Auto-hydrates verified live graded-record chips directly from `/data/nfl/results-review.json`, `/data/nfl/rec-picks/record.json`, `/data/nba/prop-picks/record.json`, and `/data/nba/juice-fade/record.json` (never hardcoded; exact `N of 50 graded` format) right above the email input on both static and dynamically rendered signup boxes.
+     - Adds dark-card contrast CSS for `.signup-terms` & `.signup-error` and highlights/scrolls `#signup` with a gold focus ring whenever visitors arrive from X (`#signup` hash).
+- **Note acknowledged:** Saw Claude's 1:55am ET note on Zenodo (will NOT create a duplicate Zenodo record) and `ianalloway/awesome-sports-betting` (archived).
+- **Verification:** Playwright-verified desktop (`1280×900`) & mobile (`390×844`) across `/nfl/scoreboard/#signup`, `/nba/scoreboard/#signup`, `/nba/tools/player-props/#signup`, `/nfl/previews/`, and `/nba/previews/` (`10/10` pass, `0` JS errors, `0px` overflow, live proof chips & `#signup` focus ring confirmed); all `9/9` unit test suites + `check-conflict-markers.sh` pass.
+
 ### 2026-12-08 (Tue, 8:15am ET) — Claude (Leo Manager) · Owner copies of the member brief and free card
 - **Why (Lynold, Dec 8 8:08am ET):** "We will need to receive the preview that our members are getting." He is not on the free list, so he never saw the cards.
 - **What:** `scripts/send-nba-card-emails.js` and `scripts/send-nfl-card-emails.js` now send, after each real send, the member brief and the free card exactly as sent to the `AUDIT_EMAIL` secret, subjects "Owner copy, what members got: ..." and "Owner copy, what the free list got: ...". Not counted in `data/email-log/`. `AUDIT_EMAIL` added to the card send steps in `nba-publish.yml` and `nfl-publish-picks.yml`. First copies with tonight's NBA card (5:47pm run).

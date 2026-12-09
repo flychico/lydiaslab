@@ -461,6 +461,7 @@ function wireAllSignupForms(root) {
       form.insertAdjacentHTML("afterend", '<div class="signup-terms dim small" style="margin-top:6px;font-size:.75rem;line-height:1.4">' + SIGNUP_TERMS_LINE + '</div>');
     }
   });
+  if (typeof window !== "undefined" && window.__leoHydrateProof) window.__leoHydrateProof(scope);
 }
 
 function showSignupError(form, errorEl, message) {
@@ -795,5 +796,95 @@ wireAllSignupForms();
       }
     });
     shell.insertAdjacentElement("afterend", box);
+  } catch (e) {}
+})();
+
+// ---------- High-Contrast Signup Box Contrast, Live Proof Strip & #signup Arrival ----------
+(function initSignupConversion() {
+  try {
+    if (!document.getElementById("leo-conv-css")) {
+      const st = document.createElement("style");
+      st.id = "leo-conv-css";
+      st.textContent = [
+        ".leo-conv .signup-terms{color:rgba(245,240,232,.72)!important}",
+        ".leo-conv .signup-terms a{color:#E4C878!important}",
+        ".leo-conv .signup-error{color:#FCA5A5!important;font-weight:700}",
+        ".leo-conv button[type='submit']:hover{filter:brightness(1.06)}",
+        ".leo-proof-strip{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}",
+        ".leo-proof-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:800;background:rgba(201,168,76,.16);border:1px solid rgba(201,168,76,.42);color:#F3DFA0;text-decoration:none}",
+        ".leo-proof-chip:hover{background:rgba(201,168,76,.26)}",
+        ".leo-conv.leo-hash-focus{box-shadow:0 0 0 3px #E4C878,0 12px 30px rgba(26,37,53,.24)!important}"
+      ].join("");
+      document.head.appendChild(st);
+    }
+
+    // Highlight #signup cleanly when arriving from X first replies.
+    if (String(location.hash || "").toLowerCase() === "#signup") {
+      const target = document.getElementById("signup");
+      if (target) {
+        target.classList.add("leo-hash-focus");
+        setTimeout(function () { try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {} }, 120);
+      }
+    }
+
+    // Hydrate live verified graded-record chips from repo JSON (never hardcoded).
+    const fmtU = function (v) { const n = Number(v || 0); return (n >= 0 ? "+" : "") + n.toFixed(2) + "u"; };
+    const fmtN = function (n) { return n < 50 ? (n + " of 50 graded") : (n + " graded"); };
+    const cache = {};
+    const fetchJson = function (u) {
+      if (!cache[u]) {
+        cache[u] = fetch(u + "?v=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+      return cache[u];
+    };
+    const pathLow = String(location.pathname || "").toLowerCase();
+    const resolveKind = function (raw) {
+      if (raw && raw !== "auto") return raw;
+      if (pathLow.startsWith("/nfl/")) return "nfl";
+      if (pathLow.startsWith("/nba/")) return "nba";
+      return "all";
+    };
+
+    function hydrateProof(root) {
+      const strips = (root || document).querySelectorAll("[data-leo-proof-strip]");
+      if (!strips.length) return;
+      const kinds = new Set();
+      strips.forEach(function (el) { kinds.add(resolveKind(el.getAttribute("data-leo-proof-strip"))); });
+      const needNfl = kinds.has("nfl") || kinds.has("all");
+      const needNba = kinds.has("nba") || kinds.has("all");
+      Promise.all([
+        needNfl ? fetchJson("/data/nfl/results-review.json") : null,
+        needNfl ? fetchJson("/data/nfl/rec-picks/record.json") : null,
+        needNba ? fetchJson("/data/nba/prop-picks/record.json") : null,
+        needNba ? fetchJson("/data/nba/juice-fade/record.json") : null
+      ]).then(function (arr) {
+        const nflRev = arr[0], nflRec = arr[1], nbaProps = arr[2], nbaFade = arr[3];
+        const nflChips = [];
+        if (nflRev && nflRev.three) {
+          const sp = nflRev.three.spread, ml = nflRev.three.ml;
+          if (sp && (sp.w + sp.l) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL Spread ' + sp.w + "-" + sp.l + " (" + fmtU(sp.units) + ", " + fmtN(sp.w + sp.l + (sp.p || 0)) + ")</a>");
+          if (ml && (ml.w + ml.l) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL ML ' + ml.w + "-" + ml.l + " (" + fmtU(ml.units) + ", " + fmtN(ml.w + ml.l + (ml.p || 0)) + ")</a>");
+        }
+        if (nflRec && nflRec.graded > 0) {
+          nflChips.push('<a class="leo-proof-chip" href="/nfl/receiving-yards/">WR Yards ' + nflRec.won + "-" + nflRec.lost + " (" + fmtU(nflRec.units) + ", " + fmtN(nflRec.graded) + ")</a>");
+        }
+        const nbaChips = [];
+        if (nbaProps && nbaProps.graded > 0) {
+          nbaChips.push('<a class="leo-proof-chip" href="/nba/tools/player-props/">NBA Props ' + nbaProps.won + "-" + nbaProps.lost + " (" + fmtU(nbaProps.units) + ", " + fmtN(nbaProps.graded) + ")</a>");
+        }
+        if (nbaFade && nbaFade.graded > 0) {
+          nbaChips.push('<a class="leo-proof-chip" href="/nba/results/#juice-fade">Juice Fades ' + nbaFade.won + "-" + nbaFade.lost + " (" + fmtU(nbaFade.units) + ", " + fmtN(nbaFade.graded) + ")</a>");
+        }
+        strips.forEach(function (el) {
+          const k = resolveKind(el.getAttribute("data-leo-proof-strip"));
+          const chips = k === "nfl" ? nflChips : k === "nba" ? nbaChips : [].concat(nbaChips.slice(0, 1), nflChips.slice(0, 2));
+          if (chips.length) el.innerHTML = chips.join("");
+        });
+      }).catch(function () {});
+    }
+    window.__leoHydrateProof = hydrateProof;
+    hydrateProof(document);
   } catch (e) {}
 })();
