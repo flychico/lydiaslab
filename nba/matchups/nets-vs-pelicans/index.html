@@ -49,9 +49,32 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 .case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
 .case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
 .case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
@@ -86,7 +109,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Thursday, December 10, 2026 &middot; 7:30 PM ET &middot; Barclays Center &middot; <b>Early read</b></p>
   <h1>New Orleans Pelicans vs Brooklyn Nets: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 8, 9:49 PM ET &middot; 7 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 8, 9:49 PM ET &middot; 8 min read</p>
   
   
 
@@ -259,44 +282,70 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lede">Leo favors Pelicans (53%) at Nets by 1. Key driver: Pelicans rate 1.7 pts better than Nets. Biggest injury swing: Nolan Traore (Nets, out, hamstring strain), ~1.2 pts.</p><p class="lede2">Pelicans (1-2 last 3): lost to the Warriors 120 to 119 at home; lost to the Lakers 129 to 123 at home; beat the Kings 113 to 105 on the road. Nets (2-1 last 3): beat the Bulls 118 to 91 on the road; beat the Thunder 119 to 111 on the road; lost to the Thunder 109 to 101 at home. Last meeting (November 11): Nets 145-111 over Pelicans on the road.</p>
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/pelicans/">Pelicans team page</a> &middot; <a href="/nba/teams/nets/">Nets team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
   
-  <h2>Pelicans vs Nets: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Nets</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>-1.7</b></td><td class="dim">Nets -5.6, Pelicans -3.5</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Nets 3d, Pelicans 3d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-1.0</b></td><td class="dim">Nets 9.7, Pelicans 4.6</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-0.9</b></td><td class="dim">Pelicans by 0.9</td></tr>
-  </table></div>
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Pelicans vs Nets margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Pelicans vs Nets: margin breakdown</h2>
+      </div>
+      <span class="an-pill even">Pelicans by 0.9</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo model input from Nets&rsquo;s perspective (positive = helps Nets, negative = helps Pelicans). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Nets</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>-1.7</b></td><td class="dim">Nets -5.6, Pelicans -3.5</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Nets 3d, Pelicans 3d</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-1.0</b></td><td class="dim">Nets 9.7, Pelicans 4.6</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-0.9</b></td><td class="dim">Pelicans by 0.9</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Team ratings (Pelicans -1.7 pts), summing to a projected margin of Pelicans by 0.9 points.</div>
+    </div>
+  </section>
   <h2 id="models">Pelicans vs Nets: Models</h2><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Pelicans</th><th class="num">Nets</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">53%</td><td class="num">47%</td><td class="num">Pelicans by 0.9</td></tr><tr><th scope="row">Elo model</th><td class="num">48%</td><td class="num">53%</td><td class="num">Nets by 0.9</td></tr><tr><th scope="row">Efficiency model</th><td class="num">52%</td><td class="num">48%</td><td class="num">Pelicans by 0.7</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">51%</td><td class="num">49%</td><td class="num">Pelicans by 0.2</td></tr></tbody></table></div><p class="dim"><a href="/nba/results/#ensemble">Ensemble record</a> &middot; <a href="/nba/how-leo-works/">Methodology</a></p>
 
   <h2 id="injuries">Pelicans vs Nets injuries</h2>
   <div class="two"><div><b>New Orleans Pelicans</b><ul class="inj"><li><b>Karlo Matkovic</b> <span class="tag">Day to day</span> <span class="dim">Achilles Soreness</span> <span class="dim">&middot; counted 37%, 13.5 min</span></li><li><b>Bennedict Mathurin</b> <span class="tag">Day to day</span> <span class="dim">Foot</span> <span class="dim">&middot; counted 37%, 13.6 min</span></li><li><b>Julian Reese</b> <span class="tag">Day to day</span> <span class="dim">Knee</span></li></ul></div><div><b>Brooklyn Nets</b><ul class="inj"><li><b>Moritz Wagner</b> <span class="tag">Out</span> <span class="dim">Knee Soreness</span> <span class="dim">&middot; counted, 15.9 min</span></li><li><b>Nolan Traore</b> <span class="tag">Out</span> <span class="dim">Hamstring Strain</span> <span class="dim">&middot; counted, 24.2 min</span></li></ul></div></div>
 
-  <h2 id="stats">Pelicans vs Nets team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Pelicans</th><th>Dec 8</th><th>Nets</th></tr></thead><tbody>
-    <tr><td><b>7-17</b></td><th>Record</th><td><b>7-15</b></td></tr>
-    <tr><td>3-7</td><th>Road / home</th><td>1-7</td></tr>
-    <tr><td>3-7</td><th>Last 10</th><td>4-6</td></tr>
-    <tr><td>L2</td><th>Streak</th><td>W2</td></tr>
-    <tr><td class="lead">114.4</td><th>Points scored</th><td class="">110.9</td></tr>
-    <tr><td class="">120.8</td><th>Points allowed</th><td class="lead">116.9</td></tr>
-    <tr><td class="">-6.4</td><th>Average margin</th><td class="lead">-6.0</td></tr>
-    <tr><td class="">109.0</td><th>Offensive rating<span>25th / 20th</span></th><td class="lead">109.7</td></tr>
-    <tr><td class="lead">115.6</td><th>Defensive rating<span>27th / 28th</span></th><td class="">116.0</td></tr>
-    <tr><td>104.7</td><th>Pace</th><td>100.9</td></tr>
-    
-    <tr><td class="">45.0%</td><th>Field goal %</th><td class="lead">45.6%</td></tr>
-    <tr><td class="">33.6%</td><th>Three point %</th><td class="lead">36.8%</td></tr>
-    <tr><td class="">10.4</td><th>Threes made / g</th><td class="lead">14.8</td></tr>
-    <tr><td class="lead">80.0%</td><th>Free throw %</th><td class="">76.8%</td></tr>
-    <tr><td class="lead">43.6</td><th>Rebounds / g</th><td class="">41.0</td></tr>
-    <tr><td class="">23.5</td><th>Assists / g</th><td class="lead">25.1</td></tr>
-    <tr><td class="lead">14.8</td><th>Turnovers / g</th><td class="">16.2</td></tr>
-    <tr><td>-4.2 <span class="dim">(26th)</span></td><th>Leo rating</th><td>-5.2 <span class="dim">(28th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Pelicans offense (25th) faces the Nets defense (28th). Pelicans play faster by 3.8 possessions. <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Pelicans vs Nets team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Pelicans vs Nets team stats</h2>
+      </div>
+      <span class="an-pill even">Even Team Profile</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill even">Even efficiency</span></div><p>Pelicans offense (109.0, 25th) faces Nets defense (116.0, 28th). Nets offense (109.7, 20th) faces Pelicans defense (115.6, 27th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill fav">Avg 102.8 poss/g</span></div><p>Fast tempo (Over-friendly): Pelicans play at 104.7 vs Nets at 100.9 (Pelicans push faster by 3.8). Combined scoring pace: 225.3 PPG.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill fav">Pelicans +2.7 REB</span></div><p>3PT%: Pelicans 33.6% vs Nets 36.8%. Rebounds: Pelicans 43.6 vs Nets 41.0/g (Pelicans glass edge). Turnovers: Pelicans 14.8 vs Nets 16.2/g (Pelicans cleaner).</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Pelicans</th><th>Through Dec 8</th><th>Nets</th></tr></thead><tbody>
+        <tr><td><b>7-17</b></td><th>Record</th><td><b>7-15</b></td></tr>
+        <tr><td>3-7</td><th>Road / home</th><td>1-7</td></tr>
+        <tr><td>3-7</td><th>Last 10</th><td>4-6</td></tr>
+        <tr><td>L2</td><th>Streak</th><td>W2</td></tr>
+        <tr><td class="lead">114.4</td><th>Points scored<span>scoring pace</span></th><td class="">110.9</td></tr>
+        <tr><td class="">120.8</td><th>Points allowed<span>lower = tougher defense</span></th><td class="lead">116.9</td></tr>
+        <tr><td class="">-6.4</td><th>Average margin<span>point differential / g</span></th><td class="lead">-6.0</td></tr>
+        <tr><td class="">109.0</td><th>Offensive rating<span>pts / 100 poss · 25th / 20th</span></th><td class="lead">109.7</td></tr>
+        <tr><td class="lead">115.6</td><th>Defensive rating<span>lower = better · 27th / 28th</span></th><td class="">116.0</td></tr>
+        <tr><td>104.7</td><th>Pace<span>possessions per 48 min</span></th><td>100.9</td></tr>
+        
+        <tr><td class="">45.0%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="lead">45.6%</td></tr>
+        <tr><td class="">33.6%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">36.8%</td></tr>
+        <tr><td class="">10.4</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">14.8</td></tr>
+        <tr><td class="lead">80.0%</td><th>Free throw %<span>late-game closing</span></th><td class="">76.8%</td></tr>
+        <tr><td class="lead">43.6</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">41.0</td></tr>
+        <tr><td class="">23.5</td><th>Assists / g<span>ball movement & AST props</span></th><td class="lead">25.1</td></tr>
+        <tr><td class="lead">14.8</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">16.2</td></tr>
+        <tr><td>-4.2 <span class="dim">(26th)</span></td><th>Leo rating<span>overall net strength</span></th><td>-5.2 <span class="dim">(28th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Both teams grade closely on season efficiency, putting extra weight on injuries, rest, and shooting variance. The Pelicans offense (25th) faces the Nets defense (28th). Pelicans play faster by 3.8 possessions. <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Pelicans and Nets form</h2>
   <div class="two"><div><b>New Orleans Pelicans</b><p><b>7-17</b> &middot; 114.4 scored, 120.8 allowed</p><ul class="last5"><li><span class="no">L</span> 119-120 vs Warriors <span class="dim">12-07</span></li><li><span class="no">L</span> 123-129 vs Lakers <span class="dim">12-02</span></li><li><span class="ok">W</span> 113-105 at Kings <span class="dim">11-30</span></li><li><span class="no">L</span> 109-112 at Trail Blazers <span class="dim">11-29</span></li><li><span class="ok">W</span> 105-104 at Clippers <span class="dim">11-27</span></li></ul></div><div><b>Brooklyn Nets</b><p><b>7-15</b> &middot; 110.9 scored, 116.9 allowed</p><ul class="last5"><li><span class="ok">W</span> 118-91 at Bulls <span class="dim">12-07</span></li><li><span class="ok">W</span> 119-111 at Thunder <span class="dim">12-02</span></li><li><span class="no">L</span> 101-109 vs Thunder <span class="dim">11-30</span></li><li><span class="ok">W</span> 118-116 at Hornets <span class="dim">11-28</span></li><li><span class="no">L</span> 100-124 at Raptors <span class="dim">11-27</span></li></ul></div></div>

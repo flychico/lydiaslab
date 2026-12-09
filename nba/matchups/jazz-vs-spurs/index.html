@@ -49,9 +49,32 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 .case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
 .case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
 .case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
@@ -86,7 +109,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Sunday, November 15, 2026 &middot; 5:00 PM ET &middot; Delta Center</p>
   <h1>San Antonio Spurs vs Utah Jazz: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 15, 9:41 PM ET &middot; 8 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 15, 9:41 PM ET &middot; 9 min read</p>
   
   
 
@@ -285,44 +308,70 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Mo Bamba <span class="st5">S</span></td><td>36</td><td><b>26</b></td><td>5</td><td>4</td><td>10-13</td><td>6-6</td><td>0-3</td><td>-5</td></tr><tr><td>Keyonte George <span class="st5">S</span></td><td>34</td><td><b>13</b></td><td>4</td><td>8</td><td>5-17</td><td>1-6</td><td>2-2</td><td>-11</td></tr><tr><td>Darryn Peterson <span class="st5">S</span></td><td>34</td><td><b>17</b></td><td>5</td><td>4</td><td>7-20</td><td>3-9</td><td>0-0</td><td>-13</td></tr><tr><td>Ace Bailey <span class="st5">S</span></td><td>30</td><td><b>7</b></td><td>8</td><td>4</td><td>3-7</td><td>1-5</td><td>0-0</td><td>-28</td></tr><tr><td>Brice Sensabaugh</td><td>30</td><td><b>14</b></td><td>7</td><td>2</td><td>7-13</td><td>0-4</td><td>0-0</td><td>-1</td></tr><tr><td>Josh Okogie</td><td>27</td><td><b>7</b></td><td>6</td><td>0</td><td>2-6</td><td>2-3</td><td>1-1</td><td>+2</td></tr><tr><td>Svi Mykhailiuk</td><td>21</td><td><b>6</b></td><td>2</td><td>3</td><td>2-3</td><td>2-3</td><td>0-0</td><td>+15</td></tr><tr><td>Josh Green <span class="st5">S</span></td><td>15</td><td><b>6</b></td><td>1</td><td>1</td><td>2-5</td><td>2-4</td><td>0-0</td><td>+4</td></tr><tr><td>Tony Bradley</td><td>12</td><td><b>6</b></td><td>2</td><td>0</td><td>3-5</td><td>0-0</td><td>0-0</td><td>-3</td></tr><tr class="dnp"><td>Kyle Filipowski</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Jaxson Hayes <span class="tag">Leo counted out: sat</span></td><td colspan="8" class="dim">Did not play: left knee</td></tr><tr class="dnp"><td>Isaiah Collier</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>102</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2>Spurs vs Jazz: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Jazz</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>-15.7</b></td><td class="dim">Jazz -7.4, Spurs +9.3</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Jazz 2d, Spurs 2d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-2.8</b></td><td class="dim">Jazz 15, Spurs 2.3</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-16.8</b></td><td class="dim">Spurs by 16.8</td></tr>
-  </table></div>
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Spurs vs Jazz margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Spurs vs Jazz: margin breakdown</h2>
+      </div>
+      <span class="an-pill fav">Spurs by 16.8</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo model input from Jazz&rsquo;s perspective (positive = helps Jazz, negative = helps Spurs). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Jazz</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>-15.7</b></td><td class="dim">Jazz -7.4, Spurs +9.3</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Jazz 2d, Spurs 2d</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-2.8</b></td><td class="dim">Jazz 15, Spurs 2.3</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-16.8</b></td><td class="dim">Spurs by 16.8</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Team ratings (Spurs -15.7 pts), summing to a projected margin of Spurs by 16.8 points.</div>
+    </div>
+  </section>
   
 
   <h2 id="injuries">Spurs vs Jazz injuries</h2>
   <div class="two"><div><b>San Antonio Spurs</b><ul class="inj"><li><b>De&#39;Aaron Fox</b> <span class="tag">Day to day</span> <span class="dim">Hip</span> <span class="dim">&middot; counted 40%, 28 min</span></li><li><b>Tobias Harris</b> <span class="tag">Out</span> <span class="dim">Calf Strain</span></li><li><b>Jayden Quaintance</b> <span class="tag">Out</span> <span class="dim">Knee Surgery</span></li></ul></div><div><b>Utah Jazz</b><ul class="inj"><li><b>Jaxson Hayes</b> <span class="tag">Out</span> <span class="dim">Knee Strain</span> <span class="dim">&middot; counted, 23.6 min</span></li><li><b>Trey Alexander</b> <span class="tag">Out</span> <span class="dim">Ankle Sprain</span></li><li><b>Lauri Markkanen</b> <span class="tag">Out</span> <span class="dim">Hand Fracture</span> <span class="dim">&middot; counted, 30.9 min</span></li><li><b>Jusuf Nurkic</b> <span class="tag">Out</span> <span class="dim">Foot Strain</span></li><li><b>Jaren Jackson Jr.</b> <span class="tag">Out</span> <span class="dim">Knee Not Specified</span> <span class="dim">&middot; counted, 26 min</span></li></ul></div></div>
 
-  <h2 id="stats">Spurs vs Jazz team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Spurs</th><th>Dec 8</th><th>Jazz</th></tr></thead><tbody>
-    <tr><td><b>20-5</b></td><th>Record</th><td><b>6-18</b></td></tr>
-    <tr><td>10-2</td><th>Road / home</th><td>3-10</td></tr>
-    <tr><td>8-2</td><th>Last 10</th><td>5-5</td></tr>
-    <tr><td>W3</td><th>Streak</th><td>W1</td></tr>
-    <tr><td class="lead">117.4</td><th>Points scored</th><td class="">109.5</td></tr>
-    <tr><td class="lead">106.8</td><th>Points allowed</th><td class="">114.8</td></tr>
-    <tr><td class="lead">+10.7</td><th>Average margin</th><td class="">-5.3</td></tr>
-    <tr><td class="lead">115.6</td><th>Offensive rating<span>3rd / 28th</span></th><td class="">107.4</td></tr>
-    <tr><td class="lead">105.8</td><th>Defensive rating<span>4th / 17th</span></th><td class="">111.5</td></tr>
-    <tr><td>101.3</td><th>Pace</th><td>102.4</td></tr>
-    
-    <tr><td class="lead">46.8%</td><th>Field goal %</th><td class="">45.7%</td></tr>
-    <tr><td class="">34.3%</td><th>Three point %</th><td class="lead">35.0%</td></tr>
-    <tr><td class="lead">12.9</td><th>Threes made / g</th><td class="">12.9</td></tr>
-    <tr><td class="lead">80.6%</td><th>Free throw %</th><td class="">75.4%</td></tr>
-    <tr><td class="lead">47.2</td><th>Rebounds / g</th><td class="">44.4</td></tr>
-    <tr><td class="lead">28.1</td><th>Assists / g</th><td class="">25.8</td></tr>
-    <tr><td class="lead">12.1</td><th>Turnovers / g</th><td class="">16.3</td></tr>
-    <tr><td>+8.2 <span class="dim">(1st)</span></td><th>Leo rating</th><td>-3.5 <span class="dim">(23rd)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Spurs offense (3rd) faces the Jazz defense (17th). <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Spurs vs Jazz team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Spurs vs Jazz team stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Spurs (+11.7 net)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill fav">Spurs +13.9 NetRtg</span></div><p>Spurs offense (115.6, 3rd) faces Jazz defense (111.5, 17th). Jazz offense (107.4, 28th) faces Spurs defense (105.8, 4th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill fav">Avg 101.8 poss/g</span></div><p>Fast tempo (Over-friendly): Spurs play at 101.3 vs Jazz at 102.4. Combined scoring pace: 226.9 PPG vs 223.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill fav">Spurs +2.9 REB</span></div><p>3PT%: Spurs 34.3% vs Jazz 35.0%. Rebounds: Spurs 47.2 vs Jazz 44.4/g (Spurs glass edge). Turnovers: Spurs 12.1 vs Jazz 16.3/g (Spurs cleaner).</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Spurs</th><th>Through Dec 8</th><th>Jazz</th></tr></thead><tbody>
+        <tr><td><b>20-5</b></td><th>Record</th><td><b>6-18</b></td></tr>
+        <tr><td>10-2</td><th>Road / home</th><td>3-10</td></tr>
+        <tr><td>8-2</td><th>Last 10</th><td>5-5</td></tr>
+        <tr><td>W3</td><th>Streak</th><td>W1</td></tr>
+        <tr><td class="lead">117.4</td><th>Points scored<span>scoring pace</span></th><td class="">109.5</td></tr>
+        <tr><td class="lead">106.8</td><th>Points allowed<span>lower = tougher defense</span></th><td class="">114.8</td></tr>
+        <tr><td class="lead">+10.7</td><th>Average margin<span>point differential / g</span></th><td class="">-5.3</td></tr>
+        <tr><td class="lead">115.6</td><th>Offensive rating<span>pts / 100 poss · 3rd / 28th</span></th><td class="">107.4</td></tr>
+        <tr><td class="lead">105.8</td><th>Defensive rating<span>lower = better · 4th / 17th</span></th><td class="">111.5</td></tr>
+        <tr><td>101.3</td><th>Pace<span>possessions per 48 min</span></th><td>102.4</td></tr>
+        
+        <tr><td class="lead">46.8%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">45.7%</td></tr>
+        <tr><td class="">34.3%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">35.0%</td></tr>
+        <tr><td class="lead">12.9</td><th>Threes made / g<span>3PT volume</span></th><td class="">12.9</td></tr>
+        <tr><td class="lead">80.6%</td><th>Free throw %<span>late-game closing</span></th><td class="">75.4%</td></tr>
+        <tr><td class="lead">47.2</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">44.4</td></tr>
+        <tr><td class="lead">28.1</td><th>Assists / g<span>ball movement & AST props</span></th><td class="">25.8</td></tr>
+        <tr><td class="lead">12.1</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">16.3</td></tr>
+        <tr><td>+8.2 <span class="dim">(1st)</span></td><th>Leo rating<span>overall net strength</span></th><td>-3.5 <span class="dim">(23rd)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Season efficiency backs the Spurs (+11.7 Leo net edge), supporting their win chance on both ends of the floor. The Spurs offense (3rd) faces the Jazz defense (17th). <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Spurs and Jazz form</h2>
   <div class="two"><div><b>San Antonio Spurs</b><p><b>11-2</b> &middot; 119.5 scored, 106.2 allowed</p><ul class="last5"><li><span class="ok">W</span> 123-85 vs Warriors <span class="dim">11-13</span></li><li><span class="ok">W</span> 124-119 at Bulls <span class="dim">11-11</span></li><li><span class="ok">W</span> 122-96 at Suns <span class="dim">11-09</span></li><li><span class="ok">W</span> 125-103 at Trail Blazers <span class="dim">11-07</span></li><li><span class="ok">W</span> 124-109 at Kings <span class="dim">11-06</span></li></ul></div><div><b>Utah Jazz</b><p><b>1-12</b> &middot; 107.5 scored, 118.6 allowed</p><ul class="last5"><li><span class="no">L</span> 118-125 at Rockets <span class="dim">11-13</span></li><li><span class="no">L</span> 108-123 vs Magic <span class="dim">11-11</span></li><li><span class="no">L</span> 109-115 vs Heat <span class="dim">11-10</span></li><li><span class="no">L</span> 100-115 at Timberwolves <span class="dim">11-08</span></li><li><span class="no">L</span> 100-112 at Mavericks <span class="dim">11-06</span></li></ul></div></div>

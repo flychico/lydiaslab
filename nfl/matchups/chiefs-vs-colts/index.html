@@ -162,9 +162,13 @@ table.bx tr:last-child td{border-bottom:0}
 .vd{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
 .vd.w{background:rgba(47,110,74,.13);color:var(--good)}.vd.l{background:rgba(166,58,46,.13);color:var(--danger)}.vd.p{background:var(--bg-elev);color:var(--text-dim)}
 .mh-title{text-align:center;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:6px 0 2px}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;background:#fff;color:#1A2535;border:0;border-radius:10px;padding:10px 13px}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
 .top2{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin:0 0 14px;font-size:.92rem}
 .top2 b{font-weight:800}
 .pickbox .ok{color:var(--good);font-weight:800}.pickbox .no{color:var(--danger);font-weight:800}
@@ -272,6 +276,29 @@ table.bx tr:last-child td{border-bottom:0}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
 @media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
+/* Decision-Oriented Analytical Cards (Ratings, Efficiency, Turnovers, Stats) */
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:26px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-card .rcard,.an-card .vs{box-shadow:none}
+.vs-hint{display:block;font-weight:500;font-size:.66rem;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-top:2px;opacity:.9}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/#article","headline":"Colts vs Chiefs Prediction, Odds, Props & Touchdown Scorers: Sunday Night Football, Week 2 2026","description":"Leo gives the Chiefs a 76% chance against the Colts (Sep 20, 2026) — Daniel Jones vs. Patrick Mahomes. Projected total 48.4, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/#event"},"dateModified":"2026-09-20T16:36:00.000Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/#event","name":"Indianapolis Colts at Kansas City Chiefs","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/","homeTeam":{"@type":"SportsTeam","name":"Kansas City Chiefs"},"awayTeam":{"@type":"SportsTeam","name":"Indianapolis Colts"},"competitor":[{"@type":"SportsTeam","name":"Indianapolis Colts"},{"@type":"SportsTeam","name":"Kansas City Chiefs"}],"startDate":"2026-09-21T00:20:00Z","location":{"@type":"Place","name":"GEHA Field at Arrowhead Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Indianapolis Colts at Kansas City Chiefs","item":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/chiefs-vs-colts/#faq","mainEntity":[{"@type":"Question","name":"Who won Colts vs Chiefs?","acceptedAnswer":{"@type":"Answer","text":"Chiefs won 33-30 (pregame Leo: Chiefs 76%)."}},{"@type":"Question","name":"What is the Colts vs Chiefs spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Chiefs -6. Leo projection: Chiefs by 9.1."}},{"@type":"Question","name":"What is the Colts vs Chiefs over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 46.5. Leo projection: 48.4."}},{"@type":"Question","name":"Who are the starting QBs for Colts vs Chiefs?","acceptedAnswer":{"@type":"Answer","text":"Colts: Daniel Jones. Chiefs: Patrick Mahomes."}},{"@type":"Question","name":"What is the Colts vs Chiefs series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Colts 2, Chiefs 3. Last: Nov 23, 2025, Chiefs 23-20."}},{"@type":"Question","name":"Who is the referee for Colts vs Chiefs?","acceptedAnswer":{"@type":"Answer","text":"Craig Wrolstad is the head referee for Colts at Chiefs. Since 2023 (53 true-home games), home teams are 25-27-1 ATS (48.1%) and 29-24 ML (54.7%) under Craig Wrolstad."}},{"@type":"Question","name":"When is Colts vs Chiefs?","acceptedAnswer":{"@type":"Answer","text":"Sunday, September 20, 8:20 PM ET at GEHA Field at Arrowhead Stadium (Week 2)."}}]}]}</script>
 </head>
@@ -296,7 +323,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">46.5</span></div>
   </section>
   <h1 class="mh-title">Indianapolis Colts at Kansas City Chiefs<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Sunday Night Football Prediction, Odds &amp; Props · Daniel Jones vs. Patrick Mahomes</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Sep 20, 12:36 PM ET &middot; 9 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Sep 20, 12:36 PM ET &middot; 12 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-2/">Week 2 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Colts vs Chiefs</p>
@@ -350,7 +377,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -623,113 +650,167 @@ table.bx tr:last-child td{border-bottom:0}
   
 
   
-  <h2 class="sec" id="ratings">Colts vs Chiefs ratings</h2>
-  <p class="sub">0&ndash;100 scale (50 = league average).</p>
-  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>defense</b>, where the Chiefs lead 62 to 40 (+22 pts on Leo&rsquo;s 0&ndash;100 scale). Chiefs hold the overall edge (58 vs 47).</p>
-  <div class="rcard">
-    <div class="rhead">
-      <span class="rt"><img src="/img/nfl/IND.png" alt=""><b>IND</b></span>
-      <span class="rmid">This season</span>
-      <span class="rt rr"><b>KC</b><img src="/img/nfl/KC.png" alt=""></span>
+  <section class="an-card" id="ratings" aria-label="Colts vs Chiefs ratings analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Core Model Inputs (Side &amp; Spread)</div>
+        <h2 class="an-h">Colts vs Chiefs ratings</h2>
+      </div>
+      <span class="an-pill fav">Clear Edge: Chiefs (+11.1)</span>
     </div>
-    <div class="rbody">
-      <div class="rrow">
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Leo grades Quarterback, Offense, and Defense on a 0&ndash;100 scale (50 = NFL average, 15 pts = 1 std dev). These unit ratings are the core inputs behind Leo&rsquo;s win probability and spread: check the cross-unit matchups below to see where one roster actually overwhelms the other.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Colts Offense vs Chiefs Defense</b><span class="case-pill fav">Chiefs Def +7</span></div><p>The Colts offense (54) walks into a stronger Chiefs defense (62). Sustaining drives will be an uphill climb.</p></div><div class="an-lens"><div class="an-lt"><b>Chiefs Offense vs Colts Defense</b><span class="case-pill fav">Chiefs Off +15</span></div><p>The Chiefs offense (55) holds a clear edge over the Colts defense (40), supporting Chiefs scoring upside.</p></div><div class="an-lens"><div class="an-lt"><b>Quarterback Gap &amp; Trajectory</b><span class="case-pill even">QBs even</span></div><p>Both starters grade evenly (Colts 47 vs Chiefs 44), shifting weight to supporting units and home field. Year-over-year overall: Colts 54 → 47, Chiefs 52 → 58.</p></div></div>
+      <div class="rcard">
+        <div class="rhead">
+          <span class="rt"><img src="/img/nfl/IND.png" alt=""><b>IND</b></span>
+          <span class="rmid">This season (50 = NFL avg)</span>
+          <span class="rt rr"><b>KC</b><img src="/img/nfl/KC.png" alt=""></span>
+        </div>
+        <div class="rbody">
+          <div class="rrow">
     <span class="rv rva lead">47</span>
-    <span class="rlab">Quarterback</span>
+    <span class="rlab">Quarterback<em>highest model weight</em></span>
     <span class="rv rvh ">44</span>
     <span class="rbar"><i class="ra" style="width:23.3%"></i><i class="rh" style="width:22.05%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">54</span>
-    <span class="rlab">Offense</span>
+    <span class="rlab">Offense<em>scoring + passing/rushing EPA</em></span>
     <span class="rv rvh lead">55</span>
     <span class="rbar"><i class="ra" style="width:27.15%"></i><i class="rh" style="width:27.3%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">40</span>
-    <span class="rlab">Defense</span>
+    <span class="rlab">Defense<em>play-by-play points prevented</em></span>
     <span class="rv rvh lead">62</span>
     <span class="rbar"><i class="ra" style="width:19.9%"></i><i class="rh" style="width:30.75%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">47</span>
-    <span class="rlab">Overall</span>
+    <span class="rlab">Overall<em>combined team strength</em></span>
     <span class="rv rvh lead">58</span>
     <span class="rbar"><i class="ra" style="width:23.5%"></i><i class="rh" style="width:29.05%"></i></span>
   </div>
+        </div>
+        <div class="rprior">
+          <span class="rpv"><span>QB 54</span> <span>OFF 59</span> <span>DEF 49</span></span>
+          <span class="rpl">Last season</span>
+          <span class="rpv rr"><span>QB 48</span> <span>OFF 54</span> <span>DEF 51</span></span>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Ratings clearly back the Chiefs (market Chiefs -6): their +22-point edge at defense drives a +11.1 overall gap on Leo&#39;s 0-100 scale.</div>
     </div>
-    <div class="rprior">
-      <span class="rpv"><span>QB 54</span> <span>OFF 59</span> <span>DEF 49</span></span>
-      <span class="rpl">Last season</span>
-      <span class="rpv rr"><span>QB 48</span> <span>OFF 54</span> <span>DEF 51</span></span>
+  </section>
+
+  <section class="an-card" id="efficiency" aria-label="Colts vs Chiefs efficiency analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Snap-by-Snap Truth (Side &amp; Total)</div>
+        <h2 class="an-h">Colts vs Chiefs efficiency</h2>
+      </div>
+      <span class="an-pill fav">Edge: Chiefs</span>
     </div>
-  </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Efficiency (EPA &amp; CPOE)</b><span class="case-pill even">Even</span></div><p>Both passing attacks grade closely (Colts +0.008 vs Chiefs +0.016 EPA/dropback), putting pressure on pass protection and third downs.</p></div><div class="an-lens"><div class="an-lt"><b>Pass Rush vs Protection</b><span class="case-pill dog">Colts rush edge</span></div><p>Colts&#39; pass rush (3.4% Def Sack%) against Chiefs&#39; protection (7.3% Sack% taken) is the cleaner pressure mismatch. Negative plays from sacks are the fastest drive killer.</p></div><div class="an-lens"><div class="an-lt"><b>Defensive Snap Quality &amp; Explosives</b><span class="case-pill fav">Chiefs Def -0.089</span></div><p>Chiefs hold the tougher per-play defense (-0.089 vs +0.059 Def EPA/play). Explosive play rate: Colts 5.4% vs Chiefs 5.3%.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
+    <th class="vsband">Offense (higher = better except INT% &amp; Sack%)</th>
+    <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
+        <tr><td class="">+0.008</td><th>EPA / dropback<span class="vs-hint">points added per pass play</span></th><td class="lead">+0.016</td></tr>
+        <tr><td class="lead">-0.5%</td><th>CPOE<span class="vs-hint">completion % above expected</span></th><td class="">-3.2%</td></tr>
+        <tr><td class="">2.7%</td><th>INT%<span class="vs-hint">lower = cleaner ball security</span></th><td class="lead">2.4%</td></tr>
+        <tr><td class="lead">5.2%</td><th>Sack% taken<span class="vs-hint">lower = better pass protection</span></th><td class="">7.3%</td></tr>
+        <tr><td class="lead">+0.086</td><th>Rush EPA / car<span class="vs-hint">value added per designed rush</span></th><td class="">+0.061</td></tr>
+        <tr><td class="lead">5.4%</td><th>Explosive%<span class="vs-hint">big-play chunk rate</span></th><td class="">5.3%</td></tr>
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
+    <th class="vsband">Defense (lower Def EPA &amp; Yds/play = tougher)</th>
+    <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
+        <tr><td class="">+0.059</td><th>Def EPA / play<span class="vs-hint">lower = tougher defense per snap</span></th><td class="lead">-0.089</td></tr>
+        <tr><td class="">6.09</td><th>Yds / play allowed<span class="vs-hint">lower = tighter yards allowed</span></th><td class="lead">5.08</td></tr>
+        <tr><td class="">3.4%</td><th>Def Sack%<span class="vs-hint">higher = stronger pass rush</span></th><td class="lead">3.9%</td></tr>
+        <tr><td class="">1.0%</td><th>Def INT%<span class="vs-hint">higher = more interceptions forced</span></th><td class="lead">1.2%</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Snap-for-snap efficiency favors the Chiefs on both sides of the ball, confirming their projected edge is built on sustainable play-by-play execution rather than empty yardage.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Colts vs Chiefs efficiency</h2>
-  <p class="takeaway"><b>Efficiency takeaway:</b> The Chiefs hold the cleaner passing efficiency (+0.016 vs +0.008 EPA/dropback), while the Chiefs have been tougher per snap defensively (-0.089 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
-  <table class="vs">
-    <tr class="vshead">
+  <section class="an-card" id="turnovers" aria-label="Colts vs Chiefs turnovers analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Possession Swing &amp; Upset Risk</div>
+        <h2 class="an-h">Colts vs Chiefs turnovers</h2>
+      </div>
+      <span class="an-pill fav">Edge: Chiefs (+2.00 TO/g)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Colts Possession Profile</b><span class="case-pill dog">-1.00/g margin</span></div><p>Force 1.00 takeaways/g (0.00 INT, 1.00 FF) while committing 2.00 giveaways/g (1.00 INT, 1.00 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Chiefs Possession Profile</b><span class="case-pill fav">+1.00/g margin</span></div><p>Force 2.00 takeaways/g (1.00 INT, 1.00 FF) while committing 1.00 giveaways/g (1.00 INT, 0.00 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Possession Swing &amp; Variance</b><span class="case-pill fav">~8.0 pts Chiefs</span></div><p>At roughly 4 points per NFL turnover, Chiefs&#39; +2.00/g margin translates to ~8.0 points of average possession equity.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
-    <th class="vsband">Offense</th>
+    <th class="vsband">Per game averages</th>
     <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
-    <tr><td class="">+0.008</td><th>EPA / dropback</th><td class="lead">+0.016</td></tr>
-    <tr><td class="lead">-0.5</td><th>CPOE</th><td class="">-3.2</td></tr>
-    <tr><td class="">2.7%</td><th>INT%</th><td class="lead">2.4%</td></tr>
-    <tr><td class="lead">5.2%</td><th>Sack% taken</th><td class="">7.3%</td></tr>
-    <tr><td class="lead">+0.086</td><th>Rush EPA / car</th><td class="">+0.061</td></tr>
-    <tr><td class="lead">5.4%</td><th>Explosive%</th><td class="">5.3%</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
-    <th class="vsband">Defense</th>
-    <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
-    <tr><td class="">+0.059</td><th>Def EPA / play</th><td class="lead">-0.089</td></tr>
-    <tr><td class="">6.09</td><th>Yds / play allowed</th><td class="lead">5.08</td></tr>
-    <tr><td class="">3.4%</td><th>Def Sack%</th><td class="lead">3.9%</td></tr>
-    <tr><td class="">1.0%</td><th>Def INT%</th><td class="lead">1.2%</td></tr>
-  </table>
+        <tr><td class="">-1.00</td><th>Turnover margin<span class="vs-hint">takeaways minus giveaways / g</span></th><td class="lead">+1.00</td></tr>
+        <tr><td class="">1.00</td><th>Takeaways<span class="vs-hint">higher = more possessions created</span></th><td class="lead">2.00</td></tr>
+        <tr><td class="">2.00</td><th>Giveaways<span class="vs-hint">lower = safer offense</span></th><td class="lead">1.00</td></tr>
+        <tr><td class="">1.00</td><th>INT thrown<span class="vs-hint">lower = cleaner passing</span></th><td class="">1.00</td></tr>
+        <tr><td class="">0.00</td><th>INT caught<span class="vs-hint">higher = ball-hawking secondary</span></th><td class="lead">1.00</td></tr>
+        <tr><td class="">1.00</td><th>Fumbles lost<span class="vs-hint">lower = better ball security</span></th><td class="lead">0.00</td></tr>
+        <tr><td class="">1.00</td><th>Fumbles forced<span class="vs-hint">higher = disruptive front</span></th><td class="">1.00</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Reinforces the favorite: Chiefs not only rate higher, they also protect the ball and create extra possessions (+2.00 TO/g edge), raising their floor for covering.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Colts vs Chiefs turnovers</h2>
-  <p class="takeaway"><b>Turnover swing factor:</b> The Chiefs own a <b>+1/g</b> turnover margin (2.00 takeaways vs 1.00 giveaways) compared to the Colts at -1/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
-  <table class="vs">
-    <tr class="vshead">
+  
+  <section class="an-card" id="stats" aria-label="Colts vs Chiefs team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Game Script, Volume &amp; Prop Matchups</div>
+        <h2 class="an-h">Colts vs Chiefs stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Chiefs (+136 yds/g)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Pairs each offense directly against what the opposing defense allows. Use these splits to judge game script, spot run-funnel vs pass-funnel defenses, and confirm side, total, and player prop angles.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Matchup (QB &amp; WR Props)</b><span class="case-pill fav">Chiefs air lane</span></div><p>Chiefs throw for 184 yds/g (6.8 YPA, 2 TD) vs Colts allowing 324 pass yds/g. Colts average 166 pass yds/g (5.4 YPA, 1 TD) vs Chiefs allowing 131.</p></div><div class="an-lens"><div class="an-lt"><b>Ground Game &amp; Funnel Read (RB Props)</b><span class="case-pill fav">Stout run defense</span></div><p>Chiefs rush for 220 yds/g (5.8 YPC, 2 TD) vs Colts allowing 202; Colts rush for 102 yds/g (5.1 YPC, 2 TD) vs Chiefs allowing 61. Chiefs allow just 61 rush yds/g (tough sledding for Colts backs).</p></div><div class="an-lens"><div class="an-lt"><b>Scoring Pace &amp; Total Lens</b><span class="case-pill even">Leo 48.4 vs 46.5 O/U</span></div><p>Colts score 23.0 PPG (allow 41.0); Chiefs score 31.0 PPG (allow 10.0). Scrimmage TDs: Colts 3 vs Chiefs 4.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
-    <th class="vsband">Per game</th>
+    <th class="vsband">This season (offense &amp; defense)</th>
     <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
-    <tr><td class="">1.00</td><th>INT thrown</th><td class="">1.00</td></tr>
-    <tr><td class="">0.00</td><th>INT caught</th><td class="lead">1.00</td></tr>
-    <tr><td class="">1.00</td><th>Fumbles lost</th><td class="lead">0.00</td></tr>
-    <tr><td class="">1.00</td><th>Fumbles forced</th><td class="">1.00</td></tr>
-    <tr><td class="">1.00</td><th>Takeaways</th><td class="lead">2.00</td></tr>
-    <tr><td class="">2.00</td><th>Giveaways</th><td class="lead">1.00</td></tr>
-    <tr><td class="">-1</td><th>Turnover margin</th><td class="lead">+1</td></tr>
-  </table>
-
-  <h2 class="sec" id="stats">Colts vs Chiefs stats</h2>
-  <p class="takeaway"><b>Yardage profile:</b> The Chiefs move the ball at a higher volume (404 vs 268 total yds/g), while the Chiefs surrender fewer total yards (192 vs 526 yds/g).</p>
-  <table class="vs">
-    <tr class="vshead">
+        <tr><td class="">23.0</td><th>Points scored / g<span class="vs-hint">offensive scoring pace</span></th><td class="lead">31.0</td></tr>
+        <tr><td class="">41.0</td><th>Points allowed / g<span class="vs-hint">lower = stingier defense</span></th><td class="lead">10.0</td></tr>
+        <tr><td class="">268</td><th>Total yards / g<span class="vs-hint">combined passing + rushing</span></th><td class="lead">404</td></tr>
+        <tr><td class="">526</td><th>Total yds allowed / g<span class="vs-hint">lower = tighter overall defense</span></th><td class="lead">192</td></tr>
+        <tr><td class="">166</td><th>Pass yards / g<span class="vs-hint">air volume</span></th><td class="lead">184</td></tr>
+        <tr><td class="">5.4</td><th>Yards / pass att (YPA)<span class="vs-hint">passing efficiency per throw</span></th><td class="lead">6.8</td></tr>
+        <tr><td class="">102</td><th>Rush yards / g<span class="vs-hint">ground volume</span></th><td class="lead">220</td></tr>
+        <tr><td class="">5.1</td><th>Yards / carry (YPC)<span class="vs-hint">rushing efficiency</span></th><td class="lead">5.8</td></tr>
+        <tr><td class="">3</td><th>Scrimmage TDs<span class="vs-hint">passing + rushing touchdowns</span></th><td class="lead">4</td></tr>
+        <tr><td class="">1</td><th>Passing TD</th><td class="lead">2</td></tr>
+        <tr><td class="">1</td><th>Interceptions thrown<span class="vs-hint">lower = safer QB play</span></th><td class="">1</td></tr>
+        <tr><td class="">324</td><th>Pass yards allowed / g<span class="vs-hint">lower = stronger secondary</span></th><td class="lead">131</td></tr>
+        <tr><td class="">202</td><th>Rush yards allowed / g<span class="vs-hint">lower = stronger run front</span></th><td class="lead">61</td></tr>
+        <tr><td class="">0</td><th>Interceptions forced<span class="vs-hint">defensive takeaways</span></th><td class="lead">1</td></tr>
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
-    <th class="vsband">This season</th>
+    <th class="vsband">Last season baseline</th>
     <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
-    <tr><td class="">1</td><th>Games</th><td class="">1</td></tr>
-    <tr><td class="">166</td><th>Pass yards/g</th><td class="lead">184</td></tr>
-    <tr><td class="">102</td><th>Rush yards/g</th><td class="lead">220</td></tr>
-    <tr><td class="">1</td><th>Passing TD</th><td class="lead">2</td></tr>
-    <tr><td class="">1</td><th>Interceptions thrown</th><td class="">1</td></tr>
-    <tr><td class="">324</td><th>Pass yards allowed/g</th><td class="lead">131</td></tr>
-    <tr><td class="">202</td><th>Rush yards allowed/g</th><td class="lead">61</td></tr>
-    <tr><td class="">0</td><th>Interceptions forced</th><td class="lead">1</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/IND.png" alt="">IND</span></th>
-    <th class="vsband">Last season</th>
-    <th><span class="vst vsr">KC<img src="/img/nfl/KC.png" alt=""></span></th></tr>
-    <tr><td class="lead">240.3</td><th>Pass yards/g</th><td class="">232.2</td></tr>
-    <tr><td class="lead">118.1</td><th>Rush yards/g</th><td class="">106.6</td></tr>
-    <tr><td class="lead">25</td><th>Passing TD</th><td class="">23</td></tr>
-    <tr><td class="">14</td><th>Interceptions thrown</th><td class="lead">12</td></tr>
-    <tr><td class="">262.5</td><th>Pass yards allowed/g</th><td class="lead">205.1</td></tr>
-    <tr><td class="lead">101.9</td><th>Rush yards allowed/g</th><td class="">105.7</td></tr>
-  </table>
+        <tr><td class="lead">240.3</td><th>Pass yards / g</th><td class="">232.2</td></tr>
+        <tr><td class="lead">118.1</td><th>Rush yards / g</th><td class="">106.6</td></tr>
+        <tr><td class="lead">25</td><th>Passing TD</th><td class="">23</td></tr>
+        <tr><td class="">14</td><th>Interceptions thrown</th><td class="lead">12</td></tr>
+        <tr><td class="">262.5</td><th>Pass yards allowed / g</th><td class="lead">205.1</td></tr>
+        <tr><td class="lead">101.9</td><th>Rush yards allowed / g</th><td class="">105.7</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The Chiefs bring the cleaner offensive volume (404 vs 268 total yds/g, 4 vs 3 scrimmage TDs). <a href="/nfl/receiving-yards/" style="color:#E8CF86;font-weight:800;margin-left:6px">WR Rec Yds &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E8CF86;font-weight:800">Anytime TDs &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 class="sec" id="leaders">Colts &amp; Chiefs 2026 leaders</h2>
   <div class="grid2">

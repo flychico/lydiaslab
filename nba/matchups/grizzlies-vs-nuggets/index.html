@@ -49,9 +49,32 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 .case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
 .case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
 .case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
@@ -86,7 +109,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Wednesday, November 11, 2026 &middot; 8:00 PM ET &middot; FedExForum</p>
   <h1>Denver Nuggets vs Memphis Grizzlies: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 11, 10:18 PM ET &middot; 8 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 11, 10:18 PM ET &middot; 9 min read</p>
   
   
 
@@ -278,44 +301,70 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Cameron Boozer <span class="st5">S</span></td><td>33</td><td><b>13</b></td><td>11</td><td>5</td><td>5-13</td><td>2-7</td><td>1-2</td><td>-2</td></tr><tr><td>Ty Jerome <span class="st5">S</span></td><td>32</td><td><b>22</b></td><td>2</td><td>5</td><td>9-18</td><td>1-5</td><td>3-3</td><td>+9</td></tr><tr><td>Jaylen Wells <span class="st5">S</span></td><td>31</td><td><b>22</b></td><td>2</td><td>1</td><td>6-13</td><td>5-10</td><td>5-5</td><td>+5</td></tr><tr><td>Cedric Coward <span class="st5">S</span></td><td>27</td><td><b>15</b></td><td>11</td><td>4</td><td>5-12</td><td>1-4</td><td>4-4</td><td>0</td></tr><tr><td>Zach Edey <span class="st5">S</span></td><td>20</td><td><b>2</b></td><td>5</td><td>0</td><td>1-4</td><td>0-0</td><td>0-0</td><td>+3</td></tr><tr><td>Jerami Grant</td><td>20</td><td><b>14</b></td><td>2</td><td>2</td><td>6-9</td><td>2-3</td><td>0-0</td><td>-6</td></tr><tr><td>Cam Spencer</td><td>20</td><td><b>15</b></td><td>3</td><td>3</td><td>5-7</td><td>3-4</td><td>2-2</td><td>-10</td></tr><tr><td>Isaiah Stewart <span class="tag">Leo counted day to day: played</span></td><td>18</td><td><b>3</b></td><td>1</td><td>2</td><td>1-3</td><td>1-2</td><td>0-0</td><td>-8</td></tr><tr><td>Javon Small</td><td>15</td><td><b>3</b></td><td>1</td><td>4</td><td>1-5</td><td>1-4</td><td>0-0</td><td>-10</td></tr><tr><td>GG Jackson</td><td>13</td><td><b>2</b></td><td>1</td><td>0</td><td>1-3</td><td>0-1</td><td>0-1</td><td>-4</td></tr><tr><td>Taylor Hendricks</td><td>11</td><td><b>7</b></td><td>2</td><td>1</td><td>1-1</td><td>1-1</td><td>4-4</td><td>-2</td></tr><tr class="dnp"><td>Kris Murray</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Olivier-Maxence Prosper</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Karim Lopez</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Jahmai Mashack</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>118</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2>Nuggets vs Grizzlies: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Grizzlies</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>-1.1</b></td><td class="dim">Grizzlies +1.3, Nuggets +2.5</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Grizzlies 2d, Nuggets 2d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-0.9</b></td><td class="dim">Grizzlies 4.1, Nuggets 0</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-0.3</b></td><td class="dim">Nuggets by 0.3</td></tr>
-  </table></div>
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Nuggets vs Grizzlies margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Nuggets vs Grizzlies: margin breakdown</h2>
+      </div>
+      <span class="an-pill even">Nuggets by 0.3</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo model input from Grizzlies&rsquo;s perspective (positive = helps Grizzlies, negative = helps Nuggets). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Grizzlies</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>-1.1</b></td><td class="dim">Grizzlies +1.3, Nuggets +2.5</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Grizzlies 2d, Nuggets 2d</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-0.9</b></td><td class="dim">Grizzlies 4.1, Nuggets 0</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-0.3</b></td><td class="dim">Nuggets by 0.3</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Home court (Grizzlies +1.7 pts), summing to a projected margin of Nuggets by 0.3 points.</div>
+    </div>
+  </section>
   
 
   <h2 id="injuries">Nuggets vs Grizzlies injuries</h2>
   <div class="two"><div><b>Denver Nuggets</b><ul class="inj"><li><b>Julian Strawther</b> <span class="tag">Out</span> <span class="dim">Knee Sprain</span></li></ul></div><div><b>Memphis Grizzlies</b><ul class="inj"><li><b>Isaiah Stewart</b> <span class="tag">Day to day</span> <span class="dim">Knee Bruise</span> <span class="dim">&middot; counted 40%, 18.3 min</span></li><li><b>Scotty Pippen Jr.</b> <span class="tag">Out</span> <span class="dim">Back Soreness</span> <span class="dim">&middot; counted, 16.2 min</span></li><li><b>Quinten Post</b> <span class="tag">Out</span> <span class="dim">Head</span> <span class="dim">&middot; counted, 12.9 min</span></li><li><b>Richie Saunders</b> <span class="tag">Out</span> <span class="dim">Knee Surgery</span></li></ul></div></div>
 
-  <h2 id="stats">Nuggets vs Grizzlies team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Nuggets</th><th>Dec 8</th><th>Grizzlies</th></tr></thead><tbody>
-    <tr><td><b>12-9</b></td><th>Record</th><td><b>16-9</b></td></tr>
-    <tr><td>7-5</td><th>Road / home</th><td>5-6</td></tr>
-    <tr><td>5-5</td><th>Last 10</th><td>5-5</td></tr>
-    <tr><td>W1</td><th>Streak</th><td>L1</td></tr>
-    <tr><td class="">114.2</td><th>Points scored</th><td class="lead">114.8</td></tr>
-    <tr><td class="">114.6</td><th>Points allowed</th><td class="lead">108.5</td></tr>
-    <tr><td class="">-0.4</td><th>Average margin</th><td class="lead">+6.3</td></tr>
-    <tr><td class="">113.1</td><th>Offensive rating<span>7th / 6th</span></th><td class="lead">113.3</td></tr>
-    <tr><td class="">112.9</td><th>Defensive rating<span>20th / 8th</span></th><td class="lead">108.5</td></tr>
-    <tr><td>101.2</td><th>Pace</th><td>100.6</td></tr>
-    
-    <tr><td class="lead">48.0%</td><th>Field goal %</th><td class="">46.6%</td></tr>
-    <tr><td class="">34.3%</td><th>Three point %</th><td class="lead">36.5%</td></tr>
-    <tr><td class="">10.8</td><th>Threes made / g</th><td class="lead">14.0</td></tr>
-    <tr><td class="">82.7%</td><th>Free throw %</th><td class="lead">83.6%</td></tr>
-    <tr><td class="">41.9</td><th>Rebounds / g</th><td class="lead">46.0</td></tr>
-    <tr><td class="lead">27.2</td><th>Assists / g</th><td class="">26.2</td></tr>
-    <tr><td class="lead">13.0</td><th>Turnovers / g</th><td class="">14.7</td></tr>
-    <tr><td>+0.8 <span class="dim">(15th)</span></td><th>Leo rating</th><td>+2.2 <span class="dim">(8th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Nuggets offense (7th) faces the Grizzlies defense (8th). <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Nuggets vs Grizzlies team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Nuggets vs Grizzlies team stats</h2>
+      </div>
+      <span class="an-pill dog">Edge: Grizzlies (+1.4 net)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill dog">Grizzlies +4.6 NetRtg</span></div><p>Nuggets offense (113.1, 7th) faces Grizzlies defense (108.5, 8th). Grizzlies offense (113.3, 6th) faces Nuggets defense (112.9, 20th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 100.9 poss/g</span></div><p>Mid-tempo game: Nuggets play at 101.2 vs Grizzlies at 100.6. Combined scoring pace: 229.0 PPG vs 230.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill dog">Grizzlies +4.1 REB</span></div><p>3PT%: Nuggets 34.3% vs Grizzlies 36.5%. Rebounds: Nuggets 41.9 vs Grizzlies 46.0/g (Grizzlies glass edge). Turnovers: Nuggets 13.0 vs Grizzlies 14.7/g (Nuggets cleaner).</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Nuggets</th><th>Through Dec 8</th><th>Grizzlies</th></tr></thead><tbody>
+        <tr><td><b>12-9</b></td><th>Record</th><td><b>16-9</b></td></tr>
+        <tr><td>7-5</td><th>Road / home</th><td>5-6</td></tr>
+        <tr><td>5-5</td><th>Last 10</th><td>5-5</td></tr>
+        <tr><td>W1</td><th>Streak</th><td>L1</td></tr>
+        <tr><td class="">114.2</td><th>Points scored<span>scoring pace</span></th><td class="lead">114.8</td></tr>
+        <tr><td class="">114.6</td><th>Points allowed<span>lower = tougher defense</span></th><td class="lead">108.5</td></tr>
+        <tr><td class="">-0.4</td><th>Average margin<span>point differential / g</span></th><td class="lead">+6.3</td></tr>
+        <tr><td class="">113.1</td><th>Offensive rating<span>pts / 100 poss · 7th / 6th</span></th><td class="lead">113.3</td></tr>
+        <tr><td class="">112.9</td><th>Defensive rating<span>lower = better · 20th / 8th</span></th><td class="lead">108.5</td></tr>
+        <tr><td>101.2</td><th>Pace<span>possessions per 48 min</span></th><td>100.6</td></tr>
+        
+        <tr><td class="lead">48.0%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">46.6%</td></tr>
+        <tr><td class="">34.3%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">36.5%</td></tr>
+        <tr><td class="">10.8</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">14.0</td></tr>
+        <tr><td class="">82.7%</td><th>Free throw %<span>late-game closing</span></th><td class="lead">83.6%</td></tr>
+        <tr><td class="">41.9</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="lead">46.0</td></tr>
+        <tr><td class="lead">27.2</td><th>Assists / g<span>ball movement & AST props</span></th><td class="">26.2</td></tr>
+        <tr><td class="lead">13.0</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">14.7</td></tr>
+        <tr><td>+0.8 <span class="dim">(15th)</span></td><th>Leo rating<span>overall net strength</span></th><td>+2.2 <span class="dim">(8th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Full-season ratings lean Grizzlies (+1.4), which signals caution before laying a heavy price on Nuggets without checking tonight&#39;s injury report. The Nuggets offense (7th) faces the Grizzlies defense (8th). <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Nuggets and Grizzlies form</h2>
   <div class="two"><div><b>Denver Nuggets</b><p><b>5-4</b> &middot; 113.6 scored, 112.8 allowed</p><ul class="last5"><li><span class="no">L</span> 100-110 at Rockets <span class="dim">11-09</span></li><li><span class="ok">W</span> 114-102 at Pacers <span class="dim">11-07</span></li><li><span class="ok">W</span> 128-109 vs Raptors <span class="dim">11-04</span></li><li><span class="no">L</span> 110-118 vs Trail Blazers <span class="dim">11-02</span></li><li><span class="ok">W</span> 127-120 at Suns <span class="dim">10-30</span></li></ul></div><div><b>Memphis Grizzlies</b><p><b>7-3</b> &middot; 117.9 scored, 110.8 allowed</p><ul class="last5"><li><span class="ok">W</span> 118-102 at Raptors <span class="dim">11-09</span></li><li><span class="no">L</span> 97-128 vs Thunder <span class="dim">11-06</span></li><li><span class="no">L</span> 103-107 vs Pacers <span class="dim">11-04</span></li><li><span class="no">L</span> 134-135 vs Pelicans <span class="dim">11-02</span></li><li><span class="ok">W</span> 136-105 vs Kings <span class="dim">10-31</span></li></ul></div></div>

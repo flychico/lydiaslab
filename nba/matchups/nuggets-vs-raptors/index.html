@@ -49,9 +49,32 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 .case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
 .case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
 .case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
@@ -86,7 +109,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Sunday, November 29, 2026 &middot; 6:00 PM ET &middot; Scotiabank Arena</p>
   <h1>Denver Nuggets vs Toronto Raptors: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 29, 12:48 PM ET &middot; 8 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 29, 12:48 PM ET &middot; 9 min read</p>
   
   <p class="moved">Leo&rsquo;s later read (5:48 PM ET) has the Nuggets at 55%. Leo is graded on the read it published (12:48 PM ET): the Nuggets at 58%.</p>
 
@@ -271,44 +294,70 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Scottie Barnes <span class="st5">S</span></td><td>38</td><td><b>41</b></td><td>10</td><td>4</td><td>16-29</td><td>2-5</td><td>7-8</td><td>+7</td></tr><tr><td>Ja&#39;Kobe Walter <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>36</td><td><b>15</b></td><td>4</td><td>2</td><td>5-9</td><td>3-6</td><td>2-2</td><td>+6</td></tr><tr><td>Immanuel Quickley <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>33</td><td><b>18</b></td><td>1</td><td>14</td><td>7-13</td><td>3-7</td><td>1-1</td><td>+19</td></tr><tr><td>Jakob Poeltl <span class="st5">S</span></td><td>27</td><td><b>6</b></td><td>7</td><td>3</td><td>1-3</td><td>0-0</td><td>4-4</td><td>+5</td></tr><tr><td>Collin Murray-Boyles <span class="tag">Leo counted day to day: played</span></td><td>27</td><td><b>18</b></td><td>5</td><td>0</td><td>6-7</td><td>0-1</td><td>6-10</td><td>+19</td></tr><tr><td>Allen Graves <span class="st5">S</span></td><td>23</td><td><b>7</b></td><td>3</td><td>1</td><td>2-6</td><td>1-4</td><td>2-3</td><td>-4</td></tr><tr><td>Jamison Battle</td><td>21</td><td><b>2</b></td><td>4</td><td>1</td><td>1-2</td><td>0-1</td><td>0-0</td><td>+4</td></tr><tr><td>Jamal Shead</td><td>20</td><td><b>4</b></td><td>3</td><td>6</td><td>2-5</td><td>0-1</td><td>0-0</td><td>0</td></tr><tr><td>Trayce Jackson-Davis</td><td>11</td><td><b>7</b></td><td>3</td><td>1</td><td>3-3</td><td>0-0</td><td>1-2</td><td>+11</td></tr><tr><td>Alijah Martin</td><td>5</td><td><b>0</b></td><td>0</td><td>0</td><td>0-0</td><td>0-0</td><td>0-0</td><td>-2</td></tr><tr class="dnp"><td>Kyle Anderson</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Malachi Smith</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Jaden Bradley</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>118</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2>Nuggets vs Raptors: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Raptors</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>+0.2</b></td><td class="dim">Raptors +1.7, Nuggets +1.5</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Raptors 2d, Nuggets 2d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-4.6</b></td><td class="dim">Raptors 21.5, Nuggets 0</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-2.7</b></td><td class="dim">Nuggets by 2.7</td></tr>
-  </table></div>
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Nuggets vs Raptors margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Nuggets vs Raptors: margin breakdown</h2>
+      </div>
+      <span class="an-pill fav">Nuggets by 2.7</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo model input from Raptors&rsquo;s perspective (positive = helps Raptors, negative = helps Nuggets). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Raptors</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>+0.2</b></td><td class="dim">Raptors +1.7, Nuggets +1.5</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Raptors 2d, Nuggets 2d</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-4.6</b></td><td class="dim">Raptors 21.5, Nuggets 0</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-2.7</b></td><td class="dim">Nuggets by 2.7</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Missing players (Nuggets -4.6 pts), summing to a projected margin of Nuggets by 2.7 points.</div>
+    </div>
+  </section>
   <h2 id="models">Nuggets vs Raptors: Models</h2><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Nuggets</th><th class="num">Raptors</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">58%</td><td class="num">42%</td><td class="num">Nuggets by 2.7</td></tr><tr><th scope="row">Elo model</th><td class="num">67%</td><td class="num">33%</td><td class="num">Nuggets by 6.2</td></tr><tr><th scope="row">Efficiency model</th><td class="num">61%</td><td class="num">39%</td><td class="num">Nuggets by 3.8</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">62%</td><td class="num">38%</td><td class="num">Nuggets by 4.2</td></tr></tbody></table></div><p class="dim"><a href="/nba/results/#ensemble">Ensemble record</a> &middot; <a href="/nba/how-leo-works/">Methodology</a></p>
 
   <h2 id="injuries">Nuggets vs Raptors injuries</h2>
   <div class="two"><div><b>Denver Nuggets</b><p class="dim">Nobody listed.</p></div><div><b>Toronto Raptors</b><ul class="inj"><li><b>Kawhi Leonard</b> <span class="tag">Out</span> <span class="dim">Knee Inflammation</span> <span class="dim">&middot; counted, 26 min</span></li><li><b>RJ Barrett</b> <span class="tag">Out</span> <span class="dim">Hamstring Strain</span> <span class="dim">&middot; counted, 35.3 min</span></li></ul></div></div>
 
-  <h2 id="stats">Nuggets vs Raptors team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Nuggets</th><th>Dec 8</th><th>Raptors</th></tr></thead><tbody>
-    <tr><td><b>12-9</b></td><th>Record</th><td><b>9-13</b></td></tr>
-    <tr><td>7-5</td><th>Road / home</th><td>5-7</td></tr>
-    <tr><td>5-5</td><th>Last 10</th><td>4-6</td></tr>
-    <tr><td>W1</td><th>Streak</th><td>W1</td></tr>
-    <tr><td class="lead">114.2</td><th>Points scored</th><td class="">112.6</td></tr>
-    <tr><td class="">114.6</td><th>Points allowed</th><td class="lead">111.5</td></tr>
-    <tr><td class="">-0.4</td><th>Average margin</th><td class="lead">+1.1</td></tr>
-    <tr><td class="lead">113.1</td><th>Offensive rating<span>7th / 9th</span></th><td class="">112.1</td></tr>
-    <tr><td class="">112.9</td><th>Defensive rating<span>20th / 18th</span></th><td class="lead">112.1</td></tr>
-    <tr><td>101.2</td><th>Pace</th><td>100.0</td></tr>
-    
-    <tr><td class="lead">48.0%</td><th>Field goal %</th><td class="">46.7%</td></tr>
-    <tr><td class="lead">34.3%</td><th>Three point %</th><td class="">34.2%</td></tr>
-    <tr><td class="">10.8</td><th>Threes made / g</th><td class="lead">11.4</td></tr>
-    <tr><td class="lead">82.7%</td><th>Free throw %</th><td class="">72.6%</td></tr>
-    <tr><td class="lead">41.9</td><th>Rebounds / g</th><td class="">40.7</td></tr>
-    <tr><td class="">27.2</td><th>Assists / g</th><td class="lead">28.2</td></tr>
-    <tr><td class="">13.0</td><th>Turnovers / g</th><td class="">13.0</td></tr>
-    <tr><td>+0.8 <span class="dim">(15th)</span></td><th>Leo rating</th><td>+0.9 <span class="dim">(14th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Nuggets offense (7th) faces the Raptors defense (18th). <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Nuggets vs Raptors team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Nuggets vs Raptors team stats</h2>
+      </div>
+      <span class="an-pill even">Even Team Profile</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill even">Even efficiency</span></div><p>Nuggets offense (113.1, 7th) faces Raptors defense (112.1, 18th). Raptors offense (112.1, 9th) faces Nuggets defense (112.9, 20th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 100.6 poss/g</span></div><p>Mid-tempo game: Nuggets play at 101.2 vs Raptors at 100.0. Combined scoring pace: 226.8 PPG vs 224.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill even">Even four factors</span></div><p>3PT%: Nuggets 34.3% vs Raptors 34.2%. Rebounds: Nuggets 41.9 vs Raptors 40.7/g. Turnovers: Nuggets 13.0 vs Raptors 13.0/g.</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Nuggets</th><th>Through Dec 8</th><th>Raptors</th></tr></thead><tbody>
+        <tr><td><b>12-9</b></td><th>Record</th><td><b>9-13</b></td></tr>
+        <tr><td>7-5</td><th>Road / home</th><td>5-7</td></tr>
+        <tr><td>5-5</td><th>Last 10</th><td>4-6</td></tr>
+        <tr><td>W1</td><th>Streak</th><td>W1</td></tr>
+        <tr><td class="lead">114.2</td><th>Points scored<span>scoring pace</span></th><td class="">112.6</td></tr>
+        <tr><td class="">114.6</td><th>Points allowed<span>lower = tougher defense</span></th><td class="lead">111.5</td></tr>
+        <tr><td class="">-0.4</td><th>Average margin<span>point differential / g</span></th><td class="lead">+1.1</td></tr>
+        <tr><td class="lead">113.1</td><th>Offensive rating<span>pts / 100 poss · 7th / 9th</span></th><td class="">112.1</td></tr>
+        <tr><td class="">112.9</td><th>Defensive rating<span>lower = better · 20th / 18th</span></th><td class="lead">112.1</td></tr>
+        <tr><td>101.2</td><th>Pace<span>possessions per 48 min</span></th><td>100.0</td></tr>
+        
+        <tr><td class="lead">48.0%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">46.7%</td></tr>
+        <tr><td class="lead">34.3%</td><th>Three point %<span>perimeter variance</span></th><td class="">34.2%</td></tr>
+        <tr><td class="">10.8</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">11.4</td></tr>
+        <tr><td class="lead">82.7%</td><th>Free throw %<span>late-game closing</span></th><td class="">72.6%</td></tr>
+        <tr><td class="lead">41.9</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">40.7</td></tr>
+        <tr><td class="">27.2</td><th>Assists / g<span>ball movement & AST props</span></th><td class="lead">28.2</td></tr>
+        <tr><td class="">13.0</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">13.0</td></tr>
+        <tr><td>+0.8 <span class="dim">(15th)</span></td><th>Leo rating<span>overall net strength</span></th><td>+0.9 <span class="dim">(14th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Both teams grade closely on season efficiency, putting extra weight on injuries, rest, and shooting variance. The Nuggets offense (7th) faces the Raptors defense (18th). <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Nuggets and Raptors form</h2>
   <div class="two"><div><b>Denver Nuggets</b><p><b>11-6</b> &middot; 116.2 scored, 115 allowed</p><ul class="last5"><li><span class="ok">W</span> 120-107 at Jazz <span class="dim">11-27</span></li><li><span class="no">L</span> 101-120 vs Mavericks <span class="dim">11-24</span></li><li><span class="ok">W</span> 151-145 at Bulls <span class="dim">11-22</span></li><li><span class="ok">W</span> 133-124 vs Rockets <span class="dim">11-20</span></li><li><span class="ok">W</span> 105-101 vs Celtics <span class="dim">11-18</span></li></ul></div><div><b>Toronto Raptors</b><p><b>7-11</b> &middot; 112.2 scored, 111 allowed</p><ul class="last5"><li><span class="ok">W</span> 124-100 vs Nets <span class="dim">11-27</span></li><li><span class="no">L</span> 111-116 vs Bucks <span class="dim">11-23</span></li><li><span class="ok">W</span> 105-102 at Pistons <span class="dim">11-20</span></li><li><span class="no">L</span> 99-103 vs Wizards <span class="dim">11-18</span></li><li><span class="no">L</span> 102-111 vs Knicks <span class="dim">11-17</span></li></ul></div></div>

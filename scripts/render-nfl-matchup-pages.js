@@ -336,11 +336,11 @@ function ratingRow(label, a, h, hint){
     <span class="rbar"><i class="ra" style="width:${aw/2}%"></i><i class="rh" style="width:${hw/2}%"></i></span>
   </div>`;
 }
-/** A plain stat comparison line (raw numbers, lower-is-better aware). */
-function statRow(label, a, h, fmt=x=>v(x), lowerBetter=false){
+/** A plain stat comparison line with optional plain-English hint (lower-is-better aware). */
+function statRow(label, a, h, fmt=x=>v(x), lowerBetter=false, hint=""){
   if (a==null && h==null) return "";
   const lead = (a==null||h==null) ? "" : (lowerBetter ? (a<h?"a":(h<a?"h":"")) : (a>h?"a":(h>a?"h":"")));
-  return `<tr><td class="${lead==="a"?"lead":""}">${fmt(a)}</td><th>${esc(label)}</th><td class="${lead==="h"?"lead":""}">${fmt(h)}</td></tr>`;
+  return `<tr><td class="${lead==="a"?"lead":""}">${fmt(a)}</td><th>${esc(label)}${hint?`<span class="vs-hint">${esc(hint)}</span>`:""}</th><td class="${lead==="h"?"lead":""}">${fmt(h)}</td></tr>`;
 }
 
 function ratingsSection(m){
@@ -349,98 +349,391 @@ function ratingsSection(m){
   if(!cur||!cur.away||!cur.home) return "";
   const A=cur.away, H=cur.home, Ap=pri&&pri.away, Hp=pri&&pri.home;
   const AN=TEAMS.nick(m.away), HN=TEAMS.nick(m.home);
+  const g=m.leo&&m.leo.game;
+  const favCode=g&&g.pick?g.pick:(H.overall>=A.overall?m.home:m.away);
+  const favNick=TEAMS.nick(favCode), dogNick=favCode===m.home?AN:HN;
   const pc=x=>x==null?"—":(x*100).toFixed(1)+"%";
-  const sg=x=>x==null?"—":(x>0?"+":"")+x;
+  const sgN=x=>x==null?"—":(x>0?"+":"")+Number(x).toFixed(2);
+  const sg1=x=>x==null?"—":(x>0?"+":"")+Number(x).toFixed(1);
+  const epaF=x=>x==null?"—":(x>0?"+":"")+Number(x).toFixed(3);
+  const poss=s=>/s$/i.test(String(s||""))?`${s}'`:`${s}'s`;
+  const spreadLabel=m.spread_line!=null&&m.spread_line!==""?(+m.spread_line===0?"Pick'em":`${TEAMS.nick(+m.spread_line>0?m.home:m.away)} -${Math.abs(+m.spread_line)}`):null;
 
-  // Ratings analytical takeaway
-  const rParts = [
-    { k: "quarterback", a: A.qb_rating, h: H.qb_rating },
-    { k: "offense", a: A.off_rating, h: H.off_rating },
-    { k: "defense", a: A.def_rating, h: H.def_rating }
-  ].filter(x => x.a != null && x.h != null).sort((x, y) => Math.abs(y.a - y.h) - Math.abs(x.a - x.h));
-  let ratingsTake = "";
-  if (rParts.length) {
-    const top = rParts[0], gap = Math.round(Math.abs(top.a - top.h));
-    const hiT = top.a > top.h ? AN : HN, loT = top.a > top.h ? HN : AN;
-    const ovLead = A.overall != null && H.overall != null ? (Math.abs(A.overall - H.overall) < 2 ? "Overall team strength is nearly even" : `${A.overall > H.overall ? AN : HN} hold the overall edge (${Math.round(Math.max(A.overall, H.overall))} vs ${Math.round(Math.min(A.overall, H.overall))})`) : "";
-    ratingsTake = gap >= 4
-      ? `<p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>${top.k}</b>, where the ${esc(hiT)} lead ${Math.round(Math.max(top.a, top.h))} to ${Math.round(Math.min(top.a, top.h))} (+${gap} pts on Leo&rsquo;s 0&ndash;100 scale).${ovLead ? ` ${esc(ovLead)}.` : ""}</p>`
-      : ovLead ? `<p class="takeaway"><b>What the ratings show:</b> ${esc(ovLead)}, with both rosters grading close across all three phases.</p>` : "";
+  // ---------- 1. RATINGS DECISION CARD ----------
+  const ovDiff=(H.overall!=null&&A.overall!=null)?(H.overall-A.overall):0;
+  const ovLeadNick=Math.abs(ovDiff)<2?null:(ovDiff>0?HN:AN);
+  const rVerdict=ovLeadNick?`${Math.abs(ovDiff)>=7?"Clear":"Slight"} Edge: ${ovLeadNick} (+${Math.abs(ovDiff).toFixed(1)})`:"Even Overall";
+  const rPillCls=ovLeadNick?(ovLeadNick===favNick?"fav":"dog"):"even";
+
+  // Unit-vs-unit lenses: Away Off vs Home Def, Home Off vs Away Def, QB + YoY trend
+  const rLenses=[];
+  if(A.off_rating!=null && H.def_rating!=null){
+    const d=A.off_rating-H.def_rating;
+    const tag=d>=5?`${AN} Off +${Math.round(d)}`:d<=-5?`${HN} Def +${Math.round(-d)}`:"Even clash";
+    const cls=d>=5?(AN===favNick?"fav":"dog"):d<=-5?(HN===favNick?"fav":"dog"):"even";
+    const txt=d<=-5
+      ? `The ${AN} offense (${Math.round(A.off_rating)}) walks into a stronger ${HN} defense (${Math.round(H.def_rating)}). Sustaining drives will be an uphill climb.`
+      : d>=5
+        ? `The ${AN} offense (${Math.round(A.off_rating)}) outgrades the ${HN} defense (${Math.round(H.def_rating)}), giving ${AN} a real scoring lane.`
+        : `The ${AN} offense (${Math.round(A.off_rating)}) grades nearly even with the ${HN} defense (${Math.round(H.def_rating)}).`;
+    rLenses.push({ title:`${AN} Offense vs ${HN} Defense`, badge:tag, cls, text:txt });
   }
-
-  // Turnover analytical takeaway
-  let toTake = "";
-  if (A.turnover_diff_pg != null && H.turnover_diff_pg != null) {
-    const diff = Number(A.turnover_diff_pg) - Number(H.turnover_diff_pg);
-    if (Math.abs(diff) >= 0.25) {
-      const leadT = diff > 0 ? AN : HN, leadV = diff > 0 ? A : H, oppT = diff > 0 ? HN : AN, oppV = diff > 0 ? H : A;
-      toTake = `<p class="takeaway"><b>Turnover swing factor:</b> The ${esc(leadT)} own a <b>${sg(leadV.turnover_diff_pg)}/g</b> turnover margin (${d2(leadV.takeaways_pg)} takeaways vs ${d2(leadV.giveaways_pg)} giveaways) compared to the ${esc(oppT)} at ${sg(oppV.turnover_diff_pg)}/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>`;
-    } else {
-      toTake = `<p class="takeaway"><b>Turnover outlook:</b> Both teams post similar turnover margins (${esc(AN)} ${sg(A.turnover_diff_pg)}/g vs ${esc(HN)} ${sg(H.turnover_diff_pg)}/g), making ball security a live variance variable rather than a structural mismatch.</p>`;
+  if(H.off_rating!=null && A.def_rating!=null){
+    const d=H.off_rating-A.def_rating;
+    const tag=d>=5?`${HN} Off +${Math.round(d)}`:d<=-5?`${AN} Def +${Math.round(-d)}`:"Even clash";
+    const cls=d>=5?(HN===favNick?"fav":"dog"):d<=-5?(AN===favNick?"fav":"dog"):"even";
+    const txt=d<=-5
+      ? `The ${AN} defense (${Math.round(A.def_rating)}) outgrades the ${HN} offense (${Math.round(H.off_rating)}), which can keep ${HN} from pulling away.`
+      : d>=5
+        ? `The ${HN} offense (${Math.round(H.off_rating)}) holds a clear edge over the ${AN} defense (${Math.round(A.def_rating)}), supporting ${HN} scoring upside.`
+        : `The ${HN} offense (${Math.round(H.off_rating)}) and ${AN} defense (${Math.round(A.def_rating)}) grade close, so red-zone execution decides possessions.`;
+    rLenses.push({ title:`${HN} Offense vs ${AN} Defense`, badge:tag, cls, text:txt });
+  }
+  if(A.qb_rating!=null && H.qb_rating!=null){
+    const qd=H.qb_rating-A.qb_rating;
+    const qLead=Math.abs(qd)<3?null:(qd>0?HN:AN);
+    const yoyBits=[];
+    if(Ap&&Ap.overall!=null&&A.overall!=null) yoyBits.push(`${AN} ${Math.round(Ap.overall)} \u2192 ${Math.round(A.overall)}`);
+    if(Hp&&Hp.overall!=null&&H.overall!=null) yoyBits.push(`${HN} ${Math.round(Hp.overall)} \u2192 ${Math.round(H.overall)}`);
+    const tag=qLead?`${qLead} QB +${Math.round(Math.abs(qd))}`:"QBs even";
+    const cls=qLead?(qLead===favNick?"fav":"dog"):"even";
+    const txt=qLead
+      ? `${qLead} hold the quarterback edge (${Math.round(Math.max(A.qb_rating,H.qb_rating))} vs ${Math.round(Math.min(A.qb_rating,H.qb_rating))}), the single highest-weighted input in Leo's win model.${yoyBits.length?` Year-over-year overall trend: ${yoyBits.join(", ")}.`:""}`
+      : `Both starters grade evenly (${AN} ${Math.round(A.qb_rating)} vs ${HN} ${Math.round(H.qb_rating)}), shifting weight to supporting units and home field.${yoyBits.length?` Year-over-year overall: ${yoyBits.join(", ")}.`:""}`;
+    rLenses.push({ title:"Quarterback Gap & Trajectory", badge:tag, cls, text:txt });
+  }
+  const rVerdictTxt=(()=>{
+    const rParts=[
+      { k:"quarterback", a:A.qb_rating, h:H.qb_rating },
+      { k:"offense", a:A.off_rating, h:H.off_rating },
+      { k:"defense", a:A.def_rating, h:H.def_rating }
+    ].filter(x=>x.a!=null&&x.h!=null).sort((x,y)=>Math.abs(y.a-y.h)-Math.abs(x.a-x.h));
+    const top=rParts[0];
+    if(!top) return `Ratings are close across all three phases, making price and situational context more decisive than raw roster talent.`;
+    const hi=top.a>top.h?AN:HN, gap=Math.round(Math.abs(top.a-top.h));
+    if(ovLeadNick && ovLeadNick===favNick && Math.abs(ovDiff)>=5){
+      return `Ratings clearly back the ${favNick}${spreadLabel?` (market ${spreadLabel})`:""}: their +${gap}-point edge at ${top.k} drives a +${Math.abs(ovDiff).toFixed(1)} overall gap on Leo's 0-100 scale.`;
     }
-  }
+    if(ovLeadNick && ovLeadNick!==favNick){
+      return `Season ratings actually lean ${ovLeadNick} (+${Math.abs(ovDiff).toFixed(1)} overall, led by +${gap} at ${top.k}), signaling caution before laying a steep price on ${favNick}.`;
+    }
+    return `Both rosters grade within ${Math.abs(ovDiff).toFixed(1)} points overall (widest gap: ${hi} +${gap} at ${top.k}). Tight talent profiles usually favor taking points rather than laying a big spread.`;
+  })();
 
-  // Efficiency analytical takeaway
-  let effTake = "";
-  if (A.epa_per_dropback != null && H.epa_per_dropback != null) {
-    const passHi = A.epa_per_dropback > H.epa_per_dropback ? AN : HN;
-    const passHiV = Math.max(A.epa_per_dropback, H.epa_per_dropback), passLoV = Math.min(A.epa_per_dropback, H.epa_per_dropback);
-    const defHi = A.def_epa_per_play != null && H.def_epa_per_play != null ? (A.def_epa_per_play < H.def_epa_per_play ? AN : HN) : null;
-    effTake = `<p class="takeaway"><b>Efficiency takeaway:</b> The ${esc(passHi)} hold the cleaner passing efficiency (${passHiV > 0 ? "+" : ""}${passHiV.toFixed(3)} vs ${passLoV > 0 ? "+" : ""}${passLoV.toFixed(3)} EPA/dropback)${defHi ? `, while the ${esc(defHi)} have been tougher per snap defensively (${Math.min(A.def_epa_per_play, H.def_epa_per_play).toFixed(3)} Def EPA/play)` : ""}. Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>`;
+  // ---------- 2. EFFICIENCY DECISION CARD ----------
+  const passDiff=(A.epa_per_dropback!=null&&H.epa_per_dropback!=null)?(H.epa_per_dropback-A.epa_per_dropback):null;
+  const defDiff=(A.def_epa_per_play!=null&&H.def_epa_per_play!=null)?(A.def_epa_per_play-H.def_epa_per_play):null; // positive = home def better (lower def epa)
+  let effScore=0;
+  if(passDiff!=null) effScore += passDiff>0.025?1:passDiff<-0.025?-1:0;
+  if(defDiff!=null) effScore += defDiff>0.02?1:defDiff<-0.02?-1:0;
+  const effLead=effScore>0?HN:effScore<0?AN:null;
+  const effVerdict=effLead?`Edge: ${effLead}`:"Split Efficiency";
+  const effPillCls=effLead?(effLead===favNick?"fav":"dog"):"even";
+
+  const eLenses=[];
+  if(passDiff!=null){
+    const pHi=passDiff>0?HN:AN, pHiV=passDiff>0?H:A, pLoV=passDiff>0?A:H;
+    const gap=Math.abs(passDiff);
+    const cls=gap<0.025?"even":(pHi===favNick?"fav":"dog");
+    eLenses.push({
+      title:"Passing Efficiency (EPA & CPOE)",
+      badge:gap<0.025?"Even":`${pHi} +${gap.toFixed(3)} EPA/db`,
+      cls,
+      text:gap>=0.03
+        ? `${pHi} generate ${epaF(pHiV.epa_per_dropback)} EPA/dropback (${sg1(pHiV.cpoe)}% CPOE) vs ${epaF(pLoV.epa_per_dropback)} (${sg1(pLoV.cpoe)}% CPOE). Passing efficiency is the stickiest predictor of scoring margin.`
+        : `Both passing attacks grade closely (${AN} ${epaF(A.epa_per_dropback)} vs ${HN} ${epaF(H.epa_per_dropback)} EPA/dropback), putting pressure on pass protection and third downs.`
+    });
   }
+  if(A.def_sack_rate!=null && H.def_sack_rate!=null && A.sack_rate_taken!=null && H.sack_rate_taken!=null){
+    const aPres=(A.def_sack_rate+H.sack_rate_taken)/2; // PIT pass rush vs JAX OL
+    const hPres=(H.def_sack_rate+A.sack_rate_taken)/2; // JAX pass rush vs PIT OL
+    const hiDef=aPres>hPres?AN:HN, tgtOff=aPres>hPres?HN:AN;
+    const hiDefR=aPres>hPres?A.def_sack_rate:H.def_sack_rate, tgtOlR=aPres>hPres?H.sack_rate_taken:A.sack_rate_taken;
+    const diffP=Math.abs(aPres-hPres);
+    eLenses.push({
+      title:"Pass Rush vs Protection",
+      badge:diffP<0.008?"Balanced trenches":`${hiDef} rush edge`,
+      cls:diffP<0.008?"even":(hiDef===favNick?"fav":"dog"),
+      text:`${poss(hiDef)} pass rush (${pc(hiDefR)} Def Sack%) against ${poss(tgtOff)} protection (${pc(tgtOlR)} Sack% taken) is the cleaner pressure mismatch. Negative plays from sacks are the fastest drive killer.`
+    });
+  }
+  if(A.def_epa_per_play!=null && H.def_epa_per_play!=null){
+    const bothTough=A.def_epa_per_play<0 && H.def_epa_per_play<0;
+    const bothSoft=A.def_epa_per_play>0.03 && H.def_epa_per_play>0.03;
+    const dLead=A.def_epa_per_play<H.def_epa_per_play?AN:HN;
+    const dGap=Math.abs(A.def_epa_per_play-H.def_epa_per_play);
+    eLenses.push({
+      title:"Defensive Snap Quality & Explosives",
+      badge:dGap<0.015?"Defenses even":`${dLead} Def ${epaF(Math.min(A.def_epa_per_play,H.def_epa_per_play))}`,
+      cls:dGap<0.015?"even":(dLead===favNick?"fav":"dog"),
+      text:bothTough
+        ? `Both defenses prevent expected points (${AN} ${epaF(A.def_epa_per_play)}, ${HN} ${epaF(H.def_epa_per_play)} Def EPA/play), pointing toward tighter drives where explosive plays (${AN} ${pc(A.explosive_rate)} vs ${HN} ${pc(H.explosive_rate)}) swing the scoreboard.`
+        : bothSoft
+          ? `Both defenses surrender positive EPA (${AN} ${epaF(A.def_epa_per_play)}, ${HN} ${epaF(H.def_epa_per_play)}), creating cleaner scoring efficiency and Over upside.`
+          : `${dLead} hold the tougher per-play defense (${epaF(Math.min(A.def_epa_per_play,H.def_epa_per_play))} vs ${epaF(Math.max(A.def_epa_per_play,H.def_epa_per_play))} Def EPA/play). Explosive play rate: ${AN} ${pc(A.explosive_rate)} vs ${HN} ${pc(H.explosive_rate)}.`
+    });
+  }
+  const effVerdictTxt=(()=>{
+    const bits=[];
+    if(effLead) bits.push(`Snap-for-snap efficiency favors the ${effLead} on both sides of the ball, confirming their projected edge is built on sustainable play-by-play execution rather than empty yardage.`);
+    else if(passDiff!=null) bits.push(`Efficiency splits across units: ${passDiff>0?HN:AN} hold the passing efficiency edge (${epaF(passDiff>0?H.epa_per_dropback:A.epa_per_dropback)} EPA/db), while ${defDiff!=null&&defDiff>0?HN:AN} grade tougher defensively.`);
+    if(A.def_epa_per_play!=null && H.def_epa_per_play!=null && m.total_line!=null && m.total_line!==""){
+      if(A.def_epa_per_play<0 && H.def_epa_per_play<0) bits.push(`With both defenses posting negative Def EPA/play, sustained touchdown drives will have to be earned against the ${m.total_line} total.`);
+      else if(A.def_epa_per_play>0.03 && H.def_epa_per_play>0.03) bits.push(`With both defenses allowing positive EPA/play, efficient drives can push pressure toward the Over on ${m.total_line}.`);
+    }
+    return bits.join(" ") || `Compare EPA/dropback and Def EPA/play first: those two metrics explain more game outcomes than raw yards.`;
+  })();
+
+  // ---------- 3. TURNOVERS DECISION CARD ----------
+  const toDiff=(A.turnover_diff_pg!=null&&H.turnover_diff_pg!=null)?(Number(H.turnover_diff_pg)-Number(A.turnover_diff_pg)):null;
+  const toLead=toDiff!=null&&Math.abs(toDiff)>=0.20?(toDiff>0?HN:AN):null;
+  const toGap=toDiff!=null?Math.abs(toDiff):0;
+  const toPts=(toGap*4).toFixed(1);
+  const toVerdict=toLead?`Edge: ${toLead} (+${toGap.toFixed(2)} TO/g)`:"Even Ball Security";
+  const toPillCls=toLead?(toLead===favNick?"fav":"dog"):"even";
+
+  const tLenses=[];
+  if(A.turnover_diff_pg!=null && H.turnover_diff_pg!=null){
+    tLenses.push({
+      title:`${AN} Possession Profile`,
+      badge:`${sgN(A.turnover_diff_pg)}/g margin`,
+      cls:A.turnover_diff_pg>=0.3?(AN===favNick?"fav":"dog"):(A.turnover_diff_pg<=-0.3?"dog":"even"),
+      text:`Force ${d2(A.takeaways_pg)} takeaways/g (${d2(A.ints_caught_pg)} INT, ${d2(A.fum_forced_pg)} FF) while committing ${d2(A.giveaways_pg)} giveaways/g (${d2(A.ints_thrown_pg)} INT, ${d2(A.fum_lost_pg)} FL).`
+    });
+    tLenses.push({
+      title:`${HN} Possession Profile`,
+      badge:`${sgN(H.turnover_diff_pg)}/g margin`,
+      cls:H.turnover_diff_pg>=0.3?(HN===favNick?"fav":"dog"):(H.turnover_diff_pg<=-0.3?"dog":"even"),
+      text:`Force ${d2(H.takeaways_pg)} takeaways/g (${d2(H.ints_caught_pg)} INT, ${d2(H.fum_forced_pg)} FF) while committing ${d2(H.giveaways_pg)} giveaways/g (${d2(H.ints_thrown_pg)} INT, ${d2(H.fum_lost_pg)} FL).`
+    });
+    const favObj=favCode===m.home?H:A, dogObj=favCode===m.home?A:H;
+    const clashTxt=(favObj.ints_thrown_pg>=0.75 && dogObj.takeaways_pg>=1.4)
+      ? `Watch for turnover variance: ${favNick} throw ${d2(favObj.ints_thrown_pg)} INT/g against a ${dogNick} defense forcing ${d2(dogObj.takeaways_pg)} takeaways/g.`
+      : toLead
+        ? `At roughly 4 points per NFL turnover, ${poss(toLead)} +${toGap.toFixed(2)}/g margin translates to ~${toPts} points of average possession equity.`
+        : `Neither team holds a structural turnover edge; a single tipped pass or strip-sack can swing the spread either way.`;
+    tLenses.push({
+      title:"Possession Swing & Variance",
+      badge:toLead?`~${toPts} pts ${toLead}`:"Live variance",
+      cls:toPillCls,
+      text:clashTxt
+    });
+  }
+  const toVerdictTxt=(()=>{
+    if(!toLead) return `Ball security is closely matched (${AN} ${sgN(A.turnover_diff_pg)}/g vs ${HN} ${sgN(H.turnover_diff_pg)}/g), so turnovers are a live variance factor rather than a directional bet on either side.`;
+    if(toLead===dogNick) return `Underdog cover/upset alert: ${dogNick} own the cleaner turnover margin (${sgN(favCode===m.home?A.turnover_diff_pg:H.turnover_diff_pg)}/g vs ${sgN(favCode===m.home?H.turnover_diff_pg:A.turnover_diff_pg)}/g). Winning the giveaway battle is ${poss(dogNick)} sharpest path to keeping this inside the spread or pulling an upset.`;
+    return `Reinforces the favorite: ${favNick} not only rate higher, they also protect the ball and create extra possessions (+${toGap.toFixed(2)} TO/g edge), raising their floor for covering.`;
+  })();
+
+  const lensGrid=items=>items.length?`<div class="an-lenses">${items.map(it=>`<div class="an-lens"><div class="an-lt"><b>${esc(it.title)}</b><span class="case-pill ${it.cls}">${esc(it.badge)}</span></div><p>${esc(it.text)}</p></div>`).join("")}</div>`:"";
 
   return `
-  <h2 class="sec" id="ratings">${esc(AN)} vs ${esc(HN)} ratings</h2>
-  <p class="sub">0&ndash;100 scale (50 = league average).</p>
-  ${ratingsTake}
-  <div class="rcard">
-    <div class="rhead">
-      <span class="rt"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt=""><b>${esc(m.away)}</b></span>
-      <span class="rmid">This season</span>
-      <span class="rt rr"><b>${esc(m.home)}</b><img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt=""></span>
+  <section class="an-card" id="ratings" aria-label="${esc(AN)} vs ${esc(HN)} ratings analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Core Model Inputs (Side &amp; Spread)</div>
+        <h2 class="an-h">${esc(AN)} vs ${esc(HN)} ratings</h2>
+      </div>
+      <span class="an-pill ${rPillCls}">${esc(rVerdict)}</span>
     </div>
-    <div class="rbody">
-      ${ratingRow("Quarterback", A.qb_rating, H.qb_rating)}
-      ${ratingRow("Offense", A.off_rating, H.off_rating)}
-      ${ratingRow("Defense", A.def_rating, H.def_rating)}
-      ${ratingRow("Overall", A.overall, H.overall)}
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Leo grades Quarterback, Offense, and Defense on a 0&ndash;100 scale (50 = NFL average, 15 pts = 1 std dev). These unit ratings are the core inputs behind Leo&rsquo;s win probability and spread: check the cross-unit matchups below to see where one roster actually overwhelms the other.</p>
+      ${lensGrid(rLenses)}
+      <div class="rcard">
+        <div class="rhead">
+          <span class="rt"><img src="/img/nfl/${encodeURIComponent(m.away)}.png" alt=""><b>${esc(m.away)}</b></span>
+          <span class="rmid">This season (50 = NFL avg)</span>
+          <span class="rt rr"><b>${esc(m.home)}</b><img src="/img/nfl/${encodeURIComponent(m.home)}.png" alt=""></span>
+        </div>
+        <div class="rbody">
+          ${ratingRow("Quarterback", A.qb_rating, H.qb_rating, "highest model weight")}
+          ${ratingRow("Offense", A.off_rating, H.off_rating, "scoring + passing/rushing EPA")}
+          ${ratingRow("Defense", A.def_rating, H.def_rating, "play-by-play points prevented")}
+          ${ratingRow("Overall", A.overall, H.overall, "combined team strength")}
+        </div>
+        ${Ap&&Hp?`<div class="rprior">
+          <span class="rpv"><span>QB ${Ap.qb_rating.toFixed(0)}</span> <span>OFF ${Ap.off_rating.toFixed(0)}</span> <span>DEF ${Ap.def_rating.toFixed(0)}</span></span>
+          <span class="rpl">Last season</span>
+          <span class="rpv rr"><span>QB ${Hp.qb_rating.toFixed(0)}</span> <span>OFF ${Hp.off_rating.toFixed(0)}</span> <span>DEF ${Hp.def_rating.toFixed(0)}</span></span>
+        </div>`:""}
+      </div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> ${esc(rVerdictTxt)}</div>
     </div>
-    ${Ap&&Hp?`<div class="rprior">
-      <span class="rpv"><span>QB ${Ap.qb_rating.toFixed(0)}</span> <span>OFF ${Ap.off_rating.toFixed(0)}</span> <span>DEF ${Ap.def_rating.toFixed(0)}</span></span>
-      <span class="rpl">Last season</span>
-      <span class="rpv rr"><span>QB ${Hp.qb_rating.toFixed(0)}</span> <span>OFF ${Hp.off_rating.toFixed(0)}</span> <span>DEF ${Hp.def_rating.toFixed(0)}</span></span>
-    </div>`:""}
-  </div>
+  </section>
 
-  <h2 class="sec">${esc(AN)} vs ${esc(HN)} efficiency</h2>
-  ${effTake}
-  <table class="vs">
-    ${vsHead(m, "Offense")}
-    ${statRow("EPA / dropback", A.epa_per_dropback, H.epa_per_dropback, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
-    ${statRow("CPOE", A.cpoe, H.cpoe, x=>x==null?"—":(x>0?"+":"")+x.toFixed(1))}
-    ${statRow("INT%", A.int_rate, H.int_rate, pc, true)}
-    ${statRow("Sack% taken", A.sack_rate_taken, H.sack_rate_taken, pc, true)}
-    ${statRow("Rush EPA / car", A.rush_epa_per_carry, H.rush_epa_per_carry, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3))}
-    ${statRow("Explosive%", A.explosive_rate, H.explosive_rate, pc)}
-    ${vsHead(m, "Defense")}
-    ${statRow("Def EPA / play", A.def_epa_per_play, H.def_epa_per_play, x=>x==null?"—":(x>0?"+":"")+x.toFixed(3), true)}
-    ${statRow("Yds / play allowed", A.def_yards_per_play, H.def_yards_per_play, v, true)}
-    ${statRow("Def Sack%", A.def_sack_rate, H.def_sack_rate, pc)}
-    ${statRow("Def INT%", A.def_int_rate, H.def_int_rate, pc)}
-  </table>
+  <section class="an-card" id="efficiency" aria-label="${esc(AN)} vs ${esc(HN)} efficiency analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Snap-by-Snap Truth (Side &amp; Total)</div>
+        <h2 class="an-h">${esc(AN)} vs ${esc(HN)} efficiency</h2>
+      </div>
+      <span class="an-pill ${effPillCls}">${esc(effVerdict)}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      ${lensGrid(eLenses)}
+      <div class="an-tw"><table class="vs">
+        ${vsHead(m, "Offense (higher = better except INT% & Sack%)")}
+        ${statRow("EPA / dropback", A.epa_per_dropback, H.epa_per_dropback, epaF, false, "points added per pass play")}
+        ${statRow("CPOE", A.cpoe, H.cpoe, x=>x==null?"—":(x>0?"+":"")+x.toFixed(1)+"%", false, "completion % above expected")}
+        ${statRow("INT%", A.int_rate, H.int_rate, pc, true, "lower = cleaner ball security")}
+        ${statRow("Sack% taken", A.sack_rate_taken, H.sack_rate_taken, pc, true, "lower = better pass protection")}
+        ${statRow("Rush EPA / car", A.rush_epa_per_carry, H.rush_epa_per_carry, epaF, false, "value added per designed rush")}
+        ${statRow("Explosive%", A.explosive_rate, H.explosive_rate, pc, false, "big-play chunk rate")}
+        ${vsHead(m, "Defense (lower Def EPA & Yds/play = tougher)")}
+        ${statRow("Def EPA / play", A.def_epa_per_play, H.def_epa_per_play, epaF, true, "lower = tougher defense per snap")}
+        ${statRow("Yds / play allowed", A.def_yards_per_play, H.def_yards_per_play, v, true, "lower = tighter yards allowed")}
+        ${statRow("Def Sack%", A.def_sack_rate, H.def_sack_rate, pc, false, "higher = stronger pass rush")}
+        ${statRow("Def INT%", A.def_int_rate, H.def_int_rate, pc, false, "higher = more interceptions forced")}
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> ${esc(effVerdictTxt)}</div>
+    </div>
+  </section>
 
-  <h2 class="sec">${esc(AN)} vs ${esc(HN)} turnovers</h2>
-  ${toTake}
-  <table class="vs">
-    ${vsHead(m, "Per game")}
-    ${statRow("INT thrown", A.ints_thrown_pg, H.ints_thrown_pg, d2, true)}
-    ${statRow("INT caught", A.ints_caught_pg, H.ints_caught_pg, d2)}
-    ${statRow("Fumbles lost", A.fum_lost_pg, H.fum_lost_pg, d2, true)}
-    ${statRow("Fumbles forced", A.fum_forced_pg, H.fum_forced_pg, d2)}
-    ${statRow("Takeaways", A.takeaways_pg, H.takeaways_pg, d2)}
-    ${statRow("Giveaways", A.giveaways_pg, H.giveaways_pg, d2, true)}
-    ${statRow("Turnover margin", A.turnover_diff_pg, H.turnover_diff_pg, sg)}
-  </table>`;
+  <section class="an-card" id="turnovers" aria-label="${esc(AN)} vs ${esc(HN)} turnovers analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Possession Swing &amp; Upset Risk</div>
+        <h2 class="an-h">${esc(AN)} vs ${esc(HN)} turnovers</h2>
+      </div>
+      <span class="an-pill ${toPillCls}">${esc(toVerdict)}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      ${lensGrid(tLenses)}
+      <div class="an-tw"><table class="vs">
+        ${vsHead(m, "Per game averages")}
+        ${statRow("Turnover margin", A.turnover_diff_pg, H.turnover_diff_pg, sgN, false, "takeaways minus giveaways / g")}
+        ${statRow("Takeaways", A.takeaways_pg, H.takeaways_pg, d2, false, "higher = more possessions created")}
+        ${statRow("Giveaways", A.giveaways_pg, H.giveaways_pg, d2, true, "lower = safer offense")}
+        ${statRow("INT thrown", A.ints_thrown_pg, H.ints_thrown_pg, d2, true, "lower = cleaner passing")}
+        ${statRow("INT caught", A.ints_caught_pg, H.ints_caught_pg, d2, false, "higher = ball-hawking secondary")}
+        ${statRow("Fumbles lost", A.fum_lost_pg, H.fum_lost_pg, d2, true, "lower = better ball security")}
+        ${statRow("Fumbles forced", A.fum_forced_pg, H.fum_forced_pg, d2, false, "higher = disruptive front")}
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> ${esc(toVerdictTxt)}</div>
+    </div>
+  </section>`;
+}
+
+function statsSection(m){
+  const A=m.sides.away, H=m.sides.home;
+  const ao=A.team_offense, ho=H.team_offense, ad=A.team_defense, hd=H.team_defense;
+  if(!ao||!ho||!ao.this_season||!ho.this_season) return "";
+  const AN=TEAMS.nick(m.away), HN=TEAMS.nick(m.home);
+  const g=m.leo&&m.leo.game;
+  const favCode=g&&g.pick?g.pick:m.home;
+  const favNick=TEAMS.nick(favCode);
+  const soA=EX.scoring(m.away,m.date), soH=EX.scoring(m.home,m.date);
+  const aCur=ao.this_season, hCur=ho.this_season, adCur=ad&&ad.this_season||{}, hdCur=hd&&hd.this_season||{};
+  const aPri=ao.last_season||{}, hPri=ho.last_season||{}, adPri=ad&&ad.last_season||{}, hdPri=hd&&hd.last_season||{};
+  const aTot=aCur.pass_ypg!=null&&aCur.rush_ypg!=null?Math.round((aCur.pass_ypg+aCur.rush_ypg)*10)/10:null;
+  const hTot=hCur.pass_ypg!=null&&hCur.rush_ypg!=null?Math.round((hCur.pass_ypg+hCur.rush_ypg)*10)/10:null;
+  const aDefTot=adCur.pass_ypg!=null&&adCur.rush_ypg!=null?Math.round((adCur.pass_ypg+adCur.rush_ypg)*10)/10:null;
+  const hDefTot=hdCur.pass_ypg!=null&&hdCur.rush_ypg!=null?Math.round((hdCur.pass_ypg+hdCur.rush_ypg)*10)/10:null;
+
+  const yDiff=(aTot!=null&&hTot!=null)?(hTot-aTot):0;
+  const yLead=Math.abs(yDiff)>=15?(yDiff>0?HN:AN):null;
+  const tdDiff=(aCur.scrim_td!=null&&hCur.scrim_td!=null)?(hCur.scrim_td-aCur.scrim_td):0;
+  const sVerdict=yLead
+    ? `Edge: ${yLead} (+${Math.round(Math.abs(yDiff))} yds/g${Math.abs(tdDiff)>=4&&(tdDiff>0)===(yDiff>0)?`, +${Math.abs(tdDiff)} TDs`:""})`
+    : "Even Volume Profile";
+  const sPillCls=yLead?(yLead===favNick?"fav":"dog"):"even";
+
+  const lenses=[];
+  // 1. Passing Matchup (Offense vs Opposing Defense)
+  if(aCur.pass_ypg!=null && hCur.pass_ypg!=null && adCur.pass_ypg!=null && hdCur.pass_ypg!=null){
+    const hAirScore=hCur.pass_ypg+adCur.pass_ypg, aAirScore=aCur.pass_ypg+hdCur.pass_ypg;
+    const airLead=Math.abs(hAirScore-aAirScore)<12?null:(hAirScore>aAirScore?HN:AN);
+    const airBadge=airLead?`${airLead} air lane`:"Balanced air game";
+    const airCls=airLead?(airLead===favNick?"fav":"dog"):"even";
+    lenses.push({
+      title:"Passing Matchup (QB & WR Props)",
+      badge:airBadge,
+      cls:airCls,
+      text:`${HN} throw for ${hCur.pass_ypg} yds/g (${v(hCur.ypa)} YPA, ${v(hCur.pass_td)} TD) vs ${AN} allowing ${adCur.pass_ypg} pass yds/g. ${AN} average ${aCur.pass_ypg} pass yds/g (${v(aCur.ypa)} YPA, ${v(aCur.pass_td)} TD) vs ${HN} allowing ${hdCur.pass_ypg}.`
+    });
+  }
+  // 2. Rushing Matchup & Funnel Read
+  if(aCur.rush_ypg!=null && hCur.rush_ypg!=null && adCur.rush_ypg!=null && hdCur.rush_ypg!=null){
+    const funnelBits=[];
+    if(adCur.rush_ypg<=95) funnelBits.push(`${AN} allow just ${adCur.rush_ypg} rush yds/g (pass-funnel front that pushes ${HN} to throw)`);
+    if(hdCur.rush_ypg<=95) funnelBits.push(`${HN} allow just ${hdCur.rush_ypg} rush yds/g (tough sledding for ${AN} backs)`);
+    const rEdge=Math.abs((hCur.rush_ypg-adCur.rush_ypg)-(aCur.rush_ypg-hdCur.rush_ypg))<15?null:((hCur.rush_ypg+adCur.rush_ypg)>(aCur.rush_ypg+hdCur.rush_ypg)?HN:AN);
+    lenses.push({
+      title:"Ground Game & Funnel Read (RB Props)",
+      badge:funnelBits.length?"Stout run defense":(rEdge?`${rEdge} rush edge`:"Balanced run game"),
+      cls:rEdge?(rEdge===favNick?"fav":"dog"):"even",
+      text:`${HN} rush for ${hCur.rush_ypg} yds/g (${v(hCur.ypc)} YPC, ${v(hCur.rush_td)} TD) vs ${AN} allowing ${adCur.rush_ypg}; ${AN} rush for ${aCur.rush_ypg} yds/g (${v(aCur.ypc)} YPC, ${v(aCur.rush_td)} TD) vs ${HN} allowing ${hdCur.rush_ypg}.${funnelBits.length?` ${funnelBits[0]}.`:""}`
+    });
+  }
+  // 3. Scoring Pace & Total Lens
+  const scBits=[];
+  if(soA&&soH) scBits.push(`${AN} score ${soA.pf.toFixed(1)} PPG (allow ${soA.pa.toFixed(1)}); ${HN} score ${soH.pf.toFixed(1)} PPG (allow ${soH.pa.toFixed(1)}).`);
+  if(aCur.scrim_td!=null&&hCur.scrim_td!=null) scBits.push(`Scrimmage TDs: ${AN} ${aCur.scrim_td} vs ${HN} ${hCur.scrim_td}.`);
+  const totBadge=(g&&g.proj_total!=null&&m.total_line!=null&&m.total_line!=="")
+    ? `Leo ${g.proj_total} vs ${m.total_line} O/U`
+    : (soA&&soH?`Avg ${(soA.pf+soH.pf).toFixed(1)} comb. PPG`:"Scoring pace");
+  const totCls=(g&&g.proj_total!=null&&m.total_line!=null&&m.total_line!=="")?(Math.abs(g.proj_total-+m.total_line)>=3?"fav":"even"):"even";
+  if(scBits.length){
+    lenses.push({
+      title:"Scoring Pace & Total Lens",
+      badge:totBadge,
+      cls:totCls,
+      text:scBits.join(" ")
+    });
+  }
+
+  const sVerdictTxt=(()=>{
+    const bits=[];
+    if(yLead) bits.push(`The ${yLead} bring the cleaner offensive volume (${Math.round(Math.max(aTot,hTot))} vs ${Math.round(Math.min(aTot,hTot))} total yds/g${aCur.scrim_td!=null&&hCur.scrim_td!=null?`, ${Math.max(aCur.scrim_td,hCur.scrim_td)} vs ${Math.min(aCur.scrim_td,hCur.scrim_td)} scrimmage TDs`:""}).`);
+    else if(aTot!=null&&hTot!=null) bits.push(`Both teams move the ball at a similar volume (${aTot} vs ${hTot} total yds/g), so red-zone conversion and big plays separate the scoreboard.`);
+    if(adCur.rush_ypg<=95 && adCur.pass_ypg>=225) bits.push(`Because ${AN} shut down the run (${adCur.rush_ypg} rush yds/g allowed) while giving up ${adCur.pass_ypg} pass yds/g, ${HN} passing and receiving props get the cleaner game-script boost.`);
+    else if(hdCur.rush_ypg<=95 && hdCur.pass_ypg>=225) bits.push(`Because ${HN} wall off the run (${hdCur.rush_ypg} rush yds/g allowed) while allowing ${hdCur.pass_ypg} pass yds/g, ${AN} passing volume is the likelier path to points.`);
+    return bits.join(" ");
+  })();
+
+  const cmp=(label,a,h,hint="",fmt=x=>v(x))=>statRow(label,a,h,fmt,false,hint);
+
+  return `
+  <section class="an-card" id="stats" aria-label="${esc(AN)} vs ${esc(HN)} team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Game Script, Volume &amp; Prop Matchups</div>
+        <h2 class="an-h">${esc(AN)} vs ${esc(HN)} stats</h2>
+      </div>
+      <span class="an-pill ${sPillCls}">${esc(sVerdict)}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Pairs each offense directly against what the opposing defense allows. Use these splits to judge game script, spot run-funnel vs pass-funnel defenses, and confirm side, total, and player prop angles.</p>
+      ${lenses.length?`<div class="an-lenses">${lenses.map(it=>`<div class="an-lens"><div class="an-lt"><b>${esc(it.title)}</b><span class="case-pill ${it.cls}">${esc(it.badge)}</span></div><p>${esc(it.text)}</p></div>`).join("")}</div>`:""}
+      <div class="an-tw"><table class="vs">
+        ${vsHead(m, "This season (offense & defense)")}
+        ${soA&&soH?cmp("Points scored / g", soA.pf, soH.pf, "offensive scoring pace", x=>x==null?"—":Number(x).toFixed(1)):""}
+        ${soA&&soH?statRow("Points allowed / g", soA.pa, soH.pa, x=>x==null?"—":Number(x).toFixed(1), true, "lower = stingier defense"):""}
+        ${cmp("Total yards / g", aTot, hTot, "combined passing + rushing")}
+        ${statRow("Total yds allowed / g", aDefTot, hDefTot, v, true, "lower = tighter overall defense")}
+        ${cmp("Pass yards / g", aCur.pass_ypg, hCur.pass_ypg, "air volume")}
+        ${cmp("Yards / pass att (YPA)", aCur.ypa, hCur.ypa, "passing efficiency per throw")}
+        ${cmp("Rush yards / g", aCur.rush_ypg, hCur.rush_ypg, "ground volume")}
+        ${cmp("Yards / carry (YPC)", aCur.ypc, hCur.ypc, "rushing efficiency")}
+        ${cmp("Scrimmage TDs", aCur.scrim_td, hCur.scrim_td, "passing + rushing touchdowns")}
+        ${cmp("Passing TD", aCur.pass_td, hCur.pass_td)}
+        ${statRow("Interceptions thrown", aCur.ints, hCur.ints, v, true, "lower = safer QB play")}
+        ${statRow("Pass yards allowed / g", adCur.pass_ypg, hdCur.pass_ypg, v, true, "lower = stronger secondary")}
+        ${statRow("Rush yards allowed / g", adCur.rush_ypg, hdCur.rush_ypg, v, true, "lower = stronger run front")}
+        ${cmp("Interceptions forced", adCur.ints_forced, hdCur.ints_forced, "defensive takeaways")}
+        ${vsHead(m, "Last season baseline")}
+        ${cmp("Pass yards / g", aPri.pass_ypg, hPri.pass_ypg)}
+        ${cmp("Rush yards / g", aPri.rush_ypg, hPri.rush_ypg)}
+        ${cmp("Passing TD", aPri.pass_td, hPri.pass_td)}
+        ${statRow("Interceptions thrown", aPri.ints, hPri.ints, v, true)}
+        ${statRow("Pass yards allowed / g", adPri.pass_ypg, hdPri.pass_ypg, v, true)}
+        ${statRow("Rush yards allowed / g", adPri.rush_ypg, hdPri.rush_ypg, v, true)}
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> ${esc(sVerdictTxt)} <a href="/nfl/receiving-yards/" style="color:#E8CF86;font-weight:800;margin-left:6px">WR Rec Yds &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E8CF86;font-weight:800">Anytime TDs &rarr;</a></div>
+    </div>
+  </section>`;
 }
 
 const MK={QB_PASS_YARDS:["Passing yards","yds/att","att"],RB_RUSH_YARDS:["Rushing yards","yds/carry","car"],
@@ -1311,9 +1604,13 @@ table.bx tr:last-child td{border-bottom:0}
 .vd{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
 .vd.w{background:rgba(47,110,74,.13);color:var(--good)}.vd.l{background:rgba(166,58,46,.13);color:var(--danger)}.vd.p{background:var(--bg-elev);color:var(--text-dim)}
 .mh-title{text-align:center;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:6px 0 2px}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;background:#fff;color:#1A2535;border:0;border-radius:10px;padding:10px 13px}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
 .top2{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin:0 0 14px;font-size:.92rem}
 .top2 b{font-weight:800}
 .pickbox .ok{color:var(--good);font-weight:800}.pickbox .no{color:var(--danger);font-weight:800}
@@ -1421,6 +1718,29 @@ table.bx tr:last-child td{border-bottom:0}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
 @media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
+/* Decision-Oriented Analytical Cards (Ratings, Efficiency, Turnovers, Stats) */
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:26px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-card .rcard,.an-card .vs{box-shadow:none}
+.vs-hint{display:block;font-weight:500;font-size:.66rem;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-top:2px;opacity:.9}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 </style>
 ${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:allFaq})}
 </head>
@@ -1448,7 +1768,7 @@ ${staticNav("nfl")}
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
   ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],SP?["spotlight","Breakdown"]:null,m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings & Efficiency"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],SP?["spotlight","Breakdown"]:null,m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${spotlightSection(m)}
   ${COPY.summary(m,{short:true})}
 
@@ -1474,35 +1794,7 @@ ${staticNav("nfl")}
 
   ${ratingsSection(m)}
 
-  <h2 class="sec" id="stats">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} stats</h2>
-  ${(() => {
-    const aTot = ao.this_season && ao.this_season.pass_ypg != null && ao.this_season.rush_ypg != null ? Math.round(ao.this_season.pass_ypg + ao.this_season.rush_ypg) : null;
-    const hTot = ho.this_season && ho.this_season.pass_ypg != null && ho.this_season.rush_ypg != null ? Math.round(ho.this_season.pass_ypg + ho.this_season.rush_ypg) : null;
-    const aDef = ad.this_season && ad.this_season.pass_ypg != null && ad.this_season.rush_ypg != null ? Math.round(ad.this_season.pass_ypg + ad.this_season.rush_ypg) : null;
-    const hDef = hd.this_season && hd.this_season.pass_ypg != null && hd.this_season.rush_ypg != null ? Math.round(hd.this_season.pass_ypg + hd.this_season.rush_ypg) : null;
-    if (aTot == null || hTot == null) return "";
-    const offLead = aTot > hTot ? TEAMS.nick(m.away) : TEAMS.nick(m.home);
-    const defLead = aDef != null && hDef != null ? (aDef < hDef ? TEAMS.nick(m.away) : TEAMS.nick(m.home)) : null;
-    return `<p class="takeaway"><b>Yardage profile:</b> The ${esc(offLead)} move the ball at a higher volume (${Math.max(aTot, hTot)} vs ${Math.min(aTot, hTot)} total yds/g)${defLead ? `, while the ${esc(defLead)} surrender fewer total yards (${Math.min(aDef, hDef)} vs ${Math.max(aDef, hDef)} yds/g)` : ""}.</p>`;
-  })()}
-  <table class="vs">
-    ${vsHead(m, "This season")}
-    ${cmp("Games", ao.this_season.games, ho.this_season.games)}
-    ${cmp("Pass yards/g", ao.this_season.pass_ypg, ho.this_season.pass_ypg)}
-    ${cmp("Rush yards/g", ao.this_season.rush_ypg, ho.this_season.rush_ypg)}
-    ${cmp("Passing TD", ao.this_season.pass_td, ho.this_season.pass_td)}
-    ${statRow("Interceptions thrown", ao.this_season.ints, ho.this_season.ints, v, true)}
-    ${statRow("Pass yards allowed/g", ad.this_season.pass_ypg, hd.this_season.pass_ypg, v, true)}
-    ${statRow("Rush yards allowed/g", ad.this_season.rush_ypg, hd.this_season.rush_ypg, v, true)}
-    ${cmp("Interceptions forced", ad.this_season.ints_forced, hd.this_season.ints_forced)}
-    ${vsHead(m, "Last season")}
-    ${cmp("Pass yards/g", ao.last_season.pass_ypg, ho.last_season.pass_ypg)}
-    ${cmp("Rush yards/g", ao.last_season.rush_ypg, ho.last_season.rush_ypg)}
-    ${cmp("Passing TD", ao.last_season.pass_td, ho.last_season.pass_td)}
-    ${statRow("Interceptions thrown", ao.last_season.ints, ho.last_season.ints, v, true)}
-    ${statRow("Pass yards allowed/g", ad.last_season.pass_ypg, hd.last_season.pass_ypg, v, true)}
-    ${statRow("Rush yards allowed/g", ad.last_season.rush_ypg, hd.last_season.rush_ypg, v, true)}
-  </table>
+  ${statsSection(m)}
 
   <h2 class="sec" id="leaders">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${m.date.slice(0,4)} leaders</h2>
   <div class="grid2">${sideBlock(A,"this_season",m.date.slice(0,4),cur&&cur.away)}${sideBlock(H,"this_season",m.date.slice(0,4),cur&&cur.home)}</div>

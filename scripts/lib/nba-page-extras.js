@@ -51,39 +51,117 @@ function statTable(g) {
   const A = teamRow(g.away), H = teamRow(g.home);
   if (!A || !H) return "";
   const an = analysis(), As = an && an.teams[g.away] && an.teams[g.away].shooting, Hs = an && an.teams[g.home] && an.teams[g.home].shooting;
-  const NA = esc(URLS.nick(g.away, g.away_name)), NH = esc(URLS.nick(g.home, g.home_name));
-  // lead: which side the cell favours (higher or lower is better), shown in bold.
+  const NAraw = URLS.nick(g.away, g.away_name), NHraw = URLS.nick(g.home, g.home_name);
+  const NA = esc(NAraw), NH = esc(NHraw);
+  const favHome = g.leo && g.leo.p_home != null ? g.leo.p_home >= 0.5 : ((H.leo_rating || 0) >= (A.leo_rating || 0));
+  const favNick = favHome ? NHraw : NAraw;
+
   const row = (label, a, h, fmt, higherBetter = true, note = "") => {
     const ok = a != null && h != null && a !== h, aw = ok && (higherBetter ? a > h : a < h);
     return `<tr><td class="${ok && aw ? "lead" : ""}">${fmt(a)}</td><th>${label}${note ? `<span>${note}</span>` : ""}</th><td class="${ok && !aw ? "lead" : ""}">${fmt(h)}</td></tr>`;
   };
-  const txt = (a, h, label) => `<tr><td>${a}</td><th>${label}</th><td>${h}</td></tr>`;
+  const txt = (a, h, label, note = "") => `<tr><td>${a}</td><th>${label}${note ? `<span>${note}</span>` : ""}</th><td>${h}</td></tr>`;
   const rk = (ab, key, hb) => { const r = rank(ab, key, hb); return r ? ord(r) : "&mdash;"; };
   const through = STATS.data_through ? short(STATS.data_through) : "";
-  return `<h2 id="stats">${NA} vs ${NH} team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>${NA}</th><th>${through ? esc(through) : ""}</th><th>${NH}</th></tr></thead><tbody>
-    ${txt(`<b>${rec(A)}</b>`, `<b>${rec(H)}</b>`, "Record")}
-    ${txt(rec(A.away), rec(H.home), `Road / home`)}
-    ${txt(rec(A.last10), rec(H.last10), "Last 10")}
-    ${txt(esc(A.streak || ""), esc(H.streak || ""), "Streak")}
-    ${row("Points scored", A.ppg, H.ppg, f1)}
-    ${row("Points allowed", A.opp_ppg, H.opp_ppg, f1, false)}
-    ${row("Average margin", A.margin, H.margin, sg)}
-    ${row("Offensive rating", A.off_rtg, H.off_rtg, f1, true, `${rk(g.away, "off_rtg", true)} / ${rk(g.home, "off_rtg", true)}`)}
-    ${row("Defensive rating", A.def_rtg, H.def_rtg, f1, false, `${rk(g.away, "def_rtg", false)} / ${rk(g.home, "def_rtg", false)}`)}
-    ${txt(f1(A.pace), f1(H.pace), `Pace`)}
-    ${As && Hs ? `
-    ${row("Field goal %", As.fg, Hs.fg, pc)}
-    ${row("Three point %", As.three, Hs.three, pc)}
-    ${row("Threes made / g", As.threes, Hs.threes, f1)}
-    ${row("Free throw %", As.ft, Hs.ft, pc)}
-    ${row("Rebounds / g", As.reb, Hs.reb, f1)}
-    ${row("Assists / g", As.ast, Hs.ast, f1)}
-    ${row("Turnovers / g", As.tov, Hs.tov, f1, false)}` : ""}
-    ${txt(sg(A.leo_rating) + (A.leo_rank ? ` <span class="dim">(${ord(A.leo_rank)})</span>` : ""), sg(H.leo_rating) + (H.leo_rank ? ` <span class="dim">(${ord(H.leo_rank)})</span>` : ""), `Leo rating`)}
-  </tbody></table></div>
-  <p class="dim">${statLine(g, A, H)} <a href="/nba/stats/">Team stats</a></p>`;
+
+  const rDiff = (H.leo_rating != null && A.leo_rating != null) ? (H.leo_rating - A.leo_rating) : ((H.margin || 0) - (A.margin || 0));
+  const rLead = Math.abs(rDiff) < 1.2 ? null : (rDiff > 0 ? NHraw : NAraw);
+  const verdict = rLead ? `Edge: ${rLead} (+${Math.abs(rDiff).toFixed(1)} net)` : "Even Team Profile";
+  const pillCls = rLead ? (rLead === favNick ? "fav" : "dog") : "even";
+
+  const lenses = [];
+  // 1. Offense vs Defense clash
+  if (A.off_rtg != null && H.def_rtg != null && H.off_rtg != null && A.def_rtg != null) {
+    const aNet = A.off_rtg - A.def_rtg, hNet = H.off_rtg - H.def_rtg;
+    const netLead = Math.abs(hNet - aNet) < 1.5 ? null : (hNet > aNet ? NHraw : NAraw);
+    const aOffR = rk(g.away, "off_rtg", true), hDefR = rk(g.home, "def_rtg", false);
+    const hOffR = rk(g.home, "off_rtg", true), aDefR = rk(g.away, "def_rtg", false);
+    lenses.push({
+      title: "Offense vs Defense Efficiency",
+      badge: netLead ? `${netLead} +${Math.abs(hNet - aNet).toFixed(1)} NetRtg` : "Even efficiency",
+      cls: netLead ? (netLead === favNick ? "fav" : "dog") : "even",
+      text: `${NAraw} offense (${f1(A.off_rtg)}, ${aOffR}) faces ${NHraw} defense (${f1(H.def_rtg)}, ${hDefR}). ${NHraw} offense (${f1(H.off_rtg)}, ${hOffR}) faces ${NAraw} defense (${f1(A.def_rtg)}, ${aDefR}).`
+    });
+  }
+  // 2. Pace & Total Lens
+  if (A.pace != null && H.pace != null) {
+    const avgPace = ((A.pace + H.pace) / 2).toFixed(1);
+    const fast = Math.abs(A.pace - H.pace) >= 2.0 ? (A.pace > H.pace ? NAraw : NHraw) : null;
+    const combPpg = (A.ppg != null && H.ppg != null) ? (A.ppg + H.ppg).toFixed(1) : null;
+    const mktTot = g.market && g.market.total != null ? Number(g.market.total) : null;
+    const paceLabel = Number(avgPace) >= 101 ? "Fast tempo (Over-friendly)" : Number(avgPace) <= 97.5 ? "Grind pace (Under-friendly)" : "Mid-tempo game";
+    lenses.push({
+      title: "Pace & Scoring Tempo (Total)",
+      badge: `Avg ${avgPace} poss/g`,
+      cls: Number(avgPace) >= 101 || Number(avgPace) <= 97.5 ? "fav" : "even",
+      text: `${paceLabel}: ${NAraw} play at ${f1(A.pace)} vs ${NHraw} at ${f1(H.pace)}${fast ? ` (${fast} push faster by ${Math.abs(A.pace - H.pace).toFixed(1)})` : ""}.${combPpg ? ` Combined scoring pace: ${combPpg} PPG${mktTot ? ` vs ${mktTot} market total` : ""}.` : ""}`
+    });
+  }
+  // 3. Shooting, Glass & Turnovers (Four Factors & Props)
+  if (As && Hs) {
+    const toDiff = (As.tov != null && Hs.tov != null) ? (As.tov - Hs.tov) : 0; // positive = home cleaner
+    const rebDiff = (As.reb != null && Hs.reb != null) ? (Hs.reb - As.reb) : 0;
+    const rebLead = Math.abs(rebDiff) >= 1.5 ? (rebDiff > 0 ? NHraw : NAraw) : null;
+    const toLead = Math.abs(toDiff) >= 1.0 ? (toDiff > 0 ? NHraw : NAraw) : null;
+    const bits = [];
+    if (As.three != null && Hs.three != null) bits.push(`3PT%: ${NAraw} ${pc(As.three)} vs ${NHraw} ${pc(Hs.three)}.`);
+    if (As.reb != null && Hs.reb != null) bits.push(`Rebounds: ${NAraw} ${f1(As.reb)} vs ${NHraw} ${f1(Hs.reb)}/g${rebLead ? ` (${rebLead} glass edge)` : ""}.`);
+    if (As.tov != null && Hs.tov != null) bits.push(`Turnovers: ${NAraw} ${f1(As.tov)} vs ${NHraw} ${f1(Hs.tov)}/g${toLead ? ` (${toLead} cleaner)` : ""}.`);
+    lenses.push({
+      title: "Shooting, Glass & Turnovers (Props)",
+      badge: rebLead ? `${rebLead} +${Math.abs(rebDiff).toFixed(1)} REB` : (toLead ? `${toLead} ball security` : "Even four factors"),
+      cls: (rebLead || toLead) ? ((rebLead || toLead) === favNick ? "fav" : "dog") : "even",
+      text: bits.join(" ")
+    });
+  }
+
+  const verdictTxt = (() => {
+    const bits = [];
+    if (rLead && rLead === favNick) bits.push(`Season efficiency backs the ${favNick} (+${Math.abs(rDiff).toFixed(1)} Leo net edge), supporting their win chance on both ends of the floor.`);
+    else if (rLead) bits.push(`Full-season ratings lean ${rLead} (+${Math.abs(rDiff).toFixed(1)}), which signals caution before laying a heavy price on ${favNick} without checking tonight's injury report.`);
+    else bits.push(`Both teams grade closely on season efficiency, putting extra weight on injuries, rest, and shooting variance.`);
+    const sl = statLine(g, A, H);
+    if (sl) bits.push(sl);
+    return bits.join(" ");
+  })();
+
+  return `
+  <section class="an-card" id="stats" aria-label="${NA} vs ${NH} team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">${NA} vs ${NH} team stats</h2>
+      </div>
+      <span class="an-pill ${pillCls}">${esc(verdict)}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      ${lenses.length ? `<div class="an-lenses">${lenses.map(it => `<div class="an-lens"><div class="an-lt"><b>${esc(it.title)}</b><span class="case-pill ${it.cls}">${esc(it.badge)}</span></div><p>${esc(it.text)}</p></div>`).join("")}</div>` : ""}
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>${NA}</th><th>${through ? `Through ${esc(through)}` : "Metric"}</th><th>${NH}</th></tr></thead><tbody>
+        ${txt(`<b>${rec(A)}</b>`, `<b>${rec(H)}</b>`, "Record")}
+        ${txt(rec(A.away), rec(H.home), `Road / home`)}
+        ${txt(rec(A.last10), rec(H.last10), "Last 10")}
+        ${txt(esc(A.streak || ""), esc(H.streak || ""), "Streak")}
+        ${row("Points scored", A.ppg, H.ppg, f1, true, "scoring pace")}
+        ${row("Points allowed", A.opp_ppg, H.opp_ppg, f1, false, "lower = tougher defense")}
+        ${row("Average margin", A.margin, H.margin, sg, true, "point differential / g")}
+        ${row("Offensive rating", A.off_rtg, H.off_rtg, f1, true, `pts / 100 poss · ${rk(g.away, "off_rtg", true)} / ${rk(g.home, "off_rtg", true)}`)}
+        ${row("Defensive rating", A.def_rtg, H.def_rtg, f1, false, `lower = better · ${rk(g.away, "def_rtg", false)} / ${rk(g.home, "def_rtg", false)}`)}
+        ${txt(f1(A.pace), f1(H.pace), `Pace`, `possessions per 48 min`)}
+        ${As && Hs ? `
+        ${row("Field goal %", As.fg, Hs.fg, pc, true, "overall shot efficiency")}
+        ${row("Three point %", As.three, Hs.three, pc, true, "perimeter variance")}
+        ${row("Threes made / g", As.threes, Hs.threes, f1, true, "3PT volume")}
+        ${row("Free throw %", As.ft, Hs.ft, pc, true, "late-game closing")}
+        ${row("Rebounds / g", As.reb, Hs.reb, f1, true, "second-chance & REB props")}
+        ${row("Assists / g", As.ast, Hs.ast, f1, true, "ball movement & AST props")}
+        ${row("Turnovers / g", As.tov, Hs.tov, f1, false, "lower = fewer free possessions")}` : ""}
+        ${txt(sg(A.leo_rating) + (A.leo_rank ? ` <span class="dim">(${ord(A.leo_rank)})</span>` : ""), sg(H.leo_rating) + (H.leo_rank ? ` <span class="dim">(${ord(H.leo_rank)})</span>` : ""), `Leo rating`, `overall net strength`)}
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> ${esc(verdictTxt)} <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>`;
 }
 
 /** One plain sentence on where the matchup tilts, from the table. */
@@ -96,7 +174,7 @@ function statLine(g, A, H) {
   }
   if (A.pace != null && H.pace != null && Math.abs(A.pace - H.pace) >= 2)
     bits.push(`${A.pace > H.pace ? NA : NH} play faster by ${Math.abs(A.pace - H.pace).toFixed(1)} possessions.`);
-  return esc(bits.join(" "));
+  return bits.join(" ");
 }
 
 /* ---------- Head to head and rest ---------- */

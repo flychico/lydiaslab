@@ -49,9 +49,32 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 .case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
 .case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
 .case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
@@ -86,7 +109,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Wednesday, November 25, 2026 &middot; 7:30 PM ET &middot; Madison Square Garden</p>
   <h1>Cleveland Cavaliers vs New York Knicks: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 25, 12:00 AM ET &middot; 9 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 25, 12:00 AM ET &middot; 10 min read</p>
   
   
 
@@ -285,44 +308,70 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Mikal Bridges <span class="st5">S</span></td><td>37</td><td><b>19</b></td><td>8</td><td>2</td><td>9-15</td><td>1-4</td><td>0-0</td><td>+33</td></tr><tr><td>Josh Hart <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>36</td><td><b>15</b></td><td>7</td><td>11</td><td>6-14</td><td>1-5</td><td>2-3</td><td>+3</td></tr><tr><td>Jalen Brunson <span class="st5">S</span></td><td>36</td><td><b>19</b></td><td>3</td><td>5</td><td>6-22</td><td>2-8</td><td>5-6</td><td>+5</td></tr><tr><td>Karl-Anthony Towns <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>33</td><td><b>12</b></td><td>10</td><td>7</td><td>4-8</td><td>1-2</td><td>3-4</td><td>+21</td></tr><tr><td>Landry Shamet <span class="st5">S</span></td><td>30</td><td><b>11</b></td><td>2</td><td>0</td><td>3-3</td><td>3-3</td><td>2-2</td><td>+7</td></tr><tr><td>Jose Alvarado</td><td>19</td><td><b>21</b></td><td>1</td><td>3</td><td>8-10</td><td>5-7</td><td>0-0</td><td>+15</td></tr><tr><td>Pacome Dadiet</td><td>14</td><td><b>7</b></td><td>1</td><td>2</td><td>3-7</td><td>1-3</td><td>0-0</td><td>-4</td></tr><tr><td>Tyler Nickel</td><td>9</td><td><b>5</b></td><td>0</td><td>0</td><td>2-3</td><td>1-2</td><td>0-0</td><td>+8</td></tr><tr><td>Andre Drummond</td><td>9</td><td><b>3</b></td><td>2</td><td>0</td><td>1-1</td><td>1-1</td><td>0-0</td><td>-5</td></tr><tr><td>Tyler Kolek</td><td>7</td><td><b>0</b></td><td>1</td><td>2</td><td>0-1</td><td>0-1</td><td>0-0</td><td>+1</td></tr><tr><td>James Wiseman</td><td>6</td><td><b>6</b></td><td>7</td><td>0</td><td>3-5</td><td>0-0</td><td>0-0</td><td>+3</td></tr><tr><td>Mohamed Diawara</td><td>4</td><td><b>3</b></td><td>1</td><td>1</td><td>1-1</td><td>1-1</td><td>0-0</td><td>+8</td></tr><tr class="dnp"><td>Jaden Akins</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>121</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2>Cavaliers vs Knicks: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Knicks</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>+2.7</b></td><td class="dim">Knicks +3.7, Cavaliers +1.1</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>+0.1</b></td><td class="dim">Knicks 3d, Cavaliers 2d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-0.5</b></td><td class="dim">Knicks 10.9, Cavaliers 8.8</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+4.1</b></td><td class="dim">Knicks by 4.1</td></tr>
-  </table></div>
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Cavaliers vs Knicks margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Cavaliers vs Knicks: margin breakdown</h2>
+      </div>
+      <span class="an-pill fav">Knicks by 4.1</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo model input from Knicks&rsquo;s perspective (positive = helps Knicks, negative = helps Cavaliers). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.7</b></td><td class="dim">Knicks</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>+2.7</b></td><td class="dim">Knicks +3.7, Cavaliers +1.1</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>+0.1</b></td><td class="dim">Knicks 3d, Cavaliers 2d</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-0.5</b></td><td class="dim">Knicks 10.9, Cavaliers 8.8</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+4.1</b></td><td class="dim">Knicks by 4.1</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Team ratings (Knicks +2.7 pts), summing to a projected margin of Knicks by 4.1 points.</div>
+    </div>
+  </section>
   
 
   <h2 id="injuries">Cavaliers vs Knicks injuries</h2>
   <div class="two"><div><b>Cleveland Cavaliers</b><ul class="inj"><li><b>Nae&#39;Qwan Tomlin</b> <span class="tag">Out</span> <span class="dim">Back</span></li><li><b>Evan Mobley</b> <span class="tag">Out</span> <span class="dim">Toe Sprain</span> <span class="dim">&middot; counted, 31.6 min</span></li></ul></div><div><b>New York Knicks</b><ul class="inj"><li><b>OG Anunoby</b> <span class="tag">Out</span> <span class="dim">Calf Soreness</span> <span class="dim">&middot; counted, 34.2 min</span></li><li><b>Miles McBride</b> <span class="tag">Out</span> <span class="dim">Groin Soreness</span> <span class="dim">&middot; counted 40%, 14.6 min</span></li><li><b>Jordan Clarkson</b> <span class="tag">Out</span> <span class="dim">Foot Plantar Fasciitis</span></li></ul></div></div>
 
-  <h2 id="stats">Cavaliers vs Knicks team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Cavaliers</th><th>Dec 8</th><th>Knicks</th></tr></thead><tbody>
-    <tr><td><b>10-13</b></td><th>Record</th><td><b>12-11</b></td></tr>
-    <tr><td>3-7</td><th>Road / home</th><td>7-6</td></tr>
-    <tr><td>4-6</td><th>Last 10</th><td>5-5</td></tr>
-    <tr><td>L1</td><th>Streak</th><td>L5</td></tr>
-    <tr><td class="lead">116.4</td><th>Points scored</th><td class="">109.5</td></tr>
-    <tr><td class="">117.1</td><th>Points allowed</th><td class="lead">106.5</td></tr>
-    <tr><td class="">-0.7</td><th>Average margin</th><td class="lead">+3.0</td></tr>
-    <tr><td class="lead">113.4</td><th>Offensive rating<span>5th / 17th</span></th><td class="">110.4</td></tr>
-    <tr><td class="">114.7</td><th>Defensive rating<span>25th / 7th</span></th><td class="lead">108.0</td></tr>
-    <tr><td>102.3</td><th>Pace</th><td>98.9</td></tr>
-    
-    <tr><td class="lead">46.8%</td><th>Field goal %</th><td class="">45.0%</td></tr>
-    <tr><td class="">36.0%</td><th>Three point %</th><td class="lead">36.6%</td></tr>
-    <tr><td class="">14.4</td><th>Threes made / g</th><td class="lead">14.5</td></tr>
-    <tr><td class="">76.8%</td><th>Free throw %</th><td class="lead">79.0%</td></tr>
-    <tr><td class="">44.0</td><th>Rebounds / g</th><td class="lead">44.9</td></tr>
-    <tr><td class="">26.4</td><th>Assists / g</th><td class="lead">27.3</td></tr>
-    <tr><td class="">13.6</td><th>Turnovers / g</th><td class="lead">13.0</td></tr>
-    <tr><td>-0.3 <span class="dim">(17th)</span></td><th>Leo rating</th><td>+0.9 <span class="dim">(13th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Cavaliers offense (5th) faces the Knicks defense (7th). Cavaliers play faster by 3.4 possessions. <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Cavaliers vs Knicks team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Cavaliers vs Knicks team stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Knicks (+1.2 net)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill fav">Knicks +3.7 NetRtg</span></div><p>Cavaliers offense (113.4, 5th) faces Knicks defense (108.0, 7th). Knicks offense (110.4, 17th) faces Cavaliers defense (114.7, 25th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 100.6 poss/g</span></div><p>Mid-tempo game: Cavaliers play at 102.3 vs Knicks at 98.9 (Cavaliers push faster by 3.4). Combined scoring pace: 225.9 PPG vs 220.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill even">Even four factors</span></div><p>3PT%: Cavaliers 36.0% vs Knicks 36.6%. Rebounds: Cavaliers 44.0 vs Knicks 44.9/g. Turnovers: Cavaliers 13.6 vs Knicks 13.0/g.</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Cavaliers</th><th>Through Dec 8</th><th>Knicks</th></tr></thead><tbody>
+        <tr><td><b>10-13</b></td><th>Record</th><td><b>12-11</b></td></tr>
+        <tr><td>3-7</td><th>Road / home</th><td>7-6</td></tr>
+        <tr><td>4-6</td><th>Last 10</th><td>5-5</td></tr>
+        <tr><td>L1</td><th>Streak</th><td>L5</td></tr>
+        <tr><td class="lead">116.4</td><th>Points scored<span>scoring pace</span></th><td class="">109.5</td></tr>
+        <tr><td class="">117.1</td><th>Points allowed<span>lower = tougher defense</span></th><td class="lead">106.5</td></tr>
+        <tr><td class="">-0.7</td><th>Average margin<span>point differential / g</span></th><td class="lead">+3.0</td></tr>
+        <tr><td class="lead">113.4</td><th>Offensive rating<span>pts / 100 poss · 5th / 17th</span></th><td class="">110.4</td></tr>
+        <tr><td class="">114.7</td><th>Defensive rating<span>lower = better · 25th / 7th</span></th><td class="lead">108.0</td></tr>
+        <tr><td>102.3</td><th>Pace<span>possessions per 48 min</span></th><td>98.9</td></tr>
+        
+        <tr><td class="lead">46.8%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">45.0%</td></tr>
+        <tr><td class="">36.0%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">36.6%</td></tr>
+        <tr><td class="">14.4</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">14.5</td></tr>
+        <tr><td class="">76.8%</td><th>Free throw %<span>late-game closing</span></th><td class="lead">79.0%</td></tr>
+        <tr><td class="">44.0</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="lead">44.9</td></tr>
+        <tr><td class="">26.4</td><th>Assists / g<span>ball movement & AST props</span></th><td class="lead">27.3</td></tr>
+        <tr><td class="">13.6</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="lead">13.0</td></tr>
+        <tr><td>-0.3 <span class="dim">(17th)</span></td><th>Leo rating<span>overall net strength</span></th><td>+0.9 <span class="dim">(13th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Season efficiency backs the Knicks (+1.2 Leo net edge), supporting their win chance on both ends of the floor. The Cavaliers offense (5th) faces the Knicks defense (7th). Cavaliers play faster by 3.4 possessions. <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Cavaliers and Knicks form</h2>
   <div class="two"><div><b>Cleveland Cavaliers</b><p><b>9-9</b> &middot; 118.2 scored, 116.8 allowed</p><ul class="last5"><li><span class="no">L</span> 108-122 at Bulls <span class="dim">11-23</span></li><li><span class="ok">W</span> 128-119 vs Pacers <span class="dim">11-20</span></li><li><span class="no">L</span> 121-124 vs Grizzlies <span class="dim">11-18</span></li><li><span class="ok">W</span> 126-115 vs Bulls <span class="dim">11-16</span></li><li><span class="ok">W</span> 127-117 vs Mavericks <span class="dim">11-14</span></li></ul></div><div><b>New York Knicks</b><p><b>11-6</b> &middot; 108.9 scored, 103.2 allowed</p><ul class="last5"><li><span class="ok">W</span> 113-106 vs Pacers <span class="dim">11-22</span></li><li><span class="ok">W</span> 97-96 vs Trail Blazers <span class="dim">11-21</span></li><li><span class="ok">W</span> 102-99 at Timberwolves <span class="dim">11-19</span></li><li><span class="ok">W</span> 111-102 at Raptors <span class="dim">11-17</span></li><li><span class="ok">W</span> 112-108 at Raptors <span class="dim">11-15</span></li></ul></div></div>

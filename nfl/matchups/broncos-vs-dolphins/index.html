@@ -162,9 +162,13 @@ table.bx tr:last-child td{border-bottom:0}
 .vd{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
 .vd.w{background:rgba(47,110,74,.13);color:var(--good)}.vd.l{background:rgba(166,58,46,.13);color:var(--danger)}.vd.p{background:var(--bg-elev);color:var(--text-dim)}
 .mh-title{text-align:center;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:6px 0 2px}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;background:#fff;color:#1A2535;border:0;border-radius:10px;padding:10px 13px}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
 .top2{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin:0 0 14px;font-size:.92rem}
 .top2 b{font-weight:800}
 .pickbox .ok{color:var(--good);font-weight:800}.pickbox .no{color:var(--danger);font-weight:800}
@@ -272,6 +276,29 @@ table.bx tr:last-child td{border-bottom:0}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
 @media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
+/* Decision-Oriented Analytical Cards (Ratings, Efficiency, Turnovers, Stats) */
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:26px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-card .rcard,.an-card .vs{box-shadow:none}
+.vs-hint{display:block;font-weight:500;font-size:.66rem;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-top:2px;opacity:.9}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/#article","headline":"Dolphins vs Broncos Prediction, Odds, Props & Touchdown Scorers, Week 13 2026","description":"Leo gives the Broncos a 75% chance against the Dolphins (Dec 6, 2026) — Kyle McCord vs. Bo Nix. Projected total 38.8, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/#event"},"dateModified":"2026-12-06T20:58:36.333Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/#event","name":"Miami Dolphins at Denver Broncos","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/","homeTeam":{"@type":"SportsTeam","name":"Denver Broncos"},"awayTeam":{"@type":"SportsTeam","name":"Miami Dolphins"},"competitor":[{"@type":"SportsTeam","name":"Miami Dolphins"},{"@type":"SportsTeam","name":"Denver Broncos"}],"startDate":"2026-12-06T21:05:00Z","location":{"@type":"Place","name":"Empower Field at Mile High"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Miami Dolphins at Denver Broncos","item":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-dolphins/#faq","mainEntity":[{"@type":"Question","name":"Who won Dolphins vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Broncos won 41-10 (pregame Leo: Broncos 75%)."}},{"@type":"Question","name":"What is the Dolphins vs Broncos spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Broncos -16.5. Leo projection: Broncos by 9.7."}},{"@type":"Question","name":"What is the Dolphins vs Broncos over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 37.5. Leo projection: 38.8."}},{"@type":"Question","name":"Who are the starting QBs for Dolphins vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Dolphins: Kyle McCord. Broncos: Bo Nix."}},{"@type":"Question","name":"Who is out for Dolphins vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Dolphins: Jared Wayne (WR), Austin Jackson (T), Bradley Pinion (P). Broncos: Caleb Lohner (TE)."}},{"@type":"Question","name":"Top anytime TD scorers in Dolphins vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Jonah Coleman (Broncos, 56%) and Jaylen Waddle (Broncos, 33%)."}},{"@type":"Question","name":"What is the Dolphins vs Broncos series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Dolphins 2, Broncos 1. Last: Sep 24, 2023, Dolphins 70-20."}},{"@type":"Question","name":"Who is the referee for Dolphins vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Shawn Smith is the head referee for Dolphins at Broncos. Since 2023 (58 true-home games), home teams are 35-21-2 ATS (62.5%) and 32-26 ML (55.2%) under Shawn Smith."}},{"@type":"Question","name":"When is Dolphins vs Broncos?","acceptedAnswer":{"@type":"Answer","text":"Sunday, December 6, 4:05 PM ET at Empower Field at Mile High (Week 13)."}}]}]}</script>
 </head>
@@ -296,7 +323,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">37.5</span></div>
   </section>
   <h1 class="mh-title">Miami Dolphins at Denver Broncos<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 13 Prediction, Odds &amp; Props · Kyle McCord vs. Bo Nix</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Dec 6, 3:58 PM ET &middot; 13 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Dec 6, 3:58 PM ET &middot; 16 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-13/">Week 13 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Dolphins vs Broncos</p>
@@ -350,7 +377,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#referee" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referee</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#referee" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referee</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -679,113 +706,167 @@ table.bx tr:last-child td{border-bottom:0}
   
 
   
-  <h2 class="sec" id="ratings">Dolphins vs Broncos ratings</h2>
-  <p class="sub">0&ndash;100 scale (50 = league average).</p>
-  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>defense</b>, where the Broncos lead 60 to 38 (+22 pts on Leo&rsquo;s 0&ndash;100 scale). Broncos hold the overall edge (52 vs 37).</p>
-  <div class="rcard">
-    <div class="rhead">
-      <span class="rt"><img src="/img/nfl/MIA.png" alt=""><b>MIA</b></span>
-      <span class="rmid">This season</span>
-      <span class="rt rr"><b>DEN</b><img src="/img/nfl/DEN.png" alt=""></span>
+  <section class="an-card" id="ratings" aria-label="Dolphins vs Broncos ratings analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Core Model Inputs (Side &amp; Spread)</div>
+        <h2 class="an-h">Dolphins vs Broncos ratings</h2>
+      </div>
+      <span class="an-pill fav">Clear Edge: Broncos (+14.3)</span>
     </div>
-    <div class="rbody">
-      <div class="rrow">
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Leo grades Quarterback, Offense, and Defense on a 0&ndash;100 scale (50 = NFL average, 15 pts = 1 std dev). These unit ratings are the core inputs behind Leo&rsquo;s win probability and spread: check the cross-unit matchups below to see where one roster actually overwhelms the other.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Dolphins Offense vs Broncos Defense</b><span class="case-pill fav">Broncos Def +23</span></div><p>The Dolphins offense (37) walks into a stronger Broncos defense (60). Sustaining drives will be an uphill climb.</p></div><div class="an-lens"><div class="an-lt"><b>Broncos Offense vs Dolphins Defense</b><span class="case-pill fav">Broncos Off +6</span></div><p>The Broncos offense (44) holds a clear edge over the Dolphins defense (38), supporting Broncos scoring upside.</p></div><div class="an-lens"><div class="an-lt"><b>Quarterback Gap &amp; Trajectory</b><span class="case-pill fav">Broncos QB +15</span></div><p>Broncos hold the quarterback edge (46 vs 31), the single highest-weighted input in Leo&#39;s win model. Year-over-year overall trend: Dolphins 43 → 37, Broncos 60 → 52.</p></div></div>
+      <div class="rcard">
+        <div class="rhead">
+          <span class="rt"><img src="/img/nfl/MIA.png" alt=""><b>MIA</b></span>
+          <span class="rmid">This season (50 = NFL avg)</span>
+          <span class="rt rr"><b>DEN</b><img src="/img/nfl/DEN.png" alt=""></span>
+        </div>
+        <div class="rbody">
+          <div class="rrow">
     <span class="rv rva ">31</span>
-    <span class="rlab">Quarterback</span>
+    <span class="rlab">Quarterback<em>highest model weight</em></span>
     <span class="rv rvh lead">46</span>
     <span class="rbar"><i class="ra" style="width:15.55%"></i><i class="rh" style="width:23%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">37</span>
-    <span class="rlab">Offense</span>
+    <span class="rlab">Offense<em>scoring + passing/rushing EPA</em></span>
     <span class="rv rvh lead">44</span>
     <span class="rbar"><i class="ra" style="width:18.5%"></i><i class="rh" style="width:21.9%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">38</span>
-    <span class="rlab">Defense</span>
+    <span class="rlab">Defense<em>play-by-play points prevented</em></span>
     <span class="rv rvh lead">60</span>
     <span class="rbar"><i class="ra" style="width:18.85%"></i><i class="rh" style="width:29.75%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">37</span>
-    <span class="rlab">Overall</span>
+    <span class="rlab">Overall<em>combined team strength</em></span>
     <span class="rv rvh lead">52</span>
     <span class="rbar"><i class="ra" style="width:18.7%"></i><i class="rh" style="width:25.85%"></i></span>
   </div>
+        </div>
+        <div class="rprior">
+          <span class="rpv"><span>QB 47</span> <span>OFF 48</span> <span>DEF 38</span></span>
+          <span class="rpl">Last season</span>
+          <span class="rpv rr"><span>QB 52</span> <span>OFF 52</span> <span>DEF 69</span></span>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Ratings clearly back the Broncos (market Broncos -16.5): their +22-point edge at defense drives a +14.3 overall gap on Leo&#39;s 0-100 scale.</div>
     </div>
-    <div class="rprior">
-      <span class="rpv"><span>QB 47</span> <span>OFF 48</span> <span>DEF 38</span></span>
-      <span class="rpl">Last season</span>
-      <span class="rpv rr"><span>QB 52</span> <span>OFF 52</span> <span>DEF 69</span></span>
+  </section>
+
+  <section class="an-card" id="efficiency" aria-label="Dolphins vs Broncos efficiency analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Snap-by-Snap Truth (Side &amp; Total)</div>
+        <h2 class="an-h">Dolphins vs Broncos efficiency</h2>
+      </div>
+      <span class="an-pill fav">Edge: Broncos</span>
     </div>
-  </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Efficiency (EPA &amp; CPOE)</b><span class="case-pill fav">Broncos +0.094 EPA/db</span></div><p>Broncos generate -0.008 EPA/dropback (-2.6% CPOE) vs -0.102 (-4.3% CPOE). Passing efficiency is the stickiest predictor of scoring margin.</p></div><div class="an-lens"><div class="an-lt"><b>Pass Rush vs Protection</b><span class="case-pill fav">Broncos rush edge</span></div><p>Broncos&#39; pass rush (4.9% Def Sack%) against Dolphins&#39; protection (9.1% Sack% taken) is the cleaner pressure mismatch. Negative plays from sacks are the fastest drive killer.</p></div><div class="an-lens"><div class="an-lt"><b>Defensive Snap Quality &amp; Explosives</b><span class="case-pill fav">Broncos Def -0.019</span></div><p>Broncos hold the tougher per-play defense (-0.019 vs +0.058 Def EPA/play). Explosive play rate: Dolphins 5.3% vs Broncos 4.4%.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
+    <th class="vsband">Offense (higher = better except INT% &amp; Sack%)</th>
+    <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
+        <tr><td class="">-0.102</td><th>EPA / dropback<span class="vs-hint">points added per pass play</span></th><td class="lead">-0.008</td></tr>
+        <tr><td class="">-4.3%</td><th>CPOE<span class="vs-hint">completion % above expected</span></th><td class="lead">-2.6%</td></tr>
+        <tr><td class="">3.1%</td><th>INT%<span class="vs-hint">lower = cleaner ball security</span></th><td class="lead">1.9%</td></tr>
+        <tr><td class="">9.1%</td><th>Sack% taken<span class="vs-hint">lower = better pass protection</span></th><td class="lead">3.9%</td></tr>
+        <tr><td class="lead">-0.024</td><th>Rush EPA / car<span class="vs-hint">value added per designed rush</span></th><td class="">-0.027</td></tr>
+        <tr><td class="lead">5.3%</td><th>Explosive%<span class="vs-hint">big-play chunk rate</span></th><td class="">4.4%</td></tr>
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
+    <th class="vsband">Defense (lower Def EPA &amp; Yds/play = tougher)</th>
+    <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
+        <tr><td class="">+0.058</td><th>Def EPA / play<span class="vs-hint">lower = tougher defense per snap</span></th><td class="lead">-0.019</td></tr>
+        <tr><td class="">5.77</td><th>Yds / play allowed<span class="vs-hint">lower = tighter yards allowed</span></th><td class="lead">5.35</td></tr>
+        <tr><td class="">3.0%</td><th>Def Sack%<span class="vs-hint">higher = stronger pass rush</span></th><td class="lead">4.9%</td></tr>
+        <tr><td class="">1.2%</td><th>Def INT%<span class="vs-hint">higher = more interceptions forced</span></th><td class="">1.2%</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Snap-for-snap efficiency favors the Broncos on both sides of the ball, confirming their projected edge is built on sustainable play-by-play execution rather than empty yardage.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Dolphins vs Broncos efficiency</h2>
-  <p class="takeaway"><b>Efficiency takeaway:</b> The Broncos hold the cleaner passing efficiency (-0.008 vs -0.102 EPA/dropback), while the Broncos have been tougher per snap defensively (-0.019 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
-  <table class="vs">
-    <tr class="vshead">
+  <section class="an-card" id="turnovers" aria-label="Dolphins vs Broncos turnovers analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Possession Swing &amp; Upset Risk</div>
+        <h2 class="an-h">Dolphins vs Broncos turnovers</h2>
+      </div>
+      <span class="an-pill fav">Edge: Broncos (+0.64 TO/g)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Dolphins Possession Profile</b><span class="case-pill even">+0.18/g margin</span></div><p>Force 1.45 takeaways/g (0.82 INT, 0.64 FF) while committing 1.27 giveaways/g (0.82 INT, 0.45 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Broncos Possession Profile</b><span class="case-pill fav">+0.82/g margin</span></div><p>Force 1.73 takeaways/g (0.82 INT, 0.91 FF) while committing 0.91 giveaways/g (0.64 INT, 0.27 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Possession Swing &amp; Variance</b><span class="case-pill fav">~2.6 pts Broncos</span></div><p>At roughly 4 points per NFL turnover, Broncos&#39; +0.64/g margin translates to ~2.6 points of average possession equity.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
-    <th class="vsband">Offense</th>
+    <th class="vsband">Per game averages</th>
     <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
-    <tr><td class="">-0.102</td><th>EPA / dropback</th><td class="lead">-0.008</td></tr>
-    <tr><td class="">-4.3</td><th>CPOE</th><td class="lead">-2.6</td></tr>
-    <tr><td class="">3.1%</td><th>INT%</th><td class="lead">1.9%</td></tr>
-    <tr><td class="">9.1%</td><th>Sack% taken</th><td class="lead">3.9%</td></tr>
-    <tr><td class="lead">-0.024</td><th>Rush EPA / car</th><td class="">-0.027</td></tr>
-    <tr><td class="lead">5.3%</td><th>Explosive%</th><td class="">4.4%</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
-    <th class="vsband">Defense</th>
-    <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
-    <tr><td class="">+0.058</td><th>Def EPA / play</th><td class="lead">-0.019</td></tr>
-    <tr><td class="">5.77</td><th>Yds / play allowed</th><td class="lead">5.35</td></tr>
-    <tr><td class="">3.0%</td><th>Def Sack%</th><td class="lead">4.9%</td></tr>
-    <tr><td class="">1.2%</td><th>Def INT%</th><td class="">1.2%</td></tr>
-  </table>
+        <tr><td class="">+0.18</td><th>Turnover margin<span class="vs-hint">takeaways minus giveaways / g</span></th><td class="lead">+0.82</td></tr>
+        <tr><td class="">1.45</td><th>Takeaways<span class="vs-hint">higher = more possessions created</span></th><td class="lead">1.73</td></tr>
+        <tr><td class="">1.27</td><th>Giveaways<span class="vs-hint">lower = safer offense</span></th><td class="lead">0.91</td></tr>
+        <tr><td class="">0.82</td><th>INT thrown<span class="vs-hint">lower = cleaner passing</span></th><td class="lead">0.64</td></tr>
+        <tr><td class="">0.82</td><th>INT caught<span class="vs-hint">higher = ball-hawking secondary</span></th><td class="">0.82</td></tr>
+        <tr><td class="">0.45</td><th>Fumbles lost<span class="vs-hint">lower = better ball security</span></th><td class="lead">0.27</td></tr>
+        <tr><td class="">0.64</td><th>Fumbles forced<span class="vs-hint">higher = disruptive front</span></th><td class="lead">0.91</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Reinforces the favorite: Broncos not only rate higher, they also protect the ball and create extra possessions (+0.64 TO/g edge), raising their floor for covering.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Dolphins vs Broncos turnovers</h2>
-  <p class="takeaway"><b>Turnover swing factor:</b> The Broncos own a <b>+0.82/g</b> turnover margin (1.73 takeaways vs 0.91 giveaways) compared to the Dolphins at +0.18/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
-  <table class="vs">
-    <tr class="vshead">
+  
+  <section class="an-card" id="stats" aria-label="Dolphins vs Broncos team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Game Script, Volume &amp; Prop Matchups</div>
+        <h2 class="an-h">Dolphins vs Broncos stats</h2>
+      </div>
+      <span class="an-pill even">Even Volume Profile</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Pairs each offense directly against what the opposing defense allows. Use these splits to judge game script, spot run-funnel vs pass-funnel defenses, and confirm side, total, and player prop angles.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Matchup (QB &amp; WR Props)</b><span class="case-pill even">Balanced air game</span></div><p>Broncos throw for 193.1 yds/g (5.9 YPA, 12 TD) vs Dolphins allowing 225.6 pass yds/g. Dolphins average 182.3 pass yds/g (6.4 YPA, 8 TD) vs Broncos allowing 241.6.</p></div><div class="an-lens"><div class="an-lt"><b>Ground Game &amp; Funnel Read (RB Props)</b><span class="case-pill even">Balanced run game</span></div><p>Broncos rush for 93.5 yds/g (3.6 YPC, 12 TD) vs Dolphins allowing 112.4; Dolphins rush for 108.5 yds/g (4.2 YPC, 8 TD) vs Broncos allowing 125.4.</p></div><div class="an-lens"><div class="an-lt"><b>Scoring Pace &amp; Total Lens</b><span class="case-pill even">Leo 38.8 vs 37.5 O/U</span></div><p>Dolphins score 15.4 PPG (allow 24.8); Broncos score 21.9 PPG (allow 21.5). Scrimmage TDs: Dolphins 16 vs Broncos 24.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
-    <th class="vsband">Per game</th>
+    <th class="vsband">This season (offense &amp; defense)</th>
     <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
-    <tr><td class="">0.82</td><th>INT thrown</th><td class="lead">0.64</td></tr>
-    <tr><td class="">0.82</td><th>INT caught</th><td class="">0.82</td></tr>
-    <tr><td class="">0.45</td><th>Fumbles lost</th><td class="lead">0.27</td></tr>
-    <tr><td class="">0.64</td><th>Fumbles forced</th><td class="lead">0.91</td></tr>
-    <tr><td class="">1.45</td><th>Takeaways</th><td class="lead">1.73</td></tr>
-    <tr><td class="">1.27</td><th>Giveaways</th><td class="lead">0.91</td></tr>
-    <tr><td class="">+0.18</td><th>Turnover margin</th><td class="lead">+0.82</td></tr>
-  </table>
-
-  <h2 class="sec" id="stats">Dolphins vs Broncos stats</h2>
-  <p class="takeaway"><b>Yardage profile:</b> The Dolphins move the ball at a higher volume (291 vs 287 total yds/g), while the Dolphins surrender fewer total yards (338 vs 367 yds/g).</p>
-  <table class="vs">
-    <tr class="vshead">
+        <tr><td class="">15.4</td><th>Points scored / g<span class="vs-hint">offensive scoring pace</span></th><td class="lead">21.9</td></tr>
+        <tr><td class="">24.8</td><th>Points allowed / g<span class="vs-hint">lower = stingier defense</span></th><td class="lead">21.5</td></tr>
+        <tr><td class="lead">290.8</td><th>Total yards / g<span class="vs-hint">combined passing + rushing</span></th><td class="">286.6</td></tr>
+        <tr><td class="lead">338</td><th>Total yds allowed / g<span class="vs-hint">lower = tighter overall defense</span></th><td class="">367</td></tr>
+        <tr><td class="">182.3</td><th>Pass yards / g<span class="vs-hint">air volume</span></th><td class="lead">193.1</td></tr>
+        <tr><td class="lead">6.4</td><th>Yards / pass att (YPA)<span class="vs-hint">passing efficiency per throw</span></th><td class="">5.9</td></tr>
+        <tr><td class="lead">108.5</td><th>Rush yards / g<span class="vs-hint">ground volume</span></th><td class="">93.5</td></tr>
+        <tr><td class="lead">4.2</td><th>Yards / carry (YPC)<span class="vs-hint">rushing efficiency</span></th><td class="">3.6</td></tr>
+        <tr><td class="">16</td><th>Scrimmage TDs<span class="vs-hint">passing + rushing touchdowns</span></th><td class="lead">24</td></tr>
+        <tr><td class="">8</td><th>Passing TD</th><td class="lead">12</td></tr>
+        <tr><td class="">9</td><th>Interceptions thrown<span class="vs-hint">lower = safer QB play</span></th><td class="lead">7</td></tr>
+        <tr><td class="lead">225.6</td><th>Pass yards allowed / g<span class="vs-hint">lower = stronger secondary</span></th><td class="">241.6</td></tr>
+        <tr><td class="lead">112.4</td><th>Rush yards allowed / g<span class="vs-hint">lower = stronger run front</span></th><td class="">125.4</td></tr>
+        <tr><td class="">9</td><th>Interceptions forced<span class="vs-hint">defensive takeaways</span></th><td class="">9</td></tr>
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
-    <th class="vsband">This season</th>
+    <th class="vsband">Last season baseline</th>
     <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
-    <tr><td class="">11</td><th>Games</th><td class="">11</td></tr>
-    <tr><td class="">182.3</td><th>Pass yards/g</th><td class="lead">193.1</td></tr>
-    <tr><td class="lead">108.5</td><th>Rush yards/g</th><td class="">93.5</td></tr>
-    <tr><td class="">8</td><th>Passing TD</th><td class="lead">12</td></tr>
-    <tr><td class="">9</td><th>Interceptions thrown</th><td class="lead">7</td></tr>
-    <tr><td class="lead">225.6</td><th>Pass yards allowed/g</th><td class="">241.6</td></tr>
-    <tr><td class="lead">112.4</td><th>Rush yards allowed/g</th><td class="">125.4</td></tr>
-    <tr><td class="">9</td><th>Interceptions forced</th><td class="">9</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/MIA.png" alt="">MIA</span></th>
-    <th class="vsband">Last season</th>
-    <th><span class="vst vsr">DEN<img src="/img/nfl/DEN.png" alt=""></span></th></tr>
-    <tr><td class="">195.4</td><th>Pass yards/g</th><td class="lead">228.6</td></tr>
-    <tr><td class="lead">120.2</td><th>Rush yards/g</th><td class="">114.1</td></tr>
-    <tr><td class="">23</td><th>Passing TD</th><td class="lead">29</td></tr>
-    <tr><td class="">18</td><th>Interceptions thrown</th><td class="lead">13</td></tr>
-    <tr><td class="">230.6</td><th>Pass yards allowed/g</th><td class="lead">209.2</td></tr>
-    <tr><td class="">132.4</td><th>Rush yards allowed/g</th><td class="lead">98.5</td></tr>
-  </table>
+        <tr><td class="">195.4</td><th>Pass yards / g</th><td class="lead">228.6</td></tr>
+        <tr><td class="lead">120.2</td><th>Rush yards / g</th><td class="">114.1</td></tr>
+        <tr><td class="">23</td><th>Passing TD</th><td class="lead">29</td></tr>
+        <tr><td class="">18</td><th>Interceptions thrown</th><td class="lead">13</td></tr>
+        <tr><td class="">230.6</td><th>Pass yards allowed / g</th><td class="lead">209.2</td></tr>
+        <tr><td class="">132.4</td><th>Rush yards allowed / g</th><td class="lead">98.5</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Both teams move the ball at a similar volume (290.8 vs 286.6 total yds/g), so red-zone conversion and big plays separate the scoreboard. <a href="/nfl/receiving-yards/" style="color:#E8CF86;font-weight:800;margin-left:6px">WR Rec Yds &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E8CF86;font-weight:800">Anytime TDs &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 class="sec" id="leaders">Dolphins &amp; Broncos 2026 leaders</h2>
   <div class="grid2">

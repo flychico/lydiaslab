@@ -162,9 +162,13 @@ table.bx tr:last-child td{border-bottom:0}
 .vd{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
 .vd.w{background:rgba(47,110,74,.13);color:var(--good)}.vd.l{background:rgba(166,58,46,.13);color:var(--danger)}.vd.p{background:var(--bg-elev);color:var(--text-dim)}
 .mh-title{text-align:center;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:6px 0 2px}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;background:#fff;color:#1A2535;border:0;border-radius:10px;padding:10px 13px}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
 .top2{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin:0 0 14px;font-size:.92rem}
 .top2 b{font-weight:800}
 .pickbox .ok{color:var(--good);font-weight:800}.pickbox .no{color:var(--danger);font-weight:800}
@@ -272,6 +276,29 @@ table.bx tr:last-child td{border-bottom:0}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
 @media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
+/* Decision-Oriented Analytical Cards (Ratings, Efficiency, Turnovers, Stats) */
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:26px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-card .rcard,.an-card .vs{box-shadow:none}
+.vs-hint{display:block;font-weight:500;font-size:.66rem;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-top:2px;opacity:.9}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/#article","headline":"Panthers vs Buccaneers Prediction, Odds, Props & Touchdown Scorers: Monday Night Football, Week 12 2026","description":"Leo gives the Panthers a 51% chance against the Buccaneers (Nov 30, 2026) — Bryce Young vs. Baker Mayfield. Projected total 44, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/#event"},"dateModified":"2026-11-30T16:48:10.918Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/#event","name":"Carolina Panthers at Tampa Bay Buccaneers","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/","homeTeam":{"@type":"SportsTeam","name":"Tampa Bay Buccaneers"},"awayTeam":{"@type":"SportsTeam","name":"Carolina Panthers"},"competitor":[{"@type":"SportsTeam","name":"Carolina Panthers"},{"@type":"SportsTeam","name":"Tampa Bay Buccaneers"}],"startDate":"2026-12-01T01:15:00Z","location":{"@type":"Place","name":"Raymond James Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Carolina Panthers at Tampa Bay Buccaneers","item":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/buccaneers-vs-panthers/#faq","mainEntity":[{"@type":"Question","name":"Who won Panthers vs Buccaneers?","acceptedAnswer":{"@type":"Answer","text":"Panthers won 38-20 (pregame Leo: Panthers 51%)."}},{"@type":"Question","name":"What is the Panthers vs Buccaneers spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Buccaneers -3.5. Leo projection: Buccaneers by 2."}},{"@type":"Question","name":"What is the Panthers vs Buccaneers over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 43.5. Leo projection: 44."}},{"@type":"Question","name":"Who are the starting QBs for Panthers vs Buccaneers?","acceptedAnswer":{"@type":"Answer","text":"Panthers: Bryce Young. Buccaneers: Baker Mayfield."}},{"@type":"Question","name":"Who is out for Panthers vs Buccaneers?","acceptedAnswer":{"@type":"Answer","text":"Panthers: Bobby Okereke (LB), Patrick Jones II (LB). Buccaneers: Benjamin Morrison (CB), Josh Hayes (CB), Antoine Winfield Jr. (S)."}},{"@type":"Question","name":"Top anytime TD scorers in Panthers vs Buccaneers?","acceptedAnswer":{"@type":"Answer","text":"Bucky Irving (Buccaneers, 60%) and Chuba Hubbard (Panthers, 56%)."}},{"@type":"Question","name":"What is the Panthers vs Buccaneers series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Panthers 6, Buccaneers 15. Last: Oct 25, 2026, Buccaneers 43-13."}},{"@type":"Question","name":"Who is the referee for Panthers vs Buccaneers?","acceptedAnswer":{"@type":"Answer","text":"Clete Blakeman is the head referee for Panthers at Buccaneers. Since 2023 (60 true-home games), home teams are 31-28-1 ATS (52.5%) and 34-25-1 ML (57.6%) under Clete Blakeman."}},{"@type":"Question","name":"When is Panthers vs Buccaneers?","acceptedAnswer":{"@type":"Answer","text":"Monday, November 30, 8:15 PM ET at Raymond James Stadium (Week 12)."}}]}]}</script>
 </head>
@@ -296,7 +323,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">43.5</span></div>
   </section>
   <h1 class="mh-title">Carolina Panthers at Tampa Bay Buccaneers<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Monday Night Football Prediction, Odds &amp; Props · Bryce Young vs. Baker Mayfield</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 30, 11:48 AM ET &middot; 13 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 30, 11:48 AM ET &middot; 16 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-12/">Week 12 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Panthers vs Buccaneers</p>
@@ -350,7 +377,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -699,113 +726,167 @@ table.bx tr:last-child td{border-bottom:0}
   
 
   
-  <h2 class="sec" id="ratings">Panthers vs Buccaneers ratings</h2>
-  <p class="sub">0&ndash;100 scale (50 = league average).</p>
-  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>quarterback</b>, where the Panthers lead 50 to 31 (+19 pts on Leo&rsquo;s 0&ndash;100 scale). Buccaneers hold the overall edge (51 vs 48).</p>
-  <div class="rcard">
-    <div class="rhead">
-      <span class="rt"><img src="/img/nfl/CAR.png" alt=""><b>CAR</b></span>
-      <span class="rmid">This season</span>
-      <span class="rt rr"><b>TB</b><img src="/img/nfl/TB.png" alt=""></span>
+  <section class="an-card" id="ratings" aria-label="Panthers vs Buccaneers ratings analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Core Model Inputs (Side &amp; Spread)</div>
+        <h2 class="an-h">Panthers vs Buccaneers ratings</h2>
+      </div>
+      <span class="an-pill dog">Slight Edge: Buccaneers (+3.4)</span>
     </div>
-    <div class="rbody">
-      <div class="rrow">
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Leo grades Quarterback, Offense, and Defense on a 0&ndash;100 scale (50 = NFL average, 15 pts = 1 std dev). These unit ratings are the core inputs behind Leo&rsquo;s win probability and spread: check the cross-unit matchups below to see where one roster actually overwhelms the other.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Panthers Offense vs Buccaneers Defense</b><span class="case-pill dog">Buccaneers Def +11</span></div><p>The Panthers offense (51) walks into a stronger Buccaneers defense (62). Sustaining drives will be an uphill climb.</p></div><div class="an-lens"><div class="an-lt"><b>Buccaneers Offense vs Panthers Defense</b><span class="case-pill even">Even clash</span></div><p>The Buccaneers offense (40) and Panthers defense (44) grade close, so red-zone execution decides possessions.</p></div><div class="an-lens"><div class="an-lt"><b>Quarterback Gap &amp; Trajectory</b><span class="case-pill fav">Panthers QB +19</span></div><p>Panthers hold the quarterback edge (50 vs 31), the single highest-weighted input in Leo&#39;s win model. Year-over-year overall trend: Panthers 43 → 48, Buccaneers 48 → 51.</p></div></div>
+      <div class="rcard">
+        <div class="rhead">
+          <span class="rt"><img src="/img/nfl/CAR.png" alt=""><b>CAR</b></span>
+          <span class="rmid">This season (50 = NFL avg)</span>
+          <span class="rt rr"><b>TB</b><img src="/img/nfl/TB.png" alt=""></span>
+        </div>
+        <div class="rbody">
+          <div class="rrow">
     <span class="rv rva lead">50</span>
-    <span class="rlab">Quarterback</span>
+    <span class="rlab">Quarterback<em>highest model weight</em></span>
     <span class="rv rvh ">31</span>
     <span class="rbar"><i class="ra" style="width:25.05%"></i><i class="rh" style="width:15.7%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva lead">51</span>
-    <span class="rlab">Offense</span>
+    <span class="rlab">Offense<em>scoring + passing/rushing EPA</em></span>
     <span class="rv rvh ">40</span>
     <span class="rbar"><i class="ra" style="width:25.65%"></i><i class="rh" style="width:20.05%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">44</span>
-    <span class="rlab">Defense</span>
+    <span class="rlab">Defense<em>play-by-play points prevented</em></span>
     <span class="rv rvh lead">62</span>
     <span class="rbar"><i class="ra" style="width:21.95%"></i><i class="rh" style="width:31%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">48</span>
-    <span class="rlab">Overall</span>
+    <span class="rlab">Overall<em>combined team strength</em></span>
     <span class="rv rvh lead">51</span>
     <span class="rbar"><i class="ra" style="width:23.8%"></i><i class="rh" style="width:25.5%"></i></span>
   </div>
+        </div>
+        <div class="rprior">
+          <span class="rpv"><span>QB 46</span> <span>OFF 43</span> <span>DEF 44</span></span>
+          <span class="rpl">Last season</span>
+          <span class="rpv rr"><span>QB 46</span> <span>OFF 49</span> <span>DEF 47</span></span>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Season ratings actually lean Buccaneers (+3.4 overall, led by +19 at quarterback), signaling caution before laying a steep price on Panthers.</div>
     </div>
-    <div class="rprior">
-      <span class="rpv"><span>QB 46</span> <span>OFF 43</span> <span>DEF 44</span></span>
-      <span class="rpl">Last season</span>
-      <span class="rpv rr"><span>QB 46</span> <span>OFF 49</span> <span>DEF 47</span></span>
+  </section>
+
+  <section class="an-card" id="efficiency" aria-label="Panthers vs Buccaneers efficiency analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Snap-by-Snap Truth (Side &amp; Total)</div>
+        <h2 class="an-h">Panthers vs Buccaneers efficiency</h2>
+      </div>
+      <span class="an-pill even">Split Efficiency</span>
     </div>
-  </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Efficiency (EPA &amp; CPOE)</b><span class="case-pill fav">Panthers +0.136 EPA/db</span></div><p>Panthers generate +0.019 EPA/dropback (+0.7% CPOE) vs -0.117 (-3.7% CPOE). Passing efficiency is the stickiest predictor of scoring margin.</p></div><div class="an-lens"><div class="an-lt"><b>Pass Rush vs Protection</b><span class="case-pill even">Balanced trenches</span></div><p>Panthers&#39; pass rush (2.6% Def Sack%) against Buccaneers&#39; protection (9.1% Sack% taken) is the cleaner pressure mismatch. Negative plays from sacks are the fastest drive killer.</p></div><div class="an-lens"><div class="an-lt"><b>Defensive Snap Quality &amp; Explosives</b><span class="case-pill dog">Buccaneers Def -0.052</span></div><p>Buccaneers hold the tougher per-play defense (-0.052 vs +0.035 Def EPA/play). Explosive play rate: Panthers 5.9% vs Buccaneers 5.0%.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
+    <th class="vsband">Offense (higher = better except INT% &amp; Sack%)</th>
+    <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
+        <tr><td class="lead">+0.019</td><th>EPA / dropback<span class="vs-hint">points added per pass play</span></th><td class="">-0.117</td></tr>
+        <tr><td class="lead">+0.7%</td><th>CPOE<span class="vs-hint">completion % above expected</span></th><td class="">-3.7%</td></tr>
+        <tr><td class="lead">2.0%</td><th>INT%<span class="vs-hint">lower = cleaner ball security</span></th><td class="">2.9%</td></tr>
+        <tr><td class="lead">7.4%</td><th>Sack% taken<span class="vs-hint">lower = better pass protection</span></th><td class="">9.1%</td></tr>
+        <tr><td class="">-0.012</td><th>Rush EPA / car<span class="vs-hint">value added per designed rush</span></th><td class="lead">+0.018</td></tr>
+        <tr><td class="lead">5.9%</td><th>Explosive%<span class="vs-hint">big-play chunk rate</span></th><td class="">5.0%</td></tr>
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
+    <th class="vsband">Defense (lower Def EPA &amp; Yds/play = tougher)</th>
+    <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
+        <tr><td class="">+0.035</td><th>Def EPA / play<span class="vs-hint">lower = tougher defense per snap</span></th><td class="lead">-0.052</td></tr>
+        <tr><td class="lead">5.52</td><th>Yds / play allowed<span class="vs-hint">lower = tighter yards allowed</span></th><td class="">5.56</td></tr>
+        <tr><td class="">2.6%</td><th>Def Sack%<span class="vs-hint">higher = stronger pass rush</span></th><td class="lead">3.3%</td></tr>
+        <tr><td class="">1.2%</td><th>Def INT%<span class="vs-hint">higher = more interceptions forced</span></th><td class="lead">2.3%</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Efficiency splits across units: Panthers hold the passing efficiency edge (+0.019 EPA/db), while Buccaneers grade tougher defensively.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Panthers vs Buccaneers efficiency</h2>
-  <p class="takeaway"><b>Efficiency takeaway:</b> The Panthers hold the cleaner passing efficiency (+0.019 vs -0.117 EPA/dropback), while the Buccaneers have been tougher per snap defensively (-0.052 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
-  <table class="vs">
-    <tr class="vshead">
+  <section class="an-card" id="turnovers" aria-label="Panthers vs Buccaneers turnovers analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Possession Swing &amp; Upset Risk</div>
+        <h2 class="an-h">Panthers vs Buccaneers turnovers</h2>
+      </div>
+      <span class="an-pill even">Even Ball Security</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Panthers Possession Profile</b><span class="case-pill fav">+0.50/g margin</span></div><p>Force 1.50 takeaways/g (0.70 INT, 0.80 FF) while committing 1.00 giveaways/g (0.70 INT, 0.30 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Buccaneers Possession Profile</b><span class="case-pill dog">+0.70/g margin</span></div><p>Force 2.10 takeaways/g (1.60 INT, 0.50 FF) while committing 1.40 giveaways/g (0.90 INT, 0.50 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Possession Swing &amp; Variance</b><span class="case-pill even">Live variance</span></div><p>Neither team holds a structural turnover edge; a single tipped pass or strip-sack can swing the spread either way.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
-    <th class="vsband">Offense</th>
+    <th class="vsband">Per game averages</th>
     <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
-    <tr><td class="lead">+0.019</td><th>EPA / dropback</th><td class="">-0.117</td></tr>
-    <tr><td class="lead">+0.7</td><th>CPOE</th><td class="">-3.7</td></tr>
-    <tr><td class="lead">2.0%</td><th>INT%</th><td class="">2.9%</td></tr>
-    <tr><td class="lead">7.4%</td><th>Sack% taken</th><td class="">9.1%</td></tr>
-    <tr><td class="">-0.012</td><th>Rush EPA / car</th><td class="lead">+0.018</td></tr>
-    <tr><td class="lead">5.9%</td><th>Explosive%</th><td class="">5.0%</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
-    <th class="vsband">Defense</th>
-    <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
-    <tr><td class="">+0.035</td><th>Def EPA / play</th><td class="lead">-0.052</td></tr>
-    <tr><td class="lead">5.52</td><th>Yds / play allowed</th><td class="">5.56</td></tr>
-    <tr><td class="">2.6%</td><th>Def Sack%</th><td class="lead">3.3%</td></tr>
-    <tr><td class="">1.2%</td><th>Def INT%</th><td class="lead">2.3%</td></tr>
-  </table>
+        <tr><td class="">+0.50</td><th>Turnover margin<span class="vs-hint">takeaways minus giveaways / g</span></th><td class="lead">+0.70</td></tr>
+        <tr><td class="">1.50</td><th>Takeaways<span class="vs-hint">higher = more possessions created</span></th><td class="lead">2.10</td></tr>
+        <tr><td class="lead">1.00</td><th>Giveaways<span class="vs-hint">lower = safer offense</span></th><td class="">1.40</td></tr>
+        <tr><td class="lead">0.70</td><th>INT thrown<span class="vs-hint">lower = cleaner passing</span></th><td class="">0.90</td></tr>
+        <tr><td class="">0.70</td><th>INT caught<span class="vs-hint">higher = ball-hawking secondary</span></th><td class="lead">1.60</td></tr>
+        <tr><td class="lead">0.30</td><th>Fumbles lost<span class="vs-hint">lower = better ball security</span></th><td class="">0.50</td></tr>
+        <tr><td class="lead">0.80</td><th>Fumbles forced<span class="vs-hint">higher = disruptive front</span></th><td class="">0.50</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Ball security is closely matched (Panthers +0.50/g vs Buccaneers +0.70/g), so turnovers are a live variance factor rather than a directional bet on either side.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Panthers vs Buccaneers turnovers</h2>
-  <p class="takeaway"><b>Turnover outlook:</b> Both teams post similar turnover margins (Panthers +0.5/g vs Buccaneers +0.7/g), making ball security a live variance variable rather than a structural mismatch.</p>
-  <table class="vs">
-    <tr class="vshead">
+  
+  <section class="an-card" id="stats" aria-label="Panthers vs Buccaneers team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Game Script, Volume &amp; Prop Matchups</div>
+        <h2 class="an-h">Panthers vs Buccaneers stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Panthers (+55 yds/g, +9 TDs)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Pairs each offense directly against what the opposing defense allows. Use these splits to judge game script, spot run-funnel vs pass-funnel defenses, and confirm side, total, and player prop angles.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Matchup (QB &amp; WR Props)</b><span class="case-pill fav">Panthers air lane</span></div><p>Buccaneers throw for 161 yds/g (5.9 YPA, 8 TD) vs Panthers allowing 223.7 pass yds/g. Panthers average 269.8 pass yds/g (7.2 YPA, 18 TD) vs Buccaneers allowing 231.9.</p></div><div class="an-lens"><div class="an-lt"><b>Ground Game &amp; Funnel Read (RB Props)</b><span class="case-pill even">Stout run defense</span></div><p>Buccaneers rush for 159.5 yds/g (5 YPC, 12 TD) vs Panthers allowing 127.3; Panthers rush for 105.4 yds/g (4.1 YPC, 11 TD) vs Buccaneers allowing 82.1. Buccaneers allow just 82.1 rush yds/g (tough sledding for Panthers backs).</p></div><div class="an-lens"><div class="an-lt"><b>Scoring Pace &amp; Total Lens</b><span class="case-pill even">Leo 44 vs 43.5 O/U</span></div><p>Panthers score 25.4 PPG (allow 26.9); Buccaneers score 22.3 PPG (allow 20.9). Scrimmage TDs: Panthers 29 vs Buccaneers 20.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
-    <th class="vsband">Per game</th>
+    <th class="vsband">This season (offense &amp; defense)</th>
     <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
-    <tr><td class="lead">0.70</td><th>INT thrown</th><td class="">0.90</td></tr>
-    <tr><td class="">0.70</td><th>INT caught</th><td class="lead">1.60</td></tr>
-    <tr><td class="lead">0.30</td><th>Fumbles lost</th><td class="">0.50</td></tr>
-    <tr><td class="lead">0.80</td><th>Fumbles forced</th><td class="">0.50</td></tr>
-    <tr><td class="">1.50</td><th>Takeaways</th><td class="lead">2.10</td></tr>
-    <tr><td class="lead">1.00</td><th>Giveaways</th><td class="">1.40</td></tr>
-    <tr><td class="">+0.5</td><th>Turnover margin</th><td class="lead">+0.7</td></tr>
-  </table>
-
-  <h2 class="sec" id="stats">Panthers vs Buccaneers stats</h2>
-  <p class="takeaway"><b>Yardage profile:</b> The Panthers move the ball at a higher volume (375 vs 321 total yds/g), while the Buccaneers surrender fewer total yards (314 vs 351 yds/g).</p>
-  <table class="vs">
-    <tr class="vshead">
+        <tr><td class="lead">25.4</td><th>Points scored / g<span class="vs-hint">offensive scoring pace</span></th><td class="">22.3</td></tr>
+        <tr><td class="">26.9</td><th>Points allowed / g<span class="vs-hint">lower = stingier defense</span></th><td class="lead">20.9</td></tr>
+        <tr><td class="lead">375.2</td><th>Total yards / g<span class="vs-hint">combined passing + rushing</span></th><td class="">320.5</td></tr>
+        <tr><td class="">351</td><th>Total yds allowed / g<span class="vs-hint">lower = tighter overall defense</span></th><td class="lead">314</td></tr>
+        <tr><td class="lead">269.8</td><th>Pass yards / g<span class="vs-hint">air volume</span></th><td class="">161</td></tr>
+        <tr><td class="lead">7.2</td><th>Yards / pass att (YPA)<span class="vs-hint">passing efficiency per throw</span></th><td class="">5.9</td></tr>
+        <tr><td class="">105.4</td><th>Rush yards / g<span class="vs-hint">ground volume</span></th><td class="lead">159.5</td></tr>
+        <tr><td class="">4.1</td><th>Yards / carry (YPC)<span class="vs-hint">rushing efficiency</span></th><td class="lead">5</td></tr>
+        <tr><td class="lead">29</td><th>Scrimmage TDs<span class="vs-hint">passing + rushing touchdowns</span></th><td class="">20</td></tr>
+        <tr><td class="lead">18</td><th>Passing TD</th><td class="">8</td></tr>
+        <tr><td class="lead">7</td><th>Interceptions thrown<span class="vs-hint">lower = safer QB play</span></th><td class="">9</td></tr>
+        <tr><td class="lead">223.7</td><th>Pass yards allowed / g<span class="vs-hint">lower = stronger secondary</span></th><td class="">231.9</td></tr>
+        <tr><td class="">127.3</td><th>Rush yards allowed / g<span class="vs-hint">lower = stronger run front</span></th><td class="lead">82.1</td></tr>
+        <tr><td class="">7</td><th>Interceptions forced<span class="vs-hint">defensive takeaways</span></th><td class="lead">16</td></tr>
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
-    <th class="vsband">This season</th>
+    <th class="vsband">Last season baseline</th>
     <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
-    <tr><td class="">10</td><th>Games</th><td class="">10</td></tr>
-    <tr><td class="lead">269.8</td><th>Pass yards/g</th><td class="">161</td></tr>
-    <tr><td class="">105.4</td><th>Rush yards/g</th><td class="lead">159.5</td></tr>
-    <tr><td class="lead">18</td><th>Passing TD</th><td class="">8</td></tr>
-    <tr><td class="lead">7</td><th>Interceptions thrown</th><td class="">9</td></tr>
-    <tr><td class="lead">223.7</td><th>Pass yards allowed/g</th><td class="">231.9</td></tr>
-    <tr><td class="">127.3</td><th>Rush yards allowed/g</th><td class="lead">82.1</td></tr>
-    <tr><td class="">7</td><th>Interceptions forced</th><td class="lead">16</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/CAR.png" alt="">CAR</span></th>
-    <th class="vsband">Last season</th>
-    <th><span class="vst vsr">TB<img src="/img/nfl/TB.png" alt=""></span></th></tr>
-    <tr><td class="">198.2</td><th>Pass yards/g</th><td class="lead">220.9</td></tr>
-    <tr><td class="">114.4</td><th>Rush yards/g</th><td class="lead">114.5</td></tr>
-    <tr><td class="">25</td><th>Passing TD</th><td class="lead">26</td></tr>
-    <tr><td class="">13</td><th>Interceptions thrown</th><td class="lead">11</td></tr>
-    <tr><td class="lead">220.1</td><th>Pass yards allowed/g</th><td class="">254.8</td></tr>
-    <tr><td class="">122.9</td><th>Rush yards allowed/g</th><td class="lead">99.1</td></tr>
-  </table>
+        <tr><td class="">198.2</td><th>Pass yards / g</th><td class="lead">220.9</td></tr>
+        <tr><td class="">114.4</td><th>Rush yards / g</th><td class="lead">114.5</td></tr>
+        <tr><td class="">25</td><th>Passing TD</th><td class="lead">26</td></tr>
+        <tr><td class="">13</td><th>Interceptions thrown</th><td class="lead">11</td></tr>
+        <tr><td class="lead">220.1</td><th>Pass yards allowed / g</th><td class="">254.8</td></tr>
+        <tr><td class="">122.9</td><th>Rush yards allowed / g</th><td class="lead">99.1</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The Panthers bring the cleaner offensive volume (375 vs 321 total yds/g, 29 vs 20 scrimmage TDs). Because Buccaneers wall off the run (82.1 rush yds/g allowed) while allowing 231.9 pass yds/g, Panthers passing volume is the likelier path to points. <a href="/nfl/receiving-yards/" style="color:#E8CF86;font-weight:800;margin-left:6px">WR Rec Yds &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E8CF86;font-weight:800">Anytime TDs &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 class="sec" id="leaders">Panthers &amp; Buccaneers 2026 leaders</h2>
   <div class="grid2">

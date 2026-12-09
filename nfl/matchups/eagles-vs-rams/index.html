@@ -162,9 +162,13 @@ table.bx tr:last-child td{border-bottom:0}
 .vd{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
 .vd.w{background:rgba(47,110,74,.13);color:var(--good)}.vd.l{background:rgba(166,58,46,.13);color:var(--danger)}.vd.p{background:var(--bg-elev);color:var(--text-dim)}
 .mh-title{text-align:center;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:6px 0 2px}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;background:#fff;color:#1A2535;border:0;border-radius:10px;padding:10px 13px}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
 .top2{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin:0 0 14px;font-size:.92rem}
 .top2 b{font-weight:800}
 .pickbox .ok{color:var(--good);font-weight:800}.pickbox .no{color:var(--danger);font-weight:800}
@@ -272,6 +276,29 @@ table.bx tr:last-child td{border-bottom:0}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
 @media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
+/* Decision-Oriented Analytical Cards (Ratings, Efficiency, Turnovers, Stats) */
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:26px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-card .rcard,.an-card .vs{box-shadow:none}
+.vs-hint{display:block;font-weight:500;font-size:.66rem;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-top:2px;opacity:.9}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/#article","headline":"Rams vs Eagles Prediction, Odds, Props & Touchdown Scorers, Week 4 2026","description":"Leo gives the Rams a 58% chance against the Eagles (Oct 4, 2026) — Matthew Stafford vs. Jalen Hurts. Projected total 44.1, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/#event"},"dateModified":"2026-10-04T15:46:50.336Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/#event","name":"Los Angeles Rams at Philadelphia Eagles","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/","homeTeam":{"@type":"SportsTeam","name":"Philadelphia Eagles"},"awayTeam":{"@type":"SportsTeam","name":"Los Angeles Rams"},"competitor":[{"@type":"SportsTeam","name":"Los Angeles Rams"},{"@type":"SportsTeam","name":"Philadelphia Eagles"}],"startDate":"2026-10-04T17:00:00Z","location":{"@type":"Place","name":"Lincoln Financial Field"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Los Angeles Rams at Philadelphia Eagles","item":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/eagles-vs-rams/#faq","mainEntity":[{"@type":"Question","name":"Who won Rams vs Eagles?","acceptedAnswer":{"@type":"Answer","text":"Rams won 24-20 (pregame Leo: Rams 58%)."}},{"@type":"Question","name":"What is the Rams vs Eagles spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Rams -3.5. Leo projection: Rams by 2."}},{"@type":"Question","name":"What is the Rams vs Eagles over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 42.5. Leo projection: 44.1."}},{"@type":"Question","name":"Who are the starting QBs for Rams vs Eagles?","acceptedAnswer":{"@type":"Answer","text":"Rams: Matthew Stafford. Eagles: Jalen Hurts."}},{"@type":"Question","name":"Who is out for Rams vs Eagles?","acceptedAnswer":{"@type":"Answer","text":"Rams: Terrance Ferguson (TE), Aaron Donald (DT), Jaylen Watson (CB). Eagles: DeVonta Smith (WR), Marquise Brown (WR), Dallas Goedert (TE), Fred Johnson (T), Zack Baun (LB), Marcus Epps (S)."}},{"@type":"Question","name":"Top anytime TD scorers in Rams vs Eagles?","acceptedAnswer":{"@type":"Answer","text":"Davante Adams (Rams, 50%) and Kyren Williams (Rams, 38%)."}},{"@type":"Question","name":"What is the Rams vs Eagles series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Rams 1, Eagles 6. Last: Sep 21, 2025, Eagles 33-26."}},{"@type":"Question","name":"Who is the referee for Rams vs Eagles?","acceptedAnswer":{"@type":"Answer","text":"Craig Wrolstad is the head referee for Rams at Eagles. Since 2023 (54 true-home games), home teams are 25-28-1 ATS (47.2%) and 30-24 ML (55.6%) under Craig Wrolstad."}},{"@type":"Question","name":"When is Rams vs Eagles?","acceptedAnswer":{"@type":"Answer","text":"Sunday, October 4, 1:00 PM ET at Lincoln Financial Field (Week 4)."}}]}]}</script>
 </head>
@@ -296,7 +323,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">42.5</span></div>
   </section>
   <h1 class="mh-title">Los Angeles Rams at Philadelphia Eagles<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 4 Prediction, Odds &amp; Props · Matthew Stafford vs. Jalen Hurts</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 4, 11:46 AM ET &middot; 12 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 4, 11:46 AM ET &middot; 15 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-4/">Week 4 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Rams vs Eagles</p>
@@ -350,7 +377,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -657,113 +684,167 @@ table.bx tr:last-child td{border-bottom:0}
   
 
   
-  <h2 class="sec" id="ratings">Rams vs Eagles ratings</h2>
-  <p class="sub">0&ndash;100 scale (50 = league average).</p>
-  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>offense</b>, where the Rams lead 62 to 48 (+14 pts on Leo&rsquo;s 0&ndash;100 scale). Rams hold the overall edge (61 vs 49).</p>
-  <div class="rcard">
-    <div class="rhead">
-      <span class="rt"><img src="/img/nfl/LA.png" alt=""><b>LA</b></span>
-      <span class="rmid">This season</span>
-      <span class="rt rr"><b>PHI</b><img src="/img/nfl/PHI.png" alt=""></span>
+  <section class="an-card" id="ratings" aria-label="Rams vs Eagles ratings analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Core Model Inputs (Side &amp; Spread)</div>
+        <h2 class="an-h">Rams vs Eagles ratings</h2>
+      </div>
+      <span class="an-pill fav">Clear Edge: Rams (+11.9)</span>
     </div>
-    <div class="rbody">
-      <div class="rrow">
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Leo grades Quarterback, Offense, and Defense on a 0&ndash;100 scale (50 = NFL average, 15 pts = 1 std dev). These unit ratings are the core inputs behind Leo&rsquo;s win probability and spread: check the cross-unit matchups below to see where one roster actually overwhelms the other.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Rams Offense vs Eagles Defense</b><span class="case-pill fav">Rams Off +13</span></div><p>The Rams offense (62) outgrades the Eagles defense (50), giving Rams a real scoring lane.</p></div><div class="an-lens"><div class="an-lt"><b>Eagles Offense vs Rams Defense</b><span class="case-pill fav">Rams Def +11</span></div><p>The Rams defense (59) outgrades the Eagles offense (48), which can keep Eagles from pulling away.</p></div><div class="an-lens"><div class="an-lt"><b>Quarterback Gap &amp; Trajectory</b><span class="case-pill fav">Rams QB +11</span></div><p>Rams hold the quarterback edge (62 vs 51), the single highest-weighted input in Leo&#39;s win model. Year-over-year overall trend: Rams 64 → 61, Eagles 56 → 49.</p></div></div>
+      <div class="rcard">
+        <div class="rhead">
+          <span class="rt"><img src="/img/nfl/LA.png" alt=""><b>LA</b></span>
+          <span class="rmid">This season (50 = NFL avg)</span>
+          <span class="rt rr"><b>PHI</b><img src="/img/nfl/PHI.png" alt=""></span>
+        </div>
+        <div class="rbody">
+          <div class="rrow">
     <span class="rv rva lead">62</span>
-    <span class="rlab">Quarterback</span>
+    <span class="rlab">Quarterback<em>highest model weight</em></span>
     <span class="rv rvh ">51</span>
     <span class="rbar"><i class="ra" style="width:30.8%"></i><i class="rh" style="width:25.4%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva lead">62</span>
-    <span class="rlab">Offense</span>
+    <span class="rlab">Offense<em>scoring + passing/rushing EPA</em></span>
     <span class="rv rvh ">48</span>
     <span class="rbar"><i class="ra" style="width:31.2%"></i><i class="rh" style="width:24.05%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva lead">59</span>
-    <span class="rlab">Defense</span>
+    <span class="rlab">Defense<em>play-by-play points prevented</em></span>
     <span class="rv rvh ">50</span>
     <span class="rbar"><i class="ra" style="width:29.7%"></i><i class="rh" style="width:24.95%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva lead">61</span>
-    <span class="rlab">Overall</span>
+    <span class="rlab">Overall<em>combined team strength</em></span>
     <span class="rv rvh ">49</span>
     <span class="rbar"><i class="ra" style="width:30.45%"></i><i class="rh" style="width:24.5%"></i></span>
   </div>
+        </div>
+        <div class="rprior">
+          <span class="rpv"><span>QB 72</span> <span>OFF 73</span> <span>DEF 55</span></span>
+          <span class="rpl">Last season</span>
+          <span class="rpv rr"><span>QB 57</span> <span>OFF 52</span> <span>DEF 59</span></span>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Ratings clearly back the Rams (market Rams -3.5): their +14-point edge at offense drives a +11.9 overall gap on Leo&#39;s 0-100 scale.</div>
     </div>
-    <div class="rprior">
-      <span class="rpv"><span>QB 72</span> <span>OFF 73</span> <span>DEF 55</span></span>
-      <span class="rpl">Last season</span>
-      <span class="rpv rr"><span>QB 57</span> <span>OFF 52</span> <span>DEF 59</span></span>
+  </section>
+
+  <section class="an-card" id="efficiency" aria-label="Rams vs Eagles efficiency analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Snap-by-Snap Truth (Side &amp; Total)</div>
+        <h2 class="an-h">Rams vs Eagles efficiency</h2>
+      </div>
+      <span class="an-pill fav">Edge: Rams</span>
     </div>
-  </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Efficiency (EPA &amp; CPOE)</b><span class="case-pill fav">Rams +0.178 EPA/db</span></div><p>Rams generate +0.178 EPA/dropback (+0.8% CPOE) vs 0.000 (+4.0% CPOE). Passing efficiency is the stickiest predictor of scoring margin.</p></div><div class="an-lens"><div class="an-lt"><b>Pass Rush vs Protection</b><span class="case-pill fav">Rams rush edge</span></div><p>Rams&#39; pass rush (3.0% Def Sack%) against Eagles&#39; protection (7.2% Sack% taken) is the cleaner pressure mismatch. Negative plays from sacks are the fastest drive killer.</p></div><div class="an-lens"><div class="an-lt"><b>Defensive Snap Quality &amp; Explosives</b><span class="case-pill fav">Rams Def -0.044</span></div><p>Both defenses prevent expected points (Rams -0.044, Eagles -0.020 Def EPA/play), pointing toward tighter drives where explosive plays (Rams 7.6% vs Eagles 5.5%) swing the scoreboard.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
+    <th class="vsband">Offense (higher = better except INT% &amp; Sack%)</th>
+    <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
+        <tr><td class="lead">+0.178</td><th>EPA / dropback<span class="vs-hint">points added per pass play</span></th><td class="">0.000</td></tr>
+        <tr><td class="">+0.8%</td><th>CPOE<span class="vs-hint">completion % above expected</span></th><td class="lead">+4.0%</td></tr>
+        <tr><td class="lead">2.2%</td><th>INT%<span class="vs-hint">lower = cleaner ball security</span></th><td class="">2.7%</td></tr>
+        <tr><td class="lead">4.0%</td><th>Sack% taken<span class="vs-hint">lower = better pass protection</span></th><td class="">7.2%</td></tr>
+        <tr><td class="">-0.044</td><th>Rush EPA / car<span class="vs-hint">value added per designed rush</span></th><td class="lead">+0.001</td></tr>
+        <tr><td class="lead">7.6%</td><th>Explosive%<span class="vs-hint">big-play chunk rate</span></th><td class="">5.5%</td></tr>
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
+    <th class="vsband">Defense (lower Def EPA &amp; Yds/play = tougher)</th>
+    <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
+        <tr><td class="lead">-0.044</td><th>Def EPA / play<span class="vs-hint">lower = tougher defense per snap</span></th><td class="">-0.020</td></tr>
+        <tr><td class="lead">5.12</td><th>Yds / play allowed<span class="vs-hint">lower = tighter yards allowed</span></th><td class="">5.23</td></tr>
+        <tr><td class="lead">3.0%</td><th>Def Sack%<span class="vs-hint">higher = stronger pass rush</span></th><td class="">2.8%</td></tr>
+        <tr><td class="lead">1.6%</td><th>Def INT%<span class="vs-hint">higher = more interceptions forced</span></th><td class="">0.7%</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Snap-for-snap efficiency favors the Rams on both sides of the ball, confirming their projected edge is built on sustainable play-by-play execution rather than empty yardage. With both defenses posting negative Def EPA/play, sustained touchdown drives will have to be earned against the 42.5 total.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Rams vs Eagles efficiency</h2>
-  <p class="takeaway"><b>Efficiency takeaway:</b> The Rams hold the cleaner passing efficiency (+0.178 vs 0.000 EPA/dropback), while the Rams have been tougher per snap defensively (-0.044 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
-  <table class="vs">
-    <tr class="vshead">
+  <section class="an-card" id="turnovers" aria-label="Rams vs Eagles turnovers analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Possession Swing &amp; Upset Risk</div>
+        <h2 class="an-h">Rams vs Eagles turnovers</h2>
+      </div>
+      <span class="an-pill fav">Edge: Rams (+0.34 TO/g)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Rams Possession Profile</b><span class="case-pill dog">-0.33/g margin</span></div><p>Force 1.67 takeaways/g (1.00 INT, 0.67 FF) while committing 2.00 giveaways/g (1.33 INT, 0.67 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Eagles Possession Profile</b><span class="case-pill dog">-0.67/g margin</span></div><p>Force 1.00 takeaways/g (0.00 INT, 1.00 FF) while committing 1.67 giveaways/g (1.33 INT, 0.33 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Possession Swing &amp; Variance</b><span class="case-pill fav">~1.4 pts Rams</span></div><p>At roughly 4 points per NFL turnover, Rams&#39; +0.34/g margin translates to ~1.4 points of average possession equity.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
-    <th class="vsband">Offense</th>
+    <th class="vsband">Per game averages</th>
     <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
-    <tr><td class="lead">+0.178</td><th>EPA / dropback</th><td class="">0.000</td></tr>
-    <tr><td class="">+0.8</td><th>CPOE</th><td class="lead">+4.0</td></tr>
-    <tr><td class="lead">2.2%</td><th>INT%</th><td class="">2.7%</td></tr>
-    <tr><td class="lead">4.0%</td><th>Sack% taken</th><td class="">7.2%</td></tr>
-    <tr><td class="">-0.044</td><th>Rush EPA / car</th><td class="lead">+0.001</td></tr>
-    <tr><td class="lead">7.6%</td><th>Explosive%</th><td class="">5.5%</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
-    <th class="vsband">Defense</th>
-    <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
-    <tr><td class="lead">-0.044</td><th>Def EPA / play</th><td class="">-0.020</td></tr>
-    <tr><td class="lead">5.12</td><th>Yds / play allowed</th><td class="">5.23</td></tr>
-    <tr><td class="lead">3.0%</td><th>Def Sack%</th><td class="">2.8%</td></tr>
-    <tr><td class="lead">1.6%</td><th>Def INT%</th><td class="">0.7%</td></tr>
-  </table>
+        <tr><td class="lead">-0.33</td><th>Turnover margin<span class="vs-hint">takeaways minus giveaways / g</span></th><td class="">-0.67</td></tr>
+        <tr><td class="lead">1.67</td><th>Takeaways<span class="vs-hint">higher = more possessions created</span></th><td class="">1.00</td></tr>
+        <tr><td class="">2.00</td><th>Giveaways<span class="vs-hint">lower = safer offense</span></th><td class="lead">1.67</td></tr>
+        <tr><td class="">1.33</td><th>INT thrown<span class="vs-hint">lower = cleaner passing</span></th><td class="">1.33</td></tr>
+        <tr><td class="lead">1.00</td><th>INT caught<span class="vs-hint">higher = ball-hawking secondary</span></th><td class="">0.00</td></tr>
+        <tr><td class="">0.67</td><th>Fumbles lost<span class="vs-hint">lower = better ball security</span></th><td class="lead">0.33</td></tr>
+        <tr><td class="">0.67</td><th>Fumbles forced<span class="vs-hint">higher = disruptive front</span></th><td class="lead">1.00</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Reinforces the favorite: Rams not only rate higher, they also protect the ball and create extra possessions (+0.34 TO/g edge), raising their floor for covering.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Rams vs Eagles turnovers</h2>
-  <p class="takeaway"><b>Turnover swing factor:</b> The Rams own a <b>-0.33/g</b> turnover margin (1.67 takeaways vs 2.00 giveaways) compared to the Eagles at -0.67/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
-  <table class="vs">
-    <tr class="vshead">
+  
+  <section class="an-card" id="stats" aria-label="Rams vs Eagles team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Game Script, Volume &amp; Prop Matchups</div>
+        <h2 class="an-h">Rams vs Eagles stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Rams (+111 yds/g)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Pairs each offense directly against what the opposing defense allows. Use these splits to judge game script, spot run-funnel vs pass-funnel defenses, and confirm side, total, and player prop angles.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Matchup (QB &amp; WR Props)</b><span class="case-pill fav">Rams air lane</span></div><p>Eagles throw for 206.7 yds/g (7 YPA, 5 TD) vs Rams allowing 174 pass yds/g. Rams average 295 pass yds/g (7.8 YPA, 6 TD) vs Eagles allowing 198.</p></div><div class="an-lens"><div class="an-lt"><b>Ground Game &amp; Funnel Read (RB Props)</b><span class="case-pill even">Balanced run game</span></div><p>Eagles rush for 110.7 yds/g (4.4 YPC, 2 TD) vs Rams allowing 101.3; Rams rush for 133.7 yds/g (5 YPC, 1 TD) vs Eagles allowing 127.3.</p></div><div class="an-lens"><div class="an-lt"><b>Scoring Pace &amp; Total Lens</b><span class="case-pill even">Leo 44.1 vs 42.5 O/U</span></div><p>Rams score 20.3 PPG (allow 21.0); Eagles score 18.3 PPG (allow 23.0). Scrimmage TDs: Rams 7 vs Eagles 7.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
-    <th class="vsband">Per game</th>
+    <th class="vsband">This season (offense &amp; defense)</th>
     <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
-    <tr><td class="">1.33</td><th>INT thrown</th><td class="">1.33</td></tr>
-    <tr><td class="lead">1.00</td><th>INT caught</th><td class="">0.00</td></tr>
-    <tr><td class="">0.67</td><th>Fumbles lost</th><td class="lead">0.33</td></tr>
-    <tr><td class="">0.67</td><th>Fumbles forced</th><td class="lead">1.00</td></tr>
-    <tr><td class="lead">1.67</td><th>Takeaways</th><td class="">1.00</td></tr>
-    <tr><td class="">2.00</td><th>Giveaways</th><td class="lead">1.67</td></tr>
-    <tr><td class="lead">-0.33</td><th>Turnover margin</th><td class="">-0.67</td></tr>
-  </table>
-
-  <h2 class="sec" id="stats">Rams vs Eagles stats</h2>
-  <p class="takeaway"><b>Yardage profile:</b> The Rams move the ball at a higher volume (429 vs 317 total yds/g), while the Rams surrender fewer total yards (275 vs 325 yds/g).</p>
-  <table class="vs">
-    <tr class="vshead">
+        <tr><td class="lead">20.3</td><th>Points scored / g<span class="vs-hint">offensive scoring pace</span></th><td class="">18.3</td></tr>
+        <tr><td class="lead">21.0</td><th>Points allowed / g<span class="vs-hint">lower = stingier defense</span></th><td class="">23.0</td></tr>
+        <tr><td class="lead">428.7</td><th>Total yards / g<span class="vs-hint">combined passing + rushing</span></th><td class="">317.4</td></tr>
+        <tr><td class="lead">275.3</td><th>Total yds allowed / g<span class="vs-hint">lower = tighter overall defense</span></th><td class="">325.3</td></tr>
+        <tr><td class="lead">295</td><th>Pass yards / g<span class="vs-hint">air volume</span></th><td class="">206.7</td></tr>
+        <tr><td class="lead">7.8</td><th>Yards / pass att (YPA)<span class="vs-hint">passing efficiency per throw</span></th><td class="">7</td></tr>
+        <tr><td class="lead">133.7</td><th>Rush yards / g<span class="vs-hint">ground volume</span></th><td class="">110.7</td></tr>
+        <tr><td class="lead">5</td><th>Yards / carry (YPC)<span class="vs-hint">rushing efficiency</span></th><td class="">4.4</td></tr>
+        <tr><td class="">7</td><th>Scrimmage TDs<span class="vs-hint">passing + rushing touchdowns</span></th><td class="">7</td></tr>
+        <tr><td class="lead">6</td><th>Passing TD</th><td class="">5</td></tr>
+        <tr><td class="">4</td><th>Interceptions thrown<span class="vs-hint">lower = safer QB play</span></th><td class="">4</td></tr>
+        <tr><td class="lead">174</td><th>Pass yards allowed / g<span class="vs-hint">lower = stronger secondary</span></th><td class="">198</td></tr>
+        <tr><td class="lead">101.3</td><th>Rush yards allowed / g<span class="vs-hint">lower = stronger run front</span></th><td class="">127.3</td></tr>
+        <tr><td class="lead">3</td><th>Interceptions forced<span class="vs-hint">defensive takeaways</span></th><td class="">0</td></tr>
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
-    <th class="vsband">This season</th>
+    <th class="vsband">Last season baseline</th>
     <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
-    <tr><td class="">3</td><th>Games</th><td class="">3</td></tr>
-    <tr><td class="lead">295</td><th>Pass yards/g</th><td class="">206.7</td></tr>
-    <tr><td class="lead">133.7</td><th>Rush yards/g</th><td class="">110.7</td></tr>
-    <tr><td class="lead">6</td><th>Passing TD</th><td class="">5</td></tr>
-    <tr><td class="">4</td><th>Interceptions thrown</th><td class="">4</td></tr>
-    <tr><td class="lead">174</td><th>Pass yards allowed/g</th><td class="">198</td></tr>
-    <tr><td class="lead">101.3</td><th>Rush yards allowed/g</th><td class="">127.3</td></tr>
-    <tr><td class="lead">3</td><th>Interceptions forced</th><td class="">0</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/LA.png" alt="">LA</span></th>
-    <th class="vsband">Last season</th>
-    <th><span class="vst vsr">PHI<img src="/img/nfl/PHI.png" alt=""></span></th></tr>
-    <tr><td class="lead">282.2</td><th>Pass yards/g</th><td class="">203.7</td></tr>
-    <tr><td class="lead">124.7</td><th>Rush yards/g</th><td class="">118.2</td></tr>
-    <tr><td class="lead">52</td><th>Passing TD</th><td class="">27</td></tr>
-    <tr><td class="">9</td><th>Interceptions thrown</th><td class="lead">7</td></tr>
-    <tr><td class="">242.8</td><th>Pass yards allowed/g</th><td class="lead">209.3</td></tr>
-    <tr><td class="lead">110.1</td><th>Rush yards allowed/g</th><td class="">121.7</td></tr>
-  </table>
+        <tr><td class="lead">282.2</td><th>Pass yards / g</th><td class="">203.7</td></tr>
+        <tr><td class="lead">124.7</td><th>Rush yards / g</th><td class="">118.2</td></tr>
+        <tr><td class="lead">52</td><th>Passing TD</th><td class="">27</td></tr>
+        <tr><td class="">9</td><th>Interceptions thrown</th><td class="lead">7</td></tr>
+        <tr><td class="">242.8</td><th>Pass yards allowed / g</th><td class="lead">209.3</td></tr>
+        <tr><td class="lead">110.1</td><th>Rush yards allowed / g</th><td class="">121.7</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The Rams bring the cleaner offensive volume (429 vs 317 total yds/g, 7 vs 7 scrimmage TDs). <a href="/nfl/receiving-yards/" style="color:#E8CF86;font-weight:800;margin-left:6px">WR Rec Yds &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E8CF86;font-weight:800">Anytime TDs &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 class="sec" id="leaders">Rams &amp; Eagles 2026 leaders</h2>
   <div class="grid2">

@@ -162,9 +162,13 @@ table.bx tr:last-child td{border-bottom:0}
 .vd{font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px}
 .vd.w{background:rgba(47,110,74,.13);color:var(--good)}.vd.l{background:rgba(166,58,46,.13);color:var(--danger)}.vd.p{background:var(--bg-elev);color:var(--text-dim)}
 .mh-title{text-align:center;font-size:clamp(1.15rem,3.6vw,1.5rem);margin:6px 0 2px}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;background:#fff;color:#1A2535;border:0;border-radius:10px;padding:10px 13px}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
 .top2{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 15px;margin:0 0 14px;font-size:.92rem}
 .top2 b{font-weight:800}
 .pickbox .ok{color:var(--good);font-weight:800}.pickbox .no{color:var(--danger);font-weight:800}
@@ -272,6 +276,29 @@ table.bx tr:last-child td{border-bottom:0}
 .td-res.w{background:#2F6E4A;color:#fff}.td-res.l{background:#e9e4da;color:#5b5446}
 .td-off-badge{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#C9A84C;color:#1A2535;vertical-align:middle;margin-left:5px;white-space:nowrap}
 @media(max-width:620px){.td-table .hide-sm{display:none}.td-table{font-size:.84rem}}
+/* Decision-Oriented Analytical Cards (Ratings, Efficiency, Turnovers, Stats) */
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:26px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.an-card .rcard,.an-card .vs{box-shadow:none}
+.vs-hint{display:block;font-weight:500;font-size:.66rem;text-transform:none;letter-spacing:0;color:var(--text-dim);margin-top:2px;opacity:.9}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/#article","headline":"Raiders vs Jets Prediction, Odds, Props & Touchdown Scorers, Week 8 2026","description":"Leo gives the Jets a 56% chance against the Raiders (Nov 1, 2026) — Kirk Cousins vs. Geno Smith. Projected total 45.4, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/#event"},"dateModified":"2026-11-01T17:00:19.695Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/#event","name":"Las Vegas Raiders at New York Jets","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/","homeTeam":{"@type":"SportsTeam","name":"New York Jets"},"awayTeam":{"@type":"SportsTeam","name":"Las Vegas Raiders"},"competitor":[{"@type":"SportsTeam","name":"Las Vegas Raiders"},{"@type":"SportsTeam","name":"New York Jets"}],"startDate":"2026-11-01T18:00:00Z","location":{"@type":"Place","name":"MetLife Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Las Vegas Raiders at New York Jets","item":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/jets-vs-raiders/#faq","mainEntity":[{"@type":"Question","name":"Who won Raiders vs Jets?","acceptedAnswer":{"@type":"Answer","text":"Raiders won 38-33 (pregame Leo: Jets 56%)."}},{"@type":"Question","name":"What is the Raiders vs Jets spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Jets -1.5. Leo projection: Jets by 2.3."}},{"@type":"Question","name":"What is the Raiders vs Jets over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 46.5. Leo projection: 45.4."}},{"@type":"Question","name":"Who are the starting QBs for Raiders vs Jets?","acceptedAnswer":{"@type":"Answer","text":"Raiders: Kirk Cousins. Jets: Geno Smith."}},{"@type":"Question","name":"Who is out for Raiders vs Jets?","acceptedAnswer":{"@type":"Answer","text":"Raiders: Carter Runyon (TE), Patrick Johnson (DE). Jets: Max Mitchell (T), Joseph Ossai (DE), T'Vondre Sweat (DT)."}},{"@type":"Question","name":"Top anytime TD scorers in Raiders vs Jets?","acceptedAnswer":{"@type":"Answer","text":"Ashton Jeanty (Raiders, 49%) and Breece Hall (Jets, 44%)."}},{"@type":"Question","name":"What is the Raiders vs Jets series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Raiders 3, Jets 1. Last: Nov 12, 2023, Raiders 16-12."}},{"@type":"Question","name":"Who is the referee for Raiders vs Jets?","acceptedAnswer":{"@type":"Answer","text":"John Hussey is the head referee for Raiders at Jets. Since 2023 (55 true-home games), home teams are 33-18-4 ATS (64.7%) and 39-16 ML (70.9%) under John Hussey."}},{"@type":"Question","name":"When is Raiders vs Jets?","acceptedAnswer":{"@type":"Answer","text":"Sunday, November 1, 1:00 PM ET at MetLife Stadium (Week 8)."}}]}]}</script>
 </head>
@@ -296,7 +323,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">46.5</span></div>
   </section>
   <h1 class="mh-title">Las Vegas Raiders at New York Jets<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 8 Prediction, Odds &amp; Props · Kirk Cousins vs. Geno Smith</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 1, 12:00 PM ET &middot; 11 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 1, 12:00 PM ET &middot; 14 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-8/">Week 8 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Raiders vs Jets</p>
@@ -350,7 +377,7 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings &amp; Efficiency</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
   <section class="card summary">
@@ -648,113 +675,167 @@ table.bx tr:last-child td{border-bottom:0}
   
 
   
-  <h2 class="sec" id="ratings">Raiders vs Jets ratings</h2>
-  <p class="sub">0&ndash;100 scale (50 = league average).</p>
-  <p class="takeaway"><b>What the ratings show:</b> The widest unit separation is at <b>offense</b>, where the Jets lead 43 to 39 (+4 pts on Leo&rsquo;s 0&ndash;100 scale). Overall team strength is nearly even.</p>
-  <div class="rcard">
-    <div class="rhead">
-      <span class="rt"><img src="/img/nfl/LV.png" alt=""><b>LV</b></span>
-      <span class="rmid">This season</span>
-      <span class="rt rr"><b>NYJ</b><img src="/img/nfl/NYJ.png" alt=""></span>
+  <section class="an-card" id="ratings" aria-label="Raiders vs Jets ratings analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Core Model Inputs (Side &amp; Spread)</div>
+        <h2 class="an-h">Raiders vs Jets ratings</h2>
+      </div>
+      <span class="an-pill even">Even Overall</span>
     </div>
-    <div class="rbody">
-      <div class="rrow">
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Leo grades Quarterback, Offense, and Defense on a 0&ndash;100 scale (50 = NFL average, 15 pts = 1 std dev). These unit ratings are the core inputs behind Leo&rsquo;s win probability and spread: check the cross-unit matchups below to see where one roster actually overwhelms the other.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Raiders Offense vs Jets Defense</b><span class="case-pill even">Even clash</span></div><p>The Raiders offense (39) grades nearly even with the Jets defense (42).</p></div><div class="an-lens"><div class="an-lt"><b>Jets Offense vs Raiders Defense</b><span class="case-pill even">Even clash</span></div><p>The Jets offense (43) and Raiders defense (44) grade close, so red-zone execution decides possessions.</p></div><div class="an-lens"><div class="an-lt"><b>Quarterback Gap &amp; Trajectory</b><span class="case-pill even">QBs even</span></div><p>Both starters grade evenly (Raiders 48 vs Jets 48), shifting weight to supporting units and home field. Year-over-year overall: Raiders 34 → 42, Jets 30 → 43.</p></div></div>
+      <div class="rcard">
+        <div class="rhead">
+          <span class="rt"><img src="/img/nfl/LV.png" alt=""><b>LV</b></span>
+          <span class="rmid">This season (50 = NFL avg)</span>
+          <span class="rt rr"><b>NYJ</b><img src="/img/nfl/NYJ.png" alt=""></span>
+        </div>
+        <div class="rbody">
+          <div class="rrow">
     <span class="rv rva ">48</span>
-    <span class="rlab">Quarterback</span>
+    <span class="rlab">Quarterback<em>highest model weight</em></span>
     <span class="rv rvh lead">48</span>
     <span class="rbar"><i class="ra" style="width:23.8%"></i><i class="rh" style="width:24.1%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">39</span>
-    <span class="rlab">Offense</span>
+    <span class="rlab">Offense<em>scoring + passing/rushing EPA</em></span>
     <span class="rv rvh lead">43</span>
     <span class="rbar"><i class="ra" style="width:19.65%"></i><i class="rh" style="width:21.55%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva lead">44</span>
-    <span class="rlab">Defense</span>
+    <span class="rlab">Defense<em>play-by-play points prevented</em></span>
     <span class="rv rvh ">42</span>
     <span class="rbar"><i class="ra" style="width:21.9%"></i><i class="rh" style="width:21%"></i></span>
   </div>
-      <div class="rrow">
+          <div class="rrow">
     <span class="rv rva ">42</span>
-    <span class="rlab">Overall</span>
+    <span class="rlab">Overall<em>combined team strength</em></span>
     <span class="rv rvh lead">43</span>
     <span class="rbar"><i class="ra" style="width:20.8%"></i><i class="rh" style="width:21.25%"></i></span>
   </div>
+        </div>
+        <div class="rprior">
+          <span class="rpv"><span>QB 31</span> <span>OFF 21</span> <span>DEF 47</span></span>
+          <span class="rpl">Last season</span>
+          <span class="rpv rr"><span>QB 28</span> <span>OFF 31</span> <span>DEF 29</span></span>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Both rosters grade within 0.9 points overall (widest gap: Jets +4 at offense). Tight talent profiles usually favor taking points rather than laying a big spread.</div>
     </div>
-    <div class="rprior">
-      <span class="rpv"><span>QB 31</span> <span>OFF 21</span> <span>DEF 47</span></span>
-      <span class="rpl">Last season</span>
-      <span class="rpv rr"><span>QB 28</span> <span>OFF 31</span> <span>DEF 29</span></span>
+  </section>
+
+  <section class="an-card" id="efficiency" aria-label="Raiders vs Jets efficiency analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Snap-by-Snap Truth (Side &amp; Total)</div>
+        <h2 class="an-h">Raiders vs Jets efficiency</h2>
+      </div>
+      <span class="an-pill even">Split Efficiency</span>
     </div>
-  </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Efficiency (EPA &amp; CPOE)</b><span class="case-pill even">Even</span></div><p>Both passing attacks grade closely (Raiders +0.032 vs Jets +0.009 EPA/dropback), putting pressure on pass protection and third downs.</p></div><div class="an-lens"><div class="an-lt"><b>Pass Rush vs Protection</b><span class="case-pill dog">Raiders rush edge</span></div><p>Raiders&#39; pass rush (3.5% Def Sack%) against Jets&#39; protection (9.8% Sack% taken) is the cleaner pressure mismatch. Negative plays from sacks are the fastest drive killer.</p></div><div class="an-lens"><div class="an-lt"><b>Defensive Snap Quality &amp; Explosives</b><span class="case-pill even">Defenses even</span></div><p>Both defenses surrender positive EPA (Raiders +0.043, Jets +0.045), creating cleaner scoring efficiency and Over upside.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
+    <th class="vsband">Offense (higher = better except INT% &amp; Sack%)</th>
+    <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
+        <tr><td class="lead">+0.032</td><th>EPA / dropback<span class="vs-hint">points added per pass play</span></th><td class="">+0.009</td></tr>
+        <tr><td class="">-1.3%</td><th>CPOE<span class="vs-hint">completion % above expected</span></th><td class="lead">+1.8%</td></tr>
+        <tr><td class="">2.5%</td><th>INT%<span class="vs-hint">lower = cleaner ball security</span></th><td class="lead">1.6%</td></tr>
+        <tr><td class="lead">6.3%</td><th>Sack% taken<span class="vs-hint">lower = better pass protection</span></th><td class="">9.8%</td></tr>
+        <tr><td class="">-0.270</td><th>Rush EPA / car<span class="vs-hint">value added per designed rush</span></th><td class="lead">-0.113</td></tr>
+        <tr><td class="lead">5.3%</td><th>Explosive%<span class="vs-hint">big-play chunk rate</span></th><td class="">4.7%</td></tr>
+        <tr class="vshead">
+    <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
+    <th class="vsband">Defense (lower Def EPA &amp; Yds/play = tougher)</th>
+    <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
+        <tr><td class="lead">+0.043</td><th>Def EPA / play<span class="vs-hint">lower = tougher defense per snap</span></th><td class="">+0.045</td></tr>
+        <tr><td class="">5.85</td><th>Yds / play allowed<span class="vs-hint">lower = tighter yards allowed</span></th><td class="lead">5.37</td></tr>
+        <tr><td class="">3.5%</td><th>Def Sack%<span class="vs-hint">higher = stronger pass rush</span></th><td class="lead">3.6%</td></tr>
+        <tr><td class="lead">1.0%</td><th>Def INT%<span class="vs-hint">higher = more interceptions forced</span></th><td class="">0.1%</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Efficiency splits across units: Raiders hold the passing efficiency edge (+0.032 EPA/db), while Raiders grade tougher defensively. With both defenses allowing positive EPA/play, efficient drives can push pressure toward the Over on 46.5.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Raiders vs Jets efficiency</h2>
-  <p class="takeaway"><b>Efficiency takeaway:</b> The Raiders hold the cleaner passing efficiency (+0.032 vs +0.009 EPA/dropback), while the Raiders have been tougher per snap defensively (0.043 Def EPA/play). Sustainable EPA drives Leo&rsquo;s projection far more than raw yardage alone.</p>
-  <table class="vs">
-    <tr class="vshead">
+  <section class="an-card" id="turnovers" aria-label="Raiders vs Jets turnovers analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Possession Swing &amp; Upset Risk</div>
+        <h2 class="an-h">Raiders vs Jets turnovers</h2>
+      </div>
+      <span class="an-pill dog">Edge: Raiders (+0.71 TO/g)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Raiders Possession Profile</b><span class="case-pill dog">+1.57/g margin</span></div><p>Force 2.43 takeaways/g (0.71 INT, 1.71 FF) while committing 0.86 giveaways/g (0.71 INT, 0.14 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Jets Possession Profile</b><span class="case-pill fav">+0.86/g margin</span></div><p>Force 1.57 takeaways/g (0.14 INT, 1.43 FF) while committing 0.71 giveaways/g (0.29 INT, 0.43 FL).</p></div><div class="an-lens"><div class="an-lt"><b>Possession Swing &amp; Variance</b><span class="case-pill dog">~2.8 pts Raiders</span></div><p>At roughly 4 points per NFL turnover, Raiders&#39; +0.71/g margin translates to ~2.8 points of average possession equity.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
-    <th class="vsband">Offense</th>
+    <th class="vsband">Per game averages</th>
     <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
-    <tr><td class="lead">+0.032</td><th>EPA / dropback</th><td class="">+0.009</td></tr>
-    <tr><td class="">-1.3</td><th>CPOE</th><td class="lead">+1.8</td></tr>
-    <tr><td class="">2.5%</td><th>INT%</th><td class="lead">1.6%</td></tr>
-    <tr><td class="lead">6.3%</td><th>Sack% taken</th><td class="">9.8%</td></tr>
-    <tr><td class="">-0.270</td><th>Rush EPA / car</th><td class="lead">-0.113</td></tr>
-    <tr><td class="lead">5.3%</td><th>Explosive%</th><td class="">4.7%</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
-    <th class="vsband">Defense</th>
-    <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
-    <tr><td class="lead">+0.043</td><th>Def EPA / play</th><td class="">+0.045</td></tr>
-    <tr><td class="">5.85</td><th>Yds / play allowed</th><td class="lead">5.37</td></tr>
-    <tr><td class="">3.5%</td><th>Def Sack%</th><td class="lead">3.6%</td></tr>
-    <tr><td class="lead">1.0%</td><th>Def INT%</th><td class="">0.1%</td></tr>
-  </table>
+        <tr><td class="lead">+1.57</td><th>Turnover margin<span class="vs-hint">takeaways minus giveaways / g</span></th><td class="">+0.86</td></tr>
+        <tr><td class="lead">2.43</td><th>Takeaways<span class="vs-hint">higher = more possessions created</span></th><td class="">1.57</td></tr>
+        <tr><td class="">0.86</td><th>Giveaways<span class="vs-hint">lower = safer offense</span></th><td class="lead">0.71</td></tr>
+        <tr><td class="">0.71</td><th>INT thrown<span class="vs-hint">lower = cleaner passing</span></th><td class="lead">0.29</td></tr>
+        <tr><td class="lead">0.71</td><th>INT caught<span class="vs-hint">higher = ball-hawking secondary</span></th><td class="">0.14</td></tr>
+        <tr><td class="lead">0.14</td><th>Fumbles lost<span class="vs-hint">lower = better ball security</span></th><td class="">0.43</td></tr>
+        <tr><td class="lead">1.71</td><th>Fumbles forced<span class="vs-hint">higher = disruptive front</span></th><td class="">1.43</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Underdog cover/upset alert: Raiders own the cleaner turnover margin (+1.57/g vs +0.86/g). Winning the giveaway battle is Raiders&#39; sharpest path to keeping this inside the spread or pulling an upset.</div>
+    </div>
+  </section>
 
-  <h2 class="sec">Raiders vs Jets turnovers</h2>
-  <p class="takeaway"><b>Turnover swing factor:</b> The Raiders own a <b>+1.57/g</b> turnover margin (2.43 takeaways vs 0.86 giveaways) compared to the Jets at +0.86/g. Winning the giveaway battle is the cleanest path to swinging possession count.</p>
-  <table class="vs">
-    <tr class="vshead">
+  
+  <section class="an-card" id="stats" aria-label="Raiders vs Jets team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Game Script, Volume &amp; Prop Matchups</div>
+        <h2 class="an-h">Raiders vs Jets stats</h2>
+      </div>
+      <span class="an-pill dog">Edge: Raiders (+23 yds/g, +5 TDs)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Pairs each offense directly against what the opposing defense allows. Use these splits to judge game script, spot run-funnel vs pass-funnel defenses, and confirm side, total, and player prop angles.</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Passing Matchup (QB &amp; WR Props)</b><span class="case-pill even">Balanced air game</span></div><p>Jets throw for 231.9 yds/g (7.8 YPA, 10 TD) vs Raiders allowing 245.1 pass yds/g. Raiders average 276.9 pass yds/g (7.3 YPA, 16 TD) vs Jets allowing 202.9.</p></div><div class="an-lens"><div class="an-lt"><b>Ground Game &amp; Funnel Read (RB Props)</b><span class="case-pill even">Balanced run game</span></div><p>Jets rush for 96.4 yds/g (3.8 YPC, 4 TD) vs Raiders allowing 143.6; Raiders rush for 74.7 yds/g (3 YPC, 3 TD) vs Jets allowing 127.7.</p></div><div class="an-lens"><div class="an-lt"><b>Scoring Pace &amp; Total Lens</b><span class="case-pill even">Leo 45.4 vs 46.5 O/U</span></div><p>Raiders score 26.1 PPG (allow 28.1); Jets score 19.6 PPG (allow 21.4). Scrimmage TDs: Raiders 19 vs Jets 14.</p></div></div>
+      <div class="an-tw"><table class="vs">
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
-    <th class="vsband">Per game</th>
+    <th class="vsband">This season (offense &amp; defense)</th>
     <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
-    <tr><td class="">0.71</td><th>INT thrown</th><td class="lead">0.29</td></tr>
-    <tr><td class="lead">0.71</td><th>INT caught</th><td class="">0.14</td></tr>
-    <tr><td class="lead">0.14</td><th>Fumbles lost</th><td class="">0.43</td></tr>
-    <tr><td class="lead">1.71</td><th>Fumbles forced</th><td class="">1.43</td></tr>
-    <tr><td class="lead">2.43</td><th>Takeaways</th><td class="">1.57</td></tr>
-    <tr><td class="">0.86</td><th>Giveaways</th><td class="lead">0.71</td></tr>
-    <tr><td class="lead">+1.57</td><th>Turnover margin</th><td class="">+0.86</td></tr>
-  </table>
-
-  <h2 class="sec" id="stats">Raiders vs Jets stats</h2>
-  <p class="takeaway"><b>Yardage profile:</b> The Raiders move the ball at a higher volume (352 vs 328 total yds/g), while the Jets surrender fewer total yards (331 vs 389 yds/g).</p>
-  <table class="vs">
-    <tr class="vshead">
+        <tr><td class="lead">26.1</td><th>Points scored / g<span class="vs-hint">offensive scoring pace</span></th><td class="">19.6</td></tr>
+        <tr><td class="">28.1</td><th>Points allowed / g<span class="vs-hint">lower = stingier defense</span></th><td class="lead">21.4</td></tr>
+        <tr><td class="lead">351.6</td><th>Total yards / g<span class="vs-hint">combined passing + rushing</span></th><td class="">328.3</td></tr>
+        <tr><td class="">388.7</td><th>Total yds allowed / g<span class="vs-hint">lower = tighter overall defense</span></th><td class="lead">330.6</td></tr>
+        <tr><td class="lead">276.9</td><th>Pass yards / g<span class="vs-hint">air volume</span></th><td class="">231.9</td></tr>
+        <tr><td class="">7.3</td><th>Yards / pass att (YPA)<span class="vs-hint">passing efficiency per throw</span></th><td class="lead">7.8</td></tr>
+        <tr><td class="">74.7</td><th>Rush yards / g<span class="vs-hint">ground volume</span></th><td class="lead">96.4</td></tr>
+        <tr><td class="">3</td><th>Yards / carry (YPC)<span class="vs-hint">rushing efficiency</span></th><td class="lead">3.8</td></tr>
+        <tr><td class="lead">19</td><th>Scrimmage TDs<span class="vs-hint">passing + rushing touchdowns</span></th><td class="">14</td></tr>
+        <tr><td class="lead">16</td><th>Passing TD</th><td class="">10</td></tr>
+        <tr><td class="">5</td><th>Interceptions thrown<span class="vs-hint">lower = safer QB play</span></th><td class="lead">2</td></tr>
+        <tr><td class="">245.1</td><th>Pass yards allowed / g<span class="vs-hint">lower = stronger secondary</span></th><td class="lead">202.9</td></tr>
+        <tr><td class="">143.6</td><th>Rush yards allowed / g<span class="vs-hint">lower = stronger run front</span></th><td class="lead">127.7</td></tr>
+        <tr><td class="lead">5</td><th>Interceptions forced<span class="vs-hint">defensive takeaways</span></th><td class="">1</td></tr>
+        <tr class="vshead">
     <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
-    <th class="vsband">This season</th>
+    <th class="vsband">Last season baseline</th>
     <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
-    <tr><td class="">7</td><th>Games</th><td class="">7</td></tr>
-    <tr><td class="lead">276.9</td><th>Pass yards/g</th><td class="">231.9</td></tr>
-    <tr><td class="">74.7</td><th>Rush yards/g</th><td class="lead">96.4</td></tr>
-    <tr><td class="lead">16</td><th>Passing TD</th><td class="">10</td></tr>
-    <tr><td class="">5</td><th>Interceptions thrown</th><td class="lead">2</td></tr>
-    <tr><td class="">245.1</td><th>Pass yards allowed/g</th><td class="lead">202.9</td></tr>
-    <tr><td class="">143.6</td><th>Rush yards allowed/g</th><td class="lead">127.7</td></tr>
-    <tr><td class="lead">5</td><th>Interceptions forced</th><td class="">1</td></tr>
-    <tr class="vshead">
-    <th><span class="vst"><img src="/img/nfl/LV.png" alt="">LV</span></th>
-    <th class="vsband">Last season</th>
-    <th><span class="vst vsr">NYJ<img src="/img/nfl/NYJ.png" alt=""></span></th></tr>
-    <tr><td class="lead">195</td><th>Pass yards/g</th><td class="">163.8</td></tr>
-    <tr><td class="">77.5</td><th>Rush yards/g</th><td class="lead">123.3</td></tr>
-    <tr><td class="lead">20</td><th>Passing TD</th><td class="">15</td></tr>
-    <tr><td class="">19</td><th>Interceptions thrown</th><td class="lead">13</td></tr>
-    <tr><td class="lead">214.4</td><th>Pass yards allowed/g</th><td class="">226.4</td></tr>
-    <tr><td class="lead">116.8</td><th>Rush yards allowed/g</th><td class="">139.5</td></tr>
-  </table>
+        <tr><td class="lead">195</td><th>Pass yards / g</th><td class="">163.8</td></tr>
+        <tr><td class="">77.5</td><th>Rush yards / g</th><td class="lead">123.3</td></tr>
+        <tr><td class="lead">20</td><th>Passing TD</th><td class="">15</td></tr>
+        <tr><td class="">19</td><th>Interceptions thrown</th><td class="lead">13</td></tr>
+        <tr><td class="lead">214.4</td><th>Pass yards allowed / g</th><td class="">226.4</td></tr>
+        <tr><td class="lead">116.8</td><th>Rush yards allowed / g</th><td class="">139.5</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The Raiders bring the cleaner offensive volume (352 vs 328 total yds/g, 19 vs 14 scrimmage TDs). <a href="/nfl/receiving-yards/" style="color:#E8CF86;font-weight:800;margin-left:6px">WR Rec Yds &rarr;</a> &middot; <a href="/nfl/anytime-touchdowns/" style="color:#E8CF86;font-weight:800">Anytime TDs &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 class="sec" id="leaders">Raiders &amp; Jets 2026 leaders</h2>
   <div class="grid2">

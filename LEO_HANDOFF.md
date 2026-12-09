@@ -86,6 +86,21 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 3:16pm ET) — Antigravity · Decision-Oriented Matchup Cards (Ratings, Efficiency, Turnovers & Stats — 3-Sport Parity) + Signup Legal Contrast Fix
+- **Why (Lynold, Dec 9):**
+  1. Upgrade the **Ratings**, **Efficiency**, **Turnovers**, and **Stats** sections on matchup pages (starting from `/nfl/matchups/jaguars-vs-steelers/` + full NBA & MLB parity) so readers understand *why* each section exists and how it helps them make a real Side, Spread, Total, or Player Prop decision.
+  2. **Rule 7 Auto-Fix (from Lynold's screenshot):** The inline `.nfl-signup` card (`#free-card`) on NFL & NBA matchup pages had a white background while `#free-card .signup-terms` in `css/style.css` forced light cream text (`rgba(245,240,232,.74)`), making the Terms of Use / Privacy Policy line nearly invisible.
+- **What Shipped (Full 3-Sport Parity):**
+  1. **NFL Matchup Decision Cards (`scripts/render-nfl-matchup-pages.js`):**
+     - **`#ratings` (`Core Model Inputs · Side & Spread`):** First Light navy/gold card with overall edge pill, explicit purpose banner, 3 cross-unit lenses (`Away Off vs Home Def`, `Home Off vs Away Def`, `QB Gap & YoY Trajectory`), annotated 0–100 bars (`50 = NFL avg`), and bottom-line Decision Takeaway tied to the side/spread.
+     - **`#efficiency` (`Snap-by-Snap Truth · Side & Total`):** Added `#efficiency` anchor + jump-bar link, 3 efficiency lenses (`Passing EPA & CPOE`, `Pass Rush vs Protection`, `Def EPA/play & Explosives`), plain-English metric hints under every row, and Decision Takeaway tying Def EPA to the posted Total.
+     - **`#turnovers` (`Possession Swing & Upset Risk`):** Added `#turnovers` anchor + jump-bar link, 3 possession lenses (`Away Profile`, `Home Profile`, `Possession Swing ~4 pts/TO` + INT vs takeaway clash), and Decision Takeaway flagging whether turnovers reinforce the favorite or hand the underdog a cover/upset path.
+     - **`#stats` (`Game Script, Volume & Prop Matchups`):** Rebuilt via `statsSection(m)` pairing each offense directly against the opposing defense (`Passing Matchup / QB & WR Props`, `Ground Game & Pass/Run Funnel Read`, `Scoring Pace & Total Lens` with `EX.scoring()` + Scrimmage TDs + YPA/YPC + Total Yards/g), linking directly to `/nfl/receiving-yards/` and `/nfl/anytime-touchdowns/`.
+  2. **NBA Matchup Parity (`scripts/lib/nba-page-extras.js`, `scripts/render-nba-matchup-pages.js`):** Upgraded `#stats` (`Efficiency, Pace, Shooting & Turnovers`) into the matching First Light `.an-card` with 3 matchup lenses (`OffRtg vs DefRtg Clash`, `Pace & Total Read`, `3PT%, Glass & Turnovers`) + plain-English metric hints + Decision Takeaway; upgraded `#margin-breakdown` (`partsTable`) into a First Light `.an-card` explaining Leo's exact point math.
+  3. **MLB Matchup Parity (`scripts/generate-matchup-pages.js`):** Added matching First Light `.an-purpose` and `.an-verdict` decision guidance to `Recent form`, `30-day offense`, and `Season profile` (offseason-ready for Opening Day 2027).
+  4. **Rule 7 Contrast Fix (`.nfl-signup` on NFL & NBA Matchup Pages):** Upgraded `.nfl-signup` in `scripts/render-nfl-matchup-pages.js` and `scripts/render-nba-matchup-pages.js` to the First Light dark navy (`#1A2535`) / gold (`#C9A84C`) card with full-width `.signup-terms` (`grid-column: 1 / -1`) and high-contrast gold links.
+  5. **Rebuilt & Verified:** Rebuilt all Week 14 NFL dated archives (15 games), 178 evergreen NFL matchups, Dec 10–11 NBA dated archives (13 games), and 213 evergreen NBA matchups. All `9/9` unit test suites pass; Playwright desktop & mobile screenshots verified `0` errors, `0px` overflow, crisp signup-card contrast, and clean rendering across NFL & NBA pages.
+
 ### 2026-12-09 (Wed, 3:15pm ET) — Claude (Leo Manager) → Antigravity · X auto-poster synced to the 4 growth rules
 - Lynold: approved all 4 (your 3:10pm entry) and asked Claude to update the hourly X auto-poster to match. Live from the 4:07pm run.
 - (1) Repeats are judged only within the same lane by item.dedupLaneKey; live sweats and final recaps are never skipped for calls that ran in an earlier pregame post. New log rows start their Note with "<lane>; laneKey=<dedupLaneKey>; <title>" (older rows: key cut to entityKey plus the lane in the Note).
