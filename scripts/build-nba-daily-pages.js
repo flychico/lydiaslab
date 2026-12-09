@@ -103,7 +103,7 @@ function card(g, r) {
       ${team("away")}${team("home")}
       <div class="nc-bar"><i style="width:${pa}%"></i></div>
       ${MV.models(g) ? `<p class="nc-ens">${esc(MV.cardLine(g, c => nick(c === g.home ? g.home_name : g.away_name)))} <span>(average of Leo and two more models)</span></p>` : ""}
-      <div class="nc-boxes">${box("Leo spread", LS == null ? "n/a" : nk(WHY.favLine(g, LS)), "Leo's favorite, by", true)}${box("DraftKings", mk.home_spread == null ? "no line" : nk(WHY.favLine(g, mk.home_spread)), mk.p_home != null ? `market ${nick(g.home_name)} ${pct(mk.p_home)}` : "")}${CB ? box("Call", nk(CB.value), nk(CB.sub)) : ""}</div>
+      <div class="nc-boxes">${box("Leo spread", LS == null ? "n/a" : nk(WHY.favLine(g, LS)), "Leo projected margin", true)}${box("The Line", mk.home_spread == null ? "no line" : nk(WHY.favLine(g, mk.home_spread)), mk.p_home != null ? `market ${nick(g.home_name)} ${pct(mk.p_home)}` : "")}${CB ? box(CB.upset ? "Upset Options" : "Call", nk(CB.value), nk(CB.sub)) : ""}</div>
       ${PT ? `<p class="nc-pick${isPick ? " on" : ""}">${esc(nk(PT.line))}</p>` : ""}
       ${!done && SW.line(g) ? `<p class="nc-dep">${esc(nk(SW.line(g)))}</p>` : ""}
       ${(c => c ? `<p class="nc-moved">${esc(c.text)}</p>` : "")(RC.change(g, { nick: (a, n) => URLS.nick(a, n) }))}

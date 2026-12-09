@@ -151,15 +151,15 @@ function make(nick) {
       (PC ? kpiCard("Official Prop Calls &middot; since Nov 30", pcRec,
         '<span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span>',
         pcSample + " &middot; PTS/REB/AST", PC.units > 0.004 ? "good" : PC.units < -0.004 ? "bad" : "accent") : "") +
-      kpiCard("Value Dog / Lotto (Separate)", ltRec,
+      kpiCard("Value Dog / Lotto (Retired)", ltRec,
         '<span class="kpi-unit ' + uCls((LT && LT.units) || 0) + '">' + u((LT && LT.units) || 0) + '</span>',
-        ltSample + " &middot; &le;50% +3% edge", "accent") +
+        ltSample + " &middot; Dec 4&ndash;8 archive", "accent") +
       kpiCard("Straight-Up Winners", S.games ? (S.right + "-" + (S.games - S.right)) : "0-0",
         '<span class="kpi-unit ' + (winPct >= 60 ? "pos" : "flat") + '">' + winPct + '%</span>',
         "<b>" + S.right + " of " + S.games + "</b> vs market fav " + S.mkt_right + "/" + S.mkt_games, "") +
       '</section>';
 
-    // Separate logs strip (Official Prop Calls log + Value Dog / Lotto log)
+    // Separate logs strip (Official Prop Calls log + Value Dog / Lotto archive)
     const propCard = (() => {
       if (!PC || team || date) return "";
       const rows = (PC.days || []).slice().reverse().flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c })));
@@ -171,7 +171,7 @@ function make(nick) {
       }).join("");
       return '<article class="sep-card" id="prop-calls"><div class="sep-head"><span class="sep-lab">Official NBA Prop Calls</span><a class="sep-link" href="/nba/tools/player-props/">Workbench &rarr;</a></div>' +
         '<div class="sep-stat"><span class="sep-rec">' + pcRec + '</span><span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span><span class="sep-sample">' + pcSample + '</span></div>' +
-        '<p class="sep-desc">' + esc(PC.rule || "PTS, REB & AST locked on morning DraftKings odds (up to 5/night)") + ', 1u each, kept apart from moneyline picks.</p>' +
+        '<p class="sep-desc">' + esc(PC.rule || "PTS, REB & AST locked on morning market odds (up to 5/night)") + ', 1u each, kept apart from moneyline picks.</p>' +
         (rows.length ? '<details class="sep-log"><summary>Prop Calls log (' + rows.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Call</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
         '</article>';
     })();
@@ -183,9 +183,9 @@ function make(nick) {
         const res = x.result === "win" ? '<span class="ok">Won</span>' : x.result === "loss" ? '<span class="no">Lost</span>' : "Push";
         return '<tr><td>' + esc(x.date.slice(5)) + '</td><td><a href="' + esc(x.url) + '">' + N(x.away) + ' @ ' + N(x.home) + '</a></td><td><b>' + N(x.team) + ' ' + sgn(x.price) + '</b></td><td class="n">' + (x.p * 100).toFixed(0) + '%</td><td class="n">+' + (x.edge * 100).toFixed(1) + '%</td><td class="n">' + res + '</td><td class="n">' + u(x.units) + '</td></tr>';
       }).join("");
-      return '<article class="sep-card" id="value-lotto"><div class="sep-head"><span class="sep-lab">Value Dog / Lotto &middot; since ' + ltSince + '</span><a class="sep-link" href="/nba/previews/">Tonight&rsquo;s Slate &rarr;</a></div>' +
+      return '<article class="sep-card" id="value-lotto"><div class="sep-head"><span class="sep-lab">Value Dog / Lotto &middot; Dec 4&ndash;8 (Retired)</span><a class="sep-link" href="/nba/previews/">Tonight&rsquo;s Slate &rarr;</a></div>' +
         '<div class="sep-stat"><span class="sep-rec">' + ltRec + '</span><span class="kpi-unit ' + uCls(LT.units || 0) + '">' + u(LT.units || 0) + '</span><span class="sep-sample">' + ltSample + '</span></div>' +
-        '<p class="sep-desc">Underdogs Leo rates &le;50% with a +3% price edge at +100 to +180. Tracked separately like parlays &mdash; never counted against Leo Picks.</p>' +
+        '<p class="sep-desc">Retired after Dec 8 (4-13 live, steam-trap prone). Historical Dec 4&ndash;8 plays stay on the record; Leo no longer posts plays against its projected winner.</p>' +
         (items.length ? '<details class="sep-log"><summary>Value Dog / Lotto log (' + items.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Matchup</th><th>Play</th><th class="n">Leo</th><th class="n">Edge</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
         '</article>';
     })();

@@ -26,7 +26,7 @@
 (function () {
 'use strict';
 
-const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03", RULE_LOTTO_FROM = "2026-12-04", RULE_V4_FROM = "2026-12-08";
+const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03", RULE_LOTTO_FROM = "2026-12-04", RULE_LOTTO_UNTIL = "2026-12-08", RULE_V4_FROM = "2026-12-08";
 const V3_MIN_EDGE = 0.03, V3_MIN_PRICE = -180, V3_MAX_PRICE = 180;
 const V4_MIN_P = 0.65, V4_MIN_PRICE = -230, V4_MAX_PRICE = -115, V4_MIN_EDGE = -0.05, V4_MAX_EDGE = 0.07;
 const STEAM_SPREAD_MAX = 1.5, STEAM_ML_MAX = 0.03, DTD_STAR_VAL = 6.0;
@@ -36,7 +36,11 @@ const isV3Rule = date => {
   const d = date ? String(date).slice(0, 10) : "";
   return !d || (d >= RULE_V3_FROM && d < RULE_V4_FROM);
 };
-const isLottoRule = date => !date || String(date).slice(0, 10) >= RULE_LOTTO_FROM;
+// Value Dog / Lotto retired after 2026-12-08 (Lynold Option A: 4-13, -7.10u live; contradicts Leo favorite)
+const isLottoRule = date => {
+  const d = date ? String(date).slice(0, 10) : "";
+  return !!d && d >= RULE_LOTTO_FROM && d <= RULE_LOTTO_UNTIL;
+};
 const pickProbFor = date => {
   const d = date ? String(date).slice(0, 10) : "";
   if (d && d < RULE_V2_FROM) return LEGACY_PICK_P;
@@ -445,7 +449,7 @@ function priceMove(g, nowMl) {
 }
 
 const api = {
-  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, RULE_V4_FROM,
+  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, RULE_LOTTO_UNTIL, RULE_V4_FROM,
   V3_MIN_EDGE, V3_MIN_PRICE, V3_MAX_PRICE,
   V4_MIN_P, V4_MIN_PRICE, V4_MAX_PRICE, V4_MIN_EDGE, V4_MAX_EDGE,
   STEAM_SPREAD_MAX, STEAM_ML_MAX, DTD_STAR_VAL,

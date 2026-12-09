@@ -510,7 +510,7 @@ ${staticNav("nba")}
     <div class="tm"><img src="${logo(H)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.home_name)}</b><span class="p">${hp}%</span><span class="dim">Leo win chance</span></div>`; })()}
   </div>
   <div class="boxes">
-    <div class="box"><div class="l">Leo spread</div><div class="v">${esc(require("./lib/nba-why").favLine(g, LS, lbl))}</div><div class="s">Leo&rsquo;s favorite, by</div></div>
+    <div class="box"><div class="l">Leo spread</div><div class="v">${esc(require("./lib/nba-why").favLine(g, LS, lbl))}</div><div class="s">Leo projected margin</div></div>
     <div class="box"><div class="l">Market line</div><div class="v">${mk.home_spread == null ? "&mdash;" : esc(require("./lib/nba-why").favLine(g, mk.home_spread, lbl))}</div><div class="s">Moneyline ${esc(NA)} ${am(mk.away_ml)}, ${esc(NH)} ${am(mk.home_ml)}</div></div>
   </div>
   ${WHY.projScore(g) ? `<p class="gapread">Projected score: ${esc(NA)} ${WHY.projScore(g).away}, ${esc(NH)} ${WHY.projScore(g).home}, total ${WHY.projScore(g).total} (<a href="${HOW}#total">information only</a>).</p>` : ""}

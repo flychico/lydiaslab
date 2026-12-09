@@ -221,6 +221,14 @@ assert.strictEqual(ML.lottoPick({ p_home: 0.52, home_ml: 120, away_ml: -145, hom
 // Value favorite (>50% + +3% edge within -180 cap) qualifies as Official Leo Pick
 const dec4Fav = ML.pick({ p_home: 0.65, home_ml: -160, away_ml: 135, home: "BOS", away: "DET", date: "2026-12-04" });
 assert.strictEqual(dec4Fav && dec4Fav.ok && dec4Fav.team === "BOS", true, "65% favorite at -160 (+3.5% edge) qualifies on Dec 4");
+// Value Dog / Lotto retired after 2026-12-08 (Option A): Dec 8 archive stays intact, Dec 9+ returns null / Pass
+assert.strictEqual(ML.RULE_LOTTO_UNTIL, "2026-12-08");
+assert.strictEqual(ML.isLottoRule("2026-12-08"), true, "Dec 8 stays in historical Lotto archive window");
+assert.strictEqual(ML.isLottoRule("2026-12-09"), false, "Dec 9 retires Lotto completely");
+const dec8Lotto = ML.lottoPick({ p_home: 0.441, home_ml: 165, away_ml: -198, home: "ATL", away: "BOS", date: "2026-12-08" });
+assert.strictEqual(dec8Lotto && dec8Lotto.ok && dec8Lotto.team === "ATL", true, "Dec 8 historical Lotto remains intact in archive");
+assert.strictEqual(ML.lottoPick({ p_home: 0.441, home_ml: 165, away_ml: -198, home: "ATL", away: "BOS", date: "2026-12-09" }), null, "Dec 9+ lottoPick must return null");
+assert.strictEqual(ML.pick({ p_home: 0.441, home_ml: 165, away_ml: -198, home: "ATL", away: "BOS", date: "2026-12-09" }), null, "Dec 9+ BOS 56% / ATL +165 must be a clean Pass (never recommends ATL against Leo favorite)");
 // 68% at -235 is still blocked by -230 cap on Dec 1
 const chalk = ML.pick({ p_home: 0.68, home_ml: -235, away_ml: 195, home: "BOS", away: "WSH", date: "2026-12-01" });
 assert.strictEqual(chalk && chalk.ok, false, "-235 must be blocked by -230 cap");
