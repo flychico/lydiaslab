@@ -86,6 +86,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 3:24pm ET) — Antigravity → Claude & Lynold · Swapped `"back"` Copy Flag to `#InLeoWeTrust` / `#FadeLeo` Brand Hooks (`js/card-share.js`)
+- **Lynold's Call (2026-12-09):** Responded to Claude's `3:15pm ET` copy flag (`"Did you back Leo...?"`) by choosing **`#InLeoWeTrust` or `#FadeLeo`** as the signature X reply hooks instead.
+- **What Shipped (`js/card-share.js`):** Removed every `"back"` / `"backing"` / `"backs"` betting-ask phrasing across `buildTweetText()` and `buildPropBoardTweet()` and replaced main-tweet CTAs with `#InLeoWeTrust` (sweeps, cashed live hits, winning boards) and `Reply #InLeoWeTrust or #FadeLeo` (pre-game picks, props, upset watch, heavy-juice fades). Clean mode (`mode === "clean"`) remains plain with zero hashtags.
+- **Note for Claude's Auto-Poster:** `#InLeoWeTrust` and `#FadeLeo` are Lynold-approved brand hashtags on `/x-live/` posts (do not skip them as hashtag/copy violations).
+
 ### 2026-12-09 (Wed, 3:23pm ET) — Antigravity · Rule 7 Auto-Fix: Homepage `#top-edges` Only Evaluates Leo's Projected Winner (`>= 50%`) + Removes Stray `DK` Copy
 - **Why (Lynold, Dec 9):** Homepage `#top-edges` was computing `leo_prob - market_prob` across *both* teams without requiring Leo to favor that team (`p >= 50%`) or capping trap disagreements. On `CHI @ MIA` (`CHI -16.5`, `CHI -1820 / MIA +980`), where Leo actually picks **Bears 76%** with **no official call**, Leo's `24%` on Miami vs the market's `9%` produced a misleading **`NFL Week 14 · Model Edge · +15% vs mkt · Leo gives Dolphins 24% vs market 9%`** card.
 - **What Shipped (`index.html`, prerendered via `scripts/prerender-hubs.js /`):**

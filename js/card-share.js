@@ -331,8 +331,8 @@
       } else if (state === "post") {
         if (hits === n) {
           hook = "\uD83E\uDDF9 CLEAN SWEEP in " + scoreLine + ": " + (n === 1 ? "Leo's prop cashed." : "all " + n + " Leo props cashed.");
-          cta = "Did you back Leo before " + startW + " or pass? Full graded log in reply \uD83D\uDC47";
-          ctaShort = "Back Leo or pass? Log in reply \uD83D\uDC47";
+          cta = "Drop #InLeoWeTrust if you saw this coming. Full graded log in reply \uD83D\uDC47";
+          ctaShort = "#InLeoWeTrust \u00b7 Log in reply \uD83D\uDC47";
         } else if (hits > misses) {
           hook = "\uD83D\uDD25 " + hits + "-" + misses + " on Leo Official Props in " + scoreLine + ":";
           cta = "Every number set before " + startW + ". Which call did you like best? Full log in reply \uD83D\uDC47";
@@ -346,8 +346,8 @@
         const clkBit = clk ? " (" + clk + ")" : "";
         if (hits === n) {
           hook = "\u2705 CASHED: " + (n === 1 ? "prop already hit" : "all " + n + " props hit") + " in " + scoreLine + clkBit + ":";
-          cta = "Did you catch this before " + startW + "? Live tracker in reply \uD83D\uDC47";
-          ctaShort = "Catch it pre-" + startW + "? Tracker in reply \uD83D\uDC47";
+          cta = "Drop #InLeoWeTrust \uD83D\uDD25 Live tracker in reply \uD83D\uDC47";
+          ctaShort = "#InLeoWeTrust \u00b7 Tracker in reply \uD83D\uDC47";
         } else if (hits > 0 || onTrack === n) {
           const prog = hits > 0
             ? (hits + " cashed" + (onTrack > 0 ? ", " + onTrack + " on track" : ""))
@@ -362,13 +362,13 @@
         }
       } else {
         if (mode === "debate") {
-          hook = "\uD83D\uDC40 " + matchupWhen + ": with or against Leo's " + n + " prop call" + (n === 1 ? "" : "s") + "?";
-          cta = "Drop your favorite leg (or fade) below \uD83D\uDC47 Full projections in reply";
-          ctaShort = "With Leo or against? Full card in reply \uD83D\uDC47";
+          hook = "\uD83D\uDC40 " + matchupWhen + ": #InLeoWeTrust or #FadeLeo on these " + n + " prop call" + (n === 1 ? "" : "s") + "?";
+          cta = "Drop #InLeoWeTrust or #FadeLeo below \uD83D\uDC47 Full projections in reply";
+          ctaShort = "#InLeoWeTrust or #FadeLeo? Card in reply \uD83D\uDC47";
         } else {
           hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " set for " + matchupWhen + ":";
-          cta = "Agree with Leo or fading one of these numbers? Live tracker in reply \uD83D\uDC47";
-          ctaShort = "Agree or fading Leo? Tracker in reply \uD83D\uDC47";
+          cta = "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47 Live tracker in reply";
+          ctaShort = "#InLeoWeTrust or #FadeLeo? Tracker in reply \uD83D\uDC47";
         }
       }
 
@@ -428,11 +428,11 @@
     if (d.officialCallSummary && state === "pre") {
       const callClean = expandTeamCodes(d.officialCallSummary, away, home);
       const hook = mode === "debate"
-        ? ("\uD83D\uDC40 " + matchupWhen + ": Leo's official call is " + callClean + ". With Leo or against?")
+        ? ("\uD83D\uDC40 " + matchupWhen + ": Leo's official call is " + callClean + ". #InLeoWeTrust or #FadeLeo?")
         : ("\uD83D\uDEA8 OFFICIAL " + spLbl + " CALL: " + callClean);
       const mid = matchupWhen + (favPct > 0 ? " \u00b7 Leo gives the " + favName + " " + Math.round(favPct) + "% to win." : "");
-      const cta = "Agree with Leo on the " + favName + " or taking the " + oppName + "? Full breakdown in reply \uD83D\uDC47";
-      const ctaShort = "Agree or fading Leo? Breakdown in reply \uD83D\uDC47";
+      const cta = favName + " or " + oppName + "? Reply #InLeoWeTrust or #FadeLeo (breakdown in reply \uD83D\uDC47)";
+      const ctaShort = "#InLeoWeTrust or #FadeLeo? Breakdown in reply \uD83D\uDC47";
       return fitFirst([
         hook + "\n\n" + mid + "\n\n" + cta,
         hook + "\n\n" + mid + "\n\n" + ctaShort,
@@ -445,8 +445,8 @@
         ? ("\uD83D\uDC40 The line has " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win. Who's wrong here?")
         : ("\uD83D\uDEA8 UPSET WATCH? The line has " + dis.marketLine + ", but Leo gives the " + dis.leoFav + " " + dis.leoPct + "% to win.");
       const mid = em + " " + aName + " at " + hName + (d.time ? " \u00b7 " + d.time : "") + " (model read, no official call)";
-      const cta = "Trusting Leo or backing the " + dis.oppFav + "? Full matchup breakdown in reply \uD83D\uDC47";
-      const ctaShort = "Model or market? Breakdown in reply \uD83D\uDC47";
+      const cta = "Model or market? Reply #InLeoWeTrust or #FadeLeo (breakdown in reply \uD83D\uDC47)";
+      const ctaShort = "#InLeoWeTrust or #FadeLeo? Breakdown in reply \uD83D\uDC47";
       return fitFirst([
         hook + "\n\n" + mid + "\n\n" + cta,
         hook + "\n\n" + mid + "\n\n" + ctaShort,
@@ -470,9 +470,9 @@
       ? (em + " " + aName + " or " + hName + "? Leo gives the " + favName + " " + Math.round(favPct) + "% to win" + (d.time ? " (" + d.time + ")" : "") + ".")
       : (em + " " + matchupWhen + ": Leo gives the " + favName + " " + Math.round(favPct) + "% to win.");
     const cta = mode === "debate"
-      ? "Drop your pick below \uD83D\uDC47 Full model breakdown in reply"
-      : ("Agree with Leo on the " + favName + " or taking the " + oppName + "? Full breakdown in reply \uD83D\uDC47");
-    const ctaShort = "Who takes it? Breakdown in reply \uD83D\uDC47";
+      ? "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47 Full model breakdown in reply"
+      : (favName + " or " + oppName + "? Reply #InLeoWeTrust or #FadeLeo (breakdown in reply \uD83D\uDC47)");
+    const ctaShort = "#InLeoWeTrust or #FadeLeo? Breakdown in reply \uD83D\uDC47";
     return fitFirst([
       head + "\n\n" + cta,
       head + "\n\n" + ctaShort,
@@ -1100,8 +1100,8 @@
       if (settled > 0 && lostN === 0 && activeN === 0) {
         head = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + forDate + recStr + ".";
         headShort = "\uD83E\uDDF9 CLEAN SWEEP: " + wlStr + " on " + kindShort + forShortDate + ".";
-        cta = "Did you back Leo before " + startW + "? Full graded log in reply \uD83D\uDC47";
-        ctaShort = "Back Leo or pass? Log in reply \uD83D\uDC47";
+        cta = "Drop #InLeoWeTrust if you saw this coming. Full graded log in reply \uD83D\uDC47";
+        ctaShort = "#InLeoWeTrust \u00b7 Log in reply \uD83D\uDC47";
       } else if (wonN > lostN && activeN > 0) {
         head = "\uD83D\uDD25 " + wlStr + " and rolling: " + activeN + " still live on " + kindShort + forShortDate + ":";
         headShort = "\uD83D\uDD25 " + wlStr + ", " + activeN + " live" + forShortDate + ":";
@@ -1110,8 +1110,8 @@
       } else if (wonN > lostN && activeN === 0) {
         head = "\uD83D\uDD25 " + wlStr + " on " + kindShort + forDate + recStr + ":";
         headShort = "\uD83D\uDD25 " + wlStr + " on " + kindShort + forShortDate + ":";
-        cta = "Which call was your favorite? Full graded record in reply \uD83D\uDC47";
-        ctaShort = "Favorite call? Record in reply \uD83D\uDC47";
+        cta = "Drop #InLeoWeTrust \uD83D\uDD25 Full graded record in reply \uD83D\uDC47";
+        ctaShort = "#InLeoWeTrust \u00b7 Record in reply \uD83D\uDC47";
       } else if (activeN > 0) {
         head = "\u26A1 Live sweat on " + kindShort + forShortDate + " (" + (settled ? wlStr + ", " : "") + activeN + " live):";
         headShort = "\u26A1 Live sweat" + forShortDate + " (" + activeN + " live):";
@@ -1125,16 +1125,16 @@
       }
     } else if (isFade) {
       head = mode === "debate"
-        ? ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, are you with Leo on the plus-money side?")
-        : ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, Leo backs the value:");
+        ? ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, #InLeoWeTrust or #FadeLeo?")
+        : ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, Leo favors the plus-money side:");
       headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forShortDate + ":";
-      cta = "Tracked separately from Official Calls. Which plus-money dog do you like? Full board in reply \uD83D\uDC47";
-      ctaShort = "Which plus-money fade? Board in reply \uD83D\uDC47";
+      cta = "Tracked separately from Official Calls. Reply #InLeoWeTrust or #FadeLeo (board in reply \uD83D\uDC47)";
+      ctaShort = "#InLeoWeTrust or #FadeLeo? Board in reply \uD83D\uDC47";
     } else if (mode === "debate") {
-      head = "\uD83D\uDC40 " + kindShort + forDate + (d.recordShort ? (" (Season " + d.recordShort + ")") : "") + ". Which call is your favorite (or fade)?";
-      headShort = "\uD83D\uDC40 With Leo or against: " + kindShort + forShortDate + "?";
-      cta = "Drop your favorite (or fade) below \uD83D\uDC47 Full live board in reply";
-      ctaShort = "With Leo or against? Live board in reply \uD83D\uDC47";
+      head = "\uD83D\uDC40 " + kindShort + forDate + (d.recordShort ? (" (Season " + d.recordShort + ")") : "") + ". #InLeoWeTrust or #FadeLeo?";
+      headShort = "\uD83D\uDC40 #InLeoWeTrust or #FadeLeo: " + kindShort + forShortDate + "?";
+      cta = "Drop #InLeoWeTrust or #FadeLeo below \uD83D\uDC47 Full live board in reply";
+      ctaShort = "#InLeoWeTrust or #FadeLeo? Board in reply \uD83D\uDC47";
     } else {
       head = d.recordShort
         ? ("\uD83D\uDD25 " + kindShort + forDate + " (" + d.recordShort + "): " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
@@ -1142,8 +1142,8 @@
       headShort = d.recordShort
         ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + forShortDate + ":")
         : (em + " " + kindShort + forShortDate + " (" + calls.length + " calls):");
-      cta = "Agree with Leo or fading one of these numbers? Live board in reply \uD83D\uDC47";
-      ctaShort = "Agree or fading Leo? Board in reply \uD83D\uDC47";
+      cta = "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47 Live board in reply";
+      ctaShort = "#InLeoWeTrust or #FadeLeo? Board in reply \uD83D\uDC47";
     }
 
     const compactCall = (txt) => String(txt || "")
