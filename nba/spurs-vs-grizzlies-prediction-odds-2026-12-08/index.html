@@ -49,10 +49,68 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
-.mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.sc-col{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sc-tm{display:flex;align-items:center;gap:8px;font-size:.96rem}
+.sc-tm img{width:26px;height:26px;object-fit:contain}
+.sc-pts{font-size:1.35rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+.sc-pts small{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--text-dim)}
+.sc-eq{font-size:.74rem;font-weight:700;color:#8A6816;margin-bottom:8px}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.sc-tbl td{padding:5px 2px;border-top:1px solid var(--border);color:var(--text-dim)}
+.sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
+.sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
+.mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}.mdl tr.shd td,.mdl tr.shd th{color:var(--text-dim);border-top:1px dashed var(--border)}.shd-tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;margin-left:5px;vertical-align:middle}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/#article","headline":"Spurs vs Grizzlies Prediction, Spread and Odds, Dec 8, 2026","description":"Leo gives the Memphis Grizzlies a 20% chance against the San Antonio Spurs. Leo's spread MEM +11.5, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/#event"},"dateModified":"2026-12-08T22:48:09.417Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/#event","name":"San Antonio Spurs at Memphis Grizzlies","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/","homeTeam":{"@type":"SportsTeam","name":"Memphis Grizzlies"},"awayTeam":{"@type":"SportsTeam","name":"San Antonio Spurs"},"competitor":[{"@type":"SportsTeam","name":"San Antonio Spurs"},{"@type":"SportsTeam","name":"Memphis Grizzlies"}],"startDate":"2026-12-09T02:30:00Z","location":{"@type":"Place","name":"FedExForum"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"San Antonio Spurs at Memphis Grizzlies","item":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/#faq","mainEntity":[{"@type":"Question","name":"Who won Spurs vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"Spurs won 109-91 on Tuesday, December 8 (pregame Leo: Spurs 81%)."}},{"@type":"Question","name":"What is the Spurs vs Grizzlies spread?","acceptedAnswer":{"@type":"Answer","text":"Market line: Spurs -9.5. Leo fair line: Spurs -11.5."}},{"@type":"Question","name":"What is the Spurs vs Grizzlies over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 216.5. Leo projects 225 (Spurs 118, Grizzlies 107)."}},{"@type":"Question","name":"Who is out for Spurs vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"Spurs: Luke Kornet, Tobias Harris, Jayden Quaintance. Grizzlies: Ty Jerome, Jerami Grant, Scotty Pippen Jr., Cameron Boozer, GG Jackson, Richie Saunders."}},{"@type":"Question","name":"How have Spurs and Grizzlies matched up?","acceptedAnswer":{"@type":"Answer","text":"Last season: Spurs 3, Grizzlies 1."}},{"@type":"Question","name":"When is Spurs vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"Tuesday, December 8, 9:30 PM ET at FedExForum."}},{"@type":"Question","name":"Does Leo have a pick on Spurs vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"No pick: Spurs -395 (Leo 81%): priced -395, steeper than -230."}}]}]}</script>
@@ -62,7 +120,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Tuesday, December 8, 2026 &middot; 9:30 PM ET &middot; FedExForum</p>
   <h1>San Antonio Spurs vs Memphis Grizzlies: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 8, 5:48 PM ET &middot; 8 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 8, 5:48 PM ET &middot; 10 min read</p>
   
   
 
@@ -70,7 +128,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Spurs vs Grizzlies</p>
   <h2 class="lx-h">Final: Spurs 109, Grizzlies 91</h2>
   <p class="lx-sub">Leo had the Spurs at 81%: right winner.</p>
-  <div class="lx-ref headwind"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW HEADWIND</span><strong>Tony Brothers (Crew Chief)</strong> &middot; Crew Home ATS 56.0% · Over 52.2% · 39.1 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Tony Brothers · JB DeRosa · Natalie Sago</div></div><a href="/nba/referees/tony-brothers/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Tony Brothers (Crew Chief)</strong> &middot; Crew Home ATS 53.2% · Over 50.9% · 39.3 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Tony Brothers · J.B. DeRosa · Natalie Sago</div></div><a href="/nba/referees/tony-brothers/">Crew splits &rarr;</a></div>
   <div id="nba-game-live-bar"></div>
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Spurs 81%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Spurs -11.5</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Spurs -9.5</span><span class="lx-n">SA -410 · MEM +322</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">priced -395, steeper than -230</span></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Julian Champagnie Over 8.5 PTS <span class="lx-r l">WRONG</span></span><span class="lx-n">Leo 10.7 · -133</span><div class="lx-live-slot" data-nba-live="4592479|pts"></div></div><div class="lx-chip on"><span class="lx-l">Official Prop Call</span><span class="lx-v">Victor Wembanyama Under 12.5 REB <span class="lx-r l">WRONG</span></span><span class="lx-n">Leo 11.3 · -121</span><div class="lx-live-slot" data-nba-live="5104157|reb"></div></div><div class="lx-chip fade"><span class="lx-l">Heavy-Juice Fade (Separate)</span><span class="lx-v">Zach Edey Over 8.5 PTS <span class="lx-r l">WRONG</span></span><span class="lx-n">Fade Under -136 · +107 · Leo 9.3</span><div class="lx-live-slot" data-nba-fade-live="4600663|pts"></div></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 81%: injuries. Cameron Boozer is out for the Grizzlies (ankle sprain), pulling 16.6 PPG out of their rotation (16 games).</li><li>The Spurs (19-5) average 117.8 points a game against a Grizzlies defense allowing 108.5, so Leo expects the Spurs on the lower end of their scoring range around 113.2 points (4.6 below their season pace).</li><li>Leo expects the Spurs to win by 11.5, compared to the market line at 9.5. That 2-point gap is a modest lean rather than a major market mismatch.</li></ul>
@@ -118,6 +176,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Spurs vs Grizzlies final score</h2><div class="card final">
     <p class="score">San Antonio Spurs 109, Memphis Grizzlies 91</p>
     <p>The Spurs beat the Grizzlies 109 to 91. Leo had the Spurs and was right. Not a miss: Leo&#39;s margin was within 10 points of the result.</p>
@@ -125,6 +185,112 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <li>Leo&rsquo;s margin for the Grizzlies was -11.9 and they finished -18, so Leo missed by 6.1 and the market spread by 8.5.</li>
       
     </ul></div>
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h" style="border:0;padding:0;margin:5px 0 6px">Why Leo has Spurs by 11.5 (81%)</h2>
+      <p class="case-sub">Every factor driving Leo&rsquo;s projection for Spurs at Grizzlies, built from zero sportsbook inputs.</p>
+      <div class="case-cons agree"><b>All 3 Models Agree on Spurs</b><span>Leo 81% &middot; Efficiency Spurs 75% &middot; Elo Spurs 72% &middot; Ensemble Spurs 76%</span></div>
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Injuries &amp; Rotation Impact</b><span class="case-pill fav">+4.2 pts Spurs</span></div><p>Injuries: Grizzlies is missing more, 4.2 pts toward Spurs.</p></div><div class="case-item"><div class="case-it-top"><b>Team Strength &amp; Rating Edge</b><span class="case-pill fav">+3.6 pts Spurs</span></div><p>Team strength: Spurs rates 3.6 pts better than Grizzlies on results so far.</p></div><div class="case-item"><div class="case-it-top"><b>Key Model Driver</b><span class="case-pill fav">+3.6 pts Spurs</span></div><p>Active rotation: Spurs&#39;s healthy lineup grades 3.6 pts stronger on BPM/plus-minus.</p></div><div class="case-item"><div class="case-it-top"><b>Home-Court Edge</b><span class="case-pill dog">+1.6 pts Grizzlies</span></div><p>Home court: worth 1.6 pts to Grizzlies.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Grizzlies Path)</div><ul><li><b>Injury / swing alert:</b> Cedric Coward (Grizzlies, day to day) is counted at 37%. If he sits, Leo&#39;s number moves 0.9 toward Spurs; if he plays, 0.5 toward Grizzlies.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Read:</b> No pick: Spurs -395 (Leo 81%): priced -395, steeper than -230.</div>
+  </section>
+  
+  <section class="h2h-card" id="h2h" aria-label="Spurs vs Grizzlies head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; This Season &amp; Last Season</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>Spurs</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>3 &ndash; 1</strong><span>Spurs lead 3-1 &middot; 4 games</span></div>
+        <div class="h2h-tm right"><span><b>Grizzlies</b><small>Home</small></span><img src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:75%"></i><i class="h" style="width:25%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Spurs 123-98 (Mar 25)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>222.3 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 3-1 in last 4</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Across the last 4 meetings, Spurs and Grizzlies averaged 222.3 combined points (above tonight&#39;s 216.5 total) with an average margin of 10.8 points. The home team has won 3 of the last 4 matchups.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Mar 25, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Spurs</b> def. Grizzlies</td>
+    <td><span class="h2h-score-pill">123-98</span></td>
+    <td class="h2h-loc hide-sm">Road win at Grizzlies</td>
+    <td class="h2h-num hide-sm">+25</td>
+    <td class="h2h-num">221</td>
+  </tr><tr>
+    <td class="h2h-dt">Jan 6, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/mem.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Grizzlies</b> def. Spurs</td>
+    <td><span class="h2h-score-pill">106-105</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+1</td>
+    <td class="h2h-num">211</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 2, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Spurs</b> def. Grizzlies</td>
+    <td><span class="h2h-score-pill">126-119</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+7</td>
+    <td class="h2h-num">245</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 18, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Spurs</b> def. Grizzlies</td>
+    <td><span class="h2h-score-pill">111-101</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+10</td>
+    <td class="h2h-num">212</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Spurs rest edge (3d vs 2d)</span></div>
+        <div class="two"><div class="restbox"><b>San Antonio Spurs</b><p style="margin:4px 0 0;font-size:.86rem"><b>3 days rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: at Mavericks Dec 4, W 129-122 &middot; 2 in 7d. Next: at Celtics (Dec 11).</p></div><div class="restbox"><b>Memphis Grizzlies</b><p style="margin:4px 0 0;font-size:.86rem"><b>2 days rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: at Trail Blazers Dec 5, W 102-88 &middot; 3 in 7d. Next: vs Bucks (Dec 12).</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:24px 0 12px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
   <h2 id="numbers">Spurs vs Grizzlies: Leo&rsquo;s numbers</h2>
   <div class="hdr">
     <div class="tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/sa.png" alt="" onerror="this.style.visibility='hidden'"><b>San Antonio Spurs</b><span class="p">80%</span><span class="dim">Leo win chance</span></div>
@@ -139,8 +305,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   
   <p class="lede">Leo favors Spurs (81%) at Grizzlies by 11.5. Key driver: injuries (4.2 pts toward Spurs). Biggest injury swing: Cameron Boozer (Grizzlies, out, ankle sprain), ~1.5 pts.</p><p class="lede2">Spurs (2-1 last 3): beat the Mavericks 129 to 122 on the road; beat the Raptors 120 to 109 at home; lost to the Bucks 132 to 125 on the road. Grizzlies (1-2 last 3): beat the Trail Blazers 102 to 88 on the road; lost to the Pistons 97 to 89 on the road; lost to the 76ers 103 to 97 on the road. First meeting between Spurs and Grizzlies this season.</p>
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/spurs/">Spurs team page</a> &middot; <a href="/nba/teams/grizzlies/">Grizzlies team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
-<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="box">Spurs vs Grizzlies box score</h2><div class="card tbl"><table><thead><tr><th>San Antonio Spurs</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>
     <tr><td>Victor Wembanyama <span class="st5">S</span></td><td>35</td><td><b>35</b></td><td>14</td><td>1</td><td>11-24</td><td>4-9</td><td>9-11</td><td>+21</td></tr><tr><td>Devin Vassell <span class="st5">S</span></td><td>35</td><td><b>16</b></td><td>3</td><td>5</td><td>6-11</td><td>3-8</td><td>1-1</td><td>+14</td></tr><tr><td>De&#39;Aaron Fox <span class="st5">S</span></td><td>32</td><td><b>13</b></td><td>4</td><td>7</td><td>4-8</td><td>2-2</td><td>3-4</td><td>+27</td></tr><tr><td>Stephon Castle <span class="st5">S</span></td><td>32</td><td><b>20</b></td><td>4</td><td>4</td><td>4-12</td><td>2-6</td><td>10-11</td><td>+19</td></tr><tr><td>Julian Champagnie</td><td>32</td><td><b>6</b></td><td>7</td><td>2</td><td>2-10</td><td>2-9</td><td>0-0</td><td>+12</td></tr><tr><td>Carter Bryant</td><td>17</td><td><b>0</b></td><td>2</td><td>1</td><td>0-1</td><td>0-1</td><td>0-0</td><td>-13</td></tr><tr><td>Keldon Johnson</td><td>16</td><td><b>6</b></td><td>2</td><td>1</td><td>2-8</td><td>0-2</td><td>2-2</td><td>-1</td></tr><tr><td>Harrison Barnes</td><td>11</td><td><b>0</b></td><td>2</td><td>3</td><td>0-3</td><td>0-3</td><td>0-2</td><td>-1</td></tr><tr><td>Tarris Reed Jr.</td><td>11</td><td><b>0</b></td><td>6</td><td>0</td><td>0-3</td><td>0-0</td><td>0-0</td><td>+1</td></tr><tr><td>Jordan McLaughlin</td><td>11</td><td><b>8</b></td><td>1</td><td>0</td><td>3-3</td><td>2-2</td><td>0-0</td><td>-1</td></tr><tr><td>Dylan Harper <span class="st5">S</span></td><td>8</td><td><b>5</b></td><td>1</td><td>0</td><td>2-3</td><td>0-1</td><td>1-1</td><td>+12</td></tr><tr><td>David Jones Garcia</td><td>1</td><td><b>0</b></td><td>2</td><td>0</td><td>0-1</td><td>0-0</td><td>0-0</td><td>0</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>109</b></td><td colspan="6"></td></tr>
@@ -148,48 +312,76 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Cam Spencer <span class="st5">S</span></td><td>37</td><td><b>15</b></td><td>6</td><td>6</td><td>5-13</td><td>1-3</td><td>4-4</td><td>-18</td></tr><tr><td>Cedric Coward <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>34</td><td><b>17</b></td><td>8</td><td>4</td><td>7-17</td><td>3-10</td><td>0-0</td><td>-19</td></tr><tr><td>Taylor Hendricks</td><td>28</td><td><b>10</b></td><td>7</td><td>2</td><td>4-10</td><td>0-5</td><td>2-2</td><td>-2</td></tr><tr><td>Jaylen Wells <span class="st5">S</span></td><td>26</td><td><b>7</b></td><td>4</td><td>1</td><td>3-13</td><td>1-8</td><td>0-0</td><td>-21</td></tr><tr><td>Kris Murray <span class="st5">S</span></td><td>23</td><td><b>5</b></td><td>1</td><td>1</td><td>2-4</td><td>1-3</td><td>0-0</td><td>-18</td></tr><tr><td>Isaiah Stewart</td><td>20</td><td><b>8</b></td><td>6</td><td>0</td><td>3-6</td><td>0-0</td><td>2-4</td><td>-2</td></tr><tr><td>Zach Edey <span class="st5">S</span></td><td>19</td><td><b>5</b></td><td>11</td><td>1</td><td>2-6</td><td>0-0</td><td>1-2</td><td>-7</td></tr><tr><td>Scotty Pippen Jr. <span class="tag">Leo counted out: played</span></td><td>19</td><td><b>11</b></td><td>1</td><td>1</td><td>4-9</td><td>2-3</td><td>1-1</td><td>-3</td></tr><tr><td>Olivier-Maxence Prosper</td><td>12</td><td><b>8</b></td><td>1</td><td>0</td><td>3-7</td><td>1-4</td><td>1-2</td><td>0</td></tr><tr><td>Jahmai Mashack</td><td>11</td><td><b>0</b></td><td>2</td><td>2</td><td>0-1</td><td>0-0</td><td>0-0</td><td>0</td></tr><tr><td>Javon Small</td><td>11</td><td><b>5</b></td><td>3</td><td>3</td><td>1-5</td><td>1-4</td><td>2-2</td><td>0</td></tr><tr><td>Quinten Post</td><td>1</td><td><b>0</b></td><td>1</td><td>0</td><td>0-0</td><td>0-0</td><td>0-0</td><td>0</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>91</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2 id="why">Why Leo has Spurs by 11.5</h2>
-  <div class="card why">
-  <ol><li>Injuries: Grizzlies is missing more, 4.2 pts toward Spurs.</li><li>Team strength: Spurs rates 3.6 pts better than Grizzlies on results so far.</li><li>Active rotation: Spurs&#39;s healthy lineup grades 3.6 pts stronger on BPM/plus-minus.</li><li>Home court: worth 1.6 pts to Grizzlies.</li><li>Jet lag: timezone travel favors Spurs by 1.1 pts.</li><li>Free-throw rate: physicality edge adds 0.6 pts toward Spurs.</li></ol>
-  <p class="dim"><b>Swing factor:</b> Cedric Coward (Grizzlies, day to day) is counted at 37%. If he sits, Leo&#39;s number moves 0.9 toward Spurs; if he plays, 0.5 toward Grizzlies.</p></div>
-  <h2>Spurs vs Grizzlies: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Grizzlies</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>-3.6</b></td><td class="dim">Grizzlies +2.7, Spurs +7.3</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Grizzlies 3d, Spurs 4d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-4.2</b></td><td class="dim">Grizzlies 23.8, Spurs 2.7</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-11.9</b></td><td class="dim">Spurs by 11.9</td></tr>
-  </table></div>
+  
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Spurs vs Grizzlies margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Spurs vs Grizzlies: margin breakdown</h2>
+      </div>
+      <span class="an-pill fav">Spurs by 11.9</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo v3 model input from Grizzlies&rsquo;s perspective (positive = helps Grizzlies, negative = helps Spurs). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Grizzlies</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>-3.6</b></td><td class="dim">Grizzlies +2.7, Spurs +7.3 (injury &amp; 3PT-luck adjusted)</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-4.2</b></td><td class="dim">Injured value: Grizzlies 23.8, Spurs 2.7</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Grizzlies 3d, Spurs 4d</td></tr>
+        <tr><td>Active lineup strength</td><td class="num"><b>-3.6</b></td><td class="dim">healthy rotation BPM & plus-minus</td></tr>
+        <tr><td>Offensive rebounding</td><td class="num"><b>0.0</b></td><td class="dim">12-game ORB% differential</td></tr>
+        <tr><td>Free-throw pressure</td><td class="num"><b>-0.6</b></td><td class="dim">12-game FTR differential</td></tr>
+        <tr><td>4-day minutes workload</td><td class="num"><b>-0.3</b></td><td class="dim">starter minutes fatigue</td></tr>
+        <tr><td>Travel & jet lag</td><td class="num"><b>-1.1</b></td><td class="dim">timezone shift differential</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>-11.9</b></td><td class="dim">Spurs by 11.9</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Missing players (Spurs -4.2 pts), summing to a projected margin of Spurs by 11.9 points.</div>
+    </div>
+  </section>
   <h2 id="models">Spurs vs Grizzlies: Models</h2><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Spurs</th><th class="num">Grizzlies</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">81%</td><td class="num">20%</td><td class="num">Spurs by 11.9</td></tr><tr><th scope="row">Elo model</th><td class="num">72%</td><td class="num">28%</td><td class="num">Spurs by 7.8</td></tr><tr><th scope="row">Efficiency model</th><td class="num">75%</td><td class="num">25%</td><td class="num">Spurs by 9.1</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">76%</td><td class="num">24%</td><td class="num">Spurs by 9.6</td></tr></tbody></table></div><p class="dim"><a href="/nba/results/#ensemble">Ensemble record</a> &middot; <a href="/nba/how-leo-works/">Methodology</a></p>
 
   <h2 id="injuries">Spurs vs Grizzlies injuries</h2>
   <div class="two"><div><b>San Antonio Spurs</b><ul class="inj"><li><b>Luke Kornet</b> <span class="tag">Out</span> <span class="dim">Personal</span> <span class="dim">&middot; counted, 15.3 min</span></li><li><b>Tobias Harris</b> <span class="tag">Out</span> <span class="dim">Calf Strain</span></li><li><b>Jayden Quaintance</b> <span class="tag">Out</span> <span class="dim">Knee Surgery</span></li></ul></div><div><b>Memphis Grizzlies</b><ul class="inj"><li><b>Ty Jerome</b> <span class="tag">Out</span> <span class="dim">Hamstring Strain</span> <span class="dim">&middot; counted, 27.8 min</span></li><li><b>Cedric Coward</b> <span class="tag">Day to day</span> <span class="dim">Calf Soreness</span> <span class="dim">&middot; counted 37%, 29.2 min</span></li><li><b>Jerami Grant</b> <span class="tag">Out</span> <span class="dim">Calf Strain</span> <span class="dim">&middot; counted, 20.9 min</span></li><li><b>Scotty Pippen Jr.</b> <span class="tag">Out</span> <span class="dim">Back Soreness</span> <span class="dim">&middot; counted, 16.2 min</span></li><li><b>Cameron Boozer</b> <span class="tag">Out</span> <span class="dim">Ankle Sprain</span> <span class="dim">&middot; counted, 30.6 min</span></li><li><b>GG Jackson</b> <span class="tag">Out</span> <span class="dim">Foot Surgery</span> <span class="dim">&middot; counted, 14.6 min</span></li><li><b>Richie Saunders</b> <span class="tag">Out</span> <span class="dim">Knee Surgery</span></li></ul></div></div>
 
-  <h2 id="stats">Spurs vs Grizzlies team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Spurs</th><th>Dec 7</th><th>Grizzlies</th></tr></thead><tbody>
-    <tr><td><b>19-5</b></td><th>Record</th><td><b>16-8</b></td></tr>
-    <tr><td>9-2</td><th>Road / home</th><td>5-5</td></tr>
-    <tr><td>7-3</td><th>Last 10</th><td>6-4</td></tr>
-    <tr><td>W2</td><th>Streak</th><td>W1</td></tr>
-    <tr><td class="lead">117.8</td><th>Points scored</th><td class="">115.8</td></tr>
-    <tr><td class="lead">107.4</td><th>Points allowed</th><td class="">108.5</td></tr>
-    <tr><td class="lead">+10.4</td><th>Average margin</th><td class="">+7.3</td></tr>
-    <tr><td class="lead">115.9</td><th>Offensive rating<span>2nd / 4th</span></th><td class="">114.2</td></tr>
-    <tr><td class="lead">106.3</td><th>Defensive rating<span>4th / 8th</span></th><td class="">108.5</td></tr>
-    <tr><td>101.3</td><th>Pace</th><td>100.7</td></tr>
-    
-    <tr><td class="lead">46.8%</td><th>Field goal %</th><td class="">46.6%</td></tr>
-    <tr><td class="">34.3%</td><th>Three point %</th><td class="lead">36.5%</td></tr>
-    <tr><td class="">12.9</td><th>Threes made / g</th><td class="lead">14.0</td></tr>
-    <tr><td class="">80.6%</td><th>Free throw %</th><td class="lead">83.6%</td></tr>
-    <tr><td class="lead">47.2</td><th>Rebounds / g</th><td class="">46.0</td></tr>
-    <tr><td class="lead">28.1</td><th>Assists / g</th><td class="">26.2</td></tr>
-    <tr><td class="lead">12.1</td><th>Turnovers / g</th><td class="">14.7</td></tr>
-    <tr><td>+8.0 <span class="dim">(1st)</span></td><th>Leo rating</th><td>+2.4 <span class="dim">(8th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Spurs offense (2nd) faces the Grizzlies defense (8th). <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Spurs vs Grizzlies team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Spurs vs Grizzlies team stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Spurs (+6.0 net)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill fav">Spurs +5.0 NetRtg</span></div><p>Spurs offense (115.6, 3rd) faces Grizzlies defense (108.5, 8th). Grizzlies offense (113.3, 6th) faces Spurs defense (105.8, 4th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 100.9 poss/g</span></div><p>Mid-tempo game: Spurs play at 101.3 vs Grizzlies at 100.6. Combined scoring pace: 232.2 PPG vs 216.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill fav">Spurs ball security</span></div><p>3PT%: Spurs 34.3% vs Grizzlies 36.5%. Rebounds: Spurs 47.2 vs Grizzlies 46.0/g. Turnovers: Spurs 12.1 vs Grizzlies 14.7/g (Spurs cleaner).</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Spurs</th><th>Through Dec 8</th><th>Grizzlies</th></tr></thead><tbody>
+        <tr><td><b>20-5</b></td><th>Record</th><td><b>16-9</b></td></tr>
+        <tr><td>10-2</td><th>Road / home</th><td>5-6</td></tr>
+        <tr><td>8-2</td><th>Last 10</th><td>5-5</td></tr>
+        <tr><td>W3</td><th>Streak</th><td>L1</td></tr>
+        <tr><td class="lead">117.4</td><th>Points scored<span>scoring pace</span></th><td class="">114.8</td></tr>
+        <tr><td class="lead">106.8</td><th>Points allowed<span>lower = tougher defense</span></th><td class="">108.5</td></tr>
+        <tr><td class="lead">+10.7</td><th>Average margin<span>point differential / g</span></th><td class="">+6.3</td></tr>
+        <tr><td class="lead">115.6</td><th>Offensive rating<span>pts / 100 poss · 3rd / 6th</span></th><td class="">113.3</td></tr>
+        <tr><td class="lead">105.8</td><th>Defensive rating<span>lower = better · 4th / 8th</span></th><td class="">108.5</td></tr>
+        <tr><td>101.3</td><th>Pace<span>possessions per 48 min</span></th><td>100.6</td></tr>
+        
+        <tr><td class="lead">46.8%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">46.6%</td></tr>
+        <tr><td class="">34.3%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">36.5%</td></tr>
+        <tr><td class="">12.9</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">14.0</td></tr>
+        <tr><td class="">80.6%</td><th>Free throw %<span>late-game closing</span></th><td class="lead">83.6%</td></tr>
+        <tr><td class="lead">47.2</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">46.0</td></tr>
+        <tr><td class="lead">28.1</td><th>Assists / g<span>ball movement & AST props</span></th><td class="">26.2</td></tr>
+        <tr><td class="lead">12.1</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">14.7</td></tr>
+        <tr><td>+8.2 <span class="dim">(1st)</span></td><th>Leo rating<span>overall net strength</span></th><td>+2.2 <span class="dim">(8th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Season efficiency backs the Spurs (+6.0 Leo net edge), supporting their win chance on both ends of the floor. The Spurs offense (3rd) faces the Grizzlies defense (8th). <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Spurs and Grizzlies form</h2>
   <div class="two"><div><b>San Antonio Spurs</b><p><b>19-5</b> &middot; 117.8 scored, 107.4 allowed</p><ul class="last5"><li><span class="ok">W</span> 129-122 at Mavericks <span class="dim">12-04</span></li><li><span class="ok">W</span> 120-109 vs Raptors <span class="dim">12-02</span></li><li><span class="no">L</span> 125-132 at Bucks <span class="dim">11-30</span></li><li><span class="ok">W</span> 126-105 vs Celtics <span class="dim">11-29</span></li><li><span class="ok">W</span> 99-96 vs Lakers <span class="dim">11-27</span></li></ul></div><div><b>Memphis Grizzlies</b><p><b>16-8</b> &middot; 115.8 scored, 108.5 allowed</p><ul class="last5"><li><span class="ok">W</span> 102-88 at Trail Blazers <span class="dim">12-05</span></li><li><span class="no">L</span> 89-97 at Pistons <span class="dim">12-02</span></li><li><span class="no">L</span> 97-103 at 76ers <span class="dim">12-01</span></li><li><span class="no">L</span> 95-103 vs Lakers <span class="dim">11-29</span></li><li><span class="ok">W</span> 114-109 at Timberwolves <span class="dim">11-27</span></li></ul></div></div>
@@ -200,12 +392,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   </tbody></table></div></div><div><b>Memphis Grizzlies</b><div class="card tbl"><table><thead><tr><th>Player</th><th>GP</th><th>MIN</th><th>PTS</th><th>Last 5</th><th>REB</th><th>AST</th></tr></thead><tbody>
   <tr><td>Cameron Boozer <span class="tag">Out</span></td><td>16</td><td>30.8</td><td><b>16.6</b></td><td>18</td><td>9.2</td><td>5.3</td></tr><tr><td>Ty Jerome <span class="tag">Out</span></td><td>19</td><td>29.2</td><td><b>21.9</b></td><td>14.6</td><td>3.4</td><td>4.8</td></tr><tr><td>Cedric Coward <span class="tag">Day to day</span></td><td>23</td><td>28.9</td><td><b>15.6</b></td><td>16.6</td><td>8</td><td>3.2</td></tr><tr><td>Jaylen Wells</td><td>24</td><td>26.2</td><td><b>11</b></td><td>9.4</td><td>3.4</td><td>1.2</td></tr><tr><td>Cam Spencer</td><td>24</td><td>24</td><td><b>12.8</b></td><td>15.4</td><td>3.2</td><td>5.7</td></tr><tr><td>Jerami Grant <span class="tag">Out</span></td><td>15</td><td>22.1</td><td><b>10.6</b></td><td>11</td><td>1.7</td><td>1.8</td></tr><tr><td>Zach Edey</td><td>18</td><td>20.1</td><td><b>8.6</b></td><td>7.4</td><td>6.9</td><td>0.8</td></tr><tr><td>Javon Small</td><td>16</td><td>19.2</td><td><b>8.3</b></td><td>7</td><td>2.9</td><td>4.1</td></tr>
   </tbody></table></div></div></div>
-
-  <h2 id="h2h">Spurs vs Grizzlies head to head</h2>
-  <p class="dim" style="margin:0 0 8px"><a href="/nba/matchups/grizzlies-vs-spurs/">Spurs vs Grizzlies history &rarr;</a></p>
-  <div class="two"><div><b>This season</b><p class="dim">No meetings this season.</p></div><div><b>Last season</b><p><b>Spurs 3-1</b> last season</p><ul class="last5"><li><span class="dim">Nov 18, 2025</span> Spurs beat the Grizzlies 111-101 at home</li><li><span class="dim">Dec 2, 2025</span> Spurs beat the Grizzlies 126-119 at home</li><li><span class="dim">Jan 6, 2026</span> Grizzlies beat the Spurs 106-105 at home</li><li><span class="dim">Mar 25, 2026</span> Spurs beat the Grizzlies 123-98 on the road</li></ul></div></div>
-  <h2 id="rest">Spurs and Grizzlies rest</h2>
-  <div class="two"><div><b>San Antonio Spurs</b><p><b>3 days rest.</b></p><p class="dim">Prev: at Mavericks Dec 4, W 129-122 &middot; 2 in 7d. Next: vs Clippers (Dec 13).</p></div><div><b>Memphis Grizzlies</b><p><b>2 days rest.</b></p><p class="dim">Prev: at Trail Blazers Dec 5, W 102-88 &middot; 3 in 7d. Next: vs Bucks (Dec 12).</p></div></div>
 
   
 

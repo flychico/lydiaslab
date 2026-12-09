@@ -49,10 +49,68 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
-.mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.sc-col{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sc-tm{display:flex;align-items:center;gap:8px;font-size:.96rem}
+.sc-tm img{width:26px;height:26px;object-fit:contain}
+.sc-pts{font-size:1.35rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+.sc-pts small{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--text-dim)}
+.sc-eq{font-size:.74rem;font-weight:700;color:#8A6816;margin-bottom:8px}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.sc-tbl td{padding:5px 2px;border-top:1px solid var(--border);color:var(--text-dim)}
+.sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
+.sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
+.mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}.mdl tr.shd td,.mdl tr.shd th{color:var(--text-dim);border-top:1px dashed var(--border)}.shd-tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;margin-left:5px;vertical-align:middle}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/#article","headline":"Warriors vs Pelicans Prediction, Spread and Odds, Dec 7, 2026","description":"Leo gives the New Orleans Pelicans a 59% chance against the Golden State Warriors. Leo's spread NO -3, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/#event"},"dateModified":"2026-12-07T22:48:19.016Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/#event","name":"Golden State Warriors at New Orleans Pelicans","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/","homeTeam":{"@type":"SportsTeam","name":"New Orleans Pelicans"},"awayTeam":{"@type":"SportsTeam","name":"Golden State Warriors"},"competitor":[{"@type":"SportsTeam","name":"Golden State Warriors"},{"@type":"SportsTeam","name":"New Orleans Pelicans"}],"startDate":"2026-12-08T01:00:00Z","location":{"@type":"Place","name":"Smoothie King Center"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"Golden State Warriors at New Orleans Pelicans","item":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/pelicans-vs-warriors/#faq","mainEntity":[{"@type":"Question","name":"Who won Warriors vs Pelicans?","acceptedAnswer":{"@type":"Answer","text":"Warriors won 120-119 on Monday, December 7 (pregame Leo: Pelicans 59%)."}},{"@type":"Question","name":"What is the Warriors vs Pelicans spread?","acceptedAnswer":{"@type":"Answer","text":"Market line: Warriors -2.5. Leo fair line: Pelicans -3."}},{"@type":"Question","name":"What is the Warriors vs Pelicans over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 234.5. Leo projects 231 (Warriors 114, Pelicans 117)."}},{"@type":"Question","name":"Who is out for Warriors vs Pelicans?","acceptedAnswer":{"@type":"Answer","text":"Warriors: Gary Payton II, Kristaps Porzingis, Moses Moody, Jimmy Butler III. Pelicans: Karlo Matkovic, Bennedict Mathurin."}},{"@type":"Question","name":"How have Warriors and Pelicans matched up?","acceptedAnswer":{"@type":"Answer","text":"This season: Warriors 1, Pelicans 1. Last season: Warriors 2, Pelicans 1."}},{"@type":"Question","name":"When is Warriors vs Pelicans?","acceptedAnswer":{"@type":"Answer","text":"Monday, December 7, 8:00 PM ET at Smoothie King Center."}},{"@type":"Question","name":"Does Leo have a pick on Warriors vs Pelicans?","acceptedAnswer":{"@type":"Answer","text":"Leo Pick: Pelicans to win at +125 (Leo 59%, +14.2% vs market). Tracked in units, not a bet."}}]}]}</script>
@@ -62,7 +120,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Monday, December 7, 2026 &middot; 8:00 PM ET &middot; Smoothie King Center</p>
   <h1>Golden State Warriors vs New Orleans Pelicans: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 7, 5:48 PM ET &middot; 8 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 7, 5:48 PM ET &middot; 10 min read</p>
   
   <p class="moved">Leo&rsquo;s later read (6:48 PM ET) has the Warriors at 55%. Leo is graded on the read it published (5:48 PM ET): the Pelicans at 59%.</p>
 
@@ -118,6 +176,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Warriors vs Pelicans final score</h2><div class="card final">
     <p class="score">Golden State Warriors 120, New Orleans Pelicans 119</p>
     <p>The Warriors beat the Pelicans 120 to 119. Leo had the Pelicans and was wrong. Why it counts as a miss: injury input. Stephen Curry (Warriors) was counted as out but played 31 minutes, and DeAndre Jordan (Pelicans) sat without being on the injury report Leo read. With that corrected Leo moves 3.7 points toward the Warriors.</p>
@@ -125,6 +185,119 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <li>Leo&rsquo;s margin for the Pelicans was +3.0 and they finished -1, so Leo missed by 4.0 and the market spread by 1.5.</li>
       <li>Leo Pick Pelicans +125: <b class="no">lost</b>, -1.00 units. Price at tip +124.</li>
     </ul></div>
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h" style="border:0;padding:0;margin:5px 0 6px">Why Leo has Pelicans by 3 (59%)</h2>
+      <p class="case-sub">Every factor driving Leo&rsquo;s projection for Warriors at Pelicans, built from zero sportsbook inputs.</p>
+      <div class="case-cons agree"><b>All 3 Models Agree on Pelicans</b><span>Leo 59% &middot; Efficiency Pelicans 55% &middot; Elo Pelicans 54% &middot; Ensemble Pelicans 56%</span></div>
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Team Strength &amp; Rating Edge</b><span class="case-pill dog">+2.7 pts Warriors</span></div><p>Team strength: Warriors rates 2.7 pts better than Pelicans on results so far.</p></div><div class="case-item"><div class="case-it-top"><b>Injuries &amp; Rotation Impact</b><span class="case-pill fav">+2.7 pts Pelicans</span></div><p>Injuries: Warriors is missing more, 2.7 pts toward Pelicans.</p></div><div class="case-item"><div class="case-it-top"><b>Home-Court Edge</b><span class="case-pill fav">+1.6 pts Pelicans</span></div><p>Home court: worth 1.6 pts to Pelicans.</p></div><div class="case-item"><div class="case-it-top"><b>Key Model Driver</b><span class="case-pill fav">+1.1 pts Pelicans</span></div><p>Jet lag: timezone travel favors Pelicans by 1.1 pts.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Warriors Path)</div><ul><li><b>Recent form leans Warriors:</b> Warriors are <b>3-2</b> over their last 5 games while Pelicans are <b>2-3</b>.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Read:</b> Leo Pick: Pelicans to win at +125 (Leo 59%, +14.2% vs market). Tracked in units, not a bet.</div>
+  </section>
+  
+  <section class="h2h-card" id="h2h" aria-label="Warriors vs Pelicans head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; This Season &amp; Last Season</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/gs.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>Warriors</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>3 &ndash; 2</strong><span>Warriors lead 3-2 &middot; 5 games</span></div>
+        <div class="h2h-tm right"><span><b>Pelicans</b><small>Home</small></span><img src="https://a.espncdn.com/i/teamlogos/nba/500/no.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:60%"></i><i class="h" style="width:40%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Pelicans 115-94 (Nov 16)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>217.2 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 4-1 in last 5</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Across the last 5 meetings, Warriors and Pelicans averaged 217.2 combined points (below tonight&#39;s 234.5 total) with an average margin of 20.4 points. The home team has won 4 of the last 5 matchups.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Nov 16, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/no.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Pelicans</b> def. Warriors</td>
+    <td><span class="h2h-score-pill">115-94</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+21</td>
+    <td class="h2h-num">209</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 9, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/gs.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Warriors</b> def. Pelicans</td>
+    <td><span class="h2h-score-pill">138-87</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+51</td>
+    <td class="h2h-num">225</td>
+  </tr><tr>
+    <td class="h2h-dt">Feb 24, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/no.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Pelicans</b> def. Warriors</td>
+    <td><span class="h2h-score-pill">113-109</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+4</td>
+    <td class="h2h-num">222</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 29, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/gs.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Warriors</b> def. Pelicans</td>
+    <td><span class="h2h-score-pill">104-96</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+8</td>
+    <td class="h2h-num">200</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 16, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/gs.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Warriors</b> def. Pelicans</td>
+    <td><span class="h2h-score-pill">124-106</span></td>
+    <td class="h2h-loc hide-sm">Road win at Pelicans</td>
+    <td class="h2h-num hide-sm">+18</td>
+    <td class="h2h-num">230</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Warriors rest edge (5d vs 4d)</span></div>
+        <div class="two"><div class="restbox"><b>Golden State Warriors</b><p style="margin:4px 0 0;font-size:.86rem"><b>5 days rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: vs Jazz Dec 1, L 114-110 &middot; 1 in 7d. Next: vs Nuggets (Dec 10).</p></div><div class="restbox"><b>New Orleans Pelicans</b><p style="margin:4px 0 0;font-size:.86rem"><b>4 days rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: vs Lakers Dec 2, L 129-123 &middot; 2 in 7d. Next: at Nets (Dec 10).</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:24px 0 12px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
   <h2 id="numbers">Warriors vs Pelicans: Leo&rsquo;s numbers</h2>
   <div class="hdr">
     <div class="tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/gs.png" alt="" onerror="this.style.visibility='hidden'"><b>Golden State Warriors</b><span class="p">41%</span><span class="dim">Leo win chance</span></div>
@@ -139,8 +312,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   
   <p class="lede">Leo favors Pelicans (59%) at home vs Warriors by 3. Counterweight: Warriors rate 2.7 pts better than Pelicans, outweighed by other factors. Biggest injury swing: Stephen Curry (Warriors, out, abdomen), ~3.4 pts.</p><p class="lede2">Warriors (1-2 last 3): lost to the Jazz 114 to 110 at home; beat the Clippers 105 to 103 at home; lost to the Trail Blazers 116 to 94 on the road. Pelicans (1-2 last 3): lost to the Lakers 129 to 123 at home; beat the Kings 113 to 105 on the road; lost to the Trail Blazers 112 to 109 on the road. Last meeting (November 16): Pelicans 115-94 over Warriors at home.</p>
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/warriors/">Warriors team page</a> &middot; <a href="/nba/teams/pelicans/">Pelicans team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
-<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="box">Warriors vs Pelicans box score</h2><div class="card tbl"><table><thead><tr><th>Golden State Warriors</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>
     <tr><td>Brandin Podziemski <span class="st5">S</span></td><td>37</td><td><b>12</b></td><td>10</td><td>1</td><td>4-11</td><td>3-8</td><td>1-4</td><td>0</td></tr><tr><td>Stephen Curry <span class="st5">S</span> <span class="tag">Leo counted out: played</span></td><td>31</td><td><b>47</b></td><td>2</td><td>3</td><td>14-21</td><td>9-12</td><td>10-11</td><td>+12</td></tr><tr><td>Draymond Green <span class="st5">S</span></td><td>26</td><td><b>5</b></td><td>10</td><td>9</td><td>2-4</td><td>0-0</td><td>1-4</td><td>-1</td></tr><tr><td>Yaxel Lendeborg <span class="st5">S</span></td><td>26</td><td><b>8</b></td><td>9</td><td>4</td><td>3-13</td><td>0-1</td><td>2-4</td><td>+1</td></tr><tr><td>Georges Niang</td><td>25</td><td><b>2</b></td><td>4</td><td>0</td><td>1-7</td><td>0-5</td><td>0-0</td><td>+17</td></tr><tr><td>Gui Santos <span class="st5">S</span></td><td>22</td><td><b>13</b></td><td>8</td><td>1</td><td>3-9</td><td>2-4</td><td>5-6</td><td>-4</td></tr><tr><td>De&#39;Anthony Melton</td><td>22</td><td><b>6</b></td><td>5</td><td>3</td><td>3-9</td><td>0-2</td><td>0-0</td><td>-4</td></tr><tr><td>Charles Bassey</td><td>18</td><td><b>14</b></td><td>10</td><td>1</td><td>6-11</td><td>0-0</td><td>2-2</td><td>-3</td></tr><tr><td>Brandon Williams</td><td>15</td><td><b>13</b></td><td>1</td><td>1</td><td>4-7</td><td>0-1</td><td>5-6</td><td>-6</td></tr><tr><td>Will Richard</td><td>9</td><td><b>0</b></td><td>0</td><td>3</td><td>0-1</td><td>0-1</td><td>0-0</td><td>-4</td></tr><tr><td>Al Horford</td><td>7</td><td><b>0</b></td><td>3</td><td>0</td><td>0-4</td><td>0-1</td><td>0-0</td><td>-1</td></tr><tr><td>Graham Ike</td><td>2</td><td><b>0</b></td><td>1</td><td>0</td><td>0-1</td><td>0-0</td><td>0-0</td><td>-2</td></tr><tr class="dnp"><td>Malevy Leons</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>LJ Cryer</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>120</b></td><td colspan="6"></td></tr>
@@ -148,48 +319,76 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Zion Williamson <span class="st5">S</span></td><td>32</td><td><b>29</b></td><td>9</td><td>3</td><td>10-17</td><td>2-4</td><td>7-10</td><td>-5</td></tr><tr><td>Trey Murphy III <span class="st5">S</span></td><td>30</td><td><b>12</b></td><td>2</td><td>2</td><td>3-9</td><td>1-5</td><td>5-5</td><td>-6</td></tr><tr><td>Jalen Green</td><td>28</td><td><b>19</b></td><td>2</td><td>1</td><td>7-12</td><td>3-6</td><td>2-2</td><td>+4</td></tr><tr><td>Saddiq Bey</td><td>27</td><td><b>7</b></td><td>3</td><td>4</td><td>2-7</td><td>2-4</td><td>1-2</td><td>-3</td></tr><tr><td>Jeremiah Fears <span class="st5">S</span></td><td>25</td><td><b>14</b></td><td>4</td><td>3</td><td>5-13</td><td>2-5</td><td>2-2</td><td>-5</td></tr><tr><td>Jordan Poole</td><td>21</td><td><b>13</b></td><td>1</td><td>3</td><td>5-8</td><td>3-5</td><td>0-0</td><td>+7</td></tr><tr><td>Trendon Watford</td><td>18</td><td><b>3</b></td><td>5</td><td>2</td><td>1-4</td><td>0-1</td><td>1-1</td><td>+8</td></tr><tr><td>Herbert Jones <span class="st5">S</span></td><td>15</td><td><b>3</b></td><td>3</td><td>1</td><td>1-6</td><td>1-4</td><td>0-0</td><td>+4</td></tr><tr><td>Derik Queen</td><td>15</td><td><b>7</b></td><td>4</td><td>2</td><td>1-5</td><td>0-1</td><td>5-5</td><td>-1</td></tr><tr><td>Bryce McGowens</td><td>15</td><td><b>10</b></td><td>1</td><td>0</td><td>3-5</td><td>2-4</td><td>2-2</td><td>+3</td></tr><tr><td>Yves Missi <span class="st5">S</span></td><td>13</td><td><b>2</b></td><td>5</td><td>0</td><td>1-2</td><td>0-0</td><td>0-2</td><td>-11</td></tr><tr class="dnp"><td>DeAndre Jordan</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>119</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2 id="why">Why Leo has Pelicans by 3</h2>
-  <div class="card why">
-  <ol><li>Team strength: Warriors rates 2.7 pts better than Pelicans on results so far.</li><li>Injuries: Warriors is missing more, 2.7 pts toward Pelicans.</li><li>Home court: worth 1.6 pts to Pelicans.</li><li>Jet lag: timezone travel favors Pelicans by 1.1 pts.</li></ol>
-  </div>
-  <h2>Warriors vs Pelicans: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Pelicans</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>-2.7</b></td><td class="dim">Pelicans -3.5, Warriors -0.2</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Pelicans 4d, Warriors 4d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>+2.7</b></td><td class="dim">Pelicans 4.6, Warriors 18.4</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+3</b></td><td class="dim">Pelicans by 3</td></tr>
-  </table></div>
+  
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Warriors vs Pelicans margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Warriors vs Pelicans: margin breakdown</h2>
+      </div>
+      <span class="an-pill fav">Pelicans by 3.0</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo v3 model input from Pelicans&rsquo;s perspective (positive = helps Pelicans, negative = helps Warriors). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Pelicans</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>-2.7</b></td><td class="dim">Pelicans -3.5, Warriors -0.2 (injury &amp; 3PT-luck adjusted)</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>+2.7</b></td><td class="dim">Injured value: Pelicans 4.6, Warriors 18.4</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Pelicans 4d, Warriors 4d</td></tr>
+        <tr><td>Active lineup strength</td><td class="num"><b>+0.2</b></td><td class="dim">healthy rotation BPM & plus-minus</td></tr>
+        <tr><td>Offensive rebounding</td><td class="num"><b>+0.2</b></td><td class="dim">12-game ORB% differential</td></tr>
+        <tr><td>Free-throw pressure</td><td class="num"><b>-0.1</b></td><td class="dim">12-game FTR differential</td></tr>
+        <tr><td>4-day minutes workload</td><td class="num"><b>0.0</b></td><td class="dim">starter minutes fatigue</td></tr>
+        <tr><td>Travel & jet lag</td><td class="num"><b>+1.1</b></td><td class="dim">timezone shift differential</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+3</b></td><td class="dim">Pelicans by 3</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Team ratings (Warriors -2.7 pts), summing to a projected margin of Pelicans by 3.0 points.</div>
+    </div>
+  </section>
   <h2 id="models">Warriors vs Pelicans: Models</h2><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Warriors</th><th class="num">Pelicans</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">41%</td><td class="num">59%</td><td class="num">Pelicans by 3.0</td></tr><tr><th scope="row">Elo model</th><td class="num">46%</td><td class="num">54%</td><td class="num">Pelicans by 1.3</td></tr><tr><th scope="row">Efficiency model</th><td class="num">45%</td><td class="num">55%</td><td class="num">Pelicans by 1.7</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">44%</td><td class="num">56%</td><td class="num">Pelicans by 2.0</td></tr></tbody></table></div><p class="dim"><a href="/nba/results/#ensemble">Ensemble record</a> &middot; <a href="/nba/how-leo-works/">Methodology</a></p>
 
   <h2 id="injuries">Warriors vs Pelicans injuries</h2>
   <div class="two"><div><b>Golden State Warriors</b><ul class="inj"><li><b>Gary Payton II</b> <span class="tag">Out</span> <span class="dim">Knee</span> <span class="dim">&middot; counted, 14.7 min</span></li><li><b>Kristaps Porzingis</b> <span class="tag">Out</span> <span class="dim">Illness</span></li><li><b>Moses Moody</b> <span class="tag">Out</span> <span class="dim">Knee Surgery</span></li><li><b>Jimmy Butler III</b> <span class="tag">Out</span> <span class="dim">Knee Surgery</span></li></ul></div><div><b>New Orleans Pelicans</b><ul class="inj"><li><b>Karlo Matkovic</b> <span class="tag">Out</span> <span class="dim">Achilles Soreness</span> <span class="dim">&middot; counted, 13.5 min</span></li><li><b>Bennedict Mathurin</b> <span class="tag">Out</span> <span class="dim">Foot</span> <span class="dim">&middot; counted, 13.6 min</span></li><li><b>Julian Reese</b> <span class="tag">Day to day</span> <span class="dim">Knee</span></li></ul></div></div>
 
-  <h2 id="stats">Warriors vs Pelicans team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Warriors</th><th>Dec 7</th><th>Pelicans</th></tr></thead><tbody>
-    <tr><td><b>12-10</b></td><th>Record</th><td><b>7-17</b></td></tr>
-    <tr><td>3-8</td><th>Road / home</th><td>4-10</td></tr>
-    <tr><td>4-6</td><th>Last 10</th><td>3-7</td></tr>
-    <tr><td>W1</td><th>Streak</th><td>L2</td></tr>
-    <tr><td class="">111.3</td><th>Points scored</th><td class="lead">114.4</td></tr>
-    <tr><td class="lead">112.1</td><th>Points allowed</th><td class="">120.8</td></tr>
-    <tr><td class="lead">-0.8</td><th>Average margin</th><td class="">-6.4</td></tr>
-    <tr><td class="lead">110.0</td><th>Offensive rating<span>19th / 25th</span></th><td class="">109.0</td></tr>
-    <tr><td class="lead">110.4</td><th>Defensive rating<span>13th / 27th</span></th><td class="">115.6</td></tr>
-    <tr><td>101.4</td><th>Pace</th><td>104.7</td></tr>
-    
-    <tr><td class="">44.3%</td><th>Field goal %</th><td class="lead">45.0%</td></tr>
-    <tr><td class="lead">35.9%</td><th>Three point %</th><td class="">33.6%</td></tr>
-    <tr><td class="lead">15.0</td><th>Threes made / g</th><td class="">10.4</td></tr>
-    <tr><td class="">78.7%</td><th>Free throw %</th><td class="lead">80.0%</td></tr>
-    <tr><td class="lead">44.9</td><th>Rebounds / g</th><td class="">43.6</td></tr>
-    <tr><td class="lead">27.4</td><th>Assists / g</th><td class="">23.5</td></tr>
-    <tr><td class="">16.0</td><th>Turnovers / g</th><td class="lead">14.8</td></tr>
-    <tr><td>-0.6 <span class="dim">(19th)</span></td><th>Leo rating</th><td>-4.2 <span class="dim">(26th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Warriors offense (19th) faces the Pelicans defense (27th). Pelicans play faster by 3.3 possessions. <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Warriors vs Pelicans team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Warriors vs Pelicans team stats</h2>
+      </div>
+      <span class="an-pill dog">Edge: Warriors (+3.6 net)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill dog">Warriors +6.2 NetRtg</span></div><p>Warriors offense (110.0, 19th) faces Pelicans defense (115.6, 27th). Pelicans offense (109.0, 25th) faces Warriors defense (110.4, 13th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill fav">Avg 103.1 poss/g</span></div><p>Fast tempo (Over-friendly): Warriors play at 101.4 vs Pelicans at 104.7 (Pelicans push faster by 3.3). Combined scoring pace: 225.7 PPG vs 234.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill fav">Pelicans ball security</span></div><p>3PT%: Warriors 35.9% vs Pelicans 33.6%. Rebounds: Warriors 44.9 vs Pelicans 43.6/g. Turnovers: Warriors 16.0 vs Pelicans 14.8/g (Pelicans cleaner).</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Warriors</th><th>Through Dec 8</th><th>Pelicans</th></tr></thead><tbody>
+        <tr><td><b>12-10</b></td><th>Record</th><td><b>7-17</b></td></tr>
+        <tr><td>3-8</td><th>Road / home</th><td>4-10</td></tr>
+        <tr><td>4-6</td><th>Last 10</th><td>3-7</td></tr>
+        <tr><td>W1</td><th>Streak</th><td>L2</td></tr>
+        <tr><td class="">111.3</td><th>Points scored<span>scoring pace</span></th><td class="lead">114.4</td></tr>
+        <tr><td class="lead">112.1</td><th>Points allowed<span>lower = tougher defense</span></th><td class="">120.8</td></tr>
+        <tr><td class="lead">-0.8</td><th>Average margin<span>point differential / g</span></th><td class="">-6.4</td></tr>
+        <tr><td class="lead">110.0</td><th>Offensive rating<span>pts / 100 poss · 19th / 25th</span></th><td class="">109.0</td></tr>
+        <tr><td class="lead">110.4</td><th>Defensive rating<span>lower = better · 13th / 27th</span></th><td class="">115.6</td></tr>
+        <tr><td>101.4</td><th>Pace<span>possessions per 48 min</span></th><td>104.7</td></tr>
+        
+        <tr><td class="">44.3%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="lead">45.0%</td></tr>
+        <tr><td class="lead">35.9%</td><th>Three point %<span>perimeter variance</span></th><td class="">33.6%</td></tr>
+        <tr><td class="lead">15.0</td><th>Threes made / g<span>3PT volume</span></th><td class="">10.4</td></tr>
+        <tr><td class="">78.7%</td><th>Free throw %<span>late-game closing</span></th><td class="lead">80.0%</td></tr>
+        <tr><td class="lead">44.9</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">43.6</td></tr>
+        <tr><td class="lead">27.4</td><th>Assists / g<span>ball movement & AST props</span></th><td class="">23.5</td></tr>
+        <tr><td class="">16.0</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="lead">14.8</td></tr>
+        <tr><td>-0.6 <span class="dim">(19th)</span></td><th>Leo rating<span>overall net strength</span></th><td>-4.2 <span class="dim">(26th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Full-season ratings lean Warriors (+3.6), which signals caution before laying a heavy price on Pelicans without checking tonight&#39;s injury report. The Warriors offense (19th) faces the Pelicans defense (27th). Pelicans play faster by 3.3 possessions. <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Warriors and Pelicans form</h2>
   <div class="two"><div><b>Golden State Warriors</b><p><b>11-10</b> &middot; 110.9 scored, 111.8 allowed</p><ul class="last5"><li><span class="no">L</span> 110-114 vs Jazz <span class="dim">12-01</span></li><li><span class="ok">W</span> 105-103 vs Clippers <span class="dim">11-29</span></li><li><span class="no">L</span> 94-116 at Trail Blazers <span class="dim">11-27</span></li><li><span class="ok">W</span> 129-110 vs Kings <span class="dim">11-25</span></li><li><span class="ok">W</span> 88-87 vs Celtics <span class="dim">11-22</span></li></ul></div><div><b>New Orleans Pelicans</b><p><b>7-16</b> &middot; 114.2 scored, 120.8 allowed</p><ul class="last5"><li><span class="no">L</span> 123-129 vs Lakers <span class="dim">12-02</span></li><li><span class="ok">W</span> 113-105 at Kings <span class="dim">11-30</span></li><li><span class="no">L</span> 109-112 at Trail Blazers <span class="dim">11-29</span></li><li><span class="ok">W</span> 105-104 at Clippers <span class="dim">11-27</span></li><li><span class="no">L</span> 119-123 vs Suns <span class="dim">11-23</span></li></ul></div></div>
@@ -200,12 +399,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   </tbody></table></div></div><div><b>New Orleans Pelicans</b><div class="card tbl"><table><thead><tr><th>Player</th><th>GP</th><th>MIN</th><th>PTS</th><th>Last 5</th><th>REB</th><th>AST</th></tr></thead><tbody>
   <tr><td>Zion Williamson</td><td>20</td><td>33.2</td><td><b>22.5</b></td><td>24.8</td><td>5.8</td><td>3</td></tr><tr><td>Trey Murphy III</td><td>14</td><td>33.1</td><td><b>17.3</b></td><td>20.4</td><td>4.9</td><td>2.9</td></tr><tr><td>Dejounte Murray <span class="tag">Out</span></td><td>9</td><td>31.4</td><td><b>13.4</b></td><td>10</td><td>4.6</td><td>4.4</td></tr><tr><td>Jeremiah Fears</td><td>23</td><td>31.3</td><td><b>16.1</b></td><td>14</td><td>4.7</td><td>5.7</td></tr><tr><td>Saddiq Bey</td><td>23</td><td>30.4</td><td><b>15.4</b></td><td>13.4</td><td>4.6</td><td>2.6</td></tr><tr><td>Herbert Jones</td><td>21</td><td>25.5</td><td><b>6.4</b></td><td>6.4</td><td>3</td><td>1.8</td></tr><tr><td>Jordan Poole</td><td>17</td><td>22.4</td><td><b>12.9</b></td><td>16.6</td><td>1.7</td><td>2.8</td></tr><tr><td>Derik Queen</td><td>23</td><td>22</td><td><b>12.2</b></td><td>12.6</td><td>7.3</td><td>2</td></tr>
   </tbody></table></div></div></div>
-
-  <h2 id="h2h">Warriors vs Pelicans head to head</h2>
-  <p class="dim" style="margin:0 0 8px"><a href="/nba/matchups/pelicans-vs-warriors/">Warriors vs Pelicans history &rarr;</a></p>
-  <div class="two"><div><b>This season</b><p><b>Split 1-1</b> this season</p><ul class="last5"><li><span class="dim">Nov 9, 2026</span> Warriors beat the Pelicans 138-87 at home</li><li><span class="dim">Nov 16, 2026</span> Pelicans beat the Warriors 115-94 at home</li></ul></div><div><b>Last season</b><p><b>Warriors 2-1</b> last season</p><ul class="last5"><li><span class="dim">Nov 16, 2025</span> Warriors beat the Pelicans 124-106 on the road</li><li><span class="dim">Nov 29, 2025</span> Warriors beat the Pelicans 104-96 at home</li><li><span class="dim">Feb 24, 2026</span> Pelicans beat the Warriors 113-109 at home</li></ul></div></div>
-  <h2 id="rest">Warriors and Pelicans rest</h2>
-  <div class="two"><div><b>Golden State Warriors</b><p><b>5 days rest.</b></p><p class="dim">Prev: vs Jazz Dec 1, L 114-110 &middot; 1 in 7d. Next: vs Nuggets (Dec 10).</p></div><div><b>New Orleans Pelicans</b><p><b>4 days rest.</b></p><p class="dim">Prev: vs Lakers Dec 2, L 129-123 &middot; 2 in 7d. Next: at Nets (Dec 10).</p></div></div>
 
   
 

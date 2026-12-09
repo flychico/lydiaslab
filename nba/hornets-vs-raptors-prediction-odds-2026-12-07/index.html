@@ -49,10 +49,68 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .final p{margin:0 0 8px;line-height:1.55}
 .final ul{margin:0;padding-left:18px;line-height:1.6;font-size:.9rem}
 .cmp td{text-align:center;width:28%;white-space:nowrap}.cmp th{text-align:center}.cmp tbody th{font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text)}.cmp tbody th span{display:block;font-weight:400;font-size:.68rem;color:var(--text-dim)}.cmp td.lead{font-weight:800}
-.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:26px 0 6px;box-shadow:var(--shadow-sm)}
-.nfl-signup p{margin:4px 0 0;color:var(--text-dim);font-size:.86rem}
-.nfl-signup form{display:flex;gap:8px}.nfl-signup input[type=email]{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
-.mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}
+.nfl-signup{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;background:#1A2535;color:#F5F0E8;border:1px solid #1A2535;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:26px 0 8px;box-shadow:0 10px 26px rgba(26,37,53,.14)}
+.nfl-signup b{color:#fff;font-size:1.05rem;display:block}
+.nfl-signup p{margin:4px 0 0;color:rgba(245,240,232,.84);font-size:.86rem}
+.nfl-signup form{display:flex;gap:8px;flex-wrap:wrap}.nfl-signup input[type=email]{flex:1 1 170px;min-width:0;padding:10px 13px;border:0;border-radius:10px;background:#fff;color:#1A2535}
+.nfl-signup .btn,.nfl-signup button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer;white-space:nowrap}
+.nfl-signup .signup-terms{grid-column:1 / -1;color:rgba(245,240,232,.78)!important;margin-top:2px!important}
+.nfl-signup .signup-terms a{color:#E4C878!important;text-decoration:underline}
+.an-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.09);margin:24px 0 10px}
+.an-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:15px 18px 14px;border-top:4px solid #C9A84C}
+.an-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.an-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.28rem,3.4vw,1.58rem);line-height:1.18;color:#fff;font-weight:600}
+.an-pill{font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.an-pill.fav{background:#C9A84C;color:#141D29}
+.an-pill.dog{background:rgba(248,113,113,.2);color:#FECACA;border:1px solid rgba(248,113,113,.45)}
+.an-pill.even{background:rgba(245,240,232,.14);color:#F5F0E8;border:1px solid rgba(245,240,232,.28)}
+.an-body{padding:16px 18px 18px}
+.an-purpose{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.87rem;line-height:1.52;color:#1A2535}
+.an-purpose b{color:#1A2535}
+.an-lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.an-lens{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+.an-lt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.an-lt b{font-size:.84rem;color:var(--text)}
+.an-lens p{margin:0;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
+.an-verdict b{color:#E8CF86}
+@media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+.case-card{background:var(--bg-card);border:1px solid var(--border);border-top:4px solid #C9A84C;border-radius:18px;padding:20px 20px 18px;margin:20px 0 12px;box-shadow:0 8px 24px rgba(26,37,53,.09)}
+.case-eye{margin:0;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816}
+.case-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.38rem,3.6vw,1.72rem);line-height:1.2;color:var(--text)}
+.case-sub{margin:0 0 12px;color:var(--text-dim);font-size:.9rem;line-height:1.5}
+.case-cons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;font-size:.82rem;margin:0 0 14px}
+.case-cons.agree{background:#E8F5EE;border:1px solid #2F6E4A;color:#144229}
+.case-cons.split{background:#FBF5E4;border:1px solid #C9A84C;color:#4A3E24}
+.case-cons b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:.73rem}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.case-grid{grid-template-columns:1fr}}
+.case-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.case-it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.case-it-top b{font-size:.88rem;color:var(--text)}
+.case-pill{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.case-pill.fav{background:#1A2535;color:#E8CF86}
+.case-pill.dog{background:rgba(180,35,24,.12);color:#9B1C1C;border:1px solid rgba(180,35,24,.28)}
+.case-pill.even{background:var(--bg-card);color:var(--text-dim);border:1px solid var(--border)}
+.case-item p{margin:0;font-size:.86rem;line-height:1.52;color:var(--text-dim)}
+.case-risk{margin-top:14px;padding:13px 15px;border-radius:13px;background:#FDF7ED;border:1px solid #E7D8AC;border-left:4px solid #B45309}
+.case-risk-h{font-size:.73rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#92400E;margin-bottom:6px}
+.case-risk ul{margin:0;padding-left:18px;font-size:.86rem;line-height:1.55;color:#4A3E24}
+.case-risk li+li{margin-top:4px}
+.case-verdict{margin-top:12px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.85rem;line-height:1.5}
+.case-verdict b{color:#E8CF86}
+.sc-col{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:12px 14px}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.sc-tm{display:flex;align-items:center;gap:8px;font-size:.96rem}
+.sc-tm img{width:26px;height:26px;object-fit:contain}
+.sc-pts{font-size:1.35rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+.sc-pts small{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--text-dim)}
+.sc-eq{font-size:.74rem;font-weight:700;color:#8A6816;margin-bottom:8px}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.sc-tbl td{padding:5px 2px;border-top:1px solid var(--border);color:var(--text-dim)}
+.sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
+.sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
+.mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}.mdl tr.shd td,.mdl tr.shd th{color:var(--text-dim);border-top:1px dashed var(--border)}.shd-tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;margin-left:5px;vertical-align:middle}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/#article","headline":"Hornets vs Raptors Prediction, Spread and Odds, Dec 7, 2026","description":"Leo gives the Toronto Raptors a 60% chance against the Charlotte Hornets. Leo's spread TOR -4, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/#event"},"dateModified":"2026-12-07T22:48:19.016Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/#event","name":"Charlotte Hornets at Toronto Raptors","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/","homeTeam":{"@type":"SportsTeam","name":"Toronto Raptors"},"awayTeam":{"@type":"SportsTeam","name":"Charlotte Hornets"},"competitor":[{"@type":"SportsTeam","name":"Charlotte Hornets"},{"@type":"SportsTeam","name":"Toronto Raptors"}],"startDate":"2026-12-08T00:30:00Z","location":{"@type":"Place","name":"Scotiabank Arena"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"Charlotte Hornets at Toronto Raptors","item":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/hornets-vs-raptors/#faq","mainEntity":[{"@type":"Question","name":"Who won Hornets vs Raptors?","acceptedAnswer":{"@type":"Answer","text":"Raptors won 117-111 on Monday, December 7 (pregame Leo: Raptors 60%)."}},{"@type":"Question","name":"What is the Hornets vs Raptors spread?","acceptedAnswer":{"@type":"Answer","text":"Market line: Raptors -5.5. Leo fair line: Raptors -4."}},{"@type":"Question","name":"What is the Hornets vs Raptors over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 207.5. Leo projects 214 (Hornets 105, Raptors 109)."}},{"@type":"Question","name":"Who is out for Hornets vs Raptors?","acceptedAnswer":{"@type":"Answer","text":"Hornets: Kon Knueppel. Raptors: RJ Barrett, Trayce Jackson-Davis, Kawhi Leonard."}},{"@type":"Question","name":"How have Hornets and Raptors matched up?","acceptedAnswer":{"@type":"Answer","text":"Last season: Hornets 2, Raptors 2."}},{"@type":"Question","name":"When is Hornets vs Raptors?","acceptedAnswer":{"@type":"Answer","text":"Monday, December 7, 7:30 PM ET at Scotiabank Arena."}}]}]}</script>
@@ -62,7 +120,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Monday, December 7, 2026 &middot; 7:30 PM ET &middot; Scotiabank Arena</p>
   <h1>Charlotte Hornets vs Toronto Raptors: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 7, 5:48 PM ET &middot; 7 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 7, 5:48 PM ET &middot; 9 min read</p>
   
   
 
@@ -118,6 +176,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Hornets vs Raptors final score</h2><div class="card final">
     <p class="score">Charlotte Hornets 111, Toronto Raptors 117</p>
     <p>The Raptors beat the Hornets 117 to 111. Leo had the Raptors and was right. Not a miss: Leo&#39;s margin was within 10 points of the result.</p>
@@ -125,6 +185,112 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <li>Leo&rsquo;s margin for the Raptors was +3.6 and they finished +6, so Leo missed by 2.4 and the market spread by 0.5.</li>
       
     </ul></div>
+  
+  <section class="case-card" id="why" aria-label="Why Leo made this decision">
+    <div class="case-head">
+      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <h2 class="case-h" style="border:0;padding:0;margin:5px 0 6px">Why Leo has Raptors by 4 (60%)</h2>
+      <p class="case-sub">Every factor driving Leo&rsquo;s projection for Hornets at Raptors, built from zero sportsbook inputs.</p>
+      <div class="case-cons agree"><b>All 3 Models Agree on Raptors</b><span>Leo 60% &middot; Efficiency Raptors 54% &middot; Elo Raptors 54% &middot; Ensemble Raptors 56%</span></div>
+    </div>
+    <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Team Strength &amp; Rating Edge</b><span class="case-pill fav">+3.0 pts Raptors</span></div><p>Team strength: Raptors rates 3.0 pts better than Hornets on results so far.</p></div><div class="case-item"><div class="case-it-top"><b>Key Model Driver</b><span class="case-pill fav">+3.0 pts Raptors</span></div><p>Active rotation: Raptors&#39;s healthy lineup grades 3.0 pts stronger on BPM/plus-minus.</p></div><div class="case-item"><div class="case-it-top"><b>Injuries &amp; Rotation Impact</b><span class="case-pill dog">+2.6 pts Hornets</span></div><p>Injuries: Raptors is missing more, 2.6 pts toward Hornets.</p></div><div class="case-item"><div class="case-it-top"><b>Home-Court Edge</b><span class="case-pill fav">+1.6 pts Raptors</span></div><p>Home court: worth 1.6 pts to Raptors.</p></div></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Hornets Path)</div><ul><li><b>Injury / swing alert:</b> Coby White (Hornets, day to day) is counted at 37%. If he sits, Leo&#39;s number moves 1.2 toward Raptors; if he plays, 0.7 toward Hornets.</li></ul></div>
+    <div class="case-verdict"><b>Bottom-Line Read:</b> Leo projects Raptors by 4 (60% win chance).</div>
+  </section>
+  
+  <section class="h2h-card" id="h2h" aria-label="Hornets vs Raptors head to head">
+    <div class="h2h-banner">
+      <div class="h2h-eye">Head-to-Head Series History &middot; This Season &amp; Last Season</div>
+      <div class="h2h-score-row">
+        <div class="h2h-tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>Hornets</b><small>Away</small></span></div>
+        <div class="h2h-tally"><strong>2 &ndash; 2</strong><span>Series tied 2-2 &middot; 4 games</span></div>
+        <div class="h2h-tm right"><span><b>Raptors</b><small>Home</small></span><img src="https://a.espncdn.com/i/teamlogos/nba/500/tor.png" alt="" width="44" height="44" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      <div class="h2h-bar" aria-hidden="true"><i class="a" style="width:50%"></i><i class="h" style="width:50%"></i></div>
+    </div>
+    <div class="h2h-body">
+      <div class="h2h-kpis">
+        <div class="h2h-kpi"><span>Last Meeting</span><b>Raptors 97-96 (Jan 7)</b></div>
+        <div class="h2h-kpi"><span>Avg Combined Score</span><b>209.3 PPG</b></div>
+        <div class="h2h-kpi"><span>Series Trend</span><b>Home 2-2 in last 4</b></div>
+      </div>
+      <p class="h2h-take"><b>What the series shows:</b> Across the last 4 meetings, Hornets and Raptors averaged 209.3 combined points (in line with tonight&#39;s 207.5 total) with an average margin of 8.8 points.</p>
+      <div class="h2h-tw"><table class="h2h-tbl">
+        <thead><tr><th>Date</th><th>Result</th><th>Score</th><th class="hide-sm">Site</th><th class="h2h-num hide-sm">Margin</th><th class="h2h-num">Total</th></tr></thead>
+        <tbody><tr>
+    <td class="h2h-dt">Jan 7, 2026</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/tor.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Raptors</b> def. Hornets</td>
+    <td><span class="h2h-score-pill">97-96</span></td>
+    <td class="h2h-loc hide-sm">Road win at Hornets</td>
+    <td class="h2h-num hide-sm">+1</td>
+    <td class="h2h-num">193</td>
+  </tr><tr>
+    <td class="h2h-dt">Dec 5, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Hornets</b> def. Raptors</td>
+    <td><span class="h2h-score-pill">111-86</span></td>
+    <td class="h2h-loc hide-sm">Road win at Raptors</td>
+    <td class="h2h-num hide-sm">+25</td>
+    <td class="h2h-num">197</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 29, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Hornets</b> def. Raptors</td>
+    <td><span class="h2h-score-pill">118-111</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+7</td>
+    <td class="h2h-num">229</td>
+  </tr><tr>
+    <td class="h2h-dt">Nov 17, 2025</td>
+    <td class="h2h-res"><img src="https://a.espncdn.com/i/teamlogos/nba/500/tor.png" alt="" width="20" height="20" loading="lazy" onerror="this.style.display='none'"><b>Raptors</b> def. Hornets</td>
+    <td><span class="h2h-score-pill">110-108</span></td>
+    <td class="h2h-loc hide-sm">Home win</td>
+    <td class="h2h-num hide-sm">+2</td>
+    <td class="h2h-num">218</td>
+  </tr></tbody>
+      </table></div>
+      <div class="h2h-rest-wrap" id="rest">
+        <div class="h2h-rest-hdr"><b>Rest &amp; Schedule Context</b><span class="h2h-rest-pill">Even rest (4d each)</span></div>
+        <div class="two"><div class="restbox"><b>Charlotte Hornets</b><p style="margin:4px 0 0;font-size:.86rem"><b>4 days rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: at Celtics Dec 2, L 105-99 &middot; 2 in 7d. Next: vs Knicks (Dec 10).</p></div><div class="restbox"><b>Toronto Raptors</b><p style="margin:4px 0 0;font-size:.86rem"><b>4 days rest.</b></p><p class="dim" style="margin:3px 0 0;font-size:.82rem">Prev: at Spurs Dec 2, L 120-109 &middot; 2 in 7d. Next: at Bucks (Dec 10).</p></div></div>
+      </div>
+    </div>
+  </section>
+  <style>
+  .h2h-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(26,37,53,.10);margin:24px 0 12px}
+  .h2h-banner{background:#1A2535;color:#F5F0E8;padding:16px 20px 14px;border-top:4px solid #C9A84C}
+  .h2h-eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;text-align:center;margin-bottom:10px}
+  .h2h-score-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+  .h2h-tm{display:flex;align-items:center;gap:10px}
+  .h2h-tm.right{justify-content:flex-end;text-align:right}
+  .h2h-tm img{width:44px;height:44px;object-fit:contain;background:#F5F0E8;border-radius:50%;padding:5px;flex:none}
+  .h2h-tm b{display:block;font-size:1.05rem;color:#fff;line-height:1.15}
+  .h2h-tm small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(245,240,232,.66)}
+  .h2h-tally{text-align:center}
+  .h2h-tally strong{display:block;font-family:"EB Garamond",Georgia,serif;font-size:2.05rem;line-height:1;color:#E8CF86;font-weight:700}
+  .h2h-tally span{display:block;font-size:.76rem;color:rgba(245,240,232,.82);margin-top:4px;font-weight:600}
+  .h2h-bar{display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(245,240,232,.14);margin-top:12px}
+  .h2h-bar .a{background:#C9A84C;display:block;height:100%}.h2h-bar .h{background:#6C8EAD;display:block;height:100%}
+  .h2h-body{padding:16px 18px 18px}
+  .h2h-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  .h2h-kpi{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:9px 12px;text-align:center}
+  .h2h-kpi span{display:block;font-size:.63rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+  .h2h-kpi b{display:block;font-size:.9rem;color:var(--text);margin-top:3px;line-height:1.25}
+  .h2h-take{margin:0 0 12px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.9rem;line-height:1.5;color:#1A2535}
+  .h2h-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .h2h-tbl{width:100%;border-collapse:collapse;font-size:.86rem}
+  .h2h-tbl th{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--border);white-space:nowrap}
+  .h2h-tbl td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .h2h-tbl tbody tr:last-child td{border-bottom:0}
+  .h2h-dt{color:var(--text-dim);white-space:nowrap;font-size:.82rem}
+  .h2h-res{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .h2h-res img{width:20px;height:20px;object-fit:contain;flex:none}
+  .h2h-score-pill{display:inline-block;background:#1A2535;color:#F5F0E8;font-weight:800;font-size:.8rem;padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h2h-loc{color:var(--text-dim);font-size:.82rem;white-space:nowrap}
+  .h2h-num{text-align:right!important;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+  .h2h-rest-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .h2h-rest-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:.9rem}
+  .h2h-rest-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text)}
+  .restbox{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  @media(max-width:620px){.h2h-score-row{grid-template-columns:1fr;gap:8px;text-align:center}.h2h-tm,.h2h-tm.right{justify-content:center;text-align:center}.h2h-kpis{grid-template-columns:1fr}.h2h-tbl .hide-sm{display:none}}
+  </style>
   <h2 id="numbers">Hornets vs Raptors: Leo&rsquo;s numbers</h2>
   <div class="hdr">
     <div class="tm"><img src="https://a.espncdn.com/i/teamlogos/nba/500/cha.png" alt="" onerror="this.style.visibility='hidden'"><b>Charlotte Hornets</b><span class="p">40%</span><span class="dim">Leo win chance</span></div>
@@ -139,8 +305,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   
   <p class="lede">Leo favors Raptors (60%) at home vs Hornets by 4. Key driver: Raptors rate 3.0 pts better than Hornets. Biggest injury swing: Kawhi Leonard (Raptors, out, knee inflammation), ~1.9 pts.</p><p class="lede2">Hornets (1-2 last 3): lost to the Celtics 105 to 99 on the road; beat the Wizards 115 to 103 at home; lost to the Nets 118 to 116 at home. Raptors (1-2 last 3): lost to the Spurs 120 to 109 on the road; lost to the Rockets 119 to 114 on the road; beat the Nuggets 118 to 105 at home. First meeting between Hornets and Raptors this season.</p>
   <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/hornets/">Hornets team page</a> &middot; <a href="/nba/teams/raptors/">Raptors team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to head</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
-<style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="box">Hornets vs Raptors box score</h2><div class="card tbl"><table><thead><tr><th>Charlotte Hornets</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>FG</th><th>3PT</th><th>FT</th><th>+/-</th></tr></thead><tbody>
     <tr><td>Naz Reid <span class="st5">S</span></td><td>40</td><td><b>24</b></td><td>14</td><td>1</td><td>8-18</td><td>3-4</td><td>5-7</td><td>+9</td></tr><tr><td>Grayson Allen <span class="st5">S</span></td><td>35</td><td><b>13</b></td><td>4</td><td>3</td><td>3-8</td><td>2-4</td><td>5-7</td><td>+2</td></tr><tr><td>Moussa Diabate <span class="st5">S</span></td><td>31</td><td><b>19</b></td><td>11</td><td>2</td><td>5-10</td><td>0-0</td><td>9-12</td><td>+6</td></tr><tr><td>Coby White <span class="st5">S</span> <span class="tag">Leo counted day to day: played</span></td><td>31</td><td><b>20</b></td><td>2</td><td>3</td><td>8-22</td><td>4-9</td><td>0-0</td><td>+3</td></tr><tr><td>Brandon Miller <span class="st5">S</span></td><td>29</td><td><b>18</b></td><td>4</td><td>2</td><td>5-12</td><td>2-7</td><td>6-6</td><td>0</td></tr><tr><td>Grant Williams</td><td>19</td><td><b>0</b></td><td>4</td><td>1</td><td>0-5</td><td>0-4</td><td>0-0</td><td>-12</td></tr><tr><td>Dennis Schroder</td><td>16</td><td><b>8</b></td><td>2</td><td>1</td><td>2-6</td><td>1-2</td><td>3-4</td><td>-9</td></tr><tr><td>Sion James</td><td>13</td><td><b>4</b></td><td>2</td><td>0</td><td>2-3</td><td>0-0</td><td>0-0</td><td>-11</td></tr><tr><td>Ryan Kalkbrenner</td><td>11</td><td><b>0</b></td><td>2</td><td>2</td><td>0-1</td><td>0-0</td><td>0-0</td><td>+1</td></tr><tr><td>Christian Anderson</td><td>9</td><td><b>3</b></td><td>0</td><td>0</td><td>1-3</td><td>1-2</td><td>0-0</td><td>-10</td></tr><tr><td>Tidjane Salaun</td><td>5</td><td><b>2</b></td><td>2</td><td>0</td><td>0-0</td><td>0-0</td><td>2-2</td><td>-9</td></tr><tr class="dnp"><td>Royce O&#39;Neale</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>111</b></td><td colspan="6"></td></tr>
@@ -148,48 +312,76 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <tr><td>Scottie Barnes <span class="st5">S</span></td><td>39</td><td><b>54</b></td><td>7</td><td>7</td><td>23-38</td><td>1-3</td><td>7-10</td><td>+22</td></tr><tr><td>Jakob Poeltl <span class="st5">S</span></td><td>34</td><td><b>18</b></td><td>10</td><td>2</td><td>8-11</td><td>0-0</td><td>2-3</td><td>-7</td></tr><tr><td>Immanuel Quickley <span class="st5">S</span></td><td>32</td><td><b>8</b></td><td>4</td><td>10</td><td>3-13</td><td>1-7</td><td>1-1</td><td>-8</td></tr><tr><td>Ja&#39;Kobe Walter <span class="st5">S</span></td><td>30</td><td><b>5</b></td><td>4</td><td>1</td><td>1-4</td><td>1-2</td><td>2-2</td><td>-5</td></tr><tr><td>Jamal Shead</td><td>26</td><td><b>3</b></td><td>3</td><td>8</td><td>0-2</td><td>0-2</td><td>3-4</td><td>+14</td></tr><tr><td>Jamison Battle</td><td>25</td><td><b>14</b></td><td>5</td><td>2</td><td>5-7</td><td>3-4</td><td>1-1</td><td>+7</td></tr><tr><td>Allen Graves <span class="st5">S</span></td><td>20</td><td><b>0</b></td><td>4</td><td>0</td><td>0-2</td><td>0-2</td><td>0-0</td><td>-3</td></tr><tr><td>Alijah Martin</td><td>19</td><td><b>9</b></td><td>1</td><td>1</td><td>3-5</td><td>0-1</td><td>3-4</td><td>+10</td></tr><tr><td>Collin Murray-Boyles</td><td>14</td><td><b>6</b></td><td>4</td><td>2</td><td>2-5</td><td>1-2</td><td>1-2</td><td>0</td></tr><tr class="dnp"><td>Kyle Anderson</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Nate Bittle</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Malachi Smith</td><td colspan="8" class="dim">Did not play</td></tr><tr class="dnp"><td>Jaden Bradley</td><td colspan="8" class="dim">Did not play</td></tr>
     <tr class="tot"><td>Team</td><td></td><td><b>117</b></td><td colspan="6"></td></tr>
     </tbody></table></div>
-  <h2 id="why">Why Leo has Raptors by 4</h2>
-  <div class="card why">
-  <ol><li>Team strength: Raptors rates 3.0 pts better than Hornets on results so far.</li><li>Active rotation: Raptors&#39;s healthy lineup grades 3.0 pts stronger on BPM/plus-minus.</li><li>Injuries: Raptors is missing more, 2.6 pts toward Hornets.</li><li>Home court: worth 1.6 pts to Raptors.</li><li>Jet lag: timezone travel favors Hornets by 0.6 pts.</li><li>Offensive glass: rebounding rate favors Hornets by 0.5 pts.</li></ol>
-  <p class="dim"><b>Swing factor:</b> Coby White (Hornets, day to day) is counted at 37%. If he sits, Leo&#39;s number moves 1.2 toward Raptors; if he plays, 0.7 toward Hornets.</p></div>
-  <h2>Hornets vs Raptors: margin breakdown</h2>
-  <div class="card tbl"><table>
-    <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Raptors</td></tr>
-    <tr><td>Team ratings</td><td class="num"><b>+3.0</b></td><td class="dim">Raptors +2.1, Hornets -1.7</td></tr>
-    <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
-    <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Raptors 4d, Hornets 4d</td></tr>
-    <tr><td>Missing players</td><td class="num"><b>-2.6</b></td><td class="dim">Raptors 16.4, Hornets 3.5</td></tr>
-    <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+3.6</b></td><td class="dim">Raptors by 3.6</td></tr>
-  </table></div>
+  
+  
+  <section class="an-card" id="margin-breakdown" aria-label="Hornets vs Raptors margin breakdown">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Exact Model Math (Side &amp; Spread)</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Hornets vs Raptors: margin breakdown</h2>
+      </div>
+      <span class="an-pill fav">Raptors by 3.6</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo v3 model input from Raptors&rsquo;s perspective (positive = helps Raptors, negative = helps Hornets). Zero sportsbook lines enter this calculation.</p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <tr><td>Home court</td><td class="num"><b>+1.6</b></td><td class="dim">Raptors</td></tr>
+        <tr><td>Team ratings</td><td class="num"><b>+3.0</b></td><td class="dim">Raptors +2.1, Hornets -1.7 (injury &amp; 3PT-luck adjusted)</td></tr>
+        <tr><td>Missing players</td><td class="num"><b>-2.6</b></td><td class="dim">Injured value: Raptors 16.4, Hornets 3.5</td></tr>
+        <tr><td>Back to back</td><td class="num"><b>0.0</b></td><td class="dim">None</td></tr>
+        <tr><td>Rest</td><td class="num"><b>0.0</b></td><td class="dim">Raptors 4d, Hornets 4d</td></tr>
+        <tr><td>Active lineup strength</td><td class="num"><b>+3.0</b></td><td class="dim">healthy rotation BPM & plus-minus</td></tr>
+        <tr><td>Offensive rebounding</td><td class="num"><b>-0.5</b></td><td class="dim">12-game ORB% differential</td></tr>
+        <tr><td>Free-throw pressure</td><td class="num"><b>-0.3</b></td><td class="dim">12-game FTR differential</td></tr>
+        <tr><td>4-day minutes workload</td><td class="num"><b>0.0</b></td><td class="dim">starter minutes fatigue</td></tr>
+        <tr><td>Travel & jet lag</td><td class="num"><b>-0.6</b></td><td class="dim">timezone shift differential</td></tr>
+        <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>+3.6</b></td><td class="dim">Raptors by 3.6</td></tr>
+      </table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is Team ratings (Raptors +3.0 pts), summing to a projected margin of Raptors by 3.6 points.</div>
+    </div>
+  </section>
   <h2 id="models">Hornets vs Raptors: Models</h2><div class="card tbl"><table class="mdl"><thead><tr><th>Model</th><th class="num">Hornets</th><th class="num">Raptors</th><th class="num">Margin</th></tr></thead><tbody><tr class="lead"><th scope="row">Leo (single)</th><td class="num">40%</td><td class="num">60%</td><td class="num">Raptors by 3.6</td></tr><tr><th scope="row">Elo model</th><td class="num">46%</td><td class="num">54%</td><td class="num">Raptors by 1.2</td></tr><tr><th scope="row">Efficiency model</th><td class="num">46%</td><td class="num">54%</td><td class="num">Raptors by 1.3</td></tr><tr class="ens"><th scope="row">Ensemble (average of the three)</th><td class="num">44%</td><td class="num">56%</td><td class="num">Raptors by 2.0</td></tr></tbody></table></div><p class="dim"><a href="/nba/results/#ensemble">Ensemble record</a> &middot; <a href="/nba/how-leo-works/">Methodology</a></p>
 
   <h2 id="injuries">Hornets vs Raptors injuries</h2>
   <div class="two"><div><b>Charlotte Hornets</b><ul class="inj"><li><b>Kon Knueppel</b> <span class="tag">Out</span> <span class="dim">Hamstring Strain</span></li></ul></div><div><b>Toronto Raptors</b><ul class="inj"><li><b>RJ Barrett</b> <span class="tag">Out</span> <span class="dim">Hamstring</span> <span class="dim">&middot; counted, 35.3 min</span></li><li><b>Trayce Jackson-Davis</b> <span class="tag">Out</span> <span class="dim">Ankle Sprain</span></li><li><b>Kawhi Leonard</b> <span class="tag">Out</span> <span class="dim">Knee Inflammation</span> <span class="dim">&middot; counted, 26 min</span></li></ul></div></div>
 
-  <h2 id="stats">Hornets vs Raptors team stats</h2>
-  <div class="card tbl"><table class="cmp">
-    <thead><tr><th>Hornets</th><th>Dec 7</th><th>Raptors</th></tr></thead><tbody>
-    <tr><td><b>5-16</b></td><th>Record</th><td><b>9-13</b></td></tr>
-    <tr><td>1-9</td><th>Road / home</th><td>5-7</td></tr>
-    <tr><td>1-9</td><th>Last 10</th><td>4-6</td></tr>
-    <tr><td>L2</td><th>Streak</th><td>W1</td></tr>
-    <tr><td class="">102.7</td><th>Points scored</th><td class="lead">112.6</td></tr>
-    <tr><td class="lead">110.7</td><th>Points allowed</th><td class="">111.5</td></tr>
-    <tr><td class="">-8.0</td><th>Average margin</th><td class="lead">+1.1</td></tr>
-    <tr><td class="">104.1</td><th>Offensive rating<span>29th / 9th</span></th><td class="lead">112.1</td></tr>
-    <tr><td class="">113.8</td><th>Defensive rating<span>23rd / 18th</span></th><td class="lead">112.1</td></tr>
-    <tr><td>97.9</td><th>Pace</th><td>100.0</td></tr>
-    
-    <tr><td class="">41.0%</td><th>Field goal %</th><td class="lead">46.7%</td></tr>
-    <tr><td class="">32.1%</td><th>Three point %</th><td class="lead">34.2%</td></tr>
-    <tr><td class="lead">14.0</td><th>Threes made / g</th><td class="">11.4</td></tr>
-    <tr><td class="lead">81.9%</td><th>Free throw %</th><td class="">72.6%</td></tr>
-    <tr><td class="lead">46.0</td><th>Rebounds / g</th><td class="">40.7</td></tr>
-    <tr><td class="">22.2</td><th>Assists / g</th><td class="lead">28.2</td></tr>
-    <tr><td class="">16.5</td><th>Turnovers / g</th><td class="lead">13.0</td></tr>
-    <tr><td>-1.3 <span class="dim">(22nd)</span></td><th>Leo rating</th><td>+0.9 <span class="dim">(14th)</span></td></tr>
-  </tbody></table></div>
-  <p class="dim">The Hornets offense (29th) faces the Raptors defense (18th). Raptors play faster by 2.1 possessions. <a href="/nba/stats/">Team stats</a></p>
+  
+  <section class="an-card" id="stats" aria-label="Hornets vs Raptors team stats analysis">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">Decision Guide &middot; Efficiency, Pace, Shooting &amp; Turnovers</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Hornets vs Raptors team stats</h2>
+      </div>
+      <span class="an-pill fav">Edge: Raptors (+2.2 net)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill fav">Raptors +9.7 NetRtg</span></div><p>Hornets offense (104.1, 29th) faces Raptors defense (112.1, 18th). Raptors offense (112.1, 9th) faces Hornets defense (113.8, 23rd).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 99.0 poss/g</span></div><p>Mid-tempo game: Hornets play at 97.9 vs Raptors at 100.0 (Raptors push faster by 2.1). Combined scoring pace: 215.3 PPG vs 207.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill dog">Hornets +5.2 REB</span></div><p>3PT%: Hornets 32.1% vs Raptors 34.2%. Rebounds: Hornets 46.0 vs Raptors 40.7/g (Hornets glass edge). Turnovers: Hornets 16.5 vs Raptors 13.0/g (Raptors cleaner).</p></div></div>
+      <div class="card tbl" style="box-shadow:none"><table class="cmp">
+        <thead><tr><th>Hornets</th><th>Through Dec 8</th><th>Raptors</th></tr></thead><tbody>
+        <tr><td><b>5-16</b></td><th>Record</th><td><b>9-13</b></td></tr>
+        <tr><td>1-9</td><th>Road / home</th><td>5-7</td></tr>
+        <tr><td>1-9</td><th>Last 10</th><td>4-6</td></tr>
+        <tr><td>L2</td><th>Streak</th><td>W1</td></tr>
+        <tr><td class="">102.7</td><th>Points scored<span>scoring pace</span></th><td class="lead">112.6</td></tr>
+        <tr><td class="lead">110.7</td><th>Points allowed<span>lower = tougher defense</span></th><td class="">111.5</td></tr>
+        <tr><td class="">-8.0</td><th>Average margin<span>point differential / g</span></th><td class="lead">+1.1</td></tr>
+        <tr><td class="">104.1</td><th>Offensive rating<span>pts / 100 poss · 29th / 9th</span></th><td class="lead">112.1</td></tr>
+        <tr><td class="">113.8</td><th>Defensive rating<span>lower = better · 23rd / 18th</span></th><td class="lead">112.1</td></tr>
+        <tr><td>97.9</td><th>Pace<span>possessions per 48 min</span></th><td>100.0</td></tr>
+        
+        <tr><td class="">41.0%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="lead">46.7%</td></tr>
+        <tr><td class="">32.1%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">34.2%</td></tr>
+        <tr><td class="lead">14.0</td><th>Threes made / g<span>3PT volume</span></th><td class="">11.4</td></tr>
+        <tr><td class="lead">81.9%</td><th>Free throw %<span>late-game closing</span></th><td class="">72.6%</td></tr>
+        <tr><td class="lead">46.0</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">40.7</td></tr>
+        <tr><td class="">22.2</td><th>Assists / g<span>ball movement & AST props</span></th><td class="lead">28.2</td></tr>
+        <tr><td class="">16.5</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="lead">13.0</td></tr>
+        <tr><td>-1.3 <span class="dim">(22nd)</span></td><th>Leo rating<span>overall net strength</span></th><td>+0.9 <span class="dim">(14th)</span></td></tr>
+      </tbody></table></div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> Season efficiency backs the Raptors (+2.2 Leo net edge), supporting their win chance on both ends of the floor. The Hornets offense (29th) faces the Raptors defense (18th). Raptors play faster by 2.1 possessions. <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
+    </div>
+  </section>
 
   <h2 id="form">Hornets and Raptors form</h2>
   <div class="two"><div><b>Charlotte Hornets</b><p><b>5-15</b> &middot; 102.3 scored, 110.4 allowed</p><ul class="last5"><li><span class="no">L</span> 99-105 at Celtics <span class="dim">12-02</span></li><li><span class="ok">W</span> 115-103 vs Wizards <span class="dim">11-30</span></li><li><span class="no">L</span> 116-118 vs Nets <span class="dim">11-28</span></li><li><span class="no">L</span> 105-107 vs Bulls <span class="dim">11-25</span></li><li><span class="no">L</span> 111-117 vs Grizzlies <span class="dim">11-23</span></li></ul></div><div><b>Toronto Raptors</b><p><b>8-13</b> &middot; 112.4 scored, 111.5 allowed</p><ul class="last5"><li><span class="no">L</span> 109-120 at Spurs <span class="dim">12-02</span></li><li><span class="no">L</span> 114-119 at Rockets <span class="dim">12-01</span></li><li><span class="ok">W</span> 118-105 vs Nuggets <span class="dim">11-29</span></li><li><span class="ok">W</span> 124-100 vs Nets <span class="dim">11-27</span></li><li><span class="no">L</span> 111-116 vs Bucks <span class="dim">11-23</span></li></ul></div></div>
@@ -200,12 +392,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   </tbody></table></div></div><div><b>Toronto Raptors</b><div class="card tbl"><table><thead><tr><th>Player</th><th>GP</th><th>MIN</th><th>PTS</th><th>Last 5</th><th>REB</th><th>AST</th></tr></thead><tbody>
   <tr><td>Scottie Barnes</td><td>15</td><td>34.9</td><td><b>27.5</b></td><td>34.8</td><td>6.6</td><td>5.2</td></tr><tr><td>RJ Barrett <span class="tag">Out</span></td><td>14</td><td>34.1</td><td><b>20.9</b></td><td>19.6</td><td>6.4</td><td>4.3</td></tr><tr><td>Immanuel Quickley</td><td>18</td><td>32.5</td><td><b>17.7</b></td><td>17.6</td><td>3.7</td><td>7.1</td></tr><tr><td>Ja&#39;Kobe Walter</td><td>21</td><td>31.1</td><td><b>11.6</b></td><td>10.6</td><td>3.8</td><td>2</td></tr><tr><td>Kawhi Leonard <span class="tag">Out</span></td><td>2</td><td>26</td><td><b>19.5</b></td><td>19.5</td><td>7.5</td><td>1.5</td></tr><tr><td>Jakob Poeltl</td><td>19</td><td>25.4</td><td><b>9.5</b></td><td>13</td><td>7.3</td><td>2.1</td></tr><tr><td>Collin Murray-Boyles</td><td>18</td><td>23.9</td><td><b>9.9</b></td><td>10</td><td>5.1</td><td>1.6</td></tr><tr><td>Jamal Shead</td><td>21</td><td>23.4</td><td><b>8.3</b></td><td>10.4</td><td>1.8</td><td>6.3</td></tr>
   </tbody></table></div></div></div>
-
-  <h2 id="h2h">Hornets vs Raptors head to head</h2>
-  <p class="dim" style="margin:0 0 8px"><a href="/nba/matchups/hornets-vs-raptors/">Hornets vs Raptors history &rarr;</a></p>
-  <div class="two"><div><b>This season</b><p class="dim">No meetings this season.</p></div><div><b>Last season</b><p><b>Split 2-2</b> last season</p><ul class="last5"><li><span class="dim">Nov 17, 2025</span> Raptors beat the Hornets 110-108 at home</li><li><span class="dim">Nov 29, 2025</span> Hornets beat the Raptors 118-111 at home</li><li><span class="dim">Dec 5, 2025</span> Hornets beat the Raptors 111-86 on the road</li><li><span class="dim">Jan 7, 2026</span> Raptors beat the Hornets 97-96 on the road</li></ul></div></div>
-  <h2 id="rest">Hornets and Raptors rest</h2>
-  <div class="two"><div><b>Charlotte Hornets</b><p><b>4 days rest.</b></p><p class="dim">Prev: at Celtics Dec 2, L 105-99 &middot; 2 in 7d. Next: vs Knicks (Dec 10).</p></div><div><b>Toronto Raptors</b><p><b>4 days rest.</b></p><p class="dim">Prev: at Spurs Dec 2, L 120-109 &middot; 2 in 7d. Next: at Bucks (Dec 10).</p></div></div>
 
   
 
