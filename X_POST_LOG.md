@@ -33,7 +33,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| nba\|2026-12-10\|fade\|pre | posting | 2026-12-10 11:12 |  |  | upcoming; laneKey=nba\|2026-12-10\|fade\|upcoming; NBA Heavy-Juice Fades (Dec 10) |  |  |  |  |  |
+| nba\|2026-12-10\|fade\|pre | posted | 2026-12-10 11:10 | https://x.com/Kid_lynold/status/2131058869308895634 |  | upcoming; laneKey=nba\|2026-12-10\|fade\|upcoming; NBA Heavy-Juice Fades (Dec 10) |  |  |  |  |  |
 | nba\|2026-12-10\|game\|401937115\|pre | skipped: same lane already posted in nba\|2026-12-10\|props\|pre | 2026-12-10 11:11 |  |  | upcoming; laneKey=nba\|2026-12-10\|game\|401937115\|upcoming; Jazz at Lakers (Dec 10); Reaves U6.5 AST is on the 09:12 props board https://x.com/Kid_lynold/status/2131029243614187789 |  |  |  |  |  |
 | nba\|2026-12-10\|game\|401937108\|pre | skipped: same lane already posted in nba\|2026-12-10\|props\|pre | 2026-12-10 11:11 |  |  | upcoming; laneKey=nba\|2026-12-10\|game\|401937108\|upcoming; Bulls at Magic (Dec 10); Powell O15.5 PTS and Claxton O5.5 PTS are on the 09:12 props board |  |  |  |  |  |
 | nba\|2026-12-10\|game\|401937107\|pre | skipped: same lane already posted in nba\|2026-12-10\|props\|pre | 2026-12-10 11:11 |  |  | upcoming; laneKey=nba\|2026-12-10\|game\|401937107\|upcoming; Knicks at Hornets (Dec 10); Schroder O2.5 AST is on the 09:12 props board |  |  |  |  |  |
