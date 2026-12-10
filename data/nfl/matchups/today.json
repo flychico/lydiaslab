@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": -230,
-    "home_moneyline": 191,
+    "away_moneyline": -240,
+    "home_moneyline": 199,
     "spread_line": -4.5,
     "total_line": 39.5,
     "away_qb_name": "Kirk Cousins",
@@ -1137,10 +1137,69 @@
     "pregame_through_week": 13,
     "leo": {
       "early": false,
-      "props_early": true,
-      "captured_at": null,
-      "minutes_before_kickoff": null,
-      "game": null,
+      "props_early": false,
+      "captured_at": "2026-12-10T13:51:36.164Z",
+      "minutes_before_kickoff": 683,
+      "game": {
+        "pick": "MIN",
+        "prob": 0.504,
+        "market_prob": 0.679,
+        "price": -240,
+        "call": "too_close_to_call",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "MIN",
+            "prob": 0.504,
+            "price": -240,
+            "ref_alignment": "tailwind",
+            "pass": "MIN 50%, under 56%",
+            "short": "under 56%"
+          },
+          "spread": {
+            "call": null,
+            "gap": 6.3,
+            "pass": "No spread call from Tuesday's read: too far from the line",
+            "short": "too far from the line"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 41.3,
+            "line": 39.5,
+            "gap": 1.8,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 41.3,
+        "total_line": 39.5,
+        "total_side": null,
+        "proj_spread": 0.8,
+        "spread_line": -4.5,
+        "spread_side": null,
+        "exp_margin": 0.8,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.496,
+            "margin": 0.8
+          },
+          "elo": {
+            "home_prob": 0.389,
+            "margin": -3.4
+          },
+          "eff": {
+            "home_prob": 0.508,
+            "margin": 0.3
+          },
+          "ensemble": {
+            "home_prob": 0.465,
+            "margin": -0.8
+          }
+        }
+      },
       "props": [
         {
           "player": "Kirk Cousins",
@@ -1319,26 +1378,49 @@
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 14,
-      "captured_at": "2026-12-10T12:51:43.312Z",
+      "captured_at": "2026-12-10T13:51:47.496Z",
       "away": {
         "team": "MIN",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Myles Price",
+            "pos": "WR",
+            "status": "Out",
+            "injury": "Groin",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Andrew Van Ginkel",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Isaiah Rodgers",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Thigh",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Blake Cashman",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Back",
+            "practice": "Full Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Jordan Addison",
             "pos": "WR",
             "practice": "Full Participation in Practice",
             "injury": "Thumb"
-          },
-          {
-            "player": "Myles Price",
-            "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Groin"
           },
           {
             "player": "Christian Darrisaw",
@@ -1353,21 +1435,9 @@
             "injury": "Knee"
           },
           {
-            "player": "Andrew Van Ginkel",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Shoulder"
-          },
-          {
-            "player": "Blake Cashman",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back"
-          },
-          {
             "player": "Kyle Van Noy",
             "pos": "LB",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - personal matter"
           },
           {
@@ -1375,26 +1445,22 @@
             "pos": "CB",
             "practice": "Full Participation in Practice",
             "injury": "Shoulder"
-          },
-          {
-            "player": "Isaiah Rodgers",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Thigh"
           }
         ]
       },
       "home": {
         "team": "NE",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Drake Maye",
             "pos": "QB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Fibula"
-          },
+            "status": "Out",
+            "injury": "Fibula",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Tommy DeVito",
             "pos": "QB",
@@ -1410,43 +1476,43 @@
           {
             "player": "DeMario Douglas",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
             "player": "Reggie Gilliam",
             "pos": "FB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee / Back"
           },
           {
             "player": "Morgan Moses",
             "pos": "T",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Foot"
           },
           {
             "player": "Christian Barmore",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
             "player": "Christian Elliss",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Foot"
           },
           {
             "player": "Carlton Davis III",
             "pos": "CB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
             "player": "Charles Woods",
             "pos": "CB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
