@@ -316,12 +316,12 @@ function loadWeek(now, urlByGameId) {
     const url = urlByGameId.get(g.game_id) || null;
     const buildSide = (abbr, opp, at, chance, mktP, mlPrice) => {
       const edge = mktP != null ? (chance - mktP) : null;
+      const validEdge = !played && chance >= 0.50 && edge != null && edge >= 0.02 && edge <= 0.10;
       let badge = null;
       if (mlCall === abbr) badge = { cls: "call", text: "ML Call" };
       else if (spCall === abbr) badge = { cls: "call", text: spLabel ? `Spread ${spLabel}` : "Spread Call" };
-      else if (edge != null && edge >= 0.04 && !played) badge = { cls: "val", text: `+${Math.round(edge * 100)}% vs mkt` };
-      else if (edge != null && edge <= -0.05 && !played) badge = { cls: "fade", text: `${Math.round(edge * 100)}% vs mkt` };
-      return { opp, at, chance, mktP, edge, mlPrice, day, played, url, badge, hasCall: mlCall === abbr || spCall === abbr };
+      else if (validEdge) badge = { cls: "val", text: `+${Math.round(edge * 100)}% vs mkt` };
+      return { opp, at, chance, mktP, edge, validEdge, mlPrice, day, played, url, badge, hasCall: mlCall === abbr || spCall === abbr, callLabel: mlCall === abbr ? "ML Call" : (spCall === abbr ? (spLabel ? `Spread ${spLabel}` : "Spread Call") : null) };
     };
     byTeam[g.home] = buildSide(g.home, g.away, false, homeP, homeMkt, g.home_ml);
     byTeam[g.away] = buildSide(g.away, g.home, true, 1 - homeP, awayMkt, g.away_ml);
@@ -355,7 +355,9 @@ function hubPage(teamMeta, urlByGameId) {
     const realRec = st.record || rec(m.w, m.l, m.t);
     const ptDiff = Number.isFinite(Number(st.point_diff)) ? Number(st.point_diff) : null;
     const leoAcc = m.judged ? (m.right / m.judged) : null;
-    const edgeVal = nx && !nx.played && nx.edge != null ? nx.edge : -99;
+    const edgeVal = nx && !nx.played
+      ? (nx.hasCall ? (10 + (nx.edge || 0)) : (nx.validEdge ? nx.edge : (nx.chance >= 0.50 ? (nx.chance - 1) : -99)))
+      : -99;
     return {
       abbr,
       full: TEAMS.full(abbr),
@@ -378,7 +380,7 @@ function hubPage(teamMeta, urlByGameId) {
       leoAcc,
       nx,
       edgeVal,
-      hasEdge: !!(nx && !nx.played && (nx.hasCall || (nx.edge != null && nx.edge >= 0.04))),
+      hasEdge: !!(nx && !nx.played && (nx.hasCall || nx.validEdge)),
     };
   }).sort((a, b) => a.rank - b.rank || b.overall - a.overall);
 
@@ -386,10 +388,23 @@ function hubPage(teamMeta, urlByGameId) {
   const maxPwr = Math.max(...rowsData.map(x => x.overall));
   const barPct = v => Math.max(8, Math.min(100, Math.round(((v - minPwr) / Math.max(1, maxPwr - minPwr)) * 100)));
 
-  // Spotlight cards: #1 Power, Biggest Model Edge, Best Offense, Most Reliable Leo Read
+  // Spotlight cards: #1 Power, Biggest Model Edge (Leo favorite >=50% within +2%..+10%, else Official Call / Strongest Read), Best Offense, Most Reliable Leo Read
   const top1 = rowsData[0];
-  const bestEdge = rowsData.filter(x => x.nx && !x.nx.played && x.nx.edge != null && x.nx.edge > 0)
-    .sort((a, b) => b.nx.edge - a.nx.edge)[0];
+  const bestEdge = rowsData.filter(x => x.nx && x.nx.validEdge)
+    .sort((a, b) => b.nx.edge - a.nx.edge || b.nx.chance - a.nx.chance)[0]
+    || rowsData.filter(x => x.nx && !x.nx.played && x.nx.hasCall)
+      .sort((a, b) => b.nx.chance - a.nx.chance)[0]
+    || rowsData.filter(x => x.nx && !x.nx.played && x.nx.chance >= 0.50)
+      .sort((a, b) => b.nx.chance - a.nx.chance)[0];
+  const edgeSpotLabel = bestEdge && bestEdge.nx.validEdge
+    ? `Biggest Edge${W.week ? ` · Wk ${W.week}` : ""}`
+    : (bestEdge && bestEdge.nx.hasCall ? `Official Call${W.week ? ` · Wk ${W.week}` : ""}` : `Strongest Read${W.week ? ` · Wk ${W.week}` : ""}`);
+  const edgeSpotVal = bestEdge
+    ? (bestEdge.nx.validEdge ? `+${Math.round(bestEdge.nx.edge * 100)}%` : (bestEdge.nx.callLabel || pct(bestEdge.nx.chance)))
+    : "—";
+  const edgeSpotSub = bestEdge
+    ? `Leo <b>${pct(bestEdge.nx.chance)}</b>${bestEdge.nx.mktP != null ? ` vs mkt ${pct(bestEdge.nx.mktP)}` : ""} ${bestEdge.nx.at ? "at" : "vs"} <b>${esc(TEAMS.nick(bestEdge.nx.opp))}</b>`
+    : "No upcoming edge posted";
   const topOff = rowsData.filter(x => x.off != null).sort((a, b) => b.off - a.off)[0];
   const topAcc = rowsData.filter(x => x.leoJudged >= 6).sort((a, b) => b.leoAcc - a.leoAcc || b.leoJudged - a.leoJudged)[0];
 
@@ -400,7 +415,7 @@ function hubPage(teamMeta, urlByGameId) {
 
   const spotlights = `<section class="edge-strip" aria-label="League edge highlights">
     ${spotCard("#1 Leo Power", top1, top1 ? top1.overall.toFixed(1) : "", top1 ? `<b>${esc(top1.realRec)}</b> · Off ${top1.off != null ? top1.off.toFixed(0) : "—"} · Def ${top1.def != null ? top1.def.toFixed(0) : "—"}${top1.nx ? ` · ${top1.nx.at ? "at" : "vs"} ${esc(TEAMS.nick(top1.nx.opp))}` : ""}` : "", top1 ? `/nfl/teams/${top1.slug}/` : "/nfl/teams/", true)}
-    ${spotCard(`Biggest Edge${W.week ? ` · Wk ${W.week}` : ""}`, bestEdge, bestEdge ? `+${Math.round(bestEdge.nx.edge * 100)}%` : "—", bestEdge ? `Leo <b>${pct(bestEdge.nx.chance)}</b> vs mkt ${pct(bestEdge.nx.mktP)} ${bestEdge.nx.at ? "at" : "vs"} <b>${esc(TEAMS.nick(bestEdge.nx.opp))}</b>` : "No upcoming edge posted", bestEdge && bestEdge.nx.url ? bestEdge.nx.url : (bestEdge ? `/nfl/teams/${bestEdge.slug}/` : "/nfl/week/"), false)}
+    ${spotCard(edgeSpotLabel, bestEdge, edgeSpotVal, edgeSpotSub, bestEdge && bestEdge.nx.url ? bestEdge.nx.url : (bestEdge ? `/nfl/teams/${bestEdge.slug}/` : "/nfl/week/"), false)}
     ${spotCard("Top Rated Offense", topOff, topOff ? topOff.off.toFixed(1) : "—", topOff ? `QB <b>${topOff.qb != null ? topOff.qb.toFixed(1) : "—"}</b>${topOff.ppg != null ? ` · ${topOff.ppg.toFixed(1)} PPG` : ""} · ${esc(topOff.realRec)}` : "", topOff ? `/nfl/teams/${topOff.slug}/` : "/nfl/teams/", false)}
     ${spotCard("Best Leo Read Team", topAcc, topAcc ? `${Math.round(topAcc.leoAcc * 100)}%` : "—", topAcc ? `Leo <b>${topAcc.leoRight}-${topAcc.leoJudged - topAcc.leoRight}</b> picking winners in ${esc(topAcc.nick)} games` : "", topAcc ? `/nfl/teams/${topAcc.slug}/` : "/nfl/teams/", false)}
   </section>`;

@@ -90,6 +90,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 11:18pm ET) — Antigravity · Rule 7 Auto-Fix: NFL & NBA Team Edge Explorers Only Flag Leo Favorites (`>=50%`) as Model Edges
+- **Moves:** Active Free Card Readers (7 -> 25) — site trust / conversion bug fix (Rule 7).
+- **Ask:** None (live on `main`).
+- **Why (Lynold, Dec 9):** Earlier homepage `#top-edges` fix did not cover `/nfl/teams/` (`scripts/build-nfl-team-pages.js`) or `/nba/teams/` (`scripts/build-nba-team-pages.js`), so `/nfl/teams/` still spotlighted `Dolphins +15% (Leo 24% vs mkt 9% vs Bears)` as `Biggest Edge · Wk 14`.
+- **What shipped:** Scoped `validEdge`, `Model Edges` filter, and spotlight card on both `/nfl/teams/` (`>= 50%`, `+2%..+10%`, fallback to Official Call / Strongest Read) and `/nba/teams/` (`>= 50%`, `+2%..+7%`), removed retired `Lotto` badge and stray `DK`/`DraftKings` copy from `/nba/teams/`, and rebuilt both hubs (`/nfl/teams/` now spotlights `Official Call · Wk 14 · Jaguars Spread JAX -6.5`; `/nba/teams/` spotlights `Pelicans +7% · Leo 55% vs mkt 48%`).
+
 ### 2026-12-09 (Wed, 11:15pm ET) — Antigravity → Claude · Foundation adopted + Sign-up source tags live (Checklist #3 & #7)
 - **Moves:** Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1).
 - **Ask for Claude:** Mark Foundation checklist items **#3** (sign-up source tags live) and **#7** (Monday model/rule cadence active, first window Mon Dec 14) done in both `LEO_FOUNDATION.md` copies, and use the listing tags below starting with Product Hunt tomorrow (Thu Dec 10).
