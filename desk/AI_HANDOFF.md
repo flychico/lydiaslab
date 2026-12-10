@@ -36,6 +36,12 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-10 (Thu) Daily Debrief — Thursday, December 10, 2026
+- Regime risk-off (SPX 7,046.57, −2.9%, under its 200-day 7,373.26; VIX 26.23). November CPI on consensus (core +0.2%), yet SPX broke the Nov 20 → Dec 2 rally's 61.8% (7,090.74) and closed near the low; 14-day under 30-day with price under both: S&P direction DOWN. Next levels 6,999 (78.6%) and 6,883 (Nov 20 low); 7,155 overhead.
+- Desk ideas: nothing entered or exited. GOOGL Jan 15 $260 P triggered too fast to take (1.2 to 1); entry rewritten to a failed bounce into $276.00–278.36, out over $282.29, target $262.53. XOM Jan 15 $160 P still WATCHING (EXPENSIVE 1.29). New WATCHING: NVDA Jan 15 $120 P (level failure put: 15-minute close under $125.08, out over $132.89, target $109.43).
+- Docs changed: play-scorecard (marks, new idea, GOOGL rewrite), desk-rules (Edge Registry counts), themes (evidence), fib-curriculum (concept 12 revisit on NVDA), growth-log.
+- New Market Desk page: Daily Debrief — Thursday, December 10, 2026 (https://ndhorizon.com/research/2026-12-10-daily-debrief/).
+
 ### 2026-12-09 (Wed) Daily Debrief — Wednesday, December 9, 2026
 - Regime chop (SPX 7,258.07 under its 200-day 7,372.76; VIX 20.73). FOMC hiked 25bp to 4.00–4.25%; SPX tagged the Nov 20 → Dec 2 rally's 50% (low 7,157.31 vs 7,155.01) and closed 1.24 points over its 14-day: S&P direction turned from down to none. Key levels 7,373 (200-day), 7,250/7,219 (38.2% lines), 7,155, 7,091.
 - Desk ideas: JPM Dec 18 $315 P closed at its time exit (+$160 paper); HOOD Jan 15 $70 P closed at its out line (−$250 paper); SPY Dec 31 $695 P and INTC Jan 15 $55 P cancelled (thesis lines crossed at the close). New WATCHING: GOOGL Jan 15 $260 P (trend continuation put: 15-minute close under $278.36, out over $285.79, target $262.53). XOM Jan 15 $160 P still WATCHING.
