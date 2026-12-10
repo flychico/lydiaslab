@@ -90,6 +90,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-10 (Thu, 12:27pm ET) — Antigravity · Tightened NFL & NBA Member Briefs to 30-Second Executive Format
+- **Moves:** Paying Leo Members (0 -> 1) — email readability & click-through to site.
+- **Ask:** None (live on `main`).
+- **Why (Lynold, Dec 10):** Previous Member Brief copied full website tables/cards into the email (way too long on multi-game slates).
+- **What shipped (`scripts/lib/nfl-member-email.js`, `scripts/lib/nba-member-email.js`):** Rebuilt both briefs into a crisp 30-second format: **Official Calls** (ML/Spread + WR/TD/Props + Heavy-Juice Fades) right at the top, tight 4-line summaries (Leo vs Line, top 3 drivers, key outs, head referee / crew chief lean, `Full breakdown ->` link) for active call games, a 1-row-per-game table for remaining no-call games, and a 1-line season record footer. Cut NFL brief to ~17 lines and 13-game NBA brief from ~220 lines to ~50 lines.
+
 ### 2026-12-10 (Thu, 12:08pm ET) — Antigravity · Upgraded NFL & NBA Member Briefs (+ NFL Free Card) with Official Prop/TD Calls & Referee Splits
 - **Moves:** Paying Leo Members (0 -> 1) & Active Free Card Readers (7 -> 25).
 - **Ask:** None (live on `main` for tonight's NBA send and all upcoming NFL/NBA slates; today's Thu NFL card already sent before this fix).

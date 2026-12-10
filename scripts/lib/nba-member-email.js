@@ -152,37 +152,92 @@ function callText(g) {
   return { on: false, head: "No ML call", why, sub: cb.sub };
 }
 
-function gameBlock(g, readAt, extras) {
+function shortDrivers(g) {
+  const parts = (g.leo && g.leo.parts) || {}, H = g.home, A = g.away;
+  const side = v => N(v > 0 ? H : A);
+  const map = [
+    ["ratings", v => `${side(v)} strength (+${f1(v)})`],
+    ["active_lineup", v => `${side(v)} lineup (+${f1(v)})`],
+    ["missing_players", v => `injuries (+${f1(v)} ${side(v)})`],
+    ["home_court", v => `${N(H)} home (+${f1(v)})`],
+    ["back_to_back", v => `B2B (+${f1(v)} ${side(v)})`],
+    ["jet_lag", v => `travel (+${f1(v)} ${side(v)})`]
+  ];
+  return map
+    .filter(([k]) => Math.abs(parts[k] || 0) >= 0.6)
+    .sort((a, b) => Math.abs(parts[b[0]]) - Math.abs(parts[a[0]]))
+    .slice(0, 3)
+    .map(([k, fn]) => fn(parts[k]))
+    .join(", ");
+}
+
+function shortOuts(g) {
+  const pick = s => (((g.leo && g.leo.missing) || {})[s] || [])
+    .filter(p => p.weight >= 1 && p.value >= 1.5)
+    .slice(0, 2)
+    .map(p => p.name);
+  const a = pick("away"), h = pick("home");
+  return [a.length ? `${N(g.away)}: ${a.join(", ")}` : "", h.length ? `${N(g.home)}: ${h.join(", ")}` : ""].filter(Boolean).join("; ");
+}
+
+function compactGameBlock(g, extras) {
   const L = g.leo, mk = g.market || {}, C = callText(g);
   const gProps = (extras.propCalls || []).filter(c => String(c.game_id) === String(g.game_id));
   const gFades = (extras.fadeCalls || []).filter(c => String(c.game_id) === String(g.game_id));
-  const refLine = nbaRefLine(extras.refByGame && extras.refByGame.get(String(g.game_id)), g);
+  const rg = extras.refByGame && extras.refByGame.get(String(g.game_id));
+  const refLine = nbaRefLine(rg, g);
   const totalGameCalls = (C.on ? 1 : 0) + gProps.length;
-  const LS = NW.leoLine(g), GS = NW.gapShown(g);
-  const spreadTxt = `Leo ${LS == null ? "has no spread" : fav(g, LS)}, market ${mk.home_spread == null ? "no line" : fav(g, mk.home_spread)}` + (GS == null ? "." : `, ${GS === 0 ? "the same number" : GS + " points apart"}.`);
-  const badgeText = C.on ? C.head.replace("Leo Pick: ", "Pick ") : (gProps.length ? `${gProps.length} Prop Call${gProps.length === 1 ? "" : "s"}` : "No call");
-  const propItems = [
-    ...gProps.map(c => `<b style="color:${T.good}">Official Prop Call:</b> ${esc(fmtNbaProp(c))}`),
-    ...gFades.map(c => `<b>Heavy-Juice Fade (separate):</b> ${esc(fmtNbaProp(c))}`)
+  const LS = NW.leoLine(g);
+  const spreadTxt = `Leo: ${N(L.p_home >= 0.5 ? g.home : g.away)} ${pct1(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(g, LS)}), Line: ${mk.home_spread == null ? "none" : fav(g, mk.home_spread)}`;
+  const drivers = shortDrivers(g);
+  const outs = shortOuts(g);
+  const href = pageUrl(g);
+  const callBits = [
+    ...(C.on ? [C.head] : []),
+    ...gProps.map(c => `Prop: ${fmtNbaProp(c)}`),
+    ...gFades.map(c => `Fade: ${fmtNbaProp(c)}`)
   ];
-  const html = tbl(`<tr><td style="padding:14px 16px 12px">
-    ${tbl(`<tr><td style="font-family:${SANS}"><div style="font-size:16px;font-weight:800;color:${T.text}">${esc(N(g.away))} at ${esc(N(g.home))}</div><div style="font-size:12px;color:${T.dim}">${esc(tip(g.tip_utc))}</div></td>
-      <td align="right" valign="top"><span style="display:inline-block;font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:${totalGameCalls ? T.leanBg : T.noBg};color:${totalGameCalls ? T.good : T.dim};white-space:nowrap">${esc(badgeText)}</span></td></tr>`)}
-    ${P(`<b>${esc(C.head)}.</b> ${esc(C.why)}`, "margin-top:10px")}
-    ${propItems.length ? `${label("Official player props in this game")}${ul(propItems)}` : ""}
-    ${SW.line(g) ? P(esc(SW.line(g))) : ""}
-    ${P(`Win chance: ${esc(N(g.away))} ${pct1(L.p_away)}, ${esc(N(g.home))} ${pct1(L.p_home)}. ${esc(spreadTxt)}`)}
-    ${label("Why Leo has this number")}${ul(reasons(g).map(esc))}
-    ${label("What Leo read")}${ul(inputs(g, readAt, refLine).map(esc))}
-    <div style="font-family:${SANS};font-size:14px;font-weight:800;margin-top:8px"><a href="${pageUrl(g)}" style="color:${T.navy};text-decoration:none">Game page &rarr;</a></div>
-  </td></tr>`, `background:${T.card};border:1px solid rgba(26,37,53,.16);border-radius:18px;margin:0 0 12px`);
-  const text = [`${tip(g.tip_utc)}  ${N(g.away)} at ${N(g.home)}`, `  ${C.head}. ${C.why}`,
-    ...gProps.map(c => "  Official Prop Call: " + fmtNbaProp(c)),
-    ...gFades.map(c => "  Heavy-Juice Fade (separate): " + fmtNbaProp(c)),
-    ...(SW.line(g) ? ["  " + SW.line(g)] : []),
-    `  Win chance: ${N(g.away)} ${pct1(L.p_away)}, ${N(g.home)} ${pct1(L.p_home)}. ${spreadTxt}`,
-    "  Why:", ...reasons(g).map(r => "   - " + r), "  What Leo read:", ...inputs(g, readAt, refLine).map(r => "   - " + r), `  ${pageUrl(g)}`, ""].join("\n");
-  return { html, text, pick: C.on };
+  const html = `<div style="border-top:1px solid ${T.border};padding:10px 0">` +
+    `<div style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.text}"><a href="${href}" style="color:${T.navy};text-decoration:none">${esc(N(g.away))} at ${esc(N(g.home))}</a> <span style="font-weight:600;color:${T.dim};font-size:12px">&middot; ${esc(tip(g.tip_utc))}</span></div>` +
+    (callBits.length ? `<div style="font-family:${SANS};font-size:13px;font-weight:800;color:${T.good};margin-top:4px">${callBits.map(esc).join("<br>")}</div>` : "") +
+    `<div style="font-family:${SANS};font-size:13px;color:${T.text};margin-top:4px">${esc(spreadTxt)}</div>` +
+    (drivers || outs ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:3px">${drivers ? `<b>Why:</b> ${esc(drivers)}.` : ""}${outs ? ` <b>Key out:</b> ${esc(outs)}.` : ""}</div>` : "") +
+    (refLine ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:3px"><b>Ref:</b> ${esc(refLine)} <a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">Full breakdown &rarr;</a></div>` : `<div style="font-family:${SANS};font-size:12px;margin-top:3px"><a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">Full breakdown &rarr;</a></div>`) +
+    `</div>`;
+  const text = [
+    `${N(g.away)} at ${N(g.home)} (${tip(g.tip_utc)})`,
+    ...callBits.map(b => `  CALL: ${b}`),
+    `  ${spreadTxt}`,
+    ...(drivers || outs ? [`  ${drivers ? `Why: ${drivers}.` : ""}${outs ? ` Key out: ${outs}.` : ""}`.trim()] : []),
+    ...(refLine ? [`  Ref: ${refLine}`] : []),
+    `  ${href}`
+  ].join("\n");
+  return { html, text, totalGameCalls, g, rg, LS };
+}
+
+function nbaRestTable(items) {
+  if (!items.length) return { html: "", text: [] };
+  const th = t => `<td style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim};padding:4px 4px 6px">${t}</td>`;
+  const rows = items.map(({ g, rg, LS }) => {
+    const L = g.leo, mk = g.market || {}, href = pageUrl(g);
+    const leoTxt = `${N(L.p_home >= 0.5 ? g.home : g.away)} ${pct(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(g, LS)})`;
+    const lnTxt = mk.home_spread == null ? "none" : fav(g, mk.home_spread);
+    const st = (rg && rg.chief_stats) || {};
+    const rfTxt = rg && rg.crew_chief
+      ? `${rg.crew_chief}${st.ou_lean === "over" ? " (Over)" : st.ou_lean === "under" ? " (Under)" : st.lean === "home" ? ` (${N(g.home)})` : st.lean === "away" ? ` (${N(g.away)})` : ""}`
+      : "TBD";
+    return `<tr><td style="font-family:${SANS};font-size:12px;padding:6px 4px;border-top:1px solid ${T.border}"><a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">${esc(N(g.away))} @ ${esc(N(g.home))}</a><br><span style="color:${T.dim};font-size:11px">${esc(tip(g.tip_utc))}</span></td>` +
+      `<td style="font-family:${SANS};font-size:12px;padding:6px 4px;border-top:1px solid ${T.border};color:${T.text}">${esc(leoTxt)}</td>` +
+      `<td style="font-family:${SANS};font-size:12px;padding:6px 4px;border-top:1px solid ${T.border};color:${T.dim}">${esc(lnTxt)}</td>` +
+      `<td style="font-family:${SANS};font-size:11px;padding:6px 4px;border-top:1px solid ${T.border};color:${T.dim}">${esc(rfTxt)}</td></tr>`;
+  }).join("");
+  return {
+    html: E.panel("Other games tonight (no official calls)", tbl(`<tr>${th("Game")}${th("Leo")}${th("Line")}${th("Crew Chief")}</tr>${rows}`)),
+    text: ["OTHER GAMES TONIGHT (NO OFFICIAL CALLS)", ...items.map(({ g, rg, LS }) => {
+      const L = g.leo, mk = g.market || {};
+      return `- ${N(g.away)} @ ${N(g.home)} (${tip(g.tip_utc)}): Leo ${N(L.p_home >= 0.5 ? g.home : g.away)} ${pct(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(g, LS)}), Line ${mk.home_spread == null ? "none" : fav(g, mk.home_spread)}${rg && rg.crew_chief ? `, Ref ${rg.crew_chief}` : ""}`;
+    })]
+  };
 }
 
 function brief(doc, { record } = {}) {
@@ -196,34 +251,56 @@ function brief(doc, { record } = {}) {
   const picks = games.filter(isPick), pickList = picks.map(g => `${N(g.leo.pick.team)} ${money(g.leo.pick.price)}`);
   const nProps = extras.propCalls.length;
   const totalCalls = picks.length + nProps;
-  const blocks = games.map(g => gameBlock(g, readAt, extras));
+  const allBlocks = games.map(g => compactGameBlock(g, extras));
+  const featured = games.length <= 3 ? allBlocks : allBlocks.filter(b => b.totalGameCalls > 0);
+  const rest = games.length <= 3 ? [] : allBlocks.filter(b => b.totalGameCalls === 0);
+  const RT = nbaRestTable(rest);
+
   const callSummary = totalCalls ? `${totalCalls} official call${totalCalls === 1 ? "" : "s"} (${picks.length} ML, ${nProps} prop${nProps === 1 ? "" : "s"})` : "no official calls";
-  const subject = `Leo NBA member brief, ${nice}: ${callSummary}`;
+  const subject = `Leo NBA Member Brief, ${nice}: ${callSummary}`;
   const rec = recordLine(record);
+
+  const callListHtml = [
+    ...picks.map(g => `<b style="color:${T.good}">ML Pick: ${esc(N(g.leo.pick.team))} ${esc(money(g.leo.pick.price))}</b> (${esc(N(g.away))} at ${esc(N(g.home))}, Leo ${pct(g.leo.pick.p)})`),
+    ...extras.propCalls.map(c => `<b style="color:${T.good}">Prop: ${esc(fmtNbaProp(c))}</b>`),
+    ...(!picks.length ? [`<span style="color:${T.dim}">No moneyline Leo Picks (65%+ win chance, -230 to -115, +7% edge cap + guardrails).</span>`] : []),
+    ...extras.fadeCalls.map(c => `<b>Heavy-Juice Fade (separate):</b> ${esc(fmtNbaProp(c))}`)
+  ];
+
   const body = [
     E.header("NBA members"),
-    E.hero({ eyebrow: `Member brief &middot; ${esc(nice)}`, title: `${games.length} game${games.length === 1 ? "" : "s"}, ${totalCalls} official call${totalCalls === 1 ? "" : "s"}`,
-      subtitle: `Every moneyline pick, official player prop call, referee crew split, and model input as Leo read them at ${esc(readAt)}. Leo ML Picks so far: ${esc(rec)}.` }),
-    E.panel("Tonight&rsquo;s Official Player Prop Calls (PTS / REB / AST)", nProps
-      ? ul(extras.propCalls.map(c => `<b style="color:${T.good}">${esc(fmtNbaProp(c))}</b>`))
-      + (extras.fadeCalls.length ? `${label("Heavy-Juice Fades (separate tracker)")}${ul(extras.fadeCalls.map(c => esc(fmtNbaProp(c))))}` : "")
-      + P(`Full prop board: <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Player Props Workbench &rarr;</a>`, `color:${T.dim};font-size:13px;margin:6px 0 0`)
-      : P("No NBA player props cleared the official call criteria on tonight's board.", `color:${T.dim};margin:0`)),
-    E.panel("Tonight&rsquo;s Moneyline Leo Picks", picks.length
-      ? ul(picks.map(g => `<b>${esc(N(g.leo.pick.team))} ${esc(money(g.leo.pick.price))}</b>, ${esc(N(g.away))} at ${esc(N(g.home))}, ${esc(tip(g.tip_utc))}. Leo ${pct(g.leo.pick.p)} to win.`))
-      + P("Graded at this price, frozen when Leo first makes the pick.", `color:${T.dim};font-size:13px;margin:6px 0 0`)
-      : P("No team tonight cleared the 65%+ win chance, -230 to -115 price, +7% edge cap, and pre-tip guardrails.", `color:${T.dim};margin:0`)),
-    blocks.map(b => b.html).join(""),
+    E.hero({ eyebrow: `Leo NBA Member Brief &middot; ${esc(nice)}`,
+      title: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`,
+      subtitle: `${esc(callSummary)} &middot; Read at ${esc(readAt)}` }),
+    E.panel("Tonight&rsquo;s official calls",
+      ul(callListHtml) +
+      P(`Boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a>`, `color:${T.dim};font-size:12px;margin:6px 0 0`)),
+    featured.length ? E.panel(games.length <= 3 ? "Game brief &amp; referee crews" : "Games with official calls",
+      featured.map(b => b.html).join("").replace(/^<div style="border-top:[^"]*"/, '<div style="padding:2px 0 8px"')) : "",
+    RT.html,
+    `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px">Leo ML Picks so far: ${esc(rec)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>`,
     E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"], [`${SITE}/nba/referees/`, "NBA referees"]],
-      note: "You get this as a Leo member. Numbers are frozen at tip and graded on the site, wins and losses alike." })
+      note: "Numbers are frozen at tip and graded on the site, wins and losses alike." })
+  ].filter(Boolean).join("\n");
+
+  const html = E.shell({ title: subject, preheader: `${callSummary} across ${games.length} games, plus referee crews.`, body });
+  const text = [
+    `Leo NBA Member Brief, ${nice}`,
+    `Official calls: ${callSummary} · Read at ${readAt}`,
+    "",
+    "TONIGHT'S OFFICIAL CALLS",
+    ...(picks.length ? picks.map(g => `- ML Pick: ${N(g.leo.pick.team)} ${money(g.leo.pick.price)} (${N(g.away)} at ${N(g.home)}, Leo ${pct(g.leo.pick.p)})`) : ["- No moneyline Leo Picks tonight."]),
+    ...extras.propCalls.map(c => `- Prop: ${fmtNbaProp(c)}`),
+    ...extras.fadeCalls.map(c => `- Heavy-Juice Fade (separate): ${fmtNbaProp(c)}`),
+    "",
+    ...(featured.length ? ["GAMES WITH OFFICIAL CALLS", ...featured.map(b => b.text), ""] : []),
+    ...RT.text,
+    "",
+    `Leo ML Picks so far: ${rec}. Full record: ${SITE}/nba/results/`,
+    "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
+    ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []),
+    'Reply "unsubscribe" to stop these.'
   ].join("\n");
-  const html = E.shell({ title: subject, preheader: `${callSummary} across ${games.length} games, plus referee crews and full reasoning.`, body });
-  const text = [`Leo NBA member brief, ${nice}`, `Read at ${readAt}. Official calls: ${callSummary}. Leo ML Picks so far: ${rec}.`, "",
-    "OFFICIAL PLAYER PROP CALLS", ...(nProps ? extras.propCalls.map(c => "- " + fmtNbaProp(c)) : ["No official player prop calls tonight."]),
-    ...(extras.fadeCalls.length ? ["", "HEAVY-JUICE FADES (SEPARATE TRACKER)", ...extras.fadeCalls.map(c => "- " + fmtNbaProp(c))] : []),
-    "", picks.length ? `Leo ML Picks: ${pickList.join(", ")}. Graded at this price.` : "No moneyline Leo Picks tonight.", "", ...blocks.map(b => b.text),
-    "Leo Picks are a public test, not bets. Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
-    ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []), 'Reply "unsubscribe" to stop these.'].join("\n");
   return { subject, html, text, picks: pickList };
 }
 
