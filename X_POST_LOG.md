@@ -33,6 +33,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nba\|2026-12-10\|props\|pre | posting | 2026-12-10 09:14 |  |  | upcoming; laneKey=nba\|2026-12-10\|props\|upcoming; NBA Official Prop Board (Dec 10) |  |  |  |  |  |
 | nba\|2026-12-08\|fade\|final-1-2 | posted | 2026-12-09 15:11 | https://x.com/Kid_lynold/status/2130757292824150139 | https://x.com/Kid_lynold/status/2130757579575828820 | final; NBA Heavy-Juice Fades (Dec 8); reply link card shows the dated NBA scoreboard card ("NBA Predictions Tonight"), not the plain card | 17 | 0 | 0 | 1 | 2026-12-09 23:13 |
 | nba\|2026-12-08\|props\|final-0-5 | posted by hand | 2026-12-09 08:13 | https://x.com/Kid_lynold/status/2130651968440029337 |  | final; NBA Official Prop Board (Dec 8); Lynold's own results post ("NBA Player Props Results · Tuesday 12/8/2026", same 5 calls), found by the 14:15 run | 112 | 0 | 0 | 1 | 2026-12-09 23:13 |
 | nba\|2026-12-08\|props\|0-3-2live | skipped: same calls already posted in nba\|2026-12-08\|props\|pre | 2026-12-08 22:08 |  |  | live; NBA Official Prop Board (Dec 8); Wiggins, Hauser, Tatum, Champagnie, Wembanyama all in the 11:13 post https://x.com/Kid_lynold/status/2130335077880017010 |
