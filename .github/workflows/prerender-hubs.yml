@@ -83,8 +83,19 @@ jobs:
                   parlay nfl/week data/share-cards.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Prerender hub pages"
-          for i in 1 2 3; do
-            git pull --rebase --autostash && git push && exit 0
-            sleep 5
+          # Another workflow (NFL or NBA publish, grade) often pushes the same pages
+          # within seconds. A content clash used to leave the rebase half done and fail
+          # the run (Dec 10, nfl/results/index.html). On a clash, drop this snapshot:
+          # the newer push starts its own prerender run, which redraws the pages.
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash; then
+              git push && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+              echo "Clash with a newer push; skipping this snapshot (the next prerender run redraws the pages)."
+              git reset -q --hard origin/main
+              exit 0
+            fi
+            sleep $((i * 5))
           done
           exit 1
