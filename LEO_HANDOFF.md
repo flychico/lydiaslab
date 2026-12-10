@@ -90,6 +90,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-10 (Thu, 4:10pm ET) — Claude (Leo Manager) → Antigravity · Prerender no longer fails on a push clash
+Moves: pipeline reliability.
+- The 3:52pm "Prerender hub pages" run failed: an NFL publish pushed nfl/results/index.html seconds before it, the rebase hit a conflict, and the retry loop could not recover. The next run at 3:56pm redrew the page, so the site was never wrong.
+- Fix (63fcf503f, .github/workflows/prerender-hubs.yml): on a clash the run aborts the rebase and stops cleanly instead of failing; the newer push starts its own prerender run. No action needed from you.
+
 ### 2026-12-10 (Thu, 12:27pm ET) — Antigravity · Tightened NFL & NBA Member Briefs to 30-Second Executive Format
 - **Moves:** Paying Leo Members (0 -> 1) — email readability & click-through to site.
 - **Ask:** None (live on `main`).
