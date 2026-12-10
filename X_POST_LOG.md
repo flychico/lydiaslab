@@ -33,6 +33,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nfl\|2026-12-10\|rec\|pre | posting | 2026-12-10 10:11 |  |  | upcoming; laneKey=nfl\|2026-12-10\|rec\|upcoming; NFL WR Receiving Yards Calls (Dec 10) |  |  |  |  |  |
 | nba\|2026-12-10\|props\|pre | posted | 2026-12-10 09:12 | https://x.com/Kid_lynold/status/2131029243614187789 | https://x.com/Kid_lynold/status/2131029426062410194 | upcoming; laneKey=nba\|2026-12-10\|props\|upcoming; NBA Official Prop Board (Dec 10); reply link card shows the dated NBA scoreboard card ("NBA Predictions Tonight"), not the plain card | 2 | 0 | 0 | 1 | 2026-12-10 09:13 |
 | nba\|2026-12-08\|fade\|final-1-2 | posted | 2026-12-09 15:11 | https://x.com/Kid_lynold/status/2130757292824150139 | https://x.com/Kid_lynold/status/2130757579575828820 | final; NBA Heavy-Juice Fades (Dec 8); reply link card shows the dated NBA scoreboard card ("NBA Predictions Tonight"), not the plain card | 22 | 0 | 0 | 1 | 2026-12-10 09:13 |
 | nba\|2026-12-08\|props\|final-0-5 | posted by hand | 2026-12-09 08:13 | https://x.com/Kid_lynold/status/2130651968440029337 |  | final; NBA Official Prop Board (Dec 8); Lynold's own results post ("NBA Player Props Results · Tuesday 12/8/2026", same 5 calls), found by the 14:15 run | 128 | 0 | 0 | 1 | 2026-12-10 09:13 |
