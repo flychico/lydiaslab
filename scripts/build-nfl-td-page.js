@@ -932,7 +932,7 @@ function page(W, { hub, prev, next, current }) {
 <p class="td-dek">Leo's chance that each player scores, set before kickoff and graded after.${early ? " Early read, final numbers on game day." : ""}</p>
 <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${leaderboard(best, W)}
-<div id="free-card">${SIGNUP.box("night")}</div>
+<div id="free-card">${SIGNUP.box("td")}</div>
 ${jump}
 ${top3Box}
 ${laterLine}

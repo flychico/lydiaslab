@@ -747,13 +747,18 @@ ${staticNav("nba")}
 
   ${require("./lib/game-page-seo").faqHtml(FAQ, `${NA} vs ${NH} FAQ`)}
 
-  <div class="nfl-signup">
-    <div><b>${esc(NA)} at ${esc(NH)} &middot; Daily NBA card</b><p>Sent before tipoff.</p></div>
-    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list.">
-      <input type="email" name="email" required placeholder="you@email.com" aria-label="Email address">
+  <div class="nfl-signup leo-conv" id="free-card">
+    <div>
+      <b>Get ${esc(NA)} at ${esc(NH)} Final Read &amp; Free NBA Card</b>
+      <div class="leo-proof-strip" data-leo-proof-strip="nba"></div>
+      <p>Pre-tip win probabilities, Official Prop Calls, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Tonight&rsquo;s free NBA &amp; NFL card arrives before tip or kickoff.">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
       <input type="hidden" name="bot-field">
-      <button class="btn blue" type="submit">Join free</button>
+      <button class="btn blue" type="submit">Send Free Card &rarr;</button>
     </form>
+    <div style="grid-column:1 / -1;font-size:.75rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
   </div>
 ${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/tools/player-props/","NBA player props"],["/nba/matchups/","All NBA matchups"],["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
 </main>

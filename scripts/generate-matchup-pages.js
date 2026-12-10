@@ -1519,16 +1519,18 @@ section.card>h2{text-align:center}
 
   ${renderRelatedGames(dayLinks, game)}
 
-  <div class="lead-box" style="margin-top:8px">
-    <h3 style="margin:0 0 4px">Every Leo pick, graded in public</h3>
-    <p class="dim small" style="margin:0">Free daily model card by email, or open today's full slate. Membership adds delivery before first pitch.</p>
-    <form class="lydia-signup-form" data-list="newsletter" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <section id="free-card" class="leo-conv" aria-label="Free card by email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)">
+    <div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div>
+    <h3 style="font-family:'EB Garamond',Georgia,serif;font-size:1.42rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Every Leo Pick, Graded in Public</h3>
+    <div class="leo-proof-strip" data-leo-proof-strip="mlb"></div>
+    <p style="margin:6px 0 12px;color:rgba(245,240,232,.84);font-size:.86rem;line-height:1.48">Get Leo&rsquo;s free pre-game model card by email before first pitch, kickoff, or tip. Graded every morning, misses kept.</p>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before the next slate." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
-      <input type="email" name="email" required placeholder="you@example.com" style="flex:1;min-width:200px">
-      <button type="submit" class="secondary">Get the free card</button>
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem">
+      <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button>
     </form>
-    <p style="margin-top:10px"><a class="btn blue" href="/previews/">Today's picks</a> <a class="btn secondary" href="/membership/">Membership</a></p>
-  </div>
+    <div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
+  </section>
 
   <p class="small dim" style="margin-top:18px">Model outputs are not guarantees. Leo provides analysis and education only. Every official pick remains visible on the <a href="/results/">Results page</a>. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>

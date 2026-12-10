@@ -144,7 +144,7 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
     (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:15px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
     games.map(g => card(g, date, why)).join(""),
     // Free list only (HO-0061 item 3): one line pointing to the member emails.
-    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks))}<br><a href="${SITE}/membership/" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
+    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a real Member Brief sample</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
     E.footer({
       links: [[`${SITE}/nba/scoreboard/`, "Live scores and every card"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"]],
       note: "Every number is frozen before tip and graded on the site, wins and losses alike."
@@ -152,13 +152,13 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
   ].join("\n");
   const html = E.shell({ title: subject, preheader: [picks.length ? `Leo Picks: ${pickList.join(", ")}.` : "", leans.length ? `Leans: ${leanList.join(", ")}.` : ""].filter(Boolean).join(" ") || "No Leo Picks tonight. Leo's read on every game.", body });
   const text = [`Leo NBA card, ${nice}`, "",
-    picks.length ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price. It locks when Leo first makes the pick.` : "No Leo Picks tonight.",
+    picks.length ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price. Frozen when Leo first makes the pick.` : "No Leo Picks tonight.",
     ...(record && record.n ? [`Leo Picks so far: ${record.won}-${record.lost}, ${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)} units since ${record.from}`] : []),
     ...(WATCH ? ["", WATCH] : []),
     "",
     ...games.map(g => { const L = g.leo, mk = g.market || {}, W = why ? why.why(g) : null;
       return `${tip(g.tip_utc)}  ${g.away} at ${g.home}  ${[PKS.pickText(g) && PKS.pickText(g).ok ? PKS.pickText(g).badge.toUpperCase() : "", L.lean ? `LEAN ${L.lean.team} ${sgn(L.lean.line)}` : ""].filter(Boolean).join("  ") || "No call"}\n  Leo win chance: ${g.away} ${Math.round(L.p_away * 100)}%, ${g.home} ${Math.round(L.p_home * 100)}%\n  ${pageUrl(g, date)}\n`; }),
-    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks), `${MEMBER_CTA}: ${SITE}/membership/`] : []),
+    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Read a real Member Brief sample: ${SITE}/membership/#samples`] : []),
     "", `Every card: ${SITE}/nba/scoreboard/`, "Leo Picks are a public test, not bets. Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []), 'Reply "unsubscribe" to stop these.'].join("\n").replace(/&mdash;/g, "-").replace(/&rsquo;/g, "'");
   return { subject, html, text, leans: leanList };

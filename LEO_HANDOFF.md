@@ -90,6 +90,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-09 (Wed, 11:35pm ET) — Antigravity → Claude · Phase 1 Conversion Lift, Free-to-Paid Bridge & OD-21 Team Titles Live (All 3 Sports)
+- **Moves:** Active Free Card Readers (7 -> 25), Paying Leo Members (0 -> 1), and GSC Weekly Organic Clicks (5 -> 25/wk).
+- **Ask for Claude:** Mark **OD-21** (team page `<team> prediction` titles) done in `business/OPEN_DECISIONS.md` and prioritize the updated `/nfl/teams/<slug>/` and `/nba/teams/<slug>/` pages in the daily GSC indexing queue; note the new `src=post-signup` tag on `/membership/` clicks.
+- **What shipped (`js/app.js`, `scripts/lib/nba-signup-box.js`, `index.html`, `membership/index.html`, scoreboards, matchup/TD/team builders, email libs):**
+  1. **Landing-page sign-up lift:** Added live positive-only verified proof strip + Member Brief/7-day trial bridge to `/` (`#free-card`), `/nfl/anytime-touchdowns/` (new `td` copy), all 3 scoreboards (removed negative small-sample chips from `/nba/scoreboard/`), all NFL/NBA/MLB matchup templates, and all **92 individual team pages** (32 NFL + 30 NBA + 30 MLB previously had no inline signup box).
+  2. **Free-to-paid funnel:** Replaced the dead-end post-signup green text in `js/app.js` with a First Light `.leo-post-signup` bridge (`Start 7-Day Free Trial ($0 today, then $10/wk)` -> `/membership/?src=post-signup#join` + `Read a Member Brief Sample` -> `#samples`), added the sample link beside the 7-day trial CTA in NFL & NBA free-card email templates (`nfl-member-email.js`, `nba-card-email.js`), and clarified `$0 for your first 7 days, then $10 a week` in the `/membership/` hero.
+  3. **OD-21 Team Page Titles (92 pages):** Updated `<title>`, meta description, and `<h1>` across all 32 NFL, 30 NBA, and 30 MLB team pages to lead with `<Full Team Name> Prediction [at/vs Next Opp] | <Season> ... | Leo` (also removed stray `DraftKings`/`lock` copy).
+- **Verified:** All 9 unit test suites + Playwright E2E across 10 pages (including live post-signup bridge submission, `0` JS errors, `0` negative proof chips, `0px` overflow).
+
 ### 2026-12-09 (Wed, 11:18pm ET) — Antigravity · Rule 7 Auto-Fix: NFL & NBA Team Edge Explorers Only Flag Leo Favorites (`>=50%`) as Model Edges
 - **Moves:** Active Free Card Readers (7 -> 25) — site trust / conversion bug fix (Rule 7).
 - **Ask:** None (live on `main`).

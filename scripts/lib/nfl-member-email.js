@@ -344,8 +344,8 @@ function upsell(winLine = "", memberToday = "") {
   const line = memberToday || "Members get the reasoning behind every call and every miss explained the next morning.";
   const cta = "Start a 7 day free trial (then $10 a week)";
   return {
-    html: E.panel("Members got this today", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${winLine ? `<b>${esc(winLine)}</b><br>` : ""}${esc(line)}<br><a href="${MEMBERSHIP}" style="color:${T.navy};font-weight:800;text-decoration:none">${cta} &rarr;</a></div>`),
-    text: `${winLine ? winLine + "\n" : ""}${line}\n${cta}: ${MEMBERSHIP}`
+    html: E.panel("Members got this today", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${winLine ? `<b>${esc(winLine)}</b><br>` : ""}${esc(line)}<br><a href="${MEMBERSHIP}#join" style="color:${T.navy};font-weight:800;text-decoration:none">${cta} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${MEMBERSHIP}#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a real Member Brief sample</a></div>`),
+    text: `${winLine ? winLine + "\n" : ""}${line}\n${cta}: ${MEMBERSHIP}#join\nRead a real Member Brief sample: ${MEMBERSHIP}#samples`
   };
 }
 

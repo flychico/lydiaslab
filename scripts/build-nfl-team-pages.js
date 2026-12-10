@@ -173,10 +173,10 @@ function teamPage(abbr, division, games) {
   const s = summary(games);
   const name = TEAMS.full(abbr), nick = TEAMS.nick(abbr);
   const url = `/nfl/teams/${teamSlug(abbr)}/`;
-  const title = `${name} Predictions ${SEASON}: Every Game Leo Analyzed | Leo`;
-  const desc = `${name} predictions for ${SEASON}: Leo's win chance before every ${nick} game, who Leo favored, the final score and whether Leo's read was right.`;
   const rivals = DIVISIONS.find(d => d[0] === division)[1].filter(t => t !== abbr);
   const next = s.upcoming.length ? s.upcoming[s.upcoming.length - 1] : null;
+  const title = `${name} Prediction${next ? ` ${next.at ? "at" : "vs"} ${TEAMS.nick(next.opp)}` : ""} | ${SEASON} Odds & Model | Leo`;
+  const desc = `${name} prediction and ${SEASON} game-by-game model record (${rec(s.w, s.l, s.t)}).${next ? ` Next: ${next.at ? "at" : "vs"} ${TEAMS.nick(next.opp)} on ${longDate(next.date)}${next.chance !== null ? ` (Leo ${pct(next.chance)})` : ""}.` : ""} Pre-kickoff win chances, spreads, and graded reads.`;
 
   const say = [];
   if (s.done.length) {
@@ -199,15 +199,18 @@ function teamPage(abbr, division, games) {
     return `<tr><td>${esc(niceDate(g.date))}<span class="dim small"> Wk ${esc(g.week)}</span></td><td>${oppCell}</td><td>${chance}</td><td>${favored}</td><td class="hide-sm">${score}</td><td>${result}</td><td>${right}</td></tr>`;
   }).join("");
 
+  const teamSignup = `<section id="free-card" class="leo-conv" aria-label="Free ${esc(nick)} card by email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:18px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)"><div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game NFL Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.42rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get ${esc(nick)} Final Kickoff Reads &amp; Leo&rsquo;s Free NFL Card</h2><div class="leo-proof-strip" data-leo-proof-strip="nfl"></div><p style="margin:6px 0 12px;color:rgba(245,240,232,.84);font-size:.86rem;line-height:1.48">Pre-kickoff win chances, Official Calls, Anytime TDs, WR Yards, and referee splits before kickoff. Every result graded in public.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free NFL &amp; NBA card arrives before kickoff or tip." style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem"><input type="hidden" name="bot-field"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button></form><div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div></section>`;
+
   const body = `<article>
   <p class="eyebrow"><a href="/nfl/teams/">NFL teams</a> &middot; ${esc(division)} &middot; ${SEASON} season</p>
-  <h1>${esc(name)} predictions ${SEASON}</h1>
+  <h1>${esc(name)} Prediction &amp; ${SEASON} Model Record</h1>
   <p class="subtitle">${esc(say.join(" "))}</p>
   <div class="stat-row">
     <div class="card"><div class="v">${rec(s.w, s.l, s.t)}</div><div class="k">${esc(nick)} record in games Leo analyzed</div></div>
     <div class="card"><div class="v">${s.right}-${s.judged.length - s.right}</div><div class="k">Leo&rsquo;s reads on ${esc(nick)} games (right&#8209;wrong)</div></div>
     <div class="card"><div class="v">${s.avg === null ? "" : pct(s.avg)}</div><div class="k">Leo&rsquo;s average win chance for the ${esc(nick)}</div></div>
   </div>
+  ${teamSignup}
   <h2>Every ${esc(nick)} game</h2>
   <ul class="key dim small">
     <li><b>Leo&rsquo;s chance</b> is Leo&rsquo;s win chance for the ${esc(nick)}, from its last read saved before kickoff.</li>

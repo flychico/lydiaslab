@@ -162,8 +162,8 @@ function teamPage(team, division, games) {
   const slug = teamSlug(team);
   const url = `/mlb/teams/${slug}/`;
   const nick = shortName(team);
-  const title = `${team} ${SEASON}: Every Game Leo Analyzed | Leo`;
-  const desc = `Every ${team} game Leo analyzed in ${SEASON}: Leo's win chance before first pitch, both starting pitchers, the result and a link to each game's full analysis. ${s.w}-${s.l} in those games.`;
+  const title = `${team} Prediction & ${SEASON} Model Record (${s.w}-${s.l}) | Leo`;
+  const desc = `${team} prediction and ${SEASON} MLB model log (${s.w}-${s.l}). Pre-first-pitch win chances, starting pitcher splits, and every graded game ahead of Opening Day ${Number(SEASON) + 1}.`;
   const rivals = DIVISIONS.find(d => d[0] === division)[1].filter(t => t !== team);
 
   const sentences = [];
@@ -186,9 +186,11 @@ function teamPage(team, division, games) {
     return `<tr><td>${esc(niceDate(g.date))}${g.phase === "postseason" ? " <span class=\"dim small\">post</span>" : ""}</td><td>${link}</td><td class="hide-sm">${esc(starterName(g.teamStarter))}</td><td class="hide-sm">${esc(starterName(g.oppStarter))}</td><td>${g.teamChance === null ? "" : pct(g.teamChance)}</td><td>${fav}</td><td>${res}</td><td>${read}</td></tr>`;
   }).join("");
 
+  const teamSignup = `<section id="free-card" class="leo-conv" aria-label="Free ${esc(nick)} card by email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:18px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)"><div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.42rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get ${esc(nick)} ${Number(SEASON) + 1} Projections &amp; Leo&rsquo;s Free Card</h2><div class="leo-proof-strip" data-leo-proof-strip="mlb"></div><p style="margin:6px 0 12px;color:rgba(245,240,232,.84);font-size:.86rem;line-height:1.48">Get Leo&rsquo;s free NFL &amp; NBA cards now, plus ${esc(nick)} Opening Day ${Number(SEASON) + 1} projections and umpire trends the moment MLB starts.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before the next slate." style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem"><input type="hidden" name="bot-field"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button></form><div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div></section>`;
+
   const body = `<article>
   <p class="eyebrow"><a href="/mlb/teams/">MLB teams</a> &middot; ${esc(division)} &middot; ${SEASON} season</p>
-  <h1>${esc(team)} ${SEASON}: every game Leo analyzed</h1>
+  <h1>${esc(team)} Prediction &amp; ${SEASON} Model Record</h1>
   <p class="subtitle">${esc(sentences.join(" "))}</p>
   <div class="stat-row">
     <div class="card"><div class="v">${s.w}-${s.l}</div><div class="k">${esc(nick)} record in games Leo analyzed</div></div>
@@ -196,6 +198,7 @@ function teamPage(team, division, games) {
     <div class="card"><div class="v">${s.favW}-${s.fav.length - s.favW}</div><div class="k">${esc(nick)} record when Leo favored them</div></div>
     <div class="card"><div class="v">${s.avg === null ? "" : pct(s.avg)}</div><div class="k">Leo&rsquo;s average win chance for the ${esc(nick)}</div></div>
   </div>
+  ${teamSignup}
   ${starterRows ? `<h2>Most used starters</h2>
   <p class="dim small">Starts Leo analyzed (postseason included), the ${esc(nick)} record in them, and Leo&rsquo;s average win chance for the ${esc(nick)} on those days.</p>
   <div class="table-wrap"><table class="team-table"><thead><tr><th>Starter</th><th>Starts</th><th>Team record</th><th>Leo&rsquo;s avg chance</th></tr></thead><tbody>${starterRows}</tbody></table></div>` : ""}

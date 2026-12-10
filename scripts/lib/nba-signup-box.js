@@ -14,6 +14,8 @@ const COPY = {
     "Pre-game win chances, top Official Calls, and referee alerts in your inbox before start, then graded right here with misses kept."],
   night: ["Get Leo&rsquo;s Free Card Before Every Slate",
     "Pre-game win probabilities, top Official Calls, and referee crew alerts in one morning email before kickoff or tip. Graded every morning, misses kept."],
+  td: ["Get Game-Day Anytime TD Calls Free Before Kickoff",
+    "Final Sunday morning TD probabilities, Official TD &amp; WR Yards calls, and updated injury adjustments in one free email before kickoff."],
   thanksgiving: ["Free on Thanksgiving: the full member brief",
     "Join the free list and on Thursday you get the brief Leo members receive: every call on the Thanksgiving games, the reasoning and the inputs behind it. After that, the free card before every slate.",
     "You are on the list. Thursday&rsquo;s brief arrives before the first kickoff."]
@@ -32,7 +34,7 @@ function box(kind, extraStyle) {
     '<input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem">' +
     '<input type="hidden" name="bot-field">' +
     '<button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button></form>' +
-    '<div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.75)">Want the full Member Brief with every call and reasoning? <a href="/membership/" style="color:#E4C878;font-weight:800;text-decoration:none">See Leo Membership ($10/wk) &rarr;</a></div></section>';
+    '<div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div></section>';
 }
 const api = { box, COPY, TG_UNTIL, nflKind };
 if (typeof module !== "undefined" && module.exports) module.exports = api;

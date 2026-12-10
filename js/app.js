@@ -594,8 +594,19 @@ function wireAllSignupForms(root) {
         // GA4 key event (Lynold, Nov 27: "Fix both"): list, page, slot, and channel source. No email or name is sent.
         try { if (typeof gtag === "function") gtag("event", "sign_up", { method: list, signup_page: location.pathname, signup_form: signupSlot, signup_source: (attrSnap && attrSnap.src) || "direct" }); } catch (_) {}
         const done = form.closest(".leo-pop");
-        form.outerHTML = '<div class="small" style="color:#2f9e44;font-weight:600">' + thanks + (emailed ? ' A confirmation email is on its way.' : '') + '</div>';
-        if (done) setTimeout(function () { closeSignupPopup(); }, 3500);
+        if (list === "member-email") {
+          form.outerHTML = '<div class="small" style="color:#2f9e44;font-weight:600">' + thanks + (emailed ? ' A confirmation email is on its way.' : '') + '</div>';
+          if (done) setTimeout(function () { closeSignupPopup(); }, 3500);
+        } else {
+          const isDark = !!(form.closest(".leo-conv, .lead-box, .nfl-signup, .free-box, .leo-pop") && !form.closest(".leo-pop"));
+          form.outerHTML = '<div class="leo-post-signup' + (isDark ? ' dark' : '') + '">'
+            + '<div class="lps-ok">&#10003; ' + thanks + (emailed ? ' Check your inbox for the confirmation email.' : '') + '</div>'
+            + '<div class="lps-sub">While you wait for the next free card, see what Leo Members get before every NFL &amp; NBA slate (full call reasoning + morning miss reviews):</div>'
+            + '<div class="lps-actions">'
+            + '<a class="lps-btn primary" href="/membership/?src=post-signup#join">Start 7-Day Free Trial ($0 today, then $10/wk) &rarr;</a>'
+            + '<a class="lps-btn" href="/membership/?src=post-signup#samples">Read a Member Brief Sample</a>'
+            + '</div></div>';
+        }
       } catch (err) {
         showSignupError(form, errorEl, "We could not save your sign up. Check your connection and try again.");
       } finally {
@@ -960,7 +971,17 @@ wireAllSignupForms();
         ".leo-proof-strip{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}",
         ".leo-proof-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.73rem;font-weight:800;background:rgba(201,168,76,.16);border:1px solid rgba(201,168,76,.42);color:#F3DFA0;text-decoration:none}",
         ".leo-proof-chip:hover{background:rgba(201,168,76,.26)}",
-        ".leo-conv.leo-hash-focus{box-shadow:0 0 0 3px #E4C878,0 12px 30px rgba(26,37,53,.24)!important}"
+        ".leo-conv.leo-hash-focus{box-shadow:0 0 0 3px #E4C878,0 12px 30px rgba(26,37,53,.24)!important}",
+        ".leo-post-signup{background:#F7F5EE;border:1px solid rgba(26,37,53,.14);border-left:4px solid #C9A84C;border-radius:12px;padding:12px 14px;margin-top:4px;text-align:left}",
+        ".leo-post-signup.dark{background:rgba(255,255,255,.08);border-color:rgba(201,168,76,.45);color:#F5F0E8}",
+        ".leo-post-signup .lps-ok{font-size:.88rem;font-weight:800;color:#2F6E4A}",
+        ".leo-post-signup.dark .lps-ok{color:#7EE2A8}",
+        ".leo-post-signup .lps-sub{font-size:.81rem;line-height:1.45;margin:6px 0 10px;color:#464036}",
+        ".leo-post-signup.dark .lps-sub{color:rgba(245,240,232,.86)}",
+        ".leo-post-signup .lps-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}",
+        ".leo-post-signup .lps-btn{display:inline-block;padding:8px 12px;border-radius:9px;font-size:.79rem;font-weight:800;text-decoration:none;border:1px solid rgba(26,37,53,.22);color:#1A2535;background:#fff}",
+        ".leo-post-signup.dark .lps-btn{border-color:rgba(245,240,232,.32);color:#F5F0E8;background:rgba(255,255,255,.08)}",
+        ".leo-post-signup .lps-btn.primary{background:#C9A84C;border-color:#C9A84C;color:#141D29}"
       ].join("");
       document.head.appendChild(st);
     }
@@ -991,6 +1012,7 @@ wireAllSignupForms();
       if (raw && raw !== "auto") return raw;
       if (pathLow.startsWith("/nfl/")) return "nfl";
       if (pathLow.startsWith("/nba/")) return "nba";
+      if (pathLow.startsWith("/mlb/")) return "mlb";
       return "all";
     };
 
@@ -1001,32 +1023,51 @@ wireAllSignupForms();
       strips.forEach(function (el) { kinds.add(resolveKind(el.getAttribute("data-leo-proof-strip"))); });
       const needNfl = kinds.has("nfl") || kinds.has("all");
       const needNba = kinds.has("nba") || kinds.has("all");
+      const needMlb = kinds.has("mlb") || kinds.has("all");
       Promise.all([
         needNfl ? fetchJson("/data/nfl/results-review.json") : null,
         needNfl ? fetchJson("/data/nfl/rec-picks/record.json") : null,
         needNba ? fetchJson("/data/nba/prop-picks/record.json") : null,
-        needNba ? fetchJson("/data/nba/juice-fade/record.json") : null
+        needNba ? fetchJson("/data/nba/juice-fade/record.json") : null,
+        needMlb ? fetchJson("/data/review/mlb-2026/summary.json") : null
       ]).then(function (arr) {
-        const nflRev = arr[0], nflRec = arr[1], nbaProps = arr[2], nbaFade = arr[3];
+        const nflRev = arr[0], nflRec = arr[1], nbaProps = arr[2], nbaFade = arr[3], mlbSum = arr[4];
         const nflChips = [];
         if (nflRev && nflRev.three) {
           const sp = nflRev.three.spread, ml = nflRev.three.ml;
-          if (sp && (sp.w + sp.l) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL Spread ' + sp.w + "-" + sp.l + " (" + fmtU(sp.units) + ", " + fmtN(sp.w + sp.l + (sp.p || 0)) + ")</a>");
-          if (ml && (ml.w + ml.l) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL ML ' + ml.w + "-" + ml.l + " (" + fmtU(ml.units) + ", " + fmtN(ml.w + ml.l + (ml.p || 0)) + ")</a>");
+          if (sp && (sp.w + sp.l) > 0 && Number(sp.units) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL Spread ' + sp.w + "-" + sp.l + " (" + fmtU(sp.units) + ", " + fmtN(sp.w + sp.l + (sp.p || 0)) + ")</a>");
+          if (ml && (ml.w + ml.l) > 0 && Number(ml.units) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL ML ' + ml.w + "-" + ml.l + " (" + fmtU(ml.units) + ", " + fmtN(ml.w + ml.l + (ml.p || 0)) + ")</a>");
         }
-        if (nflRec && nflRec.graded > 0) {
+        if (nflRec && nflRec.graded > 0 && Number(nflRec.units) > 0) {
           nflChips.push('<a class="leo-proof-chip" href="/nfl/receiving-yards/">WR Yards ' + nflRec.won + "-" + nflRec.lost + " (" + fmtU(nflRec.units) + ", " + fmtN(nflRec.graded) + ")</a>");
         }
+        if (!nflChips.length) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">All NFL reads frozen before kickoff &middot; Public ledger</a>');
+
         const nbaChips = [];
-        if (nbaProps && nbaProps.graded > 0) {
+        if (nbaProps && nbaProps.graded > 0 && Number(nbaProps.units) > 0) {
           nbaChips.push('<a class="leo-proof-chip" href="/nba/tools/player-props/">NBA Props ' + nbaProps.won + "-" + nbaProps.lost + " (" + fmtU(nbaProps.units) + ", " + fmtN(nbaProps.graded) + ")</a>");
         }
-        if (nbaFade && nbaFade.graded > 0) {
+        if (nbaFade && nbaFade.graded > 0 && Number(nbaFade.units) > 0) {
           nbaChips.push('<a class="leo-proof-chip" href="/nba/results/#juice-fade">Juice Fades ' + nbaFade.won + "-" + nbaFade.lost + " (" + fmtU(nbaFade.units) + ", " + fmtN(nbaFade.graded) + ")</a>");
         }
+        if (!nbaChips.length) {
+          nbaChips.push('<a class="leo-proof-chip" href="/nba/results/">Every NBA read frozen pre-tip &middot; Graded public</a>');
+          nbaChips.push('<a class="leo-proof-chip" href="/methodology/">Zero market inputs inside the model</a>');
+        }
+
+        const mlbChips = [];
+        const mlbMl = mlbSum && mlbSum.official_picks && mlbSum.official_picks.moneyline && mlbSum.official_picks.moneyline.frozen;
+        if (mlbMl && mlbMl.record && Number(mlbMl.units) > 0) {
+          mlbChips.push('<a class="leo-proof-chip" href="/results/">MLB 2026 ML ' + mlbMl.record + " (" + fmtU(mlbMl.units) + ")</a>");
+        }
+        mlbChips.push('<a class="leo-proof-chip" href="/results/">Every pick frozen pre-first-pitch &middot; Misses kept</a>');
+
         strips.forEach(function (el) {
           const k = resolveKind(el.getAttribute("data-leo-proof-strip"));
-          const chips = k === "nfl" ? nflChips : k === "nba" ? nbaChips : [].concat(nbaChips.slice(0, 1), nflChips.slice(0, 2));
+          const chips = k === "nfl" ? nflChips
+            : k === "nba" ? nbaChips
+            : k === "mlb" ? mlbChips
+            : [].concat(nflChips.slice(0, 2), mlbChips.slice(0, 1));
           if (chips.length) el.innerHTML = chips.join("");
         });
       }).catch(function () {});

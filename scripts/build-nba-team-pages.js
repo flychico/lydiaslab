@@ -242,10 +242,10 @@ function analysis(abbr, N, AN) {
 
 function teamPage(abbr, division, games, sched, AN) {
   const s = summary(games, abbr), name = sched.names[abbr] || nick(abbr), N = nick(abbr), url = teamUrl(abbr);
-  const title = `${N} Predictions: Leo's Win Chance and Spread for Every Game | Leo`;
-  const desc = `${name} predictions: Leo's win chance and spread before every ${N} game beside the DraftKings line, who Leo favored, the final score and whether Leo's read was right.`;
   const rivals = DIVISIONS.find(d => d[0] === division)[1].filter(t => t !== abbr);
   const nx = sched.next[abbr], nxRead = nx && s.upcoming.find(g => g.date === nx.date);
+  const title = `${name} Prediction${nx ? ` ${nx.at ? "at" : "vs"} ${nick(nx.opp)}` : ""} | 2026-27 Spread & Model | Leo`;
+  const desc = `${name} prediction, spread, and 2026-27 game log.${nx ? ` Next: ${nx.at ? "at" : "vs"} ${nick(nx.opp)} on ${longDate(nx.date)}${nxRead ? ` (Leo ${pct(nxRead.chance)})` : ""}.` : ""} Pre-tip win chances, with/without injury splits, and graded reads.`;
 
   const say = [];
   if (s.done.length) {
@@ -264,12 +264,14 @@ function teamPage(abbr, division, games, sched, AN) {
     const right = g.right === null ? "" : g.right ? `<span class="w">Right</span>` : `<span class="l">Wrong</span>`;
     const L = t => ` data-l="${esc(t)}"`;
     return `<tr><td class="nw date">${esc(niceDate(g.date))}</td><td class="head"><span class="only-sm">${esc(niceDate(g.date))} &middot; </span>${g.url ? `<a href="${g.url}">${opp}</a>` : opp}</td><td${L(`Leo's chance (${N})`)}><span>${chance}</span></td><td${L("Leo favored")}>${g.favored ? esc(nick(g.favored)) : "Even"}</td>` +
-      `<td${L("Final score")}>${score}</td><td${L(`${N} result`)}>${result || "&nbsp;"}</td><td${L("Leo's read")}>${right || "&nbsp;"}</td><td class="nw"${L("Leo's spread")}>${sgn(g.leoSpread)}</td><td class="nw"${L("DraftKings")}>${g.dkSpread == null ? `<span class="dim">No line</span>` : sgn(g.dkSpread)}</td><td${L("Call")}><span>${callCell(g)}</span></td></tr>`;
+      `<td${L("Final score")}>${score}</td><td${L(`${N} result`)}>${result || "&nbsp;"}</td><td${L("Leo's read")}>${right || "&nbsp;"}</td><td class="nw"${L("Leo's spread")}>${sgn(g.leoSpread)}</td><td class="nw"${L("Market")}>${g.dkSpread == null ? `<span class="dim">No line</span>` : sgn(g.dkSpread)}</td><td${L("Call")}><span>${callCell(g)}</span></td></tr>`;
   }).join("");
+
+  const teamSignup = `<section id="free-card" class="leo-conv" aria-label="Free ${esc(N)} card by email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:18px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)"><div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game NBA Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.42rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get ${esc(N)} Pre-Tip Projections &amp; Leo&rsquo;s Free NBA Card</h2><div class="leo-proof-strip" data-leo-proof-strip="nba"></div><p style="margin:6px 0 12px;color:rgba(245,240,232,.84);font-size:.86rem;line-height:1.48">Pre-tip win chances, Official Prop Calls, injury adjustments, and referee context before tipoff. Graded every morning, misses kept.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Tonight&rsquo;s free NBA &amp; NFL card arrives before tip or kickoff." style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem"><input type="hidden" name="bot-field"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button></form><div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div></section>`;
 
   const body = `<article>
   <p class="eyebrow"><a href="/nba/teams/">NBA teams</a> &middot; ${esc(division)} &middot; 2026&ndash;27 season</p>
-  <h1>${esc(name)} predictions</h1>
+  <h1>${esc(name)} Prediction &amp; 2026&ndash;27 Model Record</h1>
   <p class="subtitle">${esc(say.join(" "))}</p>
   <div class="stat-row">
     <div class="card"><div class="v">${rec(s.w, s.l)}</div><div class="k">${esc(N)} record in games Leo analyzed</div></div>
@@ -277,6 +279,7 @@ function teamPage(abbr, division, games, sched, AN) {
     <div class="card"><div class="v">${s.right}-${s.judged.length - s.right}</div><div class="k">Leo&rsquo;s reads on ${esc(N)} games (right&#8209;wrong)</div></div>
     <div class="card"><div class="v">${s.calls.length ? `${rec(s.cw, s.cl)}, ${units(s.cu)}` : "None yet"}</div><div class="k">Leo Picks on the ${esc(N)}, in units</div></div>
   </div>
+  ${teamSignup}
   ${analysis(abbr, N, AN)}
   <h2>Every ${esc(N)} game</h2>
   <ul class="key dim small">
@@ -284,10 +287,10 @@ function teamPage(abbr, division, games, sched, AN) {
     <li><b>Leo favored</b> is the team Leo gave the better chance to win.</li>
     <li><b>${esc(N)} result</b> is whether the ${esc(N)} won or lost.</li>
     <li><b>Leo&rsquo;s read</b> is Right when the team Leo favored won, and Wrong when it lost.</li>
-    <li><b>Leo&rsquo;s spread</b> and <b>DraftKings</b> are the ${esc(N)}&rsquo; side of the spread: a minus number means favored by that many points.</li>
+    <li><b>Leo&rsquo;s spread</b> and <b>Market</b> are the ${esc(N)}&rsquo; side of the spread: a minus number means favored by that many points.</li>
     <li><b>Call</b> is Leo&rsquo;s official call on the game. A Leo Pick is a team to win at the moneyline price shown. One unit each, a tracked test, not a bet.</li>
   </ul>
-  <div class="table-wrap"><table class="team-table"><thead><tr><th>Date</th><th>Opponent</th><th>Leo&rsquo;s chance (${esc(N)})</th><th>Leo favored</th><th>Final score</th><th>${esc(N)} result</th><th>Leo&rsquo;s read</th><th>Leo&rsquo;s spread</th><th>DraftKings</th><th>Call</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="table-wrap"><table class="team-table"><thead><tr><th>Date</th><th>Opponent</th><th>Leo&rsquo;s chance (${esc(N)})</th><th>Leo favored</th><th>Final score</th><th>${esc(N)} result</th><th>Leo&rsquo;s read</th><th>Leo&rsquo;s spread</th><th>Market</th><th>Call</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="dim small">Opponents link to Leo&rsquo;s full game analysis: win chance, spread, injury report and box score.</p>
   <h2>More from the ${esc(division.replace(/^.*: /, ""))} Division</h2>
   <p>${rivals.map(t => `<a href="${teamUrl(t)}">${esc(sched.names[t] || nick(t))}</a>`).join(" &middot; ")}</p>
