@@ -47,7 +47,7 @@ function clock(hhmm) {
   const [h, m] = String(hhmm || "").split(":").map(Number);
   return Number.isFinite(h) ? `${((h + 11) % 12) + 1}:${String(m || 0).padStart(2, "0")}${h < 12 ? "am" : "pm"} ET` : "";
 }
-const strip = s => String(s).replace(/<[^>]+>/g, "").replace(/&rsquo;/g, "'").replace(/&amp;/g, "&").replace(/&middot;/g, "·").replace(/&rarr;/g, "->").replace(/&nbsp;/g, " ");
+const strip = s => String(s).replace(/<[^>]+>/g, "").replace(/&rsquo;|&#39;/g, "'").replace(/&amp;/g, "&").replace(/&middot;/g, "·").replace(/&rarr;/g, "->").replace(/&nbsp;/g, " ");
 const by = (m, x) => x == null ? "n/a" : x === 0 ? "an even game" : `${nick(x > 0 ? m.home : m.away)} by ${r1(Math.abs(x))}`;
 // Team codes in the call labels and pass reasons ("NYG -1.5", "NYG 51%")
 // read as nicknames in sentences.
@@ -65,22 +65,33 @@ const result = r => r === "W" ? E.pill("Won", "good") : r === "L" ? E.pill("Lost
 
 /* ------------------------------------------------------------ record */
 
-// The three calls since Nov 2, from results-review.json (the same numbers as
-// the tiles on /nfl/results/), "N of 50 graded calls" while under 50 ("early read" only means a read made days before game day, Lynold 2026-11-29).
+function readJsonSafe(rel) {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8")); } catch (e) { return null; }
+}
+
 function recordTiles(rv) {
   const T3 = rv && rv.three;
   if (!T3) return { html: "", text: "" };
   const one = (label, t) => {
-    const n = t.w + t.l + t.p;
-    return { label, value: rec(t.w, t.l, t.p), sub: `${u(t.units)} &middot; ${n < 50 ? `${n} of 50 graded calls` : `${n} calls`}` };
+    const n = t.w + t.l + (t.p || 0);
+    return { label, value: rec(t.w, t.l, t.p), sub: `${u(t.units)} &middot; ${n < 50 ? `${n} of 50 graded` : `${n} graded`}` };
   };
   const NAME = { ml: "Moneyline", spread: "Spread", total: "Total" };
   const items = CALLS.MARKETS.filter(k => T3[k]).map(k => one(NAME[k], T3[k]));   // totals are information only (DEC-20261119-01)
+  const recRec = readJsonSafe("data/nfl/rec-picks/record.json");
+  if (recRec && recRec.graded > 0) {
+    items.push({ label: "WR Rec Yards", value: rec(recRec.won, recRec.lost, recRec.push), sub: `${u(recRec.units)} &middot; ${recRec.graded < 50 ? `${recRec.graded} of 50 graded` : `${recRec.graded} graded`}` });
+  }
+  const tdRecDoc = readJsonSafe("data/nfl/td-picks/record.json");
+  const tdRec = (tdRecDoc && tdRecDoc.public) || tdRecDoc;
+  if (tdRec && tdRec.graded > 0) {
+    items.push({ label: "Anytime TD", value: rec(tdRec.won, tdRec.lost, tdRec.void ? 0 : 0), sub: `${u(tdRec.units)} &middot; ${tdRec.graded < 50 ? `${tdRec.graded} of 50 graded` : `${tdRec.graded} graded`}` });
+  }
   const all = CALLS.MARKETS.filter(k => T3[k]).reduce((a, k) => a + T3[k].units, 0);
   return {
-    html: E.panel(`Leo&rsquo;s calls since ${esc(shortDate(T3.from))}, through ${esc(shortDate(rv.through))}`, E.tiles(items) +
-      `<div style="${F};font-size:12px;color:${T.dim};margin-top:2px">Together: <b style="color:${T.text}">${u(all)}</b>. Moneyline graded at the price when Leo made the call, spread at -110. Under 50 calls a record says little either way.</div>`),
-    text: `Leo's calls since ${shortDate(T3.from)} (through ${shortDate(rv.through)}): ` + items.map(i => `${i.label} ${i.value}, ${strip(i.sub)}`).join("; ") + `. Together ${u(all)}.`
+    html: E.panel(`Leo&rsquo;s official records through ${esc(shortDate(rv.through))}`, E.tiles(items) +
+      `<div style="${F};font-size:12px;color:${T.dim};margin-top:2px">Game calls together since ${esc(shortDate(T3.from))}: <b style="color:${T.text}">${u(all)}</b>. Under 50 graded calls a record says little either way.</div>`),
+    text: `Leo's official records through ${shortDate(rv.through)}: ` + items.map(i => `${i.label} ${i.value}, ${strip(i.sub)}`).join("; ") + "."
   };
 }
 
@@ -90,6 +101,61 @@ function callsOf(m) {
   const g = m.leo && m.leo.game;
   if (!g) return null;
   return CALLS.current(g.calls || CALLS.calls({ ...g, away: m.away, home: m.home, model_prob: g.prob }), g);
+}
+
+function propsForDate(date) {
+  const tdDoc = readJsonSafe(`data/nfl/td-picks/${date}.json`);
+  const recDoc = readJsonSafe(`data/nfl/rec-picks/${date}.json`);
+  const fadeDoc = readJsonSafe(`data/nfl/juice-fade/${date}.json`);
+  return {
+    tdOfficial: (tdDoc && tdDoc.picks && tdDoc.picks.official) || [],
+    tdTop3: (tdDoc && tdDoc.picks && tdDoc.picks.top3_day) || [],
+    recCalls: (recDoc && recDoc.calls) || [],
+    fadeCalls: (fadeDoc && fadeDoc.calls) || []
+  };
+}
+
+function refBlock(m) {
+  const ref = m.referee;
+  if (!ref || !ref.name) return null;
+  const r4 = ref.rolling_4y || ref.since_2023 || {};
+  const n = r4.n || 0;
+  const lean = ref.lean || r4.lean || "neutral";
+  const leanText = lean === "home"
+    ? `Ref favors Home team (${nick(m.home)})`
+    : lean === "away"
+      ? `Ref favors Away team (${nick(m.away)})`
+      : "Neutral officiating crew";
+  const atsTxt = r4.home_ats ? `Home ATS ${r4.home_ats} (${pct(r4.home_ats_pct || 0)})` : "";
+  const mlTxt = r4.home_ml ? `Home ML ${r4.home_ml} (${pct(r4.home_ml_pct || 0)})` : "";
+  const ouTxt = r4.over_under ? `Over/Under ${r4.over_under} (${pct(r4.over_pct || 0)} Over)` : "";
+  const stats = [atsTxt, mlTxt, ouTxt].filter(Boolean).join(", ");
+  const ruleNote = lean === "neutral"
+    ? "No referee filter adjustment applies when the crew grades neutral."
+    : `Leo blocks ML and spread calls that go against this crew, and allows ref-aligned ML calls from 56%+ (still better than -230).`;
+  const html = `<div style="${F};font-size:13px;line-height:1.55;color:${T.text}">` +
+    `<b>${esc(ref.name)}</b> &middot; <b style="color:${lean === "neutral" ? T.dim : T.good}">${esc(leanText)}</b>` +
+    (n ? `<div style="color:${T.dim};font-size:12px;margin-top:3px">Rolling 4-season record (${n} games): ${esc(stats)}.</div>` : "") +
+    `<div style="color:${T.dim};font-size:12px;margin-top:3px">${esc(ruleNote)}</div></div>`;
+  const text = `Head referee: ${ref.name} (${leanText}).${n ? ` Rolling 4-season record (${n} games): ${stats}.` : ""} ${ruleNote}`;
+  return { html, text, name: ref.name, leanText };
+}
+
+function fmtRecCall(c) {
+  const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+  const gapStr = c.gap != null ? `${c.gap > 0 ? "+" : ""}${r1(c.gap)} yd gap` : "";
+  return `${c.player} (${nick(c.team)}, ${c.depth || "WR"}): ${side} ${c.line} Rec Yds (${am(c.price)}), Leo ${r1(c.projection)} yds${gapStr ? ` (${gapStr})` : ""}`;
+}
+
+function fmtTdCall(c) {
+  const edgePts = c.edge != null ? `, +${Math.round(c.edge * 100)} pts vs market` : "";
+  return `${c.player} (${nick(c.team)}, ${c.position || "SKILL"}): Anytime TD (${am(c.price)}), Leo ${pct(c.chance || c.prob || 0)}${edgePts}`;
+}
+
+function fmtFadeCall(c) {
+  const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+  const mkt = String(c.market || "").replace(/_/g, " ").toLowerCase();
+  return `${c.player} (${nick(c.team)}): ${side} ${c.line} ${mkt} (${am(c.price)}), Leo ${r1(c.projection)}`;
 }
 
 // "Why Leo has X at N%": the moneyline model's own split (nfl-page-copy.js
@@ -153,7 +219,7 @@ function inputs(m, P) {
   }
   const outs = side => ((m.injuries && m.injuries[side] && m.injuries[side].listed) || []).filter(p => SKILL.test(p.pos) && /^(Out|Doubtful)$/i.test(p.status));
   const miss = ["away", "home"].map(side => { const o = outs(side); return o.length ? `${nick(m[side])}: ${o.map(p => `${p.pos} ${p.player}${/doubtful/i.test(p.status) ? " (doubtful)" : ""}`).join(", ")}` : null; }).filter(Boolean);
-  const inj = miss.length ? `${esc(miss.join("; "))}. The win chance counts the starting quarterback; the other absences are listed for context.` : "No quarterback, running back, receiver or tight end listed out or doubtful on either side.";
+  const inj = miss.length ? `${esc(miss.join("; "))}. Missing regulars beyond the QB are built into both the win chance and margin models.` : "No quarterback, running back, receiver or tight end listed out or doubtful on either side.";
   lines.push(`<b style="color:${T.text}">Who is out:</b> ${inj}`); text.push(`Who is out: ${strip(inj)}`);
   const R = m.ratings && m.ratings.this_season;
   let ratings = "";
@@ -173,7 +239,7 @@ function readTime(m) {
   return `Leo's read: ${t} ET${m.leo.minutes_before_kickoff != null ? `, ${Math.round(m.leo.minutes_before_kickoff / 60 * 10) / 10} hours before kickoff` : ""}. The calls are graded on the last read before kickoff, which can differ if the news or the line changes.`;
 }
 
-function memberGame(m, P) {
+function memberGame(m, P, slateProps) {
   const g = m.leo && m.leo.game;
   const [ac, hc] = E.pairColors(E.NFL_COLORS, m.away, m.home);
   const team = side => ({ abbr: m[side], logo: `${E.SITE}/img/nfl/${encodeURIComponent(m[side])}.png`, name: TEAMS.full(m[side]),
@@ -186,10 +252,51 @@ function memberGame(m, P) {
   }
   const C = callsOf(m);
   const leoHome = g.pick === m.home ? g.prob : 1 - g.prob;
-  const why = whyLines(m, P), N = numbers(m, C, P), I = inputs(m, P), when = readTime(m);
+  const matchGame = x => (m.game_id && x.game_id === m.game_id) || x.matchup === m.matchup;
+  const gTd = (slateProps.tdOfficial || []).filter(matchGame);
+  const gRec = (slateProps.recCalls || []).filter(matchGame);
+  const gFade = (slateProps.fadeCalls || []).filter(matchGame);
+  const gTopTd = (() => {
+    const T0 = m.td_props || {};
+    return [...(T0[m.away] || []), ...(T0[m.home] || [])].filter(x => x.prob != null).sort((a, b) => b.prob - a.prob).slice(0, 3);
+  })();
+  const totalGameCalls = (C ? C.count : 0) + gTd.length + gRec.length;
+  const why = whyLines(m, P), N = numbers(m, C, P), I = inputs(m, P), when = readTime(m), RF = refBlock(m);
+
+  const propBullets = [];
+  const propText = [];
+  for (const c of gRec) {
+    const s = fmtRecCall(c);
+    propBullets.push(`<b style="color:${T.good}">Official WR Call:</b> ${esc(s)}`);
+    propText.push(`Official WR Call: ${s}`);
+  }
+  for (const c of gTd) {
+    const s = fmtTdCall(c);
+    propBullets.push(`<b style="color:${T.good}">Official TD Call:</b> ${esc(s)}`);
+    propText.push(`Official TD Call: ${s}`);
+  }
+  for (const c of gFade) {
+    const s = fmtFadeCall(c);
+    propBullets.push(`<b>Heavy-Juice Fade (separate):</b> ${esc(s)}`);
+    propText.push(`Heavy-Juice Fade (separate): ${s}`);
+  }
+  if (!gTd.length && gTopTd.length) {
+    const s = gTopTd.map(x => `${x.player} ${pct(x.prob)}`).join(", ");
+    propBullets.push(`<span style="color:${T.dim}">Top TD chances (info only, no TD cleared the +3% to +12% edge gate): ${esc(s)}</span>`);
+    propText.push(`Top TD chances (info only): ${s}`);
+  }
+
+  const notes = [
+    ...(propBullets.length ? [h4("Player prop & TD calls in this game") + `<ul style="margin:0;padding-left:18px;color:${T.text}">${propBullets.map(l => `<li style="margin:0 0 4px">${l}</li>`).join("")}</ul>`] : []),
+    ...(RF ? [h4("Head referee & officiating split") + RF.html] : []),
+    h4(`Why Leo has the ${esc(nick(g.pick))} at ${pct(g.prob)}`) + `<ul style="margin:0;padding-left:18px;color:${T.text}">${why.map(l => `<li style="margin:0 0 4px">${esc(l)}</li>`).join("")}</ul>`,
+    h4("Leo&rsquo;s numbers beside the line") + N.html,
+    h4("What Leo read") + I.html + (when ? `<div style="font-size:11px;margin-top:8px">${esc(when)}</div>` : "")
+  ];
+
   const html = E.gameCard({
     href: `${E.SITE}${m.url}`, awayColor: ac, homeColor: hc, time: esc(clock(m.kickoff)), venue: esc(m.stadium || ""),
-    badges: [E.pill(C.count ? `${C.count} call${C.count === 1 ? "" : "s"}` : "No calls", C.count ? "good" : "muted")],
+    badges: [E.pill(totalGameCalls ? `${totalGameCalls} call${totalGameCalls === 1 ? "" : "s"}` : "No calls", totalGameCalls ? "good" : "muted")],
     away: team("away"), home: team("home"),
     prob: { away: 1 - leoHome, label: "Leo win chance", text: `${esc(m.away)} ${Math.round((1 - leoHome) * 100)}% &middot; ${esc(m.home)} ${Math.round(leoHome * 100)}%` },
     boxes: [
@@ -198,15 +305,13 @@ function memberGame(m, P) {
       C.total.info ? { label: "Leo total", value: esc(g.proj_total ?? "n/a"), sub: esc(g.total_line != null ? `line ${g.total_line}, information` : "information"), tone: "muted" }
         : { label: "Total", value: C.total.call ? esc(C.total.label) : "No call", sub: esc(C.total.call ? `Leo ${g.proj_total}` : C.total.short || C.total.pass || ""), tone: C.total.call ? "good" : "muted" }
     ],
-    notes: [
-      h4(`Why Leo has the ${esc(nick(g.pick))} at ${pct(g.prob)}`) + `<ul style="margin:0;padding-left:18px;color:${T.text}">${why.map(l => `<li style="margin:0 0 4px">${esc(l)}</li>`).join("")}</ul>`,
-      h4("Leo&rsquo;s numbers beside the line") + N.html,
-      h4("What Leo read") + I.html + (when ? `<div style="font-size:11px;margin-top:8px">${esc(when)}</div>` : "")
-    ],
+    notes,
     cta: "Full game page"
   });
   const text = [`${TEAMS.full(m.away)} at ${TEAMS.full(m.home)}, ${clock(m.kickoff)}`,
-    `  Calls: moneyline ${C.ml.call ? nickify(m, C.ml.label) : "no call"}, spread ${C.spread.call ? nickify(m, C.spread.label) : "no call"}, total ${C.total.info ? `Leo ${g.proj_total ?? "n/a"}, information` : C.total.call ? C.total.label : "no call"}`,
+    `  Game calls: moneyline ${C.ml.call ? nickify(m, C.ml.label) : "no call"}, spread ${C.spread.call ? nickify(m, C.spread.label) : "no call"}, total ${C.total.info ? `Leo ${g.proj_total ?? "n/a"}, information` : C.total.call ? C.total.label : "no call"}`,
+    ...propText.map(l => `  ${l}`),
+    ...(RF ? [`  ${RF.text}`] : []),
     `  Why Leo has the ${nick(g.pick)} at ${pct(g.prob)}:`, ...why.map(l => `    ${l}`),
     ...N.text.map(l => `  ${l}`), ...I.text.map(l => `  ${l}`), when ? `  ${when}` : "", `  ${E.SITE}${m.url}`].filter(Boolean).join("\n");
   return { html, text };
@@ -223,9 +328,49 @@ function readReview() {
 function callsTable(games) {
   const th = t => `<td style="${F};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim};padding:4px 4px 6px">${t}</td>`;
   const td = c => `<td style="${F};font-size:13px;padding:7px 4px;border-top:1px solid ${E.X.line};${c && c.call ? `font-weight:800;color:${T.good}` : `color:${T.dim}`}">${c && c.call ? esc(c.label) : "no call"}</td>`;
-  return E.tbl(`<tr>${th("Game")}${th("Moneyline")}${th("Spread")}${th("Total")}</tr>` +
-    games.map(m => { const C = callsOf(m); return C ? `<tr><td style="${F};font-size:13px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${T.text}"><b>${esc(m.away)} @ ${esc(m.home)}</b><br><span style="color:${T.dim};font-size:11px">${esc(clock(m.kickoff))}</span></td>${td(C.ml)}${td(C.spread)}${td(C.total)}</tr>` : ""; }).join("")) +
-    `<div style="${F};font-size:11px;color:${T.dim};margin-top:8px">Moneyline needs more than 60% and a price better than -230. Spread: from Week 13, a call when Leo's margin is within 1 point of the line, on Leo's side of it, made from Tuesday's read at Tuesday's line. Leo's total is information only.</div>`;
+  return E.tbl(`<tr>${th("Game")}${th("Moneyline")}${th("Spread")}${th("Head Ref")}</tr>` +
+    games.map(m => {
+      const C = callsOf(m);
+      if (!C) return "";
+      const ref = m.referee;
+      const refCell = ref && ref.name
+        ? `<td style="${F};font-size:12px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${T.text}"><b>${esc(ref.name)}</b><br><span style="color:${ref.lean === "home" || ref.lean === "away" ? T.good : T.dim};font-size:11px">${esc(ref.lean === "home" ? `Favors ${nick(m.home)}` : ref.lean === "away" ? `Favors ${nick(m.away)}` : "Neutral")}</span></td>`
+        : `<td style="${F};font-size:12px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${T.dim}">n/a</td>`;
+      return `<tr><td style="${F};font-size:13px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${T.text}"><b>${esc(m.away)} @ ${esc(m.home)}</b><br><span style="color:${T.dim};font-size:11px">${esc(clock(m.kickoff))}</span></td>${td(C.ml)}${td(C.spread)}${refCell}</tr>`;
+    }).join("")) +
+    `<div style="${F};font-size:11px;color:${T.dim};margin-top:8px">Moneyline needs 60%+ (or 56%+ when the head referee favors Leo's side) and a price better than -230. Opposing-referee ML and spread calls are blocked before kickoff. Spread calls freeze from Tuesday's read when Leo's margin is within 1 point on Leo's side. Totals are information only.</div>`;
+}
+
+function propsPanel(slateProps) {
+  const rows = [];
+  const text = [];
+  for (const c of slateProps.recCalls) {
+    const s = fmtRecCall(c);
+    rows.push(`<li style="margin:0 0 6px"><b style="color:${T.good}">WR Receiving Yards:</b> ${esc(s)}</li>`);
+    text.push(`- WR Receiving Yards: ${s}`);
+  }
+  for (const c of slateProps.tdOfficial) {
+    const s = fmtTdCall(c);
+    rows.push(`<li style="margin:0 0 6px"><b style="color:${T.good}">Anytime TD:</b> ${esc(s)}</li>`);
+    text.push(`- Anytime TD: ${s}`);
+  }
+  if (!slateProps.tdOfficial.length) {
+    const topStr = (slateProps.tdTop3 || []).slice(0, 3).map(x => `${x.player} (${nick(x.team)}) ${pct(x.chance || 0)}${x.price != null ? ` ${am(x.price)}` : ""}`).join(", ");
+    const msg = `No Anytime TD passed the Dec 8 official edge gate (35%+ chance, +3% to +12% edge, -180 to +350) on this slate.${topStr ? ` Top TD chances (info only): ${topStr}.` : ""}`;
+    rows.push(`<li style="margin:0 0 6px;color:${T.dim}">${esc(msg)}</li>`);
+    text.push(`- ${msg}`);
+  }
+  if (slateProps.fadeCalls.length) {
+    for (const c of slateProps.fadeCalls) {
+      const s = fmtFadeCall(c);
+      rows.push(`<li style="margin:0 0 6px"><b>Heavy-Juice Fade (separate tracker):</b> ${esc(s)}</li>`);
+      text.push(`- Heavy-Juice Fade (separate tracker): ${s}`);
+    }
+  }
+  const html = E.panel("Official WR Receiving Yards &amp; Anytime TD Calls",
+    `<ul style="${F};font-size:13px;line-height:1.55;margin:0;padding-left:18px;color:${T.text}">${rows.join("")}</ul>` +
+    `<div style="${F};font-size:11px;color:${T.dim};margin-top:8px">Full interactive boards: <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Receiving Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime Touchdowns</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Referee Hub</a></div>`);
+  return { html, text };
 }
 
 /**
@@ -235,31 +380,40 @@ function callsTable(games) {
 function brief(games, opts = {}) {
   const date = games[0].date, week = games[0].week, nice = longDate(date);
   const P = picksFor(date), rv = readReview(), R = recordTiles(rv);
-  const nCalls = games.reduce((a, m) => { const C = callsOf(m); return a + (C ? C.count : 0); }, 0);
+  const slateProps = propsForDate(date);
+  const nGameCalls = games.reduce((a, m) => { const C = callsOf(m); return a + (C ? C.count : 0); }, 0);
+  const nTd = slateProps.tdOfficial.length;
+  const nRec = slateProps.recCalls.length;
+  const totalCalls = nGameCalls + nTd + nRec;
   const sample = opts.sample ? "This is a sample of the brief Leo members receive before every slate." : "";
-  const subject = `${opts.sample ? "Sample member brief" : "Members"}: Leo NFL Week ${week}, ${nice}`;
-  const cards = games.map(m => memberGame(m, P[m.matchup] || {}));
+  const callTag = totalCalls ? ` (${totalCalls} official call${totalCalls === 1 ? "" : "s"})` : "";
+  const subject = `${opts.sample ? "Sample member brief" : "Members"}: Leo NFL Week ${week}, ${nice}${callTag}`;
+  const cards = games.map(m => memberGame(m, P[m.matchup] || {}, slateProps));
+  const PP = propsPanel(slateProps);
+  const callBreakdown = `${nGameCalls} game, ${nTd} TD, ${nRec} WR`;
   const body = [
     E.header("NFL"),
     sample ? E.panel("A sample for you", `<div style="${F};font-size:15px;color:${T.text};line-height:1.5">${esc(sample)} <a href="${MEMBERSHIP}" style="color:${T.navy};font-weight:800">See membership &rarr;</a></div>`) : "",
     E.hero({ eyebrow: `Leo NFL members &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
-      title: `Member brief: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: "Leo&rsquo;s calls for every game, the reasoning behind each in plain words, and the numbers Leo read. Every call is graded after the game, wins and losses alike." }),
+      title: `Member brief: ${games.length} game${games.length === 1 ? "" : "s"}, ${totalCalls} official call${totalCalls === 1 ? "" : "s"}`,
+      subtitle: "Moneyline, spread, WR receiving yards, and anytime TD calls with head referee splits, plain-English reasoning, and the exact inputs Leo read. Every call is graded in public, misses kept." }),
     E.tiles([
       { label: "Games", value: games.length, sub: esc(nice.split(",")[0]) },
       { label: "First kickoff", value: esc(clock(games[0].kickoff).replace(" ET", "")), sub: "Eastern time" },
-      { label: "Leo&rsquo;s calls", value: nCalls, sub: `of ${games.length * 3} possible` }
+      { label: "Official calls", value: totalCalls, sub: esc(callBreakdown) }
     ]),
     R.html,
-    E.panel("This slate&rsquo;s calls", callsTable(games)),
+    PP.html,
+    E.panel("Game calls &amp; head referees", callsTable(games)),
     ...cards.map(c => c.html),
-    E.footer({ links: [[`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"]],
-      note: "A call is Leo&rsquo;s graded read of a game, not a wager. Leo can lose any of them, and the record shows every loss." })
+    E.footer({ links: [[`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
+      note: "A call is Leo&rsquo;s graded read of a game or player prop, not a wager. Leo can lose any of them, and the record shows every loss." })
   ].filter(Boolean).join("\n");
-  const html = E.shell({ title: subject, preheader: `${nCalls} call${nCalls === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}, with the reasoning behind each`, body });
-  const text = [sample, `Leo NFL member brief, Week ${week}, ${nice}`, R.text, "",
+  const html = E.shell({ title: subject, preheader: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} (${callBreakdown}) across ${games.length} game${games.length === 1 ? "" : "s"}, plus head referee splits and full reasoning`, body });
+  const text = [sample, `Leo NFL member brief, Week ${week}, ${nice}`, `Official calls: ${totalCalls} (${callBreakdown})`, R.text, "",
+    "OFFICIAL WR RECEIVING YARDS & ANYTIME TD CALLS", ...PP.text, "",
     ...cards.map(c => c.text + "\n"),
-    `Leo's record: ${E.SITE}/nfl/results/`, "A call is Leo's graded read of a game, not a wager. Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].filter(x => x !== "").join("\n");
+    `Leo's record: ${E.SITE}/nfl/results/`, "A call is Leo's graded read, not a wager. Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].filter(x => x !== "").join("\n");
   return { subject, html, text };
 }
 

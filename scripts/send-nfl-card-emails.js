@@ -95,22 +95,30 @@ function cardHtml(games, rows, props, nice, week, subject) {
   const withCalls = rows.map(r => ({ ...r, C: callsOf(r.m, r.g) }));
   const newRules = withCalls.some(r => r.C);
   const picks = newRules ? withCalls.filter(r => r.C && r.C.ml.call) : rows.filter(r => r.g && r.g.call === "leo_pick");
-  const nCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
+  const nGameCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
+  const recCalls = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks", `${DATE}.json`), "utf8")).calls || []; } catch (e) { return []; } })();
+  const tdCalls = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })();
+  const nCalls = nGameCalls + recCalls.length + tdCalls.length;
   const firstKick = games[0] ? clock(games[0].kickoff) : "";
   const allTd = rows.flatMap(r => r.top).sort((a, b) => b.prob - a.prob);
+  const propSummaryRows = [
+    ...recCalls.map(c => [`<b>${esc(c.player)}</b> (${esc(TEAMS.nick(c.team))})`, `${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} Rec Yds (${esc(am(c.price))}) &middot; Leo ${Math.round(c.projection * 10) / 10} yds`]),
+    ...tdCalls.map(c => [`<b>${esc(c.player)}</b> (${esc(TEAMS.nick(c.team))})`, `Anytime TD (${esc(am(c.price))}) &middot; Leo ${pct(c.chance || c.prob || 0)}`])
+  ];
   const body = [
     E.header("NFL"),
     E.hero({ eyebrow: `Leo NFL &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
-      title: `Week ${esc(week)} card: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: newRules ? "Calls per game: moneyline and spread. Each is a call or a PASS, and every call is graded after the game. Leo&rsquo;s total is shown for information." : "Leo&rsquo;s pick where he gives a team more than a 60% chance, his spread and total beside the market, and the players most likely to score. Every number is frozen before kickoff and graded on the site.",
+      title: `Week ${esc(week)} card: ${games.length} game${games.length === 1 ? "" : "s"}, ${nCalls} official call${nCalls === 1 ? "" : "s"}`,
+      subtitle: newRules ? "Moneyline, spread, WR receiving yards, and anytime TD calls plus head referee splits. Every call is frozen before kickoff and graded in public." : "Leo&rsquo;s pick where he gives a team more than a 60% chance, his spread and total beside the market, and the players most likely to score. Every number is frozen before kickoff and graded on the site.",
       chips: ["&#127944; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before kickoff", "&#128202; Graded every game"] }),
     E.tiles([
       { label: "Games", value: games.length, sub: esc(nice.split(",")[0]) },
       { label: "First kickoff", value: esc(firstKick.replace(" ET", "")), sub: "Eastern time" },
-      newRules ? { label: "Leo&rsquo;s calls", value: nCalls, sub: `of ${games.length * 3} possible` } : { label: "Leo picks", value: picks.length, sub: "more than 60%" },
+      newRules ? { label: "Official calls", value: nCalls, sub: `${nGameCalls} game &middot; ${tdCalls.length} TD &middot; ${recCalls.length} WR` } : { label: "Leo picks", value: picks.length, sub: "more than 60%" },
       { label: "Top TD chance", value: allTd[0] ? `${Math.round(allTd[0].prob * 100)}%` : "n/a", sub: allTd[0] ? esc(allTd[0].player) : "" }
     ]),
-    newRules ? E.panel("Leo&rsquo;s calls", callsTable(withCalls)) : E.panel("Leo&rsquo;s picks", E.rows(picks.map(({ m, g }) => [
+    propSummaryRows.length ? E.panel("Official WR &amp; TD calls", E.rows(propSummaryRows, "")) : "",
+    newRules ? E.panel("Game calls (Moneyline &amp; Spread)", callsTable(withCalls)) : E.panel("Leo&rsquo;s picks", E.rows(picks.map(({ m, g }) => [
       `<b>${esc(TEAMS.full(g.pick))}</b> ${Math.round(g.prob * 100)}%${g.price != null && g.price !== "" ? ` <span style="color:${E.T.dim}">${esc(am(g.price))}</span>` : ""}`,
       `${esc(m.away)} at ${esc(m.home)} &middot; ${esc(clock(m.kickoff))}`]),
       "No team clears 60% on this slate, so Leo makes no pick. Every game below still has his read.")),
@@ -127,11 +135,16 @@ function cardHtml(games, rows, props, nice, week, subject) {
         right: esc(am(m[side + "_moneyline"])) || "&nbsp;",
         rightSub: leoHome == null ? "" : `Leo ${Math.round((side === "home" ? leoHome : 1 - leoHome) * 100)}%`
       });
+      const gRecN = recCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup).length;
+      const gTdN = tdCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup).length;
+      const gTotalCalls = (C ? C.count : 0) + gRecN + gTdN;
       const td = top.length ? `<b style="color:${E.T.text}">Most likely to score:</b> ${top.map(x => `${esc(x.player)} <span style="color:${E.T.text}">${Math.round(x.prob * 100)}%</span>`).join(", ")}` : "";
+      const ref = m.referee;
+      const refLine = ref && ref.name ? `<b style="color:${E.T.text}">Head referee:</b> ${esc(ref.name)} &middot; ${esc(ref.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)})` : ref.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)})` : "Neutral crew")}${ref.rolling_4y && ref.rolling_4y.home_ats ? ` (Home ATS ${esc(ref.rolling_4y.home_ats)})` : ""}` : "";
       return E.gameCard({
         href, awayColor: ac, homeColor: hc,
         time: esc(clock(m.kickoff)), venue: esc(m.stadium || ""),
-        badges: [C ? E.pill(C.count ? `${C.count} call${C.count === 1 ? "" : "s"}` : "All pass", C.count ? "good" : "muted") : isPick ? E.pill(`Leo pick ${esc(g.pick)}`, "good") : g ? E.pill("Too close to call", "muted") : E.pill("Read pending", "muted")],
+        badges: [C ? E.pill(gTotalCalls ? `${gTotalCalls} call${gTotalCalls === 1 ? "" : "s"}` : "All pass", gTotalCalls ? "good" : "muted") : isPick ? E.pill(`Leo pick ${esc(g.pick)}`, "good") : g ? E.pill("Too close to call", "muted") : E.pill("Read pending", "muted")],
         away: team(m.away, "away"), home: team(m.home, "home"),
         prob: leoHome == null ? null : { away: 1 - leoHome, label: "Leo win chance", text: `${esc(m.away)} ${Math.round((1 - leoHome) * 100)}% &middot; ${esc(m.home)} ${Math.round(leoHome * 100)}%` },
         boxes: C ? [
@@ -144,17 +157,17 @@ function cardHtml(games, rows, props, nice, week, subject) {
           { label: "Total", value: esc(g && g.total_line != null ? g.total_line : (m.total_line ?? "n/a")), sub: g && g.proj_total != null ? `Leo ${esc(g.proj_total)}` : "", tone: "steel" },
           { label: isPick ? "Leo pick" : "Leo", value: g ? `${esc(g.pick)} ${Math.round(g.prob * 100)}%` : "n/a", sub: isPick ? "more than 60%, graded" : "under 60%, no pick", tone: isPick ? "good" : "gold" }
         ],
-        notes: [td],
+        notes: [refLine, td].filter(Boolean),
         cta: "Full preview: injuries, props and why"
       });
     }),
     M.upsell(lastWin(), `Members got this today: the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.`).html,
     E.footer({
-      links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"]],
+      links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
       note: "Leo&rsquo;s top touchdown pick in a game scored 47% of the time in 2023 to 2025. These are chances, not promises."
     })
-  ].join("\n");
-  return E.shell({ title: subject, preheader: picks.length ? `Leo picks: ${picks.map(({ g }) => `${g.pick} ${Math.round(g.prob * 100)}%`).join(", ")}` : `${games.length} games, Leo's read on each`, body });
+  ].filter(Boolean).join("\n");
+  return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} (${nGameCalls} game, ${tdCalls.length} TD, ${recCalls.length} WR) across ${games.length} game${games.length === 1 ? "" : "s"}` : `${games.length} games, Leo's read on each`, body });
 }
 
 // One watch note for the slate (Lynold, 2026-11-23, free card vs member split): the strongest game where Leo's

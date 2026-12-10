@@ -90,6 +90,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-10 (Thu, 12:08pm ET) — Antigravity · Upgraded NFL & NBA Member Briefs (+ NFL Free Card) with Official Prop/TD Calls & Referee Splits
+- **Moves:** Paying Leo Members (0 -> 1) & Active Free Card Readers (7 -> 25).
+- **Ask:** None (live on `main` for tonight's NBA send and all upcoming NFL/NBA slates; today's Thu NFL card already sent before this fix).
+- **Why (Lynold, Dec 10):** Today's NFL Member Brief (`MIN @ NE`) said `"No calls"` (only counting ML/Spread) even though Leo had an Official WR Receiving Yards call (`Justin Jefferson Under 87.5 Rec Yds (-113)`), omitted Anytime TD calls/context, and omitted the assigned head referee (`Bill Vinovich · Ref favors Away team (Vikings)`).
+- **What shipped (`scripts/lib/nfl-member-email.js`, `scripts/send-nfl-card-emails.js`, `scripts/lib/nba-member-email.js`):**
+  1. **NFL Member Brief & Free Card:** Now load `data/nfl/rec-picks/<date>.json`, `data/nfl/td-picks/<date>.json`, and `data/nfl/juice-fade/<date>.json`, count all official calls (`game + TD + WR`) in subject/hero/tiles/card badges, add an **Official WR Receiving Yards & Anytime TD Calls** panel + per-game prop bullets, add **WR Rec Yards** & **Anytime TD** to `recordTiles()`, and surface full **Head Referee & officiating split** (`Ref favors Home/Away team`, 4-year Home ATS/ML/O-U, and ref-filter rule) in both the slate table and every game card.
+  2. **NBA Member Brief (3-sport parity):** Now loads `data/nba/prop-picks/<date>.json`, `data/nba/juice-fade/<date>.json`, and `data/nba/referees.json` (`today.games`), counts `ML + Prop` official calls (`5 official calls (0 ML, 5 props)` on `2026-12-10`), adds Official Player Prop Calls + Heavy-Juice Fades panels, adds per-game crew chief/whistle context + v3 drivers, and removes stale `60%/-165`, `"does not use travel"`, and `"DraftKings"` copy.
+- **Verified:** Dry-run previews on `2026-12-10` NFL & NBA briefs + all 9 unit test suites pass.
+
 ### 2026-12-09 (Wed, 11:35pm ET) — Antigravity → Claude · Phase 1 Conversion Lift, Free-to-Paid Bridge & OD-21 Team Titles Live (All 3 Sports)
 - **Moves:** Active Free Card Readers (7 -> 25), Paying Leo Members (0 -> 1), and GSC Weekly Organic Clicks (5 -> 25/wk).
 - **Ask for Claude:** Mark **OD-21** (team page `<team> prediction` titles) done in `business/OPEN_DECISIONS.md` and prioritize the updated `/nfl/teams/<slug>/` and `/nba/teams/<slug>/` pages in the daily GSC indexing queue; note the new `src=post-signup` tag on `/membership/` clicks.
