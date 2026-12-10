@@ -48,8 +48,11 @@ function short(sport, date, id, dest) {
   // by scripts/render-nfl-share.js.
   // From Nov 30 11pm every page whose card changes day to day gets the date (Lynold: "I never want to see this same
   // error again"): results, the parlay and the player props pages now have their own cards (render-share-cards.js).
-  if (DATED.has(u) && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) return `${u}?d=${date.slice(5).replace("-", "")}`;
-  return u;
+  const params = [];
+  if (DATED.has(u) && /^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) params.push(`d=${date.slice(5).replace("-", "")}`);
+  const srcTag = `x-${String(sport || "leo").toLowerCase()}-${String(code(id) || "post").toLowerCase()}`.replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+  if (srcTag) params.push(`src=${srcTag}`);
+  return params.length ? `${u}?${params.join("&")}` : u;
 }
 function shortOld(sport, date, id, dest) {
   const slug = slugFor(sport, date, id);

@@ -150,7 +150,7 @@ function picksHook(date, games, n, nTeams, nGames, nMl) {
 function tdHub(date) {
   const picks = readJson(path.join(DIR, `picks-${date}.json`));
   const week = Array.isArray(picks) && picks[0] && picks[0].week;
-  return `${SITE}/nfl/anytime-touchdowns/${week ? `?w=${week}` : ""}`;
+  return `${SITE}/nfl/anytime-touchdowns/?${week ? `w=${week}&` : ""}src=x-nfl-td`;
 }
 /** Leo's top anytime touchdown chances as their own post (moved out of the cheat sheet, Nov 26). Reads, not picks. */
 function tdPost(date) {

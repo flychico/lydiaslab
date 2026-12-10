@@ -484,14 +484,17 @@
     const raw = String((d && d.matchupUrl) || window.location.pathname || "/");
     const sport = String((d && d.sport) || "").toLowerCase();
     let boardPath = "/scoreboard/";
-    if (sport === "nfl" || /^\/nfl\b/i.test(raw) || /\/nfl\//i.test(raw)) boardPath = "/nfl/scoreboard/";
-    else if (sport === "nba" || /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw)) boardPath = "/nba/scoreboard/";
+    let spCode = "mlb";
+    if (sport === "nfl" || /^\/nfl\b/i.test(raw) || /\/nfl\//i.test(raw)) { boardPath = "/nfl/scoreboard/"; spCode = "nfl"; }
+    else if (sport === "nba" || /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw)) { boardPath = "/nba/scoreboard/"; spCode = "nba"; }
+    const srcTag = "x-hand-" + spCode + (d && d.kind === "board" ? "-board" : "");
     let u;
-    try { u = new URL(boardPath, "https://ndhorizon.com"); } catch (e) { return "https://ndhorizon.com" + boardPath + "#signup"; }
+    try { u = new URL(boardPath, "https://ndhorizon.com"); } catch (e) { return "https://ndhorizon.com" + boardPath + "?c=2&src=" + srcTag + "#signup"; }
     const dt = String((d && d.date) || "");
     if (/^\d{4}-\d{2}-\d{2}$/.test(dt)) u.searchParams.set("d", dt.slice(5, 7) + dt.slice(8, 10));
     // c=2: scoreboards share the dated night card from Dec 7; a new address makes X fetch it fresh (Lynold, 2026-12-07).
     u.searchParams.set("c", "2");
+    u.searchParams.set("src", srcTag);
     u.hash = "signup";
     return u.toString();
   }

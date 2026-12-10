@@ -385,6 +385,150 @@ function suggestEmailTypo(email) {
   return "";
 }
 
+// ---------- Zero-PII Sign-up Source Attribution (Foundation Checklist Item 3, 2026-12-09) ----------
+// Captures clean channel tags (?src=, ?utm_source=, ?ref=, or external document.referrer host),
+// rejects personal identifiers (emails, phone numbers, raw URLs), persists across internal page
+// clicks for 14 days, and formats body.source cleanly within the Worker's 80-char limit:
+//   "src=<tag> | <pathname> [<slot>]"
+const LEO_ATTR_KEY = "leo_attr_v1";
+const LEO_ATTR_TTL_MS = 14 * 864e5;
+const LEO_SRC_ALIAS = {
+  producthunt: "ph", "product-hunt": "ph", product_hunt: "ph", ph: "ph",
+  twitter: "x", "x.com": "x", "t.co": "x", x: "x",
+  huggingface: "hf", "hugging-face": "hf", hugging_face: "hf", hf: "hf",
+  thepredictiontracker: "predtracker", predictiontracker: "predtracker", "prediction-tracker": "predtracker",
+  masseyratings: "massey", "massey-ratings": "massey",
+  leo_card: "email", "leo-card": "email", email: "email", newsletter: "email",
+  openai: "chatgpt", chatgpt: "chatgpt", perplexity: "perplexity", claude: "claude",
+  gemini: "gemini", grok: "grok", github: "github", kaggle: "kaggle",
+  substack: "substack", alternativeto: "alternativeto", saashub: "saashub",
+  outreach: "outreach", invite: "invite", "direct-invite": "invite"
+};
+function sanitizeSourceTag(raw, allowDot) {
+  const s = String(raw || "").trim();
+  if (!s || /@|%40|mailto:|https?:|www\./i.test(s)) return "";
+  if (s.replace(/\D/g, "").length >= 10) return "";
+  const low = s.toLowerCase();
+  if (LEO_SRC_ALIAS[low]) return LEO_SRC_ALIAS[low];
+  const clean = low
+    .replace(/[\s/]+/g, "-")
+    .replace(allowDot ? /[^a-z0-9:._-]/g : /[^a-z0-9:_-]/g, "")
+    .replace(/^[-_.:]+|[-_.:]+$/g, "");
+  if (!clean) return "";
+  return (LEO_SRC_ALIAS[clean] || clean).slice(0, 24);
+}
+function sourceFromReferrer(ref) {
+  if (!ref) return "";
+  let host = "";
+  try { host = new URL(ref).hostname.toLowerCase().replace(/^www\./, ""); } catch (_) { return ""; }
+  if (!host || host === "ndhorizon.com" || /\.ndhorizon\.com$/.test(host) || host === "localhost" || host === "127.0.0.1" || host === "[::1]") return "";
+  if (host === "t.co" || host === "x.com" || host === "twitter.com" || /\.twitter\.com$/.test(host)) return "x";
+  if (host === "producthunt.com" || /\.producthunt\.com$/.test(host)) return "ph";
+  if (host === "gemini.google.com") return "gemini";
+  if (/(^|\.)google\.[a-z.]+$/.test(host)) return "google";
+  if (host === "bing.com" || /\.bing\.com$/.test(host)) return "bing";
+  if (host === "duckduckgo.com" || /\.duckduckgo\.com$/.test(host)) return "ddg";
+  if (host === "search.yahoo.com" || host === "yahoo.com" || /\.yahoo\.com$/.test(host)) return "yahoo";
+  if (host === "search.brave.com") return "brave";
+  if (host === "chatgpt.com" || host === "chat.openai.com") return "chatgpt";
+  if (host === "perplexity.ai" || /\.perplexity\.ai$/.test(host)) return "perplexity";
+  if (host === "claude.ai") return "claude";
+  if (host === "grok.com") return "grok";
+  if (host === "kaggle.com" || /\.kaggle\.com$/.test(host)) return "kaggle";
+  if (host === "huggingface.co" || /\.huggingface\.co$/.test(host)) return "hf";
+  if (host === "github.com" || /\.github\.com$/.test(host)) return "github";
+  if (host === "thepredictiontracker.com") return "predtracker";
+  if (host === "masseyratings.com") return "massey";
+  if (host === "substack.com" || /\.substack\.com$/.test(host)) return "substack";
+  if (host === "alternativeto.net") return "alternativeto";
+  if (host === "saashub.com") return "saashub";
+  if (host === "news.ycombinator.com") return "hn";
+  const parts = host.split(".").filter(Boolean);
+  const root = parts.length >= 2 ? parts.slice(-2).join(".") : host;
+  const tag = sanitizeSourceTag(root, true);
+  return tag ? ("ref:" + tag).slice(0, 24) : "";
+}
+function readStoredAttribution() {
+  const stores = [];
+  try { stores.push(sessionStorage); } catch (_) {}
+  try { stores.push(localStorage); } catch (_) {}
+  for (let i = 0; i < stores.length; i++) {
+    try {
+      const raw = stores[i].getItem(LEO_ATTR_KEY);
+      if (!raw) continue;
+      const obj = JSON.parse(raw);
+      if (obj && obj.src && (!obj.ts || (Date.now() - obj.ts) < LEO_ATTR_TTL_MS)) {
+        const clean = sanitizeSourceTag(obj.src, true);
+        if (clean) return { src: clean, landing: String(obj.landing || "/"), ts: obj.ts || Date.now() };
+      }
+    } catch (_) {}
+  }
+  return null;
+}
+function saveAttribution(obj) {
+  const payload = JSON.stringify({ src: obj.src, landing: String(obj.landing || "/").slice(0, 60), ts: Date.now() });
+  try { sessionStorage.setItem(LEO_ATTR_KEY, payload); } catch (_) {}
+  try { localStorage.setItem(LEO_ATTR_KEY, payload); } catch (_) {}
+}
+function detectAttributionFromUrl(searchStr) {
+  let sp;
+  try { sp = new URLSearchParams(searchStr != null ? searchStr : location.search); } catch (_) { return ""; }
+  const srcParam = sanitizeSourceTag(sp.get("src"), false);
+  if (srcParam) return srcParam;
+  const utmSource = sanitizeSourceTag(sp.get("utm_source"), false);
+  const utmCamp = sanitizeSourceTag(sp.get("utm_campaign"), false);
+  if (utmSource) {
+    if (utmCamp && utmCamp !== utmSource) {
+      if (utmCamp.startsWith(utmSource + "-") || utmCamp.startsWith(utmSource + "_")) return utmCamp.slice(0, 24);
+      return (utmSource + "-" + utmCamp).slice(0, 24);
+    }
+    return utmSource;
+  }
+  const refParam = sanitizeSourceTag(sp.get("ref"), false);
+  if (refParam) return refParam;
+  if (utmCamp) return (utmCamp.startsWith("x-") ? utmCamp : ("x-" + utmCamp)).slice(0, 24);
+  return "";
+}
+function captureSignupSource() {
+  const fromUrl = detectAttributionFromUrl();
+  if (fromUrl) {
+    const rec = { src: fromUrl, landing: location.pathname || "/", ts: Date.now() };
+    saveAttribution(rec);
+    return rec;
+  }
+  const fromRef = sourceFromReferrer(typeof document !== "undefined" ? document.referrer : "");
+  if (fromRef) {
+    const rec = { src: fromRef, landing: location.pathname || "/", ts: Date.now() };
+    saveAttribution(rec);
+    return rec;
+  }
+  return readStoredAttribution() || { src: "direct", landing: location.pathname || "/", ts: Date.now() };
+}
+function getSignupSlot(form) {
+  if (!form || !form.closest) return "page";
+  if (form.closest(".leo-pop")) return "popup";
+  if (form.closest("[data-leo-top-signup]")) return "top";
+  if (form.closest("#footer, footer")) return "footer";
+  if ((form.getAttribute("data-list") || "") === "member-email") return "member";
+  return "page";
+}
+function formatSignupSource(form) {
+  const attr = captureSignupSource();
+  const tag = (attr && attr.src) || "direct";
+  const slot = getSignupSlot(form);
+  const path = String(location.pathname || "/");
+  const prefix = "src=" + tag + " | ";
+  const suffix = " [" + slot + "]";
+  const maxPath = Math.max(4, 80 - prefix.length - suffix.length);
+  const safePath = path.length > maxPath ? (path.slice(0, maxPath - 1) + "~") : path;
+  return (prefix + safePath + suffix).slice(0, 80);
+}
+if (typeof window !== "undefined") {
+  captureSignupSource();
+  window.__leoGetAttribution = captureSignupSource;
+  window.__leoGetSignupSource = formatSignupSource;
+}
+
 function wireAllSignupForms(root) {
   const scope = root || document;
   // Wired forms are marked with a JS property, never an attribute: prerendered pages save the HTML
@@ -421,6 +565,9 @@ function wireAllSignupForms(root) {
         form.outerHTML = '<div class="small" style="color:#2f9e44;font-weight:600">' + thanks + '</div>';
         return;
       }
+      const attrSnap = captureSignupSource();
+      const signupSlot = getSignupSlot(form);
+      const formattedSource = formatSignupSource(form);
       try {
         const res = await fetch(SIGNUP_ENDPOINT, {
           method: "POST",
@@ -429,8 +576,8 @@ function wireAllSignupForms(root) {
             email: email,
             name: nameEl ? nameEl.value.trim() : "",
             list: list,
-            // The page, plus the X post it came from (utm_campaign), short enough for the worker's 80 character limit (SEO-24).
-            source: (function () { var c = ""; try { c = new URLSearchParams(location.search).get("utm_campaign") || ""; } catch (_) {} return location.pathname + (c ? " x:" + c.slice(0, 30) : ""); })(),
+            // Zero-PII channel tag + signup page + slot within the Worker's 80-char limit (Foundation Checklist #3).
+            source: formattedSource,
             "bot-field": "",
             "subscription-id": subIdEl ? subIdEl.value : ""
           }).toString()
@@ -444,8 +591,8 @@ function wireAllSignupForms(root) {
         let emailed = false;
         try { const body = await res.json(); emailed = !!(body && body.emailed); } catch (_) { /* older service: no note */ }
         try { localStorage.setItem("leo_signed_up", String(Date.now())); } catch (_) {}   // the sign-up pop up never shows again
-        // GA4 key event (Lynold, Nov 27: "Fix both"): which list and which page brought the sign up. No email or name is sent.
-        try { if (typeof gtag === "function") gtag("event", "sign_up", { method: list, signup_page: location.pathname, signup_form: form.closest(".leo-pop") ? "popup" : "page" }); } catch (_) {}
+        // GA4 key event (Lynold, Nov 27: "Fix both"): list, page, slot, and channel source. No email or name is sent.
+        try { if (typeof gtag === "function") gtag("event", "sign_up", { method: list, signup_page: location.pathname, signup_form: signupSlot, signup_source: (attrSnap && attrSnap.src) || "direct" }); } catch (_) {}
         const done = form.closest(".leo-pop");
         form.outerHTML = '<div class="small" style="color:#2f9e44;font-weight:600">' + thanks + (emailed ? ' A confirmation email is on its way.' : '') + '</div>';
         if (done) setTimeout(function () { closeSignupPopup(); }, 3500);

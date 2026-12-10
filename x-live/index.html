@@ -296,9 +296,14 @@ renderNav("/"); renderFooter();
   function makeReply(lead, urlPath, date, opts) {
     const raw = String(urlPath || "");
     const o = opts || {};
+    const cleanSrc = String(o.src || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
     if (o.direct) {
       let directUrl = "https://ndhorizon.com" + (raw.startsWith("/") ? raw : "/" + raw);
-      try { directUrl = new URL(raw, "https://ndhorizon.com").toString(); } catch (e) {}
+      try {
+        const u = new URL(raw, "https://ndhorizon.com");
+        if (cleanSrc) u.searchParams.set("src", cleanSrc);
+        directUrl = u.toString();
+      } catch (e) {}
       const cleanDirect = directUrl.replace(/^https?:\/\//, "");
       return (lead || "Explore Leo's full interactive hub & free daily card:") + "\n" + cleanDirect;
     }
@@ -306,18 +311,22 @@ renderNav("/"); renderFooter();
     const isNba = /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw);
     const boardPath = isNfl ? "/nfl/scoreboard/" : isNba ? "/nba/scoreboard/" : "/scoreboard/";
     const sportLabel = isNfl ? "NFL" : isNba ? "NBA" : "MLB";
-    let full = "https://ndhorizon.com" + boardPath + "#signup";
+    const sportCode = isNfl ? "nfl" : isNba ? "nba" : "mlb";
+    const lane = o.lane || "upcoming";
+    const laneTag = lane === "final" ? "fin" : lane === "live" ? "live" : "pre";
+    const srcTag = cleanSrc || ("x-" + sportCode + "-" + laneTag);
+    let full = "https://ndhorizon.com" + boardPath + "?c=2&src=" + srcTag + "#signup";
     try {
       const u = new URL(boardPath, "https://ndhorizon.com");
       if (/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) u.searchParams.set("d", date.slice(5, 7) + date.slice(8, 10));
       // c=2: the scoreboards share the dated night card from Dec 7 (e0b5e62e6); a new address makes X fetch it
       // fresh instead of the plain Leo card it saved for the old ?d= links (Lynold, 2026-12-07).
       u.searchParams.set("c", "2");
+      u.searchParams.set("src", srcTag);
       u.hash = "signup";
       full = u.toString();
     } catch (e) {}
     const clean = full.replace(/^https?:\/\//, "");
-    const lane = o.lane || "upcoming";
     const todayIso = etDateOffset(0);
     if (lane === "final") {
       return "Get tomorrow's free " + sportLabel + " card by email before lines move (+ full graded log):\n" + clean;
@@ -871,8 +880,9 @@ renderNav("/"); renderFooter();
             footerRight: "Live NFL Referee Hub  ·  ndhorizon.com/nfl/referees/",
             rows: refRows
           },
-          replyUrl: "https://ndhorizon.com/nfl/referees/",
-          reply: makeReply("Full Week " + wkNum + " NFL referee hub + get Leo's free NFL card by email before kickoff:", "/nfl/referees/", today, { direct: true })
+          srcTag: "x-ev-nflrefs",
+          replyUrl: "https://ndhorizon.com/nfl/referees/?src=x-ev-nflrefs",
+          reply: makeReply("Full Week " + wkNum + " NFL referee hub + get Leo's free NFL card by email before kickoff:", "/nfl/referees/", today, { direct: true, src: "x-ev-nflrefs" })
         });
       }
     }
@@ -929,8 +939,9 @@ renderNav("/"); renderFooter();
             footerRight: "Live NBA Referee Hub  ·  ndhorizon.com/nba/referees/",
             rows
           },
-          replyUrl: "https://ndhorizon.com/nba/referees/",
-          reply: makeReply("Search all 73 NBA referees + get Leo's free nightly NBA card by email before tip:", "/nba/referees/", today, { direct: true })
+          srcTag: "x-ev-nbarefs",
+          replyUrl: "https://ndhorizon.com/nba/referees/?src=x-ev-nbarefs",
+          reply: makeReply("Search all 73 NBA referees + get Leo's free nightly NBA card by email before tip:", "/nba/referees/", today, { direct: true, src: "x-ev-nbarefs" })
         });
       }
     } else {
@@ -1001,8 +1012,9 @@ renderNav("/"); renderFooter();
           footerRight: "Read the full study  ·  ndhorizon.com/articles/",
           rows: studyRows
         },
-        replyUrl: "https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/",
-        reply: makeReply("Read the full NBA Jet-Lag study + get tomorrow's free NBA card before tipoff:", "/articles/nba-back-to-back-travel-jet-lag-study/", today, { direct: true })
+        srcTag: "x-ev-jetlag",
+        replyUrl: "https://ndhorizon.com/articles/nba-back-to-back-travel-jet-lag-study/?src=x-ev-jetlag",
+        reply: makeReply("Read the full NBA Jet-Lag study + get tomorrow's free NBA card before tipoff:", "/articles/nba-back-to-back-travel-jet-lag-study/", today, { direct: true, src: "x-ev-jetlag" })
       });
     }
 
@@ -1037,19 +1049,26 @@ renderNav("/"); renderFooter();
             { tag: "KLY", title: "Kelly Criterion & Parlay EV", metric: "Size bets by real edge instead of gut feel", sub: "Half-Kelly, Quarter-Kelly & true multi-leg parlay EV", badge: "BANKROLL", tone: "gold", tweetLine: "Kelly & Parlay EV: size stakes by real mathematical edge", shortTweetLine: "Kelly & Parlay EV math" }
           ]
         },
-        replyUrl: "https://ndhorizon.com/tools/",
-        reply: makeReply("Use all 7 free calculators + grab tomorrow's free card by email:", "/tools/", today, { direct: true })
+        srcTag: "x-ev-tools",
+        replyUrl: "https://ndhorizon.com/tools/?src=x-ev-tools",
+        reply: makeReply("Use all 7 free calculators + grab tomorrow's free card by email:", "/tools/", today, { direct: true, src: "x-ev-tools" })
       });
     }
 
     items.push(...evergreenItems.slice(0, 2));
 
-    // Post-process every item: conversion-first lane-aware reply + lane-scoped dedup & prime-time metadata
+    // Post-process every item: conversion-first lane-aware reply + source tag + lane-scoped dedup & prime-time metadata
     for (const item of items) {
-      if (item.kind !== "evergreen") {
-        item.reply = makeReply("", item.payload && (item.payload.boardUrl || item.payload.matchupUrl) || ("/" + item.sport + "/scoreboard/"), item.date, { lane: item.lane });
-      }
       const keyParts = String(item.dedupKey || "").split("|");
+      if (item.kind !== "evergreen") {
+        const postKind = (keyParts[2] || item.kind || "game").replace(/[^a-z0-9]/gi, "").toLowerCase();
+        const laneTag = item.lane === "final" ? "fin" : item.lane === "live" ? "live" : "pre";
+        const spTag = String(item.sport || "leo").toLowerCase().replace(/[^a-z0-9]/g, "");
+        item.srcTag = ("x-" + spTag + "-" + postKind + "-" + laneTag).slice(0, 24);
+        item.reply = makeReply("", item.payload && (item.payload.boardUrl || item.payload.matchupUrl) || ("/" + item.sport + "/scoreboard/"), item.date, { lane: item.lane, src: item.srcTag });
+        const urlMatch = String(item.reply || "").match(/ndhorizon\.com[^\s]+/);
+        if (urlMatch) item.replyUrl = "https://" + urlMatch[0];
+      }
       item.entityKey = keyParts.length >= 4 && item.kind === "game"
         ? keyParts.slice(0, 4).join("|")
         : keyParts.length >= 3
@@ -1171,6 +1190,7 @@ renderNav("/"); renderFooter();
         tweet: x.tweet,
         variants: x.variants,
         xlen: x.xlen,
+        srcTag: x.srcTag,
         reply: x.reply,
         replyUrl: x.replyUrl,
         filename: x.filename,
