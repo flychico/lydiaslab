@@ -1,8 +1,8 @@
 {
  "date": "2026-12-11",
- "generated_at": "2026-12-11T22:51:38.524Z",
+ "generated_at": "2026-12-11T23:51:38.686Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-11T22:51:29Z",
+ "injuries_as_of": "2026-12-11T23:51:33Z",
  "data_through": "2026-12-10",
  "games_rated": 355,
  "lean_edge_pts": 4,
@@ -484,6 +484,85 @@
      }
     },
     "pick": null
+   },
+   "latest": {
+    "captured_at": "2026-12-11T23:51:38.686Z",
+    "p_home": 0.498,
+    "home_margin": -0.1,
+    "home_spread": 0.5,
+    "missing": {
+     "home": [],
+     "away": [
+      {
+       "name": "Victor Wembanyama",
+       "id": "5104157",
+       "mpg": 34.1,
+       "value": 23.4,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Knee"
+      },
+      {
+       "name": "Dylan Harper",
+       "id": "5037871",
+       "mpg": 28.1,
+       "value": 10.5,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "detail": "Ankle"
+      },
+      {
+       "name": "Luke Kornet",
+       "id": "3064560",
+       "mpg": 15.3,
+       "value": 2.7,
+       "weight": 1,
+       "status": "out",
+       "detail": "Personal"
+      },
+      {
+       "name": "Keldon Johnson",
+       "id": "4395723",
+       "mpg": 22.5,
+       "value": 2.1,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring Strain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -0.1,
+      "p_home": 0.498
+     },
+     "elo": {
+      "home_margin": 3.8,
+      "p_home": 0.61
+     },
+     "eff": {
+      "home_margin": 3.8,
+      "p_home": 0.609
+     },
+     "ensemble": {
+      "home_margin": 2.5,
+      "p_home": 0.572,
+      "pick": {
+       "side": "home",
+       "team": "BOS",
+       "p": 0.572,
+       "price": 110,
+       "ok": false,
+       "why": "upset lean (see Spread + ML options)"
+      }
+     },
+     "scoring": {
+      "home_margin": 0.8,
+      "p_home": 0.523,
+      "shadow": true
+     }
+    }
    },
    "public_at": "2026-12-11T22:51:38.524Z",
    "url": "/nba/spurs-vs-celtics-prediction-odds-2026-12-11/"
