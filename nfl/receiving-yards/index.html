@@ -122,7 +122,7 @@
           <div class="rc-nums">
             <span>Leo: <b>75 yds</b></span>
             <span>Gap: <b>-12.5 yds</b></span>
-            <span>Pre-kickoff</span>
+            <span>Locked</span>
           </div>
           <div class="rc-range">P10&ndash;P90 Range: <b>22&ndash;129 yds</b> &middot; <b>5&ndash;14 tgts</b></div>
           <div class="rc-live" data-rec-live="2026_14_MIN_NE|justinjefferson"></div>
@@ -834,7 +834,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
     tr.addEventListener("click",e=>{ if(e.target.closest("a")) return; if(BOARD_ROWS[idx]) window.__leoShareNflRecWorkbench(BOARD_ROWS[idx]); });
   });
 
-  const CALLS=[{"date":"2026-12-10","game_id":"2026_14_MIN_NE","matchup":"MIN @ NE","kickoff_utc":"2026-12-11T01:15:00.000Z","player":"Justin Jefferson","team":"MIN","opponent":"NE","depth":"WR1","side":"under","line":87.5,"projection":75,"gap":-12.5,"price":-113,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-10T13:51:43.809Z","price_at":"2026-12-10T13:51:44.259Z","actual":null,"result":null,"units":null,"frozen":false}];
+  const CALLS=[{"date":"2026-12-10","game_id":"2026_14_MIN_NE","matchup":"MIN @ NE","kickoff_utc":"2026-12-11T01:15:00.000Z","player":"Justin Jefferson","team":"MIN","opponent":"NE","depth":"WR1","side":"under","line":87.5,"projection":75,"gap":-12.5,"price":-113,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-10T13:51:43.809Z","price_at":"2026-12-10T13:51:44.259Z","actual":null,"result":null,"units":null,"frozen":true}];
   const JF_CALLS=[];
   let REC_LIVE={}, REC_SUM=null;
   const shareSlot=document.getElementById("rec-share-slot");
