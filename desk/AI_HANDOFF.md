@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-11 (Fri) Weekly Coaching — Week of Dec 7–11, 2026
+- Regime chop: SPX 7,066.17 (−3.2% on the week) under its 200-day 7,374.05, VIX 23.25; S&P 14/30 direction down (no new calls). Ceiling 7,090.74 (61.8% of the Nov 20 → Dec 2 rally); 6,999.22 (78.6%) and 6,882.66 (Nov 20 low) below.
+- Desk ideas: GOOGL Jan 15 $255 P entered at the close ($682.50, level failure put); AMZN Jan 15 $240 P listed (trigger a 15-minute close under $250.60, out over $255.90, target $238.32); NVDA Jan 15 $120 P still waiting (trigger under $125.08).
+- Cancelled: XOM Jan 15 $160 P (a miss: gapped through its target while blocked as EXPENSIVE); GOOGL Jan 15 $260 P folded into the $255 P.
+- Paper week 1-2, −$330; 21 closed, 6-15, expectancy −$86.52 (early read).
+- Docs changed: play-scorecard, desk-rules (Dec 11 log: two proposals for the January review: stops at least 0.6 ATR from entry; price blocked ideas on the 60-day IV/RV too), growth-log (SPX weekly call graded 3/3), fib-curriculum (extension lesson on XOM), themes, watchlist (no changes), quiz-log.
+- Market Desk page: the Weekly Coaching for Dec 11 on ndhorizon.com/research.
+
 ### 2026-12-10 (Thu) Daily Debrief — Thursday, December 10, 2026
 - Regime risk-off (SPX 7,046.57, −2.9%, under its 200-day 7,373.26; VIX 26.23). November CPI on consensus (core +0.2%), yet SPX broke the Nov 20 → Dec 2 rally's 61.8% (7,090.74) and closed near the low; 14-day under 30-day with price under both: S&P direction DOWN. Next levels 6,999 (78.6%) and 6,883 (Nov 20 low); 7,155 overhead.
 - Desk ideas: nothing entered or exited. GOOGL Jan 15 $260 P triggered too fast to take (1.2 to 1); entry rewritten to a failed bounce into $276.00–278.36, out over $282.29, target $262.53. XOM Jan 15 $160 P still WATCHING (EXPENSIVE 1.29). New WATCHING: NVDA Jan 15 $120 P (level failure put: 15-minute close under $125.08, out over $132.89, target $109.43).
