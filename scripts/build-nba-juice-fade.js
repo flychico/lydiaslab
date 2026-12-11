@@ -170,6 +170,20 @@ function gradeCall(call, box) {
 function build(date) {
   if (date < CALLS.JUICE_FADE_FROM) return null;
   const file = path.join(OUT, `${date}.json`);
+  if (CALLS.JUICE_FADE_UNTIL && date > CALLS.JUICE_FADE_UNTIL) {
+    const doc = {
+      date,
+      built_at: new Date(NOW).toISOString(),
+      paused: true,
+      paused_after: CALLS.JUICE_FADE_UNTIL,
+      rule: CALLS.JUICE_RULE_SUMMARY,
+      eligible_markets: CALLS.ELIGIBLE_MARKETS,
+      calls: []
+    };
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
+    return doc;
+  }
   const old = readJson(file) || { date, calls: [] };
   const box = readJson(path.join(BOX_DIR, `${date}.json`));
   const players = loadCandidates(date);

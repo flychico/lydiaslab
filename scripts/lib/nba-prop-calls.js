@@ -45,6 +45,7 @@
   // Opposite plus-money side (+100..+250) when the other side is heavily juiced (-135 or heavier)
   // AND Leo favors our side (model_p >= 50%) with >= +3% edge. Tracked separately from Official Calls.
   const JUICE_FADE_FROM = "2026-12-05";
+  const JUICE_FADE_UNTIL = "2026-12-10";   // Paused starting 2026-12-11 (Lynold 2026-12-10, 5-10 -4.09u live); prior Dec 5-10 archive untouched
   const JUICE_HEAVY = -135;
   const JUICE_OPP_MIN = 100;
   const JUICE_OPP_MAX = 250;
@@ -362,7 +363,7 @@
     OFFICIAL_FROM, MULTI_MARKET_FROM, ELIGIBLE_MARKETS, LEGACY_MARKETS, MIN_GAP, SD_FALLBACK,
     MIN_EDGE, MIN_PRICE, MAX_PRICE, MIN_GAMES, MIN_MINUTES,
     STEAM_LIMIT, CROSS_STEAM_LIMIT, MAX_PER_DAY, LEGACY_MAX_PER_DAY, RULE_SUMMARY,
-    JUICE_FADE_FROM, JUICE_HEAVY, JUICE_OPP_MIN, JUICE_OPP_MAX,
+    JUICE_FADE_FROM, JUICE_FADE_UNTIL, JUICE_HEAVY, JUICE_OPP_MIN, JUICE_OPP_MAX,
     JUICE_MIN_PROB, JUICE_MIN_EDGE, JUICE_MAX_PER_DAY, JUICE_RULE_SUMMARY,
     eligibleMarketsFor, maxPerDayFor,
     normCdf, impliedProb, probToAm, payout, fmtPrice, isInjuredStatus,
