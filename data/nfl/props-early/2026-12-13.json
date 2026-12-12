@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "built_at": "2026-12-12T06:12:17.198Z",
+ "built_at": "2026-12-12T13:51:55.648Z",
  "early": true,
  "props": [
   {
@@ -113,12 +113,12 @@
     "p50": 24,
     "p90": 71
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
-   "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "availability_flag": "questionable",
+   "availability_label": "Questionable",
+   "injury_status": "Questionable",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Shoulder",
-   "blocks_wr_over": false
+   "blocks_wr_over": true
   },
   {
    "date": "2026-12-13",
@@ -807,16 +807,16 @@
    "matchup": "TB @ BAL",
    "team": "BAL",
    "opponent": "TB",
-   "player": "Rashod Bateman",
+   "player": "Elijah Sarratt",
    "position": "WR",
    "market": "WR_REC_YARDS",
-   "projection": 28,
+   "projection": 21,
    "model_version": "leo-nflprop-v4.1",
    "depth": "WR3",
-   "games_played": 12,
+   "games_played": 1,
    "opp_adjustment": 1.001,
-   "rate_used": 8.2,
-   "expected_volume": 3.4,
+   "rate_used": 7.8,
+   "expected_volume": 2.7,
    "target_range": {
     "p10": 1,
     "p50": 3,
@@ -824,14 +824,14 @@
    },
    "yards_range": {
     "p10": 1,
-    "p50": 20,
-    "p90": 60
+    "p50": 15,
+    "p90": 45
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
+   "availability_flag": null,
+   "availability_label": "",
    "injury_status": "",
-   "practice_status": "Did Not Participate In Practice",
-   "injury_note": "Illness",
+   "practice_status": "",
+   "injury_note": "",
    "blocks_wr_over": false
   },
   {
@@ -1135,71 +1135,12 @@
    "matchup": "TB @ BAL",
    "team": "BAL",
    "opponent": "TB",
-   "player": "Rashod Bateman",
-   "position": "WR",
-   "market": "ANYTIME_TD",
-   "projection": 0.136,
-   "model_version": "leo-nfltd-v3",
-   "depth": "WR3",
-   "games_played": 12,
-   "opp_adjustment": 1,
-   "expected_volume": 3.3,
-   "rate_used": 0.169,
-   "team_ppg": 22.8,
-   "opp_allowed": 22.2,
-   "td_stats": {
-    "games": 12,
-    "tds": 2,
-    "td_games": 2,
-    "last5": [
-     {
-      "wk": 12,
-      "opp": "HOU",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "CAR",
-      "td": 1
-     },
-     {
-      "wk": 10,
-      "opp": "LAC",
-      "td": 0
-     },
-     {
-      "wk": 9,
-      "opp": "JAX",
-      "td": 0
-     },
-     {
-      "wk": 8,
-      "opp": "BUF",
-      "td": 0
-     }
-    ],
-    "car_pg": 0,
-    "tgt_pg": 3.6,
-    "rz_pg": 0.3,
-    "i10_pg": 0.1,
-    "i5_pg": 0.1,
-    "prior_games": 13,
-    "prior_tds": 2,
-    "opp_allowed_pg": 0.83
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_TB_BAL",
-   "matchup": "TB @ BAL",
-   "team": "BAL",
-   "opponent": "TB",
    "player": "Elijah Sarratt",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.088,
+   "projection": 0.121,
    "model_version": "leo-nfltd-v3",
-   "depth": "WR4",
+   "depth": "WR3",
    "games_played": 1,
    "opp_adjustment": 1,
    "expected_volume": 2,
@@ -1224,6 +1165,65 @@
     "i5_pg": 0,
     "prior_games": 0,
     "prior_tds": 0,
+    "opp_allowed_pg": 0.83
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_TB_BAL",
+   "matchup": "TB @ BAL",
+   "team": "BAL",
+   "opponent": "TB",
+   "player": "Devontez Walker",
+   "position": "WR",
+   "market": "ANYTIME_TD",
+   "projection": 0.088,
+   "model_version": "leo-nfltd-v3",
+   "depth": "WR4",
+   "games_played": 7,
+   "opp_adjustment": 1,
+   "expected_volume": 1.3,
+   "rate_used": 0.203,
+   "team_ppg": 22.8,
+   "opp_allowed": 22.2,
+   "td_stats": {
+    "games": 7,
+    "tds": 1,
+    "td_games": 1,
+    "last5": [
+     {
+      "wk": 12,
+      "opp": "HOU",
+      "td": 0
+     },
+     {
+      "wk": 11,
+      "opp": "CAR",
+      "td": 0
+     },
+     {
+      "wk": 6,
+      "opp": "CLE",
+      "td": 0
+     },
+     {
+      "wk": 5,
+      "opp": "ATL",
+      "td": 1
+     },
+     {
+      "wk": 4,
+      "opp": "TEN",
+      "td": 0
+     }
+    ],
+    "car_pg": 0,
+    "tgt_pg": 1.6,
+    "rz_pg": 0.1,
+    "i10_pg": 0.1,
+    "i5_pg": 0,
+    "prior_games": 8,
+    "prior_tds": 3,
     "opp_allowed_pg": 0.83
    }
   },
@@ -1410,16 +1410,16 @@
    "matchup": "NO @ CAR",
    "team": "NO",
    "opponent": "CAR",
-   "player": "Tyler Shough",
+   "player": "Spencer Rattler",
    "position": "QB",
    "market": "QB_PASS_YARDS",
-   "projection": 235,
+   "projection": 177,
    "model_version": "leo-nflprop-v4.1",
    "depth": "QB1",
-   "games_played": 11,
+   "games_played": 2,
    "opp_adjustment": 1.024,
-   "rate_used": 6.5,
-   "expected_volume": 35.8
+   "rate_used": 6,
+   "expected_volume": 29.5
   },
   {
    "date": "2026-12-13",
@@ -1464,12 +1464,12 @@
    "player": "Chris Olave",
    "position": "WR",
    "market": "WR_REC_YARDS",
-   "projection": 82,
+   "projection": 77,
    "model_version": "leo-nflprop-v4.1",
    "depth": "WR1",
    "games_played": 12,
    "opp_adjustment": 1.024,
-   "rate_used": 8,
+   "rate_used": 7.6,
    "expected_volume": 10,
    "target_range": {
     "p10": 6,
@@ -1477,9 +1477,9 @@
     "p90": 15
    },
    "yards_range": {
-    "p10": 24,
-    "p50": 73,
-    "p90": 141
+    "p10": 22,
+    "p50": 69,
+    "p90": 133
    },
    "availability_flag": null,
    "availability_label": "",
@@ -1497,12 +1497,12 @@
    "player": "Devaughn Vele",
    "position": "WR",
    "market": "WR_REC_YARDS",
-   "projection": 43,
+   "projection": 40,
    "model_version": "leo-nflprop-v4.1",
    "depth": "WR2",
    "games_played": 12,
    "opp_adjustment": 1.024,
-   "rate_used": 7.3,
+   "rate_used": 6.9,
    "expected_volume": 5.8,
    "target_range": {
     "p10": 2,
@@ -1510,9 +1510,9 @@
     "p90": 9
    },
    "yards_range": {
-    "p10": 9,
-    "p50": 36,
-    "p90": 79
+    "p10": 8,
+    "p50": 34,
+    "p90": 75
    },
    "availability_flag": null,
    "availability_label": "",
@@ -1530,12 +1530,12 @@
    "player": "Jordyn Tyson",
    "position": "WR",
    "market": "WR_REC_YARDS",
-   "projection": 41,
+   "projection": 39,
    "model_version": "leo-nflprop-v4.1",
    "depth": "WR3",
    "games_played": 5,
    "opp_adjustment": 1.024,
-   "rate_used": 7.2,
+   "rate_used": 6.8,
    "expected_volume": 5.5,
    "target_range": {
     "p10": 2,
@@ -1543,9 +1543,9 @@
     "p90": 9
    },
    "yards_range": {
-    "p10": 8,
-    "p50": 34,
-    "p90": 76
+    "p10": 2,
+    "p50": 28,
+    "p90": 83
    },
    "availability_flag": null,
    "availability_label": "",
@@ -2091,56 +2091,41 @@
    "matchup": "NO @ CAR",
    "team": "NO",
    "opponent": "CAR",
-   "player": "Tyler Shough",
+   "player": "Spencer Rattler",
    "position": "QB",
    "market": "ANYTIME_TD",
-   "projection": 0.148,
+   "projection": 0.098,
    "model_version": "leo-nfltd-v3",
    "depth": "QB1",
-   "games_played": 11,
+   "games_played": 2,
    "opp_adjustment": 1,
-   "expected_volume": 4.4,
-   "rate_used": 0.192,
+   "expected_volume": 2.9,
+   "rate_used": 0.032,
    "team_ppg": 19.8,
    "opp_allowed": 25.5,
    "td_stats": {
-    "games": 11,
-    "tds": 2,
-    "td_games": 2,
+    "games": 2,
+    "tds": 0,
+    "td_games": 0,
     "last5": [
+     {
+      "wk": 13,
+      "opp": "GB",
+      "td": 0
+     },
      {
       "wk": 12,
       "opp": "CIN",
       "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "CHI",
-      "td": 0
-     },
-     {
-      "wk": 10,
-      "opp": "CAR",
-      "td": 0
-     },
-     {
-      "wk": 9,
-      "opp": "CLE",
-      "td": 0
-     },
-     {
-      "wk": 7,
-      "opp": "PIT",
-      "td": 0
      }
     ],
-    "car_pg": 4.3,
+    "car_pg": 2,
     "tgt_pg": 0,
-    "rz_pg": 1.2,
-    "i10_pg": 0.6,
-    "i5_pg": 0.6,
-    "prior_games": 11,
-    "prior_tds": 3,
+    "rz_pg": 0.5,
+    "i10_pg": 0,
+    "i5_pg": 0,
+    "prior_games": 9,
+    "prior_tds": 0,
     "opp_allowed_pg": 0.17
    }
   },
@@ -4454,10 +4439,10 @@
     "p50": 23,
     "p90": 69
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
+   "availability_flag": null,
+   "availability_label": "",
    "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Hamstring",
    "blocks_wr_over": false
   },
@@ -5077,16 +5062,16 @@
    "matchup": "ATL @ CLE",
    "team": "CLE",
    "opponent": "ATL",
-   "player": "Quinshon Judkins",
+   "player": "Dylan Sampson",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 52,
+   "projection": 33,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB1",
-   "games_played": 11,
+   "games_played": 7,
    "opp_adjustment": 1.0070000000000001,
-   "rate_used": 3.8,
-   "expected_volume": 13.8
+   "rate_used": 4.1,
+   "expected_volume": 8
   },
   {
    "date": "2026-12-13",
@@ -5094,16 +5079,16 @@
    "matchup": "ATL @ CLE",
    "team": "CLE",
    "opponent": "ATL",
-   "player": "Dylan Sampson",
+   "player": "Raheim Sanders",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 17,
+   "projection": 25,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB2",
    "games_played": 7,
    "opp_adjustment": 1.0070000000000001,
-   "rate_used": 4.1,
-   "expected_volume": 4.1
+   "rate_used": 4.3,
+   "expected_volume": 5.9
   },
   {
    "date": "2026-12-13",
@@ -5131,10 +5116,10 @@
     "p50": 40,
     "p90": 87
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
+   "availability_flag": null,
+   "availability_label": "",
    "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Hamstring",
    "blocks_wr_over": false
   },
@@ -5164,10 +5149,10 @@
     "p50": 40,
     "p90": 88
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
+   "availability_flag": null,
+   "availability_label": "",
    "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Quadricep",
    "blocks_wr_over": false
   },
@@ -5197,71 +5182,12 @@
     "p50": 24,
     "p90": 70
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
+   "availability_flag": null,
+   "availability_label": "",
    "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Hip",
    "blocks_wr_over": false
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_ATL_CLE",
-   "matchup": "ATL @ CLE",
-   "team": "CLE",
-   "opponent": "ATL",
-   "player": "Quinshon Judkins",
-   "position": "RB",
-   "market": "ANYTIME_TD",
-   "projection": 0.401,
-   "model_version": "leo-nfltd-v3",
-   "depth": "RB1",
-   "games_played": 11,
-   "opp_adjustment": 1,
-   "expected_volume": 16.6,
-   "rate_used": 0.384,
-   "team_ppg": 18.4,
-   "opp_allowed": 25,
-   "td_stats": {
-    "games": 11,
-    "tds": 4,
-    "td_games": 3,
-    "last5": [
-     {
-      "wk": 13,
-      "opp": "CIN",
-      "td": 0
-     },
-     {
-      "wk": 12,
-      "opp": "LV",
-      "td": 0
-     },
-     {
-      "wk": 10,
-      "opp": "HOU",
-      "td": 1
-     },
-     {
-      "wk": 9,
-      "opp": "NO",
-      "td": 0
-     },
-     {
-      "wk": 8,
-      "opp": "PIT",
-      "td": 0
-     }
-    ],
-    "car_pg": 13.6,
-    "tgt_pg": 3.1,
-    "rz_pg": 2.5,
-    "i10_pg": 1.5,
-    "i5_pg": 0.9,
-    "prior_games": 14,
-    "prior_tds": 7,
-    "opp_allowed_pg": 1.33
-   }
   },
   {
    "date": "2026-12-13",
@@ -5272,9 +5198,9 @@
    "player": "Dylan Sampson",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.156,
+   "projection": 0.209,
    "model_version": "leo-nfltd-v3",
-   "depth": "RB2",
+   "depth": "RB1",
    "games_played": 7,
    "opp_adjustment": 1,
    "expected_volume": 7.9,
@@ -5331,9 +5257,9 @@
    "player": "Raheim Sanders",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.101,
+   "projection": 0.138,
    "model_version": "leo-nfltd-v3",
-   "depth": "RB3",
+   "depth": "RB2",
    "games_played": 7,
    "opp_adjustment": 1,
    "expected_volume": 4.7,
@@ -7769,71 +7695,12 @@
    "matchup": "CHI @ MIA",
    "team": "CHI",
    "opponent": "MIA",
-   "player": "Colston Loveland",
-   "position": "TE",
-   "market": "ANYTIME_TD",
-   "projection": 0.261,
-   "model_version": "leo-nfltd-v3",
-   "depth": "TE1",
-   "games_played": 11,
-   "opp_adjustment": 1,
-   "expected_volume": 5.3,
-   "rate_used": 0.284,
-   "team_ppg": 27,
-   "opp_allowed": 25.9,
-   "td_stats": {
-    "games": 11,
-    "tds": 3,
-    "td_games": 3,
-    "last5": [
-     {
-      "wk": 12,
-      "opp": "DET",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "NO",
-      "td": 1
-     },
-     {
-      "wk": 9,
-      "opp": "TB",
-      "td": 0
-     },
-     {
-      "wk": 8,
-      "opp": "SEA",
-      "td": 0
-     },
-     {
-      "wk": 7,
-      "opp": "NE",
-      "td": 1
-     }
-    ],
-    "car_pg": 0,
-    "tgt_pg": 5.5,
-    "rz_pg": 1.1,
-    "i10_pg": 0.4,
-    "i5_pg": 0.2,
-    "prior_games": 16,
-    "prior_tds": 6,
-    "opp_allowed_pg": 0.58
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_CHI_MIA",
-   "matchup": "CHI @ MIA",
-   "team": "CHI",
-   "opponent": "MIA",
    "player": "Stephen Carlson",
    "position": "TE",
    "market": "ANYTIME_TD",
-   "projection": 0.127,
+   "projection": 0.171,
    "model_version": "leo-nfltd-v3",
-   "depth": "TE2",
+   "depth": "TE1",
    "games_played": 3,
    "opp_adjustment": 1,
    "expected_volume": 2.9,
@@ -7864,6 +7731,65 @@
     "car_pg": 0,
     "tgt_pg": 2.7,
     "rz_pg": 0.3,
+    "i10_pg": 0,
+    "i5_pg": 0,
+    "prior_games": 0,
+    "prior_tds": 0,
+    "opp_allowed_pg": 0.58
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_CHI_MIA",
+   "matchup": "CHI @ MIA",
+   "team": "CHI",
+   "opponent": "MIA",
+   "player": "Sam Roush",
+   "position": "TE",
+   "market": "ANYTIME_TD",
+   "projection": 0.11,
+   "model_version": "leo-nfltd-v3",
+   "depth": "TE2",
+   "games_played": 9,
+   "opp_adjustment": 1,
+   "expected_volume": 1.9,
+   "rate_used": 0.046,
+   "team_ppg": 27,
+   "opp_allowed": 25.9,
+   "td_stats": {
+    "games": 9,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 13,
+      "opp": "JAX",
+      "td": 0
+     },
+     {
+      "wk": 12,
+      "opp": "DET",
+      "td": 0
+     },
+     {
+      "wk": 11,
+      "opp": "NO",
+      "td": 0
+     },
+     {
+      "wk": 9,
+      "opp": "TB",
+      "td": 0
+     },
+     {
+      "wk": 6,
+      "opp": "ATL",
+      "td": 0
+     }
+    ],
+    "car_pg": 0,
+    "tgt_pg": 1.7,
+    "rz_pg": 0.1,
     "i10_pg": 0,
     "i5_pg": 0,
     "prior_games": 0,
@@ -7953,16 +7879,16 @@
    "matchup": "CHI @ MIA",
    "team": "MIA",
    "opponent": "CHI",
-   "player": "Ollie Gordon II",
+   "player": "Jaylen Wright",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 54,
+   "projection": 27,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB1",
-   "games_played": 11,
+   "games_played": 10,
    "opp_adjustment": 1.12,
-   "rate_used": 4.3,
-   "expected_volume": 11.2
+   "rate_used": 3.7,
+   "expected_volume": 6.6
   },
   {
    "date": "2026-12-13",
@@ -7970,16 +7896,16 @@
    "matchup": "CHI @ MIA",
    "team": "MIA",
    "opponent": "CHI",
-   "player": "Jaylen Wright",
+   "player": "Kaytron Allen",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 15,
+   "projection": 19,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB2",
-   "games_played": 10,
+   "games_played": 9,
    "opp_adjustment": 1.12,
-   "rate_used": 3.7,
-   "expected_volume": 3.7
+   "rate_used": 4.3,
+   "expected_volume": 3.9
   },
   {
    "date": "2026-12-13",
@@ -8086,71 +8012,12 @@
    "matchup": "CHI @ MIA",
    "team": "MIA",
    "opponent": "CHI",
-   "player": "Ollie Gordon II",
-   "position": "RB",
-   "market": "ANYTIME_TD",
-   "projection": 0.283,
-   "model_version": "leo-nfltd-v3",
-   "depth": "RB1",
-   "games_played": 11,
-   "opp_adjustment": 1,
-   "expected_volume": 14.6,
-   "rate_used": 0.334,
-   "team_ppg": 16.3,
-   "opp_allowed": 21.2,
-   "td_stats": {
-    "games": 11,
-    "tds": 4,
-    "td_games": 4,
-    "last5": [
-     {
-      "wk": 13,
-      "opp": "DEN",
-      "td": 0
-     },
-     {
-      "wk": 12,
-      "opp": "NYJ",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "BUF",
-      "td": 0
-     },
-     {
-      "wk": 10,
-      "opp": "IND",
-      "td": 0
-     },
-     {
-      "wk": 9,
-      "opp": "DET",
-      "td": 0
-     }
-    ],
-    "car_pg": 14.6,
-    "tgt_pg": 2.5,
-    "rz_pg": 2.6,
-    "i10_pg": 1,
-    "i5_pg": 0.9,
-    "prior_games": 17,
-    "prior_tds": 4,
-    "opp_allowed_pg": 0.92
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_CHI_MIA",
-   "matchup": "CHI @ MIA",
-   "team": "MIA",
-   "opponent": "CHI",
    "player": "Jaylen Wright",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.113,
+   "projection": 0.153,
    "model_version": "leo-nfltd-v3",
-   "depth": "RB2",
+   "depth": "RB1",
    "games_played": 10,
    "opp_adjustment": 1,
    "expected_volume": 5.7,
@@ -8207,9 +8074,9 @@
    "player": "Kaytron Allen",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.066,
+   "projection": 0.092,
    "model_version": "leo-nfltd-v3",
-   "depth": "RB3",
+   "depth": "RB2",
    "games_played": 9,
    "opp_adjustment": 1,
    "expected_volume": 2.2,
@@ -8252,6 +8119,65 @@
     "rz_pg": 0.4,
     "i10_pg": 0.2,
     "i5_pg": 0.1,
+    "prior_games": 0,
+    "prior_tds": 0,
+    "opp_allowed_pg": 0.92
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_CHI_MIA",
+   "matchup": "CHI @ MIA",
+   "team": "MIA",
+   "opponent": "CHI",
+   "player": "DJ Herman",
+   "position": "RB",
+   "market": "ANYTIME_TD",
+   "projection": 0.062,
+   "model_version": "leo-nfltd-v3",
+   "depth": "RB3",
+   "games_played": 6,
+   "opp_adjustment": 1,
+   "expected_volume": 1,
+   "rate_used": 0.12,
+   "team_ppg": 16.3,
+   "opp_allowed": 21.2,
+   "td_stats": {
+    "games": 6,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 13,
+      "opp": "DEN",
+      "td": 0
+     },
+     {
+      "wk": 12,
+      "opp": "NYJ",
+      "td": 0
+     },
+     {
+      "wk": 11,
+      "opp": "BUF",
+      "td": 0
+     },
+     {
+      "wk": 10,
+      "opp": "IND",
+      "td": 0
+     },
+     {
+      "wk": 3,
+      "opp": "KC",
+      "td": 0
+     }
+    ],
+    "car_pg": 0,
+    "tgt_pg": 1.2,
+    "rz_pg": 0,
+    "i10_pg": 0,
+    "i5_pg": 0,
     "prior_games": 0,
     "prior_tds": 0,
     "opp_allowed_pg": 0.92
@@ -8440,56 +8366,56 @@
    "matchup": "CHI @ MIA",
    "team": "MIA",
    "opponent": "CHI",
-   "player": "Jared Wayne",
+   "player": "Jalen Tolbert",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.067,
+   "projection": 0.07,
    "model_version": "leo-nfltd-v3",
    "depth": "WR4",
-   "games_played": 5,
+   "games_played": 7,
    "opp_adjustment": 1,
-   "expected_volume": 2.1,
-   "rate_used": 0.098,
+   "expected_volume": 1.9,
+   "rate_used": 0.138,
    "team_ppg": 16.3,
    "opp_allowed": 21.2,
    "td_stats": {
-    "games": 5,
-    "tds": 0,
-    "td_games": 0,
+    "games": 7,
+    "tds": 1,
+    "td_games": 1,
     "last5": [
      {
-      "wk": 9,
-      "opp": "DET",
+      "wk": 13,
+      "opp": "DEN",
       "td": 0
      },
      {
-      "wk": 5,
-      "opp": "TEN",
+      "wk": 12,
+      "opp": "NYJ",
       "td": 0
      },
      {
-      "wk": 3,
-      "opp": "IND",
-      "td": 0
-     },
-     {
-      "wk": 2,
-      "opp": "CIN",
-      "td": 0
-     },
-     {
-      "wk": 1,
+      "wk": 11,
       "opp": "BUF",
+      "td": 0
+     },
+     {
+      "wk": 10,
+      "opp": "IND",
+      "td": 1
+     },
+     {
+      "wk": 8,
+      "opp": "NE",
       "td": 0
      }
     ],
     "car_pg": 0,
-    "tgt_pg": 2.4,
-    "rz_pg": 0.2,
-    "i10_pg": 0,
-    "i5_pg": 0,
-    "prior_games": 1,
-    "prior_tds": 0,
+    "tgt_pg": 1.4,
+    "rz_pg": 0.3,
+    "i10_pg": 0.1,
+    "i5_pg": 0.1,
+    "prior_games": 12,
+    "prior_tds": 1,
     "opp_allowed_pg": 0.67
    }
   },
@@ -10743,28 +10669,23 @@
    "matchup": "IND @ PHI",
    "team": "IND",
    "opponent": "PHI",
-   "player": "Will Mallory",
+   "player": "Pharaoh Brown",
    "position": "TE",
    "market": "ANYTIME_TD",
-   "projection": 0.122,
+   "projection": 0.077,
    "model_version": "leo-nfltd-v3",
    "depth": "TE2",
-   "games_played": 2,
+   "games_played": 1,
    "opp_adjustment": 1,
-   "expected_volume": 4.4,
-   "rate_used": 0.1,
+   "expected_volume": 0.6,
+   "rate_used": 0.065,
    "team_ppg": 21.9,
    "opp_allowed": 24.4,
    "td_stats": {
-    "games": 2,
+    "games": 1,
     "tds": 0,
     "td_games": 0,
     "last5": [
-     {
-      "wk": 7,
-      "opp": "MIN",
-      "td": 0
-     },
      {
       "wk": 6,
       "opp": "TEN",
@@ -10772,11 +10693,11 @@
      }
     ],
     "car_pg": 0,
-    "tgt_pg": 4.5,
-    "rz_pg": 0.5,
+    "tgt_pg": 1,
+    "rz_pg": 0,
     "i10_pg": 0,
     "i5_pg": 0,
-    "prior_games": 1,
+    "prior_games": 5,
     "prior_tds": 0,
     "opp_allowed_pg": 0.33
    }
@@ -10907,10 +10828,10 @@
     "p50": 74,
     "p90": 142
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
+   "availability_flag": null,
+   "availability_label": "",
    "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Glute / Elbow",
    "blocks_wr_over": false
   },
@@ -10943,8 +10864,8 @@
    "availability_flag": null,
    "availability_label": "",
    "injury_status": "",
-   "practice_status": "",
-   "injury_note": "",
+   "practice_status": "Full Participation in Practice",
+   "injury_note": "Hip",
    "blocks_wr_over": false
   },
   {
@@ -11335,71 +11256,12 @@
    "matchup": "IND @ PHI",
    "team": "PHI",
    "opponent": "IND",
-   "player": "Dallas Goedert",
-   "position": "TE",
-   "market": "ANYTIME_TD",
-   "projection": 0.227,
-   "model_version": "leo-nfltd-v3",
-   "depth": "TE1",
-   "games_played": 9,
-   "opp_adjustment": 1,
-   "expected_volume": 4.6,
-   "rate_used": 0.328,
-   "team_ppg": 20.8,
-   "opp_allowed": 26.7,
-   "td_stats": {
-    "games": 9,
-    "tds": 2,
-    "td_games": 1,
-    "last5": [
-     {
-      "wk": 12,
-      "opp": "DAL",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "PIT",
-      "td": 0
-     },
-     {
-      "wk": 9,
-      "opp": "NYG",
-      "td": 0
-     },
-     {
-      "wk": 8,
-      "opp": "WAS",
-      "td": 0
-     },
-     {
-      "wk": 7,
-      "opp": "DAL",
-      "td": 0
-     }
-    ],
-    "car_pg": 0.1,
-    "tgt_pg": 4.9,
-    "rz_pg": 0.3,
-    "i10_pg": 0,
-    "i5_pg": 0,
-    "prior_games": 15,
-    "prior_tds": 11,
-    "opp_allowed_pg": 0.67
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_IND_PHI",
-   "matchup": "IND @ PHI",
-   "team": "PHI",
-   "opponent": "IND",
    "player": "Eli Stowers",
    "position": "TE",
    "market": "ANYTIME_TD",
-   "projection": 0.11,
+   "projection": 0.149,
    "model_version": "leo-nfltd-v3",
-   "depth": "TE2",
+   "depth": "TE1",
    "games_played": 4,
    "opp_adjustment": 1,
    "expected_volume": 2.4,
@@ -11439,6 +11301,60 @@
     "i5_pg": 0,
     "prior_games": 0,
     "prior_tds": 0,
+    "opp_allowed_pg": 0.67
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_IND_PHI",
+   "matchup": "IND @ PHI",
+   "team": "PHI",
+   "opponent": "IND",
+   "player": "Zach Ertz",
+   "position": "TE",
+   "market": "ANYTIME_TD",
+   "projection": 0.137,
+   "model_version": "leo-nfltd-v3",
+   "depth": "TE2",
+   "games_played": 4,
+   "opp_adjustment": 1,
+   "expected_volume": 3.4,
+   "rate_used": 0.129,
+   "team_ppg": 20.8,
+   "opp_allowed": 26.7,
+   "td_stats": {
+    "games": 4,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 12,
+      "opp": "DAL",
+      "td": 0
+     },
+     {
+      "wk": 5,
+      "opp": "JAX",
+      "td": 0
+     },
+     {
+      "wk": 4,
+      "opp": "LA",
+      "td": 0
+     },
+     {
+      "wk": 3,
+      "opp": "CHI",
+      "td": 0
+     }
+    ],
+    "car_pg": 0,
+    "tgt_pg": 2,
+    "rz_pg": 0.5,
+    "i10_pg": 0.3,
+    "i5_pg": 0.3,
+    "prior_games": 13,
+    "prior_tds": 4,
     "opp_allowed_pg": 0.67
    }
   },
@@ -11639,12 +11555,12 @@
     "p50": 35,
     "p90": 76
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
-   "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "availability_flag": "questionable",
+   "availability_label": "Questionable",
+   "injury_status": "Questionable",
+   "practice_status": "Full Participation in Practice",
    "injury_note": "Shoulder",
-   "blocks_wr_over": false
+   "blocks_wr_over": true
   },
   {
    "date": "2026-12-13",
@@ -12262,45 +12178,12 @@
    "matchup": "HOU @ WAS",
    "team": "WAS",
    "opponent": "HOU",
-   "player": "Antonio Williams",
-   "position": "WR",
-   "market": "WR_REC_YARDS",
-   "projection": 40,
-   "model_version": "leo-nflprop-v4.1",
-   "depth": "WR2",
-   "games_played": 11,
-   "opp_adjustment": 1.043,
-   "rate_used": 8.2,
-   "expected_volume": 4.6,
-   "target_range": {
-    "p10": 2,
-    "p50": 4,
-    "p90": 8
-   },
-   "yards_range": {
-    "p10": 2,
-    "p50": 28,
-    "p90": 85
-   },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
-   "injury_status": "",
-   "practice_status": "Did Not Participate In Practice",
-   "injury_note": "Knee",
-   "blocks_wr_over": false
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_HOU_WAS",
-   "matchup": "HOU @ WAS",
-   "team": "WAS",
-   "opponent": "HOU",
    "player": "Treylon Burks",
    "position": "WR",
    "market": "WR_REC_YARDS",
    "projection": 32,
    "model_version": "leo-nflprop-v4.1",
-   "depth": "WR3",
+   "depth": "WR2",
    "games_played": 10,
    "opp_adjustment": 1.043,
    "rate_used": 9.3,
@@ -12320,6 +12203,39 @@
    "injury_status": "",
    "practice_status": "Full Participation in Practice",
    "injury_note": "Hip",
+   "blocks_wr_over": false
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_HOU_WAS",
+   "matchup": "HOU @ WAS",
+   "team": "WAS",
+   "opponent": "HOU",
+   "player": "Van Jefferson",
+   "position": "WR",
+   "market": "WR_REC_YARDS",
+   "projection": 26,
+   "model_version": "leo-nflprop-v4.1",
+   "depth": "WR3",
+   "games_played": 4,
+   "opp_adjustment": 1.043,
+   "rate_used": 7.4,
+   "expected_volume": 3.4,
+   "target_range": {
+    "p10": 1,
+    "p50": 3,
+    "p90": 6
+   },
+   "yards_range": {
+    "p10": 1,
+    "p50": 19,
+    "p90": 56
+   },
+   "availability_flag": null,
+   "availability_label": "",
+   "injury_status": "",
+   "practice_status": "",
+   "injury_note": "",
    "blocks_wr_over": false
   },
   {
@@ -12564,71 +12480,12 @@
    "matchup": "HOU @ WAS",
    "team": "WAS",
    "opponent": "HOU",
-   "player": "Antonio Williams",
-   "position": "WR",
-   "market": "ANYTIME_TD",
-   "projection": 0.204,
-   "model_version": "leo-nfltd-v3",
-   "depth": "WR2",
-   "games_played": 11,
-   "opp_adjustment": 1,
-   "expected_volume": 5.5,
-   "rate_used": 0.192,
-   "team_ppg": 21.8,
-   "opp_allowed": 20.5,
-   "td_stats": {
-    "games": 11,
-    "tds": 2,
-    "td_games": 2,
-    "last5": [
-     {
-      "wk": 12,
-      "opp": "ARI",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "CIN",
-      "td": 0
-     },
-     {
-      "wk": 10,
-      "opp": "NYG",
-      "td": 1
-     },
-     {
-      "wk": 9,
-      "opp": "LA",
-      "td": 0
-     },
-     {
-      "wk": 8,
-      "opp": "PHI",
-      "td": 0
-     }
-    ],
-    "car_pg": 0,
-    "tgt_pg": 5.1,
-    "rz_pg": 0.4,
-    "i10_pg": 0.2,
-    "i5_pg": 0.1,
-    "prior_games": 0,
-    "prior_tds": 0,
-    "opp_allowed_pg": 0.83
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_HOU_WAS",
-   "matchup": "HOU @ WAS",
-   "team": "WAS",
-   "opponent": "HOU",
    "player": "Treylon Burks",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.129,
+   "projection": 0.175,
    "model_version": "leo-nfltd-v3",
-   "depth": "WR3",
+   "depth": "WR2",
    "games_played": 10,
    "opp_adjustment": 1,
    "expected_volume": 3.2,
@@ -12685,9 +12542,9 @@
    "player": "Van Jefferson",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.096,
+   "projection": 0.131,
    "model_version": "leo-nfltd-v3",
-   "depth": "WR4",
+   "depth": "WR3",
    "games_played": 4,
    "opp_adjustment": 1,
    "expected_volume": 3.5,
@@ -12726,6 +12583,65 @@
     "i10_pg": 0.3,
     "i5_pg": 0,
     "prior_games": 14,
+    "prior_tds": 1,
+    "opp_allowed_pg": 0.83
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_HOU_WAS",
+   "matchup": "HOU @ WAS",
+   "team": "WAS",
+   "opponent": "HOU",
+   "player": "Dyami Brown",
+   "position": "WR",
+   "market": "ANYTIME_TD",
+   "projection": 0.082,
+   "model_version": "leo-nfltd-v3",
+   "depth": "WR4",
+   "games_played": 8,
+   "opp_adjustment": 1,
+   "expected_volume": 2.5,
+   "rate_used": 0.045,
+   "team_ppg": 21.8,
+   "opp_allowed": 20.5,
+   "td_stats": {
+    "games": 8,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 13,
+      "opp": "TEN",
+      "td": 0
+     },
+     {
+      "wk": 8,
+      "opp": "PHI",
+      "td": 0
+     },
+     {
+      "wk": 6,
+      "opp": "SF",
+      "td": 0
+     },
+     {
+      "wk": 5,
+      "opp": "NYG",
+      "td": 0
+     },
+     {
+      "wk": 4,
+      "opp": "IND",
+      "td": 0
+     }
+    ],
+    "car_pg": 0,
+    "tgt_pg": 2.4,
+    "rz_pg": 0.1,
+    "i10_pg": 0.1,
+    "i5_pg": 0.1,
+    "prior_games": 11,
     "prior_tds": 1,
     "opp_allowed_pg": 0.83
    }
@@ -12947,16 +12863,16 @@
    "matchup": "LAC @ LV",
    "team": "LAC",
    "opponent": "LV",
-   "player": "Kimani Vidal",
+   "player": "Keaton Mitchell",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 27,
+   "projection": 16,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB2",
-   "games_played": 10,
+   "games_played": 11,
    "opp_adjustment": 1.107,
-   "rate_used": 4.3,
-   "expected_volume": 5.7
+   "rate_used": 4.2,
+   "expected_volume": 3.6
   },
   {
    "date": "2026-12-13",
@@ -13017,12 +12933,12 @@
     "p50": 27,
     "p90": 80
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
-   "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
+   "availability_flag": "questionable",
+   "availability_label": "Questionable",
+   "injury_status": "Questionable",
+   "practice_status": "Did Not Participate In Practice",
    "injury_note": "Back",
-   "blocks_wr_over": false
+   "blocks_wr_over": true
   },
   {
    "date": "2026-12-13",
@@ -13122,71 +13038,12 @@
    "matchup": "LAC @ LV",
    "team": "LAC",
    "opponent": "LV",
-   "player": "Kimani Vidal",
-   "position": "RB",
-   "market": "ANYTIME_TD",
-   "projection": 0.162,
-   "model_version": "leo-nfltd-v3",
-   "depth": "RB2",
-   "games_played": 10,
-   "opp_adjustment": 1,
-   "expected_volume": 9.4,
-   "rate_used": 0.23,
-   "team_ppg": 17.3,
-   "opp_allowed": 27.6,
-   "td_stats": {
-    "games": 10,
-    "tds": 2,
-    "td_games": 2,
-    "last5": [
-     {
-      "wk": 12,
-      "opp": "NE",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "NYJ",
-      "td": 0
-     },
-     {
-      "wk": 10,
-      "opp": "BAL",
-      "td": 0
-     },
-     {
-      "wk": 9,
-      "opp": "HOU",
-      "td": 0
-     },
-     {
-      "wk": 8,
-      "opp": "LA",
-      "td": 0
-     }
-    ],
-    "car_pg": 5,
-    "tgt_pg": 2.5,
-    "rz_pg": 0.5,
-    "i10_pg": 0.2,
-    "i5_pg": 0,
-    "prior_games": 13,
-    "prior_tds": 4,
-    "opp_allowed_pg": 1.17
-   }
-  },
-  {
-   "date": "2026-12-13",
-   "game_id": "2026_14_LAC_LV",
-   "matchup": "LAC @ LV",
-   "team": "LAC",
-   "opponent": "LV",
    "player": "Keaton Mitchell",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.088,
+   "projection": 0.121,
    "model_version": "leo-nfltd-v3",
-   "depth": "RB3",
+   "depth": "RB2",
    "games_played": 11,
    "opp_adjustment": 1,
    "expected_volume": 6.3,
@@ -13230,6 +13087,65 @@
     "i10_pg": 0.2,
     "i5_pg": 0.1,
     "prior_games": 13,
+    "prior_tds": 1,
+    "opp_allowed_pg": 1.17
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "game_id": "2026_14_LAC_LV",
+   "matchup": "LAC @ LV",
+   "team": "LAC",
+   "opponent": "LV",
+   "player": "Jaleel McLaughlin",
+   "position": "RB",
+   "market": "ANYTIME_TD",
+   "projection": 0.084,
+   "model_version": "leo-nfltd-v3",
+   "depth": "RB3",
+   "games_played": 5,
+   "opp_adjustment": 1,
+   "expected_volume": 4.3,
+   "rate_used": 0.2,
+   "team_ppg": 17.3,
+   "opp_allowed": 27.6,
+   "td_stats": {
+    "games": 5,
+    "tds": 1,
+    "td_games": 1,
+    "last5": [
+     {
+      "wk": 7,
+      "opp": "TEN",
+      "td": 0
+     },
+     {
+      "wk": 6,
+      "opp": "BAL",
+      "td": 0
+     },
+     {
+      "wk": 5,
+      "opp": "NYJ",
+      "td": 0
+     },
+     {
+      "wk": 4,
+      "opp": "PIT",
+      "td": 1
+     },
+     {
+      "wk": 2,
+      "opp": "TB",
+      "td": 0
+     }
+    ],
+    "car_pg": 2.2,
+    "tgt_pg": 1.2,
+    "rz_pg": 0.2,
+    "i10_pg": 0,
+    "i5_pg": 0,
+    "prior_games": 8,
     "prior_tds": 1,
     "opp_allowed_pg": 1.17
    }
@@ -14462,8 +14378,8 @@
    "availability_flag": "limited",
    "availability_label": "Limited",
    "injury_status": "",
-   "practice_status": "Limited Participation in Practice",
-   "injury_note": "Heel",
+   "practice_status": "Did Not Participate In Practice",
+   "injury_note": "Heel / Finger",
    "blocks_wr_over": false
   },
   {
@@ -16639,12 +16555,12 @@
     "p50": 47,
     "p90": 104
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
-   "injury_status": "",
-   "practice_status": "Did Not Participate In Practice",
+   "availability_flag": "questionable",
+   "availability_label": "Questionable",
+   "injury_status": "Questionable",
+   "practice_status": "Limited Participation in Practice",
    "injury_note": "Achilles",
-   "blocks_wr_over": false
+   "blocks_wr_over": true
   },
   {
    "date": "2026-12-13",
@@ -16705,12 +16621,12 @@
     "p50": 34,
     "p90": 75
    },
-   "availability_flag": "limited",
-   "availability_label": "Limited",
-   "injury_status": "",
+   "availability_flag": "questionable",
+   "availability_label": "Questionable",
+   "injury_status": "Questionable",
    "practice_status": "Limited Participation in Practice",
    "injury_note": "Shoulder",
-   "blocks_wr_over": false
+   "blocks_wr_over": true
   },
   {
    "date": "2026-12-13",
@@ -18527,27 +18443,27 @@
    "matchup": "BUF @ GB",
    "team": "GB",
    "opponent": "BUF",
-   "player": "Skyy Moore",
+   "player": "Bo Melton",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.073,
+   "projection": 0.078,
    "model_version": "leo-nfltd-v3",
    "depth": "WR4",
-   "games_played": 8,
+   "games_played": 12,
    "opp_adjustment": 1,
-   "expected_volume": 1.2,
-   "rate_used": 0.019,
+   "expected_volume": 1.4,
+   "rate_used": 0.093,
    "team_ppg": 22.8,
    "opp_allowed": 20.6,
    "td_stats": {
-    "games": 8,
-    "tds": 0,
-    "td_games": 0,
+    "games": 12,
+    "tds": 1,
+    "td_games": 1,
     "last5": [
      {
       "wk": 13,
       "opp": "NO",
-      "td": 0
+      "td": 1
      },
      {
       "wk": 12,
@@ -18560,23 +18476,23 @@
       "td": 0
      },
      {
-      "wk": 5,
-      "opp": "CHI",
+      "wk": 9,
+      "opp": "NE",
       "td": 0
      },
      {
-      "wk": 4,
-      "opp": "TB",
+      "wk": 8,
+      "opp": "CAR",
       "td": 0
      }
     ],
-    "car_pg": 0,
-    "tgt_pg": 1.9,
-    "rz_pg": 0.6,
-    "i10_pg": 0.3,
-    "i5_pg": 0,
-    "prior_games": 17,
-    "prior_tds": 0,
+    "car_pg": 0.1,
+    "tgt_pg": 1.3,
+    "rz_pg": 0.2,
+    "i10_pg": 0.1,
+    "i5_pg": 0.1,
+    "prior_games": 13,
+    "prior_tds": 1,
     "opp_allowed_pg": 0.92
    }
   },
