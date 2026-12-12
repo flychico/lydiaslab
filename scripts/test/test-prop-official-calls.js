@@ -158,6 +158,24 @@ const nbaSelected = NBA.selectSlate(slate);
 assert.strictEqual(nbaSelected.length, 5, "NBA props must cap at 5 per night");
 assert.strictEqual(nbaSelected[0].player, "Player 6", "largest model edge ranks #1");
 
+// 7b. Candidate B (effective Monday 2026-12-14): UNDERs only + max edge <= +20% trap cap
+assert.strictEqual(NBA.CANDIDATE_B_FROM, "2026-12-14");
+assert.strictEqual(NBA.evaluate(basePlayer, "reb", { date: "2026-12-13" }).ok, true, "pre-Dec-14 Over still allowed");
+assert.strictEqual(NBA.evaluate(basePlayer, "reb", { date: "2026-12-14" }).ok, false, "Candidate B blocks Over from 2026-12-14");
+const cleanUnder = {
+  ...basePlayer,
+  markets: { reb: { proj: 9.0, line: 10.5, line_move: 0, over_odds: -115, under_odds: -110, sd: 2.8 } }
+};
+const cleanUnderEv = NBA.evaluate(cleanUnder, "reb", { date: "2026-12-14" });
+assert.strictEqual(cleanUnderEv.ok, true, "Candidate B allows clean Under (+5%..+20% edge)");
+assert.strictEqual(cleanUnderEv.side, "under");
+const trapUnder = {
+  ...basePlayer,
+  markets: { reb: { proj: 5.5, line: 10.5, line_move: 0, over_odds: -115, under_odds: -110, sd: 2.8 } }
+};
+assert.strictEqual(NBA.evaluate(trapUnder, "reb", { date: "2026-12-13" }).ok, true, "pre-Dec-14 >20% edge Under still allowed");
+assert.strictEqual(NBA.evaluate(trapUnder, "reb", { date: "2026-12-14" }).ok, false, "Candidate B blocks >20% edge trap from 2026-12-14");
+
 // 8. Heavy-Juice Fade separate tracker (effective 2026-12-05)
 assert.strictEqual(NBA.JUICE_FADE_FROM, "2026-12-05");
 const fadeOkPlayer = {

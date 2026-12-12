@@ -22,11 +22,13 @@
 
   const OFFICIAL_FROM = "2026-11-30";
   const MULTI_MARKET_FROM = "2026-12-01";
+  const CANDIDATE_B_FROM = "2026-12-14"; // Monday rule window (Lynold 2026-12-11): UNDERs only + max edge +20% trap cap
   const ELIGIBLE_MARKETS = ["pts", "reb", "ast"];
   const LEGACY_MARKETS = ["reb"];
   const MIN_GAP = { pts: 2.0, reb: 0.8, ast: 0.8, pra: 2.5 };
   const SD_FALLBACK = { pts: 6.2, reb: 2.8, ast: 2.3, pra: 8.5 };
   const MIN_EDGE = 0.05;
+  const MAX_EDGE_V2 = 0.20;
   const MIN_PRICE = -135;
   const MAX_PRICE = 250;
   const MIN_GAMES = 5;
@@ -38,8 +40,9 @@
 
   const eligibleMarketsFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MARKETS : ELIGIBLE_MARKETS;
   const maxPerDayFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MAX_PER_DAY : MAX_PER_DAY;
+  const isCandidateB = date => !!(date && String(date).slice(0, 10) >= CANDIDATE_B_FROM);
 
-  const RULE_SUMMARY = "Points, Rebounds & Assists, locked on morning DraftKings odds (up to 5/night)";
+  const RULE_SUMMARY = "Points, Rebounds & Assists (UNDERs only, +5% to +20% edge from 2026-12-14), up to 5/night";
 
   // Heavy-Juice Fade separate tracker (effective 2026-12-05, Lynold 2026-12-04):
   // Opposite plus-money side (+100..+250) when the other side is heavily juiced (-135 or heavier)
@@ -128,6 +131,11 @@
       return { ok: false, gap, why: `gap ${Math.abs(gap).toFixed(1)} under ${minGap}` };
     }
     const side = gap >= 0 ? "over" : "under";
+    const evalDate = (opt && opt.date) || (player && player.date) || null;
+    const candidateB = isCandidateB(evalDate);
+    if (candidateB && side !== "under") {
+      return { ok: false, side, gap, why: "OVER blocked (Candidate B: UNDERs only from 2026-12-14)" };
+    }
     const odds = side === "over" ? (m.over_odds ?? m.price_1) : (m.under_odds ?? m.price_2);
     if (odds == null || !Number.isFinite(Number(odds))) {
       return { ok: false, side, gap, why: "no side odds" };
@@ -160,6 +168,9 @@
     if (edge < MIN_EDGE) {
       return { ok: false, side, gap, price, modelP, bookP, edge, why: `edge ${(edge * 100).toFixed(1)} pts under +${Math.round(MIN_EDGE * 100)} pts` };
     }
+    if (candidateB && edge > MAX_EDGE_V2) {
+      return { ok: false, side, gap, price, modelP, bookP, edge, why: `edge ${(edge * 100).toFixed(1)} pts past +${Math.round(MAX_EDGE_V2 * 100)} pts trap cap` };
+    }
     return {
       ok: true,
       side,
@@ -181,10 +192,11 @@
   function selectSlate(players, opt) {
     const cap = (opt && opt.maxCount != null) ? opt.maxCount : MAX_PER_DAY;
     const allowed = (opt && opt.eligibleMarkets) || ELIGIBLE_MARKETS;
+    const date = (opt && opt.date) || null;
     const cands = [];
     for (const p of players || []) {
       for (const mk of allowed) {
-        const ev = evaluate(p, mk, { eligibleMarkets: allowed });
+        const ev = evaluate(p, mk, { eligibleMarkets: allowed, date });
         if (ev.ok) {
           cands.push({
             game_id: String(p.game_id),
@@ -360,12 +372,12 @@
   }
 
   const api = {
-    OFFICIAL_FROM, MULTI_MARKET_FROM, ELIGIBLE_MARKETS, LEGACY_MARKETS, MIN_GAP, SD_FALLBACK,
-    MIN_EDGE, MIN_PRICE, MAX_PRICE, MIN_GAMES, MIN_MINUTES,
+    OFFICIAL_FROM, MULTI_MARKET_FROM, CANDIDATE_B_FROM, ELIGIBLE_MARKETS, LEGACY_MARKETS, MIN_GAP, SD_FALLBACK,
+    MIN_EDGE, MAX_EDGE_V2, MIN_PRICE, MAX_PRICE, MIN_GAMES, MIN_MINUTES,
     STEAM_LIMIT, CROSS_STEAM_LIMIT, MAX_PER_DAY, LEGACY_MAX_PER_DAY, RULE_SUMMARY,
     JUICE_FADE_FROM, JUICE_FADE_UNTIL, JUICE_HEAVY, JUICE_OPP_MIN, JUICE_OPP_MAX,
     JUICE_MIN_PROB, JUICE_MIN_EDGE, JUICE_MAX_PER_DAY, JUICE_RULE_SUMMARY,
-    eligibleMarketsFor, maxPerDayFor,
+    eligibleMarketsFor, maxPerDayFor, isCandidateB,
     normCdf, impliedProb, probToAm, payout, fmtPrice, isInjuredStatus,
     evaluate, selectSlate, evaluateJuiceFade, selectJuiceFadeSlate
   };

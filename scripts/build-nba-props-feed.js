@@ -223,7 +223,7 @@ function main() {
   const savedPicks = readJson(path.join(NBA, "prop-picks", `${date}.json`));
   const officialCalls = (savedPicks && Array.isArray(savedPicks.calls) && savedPicks.calls.length)
     ? savedPicks.calls
-    : CALLS.selectSlate(playersOut);
+    : CALLS.selectSlate(playersOut, { date });
   const offKeySet = new Set(officialCalls.map(c => `${c.player_id}|${c.market}`));
   for (const p of playersOut) {
     for (const mk of Object.keys(p.markets)) {

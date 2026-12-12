@@ -214,7 +214,7 @@ function build(date) {
       const t = Date.parse(p.tip_utc);
       return !Number.isFinite(t) || NOW < t;
     });
-    fresh = CALLS.selectSlate(preTipPlayers, { maxCount: remainingSlots, eligibleMarkets: allowedMarkets }).map(c => ({
+    fresh = CALLS.selectSlate(preTipPlayers, { maxCount: remainingSlots, eligibleMarkets: allowedMarkets, date }).map(c => ({
       ...c,
       close_line: c.line,
       clv: 0,
