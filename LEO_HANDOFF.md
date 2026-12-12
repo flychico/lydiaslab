@@ -90,6 +90,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-11 (Fri, 10:35pm ET) — Antigravity · Added Execution-Tier Odds Logging (NFL Props) & Immutable Pre-Tip Injury Snapshots (NBA)
+- **Moves:** Paying Leo Members (0 -> 1) — truth-grade data logging so future model audits measure real edge without line-shopping or look-ahead bias (zero live model or call rule changes).
+- **Ask:** None (observational logging only; live on `main` for next NFL prop fetch & NBA slate run).
+- **What shipped (`scripts/lib/execution-odds.js`, `scripts/update-nfl-props-odds.js`, `scripts/generate-nba-slate.js`, `scripts/test/test-execution-logging.js`):**
+  1. **NFL Prop Execution Tiers:** Added `over_median_price`, `over_worst_price`, `under_median_price`, `under_worst_price` (and `yes_median_price`, `yes_worst_price` for TD) computed in decimal payout space alongside existing best-available prices, plus append-only `data/nfl/odds-execution-props.csv` (leaving `odds-history-props.csv` schema untouched).
+  2. **NBA Strictly Pre-Tip Injury Archive:** Added append-only `data/nba/injury-snapshots/YYYY-MM-DD.jsonl` (hard-enforcing `captured_at < tip_utc` and `state === "pre"`, deduplicated on change) so future NBA game and prop backtests never need post-game box-score absences.
+
 ### 2026-12-11 (Fri, 1:10am ET) — Antigravity · Paused NBA Heavy-Juice Fades + Walk-Forward Shadow Tests Ready for Mon Dec 14
 - **Moves:** Paying Leo Members (0 -> 1) — stop bleeding from broken NBA fade rule while holding live model changes for Monday cadence.
 - **Ask for Lynold (Mon Dec 14 rule window):** Choose NBA Prop Candidate A (`edge <= +20%` cap + drop thin lines `AST<4.5 / REB<5.5 / PTS<10.5`: `16-11, 59.3%, +2.83u`) or Candidate B (`UNDERs only + edge <= +20%`: `14-8, 63.6%, +4.22u`), and leave NBA ML `v4` (`13-6, +0.44u` live) unchanged.

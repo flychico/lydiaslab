@@ -27,6 +27,7 @@ const fs = require("fs");
 const path = require("path");
 const M = require("./lib/nba-model");
 const P = require("./lib/nba-points");
+const { appendPreTipInjurySnapshot } = require("./lib/execution-odds");
 
 const ROOT = path.join(__dirname, "..");
 const DIR = path.join(ROOT, "data", "nba");
@@ -446,6 +447,14 @@ function readHistory() {
   if (locksChanged) LOCK.save(DATE);
   if (publicChanged) PUBLIC.save(DATE);
   fs.writeFileSync(prevFile, JSON.stringify(doc, null, 1) + "\n");
+  // Immutable pre-tip injury snapshot archive (captured_at < tip_utc hard-enforced)
+  // so future walk-forward NBA game and prop backtests never rely on post-game box scores.
+  try {
+    const snap = appendPreTipInjurySnapshot(path.join(DIR, "injury-snapshots", `${DATE}.jsonl`), {
+      capturedAt: now, date: DATE, injuriesAsOf: inj.timestamp, games: out, injuries: inj.list
+    });
+    if (snap.appended) console.log(`NBA ${DATE}: archived pre-tip injury snapshot (${snap.games} pre-tip games, ${snap.injuries} injury rows)`);
+  } catch (e) { console.log(`NBA ${DATE}: injury snapshot skipped (${e.message})`); }
   if (EARLY) {
     // Private test (Lynold, 2026-11-27, after a 1:33am capper card whose lines moved his way by tip): every early
     // read's sides and lines are kept, so scripts/build-nba-early-clv.js can measure whether Leo's early sides beat

@@ -33,6 +33,7 @@ const fs = require("fs");
 const path = require("path");
 const { fetchOddsApi, getLastQuota } = require("./lib/odds-api-core");
 const { appendObservations } = require("./lib/odds-history");
+const { summarizeAmericanPrices } = require("./lib/execution-odds");
 
 const SPORT = "americanfootball_nfl";
 const REGIONS = "us";
@@ -138,6 +139,8 @@ async function main() {
         if (spec.kind === "ou") {
           const line = consensus(arr.map(r => r.point));
           const atLine = arr.filter(r => Math.abs(r.point - line) < 0.01);
+          const overStats  = summarizeAmericanPrices(atLine.map(r => r.over));
+          const underStats = summarizeAmericanPrices(atLine.map(r => r.under));
           const bestOver  = atLine.filter(r => r.over  !== null).sort((a, b) => b.over  - a.over )[0] || null;
           const bestUnder = atLine.filter(r => r.under !== null).sort((a, b) => b.under - a.under)[0] || null;
           out.push({
@@ -147,6 +150,10 @@ async function main() {
             line,
             over_price:  bestOver  ? bestOver.over   : null,
             under_price: bestUnder ? bestUnder.under : null,
+            over_median_price:  overStats.median,
+            over_worst_price:   overStats.worst,
+            under_median_price: underStats.median,
+            under_worst_price:  underStats.worst,
             books: arr.length, books_at_line: atLine.length
           });
         } else {
@@ -156,6 +163,7 @@ async function main() {
           // Comparing our (true-probability) projection against it would
           // manufacture a phantom "under" lean on every player in the league.
           // So: de-vig only when both sides exist, and flag it when we can't.
+          const yesStats = summarizeAmericanPrices(arr.map(r => r.yes));
           const bestYes = arr.filter(r => Number.isFinite(r.yes)).sort((a, b) => b.yes - a.yes)[0] || null;
           const withNo  = arr.filter(r => Number.isFinite(r.no));
           const pairSrc = withNo.length ? withNo[0] : null;
@@ -171,6 +179,8 @@ async function main() {
             kickoff: ev.commence_time,
             line: null,
             yes_price: bestYes ? bestYes.yes : null,
+            yes_median_price: yesStats.median,
+            yes_worst_price: yesStats.worst,
             implied_prob_raw: rawYes == null ? null : Number(rawYes.toFixed(4)),
             implied_prob: devigged == null ? null : Number(devigged.toFixed(4)),
             vig_removed: devigged != null,
@@ -197,7 +207,7 @@ async function main() {
   const payload = {
     date: DATE,
     generated_at: new Date().toISOString(),
-    source: `the-odds-api ${MARKETS.map(m => m.theirs).join(", ")} (${REGIONS} region; consensus = most common posted line, best price at it)`,
+    source: `the-odds-api ${MARKETS.map(m => m.theirs).join(", ")} (${REGIONS} region; consensus = most common posted line, best + median + worst prices at it)`,
     events_fetched: fetched,
     entries: out
   };
@@ -223,6 +233,27 @@ async function main() {
   );
   console.log(`  history: +${hist.appended} moved/new, ${hist.unchanged} unchanged` +
               (hist.created ? " (created odds-history-props.csv)" : ""));
+
+  // Execution-tier log (best / median / worst prices across books at the consensus line)
+  const EXEC_COLS = ["captured_at","date","kickoff","game","market","player","line","books","books_at_line",
+                     "best_over","median_over","worst_over","best_under","median_under","worst_under",
+                     "best_yes","median_yes","worst_yes"];
+  const execHist = appendObservations(
+    path.join(DIR, "odds-execution-props.csv"),
+    EXEC_COLS,
+    out.map(r => ({
+      captured_at: capturedAt, date: r.date, kickoff: r.kickoff || "",
+      game: r.game, market: r.market, player: r.name,
+      line: r.line ?? "", books: r.books ?? "", books_at_line: r.books_at_line ?? "",
+      best_over: r.over_price ?? "", median_over: r.over_median_price ?? "", worst_over: r.over_worst_price ?? "",
+      best_under: r.under_price ?? "", median_under: r.under_median_price ?? "", worst_under: r.under_worst_price ?? "",
+      best_yes: r.yes_price ?? "", median_yes: r.yes_median_price ?? "", worst_yes: r.yes_worst_price ?? ""
+    })),
+    ["date","game","market","player"],
+    ["line","best_over","median_over","worst_over","best_under","median_under","worst_under","best_yes","median_yes","worst_yes"]
+  );
+  console.log(`  execution-tiers: +${execHist.appended} moved/new, ${execHist.unchanged} unchanged` +
+              (execHist.created ? " (created odds-execution-props.csv)" : ""));
 
   fs.mkdirSync(DIR, { recursive: true });
   fs.writeFileSync(path.join(DIR, `prop-odds-${DATE}.json`), JSON.stringify(payload, null, 2));
