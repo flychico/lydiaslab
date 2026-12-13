@@ -33,6 +33,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nfl\|2026-12-13\|rec\|pre | posting | 2026-12-13 12:12 |  |  | upcoming; laneKey=nfl\|2026-12-13\|rec\|upcoming; NFL WR Receiving Yards Calls (Dec 13) |  |  |  |  |  |
 | nba\|2026-12-13\|props\|pre | posted | 2026-12-13 11:46 | https://x.com/Kid_lynold/status/2132155241672159662 | https://x.com/Kid_lynold/status/2132155559659130971 | pre; laneKey=nba\|2026-12-13\|props\|upcoming; NBA Official Prop Board (Dec 13); reply link card shows the dated NBA scoreboard card ("NBA Predictions Tonight"), not the plain card | 4 | 0 | 0 | 1 | 2026-12-13 11:52 |
 | nfl\|2026-12-13\|td\|pre | posted | 2026-12-13 11:24 | https://x.com/Kid_lynold/status/2132147338923651478 | https://x.com/Kid_lynold/status/2132147490975572144 | pre; laneKey=nfl\|2026-12-13\|td\|pre; NFL Official Anytime TD Calls (Dec 13), posted by the Manager chat on Lynold's "post post post" | 101 | 0 | 0 | 1 | 2026-12-13 11:52 |
 | nfl\|2026-12-13\|game\|2026_14_KC_CIN\|pre-hand | posted by hand | 2026-12-13 11:20 | https://x.com/Kid_lynold/status/2132146867718729822 | https://x.com/Kid_lynold/status/2132147015010459879 | pre; laneKey=nfl\|2026-12-13\|game\|2026_14_KC_CIN\|pre; Chiefs at Bengals (Dec 13), no feed card (no official call), text post with Leo's 52% vs market 57%, by the Manager chat on Lynold's "post post post" | 20 | 0 | 0 | 1 | 2026-12-13 11:52 |
