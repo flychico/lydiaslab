@@ -1811,11 +1811,14 @@
 
     const btns = [];
     if (canNativeShare) {
-      btns.push('<button type="button" class="lcs-btn primary" data-act="native">Share Card Image &amp; Copy Text</button>');
+      btns.push('<button type="button" class="lcs-btn primary" data-act="native">Post to X (Image + Text) &rarr;</button>');
+      btns.push('<button type="button" class="lcs-btn gold" data-act="post-x">Open X with Text + Copy Image &rarr;</button>');
     } else if (canCopyImg) {
-      btns.push('<button type="button" class="lcs-btn primary" data-act="copy-img">Copy Card Image (Paste into X)</button>');
+      btns.push('<button type="button" class="lcs-btn primary" data-act="post-x">Post to X (Text + Copy Image) &rarr;</button>');
+      btns.push('<button type="button" class="lcs-btn gold" data-act="copy-img">Copy Card Image Only</button>');
+    } else {
+      btns.push('<button type="button" class="lcs-btn gold" data-act="post-x">Open X with Text &rarr;</button>');
     }
-    btns.push('<button type="button" class="lcs-btn gold" data-act="post-x">Open X with Text &rarr;</button>');
     btns.push('<button type="button" class="lcs-btn" data-act="copy-text">Copy Post Text</button>');
     if (blob) {
       btns.push('<button type="button" class="lcs-btn" data-act="download">Save Card PNG</button>');
@@ -1829,26 +1832,37 @@
       const act = btn.dataset.act;
       const currentText = ta.value.trim();
       if (act === "native" && file) {
-        try { await copyText(currentText); } catch (_) {}
+        // Trigger navigator.share FIRST inside the user gesture (iOS Safari blocks share if awaited clipboard runs before it).
         try {
-          await navigator.share({ files: [file], text: currentText, title: title || "Leo Live Card" });
-          showToast("Text copied & Share Sheet opened. If X clears the caption, tap Paste.");
+          const sharePromise = navigator.share({ files: [file], text: currentText, title: title || "Leo Live Card" });
+          copyText(currentText).catch(() => {});
+          await sharePromise;
+          showToast("Sent image + text to Share Sheet (text also copied in case X clears caption).");
         } catch (err) {
-          if (err && err.name !== "AbortError") showToast("Share canceled or unavailable. Use Save Card PNG + Open X.", true);
+          if (err && err.name !== "AbortError") {
+            try { await copyText(currentText); } catch (_) {}
+            showToast("Share Sheet blocked. Text copied — tap Open X with Text + Copy Image.", true);
+          }
         }
       } else if (act === "copy-img" && blob) {
         try {
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-          showToast("Card PNG copied! Click Open X with Text, then press Paste (Cmd+V / Ctrl+V) to attach the card.");
+          showToast("Card PNG copied! Open X and tap Paste (Cmd+V / Ctrl+V) to attach the card.");
         } catch (err) {
           showToast("Browser blocked image copy. Use Save Card PNG instead.", true);
         }
       } else if (act === "post-x") {
-        if (blob && canCopyImg && !canNativeShare) {
-          try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); } catch (_) {}
-          showToast("Opening X with your text: press Paste (Cmd+V / Ctrl+V) to drop the card image right in!");
+        let imgCopied = false;
+        if (blob && canCopyImg) {
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            imgCopied = true;
+          } catch (_) {}
+        }
+        if (imgCopied) {
+          showToast("Card image copied + opening X with text! Tap Paste inside X to attach the card.");
         } else {
-          showToast("Opening X composer with your automated post text.");
+          showToast("Opening X with your text. Tap Save Card PNG to attach the image.");
         }
         const xUrl = "https://x.com/intent/post?text=" + encodeURIComponent(currentText);
         window.open(xUrl, "_blank", "noopener,noreferrer");
