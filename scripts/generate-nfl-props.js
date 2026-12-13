@@ -392,6 +392,7 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       const teamPassAvg = (tpg.reduce((a, b) => a + b, 0) + PROPS.TEAM_PASS_PRIOR_GAMES * priorPassAvg) / (tpg.length + PROPS.TEAM_PASS_PRIOR_GAMES);
       const wrQbMult = PROPS.wrQbAdj(starterQbProj, teamPassAvg);
       const wrScript = PROPS.wrScriptAdj(env.margin);
+      const wrMedianScale = PROPS.wrMedianScaleFor ? PROPS.wrMedianScaleFor(targetDate) : 1.0;
       const normNm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
       let localInj = [];
       try { localInj = JSON.parse(fs.readFileSync(path.join(ROOT, `data/nfl/injuries-${targetDate}.json`), "utf8")); } catch (e) {}
@@ -399,11 +400,12 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
       const wkInjById = new Map(injuries.filter(r => n(r.week) === slateWeek && (!r.game_type || r.game_type === "REG") && r.gsis_id).map(r => [r.gsis_id, r]));
       for (const [i, { name, e }] of s.wr.entries()) {
         // v4.1 (2026-12-08): v4 WR model + zero-odds big-favorite blowout trim (m>=+7 -> 0.92) + availability flag + P10-P90 range.
+        // Effective Mon 2026-12-14: WR_MEDIAN_SCALE=0.88 right-skew mean->median alignment (zero sportsbook inputs).
         const ypt = PROPS.wrRate(e.cur, e.prior, wrLeague) * wrQbMult;
         const tgt = PROPS.wrTargets(e.cur.filter(x => x.tm === team), e.prior, teamGames.get(team) || [],
                                     priorTeam.has(team) ? mean(priorTeam.get(team)) : lgTeamTgt,
                                     wrLeague.rookieShare).targets * wrScript;
-        const proj = Math.max(0, (ypt * tgt * adjPass) + CALIBRATION.WR_REC_YARDS);
+        const proj = Math.max(0, (ypt * tgt * adjPass * wrMedianScale) + CALIBRATION.WR_REC_YARDS);
         const injRec = localInjByKey.get(`${team}|${normNm(name)}`) || (e.id ? wkInjById.get(e.id) : null) || null;
         const avail = PROPS.classifyAvailability(injRec);
         const rng = PROPS.wrRange(tgt, proj);

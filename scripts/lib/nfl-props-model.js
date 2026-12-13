@@ -105,6 +105,9 @@ const WR_ADOT_SLOPE = 0.15;
 const WR_QB_DOWN_THRESH = 0.88;
 const WR_QB_DOWN_SCALE = 0.50;
 const WR_QB_DOWN_LO = 0.78;
+const WR_MEDIAN_SCALE = 0.88;        // right-skew mean->median alignment for WR receiving yards (effective Mon 2026-12-14)
+const WR_MEDIAN_SCALE_FROM = "2026-12-14";
+const wrMedianScaleFor = date => (date && String(date).slice(0, 10) >= WR_MEDIAN_SCALE_FROM) ? WR_MEDIAN_SCALE : 1.0;
 
 // RB rushing yards constants (v3/v4)
 const RB_SHARE_PRIOR_GAMES = 1;      // last season's share = 1 game of evidence
@@ -420,6 +423,7 @@ const api = {
   WR_SHARE_PRIOR_GAMES, WR_ROOKIE_PRIOR_GAMES, TEAM_TARGETS_PRIOR_GAMES, TEAM_PASS_PRIOR_GAMES,
   WR_YPT_PRIOR_TARGETS, WR_PRIOR_WEIGHT, WR_ADOT_PRIOR_TARGETS, WR_ADOT_SLOPE,
   WR_QB_DOWN_THRESH, WR_QB_DOWN_SCALE, WR_QB_DOWN_LO,
+  WR_MEDIAN_SCALE, WR_MEDIAN_SCALE_FROM, wrMedianScaleFor,
   wrLeagueBaseline, wrTargets, wrRate,
   SIDELINED, REST_INJURY_RE,
   QB_PRIOR_GAMES, QB_REAL_START_ATT, QB_MIN_PRIOR_STARTS, qbLeagueBaseline, qbProjection
