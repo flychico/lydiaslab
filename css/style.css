@@ -324,6 +324,8 @@ nav a.navlink-cta.active { background: #E8D49A; color: #1A2535; box-shadow: none
 .hm-lead .signup-terms,
 .mem-free .signup-terms,
 .tl-cta .signup-terms,
+.leo-conv .signup-terms,
+.nba-signup .signup-terms,
 aside[aria-label*="Morning Edge"] .signup-terms,
 section[aria-label*="Morning Edge"] .signup-terms {
   color: rgba(245, 240, 232, .74) !important;
@@ -332,8 +334,12 @@ section[aria-label*="Morning Edge"] .signup-terms {
 .hm-lead .signup-terms a,
 .mem-free .signup-terms a,
 .tl-cta .signup-terms a,
+.leo-conv .signup-terms a,
+.nba-signup .signup-terms a,
 aside[aria-label*="Morning Edge"] .signup-terms a,
 section[aria-label*="Morning Edge"] .signup-terms a {
   color: #E4C878 !important;
   text-decoration: underline;
 }
+/* Defensive logo sizing fallback if secondary page CSS lags on cellular */
+.team-logo, img.logo { max-width: 44px; max-height: 44px; object-fit: contain; }
