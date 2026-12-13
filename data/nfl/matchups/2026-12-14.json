@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 246,
-    "home_moneyline": -302,
+    "away_moneyline": 244,
+    "home_moneyline": -299,
     "spread_line": 6.5,
     "total_line": 37.5,
     "away_qb_name": "Mason Rudolph",
@@ -1138,33 +1138,29 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-13T04:57:31.985Z",
+      "captured_at": "2026-12-13T13:53:14.669Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "JAX",
-        "prob": 0.678,
-        "market_prob": 0.722,
-        "price": -302,
+        "prob": 0.662,
+        "market_prob": 0.721,
+        "price": -299,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "JAX",
-            "prob": 0.678,
-            "price": -302,
+            "prob": 0.662,
+            "price": -299,
             "ref_alignment": "neutral",
-            "pass": "JAX -302, too expensive (limit -230)",
-            "short": "JAX -302, past -230"
+            "pass": "JAX -299, too expensive (limit -230)",
+            "short": "JAX -299, past -230"
           },
           "spread": {
-            "call": "JAX",
-            "gap": 0.2,
-            "line": "-6.5",
-            "lineValue": 6.5,
-            "locked": true,
-            "lockedAt": "2026-12-08T07:48:52.616Z",
-            "ref_alignment": "neutral",
-            "label": "JAX -6.5"
+            "call": null,
+            "gap": -0.3,
+            "pass": "Tuesday's spread call removed before kickoff: injury report change moved Leo to the other side of Tuesday's line",
+            "short": "removed before kickoff"
           },
           "total": {
             "call": null,
@@ -1175,20 +1171,20 @@
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 1
+          "count": 0
         },
         "proj_total": 44.4,
         "total_line": 37.5,
         "total_side": null,
-        "proj_spread": 6.7,
+        "proj_spread": 6.2,
         "spread_line": 6.5,
-        "spread_side": "JAX",
-        "exp_margin": 6.7,
+        "spread_side": null,
+        "exp_margin": 6.2,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.678,
-            "margin": 6.7
+            "home_prob": 0.662,
+            "margin": 6.2
           },
           "elo": {
             "home_prob": 0.595,
@@ -1199,8 +1195,8 @@
             "margin": 6
           },
           "ensemble": {
-            "home_prob": 0.65,
-            "margin": 5.2
+            "home_prob": 0.645,
+            "margin": 5.1
           }
         }
       },
@@ -1305,20 +1301,9 @@
           "games_played": 10
         },
         {
-          "player": "Parker Washington",
-          "team": "JAX",
-          "depth": "WR1",
-          "market": "WR_REC_YARDS",
-          "projection": 64,
-          "rate": 8.9,
-          "volume": 7.1,
-          "adj": 1.015,
-          "games_played": 10
-        },
-        {
           "player": "Jakobi Meyers",
           "team": "JAX",
-          "depth": "WR2",
+          "depth": "WR1",
           "market": "WR_REC_YARDS",
           "projection": 49,
           "rate": 8,
@@ -1329,13 +1314,24 @@
         {
           "player": "Brian Thomas Jr.",
           "team": "JAX",
-          "depth": "WR3",
+          "depth": "WR2",
           "market": "WR_REC_YARDS",
           "projection": 25,
           "rate": 7.3,
           "volume": 3.3,
           "adj": 1.015,
           "games_played": 11
+        },
+        {
+          "player": "Josh Cameron",
+          "team": "JAX",
+          "depth": "WR3",
+          "market": "WR_REC_YARDS",
+          "projection": 23,
+          "rate": 8,
+          "volume": 2.8,
+          "adj": 1.015,
+          "games_played": 12
         }
       ]
     },
@@ -1369,34 +1365,57 @@
           "prob": 0.487
         },
         {
-          "player": "Parker Washington",
-          "team": "JAX",
-          "depth": "WR1",
-          "prob": 0.437
-        },
-        {
           "player": "Jakobi Meyers",
           "team": "JAX",
-          "depth": "WR2",
-          "prob": 0.303
+          "depth": "WR1",
+          "prob": 0.382
+        },
+        {
+          "player": "J.K. Dobbins",
+          "team": "JAX",
+          "depth": "RB2",
+          "prob": 0.252
         }
       ]
     },
     "td_props_early": true,
     "injuries": {
       "week": 14,
-      "captured_at": "2026-12-13T04:57:32.059Z",
+      "captured_at": "2026-12-13T13:53:14.763Z",
       "away": {
         "team": "PIT",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
+          {
+            "player": "Jack Sawyer",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Brandin Echols",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Quadricep",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Donte Kent",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Full Participation in Practice"
+          },
           {
             "player": "Rico Dowdle",
             "pos": "RB",
-            "practice": "Full Participation in Practice",
-            "injury": "Concussion"
-          },
+            "status": "Questionable",
+            "injury": "Concussion / Illness",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Darnell Washington",
             "pos": "TE",
@@ -1406,69 +1425,54 @@
           {
             "player": "Robert Tonyan",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Illness"
           },
           {
             "player": "Cameron Heyward",
             "pos": "DT",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
-          },
-          {
-            "player": "Jack Sawyer",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
           },
           {
             "player": "T.J. Watt",
             "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Not injury related - resting player"
-          },
-          {
-            "player": "Brandin Echols",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Quadricep"
-          },
-          {
-            "player": "Donte Kent",
-            "pos": "CB",
             "practice": "Full Participation in Practice",
-            "injury": "Knee"
+            "injury": "Not injury related - resting player"
           },
           {
             "player": "Jalen Ramsey",
             "pos": "CB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
           }
         ]
       },
       "home": {
         "team": "JAX",
-        "final": false,
-        "listed": [],
-        "practice": [
-          {
-            "player": "Bhayshul Tuten",
-            "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle / Foot"
-          },
-          {
-            "player": "Jakobi Meyers",
-            "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
-          },
+        "final": true,
+        "listed": [
           {
             "player": "Parker Washington",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Shoulder"
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Bhayshul Tuten",
+            "pos": "RB",
+            "status": "Questionable",
+            "injury": "Ankle / Foot",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
+          {
+            "player": "Jakobi Meyers",
+            "pos": "WR",
+            "practice": "Full Participation in Practice",
+            "injury": "Ankle"
           },
           {
             "player": "Brenton Strange",
@@ -1479,13 +1483,13 @@
           {
             "player": "Quintin Morris",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
             "player": "Cole Van Lanen",
             "pos": "T",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
@@ -1503,7 +1507,7 @@
           {
             "player": "Foyesade Oluokun",
             "pos": "LB",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
           },
           {
@@ -1662,8 +1666,8 @@
           "def_int_rate": 0.014,
           "def_yards_per_play": 5.39,
           "_z": {
-            "qb": -0.2313176668032202,
-            "off": -0.12084815803475685,
+            "qb": -0.2313176668032203,
+            "off": -0.12084815803475696,
             "def": 0.746139217133473
           }
         },

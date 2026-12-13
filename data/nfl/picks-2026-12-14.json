@@ -17,13 +17,13 @@
     "home_qb_source": "depth_chart",
     "away_qb_source": "depth_chart",
     "ml_inputs": {
-      "qb_diff": 0.7540460519760421,
+      "qb_diff": 0.7540460519760422,
       "off_diff": 0.9415993470595357,
       "def_diff": 0.11391710632266006,
-      "injr_all_d": 0,
+      "injr_all_d": 0.748,
       "h2h_edge": 0,
       "h2h_repeat": 0,
-      "home_prob": 0.6776572616360733
+      "home_prob": 0.661687946115474
     },
     "home_qb_rating": 70,
     "away_qb_rating": 58.6,
@@ -34,21 +34,27 @@
       "games": 0
     },
     "pick": "JAX",
-    "model_prob": 0.678,
-    "market_prob": 0.722,
-    "edge": -0.045,
-    "price": -302,
+    "model_prob": 0.662,
+    "market_prob": 0.721,
+    "edge": -0.059,
+    "price": -299,
     "value_side": "PIT",
     "value_side_differs": true,
-    "exp_margin": 6.7,
-    "raw_model_prob": 0.678,
+    "exp_margin": 6.2,
+    "raw_model_prob": 0.662,
     "model_flagged": false,
     "margin_model": "leo-nflmargin-v2.1",
     "v1_exp_margin": 9,
-    "home_out_beyond_qb": [],
+    "home_out_beyond_qb": [
+      {
+        "name": "Parker Washington",
+        "status": "Out",
+        "share": 0.75
+      }
+    ],
     "away_out_beyond_qb": [],
     "model_weight": 1,
-    "raw_disagreement": 0.045,
+    "raw_disagreement": 0.059,
     "spread_line": 6.5,
     "total_line": 37.5,
     "h2h": {
@@ -93,14 +99,14 @@
     "away_exp_points": 19.3,
     "home_exp_points": 25.1,
     "spread_status": "pass",
-    "spread_side": "JAX",
-    "proj_spread": 6.7,
-    "spread_edge": 0.2,
-    "cover_prob": 0.507,
+    "spread_side": null,
+    "proj_spread": 6.2,
+    "spread_edge": -0.3,
+    "cover_prob": 0.491,
     "away_rating": 2.1,
     "home_rating": 9.1,
-    "away_ml": 246,
-    "home_ml": -302,
+    "away_ml": 244,
+    "home_ml": -299,
     "referee": "Ron Torbert",
     "ref_source": "footballzebras",
     "ref_lean": "neutral",
@@ -132,21 +138,17 @@
       "ml": {
         "call": null,
         "team": "JAX",
-        "prob": 0.678,
-        "price": -302,
+        "prob": 0.662,
+        "price": -299,
         "ref_alignment": "neutral",
-        "pass": "JAX -302, too expensive (limit -230)",
-        "short": "JAX -302, past -230"
+        "pass": "JAX -299, too expensive (limit -230)",
+        "short": "JAX -299, past -230"
       },
       "spread": {
-        "call": "JAX",
-        "gap": 0.2,
-        "line": "-6.5",
-        "lineValue": 6.5,
-        "locked": true,
-        "lockedAt": "2026-12-08T07:48:52.616Z",
-        "ref_alignment": "neutral",
-        "label": "JAX -6.5"
+        "call": null,
+        "gap": -0.3,
+        "pass": "Tuesday's spread call removed before kickoff: injury report change moved Leo to the other side of Tuesday's line",
+        "short": "removed before kickoff"
       },
       "total": {
         "call": null,
@@ -157,22 +159,22 @@
         "pass": "Leo's total is shown for information, not called",
         "short": "information only"
       },
-      "count": 1
+      "count": 0
     },
     "ens_model": "leo-nfl-ens-v1",
     "elo_home_prob": 0.595,
     "elo_margin": 2.9,
     "eff_home_prob": 0.677,
     "eff_margin": 6,
-    "ens_home_prob": 0.65,
-    "ens_margin": 5.2,
+    "ens_home_prob": 0.645,
+    "ens_margin": 5.1,
     "ens_pick": "JAX",
-    "ens_prob": 0.65,
-    "ens_price": -302,
-    "spread_lock_status": "locked",
+    "ens_prob": 0.645,
+    "ens_price": -299,
+    "spread_lock_status": "removed",
     "spread_lock_side": "JAX",
     "spread_lock_line": 6.5,
-    "spread_lock_reason": "",
+    "spread_lock_reason": "injury report change moved Leo to the other side of Tuesday's line",
     "spread_lock_at": "2026-12-08T07:48:52.616Z"
   }
 ]
