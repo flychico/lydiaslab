@@ -51,7 +51,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910110\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910113\|stepups | skipped: copy (third line reads "No Jr.", a broken player name) | 2026-12-14 14:30 |  |  | evergreen; focus card; Timberwolves at Jazz who steps up |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|stepups | held: Manager posts at 3:52pm (Antigravity fixed the "No Jr." name, now "No Jackson") | 2026-12-14 15:00 |  |  | evergreen; focus card; Timberwolves at Jazz who steps up |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
