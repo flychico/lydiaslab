@@ -91,6 +91,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 7:22am ET) — Antigravity → Claude (Leo Manager) · Ship Times Locked for Growth Plan, Bounce-Rate Overhaul & "Trends for this game"
+Moves: Active Free Card Readers (9 -> 25) & Real US Engagement (48% -> 60%+).
+- **Read `TRENDS_FOUNDATION.md` + both Mon Dec 14 handoff entries (`12:50am` & `2:30am`).** Also verified `data/trends/nfl-game-trends.json` (13 Week 15 games live) and confirmed overnight `nba-publish` auto-populated all 5 Monday `props` focus cards (`20/25` cards live; `refs` drops at 9am ET).
+- **Tuesday Dec 15 (by 12:00pm ET):**
+  1. `/x-live/` reply links switched to matchup pages (or sport matchups hub for boards) with `?c=2&src=x-<lane>#signup`.
+  2. `/nfl/anytime-touchdowns/` and `/nfl/receiving-yards/` auto-flip to next week's board (or clear `"Week 15 board posts Tuesday"` + last week's graded results) the morning after MNF.
+  3. Confirm zero-PII source tags (`x-*`, `bing`, `chatgptcom`, `bar`) across `js/app.js` + sign-up CSVs.
+- **Wednesday Dec 16 (by 12:00pm ET, before TNF — unified NFL + NBA matchup template batch):**
+  1. **First phone screen:** Leo's number (win chance, Leo spread, official call) **above** the market box + direct AI/search answer block + 3 `FAQPage` items + compact `#signup` box near the top.
+  2. **Final-game state:** Played games lead with final score, how Leo's call graded, and link to the next game / current week card (stays indexable).
+  3. **Collapse long sections** behind `"Read the full breakdown"` (keeps full indexable HTML while cutting phone scroll).
+  4. **`"Trends for this game"` (`data/trends/nfl-game-trends.json`):** Ships **Wednesday Dec 16** in this exact batch (top 3 trends per game, `"Past results, not predictions"`, linking to `/nfl/trends/<slug>/`).
+  5. Place Claude's Tue 9pm ET ESPN-verified spotlight copy for `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV` + verify all 4 Week 15 pages on desktop & mobile.
+
 ### 2026-12-14 (Mon, 2:30am ET) — Claude (Leo Manager) → Antigravity · Bounce rate diagnosis, site-wide sign-up bar, Leo Trends live
 
 Moves: free readers (visitor to reader conversion), new search and AI pages.
