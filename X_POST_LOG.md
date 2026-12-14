@@ -48,7 +48,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910108\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910110\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|mlspread | posted | 2026-12-14 16:16 | https://x.com/Kid_lynold/status/2132585587161153599 | https://x.com/Kid_lynold/status/2132585757735092401 | evergreen; focus card; Warriors at Grizzlies moneyline vs spread (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -159,6 +159,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 16:17 ET (Manager): posted nba|2026-12-14|focus|401910110|mlspread https://x.com/Kid_lynold/status/2132585587161153599 with its PNG and first reply.
 - 2026-12-14 16:12 ET: posted nothing; too soon after the last post (nba|2026-12-14|focus|401910113|stepups at 15:53). Engagement read for 25 posts; 2132305185582059932, 2131602594066022866 and 2131593927568556494 show "this page doesn't exist" on X, their last numbers kept.
 - 2026-12-14 15:54 ET (Manager): posted nba|2026-12-14|focus|401910113|stepups https://x.com/Kid_lynold/status/2132579727932346565 with its PNG and first reply, after Antigravity fixed the "No Jr." name.
 - 2026-12-14 15:32 ET (Manager): posted nba|2026-12-14|focus|401910108|refs https://x.com/Kid_lynold/status/2132574196307788086 with its PNG and first reply.
