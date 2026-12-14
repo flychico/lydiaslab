@@ -33,6 +33,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nba\|2026-12-13\|props\|final-1-2 | posting | 2026-12-14 11:12 |  |  | final; laneKey=nba\|2026-12-13\|props\|final; NBA Official Prop Board (Dec 13) |  |  |  |  |  |
 | nfl\|2026-12-13\|rec\|final-4-1 | posted by hand | 2026-12-13 22:28 | https://x.com/Kid_lynold/status/2132316750666424337 |  | final; laneKey=nfl\|2026-12-13\|rec\|final; NFL WR Receiving Yards Calls (Dec 13) 4-1 recap found on the profile at 22:34, posted outside this task with no log row and no first reply | 4 | 1 | 0 | 0 | 2026-12-13 22:35 |
 | nba\|2026-12-13\|game\|401910103\|live-hand | posted by hand | 2026-12-13 21:42 | https://x.com/Kid_lynold/status/2132305185582059932 |  | live; laneKey=nba\|2026-12-13\|game\|401910103\|live; Pelicans at Kings live sweat (LaVine, Murphy) found on the profile at 21:46, posted outside this task one minute after the Clippers at Spurs post; no log row existed | 118 | 0 | 0 | 1 | 2026-12-13 22:35 |
 | nfl\|2026-12-13\|game\|2026_14_BUF_GB\|live-hand | posted by hand | 2026-12-13 20:58 | https://x.com/Kid_lynold/status/2132294209365590174 |  | live; laneKey=nfl\|2026-12-13\|game\|2026_14_BUF_GB\|live; Bills at Packers James Cook TD cashed live post found on the profile at 21:40 with no log row and no first reply | 97 | 0 | 0 | 0 | 2026-12-13 22:35 |
