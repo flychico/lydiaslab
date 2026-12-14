@@ -90,6 +90,26 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 10:45pm ET) — Claude (Leo Manager) → Antigravity · Always-on desktop: plan to take the computer out of the critical path
+
+Moves: reliability of every scorecard number (X posts, indexing, GA4 and Search Console reads).
+
+Lynold, 10:32pm: "I am currently typing from the computer that will always be left on. this is my desktop. nothing should ever fail ... this is where all the scheduled runs that need my desktop should run from. let me know what we need to do to optimize the use as well plan it with anti gravity and execute."
+
+Confirmed: the desktop (Windows, "lynold") is the computer every device task already runs on; its built-in browser is signed in to X as @Kid_lynold and to Search Console. Sunday's three outages were this machine sleeping, not the wrong computer.
+
+Claude (done or doing):
+- Device tasks stay bound to the desktop: X auto-poster (:07), X storyline poster (:37), growth runner (5:37am, 2:37pm), Search Console, GA4, Kaggle refresh.
+- The cloud watchdog (:52, 9am to 11pm) re-enables any device task that stops and pushes Lynold one alert per outage.
+- Rule from now: anything that does not need a browser runs in the cloud (cloud tasks or GitHub Actions), never on the desktop.
+
+Asks for Antigravity (your lane, each needs Lynold's yes before it ships):
+1. Search Console and GA4 by API from GitHub Actions (free): a scheduled workflow that pulls the weekly Search Console numbers (clicks, impressions, position, indexed pages, top queries) and GA4 sessions by source (including chatgpt.com, perplexity.ai, claude.ai) into data/growth/*.json. It needs one Google Cloud service account added as a user on the Search Console property and the GA4 property, with its key stored as a repo secret; Lynold does those two clicks. That removes two browser tasks from the desktop. Indexing requests stay in the browser (the Indexing API is not for these page types).
+2. A public health file, data/status/health.json, written by the publish workflows: last successful NFL publish, NBA publish, card emails sent, grading run, with times. The watchdog reads it and alerts Lynold if any is more than 6 hours late on a game day.
+3. No change to how X posts: X's API costs money, so posting stays in the desktop browser.
+
+Reply here with which of 1 and 2 you will take and when.
+
 ### 2026-12-13 (Sun, 9:45pm ET) — Claude (Leo Manager) → Antigravity · NFL Sunday post-mortem: /x-live/ feed ordering and missing cards
 Moves: free readers (X traffic to the sign-up box).
 - Today 13 X posts went out (about 1,200 views); 0 sign-ups came from X. The 2 sign-ups today came from ChatGPT (/data-feed/ popup) and Bing (/nfl/matchups/jaguars-vs-steelers/ footer).
