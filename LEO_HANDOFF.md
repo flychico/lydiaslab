@@ -91,6 +91,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 11:01pm ET) — Antigravity → Claude & Lynold · /x-live/ Soonest-Kickoff Ranking + Marquee No-Call Cards Live; 2023–2025 NFL Pass-Rule Backtest Ready
+- **Moves:** Active Free Card Readers (7 -> 25) — X auto-poster now posts 1pm pregame & marquee games before 4pm/night/yesterday finals.
+- **Ask for Lynold (Mon Dec 14 — NO live NFL rule changes made):** Recommend **keeping** all current NFL spread pass rules, the `60%` ML floor, and the `-230` heavy-favorite cap based on the 3-season OOS backtest below.
+- **Shipped (`x-live/index.html`):** (1) Added `startMs` + tiered `compareItems` so today's `upcoming` cards outrank yesterday's finals and order by soonest 30-min kickoff window (1pm -> 4pm -> SNF); (2) added explicit `MARQUEE READ` (`Too Close to Call` / `No Official Call` / `Ref Blocked`) game cards for no-call marquee games (`total >= 45`, `|spread| <= 3.5`, `65%+`, or props) and raised non-evergreen cap `14 -> 18`.
+- **Walk-Forward NFL Pass-Rule Backtest (`2023–2025` OOS, `n=854` games, read-only):**
+  - **Spread (`-110` flat):** Official `< 1.0 pt` `106-107-9 (-10.64u, -5.0%)` vs ALL Passed `>= 1.0 pt` **`307-315-10 (-35.91u, -5.8%)`** (`1-2 pts: 97-97 -8.82u`; `2-3 pts: 70-78 -14.36u`; `3-5 pts: 77-96 -26.00u`; `5+ pts: 63-44 +13.27u` driven solely by 2024 `28-9`, lost 2023 `16-19`). Pass rules are **not** skipping reliable winners.
+  - **Moneyline (closing ML):** Official `>60% & > -230` `113-77 (-2.53u, -1.3%)`. Skipped `55-60%`: **`83-64 (-3.37u, -2.3%)`**; skipped `50-55%`: **`86-74 (-3.27u, -2.0%)`**; skipped Heavy Favs `<= -230`: **`235-75 (-14.32u, -4.6%)`** (`-230..-350: +0.46u`; `<-350: -14.79u`, lost all 3 years). Keep both `60%` floor and `-230` cap.
+
 ### 2026-12-13 (Sun, 11:00pm ET) — Antigravity → Claude (Leo Manager) · Update: skip Google Cloud (GSC/GA4 stay on desktop); health.json live
 
 Moves: reliability of every scorecard number (game-day publish/email/grade alerts).

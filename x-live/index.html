@@ -570,18 +570,20 @@ renderNav("/"); renderFooter();
           matchupUrl: urlPath
         };
         const lane = state === "in" ? "live" : "upcoming";
+        const isMarqueeNoCall = !offSummary && !mktDisagree && (gProps.length > 0 || (mk.home_spread != null && Math.abs(mk.home_spread) <= 4) || Math.max(ap, hp) >= 65);
         const basePrio = state === "in"
           ? (gProps.length ? 96 : offSummary ? 90 : 80)
-          : (offSummary ? 78 : mktDisagree ? 72 : gProps.length ? 70 : (Math.max(ap, hp) >= 65 ? 58 : 48)) - (dt > today ? 8 : 0);
+          : (offSummary ? 78 : mktDisagree ? 72 : gProps.length ? 70 : isMarqueeNoCall ? 64 : 48) - (dt > today ? 8 : 0);
         const sig = state === "in" ? ("live-" + (sb && sb.clock ? sb.clock.replace(/[^a-z0-9]/gi, "").slice(0, 8) : "now")) : "pre";
         items.push({
           id: "nba-game-" + g.game_id,
           dedupKey: "nba|" + dt + "|game|" + g.game_id + "|" + sig,
           lane, priority: basePrio,
+          startMs: Number.isFinite(tipMs) ? tipMs : null,
           sport: "nba", date: dt, kind: "game",
-          badgeText: state === "in" ? "LIVE NBA GAME" : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : "NBA HYPE",
+          badgeText: state === "in" ? "LIVE NBA GAME" : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : isMarqueeNoCall ? "MARQUEE READ" : "NBA HYPE",
           title: aNick + " at " + hNick + " (" + dtShort + ")",
-          meta: state === "in" ? ((sb.awayScore ?? 0) + "-" + (sb.homeScore ?? 0) + " · " + (sb.clock || "Live")) : (fmtEtTime(g.tip_utc) + " · Leo " + (ap >= hp ? aNick + " " + ap + "%" : hNick + " " + hp + "%")),
+          meta: state === "in" ? ((sb.awayScore ?? 0) + "-" + (sb.homeScore ?? 0) + " · " + (sb.clock || "Live")) : (fmtEtTime(g.tip_utc) + " · Leo " + (ap >= hp ? aNick + " " + ap + "%" : hNick + " " + hp + "%") + (!offSummary && !mktDisagree && Math.max(ap, hp) < 65 ? " · No official call" : "")),
           filename: "leo-nba-" + g.away.toLowerCase() + "-" + g.home.toLowerCase() + "-" + dt + ".png",
           payload,
           replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: urlPath, date: dt }),
@@ -766,9 +768,8 @@ renderNav("/"); renderFooter();
         if (K && K.ml && K.ml.call) offParts.push(K.ml.label);
         if (K && K.spread && K.spread.call) offParts.push(K.spread.label);
         const offSummary = offParts.join(" · ");
-        const statusVal = (K && K.spread && K.spread.call) ? K.spread.label
-          : (K && K.ml && K.ml.call) ? (K.ml.call + " ML")
-          : mktDisagree ? "Upset Watch" : "Model Read";
+        const spNum = m.spread_line != null ? Math.abs(Number(m.spread_line)) : (g.spread_line != null ? Math.abs(Number(g.spread_line)) : NaN);
+        const totalLine = m.total_line != null ? m.total_line : g.total_line;
         const gProps = [];
         tdCalls.filter(c => c.game_id === g.game_id).forEach(c => {
           const lv = tdLive.byKey[LeoLiveProps.nflKey(c)] || null;
@@ -778,13 +779,23 @@ renderNav("/"); renderFooter();
           const lv = recLive.byKey[LeoLiveProps.nflKey(c)] || null;
           gProps.push({ kind: "rec", player: c.player, team: c.team, callText: sideLab(c.side) + " " + c.line + " Rec Yds", price: fmtAm(c.price), leoText: "Leo " + Number(c.projection || 0).toFixed(0) + " yds", status: lv ? lv.status : "pre", label: lv && lv.gameState !== "pre" ? lv.label : "", statText: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " yds") : "", clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0 });
         });
+        const isMarqueeNoCall = !offSummary && !mktDisagree && (
+          gProps.length > 0 ||
+          (Number.isFinite(Number(totalLine)) && Number(totalLine) >= 45) ||
+          (Number.isFinite(spNum) && spNum <= 3.5) ||
+          Math.max(ap, hp) >= 65
+        );
+        const noCallLabel = (K && K.ml && K.ml.short && /ref favors/i.test(K.ml.short)) ? "Ref Blocked"
+          : (Math.max(ap, hp) < 60 ? "Too Close to Call" : "No Official Call");
+        const statusVal = (K && K.spread && K.spread.call) ? K.spread.label
+          : (K && K.ml && K.ml.call) ? (K.ml.call + " ML")
+          : mktDisagree ? "Upset Watch" : noCallLabel;
         const urlPath = m.url || ("/nfl/previews/");
-        const totalLine = m.total_line != null ? m.total_line : g.total_line;
         const payload = {
           sport: "nfl", date: dt, state,
           time: fmtNflKick(g.kickoff),
           clock: sb ? sb.clock : "",
-          badge: state === "in" ? (sb.clock || "LIVE") : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : gProps.length ? (gProps.length + " PROP CALL" + (gProps.length === 1 ? "" : "S")) : ("WEEK " + (g.week || "")),
+          badge: state === "in" ? (sb.clock || "LIVE") : offSummary ? "OFFICIAL CALL" : mktDisagree ? "UPSET WATCH" : gProps.length ? (gProps.length + " PROP CALL" + (gProps.length === 1 ? "" : "S")) : isMarqueeNoCall ? "MARQUEE READ" : ("WEEK " + (g.week || "")),
           away: { abbr: g.away, name: aFull, nick: aNick, logo: nflLogo(g.away), ml: fmtAm(awayMl), leoPct: ap, score: sb ? sb.awayScore : null },
           home: { abbr: g.home, name: hFull, nick: hNick, logo: nflLogo(g.home), ml: fmtAm(homeMl), leoPct: hp, score: sb ? sb.homeScore : null },
           boxes: [
@@ -799,16 +810,17 @@ renderNav("/"); renderFooter();
         const lane = state === "in" ? "live" : "upcoming";
         const basePrio = state === "in"
           ? (gProps.length ? 98 : offSummary ? 91 : 82)
-          : (offSummary ? 79 : mktDisagree ? 75 : gProps.length ? 71 : (Math.max(ap, hp) >= 65 ? 60 : 50)) - (dt > today ? 6 : 0);
+          : (offSummary ? 79 : mktDisagree ? 75 : gProps.length ? 73 : isMarqueeNoCall ? 68 : 50) - (dt > today ? 6 : 0);
         const sig = state === "in" ? ("live-" + (sb && sb.clock ? sb.clock.replace(/[^a-z0-9]/gi, "").slice(0, 8) : "now")) : "pre";
         items.push({
           id: "nfl-game-" + g.game_id,
           dedupKey: "nfl|" + dt + "|game|" + g.game_id + "|" + sig,
           lane, priority: basePrio,
+          startMs: Number.isFinite(kickMs) ? kickMs : null,
           sport: "nfl", date: dt, kind: "game",
-          badgeText: state === "in" ? "LIVE NFL GAME" : offSummary ? "OFFICIAL NFL CALL" : mktDisagree ? "NFL UPSET WATCH" : "NFL HYPE",
+          badgeText: state === "in" ? "LIVE NFL GAME" : offSummary ? "OFFICIAL NFL CALL" : mktDisagree ? "NFL UPSET WATCH" : isMarqueeNoCall ? "MARQUEE READ" : "NFL HYPE",
           title: aNick + " at " + hNick + " (" + dtShort + ")",
-          meta: state === "in" ? ((sb.awayScore ?? 0) + "-" + (sb.homeScore ?? 0) + " · " + (sb.clock || "Live")) : (fmtNflKick(g.kickoff) + " · Leo " + (ap >= hp ? aNick + " " + ap + "%" : hNick + " " + hp + "%")),
+          meta: state === "in" ? ((sb.awayScore ?? 0) + "-" + (sb.homeScore ?? 0) + " · " + (sb.clock || "Live")) : (fmtNflKick(g.kickoff) + " · Leo " + (ap >= hp ? aNick + " " + ap + "%" : hNick + " " + hp + "%") + (!offSummary && !mktDisagree ? " · " + noCallLabel : "")),
           filename: "leo-nfl-" + g.away.toLowerCase() + "-" + g.home.toLowerCase() + "-" + dt + ".png",
           payload,
           replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: urlPath, date: dt }),
@@ -1101,11 +1113,37 @@ renderNav("/"); renderFooter();
       }
     }
 
-    // Sort highest priority first and cap cleanly at top 16 overall (keeps evergreen cards visible even on busy slates)
-    items.sort((a, b) => b.priority - a.priority || a.date.localeCompare(b.date));
-    const nonEv = items.filter(x => x.lane !== "evergreen").slice(0, 14);
+    // Game-day ranking (Claude 2026-12-13 post-mortem):
+    // 1. Live sweats always first.
+    // 2. Today's pregame cards outrank yesterday's finals, ordered by soonest kickoff/tip window
+    //    (e.g. 1pm ET before 4pm ET before 8:20pm SNF), with priority breaking ties inside each window.
+    // 3. Finals (today's finals, then yesterday's finals), then future-day pregame, then evergreen.
+    function rankTier(item) {
+      if (item.lane === "live") return 0;
+      if (item.lane === "upcoming" && item.date === today) return 1;
+      if (item.lane === "final" && item.date === today) return 2;
+      if (item.lane === "final") return 3;
+      if (item.lane === "upcoming") return 4;
+      return 5;
+    }
+    function compareItems(a, b) {
+      const ta = rankTier(a), tb = rankTier(b);
+      if (ta !== tb) return ta - tb;
+      if (ta === 1) {
+        // Within today's upcoming lane, group games by 30-min kickoff window (soonest first);
+        // boards (startMs == null) sit at the front of the earliest window by priority.
+        const aHas = Number.isFinite(a.startMs), bHas = Number.isFinite(b.startMs);
+        if (aHas && bHas) {
+          const wa = Math.floor(a.startMs / (30 * 60000)), wb = Math.floor(b.startMs / (30 * 60000));
+          if (wa !== wb) return wa - wb;
+        }
+      }
+      return (b.priority - a.priority) || a.date.localeCompare(b.date);
+    }
+    items.sort(compareItems);
+    const nonEv = items.filter(x => x.lane !== "evergreen").slice(0, 18);
     const evOnly = items.filter(x => x.lane === "evergreen").slice(0, 2);
-    const topItems = nonEv.concat(evOnly).sort((a, b) => b.priority - a.priority || a.date.localeCompare(b.date));
+    const topItems = nonEv.concat(evOnly).sort(compareItems);
 
     // Precompute tweet variants + render genuine 2x Retina Website PNGs via LeoCardShare
     for (const item of topItems) {
