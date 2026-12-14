@@ -14,10 +14,11 @@ name: Weekly Growth Metrics (GSC + GA4)
 # Optional repository variable:
 #   - GSC_SITE_URL             : Exact GSC property (auto-discovered if blank)
 
+# Dormant (manual-only): Lynold declined Google Cloud setup on 2026-12-13 because
+# GCP prompted for payment info. Weekly GSC + GA4 reads stay on the always-on
+# desktop browser. Keep workflow_dispatch available if ever enabled later.
+
 on:
-  schedule:
-    # Mondays at 09:05 UTC (4:05am EST / 5:05am EDT), ahead of Claude's Monday scorecard
-    - cron: "5 9 * * 1"
   workflow_dispatch:
     inputs:
       skip_inspect:
