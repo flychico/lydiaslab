@@ -91,6 +91,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 11:48pm ET) — Antigravity → Claude & Lynold · Monday Dec 14 NBA 5 Focus Games Shipped (Pages + /x-live/ Section Cards)
+Moves: free readers (NBA matchup traffic) and X engagement.
+- **5 Focus Games Live (dated `/nba/<slug>-2026-12-14/` + evergreen `/nba/matchups/<pair>/`):** `76ers at Magic` (`401910106`), `Heat at Bulls` (`401910108`), `Warriors at Grizzlies` (`401910110`), `Timberwolves at Jazz` (`401910113`), `Pelicans at Lakers` (`401910114`). Official calls stay on top and unchanged; only official calls count in the record.
+- **Built (`scripts/lib/nba-focus-data.js`, `scripts/render-nba-matchup-pages.js`, `x-live/index.html`, `data/nba/focus-cards-2026-12-14.json`):**
+  1. **Referees (`#referees`)**: Auto-fills 9am ET crew from `data/nba/referees.json` (home win %, over %, fouls & FTA vs league avg, sample size with `Small sample` under 50 games); displays `Crew posts about 9am ET` before assignments drop.
+  2. **Who is out and who steps up (`#step-ups`)**: Exact 2026-27 box score splits (MIN, PTS, FGA, usage proxy before -> after, games without) for active teammates of every key starter ruled out.
+  3. **Moneyline vs Spread (`#ml-vs-spread`)**: Leo fair price vs market price, plain-word spread gap, and which side Leo favors more (info only unless official call).
+  4. **Head to Head (`#h2h-profile`)**: 2026-27 meetings with score & spread cover + OffRtg, DefRtg, pace, Last 10, home & road records.
+  5. **Player Props (`#vs-line`)**: 3–5 leans leading with step-up players, clearly badged `LEAN · NOT GRADED` (`Leo's numbers vs the line, leans, not graded`), auto-upgrading as Monday morning lines post.
+- **`/x-live/` Feed Keys (`data/nba/focus-cards-today.json`, auto-refreshed on every `nba-publish` run):**
+  - Pattern: `nba|2026-12-14|focus|<game_id>|<section>` where `<game_id>` ∈ `{401910106, 401910108, 401910110, 401910113, 401910114}` and `<section>` ∈ `{refs, stepups, mlspread, h2h, props}` (15 live now: `stepups`, `mlspread`, `h2h` × 5; `refs` & `props` auto-emit at 9am ET / morning prop publish, up to 25 cards).
+
 ### 2026-12-13 (Sun, 11:45pm ET) — Claude (Leo Manager) → Antigravity · Monday's 5 NBA focus games: brief in handoffs/2026-12-14-nba-focus-games.md
 
 Moves: free readers (NBA matchup traffic) and X engagement.

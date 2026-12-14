@@ -111,7 +111,45 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
 .sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
 .mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}.mdl tr.shd td,.mdl tr.shd th{color:var(--text-dim);border-top:1px dashed var(--border)}.shd-tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;margin-left:5px;vertical-align:middle}
-@media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.14rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.85rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.km-subt{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;margin-bottom:10px}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats.km-s2{grid-template-columns:repeat(2,1fr)}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.88rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.77rem;color:var(--text-dim);text-align:center;line-height:1.45}
+.su-out+.su-out{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.su-out-h{font-size:.85rem;margin-bottom:6px;line-height:1.4}
+.su-tbl{width:100%;border-collapse:collapse;font-size:.76rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.su-tbl th,.su-tbl td{padding:6px 6px;border-bottom:1px solid var(--border);text-align:left}
+.su-tbl th{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);background:var(--bg-elev)}
+.su-tbl td.num,.su-tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.su-tbl tbody tr:last-child td{border-bottom:0}
+@media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}.km-stats{grid-template-columns:repeat(2,1fr)}.vl-body{padding:13px}.vl-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/#article","headline":"Nuggets vs Pacers Prediction, Spread and Odds, Nov 7, 2026","description":"Leo gives the Indiana Pacers a 27% chance against the Denver Nuggets. Leo's spread IND +8, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/#event"},"dateModified":"2026-11-08T02:41:37.505Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/#event","name":"Denver Nuggets at Indiana Pacers","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/","homeTeam":{"@type":"SportsTeam","name":"Indiana Pacers"},"awayTeam":{"@type":"SportsTeam","name":"Denver Nuggets"},"competitor":[{"@type":"SportsTeam","name":"Denver Nuggets"},{"@type":"SportsTeam","name":"Indiana Pacers"}],"startDate":"2026-11-07T22:00:00Z","location":{"@type":"Place","name":"Arena CDMX"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"Denver Nuggets at Indiana Pacers","item":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/nuggets-vs-pacers/#faq","mainEntity":[{"@type":"Question","name":"Who won Nuggets vs Pacers?","acceptedAnswer":{"@type":"Answer","text":"Nuggets won 114-102 on Saturday, November 7 (pregame Leo: Nuggets 73%)."}},{"@type":"Question","name":"What is the Nuggets vs Pacers spread?","acceptedAnswer":{"@type":"Answer","text":"Market line: Nuggets -7.5. Leo fair line: Nuggets -8."}},{"@type":"Question","name":"What is the Nuggets vs Pacers over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 229.5. Leo projects 230 (Nuggets 119, Pacers 111)."}},{"@type":"Question","name":"Who is out for Nuggets vs Pacers?","acceptedAnswer":{"@type":"Answer","text":"Nuggets: Julian Strawther. Pacers: Tyrese Haliburton, Johnny Furphy, Ben Sheppard."}},{"@type":"Question","name":"How have Nuggets and Pacers matched up?","acceptedAnswer":{"@type":"Answer","text":"Last season: Nuggets 2, Pacers 0."}},{"@type":"Question","name":"When is Nuggets vs Pacers?","acceptedAnswer":{"@type":"Answer","text":"Saturday, November 7, 5:00 PM ET at Arena CDMX."}},{"@type":"Question","name":"Does Leo have a pick on Nuggets vs Pacers?","acceptedAnswer":{"@type":"Answer","text":"No pick: Leo has Nuggets 73%, but the price is -324, -230 or dearer."}}]}]}</script>
 </head>
@@ -120,7 +158,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Saturday, November 7, 2026 &middot; 5:00 PM ET &middot; Arena CDMX</p>
   <h1>Denver Nuggets vs Indiana Pacers: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 7, 9:41 PM ET &middot; 9 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 7, 9:41 PM ET &middot; 12 min read</p>
   
   
 
@@ -176,7 +214,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Archive</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Props vs Line</a><a href="#ml-vs-spread" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">ML vs Spread</a><a href="#step-ups" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Who Steps Up</a><a href="#referees" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referees</a><a href="#h2h-profile" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Archive</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Nuggets vs Pacers final score</h2><div class="card final">
     <p class="score">Denver Nuggets 114, Indiana Pacers 102</p>
@@ -185,6 +223,236 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <li>Leo&rsquo;s margin for the Pacers was -8.4 and they finished -12, so Leo missed by 3.6 and the market spread by 4.5.</li>
       
     </ul></div>
+  
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, leans, not graded">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE · NUGGETS AT PACERS</span>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, leans, not graded</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS · NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Nuggets vs Pacers card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      <div class="vl-grid"><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Andrew Nembhard (PTS)</h3>
+      <div class="vl-sub">Pacers</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>19</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (33.4 min, 19 pts over last 7 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Quenton Jackson (PTS)</h3>
+      <div class="vl-sub">Pacers</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>10.4</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (21.9 min, 10.4 pts over last 9 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Jalen Slawson (PTS)</h3>
+      <div class="vl-sub">Pacers</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>3.8</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (15.3 min, 3.8 pts over last 8 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Jamal Murray (PTS)</h3>
+      <div class="vl-sub">Nuggets</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>25.4</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Recent 7 game pace: 25.4 pts in 36.9 min. Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Nikola Jokic (PTS)</h3>
+      <div class="vl-sub">Nuggets</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>23.4</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Recent 7 game pace: 23.4 pts in 35.9 min. Prop lines post Monday morning.</p>
+    </article></div>
+    </div>
+  </section>
+  
+  <section class="an-card" id="ml-vs-spread" aria-label="Moneyline vs spread comparison">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">MONEYLINE VS SPREAD · NUGGETS AT PACERS</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Nuggets vs Pacers: moneyline vs spread</h2>
+      </div>
+      <span class="an-pill fav">Spread (Nuggets -7.5)</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Leo has the Nuggets by 8.4; the line says Nuggets by 7.5.</b> Information only unless listed under Official Calls above.</p>
+      <div class="two">
+        <div class="km-box">
+          <div class="km-subt">Moneyline Price Check</div>
+          <div class="km-stats km-s2">
+            <div><small>Leo Fair (Nuggets)</small><b>-266 (73%)</b></div>
+            <div><small>Market (Nuggets)</small><b>-324 (73%)</b></div>
+          </div>
+          <div class="km-foot">Model vs market gap: -0.7 percentage points (Pacers fair +266).</div>
+        </div>
+        <div class="km-box">
+          <div class="km-subt">Spread Margin Check</div>
+          <div class="km-stats km-s2">
+            <div><small>Leo Margin</small><b>Nuggets by 8.4</b></div>
+            <div><small>Market Spread</small><b>Nuggets by 7.5</b></div>
+          </div>
+          <div class="km-foot">Spread gap: 0.9 points leaning Nuggets -7.5.</div>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Which Leo favors more:</b> Spread (Nuggets -7.5). Leo&#39;s margin differs from the spread by 0.9 points (about 2.8% implied edge on Nuggets -7.5), larger than the 0.7% moneyline gap on Pacers (+261).</div>
+    </div>
+  </section>
+  
+  <section class="an-card" id="step-ups" aria-label="Who is out and who steps up">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">INJURIES &amp; ROTATION SPLITS · 2026-27 BOX SCORES</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Who is out and who steps up</h2>
+      </div>
+      <span class="an-pill fav">1 KEY OUT</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> For each key starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
+      <div class="two"><div class="km-box">
+      <div class="km-subt">Nuggets</div>
+      <p class="dim" style="margin:6px 0 0">No key starters listed out.</p>
+      
+    </div><div class="km-box">
+      <div class="km-subt">Pacers</div>
+      <div class="su-out">
+        <div class="su-out-h"><b>Tyrese Haliburton</b> <span class="tag">OUT</span> <span class="dim">33 min, Hamstring Strain &middot; 5g without, 4g with</span></div>
+        <table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+              <td><b>Quenton Jackson</b></td>
+              <td class="num">19.5 &rarr; <b>23.8</b></td>
+              <td class="num">5.8 &rarr; <b>14.2</b></td>
+              <td class="num">4.5 &rarr; <b>10.4</b></td>
+              <td class="num">5.5 &rarr; <b>11.5</b></td>
+              <td class="num">5</td>
+            </tr><tr>
+              <td><b>Andrew Nembhard</b></td>
+              <td class="num">32 &rarr; <b>34.5</b></td>
+              <td class="num">16 &rarr; <b>21.3</b></td>
+              <td class="num">9.7 &rarr; <b>16.5</b></td>
+              <td class="num">11.4 &rarr; <b>18.6</b></td>
+              <td class="num">4</td>
+            </tr><tr>
+              <td><b>Jalen Slawson</b></td>
+              <td class="num">9 &rarr; <b>19</b></td>
+              <td class="num">2.3 &rarr; <b>4.6</b></td>
+              <td class="num">1 &rarr; <b>3.2</b></td>
+              <td class="num">1.6 &rarr; <b>4.3</b></td>
+              <td class="num">5</td>
+            </tr></tbody></table>
+      </div>
+      
+    </div></div>
+    </div>
+  </section>
+  
+  <section class="an-card" id="referees" aria-label="NBA referee crew">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">OFFICIATING CREW · NUGGETS AT PACERS</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Referee crew &amp; whistle numbers</h2>
+      </div>
+      <span class="an-pill fav">CHIEF: BRIAN FORTE</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>League baseline:</b> 39.9 fouls and 46.5 free throws per game across Leo&rsquo;s tracked NBA box scores. Officials under 50 games are marked <b>Small sample</b>. <a href="/nba/referees/">Full NBA referee hub &rarr;</a></p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
+        <tbody><tr>
+    <td><b>Brian Forte</b> <span class="vl-mkt">CHIEF</span></td>
+    <td class="num">62</td>
+    <td class="num"><b>48.4%</b> <span class="dim">(30-32)</span></td>
+    <td class="num"><b>35.5%</b> <span class="dim">(22-40)</span></td>
+    <td class="num">39.6 <span class="dim">(-0.3)</span></td>
+    <td class="num">46 <span class="dim">(-0.5)</span></td>
+  </tr><tr>
+    <td><b>Gediminas Petraitis</b></td>
+    <td class="num">67</td>
+    <td class="num"><b>44.8%</b> <span class="dim">(30-37)</span></td>
+    <td class="num"><b>38.8%</b> <span class="dim">(26-41)</span></td>
+    <td class="num">39.9 <span class="dim">(+0)</span></td>
+    <td class="num">46.1 <span class="dim">(-0.4)</span></td>
+  </tr><tr>
+    <td><b>Brandon Schwab</b></td>
+    <td class="num">58</td>
+    <td class="num"><b>51.7%</b> <span class="dim">(30-28)</span></td>
+    <td class="num"><b>50%</b> <span class="dim">(29-29)</span></td>
+    <td class="num">37.8 <span class="dim">(-2.1)</span></td>
+    <td class="num">44.3 <span class="dim">(-2.2)</span></td>
+  </tr></tbody>
+      </table></div>
+    </div>
+  </section>
+  
+  <section class="an-card" id="h2h-profile" aria-label="Head to head and season ratings profile">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">HEAD TO HEAD &amp; TEAM RATINGS · 2026-27 SEASON</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Nuggets vs Pacers: ratings, pace &amp; meetings</h2>
+      </div>
+      <span class="an-pill even">FIRST MEETING</span>
+    </div>
+    <div class="an-body">
+      <div class="two"><div class="km-box">
+    <div class="km-subt">Nuggets (4-3)</div>
+    <div class="km-stats">
+      <div><small>Off Rtg</small><b>N/A</b></div>
+      <div><small>Def Rtg</small><b>N/A</b></div>
+      <div><small>Last 10</small><b>4-3</b></div>
+      <div><small>Road</small><b>2-1</b></div>
+    </div>
+    <div class="km-foot">Home 2-2 &middot; Road 2-1</div>
+  </div><div class="km-box">
+    <div class="km-subt">Pacers (3-6)</div>
+    <div class="km-stats">
+      <div><small>Off Rtg</small><b>N/A</b></div>
+      <div><small>Def Rtg</small><b>N/A</b></div>
+      <div><small>Last 10</small><b>3-6</b></div>
+      <div><small>Home</small><b>0-4</b></div>
+    </div>
+    <div class="km-foot">Home 0-4 &middot; Road 3-2</div>
+  </div></div>
+      <p class="dim" style="margin:10px 0 0">First meeting between the Nuggets and Pacers in the 2026-27 season.</p>
+    </div>
+  </section>
   
   <section class="case-card" id="why" aria-label="Why Leo made this decision">
     <div class="case-head">

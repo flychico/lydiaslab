@@ -60,6 +60,7 @@ const PKS = require("./lib/nba-picks");   // Leo Pick rule (DEC-20261102-30)
 const SW = require("./lib/nba-swing");
 const EX = require("./lib/nba-page-extras");
 const SEO = require("./lib/game-page-seo");
+const FOCUS = require("./lib/nba-focus-data");
 const SEASON_PICKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(DIR, "results-days.json"), "utf8")).season.picks; } catch (e) { return null; } })();   // stat table, head to head, rest, FAQ (Lynold, 2026-11-24)   // "Depends on <player>" line (HO-0097)
 // Player lines for finished games: ESPN's game summary saved at grading
 // (data/nba/boxscores/<date>.json, full line), else the season player log
@@ -560,6 +561,218 @@ function nbaReasons(g, fav, P) {
   return out.filter(Boolean).slice(0, 4);
 }
 
+function focusPropLeansSection(g, b) {
+  const pr = b && b.props;
+  if (!pr || !pr.items || !pr.items.length) return "";
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  const cards = pr.items.slice(0, 5).map(p => {
+    const title = p.line != null ? `${p.player} ${p.side} ${p.line} ${p.marketLabel}` : `${p.player} (${p.marketLabel})`;
+    const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Posts Mon AM";
+    const gapVal = p.gap != null ? `${p.gap >= 0 ? "+" : ""}${p.gap}` : "Line pending";
+    return `<article class="vl-item${p.line == null ? " early" : ""}">
+      <div class="vl-top">
+        <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">${esc(title)}</h3>
+      <div class="vl-sub">${esc(p.teamNick)}</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>${esc(p.leo)}</b></div>
+        <div class="vl-num"><small>Line</small><b>${esc(lineVal)}</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>${esc(gapVal)}</b></div>
+      </div>
+      <p class="vl-note">${esc(p.note)}</p>
+    </article>`;
+  }).join("");
+  return `
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, leans, not graded">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</span>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, leans, not graded</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS · NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(NA)} vs ${esc(NH)} card on X">${xSvg}<span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      <div class="vl-grid">${cards}</div>
+    </div>
+  </section>`;
+}
+
+function focusMlVsSpreadSection(g, b) {
+  const ms = b && b.mlSpread;
+  if (!ms) return "";
+  const fmtA = v => v == null ? "Pending" : (v > 0 ? `+${v}` : `${v}`);
+  return `
+  <section class="an-card" id="ml-vs-spread" aria-label="Moneyline vs spread comparison">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">MONEYLINE VS SPREAD · ${esc(ms.awayNick.toUpperCase())} AT ${esc(ms.homeNick.toUpperCase())}</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">${esc(ms.awayNick)} vs ${esc(ms.homeNick)}: moneyline vs spread</h2>
+      </div>
+      <span class="an-pill ${ms.hasMarket ? "fav" : "even"}">${esc(ms.favorsWhich)}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>${esc(ms.plainSpreadLine)}</b> Information only unless listed under Official Calls above.</p>
+      <div class="two">
+        <div class="km-box">
+          <div class="km-subt">Moneyline Price Check</div>
+          <div class="km-stats km-s2">
+            <div><small>Leo Fair (${esc(ms.favNick)})</small><b>${esc(fmtA(ms.leoFairFav))} (${ms.favPct}%)</b></div>
+            <div><small>Market (${esc(ms.favNick)})</small><b>${ms.hasMarket && ms.mktFavMl != null ? `${esc(fmtA(ms.mktFavMl))} (${ms.mktFavPct ?? "N/A"}%)` : "Not posted"}</b></div>
+          </div>
+          <div class="km-foot">${ms.mlEdgePts != null ? `Model vs market gap: ${ms.mlEdgePts >= 0 ? "+" : ""}${ms.mlEdgePts} percentage points (${esc(ms.dogNick)} fair ${esc(fmtA(ms.leoFairDog))}).` : `Fair underdog price for ${esc(ms.dogNick)}: ${esc(fmtA(ms.leoFairDog))} (${ms.dogPct}%).`}</div>
+        </div>
+        <div class="km-box">
+          <div class="km-subt">Spread Margin Check</div>
+          <div class="km-stats km-s2">
+            <div><small>Leo Margin</small><b>${esc(ms.leoSpreadNick)} by ${esc(ms.leoMarginFav)}</b></div>
+            <div><small>Market Spread</small><b>${ms.hasMarket && ms.mktSpreadHome != null ? (ms.mktSpreadHome === 0 ? "Pick em" : `${esc(ms.mktSpreadHome < 0 ? ms.homeNick : ms.awayNick)} by ${Math.abs(ms.mktSpreadHome)}`) : "Not posted"}</b></div>
+          </div>
+          <div class="km-foot">${ms.spreadLeanLine ? `Spread gap: ${ms.spreadGapPts} points leaning ${esc(ms.spreadLeanLine)}.` : "Spread gap updates automatically once opening spreads post."}</div>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Which Leo favors more:</b> ${esc(ms.favorsWhich)}. ${esc(ms.favorsDetail)}</div>
+    </div>
+  </section>`;
+}
+
+function focusStepUpsSection(g, b) {
+  const su = b && b.stepUps;
+  if (!su) return "";
+  const totalOuts = (su.away.outs.length || 0) + (su.home.outs.length || 0);
+  const totalDtd = (su.away.dtd.length || 0) + (su.home.dtd.length || 0);
+  if (!totalOuts && !totalDtd) return "";
+  const sideHtml = s => {
+    const blocks = s.outs.map(o => {
+      const rows = o.stepUps.length
+        ? `<table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody>`
+          + o.stepUps.map(t => `<tr>
+              <td><b>${esc(t.name)}</b></td>
+              <td class="num">${t.minWith != null ? `${t.minWith} &rarr; ` : ""}<b>${t.minWithout}</b></td>
+              <td class="num">${t.ptsWith != null ? `${t.ptsWith} &rarr; ` : ""}<b>${t.ptsWithout}</b></td>
+              <td class="num">${t.fgaWith != null ? `${t.fgaWith} &rarr; ` : ""}<b>${t.fgaWithout}</b></td>
+              <td class="num">${t.usgWith != null ? `${t.usgWith} &rarr; ` : ""}<b>${t.usgWithout}</b></td>
+              <td class="num">${t.gamesWithout}</td>
+            </tr>`).join("")
+          + `</tbody></table>`
+        : `<p class="dim" style="margin:6px 0 0">${esc(o.note)}</p>`;
+      return `<div class="su-out">
+        <div class="su-out-h"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""} &middot; ${o.gamesWithout}g without, ${o.gamesWith}g with</span></div>
+        ${rows}
+      </div>`;
+    }).join("");
+    const dtdHtml = s.dtd.length
+      ? `<p class="dim" style="margin:10px 0 0;font-size:.82rem"><b>Day to day watch:</b> ${s.dtd.map(d => `${esc(d.name)} (${d.mpg} min${d.detail ? `, ${esc(d.detail)}` : ""})`).join(", ")}.</p>`
+      : "";
+    return `<div class="km-box">
+      <div class="km-subt">${esc(s.nick)}</div>
+      ${blocks || `<p class="dim" style="margin:6px 0 0">No key starters listed out.</p>`}
+      ${dtdHtml}
+    </div>`;
+  };
+  return `
+  <section class="an-card" id="step-ups" aria-label="Who is out and who steps up">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">INJURIES &amp; ROTATION SPLITS · 2026-27 BOX SCORES</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Who is out and who steps up</h2>
+      </div>
+      <span class="an-pill fav">${totalOuts} KEY OUT</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> For each key starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
+      <div class="two">${sideHtml(su.away)}${sideHtml(su.home)}</div>
+    </div>
+  </section>`;
+}
+
+function focusRefereesSection(g, b) {
+  const rf = b && b.refs;
+  if (!rf) return "";
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  if (!rf.assigned) {
+    return `
+    <section class="an-card" id="referees" aria-label="NBA referee crew">
+      <div class="an-hdr">
+        <div>
+          <div class="an-eye">OFFICIATING CREW · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</div>
+          <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Referee crew &amp; whistle numbers</h2>
+        </div>
+        <span class="an-pill even">POSTS ~9AM ET</span>
+      </div>
+      <div class="an-body">
+        <p class="an-purpose" style="margin-bottom:0"><b>Crew posts about 9am ET.</b> Once the league posts tonight&rsquo;s three officials, this section automatically fills each referee&rsquo;s home win rate, over rate, fouls and free throws per game versus league average (${rf.leagueAvg.avg_fouls} fouls, ${rf.leagueAvg.avg_fta} FTA), and sample size. <a href="/nba/referees/">Browse all NBA referees &rarr;</a></p>
+      </div>
+    </section>`;
+  }
+  const rows = rf.officials.map(o => `<tr>
+    <td><b>${esc(o.name)}</b>${o.isChief ? ' <span class="vl-mkt">CHIEF</span>' : ""}${o.smallSample ? ' <span class="vl-badge">SMALL SAMPLE</span>' : ""}</td>
+    <td class="num">${o.n}</td>
+    <td class="num">${o.homeWinPct != null ? `<b>${o.homeWinPct}%</b>` : "N/A"}${o.homeMl ? ` <span class="dim">(${esc(o.homeMl)})</span>` : ""}</td>
+    <td class="num">${o.overPct != null ? `<b>${o.overPct}%</b>` : "N/A"}${o.overUnder ? ` <span class="dim">(${esc(o.overUnder)})</span>` : ""}</td>
+    <td class="num">${o.avgFouls != null ? `${o.avgFouls} <span class="dim">(${o.foulsDelta >= 0 ? "+" : ""}${o.foulsDelta})</span>` : "N/A"}</td>
+    <td class="num">${o.avgFta != null ? `${o.avgFta} <span class="dim">(${o.ftaDelta >= 0 ? "+" : ""}${o.ftaDelta})</span>` : "N/A"}</td>
+  </tr>`).join("");
+  return `
+  <section class="an-card" id="referees" aria-label="NBA referee crew">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">OFFICIATING CREW · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Referee crew &amp; whistle numbers</h2>
+      </div>
+      <span class="an-pill fav">CHIEF: ${esc(rf.crewChief.toUpperCase())}</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>League baseline:</b> ${rf.leagueAvg.avg_fouls} fouls and ${rf.leagueAvg.avg_fta} free throws per game across Leo&rsquo;s tracked NBA box scores. Officials under 50 games are marked <b>Small sample</b>. <a href="/nba/referees/">Full NBA referee hub &rarr;</a></p>
+      <div class="card tbl" style="box-shadow:none"><table>
+        <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </div>
+  </section>`;
+}
+
+function focusH2hProfileSection(g, b) {
+  const h2 = b && b.h2h;
+  if (!h2) return "";
+  const sideCard = (s, splitLbl, splitVal) => `<div class="km-box">
+    <div class="km-subt">${esc(s.nick)} (${esc(s.record)})</div>
+    <div class="km-stats">
+      <div><small>Off Rtg</small><b>${s.offRtg != null ? esc(s.offRtg) : "N/A"}</b></div>
+      <div><small>Def Rtg</small><b>${s.defRtg != null ? esc(s.defRtg) : "N/A"}</b></div>
+      <div><small>Last 10</small><b>${esc(s.last10)}</b></div>
+      <div><small>${esc(splitLbl)}</small><b>${esc(splitVal)}</b></div>
+    </div>
+    <div class="km-foot">Home ${esc(s.homeRec)} &middot; Road ${esc(s.roadRec)}${s.pace != null ? ` &middot; Proj pace ${esc(s.pace)}` : ""}</div>
+  </div>`;
+  const meetHtml = h2.meetings.length
+    ? `<div class="card tbl" style="box-shadow:none;margin-top:12px"><table>
+        <thead><tr><th>2026-27 Meeting</th><th>Score</th><th>Spread Cover</th></tr></thead>
+        <tbody>${h2.meetings.map(m => `<tr><td>${esc(m.date)}</td><td><b>${esc(m.score)}</b></td><td>${esc(m.cover)}</td></tr>`).join("")}</tbody>
+      </table></div>`
+    : `<p class="dim" style="margin:10px 0 0">First meeting between the ${esc(h2.awayNick)} and ${esc(h2.homeNick)} in the 2026-27 season.</p>`;
+  return `
+  <section class="an-card" id="h2h-profile" aria-label="Head to head and season ratings profile">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">HEAD TO HEAD &amp; TEAM RATINGS · 2026-27 SEASON</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">${esc(h2.awayNick)} vs ${esc(h2.homeNick)}: ratings, pace &amp; meetings</h2>
+      </div>
+      <span class="an-pill even">${h2.meetings.length ? `${h2.meetings.length} MEETING${h2.meetings.length === 1 ? "" : "S"}` : "FIRST MEETING"}</span>
+    </div>
+    <div class="an-body">
+      <div class="two">${sideCard(h2.away, "Road", h2.away.roadRec)}${sideCard(h2.home, "Home", h2.home.homeRec)}</div>
+      ${meetHtml}
+    </div>
+  </section>`;
+}
+
 function page(g, res, opts = {}) {
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
@@ -582,6 +795,7 @@ function page(g, res, opts = {}) {
     + (!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : "");   // HO-0097
   const FAQ = EX.faqItems(g, res);
   const lede = COPY.opening(g, { sched: SCHED, lostCoef: MODEL.coef && MODEL.coef.lost_d });
+  const FB = FOCUS.getGameFocusBundle(g);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -695,7 +909,45 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
 .sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
 ${MV.CSS}
-@media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.14rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.85rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.km-subt{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;margin-bottom:10px}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats.km-s2{grid-template-columns:repeat(2,1fr)}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.88rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.77rem;color:var(--text-dim);text-align:center;line-height:1.45}
+.su-out+.su-out{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.su-out-h{font-size:.85rem;margin-bottom:6px;line-height:1.4}
+.su-tbl{width:100%;border-collapse:collapse;font-size:.76rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.su-tbl th,.su-tbl td{padding:6px 6px;border-bottom:1px solid var(--border);text-align:left}
+.su-tbl th{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);background:var(--bg-elev)}
+.su-tbl td.num,.su-tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.su-tbl tbody tr:last-child td{border-bottom:0}
+@media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}.km-stats{grid-template-columns:repeat(2,1fr)}.vl-body{padding:13px}.vl-hdr{padding:13px 14px}}
 </style>
 ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:canonicalPath,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||genAt||undefined,faq:FAQ})}
 </head>
@@ -709,8 +961,13 @@ ${staticNav("nba")}
   ${latestNote(g)}
 
   ${analysis(g, res)}
-  ${SEO.jumpBar([["pick", "Pick"], ["why", "Why Leo Picked"], ["h2h", "Head to Head"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
+  ${SEO.jumpBar([["pick", "Pick"], ["vs-line", "Props vs Line"], ["ml-vs-spread", "ML vs Spread"], ["step-ups", "Who Steps Up"], ["referees", "Referees"], ["h2h-profile", "Head to Head"], ["why", "Why Leo Picked"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${finalBlock(g, res)}
+  ${focusPropLeansSection(g, FB)}
+  ${focusMlVsSpreadSection(g, FB)}
+  ${focusStepUpsSection(g, FB)}
+  ${focusRefereesSection(g, FB)}
+  ${focusH2hProfileSection(g, FB)}
   ${whyBlock(g)}
   ${EX.h2hRest(g)}
   <h2 id="numbers">${esc(NA)} vs ${esc(NH)}: Leo&rsquo;s numbers</h2>
@@ -860,6 +1117,10 @@ function main() {
       fs.writeFileSync(path.join(dir, "index.html"), SEO.withReadTime(page(g, RES[g.game_id], { evergreen: false, generatedAt: GEN })));
       n++;
     }
+    try {
+      const ff = FOCUS.writeFocusFeed(date, CARD.games);
+      if (ff) console.log(`NBA focus /x-live/ feed (${date}): ${ff.count} section cards written.`);
+    } catch (e) { console.warn(`  NBA focus feed NOT written: ${e.message}`); }
   }
   console.log(`NBA dated matchup archives: ${n} written for ${DATES.join(", ")}.`);
   // Option A: refresh evergreen canonical /nba/matchups/<pair>/ pages right after dated renders.

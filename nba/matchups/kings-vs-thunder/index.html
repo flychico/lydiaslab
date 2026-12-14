@@ -111,7 +111,45 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .sc-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
 .sc-tbl tr.tot td{border-top:2px solid var(--border);font-weight:800;color:var(--text);padding-top:7px}
 .mdl th.num{text-align:right}.mdl th[scope=row]{font-size:.84rem;text-transform:none;letter-spacing:0;color:var(--text);font-weight:600}.mdl tr.lead th,.mdl tr.lead td{font-weight:800}.mdl tr.ens td,.mdl tr.ens th{background:var(--bg-elev)}.mdl tr.shd td,.mdl tr.shd th{color:var(--text-dim);border-top:1px dashed var(--border)}.shd-tag{display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#FBF5E4;color:#8A6816;border:1px solid #E7D8AC;margin-left:5px;vertical-align:middle}
-@media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}}
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.14rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.85rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.km-subt{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;margin-bottom:10px}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats.km-s2{grid-template-columns:repeat(2,1fr)}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.88rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.77rem;color:var(--text-dim);text-align:center;line-height:1.45}
+.su-out+.su-out{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.su-out-h{font-size:.85rem;margin-bottom:6px;line-height:1.4}
+.su-tbl{width:100%;border-collapse:collapse;font-size:.76rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.su-tbl th,.su-tbl td{padding:6px 6px;border-bottom:1px solid var(--border);text-align:left}
+.su-tbl th{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);background:var(--bg-elev)}
+.su-tbl td.num,.su-tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.su-tbl tbody tr:last-child td{border-bottom:0}
+@media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}.km-stats{grid-template-columns:repeat(2,1fr)}.vl-body{padding:13px}.vl-hdr{padding:13px 14px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/#article","headline":"Kings vs Thunder Prediction, Spread and Odds, Dec 16, 2026","description":"Leo gives the Oklahoma City Thunder a 83% chance against the Sacramento Kings. Leo's spread OKC -13, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/#event"},"dateModified":"2026-12-14T02:52:57.888Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/#event","name":"Sacramento Kings at Oklahoma City Thunder","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/","homeTeam":{"@type":"SportsTeam","name":"Oklahoma City Thunder"},"awayTeam":{"@type":"SportsTeam","name":"Sacramento Kings"},"competitor":[{"@type":"SportsTeam","name":"Sacramento Kings"},{"@type":"SportsTeam","name":"Oklahoma City Thunder"}],"startDate":"2026-12-17T01:00:00Z","location":{"@type":"Place","name":"Paycom Center"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"Sacramento Kings at Oklahoma City Thunder","item":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/kings-vs-thunder/#faq","mainEntity":[{"@type":"Question","name":"Who is favored in Kings vs Thunder?","acceptedAnswer":{"@type":"Answer","text":"Leo gives the Thunder a 83% win chance, projecting Kings 105, Thunder 118."}},{"@type":"Question","name":"What is the Kings vs Thunder spread?","acceptedAnswer":{"@type":"Answer","text":"No market line posted. Leo fair line: Thunder -13."}},{"@type":"Question","name":"What is the Kings vs Thunder over/under?","acceptedAnswer":{"@type":"Answer","text":"Leo projects 223 (Kings 105, Thunder 118)."}},{"@type":"Question","name":"Who is out for Kings vs Thunder?","acceptedAnswer":{"@type":"Answer","text":"Kings: Keegan Murray, Ben Simmons. Thunder: Isaiah Hartenstein, Jalen Williams, Thomas Sorber, Cason Wallace, Chet Holmgren."}},{"@type":"Question","name":"How have Kings and Thunder matched up?","acceptedAnswer":{"@type":"Answer","text":"This season: Kings 0, Thunder 1. Last season: Kings 0, Thunder 3."}},{"@type":"Question","name":"When is Kings vs Thunder?","acceptedAnswer":{"@type":"Answer","text":"Wednesday, December 16, 8:00 PM ET at Paycom Center."}},{"@type":"Question","name":"Does Leo have a pick on Kings vs Thunder?","acceptedAnswer":{"@type":"Answer","text":"Early read: Leo's numbers can still move with the injury report. Leo Picks come with the graded card, after the 5pm ET injury report on game day."}}]}]}</script>
 </head>
@@ -120,7 +158,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 <main class="mx">
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Wednesday, December 16, 2026 &middot; 8:00 PM ET &middot; Paycom Center &middot; <b>Early read</b></p>
   <h1>Sacramento Kings vs Oklahoma City Thunder: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 13, 9:52 PM ET &middot; 9 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 13, 9:52 PM ET &middot; 12 min read</p>
   
   
 
@@ -176,9 +214,241 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#scoring-breakdown" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Scoring Math</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Archive</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Props vs Line</a><a href="#ml-vs-spread" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">ML vs Spread</a><a href="#step-ups" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Who Steps Up</a><a href="#referees" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referees</a><a href="#h2h-profile" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#scoring-breakdown" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Scoring Math</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Archive</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, leans, not graded">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE · KINGS AT THUNDER</span>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, leans, not graded</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS · NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Kings vs Thunder card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      <div class="vl-grid"><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Aday Mara (PTS)</h3>
+      <div class="vl-sub">Thunder</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>13.2</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (26.6 min, 13.2 pts over last 10 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Bennett Stirtz (PTS)</h3>
+      <div class="vl-sub">Thunder</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>11.4</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (22.1 min, 11.4 pts over last 10 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Alex Caruso (PTS)</h3>
+      <div class="vl-sub">Thunder</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>10.5</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (24.4 min, 10.5 pts over last 10 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Kenrich Williams (PTS)</h3>
+      <div class="vl-sub">Thunder</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>10.1</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Step up candidate (24.7 min, 10.1 pts over last 10 games). Prop lines post Monday morning.</p>
+    </article><article class="vl-item early">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Shai Gilgeous-Alexander (PTS)</h3>
+      <div class="vl-sub">Thunder</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>31.9</b></div>
+        <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
+      </div>
+      <p class="vl-note">Recent 10 game pace: 31.9 pts in 36.2 min. Prop lines post Monday morning.</p>
+    </article></div>
+    </div>
+  </section>
+  
+  <section class="an-card" id="ml-vs-spread" aria-label="Moneyline vs spread comparison">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">MONEYLINE VS SPREAD · KINGS AT THUNDER</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Kings vs Thunder: moneyline vs spread</h2>
+      </div>
+      <span class="an-pill even">Pending market line</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Leo has the Thunder by 13.2. Market line not posted yet.</b> Information only unless listed under Official Calls above.</p>
+      <div class="two">
+        <div class="km-box">
+          <div class="km-subt">Moneyline Price Check</div>
+          <div class="km-stats km-s2">
+            <div><small>Leo Fair (Thunder)</small><b>-492 (83%)</b></div>
+            <div><small>Market (Thunder)</small><b>Not posted</b></div>
+          </div>
+          <div class="km-foot">Fair underdog price for Kings: +492 (17%).</div>
+        </div>
+        <div class="km-box">
+          <div class="km-subt">Spread Margin Check</div>
+          <div class="km-stats km-s2">
+            <div><small>Leo Margin</small><b>Thunder by 13.2</b></div>
+            <div><small>Market Spread</small><b>Not posted</b></div>
+          </div>
+          <div class="km-foot">Spread gap updates automatically once opening spreads post.</div>
+        </div>
+      </div>
+      <div class="an-verdict"><b>Which Leo favors more:</b> Pending market line. Once opening moneylines and spreads post, Leo compares both side by side here.</div>
+    </div>
+  </section>
+  
+  <section class="an-card" id="step-ups" aria-label="Who is out and who steps up">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">INJURIES &amp; ROTATION SPLITS · 2026-27 BOX SCORES</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Who is out and who steps up</h2>
+      </div>
+      <span class="an-pill fav">2 KEY OUT</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> For each key starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
+      <div class="two"><div class="km-box">
+      <div class="km-subt">Kings</div>
+      <p class="dim" style="margin:6px 0 0">No key starters listed out.</p>
+      
+    </div><div class="km-box">
+      <div class="km-subt">Thunder</div>
+      <div class="su-out">
+        <div class="su-out-h"><b>Chet Holmgren</b> <span class="tag">OUT</span> <span class="dim">30 min, Knee &middot; 22g without, 3g with</span></div>
+        <table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+              <td><b>Bennett Stirtz</b></td>
+              <td class="num">4.7 &rarr; <b>21.6</b></td>
+              <td class="num">0.7 &rarr; <b>9.9</b></td>
+              <td class="num">1.3 &rarr; <b>7.2</b></td>
+              <td class="num">1.3 &rarr; <b>7.6</b></td>
+              <td class="num">22</td>
+            </tr><tr>
+              <td><b>Kenrich Williams</b></td>
+              <td class="num">6.7 &rarr; <b>24.2</b></td>
+              <td class="num">3 &rarr; <b>9.2</b></td>
+              <td class="num">1.3 &rarr; <b>7.8</b></td>
+              <td class="num">1.3 &rarr; <b>8.2</b></td>
+              <td class="num">22</td>
+            </tr><tr>
+              <td><b>Aday Mara</b></td>
+              <td class="num">13 &rarr; <b>25</b></td>
+              <td class="num">3.7 &rarr; <b>11.9</b></td>
+              <td class="num">3.3 &rarr; <b>8.1</b></td>
+              <td class="num">3.6 &rarr; <b>9.4</b></td>
+              <td class="num">17</td>
+            </tr></tbody></table>
+      </div><div class="su-out">
+        <div class="su-out-h"><b>Isaiah Hartenstein</b> <span class="tag">OUT</span> <span class="dim">28.9 min, Back Spasms &middot; 1g without, 24g with</span></div>
+        <table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+              <td><b>Aday Mara</b></td>
+              <td class="num">22.7 &rarr; <b>33</b></td>
+              <td class="num">10.3 &rarr; <b>17</b></td>
+              <td class="num">7.3 &rarr; <b>9</b></td>
+              <td class="num">8.3 &rarr; <b>14.3</b></td>
+              <td class="num">1</td>
+            </tr><tr>
+              <td><b>Alex Caruso</b></td>
+              <td class="num">21.7 &rarr; <b>30</b></td>
+              <td class="num">9 &rarr; <b>11</b></td>
+              <td class="num">6 &rarr; <b>8</b></td>
+              <td class="num">6.7 &rarr; <b>11.5</b></td>
+              <td class="num">1</td>
+            </tr><tr>
+              <td><b>Bennett Stirtz</b></td>
+              <td class="num">19.4 &rarr; <b>24</b></td>
+              <td class="num">8.7 &rarr; <b>11</b></td>
+              <td class="num">6.5 &rarr; <b>8</b></td>
+              <td class="num">6.8 &rarr; <b>8</b></td>
+              <td class="num">1</td>
+            </tr></tbody></table>
+      </div>
+      
+    </div></div>
+    </div>
+  </section>
+  
+    <section class="an-card" id="referees" aria-label="NBA referee crew">
+      <div class="an-hdr">
+        <div>
+          <div class="an-eye">OFFICIATING CREW · KINGS AT THUNDER</div>
+          <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Referee crew &amp; whistle numbers</h2>
+        </div>
+        <span class="an-pill even">POSTS ~9AM ET</span>
+      </div>
+      <div class="an-body">
+        <p class="an-purpose" style="margin-bottom:0"><b>Crew posts about 9am ET.</b> Once the league posts tonight&rsquo;s three officials, this section automatically fills each referee&rsquo;s home win rate, over rate, fouls and free throws per game versus league average (39.9 fouls, 46.5 FTA), and sample size. <a href="/nba/referees/">Browse all NBA referees &rarr;</a></p>
+      </div>
+    </section>
+  
+  <section class="an-card" id="h2h-profile" aria-label="Head to head and season ratings profile">
+    <div class="an-hdr">
+      <div>
+        <div class="an-eye">HEAD TO HEAD &amp; TEAM RATINGS · 2026-27 SEASON</div>
+        <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Kings vs Thunder: ratings, pace &amp; meetings</h2>
+      </div>
+      <span class="an-pill even">1 MEETING</span>
+    </div>
+    <div class="an-body">
+      <div class="two"><div class="km-box">
+    <div class="km-subt">Kings (3-21)</div>
+    <div class="km-stats">
+      <div><small>Off Rtg</small><b>109.9</b></div>
+      <div><small>Def Rtg</small><b>117.2</b></div>
+      <div><small>Last 10</small><b>2-8</b></div>
+      <div><small>Road</small><b>1-8</b></div>
+    </div>
+    <div class="km-foot">Home 2-13 &middot; Road 1-8 &middot; Proj pace 100.1</div>
+  </div><div class="km-box">
+    <div class="km-subt">Thunder (13-12)</div>
+    <div class="km-stats">
+      <div><small>Off Rtg</small><b>114.3</b></div>
+      <div><small>Def Rtg</small><b>110.7</b></div>
+      <div><small>Last 10</small><b>4-6</b></div>
+      <div><small>Home</small><b>7-4</b></div>
+    </div>
+    <div class="km-foot">Home 7-4 &middot; Road 6-8 &middot; Proj pace 100.1</div>
+  </div></div>
+      <div class="card tbl" style="box-shadow:none;margin-top:12px"><table>
+        <thead><tr><th>2026-27 Meeting</th><th>Score</th><th>Spread Cover</th></tr></thead>
+        <tbody><tr><td>2026-11-15</td><td><b>Thunder 125, Kings 103</b></td><td>Thunder -12.5 covered</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
   
   <section class="case-card" id="why" aria-label="Why Leo made this decision">
     <div class="case-head">

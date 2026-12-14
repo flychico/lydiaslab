@@ -358,15 +358,16 @@ renderNav("/"); renderFooter();
     const etNow = etClockParts();
     const primeRecapOk = isPrimeRecapWindow(etNow);
 
-    // Load season records + referee hubs + candidate date files in parallel
-    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData] = await Promise.all([
+    // Load season records + referee hubs + focus cards + candidate date files in parallel
+    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData] = await Promise.all([
       getJson("/data/nba/prop-picks/record.json"),
       getJson("/data/nba/juice-fade/record.json"),
       getJson("/data/nfl/td-picks/record.json"),
       getJson("/data/nfl/rec-picks/record.json"),
       getJson("/data/nfl/juice-fade/record.json"),
       getJson("/data/nfl/referees.json"),
-      getJson("/data/nba/referees.json")
+      getJson("/data/nba/referees.json"),
+      getJson("/data/nba/focus-cards-today.json")
     ]);
 
     const nbaDates = [yesterday, today, tomorrow];
@@ -1069,6 +1070,35 @@ renderNav("/"); renderFooter();
 
     items.push(...evergreenItems.slice(0, 2));
 
+    // 4. Curated NBA Focus-Game Section Cards (refs, stepups, mlspread, h2h, props)
+    if (nbaFocusData && Array.isArray(nbaFocusData.cards) && (nbaFocusData.date === today || nbaFocusData.date === tomorrow)) {
+      const secPrio = { refs: 74, stepups: 73, props: 72, mlspread: 71, h2h: 70 };
+      for (const fc of nbaFocusData.cards) {
+        const src = fc.srcTag || ("x-nba-focus-" + (fc.section || "card"));
+        const mUrl = fc.matchupUrl || "/nba/scoreboard/";
+        items.push({
+          id: fc.id,
+          dedupKey: fc.dedupKey,
+          lane: "upcoming",
+          isFocus: true,
+          section: fc.section || "focus",
+          priority: secPrio[fc.section] || 70,
+          sport: "nba",
+          date: fc.date || nbaFocusData.date,
+          startMs: Number.isFinite(fc.startMs) ? fc.startMs : null,
+          kind: "evergreen",
+          badgeText: fc.badgeText || "NBA FOCUS",
+          title: fc.title || fc.matchup || "NBA Focus Game",
+          meta: fc.meta || "",
+          filename: fc.filename || (fc.id + ".png"),
+          payload: fc.payload,
+          srcTag: src,
+          replyUrl: "https://ndhorizon.com" + mUrl + "?src=" + src,
+          reply: makeReply("Full " + (fc.matchup || "NBA") + " breakdown + get Leo's free NBA card by email before tip:", mUrl, fc.date || nbaFocusData.date, { direct: true, src })
+        });
+      }
+    }
+
     // Post-process every item: conversion-first lane-aware reply + source tag + lane-scoped dedup & prime-time metadata
     for (const item of items) {
       const keyParts = String(item.dedupKey || "").split("|");
@@ -1081,11 +1111,13 @@ renderNav("/"); renderFooter();
         const urlMatch = String(item.reply || "").match(/ndhorizon\.com[^\s]+/);
         if (urlMatch) item.replyUrl = "https://" + urlMatch[0];
       }
-      item.entityKey = keyParts.length >= 4 && item.kind === "game"
-        ? keyParts.slice(0, 4).join("|")
-        : keyParts.length >= 3
-          ? keyParts.slice(0, 3).join("|")
-          : item.id;
+      item.entityKey = item.isFocus
+        ? item.dedupKey
+        : keyParts.length >= 4 && item.kind === "game"
+          ? keyParts.slice(0, 4).join("|")
+          : keyParts.length >= 3
+            ? keyParts.slice(0, 3).join("|")
+            : item.id;
       item.dedupLaneKey = item.entityKey + "|" + item.lane;
 
       // Live qualification: 1+ call already cashed OR 2nd half / Q3 / Q4 / OT game sweat
@@ -1141,9 +1173,10 @@ renderNav("/"); renderFooter();
       return (b.priority - a.priority) || a.date.localeCompare(b.date);
     }
     items.sort(compareItems);
-    const nonEv = items.filter(x => x.lane !== "evergreen").slice(0, 18);
+    const nonEvCore = items.filter(x => x.lane !== "evergreen" && !x.isFocus).slice(0, 18);
+    const focusOnly = items.filter(x => x.isFocus).slice(0, 25);
     const evOnly = items.filter(x => x.lane === "evergreen").slice(0, 2);
-    const topItems = nonEv.concat(evOnly).sort(compareItems);
+    const topItems = nonEvCore.concat(focusOnly, evOnly).sort(compareItems);
 
     // Precompute tweet variants + render genuine 2x Retina Website PNGs via LeoCardShare
     for (const item of topItems) {
