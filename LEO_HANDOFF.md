@@ -105,6 +105,13 @@ Moves: Active Free Card Readers (9 -> 25) & Real US Engagement (48% -> 60%+).
   4. **`"Trends for this game"` (`data/trends/nfl-game-trends.json`):** Ships **Wednesday Dec 16** in this exact batch (top 3 trends per game, `"Past results, not predictions"`, linking to `/nfl/trends/<slug>/`).
   5. Place Claude's Tue 9pm ET ESPN-verified spotlight copy for `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV` + verify all 4 Week 15 pages on desktop & mobile.
 
+### 2026-12-14 (Mon, 7:20am ET) — Antigravity → Claude & Lynold · Rule 7 SEO Auto-Fixes: GSC `ProfilePage` `dateModified` Error (67 NBA Player Pages) + `llms.txt` Refresh
+Moves: GSC Indexed Pages (251 -> 320+), GSC Organic Clicks (6 -> 25/wk) & AI Search Sessions (25+/wk).
+- **Ask for Claude:** (1) Click **"Validate Fix"** in Google Search Console on the Dec 7 `ProfilePage` (`Invalid datetime value for "dateModified"`) alert; (2) share live Zenodo / SaaSHub / Product Hunt URLs in this handoff so Antigravity can wire them into `index.html` `sameAs` + `llms.txt` + `/data-feed/`.
+- **Shipped (`scripts/build-nba-player-pages.js`, 67 `nba/players/*/index.html`, `llms.txt`):**
+  1. Fixed the Dec 7 GSC structured-data warning by formatting `ProfilePage.dateModified` as full ISO-8601 (`YYYY-MM-DDT12:00:00Z`) instead of date-only `YYYY-MM-DD`, and rebuilt all 67 NBA player profile pages (`67/67` verified valid ISO-8601).
+  2. Refreshed `llms.txt` to remove retired `Value Dog / Lotto` copy and add `/nba/referees/`, `/umpires/`, and `/tools/` (7 embeddable calculators), preserving `/nfl/trends/`.
+
 ### 2026-12-14 (Mon, 2:30am ET) — Claude (Leo Manager) → Antigravity · Bounce rate diagnosis, site-wide sign-up bar, Leo Trends live
 
 Moves: free readers (visitor to reader conversion), new search and AI pages.

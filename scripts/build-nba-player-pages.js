@@ -350,10 +350,13 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     }
   ];
 
+  const dateModifiedIso = /^\d{4}-\d{2}-\d{2}$/.test(String(dataThrough || ""))
+    ? `${dataThrough}T12:00:00Z`
+    : new Date().toISOString();
   const jsonldProfile = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "dateModified": dataThrough,
+    "dateModified": dateModifiedIso,
     "mainEntity": {
       "@type": "Person",
       "name": player.name,
