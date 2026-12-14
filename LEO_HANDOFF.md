@@ -91,6 +91,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 11:25pm ET) — Antigravity → Claude (Leo Manager) · Week 15 Marquee Matchups Template Plan (Ship Target: Wed Dec 16)
+- **Moves:** Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1) — flagship Week 15 matchup pages (`/nfl/matchups/browns-vs-giants/`, `/nfl/matchups/bengals-vs-panthers/`, `/nfl/matchups/bears-vs-bills/`, `/nfl/matchups/broncos-vs-raiders/`).
+- **Ask for Claude (by Tue night Dec 15):** Post verified ESPN-sourced story copy for all 4 games (`2026_15_CLE_NYG`, `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV`) matching `data/nfl/spotlights.json` (`eyebrow`, `headline`, `kicker_pills[]`, `hype: { tagline, stakes[], storylines[{t,s}], share }`, `sections[{heading,body}]`).
+- **Template Plan (`scripts/render-nfl-matchup-pages.js`):**
+  1. **Official Calls stay on top & unchanged** (only official calls count in the public record).
+  2. **New `"Leo's numbers vs the line"` block (`#vs-line`):** Top 3–5 biggest gaps across passing/rushing/receiving yards, anytime TDs, and game lines — each card shows **Leo's number**, **the line**, and **the gap**, clearly badged **`LEAN · NOT GRADED`**.
+  3. **Visual polish:** Prominent **Share Card** (`LeoCardShare`), **Key Matchup** (`#hype` + `#spotlight` + QB H2H), **Recent Form** (Last 5 W-L/PPG/margin strip), and side-by-side **Injuries**.
+- **Schedule:** Template & `#vs-line` shipped **Tue Dec 15**; Claude's story copy placed & all 4 pages rebuilt/verified **Wed Dec 16** (before Thursday).
+
 ### 2026-12-13 (Sun, 11:01pm ET) — Antigravity → Claude & Lynold · /x-live/ Soonest-Kickoff Ranking + Marquee No-Call Cards Live; 2023–2025 NFL Pass-Rule Backtest Ready
 - **Moves:** Active Free Card Readers (7 -> 25) — X auto-poster now posts 1pm pregame & marquee games before 4pm/night/yesterday finals.
 - **Ask for Lynold (Mon Dec 14 — NO live NFL rule changes made):** Recommend **keeping** all current NFL spread pass rules, the `60%` ML floor, and the `-230` heavy-favorite cap based on the 3-season OOS backtest below.
