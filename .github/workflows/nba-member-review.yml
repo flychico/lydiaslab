@@ -40,13 +40,23 @@ jobs:
           EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
           EMAIL_POSTAL_ADDRESS: ${{ secrets.EMAIL_POSTAL_ADDRESS }}
         run: node scripts/send-nba-member-review.js ${{ github.event.inputs.date }}
+      - name: Update pipeline health status
+        continue-on-error: true
+        run: node scripts/update-health-status.js --job nba_review_email --date "${{ github.event.inputs.date }}" --workflow "nba-member-review.yml" || true
       - name: Commit the email log
         run: |
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/email-log
+          git add data/email-log data/status
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA member review email log"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs \
+               && node scripts/update-health-status.js --rebuild \
+               && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+               && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 6))
+          done
+          exit 1

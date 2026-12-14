@@ -1,0 +1,87 @@
+name: Weekly Growth Metrics (GSC + GA4)
+
+# Pulls weekly Google Search Console (clicks, impressions, CTR, position, top
+# queries, sitemap URL inspection indexed count) and GA4 Data API (active users,
+# sessions by channel/source, AI referral sessions, sign_up events) into
+# data/growth/*.json using a Google Cloud service account.
+#
+# Replaces the two weekly desktop browser reads so the always-on desktop only
+# handles tasks that truly need a browser (X posting + GSC indexing requests).
+#
+# Required repository secrets:
+#   - GCP_SERVICE_ACCOUNT_JSON : Google Cloud service account JSON key
+#   - GA4_PROPERTY_ID          : Numeric GA4 property ID (for G-XVWTMDNBJK)
+# Optional repository variable:
+#   - GSC_SITE_URL             : Exact GSC property (auto-discovered if blank)
+
+on:
+  schedule:
+    # Mondays at 09:05 UTC (4:05am EST / 5:05am EDT), ahead of Claude's Monday scorecard
+    - cron: "5 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      skip_inspect:
+        description: "Skip GSC URL Inspection API pass (faster test run)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: growth-metrics
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Refuse merge-conflict markers
+        run: bash scripts/check-conflict-markers.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch Search Console and GA4 metrics
+        env:
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: |
+          FLAGS=""
+          if [ "${{ github.event.inputs.skip_inspect }}" = "true" ]; then
+            FLAGS="$FLAGS --skip-inspect"
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            FLAGS="$FLAGS --allow-missing-creds"
+          fi
+          node scripts/fetch-growth-metrics.js $FLAGS
+
+      - name: Commit and push growth snapshot if changed
+        run: |
+          set -euo pipefail
+          git config user.name "lydia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/growth data/status
+          if git diff --cached --quiet; then
+            echo "No growth metrics change to commit."
+            exit 0
+          fi
+          DATE_ET=$(TZ=America/New_York date +%F)
+          git commit -m "Growth metrics snapshot $DATE_ET"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs \
+               && node scripts/update-health-status.js --rebuild \
+               && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+               && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 6))
+          done
+          exit 1

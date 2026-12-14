@@ -276,6 +276,12 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      - name: Update pipeline health status
+        continue-on-error: true
+        run: |
+          LAST_DATE=$(echo "${{ steps.dates.outputs.list }}" | awk '{print $NF}')
+          node scripts/update-health-status.js --job nfl_grade --date "$LAST_DATE" --wave "${{ github.event.inputs.wave == 'true' }}" --workflow "nfl-grade-results.yml" || true
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
@@ -290,7 +296,10 @@ jobs:
           # Sunday NBA and NFL runs push in the same minutes; retry instead of
           # losing the grade (the NBA side lost a card this way on Nov 15).
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash -X theirs && git push; then exit 0; fi
+            if git pull --rebase --autostash -X theirs \
+               && node scripts/update-health-status.js --rebuild \
+               && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+               && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep $((i * 6))
           done

@@ -76,15 +76,29 @@ jobs:
         # Leo data feed (HO-0063 part C): sample and schema only; never fails grading.
         run: node scripts/build-mlb-feed.js || true
 
+      - name: Update pipeline health status
+        continue-on-error: true
+        run: |
+          OFFSEASON="false"
+          [ -f data/mlb-offseason.json ] && OFFSEASON="true"
+          node scripts/update-health-status.js --job mlb_grade --offseason "$OFFSEASON" --workflow "live-results-grading.yml" || true
+
       - name: Commit and push if changed
         run: |
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add results/ data/results.json data/results_log.csv data/clv/ data/k-props/ data/totals/ data/feed/mlb/ data/ensemble/
+          git add results/ data/results.json data/results_log.csv data/clv/ data/k-props/ data/totals/ data/feed/mlb/ data/ensemble/ data/status/
           if git diff --cached --quiet; then
             echo "No result changes to commit."
           else
             git commit -m "Update live results $(TZ='America/New_York' date +%F-%H%M)"
-            git pull --rebase
-            git push
+            for i in 1 2 3 4 5; do
+              if git pull --rebase -X theirs \
+                 && node scripts/update-health-status.js --rebuild \
+                 && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+                 && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 6))
+            done
+            exit 1
           fi

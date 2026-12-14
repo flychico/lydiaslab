@@ -219,6 +219,11 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      - name: Update pipeline health status
+        if: ${{ steps.slate.outputs.games != '0' && steps.gate.outcome == 'success' }}
+        continue-on-error: true
+        run: node scripts/update-health-status.js --job nfl_publish --date "${{ steps.slate_date.outputs.date }}" --games "${{ steps.slate.outputs.games }}" --workflow "nfl-publish-picks.yml" || true
+
       - name: Commit and push if changed
         if: ${{ steps.slate.outputs.games != '0' && steps.gate.outcome == 'success' }}
         run: |
@@ -234,7 +239,10 @@ jobs:
           # Retry on a clash with another run (as the NBA workflows do); this run's files win.
           PUSHED=0
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash -X theirs -q && git push -q; then PUSHED=1; break; fi
+            if git pull --rebase --autostash -X theirs -q \
+               && node scripts/update-health-status.js --rebuild \
+               && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+               && git push -q; then PUSHED=1; break; fi
             git rebase --abort 2>/dev/null || true
             sleep $((i * 6))
           done

@@ -182,12 +182,16 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      - name: Update pipeline health status
+        continue-on-error: true
+        run: node scripts/update-health-status.js --job nba_grade --date "${{ steps.g.outputs.date }}" --wave "${{ github.event.inputs.wave == 'true' }}" --workflow "nba-grade.yml" || true
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings data/officiating nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings data/officiating data/status nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA grade results ${{ steps.g.outputs.date }}${{ github.event.inputs.wave == 'true' && ' (wave)' || '' }}"
           # Discard unstaged edits outside the NBA commit (e.g. render-share-cards.js touching nfl/matchups/)
@@ -199,7 +203,8 @@ jobs:
             if git pull --rebase -X theirs \
                && node -e 'require("./scripts/build-nba-prop-picks").record(); require("./scripts/build-nba-juice-fade").record();' \
                && node scripts/generate-sitemap.js \
-               && { git add sitemap.xml data/nba/prop-picks/record.json data/nba/juice-fade/record.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+               && node scripts/update-health-status.js --rebuild \
+               && { git add sitemap.xml data/status/health.json data/nba/prop-picks/record.json data/nba/juice-fade/record.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
                && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             git checkout -- . 2>/dev/null || true

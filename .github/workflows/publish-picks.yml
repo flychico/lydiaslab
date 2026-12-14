@@ -231,6 +231,9 @@ jobs:
             fi
           done
 
+          # Stamp MLB publish health right after resetting to origin/main so concurrent NFL/NBA stamps stay intact.
+          node scripts/update-health-status.js --job mlb_publish --date "$DATE_INPUT" --workflow "publish-picks.yml" || true
+
           # -A, not a path list. A hardcoded add list goes stale the moment a
           # generator writes somewhere new, and the failure surfaces as an
           # unrelated git error (ERR-20260720, ERR-20260803-02).
@@ -239,7 +242,14 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "Publish picks $DATE_INPUT"
-            git push
+            for i in 1 2 3 4 5; do
+              if git pull --rebase -X theirs \
+                 && node scripts/update-health-status.js --rebuild \
+                 && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+                 && git push; then break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 6))
+            done
           fi
 
       # Publish runs several times a day to catch each wave's posted lineups.
@@ -283,13 +293,21 @@ jobs:
           cat > "data/email-log/$DATE_INPUT.json" <<JSON
           {"date": "$DATE_INPUT", "sent_at_utc": "$(date -u +%FT%TZ)", "trigger": "${{ github.event_name }}", "run_id": "${{ github.run_id }}"}
           JSON
+          node scripts/update-health-status.js --job mlb_email --date "$DATE_INPUT" --workflow "publish-picks.yml" || true
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A data/email-log
+          git add -A data/email-log data/status
           if git diff --cached --quiet; then
             echo "Email marker unchanged."
           else
             git commit -m "Record email delivery $DATE_INPUT"
-            git pull --rebase
-            git push
+            for i in 1 2 3 4 5; do
+              if git pull --rebase -X theirs \
+                 && node scripts/update-health-status.js --rebuild \
+                 && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+                 && git push; then exit 0; fi
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 6))
+            done
+            exit 1
           fi
