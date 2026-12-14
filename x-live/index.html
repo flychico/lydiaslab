@@ -309,18 +309,20 @@ renderNav("/"); renderFooter();
     }
     const isNfl = /^\/nfl\b/i.test(raw) || /\/nfl\//i.test(raw);
     const isNba = /^\/nba\b/i.test(raw) || /\/nba\//i.test(raw);
-    const boardPath = isNfl ? "/nfl/scoreboard/" : isNba ? "/nba/scoreboard/" : "/scoreboard/";
+    const isMatchup = /^\/(nfl|nba)\/matchups\/[^/]+\/?/i.test(raw) || /^\/(nfl|nba)\/[^/]+-prediction-odds-/i.test(raw);
+    const targetPath = isMatchup
+      ? raw.split("#")[0].split("?")[0]
+      : (isNfl ? "/nfl/matchups/" : isNba ? "/nba/matchups/" : "/scoreboard/");
     const sportLabel = isNfl ? "NFL" : isNba ? "NBA" : "MLB";
     const sportCode = isNfl ? "nfl" : isNba ? "nba" : "mlb";
     const lane = o.lane || "upcoming";
     const laneTag = lane === "final" ? "fin" : lane === "live" ? "live" : "pre";
     const srcTag = cleanSrc || ("x-" + sportCode + "-" + laneTag);
-    let full = "https://ndhorizon.com" + boardPath + "?c=2&src=" + srcTag + "#signup";
+    let full = "https://ndhorizon.com" + targetPath + "?c=2&src=" + srcTag + "#signup";
     try {
-      const u = new URL(boardPath, "https://ndhorizon.com");
+      const u = new URL(targetPath, "https://ndhorizon.com");
       if (/^\d{4}-\d{2}-\d{2}$/.test(String(date || ""))) u.searchParams.set("d", date.slice(5, 7) + date.slice(8, 10));
-      // c=2: the scoreboards share the dated night card from Dec 7 (e0b5e62e6); a new address makes X fetch it
-      // fresh instead of the plain Leo card it saved for the old ?d= links (Lynold, 2026-12-07).
+      // c=2: forces X to fetch the current dated card instead of a stale cached preview.
       u.searchParams.set("c", "2");
       u.searchParams.set("src", srcTag);
       u.hash = "signup";
@@ -329,10 +331,10 @@ renderNav("/"); renderFooter();
     const clean = full.replace(/^https?:\/\//, "");
     const todayIso = etDateOffset(0);
     if (lane === "final") {
-      return "Get tomorrow's free " + sportLabel + " card by email before lines move (+ full graded log):\n" + clean;
+      return "Full recap & get tomorrow's free " + sportLabel + " card by email before lines move:\n" + clean;
     }
     if (lane === "live") {
-      return "Track live & get tomorrow's free " + sportLabel + " card by email before lines move:\n" + clean;
+      return "Full matchup breakdown & get tomorrow's free " + sportLabel + " card before lines move:\n" + clean;
     }
     const whenWord = (date && date > todayIso) ? "tomorrow's" : "today's";
     return "Get " + whenWord + " free " + sportLabel + " card by email before lines move (+ live tracker):\n" + clean;

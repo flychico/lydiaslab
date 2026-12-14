@@ -1436,6 +1436,120 @@ function keyMatchupFormSection(m){
     </div>
   </section>`;
 }
+const GAME_TRENDS=(()=>{
+  try{
+    const d=JSON.parse(fs.readFileSync(path.join(ROOT,"data/trends/nfl-game-trends.json"),"utf8"));
+    return (d&&d.games)||d||{};
+  }catch(e){return {};}
+})();
+function nextMatchupForTeam(team,afterDate){
+  const list=GAMES_LITE.filter(g=>g.type==="REG"&&(g.away===team||g.home===team)&&g.date>afterDate)
+    .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  return list[0]||null;
+}
+function finalTopBanner(m){
+  const F=m.final_report;
+  if(!F||F.away_score==null||F.home_score==null) return "";
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home), g=m.leo&&m.leo.game;
+  const C=g&&g.calls||{};
+  const winTeam=F.home_score>F.away_score?m.home:F.away_score>F.home_score?m.away:null;
+  const grades=[];
+  if(C.ml&&C.ml.call){
+    const r=winTeam==null?"P":(winTeam===C.ml.call?"W":"L");
+    grades.push(`ML ${nickLabel(m,C.ml.label)}: ${r==="W"?"Won":r==="L"?"Lost":"Push"}`);
+  }
+  if(C.spread&&C.spread.call){
+    const l=C.spread.home_line!=null?+C.spread.home_line:+g.spread_line, mg=F.home_score-F.away_score;
+    const r=mg===l?"P":((C.spread.call===m.home)===(mg>l)?"W":"L");
+    grades.push(`Spread ${nickLabel(m,C.spread.label)}: ${r==="W"?"Won":r==="L"?"Lost":"Push"}`);
+  }
+  const gradeTxt=grades.length
+    ? grades.join(" · ")
+    : (g&&g.pick?`No official game call. Leo had the ${TEAMS.nick(g.pick)} at ${pctSafe(g.prob)}.`:"Final score archived.");
+  const nextH=nextMatchupForTeam(m.home,m.date);
+  const nextA=nextMatchupForTeam(m.away,m.date);
+  const nextLinks=[
+    nextA?`<a class="fin-btn" href="${esc(URLS.matchupUrl(nextA.away,nextA.home))}">Next ${esc(A)} game (${esc(TEAMS.nick(nextA.away))} vs ${esc(TEAMS.nick(nextA.home))}) &rarr;</a>`:"",
+    nextH&&(!nextA||nextH.game_id!==nextA.game_id)?`<a class="fin-btn" href="${esc(URLS.matchupUrl(nextH.away,nextH.home))}">Next ${esc(H)} game (${esc(TEAMS.nick(nextH.away))} vs ${esc(TEAMS.nick(nextH.home))}) &rarr;</a>`:"",
+    `<a class="fin-btn gold" href="/nfl/week/">Current NFL week card &rarr;</a>`
+  ].filter(Boolean).join("");
+  return `<section class="fin-ban" id="final-top" aria-label="Final game result">
+    <div class="fin-row">
+      <div>
+        <span class="fin-eye">FINAL RESULT &middot; WEEK ${esc(v(m.week,""))}</span>
+        <div class="fin-score">${esc(A)} ${F.away_score}, ${esc(H)} ${F.home_score}${F.overtime?" (OT)":""}</div>
+        <div class="fin-grade">${esc(gradeTxt)}</div>
+      </div>
+      <div class="fin-links">${nextLinks}</div>
+    </div>
+  </section>`;
+}
+function directAnswerBox(m){
+  const g=m.leo&&m.leo.game; if(!g||!g.pick||g.prob==null) return "";
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home), P=TEAMS.nick(g.pick), O=g.pick===m.home?A:H;
+  const leoPct=pctSafe(g.prob);
+  const mktP=g.market_prob!=null&&Number.isFinite(+g.market_prob)?Math.round(+g.market_prob*100):null;
+  const mktTxt=mktP!=null?` The market implies ${mktP}% for the ${P}.`:"";
+  const C=g.calls||{};
+  const offParts=[];
+  if(C.ml&&C.ml.call) offParts.push(`Moneyline: ${nickLabel(m,C.ml.label)}`);
+  if(C.spread&&C.spread.call) offParts.push(`Spread: ${nickLabel(m,C.spread.label)}`);
+  const offTxt=offParts.length?` Official Leo call: ${offParts.join(", ")}.`:" No official game call on this matchup yet.";
+  const mg=g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?Math.abs(+g.proj_spread):null;
+  const mgTxt=mg!=null&&mg>=0.5?` by ${n1(mg)} points`:"";
+  return `<section class="ans-box" id="direct-answer" aria-label="Direct prediction summary">
+    <b>Who wins ${esc(A)} vs ${esc(H)}?</b> Leo gives the ${esc(P)} a ${esc(leoPct)} win chance${esc(mgTxt)} against the ${esc(O)} in Week ${esc(v(m.week,""))}.${esc(mktTxt)}${esc(offTxt)}
+  </section>`;
+}
+function topSignupBar(m){
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home);
+  return `<section class="top-su leo-conv" id="signup" aria-label="Free NFL card sign up">
+    <div class="top-su-txt">
+      <b>Get Leo&rsquo;s free NFL card before kickoff</b>
+      <span>${esc(A)} vs ${esc(H)} final read, official calls &amp; live tracker by email. Free, graded in public.</span>
+    </div>
+    <form class="lydia-signup-form top-su-form" data-list="free-preview" data-slot="matchup-top" data-thanks="You&rsquo;re on the list. Leo&rsquo;s free NFL card arrives before kickoff.">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
+      <input type="hidden" name="bot-field">
+      <button type="submit">Send Free Card &rarr;</button>
+    </form>
+  </section>`;
+}
+function gameTrendsSection(m){
+  const list=GAME_TRENDS&&m&&m.game_id?GAME_TRENDS[m.game_id]:null;
+  if(!Array.isArray(list)||!list.length) return "";
+  const top=list.slice(0,3);
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home);
+  const rows=top.map(t=>{
+    const tmNick=TEAMS.nick(t.team);
+    const sp=t.spread!=null?(+t.spread>0?`+${t.spread}`:`${t.spread}`):"";
+    const decided=(+t.w||0)+(+t.l||0);
+    const smallNote=decided<50?" · Small sample":"";
+    const rec=`${t.w}-${t.l}${t.p?`-${t.p}`:""}`;
+    return `<article class="tr-item">
+      <div class="tr-top">
+        <span class="vl-mkt">${esc(tmNick)}${sp?` ${esc(sp)}`:""}</span>
+        <span class="tr-pct">${esc(t.pct)}% ATS</span>
+      </div>
+      <h3 class="tr-title">${esc(t.title)}</h3>
+      <div class="tr-rec"><b>${esc(rec)}</b> (${decided} decided games${esc(smallNote)})</div>
+      <a class="tr-link" href="${esc(t.url||"/nfl/trends/")}">Explore trend &rarr;</a>
+    </article>`;
+  }).join("");
+  return `<section class="an-card" id="game-trends" aria-label="Historical trends for this game">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">LEO TRENDS &middot; ${esc(A.toUpperCase())} AT ${esc(H.toUpperCase())}</span>
+        <h2 class="an-h">Trends for this game</h2>
+      </div>
+      <span class="an-pill even">PAST RESULTS &middot; NOT PREDICTIONS</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Past results, not predictions:</b> These are the strongest historical ATS library trends that fit this Week ${esc(v(m.week,""))} spot. Leo never uses trends in its model or official calls. <a href="/nfl/trends/">Build your own trend &rarr;</a></p>
+      <div class="tr-grid">${rows}</div>
+    </div>
+  </section>`;
+}
 function hypeHero(m,SP,canonicalPath){
   const H=SP&&SP.hype; if(!H) return "";
   const g=m.leo&&m.leo.game, A=TEAMS.nick(m.away), Hm=TEAMS.nick(m.home), season=+String(m.date).slice(0,4);
@@ -2104,12 +2218,44 @@ table.bx tr:last-child td{border-bottom:0}
 .rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
 .rf-meta b{color:var(--text)}
 @media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
+/* Final-game banner, Direct Answer, Top Sign-Up, Trends & Progressive Disclosure */
+.fin-ban{background:#1A2535;color:#F5F0E8;border-top:4px solid #C9A84C;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 8px 24px rgba(26,37,53,.14)}
+.fin-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fin-eye{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878}
+.fin-score{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.35rem,3.8vw,1.8rem);font-weight:700;color:#fff;margin:3px 0}
+.fin-grade{font-size:.86rem;color:rgba(245,240,232,.88)}
+.fin-links{display:flex;gap:8px;flex-wrap:wrap}
+.fin-btn{display:inline-block;padding:8px 13px;border-radius:10px;background:rgba(245,240,232,.12);color:#F5F0E8;border:1px solid rgba(245,240,232,.28);font-size:.8rem;font-weight:700;text-decoration:none}
+.fin-btn.gold{background:#C9A84C;color:#141D29;border-color:#C9A84C;font-weight:800}
+.ans-box{margin:12px 0;padding:12px 15px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:12px;font-size:.92rem;line-height:1.55;color:#1A2535}
+.top-su{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:13px 16px;margin:12px 0 14px;box-shadow:0 8px 20px rgba(26,37,53,.12)}
+.top-su-txt b{display:block;color:#fff;font-size:.96rem}
+.top-su-txt span{display:block;color:rgba(245,240,232,.82);font-size:.8rem;margin-top:2px}
+.top-su-form{display:flex;gap:8px;flex:1 1 260px;max-width:420px}
+.top-su-form input[type=email]{flex:1 1 150px;min-width:0;padding:9px 12px;border:0;border-radius:9px;background:#fff;color:#1A2535;font-size:.86rem}
+.top-su-form button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;font-size:.84rem;cursor:pointer;white-space:nowrap}
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
+.tr-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:13px 14px;display:flex;flex-direction:column;gap:6px}
+.tr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tr-pct{font-size:.76rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+.tr-title{font-family:"EB Garamond",Georgia,serif;font-size:1.1rem;line-height:1.25;margin:2px 0;color:var(--text)}
+.tr-rec{font-size:.8rem;color:var(--text-dim)}
+.tr-rec b{color:var(--text)}
+.tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
+.full-bd{margin:24px 0 16px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card);overflow:hidden}
+.full-bd>summary{cursor:pointer;list-style:none;padding:15px 18px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;font-weight:800;font-size:.94rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.full-bd>summary::-webkit-details-marker{display:none}
+.full-bd>summary::after{content:"Expand +";font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#E4C878;background:rgba(201,168,76,.16);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.full-bd[open]>summary::after{content:"Collapse -"}
+.full-bd-in{padding:12px 16px 18px}
+@media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
 </style>
 ${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:allFaq})}
 </head>
 <body>
 ${staticNav("nfl")}
 <main class="scoreboard-shell">
+  ${finalTopBanner(m)}
   ${hypeHero(m,SP,canonicalPath)}
   <section class="score-hero"${SP&&SP.hype?' style="display:none"':''}>
     <p class="eyebrow">Week ${v(m.week)} &middot; ${esc(heroWhen(m))}</p>
@@ -2120,65 +2266,83 @@ ${staticNav("nfl")}
     </div>
     <p class="subtitle">${esc(m.stadium||"Venue TBD")}${venueKind(m)?" &middot; "+esc(venueKind(m)):""}${m.div_game?" &middot; Division game":""}${m.referee&&m.referee.name?" &middot; Ref: "+esc(m.referee.name):""}</p>
   </section>
-
+  <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${(() => { const sub = (SP && SP.h1_sub) ? SP.h1_sub : OCC ? `${OCC} Prediction, Odds & Props${qbSub ? ` · ${qbSub}` : ""}` : qbSub ? `Week ${v(m.week,"")} Prediction, Odds & Props · ${qbSub}` : ""; return sub ? `<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">${esc(sub)}</span>` : ""; })()}</h1>
+  ${SEO.byline(m.leo&&m.leo.captured_at)}
+  <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
+  ${pickBox(m)}
+  ${directAnswerBox(m)}
+  ${topSignupBar(m)}
   <section class="mkt">
     <div class="box"><span class="lbl">${esc(m.away)} moneyline</span><span class="val">${fmtAm(m.away_moneyline)}</span></div>
     <div class="box"><span class="lbl">${esc(m.home)} moneyline</span><span class="val">${fmtAm(m.home_moneyline)}</span></div>
     <div class="box"><span class="lbl">Spread</span><span class="val">${esc(spread)}</span></div>
     <div class="box"><span class="lbl">Total</span><span class="val">${v(m.total_line)}</span></div>
   </section>
-  <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${(() => { const sub = (SP && SP.h1_sub) ? SP.h1_sub : OCC ? `${OCC} Prediction, Odds & Props${qbSub ? ` · ${qbSub}` : ""}` : qbSub ? `Week ${v(m.week,"")} Prediction, Odds & Props · ${qbSub}` : ""; return sub ? `<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">${esc(sub)}</span>` : ""; })()}</h1>
-  ${SEO.byline(m.leo&&m.leo.captured_at)}
-  <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
-  ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null,SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null,SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],(GAME_TRENDS&&GAME_TRENDS[m.game_id]&&GAME_TRENDS[m.game_id].length)?["game-trends","Trends"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${vsLineSection(m)}
   ${spotlightSection(m)}
   ${keyMatchupFormSection(m)}
-  ${COPY.summary(m,{short:true})}
-
-  ${COPY.whatHappened(m)}
-
+  ${gameTrendsSection(m)}
   ${COPY.why(m)}
 
-  ${EX.h2hRest(m)}
+  <details class="full-bd" id="full-breakdown">
+    <summary>Read the full breakdown (Head to Head, Touchdown Board, Models, Player Props, Injuries, Ratings &amp; Stats)</summary>
+    <div class="full-bd-in">
+      ${COPY.summary(m,{short:true})}
 
-  ${tdSection(m)}
+      ${COPY.whatHappened(m)}
 
-  ${isThanksgivingWeek(m.season || 2026, m.week) ? signupBox(m) : ""}
+      ${EX.h2hRest(m)}
 
-  ${leoSection(m)}
+      ${tdSection(m)}
 
-  ${isThanksgivingWeek(m.season || 2026, m.week) ? "" : signupBox(m)}
+      ${leoSection(m)}
 
-  ${injurySection(m)}
+      ${injurySection(m)}
 
-  ${EX.refereeHtml(m)}
+      ${EX.refereeHtml(m)}
 
-  ${EX.weatherHtml(m)}
+      ${EX.weatherHtml(m)}
 
-  ${ratingsSection(m)}
+      ${ratingsSection(m)}
 
-  ${statsSection(m)}
+      ${statsSection(m)}
 
-  <h2 class="sec" id="leaders">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${m.date.slice(0,4)} leaders</h2>
-  <div class="grid2">${sideBlock(A,"this_season",m.date.slice(0,4),cur&&cur.away)}${sideBlock(H,"this_season",m.date.slice(0,4),cur&&cur.home)}</div>
+      <h2 class="sec" id="leaders">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${m.date.slice(0,4)} leaders</h2>
+      <div class="grid2">${sideBlock(A,"this_season",m.date.slice(0,4),cur&&cur.away)}${sideBlock(H,"this_season",m.date.slice(0,4),cur&&cur.home)}</div>
 
-  <h2 class="sec">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${String(Number(m.date.slice(0,4))-1)} leaders</h2>
-  <div class="grid2">${sideBlock(A,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.away)}${sideBlock(H,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.home)}</div>
+      <h2 class="sec">${esc(TEAMS.nick(m.away))} &amp; ${esc(TEAMS.nick(m.home))} ${String(Number(m.date.slice(0,4))-1)} leaders</h2>
+      <div class="grid2">${sideBlock(A,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.away)}${sideBlock(H,"last_season",String(Number(m.date.slice(0,4))-1),pri&&pri.home)}</div>
 
-  ${finalReport(m)}
+      ${finalReport(m)}
+    </div>
+  </details>
+
+  ${signupBox(m)}
 
   ${opts.historyHtml || ""}
 
   ${SEO.faqHtml(allFaq, `${TEAMS.nick(m.away)} vs ${TEAMS.nick(m.home)} FAQ`)}
 
-${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/receiving-yards/","WR Receiving Yards"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
+${SEO.relatedLinks({sport:"NFL",root:ROOT,slug:m.slug||String(m.url).split("/").filter(Boolean).pop(),away:m.away,home:m.home,awayName:TEAMS.full(m.away),homeName:TEAMS.full(m.home),teamUrl:abbr=>"/nfl/teams/"+require("./build-nfl-team-pages").teamSlug(abbr)+"/",next:true,date:m.date,featured:[weekUrl(m),"Week "+v(m.week,"")+" NFL slate",""],hubs:[["/nfl/previews/","Picks"],["/nfl/anytime-touchdowns/","Touchdowns"],["/nfl/receiving-yards/","WR Receiving Yards"],["/nfl/trends/","NFL Trends"],["/nfl/results/","Results"],["/nfl/stats/","Stats"]]})}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
 <script src="/js/live-props.js"></script>
 <script src="/js/card-share.js"></script>
 <script>renderNav("/nfl/scoreboard/"); renderFooter();
+(function(){
+  function openBreakdownFor(hash){
+    if(!hash||hash.length<2) return;
+    var el=document.getElementById(hash.slice(1));
+    var bd=document.getElementById("full-breakdown");
+    if(el&&bd&&bd.contains(el)&&!bd.open){ bd.open=true; setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 40); }
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a) openBreakdownFor(a.getAttribute("href"));
+  });
+  if(location.hash) openBreakdownFor(location.hash);
+})();
 (function(){
   const tdCalls = ${JSON.stringify(officialTdCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const recCalls = ${JSON.stringify(officialRecCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};

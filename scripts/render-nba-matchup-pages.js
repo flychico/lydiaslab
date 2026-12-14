@@ -773,6 +773,64 @@ function focusH2hProfileSection(g, b) {
   </section>`;
 }
 
+function nbaFinalTopBanner(g, res) {
+  if (!res || res.home_score == null || res.away_score == null) return "";
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  const L = g.leo || {};
+  const fav = L.p_home >= 0.5 ? NH : NA;
+  const favPct = Math.round(Math.max(L.p_home || 0.5, 1 - (L.p_home || 0.5)) * 100);
+  const gradeTxt = res.pick_result && !res.pick_replay
+    ? `Official Leo Pick ${URLS.nick(res.pick_team)} (${PKS.fmtPrice(res.pick_price)}): ${res.pick_result === "win" ? "Won" : res.pick_result === "push" ? "Push" : "Lost"} (${res.pick_units > 0 ? "+" : ""}${(+res.pick_units).toFixed(2)}u).`
+    : `No official moneyline pick. Leo had the ${fav} at ${favPct}%.`;
+  return `<section class="fin-ban" id="final-top" aria-label="Final game result">
+    <div class="fin-row">
+      <div>
+        <span class="fin-eye">FINAL RESULT &middot; ${esc(g.date)}</span>
+        <div class="fin-score">${esc(NA)} ${res.away_score}, ${esc(NH)} ${res.home_score}</div>
+        <div class="fin-grade">${esc(gradeTxt)}</div>
+      </div>
+      <div class="fin-links">
+        <a class="fin-btn gold" href="/nba/scoreboard/">Tonight&rsquo;s NBA card &rarr;</a>
+        <a class="fin-btn" href="/nba/matchups/">All NBA matchups &rarr;</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function nbaDirectAnswerBox(g) {
+  const L = g.leo || {}, mk = g.market || {};
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  const favHome = (L.p_home ?? 0.5) >= 0.5;
+  const favNick = favHome ? NH : NA, dogNick = favHome ? NA : NH;
+  const favPct = Math.round(Math.max(L.p_home ?? 0.5, 1 - (L.p_home ?? 0.5)) * 100);
+  const mktP = mk.p_home != null ? Math.round((favHome ? mk.p_home : (1 - mk.p_home)) * 100) : null;
+  const mktTxt = mktP != null ? ` The market implies ${mktP}% for the ${favNick}.` : "";
+  const pk = (L.pick !== undefined) ? L.pick : PKS.pickForGame(g);
+  const callTxt = pk && pk.ok
+    ? ` Official Leo Pick: ${URLS.nick(pk.team, pk.team === g.home ? g.home_name : g.away_name)} moneyline (${PKS.fmtPrice(pk.price)}).`
+    : (pk && pk.early ? " Official Leo Picks post after the 5pm ET injury report." : " No official moneyline call on this game.");
+  const mg = L.home_margin != null ? Math.abs(L.home_margin).toFixed(1) : null;
+  const mgTxt = mg ? ` by ${mg} points` : "";
+  return `<section class="ans-box" id="direct-answer" aria-label="Direct prediction summary">
+    <b>Who wins ${esc(NA)} vs ${esc(NH)}?</b> Leo gives the ${esc(favNick)} a ${favPct}% win chance${esc(mgTxt)} against the ${esc(dogNick)}.${esc(mktTxt)}${esc(callTxt)}
+  </section>`;
+}
+
+function nbaTopSignupBar(g) {
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  return `<section class="top-su leo-conv" id="signup" aria-label="Free NBA card sign up">
+    <div class="top-su-txt">
+      <b>Get Leo&rsquo;s free NBA card before tipoff</b>
+      <span>${esc(NA)} vs ${esc(NH)} final read, official prop calls &amp; live tracker by email. Free, graded in public.</span>
+    </div>
+    <form class="lydia-signup-form top-su-form" data-list="free-preview" data-slot="matchup-top" data-thanks="You&rsquo;re on the list. Leo&rsquo;s free NBA card arrives before tipoff.">
+      <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
+      <input type="hidden" name="bot-field">
+      <button type="submit">Send Free Card &rarr;</button>
+    </form>
+  </section>`;
+}
+
 function page(g, res, opts = {}) {
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
@@ -948,12 +1006,35 @@ ${MV.CSS}
 .su-tbl td.num,.su-tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .su-tbl tbody tr:last-child td{border-bottom:0}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}.km-stats{grid-template-columns:repeat(2,1fr)}.vl-body{padding:13px}.vl-hdr{padding:13px 14px}}
+.fin-ban{background:#1A2535;color:#F5F0E8;border-top:4px solid #C9A84C;border-radius:16px;padding:16px 18px;margin:0 0 14px;box-shadow:0 8px 24px rgba(26,37,53,.14)}
+.fin-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.fin-eye{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878}
+.fin-score{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.35rem,3.8vw,1.8rem);font-weight:700;color:#fff;margin:3px 0}
+.fin-grade{font-size:.86rem;color:rgba(245,240,232,.88)}
+.fin-links{display:flex;gap:8px;flex-wrap:wrap}
+.fin-btn{display:inline-block;padding:8px 13px;border-radius:10px;background:rgba(245,240,232,.12);color:#F5F0E8;border:1px solid rgba(245,240,232,.28);font-size:.8rem;font-weight:700;text-decoration:none}
+.fin-btn.gold{background:#C9A84C;color:#141D29;border-color:#C9A84C;font-weight:800}
+.ans-box{margin:12px 0;padding:12px 15px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:12px;font-size:.92rem;line-height:1.55;color:#1A2535}
+.top-su{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:13px 16px;margin:12px 0 14px;box-shadow:0 8px 20px rgba(26,37,53,.12)}
+.top-su-txt b{display:block;color:#fff;font-size:.96rem}
+.top-su-txt span{display:block;color:rgba(245,240,232,.82);font-size:.8rem;margin-top:2px}
+.top-su-form{display:flex;gap:8px;flex:1 1 260px;max-width:420px}
+.top-su-form input[type=email]{flex:1 1 150px;min-width:0;padding:9px 12px;border:0;border-radius:9px;background:#fff;color:#1A2535;font-size:.86rem}
+.top-su-form button[type=submit]{background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;font-size:.84rem;cursor:pointer;white-space:nowrap}
+.full-bd{margin:24px 0 16px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card);overflow:hidden}
+.full-bd>summary{cursor:pointer;list-style:none;padding:15px 18px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;font-weight:800;font-size:.94rem;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.full-bd>summary::-webkit-details-marker{display:none}
+.full-bd>summary::after{content:"Expand +";font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#E4C878;background:rgba(201,168,76,.16);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.full-bd[open]>summary::after{content:"Collapse -"}
+.full-bd-in{padding:12px 16px 18px}
+@media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
 </style>
 ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:canonicalPath,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||genAt||undefined,faq:FAQ})}
 </head>
 <body>
 ${staticNav("nba")}
 <main class="mx">
+  ${nbaFinalTopBanner(g, res)}
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; ${esc(longDate(g.date))} &middot; ${esc(tip(g.tip_utc))}${g.venue ? " &middot; " + esc(g.venue) : ""}${g.early ? " &middot; <b>Early read</b>" : ""}</p>
   <h1>${esc(g.away_name)} vs ${esc(g.home_name)}: ${OCC ? esc(OCC) + " " : ""}Prediction and Odds</h1>
   ${SEO.byline(g.public_at || genAt, HOW)}
@@ -961,6 +1042,8 @@ ${staticNav("nba")}
   ${latestNote(g)}
 
   ${analysis(g, res)}
+  ${nbaDirectAnswerBox(g)}
+  ${nbaTopSignupBar(g)}
   ${SEO.jumpBar([["pick", "Pick"], ["vs-line", "Props vs Line"], ["ml-vs-spread", "ML vs Spread"], ["step-ups", "Who Steps Up"], ["referees", "Referees"], ["h2h-profile", "Head to Head"], ["why", "Why Leo Picked"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${finalBlock(g, res)}
   ${focusPropLeansSection(g, FB)}
@@ -968,37 +1051,42 @@ ${staticNav("nba")}
   ${focusStepUpsSection(g, FB)}
   ${focusRefereesSection(g, FB)}
   ${focusH2hProfileSection(g, FB)}
-  ${whyBlock(g)}
-  ${EX.h2hRest(g)}
-  <h2 id="numbers">${esc(NA)} vs ${esc(NH)}: Leo&rsquo;s numbers</h2>
-  <div class="hdr">
-    ${(() => { const hp = Math.round(L.p_home * 100), ap = 100 - hp; return `<div class="tm"><img src="${logo(A)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.away_name)}</b><span class="p">${ap}%</span><span class="dim">Leo win chance</span></div>
-    <div class="mid">at</div>
-    <div class="tm"><img src="${logo(H)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.home_name)}</b><span class="p">${hp}%</span><span class="dim">Leo win chance</span></div>`; })()}
-  </div>
-  <div class="boxes">
-    <div class="box"><div class="l">Leo spread</div><div class="v">${esc(require("./lib/nba-why").favLine(g, LS, lbl))}</div><div class="s">Leo projected margin</div></div>
-    <div class="box"><div class="l">Market line</div><div class="v">${mk.home_spread == null ? "&mdash;" : esc(require("./lib/nba-why").favLine(g, mk.home_spread, lbl))}</div><div class="s">Moneyline ${esc(NA)} ${am(mk.away_ml)}, ${esc(NH)} ${am(mk.home_ml)}</div></div>
-  </div>
-  ${WHY.projScore(g) ? `<p class="gapread">Projected score: ${esc(NA)} ${WHY.projScore(g).away}, ${esc(NH)} ${WHY.projScore(g).home}, total ${WHY.projScore(g).total} (<a href="${HOW}#total">information only</a>).</p>` : ""}
-  ${!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : ""}
-  ${lede.length ? `<p class="lede">${lede.slice(0, lede.indexOf(null)).map(esc).join(" ")}</p><p class="lede2">${lede.slice(lede.indexOf(null) + 1).map(esc).join(" ")}</p>` : ""}
-  <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
-  ${boxBlock(g, res)}
-  ${scoringBlock(g)}
-  ${partsTable(g)}
-  ${MV.section(g, { name: c => URLS.nick(c, c === g.home ? g.home_name : g.away_name), record: ENS_REC, results: "/nba/results/#ensemble", how: HOW })}
+  <details class="full-bd" id="full-breakdown">
+    <summary>Read the full breakdown (Why Leo Picked, Scoring Math, Margin Drivers, Models, Injuries, Form &amp; Key Players)</summary>
+    <div class="full-bd-in">
+      ${whyBlock(g)}
+      ${EX.h2hRest(g)}
+      <h2 id="numbers">${esc(NA)} vs ${esc(NH)}: Leo&rsquo;s numbers</h2>
+      <div class="hdr">
+        ${(() => { const hp = Math.round(L.p_home * 100), ap = 100 - hp; return `<div class="tm"><img src="${logo(A)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.away_name)}</b><span class="p">${ap}%</span><span class="dim">Leo win chance</span></div>
+        <div class="mid">at</div>
+        <div class="tm"><img src="${logo(H)}" alt="" onerror="this.style.visibility='hidden'"><b>${esc(g.home_name)}</b><span class="p">${hp}%</span><span class="dim">Leo win chance</span></div>`; })()}
+      </div>
+      <div class="boxes">
+        <div class="box"><div class="l">Leo spread</div><div class="v">${esc(require("./lib/nba-why").favLine(g, LS, lbl))}</div><div class="s">Leo projected margin</div></div>
+        <div class="box"><div class="l">Market line</div><div class="v">${mk.home_spread == null ? "&mdash;" : esc(require("./lib/nba-why").favLine(g, mk.home_spread, lbl))}</div><div class="s">Moneyline ${esc(NA)} ${am(mk.away_ml)}, ${esc(NH)} ${am(mk.home_ml)}</div></div>
+      </div>
+      ${WHY.projScore(g) ? `<p class="gapread">Projected score: ${esc(NA)} ${WHY.projScore(g).away}, ${esc(NH)} ${WHY.projScore(g).home}, total ${WHY.projScore(g).total} (<a href="${HOW}#total">information only</a>).</p>` : ""}
+      ${!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : ""}
+      ${lede.length ? `<p class="lede">${lede.slice(0, lede.indexOf(null)).map(esc).join(" ")}</p><p class="lede2">${lede.slice(lede.indexOf(null) + 1).map(esc).join(" ")}</p>` : ""}
+      <p style="margin:6px 0 0;font-size:.92rem">Every game this season: <a href="/nba/teams/${URLS.slugify(URLS.nick(g.away))}/">${esc(URLS.nick(g.away, g.away_name))} team page</a> &middot; <a href="/nba/teams/${URLS.slugify(URLS.nick(g.home))}/">${esc(URLS.nick(g.home, g.home_name))} team page</a> &middot; <a href="/nba/matchups/">All NBA matchups</a></p>
+      ${boxBlock(g, res)}
+      ${scoringBlock(g)}
+      ${partsTable(g)}
+      ${MV.section(g, { name: c => URLS.nick(c, c === g.home ? g.home_name : g.away_name), record: ENS_REC, results: "/nba/results/#ensemble", how: HOW })}
 
-  <h2 id="injuries">${esc(NA)} vs ${esc(NH)} injuries</h2>
-  <div class="two"><div><b>${esc(g.away_name)}</b>${injuries(g, "away")}</div><div><b>${esc(g.home_name)}</b>${injuries(g, "home")}</div></div>
+      <h2 id="injuries">${esc(NA)} vs ${esc(NH)} injuries</h2>
+      <div class="two"><div><b>${esc(g.away_name)}</b>${injuries(g, "away")}</div><div><b>${esc(g.home_name)}</b>${injuries(g, "home")}</div></div>
 
-  ${EX.statTable(g)}
+      ${EX.statTable(g)}
 
-  <h2 id="form">${esc(NA)} and ${esc(NH)} form</h2>
-  <div class="two"><div><b>${esc(g.away_name)}</b>${formBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${formBlock(g, "home")}</div></div>
+      <h2 id="form">${esc(NA)} and ${esc(NH)} form</h2>
+      <div class="two"><div><b>${esc(g.away_name)}</b>${formBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${formBlock(g, "home")}</div></div>
 
-  <h2 id="players">${esc(NA)} and ${esc(NH)} key players</h2>
-  <div class="two"><div><b>${esc(g.away_name)}</b>${playersBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${playersBlock(g, "home")}</div></div>
+      <h2 id="players">${esc(NA)} and ${esc(NH)} key players</h2>
+      <div class="two"><div><b>${esc(g.away_name)}</b>${playersBlock(g, "away")}</div><div><b>${esc(g.home_name)}</b>${playersBlock(g, "home")}</div></div>
+    </div>
+  </details>
 
   ${opts.historyHtml || ""}
 
@@ -1020,6 +1108,19 @@ ${staticNav("nba")}
 ${require("./lib/game-page-seo").relatedLinks({sport:"NBA",root:ROOT,slug:slug(g),away:g.away,home:g.home,teamSlug:a=>URLS.slugify(URLS.nick(a)),teamUrl:a=>"/nba/teams/"+URLS.slugify(URLS.nick(a))+"/",awayName:g.away_name,homeName:g.home_name,featured:[`/nba/predictions/${g.date}/`,`${new Date(g.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})} NBA slate`,""],hubs:[["/nba/tools/player-props/","NBA player props"],["/nba/matchups/","All NBA matchups"],["/nba/scoreboard/","Scoreboard"],["/nba/previews/","Picks"],["/nba/results/","Results"],["/nba/stats/","Stats"]]})}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.js"></script><script src="/js/card-share.js"></script><script>renderNav("/nba/scoreboard/"); renderFooter();
+(function(){
+  function openBreakdownFor(hash){
+    if(!hash||hash.length<2) return;
+    var el=document.getElementById(hash.slice(1));
+    var bd=document.getElementById("full-breakdown");
+    if(el&&bd&&bd.contains(el)&&!bd.open){ bd.open=true; setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 40); }
+  }
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a) openBreakdownFor(a.getAttribute("href"));
+  });
+  if(location.hash) openBreakdownFor(location.hash);
+})();
 (function(){
   const propCalls = ${JSON.stringify(nbaPropsForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
   const fadeCalls = ${JSON.stringify(nbaFadesForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};

@@ -367,6 +367,8 @@ ${staticNav("nfl")}
     <p>WR1 &amp; WR2 receiving yards projections built with zero sportsbook inputs, including right-skew median alignment (0.88 scale, effective Dec 14) and big-favorite blowout trims. Official calls filter for 10&ndash;30 yd gaps priced -135 to +150, excluding Q/Rest and 15+ mph wind Overs.</p>
   </section>
 
+  ${activeDates.length && activeDates.every(d => d < etToday()) ? `<div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">${esc(wkLabel)} is complete.</b> ${weekNum ? `Week ${weekNum + 1}` : "Next week's"} WR receiving yards board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">${weekNum ? `Week ${weekNum + 1}` : "Next week"} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>` : ""}
+
   <section class="rc-kpis" aria-label="Receiving yards summary">
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Official Calls (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Official Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>

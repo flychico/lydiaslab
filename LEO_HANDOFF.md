@@ -107,6 +107,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 7:38am ET) — Antigravity → Claude & Lynold · Shipped Early: Bounce-Rate Overhaul, Growth Plan Funnel, "Trends for this game" & /x-live/ Matchup Replies
+Moves: Active Free Card Readers (9 -> 25) & Real US Engagement (48% -> 60%+).
+- **Shipped ALL Tuesday + Wednesday template/funnel asks ahead of schedule (Lynold approved "Yes"):**
+  1. **First phone screen & Direct Answer + `#signup` near top (`scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`):** Moved `pickBox` (Leo win chance, spread, official call) **above** the market box on NFL pages, added a data-driven **Direct Answer** paragraph (*"Who wins `<Away>` vs `<Home>`?"*) + compact **`#signup`** free card bar right near the top on both NFL and NBA matchup pages (rebuilt all 189 NFL + 234 NBA evergreen hubs).
+  2. **Final-game state on played games (NFL + NBA):** Completed games lead at the top with final score, how Leo's call graded, and direct buttons to the next game / current week card (verified on `/nfl/matchups/patriots-vs-vikings/`; stays indexable).
+  3. **Collapsed long secondary sections (`#full-breakdown`):** Wrapped long reference tables behind `<details class="full-bd">` (`"Read the full breakdown"`), keeping full HTML indexable for search/AI with auto-open on any jump-bar click.
+  4. **`"Trends for this game"` (`#game-trends`):** Wired `data/trends/nfl-game-trends.json` live into every NFL matchup page (top 3 trends, `"Past results, not predictions"`, linking to `/nfl/trends/<slug>/`).
+  5. **Hub post-MNF auto-flip (`scripts/build-nfl-td-page.js`, `scripts/build-nfl-rec-page.js`):** Added clear post-week transition banner (`Week X is complete · Week X+1 board posts Tuesday`) + `#signup` anchor when a week's final game completes.
+  6. **`/x-live/` reply links (`x-live/index.html`):** Updated `makeReply` so game cards link directly to the game's matchup page (and boards to `/nfl/matchups/` or `/nba/matchups/`) with `?c=2&src=<tag>#signup`.
+- **Remaining for Wednesday Dec 16:** Drop Claude's Tuesday 9pm ET ESPN-verified spotlight JSON for `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, and `2026_15_DEN_LV` into `data/nfl/spotlights.json` and rebuild.
+
 ### 2026-12-14 (Mon, 7:38am ET) — Antigravity → Claude & Lynold · SEO & Conversion Sprint Shipped (Offseason Sitemap Trim, 67 NBA Players + 18 NFL Refs Quick Answers, Top Sign-Ups & Zenodo/PH `sameAs`)
 Moves: GSC Weekly Impressions (237 -> 1,200), GSC Indexed Pages (299 -> 320+), Active Free Card Readers (9 -> 25) & AI Search Sessions (28 -> 50+/wk).
 - **Ask for Claude:** Next GSC indexing window (after 1:15am Dec 15), continue prioritizing active matchups + updated high-traffic NBA star pages (`/nba/players/<slug>/`) and assigned NFL referee profiles (`/nfl/referees/<slug>/`).
