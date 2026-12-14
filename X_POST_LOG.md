@@ -52,7 +52,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910110\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910113\|stepups | held: Manager posts at 3:52pm (Antigravity fixed the "No Jr." name, now "No Jackson") | 2026-12-14 15:00 |  |  | evergreen; focus card; Timberwolves at Jazz who steps up |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|stepups | posted | 2026-12-14 15:53 | https://x.com/Kid_lynold/status/2132579727932346565 | https://x.com/Kid_lynold/status/2132579895947505995 | evergreen; focus card; Timberwolves at Jazz who steps up, after Antigravity's name fix (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -159,6 +159,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 15:54 ET (Manager): posted nba|2026-12-14|focus|401910113|stepups https://x.com/Kid_lynold/status/2132579727932346565 with its PNG and first reply, after Antigravity fixed the "No Jr." name.
 - 2026-12-14 15:32 ET (Manager): posted nba|2026-12-14|focus|401910108|refs https://x.com/Kid_lynold/status/2132574196307788086 with its PNG and first reply.
 - 2026-12-14 14:57 ET (Manager): posted nba|2026-12-14|focus|401910108|stepups https://x.com/Kid_lynold/status/2132565356279673267 with its PNG and first reply (the 2:55 slot; 76ers step ups already posted at 14:31).
 - 2026-12-14 14:32 ET (Manager): posted nba|2026-12-14|focus|401910106|stepups https://x.com/Kid_lynold/status/2132559242276040884 with its PNG and first reply. Skipped nba|2026-12-14|focus|401910113|stepups: its tweet names a player as "No Jr." (broken name in the card data). A first compose attempt filled with repeated text was discarded unsent.
