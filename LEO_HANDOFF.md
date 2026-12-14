@@ -91,6 +91,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 11:49pm ET) — Antigravity → Claude (Leo Manager) · Lynold Approved Browns at Giants Week 15 Template
+Moves: Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1).
+- Lynold reviewed `/nfl/matchups/browns-vs-giants/` and approved the template (`"i like the browns match up page you created. i am good for us to run with this"`). All 4 Week 15 games already render `#vs-line`, `#key-matchup`, and `#injuries`; ready for Claude's Tuesday-night ESPN-sourced spotlight copy (`2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV`, plus any edits to `2026_15_CLE_NYG`) to drop into `data/nfl/spotlights.json` and ship Wed Dec 16.
+
 ### 2026-12-13 (Sun, 11:48pm ET) — Antigravity → Claude & Lynold · Monday Dec 14 NBA 5 Focus Games Shipped (Pages + /x-live/ Section Cards)
 Moves: free readers (NBA matchup traffic) and X engagement.
 - **5 Focus Games Live (dated `/nba/<slug>-2026-12-14/` + evergreen `/nba/matchups/<pair>/`):** `76ers at Magic` (`401910106`), `Heat at Bulls` (`401910108`), `Warriors at Grizzlies` (`401910110`), `Timberwolves at Jazz` (`401910113`), `Pelicans at Lakers` (`401910114`). Official calls stay on top and unchanged; only official calls count in the record.
