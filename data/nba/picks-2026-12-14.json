@@ -1,9 +1,9 @@
 {
  "date": "2026-12-14",
  "early": true,
- "generated_at": "2026-12-14T17:51:50.597Z",
+ "generated_at": "2026-12-14T17:58:31.382Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-14T17:51:48Z",
+ "injuries_as_of": "2026-12-14T17:58:30Z",
  "data_through": "2026-12-13",
  "games_rated": 370,
  "lean_edge_pts": 4,
@@ -24,14 +24,14 @@
    "neutral": false,
    "venue": "Spectrum Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 1.5,
-    "home_ml": 100,
-    "away_ml": -119,
+    "home_ml": -107,
+    "away_ml": -111,
     "total": 210.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.47921225382932164,
+    "home_spread_odds": -120,
+    "away_spread_odds": -101,
+    "p_home": 0.49560960618167443,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 102,
@@ -238,7 +238,7 @@
        "ppg": 20.3,
        "rpg": 5.9,
        "apg": 4.3,
-       "status": ""
+       "status": "out"
       },
       {
        "name": "Immanuel Quickley",
@@ -302,6 +302,11 @@
        "detail": "Lower Leg Bruise"
       },
       {
+       "name": "RJ Barrett",
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
        "name": "Trayce Jackson-Davis",
        "status": "out",
        "detail": "Ankle Sprain"
@@ -310,10 +315,10 @@
     }
    },
    "leo": {
-    "home_margin": -2.3,
-    "home_spread": 2,
-    "p_home": 0.433,
-    "p_away": 0.567,
+    "home_margin": -0.7,
+    "home_spread": 1,
+    "p_home": 0.479,
+    "p_away": 0.521,
     "rating": {
      "home": -2,
      "away": 2.6,
@@ -331,6 +336,15 @@
      "home": [],
      "away": [
       {
+       "name": "RJ Barrett",
+       "id": "4395625",
+       "mpg": 33.9,
+       "value": 7.1,
+       "weight": 1,
+       "status": "out",
+       "detail": "Hamstring"
+      },
+      {
        "name": "Collin Murray-Boyles",
        "id": "5093267",
        "mpg": 25,
@@ -343,17 +357,17 @@
     },
     "lost": {
      "home": 0,
-     "away": 1.9
+     "away": 9
     },
-    "edge_pts": -0.8,
+    "edge_pts": 0.8,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -3.7,
      "back_to_back": 2,
      "rest": 0,
-     "missing_players": 0.4,
-     "active_lineup": -4.1,
+     "missing_players": 1.8,
+     "active_lineup": -3.9,
      "workload": 0.1,
      "jet_lag": 0.6,
      "rebounding": 0.4,
@@ -363,39 +377,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -2.3,
-      "p_home": 0.433
+      "home_margin": -0.7,
+      "p_home": 0.479
      },
      "elo": {
-      "home_margin": -0.6,
-      "p_home": 0.482
+      "home_margin": 0.8,
+      "p_home": 0.523
      },
      "eff": {
-      "home_margin": 1.2,
-      "p_home": 0.534
+      "home_margin": 2.6,
+      "p_home": 0.574
      },
      "ensemble": {
-      "home_margin": -0.6,
-      "p_home": 0.483
+      "home_margin": 0.9,
+      "p_home": 0.525
      },
      "scoring": {
-      "home_margin": -2.8,
-      "p_home": 0.42,
+      "home_margin": -1.8,
+      "p_home": 0.449,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 215,
-     "home": 106,
-     "away": 109,
+     "total": 214,
+     "home": 107,
+     "away": 108,
      "pace": 96.2,
-     "home_ortg": 110.3,
-     "away_ortg": 113.2,
-     "scoring_home": 106.1,
-     "scoring_away": 108.9,
-     "scoring_margin": -2.8,
-     "scoring_p_home": 0.42,
+     "home_ortg": 110.6,
+     "away_ortg": 112.4,
+     "scoring_home": 106.4,
+     "scoring_away": 108.1,
+     "scoring_margin": -1.8,
+     "scoring_p_home": 0.449,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -403,11 +417,11 @@
        "opp_def": 0.4,
        "home_court": 1.5,
        "four_factors": 0.1,
-       "injuries": 0.5,
-       "active_lineup": -0.4,
+       "injuries": 0.9,
+       "active_lineup": -0.6,
        "fatigue_travel": 1.2,
-       "ortg": 110.3,
-       "pts": 106.1,
+       "ortg": 110.6,
+       "pts": 106.4,
        "off_rtg_raw": 110.6,
        "opp_def_raw": 113.9,
        "efg_pct": 51.9,
@@ -421,11 +435,11 @@
        "opp_def": -0.2,
        "home_court": 0,
        "four_factors": 0.3,
-       "injuries": -0.1,
-       "active_lineup": 5.7,
+       "injuries": -0.7,
+       "active_lineup": 5.5,
        "fatigue_travel": -1.6,
-       "ortg": 113.2,
-       "pts": 108.9,
+       "ortg": 112.4,
+       "pts": 108.1,
        "off_rtg_raw": 114.9,
        "opp_def_raw": 113.3,
        "efg_pct": 53.9,
@@ -458,7 +472,7 @@
    "neutral": false,
    "venue": "Little Caesars Arena",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -8.5,
     "home_ml": -325,
     "away_ml": 262,
@@ -972,7 +986,7 @@
    "neutral": false,
    "venue": "Kia Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 2.5,
     "home_ml": 112,
     "away_ml": -133,
@@ -1487,14 +1501,14 @@
    "neutral": false,
    "venue": "TD Garden",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -7.5,
-    "home_ml": -261,
-    "away_ml": 214,
+    "home_ml": -280,
+    "away_ml": 229,
     "total": 213.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -111,
-    "p_home": 0.6942077354431023,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.7079618813403012,
     "open_market": {
      "home_spread": -10.5,
      "home_ml": -452,
@@ -1978,7 +1992,7 @@
    "neutral": false,
    "venue": "United Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 8.5,
     "home_ml": 243,
     "away_ml": -300,
@@ -2415,7 +2429,7 @@
    "neutral": false,
    "venue": "American Airlines Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -7.5,
     "home_ml": -279,
     "away_ml": 228,
@@ -2916,7 +2930,7 @@
    "neutral": false,
    "venue": "FedExForum",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 1.5,
     "home_ml": -107,
     "away_ml": -111,
@@ -3422,7 +3436,7 @@
    "neutral": false,
    "venue": "Toyota Center (Houston)",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -4.5,
     "home_ml": -173,
     "away_ml": 145,
@@ -3887,7 +3901,7 @@
    "neutral": false,
    "venue": "Mortgage Matchup Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -1.5,
     "home_ml": -120,
     "away_ml": 101,
@@ -4397,7 +4411,7 @@
    "neutral": false,
    "venue": "Delta Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 4.5,
     "home_ml": 163,
     "away_ml": -195,
@@ -4911,7 +4925,7 @@
    "neutral": false,
    "venue": "crypto.com Arena",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -6.5,
     "home_ml": -265,
     "away_ml": 217,
