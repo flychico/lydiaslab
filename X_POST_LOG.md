@@ -51,7 +51,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910110\|mlspread | posted | 2026-12-14 16:16 | https://x.com/Kid_lynold/status/2132585587161153599 | https://x.com/Kid_lynold/status/2132585757735092401 | evergreen; focus card; Warriors at Grizzlies moneyline vs spread (Manager, by hand) | 59 | 0 | 0 | 1 | 2026-12-14 18:11 |
 | nba\|2026-12-14\|focus\|401910110\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|props | posted | 2026-12-14 16:51 | https://x.com/Kid_lynold/status/2132594356309590154 | https://x.com/Kid_lynold/status/2132594626066514003 | evergreen; focus card; Warriors at Grizzlies prop leans, not graded (Manager, by hand; bigger gaps than 76ers at Magic) | 73 | 0 | 0 | 1 | 2026-12-14 18:11 |
-| nba\|2026-12-14\|focus\|401910113\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|refs | posted | 2026-12-14 18:25 | https://x.com/Kid_lynold/status/2132618206460231853 | https://x.com/Kid_lynold/status/2132618383497789550 | evergreen; focus card; Timberwolves at Jazz referee crew (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|stepups | posted | 2026-12-14 15:53 | https://x.com/Kid_lynold/status/2132579727932346565 | https://x.com/Kid_lynold/status/2132579895947505995 | evergreen; focus card; Timberwolves at Jazz who steps up, after Antigravity's name fix (Manager, by hand) | 73 | 0 | 0 | 1 | 2026-12-14 18:11 |
 | nba\|2026-12-14\|focus\|401910113\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -159,6 +159,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 18:26 ET (Manager): posted nba|2026-12-14|focus|401910113|refs https://x.com/Kid_lynold/status/2132618206460231853 with its PNG and first reply. 8 of 8 focus posts done today.
 - 2026-12-14 18:11 ET: posted nothing; daily limit reached (12 posts logged today, newest nba|2026-12-14|focus|401910114|h2h at 17:23). Engagement read for 28 posts from each post's own page; 2132305185582059932, 2131602594066022866 and 2131593927568556494 keep their last numbers.
 - 2026-12-14 17:24 ET (Manager): posted nba|2026-12-14|focus|401910114|h2h https://x.com/Kid_lynold/status/2132602503485432002 with its PNG and first reply.
 - 2026-12-14 17:12 ET: posted nothing; too soon after the last post (nba|2026-12-14|focus|401910110|props at 16:51). Engagement read for 27 posts from each post's own page (the profile timeline no longer shows view counts); 2132305185582059932, 2131602594066022866 and 2131593927568556494 keep their last numbers.
