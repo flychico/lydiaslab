@@ -50,7 +50,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910110\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|mlspread | posted | 2026-12-14 16:16 | https://x.com/Kid_lynold/status/2132585587161153599 | https://x.com/Kid_lynold/status/2132585757735092401 | evergreen; focus card; Warriors at Grizzlies moneyline vs spread (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910110\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910110\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|props | posted | 2026-12-14 16:51 | https://x.com/Kid_lynold/status/2132594356309590154 | https://x.com/Kid_lynold/status/2132594626066514003 | evergreen; focus card; Warriors at Grizzlies prop leans, not graded (Manager, by hand; bigger gaps than 76ers at Magic) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|stepups | posted | 2026-12-14 15:53 | https://x.com/Kid_lynold/status/2132579727932346565 | https://x.com/Kid_lynold/status/2132579895947505995 | evergreen; focus card; Timberwolves at Jazz who steps up, after Antigravity's name fix (Manager, by hand) | 10 | 0 | 0 | 1 | 2026-12-14 16:12 |
 | nba\|2026-12-14\|focus\|401910113\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -159,6 +159,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 16:52 ET (Manager): posted nba|2026-12-14|focus|401910110|props https://x.com/Kid_lynold/status/2132594356309590154 with its PNG and first reply.
 - 2026-12-14 16:17 ET (Manager): posted nba|2026-12-14|focus|401910110|mlspread https://x.com/Kid_lynold/status/2132585587161153599 with its PNG and first reply.
 - 2026-12-14 16:12 ET: posted nothing; too soon after the last post (nba|2026-12-14|focus|401910113|stepups at 15:53). Engagement read for 25 posts; 2132305185582059932, 2131602594066022866 and 2131593927568556494 show "this page doesn't exist" on X, their last numbers kept.
 - 2026-12-14 15:54 ET (Manager): posted nba|2026-12-14|focus|401910113|stepups https://x.com/Kid_lynold/status/2132579727932346565 with its PNG and first reply, after Antigravity fixed the "No Jr." name.
