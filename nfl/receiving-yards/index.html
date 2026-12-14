@@ -215,8 +215,8 @@
       <td><b>DK Metcalf</b><div class="sub-td">PIT &middot; <a href="/nfl/matchups/jaguars-vs-steelers/">PIT @ JAX</a> &middot; Mon, Dec 14</div></td>
       <td><span class="rc-depth wr1">WR1</span></td>
       <td class="num"><b>45</b></td>
-      <td class="num">41.5</td>
-      <td class="num"><span class="pos">+3.5 (Over)</span></td>
+      <td class="num">42.5</td>
+      <td class="num"><span class="pos">+2.5 (Over)</span></td>
       <td class="num"><b>9&ndash;84 yds</b><div class="sub-td">3&ndash;11 tgts</div></td>
       <td class="num">7</td>
       <td class="num">7.3</td>
@@ -236,7 +236,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
 (function(){
   const q=document.getElementById("rec-q"), dp=document.getElementById("rec-depth"), gm=document.getElementById("rec-game");
   const rows=[...document.querySelectorAll("#rec-tbl tbody tr[data-depth]")];
-  const BOARD_ROWS=[{"player":"Germie Bernard","team":"PIT","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":31,"line":19.5,"over_price":-112,"under_price":-109,"official":true},{"player":"Jakobi Meyers","team":"JAX","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":43,"line":53.5,"over_price":-113,"under_price":-111,"official":true},{"player":"Brian Thomas Jr.","team":"JAX","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":22,"line":15.5,"over_price":-113,"under_price":-111,"official":false},{"player":"DK Metcalf","team":"PIT","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":45,"line":41.5,"over_price":-111,"under_price":-113,"official":false}];
+  const BOARD_ROWS=[{"player":"Germie Bernard","team":"PIT","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":31,"line":19.5,"over_price":-112,"under_price":-109,"official":true},{"player":"Jakobi Meyers","team":"JAX","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":43,"line":53.5,"over_price":-113,"under_price":-111,"official":true},{"player":"Brian Thomas Jr.","team":"JAX","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":22,"line":15.5,"over_price":-113,"under_price":-111,"official":false},{"player":"DK Metcalf","team":"PIT","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":45,"line":42.5,"over_price":-114,"under_price":-114,"official":false}];
   function filter(){
     const qs=(q.value||"").trim().toLowerCase(), d=dp.value, g=gm.value;
     for(const r of rows){
