@@ -78,12 +78,12 @@ function main() {
     if (!prev || r.projected_at >= prev.projected_at) latestProj.set(k, r);
   }
 
-  // Latest captured DraftKings line per (athlete_id, market)
+  // Latest captured market line per (game_id, athlete_id, market)
   const latestLine = new Map();
   const lineFile = path.join(LINE_DIR, `${date}.csv`);
   if (fs.existsSync(lineFile)) {
     for (const r of parseCsv(fs.readFileSync(lineFile, "utf8"))) {
-      const k = `${r.athlete_id}|${r.market}`;
+      const k = `${r.game_id}|${r.athlete_id}|${r.market}`;
       const prev = latestLine.get(k);
       if (!prev || r.captured_at >= prev.captured_at) latestLine.set(k, r);
     }
@@ -174,8 +174,8 @@ function main() {
     const mk = r.market;
     if (!MARKETS.includes(mk)) continue;
     const proj = num(r.projection);
-    const L = latestLine.get(`${pid}|${mk}`);
-    const line = num(L ? L.line : r.line);
+    const L = latestLine.get(`${r.game_id}|${pid}|${mk}`);
+    const line = num(L ? L.line : null);
     const openLine = num(L && L.open_line);
     const edge = (proj != null && line != null) ? r1(proj - line) : null;
     const vals = entry.log.map(row => statOf(row, mk));

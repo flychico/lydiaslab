@@ -39,12 +39,12 @@ function parseCsv(text) {
     c.push(cur); return Object.fromEntries(head.map((h, i) => [h, c[i] ?? ""])); });
 }
 
-/** Latest saved line per player and market (data/nba/prop-lines/<date>.csv), and the player names it carries. */
+/** Latest saved line per (game_id, player, market) (data/nba/prop-lines/<date>.csv), and the player names it carries. */
 function savedLines(date) {
   const f = path.join(ROOT, "data/nba/prop-lines", `${date}.csv`), m = new Map();
   if (!fs.existsSync(f)) return m;
   for (const r of parseCsv(fs.readFileSync(f, "utf8"))) {
-    const k = `${r.athlete_id}|${r.market}`, prev = m.get(k);
+    const k = `${r.game_id}|${r.athlete_id}|${r.market}`, prev = m.get(k);
     if (!prev || r.captured_at >= prev.captured_at) m.set(k, r);
   }
   return m;
@@ -67,21 +67,33 @@ async function main() {
   for (const g of cur.games) if (g.date < DATE) T.addGame(g.date, g.home, g.away, byGame.get(g.game_id) || []);
 
   const lines = savedLines(DATE);
-  for (const r of lines.values()) names.set(String(r.athlete_id), r.player);
+  const lineGamesByPlayer = new Map();
+  for (const r of lines.values()) {
+    const aid = String(r.athlete_id);
+    names.set(aid, r.player);
+    if (!lineGamesByPlayer.has(aid)) lineGamesByPlayer.set(aid, new Set());
+    lineGamesByPlayer.get(aid).add(String(r.game_id));
+  }
   const logF = read(path.join(ROOT, "data/nba/player-log.json"));
   if (logF && Array.isArray(logF.players)) for (const p of logF.players) if (p && p.id && p.name && !names.has(String(p.id))) names.set(String(p.id), p.name);
-  const lineIds = new Set([...lines.values()].map(r => String(r.athlete_id)));
 
   const at = now.toISOString(), out = [];
   for (const g of games) {
+    const gid = String(g.game_id);
     const missing = (g.latest && g.latest.missing) || (g.leo && g.leo.missing) || {};
     for (const side of ["home", "away"]) {
       const team = g[side], opp = side === "home" ? g.away : g.home;
       const miss = new Map((missing[side] || []).map(m => [String(m.id), m]));
       for (const m of miss.values()) if (m.name) names.set(String(m.id), names.get(String(m.id)) || m.name);
       const ds = T.teamDates.get(team) || [], recent = new Set(ds.slice(-3));
-      // Candidates: this team's players who played in one of its last three games, or have a line saved.
-      const cands = [...T.pl.entries()].filter(([id, p]) => p.team === team && (recent.has(p.games[p.games.length - 1].date) || lineIds.has(id)));
+      // Candidates: this team's players who played in one of its last three games, or have a line saved for THIS game.
+      // Mid-season trade guard: if live prop lines place a player in a DIFFERENT game_id today, never project him on his old team.
+      const cands = [...T.pl.entries()].filter(([id, p]) => {
+        const lg = lineGamesByPlayer.get(id);
+        if (lg && !lg.has(gid)) return false;
+        const hasLineHere = !!(lg && lg.has(gid));
+        return p.team === team && (recent.has(p.games[p.games.length - 1].date) || hasLineHere);
+      });
       const outIds = new Set([...miss.values()].filter(m => +m.weight >= 1).map(m => String(m.id)));
       const selfAbsentById = new Map();
       const absent = T.rotation(team).reduce((s, r) => {
@@ -99,11 +111,13 @@ async function main() {
         const selfAbsent = selfAbsentById.get(id) || 0;
         const p = T.project(id, team, opp, DATE, { b2b, expMargin, absentMinutes: Math.max(0, absent - selfAbsent), teamMinutesPresent: present });
         if (!p) continue;
-        const keep = lineIds.has(id) || (p.games >= 5 && p.min >= 20);
+        const lg = lineGamesByPlayer.get(id);
+        const hasLineHere = !!(lg && lg.has(gid));
+        const keep = hasLineHere || (p.games >= 5 && p.min >= 20);
         if (!keep) continue;
         const m = miss.get(id);
         for (const k of ["pts", "reb", "ast", "pra"]) {
-          const L = lines.get(`${id}|${k}`);
+          const L = lines.get(`${gid}|${id}|${k}`);
           out.push({ projected_at: at, source: BACKFILL ? "backfill" : "live", date: DATE, game_id: g.game_id, tip_utc: g.tip_utc, player_id: id,
             player: names.get(id) || "", team, opp, status: m ? m.status : "", market: k, projection: r1(p[k]), minutes: r1(p.min), games: p.games,
             line: L ? L.line : "", line_captured_at: L ? L.captured_at : "" });

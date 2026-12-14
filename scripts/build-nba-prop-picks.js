@@ -84,7 +84,7 @@ function loadCandidates(date) {
   if (fs.existsSync(lineFile)) {
     for (const r of parseCsv(fs.readFileSync(lineFile, "utf8"))) {
       if (r.tip_utc && r.captured_at && r.captured_at >= new Date(r.tip_utc).toISOString()) continue;
-      const k = `${r.athlete_id}|${r.market}`;
+      const k = `${r.game_id}|${r.athlete_id}|${r.market}`;
       const prev = latestLine.get(k);
       if (!prev || r.captured_at >= prev.captured_at) latestLine.set(k, r);
     }
@@ -116,9 +116,9 @@ function loadCandidates(date) {
     }
     const entry = players.get(pid);
     const mk = r.market;
-    const L = latestLine.get(`${pid}|${mk}`);
+    const L = latestLine.get(`${r.game_id}|${pid}|${mk}`);
     const proj = num(r.projection);
-    const line = num(L ? L.line : r.line);
+    const line = num(L ? L.line : null);
     const openLine = num(L && L.open_line);
     const vals = entry.log.map(row => statOf(row, mk));
     let sd = null;
