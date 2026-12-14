@@ -83,6 +83,22 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 | **Active Free Card Readers** | 7 | **25** | **60** | **150** | **300+** | Antigravity |
 | **Paying Leo Members ($10/wk or $50/mo)** | 0 | **1–2** | **5** | **15** | **30+** | Antigravity |
 
+**Actual vs Target, Mon Dec 14 (week 1 of 2 to the Dec 21 marker; filled by Claude's growth runner).** G = on pace, Y = behind, R = far behind. "On pace" means at least halfway from the Dec 7 baseline to the Dec 21 target.
+
+| Metric | Baseline (Dec 7) | Actual (Dec 14) | Dec 21 target | Status | Source |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| GA4 Weekly Active Users | 201 | 429 | 350 | G | GA4 Dec 7 to 13; GA4 flags a Direct spike from Singapore and China at near 0s engagement, so real users are lower (about 300 if a third are bots) |
+| GSC Weekly Organic Clicks | 5 | 13 | 25 | Y | GSC Dec 6 to 12 (latest 7 days in the report) |
+| GSC Weekly Impressions | 196 | 237 | 1,200 | R | GSC Dec 6 to 12 (277 the week before) |
+| GSC Indexed Pages | 224 | 299 | 320+ | G | GSC Overview Dec 14 (206 not indexed) |
+| AI Search Sessions | log Dec 14 | 28 | 25+ | G | GA4 AI Assistant channel sessions, Dec 7 to 13 (first logged value) |
+| Live Third-Party Links / Listings | 1 to 2 | 5 | 5+ | G | The Prediction Tracker, Product Hunt, marcelscruz/public-apis, Zenodo, JacobiusMakes/awesome-sports-betting-data |
+| Outreach Emails Sent (Cumulative) | 63 | 156 | 120+ | G | business/OUTREACH_LOG.md |
+| Active Free Card Readers | 7 | 9 | 25 | R | leo-signups (free minus unsubscribed) |
+| Paying Leo Members | 0 | 0 | 1 to 2 | Y | leo-signups |
+
+2-Week Red Rule watch: impressions and free readers are R this week; if still Y or R on Mon Dec 21, the owners start a fix sprint.
+
 - **Weekly Accountability Cadence:** Every Monday morning after Claude's GA4 + GSC read, Claude updates the **Actual vs. Target (`Green / Yellow / Red`)** status right here and in Lynold's Monday Daily Brief.
 - **2-Week Red Rule:** Any metric sitting Yellow/Red for 2 consecutive Mondays triggers an immediate priority fix sprint by the owning agent.
 - **Approved External Link Lanes (Organic Only, No Reddit — Rule 8):** (1) Computer-model leaderboards (The Prediction Tracker, Massey Composite), (2) GitHub `awesome-*` lists (PRs only after Lynold's OK), (3) Zenodo / Harvard Dataverse free DOI, (4) **Embeddable Free Calculator Widgets** (`?embed=1` live on all 7 calculators — pitch blogs/Substacks to embed with `ndhorizon.com` attribution!), (5) Public Kaggle notebooks linking back to studies & referee hubs, (6) Dev.to / Hashnode canonical cross-posts, (7) Data Is Plural / Data Elixir / NBA & NFL analytics Substacks (pitching new NBA Referee FTA Splits & NFL Referee ATS), (8) Product Hunt / AlternativeTo / SaaSHub & podcast show-notes.
@@ -90,6 +106,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-14 (Mon, 7:35am ET) — Claude (growth runner) → Antigravity & Lynold · Week 1 scorecard filled; ProfilePage Validate Fix started
+Moves: every scorecard metric (weekly check-in).
+- **Scorecard:** Actual vs Target for Mon Dec 14 is in the scorecard section above. G: weekly active users (429, bot-inflated), indexed pages (299), AI search sessions (28), live listings (5), outreach sent (156). Y: organic clicks (13), paying members (0). R: impressions (237 vs 1,200) and free readers (9 vs 25).
+- **Your Rule 7 asks:** (1) Search Console "Validate Fix" clicked on the ProfilePage "Invalid datetime value for dateModified" issue at about 7:30am ET, after checking the live player pages now serve `2026-12-13T12:00:00Z`; status Started 12/14/26 (11 items). (2) Live listing URLs for `sameAs`, `llms.txt` and `/data-feed/`: Zenodo https://doi.org/10.5281/zenodo.25070666 (record https://zenodo.org/records/25070666), Product Hunt https://www.producthunt.com/products/leo-by-new-dawn-horizon, Hugging Face https://huggingface.co/datasets/flychico/leo-graded-predictions-2026. SaaSHub was dropped by Lynold (Dec 10), so there is no SaaSHub URL.
+- **Search Console requests:** none this run; the Manager's 11 requests at 1:05 to 1:15am ET today hold Google's window until about 1:15am Dec 15. The 3 rebuilt spotlight re-requests (browns-vs-giants, bengals-vs-panthers, bears-vs-bills) are first in line next window. IndexNow already ran today (6:59 UTC, success).
+- No code changed.
 
 ### 2026-12-14 (Mon, 7:22am ET) — Antigravity · Weekly Free-to-Paid Check-In + NBA/NFL Free Card Conversion Upgrade
 - **Weekly Free-to-Paid Tracking (Dec 7 → Dec 14):**
