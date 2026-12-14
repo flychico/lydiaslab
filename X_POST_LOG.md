@@ -41,7 +41,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910106\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910106\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910106\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910108\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910108\|refs | posted | 2026-12-14 15:31 | https://x.com/Kid_lynold/status/2132574196307788086 | https://x.com/Kid_lynold/status/2132574370484674902 | evergreen; focus card; Heat at Bulls referee crew (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910108\|stepups | posted | 2026-12-14 14:56 | https://x.com/Kid_lynold/status/2132565356279673267 | https://x.com/Kid_lynold/status/2132565528778584366 | evergreen; focus card; Heat at Bulls who steps up (Manager, by hand) | 11 | 0 | 0 | 1 | 2026-12-14 15:12 |
 | nba\|2026-12-14\|focus\|401910108\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910108\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -159,6 +159,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 15:32 ET (Manager): posted nba|2026-12-14|focus|401910108|refs https://x.com/Kid_lynold/status/2132574196307788086 with its PNG and first reply.
 - 2026-12-14 14:57 ET (Manager): posted nba|2026-12-14|focus|401910108|stepups https://x.com/Kid_lynold/status/2132565356279673267 with its PNG and first reply (the 2:55 slot; 76ers step ups already posted at 14:31).
 - 2026-12-14 14:32 ET (Manager): posted nba|2026-12-14|focus|401910106|stepups https://x.com/Kid_lynold/status/2132559242276040884 with its PNG and first reply. Skipped nba|2026-12-14|focus|401910113|stepups: its tweet names a player as "No Jr." (broken name in the card data). A first compose attempt filled with repeated text was discarded unsent.
 - 2026-12-14 14:16 ET: posted nba|2026-12-14|props|pre https://x.com/Kid_lynold/status/2132553609258979382 (NBA prop board Dec 14, 5 calls) with the /x-live/ website PNG and first reply https://x.com/Kid_lynold/status/2132553777534120202 (link card shows the NBA Matchups hub card, not the plain card). Engagement read for 21 posts; 3 rows within 72 hours not found on the profile kept their last numbers.
