@@ -126,6 +126,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-13 21:45 ET (storyline poster): nothing posted because @Kid_lynold posted at 21:42 ET (Clippers at Spurs live and Pelicans at Kings live sweat, per the profile), under 15 minutes ago. Candidate was Bills at Packers: Xavier McKinney INT of Josh Allen, Packers 17 Bills 7 in the 2nd (ESPN summary 401873122); Leo pregame Bills 56%, James Cook Anytime TD cashed (x-live feed).
 - 2026-12-13 21:41 ET: nba|2026-12-13|game|401910102|live-121OT (Clippers at Spurs live sweat) is still "posting" from a run that started minutes ago; no matching post on the profile yet and the row is under 30 minutes old, so it stays "posting" and nothing else ran this time.
 - 2026-12-13 15:44 ET: the 15:39 Run Now asked for a Rams at 49ers (4:25 PM ET) game card; /x-live/ at 15:43 has no Rams at 49ers item, so none went out. Nothing else posted because the storyline post (15:40) is under 20 minutes old.
 - 2026-12-13 15:43 ET: nothing posted because the storyline poster's Colts at Eagles post (15:40) is under 20 minutes old; nfl|2026-12-13|game|2026_14_IND_PHI|live-2544th (Colts at Eagles live sweat, DeVonta Smith Over 69.5 at 0) was the next candidate and stays unlogged in the feed. 9 auto posts logged today. Engagement read for 17 posts within 72 hours.
