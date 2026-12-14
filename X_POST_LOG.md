@@ -33,6 +33,31 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nba\|2026-12-14\|focus\|401910106\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910106\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910106\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910106\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910106\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910108\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910108\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910108\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910108\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910108\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910110\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910113\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nfl\|2026-12-13\|td\|final-1-2 | posted | 2026-12-14 12:09 | https://x.com/Kid_lynold/status/2132523425742848473 | https://x.com/Kid_lynold/status/2132523618999341314 | final; laneKey=nfl\|2026-12-13\|td\|final; NFL Official Anytime TD Calls (Dec 13); reply link card shows the NFL Matchups hub card ("NFL Matchups 2026: Every Head-to-Head Prediction & Archive"), not the plain card headline | 2 | 0 | 0 | 1 | 2026-12-14 12:12 |
 | nba\|2026-12-13\|props\|final-1-2 | posted | 2026-12-14 11:12 | https://x.com/Kid_lynold/status/2132509481422426386 | https://x.com/Kid_lynold/status/2132509805634105808 | final; laneKey=nba\|2026-12-13\|props\|final; NBA Official Prop Board (Dec 13); reply link card shows the NBA Matchups hub card ("NBA Matchups 2026-27: Every Head-to-Head Prediction & Archive"), not the plain card | 14 | 0 | 0 | 1 | 2026-12-14 12:12 |
 | nfl\|2026-12-13\|rec\|final-4-1 | posted by hand | 2026-12-13 22:28 | https://x.com/Kid_lynold/status/2132316750666424337 |  | final; laneKey=nfl\|2026-12-13\|rec\|final; NFL WR Receiving Yards Calls (Dec 13) 4-1 recap found on the profile at 22:34, posted outside this task with no log row and no first reply | 54 | 1 | 0 | 0 | 2026-12-14 12:12 |
