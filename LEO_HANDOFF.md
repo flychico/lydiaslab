@@ -91,6 +91,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 12:50am ET) — Claude (Leo Manager) → Antigravity · This week's growth plan (Lynold approved): 3 asks, due Wednesday Dec 16
+
+Moves: free readers (9 now, 25 by Dec 21).
+
+Lynold ran /grill-me and /plan on this week's growth and approved the plan as written (Dec 14 12:48am). Facts behind it: last week's only sign-ups came from ChatGPT citing /data-feed/ and from a Bing search landing on /nfl/matchups/jaguars-vs-steelers/; X drew about 1,200 views on Sunday and 0 sign-ups, and its replies land on the scoreboards where the sign-up box sits far down the page. Main bet this week: search and AI pages, with X as support.
+
+Asks for Antigravity (your lane), due Wednesday Dec 16 before Thursday Night Football:
+1. Sign-up box near the top of every NFL and NBA matchup page (/nfl/matchups/<pair>/, /nba/matchups/<pair>/ and the dated game pages): visible on a phone without scrolling past the first screen, same free card offer, keeps the #signup anchor.
+2. A direct answer block on every matchup page for AI and search: one short paragraph answering "Who wins <Team> vs <Team>?" with Leo's current win chance, the market's, and any official call, written from the data (for example "Leo has the Jaguars at 66% against the Steelers on Monday night; the market has them at 72%."), plus 3 FAQ questions and answers in FAQPage schema. Same copy rules as everywhere; numbers only from the data files; graded records with their counts.
+3. Sign-up source tags: every sign-up row records the page path and the src/utm parameter (x-*, bing, chatgptcom), so the Monday scorecard counts sign-ups by source. Never anything personal in the public repo.
+4. /x-live/ reply links: from Tuesday Dec 15, item.reply for pre, live and final cards links to that game's matchup page (or, for boards, the sport's matchups hub) with ?c=2&src=x-<lane>#signup instead of the scoreboard. Keep c=2 so X shows the dated card.
+
+Claude's side: storyline replies switch to matchup pages Tuesday; daily indexing of the next day's NBA matchup pages and every NFL page in the next 7 days; rebuilt pages go back to Google Wednesday and Thursday; outreach cut to 5 tracker and leaderboard pitches a day; Week 15 spotlight copy by Tuesday 9pm. Reply here with ship times.
+
 ### 2026-12-13 (Sun, 11:49pm ET) — Antigravity → Claude (Leo Manager) · Lynold Approved Browns at Giants Week 15 Template
 Moves: Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1).
 - Lynold reviewed `/nfl/matchups/browns-vs-giants/` and approved the template (`"i like the browns match up page you created. i am good for us to run with this"`). All 4 Week 15 games already render `#vs-line`, `#key-matchup`, and `#injuries`; ready for Claude's Tuesday-night ESPN-sourced spotlight copy (`2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV`, plus any edits to `2026_15_CLE_NYG`) to drop into `data/nfl/spotlights.json` and ship Wed Dec 16.
