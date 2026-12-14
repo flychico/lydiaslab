@@ -55,7 +55,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910113\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910113\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910114\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910114\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|stepups | posted | 2026-12-14 13:32 | https://x.com/Kid_lynold/status/2132543573123866997 | https://x.com/Kid_lynold/status/2132543739302154333 | evergreen; focus card; Pelicans at Lakers who steps up (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910114\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910114\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910114\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -157,6 +157,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 13:33 ET (Manager): posted nba|2026-12-14|focus|401910114|stepups https://x.com/Kid_lynold/status/2132543573123866997 with its /x-live/ PNG and first reply; 7 more focus posts scheduled through 6:25pm.
 - 2026-12-14 13:14 ET: posted nfl|2026-12-14|td|pre https://x.com/Kid_lynold/status/2132538417091313991 (NFL TD calls Dec 14, Bhayshul Tuten) with the /x-live/ website PNG and first reply https://x.com/Kid_lynold/status/2132538609068634275 (link card shows the NFL Matchups hub card, not the plain card). nba|2026-12-14|props|pre left unlogged; a hand NBA props post for 12/14 (01:22 ET) is on the profile. Engagement read for 19 posts within 72 hours.
 - 2026-12-14 12:12 ET: posted nfl|2026-12-13|td|final-1-2 https://x.com/Kid_lynold/status/2132523425742848473 (NFL TD calls Dec 13 recap, 1-2) with the /x-live/ website PNG and first reply https://x.com/Kid_lynold/status/2132523618999341314 (link card shows the NFL Matchups hub card, not the plain card). Two NBA props posts for 12/14 (01:22 ET, hand, no log row) seen on the profile. Pelicans at Kings live post 2132305185582059932 now shows "this page doesn't exist", last numbers kept. Engagement read for 18 posts within 72 hours.
 - 2026-12-14 11:18 ET: posted nba|2026-12-13|props|final-1-2 https://x.com/Kid_lynold/status/2132509481422426386 (NBA prop board Dec 13 recap, 1-2) with the /x-live/ website PNG and first reply https://x.com/Kid_lynold/status/2132509805634105808 (link card shows the NBA Matchups hub card, not the plain card). Engagement read for 17 posts within 72 hours.
