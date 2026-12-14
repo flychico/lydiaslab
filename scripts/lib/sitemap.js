@@ -25,8 +25,10 @@ const SKIP = new Set([".git", ".github", "node_modules", "data", "scripts", "css
 // HO-0037) and, in season, when their game is from an earlier year. The pages
 // themselves are unchanged and still linked from the MLB team pages.
 const MLB_GAME = /^\/mlb\/[a-z0-9-]+-prediction-odds-(\d{4})-\d{2}-\d{2}(-game-\d)?\/$/;
-// MLB team pages too while the offseason flag exists (Lynold, 2026-11-25: "MLB team pages out until March").
+// MLB team pages and individual umpire profiles stay out while the offseason flag exists (Lynold, 2026-11-25 & 2026-12-14);
+// the /umpires/ hub itself stays in the sitemap, and all 93 umpire profiles automatically return for Opening Day 2027.
 const MLB_TEAMS = /^\/mlb\/teams\/([a-z0-9-]+\/)?$/;
+const MLB_UMPIRE_PROFILES = /^\/umpires\/[a-z0-9-]+\/$/;
 // Thin JS-only shells, internal shadow views, and offseason MLB dead utility pages stay live for direct users
 // but stay out of sitemap.xml so Google's site-quality score and crawl budget focus on high-value content.
 const SITEMAP_EXCLUDE = new Set([
@@ -56,14 +58,15 @@ function evergreenIsStale(root, page, cutoff) {
 
 function leftOut(root, page) {
   if (SITEMAP_EXCLUDE.has(page)) return true;
-  if (MLB_TEAMS.test(page) && fs.existsSync(path.join(root, "data", "mlb-offseason.json"))) return true;
+  const isMlbOff = fs.existsSync(path.join(root, "data", "mlb-offseason.json"));
+  if ((MLB_TEAMS.test(page) || MLB_UMPIRE_PROFILES.test(page)) && isMlbOff) return true;
   if (EVERGREEN_MATCHUP.test(page)) {
     const cutoff = new Date(Date.parse(etToday() + "T00:00:00Z") - STALE_DAYS * 864e5).toISOString().slice(0, 10);
     if (evergreenIsStale(root, page, cutoff)) return true;
   }
   const m = MLB_GAME.exec(page);
   if (!m) return false;
-  if (fs.existsSync(path.join(root, "data", "mlb-offseason.json"))) return true;
+  if (isMlbOff) return true;
   return Number(m[1]) < new Date().getUTCFullYear();
 }
 

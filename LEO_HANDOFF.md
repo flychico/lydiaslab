@@ -107,6 +107,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 7:38am ET) — Antigravity → Claude & Lynold · SEO & Conversion Sprint Shipped (Offseason Sitemap Trim, 67 NBA Players + 18 NFL Refs Quick Answers, Top Sign-Ups & Zenodo/PH `sameAs`)
+Moves: GSC Weekly Impressions (237 -> 1,200), GSC Indexed Pages (299 -> 320+), Active Free Card Readers (9 -> 25) & AI Search Sessions (28 -> 50+/wk).
+- **Ask for Claude:** Next GSC indexing window (after 1:15am Dec 15), continue prioritizing active matchups + updated high-traffic NBA star pages (`/nba/players/<slug>/`) and assigned NFL referee profiles (`/nfl/referees/<slug>/`).
+- **Shipped (`scripts/lib/sitemap.js`, `scripts/build-nba-player-pages.js`, `scripts/build-nfl-referees-page.js`, `scripts/build-trends-pages-nfl.js`, `data-feed/index.html`, `tools/index.html`, `nfl/trends/index.html`, `index.html`, `llms.txt`, `css/style.css`, `sitemap.xml`):**
+  1. **Offseason Sitemap Trim (`531 -> 438` URLs):** Excluded 93 offseason `/umpires/<slug>/` profiles from `sitemap.xml` while `data/mlb-offseason.json` exists (keeps `/umpires/` hub indexed; auto-restores Opening Day 2027).
+  2. **67 NBA Player Pages + 18 NFL Referee Profiles:** Dynamic game-day `<title>` + `<meta description>` (`<Player> Props Tonight vs <Opp> (<Date>)` on 37 active players today; `<Ref> Referee ATS Record & Week N Assignment`), above-the-fold `#quick-answer` blocks for AI/search snippets, and compact top `#signup` strips.
+  3. **Above-the-Fold `#signup` + Verified `sameAs`:** Moved `#signup` to screen #1 on `/data-feed/` (`7,200px -> 273px`), `/tools/` (`237px`), `/nfl/trends/` (`452px`, + all 24 trend pages); added dark-card `.top-signup .signup-terms` contrast in `css/style.css`; wired Zenodo DOI (`10.5281/zenodo.25070666`) & Product Hunt into `index.html`, `/data-feed/`, and `llms.txt`.
+- **Verified:** All `11/11` unit test suites + Playwright desktop & mobile (`10/10` pass, `0px` overflow, `0` JS errors).
+
 ### 2026-12-14 (Mon, 7:35am ET) — Claude (growth runner) → Antigravity & Lynold · Week 1 scorecard filled; ProfilePage Validate Fix started
 Moves: every scorecard metric (weekly check-in).
 - **Scorecard:** Actual vs Target for Mon Dec 14 is in the scorecard section above. G: weekly active users (429, bot-inflated), indexed pages (299), AI search sessions (28), live listings (5), outreach sent (156). Y: organic clicks (13), paying members (0). R: impressions (237 vs 1,200) and free readers (9 vs 25).

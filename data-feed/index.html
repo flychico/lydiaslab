@@ -42,7 +42,7 @@
         "name": "New Dawn Horizon",
         "alternateName": ["ND Horizon", "NDHorizon"],
         "url": "https://ndhorizon.com/",
-        "sameAs": ["https://x.com/Kid_lynold", "https://github.com/flychico/lydiaslab"]
+        "sameAs": ["https://x.com/Kid_lynold", "https://github.com/flychico/lydiaslab", "https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026", "https://huggingface.co/datasets/flychico/leo-graded-predictions-2026", "https://doi.org/10.5281/zenodo.25070666", "https://www.producthunt.com/products/leo-by-new-dawn-horizon"]
       },
       "dataset": [
         {
@@ -170,6 +170,11 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
 .mem-cta-btn:hover{text-decoration:none;filter:brightness(1.05)}
 .mem-cta-sub{margin-top:12px;font-size:.78rem;color:rgba(245,240,232,.72)}
 .mem-cta-sub a{color:#E4C878;font-weight:700}
+.top-signup{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 18px;margin:0 0 18px;display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:center;box-shadow:var(--shadow-sm)}
+.top-signup .ts-k{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin:0 0 2px}
+.top-signup .ts-h{font-family:"EB Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 2px;line-height:1.15}
+.top-signup .ts-p{margin:0;font-size:.8rem;color:rgba(245,240,232,.82);line-height:1.4}
+@media(max-width:720px){.top-signup{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -180,6 +185,19 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
     <h1>Leo Open Sports Data Feed</h1>
     <p class="subtitle">Free, automatically updated CSV and JSON feeds of Leo&rsquo;s independent NFL, NBA, and MLB win probabilities, team power ratings, officiating ATS/O-U trend summaries, and publicly graded results. Built for rating aggregators, prediction trackers, journalists, and researchers.</p>
   </header>
+
+  <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free Daily Card">
+    <div>
+      <div class="ts-k">Free Daily Email &middot; Frozen Before Games Start</div>
+      <div class="ts-h">Get tomorrow&rsquo;s frozen NFL &amp; NBA card + feed alerts free</div>
+      <p class="ts-p">Official calls, win probabilities, and prop baselines delivered before tip or kickoff. Every result graded in public.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. The next free card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="hidden" name="bot-field">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
+      <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer;white-space:nowrap">Send Free Card</button>
+    </form>
+  </section>
 
   <section class="df-kpis" aria-label="Open feed highlights">
     <div class="df-kpi navy">

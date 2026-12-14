@@ -138,7 +138,7 @@ ${nav}
       <ul class="tr-up">${upHtml}</ul>
       <p class="tr-warn"><a href="/nfl/previews/">See Leo&rsquo;s own calls for these games &rarr;</a></p>
     </section>
-    <section class="tr-signup" data-leo-top-signup aria-label="Free Leo card by email">
+    <section class="tr-signup" id="signup" data-leo-top-signup aria-label="Free Leo card by email">
       <p><strong>Trends tell you what happened.</strong> Leo&rsquo;s free card tells you what its model thinks happens next, before every game, graded in public.</p>
       <form class="lydia-signup-form" data-list="free-preview" data-thanks="You are on the list.">
         <input type="email" name="email" required placeholder="you@email.com" aria-label="Email">

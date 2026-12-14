@@ -326,9 +326,16 @@ nav a.navlink-cta.active { background: #E8D49A; color: #1A2535; box-shadow: none
 .tl-cta .signup-terms,
 .leo-conv .signup-terms,
 .nba-signup .signup-terms,
+.top-signup .signup-terms,
+.pl-lead .signup-terms,
 aside[aria-label*="Morning Edge"] .signup-terms,
 section[aria-label*="Morning Edge"] .signup-terms {
   color: rgba(245, 240, 232, .74) !important;
+}
+.top-signup .signup-terms,
+.pl-lead .signup-terms {
+  grid-column: 1 / -1;
+  margin-top: 0 !important;
 }
 #free-card .signup-terms a,
 .hm-lead .signup-terms a,
@@ -336,6 +343,8 @@ section[aria-label*="Morning Edge"] .signup-terms {
 .tl-cta .signup-terms a,
 .leo-conv .signup-terms a,
 .nba-signup .signup-terms a,
+.top-signup .signup-terms a,
+.pl-lead .signup-terms a,
 aside[aria-label*="Morning Edge"] .signup-terms a,
 section[aria-label*="Morning Edge"] .signup-terms a {
   color: #E4C878 !important;

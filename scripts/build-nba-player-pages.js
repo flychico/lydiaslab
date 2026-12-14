@@ -197,13 +197,21 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     ? `${player.name} has scored ${headlinePts.threshold}+ points in ${headlinePts.sHit} of ${headlinePts.total} games (${Math.round(headlinePts.sPct * 100)}%) this season, and ${headlinePts.l5Hit} of the last ${headlinePts.l5N} games.`
     : `${player.name} is averaging ${player.ppg} points per game across ${player.gp} games this season.`;
 
-  // Today's prop projection section
+  // Today's prop projection section + direct answer for search & AI
   let todayHtml = "";
   let todayFaqAnswer = "";
+  let quickAnswerHtml = "";
+  let title = `${player.name} NBA Player Props & Projections (${player.team}): Points, Rebounds & Assists | Leo`;
+  let desc = `${player.name} (${fullTeam}) NBA player prop projections (${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG), scoring floor hit rates, and 10-game log on Leo.`;
+  let heroEyebrow = `${fullTeam} &middot; NBA Player Prop Profile &middot; Through ${niceDate(dataThrough)}`;
+  let heroH1 = `${player.name} Player Props &amp; Projections`;
+
   if (propEntry && propEntry.markets) {
     const oppAbbr = propEntry.opp || "";
     const oppName = teamNames[oppAbbr] || URLS.nick(oppAbbr) || oppAbbr;
+    const oppNick = URLS.nick(oppAbbr) || oppAbbr;
     const locWord = propEntry.home ? "vs" : "@";
+    const locTitle = propEntry.home ? "vs" : "at";
     const matchupHref = todayGame && todayGame.url && fs.existsSync(path.join(ROOT, todayGame.url.replace(/^\/|\/$/g, ""), "index.html"))
       ? todayGame.url : "/nba/previews/";
     const b2bTag = propEntry.b2b
@@ -256,7 +264,39 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const ptsM = propEntry.markets.pts || {};
     const rebM = propEntry.markets.reb || {};
     const astM = propEntry.markets.ast || {};
-    todayFaqAnswer = `For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsM.proj != null ? ptsM.proj.toFixed(1) : player.ppg} points, ${rebM.proj != null ? rebM.proj.toFixed(1) : player.rpg} rebounds, and ${astM.proj != null ? astM.proj.toFixed(1) : player.apg} assists in ${propEntry.minutes != null ? propEntry.minutes.toFixed(1) : player.mpg} projected minutes. Leo computes projections independently without sportsbook lines as inputs.`;
+    const ptsP = ptsM.proj != null ? ptsM.proj.toFixed(1) : String(player.ppg);
+    const rebP = rebM.proj != null ? rebM.proj.toFixed(1) : String(player.rpg);
+    const astP = astM.proj != null ? astM.proj.toFixed(1) : String(player.apg);
+    const minP = propEntry.minutes != null ? propEntry.minutes.toFixed(1) : String(player.mpg);
+
+    const lineComparisons = [];
+    for (const [k, nm] of [["pts", "points"], ["reb", "rebounds"], ["ast", "assists"]]) {
+      const m = propEntry.markets[k];
+      if (m && m.line != null && m.proj != null) {
+        const diff = m.proj - m.line;
+        const lean = diff > 0.3 ? "Over lean" : diff < -0.3 ? "Under lean" : "near the line";
+        lineComparisons.push(`${nm} line ${m.line.toFixed(1)} (Leo ${m.proj.toFixed(1)}, ${lean})`);
+      }
+    }
+    const lineSentence = lineComparisons.length
+      ? ` Against posted market lines: ${lineComparisons.join("; ")}.`
+      : ` Market prop lines update automatically as soon as they post.`;
+    const callSentence = officialCalls.length
+      ? ` Official Call active today: ${officialCalls.map(c => `${String(c.side || "").toUpperCase()} ${c.line} ${String(c.market || "").toUpperCase()} (${fmtAm(c.price)})`).join(", ")}.`
+      : ` Projections are model leans only unless badged Official Call.`;
+
+    title = `${player.name} Props Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)}): Points, Rebounds & Assists | Leo`;
+    desc = `Leo projects ${player.name} for ${ptsP} PTS, ${rebP} REB, and ${astP} AST ${locTitle} ${oppName} on ${longDate(todayDate)}.${lineComparisons.length ? ` ${lineComparisons[0]}.` : ""} Hit rates and 10-game log.`;
+    heroEyebrow = `${fullTeam} ${locWord} ${oppAbbr} &middot; ${longDate(todayDate)} &middot; Live Prop Projections`;
+    heroH1 = `${player.name} Props Tonight ${locTitle} ${esc(oppNick)}`;
+
+    todayFaqAnswer = `For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo computes every projection independently with zero sportsbook lines as inputs.`;
+
+    quickAnswerHtml = `
+      <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's props">
+        <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(player.team)} ${locWord} ${esc(oppAbbr)})</div>
+        <p class="qa-p">Leo projects <strong>${esc(player.name)}</strong> for <strong>${esc(ptsP)} points, ${esc(rebP)} rebounds, and ${esc(astP)} assists</strong> in ${esc(minP)} projected minutes ${locTitle} the ${esc(oppName)}.${esc(lineSentence)}${esc(callSentence)}</p>
+      </section>`;
 
     todayHtml = `
       <section class="panel" aria-label="Today's Leo Prop Projections">
@@ -266,7 +306,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
             <h2 style="margin:0">${esc(player.name)} Projections ${locWord} ${esc(oppName)}</h2>
           </div>
           <div class="chips">
-            <span class="pill">Proj MIN: ${propEntry.minutes != null ? propEntry.minutes.toFixed(1) : player.mpg}</span>
+            <span class="pill">Proj MIN: ${esc(minP)}</span>
             ${b2bTag}
             ${statusTag}
           </div>
@@ -300,6 +340,11 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       ? `Next scheduled game: <strong>${esc(player.team)} ${ng.home ? "vs" : "@"} ${esc(teamNames[ng.opp] || ng.opp)}</strong> on <strong>${esc(longDate(ng.date))}</strong>. Live prop projections publish automatically each morning on game day.`
       : `Live prop projections publish automatically each morning when the ${esc(fullTeam)} are on the NBA slate.`;
     todayFaqAnswer = `When the ${fullTeam} are on the slate, Leo publishes pre-tip projections for ${player.name} across points, rebounds, assists, and PRA. Season baseline: ${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG (${player.pra} PRA) in ${player.mpg} MPG.${ng ? ` Next scheduled game is ${longDate(ng.date)} ${ng.home ? "vs" : "@"} ${teamNames[ng.opp] || ng.opp}.` : ""}`;
+    quickAnswerHtml = `
+      <section class="qa-box" id="quick-answer" aria-label="Season prop baseline">
+        <div class="qa-k">Quick Answer &middot; 2026-27 Season Baseline</div>
+        <p class="qa-p"><strong>${esc(player.name)}</strong> (${esc(fullTeam)}) averages <strong>${player.ppg} PPG, ${player.rpg} RPG, and ${player.apg} APG</strong> (${player.pra} PRA) in ${player.mpg} MPG across ${player.gp} games (${player.last5} PPG over his last 5). ${nextLine}</p>
+      </section>`;
     todayHtml = `
       <section class="panel" aria-label="Next Game and Season Baseline">
         <p class="eyebrow" style="margin:0 0 3px">Off-Day Baseline &middot; Auto-Updates Daily</p>
@@ -337,12 +382,12 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
 
   const faqItems = [
     {
-      q: `What are ${player.name}'s NBA season averages for points, rebounds, and assists?`,
-      a: `Through ${dataThrough}, ${player.name} (${fullTeam}) is averaging ${player.ppg} points, ${player.rpg} rebounds, and ${player.apg} assists (${player.pra} PRA) in ${player.mpg} minutes per game across ${player.gp} games, with a season high of ${player.high} points and a ${player.last5} PPG average over the last five games.`
-    },
-    {
       q: `What are Leo's ${player.name} player prop projections for today?`,
       a: todayFaqAnswer
+    },
+    {
+      q: `What are ${player.name}'s NBA season averages for points, rebounds, and assists?`,
+      a: `Through ${dataThrough}, ${player.name} (${fullTeam}) is averaging ${player.ppg} points, ${player.rpg} rebounds, and ${player.apg} assists (${player.pra} PRA) in ${player.mpg} minutes per game across ${player.gp} games, with a season high of ${player.high} points and a ${player.last5} PPG average over the last five games.`
     },
     {
       q: `How often has ${player.name} hit key scoring prop floors this season?`,
@@ -394,9 +439,6 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     ...teammates.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(t.team)} &middot; ${t.ppg} PPG</span></a>`),
     ...topPeers.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(t.team)} &middot; ${t.ppg} PPG</span></a>`)
   ].join("");
-
-  const title = `${player.name} Player Props, Projections & Game Log (${player.team}) | Leo`;
-  const desc = `${player.name} (${fullTeam}) NBA player prop projections for points, rebounds, assists, and PRA. Season averages (${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG), hit rates, and 10-game log.`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -469,8 +511,15 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
 .faq-item h3{margin:0 0 5px;font-size:1.02rem}
 .faq-item p{margin:0;font-size:.9rem;line-height:1.55}
 .pl-lead{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:18px 0 8px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center}
+.qa-box{background:#FFFDF8;border:1px solid #E5DEC9;border-left:4px solid #C9A84C;border-radius:12px;padding:14px 18px;margin:0 0 16px;box-shadow:var(--shadow-sm)}
+.qa-k{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6B1E;margin:0 0 4px}
+.qa-p{margin:0;font-size:.93rem;line-height:1.55;color:#1A2535}
+.top-signup{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 18px;margin:0 0 18px;display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:center;box-shadow:var(--shadow-sm)}
+.top-signup .ts-k{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin:0 0 2px}
+.top-signup .ts-h{font-family:'EB Garamond',Georgia,serif;font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 2px;line-height:1.15}
+.top-signup .ts-p{margin:0;font-size:.8rem;color:rgba(245,240,232,.82);line-height:1.4}
 @media (max-width:860px){.pl-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rate-grid{grid-template-columns:1fr}}
-@media (max-width:720px){.pl-lead{grid-template-columns:1fr}}
+@media (max-width:720px){.pl-lead,.top-signup{grid-template-columns:1fr}}
 @media (max-width:520px){.pl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-hero{padding:16px}.panel{padding:16px}}
 </style>
 </head>
@@ -488,8 +537,8 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
     <div class="pl-hero-left">
       <img class="pl-logo" src="${esc(teamLogo(player.team))}" alt="${esc(fullTeam)} logo" width="56" height="56" onerror="this.style.visibility='hidden'">
       <div>
-        <p class="eyebrow" style="margin:0">${esc(fullTeam)} &middot; NBA Player Prop Profile &middot; Through ${esc(niceDate(dataThrough))}</p>
-        <h1>${esc(player.name)} Player Props &amp; Projections</h1>
+        <p class="eyebrow" style="margin:0">${heroEyebrow}</p>
+        <h1>${heroH1}</h1>
         <p class="subtitle" style="margin:0">${player.ppg} PPG &middot; ${player.rpg} RPG &middot; ${player.apg} APG &middot; ${player.pra} PRA across ${player.gp} games (${player.mpg} MPG).</p>
       </div>
     </div>
@@ -497,6 +546,23 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
       <a class="btn" href="/nba/tools/player-props/">All NBA Props &rarr;</a>
       <a class="btn secondary" href="${esc(tUrl)}">${esc(player.team)} Team Page</a>
     </div>
+  </section>
+
+  ${quickAnswerHtml}
+
+  ${todayHtml}
+
+  <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free NBA Card">
+    <div>
+      <div class="ts-k">Free Daily NBA Card &middot; Before Tipoff</div>
+      <div class="ts-h">Get tonight&rsquo;s official NBA prop calls by email</div>
+      <p class="ts-p">Frozen before tip, graded in public with every miss kept. Zero spam.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. Tonight&#39;s NBA card arrives before tip." style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="hidden" name="bot-field">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
+      <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer;white-space:nowrap">Send Free Card</button>
+    </form>
   </section>
 
   <section class="pl-kpis" aria-label="Season Averages">
@@ -507,8 +573,6 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
     <div class="pl-kpi"><div class="lbl">Last 5 PPG</div><div class="val">${player.last5}</div><div class="sub">${esc(l5Trend)}</div></div>
     <div class="pl-kpi"><div class="lbl">Season High</div><div class="val">${player.high}</div><div class="sub">${player.mpg} MPG avg</div></div>
   </section>
-
-  ${todayHtml}
 
   <div class="rate-grid">
     <section class="panel" style="margin:0">

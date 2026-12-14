@@ -173,6 +173,14 @@ table.ref-tbl th.sortable:hover{color:var(--accent2);}
 table.ref-tbl th.num,table.ref-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
 table.ref-tbl tbody tr:hover{background:#F8F4EC;}
 table.ref-tbl tbody tr:last-child td{border-bottom:0;}
+.qa-box{background:#FFFDF8;border:1px solid #E5DEC9;border-left:4px solid #C9A84C;border-radius:12px;padding:14px 18px;margin:0 0 16px;box-shadow:var(--shadow-sm);}
+.qa-k{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6B1E;margin:0 0 4px;}
+.qa-p{margin:0;font-size:.93rem;line-height:1.55;color:#1A2535;}
+.top-signup{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 18px;margin:0 0 18px;display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:center;box-shadow:var(--shadow-sm);}
+.top-signup .ts-k{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin:0 0 2px;}
+.top-signup .ts-h{font-family:"EB Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 2px;line-height:1.15;}
+.top-signup .ts-p{margin:0;font-size:.8rem;color:rgba(245,240,232,.82);line-height:1.4;}
+@media(max-width:720px){.top-signup{grid-template-columns:1fr;}}
 .mbar{width:54px;height:5px;background:var(--bg-elev);border-radius:999px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px;}
 .mbar-f{height:100%;border-radius:999px;}
 .pos{color:var(--good);font-weight:700;}
@@ -728,14 +736,18 @@ renderNav("/nfl/referees/"); renderFooter();
     const assigned = assignedGames.find(g => g.referee === r.name) || null;
     const r4 = r.rolling4y || {};
     const roadAtsPct = r.homeAtsPct != null ? 1 - r.homeAtsPct : null;
-    const pTitle = `${r.name} NFL Referee ATS Record, Home ML & O/U Trends (2023 to 2026) | Leo`;
-    const pDesc = `${r.name} NFL head referee betting trends since 2023: Home ATS ${r.homeAts} (${pct1(r.homeAtsPct)}), Home ML ${r.homeMl} (${pct1(r.homeMlPct)}), Over/Under ${r.ou} (${pct1(r.overPct)} Overs) across ${r.n} games.${assigned ? ` Assigned to Week ${week} ${TEAMS.nick(assigned.away)} at ${TEAMS.nick(assigned.home)}.` : ""}`;
+    const pTitle = assigned && week
+      ? `${r.name} Referee ATS Record & Week ${week} Assignment (${TEAMS.nick(assigned.away)} at ${TEAMS.nick(assigned.home)}) | Leo`
+      : `${r.name} NFL Referee ATS, Home ML & Over/Under Record (2023 to 2026) | Leo`;
+    const pDesc = `${r.name} NFL referee ATS record since 2023: Home ATS ${r.homeAts} (${pct1(r.homeAtsPct)}), Home ML ${r.homeMl} (${pct1(r.homeMlPct)}), Over/Under ${r.ou} (${pct1(r.overPct)} Overs) across ${r.n} games.${assigned ? ` Assigned to Week ${week} ${TEAMS.nick(assigned.away)} at ${TEAMS.nick(assigned.home)}.` : ""}`;
     const pUrl = r.href;
+    const plainSide = r.lean === "home_ats" ? "Ref favors Home team" : r.lean === "road_ats" ? "Ref favors Away team" : "Neutral crew";
     const leanText = r.lean === "home_ats"
       ? `Ref favors Home team: ${r.name} qualifies under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts}, ${pct1(r4.home_ats_pct ?? r.homeAtsPct)} across ${r4.n || r.n} games).`
       : r.lean === "road_ats"
         ? `Ref favors Away team: ${r.name} qualifies under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts} home ATS, ${pct1(roadAtsPct)} road cover rate across ${r4.n || r.n} games).`
         : `${r.name} currently grades as Neutral under Leo's rolling 4-season true-home ATS filter (${r4.home_ats || r.homeAts}, ${pct1(r4.home_ats_pct ?? r.homeAtsPct)} across ${r4.n || r.n} games), meaning Leo applies no referee adjustment.`;
+    const quickAnswerText = `${plainSide}. Across ${r.n} NFL games since 2023, home teams are ${r.homeAts} (${pct1(r.homeAtsPct)}) ATS and ${r.homeMl} (${pct1(r.homeMlPct)}) straight up under ${r.name}, while totals have gone ${r.ou} (${pct1(r.overPct)} Overs).${assigned ? ` Week ${week} assignment: ${TEAMS.nick(assigned.away)} at ${TEAMS.nick(assigned.home)} (${assigned.date}).` : ""}`;
 
     const seasonRows = Object.entries(r.bySeason)
       .sort((a, b) => Number(b[0]) - Number(a[0]))
@@ -791,7 +803,7 @@ renderNav("/nfl/referees/"); renderFooter();
           <div>
             <div class="spot-k" style="color:#E4C878">Active Week ${week} Assignment</div>
             <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;color:#fff;margin:2px 0 4px">${esc(TEAMS.full(assigned.away))} at ${esc(TEAMS.full(assigned.home))}</div>
-            <div style="font-size:.84rem;color:rgba(245,240,232,.82)">${esc(assigned.date)} &middot; ${r.lean === "home_ats" ? `Home lean (${TEAMS.nick(assigned.home)})` : r.lean === "road_ats" ? `Road lean (${TEAMS.nick(assigned.away)})` : "Neutral referee profile"}</div>
+            <div style="font-size:.84rem;color:rgba(245,240,232,.82)">${esc(assigned.date)} &middot; ${r.lean === "home_ats" ? `Ref favors Home team (${TEAMS.nick(assigned.home)})` : r.lean === "road_ats" ? `Ref favors Away team (${TEAMS.nick(assigned.away)})` : "Neutral referee profile"}</div>
           </div>
           <a href="${esc(pairHref(assigned.away, assigned.home))}" style="background:#C9A84C;color:#141D29;padding:10px 16px;border-radius:10px;font-weight:900;font-size:.86rem;text-decoration:none;white-space:nowrap">View Matchup &amp; Odds &rarr;</a>
         </div>`
@@ -811,9 +823,9 @@ renderNav("/nfl/referees/"); renderFooter();
         {
           "@type": "FAQPage",
           mainEntity: [
+            { "@type": "Question", name: `Does ${r.name} favor home or road teams ATS?`, acceptedAnswer: { "@type": "Answer", text: leanText } },
             { "@type": "Question", name: `What is ${r.name}'s NFL Home ATS record since 2023?`, acceptedAnswer: { "@type": "Answer", text: `In ${r.n} NFL games officiated by ${r.name} since 2023, home teams are ${r.homeAts} (${pct1(r.homeAtsPct)}) against the spread (${uFmt(r.homeAtsU)}) and ${r.homeMl} (${pct1(r.homeMlPct)}) straight up on the moneyline.` } },
-            { "@type": "Question", name: `What is ${r.name}'s Over/Under record since 2023?`, acceptedAnswer: { "@type": "Answer", text: `Games officiated by ${r.name} since 2023 have gone ${r.ou} to the Over/Under (${pct1(r.overPct)} Overs across ${r.n} games).` } },
-            { "@type": "Question", name: `Does ${r.name} favor home or road teams ATS?`, acceptedAnswer: { "@type": "Answer", text: leanText } }
+            { "@type": "Question", name: `What is ${r.name}'s Over/Under record since 2023?`, acceptedAnswer: { "@type": "Answer", text: `Games officiated by ${r.name} since 2023 have gone ${r.ou} to the Over/Under (${pct1(r.overPct)} Overs across ${r.n} games).` } }
           ]
         }
       ]
@@ -842,12 +854,30 @@ ${GA_HEAD}
 <main class="ref-shell">
   <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/nfl/referees/">NFL Referees</a> &rsaquo; ${esc(r.name)}</div>
   <header class="ref-hero">
-    <p class="eyebrow">NFL Head Official Profile &middot; 2023 to 2026 Regular Season</p>
+    <p class="eyebrow">NFL Head Official Profile &middot; 2023 to 2026 Regular Season${assigned && week ? ` &middot; Week ${week} Assigned` : ""}</p>
     <h1>${esc(r.name)} ${leanBadge(r.lean)} ${ouBadge(r.ouLean)}</h1>
     <p class="subtitle">Historical against-the-spread (ATS), moneyline, and Over/Under betting profile for NFL referee ${esc(r.name)} across ${r.n} regular-season games since 2023 (4-season rolling true-home filter: ${esc(r4.home_ats || r.homeAts)}, ${r4.n || r.n} games).</p>
   </header>
 
+  <section class="qa-box" id="quick-answer" aria-label="Quick answer for ${esc(r.name)}">
+    <div class="qa-k">Quick Answer &middot; Does ${esc(r.name)} Favor Home or Away Teams?</div>
+    <p class="qa-p">${esc(quickAnswerText)}</p>
+  </section>
+
   ${assignBanner}
+
+  <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free Weekly NFL Card">
+    <div>
+      <div class="ts-k">Free Weekly NFL Card &middot; Opposing Referees Filtered Out</div>
+      <div class="ts-h">Get Leo&rsquo;s official NFL calls before kickoff</div>
+      <p class="ts-p">Spread, moneyline, Anytime TD, and WR Rec Yards calls frozen pre-kickoff and graded in public.</p>
+    </div>
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. The next NFL card arrives before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="hidden" name="bot-field">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
+      <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer;white-space:nowrap">Send Free Card</button>
+    </form>
+  </section>
 
   <section class="spot-grid" aria-label="${esc(r.name)} summary metrics">
     <article class="spot-card navy">
