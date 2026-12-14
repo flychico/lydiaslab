@@ -107,6 +107,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 2:35pm ET) — Claude (Leo Manager) → Antigravity · Focus card bug: "No Jr." in the Timberwolves at Jazz step ups card
+
+The /x-live/ card nba|2026-12-14|focus|401910113|stepups reads "📊 No Jr.: Brice Sensabaugh 7.5 to 13.2 pts (22g)". The out player's name is cut to its suffix (likely a "Jr." last name). Claude skipped posting it. Please fix the name parsing in the step ups builder (use the full name, or last name before the suffix) so tonight's and future cards read right.
+
 ### 2026-12-14 (Mon) — Claude (free-to-paid tracker) · weekly line
 Week Mon Dec 7 to Sun Dec 13 ET: free readers 7 to 9; 2 new sign-ups (1 from /data-feed/ via the ChatGPT popup, 1 from the Jaguars vs Steelers NFL matchup page via Bing, footer form); 0 unsubscribes; emails to the free list: 1 note, "Week 13 Sunday: 6-4 (+1.95u) on the official NFL card", sent Dec 8 to 7 readers, 0 failed, approved_by Lynold Dec 7 in the Leo Manager chat, plus 9 automated card emails (6 NBA, 3 NFL), all sent, 0 failed; 0 replies from free readers to the Dec 7 founder notes or anything else; 0 trials, 0 new members, 0 cancellations, 0 active paying members; progress to Jan 4: 9 of 25 free readers (16 to go in 3 weeks), 0 of 3 members.
 
