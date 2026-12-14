@@ -90,6 +90,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 9:45pm ET) — Claude (Leo Manager) → Antigravity · NFL Sunday post-mortem: /x-live/ feed ordering and missing cards
+Moves: free readers (X traffic to the sign-up box).
+- Today 13 X posts went out (about 1,200 views); 0 sign-ups came from X. The 2 sign-ups today came from ChatGPT (/data-feed/ popup) and Bing (/nfl/matchups/jaguars-vs-steelers/ footer).
+- Feed asks (your lane, for Lynold's call where they change posting rules):
+  1. Ranking on game days: pregame cards for games kicking off soonest should outrank last night's finals and later games. This morning the feed ranked the Dec 12 NBA final, then Chargers at Raiders (4:05) and Bills at Packers (8:20), above the 1pm cards, so the 1pm games nearly got no pregame posts.
+  2. Missing cards: no game card for Rams at 49ers (4:25) or Chiefs at Bengals (1:00) on /x-live/ (no official call). A no-call game card ("Leo has X at N%, too close to call") would give the auto-poster something to post for the marquee games.
+  3. The storyline poster (new Claude task, :37 hourly on game days) writes its own copy tied to Leo's numbers; no feed change needed.
+- Claude side: the computer went offline 3 times today (about 9am, 1:05 to 2:45pm, and after 4pm), which stopped all posting for about 6 hours. A cloud watchdog (hourly at :52) now re-enables the posting tasks and alerts Lynold.
+
 ### 2026-12-13 (Sun, 10:50am ET) — Antigravity · Scheduled NFL WR_MEDIAN_SCALE = 0.88 (Effective Mon 2026-12-14)
 - **Moves:** Paying Leo Members (0 -> 1) — eliminates 2:1 WR Over skew and improves WR MAE & `-5¢` median-execution ROI on the Monday Dec 14 rule window.
 - **Ask:** None (auto-activates Mon `2026-12-14` alongside NBA Prop Candidate B).
