@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-14 (Mon) Daily Debrief — Monday, December 14, 2026
+- Regime chop: SPX 6,984.58 (−1.15%) under its 200-day 7,374.58, VIX 24.61; S&P 14/30 direction down (no new calls). A second push over the rally's 61.8% (7,091) failed and the close is under the 78.6% (6,999.22); next floor 6,883–6,900 (Nov 20 low and the Mar–Oct run's 61.8%).
+- Desk ideas in the entry zone (entered at the close): NVDA Jan 15 $120 P (out over $132.89, target $109.43) and XOM Jan 15 $150 P (out over $154.75, target $145.30).
+- GOOGL Jan 15 $255 P closed: its out line ($269.72) was crossed on the first 15-minute candle; the paper exit at the closing mid shows +$40.
+- New desk idea: BA Jan 15 $150 P (level failure put; trigger a 15-minute close under $150.06, out over $154.20, target $131.91). AMZN Jan 15 $240 P still waiting (under $250.60; out line moved to $256.49).
+- Docs changed: play-scorecard, desk-rules (GOOGL post-mortem, Edge Registry to 22 closed), themes (Oracle results, banks, BA), fib-curriculum (BA 1.0 lesson). No rule changes.
+- Market Desk page: https://ndhorizon.com/research/2026-12-14-daily-debrief/
+
 ### 2026-12-13 (Sun) Week Ahead — Week of Dec 14, 2026
 - Regime chop: SPX 7,066.17 under its 200-day 7,374.05, VIX 23.25; S&P 14/30 direction down (no new calls). Ceiling 7,091–7,125 (the rally's 61.8% and the Dec 11 high); floor 6,999–7,029 (78.6% and the Dec 11 low); Nov 20 low 6,882.66 below.
 - Desk ideas: new XOM Jan 15 $150 P (level failure put; trigger a 15-minute close under $151.14, out over $154.75, target $145.30). Still waiting: AMZN Jan 15 $240 P (under $250.60) and NVDA Jan 15 $120 P (under $125.08). GOOGL Jan 15 $255 P in the entry zone (out over $269.72, flagged as a stop inside normal noise).
