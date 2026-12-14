@@ -868,7 +868,7 @@ renderNav("/"); renderFooter();
             badge: badgeTxt,
             tone: favHome ? "good" : "warn",
             tweetLine: g.away + " at " + g.home + " (" + g.referee + "): " + badgeTxt + " (" + covPct + "% ATS, " + r4.n + "g)",
-            shortTweetLine: g.away + "@" + g.home + " " + g.referee.split(" ").pop() + ": " + badgeTxt + " (" + covPct + "%)"
+            shortTweetLine: g.away + "@" + g.home + " " + String(g.referee || "").replace(/\s+(jr\.?|sr\.?|ii|iii|iv|v)$/i, "").trim().split(/\s+/).pop() + ": " + badgeTxt + " (" + covPct + "%)"
           };
         });
         evergreenItems.push({

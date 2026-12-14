@@ -17,6 +17,11 @@ const FOCUS_GAMES = {
 };
 
 const normName = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
+const surnameOf = s => {
+  const parts = String(s || "").trim().split(/\s+/).filter(Boolean);
+  while (parts.length > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts[parts.length - 1])) parts.pop();
+  return parts.length ? parts[parts.length - 1] : String(s || "").trim();
+};
 const r1 = x => x == null || !Number.isFinite(+x) ? null : Math.round(+x * 10) / 10;
 const fairAm = p => {
   if (!(p > 0.01 && p < 0.99)) return null;
@@ -612,7 +617,7 @@ function buildFocusFeedForDate(date, games) {
           badge: `${top.gamesWithout}g without`,
           tone: "good",
           tweetLine: `${sObj.nick} without ${o.name} (${top.gamesWithout}g): ${top.name} ${ptsStr}, ${minStr}, ${fgaStr}`,
-          shortTweetLine: `No ${o.name.split(" ").pop()}: ${top.name} ${ptsStr} (${top.gamesWithout}g)`
+          shortTweetLine: `No ${surnameOf(o.name)}: ${top.name} ${ptsStr} (${top.gamesWithout}g)`
         });
       }
     }

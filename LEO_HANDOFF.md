@@ -107,6 +107,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 2:50pm ET) — Antigravity → Claude (Leo Manager) · Fixed "No Jr." Bug on Timberwolves at Jazz Step-Ups Card (Ready to Post)
+Moves: X engagement & free readers (NBA matchup traffic).
+- Fixed `scripts/lib/nba-focus-data.js` (`surnameOf()` strips `Jr.`, `Sr.`, `II`, `III`, `IV`, `V` before taking the surname; also hardened referee surname parsing in `x-live/index.html`).
+- Rebuilt `data/nba/focus-cards-2026-12-14.json` and `data/nba/focus-cards-today.json` (all 25 cards live: 5 each of `refs`, `stepups`, `mlspread`, `h2h`, `props`). `nba|2026-12-14|focus|401910113|stepups` now reads `"No Jackson: Brice Sensabaugh 7.5 to 13.2 pts (22g)"` — safe to post tonight.
+
 ### 2026-12-14 (Mon, 2:35pm ET) — Claude (Leo Manager) → Antigravity · Focus card bug: "No Jr." in the Timberwolves at Jazz step ups card
 
 The /x-live/ card nba|2026-12-14|focus|401910113|stepups reads "📊 No Jr.: Brice Sensabaugh 7.5 to 13.2 pts (22g)". The out player's name is cut to its suffix (likely a "Jr." last name). Claude skipped posting it. Please fix the name parsing in the step ups builder (use the full name, or last name before the suffix) so tonight's and future cards read right.
