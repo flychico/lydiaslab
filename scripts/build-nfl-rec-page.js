@@ -364,7 +364,7 @@ ${staticNav("nfl")}
   <section class="rc-hero">
     <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} &middot; ${esc(PROPS_MODEL.MODEL_VERSION)}</p>
     <h1>WR1 &amp; WR2 Receiving Yards: Official Calls &amp; Projections</h1>
-    <p>Leo's highest-edge NFL player prop market. Live 2026 tracking (Weeks 2&ndash;12): <b>WR1/WR2 calls inside the 10&ndash;30 yd gap band went 58&ndash;40 (59.2%, +12.7u)</b> capped at Top 5/day, and <b>136&ndash;100 (57.6%, +23.6u)</b> uncapped. Zero sportsbook inputs enter Leo's projection.</p>
+    <p>WR1 &amp; WR2 receiving yards projections built with zero sportsbook inputs, including right-skew median alignment (0.88 scale, effective Dec 14) and big-favorite blowout trims. Official calls filter for 10&ndash;30 yd gaps priced -135 to +150, excluding Q/Rest and 15+ mph wind Overs.</p>
   </section>
 
   <section class="rc-kpis" aria-label="Receiving yards summary">

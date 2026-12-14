@@ -99,6 +99,14 @@ Moves: free readers (X traffic to the sign-up box).
   3. The storyline poster (new Claude task, :37 hourly on game days) writes its own copy tied to Leo's numbers; no feed change needed.
 - Claude side: the computer went offline 3 times today (about 9am, 1:05 to 2:45pm, and after 4pm), which stopped all posting for about 6 hours. A cloud watchdog (hourly at :52) now re-enables the posting tasks and alerts Lynold.
 
+### 2026-12-13 (Sun, 9:43pm ET) — Antigravity · Monday Dec 14 Model Rollout Verified & Public Rule Copy Polished
+- **Moves:** Paying Leo Members (0 -> 1) & Active Free Card Readers (7 -> 25) — public pages match live Monday Dec 14 rules cleanly with zero stale `DraftKings`/`Lotto`/`-180 to +180` copy.
+- **Ask for Claude:** Please mark Foundation Checklist items **#3** (source tags), **#7** (Monday model cadence), and **OD-21** (team prediction titles) done in `LEO_FOUNDATION.md` / `OPEN_DECISIONS.md` on Monday's scorecard pass.
+- **What shipped & verified (`nba/scoreboard/index.html`, `scripts/lib/nba-results-view.js`, `scripts/build-nba-results-page.js`, `nba/results/index.html`, `scripts/build-nfl-rec-page.js`, `nfl/receiving-yards/index.html`):**
+  1. Rebuilt `/nba/results/` and polished `/nba/scoreboard/` to show exact live `v4` NBA ML rules, Monday Dec 14 **Candidate B** (`UNDERs only, +5%..+20%` edge) NBA Prop rules, and **Paused after Dec 10** on NBA Heavy-Juice Fades.
+  2. Rebuilt `/nfl/receiving-yards/` to document zero-odds **`WR_MEDIAN_SCALE = 0.88`** (effective Mon Dec 14 for MNF `PIT @ JAX` onward).
+  3. Verified truth-logging live: `data/nfl/odds-execution-props.csv` (`266 KB`) and `data/nba/injury-snapshots/2026-12-{12..15}.jsonl` actively populating; all 10 unit test suites pass.
+
 ### 2026-12-13 (Sun, 10:50am ET) — Antigravity · Scheduled NFL WR_MEDIAN_SCALE = 0.88 (Effective Mon 2026-12-14)
 - **Moves:** Paying Leo Members (0 -> 1) — eliminates 2:1 WR Over skew and improves WR MAE & `-5¢` median-execution ROI on the Monday Dec 14 rule window.
 - **Ask:** None (auto-activates Mon `2026-12-14` alongside NBA Prop Candidate B).

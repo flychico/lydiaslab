@@ -12,11 +12,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NBA Predictions Tonight: Win Chances, Spreads and Graded Results | Leo</title>
-<meta name="description" content="Tonight&#39;s full NBA slate with Leo&#39;s win chances and spreads beside the DraftKings line, and every earlier result graded in public.">
+<meta name="description" content="Tonight&#39;s full NBA slate with Leo&#39;s win chances and spreads beside the market line, and every earlier result graded in public.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="NBA Predictions Tonight: Win Chances, Spreads and Graded Results | Leo">
-<meta property="og:description" content="Tonight&#39;s full NBA slate with Leo&#39;s win chances and spreads beside the DraftKings line, and every earlier result graded in public.">
+<meta property="og:description" content="Tonight&#39;s full NBA slate with Leo&#39;s win chances and spreads beside the market line, and every earlier result graded in public.">
 <meta property="og:url" content="https://ndhorizon.com/nba/scoreboard/">
 <meta property="og:image" content="https://ndhorizon.com/img/share/nba-night-2026-12-13.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ndhorizon.com/img/share/nba-night-2026-12-13.png">
@@ -57,7 +57,7 @@
 <section class="score-hero">
     <p class="eyebrow">Every game. Leo's number beside the market's.</p>
     <h1>NBA Predictions, Spreads and Win Chances</h1>
-    <p class="subtitle">For every game Leo gives a win chance and a spread, built from how teams have played, rest days and who is on the injury report. The DraftKings line sits beside it so you can see where they disagree.</p>
+    <p class="subtitle">For every game Leo gives a win chance and a spread, built from how teams have played, rest days and who is on the injury report. The market line sits beside it so you can see where they disagree.</p>
     <div class="score-hero-chips">
       <span class="hero-chip">🏀 Full nightly slate</span>
       <span class="hero-chip">🩹 Injury report built in</span>
@@ -65,7 +65,7 @@
       <span class="hero-chip">📊 Graded every morning</span><a class="hero-chip" href="/nba/teams/" style="text-decoration:none;color:inherit;border-color:var(--accent)">👕 Browse by team</a>
     </div>
   </section>
-  <div class="honest"><b>How to read this.</b> Leo's spread is the margin Leo expects, written like a betting line. A <b>Moneyline Leo Pick</b> is Leo's projected winner (&gt;50%) with at least a +3% edge over DraftKings implied odds, priced -180 to +180 (locked after the 5pm ET injury report). Underdogs Leo rates 50% or lower with a +3% price edge are labeled <b>Lotto</b> and tracked separately like parlays. <b>Official Prop Calls</b> (PTS/REB/AST) lock on morning DraftKings odds. Graded every morning on the <a href="/nba/results/">results page</a>.</div>
+  <div class="honest"><b>How to read this.</b> Leo's spread is the margin Leo expects, written like a betting line. A <b>Moneyline Leo Pick (v4)</b> requires Leo's projected favorite (65%+), priced -230 to -115, edge -5% to +7%, passing steam, DTD star, and ensemble guards (locked after the 5pm ET injury report; favored underdogs show Upset Play Options). <b>Official Prop Calls</b> (PTS/REB/AST) take UNDERs only with +5% to +20% model edge, priced -135 to +250 (effective Dec 14; Heavy-Juice Fades paused). Graded every morning on the <a href="/nba/results/">results page</a>.</div>
   <section id="marquee-strip" aria-label="Tonight's Marquee Breakdowns" style="display: block; background: linear-gradient(180deg,#FDFBF5 0%,var(--bg-card) 60px); border: 1px solid rgb(231, 216, 172); border-radius: 14px; padding: 12px 14px; margin: 0px 0px 14px;"><div style="font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816;margin-bottom:8px">Tonight's Marquee Breakdowns</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px"><a href="/nba/pelicans-vs-kings-prediction-odds-2026-12-13/" style="display:block;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:inherit"><b style="display:block;font-size:.86rem">Pelicans vs Kings · 2 Official Props</b><span style="display:block;font-size:.75rem;color:var(--text-dim);margin-top:2px">2-pt Leo split (NO -3.5) · LaVine O13.5 PTS, Murphy O15.5 PTS →</span></a><a href="/nba/raptors-vs-thunder-prediction-odds-2026-12-13/" style="display:block;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:inherit"><b style="display:block;font-size:.86rem">Raptors vs Thunder · 2 Official Props</b><span style="display:block;font-size:.75rem;color:var(--text-dim);margin-top:2px">Leo OKC 58% · Barrett O16.5 PTS, Poeltl U8.5 REB →</span></a><a href="/nba/celtics-vs-nets-prediction-odds-2026-12-13/" style="display:block;padding:8px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);text-decoration:none;color:inherit"><b style="display:block;font-size:.86rem">Celtics vs Nets · 1 Official Prop</b><span style="display:block;font-size:.75rem;color:var(--text-dim);margin-top:2px">2.5-pt Leo split (BOS -10) · Porter O16.5 PTS →</span></a></div></section>
   <section class="score-controls" aria-label="Scoreboard controls">
     <div class="date-controls">
@@ -506,7 +506,7 @@ function renderKpis(d) {
   kpisEl.innerHTML =
     '<article class="kpi"><div class="label">Games</div><div class="value">' + games.length + '</div><div class="sub">' + (games[0] ? "first tip " + tip(games[0].tip_utc) : "") + (inj ? " · injuries " + inj : "") + "</div></article>" +
     '<article class="kpi"><div class="label">Official Prop Calls</div><div class="value">' + esc(propVal) + '</div><div class="sub">' + propSub + "</div></article>" +
-    '<article class="kpi"><div class="label">Moneyline Picks</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : (window.NBA_PICKS && NBA_PICKS.ruleSummaryFor ? NBA_PICKS.ruleSummaryFor(d.date) : "+3% edge vs DK, -180 to +180")) + "</div></article>" +
+    '<article class="kpi"><div class="label">Moneyline Picks</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : (window.NBA_PICKS && NBA_PICKS.ruleSummaryFor ? NBA_PICKS.ruleSummaryFor(d.date) : "65%+ fav, -230 to -115, guarded")) + "</div></article>" +
     '<article class="kpi"><div class="label">ML Picks so far</div><div class="value">' + (S && S.n ? S.won + "-" + S.lost : "0-0") + '</div><div class="sub">' + (S && S.n ? u(S.units) + " units since " + new Date(S.from + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "first picks graded tomorrow") + "</div></article>";
 }
 async function load() {

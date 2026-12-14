@@ -204,23 +204,23 @@ function make(nick) {
         const res = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
         return '<tr><td>' + esc(c.date.slice(5)) + '</td><td><b>' + esc(c.player) + '</b> <span class="dim">' + esc(c.team || "") + '</span> &middot; ' + sd + ' ' + esc(c.line) + ' ' + esc(mk) + ' <span class="dim">(fade ' + jSd + ' ' + sgn(c.juiced_price) + ')</span></td><td class="n">' + sgn(c.price) + '</td><td class="n">' + esc(c.proj) + '</td><td class="n">' + (c.actual != null ? esc(c.actual) : "&mdash;") + '</td><td class="n">' + res + '</td><td class="n">' + (c.units != null ? u(c.units) : "&mdash;") + '</td></tr>';
       }).join("");
-      return '<article class="sep-card" id="juice-fade"><div class="sep-head"><span class="sep-lab">Prop Juice Fades (Separate) &middot; since ' + jfSince + '</span><a class="sep-link" href="/nba/tools/player-props/#juice-fade-box">Live Board &rarr;</a></div>' +
+      return '<article class="sep-card" id="juice-fade"><div class="sep-head"><span class="sep-lab">Prop Juice Fades (Paused after Dec 10) &middot; Dec 5&ndash;10 archive</span><a class="sep-link" href="/nba/tools/player-props/">Player Props &rarr;</a></div>' +
         '<div class="sep-stat"><span class="sep-rec">' + jfRec + '</span><span class="kpi-unit ' + uCls(JF.units || 0) + '">' + u(JF.units || 0) + '</span><span class="sep-sample">' + jfSample + '</span></div>' +
-        '<p class="sep-desc">Opposite plus-money side (+100 to +250) when the other side is heavily juiced (-135+) and Leo favors our side (50%+ &amp; +3% edge, up to 3/night). Tracked separately from Official Prop Calls.</p>' +
+        '<p class="sep-desc">Paused effective Dec 11 after 5-10 (-4.09u) live. Historical Dec 5&ndash;10 calls stay on the public record untouched.</p>' +
         (rows.length ? '<details class="sep-log"><summary>Juice Fade log (' + rows.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Fade</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
         '</article>';
     })();
 
-    const sepStrip = (propCard || juiceFadeCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls, Juice Fades, and Value Dog trackers">' + propCard + juiceFadeCard + lottoCard + '</section>' : "";
+    const sepStrip = (propCard || juiceFadeCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls, Juice Fades, and retired trackers">' + propCard + juiceFadeCard + lottoCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
-      '<div class="rule-strip"><b>How Leo Picks work:</b> Projected winner (&gt;50% win chance) with +3% edge vs DraftKings implied odds, priced -180 to +180 (updated Dec 4 from earlier 60%/65% rules; 1u each at frozen pre-tip odds).</div>';
+      '<div class="rule-strip"><b>How Leo Picks work (v4):</b> Leo projected favorite (65%+) priced -230 to -115 with edge -5% to +7%, passing steam, DTD star, and ensemble guards (1u each at frozen pre-tip odds). Official NBA Prop Calls (effective Dec 14): UNDERs only, +5% to +20% edge.</div>';
 
     const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel ? " selected" : "") + ">" + t + "</option>";
     const filterBar = '<section class="res-bar" aria-label="Filter graded NBA games">' +
       '<div class="res-pills">' +
         '<button type="button" class="res-pill' + (!callsOnly ? " active" : "") + '" onclick="setFilter(\'mode\',\'\')">All Graded Games</button>' +
-        '<button type="button" class="res-pill' + (callsOnly ? " active" : "") + '" onclick="setFilter(\'mode\',\'calls\')">Leo Picks &amp; Lottos Only</button>' +
+        '<button type="button" class="res-pill' + (callsOnly ? " active" : "") + '" onclick="setFilter(\'mode\',\'calls\')">Official Calls Only</button>' +
       '</div>' +
       '<div class="res-controls">' +
         '<select id="f-team" class="res-select" aria-label="Filter by team" onchange="setFilter(\'team\',this.value)">' + opt("", "All 30 teams", !team) +

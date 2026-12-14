@@ -155,18 +155,18 @@ function buildDoc(rows) {
     : `${tot(tally.season)} misses so far this season, most often ${low(top[0])} (${top[1]}). ${me("model_error")} ${me("injury_input")}`;
 
   const propCalls = readJson(path.join(DIR, "prop-picks", "record.json"), {
-    since: "2026-11-30", rule: "Points, Rebounds & Assists, locked on morning DraftKings odds (up to 5/night)",
+    since: "2026-11-30", rule: "Points, Rebounds & Assists (UNDERs only, +5% to +20% edge from 2026-12-14), up to 5/night",
     picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
   });
   const juiceFade = readJson(path.join(DIR, "juice-fade", "record.json"), {
     since: "2026-12-05",
-    rule: "Opposite side of -135+ juiced PTS/REB/AST props where Leo favors our plus-money side (50%+ & +3% edge, up to 3/night)",
+    rule: "Paused effective 2026-12-11 (Dec 5-10 archive untouched)",
     picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
   });
 
   return {
     updated_at: new Date().toISOString(), through: latest, model_version: M.MODEL_VERSION,
-    note: "Leo Picks are a tracked test, not bets. One unit each at the DraftKings price saved before tip. Picks count from " + PK.TRACK_FROM + ".",
+    note: "Leo Picks are a tracked test, not bets. One unit each at the market price saved before tip. Picks count from " + PK.TRACK_FROM + ".",
     season: { games: rows.length, right: rows.filter(r => +r.leo_winner_correct === 1).length, mkt_games: lined.length, mkt_right: lined.filter(r => +r.mkt_winner_correct === 1).length,
       miss_leo: avg(sp.map(r => +r.leo_miss)), miss_line: avg(sp.map(r => +r.line_miss)),
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },
