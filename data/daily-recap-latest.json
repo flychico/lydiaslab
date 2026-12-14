@@ -1,12 +1,30 @@
 {
- "date": "2026-12-12",
- "built_at": "2026-12-14T04:51:47.599Z",
+ "date": "2026-12-13",
+ "built_at": "2026-12-14T05:52:29.740Z",
  "markets": [
+  {
+   "sport": "NFL",
+   "market": "moneyline",
+   "day": "0-1",
+   "units": -1,
+   "season": "10-7",
+   "season_units": -0.05,
+   "sample": 17
+  },
+  {
+   "sport": "NFL",
+   "market": "spread",
+   "day": "0-1",
+   "units": -1,
+   "season": "15-12",
+   "season_units": 1.65,
+   "sample": 27
+  },
   {
    "sport": "NBA",
    "market": "Prop Calls",
-   "day": "2-3",
-   "units": -0.98,
+   "day": "1-2",
+   "units": -1.19,
    "season": "25-31",
    "season_units": -9.27,
    "sample": 56
@@ -14,42 +32,48 @@
  ],
  "misses": [
   {
-   "sport": "NBA",
-   "call": "Dennis Schroder O 2.5 AST +112",
-   "tag": "prop miss",
-   "why": "Leo projected 4.2; finished with 2 in 21 min."
+   "sport": "NFL",
+   "call": "Packers +2.5",
+   "tag": "variance",
+   "why": "Leo missed the margin by 1.1. The closing line missed by 0.5, about as much."
+  },
+  {
+   "sport": "NFL",
+   "call": "Raiders -167",
+   "tag": "blowout",
+   "why": "Decided by 23. Leo missed the margin by 26.6 and the closing line missed by 26."
   },
   {
    "sport": "NBA",
-   "call": "Cam Spencer U 7.5 AST -106",
+   "call": "RJ Barrett O 16.5 PTS -105",
    "tag": "prop miss",
-   "why": "Leo projected 6.2; finished with 8 in 29 min."
+   "why": "Leo projected 19.7; finished with 16 in 29 min."
   },
   {
    "sport": "NBA",
-   "call": "Sam Merrill O 6.5 PTS -123",
+   "call": "Jakob Poeltl U 8.5 REB -123",
    "tag": "prop miss",
-   "why": "Leo projected 8.8; finished with 6 in 28 min."
+   "why": "Leo projected 7.6; finished with 13 in 33 min."
   }
  ],
  "posts": [
   {
    "option": "A",
    "kind": "Results",
-   "sport": "NBA",
-   "id": "propres",
-   "text": "NBA Player Props Results · Saturday 12/12/2026 🏀\n\nAnthony Black O 3.5 AST +124 ✅ (6)\nVJ Edgecombe O 3.5 AST -129 ✅ (6)\nDennis Schroder O 2.5 AST +112 ❌ (2)\nCam Spencer U 7.5 AST -106 ❌ (8)\nSam Merrill O 6.5 PTS -123 ❌ (6)\n\n2-3, -0.98u tonight. 24-29, -8.08u, 53 graded",
-   "reply": "Every official NBA prop call and public record:\nndhorizon.com/nba/tools/player-props/?d=1212&src=x-nba-propres",
-   "chars": 274
+   "sport": "NFL",
+   "id": "day",
+   "text": "NOT TONIGHT. 📊\n\nRaiders ML ❌\nPackers +2.5 ❌\n\n0-2 on the day, 25-19 since Nov 2",
+   "reply": "Every result and why Leo missed:\nndhorizon.com/nfl/results/?d=1213&src=x-nfl-day",
+   "chars": 81
   },
   {
    "option": "B",
-   "kind": "Slate / Model",
+   "kind": "Results (Props/TD)",
    "sport": "NBA",
-   "id": "stat",
-   "text": "DONOVAN MITCHELL 38-POINT NIGHT 🤯\n\n15-25 FG\n6-10 3PT\n2-3 FT\n4 REB\n4 AST\n\nCavaliers fell to the Warriors, 116 to 106",
-   "reply": "Leo's full game page:\nndhorizon.com/nba/warriors-vs-cavaliers-prediction-odds-2026-12-12/?src=x-nba-stat",
-   "chars": 116
+   "id": "propres",
+   "text": "NBA Player Props Results · Sunday 12/13/2026 🏀\n\nZach LaVine O 13.5 PTS -123 ✅ (20)\nMichael Porter Jr. O 16.5 PTS void (DNP)\nTrey Murphy III O 15.5 PTS void (DNP)\nRJ Barrett O 16.5 PTS -105 ❌ (16)\nJakob Poeltl U 8.5 REB -123 ❌ (13)",
+   "reply": "Every official NBA prop call and public record:\nndhorizon.com/nba/tools/player-props/?d=1213&src=x-nba-propres",
+   "chars": 234
   }
  ],
  "feeds": [
@@ -68,5 +92,5 @@
    "note": "ok"
   }
  ],
- "graded_summary": "NBA Prop Calls 2-3 -0.98u"
+ "graded_summary": "NFL moneyline 0-1 -1.00u | NFL spread 0-1 -1.00u | NBA Prop Calls 1-2 -1.19u"
 }
