@@ -10,11 +10,11 @@
 <meta property="og:description" content="Free NFL WR1 and WR2 receiving yards projections (leo-nflprop-v4.1) and Official Calls for Week 14: 10-30 yard gap vs market lines, Questionable/Rest Over guard, P10-P90 target and yardage ranges, and live Sunday tracking.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/receiving-yards/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ndhorizon.com/img/share/nfl-td-2026-w14.png">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls (Week 14) | Leo">
 <meta name="twitter:description" content="Free NFL WR1 and WR2 receiving yards projections (leo-nflprop-v4.1) and Official Calls for Week 14: 10-30 yard gap vs market lines, Questionable/Rest Over guard, P10-P90 target and yardage ranges, and live Sunday tracking.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/nfl-td-2026-w14.png">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
@@ -236,7 +236,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
 (function(){
   const q=document.getElementById("rec-q"), dp=document.getElementById("rec-depth"), gm=document.getElementById("rec-game");
   const rows=[...document.querySelectorAll("#rec-tbl tbody tr[data-depth]")];
-  const BOARD_ROWS=[{"player":"Germie Bernard","team":"PIT","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":31,"line":19.5,"over_price":-112,"under_price":-110,"official":true},{"player":"Jakobi Meyers","team":"JAX","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":43,"line":53.5,"over_price":-113,"under_price":-111,"official":true},{"player":"Brian Thomas Jr.","team":"JAX","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":22,"line":15.5,"over_price":-113,"under_price":-111,"official":false},{"player":"DK Metcalf","team":"PIT","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":45,"line":41.5,"over_price":-111,"under_price":-113,"official":false}];
+  const BOARD_ROWS=[{"player":"Germie Bernard","team":"PIT","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":31,"line":19.5,"over_price":-112,"under_price":-109,"official":true},{"player":"Jakobi Meyers","team":"JAX","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":43,"line":53.5,"over_price":-113,"under_price":-111,"official":true},{"player":"Brian Thomas Jr.","team":"JAX","depth":"WR2","matchup":"PIT @ JAX","date":"2026-12-14","proj":22,"line":15.5,"over_price":-113,"under_price":-111,"official":false},{"player":"DK Metcalf","team":"PIT","depth":"WR1","matchup":"PIT @ JAX","date":"2026-12-14","proj":45,"line":41.5,"over_price":-111,"under_price":-113,"official":false}];
   function filter(){
     const qs=(q.value||"").trim().toLowerCase(), d=dp.value, g=gm.value;
     for(const r of rows){
