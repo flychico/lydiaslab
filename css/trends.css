@@ -64,3 +64,4 @@
 .tr-wrap, .tr-panel { max-width: 100%; box-sizing: border-box; }
 @media (max-width: 600px) { .tr-filters { grid-template-columns: 1fr 1fr; } .tr-kpi .v { font-size: 1.15rem; } .tr-panel { padding: 12px; } }
 @media (max-width: 600px) { .tr-kpi .v { white-space: nowrap; font-size: 1.02rem; } }
+.tr-kpi { min-width: 0; } @media (max-width: 600px) { .tr-kpi .v { font-size: clamp(.85rem, 4.4vw, 1.1rem); } }
