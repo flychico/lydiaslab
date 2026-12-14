@@ -181,6 +181,26 @@ function fmtFadeCall(c) {
   return `${c.player} (${nick(c.team)}): ${side} ${c.line} ${mkt} (${am(c.price)}), Leo ${r1(c.projection)}`;
 }
 
+function nflCallRowHtml({ badge, badgeTone = "good", title, sub, rightTop, rightSub }) {
+  const styles = {
+    navy: { bg: "#1A2535", col: "#E4C878" },
+    good: { bg: "#E3F2E8", col: "#1E5634" },
+    gold: { bg: "#FBF2D6", col: "#7A5D14" }
+  };
+  const st = styles[badgeTone] || styles.good;
+  return `<tr>
+    <td style="padding:9px 0;border-top:1px solid ${E.X.line};vertical-align:middle">
+      <span style="display:inline-block;${F};font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:${st.bg};color:${st.col};vertical-align:middle;margin-right:6px">${esc(badge)}</span>
+      <span style="${F};font-size:14px;font-weight:800;color:${T.navy}">${esc(title)}</span>
+      ${sub ? `<div style="${F};font-size:12px;color:${T.text};margin-top:2px">${sub}</div>` : ""}
+    </td>
+    <td align="right" style="padding:9px 0 9px 10px;border-top:1px solid ${E.X.line};vertical-align:middle;white-space:nowrap">
+      ${rightTop ? `<div style="${F};font-size:13px;font-weight:800;color:${T.navy}">${esc(rightTop)}</div>` : ""}
+      ${rightSub ? `<div style="${F};font-size:11px;font-weight:700;color:${T.good}">${esc(rightSub)}</div>` : ""}
+    </td>
+  </tr>`;
+}
+
 function compactGame(m, P, slateProps) {
   const g = m.leo && m.leo.game;
   const C = callsOf(m);
@@ -193,23 +213,65 @@ function compactGame(m, P, slateProps) {
   const drivers = g ? topDriversLine(m, P) : "";
   const outs = keyOutsLine(m);
   const callBits = [];
-  if (C && C.ml.call) callBits.push(`ML ${nickify(m, C.ml.label)}`);
-  if (C && C.spread.call) callBits.push(`Spread ${nickify(m, C.spread.label)}`);
-  for (const c of gRec) callBits.push(fmtRecCall(c));
-  for (const c of gTd) callBits.push(fmtTdCall(c));
-  for (const c of gFade) callBits.push(`Fade: ${fmtFadeCall(c)}`);
+  const callRows = [];
+  if (C && C.ml.call) {
+    callBits.push(`ML ${nickify(m, C.ml.label)}`);
+    callRows.push(nflCallRowHtml({ badge: "ML PICK", badgeTone: "navy", title: nickify(m, C.ml.label), rightTop: `Leo ${pct(g.prob)}`, rightSub: "win chance" }));
+  }
+  if (C && C.spread.call) {
+    callBits.push(`Spread ${nickify(m, C.spread.label)}`);
+    callRows.push(nflCallRowHtml({ badge: "SPREAD", badgeTone: "navy", title: nickify(m, C.spread.label), rightTop: by(m, g.proj_spread), rightSub: "Leo margin" }));
+  }
+  for (const c of gRec) {
+    callBits.push(fmtRecCall(c));
+    const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+    const gapStr = c.gap != null ? `${c.gap > 0 ? "+" : ""}${r1(c.gap)} yd gap` : "";
+    callRows.push(nflCallRowHtml({ badge: c.depth || "WR", badgeTone: "good", title: c.player, sub: `<b>${side} ${esc(c.line)} Rec Yds</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${r1(c.projection)} yds`, rightSub: gapStr }));
+  }
+  for (const c of gTd) {
+    callBits.push(fmtTdCall(c));
+    const edgeStr = c.edge != null ? `+${Math.round(c.edge * 100)} pts edge` : "";
+    callRows.push(nflCallRowHtml({ badge: "TD", badgeTone: "good", title: c.player, sub: `<b>Anytime TD</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${pct(c.chance || c.prob || 0)}`, rightSub: edgeStr }));
+  }
+  for (const c of gFade) {
+    callBits.push(`Fade: ${fmtFadeCall(c)}`);
+    const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+    const mkt = String(c.market || "").replace(/_/g, " ").toLowerCase();
+    callRows.push(nflCallRowHtml({ badge: "FADE", badgeTone: "gold", title: c.player, sub: `<b>${side} ${esc(c.line)} ${esc(mkt)}</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${r1(c.projection)}`, rightSub: "separate" }));
+  }
 
   const leoLine = g
     ? `Leo: ${nick(g.pick)} ${pct(g.prob)} (${by(m, g.proj_spread)}), Line: ${lineTxt(m, g.spread_line)}, O/U ${g.total_line ?? "n/a"} (Leo ${g.proj_total ?? "n/a"})`
     : "Read pending.";
   const href = `${E.SITE}${m.url}`;
-  const html = `<div style="border-top:1px solid ${E.X.line};padding:10px 0">` +
-    `<div style="${F};font-size:14px;font-weight:800;color:${T.text}"><a href="${href}" style="color:${T.navy};text-decoration:none">${esc(nick(m.away))} at ${esc(nick(m.home))}</a> <span style="font-weight:600;color:${T.dim};font-size:12px">&middot; ${esc(clock(m.kickoff))}</span> ${E.pill(totalCalls ? `${totalCalls} call${totalCalls === 1 ? "" : "s"}` : "Pass", totalCalls ? "good" : "muted")}</div>` +
-    (callBits.length ? `<div style="${F};font-size:13px;font-weight:800;color:${T.good};margin-top:4px">${callBits.map(esc).join("<br>")}</div>` : "") +
-    `<div style="${F};font-size:13px;color:${T.text};margin-top:4px">${esc(leoLine)}</div>` +
-    (drivers || outs ? `<div style="${F};font-size:12px;color:${T.dim};margin-top:3px">${drivers ? `<b>Why:</b> ${esc(drivers)}.` : ""}${outs ? ` <b>Out:</b> ${esc(outs)}.` : ""}</div>` : "") +
-    (RF ? `<div style="${F};font-size:12px;color:${RF.lean === "neutral" ? T.dim : T.text};margin-top:3px"><b>Ref:</b> ${esc(RF.short)} &middot; <a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">Full breakdown &rarr;</a></div>` : `<div style="${F};font-size:12px;margin-top:3px"><a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">Full breakdown &rarr;</a></div>`) +
-    `</div>`;
+  const metaRow = (k, v) => v ? `<tr><td style="${F};font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:${T.dim};padding:4px 8px 4px 0;vertical-align:top;white-space:nowrap;width:64px">${k}</td><td style="${F};font-size:12px;line-height:1.45;color:${T.text};padding:4px 0;vertical-align:top">${esc(v)}</td></tr>` : "";
+  const html = `<div style="border:1px solid ${E.X.line};border-radius:12px;overflow:hidden;margin:0 0 14px;background:#FFFFFF">
+    <div style="background:#1A2535;border-top:3px solid #C9A84C;padding:10px 14px">
+      ${E.tbl(`<tr>
+        <td style="${F};font-size:15px;font-weight:800;color:#FFFFFF"><a href="${href}" style="color:#FFFFFF;text-decoration:none">${esc(nick(m.away))} at ${esc(nick(m.home))}</a></td>
+        <td align="right" style="${F};font-size:11px;font-weight:700;color:#E4C878;white-space:nowrap">${esc(clock(m.kickoff))}</td>
+      </tr>`)}
+    </div>
+    <div style="padding:10px 14px 12px">
+      ${g ? `<div style="background:#FBF7EE;border:1px solid #EAE0CA;border-radius:8px;padding:8px 10px;margin:0 0 8px">
+        ${E.tbl(`<tr>
+          <td width="50%" align="center" style="padding:0 6px;border-right:1px solid #EAE0CA">
+            <div style="${F};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim}">Leo Read</div>
+            <div style="${F};font-size:14px;font-weight:800;color:${T.navy};margin-top:2px">${esc(nick(g.pick))} ${pct(g.prob)}</div>
+            <div style="${F};font-size:11px;color:${T.dim}">${esc(by(m, g.proj_spread))} &middot; Tot ${g.proj_total ?? "n/a"}</div>
+          </td>
+          <td width="50%" align="center" style="padding:0 6px">
+            <div style="${F};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim}">Market Line</div>
+            <div style="${F};font-size:14px;font-weight:800;color:${T.text};margin-top:2px">${esc(lineTxt(m, g.spread_line))}</div>
+            <div style="${F};font-size:11px;color:${T.dim}">O/U ${g.total_line ?? "n/a"}</div>
+          </td>
+        </tr>`)}
+      </div>` : ""}
+      ${callRows.length ? E.tbl(callRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : ""}
+      ${(drivers || outs || RF) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid ${E.X.line}">${E.tbl(metaRow("Why", drivers) + metaRow("Key out", outs) + metaRow("Head ref", RF ? RF.short : ""))}</div>` : ""}
+      <div style="margin-top:10px;text-align:right"><a href="${href}" style="display:inline-block;${F};font-size:12px;font-weight:800;color:#1A2535;background:#F3EBDD;border:1px solid #DFD3BC;padding:6px 12px;border-radius:8px;text-decoration:none">Full matchup breakdown &rarr;</a></div>
+    </div>
+  </div>`;
   const text = [
     `${nick(m.away)} at ${nick(m.home)} (${clock(m.kickoff)}) [${totalCalls ? `${totalCalls} call${totalCalls === 1 ? "" : "s"}` : "Pass"}]`,
     ...(callBits.length ? callBits.map(b => `  CALL: ${b}`) : []),
@@ -252,7 +314,7 @@ function readReview() {
 
 /**
  * The member brief for one slate: crisp, 30-second executive brief.
- * Official calls at the top, tight 4-line breakdown for active games,
+ * Official calls at the top, tight First Light cards for active games,
  * 1-line table for remaining no-call games, deep dives linked to the site.
  */
 function brief(games, opts = {}) {
@@ -266,50 +328,52 @@ function brief(games, opts = {}) {
   const totalCalls = nGameCalls + nTd + nRec;
   const callBreakdown = `${nGameCalls} game, ${nTd} TD, ${nRec} WR`;
 
-  // Top calls summary list
-  const topCallHtml = [];
+  const topCallRows = [];
   const topCallText = [];
+  const notes = [];
   for (const x of allItems) {
     if (x.C && x.C.ml.call) {
       const s = `ML: ${nickify(x.m, x.C.ml.label)} (${nick(x.m.away)} at ${nick(x.m.home)}, Leo ${pct(x.g.prob)})`;
-      topCallHtml.push(`<li style="margin:0 0 5px"><b style="color:${T.good}">${esc(s)}</b></li>`);
+      topCallRows.push(nflCallRowHtml({ badge: "ML PICK", badgeTone: "navy", title: nickify(x.m, x.C.ml.label), sub: `${esc(nick(x.m.away))} at ${esc(nick(x.m.home))}`, rightTop: `Leo ${pct(x.g.prob)}`, rightSub: "win chance" }));
       topCallText.push(`- ${s}`);
     }
     if (x.C && x.C.spread.call) {
       const s = `Spread: ${nickify(x.m, x.C.spread.label)} (${nick(x.m.away)} at ${nick(x.m.home)})`;
-      topCallHtml.push(`<li style="margin:0 0 5px"><b style="color:${T.good}">${esc(s)}</b></li>`);
+      topCallRows.push(nflCallRowHtml({ badge: "SPREAD", badgeTone: "navy", title: nickify(x.m, x.C.spread.label), sub: `${esc(nick(x.m.away))} at ${esc(nick(x.m.home))}`, rightTop: by(x.m, x.g.proj_spread), rightSub: "Leo margin" }));
       topCallText.push(`- ${s}`);
     }
   }
   for (const c of slateProps.recCalls) {
     const s = `WR Yards: ${fmtRecCall(c)}`;
-    topCallHtml.push(`<li style="margin:0 0 5px"><b style="color:${T.good}">${esc(s)}</b></li>`);
+    const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+    const gapStr = c.gap != null ? `${c.gap > 0 ? "+" : ""}${r1(c.gap)} yd gap` : "";
+    topCallRows.push(nflCallRowHtml({ badge: c.depth || "WR", badgeTone: "good", title: `${c.player} (${nick(c.team)})`, sub: `<b>${side} ${esc(c.line)} Rec Yds</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${r1(c.projection)} yds`, rightSub: gapStr }));
     topCallText.push(`- ${s}`);
   }
   for (const c of slateProps.tdOfficial) {
     const s = `Anytime TD: ${fmtTdCall(c)}`;
-    topCallHtml.push(`<li style="margin:0 0 5px"><b style="color:${T.good}">${esc(s)}</b></li>`);
+    const edgeStr = c.edge != null ? `+${Math.round(c.edge * 100)} pts edge` : "";
+    topCallRows.push(nflCallRowHtml({ badge: "TD", badgeTone: "good", title: `${c.player} (${nick(c.team)})`, sub: `<b>Anytime TD</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${pct(c.chance || c.prob || 0)}`, rightSub: edgeStr }));
+    topCallText.push(`- ${s}`);
+  }
+  for (const c of slateProps.fadeCalls) {
+    const s = `Heavy-Juice Fade (separate): ${fmtFadeCall(c)}`;
+    const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+    const mkt = String(c.market || "").replace(/_/g, " ").toLowerCase();
+    topCallRows.push(nflCallRowHtml({ badge: "FADE", badgeTone: "gold", title: `${c.player} (${nick(c.team)})`, sub: `<b>${side} ${esc(c.line)} ${esc(mkt)}</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${r1(c.projection)}`, rightSub: "separate" }));
     topCallText.push(`- ${s}`);
   }
   if (!nGameCalls) {
-    const msg = "No ML or spread calls on this slate.";
-    topCallHtml.push(`<li style="margin:0 0 5px;color:${T.dim}">${esc(msg)}</li>`);
-    topCallText.push(`- ${msg}`);
+    notes.push("No ML or spread calls on this slate.");
+    topCallText.push("- No ML or spread calls on this slate.");
   }
   if (!nTd) {
     const topStr = (slateProps.tdTop3 || []).slice(0, 2).map(x => `${x.player} ${pct(x.chance || 0)}`).join(", ");
     const msg = `No Anytime TD cleared the +3% to +12% edge gate.${topStr ? ` Top TD leans (info): ${topStr}.` : ""}`;
-    topCallHtml.push(`<li style="margin:0 0 5px;color:${T.dim}">${esc(msg)}</li>`);
+    notes.push(msg);
     topCallText.push(`- ${msg}`);
   }
-  for (const c of slateProps.fadeCalls) {
-    const s = `Heavy-Juice Fade (separate): ${fmtFadeCall(c)}`;
-    topCallHtml.push(`<li style="margin:0 0 5px"><b>${esc(s)}</b></li>`);
-    topCallText.push(`- ${s}`);
-  }
 
-  // On small slates (<= 3 games) show every game in compact 4-line form; on big Sunday slates,
-  // show compact 4-line breakdowns for games with calls and a 1-line table for the rest.
   const featured = games.length <= 3 ? allItems : allItems.filter(x => x.totalCalls > 0);
   const rest = games.length <= 3 ? [] : allItems.filter(x => x.totalCalls === 0);
   const RT = restTable(rest);
@@ -318,17 +382,21 @@ function brief(games, opts = {}) {
   const callTag = totalCalls ? ` (${totalCalls} official call${totalCalls === 1 ? "" : "s"})` : "";
   const subject = `${opts.sample ? "Sample member brief" : "Members"}: Leo NFL Week ${week}, ${nice}${callTag}`;
 
+  const notesHtml = notes.length
+    ? `<div style="${F};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${E.X.line};line-height:1.45">${notes.map(esc).join("<br>")}</div>`
+    : "";
+  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
+
   const body = [
     E.header("NFL"),
     sample ? E.panel("A sample for you", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${esc(sample)} <a href="${MEMBERSHIP}" style="color:${T.navy};font-weight:800">See membership &rarr;</a></div>`) : "",
     E.hero({ eyebrow: `Leo NFL Member Brief &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
       title: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`,
       subtitle: `${esc(callBreakdown)} &middot; First kickoff ${esc(clock(games[0].kickoff))}` }),
-    E.panel("Tonight&rsquo;s official calls",
-      `<ul style="${F};font-size:14px;line-height:1.5;margin:0;padding-left:18px;color:${T.text}">${topCallHtml.join("")}</ul>` +
-      `<div style="${F};font-size:11px;color:${T.dim};margin-top:8px">Boards: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`),
-    featured.length ? E.panel(games.length <= 3 ? "Game brief &amp; head referee" : "Games with official calls",
-      featured.map(x => x.html).join("").replace(/^<div style="border-top:[^"]*"/, '<div style="padding:2px 0 8px"')) : "",
+    E.panel("Official calls",
+      (topCallRows.length ? E.tbl(topCallRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;${F};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates on this slate.</p>`) +
+      notesHtml + boardsHtml),
+    featured.length ? `<div style="${F};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; head referee" : "Games with official calls"}</div>` + featured.map(x => x.html).join("") : "",
     RT.html,
     R.text ? `<div style="${F};font-size:12px;color:${T.dim};padding:4px 4px 12px;line-height:1.5">${esc(R.text)} <a href="${E.SITE}/nfl/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>` : "",
     E.footer({ links: [[`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],

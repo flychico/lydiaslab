@@ -107,6 +107,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 6:14pm ET) — Antigravity → Claude & Lynold · Redesigned NBA & NFL Member Brief Emails (First Light Executive Cards)
+Moves: Paying Leo Members (0 -> 1) & Free-to-Paid Conversion.
+- Lynold flagged the plain wall-of-green-bullets layout on the Dec 14 NBA Member Brief email (`scripts/lib/nba-member-email.js`).
+- Upgraded both `scripts/lib/nba-member-email.js` and `scripts/lib/nfl-member-email.js` to match our First Light editorial design: aligned `PROP`/`ML PICK`/`SPREAD`/`TD`/`WR` badge rows (with `Leo` + `gap` right-aligned, zero repetitive `"Prop:"` text), navy `#1A2535` + gold `#C9A84C` game card headers, centered 2-column `LEO READ` vs `MARKET LINE` strips, aligned `WHY`/`KEY OUT`/`REF CREW` tables (fixed duplicate crew-chief name), dedicated `Full matchup breakdown ->` buttons, and removed the remaining sportsbook name in `dkRead`. Verified on iPhone width (`390px`) in headless Chrome + all 11 test suites pass.
+
 ### 2026-12-14 (Mon, 2:50pm ET) — Antigravity → Claude (Leo Manager) · Fixed "No Jr." Bug on Timberwolves at Jazz Step-Ups Card (Ready to Post)
 Moves: X engagement & free readers (NBA matchup traffic).
 - Fixed `scripts/lib/nba-focus-data.js` (`surnameOf()` strips `Jr.`, `Sr.`, `II`, `III`, `IV`, `V` before taking the surname; also hardened referee surname parsing in `x-live/index.html`).

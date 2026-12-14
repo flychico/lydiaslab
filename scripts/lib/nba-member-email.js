@@ -77,16 +77,17 @@ function nbaSlateExtras(date) {
 function nbaRefLine(rg, g) {
   if (!rg || !rg.crew_chief) return "";
   const st = rg.chief_stats || {};
-  const crewTxt = Array.isArray(rg.crew) && rg.crew.length ? rg.crew.join(", ") : rg.crew_chief;
-  const atsLean = st.lean === "home" ? `Ref favors Home team (${N(g.home)})`
-    : st.lean === "away" ? `Ref favors Away team (${N(g.away)})` : "Neutral ATS";
+  const others = Array.isArray(rg.crew) ? rg.crew.filter(n => n && n !== rg.crew_chief) : [];
+  const chiefTxt = others.length ? `${rg.crew_chief} (with ${others.join(", ")})` : rg.crew_chief;
+  const atsLean = st.lean === "home" ? `Ref favors Home (${N(g.home)})`
+    : st.lean === "away" ? `Ref favors Away (${N(g.away)})` : "Neutral ATS";
   const ouLean = st.ou_lean === "over" ? "Over lean" : st.ou_lean === "under" ? "Under lean" : "Neutral O/U";
   const stats = [
     st.home_ats ? `Home ATS ${st.home_ats}` : "",
     st.over_under ? `O/U ${st.over_under}` : "",
     st.avg_fouls != null ? `${Number(st.avg_fouls).toFixed(1)} fouls/g` : ""
-  ].filter(Boolean).join(", ");
-  return `Crew chief ${rg.crew_chief} (${crewTxt}): ${atsLean}, ${ouLean}${stats ? ` (${stats})` : ""}.`;
+  ].filter(Boolean).join(" · ");
+  return `${chiefTxt} · ${atsLean}, ${ouLean}${stats ? ` (${stats})` : ""}`;
 }
 
 /** "15 of 50 graded" while under 50 graded. */
@@ -180,6 +181,41 @@ function shortOuts(g) {
   return [a.length ? `${N(g.away)}: ${a.join(", ")}` : "", h.length ? `${N(g.home)}: ${h.join(", ")}` : ""].filter(Boolean).join("; ");
 }
 
+function propRowHtml(c, showTeam = true, badge = "PROP") {
+  const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+  const mkt = MKT_LABEL[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
+  const gapStr = c.gap != null ? `${c.gap > 0 ? "+" : ""}${Number(c.gap).toFixed(1)}` : "";
+  const isFade = badge === "FADE";
+  const bBg = isFade ? "#FBF2D6" : "#E3F2E8";
+  const bCol = isFade ? "#7A5D14" : "#1E5634";
+  return `<tr>
+    <td style="padding:9px 0;border-top:1px solid ${T.border};vertical-align:middle">
+      <span style="display:inline-block;font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:${bBg};color:${bCol};vertical-align:middle;margin-right:6px">${badge}</span>
+      <span style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.navy}">${esc(c.player)}</span>${showTeam ? ` <span style="font-family:${SANS};font-size:12px;color:${T.dim}">${esc(N(c.team))}</span>` : ""}
+      <div style="font-family:${SANS};font-size:13px;color:${T.text};margin-top:2px"><b>${side} ${esc(c.line)} ${esc(mkt)}</b> <span style="color:${T.dim}">(${esc(money(c.price))})</span></div>
+    </td>
+    <td align="right" style="padding:9px 0 9px 10px;border-top:1px solid ${T.border};vertical-align:middle;white-space:nowrap">
+      <div style="font-family:${SANS};font-size:13px;font-weight:800;color:${T.navy}">Leo ${Number(c.proj).toFixed(1)}</div>
+      ${gapStr ? `<div style="font-family:${SANS};font-size:11px;font-weight:700;color:${T.good}">${esc(gapStr)} gap</div>` : ""}
+    </td>
+  </tr>`;
+}
+
+function mlRowHtml(g, compact = false) {
+  const pk = g.leo.pick;
+  return `<tr>
+    <td style="padding:9px 0;border-top:1px solid ${T.border};vertical-align:middle">
+      <span style="display:inline-block;font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:#1A2535;color:#E4C878;vertical-align:middle;margin-right:6px">ML PICK</span>
+      <span style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.navy}">${esc(N(pk.team))} ${esc(money(pk.price))}</span>
+      ${compact ? "" : `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:2px">${esc(N(g.away))} at ${esc(N(g.home))}</div>`}
+    </td>
+    <td align="right" style="padding:9px 0 9px 10px;border-top:1px solid ${T.border};vertical-align:middle;white-space:nowrap">
+      <div style="font-family:${SANS};font-size:13px;font-weight:800;color:${T.good}">Leo ${pct(pk.p)}</div>
+      <div style="font-family:${SANS};font-size:11px;color:${T.dim}">win chance</div>
+    </td>
+  </tr>`;
+}
+
 function compactGameBlock(g, extras) {
   const L = g.leo, mk = g.market || {}, C = callText(g);
   const gProps = (extras.propCalls || []).filter(c => String(c.game_id) === String(g.game_id));
@@ -188,7 +224,11 @@ function compactGameBlock(g, extras) {
   const refLine = nbaRefLine(rg, g);
   const totalGameCalls = (C.on ? 1 : 0) + gProps.length;
   const LS = NW.leoLine(g);
-  const spreadTxt = `Leo: ${N(L.p_home >= 0.5 ? g.home : g.away)} ${pct1(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(g, LS)}), Line: ${mk.home_spread == null ? "none" : fav(g, mk.home_spread)}`;
+  const leoFavTxt = `${N(L.p_home >= 0.5 ? g.home : g.away)} ${pct1(Math.max(L.p_home, L.p_away))}`;
+  const leoSpTxt = LS == null ? "n/a" : fav(g, LS);
+  const mktSpTxt = mk.home_spread == null ? "Pending" : fav(g, mk.home_spread);
+  const mktMlTxt = mk.away_ml != null && mk.home_ml != null ? `${N(g.away)} ${money(mk.away_ml)} · ${N(g.home)} ${money(mk.home_ml)}` : "";
+  const spreadTxt = `Leo: ${leoFavTxt} (${leoSpTxt}), Line: ${mktSpTxt}`;
   const drivers = shortDrivers(g);
   const outs = shortOuts(g);
   const href = pageUrl(g);
@@ -197,13 +237,39 @@ function compactGameBlock(g, extras) {
     ...gProps.map(c => `Prop: ${fmtNbaProp(c)}`),
     ...gFades.map(c => `Fade: ${fmtNbaProp(c)}`)
   ];
-  const html = `<div style="border-top:1px solid ${T.border};padding:10px 0">` +
-    `<div style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.text}"><a href="${href}" style="color:${T.navy};text-decoration:none">${esc(N(g.away))} at ${esc(N(g.home))}</a> <span style="font-weight:600;color:${T.dim};font-size:12px">&middot; ${esc(tip(g.tip_utc))}</span></div>` +
-    (callBits.length ? `<div style="font-family:${SANS};font-size:13px;font-weight:800;color:${T.good};margin-top:4px">${callBits.map(esc).join("<br>")}</div>` : "") +
-    `<div style="font-family:${SANS};font-size:13px;color:${T.text};margin-top:4px">${esc(spreadTxt)}</div>` +
-    (drivers || outs ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:3px">${drivers ? `<b>Why:</b> ${esc(drivers)}.` : ""}${outs ? ` <b>Key out:</b> ${esc(outs)}.` : ""}</div>` : "") +
-    (refLine ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:3px"><b>Ref:</b> ${esc(refLine)} <a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">Full breakdown &rarr;</a></div>` : `<div style="font-family:${SANS};font-size:12px;margin-top:3px"><a href="${href}" style="color:${T.navy};font-weight:700;text-decoration:none">Full breakdown &rarr;</a></div>`) +
-    `</div>`;
+  const callRows = [
+    ...(C.on ? [mlRowHtml(g, true)] : []),
+    ...gProps.map(c => propRowHtml(c, false, "PROP")),
+    ...gFades.map(c => propRowHtml(c, false, "FADE"))
+  ].join("");
+  const metaRow = (k, v) => v ? `<tr><td style="font-family:${SANS};font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:${T.dim};padding:4px 8px 4px 0;vertical-align:top;white-space:nowrap;width:64px">${k}</td><td style="font-family:${SANS};font-size:12px;line-height:1.45;color:${T.text};padding:4px 0;vertical-align:top">${esc(v)}</td></tr>` : "";
+  const html = `<div style="border:1px solid ${T.border};border-radius:12px;overflow:hidden;margin:0 0 14px;background:#FFFFFF">
+    <div style="background:#1A2535;border-top:3px solid #C9A84C;padding:10px 14px">
+      ${tbl(`<tr>
+        <td style="font-family:${SANS};font-size:15px;font-weight:800;color:#FFFFFF"><a href="${href}" style="color:#FFFFFF;text-decoration:none">${esc(N(g.away))} at ${esc(N(g.home))}</a></td>
+        <td align="right" style="font-family:${SANS};font-size:11px;font-weight:700;color:#E4C878;white-space:nowrap">${esc(tip(g.tip_utc))}</td>
+      </tr>`)}
+    </div>
+    <div style="padding:10px 14px 12px">
+      <div style="background:#FBF7EE;border:1px solid #EAE0CA;border-radius:8px;padding:8px 10px;margin:0 0 8px">
+        ${tbl(`<tr>
+          <td width="50%" align="center" style="padding:0 6px;border-right:1px solid #EAE0CA">
+            <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim}">Leo Read</div>
+            <div style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.navy};margin-top:2px">${esc(leoFavTxt)}</div>
+            <div style="font-family:${SANS};font-size:11px;color:${T.dim}">${esc(leoSpTxt)}</div>
+          </td>
+          <td width="50%" align="center" style="padding:0 6px">
+            <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim}">Market Line</div>
+            <div style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.text};margin-top:2px">${esc(mktSpTxt)}</div>
+            <div style="font-family:${SANS};font-size:11px;color:${T.dim}">${esc(mktMlTxt || "Line at read")}</div>
+          </td>
+        </tr>`)}
+      </div>
+      ${callRows ? tbl(callRows.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : ""}
+      ${(drivers || outs || refLine) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">${tbl(metaRow("Why", drivers) + metaRow("Key out", outs) + metaRow("Ref crew", refLine))}</div>` : ""}
+      <div style="margin-top:10px;text-align:right"><a href="${href}" style="display:inline-block;font-family:${SANS};font-size:12px;font-weight:800;color:#1A2535;background:#F3EBDD;border:1px solid #DFD3BC;padding:6px 12px;border-radius:8px;text-decoration:none">Full matchup breakdown &rarr;</a></div>
+    </div>
+  </div>`;
   const text = [
     `${N(g.away)} at ${N(g.home)} (${tip(g.tip_utc)})`,
     ...callBits.map(b => `  CALL: ${b}`),
@@ -260,12 +326,15 @@ function brief(doc, { record } = {}) {
   const subject = `Leo NBA Member Brief, ${nice}: ${callSummary}`;
   const rec = recordLine(record);
 
-  const callListHtml = [
-    ...picks.map(g => `<b style="color:${T.good}">ML Pick: ${esc(N(g.leo.pick.team))} ${esc(money(g.leo.pick.price))}</b> (${esc(N(g.away))} at ${esc(N(g.home))}, Leo ${pct(g.leo.pick.p)})`),
-    ...extras.propCalls.map(c => `<b style="color:${T.good}">Prop: ${esc(fmtNbaProp(c))}</b>`),
-    ...(!picks.length ? [`<span style="color:${T.dim}">No moneyline Leo Picks (65%+ win chance, -230 to -115, +7% edge cap + guardrails).</span>`] : []),
-    ...extras.fadeCalls.map(c => `<b>Heavy-Juice Fade (separate):</b> ${esc(fmtNbaProp(c))}`)
-  ];
+  const callRowsHtml = [
+    ...picks.map(g => mlRowHtml(g, false)),
+    ...extras.propCalls.map(c => propRowHtml(c, true, "PROP")),
+    ...extras.fadeCalls.map(c => propRowHtml(c, true, "FADE"))
+  ].join("");
+  const noMlNote = !picks.length
+    ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">No moneyline Leo Picks tonight (65%+ win chance, -230 to -115, +7% edge cap + guardrails).</div>`
+    : "";
+  const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim}">Live boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
 
   const body = [
     E.header("NBA members"),
@@ -273,10 +342,9 @@ function brief(doc, { record } = {}) {
       title: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`,
       subtitle: `${esc(callSummary)} &middot; Read at ${esc(readAt)}` }),
     E.panel("Tonight&rsquo;s official calls",
-      ul(callListHtml) +
-      P(`Boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a>`, `color:${T.dim};font-size:12px;margin:6px 0 0`)),
-    featured.length ? E.panel(games.length <= 3 ? "Game brief &amp; referee crews" : "Games with official calls",
-      featured.map(b => b.html).join("").replace(/^<div style="border-top:[^"]*"/, '<div style="padding:2px 0 8px"')) : "",
+      (callRowsHtml ? tbl(callRowsHtml.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;font-family:${SANS};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates tonight.</p>`) +
+      noMlNote + quickBoards),
+    featured.length ? `<div style="font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; referee crews" : "Games with official calls"}</div>` + featured.map(b => b.html).join("") : "",
     RT.html,
     `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px">Leo ML Picks so far: ${esc(rec)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>`,
     E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"], [`${SITE}/nba/referees/`, "NBA referees"]],
@@ -315,7 +383,7 @@ function leoRead(g) {
   const f = g.p_home >= .5 ? g.home : g.away, p = Math.max(g.p_home, 1 - g.p_home), by = Math.abs(g.leo_spread);
   return `Leo had ${the(f)} (${pct1(p)})${by ? `, by ${by}` : ", close to even"}`;
 }
-const dkRead = g => g.mkt_spread == null ? "No DraftKings line was saved" : g.mkt_spread === 0 ? "DraftKings had a pick'em" : `DraftKings had ${the(g.mkt_spread < 0 ? g.home : g.away)} by ${Math.abs(g.mkt_spread)}`;
+const dkRead = g => g.mkt_spread == null ? "No market line was saved" : g.mkt_spread === 0 ? "The market had a pick'em" : `The market had ${the(g.mkt_spread < 0 ? g.home : g.away)} by ${Math.abs(g.mkt_spread)}`;
 // emailed: { team code: price in that night's card email } from data/email-log/nba-card-<date>.json (null when unknown).
 const pickWords = (p, emailed) => {
   const e = emailed ? emailed[p.team] : undefined;
