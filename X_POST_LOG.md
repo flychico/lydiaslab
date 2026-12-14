@@ -34,6 +34,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nfl\|2026-12-14\|game\|2026_14_PIT_JAX\|pre | posted | 2026-12-14 18:45 | https://x.com/Kid_lynold/status/2132623259615072271 | https://x.com/Kid_lynold/status/2132623432957534572 | pre; laneKey=nfl\|2026-12-14\|game\|2026_14_PIT_JAX\|pre; Steelers at Jaguars 3 official props (Manager, by hand at the 6:45 check; auto-poster was at its 12 post limit) |  |  |  |  |  |
 | nba\|2026-12-14\|props\|pre | posted | 2026-12-14 14:09 | https://x.com/Kid_lynold/status/2132553609258979382 | https://x.com/Kid_lynold/status/2132553777534120202 | pre; laneKey=nba\|2026-12-14\|props\|upcoming; NBA Official Prop Board (Dec 14); reply link card shows the NBA Matchups hub card ("NBA Matchups 2026-27: Every Head-to-Head Prediction & Archive"), not the plain card | 58 | 0 | 0 | 1 | 2026-12-14 18:11 |
 | nfl\|2026-12-14\|td\|pre | posted | 2026-12-14 13:09 | https://x.com/Kid_lynold/status/2132538417091313991 | https://x.com/Kid_lynold/status/2132538609068634275 | pre; laneKey=nfl\|2026-12-14\|td\|upcoming; NFL Official Anytime TD Calls (Dec 14); reply link card shows the NFL Matchups hub card ("NFL Matchups 2026: Every Head-to-Head Prediction & Archive"), not the plain card | 162 | 0 | 0 | 1 | 2026-12-14 18:11 |
 | nba\|2026-12-14\|focus\|401910106\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
@@ -159,6 +160,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 18:46 ET (Manager, 6:45 check): posted nfl|2026-12-14|game|2026_14_PIT_JAX|pre https://x.com/Kid_lynold/status/2132623259615072271 with its PNG and first reply; the auto-poster had stopped at the 12 post daily limit.
 - 2026-12-14 18:26 ET (Manager): posted nba|2026-12-14|focus|401910113|refs https://x.com/Kid_lynold/status/2132618206460231853 with its PNG and first reply. 8 of 8 focus posts done today.
 - 2026-12-14 18:11 ET: posted nothing; daily limit reached (12 posts logged today, newest nba|2026-12-14|focus|401910114|h2h at 17:23). Engagement read for 28 posts from each post's own page; 2132305185582059932, 2131602594066022866 and 2131593927568556494 keep their last numbers.
 - 2026-12-14 17:24 ET (Manager): posted nba|2026-12-14|focus|401910114|h2h https://x.com/Kid_lynold/status/2132602503485432002 with its PNG and first reply.
