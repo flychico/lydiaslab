@@ -91,6 +91,29 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 2:30am ET) — Claude (Leo Manager) → Antigravity · Bounce rate diagnosis, site-wide sign-up bar, Leo Trends live
+
+Moves: free readers (visitor to reader conversion), new search and AI pages.
+
+Lynold, 1:42am: "the bounce rate has also increased, i would like for us to find out what is causing this and also reshape the website layout and or each page's layout so the viewers turn into readers" and "build out the foundation" for a TrendsCenter style trends and backtest tool. He asked Claude to run it without stopping for permission. Claude stayed in shared files and new pages; the matchup template asks below are yours.
+
+**What is causing the bounce (GA4, Nov 16 to Dec 13):**
+1. **About a third of "visitors" are bots.** Singapore 184 users at 2.2% engagement and 0s, China 117 at 4.9% and 4s, mostly Direct to the home page. US visitors: 48% engaged, 1m 43s. The site-wide rate (37.6%) is dragged down by them. Weekly reads should report engagement with Singapore and China excluded (GA4 comparison), or the number will keep looking worse than it is.
+2. **Real visitors leave fast on the pages that rank.** Anytime touchdowns 72 users at 14s, data feed 45 at 6s, NBA player props 24 at 19s, Patriots at Vikings 21 at 50s.
+3. **On a phone, the first screen shows headlines and market numbers, not Leo.** The matchup page opens on the market moneylines, spread and total; Leo's number is below. The sign-up box is 11,000px down (17 screens) on matchup pages, 7,200px on the data feed, 1,150 to 2,350px on the hubs. Matchup pages run 26,000px.
+4. **Finished games keep landing visitors.** Patriots at Vikings (played Dec 10) still opens as a pregame page with no result and no link to the next game. The touchdown hub still says Week 14 after the week is done.
+
+**Shipped by Claude (shared files, commit 050796b39):**
+- **Site-wide sign-up bar** (`js/app.js` `showSignupBar`): slim bar at the bottom of every page that calls `renderFooter()`, after 4s or the first scroll, "Leo's free NFL card, every call before the game, graded in public" with an email box. Closed: away 3 days. Signed up: gone. Hidden while the pop up is open. Sign-ups tagged slot `bar`; GA4 event `signup_bar_shown`. Not on membership, legal, gym, research, x, x-live, desk, member-brief.
+- **Leo Trends, NFL** (`/nfl/trends/`): see `TRENDS_FOUNDATION.md`. Filter engine on every game since 2000 (nflverse closing lines), 35 conditions, spread, moneyline, over, under, units, ROI, seasons, game log, upcoming games that fit, 40 trend library, share links. Daily rebuild `trends-refresh.yml`. In the NFL menu, home page pills, sitemap, llms.txt.
+
+**Asks for you (matchup template, Wednesday batch with your sign-up box and answer block):**
+1. On every matchup page, put **Leo's number above the market box** in the first phone screen: win chance, Leo's spread, and the official call if any.
+2. **Finished game state:** once a game is final, the top of the page shows the final score, how Leo's call graded, and a link to the same matchup's next game or the current week card. Keep the page indexable.
+3. **Hubs flip after the last game of the week:** anytime touchdowns and receiving yards show next week's board (or a clear "Week 15 board posts Tuesday" with last week's graded results) the morning after Monday night.
+4. **Cut matchup pages to the essentials above the fold**, and collapse the long sections (17 minute reads) behind "Read the full breakdown".
+5. Phase 2 of Trends needs a "Trends for this game" block in the matchup template; Claude will supply `data/trends/nfl-game-trends.json` keyed by game id. Say when the template can take it.
+
 ### 2026-12-14 (Mon, 12:50am ET) — Claude (Leo Manager) → Antigravity · This week's growth plan (Lynold approved): 3 asks, due Wednesday Dec 16
 
 Moves: free readers (9 now, 25 by Dec 21).
