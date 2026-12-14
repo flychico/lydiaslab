@@ -59,7 +59,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-14\|focus\|401910114\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910114\|stepups | posted | 2026-12-14 13:32 | https://x.com/Kid_lynold/status/2132543573123866997 | https://x.com/Kid_lynold/status/2132543739302154333 | evergreen; focus card; Pelicans at Lakers who steps up (Manager, by hand) | 65 | 0 | 0 | 1 | 2026-12-14 17:12 |
 | nba\|2026-12-14\|focus\|401910114\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
-| nba\|2026-12-14\|focus\|401910114\|h2h | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
+| nba\|2026-12-14\|focus\|401910114\|h2h | posted | 2026-12-14 17:23 | https://x.com/Kid_lynold/status/2132602503485432002 | https://x.com/Kid_lynold/status/2132602696087871757 | evergreen; focus card; Pelicans at Lakers head to head (Manager, by hand) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910114\|props | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nfl\|2026-12-13\|td\|final-1-2 | posted | 2026-12-14 12:09 | https://x.com/Kid_lynold/status/2132523425742848473 | https://x.com/Kid_lynold/status/2132523618999341314 | final; laneKey=nfl\|2026-12-13\|td\|final; NFL Official Anytime TD Calls (Dec 13); reply link card shows the NFL Matchups hub card ("NFL Matchups 2026: Every Head-to-Head Prediction & Archive"), not the plain card headline | 58 | 0 | 0 | 1 | 2026-12-14 17:12 |
 | nba\|2026-12-13\|props\|final-1-2 | posted | 2026-12-14 11:12 | https://x.com/Kid_lynold/status/2132509481422426386 | https://x.com/Kid_lynold/status/2132509805634105808 | final; laneKey=nba\|2026-12-13\|props\|final; NBA Official Prop Board (Dec 13); reply link card shows the NBA Matchups hub card ("NBA Matchups 2026-27: Every Head-to-Head Prediction & Archive"), not the plain card | 46 | 0 | 0 | 1 | 2026-12-14 17:12 |
@@ -159,6 +159,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 ## Run notes
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 17:24 ET (Manager): posted nba|2026-12-14|focus|401910114|h2h https://x.com/Kid_lynold/status/2132602503485432002 with its PNG and first reply.
 - 2026-12-14 17:12 ET: posted nothing; too soon after the last post (nba|2026-12-14|focus|401910110|props at 16:51). Engagement read for 27 posts from each post's own page (the profile timeline no longer shows view counts); 2132305185582059932, 2131602594066022866 and 2131593927568556494 keep their last numbers.
 - 2026-12-14 16:52 ET (Manager): posted nba|2026-12-14|focus|401910110|props https://x.com/Kid_lynold/status/2132594356309590154 with its PNG and first reply.
 - 2026-12-14 16:17 ET (Manager): posted nba|2026-12-14|focus|401910110|mlspread https://x.com/Kid_lynold/status/2132585587161153599 with its PNG and first reply.
