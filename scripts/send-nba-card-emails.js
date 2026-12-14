@@ -57,7 +57,8 @@ async function main() {
     const c = last && last.calls;
     return c && c.w > c.l ? `Last night Leo went ${c.w}-${c.l} on its picks, every one graded in public at ndhorizon.com/nba/results/.` : "";
   } catch (e) { return ""; } })();
-  const email = E.build(doc, { why: WHY, record, memberLine: true, winLine });
+  const memberMeta = M.freePreviewSample(doc);
+  const email = E.build(doc, { why: WHY, record, memberLine: true, winLine, memberMeta });
   const brief = M.brief(doc, { record });
   const MEMBER = process.argv.includes("--member");
   if (HTML) { const e = MEMBER ? brief : email; fs.writeFileSync(HTML, e.html); console.log(`NBA ${MEMBER ? "member brief" : "card email"} preview written to ${HTML}. ${e.subject}`); return; }

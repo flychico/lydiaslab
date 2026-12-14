@@ -97,13 +97,22 @@ function watchNote(games) {
 // two-line ask; the reasoning per game and the next-morning miss reviews are for members.
 const MEMBER_LINE = "Members get the reasoning behind every call and every miss explained the next morning.";
 const MEMBER_CTA = "Start a 7 day free trial (then $10 a week)";
-function memberTodayLine(games, picks) {
+function memberTodayLine(games, picks, memberMeta = {}) {
   const gCount = games.length;
   const pCount = picks.length;
-  return `Members got this today: the full breakdown, active injury weights, and line comparison on ${gCount === 1 ? "the game" : `all ${gCount} games`}${pCount ? ` (${pCount} official pick${pCount === 1 ? "" : "s"})` : ""}, plus tomorrow morning's miss review.`;
+  const propCount = memberMeta.propCount || 0;
+  const refCount = memberMeta.refCount || 0;
+  const totalCalls = pCount + propCount;
+  const callBits = [
+    pCount ? `${pCount} moneyline pick${pCount === 1 ? "" : "s"}` : "",
+    propCount ? `${propCount} official player prop call${propCount === 1 ? "" : "s"}` : ""
+  ].filter(Boolean).join(" and ");
+  const callsPart = totalCalls ? `${callBits}, plus ` : "";
+  const refPart = refCount ? ` and ${refCount} referee crew splits` : "";
+  return `Members got this today: ${callsPart}the full breakdown, active injury weights${refPart} on ${gCount === 1 ? "the game" : `all ${gCount} games`}, plus tomorrow morning's miss review.`;
 }
 
-function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
+function build(doc, { why, record, memberLine = false, winLine = "", memberMeta = null } = {}) {
   const date = doc.date;
   const nice = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
   const games = doc.games.filter(g => g.leo && g.state !== "post");
@@ -114,52 +123,76 @@ function build(doc, { why, record, memberLine = false, winLine = "" } = {}) {
   const leanList = leans.map(g => `${g.leo.lean.team} ${sgn(g.leo.lean.line)}`);
   const picks = games.filter(isPick), pickList = picks.map(g => PKS.pickText(g).badge.replace(/^Pick /, "") );
   const first = games.map(g => g.tip_utc).sort()[0];
-  const big = games.length ? Math.max(...games.map(gap)) : null;
-  const subject = `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} pick${picks.length === 1 ? "" : "s"}${pickList.length ? ` (${pickList.join(", ")})` : ""}`;
+  const meta = memberMeta || { propCount: 0, refCount: 0, sample: null };
+  const propCount = meta.propCount || 0;
+  const subject = picks.length
+    ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} pick${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})${propCount ? ` + ${propCount} member props` : ""}`
+    : propCount
+      ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"} (${propCount} member prop call${propCount === 1 ? "" : "s"} tonight)`
+      : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, full slate read`;
   const WATCH = memberLine ? watchNote(games) : "";
   const pickRows = picks.length
     ? tbl(picks.map(g => `<tr><td style="padding:6px 0;font-family:${SANS};font-size:16px;font-weight:800;color:${T.text};white-space:nowrap">${esc(PKS.pickText(g).badge.replace(/^Pick /, ""))}</td>
         <td align="right" style="padding:6px 0;font-family:${SANS};font-size:13px;color:${T.dim}">${esc(g.away)} at ${esc(g.home)} &middot; ${esc(tip(g.tip_utc))}<br>Leo ${Math.round(g.leo.pick ? g.leo.pick.p * 100 : Math.max(g.leo.p_home, g.leo.p_away) * 100)}% to win</td></tr>`).join(`<tr><td colspan="2" style="border-top:1px solid ${T.border};font-size:0;line-height:0;height:1px">&nbsp;</td></tr>`))
-    : `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No team tonight is 60%+ with Leo at a price better than -165, so there is no Leo Pick.</div>`;
-  const leanRows = leans.length
-    ? tbl(leans.map(g => `<tr><td style="padding:6px 0;font-family:${SANS};font-size:16px;font-weight:800;color:${T.text};white-space:nowrap">${esc(g.leo.lean.team)} ${sgn(g.leo.lean.line)}</td>
-        <td align="right" style="padding:6px 0;font-family:${SANS};font-size:13px;color:${T.dim}">${esc(g.away)} at ${esc(g.home)} &middot; ${esc(tip(g.tip_utc))}<br>Leo ${esc(byTxt(-NW.leoLine(g), g.home, g.away))}, DraftKings ${esc(byTxt(-g.market.home_spread, g.home, g.away))}</td></tr>`).join(`<tr><td colspan="2" style="border-top:1px solid ${T.border};font-size:0;line-height:0;height:1px">&nbsp;</td></tr>`))
-    : `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No game tonight is 4 or more points off the DraftKings spread, so Leo records no lean.</div>`;
+    : `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No moneyline side meets Leo's +3% edge rule tonight.${propCount ? ` Members received <b>${propCount} official player prop call${propCount === 1 ? "" : "s"}</b> on tonight's slate.` : ""}</div>`;
+  const tilesArr = [
+    { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
+    propCount && !picks.length
+      ? { label: "Member prop calls", value: propCount, sub: "Official PTS/REB/AST calls" }
+      : { label: "Leo ML Picks", value: picks.length, sub: "+3% edge, -180 to +180" }
+  ];
+  if (picks.length || (record && record.n && +record.units >= 0)) {
+    tilesArr.push({
+      label: "Leo ML Picks so far",
+      value: record && record.n ? `${record.won}-${record.lost}` : "0-0",
+      sub: record && record.n ? `${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)} units (${record.n < 50 ? `${record.n} of 50 graded` : `${record.n} graded`})` : "first picks graded tomorrow"
+    });
+  } else if (meta.refCount) {
+    tilesArr.push({ label: "Referee crews", value: meta.refCount, sub: "ATS and O/U splits in brief" });
+  }
+  const samplePanel = (memberLine && meta.sample)
+    ? E.panel("Inside tonight&rsquo;s Member Brief (1 unlocked game)",
+        meta.sample.html +
+        `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta))}<br>` +
+        `<a href="${SITE}/membership/#join" style="display:inline-block;margin-top:8px;background:${T.navy};color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">${MEMBER_CTA} &rarr;</a></div>`)
+    : "";
   const body = [
     E.header("NBA"),
     E.hero({
       eyebrow: `Leo NBA &middot; ${esc(nice)}`,
       title: `Tonight&rsquo;s card: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: "Leo&rsquo;s win chance and spread for every game, with DraftKings beside it. A Leo Pick is a team Leo gives 60% or more at a price better than -165. Picks are a public test, graded every morning in units, not bets.",
+      subtitle: "Leo&rsquo;s win chance and spread for every game, with the market line beside it. Every call is frozen before tip and graded in public the next morning.",
       chips: ["&#127936; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before tip"]
     }),
-    E.tiles([
-      { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
-      { label: "Leo Picks tonight", value: picks.length, sub: "60%+, better than -165" },
-      // Running record from results.json season.picks (DEC-20261102-33)
-      { label: "Leo Picks so far", value: record && record.n ? `${record.won}-${record.lost}` : "0-0",
-        sub: record && record.n ? `${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)} units since ${new Date(record.from + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}` : "first picks graded tomorrow" }
-    ]),
-    E.panel("Tonight&rsquo;s Leo Picks (moneyline)", pickRows + (picks.length ? `<div style="font-family:${SANS};font-size:13px;color:${T.dim};padding-top:8px">Graded at this price. It locks when Leo first makes the pick.</div>` : "")),
+    E.tiles(tilesArr),
+    E.panel("Tonight&rsquo;s official calls", pickRows + (picks.length ? `<div style="font-family:${SANS};font-size:13px;color:${T.dim};padding-top:8px">Graded at this price. Frozen when Leo first makes the pick.</div>` : "")),
+    samplePanel,
     (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:15px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
     games.map(g => card(g, date, why)).join(""),
     // Free list only (HO-0061 item 3): one line pointing to the member emails.
-    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a real Member Brief sample</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
+    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a real Member Brief sample</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
     E.footer({
-      links: [[`${SITE}/nba/scoreboard/`, "Live scores and every card"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"]],
+      links: [[`${SITE}/nba/scoreboard/`, "Live scores and every card"], [`${SITE}/nba/results/`, "Leo&rsquo;s graded record"]],
       note: "Every number is frozen before tip and graded on the site, wins and losses alike."
     })
   ].join("\n");
-  const html = E.shell({ title: subject, preheader: [picks.length ? `Leo Picks: ${pickList.join(", ")}.` : "", leans.length ? `Leans: ${leanList.join(", ")}.` : ""].filter(Boolean).join(" ") || "No Leo Picks tonight. Leo's read on every game.", body });
+  const preheader = picks.length
+    ? `Leo Picks: ${pickList.join(", ")}.${propCount ? ` Plus ${propCount} member prop calls tonight.` : ""}`
+    : propCount
+      ? `${propCount} official player prop calls in tonight's Member Brief, plus 1 unlocked game breakdown inside.`
+      : "Leo's win chance and spread on every game tonight, plus 1 unlocked Member Brief breakdown.";
+  const html = E.shell({ title: subject, preheader, body });
   const text = [`Leo NBA card, ${nice}`, "",
-    picks.length ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price. Frozen when Leo first makes the pick.` : "No Leo Picks tonight.",
-    ...(record && record.n ? [`Leo Picks so far: ${record.won}-${record.lost}, ${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)} units since ${record.from}`] : []),
+    picks.length
+      ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price. Frozen when Leo first makes the pick.`
+      : `No moneyline Leo Picks tonight.${propCount ? ` Members received ${propCount} official player prop calls.` : ""}`,
+    ...(memberLine && meta.sample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : []),
     ...(WATCH ? ["", WATCH] : []),
     "",
-    ...games.map(g => { const L = g.leo, mk = g.market || {}, W = why ? why.why(g) : null;
+    ...games.map(g => { const L = g.leo;
       return `${tip(g.tip_utc)}  ${g.away} at ${g.home}  ${[PKS.pickText(g) && PKS.pickText(g).ok ? PKS.pickText(g).badge.toUpperCase() : "", L.lean ? `LEAN ${L.lean.team} ${sgn(L.lean.line)}` : ""].filter(Boolean).join("  ") || "No call"}\n  Leo win chance: ${g.away} ${Math.round(L.p_away * 100)}%, ${g.home} ${Math.round(L.p_home * 100)}%\n  ${pageUrl(g, date)}\n`; }),
-    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Read a real Member Brief sample: ${SITE}/membership/#samples`] : []),
-    "", `Every card: ${SITE}/nba/scoreboard/`, "Leo Picks are a public test, not bets. Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
+    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks, meta), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Read a real Member Brief sample: ${SITE}/membership/#samples`] : []),
+    "", `Every card: ${SITE}/nba/scoreboard/`, `Full graded record: ${SITE}/nba/results/`, "Leo Picks are a public test, not bets. Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []), 'Reply "unsubscribe" to stop these.'].join("\n").replace(/&mdash;/g, "-").replace(/&rsquo;/g, "'");
   return { subject, html, text, leans: leanList };
 }

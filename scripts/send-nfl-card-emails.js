@@ -161,13 +161,34 @@ function cardHtml(games, rows, props, nice, week, subject) {
         cta: "Full preview: injuries, props and why"
       });
     }),
-    M.upsell(lastWin(), `Members got this today: the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.`).html,
+    M.upsell(lastWin(), nflMemberToday(games, nGameCalls, tdCalls.length, recCalls.length)).html,
     E.footer({
       links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
       note: "Leo&rsquo;s top touchdown pick in a game scored 47% of the time in 2023 to 2025. These are chances, not promises."
     })
   ].filter(Boolean).join("\n");
   return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} (${nGameCalls} game, ${tdCalls.length} TD, ${recCalls.length} WR) across ${games.length} game${games.length === 1 ? "" : "s"}` : `${games.length} games, Leo's read on each`, body });
+}
+
+function nflMemberToday(games, nGameCalls = 0, tdN = 0, recN = 0) {
+  const total = nGameCalls + tdN + recN;
+  const parts = [
+    nGameCalls ? `${nGameCalls} game` : "",
+    tdN ? `${tdN} TD` : "",
+    recN ? `${recN} WR receiving yards` : ""
+  ].filter(Boolean).join(", ");
+  const recProof = (() => {
+    try {
+      const r = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks/record.json"), "utf8"));
+      if (r && r.graded > 0 && +r.units > 0) {
+        const cnt = r.graded < 50 ? `${r.graded} of 50 graded` : `${r.graded} graded`;
+        return ` Official WR receiving yards calls are ${r.won}-${r.lost} (+${Number(r.units).toFixed(2)} units, ${cnt}).`;
+      }
+    } catch (e) {}
+    return "";
+  })();
+  const callLead = total ? `${total} official call${total === 1 ? "" : "s"} (${parts}), plus ` : "";
+  return `Members got this today: ${callLead}the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.${recProof}`;
 }
 
 // One watch note for the slate (Lynold, 2026-11-23, free card vs member split): the strongest game where Leo's
@@ -198,10 +219,14 @@ function build(games) {
   });
   const subject = `${props ? "Members: " : ""}Leo NFL card, Week ${week}: ${games.length} game${games.length === 1 ? "" : "s"} ${games.length > 1 ? "on " : ""}${nice}`;
   const html = cardHtml(games, rows, props, nice, week, subject);
+  const withCalls = rows.map(r => ({ ...r, C: callsOf(r.m, r.g) }));
+  const nGameCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
+  const recCalls = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks", `${DATE}.json`), "utf8")).calls || []; } catch (e) { return []; } })();
+  const tdCalls = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })();
   const text = [`Leo's NFL card, Week ${week}, ${nice}`, "",
     ...rows.map(({ m, g, top, winner }) => `${TEAMS.full(m.away)} at ${TEAMS.full(m.home)} (${clock(m.kickoff)})\n  Leo: ${winner}\n  Leo total: ${g && g.proj_total != null ? g.proj_total : "n/a"}\n  Most likely TD: ${top.map(x => `${x.player} ${pct(x.prob)}`).join(", ") || "n/a"}\n  ${SITE}${m.url}`),
     ...(watchNote(rows) ? ["", "One to watch: " + watchNote(rows)] : []),
-    "", M.upsell(lastWin(), `Members got this today: the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.`).text, "", `Full card: ${SITE}/nfl/week/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].join("\n");
+    "", M.upsell(lastWin(), nflMemberToday(games, nGameCalls, tdCalls.length, recCalls.length)).text, "", `Full card: ${SITE}/nfl/week/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].join("\n");
   return { subject, html, text };
 }
 

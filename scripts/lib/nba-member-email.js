@@ -379,4 +379,46 @@ function review(day, { season, emailLog } = {}) {
   return { subject, html, text: plain(text), misses: misses.length };
 }
 
-module.exports = { brief, review, recordLine };
+/**
+ * Summary for the free NBA card: exact member prop/ref counts plus 1 unlocked
+ * Member Brief game breakdown (Why, Key out, Ref crew — without leaking paid prop picks).
+ */
+function freePreviewSample(doc) {
+  const date = doc && doc.date;
+  const games = ((doc && doc.games) || []).filter(g => g.leo && g.state !== "post");
+  if (!date || !games.length) return { propCount: 0, refCount: 0, sample: null };
+  const extras = nbaSlateExtras(date);
+  const propCount = extras.propCalls.length;
+  const refCount = extras.refByGame.size;
+  const pickGame = games.find(g => extras.propCalls.some(c => String(c.game_id) === String(g.game_id)))
+    || games.find(g => extras.refByGame.has(String(g.game_id)))
+    || games[0];
+  const L = pickGame.leo, mk = pickGame.market || {}, LS = NW.leoLine(pickGame);
+  const rg = extras.refByGame.get(String(pickGame.game_id));
+  const refLine = nbaRefLine(rg, pickGame);
+  const drivers = shortDrivers(pickGame);
+  const outs = shortOuts(pickGame);
+  const href = pageUrl(pickGame);
+  const spreadTxt = `Leo: ${N(L.p_home >= 0.5 ? pickGame.home : pickGame.away)} ${pct1(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(pickGame, LS)}), Line: ${mk.home_spread == null ? "none" : fav(pickGame, mk.home_spread)}`;
+  const gProps = extras.propCalls.filter(c => String(c.game_id) === String(pickGame.game_id));
+  const lockedNote = gProps.length
+    ? `${gProps.length} official player prop call${gProps.length === 1 ? "" : "s"} in this game (members only)`
+    : "";
+  const html = `<div style="padding:2px 0">` +
+    `<div style="font-family:${SANS};font-size:15px;font-weight:800;color:${T.text}"><a href="${href}" style="color:${T.navy};text-decoration:none">${esc(N(pickGame.away))} at ${esc(N(pickGame.home))}</a> <span style="font-weight:600;color:${T.dim};font-size:12px">&middot; ${esc(tip(pickGame.tip_utc))}</span></div>` +
+    `<div style="font-family:${SANS};font-size:13px;color:${T.text};margin-top:5px">${esc(spreadTxt)}</div>` +
+    (drivers || outs ? `<div style="font-family:${SANS};font-size:13px;color:${T.dim};margin-top:4px;line-height:1.5">${drivers ? `<b>Why:</b> ${esc(drivers)}.` : ""}${outs ? ` <b>Key out:</b> ${esc(outs)}.` : ""}</div>` : "") +
+    (refLine ? `<div style="font-family:${SANS};font-size:13px;color:${T.dim};margin-top:4px;line-height:1.5"><b>Ref:</b> ${esc(refLine)}</div>` : "") +
+    (lockedNote ? `<div style="font-family:${SANS};font-size:12px;font-weight:700;color:${T.goldDeep};margin-top:6px">&#128274; ${esc(lockedNote)}</div>` : "") +
+    `</div>`;
+  const text = [
+    `${N(pickGame.away)} at ${N(pickGame.home)} (${tip(pickGame.tip_utc)})`,
+    `  ${spreadTxt}`,
+    ...(drivers || outs ? [`  ${drivers ? `Why: ${drivers}.` : ""}${outs ? ` Key out: ${outs}.` : ""}`.trim()] : []),
+    ...(refLine ? [`  Ref: ${refLine}`] : []),
+    ...(lockedNote ? [`  ${lockedNote}`] : [])
+  ].join("\n");
+  return { propCount, refCount, sample: { html, text } };
+}
+
+module.exports = { brief, review, recordLine, freePreviewSample };

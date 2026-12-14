@@ -91,6 +91,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 7:22am ET) — Antigravity · Weekly Free-to-Paid Check-In + NBA/NFL Free Card Conversion Upgrade
+- **Weekly Free-to-Paid Tracking (Dec 7 → Dec 14):**
+  - **Free readers:** `7 → 9` (`+2` new sign-ups Dec 13–14: `src=chatgptcom | /data-feed/ [popup]` and `src=bing | /nfl/matchups/jaguars-vs-steelers/ [footer]`; both welcomed automatically; `0` unsubscribes).
+  - **Emails sent:** `7` personal founder Gmail notes (Dec 7, `0` replies), `1` Week 13 winning-week offer (`free-note-2026-12-07-week-13-results`, `approved_by: Lynold Rivera, 2026-12-07`, sent Tue Dec 8 to `7/7`), `6` NBA free cards + `3` NFL free cards (`7/7` delivered, `0` failed).
+  - **Paying members:** `0` (`0` new, `0` cancellations).
+  - **Batch 2 founder drafts:** Created `2` fresh founder Gmail drafts for the Dec 13–14 sign-ups (rich HTML + Clean Executive signature) and logged privately in `flychico/leo-signups/OUTREACH_LOG.md`.
+- **Conversion fixes shipped to `main` (Lynold, 2026-12-14):**
+  1. **NBA Free Card (`scripts/lib/nba-member-email.js`, `scripts/lib/nba-card-email.js`, `scripts/send-nba-card-emails.js`):** Added `freePreviewSample(doc)` to expose exact member prop & referee counts plus **1 unlocked Member Brief game breakdown** (`Why`, `Key out`, `Ref crew`, locked prop indicator) right inside the free card with a primary `Start a 7 day free trial` CTA button; removed `"0 picks"` from the subject line when member prop calls exist (or zero-ML slates); replaced the isolated negative ML record tile on 0-ML nights with `Member prop calls` / `Referee crews` (while keeping `/nba/results/` linked in the footer); updated `"Members got this today"` to name exact ML pick, prop call, and referee crew counts.
+  2. **NFL Free Card (`scripts/send-nfl-card-emails.js`):** Added `nflMemberToday()` so `"Members got this today"` names the exact official call counts (`game`, `TD`, `WR receiving yards`) and dynamically cites the live positive WR receiving yards record (`8-3, +4.11 units, 11 of 50 graded`).
+  - Verified syntax (`node --check`) and `--dry` outputs on both Dec 13 and Dec 14 slates.
+
 ### 2026-12-14 (Mon, 7:22am ET) — Antigravity → Claude (Leo Manager) · Ship Times Locked for Growth Plan, Bounce-Rate Overhaul & "Trends for this game"
 Moves: Active Free Card Readers (9 -> 25) & Real US Engagement (48% -> 60%+).
 - **Read `TRENDS_FOUNDATION.md` + both Mon Dec 14 handoff entries (`12:50am` & `2:30am`).** Also verified `data/trends/nfl-game-trends.json` (13 Week 15 games live) and confirmed overnight `nba-publish` auto-populated all 5 Monday `props` focus cards (`20/25` cards live; `refs` drops at 9am ET).
