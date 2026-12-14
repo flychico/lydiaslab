@@ -1,0 +1,350 @@
+/*
+ * Leo Trends explorer, NFL (Lynold, 2026-12-14).
+ * Runs entirely in the browser on data/trends/nfl-games.json (built by scripts/build-trends-nfl.js
+ * from nflverse games.csv). Pick a market, stack conditions, and see how that spot has done since
+ * 2000: record, win rate, units, ROI, last 10, streak, every season, every game, and which upcoming
+ * games fit. Every trend is a link people can share.
+ *
+ * Trends are past results, not predictions, and nothing here feeds a Leo call.
+ */
+(function () {
+  "use strict";
+  const NAMES = {
+    ARI: "Arizona Cardinals", ATL: "Atlanta Falcons", BAL: "Baltimore Ravens", BUF: "Buffalo Bills",
+    CAR: "Carolina Panthers", CHI: "Chicago Bears", CIN: "Cincinnati Bengals", CLE: "Cleveland Browns",
+    DAL: "Dallas Cowboys", DEN: "Denver Broncos", DET: "Detroit Lions", GB: "Green Bay Packers",
+    HOU: "Houston Texans", IND: "Indianapolis Colts", JAX: "Jacksonville Jaguars", KC: "Kansas City Chiefs",
+    LA: "Los Angeles Rams", LAC: "Los Angeles Chargers", LV: "Las Vegas Raiders", MIA: "Miami Dolphins",
+    MIN: "Minnesota Vikings", NE: "New England Patriots", NO: "New Orleans Saints", NYG: "New York Giants",
+    NYJ: "New York Jets", PHI: "Philadelphia Eagles", PIT: "Pittsburgh Steelers", SEA: "Seattle Seahawks",
+    SF: "San Francisco 49ers", TB: "Tampa Bay Buccaneers", TEN: "Tennessee Titans", WAS: "Washington Commanders"
+  };
+  const nick = (a) => (NAMES[a] ? NAMES[a].split(" ").pop() : a);
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Every filter: key in the link, label, and the test on row i. Empty value = off.
+  const F = [
+    { k: "from", label: "From season", type: "num" },
+    { k: "to", label: "To season", type: "num" },
+    { k: "type", label: "Season", type: "sel", opts: [["", "Regular and playoffs"], ["reg", "Regular season"], ["post", "Playoffs"]] },
+    { k: "team", label: "Team", type: "team" },
+    { k: "opp", label: "Opponent", type: "team" },
+    { k: "venue", label: "Where", type: "sel", opts: [["", "Home or road"], ["home", "Home"], ["road", "Road"], ["neutral", "Neutral site"]] },
+    { k: "role", label: "Role", type: "sel", opts: [["", "Favorite or underdog"], ["fav", "Favorite"], ["dog", "Underdog"], ["pk", "Pick em"]] },
+    { k: "smin", label: "Team spread from", type: "num", step: 0.5, hint: "-7 = favored by 7" },
+    { k: "smax", label: "Team spread to", type: "num", step: 0.5 },
+    { k: "tmin", label: "Total from", type: "num", step: 0.5 },
+    { k: "tmax", label: "Total to", type: "num", step: 0.5 },
+    { k: "mlmin", label: "Moneyline from", type: "num", step: 5, hint: "-200, +150 ..." },
+    { k: "mlmax", label: "Moneyline to", type: "num", step: 5 },
+    { k: "prev", label: "Last game", type: "sel", opts: [["", "Any"], ["w", "Won"], ["l", "Lost"]] },
+    { k: "prevats", label: "Last game against the spread", type: "sel", opts: [["", "Any"], ["c", "Covered"], ["n", "Did not cover"]] },
+    { k: "prevloc", label: "Last game was", type: "sel", opts: [["", "Anywhere"], ["h", "At home"], ["a", "On the road"]] },
+    { k: "prevmin", label: "Last game margin at least", type: "num", hint: "14 = won by 14+" },
+    { k: "prevmax", label: "Last game margin at most", type: "num", hint: "-14 = lost by 14+" },
+    { k: "prevou", label: "Last game total", type: "sel", opts: [["", "Any"], ["o", "Went over"], ["u", "Went under"]] },
+    { k: "wstk", label: "Win streak at least", type: "num" },
+    { k: "lstk", label: "Losing streak at least", type: "num" },
+    { k: "wpmin", label: "Win % before game at least", type: "num" },
+    { k: "wpmax", label: "Win % before game at most", type: "num" },
+    { k: "oprev", label: "Opponent's last game", type: "sel", opts: [["", "Any"], ["w", "Won"], ["l", "Lost"]] },
+    { k: "rest", label: "Rest", type: "sel", opts: [["", "Any"], ["bye", "Off a bye (13+ days)"], ["short", "Short week (5 days or less)"], ["more", "More rest than the opponent"], ["less", "Less rest than the opponent"], ["oppbye", "Opponent off a bye"]] },
+    { k: "div", label: "Division game", type: "sel", opts: [["", "Any"], ["y", "Division"], ["n", "Not division"]] },
+    { k: "prime", label: "Kickoff", type: "sel", opts: [["", "Any"], ["y", "Prime time"], ["n", "Daytime"]] },
+    { k: "day", label: "Day", type: "sel", opts: [["", "Any"], ["0", "Sunday"], ["1", "Monday"], ["4", "Thursday"], ["6", "Saturday"]] },
+    { k: "wmin", label: "Week from", type: "num" },
+    { k: "wmax", label: "Week to", type: "num" },
+    { k: "roof", label: "Stadium", type: "sel", opts: [["", "Any"], ["out", "Outdoors"], ["in", "Dome or closed roof"]] },
+    { k: "turf", label: "Surface", type: "sel", opts: [["", "Any"], ["grass", "Grass"], ["turf", "Turf"]] },
+    { k: "tpmax", label: "Temperature at most (F)", type: "num" },
+    { k: "wnmin", label: "Wind at least (mph)", type: "num" }
+  ];
+  const MARKETS = [["ats", "Spread"], ["ml", "Moneyline"], ["over", "Over"], ["under", "Under"]];
+
+  let D = null, C = null, LIB = null, state = { m: "ats", f: {} };
+
+  function test(i, f) {
+    const v = (k) => f[k] !== undefined && f[k] !== "";
+    const n = (k) => Number(f[k]);
+    if (v("from") && C.s[i] < n("from")) return false;
+    if (v("to") && C.s[i] > n("to")) return false;
+    if (f.type === "reg" && C.post[i]) return false;
+    if (f.type === "post" && !C.post[i]) return false;
+    if (v("team") && C.tm[i] !== f.team) return false;
+    if (v("opp") && C.op[i] !== f.opp) return false;
+    if (f.venue === "home" && C.ha[i] !== 1) return false;
+    if (f.venue === "road" && C.ha[i] !== 0) return false;
+    if (f.venue === "neutral" && C.ha[i] !== 2) return false;
+    const sl = C.sl[i];
+    if ((f.role || v("smin") || v("smax")) && sl == null) return false;
+    if (f.role === "fav" && !(sl < 0)) return false;
+    if (f.role === "dog" && !(sl > 0)) return false;
+    if (f.role === "pk" && sl !== 0) return false;
+    if (v("smin") && sl < n("smin")) return false;
+    if (v("smax") && sl > n("smax")) return false;
+    const tl = C.tl[i];
+    if ((v("tmin") || v("tmax")) && tl == null) return false;
+    if (v("tmin") && tl < n("tmin")) return false;
+    if (v("tmax") && tl > n("tmax")) return false;
+    const ml = C.ml[i];
+    if ((v("mlmin") || v("mlmax")) && ml == null) return false;
+    if (v("mlmin") && ml < n("mlmin")) return false;
+    if (v("mlmax") && ml > n("mlmax")) return false;
+    if (f.prev === "w" && C.pW[i] !== 1) return false;
+    if (f.prev === "l" && C.pW[i] !== 0) return false;
+    if (f.prevats === "c" && C.pA[i] !== 1) return false;
+    if (f.prevats === "n" && C.pA[i] !== 0) return false;
+    if (f.prevloc === "h" && C.pH[i] !== 1) return false;
+    if (f.prevloc === "a" && C.pH[i] !== 0) return false;
+    if (v("prevmin") && (C.pM[i] == null || C.pM[i] < n("prevmin"))) return false;
+    if (v("prevmax") && (C.pM[i] == null || C.pM[i] > n("prevmax"))) return false;
+    if (f.prevou === "o" && C.pO[i] !== 1) return false;
+    if (f.prevou === "u" && C.pO[i] !== 0) return false;
+    if (v("wstk") && C.stk[i] < n("wstk")) return false;
+    if (v("lstk") && -C.stk[i] < n("lstk")) return false;
+    if (v("wpmin") && (C.wp[i] == null || C.wp[i] < n("wpmin"))) return false;
+    if (v("wpmax") && (C.wp[i] == null || C.wp[i] > n("wpmax"))) return false;
+    if (f.oprev === "w" && C.oW[i] !== 1) return false;
+    if (f.oprev === "l" && C.oW[i] !== 0) return false;
+    const r = C.rst[i], o = C.ors[i];
+    if (f.rest === "bye" && !(r >= 13)) return false;
+    if (f.rest === "short" && !(r != null && r <= 5)) return false;
+    if (f.rest === "more" && !(r != null && o != null && r > o)) return false;
+    if (f.rest === "less" && !(r != null && o != null && r < o)) return false;
+    if (f.rest === "oppbye" && !(o >= 13)) return false;
+    if (f.div === "y" && !C.dv[i]) return false;
+    if (f.div === "n" && C.dv[i]) return false;
+    if (f.prime === "y" && !C.pt[i]) return false;
+    if (f.prime === "n" && C.pt[i]) return false;
+    if (v("day") && C.wd[i] !== n("day")) return false;
+    if (v("wmin") && C.w[i] < n("wmin")) return false;
+    if (v("wmax") && C.w[i] > n("wmax")) return false;
+    if (f.roof === "out" && C.rf[i] !== 0 && C.rf[i] !== 3) return false;
+    if (f.roof === "in" && C.rf[i] !== 1 && C.rf[i] !== 2) return false;
+    if (f.turf === "grass" && C.tf[i] !== 0) return false;
+    if (f.turf === "turf" && C.tf[i] !== 1) return false;
+    if (v("tpmax") && (C.tp[i] == null || C.tp[i] > n("tpmax"))) return false;
+    if (v("wnmin") && (C.wn[i] == null || C.wn[i] < n("wnmin"))) return false;
+    return true;
+  }
+
+  // Grade row i for market m: 1 win, 0 loss, 0.5 push, null no line. Units at -110 or the moneyline.
+  function grade(i, m) {
+    const pf = C.pf[i], pa = C.pa[i];
+    if (m === "ats") { if (C.sl[i] == null) return null; const x = pf - pa + C.sl[i]; return x > 0 ? 1 : x < 0 ? 0 : 0.5; }
+    if (m === "ml") { if (C.ml[i] == null) return null; return pf > pa ? 1 : pf < pa ? 0 : 0.5; }
+    if (C.tl[i] == null) return null;
+    const t = pf + pa - C.tl[i];
+    if (m === "over") return t > 0 ? 1 : t < 0 ? 0 : 0.5;
+    return t < 0 ? 1 : t > 0 ? 0 : 0.5;
+  }
+  function unitsFor(i, m, g) {
+    if (g === 0.5) return 0;
+    if (g === 0) return -1;
+    if (m === "ml") { const ml = C.ml[i]; return ml > 0 ? ml / 100 : 100 / -ml; }
+    return 100 / 110;
+  }
+
+  function run() {
+    const m = state.m, f = state.f;
+    const totals = m === "over" || m === "under";
+    const seenGame = new Set();
+    let w = 0, l = 0, p = 0, u = 0, both = 0;
+    const games = [], upcoming = [], bySeason = {};
+    const rowGame = {};
+    for (let i = 0; i < C.s.length; i++) {
+      if (!test(i, f)) continue;
+      if (C.pf[i] == null) { if (!(totals && seenGame.has(C.gid[i]))) upcoming.push(i); seenGame.add(C.gid[i]); continue; }
+      if (totals) { if (seenGame.has(C.gid[i])) continue; seenGame.add(C.gid[i]); }
+      else { if (rowGame[C.gid[i]]) both++; rowGame[C.gid[i]] = 1; }
+      const g = grade(i, m);
+      if (g == null) continue;
+      if (g === 1) w++; else if (g === 0) l++; else p++;
+      u += unitsFor(i, m, g);
+      const s = C.s[i]; bySeason[s] = bySeason[s] || { w: 0, l: 0, p: 0, u: 0 };
+      const B = bySeason[s]; if (g === 1) B.w++; else if (g === 0) B.l++; else B.p++; B.u += unitsFor(i, m, g);
+      games.push([i, g]);
+    }
+    return { w, l, p, u, games, upcoming, bySeason, both, n: w + l + p };
+  }
+
+  // ---------- Words ----------
+  function describe() {
+    const f = state.f, bits = [];
+    const vAdj = f.venue === "home" ? "home" : f.venue === "road" ? "road" : f.venue === "neutral" ? "neutral site" : "";
+    const rNoun = f.role === "fav" ? "favorites" : f.role === "dog" ? "underdogs" : f.role === "pk" ? "teams in pick em games" : "";
+    let who;
+    if (f.team) who = nick(f.team) + ((vAdj || rNoun) ? " as " + [vAdj, rNoun || "team"].filter(Boolean).join(" ") : "");
+    else if (vAdj || rNoun) { const t = [vAdj, rNoun || "teams"].filter(Boolean).join(" "); who = t.charAt(0).toUpperCase() + t.slice(1); }
+    else who = "All teams";
+    const role = "", venue = "";
+    if (f.smin !== undefined && f.smin !== "" || f.smax !== undefined && f.smax !== "") bits.push("with a spread of " + (f.smin || "any") + " to " + (f.smax || "any"));
+    if (f.opp) bits.push("against the " + nick(f.opp));
+    if (f.prev === "w") bits.push("after a win"); if (f.prev === "l") bits.push("after a loss");
+    if (f.prevats === "c") bits.push("after covering"); if (f.prevats === "n") bits.push("after failing to cover");
+    if (f.prevmin) bits.push("after winning by " + f.prevmin + "+"); if (f.prevmax) bits.push("after a margin of " + f.prevmax + " or worse");
+    if (f.lstk) bits.push("on a " + f.lstk + "+ game losing streak"); if (f.wstk) bits.push("on a " + f.wstk + "+ game win streak");
+    if (f.rest === "bye") bits.push("off a bye"); if (f.rest === "short") bits.push("on a short week"); if (f.rest === "more") bits.push("with a rest edge"); if (f.rest === "less") bits.push("with less rest"); if (f.rest === "oppbye") bits.push("against a team off a bye");
+    if (f.div === "y") bits.push("in division games"); if (f.div === "n") bits.push("outside the division");
+    if (f.prime === "y") bits.push("in prime time");
+    if (f.tpmax) bits.push("at " + f.tpmax + "F or colder"); if (f.wnmin) bits.push("with " + f.wnmin + "+ mph wind");
+    if (f.type === "post") bits.push("in the playoffs");
+    const mk = { ats: "against the spread", ml: "straight up", over: "on the over", under: "on the under" }[state.m];
+    const yrs = (f.from || D.first_season) + " to " + (f.to || D.last_season);
+    return [who, role, venue].filter(Boolean).join(" ") + (bits.length ? " " + bits.join(", ") : "") + ", " + mk + ", " + yrs;
+  }
+  const pct = (w, l) => (w + l ? (100 * w / (w + l)).toFixed(1) : "0.0");
+  const sgn = (x) => (x > 0 ? "+" : "") + x.toFixed(1);
+
+  function render() {
+    const R = run();
+    const decided = R.w + R.l;
+    const roi = R.n ? 100 * R.u / R.n : 0;
+    const last = R.games.slice(-10);
+    const lw = last.filter((x) => x[1] === 1).length, ll = last.filter((x) => x[1] === 0).length;
+    let streak = 0, sv = null;
+    for (let k = R.games.length - 1; k >= 0; k--) { const g = R.games[k][1]; if (g === 0.5) continue; if (sv == null) sv = g; if (g !== sv) break; streak++; }
+    const small = decided < 50;
+    $("#tr-desc").textContent = describe();
+    $("#tr-kpis").innerHTML =
+      kpi("Record", R.w + "-" + R.l + (R.p ? "-" + R.p : ""), R.n + " games") +
+      kpi("Win rate", pct(R.w, R.l) + "%", state.m === "ml" ? "straight up" : "52.4% breaks even at -110", R.w + R.l && R.w / (R.w + R.l) > 0.524 ? "up" : "down") +
+      kpi("Units", sgn(R.u), state.m === "ml" ? "1 unit per game at the moneyline" : "1 unit per game at -110", R.u > 0 ? "up" : "down") +
+      kpi("ROI", sgn(roi) + "%", "return per unit risked", roi > 0 ? "up" : "down") +
+      kpi("Last 10", lw + "-" + ll, "most recent fits") +
+      kpi("Streak", streak ? (sv === 1 ? "W" : "L") + streak : "None", "current run");
+    $("#tr-warn").innerHTML = (small ? '<strong>Small sample.</strong> Under 50 decided games, a record like this happens by chance all the time. ' : "") +
+      (R.both > 20 && !(state.m === "over" || state.m === "under") ? "In " + R.both + " games both teams fit, so their results cancel out. Narrow it with Where or Role. " : "") +
+      "Past results, not predictions. Leo does not use trends in its calls.";
+    // Seasons
+    const ss = Object.keys(R.bySeason).sort();
+    const maxN = Math.max(1, ...ss.map((s) => R.bySeason[s].w + R.bySeason[s].l));
+    $("#tr-seasons").innerHTML = ss.length ? ss.map((s) => {
+      const B = R.bySeason[s], t = B.w + B.l, h = Math.max(6, Math.round(64 * t / maxN));
+      const up = B.w > B.l;
+      return '<div class="tr-sb" title="' + s + ": " + B.w + "-" + B.l + (B.p ? "-" + B.p : "") + ", " + sgn(B.u) + ' units"><div class="tr-sbbar ' + (up ? "up" : B.w === B.l ? "even" : "down") + '" style="height:' + h + 'px"></div><div class="tr-sbl">' + String(s).slice(2) + '</div></div>';
+    }).join("") : '<p class="dim">No games fit yet.</p>';
+    const upS = ss.filter((s) => R.bySeason[s].w > R.bySeason[s].l).length;
+    $("#tr-seasons-note").textContent = ss.length ? "Winning record in " + upS + " of " + ss.length + " seasons." : "";
+    // Upcoming
+    $("#tr-up").innerHTML = R.upcoming.length ? R.upcoming.map((i) => {
+      const d = String(C.d[i]), date = d.slice(4, 6) + "/" + d.slice(6);
+      const side = state.m === "over" ? "Over " + C.tl[i] : state.m === "under" ? "Under " + C.tl[i] : nick(C.tm[i]) + " " + (state.m === "ml" ? (C.ml[i] > 0 ? "+" : "") + C.ml[i] : (C.sl[i] > 0 ? "+" : "") + C.sl[i]);
+      const away = C.ha[i] === 1 ? C.op[i] : C.tm[i], home = C.ha[i] === 1 ? C.tm[i] : C.op[i];
+      return '<li><span class="tr-upg">' + esc(nick(away) + " at " + nick(home)) + '</span><span class="tr-ups">' + esc(side) + '</span><span class="dim">Week ' + C.w[i] + " &middot; " + date + "</span></li>";
+    }).join("") : '<li class="dim">No game on the upcoming schedule fits this trend right now.</li>';
+    // Game log, newest first
+    const log = R.games.slice(-60).reverse();
+    $("#tr-log").innerHTML = log.length ? log.map(([i, g]) => {
+      const d = String(C.d[i]);
+      const where = C.ha[i] === 1 ? "vs" : C.ha[i] === 0 ? "at" : "vs";
+      const line = state.m === "ml" ? (C.ml[i] > 0 ? "+" : "") + C.ml[i] : state.m === "ats" ? (C.sl[i] > 0 ? "+" : "") + C.sl[i] : "O/U " + C.tl[i];
+      return "<tr><td>" + d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6) + "</td><td>" + esc(nick(C.tm[i]) + " " + where + " " + nick(C.op[i])) + "</td><td>" + C.pf[i] + "-" + C.pa[i] + "</td><td>" + esc(line) + '</td><td class="' + (g === 1 ? "up" : g === 0 ? "down" : "") + '">' + (g === 1 ? "W" : g === 0 ? "L" : "P") + "</td></tr>";
+    }).join("") : '<tr><td colspan="5" class="dim">No games fit.</td></tr>';
+    $("#tr-log-note").textContent = R.games.length > 60 ? "Latest 60 of " + R.games.length + " games." : "";
+    writeHash();
+  }
+  function kpi(k, v, s, cls) { return '<div class="tr-kpi ' + (cls || "") + '"><div class="k">' + k + '</div><div class="v">' + esc(v) + '</div><div class="s">' + esc(s) + "</div></div>"; }
+
+  // ---------- Controls ----------
+  function buildControls() {
+    const teams = Object.keys(NAMES).sort((a, b) => nick(a).localeCompare(nick(b)));
+    const CORE = ["from", "to", "type", "team", "opp", "venue", "role", "smin", "smax", "prev", "prevats", "rest"];
+    const html = (x) => {
+      let input;
+      if (x.type === "sel") input = '<select data-k="' + x.k + '">' + x.opts.map((o) => '<option value="' + o[0] + '">' + esc(o[1]) + "</option>").join("") + "</select>";
+      else if (x.type === "team") input = '<select data-k="' + x.k + '"><option value="">Any</option>' + teams.map((t) => '<option value="' + t + '">' + esc(nick(t)) + "</option>").join("") + "</select>";
+      else input = '<input type="number" inputmode="decimal" data-k="' + x.k + '" step="' + (x.step || 1) + '" placeholder="' + esc(x.hint || "Any") + '">';
+      return '<label class="tr-f"><span>' + esc(x.label) + "</span>" + input + "</label>";
+    };
+    $("#tr-filters").innerHTML = F.filter((x) => CORE.includes(x.k)).map(html).join("");
+    $("#tr-filters-more").innerHTML = F.filter((x) => !CORE.includes(x.k)).map(html).join("");
+    $("#tr-markets").innerHTML = MARKETS.map((m) => '<button type="button" data-m="' + m[0] + '">' + m[1] + "</button>").join("");
+    $("#tr-markets").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; state.m = b.dataset.m; syncControls(); render(); track("trend_market", { market: state.m }); });
+    const onInput = (e) => { const el = e.target.closest("[data-k]"); if (!el) return; if (el.value === "") delete state.f[el.dataset.k]; else state.f[el.dataset.k] = el.value; renderSoon(); };
+    $("#tr-filters").addEventListener("input", onInput);
+    $("#tr-filters-more").addEventListener("input", onInput);
+    $("#tr-reset").addEventListener("click", () => { state = { m: state.m, f: { from: String(D.last_season - 9) } }; syncControls(); render(); });
+    $("#tr-copy").addEventListener("click", () => {
+      const url = location.href;
+      const done = () => { $("#tr-copy").textContent = "Link copied"; setTimeout(() => ($("#tr-copy").textContent = "Copy link"), 1800); };
+      try { navigator.clipboard.writeText(url).then(done, done); } catch (_) { done(); }
+      track("trend_share", { how: "copy" });
+    });
+    $("#tr-x").addEventListener("click", () => {
+      const R = run();
+      const text = describe() + ": " + R.w + "-" + R.l + (R.p ? "-" + R.p : "") + " (" + pct(R.w, R.l) + "%). Past results, not predictions.";
+      window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
+      track("trend_share", { how: "x" });
+    });
+  }
+  let timer = null;
+  function renderSoon() { clearTimeout(timer); timer = setTimeout(render, 120); }
+  function syncControls() {
+    $$("#tr-markets [data-m]").forEach((b) => b.classList.toggle("on", b.dataset.m === state.m));
+    $$(".tr-filters [data-k]").forEach((el) => { el.value = state.f[el.dataset.k] != null ? state.f[el.dataset.k] : ""; });
+  }
+  function writeHash() {
+    const q = new URLSearchParams({ m: state.m, ...state.f }).toString();
+    try { history.replaceState(null, "", location.pathname + "#" + q); } catch (_) {}
+  }
+  function readHash() {
+    const h = location.hash.replace(/^#/, "");
+    if (!h) return false;
+    const q = new URLSearchParams(h);
+    state = { m: q.get("m") || "ats", f: {} };
+    for (const [k, v] of q) if (k !== "m" && F.some((x) => x.k === k) && v !== "") state.f[k] = v;
+    return true;
+  }
+  function track(name, params) { try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (_) {} }
+
+  // ---------- Library ----------
+  const ROLE_TO_F = {
+    "favorites": { role: "fav" }, "underdogs": { role: "dog" },
+    "small favorites (1 to 3)": { role: "fav", smin: "-3", smax: "-1" }, "big favorites (7 or more)": { role: "fav", smax: "-7" },
+    "small underdogs (1 to 3)": { role: "dog", smin: "1", smax: "3" }, "big underdogs (7 or more)": { role: "dog", smin: "7" }
+  };
+  const SITU_TO_F = {
+    "": {}, "after a loss": { prev: "l" }, "after a win": { prev: "w" }, "after a loss by 14 or more": { prevmax: "-14" }, "after a win by 14 or more": { prevmin: "14" },
+    "after failing to cover": { prevats: "n" }, "after covering": { prevats: "c" }, "off a bye": { rest: "bye" }, "on short rest": { rest: "short" },
+    "in division games": { div: "y" }, "outside the division": { div: "n" }, "in prime time": { prime: "y" }, "on a 3 game losing streak or worse": { lstk: "3" },
+    "with more rest than the opponent": { rest: "more" }, "in December or January": null
+  };
+  function renderLibrary() {
+    if (!LIB || !LIB.trends) return;
+    const items = LIB.trends.filter((t) => SITU_TO_F[t.q.situation] !== null).slice(0, 12);
+    $("#tr-lib").innerHTML = items.map((t, k) => {
+      const up = t.pct >= 50;
+      const fits = (t.upcoming || []).length;
+      return '<button type="button" class="tr-card" data-lib="' + k + '"><div class="tr-card-t">' + esc(t.title) + '</div><div class="tr-card-r ' + (up ? "up" : "down") + '">' + t.w + "-" + t.l + (t.p ? "-" + t.p : "") + " ATS &middot; " + t.pct + '%</div><div class="tr-card-s">' + (t.units > 0 ? "+" : "") + t.units + " units &middot; up in " + t.seasons_up + " of " + t.seasons + " seasons" + (fits ? " &middot; <strong>" + fits + " upcoming</strong>" : "") + "</div></button>";
+    }).join("");
+    $("#tr-lib-note").textContent = LIB.window + ", at least " + LIB.min_games + " games. " + LIB.note;
+    $("#tr-lib").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-lib]"); if (!b) return;
+      const t = items[+b.dataset.lib];
+      state = { m: "ats", f: Object.assign({ from: String(D.last_season - 9), type: "reg", venue: t.q.venue }, ROLE_TO_F[t.q.role] || {}, SITU_TO_F[t.q.situation] || {}) };
+      syncControls(); render();
+      $("#tr-results").scrollIntoView({ behavior: "smooth", block: "start" });
+      track("trend_library_open", { trend: t.id });
+    });
+  }
+
+  async function init() {
+    try {
+      const [g, l] = await Promise.all([fetch("/data/trends/nfl-games.json").then((r) => r.json()), fetch("/data/trends/nfl-library.json").then((r) => r.json()).catch(() => null)]);
+      D = g; C = g.cols; LIB = l;
+    } catch (e) {
+      $("#tr-desc").textContent = "The trends data did not load. Refresh the page to try again.";
+      return;
+    }
+    buildControls();
+    if (!readHash()) state = { m: "ats", f: { from: String(D.last_season - 9), type: "reg", venue: "road", role: "dog", prevats: "n" } };
+    syncControls();
+    render();
+    renderLibrary();
+    $("#tr-updated").textContent = "Data through " + D.updated_at.slice(0, 10) + " · " + D.first_season + " to " + D.last_season + " · " + Math.round(C.s.length / 2).toLocaleString() + " games";
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

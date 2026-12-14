@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XVWTMDNBJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XVWTMDNBJK');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFL Betting Trends Tool: ATS, Moneyline and Totals Since 2000 | Leo Trends</title>
+<meta name="description" content="Free NFL betting trends explorer. Build any situation (home underdogs after a loss, teams off a bye, division games, cold weather) and see its record against the spread, straight up and on totals since 2000, with units, ROI and every game.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="New Dawn Horizon">
+<meta property="og:title" content="Leo NFL Trends: test any betting trend since 2000">
+<meta property="og:description" content="Stack conditions and see the record, units and ROI against the spread, on the moneyline and on totals, plus which upcoming games fit.">
+<meta property="og:url" content="https://ndhorizon.com/nfl/trends/">
+<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leo NFL Trends Explorer">
+<meta name="twitter:description" content="Test any NFL betting trend since 2000: ATS, moneyline, over and under.">
+<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<link rel="canonical" href="https://ndhorizon.com/nfl/trends/">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/trends.css?v=20261214">
+<link rel="preload" href="/data/trends/nfl-games.json" as="fetch" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Leo NFL Trends Explorer", "url": "https://ndhorizon.com/nfl/trends/", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free NFL betting trends tool: build any situation and see its record against the spread, straight up and on totals since 2000, with units, ROI and every game.", "publisher": {"@id": "https://ndhorizon.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an NFL betting trend?", "acceptedAnswer": {"@type": "Answer", "text": "A trend is how teams in one situation have done in the past, for example home underdogs after a loss against the spread. Leo Trends grades every NFL game since 2000 at its closing line so you can check a spot yourself."}}, {"@type": "Question", "name": "Do trends predict what happens next?", "acceptedAnswer": {"@type": "Answer", "text": "No. A trend is a record of the past. With enough filters some records land far from 50% by luck, so look at the sample size, how many seasons were winners, and whether there is a football reason behind it."}}, {"@type": "Question", "name": "Where do the lines and results come from?", "acceptedAnswer": {"@type": "Answer", "text": "Scores and closing spreads, moneylines and totals come from the open nflverse games file. Spread and total units use -110; moneyline units use the closing moneyline."}}, {"@type": "Question", "name": "Does Leo use trends in its picks?", "acceptedAnswer": {"@type": "Answer", "text": "No. Leo's calls come from its own model and are frozen before kickoff and graded in public. Trends are a separate research tool."}}]}]}</script>
+</head>
+<body>
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/receiving-yards/">Receiving Yards</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
+<main class="tr-wrap">
+  <header class="tr-hero">
+    <p class="eyebrow">NFL &middot; Trends &middot; Every game since 2000</p>
+    <h1>NFL betting trends, tested on every game since 2000</h1>
+    <p class="subtitle">Pick a market, stack conditions, see the real record: units, ROI, every season, every game, and the upcoming games that fit.</p>
+    <p class="tr-updated" id="tr-updated">Loading every game since 2000&hellip;</p>
+  </header>
+
+  <div class="tr-top">
+    <section class="tr-panel tr-results" id="tr-results" aria-live="polite">
+      <p class="tr-desc" id="tr-desc">Loading&hellip;</p>
+      <div class="tr-kpis" id="tr-kpis"></div>
+      <p class="tr-warn" id="tr-warn"></p>
+    </section>
+    <section class="tr-panel" aria-label="Build a trend">
+      <div class="tr-markets" id="tr-markets" role="tablist" aria-label="Market"></div>
+      <div class="tr-filters" id="tr-filters"></div>
+      <details class="tr-more"><summary>More conditions: streaks, win %, opponent, prime time, week, weather, stadium</summary>
+        <div class="tr-filters" id="tr-filters-more" style="margin-top:10px"></div>
+      </details>
+      <div class="tr-actions">
+        <button type="button" class="secondary" id="tr-reset">Clear conditions</button>
+        <button type="button" class="secondary" id="tr-copy">Copy link</button>
+        <button type="button" id="tr-x">Share on X</button>
+      </div>
+    </section>
+
+    <section class="tr-signup" data-leo-top-signup aria-label="Free Leo card by email">
+      <p><strong>Trends tell you what happened.</strong> Leo&rsquo;s free card tells you what its model thinks happens next, before every game, graded in public.</p>
+      <form class="lydia-signup-form" data-list="free-preview" data-thanks="You are on the list.">
+        <input type="email" name="email" required placeholder="you@email.com" aria-label="Email">
+        <input type="hidden" name="bot-field">
+        <button type="submit">Get the free card</button>
+      </form>
+    </section>
+
+    <section class="tr-panel" aria-label="Trend detail">
+      <div class="tr-grid2">
+        <div>
+          <h2 class="tr-h">Season by season</h2>
+          <div class="tr-seasons" id="tr-seasons"></div>
+          <p class="tr-warn" id="tr-seasons-note"></p>
+        </div>
+        <div>
+          <h2 class="tr-h">Upcoming games that fit</h2>
+          <ul class="tr-up" id="tr-up"></ul>
+        </div>
+      </div>
+      <h2 class="tr-h" style="margin-top:16px">Every game</h2>
+      <div class="tr-tablewrap"><table class="tr-log"><thead><tr><th>Date</th><th>Game</th><th>Score</th><th>Line</th><th>Result</th></tr></thead><tbody id="tr-log"></tbody></table></div>
+      <p class="tr-warn" id="tr-log-note"></p>
+    </section>
+
+    <section class="tr-panel" aria-label="Trend library">
+      <h2 class="tr-h">Trend library: the biggest spread trends of the last 10 seasons</h2>
+      <p class="tr-warn" id="tr-lib-note" style="margin:0 0 10px"></p>
+      <div class="tr-lib" id="tr-lib"></div>
+    </section>
+
+    <section class="tr-panel tr-faq" aria-label="Questions">
+      <h2 class="tr-h">How Leo Trends works</h2>
+      <h3>What is an NFL betting trend?</h3><p>A trend is how teams in one situation have done in the past, for example home underdogs after a loss against the spread. Leo Trends grades every NFL game since 2000 at its closing line so you can check a spot yourself.</p><h3>Do trends predict what happens next?</h3><p>No. A trend is a record of the past. With enough filters some records land far from 50% by luck, so look at the sample size, how many seasons were winners, and whether there is a football reason behind it.</p><h3>Where do the lines and results come from?</h3><p>Scores and closing spreads, moneylines and totals come from the open nflverse games file. Spread and total units use -110; moneyline units use the closing moneyline.</p><h3>Does Leo use trends in its picks?</h3><p>No. Leo's calls come from its own model and are frozen before kickoff and graded in public. Trends are a separate research tool.</p>
+      <p style="margin-top:12px"><a href="/nfl/previews/">See Leo&rsquo;s official NFL calls this week &rarr;</a> &middot; <a href="/nfl/results/">Every Leo call, graded &rarr;</a></p>
+    </section>
+  </div>
+</main>
+<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/nfl/trends/"); renderFooter();</script>
+<script src="/js/trends.js?v=20261214"></script>
+</body>
+</html>

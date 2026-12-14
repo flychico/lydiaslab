@@ -1,0 +1,54 @@
+name: Trends refresh
+
+# Rebuilds the Leo Trends data (data/trends/) from nflverse games.csv so the explorer at
+# /nfl/trends/ has last night's finals and this week's closing lines (Lynold, 2026-12-14).
+# Runs after the Monday and Thursday night games settle, plus a midday run for line moves.
+
+on:
+  schedule:
+    - cron: "17 7 * * *"     # 2:17am ET daily, after night games
+    - cron: "47 16 * * *"    # 11:47am ET daily, fresh lines for the week
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trends-refresh
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build NFL trends data
+        run: node scripts/build-trends-nfl.js
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          git config user.name "lydia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/trends
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "Trends refresh"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash; then
+              git push && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+              git reset -q --hard origin/main
+              node scripts/build-trends-nfl.js
+              git add data/trends
+              git diff --cached --quiet && exit 0
+              git commit -q -m "Trends refresh"
+            fi
+            sleep $((i * 5))
+          done
+          exit 1

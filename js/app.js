@@ -189,6 +189,7 @@ function renderNav(active) {
       [prefix + "anytime-touchdowns/", "Anytime Touchdowns"],
       [prefix + "receiving-yards/", "WR Receiving Yards"]
     ]],
+    [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
     [prefix + "stats/", "Stats"],
@@ -507,6 +508,7 @@ function captureSignupSource() {
 function getSignupSlot(form) {
   if (!form || !form.closest) return "page";
   if (form.closest(".leo-pop")) return "popup";
+  if (form.closest(".leo-bar")) return "bar";
   if (form.closest("[data-leo-top-signup]")) return "top";
   if (form.closest("#footer, footer")) return "footer";
   if ((form.getAttribute("data-list") || "") === "member-email") return "member";
@@ -647,6 +649,87 @@ function renderFooter() {
     + '<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/methodology/">Methodology</a> &middot; <a href="/tools/">Calculators</a> &middot; <a href="/data-feed/">Open Data</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
   wireAllSignupForms(el);
   scheduleSignupPopup();
+  scheduleSignupBar();
+}
+
+// ---------- Sticky sign-up bar (Lynold, 2026-12-14: "reshape ... so the viewers turn into readers") ----------
+// GA4, Nov 16 to Dec 13: real visitors on the top landing pages averaged 6 to 50 seconds, and the
+// in-page sign-up box sits 2 to 17 phone screens down (matchup pages 11,000px). Most visitors leave
+// before the 14 second pop up. This slim bar gives every reader one tap to the free card from the
+// first screen: it appears after 4 seconds or the first scroll, sits at the bottom, and goes away
+// for 3 days when closed and for good after a sign-up. It hides while the pop up is open.
+const SIGNUP_BAR = { KEY_CLOSED: "leo_bar_closed", AWAY_DAYS: 3, WAIT_MS: 4000 };
+function signupBarAllowed() {
+  try {
+    if (navigator.webdriver) return false;
+    if (/^\/(membership|terms|privacy|refunds|gym|research|x|x-live|desk|member-brief)(\/|$)/.test(location.pathname)) return false;
+    if (localStorage.getItem(SIGNUP_POPUP.KEY_DONE)) return false;
+    const closed = +localStorage.getItem(SIGNUP_BAR.KEY_CLOSED) || 0;
+    if (closed && Date.now() - closed < SIGNUP_BAR.AWAY_DAYS * 864e5) return false;
+    return true;
+  } catch (_) { return false; }
+}
+function scheduleSignupBar() {
+  if (window.__leoBarScheduled || !signupBarAllowed()) return;
+  window.__leoBarScheduled = true;
+  let shown = false;
+  const go = function () {
+    if (shown) return; shown = true;
+    window.removeEventListener("scroll", go);
+    clearTimeout(t);
+    showSignupBar();
+  };
+  const t = setTimeout(go, SIGNUP_BAR.WAIT_MS);
+  window.addEventListener("scroll", go, { passive: true, once: true });
+}
+function showSignupBar() {
+  if (document.querySelector(".leo-bar") || !signupBarAllowed()) return;
+  const sport = /^\/nba(\/|$)/.test(location.pathname) ? "NBA" : (/^\/nfl(\/|$)/.test(location.pathname) ? "NFL" : "NFL and NBA");
+  if (!document.getElementById("leo-bar-css")) {
+    document.head.insertAdjacentHTML("beforeend", '<style id="leo-bar-css">'
+      + '.leo-bar{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:var(--navy-deep,#141D29);color:#fff;'
+      + 'border-top:3px solid var(--accent,#C9A84C);padding:10px 44px calc(10px + env(safe-area-inset-bottom)) 14px;'
+      + 'box-shadow:0 -6px 24px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .25s ease}'
+      + '.leo-bar.in{transform:translateY(0)}.leo-bar.hide{transform:translateY(110%)}'
+      + '.leo-bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
+      + '.leo-bar-t{font-weight:800;font-size:.92rem;line-height:1.25;flex:1 1 220px}.leo-bar-t span{color:var(--accent,#C9A84C)}'
+      + '.leo-bar form{display:flex;gap:6px;flex:1 1 280px;margin:0}.leo-bar input[type=email]{flex:1;min-width:0;padding:9px 10px;border-radius:8px;border:0;font-size:16px}'
+      + '.leo-bar button[type=submit]{background:var(--accent,#C9A84C);color:#141D29;border:0;border-radius:8px;font-weight:850;padding:9px 12px;white-space:nowrap;cursor:pointer}'
+      + '.leo-bar-x{position:absolute;top:6px;right:6px;width:34px;height:34px;border:0;background:transparent;color:#cfd6df;font-size:22px;cursor:pointer}'
+      + '.leo-bar .signup-terms{flex-basis:100%;margin-top:0!important;font-size:.66rem!important;color:#aab4c0}.leo-bar .signup-terms a{color:#e3cf8f}.leo-bar .leo-post-signup{color:#fff}.leo-bar .lps-sub,.leo-bar .lps-actions{display:none}'
+      + 'body.leo-bar-on{padding-bottom:96px}'
+      + '@media (max-width:600px){.leo-bar{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.leo-bar-in{gap:6px}.leo-bar-t{font-size:.82rem;flex-basis:100%}body.leo-bar-on{padding-bottom:120px}}'
+      + '</style>');
+  }
+  document.body.insertAdjacentHTML("beforeend",
+    '<div class="leo-bar" role="region" aria-label="Free Leo card by email">'
+    + '<button type="button" class="leo-bar-x" aria-label="Close">&times;</button>'
+    + '<div class="leo-bar-in">'
+    + '<div class="leo-bar-t">Leo&rsquo;s free ' + sport + ' card, <span>every call before the game</span>, graded in public.</div>'
+    + '<form class="lydia-signup-form" data-list="free-preview" data-leo-top-signup data-thanks="You are on the list.">'
+    + '<input type="email" name="email" required placeholder="you@email.com" aria-label="Email">'
+    + '<input type="hidden" name="bot-field">'
+    + '<button type="submit">Get it free</button>'
+    + '</form><div class="signup-terms">21+ only. By signing up you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. Analysis, not betting advice.</div></div></div>');
+  const bar = document.querySelector(".leo-bar");
+  document.body.classList.add("leo-bar-on");
+  wireAllSignupForms(bar);
+  requestAnimationFrame(function () { bar.classList.add("in"); });
+  bar.querySelector(".leo-bar-x").addEventListener("click", function () {
+    try { localStorage.setItem(SIGNUP_BAR.KEY_CLOSED, String(Date.now())); } catch (_) {}
+    bar.classList.remove("in"); document.body.classList.remove("leo-bar-on");
+    setTimeout(function () { bar.remove(); }, 260);
+  });
+  try { if (typeof gtag === "function") gtag("event", "signup_bar_shown", { signup_page: location.pathname }); } catch (_) {}
+  // Out of the way while the pop up is open; gone after a sign-up there.
+  const sync = function () {
+    if (!bar.isConnected) return;
+    const pop = document.querySelector(".leo-pop");
+    bar.classList.toggle("hide", !!pop);
+    let done = false; try { done = !!localStorage.getItem(SIGNUP_POPUP.KEY_DONE); } catch (_) {}
+    if (done && !bar.querySelector(".leo-post-signup")) { bar.remove(); document.body.classList.remove("leo-bar-on"); }
+  };
+  setInterval(sync, 800);
 }
 
 // ---------- Sign-up pop up (Lynold, 2026-11-21) ----------
