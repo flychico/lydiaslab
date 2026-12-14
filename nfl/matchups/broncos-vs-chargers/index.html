@@ -299,6 +299,61 @@ table.bx tr:last-child td{border-bottom:0}
 .an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
 .an-verdict b{color:#E8CF86}
 @media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+/* Leo's Numbers vs the Line (Leans, Not Graded) */
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.18rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.86rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+/* Key Matchup (QB H2H) + Recent Form (Last 5) */
+.km-qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:14px}
+.km-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.km-head img{width:38px;height:38px;object-fit:contain;flex:none}
+.km-name{font-family:"EB Garamond",Georgia,serif;font-size:1.16rem;font-weight:700;line-height:1.15;color:var(--text)}
+.km-team{font-size:.75rem;color:var(--text-dim);margin-top:2px}
+.km-rtg{margin-left:auto;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#E9E4DA;color:#1A2535;white-space:nowrap}
+.km-rtg.lead{background:#C9A84C;color:#141D29}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.76rem;color:var(--text-dim);text-align:center}
+.km-subh{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rf-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rf-t{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--text)}
+.rf-t img{width:24px;height:24px;object-fit:contain}
+.rf-rec{font-size:.78rem;color:var(--text-dim);font-weight:500}
+.rf-l5{font-size:.78rem;color:var(--text-dim)}
+.rf-l5 b{color:var(--text)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rf-pill{font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.rf-pill.w{background:#E3F2E8;color:#1E5634;border:1px solid #B7DEC4}
+.rf-pill.l{background:#F8E7E7;color:#842828;border:1px solid #E8C0C0}
+.rf-pill.t{background:#EEEAE1;color:#4C463B;border:1px solid #D8D1C2}
+.rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
+.rf-meta b{color:var(--text)}
+@media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/#article","headline":"Broncos vs Chargers Prediction, Odds, Props & Touchdown Scorers, Week 5 2026","description":"Leo gives the Broncos a 55% chance against the Chargers (Oct 11, 2026) — Bo Nix vs. Justin Herbert. Projected total 43.2, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/#event"},"dateModified":"2026-10-11T17:50:07.388Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/#event","name":"Denver Broncos at Los Angeles Chargers","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/","homeTeam":{"@type":"SportsTeam","name":"Los Angeles Chargers"},"awayTeam":{"@type":"SportsTeam","name":"Denver Broncos"},"competitor":[{"@type":"SportsTeam","name":"Denver Broncos"},{"@type":"SportsTeam","name":"Los Angeles Chargers"}],"startDate":"2026-10-11T20:05:00Z","location":{"@type":"Place","name":"SoFi Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Denver Broncos at Los Angeles Chargers","item":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/broncos-vs-chargers/#faq","mainEntity":[{"@type":"Question","name":"Who won Broncos vs Chargers?","acceptedAnswer":{"@type":"Answer","text":"Broncos won 23-17 (pregame Leo: Broncos 55%)."}},{"@type":"Question","name":"What is the Broncos vs Chargers spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Broncos -3.5. Leo projection: Broncos by 1.7."}},{"@type":"Question","name":"What is the Broncos vs Chargers over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 42.5. Leo projection: 43.2."}},{"@type":"Question","name":"Who are the starting QBs for Broncos vs Chargers?","acceptedAnswer":{"@type":"Answer","text":"Broncos: Bo Nix. Chargers: Justin Herbert."}},{"@type":"Question","name":"Who is out for Broncos vs Chargers?","acceptedAnswer":{"@type":"Answer","text":"Broncos: Pat Surtain II (CB), Riley Moss (CB). Chargers: Brenen Thompson (WR), Quentin Johnston (WR), Joe Alt (T), Kayode Awosika (G), Trevor Penning (G), Donte Jackson (CB), Derwin James (S)."}},{"@type":"Question","name":"Top anytime TD scorers in Broncos vs Chargers?","acceptedAnswer":{"@type":"Answer","text":"Omarion Hampton (Chargers, 47%) and Ladd McConkey (Chargers, 27%)."}},{"@type":"Question","name":"What is the Broncos vs Chargers series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Broncos 11, Chargers 9. Last: Jan 4, 2026, Broncos 19-3."}},{"@type":"Question","name":"Who is the referee for Broncos vs Chargers?","acceptedAnswer":{"@type":"Answer","text":"Shawn Hochuli is the head referee for Broncos at Chargers. Since 2023 (54 true-home games), home teams are 27-26-1 ATS (50.9%) and 30-24 ML (55.6%) under Shawn Hochuli."}},{"@type":"Question","name":"When is Broncos vs Chargers?","acceptedAnswer":{"@type":"Answer","text":"Sunday, October 11, 4:05 PM ET at SoFi Stadium (Week 5)."}}]}]}</script>
 </head>
@@ -323,7 +378,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">42.5</span></div>
   </section>
   <h1 class="mh-title">Denver Broncos at Los Angeles Chargers<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 5 Prediction, Odds &amp; Props · Bo Nix vs. Justin Herbert</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 11, 1:50 PM ET &middot; 15 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Oct 11, 1:50 PM ET &middot; 17 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-5/">Week 5 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Broncos vs Chargers</p>
@@ -377,9 +432,156 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo vs Line</a><a href="#key-matchup" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Key Matchup &amp; Form</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  <section class="vl-card" id="vs-line">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE &middot; BRONCOS AT CHARGERS</span>
+        <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Broncos vs Chargers card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div class="vl-grid">
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Omarion Hampton Over 41.5 Rush Yds</h3>
+      <div class="vl-sub">Chargers RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>69 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>41.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+27.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.3 yds/car on 14.6 proj vol (4 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">ANYTIME TD</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Omarion Hampton Anytime TD</h3>
+      <div class="vl-sub">Chargers RB</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>44.9% (+125)</b></div>
+        <div class="vl-num"><small>Line</small><b>+195 (34%)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+11.0%</b></div>
+      </div>
+      <p class="vl-note">Leo&#39;s fair TD price (+125) beats the current market (+195).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PASSING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Bo Nix Under 221.5 Pass Yds</h3>
+      <div class="vl-sub">Broncos QB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>197 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>221.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-24.5 yds</b></div>
+      </div>
+      <p class="vl-note">6.2 yds/att on 34.5 proj vol (4 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">J.K. Dobbins Over 50.5 Rush Yds</h3>
+      <div class="vl-sub">Broncos RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>62 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>50.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+11.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.6 yds/car on 12.5 proj vol (4 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PASSING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Justin Herbert Over 200.5 Pass Yds</h3>
+      <div class="vl-sub">Chargers QB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>217 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>200.5 (-115)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+16.5 yds</b></div>
+      </div>
+      <p class="vl-note">7 yds/att on 30.5 proj vol (4 GP).</p>
+    </article></div>
+    </div>
+  </section>
+  
+  
+  <section class="an-card" id="key-matchup">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">KEY MATCHUP &amp; RECENT FORM</span>
+        <h2 class="an-h">Bo Nix vs Justin Herbert</h2>
+      </div>
+      <span class="an-pill even">LAST 5 GAMES</span>
+    </div>
+    <div class="an-body">
+      <div class="km-qb-grid"><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/DEN.png" alt="Denver Broncos" width="38" height="38">
+        <div>
+          <div class="km-name">Bo Nix</div>
+          <div class="km-team">Broncos (2-2) &middot; 4 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>60%</b></div>
+        <div><small>Pass YPG</small><b>204.8</b></div>
+        <div><small>TD / INT</small><b>5 / 3</b></div>
+        <div><small>Yds / Att</small><b>6.1</b></div>
+      </div>
+      <div class="km-foot">819 pass yds &middot; 25 rush yds (6.3/g)</div>
+    </div><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/LAC.png" alt="Los Angeles Chargers" width="38" height="38">
+        <div>
+          <div class="km-name">Justin Herbert</div>
+          <div class="km-team">Chargers (0-4) &middot; 4 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>59.7%</b></div>
+        <div><small>Pass YPG</small><b>204</b></div>
+        <div><small>TD / INT</small><b>4 / 6</b></div>
+        <div><small>Yds / Att</small><b>6.9</b></div>
+      </div>
+      <div class="km-foot">816 pass yds &middot; 88 rush yds (22/g)</div>
+    </div></div>
+      <h3 class="km-subh">Recent Form (Last 5 Games)</h3><div class="rf-grid"><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/DEN.png" alt="" width="24" height="24"><b>Broncos</b> <span class="rf-rec">(2-2)</span></span>
+        <span class="rf-l5">Last 5: <b>2-2</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill l" title="2026-09-14 @ KC">L 10-31 @ KC</span><span class="rf-pill w" title="2026-09-20 vs JAX">W 20-13 vs JAX</span><span class="rf-pill w" title="2026-09-27 vs LA">W 30-26 vs LA</span><span class="rf-pill l" title="2026-10-04 @ SF">L 14-24 @ SF</span></div>
+      <div class="rf-meta"><span><b>18.5</b> PPG</span><span><b>23.5</b> Allowed</span><span>Margin <b>-5.0</b></span></div>
+    </div><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/LAC.png" alt="" width="24" height="24"><b>Chargers</b> <span class="rf-rec">(0-4)</span></span>
+        <span class="rf-l5">Last 5: <b>0-4</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill l" title="2026-09-13 vs ARI">L 14-26 vs ARI</span><span class="rf-pill l" title="2026-09-20 vs LV">L 14-26 vs LV</span><span class="rf-pill l" title="2026-09-27 @ BUF">L 16-24 @ BUF</span><span class="rf-pill l" title="2026-10-04 @ SEA">L 23-30 @ SEA</span></div>
+      <div class="rf-meta"><span><b>16.8</b> PPG</span><span><b>26.5</b> Allowed</span><span>Margin <b>-9.8</b></span></div>
+    </div></div>
+    </div>
+  </section>
   <section class="card summary">
   <p style="margin:0 0 10px">The Broncos are 2 and 1 in their last three: they lost to the 49ers 24 to 14, beat the Rams 30 to 26 and beat the Jaguars 20 to 13. The Chargers have lost three straight: they lost to the Seahawks 30 to 23, lost to the Bills 24 to 16 and lost to the Raiders 26 to 14. The biggest absence is receiver Quentin Johnston, out for the Chargers after 19 targets in 4 games; that moves the projections for the Chargers players, not the win chance.</p>
   <p style="margin:0">Projected total: 43.2 (market 42.5). Top TD chances: Omarion Hampton (47%) and Ladd McConkey (27%). Starting QBs: Bo Nix (Broncos) vs Justin Herbert (Chargers).</p>

@@ -919,7 +919,20 @@ function injCard(side){
 }
 function injurySection(m){
   const I=m.injuries;
-  if(!I) return "";
+  const done=m.final_report&&m.final_report.away_score!=null;
+  if(!I){
+    if(done) return "";
+    return `
+    <section class="an-card" id="injuries">
+      <div class="an-hdr">
+        <div><span class="an-eye">INJURY REPORT &middot; WEEK ${esc(v(m.week,""))}</span><h2 class="an-h">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} injury report</h2></div>
+        <span class="an-pill even">POSTS WEDNESDAY</span>
+      </div>
+      <div class="an-body">
+        <p class="an-purpose" style="margin-bottom:0"><b>Early-week status:</b> Official Week ${esc(v(m.week,""))} practice reports begin Wednesday afternoon and lock 90 minutes before kickoff. Leo automatically re-runs win chances, spreads, and player props as soon as starter designations and inactives post. <a href="/how-to-read-an-nfl-injury-report/">How to read the report &rarr;</a></p>
+      </div>
+    </section>`;
+  }
   const when=I.captured_at?new Date(I.captured_at).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET":"";
   return `
   <h2 class="sec" id="injuries">${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} injury report</h2>
@@ -1133,6 +1146,296 @@ function recordBefore(team,date,season){
   }
   return w+l+t?`${w}-${l}${t?"-"+t:""}`:"";
 }
+function recentFormBefore(team,date,season,limit=5){
+  const list=[];
+  for(const g of GAMES_LITE){
+    if(g.season!==season||g.type!=="REG"||g.as==null||g.hs==null||!(g.date<date)) continue;
+    if(g.away!==team&&g.home!==team) continue;
+    const home=g.home===team;
+    const mine=home?g.hs:g.as, oppPts=home?g.as:g.hs;
+    const opp=home?g.away:g.home;
+    const res=mine>oppPts?"W":mine<oppPts?"L":"T";
+    list.push({date:g.date,opp,home,mine,oppPts,res});
+  }
+  list.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  const last=list.slice(-limit);
+  if(!last.length) return null;
+  let w=0,l=0,t=0,pf=0,pa=0;
+  for(const g of last){
+    if(g.res==="W") w++; else if(g.res==="L") l++; else t++;
+    pf+=g.mine; pa+=g.oppPts;
+  }
+  const n=last.length;
+  return {
+    games:last,
+    rec:`${w}-${l}${t?"-"+t:""}`,
+    ppg:(pf/n).toFixed(1),
+    pag:(pa/n).toFixed(1),
+    margin:((pf-pa)/n)
+  };
+}
+const _propLineDayCache=new Map();
+function propLinesForGame(m){
+  const out=new Map();
+  if(!m||!m.date||!m.game_id) return out;
+  if(!_propLineDayCache.has(m.date)){
+    let rows=[];
+    try{
+      const p=path.join(ROOT,"data/nfl",`props-${m.date}.json`);
+      if(fs.existsSync(p)){
+        const arr=JSON.parse(fs.readFileSync(p,"utf8"));
+        if(Array.isArray(arr)) rows=arr;
+      }
+    }catch(e){}
+    _propLineDayCache.set(m.date,rows);
+  }
+  const rows=_propLineDayCache.get(m.date)||[];
+  for(const r of rows){
+    if(String(r.game_id)!==String(m.game_id)) continue;
+    if(r.line==null && r.book_chance==null) continue;
+    out.set(`${r.market}|${normTdName(r.player)}`,r);
+  }
+  return out;
+}
+function vsLineSection(m){
+  const g=m.leo&&m.leo.game;
+  if(!g) return "";
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home);
+  const propMap=propLinesForGame(m);
+  const kickIso=SEO.easternToIso(m.date,m.kickoff);
+  const fmtAmS=p=>p==null||!Number.isFinite(+p)?"":(+p>0?`+${Math.round(+p)}`:`${Math.round(+p)}`);
+  const items=[];
+  // 1. Game Spread gap
+  const spLine=m.spread_line!=null&&Number.isFinite(+m.spread_line)?+m.spread_line:(g.spread_line!=null&&Number.isFinite(+g.spread_line)?+g.spread_line:null);
+  const spProj=g.proj_spread!=null&&Number.isFinite(+g.proj_spread)?+g.proj_spread:null;
+  if(spLine!=null && spProj!=null){
+    const diff=spProj-spLine; // >0 means Leo likes home more than line
+    const gap=Math.abs(diff);
+    const leanHome=diff>=0;
+    const sideTeam=leanHome?H:A;
+    const teamLine=leanHome?-spLine:spLine;
+    const sideStr=teamLine===0?`${sideTeam} PK`:`${sideTeam} ${teamLine>0?"+":""}${n1(teamLine)}`;
+    const leoStr=Math.abs(spProj)<0.05?"Even":(spProj>0?`${H} -${n1(spProj)}`:`${A} -${n1(-spProj)}`);
+    const lineStr=spLine===0?"PK":(spLine>0?`${H} -${n1(spLine)}`:`${A} -${n1(-spLine)}`);
+    const ensM=g.models&&g.models.ensemble&&g.models.ensemble.margin!=null?g.models.ensemble.margin:null;
+    const ensTxt=ensM!=null?` · Ensemble: ${Math.abs(ensM)<0.05?"Even":(ensM>0?`${H} -${n1(ensM)}`:`${A} -${n1(-ensM)}`)}`:"";
+    items.push({
+      kind:"spread", tag:"GAME SPREAD", hasLine:true, score:gap/2.5,
+      title:sideStr,
+      leoVal:leoStr, lineVal:lineStr, gapVal:`+${n1(gap)} pts`,
+      note:`Leo projects ${leoStr} vs market ${lineStr}${ensTxt}.`
+    });
+  }
+  // 2. Game Total gap
+  const totLine=m.total_line!=null&&Number.isFinite(+m.total_line)?+m.total_line:(g.total_line!=null&&Number.isFinite(+g.total_line)?+g.total_line:null);
+  const totProj=g.proj_total!=null&&Number.isFinite(+g.proj_total)?+g.proj_total:null;
+  if(totLine!=null && totProj!=null){
+    const diff=totProj-totLine;
+    const gap=Math.abs(diff);
+    const side=diff>=0?"Over":"Under";
+    items.push({
+      kind:"total", tag:"GAME TOTAL", hasLine:true, score:gap/3.0,
+      title:`${side} ${n1(totLine)}`,
+      leoVal:n1(totProj), lineVal:n1(totLine), gapVal:`${diff>=0?"+":"-"}${n1(gap)} pts`,
+      note:`Leo's combined pace projects ${n1(totProj)} points against the ${n1(totLine)} total.`
+    });
+  }
+  // 3. Player Yardage Props (Passing, Rushing, Receiving)
+  const MK_META={
+    QB_PASS_YARDS:{tag:"PASSING YARDS",unit:"yds",norm:18,label:"Pass Yds"},
+    RB_RUSH_YARDS:{tag:"RUSHING YARDS",unit:"yds",norm:9,label:"Rush Yds"},
+    WR_REC_YARDS:{tag:"RECEIVING YARDS",unit:"yds",norm:8,label:"Rec Yds"}
+  };
+  const propCands=[];
+  for(const p of (m.leo.props||[])){
+    const meta=MK_META[p.market];
+    if(!meta || p.projection==null) continue;
+    const mkt=propMap.get(`${p.market}|${normTdName(p.player)}`);
+    const line=mkt&&mkt.line!=null&&Number.isFinite(+mkt.line)?+mkt.line:(p.line!=null&&Number.isFinite(+p.line)?+p.line:null);
+    const proj=+p.projection;
+    if(line!=null){
+      const diff=proj-line;
+      const gap=Math.abs(diff);
+      const side=diff>=0?"Over":"Under";
+      const price=diff>=0?(mkt&&mkt.over_price):(mkt&&mkt.under_price);
+      propCands.push({
+        kind:p.market, tag:meta.tag, hasLine:true, score:gap/meta.norm,
+        title:`${p.player} ${side} ${n1(line)} ${meta.label}`,
+        sub:`${TEAMS.nick(p.team)} ${p.depth||""}`.trim(),
+        leoVal:`${n1(proj)} ${meta.unit}`,
+        lineVal:`${n1(line)}${price!=null?` (${fmtAmS(price)})`:""}`,
+        gapVal:`${diff>=0?"+":"-"}${n1(gap)} ${meta.unit}`,
+        note:`${p.rate!=null?`${r1(p.rate)} yds/${p.market==="QB_PASS_YARDS"?"att":p.market==="RB_RUSH_YARDS"?"car":"tgt"}`:""}${p.volume!=null?` on ${r1(p.volume)} proj vol`:""}${p.games_played?` (${p.games_played} GP)`:""}.`
+      });
+    } else {
+      // Early-week fallback before prop odds open: keep highest-profile projection per market
+      const earlyScore=p.market==="QB_PASS_YARDS"?proj/220:p.market==="WR_REC_YARDS"?proj/55:proj/55;
+      propCands.push({
+        kind:p.market, tag:meta.tag, hasLine:false, score:earlyScore,
+        title:`${p.player} · ${meta.label}`,
+        sub:`${TEAMS.nick(p.team)} ${p.depth||""}`.trim(),
+        leoVal:`${n1(proj)} ${meta.unit}`,
+        lineVal:"Opens Thu/Fri",
+        gapVal:"Line Pending",
+        note:`${p.rate!=null?`${r1(p.rate)} yds/${p.market==="QB_PASS_YARDS"?"att":p.market==="RB_RUSH_YARDS"?"car":"tgt"}`:""}${p.volume!=null?` on ${r1(p.volume)} proj vol`:""}${p.games_played?` (${p.games_played} GP)`:""}.`
+      });
+    }
+  }
+  // 4. Anytime TD Props
+  const tdRows=fullTdRowsForGame(m);
+  const tdFallback=[];
+  if(!tdRows.length && m.td_props){
+    for(const team of [m.away,m.home]){
+      for(const r of (m.td_props[team]||[])) tdFallback.push({player:r.player,team,position:r.depth||"",projection:r.prob});
+    }
+  }
+  const tdSource=tdRows.length?tdRows:tdFallback;
+  for(const r of tdSource){
+    const prob=+r.projection;
+    if(!(prob>0 && prob<1)) continue;
+    const mkt=tdMarketPriceFor(m.date,r.player,kickIso);
+    if(mkt && mkt.p>0 && mkt.p<1){
+      const diff=(prob-mkt.p)*100;
+      if(diff>1.5){
+        propCands.push({
+          kind:"ANYTIME_TD", tag:"ANYTIME TD", hasLine:true, score:Math.abs(diff)/7.5,
+          title:`${r.player} Anytime TD`,
+          sub:`${TEAMS.nick(r.team)} ${r.position||""}`.trim(),
+          leoVal:`${(prob*100).toFixed(1)}% (${fairTdOdds(prob)})`,
+          lineVal:`${fmtAmS(mkt.price)} (${(mkt.p*100).toFixed(0)}%)`,
+          gapVal:`+${diff.toFixed(1)}%`,
+          note:`Leo's fair TD price (${fairTdOdds(prob)}) beats the current market (${fmtAmS(mkt.price)}).`
+        });
+      }
+    } else {
+      propCands.push({
+        kind:"ANYTIME_TD", tag:"ANYTIME TD", hasLine:false, score:prob*1.8,
+        title:`${r.player} Anytime TD`,
+        sub:`${TEAMS.nick(r.team)} ${r.position||""}`.trim(),
+        leoVal:`${(prob*100).toFixed(1)}%`,
+        lineVal:`Fair ${fairTdOdds(prob)}`,
+        gapVal:"Opens Thu/Fri",
+        note:`Top projected touchdown chance on the ${TEAMS.nick(r.team)} side (${(prob*100).toFixed(1)}% Leo prob).`
+      });
+    }
+  }
+  const liveProps=propCands.filter(x=>x.hasLine).sort((a,b)=>b.score-a.score);
+  const earlyProps=propCands.filter(x=>!x.hasLine).sort((a,b)=>b.score-a.score);
+  const selected=[];
+  const usedKinds=new Map();
+  const canAdd=(x,maxPerKind)=>(usedKinds.get(x.kind)||0)<maxPerKind;
+  const addItem=x=>{selected.push(x); usedKinds.set(x.kind,(usedKinds.get(x.kind)||0)+1);};
+  if(liveProps.length>=2){
+    // Combine game lines + live prop gaps, pick top 5 with market variety
+    const pool=[...items,...liveProps].sort((a,b)=>b.score-a.score);
+    for(const x of pool){
+      if(selected.length>=5) break;
+      const cap=(x.kind==="spread"||x.kind==="total")?1:2;
+      if(canAdd(x,cap)) addItem(x);
+    }
+  } else {
+    // Early week: include posted Spread & Total gaps first, then 1 top prop each across TD, Passing, Receiving/Rushing
+    for(const x of items.sort((a,b)=>b.score-a.score)) if(selected.length<2) addItem(x);
+    for(const x of liveProps) if(selected.length<5 && canAdd(x,1)) addItem(x);
+    const order=["ANYTIME_TD","QB_PASS_YARDS","WR_REC_YARDS","RB_RUSH_YARDS"];
+    for(const k of order){
+      if(selected.length>=5) break;
+      const top=earlyProps.find(x=>x.kind===k);
+      if(top && canAdd(top,1)) addItem(top);
+    }
+  }
+  if(!selected.length) return "";
+  const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+  const cardsHtml=selected.map(x=>`
+    <article class="vl-item${x.hasLine?"":" early"}">
+      <div class="vl-top">
+        <span class="vl-mkt">${esc(x.tag)}</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">${esc(x.title)}</h3>
+      ${x.sub?`<div class="vl-sub">${esc(x.sub)}</div>`:""}
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>${esc(x.leoVal)}</b></div>
+        <div class="vl-num"><small>Line</small><b>${esc(x.lineVal)}</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>${esc(x.gapVal)}</b></div>
+      </div>
+      <p class="vl-note">${esc(x.note)}</p>
+    </article>`).join("");
+  return `
+  <section class="vl-card" id="vs-line">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE &middot; ${esc(A.toUpperCase())} AT ${esc(H.toUpperCase())}</span>
+        <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(A)} vs ${esc(H)} card on X">${xSvg}<span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div class="vl-grid">${cardsHtml}</div>
+    </div>
+  </section>`;
+}
+function keyMatchupFormSection(m){
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home), season=+String(m.date).slice(0,4);
+  const aQb=m.sides&&m.sides.away&&m.sides.away.this_season&&m.sides.away.this_season.qb;
+  const hQb=m.sides&&m.sides.home&&m.sides.home.this_season&&m.sides.home.this_season.qb;
+  const aForm=recentFormBefore(m.away,m.date,season,5);
+  const hForm=recentFormBefore(m.home,m.date,season,5);
+  if(!aQb && !hQb && !aForm && !hForm) return "";
+  const aRec=recordBefore(m.away,m.date,season), hRec=recordBefore(m.home,m.date,season);
+  const qbCard=(abbr,nick,rec,qb,oppQb)=>{
+    if(!qb) return "";
+    const edge=qb.leo_rating!=null && oppQb&&oppQb.leo_rating!=null && qb.leo_rating>oppQb.leo_rating+1.5;
+    return `<div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/${encodeURIComponent(abbr)}.png" alt="${esc(TEAMS.full(abbr))}" width="38" height="38">
+        <div>
+          <div class="km-name">${esc(qb.name)}</div>
+          <div class="km-team">${esc(nick)}${rec?` (${esc(rec)})`:""} &middot; ${esc(qb.games||0)} GP</div>
+        </div>
+        ${qb.leo_rating!=null?`<span class="km-rtg${edge?" lead":""}">QB ${n1(qb.leo_rating)}</span>`:""}
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>${qb.comp_pct!=null?`${n1(qb.comp_pct)}%`:"-"}</b></div>
+        <div><small>Pass YPG</small><b>${qb.pass_ypg!=null?n1(qb.pass_ypg):"-"}</b></div>
+        <div><small>TD / INT</small><b>${v(qb.pass_td,0)} / ${v(qb.ints,0)}</b></div>
+        <div><small>Yds / Att</small><b>${qb.ypa!=null?n1(qb.ypa):"-"}</b></div>
+      </div>
+      <div class="km-foot">${qb.pass_yds!=null?`${Number(qb.pass_yds).toLocaleString()} pass yds`:""}${qb.rush_yds!=null?` &middot; ${qb.rush_yds} rush yds (${n1(qb.rush_ypg||0)}/g)`:""}</div>
+    </div>`;
+  };
+  const formCard=(abbr,nick,rec,form)=>{
+    if(!form) return "";
+    const mStr=(form.margin>=0?"+":"")+form.margin.toFixed(1);
+    const pills=form.games.map(g=>`<span class="rf-pill ${g.res.toLowerCase()}" title="${esc(g.date)} ${g.home?"vs":"@"} ${esc(g.opp)}">${esc(g.res)} ${g.mine}-${g.oppPts} ${g.home?"vs":"@"} ${esc(g.opp)}</span>`).join("");
+    return `<div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/${encodeURIComponent(abbr)}.png" alt="" width="24" height="24"><b>${esc(nick)}</b>${rec?` <span class="rf-rec">(${esc(rec)})</span>`:""}</span>
+        <span class="rf-l5">Last 5: <b>${esc(form.rec)}</b></span>
+      </div>
+      <div class="rf-pills">${pills}</div>
+      <div class="rf-meta"><span><b>${esc(form.ppg)}</b> PPG</span><span><b>${esc(form.pag)}</b> Allowed</span><span>Margin <b>${esc(mStr)}</b></span></div>
+    </div>`;
+  };
+  return `
+  <section class="an-card" id="key-matchup">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">KEY MATCHUP &amp; RECENT FORM</span>
+        <h2 class="an-h">${aQb&&hQb?`${esc(aQb.name)} vs ${esc(hQb.name)}`:`${esc(A)} vs ${esc(H)} Matchup`}</h2>
+      </div>
+      <span class="an-pill even">LAST 5 GAMES</span>
+    </div>
+    <div class="an-body">
+      ${(aQb||hQb)?`<div class="km-qb-grid">${qbCard(m.away,A,aRec,aQb,hQb)}${qbCard(m.home,H,hRec,hQb,aQb)}</div>`:""}
+      ${(aForm||hForm)?`<h3 class="km-subh">Recent Form (Last 5 Games)</h3><div class="rf-grid">${formCard(m.away,A,aRec,aForm)}${formCard(m.home,H,hRec,hForm)}</div>`:""}
+    </div>
+  </section>`;
+}
 function hypeHero(m,SP,canonicalPath){
   const H=SP&&SP.hype; if(!H) return "";
   const g=m.leo&&m.leo.game, A=TEAMS.nick(m.away), Hm=TEAMS.nick(m.home), season=+String(m.date).slice(0,4);
@@ -1176,7 +1479,8 @@ function spotlightSection(m){
   if(!sp) return "";
   const pills=(sp.kicker_pills||[]).map(t=>`<span class="sp-pill">${esc(t)}</span>`).join("");
   const secs=(sp.sections||[]).map(s=>`<div class="sp-sec"><h3>${esc(s.heading)}</h3><p>${esc(s.body)}</p></div>`).join("");
-  const others=Object.entries(SPOTLIGHTS).filter(([id])=>id!==m.game_id).map(([id,o])=>{
+  const weekPrefix=`${String(m.date||"").slice(0,4)}_${m.week}_`;
+  const others=Object.entries(SPOTLIGHTS).filter(([id])=>id!==m.game_id && id.startsWith(weekPrefix)).map(([id,o])=>{
     const parts=id.split("_"), a=parts[2], h=parts[3];
     if(!a||!h) return "";
     const href=URLS.matchupUrl(a,h);
@@ -1745,6 +2049,61 @@ table.bx tr:last-child td{border-bottom:0}
 .an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
 .an-verdict b{color:#E8CF86}
 @media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+/* Leo's Numbers vs the Line (Leans, Not Graded) */
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.18rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.86rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+/* Key Matchup (QB H2H) + Recent Form (Last 5) */
+.km-qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:14px}
+.km-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.km-head img{width:38px;height:38px;object-fit:contain;flex:none}
+.km-name{font-family:"EB Garamond",Georgia,serif;font-size:1.16rem;font-weight:700;line-height:1.15;color:var(--text)}
+.km-team{font-size:.75rem;color:var(--text-dim);margin-top:2px}
+.km-rtg{margin-left:auto;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#E9E4DA;color:#1A2535;white-space:nowrap}
+.km-rtg.lead{background:#C9A84C;color:#141D29}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.76rem;color:var(--text-dim);text-align:center}
+.km-subh{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rf-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rf-t{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--text)}
+.rf-t img{width:24px;height:24px;object-fit:contain}
+.rf-rec{font-size:.78rem;color:var(--text-dim);font-weight:500}
+.rf-l5{font-size:.78rem;color:var(--text-dim)}
+.rf-l5 b{color:var(--text)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rf-pill{font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.rf-pill.w{background:#E3F2E8;color:#1E5634;border:1px solid #B7DEC4}
+.rf-pill.l{background:#F8E7E7;color:#842828;border:1px solid #E8C0C0}
+.rf-pill.t{background:#EEEAE1;color:#4C463B;border:1px solid #D8D1C2}
+.rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
+.rf-meta b{color:var(--text)}
+@media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 ${SEO.jsonLd({sport:"NFL",url:canonicalPath,title,description:desc,startIso:SEO.easternToIso(m.date,m.kickoff),homeName:TEAMS.full(m.home),awayName:TEAMS.full(m.away),venue:m.stadium,completed:!!(m.final_report&&m.final_report.home_score!=null),modified:m.leo&&m.leo.captured_at||undefined,faq:allFaq})}
 </head>
@@ -1772,8 +2131,10 @@ ${staticNav("nfl")}
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
   ${pickBox(m)}
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],SP?["spotlight","Breakdown"]:null,m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,m.injuries?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null,SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${vsLineSection(m)}
   ${spotlightSection(m)}
+  ${keyMatchupFormSection(m)}
   ${COPY.summary(m,{short:true})}
 
   ${COPY.whatHappened(m)}

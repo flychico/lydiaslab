@@ -299,6 +299,61 @@ table.bx tr:last-child td{border-bottom:0}
 .an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
 .an-verdict b{color:#E8CF86}
 @media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+/* Leo's Numbers vs the Line (Leans, Not Graded) */
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.18rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.86rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+/* Key Matchup (QB H2H) + Recent Form (Last 5) */
+.km-qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:14px}
+.km-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.km-head img{width:38px;height:38px;object-fit:contain;flex:none}
+.km-name{font-family:"EB Garamond",Georgia,serif;font-size:1.16rem;font-weight:700;line-height:1.15;color:var(--text)}
+.km-team{font-size:.75rem;color:var(--text-dim);margin-top:2px}
+.km-rtg{margin-left:auto;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#E9E4DA;color:#1A2535;white-space:nowrap}
+.km-rtg.lead{background:#C9A84C;color:#141D29}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.76rem;color:var(--text-dim);text-align:center}
+.km-subh{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rf-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rf-t{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--text)}
+.rf-t img{width:24px;height:24px;object-fit:contain}
+.rf-rec{font-size:.78rem;color:var(--text-dim);font-weight:500}
+.rf-l5{font-size:.78rem;color:var(--text-dim)}
+.rf-l5 b{color:var(--text)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rf-pill{font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.rf-pill.w{background:#E3F2E8;color:#1E5634;border:1px solid #B7DEC4}
+.rf-pill.l{background:#F8E7E7;color:#842828;border:1px solid #E8C0C0}
+.rf-pill.t{background:#EEEAE1;color:#4C463B;border:1px solid #D8D1C2}
+.rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
+.rf-meta b{color:var(--text)}
+@media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/#article","headline":"Cardinals vs Seahawks Prediction, Odds, Props & Touchdown Scorers, Week 9 2026","description":"Leo gives the Seahawks a 67% chance against the Cardinals (Nov 8, 2026) — Gardner Minshew vs. Drew Lock. Projected total 48.6, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/#event"},"dateModified":"2026-11-08T20:41:06.092Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/#event","name":"Arizona Cardinals at Seattle Seahawks","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/","homeTeam":{"@type":"SportsTeam","name":"Seattle Seahawks"},"awayTeam":{"@type":"SportsTeam","name":"Arizona Cardinals"},"competitor":[{"@type":"SportsTeam","name":"Arizona Cardinals"},{"@type":"SportsTeam","name":"Seattle Seahawks"}],"startDate":"2026-11-08T21:25:00Z","location":{"@type":"Place","name":"Lumen Field"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Arizona Cardinals at Seattle Seahawks","item":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/cardinals-vs-seahawks/#faq","mainEntity":[{"@type":"Question","name":"Who won Cardinals vs Seahawks?","acceptedAnswer":{"@type":"Answer","text":"Seahawks won 17-3 (pregame Leo: Seahawks 67%)."}},{"@type":"Question","name":"What is the Cardinals vs Seahawks spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Seahawks -8.5. Leo projection: Seahawks by 13.8."}},{"@type":"Question","name":"What is the Cardinals vs Seahawks over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 39.5. Leo projection: 48.6."}},{"@type":"Question","name":"Who are the starting QBs for Cardinals vs Seahawks?","acceptedAnswer":{"@type":"Answer","text":"Cardinals: Gardner Minshew. Seahawks: Drew Lock."}},{"@type":"Question","name":"Who is out for Cardinals vs Seahawks?","acceptedAnswer":{"@type":"Answer","text":"Cardinals: Bam Knight (RB), Jayden Williams (T), Jon Gaines II (G). Seahawks: Sam Darnold (QB), Rashid Shaheed (WR), Charles Cross (T), Quenton Nelson (G), Brandon Pili (DT), Leonard Williams (DT), Uchenna Nwosu (LB)."}},{"@type":"Question","name":"Top anytime TD scorers in Cardinals vs Seahawks?","acceptedAnswer":{"@type":"Answer","text":"Jaxon Smith-Njigba (Seahawks, 61%) and Emanuel Wilson (Seahawks, 44%)."}},{"@type":"Question","name":"What is the Cardinals vs Seahawks series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Cardinals 5, Seahawks 15, 1 tied. Last: Sep 20, 2026, Seahawks 31-7."}},{"@type":"Question","name":"Who is the referee for Cardinals vs Seahawks?","acceptedAnswer":{"@type":"Answer","text":"Clete Blakeman is the head referee for Cardinals at Seahawks. Since 2023 (57 true-home games), home teams are 29-27-1 ATS (51.8%) and 32-24-1 ML (57.1%) under Clete Blakeman."}},{"@type":"Question","name":"When is Cardinals vs Seahawks?","acceptedAnswer":{"@type":"Answer","text":"Sunday, November 8, 4:25 PM ET at Lumen Field (Week 9)."}}]}]}</script>
 </head>
@@ -323,7 +378,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">39.5</span></div>
   </section>
   <h1 class="mh-title">Arizona Cardinals at Seattle Seahawks<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 9 Prediction, Odds &amp; Props · Gardner Minshew vs. Drew Lock</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 8, 3:41 PM ET &middot; 16 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 8, 3:41 PM ET &middot; 17 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-9/">Week 9 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Cardinals vs Seahawks</p>
@@ -377,9 +432,156 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo vs Line</a><a href="#key-matchup" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Key Matchup &amp; Form</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  <section class="vl-card" id="vs-line">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE &middot; CARDINALS AT SEAHAWKS</span>
+        <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Cardinals vs Seahawks card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div class="vl-grid">
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">ANYTIME TD</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Emanuel Wilson Anytime TD</h3>
+      <div class="vl-sub">Seahawks RB</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>43.9% (+130)</b></div>
+        <div class="vl-num"><small>Line</small><b>+2199 (4%)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+39.6%</b></div>
+      </div>
+      <p class="vl-note">Leo&#39;s fair TD price (+130) beats the current market (+2199).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">GAME TOTAL</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Over 39.5</h3>
+      
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>48.6</b></div>
+        <div class="vl-num"><small>Line</small><b>39.5</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+9.1 pts</b></div>
+      </div>
+      <p class="vl-note">Leo&#39;s combined pace projects 48.6 points against the 39.5 total.</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Jaxon Smith-Njigba Over 96.5 Rec Yds</h3>
+      <div class="vl-sub">Seahawks WR1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>117 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>96.5 (-114)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+20.5 yds</b></div>
+      </div>
+      <p class="vl-note">10.9 yds/tgt on 10.7 proj vol (8 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">GAME SPREAD</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Seahawks -8.5</h3>
+      
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>Seahawks -13.8</b></div>
+        <div class="vl-num"><small>Line</small><b>Seahawks -8.5</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+5.3 pts</b></div>
+      </div>
+      <p class="vl-note">Leo projects Seahawks -13.8 vs market Seahawks -8.5.</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Tyler Allgeier Under 49.5 Rush Yds</h3>
+      <div class="vl-sub">Cardinals RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>36 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>49.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-13.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.1 yds/car on 9.8 proj vol (8 GP).</p>
+    </article></div>
+    </div>
+  </section>
+  
+  
+  <section class="an-card" id="key-matchup">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">KEY MATCHUP &amp; RECENT FORM</span>
+        <h2 class="an-h">Jacoby Brissett vs Sam Darnold</h2>
+      </div>
+      <span class="an-pill even">LAST 5 GAMES</span>
+    </div>
+    <div class="an-body">
+      <div class="km-qb-grid"><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/ARI.png" alt="Arizona Cardinals" width="38" height="38">
+        <div>
+          <div class="km-name">Jacoby Brissett</div>
+          <div class="km-team">Cardinals (3-5) &middot; 8 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>63.3%</b></div>
+        <div><small>Pass YPG</small><b>214.9</b></div>
+        <div><small>TD / INT</small><b>10 / 7</b></div>
+        <div><small>Yds / Att</small><b>5.6</b></div>
+      </div>
+      <div class="km-foot">1,719 pass yds &middot; 87 rush yds (10.9/g)</div>
+    </div><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/SEA.png" alt="Seattle Seahawks" width="38" height="38">
+        <div>
+          <div class="km-name">Sam Darnold</div>
+          <div class="km-team">Seahawks (4-4) &middot; 7 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>60.2%</b></div>
+        <div><small>Pass YPG</small><b>211.1</b></div>
+        <div><small>TD / INT</small><b>10 / 9</b></div>
+        <div><small>Yds / Att</small><b>7</b></div>
+      </div>
+      <div class="km-foot">1,478 pass yds &middot; 72 rush yds (10.3/g)</div>
+    </div></div>
+      <h3 class="km-subh">Recent Form (Last 5 Games)</h3><div class="rf-grid"><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/ARI.png" alt="" width="24" height="24"><b>Cardinals</b> <span class="rf-rec">(3-5)</span></span>
+        <span class="rf-l5">Last 5: <b>2-3</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill l" title="2026-10-04 @ NYG">L 24-36 @ NYG</span><span class="rf-pill l" title="2026-10-11 vs DET">L 21-45 vs DET</span><span class="rf-pill w" title="2026-10-18 @ LA">W 18-16 @ LA</span><span class="rf-pill l" title="2026-10-25 vs DEN">L 16-30 vs DEN</span><span class="rf-pill w" title="2026-11-01 @ DAL">W 33-30 @ DAL</span></div>
+      <div class="rf-meta"><span><b>22.4</b> PPG</span><span><b>31.4</b> Allowed</span><span>Margin <b>-9.0</b></span></div>
+    </div><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/SEA.png" alt="" width="24" height="24"><b>Seahawks</b> <span class="rf-rec">(4-4)</span></span>
+        <span class="rf-l5">Last 5: <b>2-3</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill w" title="2026-10-04 vs LAC">W 30-23 vs LAC</span><span class="rf-pill l" title="2026-10-11 vs SF">L 29-32 vs SF</span><span class="rf-pill l" title="2026-10-15 @ DEN">L 14-17 @ DEN</span><span class="rf-pill w" title="2026-10-25 vs KC">W 20-3 vs KC</span><span class="rf-pill l" title="2026-11-02 vs CHI">L 17-34 vs CHI</span></div>
+      <div class="rf-meta"><span><b>22.0</b> PPG</span><span><b>21.8</b> Allowed</span><span>Margin <b>+0.2</b></span></div>
+    </div></div>
+    </div>
+  </section>
   <section class="card summary">
   <p style="margin:0 0 10px">The Cardinals are 2 and 1 in their last three: they beat the Cowboys 33 to 30, lost to the Broncos 30 to 16 and beat the Rams 18 to 16. The Seahawks are 1 and 2 in their last three: they lost to the Bears 34 to 17, beat the Chiefs 20 to 3 and lost to the Broncos 17 to 14. They met in Week 2, when the Seahawks won 31 to 7 on the road. The biggest absence is quarterback Sam Darnold, out for the Seahawks, so Leo&#39;s win chance is built on Drew Lock instead.</p>
   <p style="margin:0">Projected total: 48.6 (market 39.5). Top TD chances: Jaxon Smith-Njigba (61%) and Emanuel Wilson (44%). Starting QBs: Gardner Minshew (Cardinals) vs Drew Lock (Seahawks).</p>

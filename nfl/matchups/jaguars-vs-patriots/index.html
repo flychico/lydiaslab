@@ -299,6 +299,61 @@ table.bx tr:last-child td{border-bottom:0}
 .an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
 .an-verdict b{color:#E8CF86}
 @media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+/* Leo's Numbers vs the Line (Leans, Not Graded) */
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.18rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.86rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+/* Key Matchup (QB H2H) + Recent Form (Last 5) */
+.km-qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:14px}
+.km-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.km-head img{width:38px;height:38px;object-fit:contain;flex:none}
+.km-name{font-family:"EB Garamond",Georgia,serif;font-size:1.16rem;font-weight:700;line-height:1.15;color:var(--text)}
+.km-team{font-size:.75rem;color:var(--text-dim);margin-top:2px}
+.km-rtg{margin-left:auto;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#E9E4DA;color:#1A2535;white-space:nowrap}
+.km-rtg.lead{background:#C9A84C;color:#141D29}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.76rem;color:var(--text-dim);text-align:center}
+.km-subh{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rf-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rf-t{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--text)}
+.rf-t img{width:24px;height:24px;object-fit:contain}
+.rf-rec{font-size:.78rem;color:var(--text-dim);font-weight:500}
+.rf-l5{font-size:.78rem;color:var(--text-dim)}
+.rf-l5 b{color:var(--text)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rf-pill{font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.rf-pill.w{background:#E3F2E8;color:#1E5634;border:1px solid #B7DEC4}
+.rf-pill.l{background:#F8E7E7;color:#842828;border:1px solid #E8C0C0}
+.rf-pill.t{background:#EEEAE1;color:#4C463B;border:1px solid #D8D1C2}
+.rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
+.rf-meta b{color:var(--text)}
+@media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/#article","headline":"Patriots vs Jaguars Prediction, Odds, Props & Touchdown Scorers, Week 3 2026","description":"Leo gives the Jaguars a 62% chance against the Patriots (Sep 27, 2026) — Drake Maye vs. Trevor Lawrence. Projected total 40.8, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/#event"},"dateModified":"2026-09-21T16:50:22.352Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/#event","name":"New England Patriots at Jacksonville Jaguars","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/","homeTeam":{"@type":"SportsTeam","name":"Jacksonville Jaguars"},"awayTeam":{"@type":"SportsTeam","name":"New England Patriots"},"competitor":[{"@type":"SportsTeam","name":"New England Patriots"},{"@type":"SportsTeam","name":"Jacksonville Jaguars"}],"startDate":"2026-09-27T17:00:00Z","location":{"@type":"Place","name":"EverBank Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"New England Patriots at Jacksonville Jaguars","item":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/jaguars-vs-patriots/#faq","mainEntity":[{"@type":"Question","name":"Who won Patriots vs Jaguars?","acceptedAnswer":{"@type":"Answer","text":"Jaguars won 35-6 (pregame Leo: Jaguars 62%)."}},{"@type":"Question","name":"What is the Patriots vs Jaguars spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Jaguars -3. Leo projection: Jaguars by 1.8."}},{"@type":"Question","name":"What is the Patriots vs Jaguars over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 46.5. Leo projection: 40.8."}},{"@type":"Question","name":"Who are the starting QBs for Patriots vs Jaguars?","acceptedAnswer":{"@type":"Answer","text":"Patriots: Drake Maye. Jaguars: Trevor Lawrence."}},{"@type":"Question","name":"Top anytime TD scorers in Patriots vs Jaguars?","acceptedAnswer":{"@type":"Answer","text":"TreVeyon Henderson (Patriots, 43%) and Bhayshul Tuten (Jaguars, 31%)."}},{"@type":"Question","name":"What is the Patriots vs Jaguars series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Patriots 2, Jaguars 2. Last: Oct 20, 2024, Jaguars 32-16."}},{"@type":"Question","name":"Who is the referee for Patriots vs Jaguars?","acceptedAnswer":{"@type":"Answer","text":"Alex Kemp is the head referee for Patriots at Jaguars. Since 2023 (52 true-home games), home teams are 27-24-1 ATS (52.9%) and 30-22 ML (57.7%) under Alex Kemp."}},{"@type":"Question","name":"When is Patriots vs Jaguars?","acceptedAnswer":{"@type":"Answer","text":"Sunday, September 27, 1:00 PM ET at EverBank Stadium (Week 3)."}}]}]}</script>
 </head>
@@ -323,7 +378,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">46.5</span></div>
   </section>
   <h1 class="mh-title">New England Patriots at Jacksonville Jaguars<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 3 Prediction, Odds &amp; Props · Drake Maye vs. Trevor Lawrence</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Sep 21, 12:50 PM ET &middot; 14 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Sep 21, 12:50 PM ET &middot; 16 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-3/">Week 3 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Patriots vs Jaguars</p>
@@ -377,9 +432,156 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo vs Line</a><a href="#key-matchup" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Key Matchup &amp; Form</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  <section class="vl-card" id="vs-line">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE &middot; PATRIOTS AT JAGUARS</span>
+        <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Patriots vs Jaguars card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div class="vl-grid">
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Jakobi Meyers Over 34.5 Rec Yds</h3>
+      <div class="vl-sub">Jaguars WR3</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>71 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>34.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+36.5 yds</b></div>
+      </div>
+      <p class="vl-note">16.2 yds/tgt on 4.7 proj vol (2 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">TreVeyon Henderson Over 41.5 Rush Yds</h3>
+      <div class="vl-sub">Patriots RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>63 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>41.5 (-111)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+21.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.7 yds/car on 13.3 proj vol (1 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Rhamondre Stevenson Over 35.5 Rush Yds</h3>
+      <div class="vl-sub">Patriots RB2</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>54 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>35.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+18.5 yds</b></div>
+      </div>
+      <p class="vl-note">5 yds/car on 10.6 proj vol (2 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">GAME TOTAL</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Under 46.5</h3>
+      
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>40.8</b></div>
+        <div class="vl-num"><small>Line</small><b>46.5</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-5.7 pts</b></div>
+      </div>
+      <p class="vl-note">Leo&#39;s combined pace projects 40.8 points against the 46.5 total.</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Brian Thomas Jr. Over 36.5 Rec Yds</h3>
+      <div class="vl-sub">Jaguars WR2</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>48 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>36.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+11.5 yds</b></div>
+      </div>
+      <p class="vl-note">8.7 yds/tgt on 6 proj vol (2 GP).</p>
+    </article></div>
+    </div>
+  </section>
+  
+  
+  <section class="an-card" id="key-matchup">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">KEY MATCHUP &amp; RECENT FORM</span>
+        <h2 class="an-h">Drake Maye vs Trevor Lawrence</h2>
+      </div>
+      <span class="an-pill even">LAST 5 GAMES</span>
+    </div>
+    <div class="an-body">
+      <div class="km-qb-grid"><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/NE.png" alt="New England Patriots" width="38" height="38">
+        <div>
+          <div class="km-name">Drake Maye</div>
+          <div class="km-team">Patriots (1-1) &middot; 2 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>67.3%</b></div>
+        <div><small>Pass YPG</small><b>193</b></div>
+        <div><small>TD / INT</small><b>1 / 4</b></div>
+        <div><small>Yds / Att</small><b>7</b></div>
+      </div>
+      <div class="km-foot">386 pass yds &middot; 64 rush yds (32/g)</div>
+    </div><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/JAX.png" alt="Jacksonville Jaguars" width="38" height="38">
+        <div>
+          <div class="km-name">Trevor Lawrence</div>
+          <div class="km-team">Jaguars (1-1) &middot; 2 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>67.3%</b></div>
+        <div><small>Pass YPG</small><b>217</b></div>
+        <div><small>TD / INT</small><b>4 / 1</b></div>
+        <div><small>Yds / Att</small><b>8.3</b></div>
+      </div>
+      <div class="km-foot">434 pass yds &middot; 9 rush yds (4.5/g)</div>
+    </div></div>
+      <h3 class="km-subh">Recent Form (Last 5 Games)</h3><div class="rf-grid"><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/NE.png" alt="" width="24" height="24"><b>Patriots</b> <span class="rf-rec">(1-1)</span></span>
+        <span class="rf-l5">Last 5: <b>1-1</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill l" title="2026-09-09 @ SEA">L 10-13 @ SEA</span><span class="rf-pill w" title="2026-09-20 vs PIT">W 20-3 vs PIT</span></div>
+      <div class="rf-meta"><span><b>15.0</b> PPG</span><span><b>8.0</b> Allowed</span><span>Margin <b>+7.0</b></span></div>
+    </div><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/JAX.png" alt="" width="24" height="24"><b>Jaguars</b> <span class="rf-rec">(1-1)</span></span>
+        <span class="rf-l5">Last 5: <b>1-1</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill w" title="2026-09-13 vs CLE">W 34-10 vs CLE</span><span class="rf-pill l" title="2026-09-20 @ DEN">L 13-20 @ DEN</span></div>
+      <div class="rf-meta"><span><b>23.5</b> PPG</span><span><b>15.0</b> Allowed</span><span>Margin <b>+8.5</b></span></div>
+    </div></div>
+    </div>
+  </section>
   <section class="card summary">
   <p style="margin:0 0 10px">The Patriots are 1 and 1 in their last two: they beat the Steelers 20 to 3 and lost to the Seahawks 13 to 10. The Jaguars are 1 and 1 in their last two: they lost to the Broncos 20 to 13 and beat the Browns 34 to 10.</p>
   <p style="margin:0">Projected total: 40.8 (market 46.5). Top TD chances: TreVeyon Henderson (43%) and Bhayshul Tuten (31%). Starting QBs: Drake Maye (Patriots) vs Trevor Lawrence (Jaguars).</p>

@@ -299,6 +299,61 @@ table.bx tr:last-child td{border-bottom:0}
 .an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
 .an-verdict b{color:#E8CF86}
 @media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+/* Leo's Numbers vs the Line (Leans, Not Graded) */
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.18rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.86rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+/* Key Matchup (QB H2H) + Recent Form (Last 5) */
+.km-qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:14px}
+.km-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.km-head img{width:38px;height:38px;object-fit:contain;flex:none}
+.km-name{font-family:"EB Garamond",Georgia,serif;font-size:1.16rem;font-weight:700;line-height:1.15;color:var(--text)}
+.km-team{font-size:.75rem;color:var(--text-dim);margin-top:2px}
+.km-rtg{margin-left:auto;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#E9E4DA;color:#1A2535;white-space:nowrap}
+.km-rtg.lead{background:#C9A84C;color:#141D29}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.76rem;color:var(--text-dim);text-align:center}
+.km-subh{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rf-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rf-t{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--text)}
+.rf-t img{width:24px;height:24px;object-fit:contain}
+.rf-rec{font-size:.78rem;color:var(--text-dim);font-weight:500}
+.rf-l5{font-size:.78rem;color:var(--text-dim)}
+.rf-l5 b{color:var(--text)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rf-pill{font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.rf-pill.w{background:#E3F2E8;color:#1E5634;border:1px solid #B7DEC4}
+.rf-pill.l{background:#F8E7E7;color:#842828;border:1px solid #E8C0C0}
+.rf-pill.t{background:#EEEAE1;color:#4C463B;border:1px solid #D8D1C2}
+.rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
+.rf-meta b{color:var(--text)}
+@media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/#article","headline":"Titans vs Bengals Prediction, Odds, Props & Touchdown Scorers, Week 8 2026","description":"Leo gives the Bengals a 81% chance against the Titans (Nov 1, 2026) — Cam Ward vs. Joe Burrow. Projected total 45.6, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/#event"},"dateModified":"2026-11-01T17:00:19.695Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/#event","name":"Tennessee Titans at Cincinnati Bengals","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/","homeTeam":{"@type":"SportsTeam","name":"Cincinnati Bengals"},"awayTeam":{"@type":"SportsTeam","name":"Tennessee Titans"},"competitor":[{"@type":"SportsTeam","name":"Tennessee Titans"},{"@type":"SportsTeam","name":"Cincinnati Bengals"}],"startDate":"2026-11-01T18:00:00Z","location":{"@type":"Place","name":"Paycor Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Tennessee Titans at Cincinnati Bengals","item":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/bengals-vs-titans/#faq","mainEntity":[{"@type":"Question","name":"Who won Titans vs Bengals?","acceptedAnswer":{"@type":"Answer","text":"Bengals won 43-36 (pregame Leo: Bengals 81%)."}},{"@type":"Question","name":"What is the Titans vs Bengals spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Bengals -13.5. Leo projection: Bengals by 12.8."}},{"@type":"Question","name":"What is the Titans vs Bengals over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 45.5. Leo projection: 45.6."}},{"@type":"Question","name":"Who are the starting QBs for Titans vs Bengals?","acceptedAnswer":{"@type":"Answer","text":"Titans: Cam Ward. Bengals: Joe Burrow."}},{"@type":"Question","name":"Who is out for Titans vs Bengals?","acceptedAnswer":{"@type":"Answer","text":"Titans: Tyjae Spears (RB), Carnell Tate (WR), Tommy Townsend (P). Bengals: Kyle Dugger (S)."}},{"@type":"Question","name":"Top anytime TD scorers in Titans vs Bengals?","acceptedAnswer":{"@type":"Answer","text":"Chase Brown (Bengals, 47%) and Tee Higgins (Bengals, 42%)."}},{"@type":"Question","name":"What is the Titans vs Bengals series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Titans 2, Bengals 4. Last: Dec 15, 2024, Bengals 37-27."}},{"@type":"Question","name":"Who is the referee for Titans vs Bengals?","acceptedAnswer":{"@type":"Answer","text":"Brad Allen is the head referee for Titans at Bengals. Since 2023 (52 true-home games), home teams are 18-33-1 ATS (35.3%) and 29-23 ML (55.8%) under Brad Allen."}},{"@type":"Question","name":"When is Titans vs Bengals?","acceptedAnswer":{"@type":"Answer","text":"Sunday, November 1, 1:00 PM ET at Paycor Stadium (Week 8)."}}]}]}</script>
 </head>
@@ -323,7 +378,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">45.5</span></div>
   </section>
   <h1 class="mh-title">Tennessee Titans at Cincinnati Bengals<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Week 8 Prediction, Odds &amp; Props · Cam Ward vs. Joe Burrow</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 1, 12:00 PM ET &middot; 14 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 1, 12:00 PM ET &middot; 16 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-8/">Week 8 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Titans vs Bengals</p>
@@ -377,9 +432,156 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo vs Line</a><a href="#key-matchup" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Key Matchup &amp; Form</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  <section class="vl-card" id="vs-line">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE &middot; TITANS AT BENGALS</span>
+        <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Titans vs Bengals card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div class="vl-grid">
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Tee Higgins Over 72.5 Rec Yds</h3>
+      <div class="vl-sub">Bengals WR1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>103 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>72.5 (-115)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+30.5 yds</b></div>
+      </div>
+      <p class="vl-note">11.9 yds/tgt on 7.8 proj vol (6 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Wan&#39;Dale Robinson Under 48.5 Rec Yds</h3>
+      <div class="vl-sub">Titans WR1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>35 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>48.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-13.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.4 yds/tgt on 7 proj vol (7 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PASSING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Cam Ward Under 193.5 Pass Yds</h3>
+      <div class="vl-sub">Titans QB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>166 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>193.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-27.5 yds</b></div>
+      </div>
+      <p class="vl-note">5.7 yds/att on 30.6 proj vol (7 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Tony Pollard Over 65.5 Rush Yds</h3>
+      <div class="vl-sub">Titans RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>78 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>65.5 (-110)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+12.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.4 yds/car on 15.7 proj vol (7 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Chase Brown Over 59.5 Rush Yds</h3>
+      <div class="vl-sub">Bengals RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>67 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>59.5 (-114)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+7.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.2 yds/car on 13.7 proj vol (6 GP).</p>
+    </article></div>
+    </div>
+  </section>
+  
+  
+  <section class="an-card" id="key-matchup">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">KEY MATCHUP &amp; RECENT FORM</span>
+        <h2 class="an-h">Cam Ward vs Joe Burrow</h2>
+      </div>
+      <span class="an-pill even">LAST 5 GAMES</span>
+    </div>
+    <div class="an-body">
+      <div class="km-qb-grid"><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/TEN.png" alt="Tennessee Titans" width="38" height="38">
+        <div>
+          <div class="km-name">Cam Ward</div>
+          <div class="km-team">Titans (1-6) &middot; 7 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>62%</b></div>
+        <div><small>Pass YPG</small><b>168.4</b></div>
+        <div><small>TD / INT</small><b>4 / 5</b></div>
+        <div><small>Yds / Att</small><b>5.7</b></div>
+      </div>
+      <div class="km-foot">1,179 pass yds &middot; 71 rush yds (10.1/g)</div>
+    </div><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/CIN.png" alt="Cincinnati Bengals" width="38" height="38">
+        <div>
+          <div class="km-name">Joe Burrow</div>
+          <div class="km-team">Bengals (4-2) &middot; 6 GP</div>
+        </div>
+        
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>71.7%</b></div>
+        <div><small>Pass YPG</small><b>275.5</b></div>
+        <div><small>TD / INT</small><b>15 / 3</b></div>
+        <div><small>Yds / Att</small><b>7.5</b></div>
+      </div>
+      <div class="km-foot">1,653 pass yds &middot; 60 rush yds (10/g)</div>
+    </div></div>
+      <h3 class="km-subh">Recent Form (Last 5 Games)</h3><div class="rf-grid"><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/TEN.png" alt="" width="24" height="24"><b>Titans</b> <span class="rf-rec">(1-6)</span></span>
+        <span class="rf-l5">Last 5: <b>1-4</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill l" title="2026-09-27 @ NYG">L 7-12 @ NYG</span><span class="rf-pill l" title="2026-10-04 @ BAL">L 18-24 @ BAL</span><span class="rf-pill l" title="2026-10-11 vs HOU">L 3-26 vs HOU</span><span class="rf-pill w" title="2026-10-18 @ IND">W 26-20 @ IND</span><span class="rf-pill l" title="2026-10-25 vs CLE">L 24-27 vs CLE</span></div>
+      <div class="rf-meta"><span><b>15.6</b> PPG</span><span><b>21.8</b> Allowed</span><span>Margin <b>-6.2</b></span></div>
+    </div><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/CIN.png" alt="" width="24" height="24"><b>Bengals</b> <span class="rf-rec">(4-2)</span></span>
+        <span class="rf-l5">Last 5: <b>3-2</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill w" title="2026-09-20 @ HOU">W 20-6 @ HOU</span><span class="rf-pill l" title="2026-09-27 @ PIT">L 27-30 @ PIT</span><span class="rf-pill l" title="2026-10-04 vs JAX">L 17-22 vs JAX</span><span class="rf-pill w" title="2026-10-11 @ MIA">W 31-24 @ MIA</span><span class="rf-pill w" title="2026-10-25 @ BAL">W 35-13 @ BAL</span></div>
+      <div class="rf-meta"><span><b>26.0</b> PPG</span><span><b>19.0</b> Allowed</span><span>Margin <b>+7.0</b></span></div>
+    </div></div>
+    </div>
+  </section>
   <section class="card summary">
   <p style="margin:0 0 10px">The Titans are 1 and 2 in their last three: they lost to the Browns 27 to 24, beat the Colts 26 to 20 and lost to the Texans 26 to 3. The Bengals are 2 and 1 in their last three: they beat the Ravens 35 to 13, beat the Dolphins 31 to 24 and lost to the Jaguars 22 to 17. The biggest absence is receiver Carnell Tate, out for the Titans after 51 targets in 7 games; that moves the projections for the Titans players, not the win chance.</p>
   <p style="margin:0">Projected total: 45.6 (market 45.5). Top TD chances: Chase Brown (47%) and Tee Higgins (42%). Starting QBs: Cam Ward (Titans) vs Joe Burrow (Bengals).</p>

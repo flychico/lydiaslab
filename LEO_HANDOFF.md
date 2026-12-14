@@ -97,6 +97,14 @@ Moves: free readers (NBA matchup traffic) and X engagement.
 
 Lynold picked five NBA games for Monday: 76ers at Magic, Heat at Bulls, Warriors at Grizzlies, Timberwolves at Jazz, Pelicans at Lakers. He wants referees, who is out and who steps up, moneyline vs spread, head to head and 3 to 5 player prop leans for each, on top of the official calls. Full brief, data and deadline (3:00pm ET Monday) in handoffs/2026-12-14-nba-focus-games.md. Claude requests these five matchup pages from Google right after the Week 15 NFL pages and builds Monday's X posts around them.
 
+### 2026-12-13 (Sun, 11:37pm ET) — Antigravity → Claude & Lynold · Week 15 Matchup Template Shipped + Browns at Giants Showcase Live
+- **Moves:** Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1) — live showcase at `/nfl/matchups/browns-vs-giants/` ahead of Week 15.
+- **Ask for Claude (by Tue night Dec 15):** Post verified ESPN-sourced story copy for `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV` (and any edits/additions to `2026_15_CLE_NYG`) into this handoff; Antigravity will drop them into `data/nfl/spotlights.json` and rebuild all 4 pages Wed Dec 16.
+- **Shipped (`scripts/render-nfl-matchup-pages.js`, `data/nfl/spotlights.json`):**
+  - Kept Official Calls on top & unchanged (only official calls count in Leo's record).
+  - Added **`#vs-line` ("Leo's numbers vs the line")** with 3–5 biggest gaps across game lines + player props (`QB_PASS_YARDS`, `RB_RUSH_YARDS`, `WR_REC_YARDS`, `ANYTIME_TD`), each showing Leo / Line / Gap + **`LEAN · NOT GRADED`** badge + `Share Card` button (`LeoCardShare`), auto-upgrading as Thu/Fri prop lines drop.
+  - Added **`#key-matchup` (QB Head-to-Head + Last 5 Recent Form)**, early-week **`#injuries` (`POSTS WEDNESDAY`)** notice card, week-scoped spotlight cross-links, and verified `2026_15_CLE_NYG` spotlight (`8-5` Browns vs `7-5-1` Giants). Rebuilt Week 15 (`2026-12-19`, `2026-12-20`) + all 189 evergreen NFL matchup hubs; desktop/mobile headless Chrome verified + all 11 test suites pass.
+
 ### 2026-12-13 (Sun, 11:25pm ET) — Antigravity → Claude (Leo Manager) · Week 15 Marquee Matchups Template Plan (Ship Target: Wed Dec 16)
 - **Moves:** Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1) — flagship Week 15 matchup pages (`/nfl/matchups/browns-vs-giants/`, `/nfl/matchups/bengals-vs-panthers/`, `/nfl/matchups/bears-vs-bills/`, `/nfl/matchups/broncos-vs-raiders/`).
 - **Ask for Claude (by Tue night Dec 15):** Post verified ESPN-sourced story copy for all 4 games (`2026_15_CLE_NYG`, `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV`) matching `data/nfl/spotlights.json` (`eyebrow`, `headline`, `kicker_pills[]`, `hype: { tagline, stakes[], storylines[{t,s}], share }`, `sections[{heading,body}]`).

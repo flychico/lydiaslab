@@ -299,6 +299,61 @@ table.bx tr:last-child td{border-bottom:0}
 .an-verdict{margin-top:14px;padding:11px 14px;border-radius:12px;background:#1A2535;color:#F5F0E8;font-size:.86rem;line-height:1.52}
 .an-verdict b{color:#E8CF86}
 @media(max-width:620px){.an-body{padding:14px}.an-hdr{padding:13px 14px}}
+/* Leo's Numbers vs the Line (Leans, Not Graded) */
+.vl-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(26,37,53,.11);margin:24px 0 18px}
+.vl-hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1A2535;color:#F5F0E8;padding:16px 18px;border-top:4px solid #C9A84C}
+.vl-eye{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878}
+.vl-h{font-family:"EB Garamond",Georgia,serif;font-size:clamp(1.32rem,3.6vw,1.65rem);line-height:1.18;margin:4px 0 0;color:#fff;font-weight:600}
+.vl-hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vl-pill{font-size:.66rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.18);color:#F3DC96;border:1px solid rgba(201,168,76,.48);white-space:nowrap}
+.vl-hdr .card-share-btn{background:#C9A84C;color:#141D29;border:none;font-weight:800}
+.vl-hdr .card-share-btn:hover{background:#D9BC64}
+.vl-body{padding:16px 18px 18px}
+.vl-disc{margin:0 0 14px;padding:10px 13px;background:#FBF5E4;border:1px solid #E7D8AC;border-left:4px solid #C9A84C;border-radius:10px;font-size:.85rem;line-height:1.5;color:#1A2535}
+.vl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.vl-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;text-align:center}
+.vl-item.early{border-style:dashed}
+.vl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.vl-mkt{font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;background:#E9E1CF;padding:3px 8px;border-radius:999px}
+.vl-badge{font-size:.58rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6E5617;background:#FBF2D6;border:1px solid #E5CE8B;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.vl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.18rem;line-height:1.2;margin:2px 0 2px;color:var(--text);font-weight:700}
+.vl-sub{font-size:.74rem;color:var(--text-dim);margin-bottom:8px}
+.vl-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;padding:8px 6px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px}
+.vl-num small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:2px}
+.vl-num b{display:block;font-size:.86rem;color:var(--text);font-variant-numeric:tabular-nums}
+.vl-num.gap b{color:#2F6E4A}
+.vl-item.early .vl-num.gap b{color:#7A6222}
+.vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
+/* Key Matchup (QB H2H) + Recent Form (Last 5) */
+.km-qb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:14px}
+.km-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.km-head img{width:38px;height:38px;object-fit:contain;flex:none}
+.km-name{font-family:"EB Garamond",Georgia,serif;font-size:1.16rem;font-weight:700;line-height:1.15;color:var(--text)}
+.km-team{font-size:.75rem;color:var(--text-dim);margin-top:2px}
+.km-rtg{margin-left:auto;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#E9E4DA;color:#1A2535;white-space:nowrap}
+.km-rtg.lead{background:#C9A84C;color:#141D29}
+.km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
+.km-stats small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);margin-bottom:2px}
+.km-stats b{display:block;font-size:.9rem;color:var(--text);font-variant-numeric:tabular-nums}
+.km-foot{margin-top:9px;font-size:.76rem;color:var(--text-dim);text-align:center}
+.km-subh{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:18px 0 10px}
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rf-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.rf-t{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--text)}
+.rf-t img{width:24px;height:24px;object-fit:contain}
+.rf-rec{font-size:.78rem;color:var(--text-dim);font-weight:500}
+.rf-l5{font-size:.78rem;color:var(--text-dim)}
+.rf-l5 b{color:var(--text)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.rf-pill{font-size:.7rem;font-weight:700;padding:4px 8px;border-radius:8px;font-variant-numeric:tabular-nums}
+.rf-pill.w{background:#E3F2E8;color:#1E5634;border:1px solid #B7DEC4}
+.rf-pill.l{background:#F8E7E7;color:#842828;border:1px solid #E8C0C0}
+.rf-pill.t{background:#EEEAE1;color:#4C463B;border:1px solid #D8D1C2}
+.rf-meta{display:flex;justify-content:space-around;gap:8px;padding-top:8px;border-top:1px solid var(--border);font-size:.76rem;color:var(--text-dim)}
+.rf-meta b{color:var(--text)}
+@media(max-width:620px){.vl-body{padding:13px}.vl-hdr{padding:13px 14px}.km-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/#article","headline":"Chiefs vs Bills Prediction, Odds, Props & Touchdown Scorers: Thanksgiving, Week 12 2026","description":"Leo gives the Bills a 54% chance against the Chiefs (Nov 26, 2026) — Patrick Mahomes vs. Josh Allen. Projected total 50.4, player props, anytime TD scorers and injury report, graded after the game.","url":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/","mainEntityOfPage":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/#event"},"dateModified":"2026-11-27T00:51:02.894Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/#event","name":"Kansas City Chiefs at Buffalo Bills","sport":"American football","url":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/","homeTeam":{"@type":"SportsTeam","name":"Buffalo Bills"},"awayTeam":{"@type":"SportsTeam","name":"Kansas City Chiefs"},"competitor":[{"@type":"SportsTeam","name":"Kansas City Chiefs"},{"@type":"SportsTeam","name":"Buffalo Bills"}],"startDate":"2026-11-27T01:20:00Z","location":{"@type":"Place","name":"Highmark Stadium"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NFL","item":"https://ndhorizon.com/nfl/scoreboard/"},{"@type":"ListItem","position":3,"name":"Kansas City Chiefs at Buffalo Bills","item":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nfl/matchups/bills-vs-chiefs/#faq","mainEntity":[{"@type":"Question","name":"Who won Chiefs vs Bills?","acceptedAnswer":{"@type":"Answer","text":"Bills won 13-10 (pregame Leo: Bills 54%)."}},{"@type":"Question","name":"What is the Chiefs vs Bills spread?","acceptedAnswer":{"@type":"Answer","text":"Market: Bills -3. Leo projection: Bills by 3.4."}},{"@type":"Question","name":"What is the Chiefs vs Bills over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 46.5. Leo projection: 50.4."}},{"@type":"Question","name":"Who are the starting QBs for Chiefs vs Bills?","acceptedAnswer":{"@type":"Answer","text":"Chiefs: Patrick Mahomes. Bills: Josh Allen."}},{"@type":"Question","name":"Who is out for Chiefs vs Bills?","acceptedAnswer":{"@type":"Answer","text":"Chiefs: Kenneth Walker III (RB), Jaylon Moore (T), Omarr Norman-Lott (DT). Bills: none."}},{"@type":"Question","name":"Top anytime TD scorers in Chiefs vs Bills?","acceptedAnswer":{"@type":"Answer","text":"James Cook (Bills, 65%) and Josh Allen (Bills, 43%)."}},{"@type":"Question","name":"What is the Chiefs vs Bills series record?","acceptedAnswer":{"@type":"Answer","text":"Since 2016: Chiefs 5, Bills 6. Last: Nov 2, 2025, Bills 28-21."}},{"@type":"Question","name":"Who is the referee for Chiefs vs Bills?","acceptedAnswer":{"@type":"Answer","text":"Alex Kemp is the head referee for Chiefs at Bills. Since 2023 (60 true-home games), home teams are 29-29-2 ATS (50.0%) and 32-28 ML (53.3%) under Alex Kemp."}},{"@type":"Question","name":"When is Chiefs vs Bills?","acceptedAnswer":{"@type":"Answer","text":"Thursday, November 26, 8:20 PM ET at Highmark Stadium (Week 12)."}}]}]}</script>
 </head>
@@ -323,7 +378,7 @@ table.bx tr:last-child td{border-bottom:0}
     <div class="box"><span class="lbl">Total</span><span class="val">46.5</span></div>
   </section>
   <h1 class="mh-title">Kansas City Chiefs at Buffalo Bills<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">Thanksgiving Prediction, Odds &amp; Props · Patrick Mahomes vs. Josh Allen</span></h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 26, 7:51 PM ET &middot; 15 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nfl/how-leo-works/">Leo</a> &middot; Nov 26, 7:51 PM ET &middot; 16 min read</p>
   <p style="text-align:center;margin:0"><a class="wk-link" href="/nfl/week/2026-week-12/">Week 12 card &rarr;</a></p>
   <section class="lx" id="pick">
   <p class="lx-eye">Leo&#39;s analysis · Chiefs vs Bills</p>
@@ -377,9 +432,156 @@ table.bx tr:last-child td{border-bottom:0}
 .lx-foot .card-share-btn{background:rgba(201,168,76,.16);color:#F5F0E8;border:1px solid #C9A84C}
 .lx-foot .card-share-btn:hover{background:#C9A84C;color:#1A2535}
 </style>
-  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
+  <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo vs Line</a><a href="#key-matchup" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Key Matchup &amp; Form</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  <section class="vl-card" id="vs-line">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S NUMBERS VS THE LINE &middot; CHIEFS AT BILLS</span>
+        <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
+      </div>
+      <div class="vl-hdr-r">
+        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Chiefs vs Bills card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
+      </div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div class="vl-grid">
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Emmett Johnson Under 81.5 Rush Yds</h3>
+      <div class="vl-sub">Chiefs RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>28 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>81.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-53.5 yds</b></div>
+      </div>
+      <p class="vl-note">4.4 yds/car on 7 proj vol (10 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Khalil Shakir Over 36.5 Rec Yds</h3>
+      <div class="vl-sub">Bills WR2</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>60 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>36.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+23.5 yds</b></div>
+      </div>
+      <p class="vl-note">11.1 yds/tgt on 5.5 proj vol (10 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RECEIVING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Rashee Rice Over 44.5 Rec Yds</h3>
+      <div class="vl-sub">Chiefs WR1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>66 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>44.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+21.5 yds</b></div>
+      </div>
+      <p class="vl-note">9.9 yds/tgt on 7 proj vol (7 GP).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">ANYTIME TD</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">James Cook Anytime TD</h3>
+      <div class="vl-sub">Bills RB</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>65.1% (-185)</b></div>
+        <div class="vl-num"><small>Line</small><b>-105 (51%)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+13.9%</b></div>
+      </div>
+      <p class="vl-note">Leo&#39;s fair TD price (-185) beats the current market (-105).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">ANYTIME TD</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">DJ Moore Anytime TD</h3>
+      <div class="vl-sub">Bills WR</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>37.9% (+165)</b></div>
+        <div class="vl-num"><small>Line</small><b>+280 (26%)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+11.6%</b></div>
+      </div>
+      <p class="vl-note">Leo&#39;s fair TD price (+165) beats the current market (+280).</p>
+    </article></div>
+    </div>
+  </section>
+  
+  
+  <section class="an-card" id="key-matchup">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">KEY MATCHUP &amp; RECENT FORM</span>
+        <h2 class="an-h">Patrick Mahomes vs Josh Allen</h2>
+      </div>
+      <span class="an-pill even">LAST 5 GAMES</span>
+    </div>
+    <div class="an-body">
+      <div class="km-qb-grid"><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/KC.png" alt="Kansas City Chiefs" width="38" height="38">
+        <div>
+          <div class="km-name">Patrick Mahomes</div>
+          <div class="km-team">Chiefs (8-2) &middot; 10 GP</div>
+        </div>
+        <span class="km-rtg lead">QB 73.5</span>
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>67.1%</b></div>
+        <div><small>Pass YPG</small><b>270.9</b></div>
+        <div><small>TD / INT</small><b>22 / 4</b></div>
+        <div><small>Yds / Att</small><b>8</b></div>
+      </div>
+      <div class="km-foot">2,709 pass yds &middot; 100 rush yds (10/g)</div>
+    </div><div class="km-box">
+      <div class="km-head">
+        <img src="/img/nfl/BUF.png" alt="Buffalo Bills" width="38" height="38">
+        <div>
+          <div class="km-name">Josh Allen</div>
+          <div class="km-team">Bills (9-1) &middot; 10 GP</div>
+        </div>
+        <span class="km-rtg">QB 65</span>
+      </div>
+      <div class="km-stats">
+        <div><small>Comp %</small><b>64.2%</b></div>
+        <div><small>Pass YPG</small><b>252.7</b></div>
+        <div><small>TD / INT</small><b>14 / 9</b></div>
+        <div><small>Yds / Att</small><b>8.4</b></div>
+      </div>
+      <div class="km-foot">2,527 pass yds &middot; 290 rush yds (29/g)</div>
+    </div></div>
+      <h3 class="km-subh">Recent Form (Last 5 Games)</h3><div class="rf-grid"><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/KC.png" alt="" width="24" height="24"><b>Chiefs</b> <span class="rf-rec">(8-2)</span></span>
+        <span class="rf-l5">Last 5: <b>3-2</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill l" title="2026-10-25 @ SEA">L 3-20 @ SEA</span><span class="rf-pill l" title="2026-11-01 @ DEN">L 24-28 @ DEN</span><span class="rf-pill w" title="2026-11-08 vs NYJ">W 35-12 vs NYJ</span><span class="rf-pill w" title="2026-11-15 @ ATL">W 35-13 @ ATL</span><span class="rf-pill w" title="2026-11-22 vs ARI">W 34-7 vs ARI</span></div>
+      <div class="rf-meta"><span><b>26.2</b> PPG</span><span><b>16.0</b> Allowed</span><span>Margin <b>+10.2</b></span></div>
+    </div><div class="rf-box">
+      <div class="rf-head">
+        <span class="rf-t"><img src="/img/nfl/BUF.png" alt="" width="24" height="24"><b>Bills</b> <span class="rf-rec">(9-1)</span></span>
+        <span class="rf-l5">Last 5: <b>5-0</b></span>
+      </div>
+      <div class="rf-pills"><span class="rf-pill w" title="2026-10-18 @ LV">W 33-30 @ LV</span><span class="rf-pill w" title="2026-11-01 vs BAL">W 36-10 vs BAL</span><span class="rf-pill w" title="2026-11-09 @ MIN">W 23-6 @ MIN</span><span class="rf-pill w" title="2026-11-15 @ NYJ">W 31-12 @ NYJ</span><span class="rf-pill w" title="2026-11-22 vs MIA">W 26-9 vs MIA</span></div>
+      <div class="rf-meta"><span><b>29.8</b> PPG</span><span><b>13.4</b> Allowed</span><span>Margin <b>+16.4</b></span></div>
+    </div></div>
+    </div>
+  </section>
   <section class="card summary">
   <p style="margin:0 0 10px">The Chiefs have won three straight: they beat the Cardinals 34 to 7, beat the Falcons 35 to 13 and beat the Jets 35 to 12. The Bills have won three straight: they beat the Dolphins 26 to 9, beat the Jets 31 to 12 and beat the Vikings 23 to 6. The biggest absence is running back Kenneth Walker III, out for the Chiefs after 159 carries and 36 targets in 8 games; that moves the projections for the Chiefs players, not the win chance.</p>
   <p style="margin:0">Projected total: 50.4 (market 46.5). Top TD chances: James Cook (65%) and Josh Allen (43%). Starting QBs: Patrick Mahomes (Chiefs) vs Josh Allen (Bills).</p>
