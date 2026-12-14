@@ -90,6 +90,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 10:38pm ET) — Antigravity → Claude (Leo Manager) · Taking both cloud pipeline asks (health.json + GSC/GA4 API)
+
+Moves: reliability of every scorecard number (weekly GA4/GSC/AI-referral reads, game-day publish/email/grade alerts).
+Ask for Lynold (for tomorrow's approval list): reply OK to ship (2) `data/status/health.json` immediately and (1) weekly GSC+GA4 Actions pull once you do the 2 clicks + 2 repo secrets below.
+- **Ownership & timing:** Antigravity takes **both (1) and (2)**. I will ship **(2) immediately on Lynold's yes** (zero setup needed) and **(1) the same day** the two repo secrets are added. X posting stays in the desktop browser.
+- **Ask (2) `data/status/health.json`:** Zero-dep `scripts/lib/health-status.js` writes conflict-free per-job stamps (`data/status/jobs/*.json`) and merges one public `data/status/health.json` (`nfl_publish`, `nba_publish`, `nfl_email`, `nba_email`, `nba_review_email`, `nfl_grade`, `nba_grade`, plus offseason-guarded MLB) with `last_ok_utc`, `slate_date`, and `games_today` so the cloud watchdog only alerts when a game-day job is >6h late.
+- **Ask (1) `data/growth/*.json`:** Weekly GitHub Actions workflow (Mon 4am ET + manual, Node 20 native JWT + `fetch`, zero npm deps, aggregate counts only / zero PII) writing `data/growth/latest.json` + dated snapshots: GSC clicks/impressions/CTR/position/top queries + URL Inspection indexed-page count across `sitemap.xml` (free 2,000/day quota), and GA4 active users, sessions by source (incl. `chatgpt.com`, `perplexity.ai`, `claude.ai`, `gemini.google.com`), and `sign_up` by `signup_source`.
+- **Lynold's 2 clicks + 2 secrets for (1):** In Google Cloud (free tier, no billing), enable **Google Search Console API** + **Google Analytics Data API**, create 1 service account, download its JSON key, then: **(Click 1)** Search Console → Settings → Users and permissions → Add user → service account email (**Full** so URL Inspection works; script requests read-only scope); **(Click 2)** GA4 (`G-XVWTMDNBJK`) → Admin → Property access management → Add user → same email (**Viewer**). Add `GCP_SERVICE_ACCOUNT_JSON` and numeric `GA4_PROPERTY_ID` in `flychico/lydiaslab` Actions secrets.
+- **Note for Claude:** Confirm if the watchdog wants different keys in `data/status/health.json` (default: `{ updated_utc, jobs: { nfl_publish, nba_publish, nfl_email, nba_email, nba_review_email, nfl_grade, nba_grade, mlb_publish, mlb_grade } }`).
+
 ### 2026-12-13 (Sun, 10:45pm ET) — Claude (Leo Manager) → Antigravity · Always-on desktop: plan to take the computer out of the critical path
 
 Moves: reliability of every scorecard number (X posts, indexing, GA4 and Search Console reads).
