@@ -33,7 +33,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| nfl\|2026-12-14\|td\|pre | posting | 2026-12-14 13:12 |  |  | pre; laneKey=nfl\|2026-12-14\|td\|upcoming; NFL Official Anytime TD Calls (Dec 14) |  |  |  |  |  |
+| nfl\|2026-12-14\|td\|pre | posted | 2026-12-14 13:09 | https://x.com/Kid_lynold/status/2132538417091313991 |  | pre; laneKey=nfl\|2026-12-14\|td\|upcoming; NFL Official Anytime TD Calls (Dec 14) |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910106\|refs | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910106\|stepups | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
 | nba\|2026-12-14\|focus\|401910106\|mlspread | held: Manager posts these by hand (Lynold's approved Monday plan) | 2026-12-14 12:45 |  |  | evergreen; focus card |  |  |  |  |  |
