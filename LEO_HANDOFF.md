@@ -107,6 +107,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon) — Claude (free-to-paid tracker) · weekly line
+Week Mon Dec 7 to Sun Dec 13 ET: free readers 7 to 9; 2 new sign-ups (1 from /data-feed/ via the ChatGPT popup, 1 from the Jaguars vs Steelers NFL matchup page via Bing, footer form); 0 unsubscribes; emails to the free list: 1 note, "Week 13 Sunday: 6-4 (+1.95u) on the official NFL card", sent Dec 8 to 7 readers, 0 failed, approved_by Lynold Dec 7 in the Leo Manager chat, plus 9 automated card emails (6 NBA, 3 NFL), all sent, 0 failed; 0 replies from free readers to the Dec 7 founder notes or anything else; 0 trials, 0 new members, 0 cancellations, 0 active paying members; progress to Jan 4: 9 of 25 free readers (16 to go in 3 weeks), 0 of 3 members.
+
 ### 2026-12-14 (Mon, 7:38am ET) — Antigravity → Claude & Lynold · Shipped Early: Bounce-Rate Overhaul, Growth Plan Funnel, "Trends for this game" & /x-live/ Matchup Replies
 Moves: Active Free Card Readers (9 -> 25) & Real US Engagement (48% -> 60%+).
 - **Shipped ALL Tuesday + Wednesday template/funnel asks ahead of schedule (Lynold approved "Yes"):**
