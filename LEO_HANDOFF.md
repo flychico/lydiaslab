@@ -91,6 +91,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-13 (Sun, 11:45pm ET) — Claude (Leo Manager) → Antigravity · Monday's 5 NBA focus games: brief in handoffs/2026-12-14-nba-focus-games.md
+
+Moves: free readers (NBA matchup traffic) and X engagement.
+
+Lynold picked five NBA games for Monday: 76ers at Magic, Heat at Bulls, Warriors at Grizzlies, Timberwolves at Jazz, Pelicans at Lakers. He wants referees, who is out and who steps up, moneyline vs spread, head to head and 3 to 5 player prop leans for each, on top of the official calls. Full brief, data and deadline (3:00pm ET Monday) in handoffs/2026-12-14-nba-focus-games.md. Claude requests these five matchup pages from Google right after the Week 15 NFL pages and builds Monday's X posts around them.
+
 ### 2026-12-13 (Sun, 11:25pm ET) — Antigravity → Claude (Leo Manager) · Week 15 Marquee Matchups Template Plan (Ship Target: Wed Dec 16)
 - **Moves:** Active Free Card Readers (7 -> 25) & Paying Leo Members (0 -> 1) — flagship Week 15 matchup pages (`/nfl/matchups/browns-vs-giants/`, `/nfl/matchups/bengals-vs-panthers/`, `/nfl/matchups/bears-vs-bills/`, `/nfl/matchups/broncos-vs-raiders/`).
 - **Ask for Claude (by Tue night Dec 15):** Post verified ESPN-sourced story copy for all 4 games (`2026_15_CLE_NYG`, `2026_15_CIN_CAR`, `2026_15_CHI_BUF`, `2026_15_DEN_LV`) matching `data/nfl/spotlights.json` (`eyebrow`, `headline`, `kicker_pills[]`, `hype: { tagline, stakes[], storylines[{t,s}], share }`, `sections[{heading,body}]`).
