@@ -1,9 +1,9 @@
 {
  "date": "2026-12-15",
  "early": true,
- "generated_at": "2026-12-15T16:59:17.095Z",
+ "generated_at": "2026-12-15T17:51:51.711Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-15T16:59:14Z",
+ "injuries_as_of": "2026-12-15T17:51:44Z",
  "data_through": "2026-12-14",
  "games_rated": 381,
  "lean_edge_pts": 4,
@@ -24,11 +24,11 @@
    "neutral": false,
    "venue": "Rocket Arena",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": 4.5,
     "home_ml": 162,
     "away_ml": -194,
-    "total": 224.5,
+    "total": 223.5,
     "home_spread_odds": -105,
     "away_spread_odds": -115,
     "p_home": 0.3664556015356235,
@@ -116,7 +116,7 @@
        "ppg": 16.4,
        "rpg": 7.4,
        "apg": 3.4,
-       "status": ""
+       "status": "questionable"
       },
       {
        "name": "Jarrett Allen",
@@ -170,6 +170,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
+       "name": "Evan Mobley",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Illness",
        "source": "official_nba"
       },
       {
@@ -351,10 +358,10 @@
     }
    },
    "leo": {
-    "home_margin": -5,
-    "home_spread": 4.5,
-    "p_home": 0.359,
-    "p_away": 0.641,
+    "home_margin": -5.6,
+    "home_spread": 5.5,
+    "p_home": 0.342,
+    "p_away": 0.658,
     "rating": {
      "home": -0.3,
      "away": 6.9,
@@ -369,7 +376,18 @@
      "away": 0
     },
     "missing": {
-     "home": [],
+     "home": [
+      {
+       "name": "Evan Mobley",
+       "id": "4432158",
+       "mpg": 30.7,
+       "value": 7.2,
+       "weight": 0.37,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      }
+     ],
      "away": [
       {
        "name": "Dylan Harper",
@@ -414,18 +432,18 @@
      ]
     },
     "lost": {
-     "home": 0,
+     "home": 2.7,
      "away": 9.7
     },
-    "edge_pts": -0.5,
+    "edge_pts": -1.1,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -5.7,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 1.9,
-     "active_lineup": -3,
+     "missing_players": 1.4,
+     "active_lineup": -3.2,
      "workload": 0,
      "jet_lag": 0.6,
      "rebounding": 0.3,
@@ -435,39 +453,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -5,
-      "p_home": 0.359
+      "home_margin": -5.6,
+      "p_home": 0.342
      },
      "elo": {
-      "home_margin": -5.4,
-      "p_home": 0.347
+      "home_margin": -5.9,
+      "p_home": 0.333
      },
      "eff": {
-      "home_margin": -4.8,
-      "p_home": 0.364
+      "home_margin": -5.3,
+      "p_home": 0.35
      },
      "ensemble": {
-      "home_margin": -5,
-      "p_home": 0.357
+      "home_margin": -5.6,
+      "p_home": 0.342
      },
      "scoring": {
-      "home_margin": -7.2,
-      "p_home": 0.302,
+      "home_margin": -7.9,
+      "p_home": 0.284,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
      "total": 228,
-     "home": 112,
+     "home": 111,
      "away": 117,
      "pace": 101,
-     "home_ortg": 109.5,
-     "away_ortg": 116.7,
-     "scoring_home": 110.6,
-     "scoring_away": 117.8,
-     "scoring_margin": -7.2,
-     "scoring_p_home": 0.302,
+     "home_ortg": 109.1,
+     "away_ortg": 116.9,
+     "scoring_home": 110.1,
+     "scoring_away": 118,
+     "scoring_margin": -7.9,
+     "scoring_p_home": 0.284,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -475,11 +493,11 @@
        "opp_def": -3,
        "home_court": 1.5,
        "four_factors": -0.7,
-       "injuries": 0.6,
-       "active_lineup": 1.9,
+       "injuries": 0.3,
+       "active_lineup": 1.7,
        "fatigue_travel": 0.1,
-       "ortg": 109.5,
-       "pts": 110.6,
+       "ortg": 109.1,
+       "pts": 110.1,
        "off_rtg_raw": 115.2,
        "opp_def_raw": 109.9,
        "efg_pct": 54.3,
@@ -493,11 +511,11 @@
        "opp_def": 1.5,
        "home_court": 0,
        "four_factors": 0.6,
-       "injuries": -1,
+       "injuries": -0.7,
        "active_lineup": 6.5,
        "fatigue_travel": -0.5,
-       "ortg": 116.7,
-       "pts": 117.8,
+       "ortg": 116.9,
+       "pts": 118,
        "off_rtg_raw": 116,
        "opp_def_raw": 115.3,
        "efg_pct": 54.3,
@@ -530,11 +548,11 @@
    "neutral": false,
    "venue": "Moda Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": 2.5,
     "home_ml": 109,
     "away_ml": -129,
-    "total": 233.5,
+    "total": 234.5,
     "home_spread_odds": -116,
     "away_spread_odds": -104,
     "p_home": 0.4592767894747398,
