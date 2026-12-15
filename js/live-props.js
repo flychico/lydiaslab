@@ -248,7 +248,8 @@
     }
     const statTxt = lv.dnp ? "DNP" : `${lv.actual != null ? lv.actual : 0} / ${c.line} ${mk}`;
     const minTxt = lv.minutes != null && !lv.dnp ? ` · ${lv.minutes} min` : "";
-    const uTxt = lv.settled && lv.units != null ? ` (${fmtUnits(lv.units)})` : "";
+    const hideUnits = !!(opts && opts.hideUnits);
+    const uTxt = !hideUnits && lv.settled && lv.units != null ? ` (${fmtUnits(lv.units)})` : "";
     return `<div class="lp-meter">` +
       `<div class="lp-meter-top">` +
         `<span class="lp-stat">${esc(statTxt)}<span>${esc(minTxt)}</span></span>` +
@@ -272,20 +273,22 @@
     const always = !!(opts && opts.alwaysShow);
     if (!always && !s.anyLive && s.won === 0 && s.lost === 0 && s.push === 0 && s.void === 0) return "";
     const dark = opts && opts.dark ? " dark" : "";
+    const hideUnits = !!(opts && opts.hideUnits);
     const parts = [];
     if (s.won || s.lost || s.push) {
-      const uCls = s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "";
-      parts.push(`<span class="${uCls}">${s.won}-${s.lost}${s.push ? "-" + s.push : ""} (${fmtUnits(s.units)})</span>`);
+      const uCls = hideUnits ? "" : (s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "");
+      const uPart = hideUnits ? "" : ` (${fmtUnits(s.units)})`;
+      parts.push(`<span class="${uCls}">${s.won}-${s.lost}${s.push ? "-" + s.push : ""}${uPart}</span>`);
     }
     if (s.active) parts.push(`${s.active} live`);
     if (s.pre) parts.push(`${s.pre} upcoming`);
     if (s.void) parts.push(`${s.void} void`);
-    const tag = s.anyLive ? "LIVE PROP TRACKER" : (s.won || s.lost || s.push) ? "TONIGHT'S PROP CALLS" : "LIVE PROP TRACKER";
+    const tag = (opts && opts.label) || (s.anyLive ? "LIVE PROP TRACKER" : (s.won || s.lost || s.push) ? "TONIGHT'S PROP CALLS" : "LIVE PROP TRACKER");
     const right = s.anyLive ? `Auto-updates 30s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 30s at tipoff";
     return `<div class="lp-bar${dark}">` +
-      `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${tag}:</span> ${parts.join(" &middot; ")}</span>` +
+      `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${esc(tag)}:</span> ${parts.join(" &middot; ")}</span>` +
       `<span class="lp-bar-right">${right}</span>` +
     `</div>`;
   }
@@ -410,7 +413,7 @@
     return `<span class="lp-inline"><span class="lp-pill ${esc(lv.status)}">${esc(lv.label)}${esc(uTxt)}</span>${clk}</span>`;
   }
 
-  function nflTdMeter(c, lv) {
+  function nflTdMeter(c, lv, opts) {
     if (!lv) return "";
     if (lv.status === "pre") {
       return `<div class="lp-meter">` +
@@ -422,7 +425,8 @@
     const fillCls = lv.status === "scored" ? "won" : lv.status === "missed" ? "lost" : "live";
     const pct = lv.status === "scored" ? 100 : lv.status === "live" ? 38 : 0;
     const statTxt = lv.status === "scored" ? (lv.tdCount > 1 ? `${lv.tdCount} TDs` : "1+ TD Scored") : lv.status === "missed" ? "0 TDs" : "0 TDs so far";
-    const uTxt = lv.units != null && (lv.status === "scored" || lv.status === "missed") ? ` (${fmtUnits(lv.units)})` : "";
+    const hideUnits = !!(opts && opts.hideUnits);
+    const uTxt = !hideUnits && lv.units != null && (lv.status === "scored" || lv.status === "missed") ? ` (${fmtUnits(lv.units)})` : "";
     return `<div class="lp-meter">` +
       `<div class="lp-meter-top">` +
         `<span class="lp-stat">${esc(statTxt)}</span>` +
@@ -438,20 +442,21 @@
     const always = !!(opts && opts.alwaysShow);
     if (!always && !s.anyLive && s.scored === 0 && s.missed === 0) return "";
     const dark = opts && opts.dark ? " dark" : "";
+    const hideUnits = !!(opts && opts.hideUnits);
     const parts = [];
     if (s.scored || s.missed) {
-      const uCls = s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "";
-      const uStr = Number.isFinite(s.units) ? ` (${fmtUnits(s.units)})` : "";
+      const uCls = hideUnits ? "" : (s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "");
+      const uStr = !hideUnits && Number.isFinite(s.units) ? ` (${fmtUnits(s.units)})` : "";
       parts.push(`<span class="${uCls}">${s.scored}-${s.missed}${uStr}</span>`);
     }
     if (s.active) parts.push(`${s.active} live`);
     if (s.pre) parts.push(`${s.pre} upcoming`);
-    const tag = s.anyLive ? "LIVE TD TRACKER" : (s.scored || s.missed) ? "OFFICIAL TD CALLS" : "LIVE TD TRACKER";
+    const tag = (opts && opts.label) || (s.anyLive ? "LIVE TD TRACKER" : (s.scored || s.missed) ? "OFFICIAL TD CALLS" : "LIVE TD TRACKER");
     const right = s.anyLive ? `Auto-updates 45s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.scored || s.missed) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 45s at kickoff";
     return `<div class="lp-bar${dark}">` +
-      `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${tag}:</span> ${parts.join(" &middot; ")}</span>` +
+      `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${esc(tag)}:</span> ${parts.join(" &middot; ")}</span>` +
       `<span class="lp-bar-right">${right}</span>` +
     `</div>`;
   }
@@ -600,7 +605,7 @@
     return watchNflYards(calls, onUpdate, opts);
   }
 
-  function nflRecMeter(c, lv) {
+  function nflRecMeter(c, lv, opts) {
     if (!lv) return "";
     if (lv.gameState === "pre") {
       return `<div class="lp-meter">` +
@@ -613,7 +618,8 @@
     const subTxt = lv.rec != null ? ` · ${lv.rec} rec${lv.tgts != null ? " / " + lv.tgts + " tgt" : ""}`
       : lv.car != null ? ` · ${lv.car} car`
       : lv.ca ? ` · ${lv.ca}` : "";
-    const uTxt = lv.settled && lv.units != null ? ` (${fmtUnits(lv.units)})` : "";
+    const hideUnits = !!(opts && opts.hideUnits);
+    const uTxt = !hideUnits && lv.settled && lv.units != null ? ` (${fmtUnits(lv.units)})` : "";
     return `<div class="lp-meter">` +
       `<div class="lp-meter-top">` +
         `<span class="lp-stat">${esc(statTxt)}<span>${esc(subTxt)}</span></span>` +
@@ -636,10 +642,12 @@
     const always = !!(opts && opts.alwaysShow);
     if (!always && !s.anyLive && s.won === 0 && s.lost === 0 && s.push === 0) return "";
     const dark = opts && opts.dark ? " dark" : "";
+    const hideUnits = !!(opts && opts.hideUnits);
     const parts = [];
     if (s.won || s.lost || s.push) {
-      const uCls = s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "";
-      parts.push(`<span class="${uCls}">${s.won}-${s.lost}${s.push ? "-" + s.push : ""} (${fmtUnits(s.units)})</span>`);
+      const uCls = hideUnits ? "" : (s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "");
+      const uPart = hideUnits ? "" : ` (${fmtUnits(s.units)})`;
+      parts.push(`<span class="${uCls}">${s.won}-${s.lost}${s.push ? "-" + s.push : ""}${uPart}</span>`);
     }
     if (s.active) parts.push(`${s.active} live`);
     if (s.pre) parts.push(`${s.pre} upcoming`);

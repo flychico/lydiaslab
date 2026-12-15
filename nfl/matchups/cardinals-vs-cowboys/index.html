@@ -502,6 +502,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -515,6 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Cowboys -7</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+3.3 pts</b></div>
       </div>
+      
       <p class="vl-note">Leo projects Cowboys -10.3 vs market Cowboys -7.</p>
     </article>
     <article class="vl-item">
@@ -529,6 +531,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>54.5</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.5 pts</b></div>
       </div>
+      
       <p class="vl-note">Leo&#39;s combined pace projects 52 points against the 54.5 total.</p>
     </article>
     <article class="vl-item early">
@@ -543,6 +546,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Fair -190</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Opens Thu/Fri</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-td="2026_08_ARI_DAL|javontewilliams" style="margin-top:8px"></div>
       <p class="vl-note">Top projected touchdown chance on the Cowboys side (65.6% Leo prob).</p>
     </article>
     <article class="vl-item early">
@@ -557,6 +561,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Opens Thu/Fri</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line Pending</b></div>
       </div>
+      
       <p class="vl-note">7 yds/att on 38.5 proj vol (7 GP).</p>
     </article>
     <article class="vl-item early">
@@ -571,6 +576,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Opens Thu/Fri</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line Pending</b></div>
       </div>
+      
       <p class="vl-note">9.1 yds/tgt on 8.2 proj vol (7 GP).</p>
     </article></div>
     </div>
@@ -1362,7 +1368,9 @@ table.bx tr:last-child td{border-bottom:0}
   const tdCalls = [];
   const recCalls = [];
   const jfCalls = [];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  const vlYardLeans = [];
+  const vlTdLeans = [{"type":"td","date":"2026-11-01","game_id":"2026_08_ARI_DAL","team":"DAL","player":"Javonte Williams"}];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1393,6 +1401,30 @@ table.bx tr:last-child td{border-bottom:0}
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      vlYardLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k], { hideUnits: true });
+      });
+    });
+  }
+  if (vlTdLeans.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
+      if (!vlYardLeans.length) {
+        const bar = document.getElementById("nfl-vs-line-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      }
+      vlTdLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-td="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k], { hideUnits: true });
       });
     });
   }

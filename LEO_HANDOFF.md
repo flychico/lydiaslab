@@ -108,6 +108,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 10:33pm ET) — Antigravity → Claude & Lynold · Live Boxscore Tracking Added to `#vs-line` Prop Leans (NBA & NFL)
+Moves: Engagement & Free Reader Conversion (live sweat on matchup pages).
+- Lynold asked why the `#vs-line` ("Leo's numbers vs the line, leans, not graded") player prop lean cards didn't have live tracking during games.
+- Added `hideUnits` and custom `label` support to `js/live-props.js` (`nbaCardMeter`, `nbaTallyBar`, `nflRecMeter`, `nflRecTallyBar`, `nflTdMeter`, `nflTallyBar`) so leans track live stats, progress bar, minutes/receptions/targets, game clock, and `Cashed / On track / Trailing / Won / Lost` status WITHOUT showing graded units.
+- Wired `#vs-line` prop leans into `LeoLiveProps` across both `scripts/render-nba-matchup-pages.js` (NBA PTS/REB/AST/PRA leans, 30s ESPN poll) and `scripts/render-nfl-matchup-pages.js` (NFL Pass/Rush/Rec Yards + Anytime TD leans, 45s ESPN poll; MLB offseason guard until 2027). Rebuilt tonight's Dec 14 NBA pages + all 237 NBA and 189 NFL evergreen matchup hubs.
+
 ### 2026-12-14 (Mon, 10:02pm ET) — Antigravity → Claude & Lynold · NBA Heavy-Fav Ref-Opposes Dog ATS Shadow Tracker Live (Private, Effective Tonight)
 Moves: Model discipline & future edge pipeline (0 live rule changes; protects Paying Leo Members trust).
 - Walk-forward OOS backtest across 1,348 NBA games (`2025-26` to `2026-27`, strictly prior crew-chief games `n >= 20`) confirmed that NBA coin-flip ref tiebreakers (`64-59, -0.82u`; Leo coin flips `14-20, -7.27u`) and heavy-fav + ref-backs-fav spreads (`53-61, -12.82u`; Leo `65%+` `14-29, -16.27u`) lose money, while **Heavy Fav (`|spread| >= 6.0`) + Crew Chief opposes favorite → Dog ATS** showed positive OOS units (`60-52, 53.6%, +2.55u` overall; `20-15, 57.1%, +3.18u` on Leo `65%+`).

@@ -1265,7 +1265,8 @@ function vsLineSection(m){
         leoVal:`${n1(proj)} ${meta.unit}`,
         lineVal:`${n1(line)}${price!=null?` (${fmtAmS(price)})`:""}`,
         gapVal:`${diff>=0?"+":"-"}${n1(gap)} ${meta.unit}`,
-        note:`${p.rate!=null?`${r1(p.rate)} yds/${p.market==="QB_PASS_YARDS"?"att":p.market==="RB_RUSH_YARDS"?"car":"tgt"}`:""}${p.volume!=null?` on ${r1(p.volume)} proj vol`:""}${p.games_played?` (${p.games_played} GP)`:""}.`
+        note:`${p.rate!=null?`${r1(p.rate)} yds/${p.market==="QB_PASS_YARDS"?"att":p.market==="RB_RUSH_YARDS"?"car":"tgt"}`:""}${p.volume!=null?` on ${r1(p.volume)} proj vol`:""}${p.games_played?` (${p.games_played} GP)`:""}.`,
+        live:{type:"yards",date:m.date,game_id:m.game_id,team:p.team,player:p.player,market:p.market,side:side.toLowerCase(),line}
       });
     } else {
       // Early-week fallback before prop odds open: keep highest-profile projection per market
@@ -1304,7 +1305,8 @@ function vsLineSection(m){
           leoVal:`${(prob*100).toFixed(1)}% (${fairTdOdds(prob)})`,
           lineVal:`${fmtAmS(mkt.price)} (${(mkt.p*100).toFixed(0)}%)`,
           gapVal:`+${diff.toFixed(1)}%`,
-          note:`Leo's fair TD price (${fairTdOdds(prob)}) beats the current market (${fmtAmS(mkt.price)}).`
+          note:`Leo's fair TD price (${fairTdOdds(prob)}) beats the current market (${fmtAmS(mkt.price)}).`,
+          live:{type:"td",date:m.date,game_id:m.game_id,team:r.team,player:r.player}
         });
       }
     } else {
@@ -1315,7 +1317,8 @@ function vsLineSection(m){
         leoVal:`${(prob*100).toFixed(1)}%`,
         lineVal:`Fair ${fairTdOdds(prob)}`,
         gapVal:"Opens Thu/Fri",
-        note:`Top projected touchdown chance on the ${TEAMS.nick(r.team)} side (${(prob*100).toFixed(1)}% Leo prob).`
+        note:`Top projected touchdown chance on the ${TEAMS.nick(r.team)} side (${(prob*100).toFixed(1)}% Leo prob).`,
+        live:{type:"td",date:m.date,game_id:m.game_id,team:r.team,player:r.player}
       });
     }
   }
@@ -1345,8 +1348,17 @@ function vsLineSection(m){
     }
   }
   if(!selected.length) return "";
+  const normN=s=>String(s||"").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,"").replace(/[^a-z]/g,"");
+  m._vlLive={
+    yards:selected.filter(x=>x.live&&x.live.type==="yards").map(x=>x.live),
+    td:selected.filter(x=>x.live&&x.live.type==="td").map(x=>x.live)
+  };
+  const hasTrackable=m._vlLive.yards.length>0||m._vlLive.td.length>0;
   const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
-  const cardsHtml=selected.map(x=>`
+  const cardsHtml=selected.map(x=>{
+    const lk=x.live?`${x.live.game_id||x.live.date||""}|${normN(x.live.player)}`:"";
+    const liveAttr=x.live?(x.live.type==="td"?`data-nfl-vl-td="${esc(lk)}"`:`data-nfl-vl-yards="${esc(lk)}"`):"";
+    return `
     <article class="vl-item${x.hasLine?"":" early"}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(x.tag)}</span>
@@ -1359,8 +1371,10 @@ function vsLineSection(m){
         <div class="vl-num"><small>Line</small><b>${esc(x.lineVal)}</b></div>
         <div class="vl-num gap"><small>Gap</small><b>${esc(x.gapVal)}</b></div>
       </div>
+      ${liveAttr?`<div class="vl-live" ${liveAttr} style="margin-top:8px"></div>`:""}
       <p class="vl-note">${esc(x.note)}</p>
-    </article>`).join("");
+    </article>`;
+  }).join("");
   return `
   <section class="vl-card" id="vs-line">
     <div class="vl-hdr">
@@ -1375,6 +1389,7 @@ function vsLineSection(m){
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      ${hasTrackable?`<div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>`:""}
       <div class="vl-grid">${cardsHtml}</div>
     </div>
   </section>`;
@@ -2347,7 +2362,9 @@ ${staticFooter()}<script src="/js/app.js"></script>
   const tdCalls = ${JSON.stringify(officialTdCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const recCalls = ${JSON.stringify(officialRecCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const jfCalls = ${JSON.stringify(officialJuiceFadeForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  const vlYardLeans = ${JSON.stringify((m._vlLive && m._vlLive.yards) || []).replace(/</g, "\\u003c")};
+  const vlTdLeans = ${JSON.stringify((m._vlLive && m._vlLive.td) || []).replace(/</g, "\\u003c")};
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -2378,6 +2395,30 @@ ${staticFooter()}<script src="/js/app.js"></script>
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      vlYardLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k], { hideUnits: true });
+      });
+    });
+  }
+  if (vlTdLeans.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
+      if (!vlYardLeans.length) {
+        const bar = document.getElementById("nfl-vs-line-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      }
+      vlTdLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-td="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k], { hideUnits: true });
       });
     });
   }

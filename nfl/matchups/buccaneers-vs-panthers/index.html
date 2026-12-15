@@ -502,6 +502,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -515,6 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>207.5 (-112)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-45.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_12_CAR_TB|bakermayfield" style="margin-top:8px"></div>
       <p class="vl-note">6.5 yds/att on 26.5 proj vol (7 GP).</p>
     </article>
     <article class="vl-item">
@@ -529,6 +531,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>55.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+10.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_12_CAR_TB|tetairoamcmillan" style="margin-top:8px"></div>
       <p class="vl-note">7.6 yds/tgt on 8.3 proj vol (10 GP).</p>
     </article>
     <article class="vl-item">
@@ -543,6 +546,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>44.5 (-110)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-10.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_12_CAR_TB|jalencoker" style="margin-top:8px"></div>
       <p class="vl-note">5 yds/tgt on 6.1 proj vol (9 GP).</p>
     </article>
     <article class="vl-item">
@@ -557,6 +561,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>22.5 (-111)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+11.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_12_CAR_TB|kennygainwell" style="margin-top:8px"></div>
       <p class="vl-note">4.9 yds/car on 6.8 proj vol (10 GP).</p>
     </article>
     <article class="vl-item">
@@ -571,6 +576,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>-100 (50%)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+6.5%</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-td="2026_12_CAR_TB|chubahubbard" style="margin-top:8px"></div>
       <p class="vl-note">Leo&#39;s fair TD price (-130) beats the current market (-100).</p>
     </article></div>
     </div>
@@ -1393,7 +1399,9 @@ table.bx tr:last-child td{border-bottom:0}
   const tdCalls = [{"game_id":"2026_12_CAR_TB","matchup":"CAR @ TB","kickoff_utc":"2026-12-01T01:15:00.000Z","player":"Chuba Hubbard","team":"CAR","position":"RB","chance":0.565,"read_at":"2026-11-30T13:48:13.664Z","model_version":"leo-nfltd-v3","book_chance":0.5,"price":100,"books":6,"price_at":"2026-11-30T13:48:14.084Z","edge":0.065,"score":0.03673,"rz_pg":4.1,"i10_pg":2.4,"result":"W","units":1,"frozen":true,"date":"2026-11-30"},{"game_id":"2026_12_CAR_TB","matchup":"CAR @ TB","kickoff_utc":"2026-12-01T01:15:00.000Z","player":"Tetairoa McMillan","team":"CAR","position":"WR","chance":0.357,"read_at":"2026-11-30T13:48:13.664Z","model_version":"leo-nfltd-v3","book_chance":0.323,"price":210,"books":6,"price_at":"2026-11-30T13:48:14.084Z","edge":0.034,"score":0.01214,"rz_pg":1.3,"i10_pg":0.9,"result":"L","units":-1,"frozen":true,"date":"2026-11-30"}];
   const recCalls = [];
   const jfCalls = [];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  const vlYardLeans = [{"type":"yards","date":"2026-11-30","game_id":"2026_12_CAR_TB","team":"TB","player":"Baker Mayfield","market":"QB_PASS_YARDS","side":"under","line":207.5},{"type":"yards","date":"2026-11-30","game_id":"2026_12_CAR_TB","team":"CAR","player":"Tetairoa McMillan","market":"WR_REC_YARDS","side":"over","line":55.5},{"type":"yards","date":"2026-11-30","game_id":"2026_12_CAR_TB","team":"CAR","player":"Jalen Coker","market":"WR_REC_YARDS","side":"under","line":44.5},{"type":"yards","date":"2026-11-30","game_id":"2026_12_CAR_TB","team":"TB","player":"Kenny Gainwell","market":"RB_RUSH_YARDS","side":"over","line":22.5}];
+  const vlTdLeans = [{"type":"td","date":"2026-11-30","game_id":"2026_12_CAR_TB","team":"CAR","player":"Chuba Hubbard"}];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1424,6 +1432,30 @@ table.bx tr:last-child td{border-bottom:0}
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      vlYardLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k], { hideUnits: true });
+      });
+    });
+  }
+  if (vlTdLeans.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
+      if (!vlYardLeans.length) {
+        const bar = document.getElementById("nfl-vs-line-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      }
+      vlTdLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-td="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k], { hideUnits: true });
       });
     });
   }

@@ -502,6 +502,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -515,6 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>36.5 (-116)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+58.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_10_BUF_NYJ|omarcooper" style="margin-top:8px"></div>
       <p class="vl-note">15.9 yds/tgt on 6.1 proj vol (4 GP).</p>
     </article>
     <article class="vl-item">
@@ -529,6 +531,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>91.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+27.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_10_BUF_NYJ|jamescook" style="margin-top:8px"></div>
       <p class="vl-note">5 yds/car on 20.8 proj vol (8 GP).</p>
     </article>
     <article class="vl-item">
@@ -543,6 +546,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>31.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+20.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_10_BUF_NYJ|braelonallen" style="margin-top:8px"></div>
       <p class="vl-note">4.7 yds/car on 12.5 proj vol (9 GP).</p>
     </article>
     <article class="vl-item">
@@ -557,6 +561,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>44.5 (-111)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+13.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_10_BUF_NYJ|khalilshakir" style="margin-top:8px"></div>
       <p class="vl-note">10.4 yds/tgt on 5.4 proj vol (8 GP).</p>
     </article>
     <article class="vl-item">
@@ -571,6 +576,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>225.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-22.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_10_BUF_NYJ|genosmith" style="margin-top:8px"></div>
       <p class="vl-note">7.5 yds/att on 30.1 proj vol (9 GP).</p>
     </article></div>
     </div>
@@ -1359,7 +1365,9 @@ table.bx tr:last-child td{border-bottom:0}
   const tdCalls = [];
   const recCalls = [];
   const jfCalls = [];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  const vlYardLeans = [{"type":"yards","date":"2026-11-15","game_id":"2026_10_BUF_NYJ","team":"NYJ","player":"Omar Cooper Jr.","market":"WR_REC_YARDS","side":"over","line":36.5},{"type":"yards","date":"2026-11-15","game_id":"2026_10_BUF_NYJ","team":"BUF","player":"James Cook","market":"RB_RUSH_YARDS","side":"over","line":91.5},{"type":"yards","date":"2026-11-15","game_id":"2026_10_BUF_NYJ","team":"NYJ","player":"Braelon Allen","market":"RB_RUSH_YARDS","side":"over","line":31.5},{"type":"yards","date":"2026-11-15","game_id":"2026_10_BUF_NYJ","team":"BUF","player":"Khalil Shakir","market":"WR_REC_YARDS","side":"over","line":44.5},{"type":"yards","date":"2026-11-15","game_id":"2026_10_BUF_NYJ","team":"NYJ","player":"Geno Smith","market":"QB_PASS_YARDS","side":"under","line":225.5}];
+  const vlTdLeans = [];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1390,6 +1398,30 @@ table.bx tr:last-child td{border-bottom:0}
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      vlYardLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k], { hideUnits: true });
+      });
+    });
+  }
+  if (vlTdLeans.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
+      if (!vlYardLeans.length) {
+        const bar = document.getElementById("nfl-vs-line-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      }
+      vlTdLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-td="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k], { hideUnits: true });
       });
     });
   }

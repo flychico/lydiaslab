@@ -268,6 +268,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      
       <div class="vl-grid"><article class="vl-item early">
       <div class="vl-top">
         <span class="vl-mkt">PTS · STEP UP</span>
@@ -280,6 +281,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
+      
       <p class="vl-note">Step up candidate (36.2 min, 25.2 pts over last 10 games). Prop lines post Monday morning.</p>
     </article><article class="vl-item early">
       <div class="vl-top">
@@ -293,6 +295,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
+      
       <p class="vl-note">Step up candidate (34.5 min, 18.9 pts over last 10 games). Prop lines post Monday morning.</p>
     </article><article class="vl-item early">
       <div class="vl-top">
@@ -306,6 +309,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
+      
       <p class="vl-note">Step up candidate (23.5 min, 17.5 pts over last 10 games). Prop lines post Monday morning.</p>
     </article><article class="vl-item early">
       <div class="vl-top">
@@ -319,6 +323,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
+      
       <p class="vl-note">Step up candidate (30.1 min, 17.4 pts over last 10 games). Prop lines post Monday morning.</p>
     </article><article class="vl-item early">
       <div class="vl-top">
@@ -332,6 +337,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>Posts Mon AM</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
+      
       <p class="vl-note">Step up candidate (30.6 min, 16.3 pts over last 10 games). Prop lines post Monday morning.</p>
     </article></div>
     </div>
@@ -804,7 +810,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  const leanCalls = [];
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-game-live-bar");
@@ -826,6 +833,17 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (leanCalls.length) {
+    LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true, hideUnits: true });
       });
     });
   }

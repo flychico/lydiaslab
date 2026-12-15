@@ -286,6 +286,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
@@ -298,6 +299,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>26.5 (-123)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.1</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="darrynpeterson|pra" style="margin-top:8px"></div>
       <p class="vl-note">Step up role with key teammate out; Leo 24.4 vs 26.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -311,6 +313,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>36.5 (-117)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-3.2</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="devinbooker|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 33.3 PRA against a 36.5 line (last 5 avg 34.2).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -324,6 +327,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>13.5 (-125)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.9</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="jordangoodwin|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 15.4 PRA against a 13.5 line (last 5 avg 14.2).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -337,6 +341,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>5.5 (-143)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="keyontegeorge|ast" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 6.5 AST against a 5.5 line (last 5 avg 5.8).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -350,6 +355,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>2.5 (-159)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-0.5</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="joshgreen|reb" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 2 REB against a 2.5 line (last 5 avg 2.4).</p>
     </article></div>
     </div>
@@ -788,7 +794,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  const leanCalls = [{"game_id":"401910053","tip_utc":"2026-11-29T22:00:00.000Z","player":"Darryn Peterson","market":"pra","side":"under","line":26.5},{"game_id":"401910053","tip_utc":"2026-11-29T22:00:00.000Z","player":"Devin Booker","market":"pra","side":"under","line":36.5},{"game_id":"401910053","tip_utc":"2026-11-29T22:00:00.000Z","player":"Jordan Goodwin","market":"pra","side":"over","line":13.5},{"game_id":"401910053","tip_utc":"2026-11-29T22:00:00.000Z","player":"Keyonte George","market":"ast","side":"over","line":5.5},{"game_id":"401910053","tip_utc":"2026-11-29T22:00:00.000Z","player":"Josh Green","market":"reb","side":"under","line":2.5}];
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-game-live-bar");
@@ -810,6 +817,17 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (leanCalls.length) {
+    LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true, hideUnits: true });
       });
     });
   }

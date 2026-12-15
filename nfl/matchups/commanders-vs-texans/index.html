@@ -19,11 +19,11 @@
 <meta property="og:title" content="Texans vs Commanders Prediction, Odds, Props &amp; Touchdown Scorers, Week 14 2026 | Leo by ND Horizon">
 <meta property="og:description" content="Leo gives the Texans a 51% chance against the Commanders (Dec 13, 2026) — C.J. Stroud vs. Jayden Daniels. Projected total 45.8, player props, anytime TD scorers and injury report, graded after the game.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/matchups/commanders-vs-texans/">
-<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_HOU_WAS.jpg">
+<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_HOU_WAS.jpg?v=20261213">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Texans vs Commanders Prediction, Odds, Props &amp; Touchdown Scorers, Week 14 2026 | Leo by ND Horizon">
 <meta name="twitter:description" content="Leo gives the Texans a 51% chance against the Commanders (Dec 13, 2026) — C.J. Stroud vs. Jayden Daniels. Projected total 45.8, player props, anytime TD scorers and injury report, graded after the game.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_HOU_WAS.jpg">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_HOU_WAS.jpg?v=20261213">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
@@ -502,6 +502,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -515,6 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>11.5 (-108)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+14.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_HOU_WAS|vanjefferson" style="margin-top:8px"></div>
       <p class="vl-note">7.4 yds/tgt on 3.4 proj vol (4 GP).</p>
     </article>
     <article class="vl-item">
@@ -529,6 +531,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>230.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-23.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_HOU_WAS|jaydendaniels" style="margin-top:8px"></div>
       <p class="vl-note">6.9 yds/att on 29 proj vol (10 GP).</p>
     </article>
     <article class="vl-item">
@@ -543,6 +546,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>61.5 (-110)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+9.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_HOU_WAS|nicocollins" style="margin-top:8px"></div>
       <p class="vl-note">8.8 yds/tgt on 7.8 proj vol (10 GP).</p>
     </article>
     <article class="vl-item">
@@ -557,6 +561,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>21.5 (-114)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+10.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_HOU_WAS|jawharjordan" style="margin-top:8px"></div>
       <p class="vl-note">4.6 yds/car on 7.5 proj vol (1 GP).</p>
     </article>
     <article class="vl-item">
@@ -571,6 +576,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Texans -3</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.7 pts</b></div>
       </div>
+      
       <p class="vl-note">Leo projects Texans -0.3 vs market Texans -3 · Ensemble: Texans -0.6.</p>
     </article></div>
     </div>
@@ -1375,7 +1381,9 @@ table.bx tr:last-child td{border-bottom:0}
   const tdCalls = [];
   const recCalls = [];
   const jfCalls = [];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  const vlYardLeans = [{"type":"yards","date":"2026-12-13","game_id":"2026_14_HOU_WAS","team":"WAS","player":"Van Jefferson","market":"WR_REC_YARDS","side":"over","line":11.5},{"type":"yards","date":"2026-12-13","game_id":"2026_14_HOU_WAS","team":"WAS","player":"Jayden Daniels","market":"QB_PASS_YARDS","side":"under","line":230.5},{"type":"yards","date":"2026-12-13","game_id":"2026_14_HOU_WAS","team":"HOU","player":"Nico Collins","market":"WR_REC_YARDS","side":"over","line":61.5},{"type":"yards","date":"2026-12-13","game_id":"2026_14_HOU_WAS","team":"HOU","player":"Jawhar Jordan","market":"RB_RUSH_YARDS","side":"over","line":21.5}];
+  const vlTdLeans = [];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1406,6 +1414,30 @@ table.bx tr:last-child td{border-bottom:0}
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      vlYardLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k], { hideUnits: true });
+      });
+    });
+  }
+  if (vlTdLeans.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
+      if (!vlYardLeans.length) {
+        const bar = document.getElementById("nfl-vs-line-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      }
+      vlTdLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-td="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k], { hideUnits: true });
       });
     });
   }

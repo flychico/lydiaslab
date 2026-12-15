@@ -286,6 +286,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
@@ -298,6 +299,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>27.5 (-125)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-4.5</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="camspencer|pra" style="margin-top:8px"></div>
       <p class="vl-note">Step up role with key teammate out; Leo 23 vs 27.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -311,6 +313,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>3.5 (-159)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="julianchampagnie|reb" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 4.5 REB against a 3.5 line (last 5 avg 5.2).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -324,6 +327,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>28.5 (-117)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.8</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="dylanharper|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 25.7 PRA against a 28.5 line (last 5 avg 31.2).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -337,6 +341,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>2.5 (-166)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.6</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="tyjerome|reb" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 3.1 REB against a 2.5 line (last 5 avg 3).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -350,6 +355,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>13.5 (-103)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.1</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="keldonjohnson|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 15.6 PRA against a 13.5 line (last 5 avg 12.4).</p>
     </article></div>
     </div>
@@ -812,7 +818,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player_id":"4592479","player":"Julian Champagnie","team":"SA","opp":"MEM","home":false,"market":"pts","side":"over","line":8.5,"proj":10.7,"gap":2.2,"price":-133,"model_p":0.627,"book_p":0.571,"fair_am":-168,"edge":0.056,"minutes":28,"games":24,"close_line":8.5,"clv":0,"locked_at":"2026-12-08T08:31:06.328Z","actual":6,"actual_minutes":32,"result":"L","units":-1},{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player_id":"5104157","player":"Victor Wembanyama","team":"SA","opp":"MEM","home":false,"market":"reb","side":"under","line":12.5,"proj":11.3,"gap":-1.2,"price":-121,"model_p":0.602,"book_p":0.548,"fair_am":-151,"edge":0.0541,"minutes":31.7,"games":22,"close_line":11.5,"clv":1,"locked_at":"2026-12-08T05:48:28.043Z","actual":14,"actual_minutes":35,"result":"L","units":-1}];
   const fadeCalls = [{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player_id":"4600663","player":"Zach Edey","team":"MEM","opp":"SA","home":true,"market":"pts","side":"over","juiced_side":"under","juiced_price":-136,"line":8.5,"proj":9.3,"gap":0.8,"price":107,"model_p":0.563,"book_p":0.483,"fair_am":-129,"edge":0.0801,"minutes":21.2,"games":18,"close_line":8.5,"clv":0,"locked_at":"2026-12-08T16:48:35.958Z","actual":5,"actual_minutes":19,"result":"L","units":-1}];
-  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  const leanCalls = [{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player":"Cam Spencer","market":"pra","side":"under","line":27.5},{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player":"Julian Champagnie","market":"reb","side":"over","line":3.5},{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player":"Dylan Harper","market":"pra","side":"under","line":28.5},{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player":"Ty Jerome","market":"reb","side":"over","line":2.5},{"game_id":"401937080","tip_utc":"2026-12-09T02:30:00.000Z","player":"Keldon Johnson","market":"pra","side":"over","line":13.5}];
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-game-live-bar");
@@ -834,6 +841,17 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (leanCalls.length) {
+    LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true, hideUnits: true });
       });
     });
   }

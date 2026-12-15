@@ -286,6 +286,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA</span>
@@ -298,6 +299,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>20.5 (-123)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+6.1</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="zachlavine|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 26.6 PRA against a 20.5 line (last 5 avg 19.4).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -311,6 +313,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>3.5 (-146)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.1</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="saddiqbey|reb" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 4.6 REB against a 3.5 line (last 5 avg 4.4).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -324,6 +327,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>1.5 (-170)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.8</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="deandrehunter|ast" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 2.3 AST against a 1.5 line (last 5 avg 2.2).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -337,6 +341,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>7.5 (-123)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-1.2</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="dariusacuff|ast" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 6.3 AST against a 7.5 line (last 5 avg 5.6).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -350,6 +355,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>5.5 (-131)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.4</b></div>
       </div>
+      <div class="vl-live" data-nba-vl-live="yvesmissi|reb" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 6.9 REB against a 5.5 line (last 5 avg 7.2).</p>
     </article></div>
     </div>
@@ -778,7 +784,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player_id":"3064440","player":"Zach LaVine","team":"SAC","opp":"NO","home":true,"market":"pts","side":"over","line":13.5,"proj":19.9,"gap":6.4,"price":-123,"model_p":0.776,"book_p":0.552,"fair_am":-346,"edge":0.224,"minutes":32.7,"games":16,"close_line":15.5,"clv":2,"locked_at":"2026-12-13T05:32:32.058Z","actual":20,"actual_minutes":32,"result":"W","units":0.81},{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player_id":"4397688","player":"Trey Murphy III","team":"NO","opp":"SAC","home":false,"market":"pts","side":"over","line":15.5,"proj":18.4,"gap":2.9,"price":-111,"model_p":0.654,"book_p":0.526,"fair_am":-189,"edge":0.1279,"minutes":33.6,"games":16,"close_line":16.5,"clv":1,"locked_at":"2026-12-13T05:12:11.389Z","actual":null,"actual_minutes":0,"result":"void","units":0}];
   const fadeCalls = [];
-  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length)) return;
+  const leanCalls = [{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player":"Zach LaVine","market":"pra","side":"over","line":20.5},{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player":"Saddiq Bey","market":"reb","side":"over","line":3.5},{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player":"De'Andre Hunter","market":"ast","side":"over","line":1.5},{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player":"Darius Acuff Jr.","market":"ast","side":"under","line":7.5},{"game_id":"401910103","tip_utc":"2026-12-14T02:00:00.000Z","player":"Yves Missi","market":"reb","side":"over","line":5.5}];
+  if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-game-live-bar");
@@ -800,6 +807,17 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
+      });
+    });
+  }
+  if (leanCalls.length) {
+    LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nba-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nbaKey(c);
+        const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true, hideUnits: true });
       });
     });
   }
