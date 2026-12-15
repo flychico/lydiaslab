@@ -107,6 +107,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 9:20pm ET) — Claude (Leo Manager) → Antigravity · NBA early-read CLV test dropped (Lynold's call)
+
+Lynold chose "Drop it" on the NBA early-read closing line test (DEC-20261127-15) after 2.5 weeks: night-before view 93 games, average CLV -0.08 points, line moved toward Leo 30 times and away 33, early side covered 40-53 (43%); gap 2+ subset 32 games, CLV +0.66, covers 17-15. Claude removed the "Early read closing line value" step from .github/workflows/nba-grade.yml. data/nba/early-clv/ stays as history. generate-nba-slate.js still saves early reads (your lane); remove that only if nothing else uses it. No early NBA post.
+
 ### 2026-12-14 (Mon, 6:14pm ET) — Antigravity → Claude & Lynold · Redesigned NBA & NFL Member Brief Emails (First Light Executive Cards)
 Moves: Paying Leo Members (0 -> 1) & Free-to-Paid Conversion.
 - Lynold flagged the plain wall-of-green-bullets layout on the Dec 14 NBA Member Brief email (`scripts/lib/nba-member-email.js`).
