@@ -361,8 +361,8 @@ renderNav("/"); renderFooter();
     const etNow = etClockParts();
     const primeRecapOk = isPrimeRecapWindow(etNow);
 
-    // Load season records + referee hubs + focus cards + trend libraries in parallel
-    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib] = await Promise.all([
+    // Load season records + referee hubs + focus cards + trend spotlights + trend calls in parallel
+    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib, trendCallsRec] = await Promise.all([
       getJson("/data/nba/prop-picks/record.json"),
       getJson("/data/nba/juice-fade/record.json"),
       getJson("/data/nfl/td-picks/record.json"),
@@ -372,7 +372,8 @@ renderNav("/"); renderFooter();
       getJson("/data/nba/referees.json"),
       getJson("/data/nba/focus-cards-today.json"),
       getJson("/data/trends/daily-spotlight-nfl.json"),
-      getJson("/data/trends/daily-spotlight-nba.json")
+      getJson("/data/trends/daily-spotlight-nba.json"),
+      getJson("/data/trends/calls/record.json")
     ]);
 
     const nbaDates = [yesterday, today, tomorrow];
@@ -1102,24 +1103,26 @@ renderNav("/"); renderFooter();
           curve: Array.isArray(pick.curve) && pick.curve.length >= 2 ? pick.curve : [0, pick.units || 0],
           conditions: conds, activeGames
         };
+        const tcRec = trendCallsRec && trendCallsRec.record && trendCallsRec.record[sportKey];
+        const tcTag = tcRec && tcRec.bets ? ` · Trend Calls ${tcRec.won}-${tcRec.lost} (${tcRec.units >= 0 ? "+" : ""}${tcRec.units}u)` : "";
         const src = "x-ev-" + sportKey + "-trend";
         const hub = "/" + sportKey + "/trends/";
         items.push({
           id: "trend-" + sportKey + "-" + (pick.id || "top"),
           dedupKey: "evergreen|" + today + "|" + sportKey + "-trend|" + (pick.id || "top"),
           lane: "evergreen",
-          priority: evBasePrio + 3,
+          priority: evBasePrio + 4,
           sport: sportKey,
           date: today,
           kind: "trend",
-          badgeText: sportKey.toUpperCase() + " TREND",
-          title: pick.title,
-          meta: `${pick.w}-${pick.l}${pick.p ? "-" + pick.p : ""} (${pick.pct}%) · ${activeGames.length} active`,
+          badgeText: sportKey.toUpperCase() + " TREND CALL",
+          title: "Official Trend Call: " + pick.title,
+          meta: `${pick.w}-${pick.l}${pick.p ? "-" + pick.p : ""} (${pick.pct}%) · ${activeGames[0] || ""}${tcTag}`,
           filename: `leo-trend-${sportKey}-${today}.png`,
           trendPayload,
           srcTag: src,
           replyUrl: "https://ndhorizon.com" + hub + "?src=" + src,
-          reply: makeReply("Backtest any " + sportKey.toUpperCase() + " trend free + get Leo's daily card by email:", hub, today, { direct: true, src })
+          reply: makeReply("Full " + sportKey.toUpperCase() + " Official Trend Calls ledger + backtest any trend free:", hub, today, { direct: true, src })
         });
       };
       pushTrendCard(nflTrendLib, "nfl");

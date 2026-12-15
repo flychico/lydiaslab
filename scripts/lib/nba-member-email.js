@@ -334,7 +334,8 @@ function brief(doc, { record } = {}) {
   const noMlNote = !picks.length
     ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">No moneyline Leo Picks tonight (65%+ win chance, -230 to -115, +7% edge cap + guardrails).</div>`
     : "";
-  const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim}">Live boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
+  const trendBlock = require("./trend-call-email").loadTrendCallBlock("nba");
+  const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim}">Live boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Trends</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
 
   const body = [
     E.header("NBA members"),
@@ -344,10 +345,11 @@ function brief(doc, { record } = {}) {
     E.panel("Tonight&rsquo;s official calls",
       (callRowsHtml ? tbl(callRowsHtml.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;font-family:${SANS};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates tonight.</p>`) +
       noMlNote + quickBoards),
+    trendBlock.html,
     featured.length ? `<div style="font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; referee crews" : "Games with official calls"}</div>` + featured.map(b => b.html).join("") : "",
     RT.html,
     `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px">Leo ML Picks so far: ${esc(rec)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>`,
-    E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"], [`${SITE}/nba/referees/`, "NBA referees"]],
+    E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"], [`${SITE}/nba/trends/`, "NBA Trends"], [`${SITE}/nba/referees/`, "NBA referees"]],
       note: "Numbers are frozen at tip and graded on the site, wins and losses alike." })
   ].filter(Boolean).join("\n");
 
@@ -361,6 +363,7 @@ function brief(doc, { record } = {}) {
     ...extras.propCalls.map(c => `- Prop: ${fmtNbaProp(c)}`),
     ...extras.fadeCalls.map(c => `- Heavy-Juice Fade (separate): ${fmtNbaProp(c)}`),
     "",
+    ...trendBlock.text,
     ...(featured.length ? ["GAMES WITH OFFICIAL CALLS", ...featured.map(b => b.text), ""] : []),
     ...RT.text,
     "",

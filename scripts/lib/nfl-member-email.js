@@ -385,7 +385,8 @@ function brief(games, opts = {}) {
   const notesHtml = notes.length
     ? `<div style="${F};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${E.X.line};line-height:1.45">${notes.map(esc).join("<br>")}</div>`
     : "";
-  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
+  const trendBlock = require("./trend-call-email").loadTrendCallBlock("nfl");
+  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Trends</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
 
   const body = [
     E.header("NFL"),
@@ -396,10 +397,11 @@ function brief(games, opts = {}) {
     E.panel("Official calls",
       (topCallRows.length ? E.tbl(topCallRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;${F};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates on this slate.</p>`) +
       notesHtml + boardsHtml),
+    trendBlock.html,
     featured.length ? `<div style="${F};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; head referee" : "Games with official calls"}</div>` + featured.map(x => x.html).join("") : "",
     RT.html,
     R.text ? `<div style="${F};font-size:12px;color:${T.dim};padding:4px 4px 12px;line-height:1.5">${esc(R.text)} <a href="${E.SITE}/nfl/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>` : "",
-    E.footer({ links: [[`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
+    E.footer({ links: [[`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/trends/`, "NFL Trends"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
       note: "A call is Leo&rsquo;s graded read, not a wager. Every win and miss stays on the public record." })
   ].filter(Boolean).join("\n");
 
@@ -412,6 +414,7 @@ function brief(games, opts = {}) {
     "OFFICIAL CALLS",
     ...topCallText,
     "",
+    ...trendBlock.text,
     ...(featured.length ? ["GAME BRIEF & HEAD REFEREE", ...featured.map(x => x.text), ""] : []),
     ...RT.text,
     ...(R.text ? ["", R.text] : []),

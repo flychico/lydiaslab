@@ -276,6 +276,10 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      - name: Grade Official Trend Calls (separate ledger)
+        continue-on-error: true
+        run: node scripts/build-trend-calls.js || true
+
       - name: Update pipeline health status
         continue-on-error: true
         run: |

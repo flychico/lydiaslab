@@ -28,11 +28,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Build NFL & NBA trends data, nightly Trend Hunter, and trend pages
+      - name: Build NFL & NBA trends data, nightly Trend Hunter, Official Trend Calls, and trend pages
         run: |
           node scripts/build-trends-nfl.js
           node scripts/build-trends-nba.js
           node scripts/build-daily-trends.js
+          node scripts/build-trend-calls.js
           node scripts/build-trends-pages-nfl.js
           node scripts/generate-sitemap.js
       - name: Commit and push if changed
@@ -49,7 +50,7 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
               git reset -q --hard origin/main
-              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-daily-trends.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js
+              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-daily-trends.js && node scripts/build-trend-calls.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js
               git add data/trends nfl/trends nba/trends sitemap.xml
               git diff --cached --quiet && exit 0
               git commit -q -m "Trends refresh"

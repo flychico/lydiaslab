@@ -187,13 +187,14 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
-      # Nightly Trend Hunter (Lynold, 2026-12-14): right after grading, discover fresh active trends for tomorrow's slate.
-      - name: Nightly Trend Hunter (NBA & NFL)
+      # Nightly Trend Hunter & Official Trend Calls (Lynold, 2026-12-15): grade & lock next day's active trend call.
+      - name: Nightly Trend Hunter & Official Trend Calls (NBA & NFL)
         if: github.event.inputs.wave != 'true'
         continue-on-error: true
         run: |
           node scripts/build-trends-nba.js || true
           node scripts/build-daily-trends.js || true
+          node scripts/build-trend-calls.js || true
 
       - name: Update pipeline health status
         continue-on-error: true

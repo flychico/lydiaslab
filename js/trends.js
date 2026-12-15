@@ -508,14 +508,42 @@
     });
   }
 
+  let TREND_CALLS = null;
+
+  function renderTrendCallsLedger() {
+    const el = $("#tr-trend-calls");
+    if (!el || !TREND_CALLS) return;
+    const sp = SPORT;
+    const rec = (TREND_CALLS.record && TREND_CALLS.record[sp]) || { bets: 0, pending: 0, won: 0, lost: 0, pushed: 0, units: 0, roi: null };
+    const ov = (TREND_CALLS.record && TREND_CALLS.record.overall) || rec;
+    const list = (TREND_CALLS.calls || []).filter((c) => c.sport === sp).slice(-10).reverse();
+    if (!list.length && !ov.bets && !ov.pending) return;
+    el.style.display = "block";
+    const fmtRec = (r) => r.bets ? `${r.won}-${r.lost}${r.pushed ? "-" + r.pushed : ""} (${r.units >= 0 ? "+" : ""}${r.units}u)` : `0-0 (${r.pending} active)`;
+    const rows = list.map((c) => {
+      const st = c.status === "graded"
+        ? `<td class="${c.result === "W" ? "up" : c.result === "L" ? "down" : ""}"><b>${esc(c.result)}</b> (${c.units >= 0 ? "+" : ""}${Number(c.units || 0).toFixed(2)}u)</td>`
+        : `<td style="color:#8a6b17;font-weight:800">ACTIVE</td>`;
+      return `<tr><td>${esc(c.game_date)}</td><td><b>${esc(c.label)}</b></td><td>${esc(c.trend_title)} (${esc(c.trend_record)})</td>${st}</tr>`;
+    }).join("");
+    el.innerHTML =
+      `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">` +
+        `<h2 class="tr-h" style="margin:0">Official ${sp.toUpperCase()} Trend Calls <span style="font-size:.75rem;font-weight:700;color:var(--text-dim)">(Separate ledger from Leo model calls)</span></h2>` +
+        `<span style="font-size:.82rem;font-weight:800;background:#1A2535;color:#E4C878;padding:4px 10px;border-radius:999px">${sp.toUpperCase()}: ${esc(fmtRec(rec))} &middot; All Sports: ${esc(fmtRec(ov))}</span>` +
+      `</div>` +
+      `<div class="tr-tablewrap"><table class="tr-log"><thead><tr><th>Date</th><th>Official Trend Call</th><th>Historical Trend</th><th>Result</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="dim">No trend calls locked yet.</td></tr>'}</tbody></table></div>` +
+      `<p class="tr-warn" style="margin-top:8px">Locked pre-game from the Nightly Trend Hunter&rsquo;s #1 active spot, graded flat 1u at -110. Tracked strictly separate from Leo&rsquo;s statistical model record.</p>`;
+  }
+
   async function init() {
     try {
-      const [g, l, sp] = await Promise.all([
+      const [g, l, sp, tc] = await Promise.all([
         fetch(`/data/trends/${SPORT}-games.json`).then((r) => r.json()),
         fetch(`/data/trends/${SPORT}-library.json`).then((r) => r.json()).catch(() => null),
-        fetch(`/data/trends/daily-spotlight-${SPORT}.json`).then((r) => r.json()).catch(() => null)
+        fetch(`/data/trends/daily-spotlight-${SPORT}.json`).then((r) => r.json()).catch(() => null),
+        fetch(`/data/trends/calls/record.json`).then((r) => r.json()).catch(() => null)
       ]);
-      D = g; C = g.cols; LIB = l; SPOTLIGHT = sp;
+      D = g; C = g.cols; LIB = l; SPOTLIGHT = sp; TREND_CALLS = tc;
     } catch (e) {
       if ($("#tr-desc")) $("#tr-desc").textContent = "The trends data did not load. Refresh the page to try again.";
       return;
@@ -544,6 +572,7 @@
     }
     syncControls();
     render();
+    renderTrendCallsLedger();
     renderLibrary();
     $("#tr-updated").textContent = "Data through " + D.updated_at.slice(0, 10) + " · " + D.first_season + " to " + D.last_season + " · " + Math.round(C.s.length / 2).toLocaleString() + " games";
   }
