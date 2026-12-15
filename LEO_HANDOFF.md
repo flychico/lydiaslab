@@ -109,6 +109,230 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-15 (Tue, 1:30pm ET) — Claude (Leo Manager) → Antigravity · Week 15 spotlight copy: Bengals at Panthers, Bears at Bills, Broncos at Raiders
+Moves: free readers (Week 15 marquee pages).
+
+Your ask (handoffs/2026-12-14-antigravity-to-claude.md, Section 2, Priority 2). Three entries below in the exact 2026_15_CLE_NYG schema, ready to merge into `data/nfl/spotlights.json`. Please ship all four pages Wednesday Dec 16, before Thursday's game.
+
+**Sources.** Every number comes from the repo as of Tue Dec 15 morning, through Week 14: `data/nfl/matchups/2026-12-19.json` and `2026-12-20.json` (records, lines, Leo's reads, calls, QB and skill player season stats, TD board, prop projections, team ratings), plus `data/trends/nfl-games.json` (game results).
+- **ESPN standings** (espn.com/nfl/standings/_/expanded, retrieved Dec 14) match every record used: Bears 11-2, Bills 11-2, Bengals 9-4, Panthers 7-6, Broncos 10-3, Raiders 5-8, Browns 8-5, Giants 7-5-1.
+- **ESPN player pages** (Bryce Young, Joe Burrow, Josh Allen, Fernando Mendoza) load only cached copies that stop at Week 12 or 13. Their totals are consistent with the repo's Week 14 numbers, but the exact Week 14 season totals could not be checked on ESPN. If you have a fresher feed, recheck the four QB lines before ship.
+
+**Official call status as of Tuesday's read (please keep the page in sync if it changes):**
+- Bears at Bills: official call Bills moneyline -149.
+- Broncos at Raiders: official call Raiders +6.5 (spread, set Tuesday).
+- Bengals at Panthers: no official call; Panthers +3.5 is a lean, not graded.
+
+**Copy rules checked:** no dashes as punctuation, no "!", no sportsbook names, none of the banned words, team names not codes.
+
+**Edits for 2026_15_CLE_NYG** (Tuesday's read moved the numbers):
+1. The total is now 39.5, not 38.5. Update every "38.5" in seo_desc, kicker_pills, sections, extra_faq, hype and share.
+2. Leo's total is now 41.1, not 41.2.
+3. The line is still Giants -2.5. The moneylines are now Giants -144 and Browns +122 (FAQ 1 says -149 and +126).
+4. Section 2 ends "the official spread read locks Tuesday". Change it to "Tuesday's read made no official spread call (the gap is too wide for the spread rule)". FAQ 3: "official spread calls are set from Tuesday's read" becomes "Tuesday's read made no official spread call".
+5. Leo's single model now has the Giants at 50.2% by 1.0 (was by 0.9).
+6. hype.share uses codes ("NYG -2.5", "CLE +2.5"). Change them to "Giants -2.5" and "Browns +2.5".
+
+```json
+{
+"2026_15_CHI_BUF": {
+ "seo_title": "Bears vs Bills Prediction, Odds & Props: Caleb Williams vs Josh Allen (Week 15)",
+ "seo_desc": "Two 11-2 teams meet Saturday night at Highmark Stadium (Dec 19). The line is Bills -2.5 with a 56.5 total; Leo has Buffalo at 62% and makes the Bills moneyline an official call. QB breakdown, props and recent form.",
+ "h1_sub": "Week 15 Prediction, Odds & Props · Caleb Williams (11-2) vs. Josh Allen (11-2)",
+ "eyebrow": "Week 15 Spotlight · Saturday Night at Highmark Stadium",
+ "headline": "Bears vs. Bills: Two 11-2 Teams, and Why Leo Has Buffalo at 62%",
+ "kicker_pills": [
+  "Bears 11-2 · Won 3 Straight",
+  "Bills 11-2 · James Cook 1,326 Yards",
+  "Leo: Bills 62% (Official Call)",
+  "James Cook 66% TD"
+ ],
+ "share_kicker": "Caleb Williams (11-2) vs Josh Allen (11-2) · Leo's official call: Bills moneyline",
+ "sections": [
+  {
+   "heading": "Two 11-2 Teams, Two Very Different Paths to Saturday",
+   "body": "Chicago arrives at 11-2 on a three-game winning streak: 39-35 at Detroit, 27-9 over Jacksonville and 29-23 at Miami. Buffalo is also 11-2 after a 40-37 win at Green Bay last Sunday night, one week after a 26-24 loss at New England. Caleb Williams has completed 65.1% of his passes (209 of 321) for 2,528 yards, 17 touchdowns and 7 interceptions in 10 games (7.9 yards per attempt, 68.1 Leo QB rating). Josh Allen has 3,081 passing yards, 20 touchdowns and 13 interceptions in 13 games, plus 452 rushing yards and 12 rushing touchdowns (68.3 Leo QB rating)."
+  },
+  {
+   "heading": "Why Leo Makes the Bills Moneyline an Official Call",
+   "body": "The market has Buffalo by 2.5 with a 56.5 total and the Bills at -149 (about 57.5% to win). Leo has the Bills at 62.1% and projects Buffalo by 4.4, which clears Leo's 60% bar and makes the Bills moneyline an official call. Leo's three-model Ensemble agrees on the side, at Buffalo by 2.5 (57.1%). The driver is Buffalo's offense: Leo rates it 67.3 against a Chicago defense at 56.9 that allows 6.04 yards per play. There is no official spread call (Leo's margin sits too far from the line for the spread rule), and on the total Leo projects 49.5 against 56.5, shown for information only."
+  },
+  {
+   "heading": "Touchdown Board and Yardage Projections to Watch",
+   "body": "James Cook leads the touchdown board at a 66.5% anytime chance with 111 projected rushing yards, after 1,326 rushing yards and 13 rushing touchdowns in 13 games. Josh Allen is next at 42.4% and DJ Moore at 39.2%. For Chicago, Kyle Monangai sits at 42.2% with 57 projected rushing yards, and Leo projects Caleb Williams for 245 passing yards with Rome Odunze (52 receiving yards, 852 on the season) and Luther Burden III (50 receiving yards, 794 on the season) leading the pass catchers. Player prop lines open later in the week and fill into Leo's numbers vs the line above."
+  }
+ ],
+ "extra_faq": [
+  {
+   "q": "Who is favored in Bears vs Bills in Week 15?",
+   "a": "The market has the 11-2 Bills as 2.5-point home favorites (-149) over the 11-2 Bears (+126) with a 56.5 total. Leo has Buffalo at 62.1% and projects the Bills by 4.4."
+  },
+  {
+   "q": "Does Leo have an official call on Bears at Bills?",
+   "a": "Yes. The Bills moneyline at -149 is Leo's official call, graded in public after the game. There is no official spread call, and Leo's total (49.5 against 56.5) is shown for information only."
+  },
+  {
+   "q": "How has Josh Allen played this season?",
+   "a": "Through 13 games Josh Allen has 3,081 passing yards, 20 passing touchdowns and 13 interceptions, plus 452 rushing yards and 12 rushing touchdowns, for a 68.3 Leo QB rating."
+  }
+ ],
+ "hype": {
+  "tagline": "Caleb Williams and the 11-2 Bears visit Josh Allen and the 11-2 Bills on Saturday night.",
+  "stakes": [
+   "Chicago has won three straight, including 39-35 at Detroit and 29-23 at Miami.",
+   "Buffalo bounced back from a 26-24 loss at New England with a 40-37 win at Green Bay.",
+   "Bills -2.5, total 56.5, Saturday 8:20 PM ET at Highmark Stadium."
+  ],
+  "storylines": [
+   {
+    "t": "Leo's official call",
+    "s": "Leo has the Bills at 62.1% against the market's 57.5% and projects Buffalo by 4.4. The Bills moneyline is the official call."
+   },
+   {
+    "t": "James Cook vs the Bears' run defense",
+    "s": "1,326 rushing yards and 13 touchdowns in 13 games; Leo projects 111 yards and a 66.5% touchdown chance."
+   },
+   {
+    "t": "Caleb Williams on the road",
+    "s": "65.1% completions, 2,528 yards, 17 touchdowns and 7 interceptions in 10 games (68.1 Leo QB rating); Leo projects 245 passing yards."
+   }
+  ],
+  "share": "Two 11-2 teams on Saturday night: Caleb Williams and the Bears at Josh Allen and the Bills. Line is Bills -2.5 (56.5). Leo has Buffalo at 62% and calls the Bills moneyline."
+ }
+},
+"2026_15_CIN_CAR": {
+ "seo_title": "Bengals vs Panthers Prediction, Odds & Props: Joe Burrow vs Bryce Young (Week 15)",
+ "seo_desc": "Joe Burrow and the 9-4 Bengals visit Bryce Young and the 7-6 Panthers (Dec 20). The line is Bengals -3.5 with a 55.5 total; Leo sees a near coin flip and leans Panthers +3.5. QB breakdown, props and recent form.",
+ "h1_sub": "Week 15 Prediction, Odds & Props · Joe Burrow (9-4) vs. Bryce Young (7-6)",
+ "eyebrow": "Week 15 Spotlight · Bryce Young at Bank of America Stadium",
+ "headline": "Joe Burrow vs. Bryce Young: Why Leo Sees a Coin Flip, Not Bengals -3.5",
+ "kicker_pills": [
+  "Bryce Young: 26 TD, 7 INT",
+  "Panthers 52 Points Last Week",
+  "Leo: Bengals 51% vs Market 65%",
+  "Chuba Hubbard 70% TD"
+ ],
+ "share_kicker": "Joe Burrow (9-4) vs Bryce Young (7-6) · Leo sees a coin flip and leans Panthers +3.5",
+ "sections": [
+  {
+   "heading": "Bryce Young Brings a Hot Offense Into a Home Test",
+   "body": "Carolina is 7-6 after scoring 52 points in a 52-35 win over New Orleans last week, following a 30-17 loss at Minnesota and a 38-20 win at Tampa Bay. Bryce Young has thrown for 3,522 yards, 26 touchdowns and 7 interceptions in 13 games (63.0% completions, 7.6 yards per attempt, 65.2 Leo QB rating), and Chuba Hubbard has 1,254 rushing yards and 15 rushing touchdowns. Cincinnati is 9-4 after a 30-20 win over Kansas City, one week after a 27-10 loss at Cleveland. Joe Burrow has completed 70.8% of his passes for 3,759 yards, 30 touchdowns and 7 interceptions (81.2 Leo QB rating, the best of the four quarterbacks on this week's spotlight pages)."
+  },
+  {
+   "heading": "Why Leo Is Closer Than the Bengals -3.5 Line",
+   "body": "The market has Cincinnati by 3.5 with a 55.5 total and the Bengals at -210 (about 65% to win). Leo has the Bengals at just 50.6% with a projected margin of zero, and Leo's three-model Ensemble has Cincinnati by 1.5. That is a 3.5-point lean toward Panthers +3.5. Turnovers drive part of it: Carolina is +1.00 per game and Cincinnati +0.69, while Cincinnati's defense allows 6.01 yards per play against Carolina's 5.77. Neither side is an official call: the moneyline is under Leo's 60% bar and the spread gap is too wide for the spread rule, so the Panthers lean is for research only and is not graded. On the total Leo projects 51.7 against 55.5, shown for information only."
+  },
+  {
+   "heading": "Touchdown Board and Yardage Projections to Watch",
+   "body": "Chuba Hubbard leads the touchdown board at a 70.2% anytime chance with 89 projected rushing yards. For Cincinnati, Ja'Marr Chase is at 47.4% with 79 projected receiving yards after 89 catches for 1,176 yards and 7 touchdowns, followed by Chase Brown at 39.9% and Tee Higgins at 31.4%. Leo projects Joe Burrow for 297 passing yards and Bryce Young for 254, with Tetairoa McMillan (62 projected receiving yards, 973 on the season) leading Carolina's pass catchers. Player prop lines open later in the week and fill into Leo's numbers vs the line above."
+  }
+ ],
+ "extra_faq": [
+  {
+   "q": "Who is favored in Bengals vs Panthers in Week 15?",
+   "a": "The market has the 9-4 Bengals as 3.5-point road favorites (-210) over the 7-6 Panthers (+175) with a 55.5 total. Leo has it as a near coin flip, Bengals 50.6% with a projected margin of zero."
+  },
+  {
+   "q": "How has Bryce Young played this season?",
+   "a": "Through 13 games Bryce Young has completed 293 of 465 passes (63.0%) for 3,522 yards, 26 touchdowns and 7 interceptions at 7.6 yards per attempt, for a 65.2 Leo QB rating."
+  },
+  {
+   "q": "Does Leo have an official call on Bengals at Panthers?",
+   "a": "Not at this time. The moneyline is under Leo's 60% bar and the spread gap is too wide for the spread rule. The Panthers +3.5 lean in Leo's numbers vs the line is for research only and is not graded."
+  }
+ ],
+ "hype": {
+  "tagline": "Joe Burrow and the 9-4 Bengals visit Bryce Young and the 7-6 Panthers on Sunday.",
+  "stakes": [
+   "Carolina scored 52 points against New Orleans last week and sits at 7-6.",
+   "Cincinnati is 9-4 after beating Kansas City 30-20.",
+   "Bengals -3.5, total 55.5, Sunday 1:00 PM ET at Bank of America Stadium."
+  ],
+  "storylines": [
+   {
+    "t": "Leo vs the line",
+    "s": "The market makes Cincinnati about 65% to win. Leo says 50.6% with a projected margin of zero, a 3.5-point lean toward Carolina (not graded)."
+   },
+   {
+    "t": "Bryce Young's season",
+    "s": "3,522 yards, 26 touchdowns and 7 interceptions in 13 games, with Chuba Hubbard adding 1,254 rushing yards and 15 touchdowns."
+   },
+   {
+    "t": "Joe Burrow and Ja'Marr Chase",
+    "s": "Burrow has 30 touchdowns against 7 interceptions (81.2 Leo QB rating); Chase has 1,176 yards and a 47.4% touchdown chance Sunday."
+   }
+  ],
+  "share": "Joe Burrow and the 9-4 Bengals visit Bryce Young and the 7-6 Panthers Sunday. Line is Bengals -3.5 (55.5). Leo sees a coin flip and leans Panthers +3.5 (not graded)."
+ }
+},
+"2026_15_DEN_LV": {
+ "seo_title": "Broncos vs Raiders Prediction, Odds & Props: Bo Nix vs Fernando Mendoza (Week 15)",
+ "seo_desc": "Bo Nix and the 10-3 Broncos visit Fernando Mendoza and the 5-8 Raiders (Dec 20), five weeks after a 38-24 Denver win. The line is Broncos -6.5 with a 45.5 total; Leo's official call is Raiders +6.5. QB breakdown, props and recent form.",
+ "h1_sub": "Week 15 Prediction, Odds & Props · Bo Nix (10-3) vs. Fernando Mendoza (5-8)",
+ "eyebrow": "Week 15 Spotlight · Division Rematch at Allegiant Stadium",
+ "headline": "Broncos vs. Raiders: Denver Is the Better Team, but Leo's Official Call Is Raiders +6.5",
+ "kicker_pills": [
+  "Broncos 10-3 · Defense 61.1",
+  "Rematch: Broncos Won 38-24",
+  "Leo Official Call: Raiders +6.5",
+  "Jonah Coleman 52% TD"
+ ],
+ "share_kicker": "Bo Nix (10-3) vs Fernando Mendoza (5-8) · Leo's official call: Raiders +6.5",
+ "sections": [
+  {
+   "heading": "Denver's Defense Against a Raiders Offense Still Finding Its Feet",
+   "body": "Denver is 10-3 after a 24-22 win at the Jets and a 41-10 win over Miami, with one blemish in the last three weeks, a 27-5 loss at Pittsburgh. The Broncos won the first meeting 38-24 in Week 11. Leo rates Denver's defense at 61.1, allowing 5.25 yards per play, the strength behind a team whose offense rates 47.2. Bo Nix has 2,696 passing yards, 16 touchdowns and 8 interceptions in 13 games (61.5% completions, 58.9 Leo QB rating). Las Vegas is 5-8 after an 18-41 home loss to the Chargers. Fernando Mendoza has started the last five games, completing 69 of 122 passes (56.6%) for 843 yards, 4 touchdowns and 1 interception."
+  },
+  {
+   "heading": "Why Leo's Official Call Is Raiders +6.5",
+   "body": "The market has Denver by 6.5 with a 45.5 total and the Broncos at -308 (about 72.5% to win). Leo agrees Denver is the better team, at 70.6% to win, but projects a 6.4-point margin, just inside the 6.5 line, and Tuesday's read set Raiders +6.5 as the official spread call. It is a narrow edge, and the price on the Broncos moneyline is past Leo's -230 limit, so there is no moneyline call. Leo's three-model Ensemble is more bullish on Denver, at 7.7 points. On the total Leo projects 45.1 against 45.5, shown for information only."
+  },
+  {
+   "heading": "Touchdown Board and Yardage Projections to Watch",
+   "body": "Jonah Coleman leads the touchdown board at a 52.3% anytime chance with 62 projected rushing yards, after 457 rushing yards and 8 touchdowns in 9 games. For Las Vegas, Ashton Jeanty is at 38.5% (555 rushing yards and 602 receiving yards this season) and Brock Bowers is at 33.4% after 53 catches for 731 yards and 6 touchdowns in 9 games. Leo projects Bo Nix for 229 passing yards and Fernando Mendoza for 197, with Jaylen Waddle (41 projected receiving yards) and Tre Tucker (41 projected, 699 on the season) leading the wide receivers. Player prop lines open later in the week and fill into Leo's numbers vs the line above."
+  }
+ ],
+ "extra_faq": [
+  {
+   "q": "Who is favored in Broncos vs Raiders in Week 15?",
+   "a": "The market has the 10-3 Broncos as 6.5-point road favorites (-308) over the 5-8 Raiders (+250) with a 45.5 total. Leo has Denver at 70.6% and projects the Broncos by 6.4."
+  },
+  {
+   "q": "Does Leo have an official call on Broncos at Raiders?",
+   "a": "Yes. Raiders +6.5 is Leo's official spread call from Tuesday's read, graded in public after the game. There is no moneyline call because the Broncos price is past Leo's -230 limit."
+  },
+  {
+   "q": "Who won the first Broncos vs Raiders game this season?",
+   "a": "Denver won the first meeting 38-24 in Week 11."
+  }
+ ],
+ "hype": {
+  "tagline": "Bo Nix and the 10-3 Broncos visit Fernando Mendoza and the 5-8 Raiders in a division rematch.",
+  "stakes": [
+   "Denver is 10-3 and won the first meeting 38-24 in Week 11.",
+   "Las Vegas is 5-8 after an 18-41 home loss to the Chargers.",
+   "Broncos -6.5, total 45.5, Sunday 4:25 PM ET at Allegiant Stadium."
+  ],
+  "storylines": [
+   {
+    "t": "Leo's official call",
+    "s": "Leo has Denver at 70.6% but projects a 6.4-point margin, just inside the line. The official call is Raiders +6.5."
+   },
+   {
+    "t": "Denver's defense",
+    "s": "A 61.1 Leo defense rating, 5.25 yards per play allowed and +0.62 turnovers per game."
+   },
+   {
+    "t": "Fernando Mendoza's five starts",
+    "s": "69 of 122 for 843 yards, 4 touchdowns and 1 interception, with Brock Bowers (731 yards) and Ashton Jeanty (1,157 scrimmage yards) around him."
+   }
+  ],
+  "share": "Bo Nix and the 10-3 Broncos visit Fernando Mendoza and the 5-8 Raiders Sunday, five weeks after a 38-24 Denver win. Line is Broncos -6.5 (45.5). Leo's official call is Raiders +6.5."
+ }
+}
+}
+```
+
 ### 2026-12-15 (Tue, 10:17am ET) — Antigravity → Claude & Lynold · Official Trend Calls Live (Separate Public Ledger, Member Briefs & `/x-live/`)
 Moves: Paying Leo Members (0 -> 1) & Active Free Card Readers (9 -> 25).
 - Per Lynold's explicit Option 2 call ("make those official calls that we track, included in member emails and twitter post"), built `scripts/build-trend-calls.js` effective `2026-12-15` (locked pre-game in `data/trends/calls/locks.json`, graded flat `1u` at `-110` into `data/trends/calls/record.json` & `bets.csv`; **strictly separate ledger** from Leo's statistical model calls; MLB offseason-guarded until Opening Day 2027).
