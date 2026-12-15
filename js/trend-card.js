@@ -109,8 +109,8 @@
     const conds = Array.isArray(t.conditions) && t.conditions.length ? t.conditions : ["All games in selected window."];
 
     const activeBanner = activeList.length
-      ? `<div class="tc-active"><span class="tc-active-dot"></span><b>Active now:</b> ${esc(activeList.slice(0, 3).join(" · "))}${activeList.length > 3 ? ` (+${activeList.length - 3} more)` : ""}</div>`
-      : "";
+      ? `<div class="tc-active"><span class="tc-active-dot"></span><b>Active on upcoming slate:</b><div class="tc-active-pills">${activeList.slice(0, 6).map((g) => `<span class="tc-active-pill">${esc(g)}</span>`).join("")}${activeList.length > 6 ? `<span class="tc-active-more">+${activeList.length - 6} more</span>` : ""}</div></div>`
+      : `<div class="tc-active empty"><b>Active on upcoming slate:</b> <span>No games fit this trend right now.</span></div>`;
 
     return `<div class="tc-card">
       <div class="tc-head">

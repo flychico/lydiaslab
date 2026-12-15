@@ -283,11 +283,15 @@
 
   function formatUpcomingLabel(i) {
     const where = C.ha[i] === 1 ? "vs" : "at";
-    if (state.m === "over") return `Over ${C.tl[i]} (${nick(C.tm[i])} ${where} ${nick(C.op[i])})`;
-    if (state.m === "under") return `Under ${C.tl[i]} (${nick(C.tm[i])} ${where} ${nick(C.op[i])})`;
-    if (state.m === "ml") return `${nick(C.tm[i])} ML ${where} ${nick(C.op[i])}`;
+    const d = String(C.d[i] || "");
+    const dateTag = d.length === 8 ? `${Number(d.slice(4, 6))}/${Number(d.slice(6))}` : "";
+    const when = !IS_NBA && C.w && C.w[i] ? `Wk ${C.w[i]}` : dateTag;
+    const suf = when ? ` (${when})` : "";
+    if (state.m === "over") return `Over ${C.tl[i]} ${nick(C.tm[i])} ${where} ${nick(C.op[i])}${suf}`;
+    if (state.m === "under") return `Under ${C.tl[i]} ${nick(C.tm[i])} ${where} ${nick(C.op[i])}${suf}`;
+    if (state.m === "ml") return `${nick(C.tm[i])} ML ${where} ${nick(C.op[i])}${suf}`;
     const sp = C.sl[i] != null ? (C.sl[i] > 0 ? "+" + C.sl[i] : String(C.sl[i])) : "";
-    return `${nick(C.tm[i])} ${sp} ${where} ${nick(C.op[i])}`.trim();
+    return `${nick(C.tm[i])} ${sp} ${where} ${nick(C.op[i])}${suf}`.trim();
   }
 
   function render() {
@@ -450,16 +454,28 @@
 
   function renderLibrary() {
     if (!LIB || !LIB.trends) return;
-    const items = IS_NBA
-      ? LIB.trends.slice(0, 12)
-      : LIB.trends.filter((t) => SITU_TO_F[t.q.situation] !== null).slice(0, 12);
+    const raw = IS_NBA
+      ? LIB.trends.slice()
+      : LIB.trends.filter((t) => SITU_TO_F[t.q.situation] !== null);
+    // Show trends active on tonight's / this week's slate first
+    raw.sort((a, b) => ((b.upcoming && b.upcoming.length ? 1 : 0) - (a.upcoming && a.upcoming.length ? 1 : 0)) || (Math.abs(b.roi || 0) - Math.abs(a.roi || 0)));
+    const items = raw.slice(0, 12);
+    const fmtUp = (u, t) => {
+      if (typeof u === "string") return u;
+      const sp = u.spread != null ? (u.spread > 0 ? "+" + u.spread : String(u.spread)) : "";
+      const where = t.q && t.q.venue === "home" ? "vs" : "at";
+      return `${nick(u.team)} ${sp} ${where} ${nick(u.opp)}`.trim();
+    };
     $("#tr-lib").innerHTML = items.map((t, k) => {
       const up = (t.units || 0) >= 0;
-      const fits = (t.upcoming || []).length;
+      const ups = Array.isArray(t.upcoming) ? t.upcoming : [];
       const mkTag = t.market ? String(t.market).toUpperCase() : "ATS";
-      return '<button type="button" class="tr-card" data-lib="' + k + '"><div class="tr-card-t">' + esc(t.title) + '</div><div class="tr-card-r ' + (up ? "up" : "down") + '">' + t.w + "-" + t.l + (t.p ? "-" + t.p : "") + " " + mkTag + " &middot; " + t.pct + '%</div><div class="tr-card-s">' + (t.units > 0 ? "+" : "") + t.units + " units &middot; up in " + t.seasons_up + " of " + t.seasons + " seasons" + (fits ? " &middot; <strong>" + fits + " upcoming</strong>" : "") + "</div></button>";
+      const actHtml = ups.length
+        ? '<div class="tr-card-act">Active: ' + esc(ups.slice(0, 2).map((u) => fmtUp(u, t)).join(" · ")) + (ups.length > 2 ? ` (+${ups.length - 2})` : "") + "</div>"
+        : "";
+      return '<button type="button" class="tr-card" data-lib="' + k + '"><div class="tr-card-t">' + esc(t.title) + '</div><div class="tr-card-r ' + (up ? "up" : "down") + '">' + t.w + "-" + t.l + (t.p ? "-" + t.p : "") + " " + mkTag + " &middot; " + t.pct + '%</div><div class="tr-card-s">' + (t.units > 0 ? "+" : "") + t.units + " units &middot; up in " + t.seasons_up + " of " + t.seasons + " seasons</div>" + actHtml + "</button>";
     }).join("");
-    $("#tr-lib-note").textContent = LIB.window + ", at least " + LIB.min_games + " games. " + LIB.note;
+    $("#tr-lib-note").textContent = LIB.window + ", at least " + LIB.min_games + " games. Trends active on the upcoming slate are listed first. " + LIB.note;
     $("#tr-lib").addEventListener("click", (e) => {
       const b = e.target.closest("[data-lib]"); if (!b) return;
       const t = items[+b.dataset.lib];
@@ -487,9 +503,20 @@
     }
     buildControls();
     if (!readHash()) {
-      state = IS_NBA
-        ? { m: "ats", f: { role: "dog", prevmin: "15" } }
-        : { m: "ats", f: { from: String(D.last_season - 9), type: "reg", venue: "road", role: "dog", prevats: "n" } };
+      // Automatically open on the strongest trend that is ACTIVE on tonight's / this week's slate
+      const activeLib = LIB && Array.isArray(LIB.trends)
+        ? (LIB.trends.find((t) => (t.units || 0) > 0 && Array.isArray(t.upcoming) && t.upcoming.length > 0 && (IS_NBA || SITU_TO_F[t.q.situation] !== null))
+          || LIB.trends.find((t) => Array.isArray(t.upcoming) && t.upcoming.length > 0 && (IS_NBA || SITU_TO_F[t.q.situation] !== null)))
+        : null;
+      if (activeLib) {
+        state = IS_NBA
+          ? { m: activeLib.market || "ats", f: Object.assign({}, activeLib.f || {}) }
+          : { m: "ats", f: Object.assign({ from: String(D.last_season - 9), type: "reg", venue: activeLib.q.venue }, ROLE_TO_F[activeLib.q.role] || {}, SITU_TO_F[activeLib.q.situation] || {}) };
+      } else {
+        state = IS_NBA
+          ? { m: "ats", f: { role: "dog", prevmin: "15" } }
+          : { m: "ats", f: { from: String(D.last_season - 9), type: "reg", venue: "road", role: "dog", prevats: "n" } };
+      }
     }
     syncControls();
     render();
