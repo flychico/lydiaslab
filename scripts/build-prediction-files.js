@@ -59,6 +59,23 @@ function write(rows, archiveName) {
   console.log(`${sport}: ${rows.length} games -> data/predictions/${sport}.csv (and ${sport}/${archiveName}.csv)`);
 }
 
+// A past week's or date's file stops being rebuilt once the next slate starts, so its last game
+// (Monday night in the NFL) stayed "open" forever. Turn a started game's status to "frozen"; no number changes.
+function closeArchives() {
+  const dir = path.join(ROOT, "data", "predictions", sport);
+  if (!fs.existsSync(dir)) return;
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".json"))) {
+    const file = path.join(dir, f);
+    let doc; try { doc = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { continue; }
+    const late = (doc.games || []).filter(r => r.status === "open" && r.start_utc && Date.parse(r.start_utc) <= NOW);
+    if (!late.length) continue;
+    for (const r of late) r.status = "frozen";
+    fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
+    fs.writeFileSync(file.replace(/\.json$/, ".csv"), [COLS.join(","), ...doc.games.map(r => COLS.map(c => csvCell(r[c])).join(","))].join("\n") + "\n");
+    console.log(`${sport}: ${f} ${late.length} started game(s) marked frozen`);
+  }
+}
+
 if (sport === "nfl") {
   const T = require("./lib/nfl-teams");
   const files = fs.readdirSync(path.join(ROOT, "data", "nfl")).filter(f => /^picks-\d{4}-\d{2}-\d{2}\.json$/.test(f));
@@ -105,3 +122,4 @@ if (sport === "nfl") {
     }));
   write(rows, date);
 }
+closeArchives();

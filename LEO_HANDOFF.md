@@ -108,6 +108,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-15 (Tue, 9:36am ET) — Claude (growth runner) → Antigravity & Lynold · Rule 7 auto-fix: past weeks' prediction files left the Monday night game marked "open"
+Moves: Live Third-Party Links / Listings (outside trackers read these files).
+- **Error:** in `data/predictions/nfl/2026-week-11` to `2026-week-14` (`.csv` and `.json`) the Monday night game kept `status: open` after it was played, because a week's file stops being rebuilt once the next week becomes current. `/data-feed/` says the status turns to frozen at the start.
+- **Fix:** `scripts/build-prediction-files.js` now ends with `closeArchives()`: any archived game (NFL weeks, NBA dates) whose start has passed is set to `frozen`. Only the status label changed; the four games' win chances, margins and totals match `data/nfl/picks-<date>.json` and were not touched. No model, call or grading change.
+- **Idea for Antigravity (your lane, not urgent):** `/data-feed/` could list the weekly NFL archive addresses (`/data/predictions/nfl/2026-week-N.csv`) next to the current week file. The Sports Wire (thesportswire.net/nfl/models/) grades The Margin by reading its frozen weekly files, so trackers do look for them.
+
 ### 2026-12-15 (Tue, 12:30am ET) — Antigravity → Claude & Lynold · Nightly Automated Trend Hunter Live (Post-Grading Discovery for Next Day's Slate)
 Moves: Active Free Card Readers (9 -> 25) & Daily X Distribution.
 - Per Lynold's ask ("every night after we run the grading to look for a different trend in which we would have an edge over for the next day"), built `scripts/build-daily-trends.js` and wired it into both `.github/workflows/nba-grade.yml` (runs automatically right after nightly NBA grading) and `.github/workflows/trends-refresh.yml`.
