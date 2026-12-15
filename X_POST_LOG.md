@@ -34,6 +34,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nba\|2026-12-14\|storyline\|magic-lead-76ers-again | posted | 2026-12-14 19:42 | https://x.com/Kid_lynold/status/2132637404641013796 | https://x.com/Kid_lynold/status/2132637554625130537 | storyline; Magic (no Banchero, no Wagner) lead 76ers 39 to 33 in the 2nd two days after a 118 to 100 win, Goga Bitadze 9 pts on 4 of 4 (ESPN summary 401910106); Leo pregame 76ers 51% (x-live feed), no official call on this game |  |  |  |  |  |
 | nfl\|2026-12-14\|game\|2026_14_PIT_JAX\|pre | posted | 2026-12-14 18:45 | https://x.com/Kid_lynold/status/2132623259615072271 | https://x.com/Kid_lynold/status/2132623432957534572 | pre; laneKey=nfl\|2026-12-14\|game\|2026_14_PIT_JAX\|pre; Steelers at Jaguars 3 official props (Manager, by hand at the 6:45 check; auto-poster was at its 12 post limit) | 185 | 0 | 0 | 1 | 2026-12-14 19:13 |
 | nba\|2026-12-14\|props\|pre | posted | 2026-12-14 14:09 | https://x.com/Kid_lynold/status/2132553609258979382 | https://x.com/Kid_lynold/status/2132553777534120202 | pre; laneKey=nba\|2026-12-14\|props\|upcoming; NBA Official Prop Board (Dec 14); reply link card shows the NBA Matchups hub card ("NBA Matchups 2026-27: Every Head-to-Head Prediction & Archive"), not the plain card | 64 | 0 | 0 | 1 | 2026-12-14 19:13 |
 | nfl\|2026-12-14\|td\|pre | posted | 2026-12-14 13:09 | https://x.com/Kid_lynold/status/2132538417091313991 | https://x.com/Kid_lynold/status/2132538609068634275 | pre; laneKey=nfl\|2026-12-14\|td\|upcoming; NFL Official Anytime TD Calls (Dec 14); reply link card shows the NFL Matchups hub card ("NFL Matchups 2026: Every Head-to-Head Prediction & Archive"), not the plain card | 164 | 0 | 0 | 1 | 2026-12-14 19:13 |
@@ -159,6 +160,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-05\|props | posted by hand | 2026-12-05 ~00:50 | https://x.com/Kid_lynold/status/2129091822542520797 | https://x.com/Kid_lynold/status/2129091888611287060 | posted before the auto-poster existed |
 
 ## Run notes
+- 2026-12-14 19:44 ET (storyline poster): posted 76ers at Magic storyline (focus game; 4K and 2.6K live chats on X Sports, Raptors at Hornets busier but not a focus game); first reply with nba scoreboard signup link. Storyline 1 of 4 today.
 Newest on top, one short line per run that did something or hit a problem.
 - 2026-12-14 19:13 ET: posted nothing; daily limit reached (14 posts logged today, newest nfl|2026-12-14|game|2026_14_PIT_JAX|pre at 18:45). Engagement read for 30 posts from each post's own page; 2132305185582059932, 2131602594066022866 and 2131593927568556494 keep their last numbers.
 - 2026-12-14 18:46 ET (Manager, 6:45 check): posted nfl|2026-12-14|game|2026_14_PIT_JAX|pre https://x.com/Kid_lynold/status/2132623259615072271 with its PNG and first reply; the auto-poster had stopped at the 12 post daily limit.
