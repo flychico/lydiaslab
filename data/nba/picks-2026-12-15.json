@@ -1,9 +1,8 @@
 {
  "date": "2026-12-15",
- "early": true,
- "generated_at": "2026-12-15T22:04:50.124Z",
+ "generated_at": "2026-12-15T22:51:40.436Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-15T22:04:41Z",
+ "injuries_as_of": "2026-12-15T22:51:35Z",
  "data_through": "2026-12-14",
  "games_rated": 381,
  "lean_edge_pts": 4,
@@ -466,7 +465,15 @@
      },
      "ensemble": {
       "home_margin": -5.6,
-      "p_home": 0.342
+      "p_home": 0.342,
+      "pick": {
+       "side": "away",
+       "team": "SA",
+       "p": 0.658,
+       "price": -220,
+       "ok": true,
+       "why": ""
+      }
      },
      "scoring": {
       "home_margin": -7.9,
@@ -526,10 +533,78 @@
      }
     },
     "pick": {
-     "early": true
-    }
+     "side": "away",
+     "team": "SA",
+     "p": 0.658,
+     "price": -220,
+     "ok": false,
+     "why": "key starter day to day (Dylan Harper)",
+     "edge": -0.0295,
+     "v4": true,
+     "dtd_star": true
+    },
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "CLE",
+      "players": [
+       {
+        "name": "Evan Mobley",
+        "status": "day-to-day",
+        "detail": "Illness",
+        "value": 7.2,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "away",
+       "p": 0.657338409073463,
+       "price": -220
+      },
+      "after": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6379,
+       "price": null,
+       "p_team": 0.6379
+      },
+      "home_margin": -4.88,
+      "text": "Depends on Evan Mobley (day-to-day, illness). If he plays, Leo drops to 64% on the Spurs and this is no pick."
+     },
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "SA",
+      "players": [
+       {
+        "name": "Dylan Harper",
+        "status": "day-to-day",
+        "detail": "Right Ankle Soreness",
+        "value": 9.4,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "away",
+       "p": 0.657338409073463,
+       "price": -220
+      },
+      "after": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6137,
+       "price": null,
+       "p_team": 0.6137
+      },
+      "home_margin": -3.99,
+      "text": "Depends on Dylan Harper (day-to-day, right ankle). If he sits, Leo drops to 61% on the Spurs and this is no pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-15T22:51:40.436Z",
    "url": "/nba/spurs-vs-cavaliers-prediction-odds-2026-12-15/"
   },
   {
@@ -552,7 +627,7 @@
     "home_spread": 2.5,
     "home_ml": 109,
     "away_ml": -129,
-    "total": 234.5,
+    "total": 235.5,
     "home_spread_odds": -116,
     "away_spread_odds": -104,
     "p_home": 0.4592767894747398,
@@ -1007,7 +1082,15 @@
      },
      "ensemble": {
       "home_margin": 1,
-      "p_home": 0.53
+      "p_home": 0.53,
+      "pick": {
+       "side": "home",
+       "team": "POR",
+       "p": 0.53,
+       "price": 109,
+       "ok": false,
+       "why": "upset lean (see Spread + ML options)"
+      }
      },
      "scoring": {
       "home_margin": -0.1,
@@ -1067,12 +1150,27 @@
      }
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "POR",
+     "p": 0.564,
+     "price": 109,
+     "ok": false,
+     "why": "upset lean (see Spread + ML options)",
+     "edge": 0.0855,
+     "v4": true,
+     "upset": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-15T22:51:40.436Z",
    "url": "/nba/nuggets-vs-trail-blazers-prediction-odds-2026-12-15/"
   }
  ],
- "rechecks": []
+ "rechecks": [
+  {
+   "game_id": "401910115",
+   "tip_utc": "2026-12-16T01:00:00.000Z",
+   "recheck_utc": "2026-12-16T00:20:00.000Z",
+   "player": "Evan Mobley"
+  }
+ ]
 }
