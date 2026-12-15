@@ -113,6 +113,12 @@ jobs:
         continue-on-error: true
         run: node scripts/build-nba-upset-test.js || true
 
+      # Private shadow test (Lynold, 2026-12-14): heavy fav (spread <= -6) where Crew Chief opposes fav -> Dog ATS.
+      # Not on the site, not a Leo Pick, no X post; Monday-only promotion at 50 graded bets with Lynold's yes.
+      - name: Heavy-fav ref-opposes dog ATS shadow (private)
+        continue-on-error: true
+        run: node scripts/build-nba-ref-dog-shadow.js || true
+
       # Private test (DEC-20261126-03 step 2): Leo's player projections against the box score and the closing
       # prop line. Not on the site. Leans are not graded until the over side is confirmed and bar 2 holds.
       - name: Prop projection grades & Official Prop Calls settlement
