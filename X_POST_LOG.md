@@ -34,6 +34,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 
 | Key | Status | Posted (ET) | Post | First reply | Note | Views | Likes | Reposts | Replies | Read (ET) |
 |---|---|---|---|---|---|---|---|---|---|---|
+| nfl\|2026-12-17\|game\|2026_15_SF_LAC\|pre | posting | 2026-12-15 15:08 |  |  | pre; laneKey=nfl\|2026-12-17\|game\|2026_15_SF_LAC\|upcoming; 49ers at Chargers (Dec 17) |  |  |  |  |  |
 | nba\|2026-12-15\|game\|401910115\|pre | posted | 2026-12-15 14:09 | https://x.com/Kid_lynold/status/2132916024206827949 | https://x.com/Kid_lynold/status/2132916372443209862 | pre; laneKey=nba\|2026-12-15\|game\|401910115\|upcoming; Spurs at Cavaliers (Dec 15); reply link card shows the dated game card (Spurs 66%, Cavaliers 34%), not the plain card | 8 | 0 | 0 | 1 | 2026-12-15 14:13 |
 | nba\|2026-12-15\|game\|401910116\|pre | skipped: same lane already posted in nba\|2026-12-15\|props\|pre | 2026-12-15 14:08 |  |  | pre; laneKey=nba\|2026-12-15\|game\|401910116\|upcoming; Nuggets at Trail Blazers (Dec 15); Jokic Under 9.5 AST and Clingan Under 12.5 REB are both on the 13:09 props board |  |  |  |  |  |
 | nba\|2026-12-15\|props\|pre | posted | 2026-12-15 13:09 | https://x.com/Kid_lynold/status/2132900770127249888 | https://x.com/Kid_lynold/status/2132901032552235312 | pre; laneKey=nba\|2026-12-15\|props\|upcoming; NBA Official Prop Board (Dec 15); plain card in reply (image reads "A model that shows its work"; the link title is the NBA Matchups hub) | 26 | 0 | 0 | 1 | 2026-12-15 14:13 |
