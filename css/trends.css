@@ -65,3 +65,43 @@
 @media (max-width: 600px) { .tr-filters { grid-template-columns: 1fr 1fr; } .tr-kpi .v { font-size: 1.15rem; } .tr-panel { padding: 12px; } }
 @media (max-width: 600px) { .tr-kpi .v { white-space: nowrap; font-size: 1.02rem; } }
 .tr-kpi { min-width: 0; } @media (max-width: 600px) { .tr-kpi .v { font-size: clamp(.85rem, 4.4vw, 1.1rem); } }
+
+/* Viral First Light Shareable Trend Card (TrendsCenter-inspired, Navy + Gold) */
+.tc-card { background: linear-gradient(180deg, #141D2A 0%, #1A2535 100%); color: #F5F0E8; border: 1px solid rgba(201,168,76,.34); border-top: 4px solid #C9A84C; border-radius: 16px; padding: 20px 22px 16px; box-shadow: 0 14px 32px rgba(20,29,42,.22); margin-bottom: 12px; }
+.tc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(201,168,76,.22); }
+.tc-head-l { min-width: 0; flex: 1; }
+.tc-handle { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #C9A84C; margin-bottom: 4px; }
+.tc-title { margin: 0; font-size: clamp(1.22rem, 3vw, 1.68rem); line-height: 1.18; font-weight: 850; color: #F5F0E8; }
+.tc-ring { position: relative; width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; }
+.tc-ring-v { position: absolute; font-size: 1.05rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.tc-mkt { display: inline-flex; align-items: center; gap: 8px; margin: 13px 0 12px; font-size: .88rem; font-weight: 700; color: rgba(245,240,232,.84); }
+.tc-mkt svg { color: #C9A84C; flex-shrink: 0; }
+.tc-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 10px; margin-bottom: 12px; }
+.tc-stat { display: flex; flex-direction: column; min-width: 0; }
+.tc-stat b { font-size: clamp(1.02rem, 2.2vw, 1.3rem); font-weight: 900; font-variant-numeric: tabular-nums; color: #F5F0E8; white-space: nowrap; }
+.tc-stat b.pos { color: #34D399; }
+.tc-stat b.neg { color: #F87171; }
+.tc-stat b.gold { color: #E4C878; }
+.tc-stat span { font-size: .72rem; font-weight: 600; color: rgba(245,240,232,.58); margin-top: 2px; }
+.tc-spark-wrap { margin: 4px 0 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(201,168,76,.22); }
+.tc-spark { display: block; width: 100%; height: 84px; }
+.tc-conds { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.tc-conds li { font-size: .9rem; color: rgba(245,240,232,.86); line-height: 1.38; padding-left: 14px; position: relative; }
+.tc-conds li::before { content: ""; position: absolute; left: 0; top: .52em; width: 5px; height: 5px; border-radius: 50%; background: #C9A84C; }
+.tc-active { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(201,168,76,.14); border: 1px solid rgba(201,168,76,.45); border-radius: 10px; padding: 9px 12px; margin: 10px 0 12px; font-size: .86rem; color: #F5F0E8; }
+.tc-active b { color: #E4C878; }
+.tc-active-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.24); flex-shrink: 0; }
+.tc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: .75rem; color: rgba(245,240,232,.54); padding-top: 4px; }
+.tc-foot b { color: #E4C878; }
+.tc-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.tc-bar button { padding: 8px 14px; font-size: .85rem; font-weight: 800; border-radius: 9px; cursor: pointer; }
+.tc-bar .tc-png { background: #C9A84C; color: #141D2A; border: 1px solid #C9A84C; }
+.tc-bar .tc-x { background: #1A2535; color: #F5F0E8; border: 1px solid #1A2535; }
+.tr-sport-tabs { display: inline-flex; gap: 6px; margin: 8px 0 10px; }
+.tr-sport-tabs a { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: .82rem; font-weight: 800; text-decoration: none; border: 1px solid var(--border); background: #fff; color: var(--text); }
+.tr-sport-tabs a.on { background: #1A2535; color: #E4C878; border-color: #1A2535; }
+@media (max-width: 620px) {
+  .tc-card { padding: 16px 14px 14px; }
+  .tc-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+  .tc-spark { height: 68px; }
+}

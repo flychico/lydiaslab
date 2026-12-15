@@ -108,7 +108,7 @@ for (const t of keep) {
 <link rel="canonical" href="https://ndhorizon.com/nfl/trends/${s}/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
-<link rel="stylesheet" href="/css/trends.css?v=20261214">
+<link rel="stylesheet" href="/css/trends.css?v=20261215">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -122,16 +122,13 @@ ${nav}
   </header>
   <div class="tr-top">
     <section class="tr-panel">
-      <div class="tr-kpis">
-        <div class="tr-kpi"><div class="k">Record</div><div class="v">${t.w}-${t.l}${t.p ? "-" + t.p : ""}</div><div class="s">${t.w + t.l + t.p} games</div></div>
-        <div class="tr-kpi ${t.pct > 52.4 ? "up" : "down"}"><div class="k">Win rate</div><div class="v">${t.pct}%</div><div class="s">52.4% breaks even</div></div>
-        <div class="tr-kpi ${t.units > 0 ? "up" : "down"}"><div class="k">Units</div><div class="v">${sp(t.units)}</div><div class="s">at -110</div></div>
-        <div class="tr-kpi ${t.roi > 0 ? "up" : "down"}"><div class="k">ROI</div><div class="v">${sp(t.roi)}%</div><div class="s">per unit risked</div></div>
-        <div class="tr-kpi"><div class="k">Seasons up</div><div class="v">${t.seasons_up} of ${t.seasons}</div><div class="s">winning record</div></div>
-        <div class="tr-kpi"><div class="k">This week</div><div class="v">${up.length}</div><div class="s">games that fit</div></div>
+      <div id="tr-card-host"></div>
+      <div class="tc-bar">
+        <button type="button" class="tc-png" id="tr-card-png">Download PNG Card</button>
+        <button type="button" class="tc-x" id="tr-card-x">Post on X</button>
+        <a class="btn" style="padding:8px 14px;font-size:.85rem" href="/nfl/trends/#${hash}">Customize in Explorer &rarr;</a>
       </div>
-      <p class="tr-warn">Leo searched ${LIB.searched} combinations to find the strongest trends; with that many tries some records this far from 50% happen by luck. Leo does not use trends in its calls.</p>
-      <p style="margin:12px 0 0"><a class="btn" href="/nfl/trends/#${hash}">Open this trend in the explorer and change it &rarr;</a></p>
+      <p class="tr-warn">Leo searched ${LIB.searched} combinations to find the strongest trends; with that many tries some records this far from 50% happen by luck. Past results, not predictions. Leo does not use trends in its calls.</p>
     </section>
     <section class="tr-panel">
       <h2 class="tr-h">This week&rsquo;s games that fit</h2>
@@ -162,6 +159,51 @@ ${nav}
 ${foot}
 <script src="/js/app.js"></script>
 <script>renderNav("/nfl/trends/"); renderFooter();</script>
+<script src="/js/trend-card.js?v=20261215"></script>
+<script>
+(function(){
+  if (!window.LeoTrendCard) return;
+  const payload = ${JSON.stringify((() => {
+    const curve = [0];
+    let runU = 0;
+    for (const [, g] of rows) {
+      runU += g === 1 ? (100 / 110) : g === 0 ? -1 : 0;
+      curve.push(+runU.toFixed(2));
+    }
+    const sampled = curve.length > 100 ? curve.filter((_, idx) => idx === 0 || idx === curve.length - 1 || idx % Math.ceil(curve.length / 100) === 0) : curve;
+    const l10 = rows.slice(-10);
+    const l10w = l10.filter(x => x[1] === 1).length, l10l = l10.filter(x => x[1] === 0).length, l10p = l10.filter(x => x[1] === 0.5).length;
+    let stk = 0, sv = null;
+    for (let k = rows.length - 1; k >= 0; k--) {
+      if (rows[k][1] === 0.5) continue;
+      if (sv == null) sv = rows[k][1];
+      if (rows[k][1] !== sv) break;
+      stk++;
+    }
+    const conds = [
+      `The season is ${LIB.window}.`,
+      "The game is in the regular season.",
+      t.q.venue === "home" ? "The team is at home." : "The team is on the road.",
+      `The team role is ${t.q.role}.`,
+      ...(t.q.situation ? [`Situation: ${t.q.situation}.`] : [])
+    ];
+    const activeGames = up.map(u => `${nick(u.team)} ${sp(u.spread)} ${t.q.venue === "home" ? "vs" : "at"} ${nick(u.opp)}`);
+    return {
+      sport: "NFL", market: "ats", title: t.title,
+      w: t.w, l: t.l, p: t.p || 0, n: t.w + t.l + (t.p || 0), u: t.units, roi: t.roi,
+      seasons: t.seasons, seasonsUp: t.seasons_up,
+      last10: `${l10w}-${l10l}-${l10p}`,
+      streak: stk ? `${sv === 1 ? "W" : "L"}${stk}` : "None",
+      curve: sampled, conditions: conds, activeGames
+    };
+  })()).replace(/</g, "\\u003c")};
+  document.getElementById("tr-card-host").innerHTML = window.LeoTrendCard.renderHtml(payload);
+  document.getElementById("tr-card-png").addEventListener("click", () => window.LeoTrendCard.downloadPng(payload));
+  document.getElementById("tr-card-x").addEventListener("click", () => {
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(window.LeoTrendCard.tweetText(payload)) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
+  });
+})();
+</script>
 </body>
 </html>
 `;

@@ -29,18 +29,29 @@
 <link rel="preload" href="/data/trends/nfl-games.json" as="fetch" crossorigin>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Leo NFL Trends Explorer", "url": "https://ndhorizon.com/nfl/trends/", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free NFL betting trends tool: build any situation and see its record against the spread, straight up and on totals since 2000, with units, ROI and every game.", "publisher": {"@id": "https://ndhorizon.com/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an NFL betting trend?", "acceptedAnswer": {"@type": "Answer", "text": "A trend is how teams in one situation have done in the past, for example home underdogs after a loss against the spread. Leo Trends grades every NFL game since 2000 at its closing line so you can check a spot yourself."}}, {"@type": "Question", "name": "Do trends predict what happens next?", "acceptedAnswer": {"@type": "Answer", "text": "No. A trend is a record of the past. With enough filters some records land far from 50% by luck, so look at the sample size, how many seasons were winners, and whether there is a football reason behind it."}}, {"@type": "Question", "name": "Where do the lines and results come from?", "acceptedAnswer": {"@type": "Answer", "text": "Scores and closing spreads, moneylines and totals come from the open nflverse games file. Spread and total units use -110; moneyline units use the closing moneyline."}}, {"@type": "Question", "name": "Does Leo use trends in its picks?", "acceptedAnswer": {"@type": "Answer", "text": "No. Leo's calls come from its own model and are frozen before kickoff and graded in public. Trends are a separate research tool."}}]}]}</script>
 </head>
-<body>
-<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/receiving-yards/">Receiving Yards</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
+<body data-trend-sport="nfl">
+<nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/receiving-yards/">Receiving Yards</a><a class="navlink" href="/nfl/trends/">Trends</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="tr-wrap">
   <header class="tr-hero">
     <p class="eyebrow">NFL &middot; Trends &middot; Every game since 2000</p>
     <h1>NFL betting trends, tested on every game since 2000</h1>
-    <p class="subtitle">Pick a market, stack conditions, see the real record: units, ROI, every season, every game, and the upcoming games that fit.</p>
+    <div class="tr-sport-tabs" role="navigation" aria-label="Trends by sport">
+      <a href="/nfl/trends/" class="on">NFL Trends</a>
+      <a href="/nba/trends/">NBA Trends</a>
+      <a href="/mlb/trends/">MLB Trends</a>
+    </div>
+    <p class="subtitle">Pick a market, stack conditions, see the real record: units, ROI, every season, every game, and download a shareable PNG card.</p>
     <p class="tr-updated" id="tr-updated">Loading every game since 2000&hellip;</p>
   </header>
 
   <div class="tr-top">
     <section class="tr-panel tr-results" id="tr-results" aria-live="polite">
+      <div id="tr-card-host"></div>
+      <div class="tc-bar">
+        <button type="button" class="tc-png" id="tr-card-png">Download PNG Card</button>
+        <button type="button" class="tc-x" id="tr-card-x">Post on X</button>
+        <button type="button" class="secondary" id="tr-card-copy">Copy link</button>
+      </div>
       <p class="tr-desc" id="tr-desc">Loading&hellip;</p>
       <div class="tr-kpis" id="tr-kpis"></div>
       <p class="tr-warn" id="tr-warn"></p>
@@ -104,6 +115,7 @@
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
 <script>renderNav("/nfl/trends/"); renderFooter();</script>
-<script src="/js/trends.js?v=20261214"></script>
+<script src="/js/trend-card.js?v=20261215"></script>
+<script src="/js/trends.js?v=20261215"></script>
 </body>
 </html>

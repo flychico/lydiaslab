@@ -91,6 +91,7 @@
 <script src="/scripts/lib/nfl-calls.js?v=20261204"></script>
 <script src="/js/live-props.js"></script>
 <script src="/js/card-share.js"></script>
+<script src="/js/trend-card.js?v=20261215"></script>
 <script>
 renderNav("/"); renderFooter();
 
@@ -360,8 +361,8 @@ renderNav("/"); renderFooter();
     const etNow = etClockParts();
     const primeRecapOk = isPrimeRecapWindow(etNow);
 
-    // Load season records + referee hubs + focus cards + candidate date files in parallel
-    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData] = await Promise.all([
+    // Load season records + referee hubs + focus cards + trend libraries in parallel
+    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib] = await Promise.all([
       getJson("/data/nba/prop-picks/record.json"),
       getJson("/data/nba/juice-fade/record.json"),
       getJson("/data/nfl/td-picks/record.json"),
@@ -369,7 +370,9 @@ renderNav("/"); renderFooter();
       getJson("/data/nfl/juice-fade/record.json"),
       getJson("/data/nfl/referees.json"),
       getJson("/data/nba/referees.json"),
-      getJson("/data/nba/focus-cards-today.json")
+      getJson("/data/nba/focus-cards-today.json"),
+      getJson("/data/trends/nfl-library.json"),
+      getJson("/data/trends/nba-library.json")
     ]);
 
     const nbaDates = [yesterday, today, tomorrow];
@@ -1072,6 +1075,57 @@ renderNav("/"); renderFooter();
 
     items.push(...evergreenItems.slice(0, 2));
 
+    // 3D. Active Viral Trend Cards (top positive NFL & NBA library trends with upcoming fits)
+    if (window.LeoTrendCard) {
+      const pushTrendCard = (lib, sportKey) => {
+        if (!lib || !Array.isArray(lib.trends)) return;
+        const pick = lib.trends.find(t => (t.units || 0) > 0 && Array.isArray(t.upcoming) && t.upcoming.length > 0)
+          || lib.trends.find(t => Array.isArray(t.upcoming) && t.upcoming.length > 0);
+        if (!pick) return;
+        const activeGames = pick.upcoming.map(u => typeof u === "string" ? u : `${u.side || u.team || ""} ${u.line || ""} ${u.opp ? "vs " + u.opp : ""}`.trim()).filter(Boolean);
+        const conds = Array.isArray(pick.conditions) && pick.conditions.length
+          ? pick.conditions
+          : [
+              `The season is ${lib.window || "recent seasons"}.`,
+              ...(pick.q && pick.q.venue ? [pick.q.venue === "home" ? "The team is at home." : "The team is on the road."] : []),
+              ...(pick.q && pick.q.role ? [`Role: ${pick.q.role}.`] : []),
+              ...(pick.q && pick.q.situation ? [`Situation: ${pick.q.situation}.`] : [])
+            ];
+        const trendPayload = {
+          sport: sportKey.toUpperCase(),
+          market: pick.market || "ats",
+          title: pick.title,
+          w: pick.w, l: pick.l, p: pick.p || 0, n: pick.n || (pick.w + pick.l + (pick.p || 0)),
+          u: pick.units, roi: pick.roi,
+          seasons: pick.seasons || 1, seasonsUp: pick.seasons_up || 0,
+          last10: pick.last10 || "—", streak: pick.streak || "—",
+          curve: Array.isArray(pick.curve) && pick.curve.length >= 2 ? pick.curve : [0, pick.units || 0],
+          conditions: conds, activeGames
+        };
+        const src = "x-ev-" + sportKey + "-trend";
+        const hub = "/" + sportKey + "/trends/";
+        items.push({
+          id: "trend-" + sportKey + "-" + (pick.id || "top"),
+          dedupKey: "evergreen|" + today + "|" + sportKey + "-trend|" + (pick.id || "top"),
+          lane: "evergreen",
+          priority: evBasePrio + 3,
+          sport: sportKey,
+          date: today,
+          kind: "trend",
+          badgeText: sportKey.toUpperCase() + " TREND",
+          title: pick.title,
+          meta: `${pick.w}-${pick.l}${pick.p ? "-" + pick.p : ""} (${pick.pct}%) · ${activeGames.length} active`,
+          filename: `leo-trend-${sportKey}-${today}.png`,
+          trendPayload,
+          srcTag: src,
+          replyUrl: "https://ndhorizon.com" + hub + "?src=" + src,
+          reply: makeReply("Backtest any " + sportKey.toUpperCase() + " trend free + get Leo's daily card by email:", hub, today, { direct: true, src })
+        });
+      };
+      pushTrendCard(nflTrendLib, "nfl");
+      pushTrendCard(nbaTrendLib, "nba");
+    }
+
     // 4. Curated NBA Focus-Game Section Cards (refs, stepups, mlspread, h2h, props)
     if (nbaFocusData && Array.isArray(nbaFocusData.cards) && (nbaFocusData.date === today || nbaFocusData.date === tomorrow)) {
       const secPrio = { refs: 74, stepups: 73, props: 72, mlspread: 71, h2h: 70 };
@@ -1182,6 +1236,17 @@ renderNav("/"); renderFooter();
 
     // Precompute tweet variants + render genuine 2x Retina Website PNGs via LeoCardShare
     for (const item of topItems) {
+      if (item.kind === "trend" && item.trendPayload && window.LeoTrendCard) {
+        const base = window.LeoTrendCard.tweetText(item.trendPayload);
+        item.variants = {
+          timeline: base,
+          debate: base.replace("Past results, not predictions.", "Backing the history or fading it? Past results, not predictions."),
+          clean: base
+        };
+        item.tweet = item.variants.timeline;
+        item.xlen = LeoCardShare.xLen(item.tweet);
+        continue;
+      }
       const fn = item.kind === "board"
         ? LeoCardShare.buildPropBoardTweet
         : item.kind === "evergreen"
@@ -1202,6 +1267,18 @@ renderNav("/"); renderFooter();
     // Render all website PNGs in parallel so every card & window.__LEO_LIVE_FEED has real website PNGs
     await Promise.all(topItems.map(async (item, idx) => {
       try {
+        if (item.kind === "trend" && item.trendPayload && window.LeoTrendCard) {
+          const dataUrl = window.LeoTrendCard.drawPngDataUrl(item.trendPayload);
+          const blob = await (await fetch(dataUrl)).blob();
+          item.blob = blob;
+          item.objectUrl = URL.createObjectURL(blob);
+          item.dataUrl = dataUrl;
+          const img = document.querySelector('[data-xl-img="' + idx + '"]');
+          const ld = document.querySelector('[data-xl-load="' + idx + '"]');
+          if (img) { img.src = item.objectUrl; img.style.display = "block"; }
+          if (ld) ld.style.display = "none";
+          return;
+        }
         const blob = item.kind === "board"
           ? await LeoCardShare.renderPropBoardPng(item.payload)
           : item.kind === "evergreen"

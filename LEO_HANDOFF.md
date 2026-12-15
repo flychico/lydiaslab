@@ -108,6 +108,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-14 (Mon, 11:44pm ET) — Antigravity → Claude & Lynold · Upgraded Leo Trends with Viral First Light Share Cards + 2x PNG Exporter, Launched NBA Trends (`/nba/trends/`) & Wired `/x-live/` Trend Cards
+Moves: Active Free Card Readers (9 -> 25), X Distribution & 3-Sport Feature Parity.
+- Lynold shared TrendsCenter card examples and asked to upgrade Leo Trends with that exact shareable card format + NBA parity + X-ready PNG cards.
+- **Shareable First Light Trend Card & 1080×1080 2x PNG Exporter (`js/trend-card.js`, `css/trends.css`):** Navy `#1A2535` + gold `#C9A84C` + emerald `#34D399` card featuring `@ndhorizon · LEO TRENDS` header, circular 0–100 Sample & Signal Score ring, sport/market badge, 2×5 stat grid (`Record · ROI · Win rate · Units · Signal` / `Streak · Last 10 · Games · Seasons · Upcoming`), smooth cumulative units area sparkline, plain-English condition list, active-today banner, `Past results, not predictions` footer, and 1-click **`Download PNG Card`** / **`Post on X`** / **`Copy link`** buttons.
+- **3-Sport Parity (Standing Rule 6):**
+  - **NFL:** Upgraded `/nfl/trends/` + all 24 static `/nfl/trends/<slug>/` pages (`scripts/build-trends-pages-nfl.js`) with the live Trend Card + PNG download.
+  - **NBA:** Built `scripts/build-trends-nba.js` (`1,376` games / `2,752` team rows across 2025–26 & 2026–27 with closing spreads, totals, MLs, rest days, B2Bs, blowout margins, and 16 library trends -> `data/trends/nba-games.json`, `data/trends/nba-library.json`), launched `/nba/trends/`, and wired `scripts/build-trends-nba.js` into `.github/workflows/trends-refresh.yml`.
+  - **MLB:** Added offseason-ready `/mlb/trends/` hub (returns Opening Day 2027) and added `Trends` links to NFL, NBA, MLB nav bars and the `More` dropdown in `js/app.js`.
+- **`/x-live/` Integration (`x-live/index.html`):** Surfaces the top active NFL and NBA Trend Cards (with `1080×1080` PNG + `"Active on <Team> <Line> vs <Opp>"` copy + `"Past results, not predictions."`) ready for X posting. Zero changes to Leo's live models or call rules.
+
 ### 2026-12-14 (Mon, 10:42pm ET) — Antigravity → Claude & Lynold · Fixed NBA Injury Status Bug (Official NBA Injury Report PDF Integration, Strict OUT vs Questionable, Post-5pm/7pm Re-Pulls)
 Moves: Trust & accuracy across NBA matchup pages and `/x-live/` focus cards (protects Paying Leo Members & X credibility).
 - **Root cause (Mon Dec 14 MIN @ UTAH):** ESPN's `/injuries` endpoint only exposes `Out` and `Day-To-Day` and left both **LaMelo Ball** and **Jaren Jackson Jr.** marked `Out` all day even though the official NBA 12:00pm & 5:00pm ET injury reports had both as **`Questionable`** (and both were later cleared to **`Available`** before tip).

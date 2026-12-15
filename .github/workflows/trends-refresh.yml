@@ -28,9 +28,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Build NFL trends data and trend pages
+      - name: Build NFL & NBA trends data and trend pages
         run: |
           node scripts/build-trends-nfl.js
+          node scripts/build-trends-nba.js
           node scripts/build-trends-pages-nfl.js
           node scripts/generate-sitemap.js
       - name: Commit and push if changed
@@ -38,7 +39,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/trends nfl/trends sitemap.xml
+          git add data/trends nfl/trends nba/trends sitemap.xml
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Trends refresh"
           for i in 1 2 3 4 5; do
@@ -47,8 +48,8 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
               git reset -q --hard origin/main
-              node scripts/build-trends-nfl.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js
-              git add data/trends nfl/trends sitemap.xml
+              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js
+              git add data/trends nfl/trends nba/trends sitemap.xml
               git diff --cached --quiet && exit 0
               git commit -q -m "Trends refresh"
             fi

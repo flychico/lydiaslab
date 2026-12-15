@@ -159,6 +159,7 @@ function renderNav(active) {
       [prefix + "matchups/", "Matchups"]
     ]],
     [prefix + "tools/player-props/", "Props"],
+    [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
     [prefix + "stats/", "Stats"],
@@ -170,6 +171,7 @@ function renderNav(active) {
       ["/mlb/matchups/", "Every game"]
     ]],
     ["/tools/strikeout-projections/", "Pitchers"],
+    ["/mlb/trends/", "Trends"],
     ["/mlb/teams/", "Teams"],
     ["/tools/", "Lab", LAB],
     ["/stats/", "Stats"],
@@ -198,6 +200,8 @@ function renderNav(active) {
   
   links.push(["/parlay/", "More", [
     ["/parlay/", "Leo Parlay"],
+    ["/nfl/trends/", "NFL Trends Explorer"],
+    ["/nba/trends/", "NBA Trends Explorer"],
     ["/no-vig-odds-calculator-guide/", "No-Vig & +EV Calculator"],
     ["/tools/hedge-bet-calculator/", "Hedge Bet Calculator"],
     ["/tools/arbitrage-calculator/", "Arbitrage Calculator"],
