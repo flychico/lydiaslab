@@ -194,15 +194,41 @@ function getStepUps(g) {
       byTeamGames[tm].push({ date: b.date, players });
     }
   }
+  let todayInj = null;
+  try { todayInj = JSON.parse(fs.readFileSync(path.join(DIR, "injuries-today.json"), "utf8")); } catch {}
+  const todayInjDate = todayInj && todayInj.date ? String(todayInj.date) : (todayInj && todayInj.as_of ? String(todayInj.as_of).slice(0, 10) : "");
+  const officialByTeam = new Map(); // team -> Map(normName -> row)
+  if (todayInj && Array.isArray(todayInj.players) && (!todayInjDate || todayInjDate === g.date)) {
+    for (const r of todayInj.players) {
+      if (r.source !== "official_nba") continue;
+      if (!officialByTeam.has(r.team)) officialByTeam.set(r.team, new Map());
+      officialByTeam.get(r.team).set(normName(r.name), r);
+    }
+  }
+  const effectiveStatus = (p, tm) => {
+    const offTeam = officialByTeam.get(tm);
+    if (offTeam) {
+      const hit = offTeam.get(normName(p.name));
+      if (!hit) return "available"; // Team submitted official NBA report and player is not injured / is available
+      return String(hit.official_status || hit.status || "").toLowerCase();
+    }
+    return String(p.official_status || p.status || "").toLowerCase();
+  };
+
   const result = { away: { team: g.away, nick: URLS.nick(g.away, g.away_name), outs: [], dtd: [] }, home: { team: g.home, nick: URLS.nick(g.home, g.home_name), outs: [], dtd: [] } };
   for (const side of ["away", "home"]) {
     const tm = g[side];
     const missList = ((g.leo && g.leo.missing) || {})[side] || [];
-    const outIds = new Set(missList.filter(p => p.status === "out").map(p => String(p.id)));
-    const outNames = new Set(missList.filter(p => p.status === "out").map(p => normName(p.name)));
-    const keyOuts = missList.filter(p => p.status === "out" && (+p.value || 0) >= 3);
-    const keyDtd = missList.filter(p => p.status === "day-to-day" && (+p.value || 0) >= 3);
-    result[side].dtd = keyDtd.map(p => ({ name: p.name, mpg: p.mpg, value: p.value, detail: p.detail || "" }));
+    const annotated = missList.map(p => {
+      const eff = effectiveStatus(p, tm);
+      return { ...p, effective_status: eff };
+    }).filter(p => p.effective_status && p.effective_status !== "available" && p.effective_status !== "probable");
+    // Only official "out" marks a player OUT or enters Who Steps Up splits (Lynold, 2026-12-14)
+    const outIds = new Set(annotated.filter(p => p.effective_status === "out").map(p => String(p.id)));
+    const outNames = new Set(annotated.filter(p => p.effective_status === "out").map(p => normName(p.name)));
+    const keyOuts = annotated.filter(p => p.effective_status === "out" && (+p.value || 0) >= 3);
+    const keyDtd = annotated.filter(p => (p.effective_status === "questionable" || p.effective_status === "doubtful" || p.effective_status === "day-to-day") && (+p.value || 0) >= 3);
+    result[side].dtd = keyDtd.map(p => ({ name: p.name, mpg: p.mpg, value: p.value, status: p.effective_status === "day-to-day" ? "questionable" : p.effective_status, detail: p.detail || "" }));
     const gms = byTeamGames[tm] || [];
     for (const mp of keyOuts) {
       const mpId = String(mp.id || "");

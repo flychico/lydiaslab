@@ -283,11 +283,12 @@ function scoringBlock(g) {
 function injuries(g, side) {
   const c = g.context && g.context[side];
   const counted = new Map(((g.leo.missing || {})[side] || []).map(p => [p.name, p]));
-  const list = c ? c.injuries : [...counted.values()].map(p => ({ name: p.name, status: p.status, detail: p.detail }));
+  const list = c ? c.injuries : [...counted.values()].map(p => ({ name: p.name, status: p.status, official_status: p.official_status, detail: p.detail }));
   if (!list.length) return `<p class="dim">Nobody listed.</p>`;
   return `<ul class="inj">${list.map(p => {
     const k = counted.get(p.name);
-    return `<li><b>${esc(p.name)}</b> <span class="tag">${esc(statusTxt(p.status))}</span>${p.detail ? ` <span class="dim">${esc(p.detail)}</span>` : ""}${k ? ` <span class="dim">&middot; counted${(k.weight ?? 1) < 1 ? ` ${Math.round(k.weight * 100)}%` : ""}, ${k.mpg} min</span>` : ""}</li>`;
+    const st = p.official_status || p.status;
+    return `<li><b>${esc(p.name)}</b> <span class="tag">${esc(statusTxt(st))}</span>${p.detail ? ` <span class="dim">${esc(p.detail)}</span>` : ""}${k ? ` <span class="dim">&middot; counted${(k.weight ?? 1) < 1 ? ` ${Math.round(k.weight * 100)}%` : ""}, ${k.mpg} min</span>` : ""}</li>`;
   }).join("")}</ul>`;
 }
 
@@ -673,11 +674,14 @@ function focusStepUpsSection(g, b) {
       </div>`;
     }).join("");
     const dtdHtml = s.dtd.length
-      ? `<p class="dim" style="margin:10px 0 0;font-size:.82rem"><b>Day to day watch:</b> ${s.dtd.map(d => `${esc(d.name)} (${d.mpg} min${d.detail ? `, ${esc(d.detail)}` : ""})`).join(", ")}.</p>`
+      ? `<div class="su-dtd" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:.82rem"><div class="dim" style="margin-bottom:4px"><b>Questionable / Game-time decisions</b> (excluded from step-up splits until ruled Out):</div>${s.dtd.map(d => {
+          const lbl = String(d.status || "questionable").toUpperCase();
+          return `<div style="margin:3px 0"><b>${esc(d.name)}</b> <span class="tag" style="background:rgba(201,168,76,.18);color:#7A5D14;border:1px solid rgba(201,168,76,.45)">${esc(lbl)}</span> <span class="dim">${d.mpg} min${d.detail ? `, ${esc(d.detail)}` : ""}</span></div>`;
+        }).join("")}</div>`
       : "";
     return `<div class="km-box">
       <div class="km-subt">${esc(s.nick)}</div>
-      ${blocks || `<p class="dim" style="margin:6px 0 0">No key starters listed out.</p>`}
+      ${blocks || `<p class="dim" style="margin:6px 0 0">No key starters officially ruled out.</p>`}
       ${dtdHtml}
     </div>`;
   };
@@ -688,10 +692,10 @@ function focusStepUpsSection(g, b) {
         <div class="an-eye">INJURIES &amp; ROTATION SPLITS · 2026-27 BOX SCORES</div>
         <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Who is out and who steps up</h2>
       </div>
-      <span class="an-pill fav">${totalOuts} KEY OUT</span>
+      <span class="an-pill fav">${totalOuts} KEY OUT${totalDtd ? ` · ${totalDtd} Q` : ""}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> For each key starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
+      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players with an official NBA <b>Out</b> status appear in step-up splits (Questionable and Doubtful players are labeled separately and excluded). For each starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
       <div class="two">${sideHtml(su.away)}${sideHtml(su.home)}</div>
     </div>
   </section>`;

@@ -111,16 +111,37 @@ async function scoreboard(date) {
   });
 }
 
+const OFF_INJ = require("./lib/nba-official-injuries");
+
 async function injuries() {
   const j = await getJson(`${ESPN}/injuries`);
-  const byId = new Map(), byName = new Map(), list = [];
+  const espnList = [];
   for (const t of j.injuries || []) for (const i of t.injuries || []) {
     const a = i.athlete || {}, href = ((a.links || [])[0] || {}).href || "", m = href.match(/\/id\/(\d+)/);
     const status = String(i.status || (i.type && i.type.description) || "").toLowerCase();
-    const row = { id: m ? m[1] : "", name: a.displayName || "", team: a.team && a.team.abbreviation || "", status, detail: [i.details && i.details.type, i.details && i.details.detail].filter(Boolean).join(" "), updated: i.date || "" };
-    list.push(row); if (row.id) byId.set(row.id, row); byName.set(row.name.toLowerCase() + "|" + row.team, row);
+    espnList.push({
+      id: m ? m[1] : "",
+      name: a.displayName || "",
+      team: a.team && a.team.abbreviation || "",
+      status,
+      detail: [i.details && i.details.type, i.details && i.details.detail].filter(Boolean).join(" "),
+      short_comment: i.shortComment || "",
+      updated: i.date || ""
+    });
   }
-  return { byId, byName, list, timestamp: j.timestamp || new Date().toISOString() };
+  const officialDoc = process.env.NBA_FIXTURES ? null : await OFF_INJ.fetchOfficialNbaInjuries(DATE);
+  const list = officialDoc ? OFF_INJ.reconcileInjuries(espnList, officialDoc) : espnList.map(r => {
+    const ref = OFF_INJ.refineFromEspnComment(r.status, r.short_comment);
+    return ref.official_status === "available" ? null : { ...r, status: ref.status, official_status: ref.official_status };
+  }).filter(Boolean);
+  const byId = new Map(), byName = new Map();
+  for (const row of list) {
+    if (row.id) byId.set(row.id, row);
+    byName.set(row.name.toLowerCase() + "|" + row.team, row);
+    byName.set(OFF_INJ.normName(row.name) + "|" + row.team, row);
+  }
+  if (officialDoc) console.log(`NBA ${DATE}: reconciled injuries with official NBA report (${officialDoc.report_time_et} ET, ${officialDoc.submittedTeams.size} teams submitted, ${list.length} active entries)`);
+  return { byId, byName, list, timestamp: j.timestamp || new Date().toISOString(), official_report_et: officialDoc ? officialDoc.report_time_et : null };
 }
 
 function readHistory() {
@@ -222,11 +243,11 @@ function readHistory() {
       const mine = rows.filter(r => r.team === team && r.played); if (!mine.length) continue;
       const avg = k => r1(mine.reduce((s, r) => s + r[k], 0) / mine.length);
       const st = statusOf({ id, name: rows[0].name, team });
-      out.push({ name: rows[0].name, gp: mine.length, mpg: avg("minutes"), ppg: avg("pts"), rpg: avg("reb"), apg: avg("ast"), status: st ? st.status : "" });
+      out.push({ name: rows[0].name, gp: mine.length, mpg: avg("minutes"), ppg: avg("pts"), rpg: avg("reb"), apg: avg("ast"), status: st ? (st.official_status || st.status) : "" });
     }
     return out.sort((a, b) => b.mpg - a.mpg).slice(0, 8);
   }
-  const teamInjuries = team => inj.list.filter(x => x.team === team).map(x => ({ name: x.name, status: x.status, detail: x.detail }));
+  const teamInjuries = team => inj.list.filter(x => x.team === team).map(x => ({ name: x.name, status: x.status, official_status: x.official_status || x.status, detail: x.detail, source: x.source || "" }));
 
   const prevFile = path.join(DIR, `picks-${DATE}.json`);
   if (EARLY && fs.existsSync(prevFile) && !JSON.parse(fs.readFileSync(prevFile, "utf8")).early) { console.log(`NBA ${DATE}: game-day card already exists; early read skipped`); return; }
@@ -343,7 +364,7 @@ function readHistory() {
       const side = edge > 0 ? "home" : "away";
       lean = { side, team: g[side], line: side === "home" ? mk.home_spread : -mk.home_spread, edge_pts: r1(Math.abs(edge)) };
     }
-    const named = side => miss[side].missing.map(p => ({ ...p, status: (statusOf(p) || {}).status || "", detail: (statusOf(p) || {}).detail || "" }));
+    const named = side => miss[side].missing.map(p => ({ ...p, status: (statusOf(p) || {}).status || "", official_status: (statusOf(p) || {}).official_status || (statusOf(p) || {}).status || "", detail: (statusOf(p) || {}).detail || "" }));
     const c = model.coef;
     const parts = {
       home_court: r1(c.intercept),
@@ -472,7 +493,7 @@ function readHistory() {
     console.log(`NBA ${DATE}: early read written (${out.length} games, not graded)`); return;
   }
   if (DATE === today()) fs.writeFileSync(path.join(DIR, "picks-today.json"), JSON.stringify(doc, null, 1) + "\n");
-  fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ as_of: inj.timestamp, players: inj.list }, null, 1) + "\n");
+  fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ date: DATE, as_of: inj.timestamp, official_report_et: inj.official_report_et || null, players: inj.list }, null, 1) + "\n");
   if (hist.length) {
     const exists = fs.existsSync(HISTORY);
     if (exists) upgradeHistory();
