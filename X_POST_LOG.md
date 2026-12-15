@@ -160,8 +160,8 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-05\|props | posted by hand | 2026-12-05 ~00:50 | https://x.com/Kid_lynold/status/2129091822542520797 | https://x.com/Kid_lynold/status/2129091888611287060 | posted before the auto-poster existed |
 
 ## Run notes
-- 2026-12-14 19:44 ET (storyline poster): posted 76ers at Magic storyline (focus game; 4K and 2.6K live chats on X Sports, Raptors at Hornets busier but not a focus game); first reply with nba scoreboard signup link. Storyline 1 of 4 today.
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-14 19:44 ET (storyline poster): posted 76ers at Magic storyline (focus game; 4K and 2.6K live chats on X Sports, Raptors at Hornets busier but not a focus game); first reply with nba scoreboard signup link. Storyline 1 of 4 today.
 - 2026-12-14 19:13 ET: posted nothing; daily limit reached (14 posts logged today, newest nfl|2026-12-14|game|2026_14_PIT_JAX|pre at 18:45). Engagement read for 30 posts from each post's own page; 2132305185582059932, 2131602594066022866 and 2131593927568556494 keep their last numbers.
 - 2026-12-14 18:46 ET (Manager, 6:45 check): posted nfl|2026-12-14|game|2026_14_PIT_JAX|pre https://x.com/Kid_lynold/status/2132623259615072271 with its PNG and first reply; the auto-poster had stopped at the 12 post daily limit.
 - 2026-12-14 18:26 ET (Manager): posted nba|2026-12-14|focus|401910113|refs https://x.com/Kid_lynold/status/2132618206460231853 with its PNG and first reply. 8 of 8 focus posts done today.
