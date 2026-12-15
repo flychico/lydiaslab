@@ -185,7 +185,12 @@
     const rowGame = {};
     for (let i = 0; i < C.s.length; i++) {
       if (!test(i, f)) continue;
-      if (C.pf[i] == null) { if (!(totals && seenGame.has(C.gid[i]))) upcoming.push(i); seenGame.add(C.gid[i]); continue; }
+      if (C.pf[i] == null) {
+        const hasLine = (m === "over" || m === "under") ? C.tl[i] != null : m === "ats" ? C.sl[i] != null : C.ml[i] != null;
+        if (hasLine && !(totals && seenGame.has(C.gid[i]))) upcoming.push(i);
+        seenGame.add(C.gid[i]);
+        continue;
+      }
       if (totals) { if (seenGame.has(C.gid[i])) continue; seenGame.add(C.gid[i]); }
       else { if (rowGame[C.gid[i]]) both++; rowGame[C.gid[i]] = 1; }
       const g = grade(i, m);
