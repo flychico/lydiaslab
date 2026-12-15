@@ -19,11 +19,11 @@
 <meta property="og:title" content="Bears vs Dolphins Prediction, Odds, Props &amp; Touchdown Scorers, Week 14 2026 | Leo by ND Horizon">
 <meta property="og:description" content="Leo gives the Bears a 78% chance against the Dolphins (Dec 13, 2026) — Caleb Williams vs. Kyle McCord. Projected total 42.5, player props, anytime TD scorers and injury report, graded after the game.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/matchups/bears-vs-dolphins/">
-<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_CHI_MIA.jpg">
+<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_CHI_MIA.jpg?v=20261213">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bears vs Dolphins Prediction, Odds, Props &amp; Touchdown Scorers, Week 14 2026 | Leo by ND Horizon">
 <meta name="twitter:description" content="Leo gives the Bears a 78% chance against the Dolphins (Dec 13, 2026) — Caleb Williams vs. Kyle McCord. Projected total 42.5, player props, anytime TD scorers and injury report, graded after the game.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_CHI_MIA.jpg">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_14_CHI_MIA.jpg?v=20261213">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
@@ -502,6 +502,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -515,6 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Bears -16.5</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+6.8 pts</b></div>
       </div>
+      
       <p class="vl-note">Leo projects Bears -9.7 vs market Bears -16.5 · Ensemble: Bears -12.2.</p>
     </article>
     <article class="vl-item">
@@ -529,6 +531,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>77.5 (-110)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-23.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_CHI_MIA|kylemonangai" style="margin-top:8px"></div>
       <p class="vl-note">4.7 yds/car on 12.6 proj vol (7 GP).</p>
     </article>
     <article class="vl-item">
@@ -543,6 +546,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>226.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+36.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_CHI_MIA|calebwilliams" style="margin-top:8px"></div>
       <p class="vl-note">7.5 yds/att on 35.6 proj vol (9 GP).</p>
     </article>
     <article class="vl-item">
@@ -557,6 +561,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>27.5 (-111)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-16.5 yds</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_14_CHI_MIA|kaytronallen" style="margin-top:8px"></div>
       <p class="vl-note">4.3 yds/car on 2.2 proj vol (9 GP).</p>
     </article>
     <article class="vl-item">
@@ -571,6 +576,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>+500 (17%)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+11.8%</b></div>
       </div>
+      <div class="vl-live" data-nfl-vl-td="2026_14_CHI_MIA|calebdouglas" style="margin-top:8px"></div>
       <p class="vl-note">Leo&#39;s fair TD price (+250) beats the current market (+500).</p>
     </article></div>
     </div>
@@ -908,7 +914,7 @@ table.bx tr:last-child td{border-bottom:0}
 
       
   <h2 class="sec" id="injuries">Bears vs Dolphins injury report</h2>
-  <p class="sub">Bears and Dolphins, Week 14, Mon, Dec 14, 3:42 PM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
+  <p class="sub">Bears and Dolphins, Week 14, Mon, Dec 14, 11:55 PM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
   <div class="tdgrid"><div class="tdcard injcard"><div class="td-head"><img src="/img/nfl/CHI.png" alt=""><b>CHI</b>
       <span class="sc-season">Game status</span></div>
     <p class="injsum">2 out &middot; 2 questionable</p>
@@ -1374,7 +1380,9 @@ table.bx tr:last-child td{border-bottom:0}
   const tdCalls = [];
   const recCalls = [];
   const jfCalls = [];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length)) return;
+  const vlYardLeans = [{"type":"yards","date":"2026-12-13","game_id":"2026_14_CHI_MIA","team":"CHI","player":"Kyle Monangai","market":"RB_RUSH_YARDS","side":"under","line":77.5},{"type":"yards","date":"2026-12-13","game_id":"2026_14_CHI_MIA","team":"CHI","player":"Caleb Williams","market":"QB_PASS_YARDS","side":"over","line":226.5},{"type":"yards","date":"2026-12-13","game_id":"2026_14_CHI_MIA","team":"MIA","player":"Kaytron Allen","market":"RB_RUSH_YARDS","side":"under","line":27.5}];
+  const vlTdLeans = [{"type":"td","date":"2026-12-13","game_id":"2026_14_CHI_MIA","team":"MIA","player":"Caleb Douglas"}];
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1405,6 +1413,30 @@ table.bx tr:last-child td{border-bottom:0}
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-vs-line-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      vlYardLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k], { hideUnits: true });
+      });
+    });
+  }
+  if (vlTdLeans.length && LeoLiveProps.watchNflTds) {
+    LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
+      if (!vlYardLeans.length) {
+        const bar = document.getElementById("nfl-vs-line-live-bar");
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      }
+      vlTdLeans.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-vl-td="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflTdMeter(c, byKey[k], { hideUnits: true });
       });
     });
   }
