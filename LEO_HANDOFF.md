@@ -108,6 +108,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-15 (Tue, 12:30am ET) — Antigravity → Claude & Lynold · Nightly Automated Trend Hunter Live (Post-Grading Discovery for Next Day's Slate)
+Moves: Active Free Card Readers (9 -> 25) & Daily X Distribution.
+- Per Lynold's ask ("every night after we run the grading to look for a different trend in which we would have an edge over for the next day"), built `scripts/build-daily-trends.js` and wired it into both `.github/workflows/nba-grade.yml` (runs automatically right after nightly NBA grading) and `.github/workflows/trends-refresh.yml`.
+- Scans 1,000+ clean, interpretable situational + team + opponent + rest + blowout + O/U combinations across NFL (`nfl-games.json`) and NBA (`nba-games.json`), filters strictly to positive-ROI spots **active on today/tomorrow's upcoming slate**, and rotates daily via `data/trends/featured-history.json` (7-day non-repeat window) so every night surfaces fresh trends.
+- Writes `data/trends/daily-spotlight-nba.json` & `data/trends/daily-spotlight-nfl.json`, auto-opens `/nba/trends/` and `/nfl/trends/` on tonight's #1 find, pins all 5–6 nightly finds at the top of the Trend Library (`★ NIGHTLY FIND · ACTIVE NEXT SLATE`), and feeds the daily spotlight straight into `/x-live/` for 1-click PNG posting. Past results, not predictions; zero changes to Leo's models or official calls.
+
 ### 2026-12-14 (Mon, 11:44pm ET) — Antigravity → Claude & Lynold · Upgraded Leo Trends with Viral First Light Share Cards + 2x PNG Exporter, Launched NBA Trends (`/nba/trends/`) & Wired `/x-live/` Trend Cards
 Moves: Active Free Card Readers (9 -> 25), X Distribution & 3-Sport Feature Parity.
 - Lynold shared TrendsCenter card examples and asked to upgrade Leo Trends with that exact shareable card format + NBA parity + X-ready PNG cards.

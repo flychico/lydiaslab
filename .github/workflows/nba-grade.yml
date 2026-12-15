@@ -187,6 +187,14 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      # Nightly Trend Hunter (Lynold, 2026-12-14): right after grading, discover fresh active trends for tomorrow's slate.
+      - name: Nightly Trend Hunter (NBA & NFL)
+        if: github.event.inputs.wave != 'true'
+        continue-on-error: true
+        run: |
+          node scripts/build-trends-nba.js || true
+          node scripts/build-daily-trends.js || true
+
       - name: Update pipeline health status
         continue-on-error: true
         run: node scripts/update-health-status.js --job nba_grade --date "${{ steps.g.outputs.date }}" --wave "${{ github.event.inputs.wave == 'true' }}" --workflow "nba-grade.yml" || true
@@ -196,7 +204,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings data/officiating data/status nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
+          git add data/nba data/trends data/predictions data/ratings data/officiating data/status nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue data/feed/nba nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html data/daily-recap-latest.json data/daily-recap $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA grade results ${{ steps.g.outputs.date }}${{ github.event.inputs.wave == 'true' && ' (wave)' || '' }}"
           # Discard unstaged edits outside the NBA commit (e.g. render-share-cards.js touching nfl/matchups/)
