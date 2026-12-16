@@ -12,6 +12,7 @@
  * this runs right after them in trends-refresh.yml, and again in prerender-hubs.yml. Never fails the caller.
  */
 "use strict";
+const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const SC = require("./lib/share-card");
@@ -43,14 +44,18 @@ function nfl() {
     else if (up.length > 1) week = { k: "This week", v: `${up.length} games`, s: up.slice(0, 3).map(u => nick(u.team)).join(", "), small: false };
     else week = { k: "This week", v: "None yet", s: "no game fits so far", small: true };
     const list = [
-      { k: "Against the spread", v: rec(t), s: `${t.units >= 0 ? "+" : ""}${(+t.units).toFixed(1)} units at -110` },
+      { k: "Against the spread", v: rec(t), s: `${t.units >= 0 ? "+" : ""}${(+t.units).toFixed(1)} units at -110`, small: rec(t).length >= 9 },
       { k: "Cover rate", v: `${t.pct}%`, s: `winning record in ${t.seasons_up} of ${t.seasons} seasons` },
       week
     ];
     const title = t.title.length > 46 ? `<h1 style="font-size:44px">${esc(t.title)}</h1>` : `<h1>${esc(t.title)}</h1>`;
     const inner = `<div class="eye">NFL trend · ${esc(win)}</div>${title}${tiles(list)}`;
     const key = `${rec(t)}-${up.map(u => u.gid).join("_") || "none"}`;
-    add(`trend-nfl-${s}-${slug(key)}.jpg`, SC.shell(inner, ["past results, not a prediction", "Leo Trends"]), [page]);
+    const raw = `trend-nfl-${s}-${slug(key)}.jpg`;
+    const file = raw.length > 180
+      ? `trend-nfl-${s}-${slug(rec(t))}-${crypto.createHash("sha1").update(key).digest("hex").slice(0, 8)}.jpg`
+      : raw;
+    add(file, SC.shell(inner, ["past results, not a prediction", "Leo Trends"]), [page]);
   }
   // Hub: the three strongest trends by cover rate with at least one game this week, else overall.
   const pool = L.trends.filter(t => fs.existsSync(path.join(ROOT, `nfl/trends/${slug(t.title + " ats")}/index.html`)));
