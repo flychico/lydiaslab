@@ -106,11 +106,15 @@
     const stkStr = t.streak || "None";
     const stkCls = stkStr.startsWith("W") ? "pos" : stkStr.startsWith("L") ? "neg" : "";
     const activeList = Array.isArray(t.activeGames) ? t.activeGames : [];
+    const activeConflicts = Array.isArray(t.activeConflicts) ? t.activeConflicts : [];
     const conds = Array.isArray(t.conditions) && t.conditions.length ? t.conditions : ["All games in selected window."];
 
     const activeBanner = activeList.length
       ? `<div class="tc-active"><span class="tc-active-dot"></span><b>Active on upcoming slate:</b><div class="tc-active-pills">${activeList.slice(0, 6).map((g) => `<span class="tc-active-pill">${esc(g)}</span>`).join("")}${activeList.length > 6 ? `<span class="tc-active-more">+${activeList.length - 6} more</span>` : ""}</div></div>`
       : `<div class="tc-active empty"><b>Active on upcoming slate:</b> <span>No games fit this trend right now.</span></div>`;
+    const conflictBanner = activeConflicts.length
+      ? `<div style="margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#FEF3C7;font-size:.78rem;line-height:1.45"><b style="color:#FCD34D">&#9888; Ref Crew Conflict:</b> ${activeConflicts.slice(0, 2).map((c) => esc(c)).join(" &middot; ")} &middot; <a href="/nba/referees/" style="color:#FDE68A;font-weight:800;text-decoration:underline">Crew Analysis &rarr;</a></div>`
+      : "";
 
     return `<div class="tc-card">
       <div class="tc-head">
@@ -136,6 +140,7 @@
       <div class="tc-spark-wrap">${sparklineSvg(t.curve, positive)}</div>
       <ul class="tc-conds">${conds.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
       ${activeBanner}
+      ${conflictBanner}
       <div class="tc-foot">
         <span>via <b>Leo</b> &middot; ndhorizon.com</span>
         <span>Past results, not predictions</span>

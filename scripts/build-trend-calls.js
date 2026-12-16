@@ -89,6 +89,133 @@ function buildGameIndex(sport) {
   return byGidTeam;
 }
 
+/**
+ * Pull the LIVE sportsbook line at lock time so we never freeze a stale overnight
+ * number from data/trends/<sport>-games.json when picks-<date>.json has already moved.
+ */
+function liveMarketLine(sport, gameDate, gid, team, ha, market) {
+  const gIdStr = String(gid);
+  if (sport === "nba") {
+    const candidates = [
+      path.join(ROOT, `data/nba/picks-${gameDate}.json`),
+      path.join(ROOT, "data/nba/picks-today.json")
+    ];
+    for (const f of candidates) {
+      const d = readJson(f);
+      if (!d || !Array.isArray(d.games)) continue;
+      if (d.date && d.date !== gameDate) continue;
+      const g = d.games.find(x => String(x.game_id) === gIdStr);
+      if (!g || !g.market) continue;
+      const m = g.market;
+      const isHome = ha === "H" || g.home === team || g.home_abbr === team;
+      const ml = isHome ? m.home_ml : m.away_ml;
+      if ((market === "over" || market === "under") && Number.isFinite(Number(m.total))) {
+        return { line: Number(m.total), ml: Number.isFinite(Number(ml)) ? Number(ml) : null, source: path.basename(f) };
+      }
+      if (market === "ats" && Number.isFinite(Number(m.home_spread))) {
+        const sp = isHome ? Number(m.home_spread) : -Number(m.home_spread);
+        return { line: sp, ml: Number.isFinite(Number(ml)) ? Number(ml) : null, source: path.basename(f) };
+      }
+      if (market === "ml" && Number.isFinite(Number(ml))) {
+        return { line: Number(ml), ml: Number(ml), source: path.basename(f) };
+      }
+    }
+  }
+  return null;
+}
+
+function formatLiveLabel(baseLabel, market, line) {
+  const s = String(baseLabel || "");
+  if (!Number.isFinite(Number(line))) return s;
+  const n = Number(line);
+  if (market === "over") return s.replace(/^Over\s+[-\d.]+/i, `Over ${n}`);
+  if (market === "under") return s.replace(/^Under\s+[-\d.]+/i, `Under ${n}`);
+  if (market === "ats") {
+    const fmt = n > 0 ? `+${n}` : `${n}`;
+    return s.replace(/\s[+-]?\d+(?:\.\d+)?(?=\s+vs|\s+at|\s+\()/, ` ${fmt}`);
+  }
+  return s;
+}
+
+/**
+ * Evaluate today's assigned NBA referee crews for Option A conflict warnings.
+ * Never vetoes or alters Trend Call locking — purely flags opposing ref crews.
+ */
+function buildNbaRefConflictMap() {
+  const refDoc = readJson(path.join(ROOT, "data/nba/referees.json"));
+  const out = new Map();
+  const games = (refDoc && refDoc.today && Array.isArray(refDoc.today.games)) ? refDoc.today.games : [];
+  for (const g of games) {
+    const cs = g.crew_stats || {};
+    const ch = g.chief_stats || {};
+    let ouSide = null, ouWhy = [];
+    if (cs.whistle_tier === "hot") { ouSide = "over"; ouWhy.push(`Hot Whistle (${cs.avg_fouls} fls/g, ${cs.avg_fta} FTA/g)`); }
+    else if (cs.whistle_tier === "cold") { ouSide = "under"; ouWhy.push(`Let 'Em Play (${cs.avg_fouls} fls/g, ${cs.avg_fta} FTA/g)`); }
+    if (g.ou_lean === "over" || (cs.avg_over_pct != null && cs.avg_over_pct >= 0.54)) {
+      if (!ouSide) ouSide = "over";
+      if (ouSide === "over") ouWhy.push(`Crew Over ${(cs.avg_over_pct * 100).toFixed(1)}%`);
+    } else if (g.ou_lean === "under" || (cs.avg_over_pct != null && cs.avg_over_pct <= 0.46)) {
+      if (!ouSide) ouSide = "under";
+      if (ouSide === "under") ouWhy.push(`Crew Under ${((1 - cs.avg_over_pct) * 100).toFixed(1)}%`);
+    }
+    let atsSide = null, atsWhy = [];
+    if (g.lean === "home" || (cs.avg_home_ats_pct != null && cs.avg_home_ats_pct >= 0.54)) {
+      atsSide = "home";
+      atsWhy.push(`Home ATS ${(cs.avg_home_ats_pct * 100).toFixed(1)}%`);
+    } else if (g.lean === "away" || (cs.avg_home_ats_pct != null && cs.avg_home_ats_pct <= 0.46)) {
+      atsSide = "away";
+      atsWhy.push(`Road ATS ${((1 - cs.avg_home_ats_pct) * 100).toFixed(1)}%`);
+    } else if (ch.lean === "home" || ch.lean === "away") {
+      atsSide = ch.lean;
+      atsWhy.push(`Crew Chief ${g.crew_chief} leans ${ch.lean}`);
+    }
+    out.set(String(g.game_id), {
+      date: g.date,
+      away: g.away,
+      home: g.home,
+      crew_chief: g.crew_chief || "",
+      ouSide,
+      ouWhy: ouWhy.join(" · "),
+      atsSide,
+      atsWhy: atsWhy.join(" · ")
+    });
+  }
+  return out;
+}
+
+function detectRefConflict(call, refMap) {
+  if (!call || call.sport !== "nba" || call.status !== "pending") return null;
+  const r = refMap.get(String(call.gid));
+  if (!r) return null;
+  if (call.market === "under" && r.ouSide === "over") {
+    return {
+      side: "over",
+      crew_chief: r.crew_chief,
+      summary: `Ref crew (${r.crew_chief}) leans OVER — ${r.ouWhy}`
+    };
+  }
+  if (call.market === "over" && r.ouSide === "under") {
+    return {
+      side: "under",
+      crew_chief: r.crew_chief,
+      summary: `Ref crew (${r.crew_chief}) leans UNDER — ${r.ouWhy}`
+    };
+  }
+  if (call.market === "ats" && r.atsSide) {
+    const teamIsHome = call.team === r.home;
+    const teamIsAway = call.team === r.away;
+    if ((teamIsHome && r.atsSide === "away") || (teamIsAway && r.atsSide === "home")) {
+      const oppLabel = r.atsSide === "home" ? `${r.home} (Home)` : `${r.away} (Away)`;
+      return {
+        side: r.atsSide,
+        crew_chief: r.crew_chief,
+        summary: `Ref crew (${r.crew_chief}) favors ${oppLabel} — ${r.atsWhy}`
+      };
+    }
+  }
+  return null;
+}
+
 function gradeCall(lock, row) {
   if (!row || row.pf == null || row.pa == null) {
     return { ...lock, status: "pending", team_score: null, opp_score: null, result: "", units: null };
@@ -175,7 +302,10 @@ function main() {
 
     const row = idx[sport].get(`${first.gid}|${first.team}`);
     const m = sp.market || "ats";
-    const line = m === "ats" ? (row ? row.sl : null) : (m === "over" || m === "under") ? (row ? row.tl : null) : (row ? row.ml : null);
+    const live = liveMarketLine(sport, gameDate, first.gid, first.team, row ? row.ha : null, m);
+    const fallbackLine = m === "ats" ? (row ? row.sl : null) : (m === "over" || m === "under") ? (row ? row.tl : null) : (row ? row.ml : null);
+    const line = live ? live.line : fallbackLine;
+    const ml = live && live.ml != null ? live.ml : (row && row.ml != null ? Number(row.ml) : null);
     if (line == null || !Number.isFinite(Number(line))) continue;
 
     const lockId = `${dateKey}|${first.gid}`;
@@ -189,8 +319,9 @@ function main() {
       opp: first.opp,
       market: m,
       line: Number(line),
-      ml: row && row.ml != null ? Number(row.ml) : null,
-      label: first.label,
+      ml,
+      label: formatLiveLabel(first.label, m, line),
+      line_source: live ? live.source : `${sport}-games.json`,
       trend_id: sp.id,
       trend_title: sp.title,
       trend_record: `${sp.w}-${sp.l}${sp.p ? "-" + sp.p : ""}`,
@@ -204,10 +335,15 @@ function main() {
 
   fs.writeFileSync(locksFile, JSON.stringify(locks, null, 2) + "\n");
 
-  // 2) Grade all locked calls
+  // 2) Grade all locked calls + attach Option A NBA referee crew conflict warnings
+  const nbaRefMap = buildNbaRefConflictMap();
   const all = Object.values(locks)
     .filter(x => x.game_date >= FROM)
-    .map(lock => gradeCall(lock, idx[lock.sport] ? idx[lock.sport].get(`${lock.gid}|${lock.team}`) : null))
+    .map(lock => {
+      const graded = gradeCall(lock, idx[lock.sport] ? idx[lock.sport].get(`${lock.gid}|${lock.team}`) : null);
+      const rc = detectRefConflict(graded, nbaRefMap);
+      return rc ? { ...graded, ref_conflict: rc } : graded;
+    })
     .sort((a, b) => a.game_date.localeCompare(b.game_date) || a.sport.localeCompare(b.sport));
 
   const doc = {

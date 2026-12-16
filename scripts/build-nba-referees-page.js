@@ -152,6 +152,12 @@ const SHARED_CSS = `
 @media(max-width:760px){.ga-grid{grid-template-columns:1fr;}}
 .ga-play{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 13px;text-align:center;}
 .ga-play.strong{background:rgba(201,168,76,.16);border-color:#C9A84C;}
+.ga-play.conflict{background:rgba(245,158,11,.13);border-color:#F59E0B;}
+.ga-conflict-tag{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:6px;background:rgba(245,158,11,.22);border:1px solid rgba(245,158,11,.55);color:#FDE68A;font-size:.7rem;font-weight:800;line-height:1.3;}
+.ga-align-tag{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:6px;background:rgba(16,185,129,.18);border:1px solid rgba(16,185,129,.45);color:#A7F3D0;font-size:.7rem;font-weight:800;line-height:1.3;}
+.ga-conflict-banner{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.55);border-radius:11px;padding:10px 13px;margin:0 0 11px;font-size:.82rem;color:#FEF3C7;line-height:1.48;}
+.ga-conflict-banner b{color:#FCD34D;}
+.ga-conflict-banner a{color:#FDE68A;font-weight:800;text-decoration:underline;}
 .ga-play-k{font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;}
 .ga-play-v{font-size:1.08rem;font-weight:900;color:#fff;margin:4px 0 3px;}
 .ga-play-s{font-size:.76rem;color:rgba(245,240,232,.84);line-height:1.4;}
@@ -395,6 +401,44 @@ function build() {
   }));
 
   const gamesPayload = {};
+  let trendCallByGid = {};
+  let spotlightTrendsByGid = {};
+  try {
+    const tcDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "data/trends/calls/record.json"), "utf8"));
+    for (const c of (tcDoc.calls || [])) {
+      if (c.sport !== "nba") continue;
+      if (c.status === "pending" || c.game_date === todayDoc.date) {
+        trendCallByGid[String(c.gid)] = {
+          market: c.market,
+          team: c.team,
+          line: c.line,
+          label: c.label,
+          title: c.trend_title,
+          record: c.trend_record,
+          pct: c.trend_pct
+        };
+      }
+    }
+  } catch {}
+  try {
+    const spDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "data/trends/daily-spotlight-nba.json"), "utf8"));
+    const list = Array.isArray(spDoc.trends) ? spDoc.trends : (spDoc.spotlight ? [spDoc.spotlight] : []);
+    for (const t of list) {
+      for (const u of (t.upcoming || [])) {
+        const k = String(u.gid);
+        if (!spotlightTrendsByGid[k]) spotlightTrendsByGid[k] = [];
+        spotlightTrendsByGid[k].push({
+          market: t.market || "ats",
+          team: u.team,
+          title: t.title,
+          record: `${t.w}-${t.l}${t.p ? "-" + t.p : ""}`,
+          pct: t.pct,
+          label: u.label
+        });
+      }
+    }
+  } catch {}
+
   for (const g of sortedToday) {
     const key = `${g.away} @ ${g.home}`;
     const members = (g.crew || []).map((nm, i) => {
@@ -418,8 +462,10 @@ function build() {
         wTier: found ? found.wTier : "avg"
       };
     });
+    const gidStr = String(g.game_id || "");
     gamesPayload[key] = {
       key,
+      gameId: gidStr,
       date: g.date || todayDoc.date,
       away: g.away,
       home: g.home,
@@ -434,6 +480,8 @@ function build() {
       crewStats: g.crew_stats || null,
       chiefTeamSplits: g.chief_team_splits || null,
       propWatch: g.prop_watch || [],
+      trendCall: trendCallByGid[gidStr] || null,
+      activeTrends: (spotlightTrendsByGid[gidStr] || []).slice(0, 3),
       members
     };
   }
@@ -824,14 +872,62 @@ renderNav("/nba/referees/"); renderFooter();
       mlSub = sideMl != null && sideMl > 0 ? "Optional sprinkle on " + sideNick + " ML " + mlFmt(sideMl) + " alongside the spread." : "Spread is preferred over laying ML juice.";
     }
 
-    // Bottom-line Verdict
+    // Cross-page check against Leo Trends (Official Trend Call + active spotlight trends)
+    const trendList = [];
+    if (g.trendCall) trendList.push({ ...g.trendCall, isOfficial: true });
+    for (const t of (g.activeTrends || [])) {
+      if (!g.trendCall || t.title !== g.trendCall.title) trendList.push({ ...t, isOfficial: false });
+    }
+    let ouConflict = null, ouAlign = null, spConflict = null, spAlign = null;
+    for (const tr of trendList) {
+      if ((tr.market === "over" || tr.market === "under") && ouSide) {
+        if (tr.market !== ouSide && !ouConflict) ouConflict = tr;
+        else if (tr.market === ouSide && !ouAlign) ouAlign = tr;
+      }
+      if (tr.market === "ats" && spSide) {
+        const trSide = tr.team === g.home ? "home" : (tr.team === g.away ? "away" : null);
+        if (trSide && trSide !== spSide && !spConflict) spConflict = tr;
+        else if (trSide && trSide === spSide && !spAlign) spAlign = tr;
+      }
+    }
+
+    const spTag = spConflict
+      ? '<div class="ga-conflict-tag">&#9888; Conflicts w/ ' + (spConflict.isOfficial ? "Official Trend Call" : "Leo Trend") + ': ' + esc(spConflict.title) + ' (' + esc(spConflict.record) + ')</div>'
+      : (spAlign ? '<div class="ga-align-tag">&#10003; Aligns w/ ' + (spAlign.isOfficial ? "Official Trend Call" : "Leo Trend") + ' (' + esc(spAlign.record) + ')</div>' : '');
+    const ouTag = ouConflict
+      ? '<div class="ga-conflict-tag">&#9888; Conflicts w/ ' + (ouConflict.isOfficial ? "Official Trend Call" : "Leo Trend") + ': ' + esc(ouConflict.market.toUpperCase()) + (tot != null ? " " + tot : "") + ' (' + esc(ouConflict.record) + ')</div>'
+      : (ouAlign ? '<div class="ga-align-tag">&#10003; Aligns w/ ' + (ouAlign.isOfficial ? "Official Trend Call" : "Leo Trend") + ' (' + esc(ouAlign.record) + ')</div>' : '');
+
+    const conflictMsgs = [];
+    if (ouConflict) {
+      conflictMsgs.push(
+        "<b>Total Conflict:</b> This referee crew leans <b>" + esc(ouTitle) + "</b>, while " +
+        (ouConflict.isOfficial ? "Leo&rsquo;s Official Trend Call" : "an active Leo Trend") +
+        " is <b>" + esc(ouConflict.market.toUpperCase()) + (tot != null ? " " + tot : "") + "</b> (" +
+        esc(ouConflict.title) + ", " + esc(ouConflict.record) + ", " + esc(ouConflict.pct) + "%). Treat the total as a pass or size down."
+      );
+    }
+    if (spConflict) {
+      conflictMsgs.push(
+        "<b>Spread Conflict:</b> This referee crew leans <b>" + esc(spTitle) + "</b>, while " +
+        (spConflict.isOfficial ? "Leo&rsquo;s Official Trend Call" : "an active Leo Trend") +
+        " backs <b>" + esc(spConflict.team) + " ATS</b> (" + esc(spConflict.title) + ", " + esc(spConflict.record) + ")."
+      );
+    }
+    const conflictBanner = conflictMsgs.length
+      ? '<div class="ga-conflict-banner">&#9888; <b>Cross-Page Signal Conflict:</b> ' + conflictMsgs.join(" ") + ' <a href="/nba/trends/">View NBA Trends &rarr;</a></div>'
+      : '';
+
+    // Bottom-line Verdict (exclude conflicted angles from "strongest angles")
     const picks = [];
-    if (spStrong) picks.push("<b>" + esc(spTitle) + "</b>");
-    if (ouStrong) picks.push("<b>" + esc(ouTitle) + "</b>");
+    if (spStrong && !spConflict) picks.push("<b>" + esc(spTitle) + "</b>");
+    if (ouStrong && !ouConflict) picks.push("<b>" + esc(ouTitle) + "</b>");
     if (mlStrong) picks.push("<b>" + esc(mlTitle) + "</b>");
     const verdict = picks.length
-      ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> Based on the lines and all three officials, the strongest angles are " + picks.join(" and ") + "." + (ouSide === "over" && g.propWatch && g.propWatch.length ? " High-whistle games also boost points/FT props (" + g.propWatch.map(p => esc(p.player)).join(", ") + ")." : "")
-      : "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> This crew&rsquo;s signals cancel out across ATS, O/U, and whistle volume, so stick strictly to Leo&rsquo;s pure model edge rather than forcing a ref angle.";
+      ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> Based on the lines and all three officials, the cleanest unconflicted angles are " + picks.join(" and ") + "." + (ouSide === "over" && g.propWatch && g.propWatch.length ? " High-whistle games also boost points/FT props (" + g.propWatch.map(p => esc(p.player)).join(", ") + ")." : "")
+      : (conflictMsgs.length
+        ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> Referee signals conflict with active Leo Trends on this game — pass or size down rather than forcing a side."
+        : "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> This crew&rsquo;s signals cancel out across ATS, O/U, and whistle volume, so stick strictly to Leo&rsquo;s pure model edge rather than forcing a ref angle.");
 
     const lineChips = [
       hSp != null ? '<span class="ga-chip">Spread <b>' + esc(g.home) + ' ' + spFmt(hSp) + '</b></span>' : "",
@@ -850,10 +946,11 @@ renderNav("/nba/referees/"); renderFooter();
       '</div>' +
       (lineChips ? '<div class="ga-lines">' + lineChips + '</div>' : '') +
       '<div class="ga-grid">' +
-        '<div class="ga-play' + (spStrong ? ' strong' : '') + '"><div class="ga-play-k">Spread Read</div><div class="ga-play-v">' + esc(spTitle) + '</div><div class="ga-play-s">' + esc(spSub) + '</div></div>' +
-        '<div class="ga-play' + (ouStrong ? ' strong' : '') + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div></div>' +
+        '<div class="ga-play' + (spConflict ? ' conflict' : (spStrong ? ' strong' : '')) + '"><div class="ga-play-k">Spread Read</div><div class="ga-play-v">' + esc(spTitle) + '</div><div class="ga-play-s">' + esc(spSub) + '</div>' + spTag + '</div>' +
+        '<div class="ga-play' + (ouConflict ? ' conflict' : (ouStrong ? ' strong' : '')) + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div>' + ouTag + '</div>' +
         '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Moneyline Read</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
       '</div>' +
+      conflictBanner +
       '<ul class="ga-notes">' + memberBullets.join("") + '</ul>' +
       '<div class="ga-verdict">' + verdict + '</div>';
 

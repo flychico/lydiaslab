@@ -28,6 +28,10 @@ function loadTrendCallBlock(sport) {
   const hubUrl = `${E.SITE}/${sp}/trends/`;
   const mktBadge = String(call.market || "ats").toUpperCase();
 
+  const conflictHtml = call.ref_conflict && call.ref_conflict.summary
+    ? `<div style="margin-top:9px;padding:8px 10px;border-radius:6px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);font-size:12px;color:#FDE68A;line-height:1.4"><b>&#9888; Ref Crew Conflict:</b> ${esc(call.ref_conflict.summary)}. Conflicting signals — consider passing or sizing down.</div>`
+    : "";
+
   const inner = `
     <div style="background:${T.navy};color:#F5F0E8;border-radius:10px;border-top:3px solid ${T.gold};padding:14px 16px;font-family:${SANS}">
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse">
@@ -36,6 +40,7 @@ function loadTrendCallBlock(sport) {
             <span style="display:inline-block;background:${T.gold};color:#141D2A;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px">OFFICIAL TREND CALL &middot; ${esc(mktBadge)}</span>
             <div style="font-size:16px;font-weight:800;color:#F5F0E8;margin-top:7px;line-height:1.25">${esc(call.label)}</div>
             <div style="font-size:12px;color:#CBD5E1;margin-top:4px;line-height:1.4">Trend: <b style="color:#E4C878">${esc(call.trend_title)}</b> &middot; ${esc(call.trend_record)} (${esc(call.trend_pct)}%, ${call.trend_units >= 0 ? "+" : ""}${esc(call.trend_units)}u, ROI ${call.trend_roi >= 0 ? "+" : ""}${esc(call.trend_roi)}%)</div>
+            ${conflictHtml}
           </td>
         </tr>
       </table>
@@ -49,6 +54,7 @@ function loadTrendCallBlock(sport) {
     "OFFICIAL TREND CALL (SEPARATE LEDGER)",
     `- ${call.label}`,
     `  Trend: ${call.trend_title} (${call.trend_record}, ${call.trend_pct}%, ${call.trend_units >= 0 ? "+" : ""}${call.trend_units}u, ROI ${call.trend_roi >= 0 ? "+" : ""}${call.trend_roi}%)`,
+    ...(call.ref_conflict && call.ref_conflict.summary ? [`  WARNING (Ref Conflict): ${call.ref_conflict.summary} — consider passing or sizing down.`] : []),
     `  Trend Calls record: ${recStr} · ${hubUrl}`,
     ""
   ];

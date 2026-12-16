@@ -311,6 +311,9 @@
     const ss = Object.keys(R.bySeason).sort();
     const upS = ss.filter((s) => R.bySeason[s].u > 0).length;
     const activeGames = R.upcoming.map(formatUpcomingLabel);
+    const activeConflicts = IS_NBA
+      ? R.upcoming.map((i) => refConflictForIndex(i)).filter(Boolean)
+      : [];
 
     const cardPayload = {
       sport: SPORT.toUpperCase(),
@@ -323,7 +326,8 @@
       streak: streak ? (sv === 1 ? "W" : "L") + streak : "None",
       curve: R.curve,
       conditions: buildConditions(),
-      activeGames
+      activeGames,
+      activeConflicts
     };
     lastCardPayload = cardPayload;
 
@@ -364,7 +368,9 @@
       const side = state.m === "over" ? "Over " + C.tl[i] : state.m === "under" ? "Under " + C.tl[i] : nick(C.tm[i]) + " " + (state.m === "ml" ? (C.ml[i] > 0 ? "+" : "") + C.ml[i] : (C.sl[i] > 0 ? "+" : "") + C.sl[i]);
       const away = C.ha[i] === 1 ? C.op[i] : C.tm[i], home = C.ha[i] === 1 ? C.tm[i] : C.op[i];
       const meta = !IS_NBA && C.w && C.w[i] ? `Week ${C.w[i]} &middot; ${date}` : date;
-      return '<li><span class="tr-upg">' + esc(nick(away) + " at " + nick(home)) + '</span><span class="tr-ups">' + esc(side) + '</span><span class="dim">' + meta + "</span></li>";
+      const rc = IS_NBA ? refConflictForIndex(i) : null;
+      const rcHtml = rc ? `<span style="display:inline-block;margin-left:8px;padding:2px 7px;border-radius:6px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.5);color:#92400E;font-size:.74rem;font-weight:800">&#9888; ${esc(rc)} &middot; <a href="/nba/referees/" style="color:#92400E;text-decoration:underline">Refs</a></span>` : "";
+      return '<li><span class="tr-upg">' + esc(nick(away) + " at " + nick(home)) + '</span><span class="tr-ups">' + esc(side) + rcHtml + '</span><span class="dim">' + meta + "</span></li>";
     }).join("") : '<li class="dim">No game on the upcoming schedule fits this trend right now.</li>';
 
     // Game log, newest first
@@ -509,6 +515,54 @@
   }
 
   let TREND_CALLS = null;
+  let REF_BY_GID = {};
+
+  function buildRefIndex(refDoc) {
+    REF_BY_GID = {};
+    const games = (refDoc && refDoc.today && Array.isArray(refDoc.today.games)) ? refDoc.today.games : [];
+    for (const g of games) {
+      const cs = g.crew_stats || {};
+      const ch = g.chief_stats || {};
+      let ouSide = null, ouWhy = [];
+      if (cs.whistle_tier === "hot") { ouSide = "over"; ouWhy.push(`Hot Whistle ${cs.avg_fouls} fls/g`); }
+      else if (cs.whistle_tier === "cold") { ouSide = "under"; ouWhy.push(`Let 'Em Play ${cs.avg_fouls} fls/g`); }
+      if (g.ou_lean === "over" || (cs.avg_over_pct != null && cs.avg_over_pct >= 0.54)) {
+        if (!ouSide) ouSide = "over";
+        if (ouSide === "over") ouWhy.push(`Crew Over ${(cs.avg_over_pct * 100).toFixed(0)}%`);
+      } else if (g.ou_lean === "under" || (cs.avg_over_pct != null && cs.avg_over_pct <= 0.46)) {
+        if (!ouSide) ouSide = "under";
+        if (ouSide === "under") ouWhy.push(`Crew Under ${((1 - cs.avg_over_pct) * 100).toFixed(0)}%`);
+      }
+      let atsSide = null, atsWhy = [];
+      if (g.lean === "home" || (cs.avg_home_ats_pct != null && cs.avg_home_ats_pct >= 0.54)) {
+        atsSide = "home"; atsWhy.push(`Home ATS ${(cs.avg_home_ats_pct * 100).toFixed(0)}%`);
+      } else if (g.lean === "away" || (cs.avg_home_ats_pct != null && cs.avg_home_ats_pct <= 0.46)) {
+        atsSide = "away"; atsWhy.push(`Road ATS ${((1 - cs.avg_home_ats_pct) * 100).toFixed(0)}%`);
+      } else if (ch.lean === "home" || ch.lean === "away") {
+        atsSide = ch.lean; atsWhy.push(`Chief ${g.crew_chief}`);
+      }
+      REF_BY_GID[String(g.game_id)] = {
+        away: g.away, home: g.home, crewChief: g.crew_chief || "",
+        ouSide, ouWhy: ouWhy.join(" · "), atsSide, atsWhy: atsWhy.join(" · ")
+      };
+    }
+  }
+
+  function refConflictForIndex(i) {
+    if (!IS_NBA || !C) return null;
+    const r = REF_BY_GID[String(C.gid[i])];
+    if (!r) return null;
+    if (state.m === "under" && r.ouSide === "over") return `Ref leans OVER (${r.crewChief} · ${r.ouWhy})`;
+    if (state.m === "over" && r.ouSide === "under") return `Ref leans UNDER (${r.crewChief} · ${r.ouWhy})`;
+    if (state.m === "ats" && r.atsSide) {
+      const tm = C.tm[i];
+      if ((tm === r.home && r.atsSide === "away") || (tm === r.away && r.atsSide === "home")) {
+        const opp = r.atsSide === "home" ? r.home : r.away;
+        return `Ref favors ${opp} ATS (${r.crewChief} · ${r.atsWhy})`;
+      }
+    }
+    return null;
+  }
 
   function renderTrendCallsLedger() {
     const el = $("#tr-trend-calls");
@@ -524,7 +578,10 @@
       const st = c.status === "graded"
         ? `<td class="${c.result === "W" ? "up" : c.result === "L" ? "down" : ""}"><b>${esc(c.result)}</b> (${c.units >= 0 ? "+" : ""}${Number(c.units || 0).toFixed(2)}u)</td>`
         : `<td style="color:#8a6b17;font-weight:800">ACTIVE</td>`;
-      return `<tr><td>${esc(c.game_date)}</td><td><b>${esc(c.label)}</b></td><td>${esc(c.trend_title)} (${esc(c.trend_record)})</td>${st}</tr>`;
+      const rcNote = c.ref_conflict && c.ref_conflict.summary
+        ? `<div style="margin-top:3px;font-size:.74rem;color:#92400E;font-weight:700">&#9888; ${esc(c.ref_conflict.summary)} &middot; <a href="/nba/referees/" style="color:#92400E;text-decoration:underline">Crew Analysis</a></div>`
+        : "";
+      return `<tr><td>${esc(c.game_date)}</td><td><b>${esc(c.label)}</b>${rcNote}</td><td>${esc(c.trend_title)} (${esc(c.trend_record)})</td>${st}</tr>`;
     }).join("");
     el.innerHTML =
       `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">` +
@@ -537,13 +594,15 @@
 
   async function init() {
     try {
-      const [g, l, sp, tc] = await Promise.all([
+      const [g, l, sp, tc, rf] = await Promise.all([
         fetch(`/data/trends/${SPORT}-games.json`).then((r) => r.json()),
         fetch(`/data/trends/${SPORT}-library.json`).then((r) => r.json()).catch(() => null),
         fetch(`/data/trends/daily-spotlight-${SPORT}.json`).then((r) => r.json()).catch(() => null),
-        fetch(`/data/trends/calls/record.json`).then((r) => r.json()).catch(() => null)
+        fetch(`/data/trends/calls/record.json`).then((r) => r.json()).catch(() => null),
+        IS_NBA ? fetch(`/data/nba/referees.json`).then((r) => r.json()).catch(() => null) : Promise.resolve(null)
       ]);
       D = g; C = g.cols; LIB = l; SPOTLIGHT = sp; TREND_CALLS = tc;
+      if (rf) buildRefIndex(rf);
     } catch (e) {
       if ($("#tr-desc")) $("#tr-desc").textContent = "The trends data did not load. Refresh the page to try again.";
       return;
