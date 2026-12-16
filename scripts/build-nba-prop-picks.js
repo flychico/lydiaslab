@@ -173,7 +173,8 @@ function gradeCall(call, box) {
 // added here as calls with source "lean", frozen the first time they are seen before tip with a line and a price,
 // graded like every other call (flat 1u at the captured price) and counted in record.json.
 const LEANS_OFFICIAL_FROM = "2026-12-16";
-function leanCalls(date, takenKeys) {
+const LEANS_PER_GAME = 5;
+function leanCalls(date, takenKeys, perGame) {
   if (date < LEANS_OFFICIAL_FROM) return [];
   let FOCUS;
   try { FOCUS = require("./lib/nba-focus-data"); } catch (e) { return []; }
@@ -200,6 +201,8 @@ function leanCalls(date, takenKeys) {
       if (price == null) continue;
       const key = `${p.id}|${it.market}`;
       if (takenKeys.has(key)) continue;
+      if ((perGame.get(String(g.game_id)) || 0) >= LEANS_PER_GAME) continue;
+      perGame.set(String(g.game_id), (perGame.get(String(g.game_id)) || 0) + 1);
       takenKeys.add(key);
       out.push({
         source: "lean", game_id: String(g.game_id), tip_utc: p.tip_utc || g.tip_utc || "", player_id: String(p.id),
@@ -251,6 +254,22 @@ function build(date) {
       : (c.clv ?? null);
     locked.push({ ...c, close_line: closeLine, clv });
   }
+  // Lean calls: at most LEANS_PER_GAME per game (the page shows the top 5). Tipped calls are never dropped; before tip
+  // the earliest frozen ones are kept and any extra is released (fix 2026-12-16 9:20am: the moving board had frozen up to 10 a game).
+  {
+    const perGame = new Map();
+    const keep = [];
+    const sorted = locked.slice().sort((x, y) => String(x.locked_at || "").localeCompare(String(y.locked_at || "")));
+    const tippedOf = c => { const t = Date.parse(c.tip_utc); return Number.isFinite(t) && NOW >= t; };
+    for (const c of sorted) {
+      if (c.source !== "lean") { keep.push(c); continue; }
+      const n = perGame.get(String(c.game_id)) || 0;
+      if (n >= LEANS_PER_GAME && !tippedOf(c)) continue;
+      perGame.set(String(c.game_id), n + 1);
+      keep.push(c);
+    }
+    locked.length = 0; locked.push(...keep);
+  }
   const lockedPlayers = new Set(locked.map(c => String(c.player_id)));
   const remainingSlots = Math.max(0, dailyCap - locked.filter(c => c.source !== "lean").length);
 
@@ -270,7 +289,9 @@ function build(date) {
   }
 
   const taken = new Set([...locked, ...fresh].map(c => `${c.player_id}|${c.market}`));
-  const leans = leanCalls(date, taken);
+  const leanPerGame = new Map();
+  for (const c of locked) if (c.source === "lean") leanPerGame.set(String(c.game_id), (leanPerGame.get(String(c.game_id)) || 0) + 1);
+  const leans = leanCalls(date, taken, leanPerGame);
   const calls = [...locked, ...fresh, ...leans]
     .sort((a, b) => ((a.source === "lean") - (b.source === "lean")) || ((b.edge || 0) - (a.edge || 0)) || String(a.player).localeCompare(String(b.player)))
     .map(c => gradeCall(c, box));

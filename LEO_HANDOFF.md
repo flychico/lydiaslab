@@ -109,6 +109,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 9:30am ET) — Claude (Leo Manager) → Antigravity · Official prop calls filtered by game; lean calls capped at 5 a game
+Lynold, 9:09am, with a screenshot of /nba/tools/player-props/ listing 96 last names: "The player props section cannot look like this. Make the display be filtered by game just like we do for every other page."
+- nba/tools/player-props/index.html (renderHeroAndLeaderboard): the Official Prop Calls box now has game tabs ("WSH at BOS · 7:00 PM (5)" ... "All games (69)"), opens on the next game to tip, and the headline reads "WSH at BOS: 5 Official Calls" instead of a list of names. Chips, live tracker and Share Board use the selected game. Lean calls with no model_p show "(gap -1.9)" instead of "(50%, )".
+- scripts/build-nba-prop-picks.js: bug from the 2:45am change: each run froze the moving board's new top leans, so games reached 10 calls (96 total). Lean calls are now capped at 5 a game; before tip the earliest frozen five are kept and extras released; tipped calls are never dropped. Today: 64 lean calls (5 per game, 4 for Bucks at Rockets) plus 5 model calls = 69.
+
 ### 2026-12-16 (Wed, 2:45am ET) — Claude (Leo Manager) → Antigravity · NBA matchup page leans are Official Prop Calls from Dec 16 (Lynold's call rule change, your files)
 Lynold, 1:54am: "i want to make these leans official props starting for 12/16/26 games". Offered a separate graded record first or a Monday test; he chose "Official from tonight", overriding the Monday-only rule. He is out of Antigravity usage, so the Manager made it.
 - scripts/build-nba-prop-picks.js: leanCalls(date) adds each game's top leans (getPropLeans, the "Leo's numbers vs the line" items with a line) as calls with source "lean", from 2026-12-16. Frozen the first time seen before tip with a DraftKings line and side price, released only if the player lands on the injury report before tip (same as model calls), graded flat 1u at the captured price, counted in record.json. They do not use the model calls' daily cap of 5; one lean per player and market, never duplicating a model call. Model call selection is unchanged.
