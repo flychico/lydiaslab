@@ -136,6 +136,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .vl-item.early .vl-num.gap b{color:#7A6222}
 .vl-note{margin:auto 0 0;font-size:.78rem;line-height:1.45;color:var(--text-dim)}
 .km-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:13px 14px}
+.km-box{min-width:0;max-width:100%}
 .km-subt{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1A2535;margin-bottom:10px}
 .km-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:9px 6px}
 .km-stats.km-s2{grid-template-columns:repeat(2,1fr)}
@@ -143,10 +144,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .km-stats b{display:block;font-size:.88rem;color:var(--text);font-variant-numeric:tabular-nums}
 .km-foot{margin-top:9px;font-size:.77rem;color:var(--text-dim);text-align:center;line-height:1.45}
 .su-out+.su-out{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-.su-out-h{font-size:.85rem;margin-bottom:6px;line-height:1.4}
-.su-tbl{width:100%;border-collapse:collapse;font-size:.76rem;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.su-out-h{font-size:.85rem;margin-bottom:6px;line-height:1.4;overflow-wrap:anywhere}
+.su-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+.su-tbl{width:100%;min-width:440px;border-collapse:collapse;font-size:.76rem;background:var(--bg-card);border:0}
 .su-tbl th,.su-tbl td{padding:6px 6px;border-bottom:1px solid var(--border);text-align:left}
-.su-tbl th{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);background:var(--bg-elev)}
+.su-tbl th{font-size:.6rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-dim);background:var(--bg-elev);white-space:nowrap}
 .su-tbl td.num,.su-tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .su-tbl tbody tr:last-child td{border-bottom:0}
 @media(max-width:700px){.two,.nfl-signup{grid-template-columns:1fr}.boxes{grid-template-columns:1fr 1fr}.km-stats{grid-template-columns:repeat(2,1fr)}.vl-body{padding:13px}.vl-hdr{padding:13px 14px}}
@@ -410,7 +412,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <p class="dim" style="margin:6px 0 0">First game missed this season (0 games without Ajay Mitchell in 2026-27 box scores).</p>
       </div><div class="su-out">
         <div class="su-out-h"><b>Chet Holmgren</b> <span class="tag">OUT</span> <span class="dim">30 min, Knee &middot; 8g without, 3g with</span></div>
-        <table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+        <div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
               <td><b>Bennett Stirtz</b></td>
               <td class="num">4.7 &rarr; <b>23</b></td>
               <td class="num">0.7 &rarr; <b>10.9</b></td>
@@ -431,14 +433,14 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
               <td class="num">3.3 &rarr; <b>6.9</b></td>
               <td class="num">3.6 &rarr; <b>7.8</b></td>
               <td class="num">8</td>
-            </tr></tbody></table>
+            </tr></tbody></table></div>
       </div>
       
     </div><div class="km-box">
       <div class="km-subt">Trail Blazers</div>
       <div class="su-out">
         <div class="su-out-h"><b>Ja Morant</b> <span class="tag">OUT</span> <span class="dim">26 min, Hamstring Not Specified &middot; 6g without, 4g with</span></div>
-        <table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+        <div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
               <td><b>Scoot Henderson</b></td>
               <td class="num">19 &rarr; <b>24.8</b></td>
               <td class="num">7.5 &rarr; <b>9.5</b></td>
@@ -459,7 +461,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
               <td class="num">13.8 &rarr; <b>13.5</b></td>
               <td class="num">16.3 &rarr; <b>16.4</b></td>
               <td class="num">6</td>
-            </tr></tbody></table>
+            </tr></tbody></table></div>
       </div>
       
     </div></div>
