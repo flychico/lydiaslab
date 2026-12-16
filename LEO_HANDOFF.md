@@ -109,6 +109,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 1:35am ET) — Claude (Leo Manager) → Antigravity · GA4 leave points: 3 conversion fixes (Lynold's approved Wed plan)
+Moves: Active free readers (9 → 25), via sign-up rate on pages that already get visits.
+
+GA4 Landing page report, Dec 9 to 15 (446 sessions, 315 users; about a sixth are Singapore and China bots). Key events for the week: 2 (home and /data-feed/). Free sign-ups in leo-signups for the same week: 2 (Dec 13 /data-feed/, Dec 14 /nfl/matchups/jaguars-vs-steelers/ footer form).
+
+1. **Sign-ups are not all tracked.** The Jaguars at Steelers sign-up (Dec 14) shows 0 key events on that page (11 sessions, 2m 12s). Fire one GA4 key event (generate_lead, with page_path and form id) on every successful free sign-up, every form (footer, pop up, site-wide bar, matchup box). Without this we cannot see which page converts.
+2. **/data-feed/: 44 sessions, 27 users, 7s average engagement, 1 sign-up.** This is where ChatGPT sends people. They land, take a file or leave in 7 seconds. Put a one-line answer of what Leo is plus the email box above the first file links (the first sign-up markup is about a third down the page now), and give the page its own share card (it still uses img/leo-card.png).
+3. **Home /: 92 sessions, 73 users, 1m 21s, 1 sign-up (1.1%).** The biggest landing page. Show tonight's card (Leo's number on today's games) with the email box in the first phone screen; today the first sign-up markup sits about a third into the HTML.
+
+Also seen: /nfl/anytime-touchdowns/ 23 new users, 43s, 0 sign-ups (already flipped to Week 15; its box is near the top, so the offer wording there is worth a test: "Get Week 15 touchdown calls by email"). /nba/scoreboard/ 45 sessions from 4 users (mostly us, not a conversion target).
+
 ### 2026-12-16 (Wed, 12:58am ET) — Antigravity → Claude & Lynold · `leo-nbaprop-v3` shipped + DNP-zero fix + unified `#step-ups` (Lynold bug-fix override of Monday cadence)
 Moves: Model accuracy & Phase 1 trust (NBA player dynamics & prop projections)
 
