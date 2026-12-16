@@ -1,8 +1,8 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T22:51:47.420Z",
+ "generated_at": "2026-12-16T23:37:24.923Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-16T22:51:39Z",
+ "injuries_as_of": "2026-12-16T23:37:16Z",
  "data_through": "2026-12-15",
  "games_rated": 383,
  "lean_edge_pts": 4,
@@ -27,7 +27,7 @@
     "home_spread": -11.5,
     "home_ml": -543,
     "away_ml": 409,
-    "total": 217.5,
+    "total": 218.5,
     "home_spread_odds": -111,
     "away_spread_odds": -108,
     "p_home": 0.8112637112657659,
@@ -165,25 +165,11 @@
      ],
      "injuries": [
       {
-       "name": "Dillon Mitchell",
-       "status": "out",
-       "official_status": "out",
-       "detail": "G League - Two - Way",
-       "source": "official_nba"
-      },
-      {
        "name": "Derrick White",
        "status": "out",
        "official_status": "out",
        "detail": "Rest",
-       "source": "official_nba"
-      },
-      {
-       "name": "Amari Williams",
-       "status": "out",
-       "official_status": "out",
-       "detail": "G League - Two - Way",
-       "source": "official_nba"
+       "source": "espn_fallback"
       }
      ]
     },
@@ -312,25 +298,25 @@
      ],
      "injuries": [
       {
-       "name": "Justin Champagnie",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Right Foot Surgery",
-       "source": "official_nba"
-      },
-      {
        "name": "Tristan Vukcevic",
        "status": "out",
        "official_status": "out",
-       "detail": "Left Hip Impingement",
-       "source": "official_nba"
+       "detail": "Hip Pinched Nerve",
+       "source": "espn_fallback"
+      },
+      {
+       "name": "Justin Champagnie",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Foot Not Specified",
+       "source": "espn_fallback"
       },
       {
        "name": "Jamir Watkins",
        "status": "out",
        "official_status": "out",
-       "detail": "Left ACL Repair / Surgery",
-       "source": "official_nba"
+       "detail": "Knee Surgery",
+       "source": "espn_fallback"
       }
      ]
     }
@@ -492,6 +478,70 @@
      "v4": true
     }
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.795,
+    "home_margin": 11.4,
+    "home_spread": -11.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Derrick White",
+       "id": "3078576",
+       "mpg": 31.3,
+       "value": 7.3,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Rest"
+      }
+     ],
+     "away": [
+      {
+       "name": "Justin Champagnie",
+       "id": "4432907",
+       "mpg": 18.5,
+       "value": 5.2,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Foot Not Specified"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 11.4,
+      "p_home": 0.795
+     },
+     "elo": {
+      "home_margin": 13.7,
+      "p_home": 0.841
+     },
+     "eff": {
+      "home_margin": 15.3,
+      "p_home": 0.868
+     },
+     "ensemble": {
+      "home_margin": 13.5,
+      "p_home": 0.835,
+      "pick": {
+       "side": "home",
+       "team": "BOS",
+       "p": 0.835,
+       "price": -543,
+       "ok": false,
+       "why": "priced -543, steeper than -230"
+      }
+     },
+     "scoring": {
+      "home_margin": 10.2,
+      "p_home": 0.769,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/wizards-vs-celtics-prediction-odds-2026-12-16/"
   },
@@ -512,13 +562,13 @@
    "venue": "Spectrum Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -3.5,
-    "home_ml": -160,
-    "away_ml": 135,
+    "home_spread": -4.5,
+    "home_ml": -166,
+    "away_ml": 139,
     "total": 210.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.5911949685534592,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.5986359658387905,
     "open_market": {
      "home_spread": -3.5,
      "home_ml": -154,
@@ -828,20 +878,6 @@
        "source": "official_nba"
       },
       {
-       "name": "Cam Christie",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "G League - Two - Way",
-       "source": "official_nba"
-      },
-      {
-       "name": "Nick Martinelli",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "G League - Two - Way",
-       "source": "official_nba"
-      },
-      {
        "name": "Jordan Miller",
        "status": "out",
        "official_status": "out",
@@ -999,6 +1035,63 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.61,
+    "home_margin": 3.9,
+    "home_spread": -4,
+    "missing": {
+     "home": [
+      {
+       "name": "Hannes Steinbach",
+       "id": "5281370",
+       "mpg": 11.5,
+       "value": 2,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      }
+     ],
+     "away": [
+      {
+       "name": "Yanic Konan Niederhauser",
+       "id": "5108024",
+       "mpg": 12.6,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Toe Injury Management"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.9,
+      "p_home": 0.61
+     },
+     "elo": {
+      "home_margin": 2.4,
+      "p_home": 0.569
+     },
+     "eff": {
+      "home_margin": 2.4,
+      "p_home": 0.57
+     },
+     "ensemble": {
+      "home_margin": 2.9,
+      "p_home": 0.583,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": 1.4,
+      "p_home": 0.54,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/clippers-vs-hornets-prediction-odds-2026-12-16/"
   },
@@ -1020,12 +1113,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -5.5,
-    "home_ml": -202,
-    "away_ml": 168,
-    "total": 214.5,
-    "home_spread_odds": -107,
-    "away_spread_odds": -113,
-    "p_home": 0.6419085562511857,
+    "home_ml": -197,
+    "away_ml": 164,
+    "total": 213.5,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.6365105008077545,
     "open_market": {
      "home_spread": -5.5,
      "home_ml": -203,
@@ -1137,7 +1230,7 @@
        "ppg": 14.2,
        "rpg": 2.5,
        "apg": 3,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "John Collins",
@@ -1155,7 +1248,7 @@
        "ppg": 11.3,
        "rpg": 6.9,
        "apg": 2.1,
-       "status": "out"
+       "status": ""
       }
      ],
      "injuries": [
@@ -1167,13 +1260,6 @@
        "source": "official_nba"
       },
       {
-       "name": "Jalen Duren",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Hamstring Strain, Left Ankle Sprain",
-       "source": "official_nba"
-      },
-      {
        "name": "Javonte Green",
        "status": "out",
        "official_status": "out",
@@ -1182,8 +1268,8 @@
       },
       {
        "name": "Isaiah Joe",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Illness",
        "source": "official_nba"
       },
@@ -1202,10 +1288,31 @@
        "source": "official_nba"
       },
       {
-       "name": "Paul Reed",
+       "name": "Drake Powell",
        "status": "out",
        "official_status": "out",
-       "detail": "Right Ankle Sprain",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
+       "name": "Ben Saraf",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
+       "name": "Nolan Traore",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Hamstring Strain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Moritz Wagner",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management",
        "source": "official_nba"
       }
      ]
@@ -1343,8 +1450,8 @@
       },
       {
        "name": "Luke Kennard",
-       "status": "day-to-day",
-       "official_status": "doubtful",
+       "status": "out",
+       "official_status": "out",
        "detail": "Cervical Thoracic Sprain",
        "source": "official_nba"
       },
@@ -1353,6 +1460,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "Left Ankle Boney Edema",
+       "source": "official_nba"
+      },
+      {
+       "name": "Drew Timme",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
        "source": "official_nba"
       },
       {
@@ -1556,6 +1670,93 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.608,
+    "home_margin": 3.8,
+    "home_spread": -4,
+    "missing": {
+     "home": [
+      {
+       "name": "Cade Cunningham",
+       "id": "4432166",
+       "mpg": 35.1,
+       "value": 13.5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Tendinopathy"
+      },
+      {
+       "name": "Isaiah Joe",
+       "id": "4395702",
+       "mpg": 31.3,
+       "value": 8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Illness"
+      },
+      {
+       "name": "Javonte Green",
+       "id": "2596112",
+       "mpg": 20.3,
+       "value": 2.4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Adductor Strain"
+      }
+     ],
+     "away": [
+      {
+       "name": "Collin Gillespie",
+       "id": "4278585",
+       "mpg": 27.5,
+       "value": 4.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Ankle Sprain"
+      },
+      {
+       "name": "Luke Kennard",
+       "id": "3913174",
+       "mpg": 16.8,
+       "value": 0.4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Cervical Thoracic Sprain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 3.8,
+      "p_home": 0.608
+     },
+     "elo": {
+      "home_margin": 1.9,
+      "p_home": 0.556
+     },
+     "eff": {
+      "home_margin": 2.5,
+      "p_home": 0.574
+     },
+     "ensemble": {
+      "home_margin": 2.8,
+      "p_home": 0.579,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": 5.1,
+      "p_home": 0.644,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/suns-vs-pistons-prediction-odds-2026-12-16/"
   },
@@ -1579,9 +1780,9 @@
     "home_spread": -6.5,
     "home_ml": -249,
     "away_ml": 205,
-    "total": 227.5,
-    "home_spread_odds": -114,
-    "away_spread_odds": -106,
+    "total": 226.5,
+    "home_spread_odds": -115,
+    "away_spread_odds": -105,
     "p_home": 0.6851459244891515,
     "open_market": {
      "home_spread": -1.5,
@@ -1676,7 +1877,7 @@
        "ppg": 20.9,
        "rpg": 3.6,
        "apg": 8,
-       "status": "questionable"
+       "status": ""
       },
       {
        "name": "Kelly Oubre Jr.",
@@ -1717,17 +1918,17 @@
      ],
      "injuries": [
       {
+       "name": "Kobe Brown",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
        "name": "Johnny Furphy",
        "status": "out",
        "official_status": "out",
        "detail": "Return to Competition Reconditioning",
-       "source": "official_nba"
-      },
-      {
-       "name": "Tyrese Haliburton",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Calf Tightness / Soreness",
        "source": "official_nba"
       },
       {
@@ -1742,6 +1943,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "Left Meniscus Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Braden Smith",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
        "source": "official_nba"
       }
      ]
@@ -1830,7 +2038,7 @@
        "ppg": 4.4,
        "rpg": 4.8,
        "apg": 6,
-       "status": "questionable"
+       "status": ""
       },
       {
        "name": "De'Anthony Melton",
@@ -1839,7 +2047,7 @@
        "ppg": 10,
        "rpg": 3.8,
        "apg": 3.2,
-       "status": ""
+       "status": "out"
       },
       {
        "name": "Gui Santos",
@@ -1885,10 +2093,10 @@
        "source": "official_nba"
       },
       {
-       "name": "Draymond Green",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Shoulder Impingement",
+       "name": "De'Anthony Melton",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Soreness",
        "source": "official_nba"
       },
       {
@@ -2086,6 +2294,103 @@
      "why": "priced -249, steeper than -230",
      "edge": -0.0505,
      "v4": true
+    }
+   },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.71,
+    "home_margin": 7.6,
+    "home_spread": -7.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Quenton Jackson",
+       "id": "4592829",
+       "mpg": 20.2,
+       "value": 3.1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left 5th Metatarsal Fracture (Jones Fracture)"
+      },
+      {
+       "name": "Ben Sheppard",
+       "id": "4433076",
+       "mpg": 12,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Meniscus Surgery"
+      },
+      {
+       "name": "Braden Smith",
+       "id": "5105854",
+       "mpg": 15.3,
+       "value": 1,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      },
+      {
+       "name": "Kobe Brown",
+       "id": "4431752",
+       "mpg": 11.6,
+       "value": 0.8,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      }
+     ],
+     "away": [
+      {
+       "name": "Stephen Curry",
+       "id": "3975",
+       "mpg": 27.6,
+       "value": 18.2,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Elbow Inflammation / Soreness"
+      },
+      {
+       "name": "De'Anthony Melton",
+       "id": "4066436",
+       "mpg": 25,
+       "value": 3.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Soreness"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 7.6,
+      "p_home": 0.71
+     },
+     "elo": {
+      "home_margin": 3.6,
+      "p_home": 0.604
+     },
+     "eff": {
+      "home_margin": 4,
+      "p_home": 0.615
+     },
+     "ensemble": {
+      "home_margin": 5.1,
+      "p_home": 0.643,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": 9.2,
+      "p_home": 0.746,
+      "shadow": true
+     }
     }
    },
    "public_at": "2026-12-16T22:51:47.420Z",
@@ -2580,6 +2885,62 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.529,
+    "home_margin": 1,
+    "home_spread": -1,
+    "missing": {
+     "home": [
+      {
+       "name": "Franz Wagner",
+       "id": "4566434",
+       "mpg": 33.9,
+       "value": 13.5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Ankle Sprain"
+      },
+      {
+       "name": "Paolo Banchero",
+       "id": "4432573",
+       "mpg": 33.5,
+       "value": 5.5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right High Ankle Sprain"
+      }
+     ],
+     "away": []
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 1,
+      "p_home": 0.529
+     },
+     "elo": {
+      "home_margin": 1.9,
+      "p_home": 0.555
+     },
+     "eff": {
+      "home_margin": 2.9,
+      "p_home": 0.584
+     },
+     "ensemble": {
+      "home_margin": 1.9,
+      "p_home": 0.556,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": 1.8,
+      "p_home": 0.551,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/cavaliers-vs-magic-prediction-odds-2026-12-16/"
   },
@@ -2603,7 +2964,7 @@
     "home_spread": 4.5,
     "home_ml": 159,
     "away_ml": -191,
-    "total": 224.5,
+    "total": 223.5,
     "home_spread_odds": -105,
     "away_spread_odds": -115,
     "p_home": 0.3703750843207881,
@@ -2741,39 +3102,18 @@
      ],
      "injuries": [
       {
-       "name": "Joshua Jefferson",
+       "name": "Moritz Wagner",
        "status": "out",
        "official_status": "out",
-       "detail": "G League - On Assignment",
-       "source": "official_nba"
-      },
-      {
-       "name": "Drake Powell",
-       "status": "out",
-       "official_status": "out",
-       "detail": "G League - On Assignment",
-       "source": "official_nba"
-      },
-      {
-       "name": "Ben Saraf",
-       "status": "out",
-       "official_status": "out",
-       "detail": "G League - On Assignment",
-       "source": "official_nba"
+       "detail": "Knee Soreness",
+       "source": "espn_fallback"
       },
       {
        "name": "Nolan Traore",
        "status": "out",
        "official_status": "out",
-       "detail": "Right Hamstring Strain",
-       "source": "official_nba"
-      },
-      {
-       "name": "Moritz Wagner",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Left Knee Injury Management",
-       "source": "official_nba"
+       "detail": "Hamstring Strain",
+       "source": "espn_fallback"
       }
      ]
     },
@@ -2902,46 +3242,39 @@
      ],
      "injuries": [
       {
-       "name": "Tarik Biberovic",
+       "name": "P.J. Washington",
        "status": "out",
        "official_status": "out",
-       "detail": "Right Heel Bursitis de",
-       "source": "official_nba"
-      },
-      {
-       "name": "Sergio Larrea",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Right Knee Sprain",
-       "source": "official_nba"
-      },
-      {
-       "name": "Jett Howard",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Right Knee Sprain",
-       "source": "official_nba"
+       "detail": "Finger Sprain",
+       "source": "espn_fallback"
       },
       {
        "name": "Tobi Lawal",
        "status": "out",
        "official_status": "out",
-       "detail": "Left Ankle Sprain",
-       "source": "official_nba"
+       "detail": "Ankle Sprain",
+       "source": "espn_fallback"
+      },
+      {
+       "name": "Sergio de Larrea",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Knee Strain",
+       "source": "espn_fallback"
       },
       {
        "name": "Dereck Lively II",
        "status": "out",
        "official_status": "out",
-       "detail": "Right Foot Surgery",
-       "source": "official_nba"
+       "detail": "Foot Surgery",
+       "source": "espn_fallback"
       },
       {
-       "name": "P.J. Washington",
+       "name": "Tarik Biberovic",
        "status": "out",
        "official_status": "out",
-       "detail": "Left Fourth Finger Sprain",
-       "source": "official_nba"
+       "detail": "Heel Inflammation",
+       "source": "espn_fallback"
       }
      ]
     }
@@ -3106,6 +3439,83 @@
      "v4": true
     }
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.348,
+    "home_margin": -5.4,
+    "home_spread": 5,
+    "missing": {
+     "home": [
+      {
+       "name": "Nolan Traore",
+       "id": "5279130",
+       "mpg": 24.2,
+       "value": 5.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Hamstring Strain"
+      },
+      {
+       "name": "Moritz Wagner",
+       "id": "3150844",
+       "mpg": 15.9,
+       "value": 3.9,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Knee Soreness"
+      }
+     ],
+     "away": [
+      {
+       "name": "P.J. Washington",
+       "id": "4278078",
+       "mpg": 28.5,
+       "value": 5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Finger Sprain"
+      },
+      {
+       "name": "Sergio de Larrea",
+       "id": "5279129",
+       "mpg": 11.8,
+       "value": 1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Knee Strain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -5.4,
+      "p_home": 0.348
+     },
+     "elo": {
+      "home_margin": -3.7,
+      "p_home": 0.393
+     },
+     "eff": {
+      "home_margin": -3.4,
+      "p_home": 0.402
+     },
+     "ensemble": {
+      "home_margin": -4.2,
+      "p_home": 0.381,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": -5.6,
+      "p_home": 0.344,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/mavericks-vs-nets-prediction-odds-2026-12-16/"
   },
@@ -3126,13 +3536,13 @@
    "venue": "Scotiabank Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -4.5,
-    "home_ml": -173,
-    "away_ml": 145,
-    "total": 217.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.6082370668006027,
+    "home_spread": 1.5,
+    "home_ml": -109,
+    "away_ml": -108,
+    "total": 218.5,
+    "home_spread_odds": -121,
+    "away_spread_odds": 100,
+    "p_home": 0.5011051189107947,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 104,
@@ -3268,8 +3678,8 @@
      "injuries": [
       {
        "name": "Jamison Battle",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Low Back Tightness",
        "source": "official_nba"
       },
@@ -3303,15 +3713,15 @@
       },
       {
        "name": "Collin Boyles",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Left Shin / Tibia Contusion",
        "source": "official_nba"
       },
       {
        "name": "Malachi Smith",
        "status": "day-to-day",
-       "official_status": "questionable",
+       "official_status": "probable",
        "detail": "G League - Two - Way",
        "source": "official_nba"
       }
@@ -3725,6 +4135,123 @@
      }
     ]
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.568,
+    "home_margin": 2.4,
+    "home_spread": -2,
+    "missing": {
+     "home": [
+      {
+       "name": "Kawhi Leonard",
+       "id": "6450",
+       "mpg": 26,
+       "value": 9.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management"
+      },
+      {
+       "name": "Jamison Battle",
+       "id": "4431893",
+       "mpg": 22.6,
+       "value": 4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Low Back Tightness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Victor Wembanyama",
+       "id": "5104157",
+       "mpg": 34.8,
+       "value": 25.7,
+       "weight": 0.65,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Glute Contusion"
+      },
+      {
+       "name": "Tobias Harris",
+       "id": "6440",
+       "mpg": 18.5,
+       "value": 5.5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Calf Injury Management"
+      },
+      {
+       "name": "Dylan Harper",
+       "id": "5037871",
+       "mpg": 28.7,
+       "value": 9.4,
+       "weight": 0.45,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Ankle Sprain"
+      },
+      {
+       "name": "Luke Kornet",
+       "id": "3064560",
+       "mpg": 15,
+       "value": 2.4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Personal Reasons"
+      },
+      {
+       "name": "Keldon Johnson",
+       "id": "4395723",
+       "mpg": 22.5,
+       "value": 2.1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Hamstring Strain"
+      },
+      {
+       "name": "De'Aaron Fox",
+       "id": "4066259",
+       "mpg": 30.1,
+       "value": 1.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Hamstring Strain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 2.4,
+      "p_home": 0.568
+     },
+     "elo": {
+      "home_margin": -2.4,
+      "p_home": 0.432
+     },
+     "eff": {
+      "home_margin": 1.2,
+      "p_home": 0.536
+     },
+     "ensemble": {
+      "home_margin": 0.4,
+      "p_home": 0.512,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": 2.7,
+      "p_home": 0.578,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/spurs-vs-raptors-prediction-odds-2026-12-16/"
   },
@@ -3745,13 +4272,13 @@
    "venue": "United Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -1.5,
-    "home_ml": -108,
-    "away_ml": -110,
+    "home_spread": 1.5,
+    "home_ml": -109,
+    "away_ml": -109,
     "total": 236.5,
-    "home_spread_odds": 100,
-    "away_spread_odds": -121,
-    "p_home": 0.4978050921861282,
+    "home_spread_odds": -121,
+    "away_spread_odds": 100,
+    "p_home": 0.5,
     "open_market": {
      "home_spread": -2.5,
      "home_ml": -130,
@@ -4241,6 +4768,93 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.525,
+    "home_margin": 0.9,
+    "home_spread": -0.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Caleb Wilson",
+       "id": "5095151",
+       "mpg": 30.7,
+       "value": 6.3,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Metacarpal Fracture"
+      },
+      {
+       "name": "Jaylin Sellers",
+       "id": "4898010",
+       "mpg": 11.9,
+       "value": 2.6,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      },
+      {
+       "name": "Tobe Awaka",
+       "id": "5105555",
+       "mpg": 10,
+       "value": 2.1,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      }
+     ],
+     "away": [
+      {
+       "name": "Darryn Peterson",
+       "id": "5041955",
+       "mpg": 30.6,
+       "value": 4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Adductor Strain"
+      },
+      {
+       "name": "Josh Green",
+       "id": "4432811",
+       "mpg": 19.7,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Ankle Sprain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 0.9,
+      "p_home": 0.525
+     },
+     "elo": {
+      "home_margin": 1.7,
+      "p_home": 0.548
+     },
+     "eff": {
+      "home_margin": 0.9,
+      "p_home": 0.526
+     },
+     "ensemble": {
+      "home_margin": 1.1,
+      "p_home": 0.533,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": 0.8,
+      "p_home": 0.523,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/jazz-vs-bulls-prediction-odds-2026-12-16/"
   },
@@ -4262,12 +4876,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 1.5,
-    "home_ml": -102,
-    "away_ml": -116,
+    "home_ml": 101,
+    "away_ml": -120,
     "total": 228.5,
-    "home_spread_odds": -111,
-    "away_spread_odds": -108,
-    "p_home": 0.4846032025338729,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.47701647875108416,
     "open_market": {
      "home_spread": 2.5,
      "home_ml": 117,
@@ -4721,6 +5335,72 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.477,
+    "home_margin": -0.8,
+    "home_spread": 1,
+    "missing": {
+     "home": [
+      {
+       "name": "Cameron Boozer",
+       "id": "5041935",
+       "mpg": 30.6,
+       "value": 7.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Medial Ankle Sprain"
+      },
+      {
+       "name": "Ty Jerome",
+       "id": "4065733",
+       "mpg": 27.8,
+       "value": 6,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Hamstring Strain"
+      },
+      {
+       "name": "GG Jackson",
+       "id": "5105550",
+       "mpg": 14.6,
+       "value": 1.4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left 5th Metatarsal Fracture"
+      }
+     ],
+     "away": []
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -0.8,
+      "p_home": 0.477
+     },
+     "elo": {
+      "home_margin": -2.5,
+      "p_home": 0.427
+     },
+     "eff": {
+      "home_margin": -2.1,
+      "p_home": 0.439
+     },
+     "ensemble": {
+      "home_margin": -1.8,
+      "p_home": 0.447,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": -4,
+      "p_home": 0.388,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/heat-vs-grizzlies-prediction-odds-2026-12-16/"
   },
@@ -4742,12 +5422,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 6.5,
-    "home_ml": 199,
-    "away_ml": -242,
-    "total": 224.5,
+    "home_ml": 209,
+    "away_ml": -254,
+    "total": 225.5,
     "home_spread_odds": -112,
     "away_spread_odds": -108,
-    "p_home": 0.3209519698192534,
+    "p_home": 0.31083715294241604,
     "open_market": {
      "home_spread": 6.5,
      "home_ml": 199,
@@ -5254,6 +5934,103 @@
     },
     "pick": null
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.411,
+    "home_margin": -3.1,
+    "home_spread": 3.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Bennedict Mathurin",
+       "id": "4683634",
+       "mpg": 13.6,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Plantar Fasciitis"
+      },
+      {
+       "name": "Karlo Matkovic",
+       "id": "4997538",
+       "mpg": 13.5,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Achilles Tendinitis"
+      },
+      {
+       "name": "Jaron Pierre Jr.",
+       "id": "4703115",
+       "mpg": 14.1,
+       "value": 0,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      }
+     ],
+     "away": [
+      {
+       "name": "Jordan Clarkson",
+       "id": "2528426",
+       "mpg": 10.9,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Plantar Fasciitis"
+      },
+      {
+       "name": "Miles McBride",
+       "id": "4431823",
+       "mpg": 17,
+       "value": 0.1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Athletic Pubalgia"
+      },
+      {
+       "name": "Mohamed Diawara",
+       "id": "5289900",
+       "mpg": 10.7,
+       "value": 0.1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Calf Strain"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -3.1,
+      "p_home": 0.411
+     },
+     "elo": {
+      "home_margin": -4.5,
+      "p_home": 0.371
+     },
+     "eff": {
+      "home_margin": -4.6,
+      "p_home": 0.367
+     },
+     "ensemble": {
+      "home_margin": -4.1,
+      "p_home": 0.383,
+      "pick": null
+     },
+     "scoring": {
+      "home_margin": -4.5,
+      "p_home": 0.374,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/knicks-vs-pelicans-prediction-odds-2026-12-16/"
   },
@@ -5274,13 +6051,13 @@
    "venue": "Paycom Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -14.5,
-    "home_ml": -700,
-    "away_ml": 503,
+    "home_spread": -15.5,
+    "home_ml": -790,
+    "away_ml": 554,
     "total": 224.5,
-    "home_spread_odds": -104,
-    "away_spread_odds": -116,
-    "p_home": 0.8406691894045012,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.8530528679457121,
     "open_market": {
      "home_spread": -14.5,
      "home_ml": -840,
@@ -5784,6 +6561,100 @@
      "why": "priced -700, steeper than -230",
      "edge": -0.032,
      "v4": true
+    }
+   },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.843,
+    "home_margin": 13.9,
+    "home_spread": -14,
+    "missing": {
+     "home": [
+      {
+       "name": "Chet Holmgren",
+       "id": "4433255",
+       "mpg": 30,
+       "value": 7.2,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee/ Injury Recovery"
+      },
+      {
+       "name": "Jalen Williams",
+       "id": "4593803",
+       "mpg": 31.7,
+       "value": 2.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Ankle Surgery"
+      },
+      {
+       "name": "Cason Wallace",
+       "id": "4683692",
+       "mpg": 16.3,
+       "value": 1.7,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Shoulder Surgery"
+      },
+      {
+       "name": "Isaiah Hartenstein",
+       "id": "4222252",
+       "mpg": 28.9,
+       "value": 3.2,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Low Back Spasms"
+      }
+     ],
+     "away": [
+      {
+       "name": "Jonathan Mogbo",
+       "id": "5107897",
+       "mpg": 14.2,
+       "value": 0,
+       "weight": 1,
+       "status": "",
+       "official_status": "",
+       "detail": ""
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 13.9,
+      "p_home": 0.843
+     },
+     "elo": {
+      "home_margin": 8.7,
+      "p_home": 0.737
+     },
+     "eff": {
+      "home_margin": 10.2,
+      "p_home": 0.773
+     },
+     "ensemble": {
+      "home_margin": 11,
+      "p_home": 0.784,
+      "pick": {
+       "side": "home",
+       "team": "OKC",
+       "p": 0.784,
+       "price": -790,
+       "ok": false,
+       "why": "priced -790, steeper than -230"
+      }
+     },
+     "scoring": {
+      "home_margin": 12.2,
+      "p_home": 0.81,
+      "shadow": true
+     }
     }
    },
    "public_at": "2026-12-16T22:51:47.420Z",
@@ -6342,6 +7213,110 @@
      "v4": true
     }
    },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.886,
+    "home_margin": 16.6,
+    "home_spread": -16.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Alperen Sengun",
+       "id": "4871144",
+       "mpg": 32.2,
+       "value": 13.4,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Illness"
+      }
+     ],
+     "away": [
+      {
+       "name": "Kasparas Jakucionis",
+       "id": "5214640",
+       "mpg": 14.1,
+       "value": 4.9,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment"
+      },
+      {
+       "name": "Jaime Jaquez Jr.",
+       "id": "4432848",
+       "mpg": 27.4,
+       "value": 4.3,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Ankle Inflammation"
+      },
+      {
+       "name": "Myles Turner",
+       "id": "3133628",
+       "mpg": 25,
+       "value": 2.4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right MCL Sprain"
+      },
+      {
+       "name": "Kyle Kuzma",
+       "id": "3134907",
+       "mpg": 27.6,
+       "value": 4.1,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Adductor Injury Management"
+      },
+      {
+       "name": "Nate Ament",
+       "id": "5164559",
+       "mpg": 20.1,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Lumbar Spine Spasm"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": 16.6,
+      "p_home": 0.886
+     },
+     "elo": {
+      "home_margin": 14.7,
+      "p_home": 0.858
+     },
+     "eff": {
+      "home_margin": 15.9,
+      "p_home": 0.877
+     },
+     "ensemble": {
+      "home_margin": 15.8,
+      "p_home": 0.874,
+      "pick": {
+       "side": "home",
+       "team": "HOU",
+       "p": 0.874,
+       "price": -920,
+       "ok": false,
+       "why": "priced -920, steeper than -230"
+      }
+     },
+     "scoring": {
+      "home_margin": 15,
+      "p_home": 0.861,
+      "shadow": true
+     }
+    }
+   },
    "public_at": "2026-12-16T22:51:47.420Z",
    "url": "/nba/bucks-vs-rockets-prediction-odds-2026-12-16/"
   },
@@ -6883,6 +7858,110 @@
      "edge": 0.1192,
      "v4": true,
      "upset": true
+    }
+   },
+   "latest": {
+    "captured_at": "2026-12-16T23:37:24.923Z",
+    "p_home": 0.446,
+    "home_margin": -1.9,
+    "home_spread": 1.5,
+    "missing": {
+     "home": [
+      {
+       "name": "Anthony Edwards",
+       "id": "4594268",
+       "mpg": 33.8,
+       "value": 15.1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Arthroscopy"
+      },
+      {
+       "name": "Terrence Shannon Jr.",
+       "id": "4432847",
+       "mpg": 27,
+       "value": 5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Wrist Contusion"
+      },
+      {
+       "name": "Joan Beringer",
+       "id": "5279133",
+       "mpg": 18.1,
+       "value": 4.5,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Sprain"
+      },
+      {
+       "name": "Bones Hyland",
+       "id": "4592492",
+       "mpg": 24.4,
+       "value": 10,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Shin / Tibia Contusion"
+      },
+      {
+       "name": "Jaylen Clark",
+       "id": "4432247",
+       "mpg": 15.7,
+       "value": 1.2,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Hamstring Strain"
+      }
+     ],
+     "away": [
+      {
+       "name": "Luka Doncic",
+       "id": "3945274",
+       "mpg": 37.1,
+       "value": 14.5,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Calf Contusion"
+      }
+     ]
+    },
+    "models": {
+     "version": "leo-nba-ens-v1",
+     "single": {
+      "home_margin": -1.9,
+      "p_home": 0.446
+     },
+     "elo": {
+      "home_margin": -2.4,
+      "p_home": 0.432
+     },
+     "eff": {
+      "home_margin": -1.6,
+      "p_home": 0.452
+     },
+     "ensemble": {
+      "home_margin": -2,
+      "p_home": 0.444,
+      "pick": {
+       "side": "away",
+       "team": "LAL",
+       "p": 0.556,
+       "price": 130,
+       "ok": false,
+       "why": "upset lean (see Spread + ML options)"
+      }
+     },
+     "scoring": {
+      "home_margin": -0.6,
+      "p_home": 0.483,
+      "shadow": true
+     }
     }
    },
    "public_at": "2026-12-16T22:51:47.420Z",
