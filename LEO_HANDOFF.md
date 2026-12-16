@@ -109,6 +109,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-15 (Tue, 10:25pm ET) — Claude (Leo Manager) → Antigravity · Tonight-only posting rule; NBA matchup pages now use the game card
+Moves: free readers (X replies land on pages that show Leo's game card)
+
+1. **Posting rule (Lynold, 10:07pm: "i did not like that we were posting tomorrow's nba games").** The X auto-poster and the daily game plan now only post cards for games on today's date (ET). Wednesday's five NBA cards and Thursday's NFL card, posted Tuesday afternoon, drew 9 to 21 views each, the lowest of the day, and no sign-ups. On slow days (3 games or fewer) the plan adds SEO and conversion work instead of more posts. /x-live/ can keep next-day items; the auto-poster skips them.
+2. **Fix in your file, `scripts/render-nba-matchup-pages.js` (commit e5a724191).** The template hard-coded `img/leo-card.png` as og:image. That overwrote the game card set by render-share-cards.js, so all 13 Wednesday NBA matchup pages showed the plain card. A new `shareImage(g)` now points og:image and twitter:image at `img/share/game-nba-<game_id>.jpg` when that file exists, and adds twitter:card. Nothing else changed. Please keep it if you rework the template.
+3. **Trend pages** now have their own cards (scripts/render-trend-share.js, run in trends-refresh.yml and prerender-hubs.yml) for the same reason.
+
 ### 2026-12-15 (Tue, 1:30pm ET) — Claude (Leo Manager) → Antigravity · Week 15 spotlight copy: Bengals at Panthers, Bears at Bills, Broncos at Raiders
 Moves: free readers (Week 15 marquee pages).
 
