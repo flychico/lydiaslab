@@ -174,7 +174,12 @@ function gradeCall(call, box) {
 // graded like every other call (flat 1u at the captured price) and counted in record.json.
 const LEANS_OFFICIAL_FROM = "2026-12-16";
 const LEANS_PER_GAME = 5;
-function leanCalls(date, takenKeys, perGame) {
+// Best 5, not first 5 (Lynold, 2026-12-16 9:14am: "I'm looking for the best 5 locks of each game"): until 90 minutes
+// before tip every run takes the game's current top 5 by Leo's lean score (gap in standard deviations, plus the step up
+// bonus, the same order as the matchup page). A call already frozen keeps its line and price if it is still top 5.
+// From 90 minutes before tip the five are final, so board posts made about an hour before tip never change.
+const LEAN_FINAL_MS = 90 * 60 * 1000;
+function leanCalls(date, takenKeys) {
   if (date < LEANS_OFFICIAL_FROM) return [];
   let FOCUS;
   try { FOCUS = require("./lib/nba-focus-data"); } catch (e) { return []; }
@@ -186,14 +191,14 @@ function leanCalls(date, takenKeys, perGame) {
   for (const g of slate.games) {
     const tip = Date.parse(g.tip_utc || g.start || "");
     let b;
-    try { b = FOCUS.getPropLeans({ ...g, date }, FOCUS.getStepUps({ ...g, date })); } catch (e) { continue; }
+    try { b = FOCUS.getPropLeans({ ...g, date }, FOCUS.getStepUps({ ...g, date }), 200); } catch (e) { continue; }
     if (!b || !b.hasLines) continue;
     for (const it of b.items || []) {
       if (it.line == null || !it.side || !it.market) continue;
       const p = pid.get(`${g.game_id}|${String(it.player).toLowerCase()}`);
       if (!p) continue;
       const t = Date.parse(p.tip_utc) || tip;
-      if (Number.isFinite(t) && NOW >= t) continue;
+      if (Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS) continue;
       if (CALLS.isInjuredStatus(p.status)) continue;
       const mk = (p.markets || {})[it.market] || {};
       const side = it.side.toLowerCase();
@@ -201,13 +206,12 @@ function leanCalls(date, takenKeys, perGame) {
       if (price == null) continue;
       const key = `${p.id}|${it.market}`;
       if (takenKeys.has(key)) continue;
-      if ((perGame.get(String(g.game_id)) || 0) >= LEANS_PER_GAME) continue;
-      perGame.set(String(g.game_id), (perGame.get(String(g.game_id)) || 0) + 1);
+
       takenKeys.add(key);
       out.push({
         source: "lean", game_id: String(g.game_id), tip_utc: p.tip_utc || g.tip_utc || "", player_id: String(p.id),
         player: p.player, team: p.team, opp: p.opp, home: !!p.home, market: it.market, side, line: num(mk.line),
-        proj: num(mk.proj), gap: r1(num(mk.proj) - num(mk.line)), price, step_up: !!it.isStepUp,
+        proj: num(mk.proj), gap: r1(num(mk.proj) - num(mk.line)), price, step_up: !!it.isStepUp, lean_score: it.score != null ? Math.round(it.score * 1000) / 1000 : null,
         edge: null, minutes: p.minutes, games: p.games, close_line: num(mk.line), clv: 0,
         locked_at: new Date(NOW).toISOString(), actual: null, actual_minutes: null, result: null, units: null
       });
@@ -254,21 +258,12 @@ function build(date) {
       : (c.clv ?? null);
     locked.push({ ...c, close_line: closeLine, clv });
   }
-  // Lean calls: at most LEANS_PER_GAME per game (the page shows the top 5). Tipped calls are never dropped; before tip
-  // the earliest frozen ones are kept and any extra is released (fix 2026-12-16 9:20am: the moving board had frozen up to 10 a game).
-  {
-    const perGame = new Map();
-    const keep = [];
-    const sorted = locked.slice().sort((x, y) => String(x.locked_at || "").localeCompare(String(y.locked_at || "")));
-    const tippedOf = c => { const t = Date.parse(c.tip_utc); return Number.isFinite(t) && NOW >= t; };
-    for (const c of sorted) {
-      if (c.source !== "lean") { keep.push(c); continue; }
-      const n = perGame.get(String(c.game_id)) || 0;
-      if (n >= LEANS_PER_GAME && !tippedOf(c)) continue;
-      perGame.set(String(c.game_id), n + 1);
-      keep.push(c);
-    }
-    locked.length = 0; locked.push(...keep);
+  // Lean calls before their final window are re-picked every run (best 5); frozen ones are reused if still picked.
+  const tippedOrFinal = c => { const t = Date.parse(c.tip_utc); return Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS; };
+  const openLeans = new Map();
+  for (let i = locked.length - 1; i >= 0; i--) {
+    const c = locked[i];
+    if (c.source === "lean" && !tippedOrFinal(c)) { openLeans.set(`${c.player_id}|${c.market}`, c); locked.splice(i, 1); }
   }
   const lockedPlayers = new Set(locked.map(c => String(c.player_id)));
   const remainingSlots = Math.max(0, dailyCap - locked.filter(c => c.source !== "lean").length);
@@ -289,9 +284,28 @@ function build(date) {
   }
 
   const taken = new Set([...locked, ...fresh].map(c => `${c.player_id}|${c.market}`));
-  const leanPerGame = new Map();
-  for (const c of locked) if (c.source === "lean") leanPerGame.set(String(c.game_id), (leanPerGame.get(String(c.game_id)) || 0) + 1);
-  const leans = leanCalls(date, taken, leanPerGame);
+  const finalPerGame = new Map();
+  for (const c of locked) if (c.source === "lean") finalPerGame.set(String(c.game_id), (finalPerGame.get(String(c.game_id)) || 0) + 1);
+  const byGame = new Map();
+  for (const c of leanCalls(date, taken)) {
+    const prev = openLeans.get(`${c.player_id}|${c.market}`);
+    const pick = prev ? { ...prev, proj: c.proj, lean_score: c.lean_score, step_up: c.step_up, close_line: c.line, clv: prev.line != null && c.line != null ? r1(prev.side === "over" ? c.line - prev.line : prev.line - c.line) : (prev.clv ?? 0) } : c;
+    const k = String(c.game_id);
+    if (!byGame.has(k)) byGame.set(k, []);
+    byGame.get(k).push(pick);
+  }
+  const leans = [];
+  for (const [k, arr] of byGame) {
+    if (finalPerGame.get(k)) continue; // this game's five are already final
+    const seenP = new Set();
+    arr.sort((x, y) => (y.lean_score || 0) - (x.lean_score || 0));
+    for (const c of arr) {
+      if (seenP.has(String(c.player_id))) continue;
+      seenP.add(String(c.player_id));
+      leans.push(c);
+      if (seenP.size >= LEANS_PER_GAME) break;
+    }
+  }
   const calls = [...locked, ...fresh, ...leans]
     .sort((a, b) => ((a.source === "lean") - (b.source === "lean")) || ((b.edge || 0) - (a.edge || 0)) || String(a.player).localeCompare(String(b.player)))
     .map(c => gradeCall(c, box));

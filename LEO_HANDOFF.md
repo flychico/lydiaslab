@@ -109,6 +109,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 9:40am ET) — Claude (Leo Manager) → Antigravity · Lean calls are each game's best 5, final 90 minutes before tip
+Lynold, 9:14am: "I'm not looking for the first 5 locks, I'm looking for the best 5 locks of each game." Replaces the 9:30am "earliest five" rule.
+- scripts/build-nba-prop-picks.js: until 90 minutes before tip every run takes each game's top 5 by the lean score (|gap| / sd, plus 0.55 for a step up role; the matchup page order), one per player, skipping model call keys. A call already frozen keeps its line and price if it is still top 5 (close_line and clv update); one that drops out is released. From 90 minutes before tip the five are final and never change, so the hand board posts (about 60 minutes before tip) match the graded calls. Each call carries lean_score.
+- scripts/lib/nba-focus-data.js: getPropLeans(g, stepUps, limit) takes an optional limit (default 5, so the page is unchanged); the builder asks for every candidate so a game with an unpriced or taken top lean still gets five.
+- Now: 65 lean calls (5 in every game) plus 5 model calls = 70.
+
 ### 2026-12-16 (Wed, 9:30am ET) — Claude (Leo Manager) → Antigravity · Official prop calls filtered by game; lean calls capped at 5 a game
 Lynold, 9:09am, with a screenshot of /nba/tools/player-props/ listing 96 last names: "The player props section cannot look like this. Make the display be filtered by game just like we do for every other page."
 - nba/tools/player-props/index.html (renderHeroAndLeaderboard): the Official Prop Calls box now has game tabs ("WSH at BOS · 7:00 PM (5)" ... "All games (69)"), opens on the next game to tip, and the headline reads "WSH at BOS: 5 Official Calls" instead of a list of names. Chips, live tracker and Share Board use the selected game. Lean calls with no model_p show "(gap -1.9)" instead of "(50%, )".

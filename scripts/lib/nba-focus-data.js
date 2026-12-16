@@ -515,7 +515,7 @@ function getH2hProfile(g) {
 }
 
 // 5. Player Props (3 to 5 leans, leading with step-up players, labeled "not graded")
-function getPropLeans(g, stepUps) {
+function getPropLeans(g, stepUps, limit) {
   const stepUpSet = new Set();
   for (const side of ["away", "home"]) {
     for (const o of (stepUps[side] && stepUps[side].outs) || []) {
@@ -563,7 +563,7 @@ function getPropLeans(g, stepUps) {
       if (best) cands.push(best);
     }
     cands.sort((a, b) => (b.isStepUp - a.isStepUp) || (b.score - a.score));
-    const top = cands.slice(0, 5);
+    const top = cands.slice(0, limit || 5); // limit: build-nba-prop-picks asks for every candidate to fill the best 5 official calls
     if (top.length) {
       return { hasLines: true, items: top };
     }
