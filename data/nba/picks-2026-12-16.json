@@ -1,9 +1,9 @@
 {
  "date": "2026-12-16",
  "early": true,
- "generated_at": "2026-12-16T19:43:49.715Z",
+ "generated_at": "2026-12-16T21:41:35.512Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-16T19:43:43Z",
+ "injuries_as_of": "2026-12-16T21:41:28Z",
  "data_through": "2026-12-15",
  "games_rated": 383,
  "lean_edge_pts": 4,
@@ -29,8 +29,8 @@
     "home_ml": -543,
     "away_ml": 409,
     "total": 217.5,
-    "home_spread_odds": -115,
-    "away_spread_odds": -105,
+    "home_spread_odds": -111,
+    "away_spread_odds": -108,
     "p_home": 0.8112637112657659,
     "open_market": {
      "home_spread": -11.5,
@@ -501,7 +501,7 @@
     "home_spread": -3.5,
     "home_ml": -160,
     "away_ml": 135,
-    "total": 211.5,
+    "total": 210.5,
     "home_spread_odds": -109,
     "away_spread_odds": -111,
     "p_home": 0.5911949685534592,
@@ -1009,7 +1009,7 @@
     "home_spread": -5.5,
     "home_ml": -202,
     "away_ml": 168,
-    "total": 215.5,
+    "total": 214.5,
     "home_spread_odds": -107,
     "away_spread_odds": -113,
     "p_home": 0.6419085562511857,
@@ -1124,7 +1124,7 @@
        "ppg": 14.2,
        "rpg": 2.5,
        "apg": 3,
-       "status": "probable"
+       "status": "questionable"
       },
       {
        "name": "John Collins",
@@ -1170,7 +1170,7 @@
       {
        "name": "Isaiah Joe",
        "status": "day-to-day",
-       "official_status": "probable",
+       "official_status": "questionable",
        "detail": "Illness",
        "source": "official_nba"
       },
@@ -1409,7 +1409,7 @@
        "value": 8,
        "weight": 0.37,
        "status": "day-to-day",
-       "official_status": "probable",
+       "official_status": "questionable",
        "detail": "Illness"
       },
       {
@@ -1809,7 +1809,7 @@
        "ppg": 29.4,
        "rpg": 3.4,
        "apg": 3.8,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Draymond Green",
@@ -1867,8 +1867,8 @@
       },
       {
        "name": "Stephen Curry",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Elbow Inflammation / Soreness",
        "source": "official_nba"
       },
@@ -1897,10 +1897,10 @@
     }
    },
    "leo": {
-    "home_margin": 2.7,
-    "home_spread": -3,
-    "p_home": 0.576,
-    "p_away": 0.424,
+    "home_margin": 5.8,
+    "home_spread": -5.5,
+    "p_home": 0.663,
+    "p_away": 0.337,
     "rating": {
      "home": 0.7,
      "away": -0.1,
@@ -1953,9 +1953,9 @@
        "id": "3975",
        "mpg": 27.6,
        "value": 18.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Elbow Inflammation / Soreness"
       },
       {
@@ -1972,17 +1972,17 @@
     },
     "lost": {
      "home": 9.9,
-     "away": 6.9
+     "away": 18.4
     },
-    "edge_pts": -1.8,
+    "edge_pts": 1.3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 0.6,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.6,
-     "active_lineup": 0.6,
+     "missing_players": 1.7,
+     "active_lineup": 1.4,
      "workload": 0,
      "jet_lag": 0.6,
      "rebounding": 0,
@@ -1992,39 +1992,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2.7,
-      "p_home": 0.576
+      "home_margin": 5.8,
+      "p_home": 0.663
      },
      "elo": {
-      "home_margin": 0,
-      "p_home": 0.499
+      "home_margin": 2.2,
+      "p_home": 0.565
      },
      "eff": {
-      "home_margin": 0.3,
-      "p_home": 0.51
+      "home_margin": 2.6,
+      "p_home": 0.576
      },
      "ensemble": {
-      "home_margin": 1,
-      "p_home": 0.529
+      "home_margin": 3.6,
+      "p_home": 0.601
      },
      "scoring": {
-      "home_margin": 3.8,
-      "p_home": 0.608,
+      "home_margin": 7.3,
+      "p_home": 0.7,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 227,
-     "home": 115,
-     "away": 112,
+     "total": 225,
+     "home": 116,
+     "away": 110,
      "pace": 101.2,
-     "home_ortg": 114.1,
-     "away_ortg": 110.4,
-     "scoring_home": 115.5,
-     "scoring_away": 111.7,
-     "scoring_margin": 3.8,
-     "scoring_p_home": 0.608,
+     "home_ortg": 114.9,
+     "away_ortg": 107.7,
+     "scoring_home": 116.3,
+     "scoring_away": 109,
+     "scoring_margin": 7.3,
+     "scoring_p_home": 0.7,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -2032,11 +2032,11 @@
        "opp_def": 0.1,
        "home_court": 1.5,
        "four_factors": 0.1,
-       "injuries": -0.2,
+       "injuries": 0.5,
        "active_lineup": 4.1,
        "fatigue_travel": 0.1,
-       "ortg": 114.1,
-       "pts": 115.5,
+       "ortg": 114.9,
+       "pts": 116.3,
        "off_rtg_raw": 113.4,
        "opp_def_raw": 113.6,
        "efg_pct": 54.3,
@@ -2050,11 +2050,11 @@
        "opp_def": -0.2,
        "home_court": 0,
        "four_factors": -0.5,
-       "injuries": 0.2,
-       "active_lineup": 3,
+       "injuries": -0.9,
+       "active_lineup": 1.4,
        "fatigue_travel": -0.5,
-       "ortg": 110.4,
-       "pts": 111.7,
+       "ortg": 107.7,
+       "pts": 109,
        "off_rtg_raw": 113.4,
        "opp_def_raw": 113.2,
        "efg_pct": 53.9,
@@ -2091,7 +2091,7 @@
     "home_spread": -2.5,
     "home_ml": -142,
     "away_ml": 120,
-    "total": 219.5,
+    "total": 220.5,
     "home_spread_odds": -113,
     "away_spread_odds": -107,
     "p_home": 0.5634920634920635,
@@ -2582,12 +2582,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 4.5,
-    "home_ml": 154,
-    "away_ml": -184,
+    "home_ml": 159,
+    "away_ml": -191,
     "total": 224.5,
-    "home_spread_odds": -110,
-    "away_spread_odds": -110,
-    "p_home": 0.3779812606473595,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.3703750843207881,
     "open_market": {
      "home_spread": 3.5,
      "home_ml": 136,
@@ -3099,13 +3099,13 @@
    "venue": "Scotiabank Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -3.5,
-    "home_ml": -160,
-    "away_ml": 135,
+    "home_spread": -4.5,
+    "home_ml": -166,
+    "away_ml": 139,
     "total": 217.5,
-    "home_spread_odds": -113,
-    "away_spread_odds": -107,
-    "p_home": 0.5911949685534592,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.5986359658387905,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 104,
@@ -3574,7 +3574,7 @@
      "home": 11.3,
      "away": 32.6
     },
-    "edge_pts": -0.6,
+    "edge_pts": -1.6,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -4206,12 +4206,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 1.5,
-    "home_ml": 105,
-    "away_ml": -125,
+    "home_ml": -102,
+    "away_ml": -116,
     "total": 227.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.4675324675324675,
+    "home_spread_odds": -111,
+    "away_spread_odds": -108,
+    "p_home": 0.4846032025338729,
     "open_market": {
      "home_spread": 2.5,
      "home_ml": 117,
@@ -5213,12 +5213,12 @@
    "venue": "Paycom Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -13.5,
+    "home_spread": -14.5,
     "home_ml": -700,
     "away_ml": 503,
-    "total": 225.5,
-    "home_spread_odds": -114,
-    "away_spread_odds": -106,
+    "total": 224.5,
+    "home_spread_odds": -104,
+    "away_spread_odds": -116,
     "p_home": 0.8406691894045012,
     "open_market": {
      "home_spread": -14.5,
@@ -5540,7 +5540,7 @@
    },
    "leo": {
     "home_margin": 13.9,
-    "home_spread": -13.5,
+    "home_spread": -14,
     "p_home": 0.843,
     "p_away": 0.157,
     "rating": {
@@ -5616,7 +5616,7 @@
      "home": 13,
      "away": 0
     },
-    "edge_pts": 0.4,
+    "edge_pts": -0.6,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -5734,8 +5734,8 @@
     "home_ml": -920,
     "away_ml": 620,
     "total": 229.5,
-    "home_spread_odds": -104,
-    "away_spread_odds": -116,
+    "home_spread_odds": -109,
+    "away_spread_odds": -111,
     "p_home": 0.8665620094191522,
     "open_market": {
      "home_spread": -14.5,
