@@ -331,6 +331,29 @@
     document.body.removeChild(a);
   }
 
+  function dataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(",");
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/png";
+    const bin = atob(parts[1]);
+    const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return new Blob([buf], { type: mime });
+  }
+
+  function copyPngToClipboard(t) {
+    if (!navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof window.ClipboardItem !== "function") {
+      return Promise.resolve(false);
+    }
+    try {
+      const blob = dataUrlToBlob(drawPngDataUrl(t));
+      return navigator.clipboard.write([new window.ClipboardItem({ "image/png": blob })])
+        .then(() => true)
+        .catch(() => false);
+    } catch (_) {
+      return Promise.resolve(false);
+    }
+  }
+
   function tweetText(t) {
     const decided = (t.w || 0) + (t.l || 0);
     const wr = decided ? ((100 * t.w) / decided).toFixed(1) : "0.0";
@@ -347,5 +370,5 @@
     return lines.join("\n");
   }
 
-  window.LeoTrendCard = { computeScore, renderHtml, drawPngDataUrl, downloadPng, tweetText };
+  window.LeoTrendCard = { computeScore, renderHtml, drawPngDataUrl, downloadPng, copyPngToClipboard, tweetText };
 })();

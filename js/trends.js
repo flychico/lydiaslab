@@ -413,10 +413,23 @@
       try { navigator.clipboard.writeText(url).then(done, done); } catch (_) { done(); }
       track("trend_share", { how: "copy", sport: SPORT });
     };
-    const doX = () => {
+    const doX = (btn) => {
       if (!lastCardPayload) return;
       const text = window.LeoTrendCard ? window.LeoTrendCard.tweetText(lastCardPayload) : (describe() + ": Past results, not predictions.");
+      const copyPromise = window.LeoTrendCard && window.LeoTrendCard.copyPngToClipboard
+        ? window.LeoTrendCard.copyPngToClipboard(lastCardPayload)
+        : Promise.resolve(false);
       window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
+      copyPromise.then((copied) => {
+        if (!copied && window.LeoTrendCard) window.LeoTrendCard.downloadPng(lastCardPayload);
+        if (btn) {
+          const old = btn.dataset.origLabel || btn.textContent;
+          btn.dataset.origLabel = old;
+          btn.textContent = copied ? "Card copied — paste (Ctrl/Cmd+V) in X" : "PNG saved — attach in X";
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => { btn.textContent = old; }, 4500);
+        }
+      });
       track("trend_share", { how: "x", sport: SPORT });
     };
     const doPng = () => {
@@ -425,10 +438,10 @@
       track("trend_share", { how: "png", sport: SPORT });
     };
     if ($("#tr-copy")) $("#tr-copy").addEventListener("click", () => doCopy($("#tr-copy")));
-    if ($("#tr-x")) $("#tr-x").addEventListener("click", doX);
+    if ($("#tr-x")) $("#tr-x").addEventListener("click", () => doX($("#tr-x")));
     if ($("#tr-png")) $("#tr-png").addEventListener("click", doPng);
     if ($("#tr-card-png")) $("#tr-card-png").addEventListener("click", doPng);
-    if ($("#tr-card-x")) $("#tr-card-x").addEventListener("click", doX);
+    if ($("#tr-card-x")) $("#tr-card-x").addEventListener("click", () => doX($("#tr-card-x")));
     if ($("#tr-card-copy")) $("#tr-card-copy").addEventListener("click", () => doCopy($("#tr-card-copy")));
   }
   let timer = null;
