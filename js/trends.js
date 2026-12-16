@@ -413,12 +413,52 @@
       try { navigator.clipboard.writeText(url).then(done, done); } catch (_) { done(); }
       track("trend_share", { how: "copy", sport: SPORT });
     };
-    const doX = (btn) => {
+    const openTrendShareModal = (dataUrl, text) => {
+      const old = document.getElementById("tr-share-modal");
+      if (old) old.remove();
+      const wrap = document.createElement("div");
+      wrap.id = "tr-share-modal";
+      wrap.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.74);display:flex;align-items:center;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+      wrap.innerHTML =
+        `<div style="background:#FDFBF7;border:1px solid #DFD6C5;border-top:4px solid #C9A84C;border-radius:16px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35)">` +
+          `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">` +
+            `<div style="font-weight:800;font-size:1rem;color:#1A2535">Share Leo Trend Card on X</div>` +
+            `<button type="button" id="tr-sm-close" style="border:1px solid #DCD3C3;background:#F3EEE4;color:#1A2535;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">Close &times;</button>` +
+          `</div>` +
+          `<div id="tr-sm-status" style="margin-bottom:10px;padding:8px 12px;border-radius:9px;background:#DDF1E5;border:1px solid #A7D7BA;color:#235C3B;font-size:.82rem;font-weight:700">Copying card image to clipboard&hellip;</div>` +
+          `<div style="background:#1A2535;border-radius:12px;padding:8px;text-align:center;margin-bottom:12px">` +
+            `<img src="${dataUrl}" alt="Leo Trend card" style="max-width:100%;max-height:54vh;height:auto;border-radius:8px;display:block;margin:0 auto">` +
+          `</div>` +
+          `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">` +
+            `<button type="button" id="tr-sm-copy" style="border:1px solid #1A2535;background:#fff;color:#1A2535;border-radius:9px;padding:9px 14px;font-size:.84rem;font-weight:800;cursor:pointer">Copy Image Again</button>` +
+            `<button type="button" id="tr-sm-dl" style="border:1px solid #C9A84C;background:rgba(201,168,76,.16);color:#8A6816;border-radius:9px;padding:9px 14px;font-size:.84rem;font-weight:800;cursor:pointer">Download PNG</button>` +
+            `<a href="https://x.com/intent/post?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;border:0;background:#1A2535;color:#F5F0E8;border-radius:9px;padding:9px 16px;font-size:.84rem;font-weight:800;text-decoration:none">Open X (then press Ctrl/Cmd+V) &rarr;</a>` +
+          `</div>` +
+        `</div>`;
+      document.body.appendChild(wrap);
+      const st = wrap.querySelector("#tr-sm-status");
+      const runCopy = () => (window.LeoTrendCard && window.LeoTrendCard.copyPngToClipboard ? window.LeoTrendCard.copyPngToClipboard(lastCardPayload) : Promise.resolve(false)).then((ok) => {
+        if (!st) return;
+        if (ok) {
+          st.style.background = "#DDF1E5"; st.style.borderColor = "#A7D7BA"; st.style.color = "#235C3B";
+          st.textContent = "✓ Card image copied! Click 'Open X' below, then press Ctrl+V (or Cmd+V) to drop the image right into your post.";
+        } else {
+          st.style.background = "#F6EBD0"; st.style.borderColor = "#D4B86A"; st.style.color = "#8A6414";
+          st.textContent = "Browser blocked clipboard image copy — click 'Download PNG' and drag it into X.";
+        }
+      });
+      runCopy();
+      wrap.addEventListener("click", (e) => { if (e.target === wrap) wrap.remove(); });
+      wrap.querySelector("#tr-sm-close").addEventListener("click", () => wrap.remove());
+      wrap.querySelector("#tr-sm-copy").addEventListener("click", runCopy);
+      wrap.querySelector("#tr-sm-dl").addEventListener("click", () => window.LeoTrendCard && window.LeoTrendCard.downloadPng(lastCardPayload));
+    };
+    const doX = () => {
       if (!lastCardPayload) return;
       const text = window.LeoTrendCard ? window.LeoTrendCard.tweetText(lastCardPayload) : (describe() + ": Past results, not predictions.");
-      if (window.LeoTrendCard && window.LeoTrendCard.drawPngDataUrl && navigator.share && navigator.canShare && typeof File === "function") {
+      const dataUrl = window.LeoTrendCard && window.LeoTrendCard.drawPngDataUrl ? window.LeoTrendCard.drawPngDataUrl(lastCardPayload) : null;
+      if (dataUrl && navigator.share && navigator.canShare && typeof File === "function") {
         try {
-          const dataUrl = window.LeoTrendCard.drawPngDataUrl(lastCardPayload);
           const bin = atob(dataUrl.split(",")[1]);
           const buf = new Uint8Array(bin.length);
           for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
@@ -430,20 +470,11 @@
           }
         } catch (_) {}
       }
-      const copyPromise = window.LeoTrendCard && window.LeoTrendCard.copyPngToClipboard
-        ? window.LeoTrendCard.copyPngToClipboard(lastCardPayload)
-        : Promise.resolve(false);
-      window.open("https://x.com/intent/post?text=" + encodeURIComponent(text), "_blank", "noopener");
-      copyPromise.then((copied) => {
-        if (!copied && window.LeoTrendCard) window.LeoTrendCard.downloadPng(lastCardPayload);
-        if (btn) {
-          const old = btn.dataset.origLabel || btn.textContent;
-          btn.dataset.origLabel = old;
-          btn.textContent = copied ? "Image copied — paste in X" : "PNG saved — attach in X";
-          clearTimeout(btn._t);
-          btn._t = setTimeout(() => { btn.textContent = old; }, 4500);
-        }
-      });
+      if (dataUrl) {
+        openTrendShareModal(dataUrl, text);
+      } else {
+        window.open("https://x.com/intent/post?text=" + encodeURIComponent(text), "_blank", "noopener");
+      }
       track("trend_share", { how: "x", sport: SPORT });
     };
     const doPng = () => {

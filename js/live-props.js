@@ -1154,6 +1154,47 @@
     return [head, "", ...rows].join("\n");
   }
 
+  function openLpDesktopShareModal(dataUrl, text) {
+    const old = document.getElementById("lp-share-modal");
+    if (old) old.remove();
+    const wrap = document.createElement("div");
+    wrap.id = "lp-share-modal";
+    wrap.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.74);display:flex;align-items:center;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
+    wrap.innerHTML =
+      `<div style="background:#FDFBF7;border:1px solid #DFD6C5;border-top:4px solid #C9A84C;border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35)">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">` +
+          `<div style="font-weight:800;font-size:1rem;color:#1A2535">Share Live Leans Card on X</div>` +
+          `<button type="button" id="lp-sm-close" style="border:1px solid #DCD3C3;background:#F3EEE4;color:#1A2535;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">Close &times;</button>` +
+        `</div>` +
+        `<div id="lp-sm-status" style="margin-bottom:10px;padding:8px 12px;border-radius:9px;background:#DDF1E5;border:1px solid #A7D7BA;color:#235C3B;font-size:.82rem;font-weight:700">Copying card image to clipboard&hellip;</div>` +
+        `<div style="background:#F5F0E8;border:1px solid #E2D9CA;border-radius:12px;padding:8px;text-align:center;margin-bottom:12px">` +
+          `<img src="${dataUrl}" alt="Leo Live Leans card" style="max-width:100%;max-height:54vh;height:auto;border-radius:8px;display:block;margin:0 auto">` +
+        `</div>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end">` +
+          `<button type="button" id="lp-sm-copy" style="border:1px solid #1A2535;background:#fff;color:#1A2535;border-radius:9px;padding:9px 14px;font-size:.84rem;font-weight:800;cursor:pointer">Copy Image Again</button>` +
+          `<button type="button" id="lp-sm-dl" style="border:1px solid #C9A84C;background:rgba(201,168,76,.16);color:#8A6816;border-radius:9px;padding:9px 14px;font-size:.84rem;font-weight:800;cursor:pointer">Download PNG</button>` +
+          `<a id="lp-sm-x" href="https://x.com/intent/post?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;border:0;background:#1A2535;color:#F5F0E8;border-radius:9px;padding:9px 16px;font-size:.84rem;font-weight:800;text-decoration:none">Open X (then press Ctrl/Cmd+V) &rarr;</a>` +
+        `</div>` +
+      `</div>`;
+    document.body.appendChild(wrap);
+    const st = wrap.querySelector("#lp-sm-status");
+    const runCopy = () => lpCopyPng(dataUrl).then(ok => {
+      if (!st) return;
+      if (ok) {
+        st.style.background = "#DDF1E5"; st.style.borderColor = "#A7D7BA"; st.style.color = "#235C3B";
+        st.textContent = "✓ Card image copied! Click 'Open X' below, then press Ctrl+V (or Cmd+V) to drop the image right into your post.";
+      } else {
+        st.style.background = "#F6EBD0"; st.style.borderColor = "#D4B86A"; st.style.color = "#8A6414";
+        st.textContent = "Browser blocked clipboard image copy — click 'Download PNG' and drag it into X.";
+      }
+    });
+    runCopy();
+    wrap.addEventListener("click", e => { if (e.target === wrap) wrap.remove(); });
+    wrap.querySelector("#lp-sm-close").addEventListener("click", () => wrap.remove());
+    wrap.querySelector("#lp-sm-copy").addEventListener("click", runCopy);
+    wrap.querySelector("#lp-sm-dl").addEventListener("click", () => lpDownloadPng(dataUrl));
+  }
+
   document.addEventListener("click", function (ev) {
     const btn = ev.target && ev.target.closest ? ev.target.closest("[data-lp-share]") : null;
     if (!btn) return;
@@ -1174,23 +1215,14 @@
     const blob = lpDataUrlToBlob(dataUrl);
     const file = typeof File === "function" ? new File([blob], "leo-live-leans.png", { type: "image/png" }) : null;
 
-    // On iPhone/Android Safari/Chrome: use native Share Sheet with the PNG image file attached (no URL!)
+    // On iPhone/Android: native Share Sheet attaches the actual PNG file straight into the X app
     if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator.share({ files: [file], text }).catch(() => {});
       return;
     }
 
-    // Desktop fallback: auto-copy PNG image to clipboard (or download) + open X with text only (no link)
-    const copyP = lpCopyPng(dataUrl);
-    window.open("https://x.com/intent/post?text=" + encodeURIComponent(text), "_blank", "noopener");
-    copyP.then(copied => {
-      if (!copied) lpDownloadPng(dataUrl);
-      const old = btn.dataset.origLabel || btn.textContent;
-      btn.dataset.origLabel = old;
-      btn.textContent = copied ? "Image copied — paste in X" : "PNG saved — attach in X";
-      clearTimeout(btn._t);
-      btn._t = setTimeout(() => { btn.textContent = old; }, 4500);
-    });
+    // On Desktop: show the actual card preview modal + auto-copy image to clipboard + Open X button
+    openLpDesktopShareModal(dataUrl, text);
   });
 
   window.LeoLiveProps = {
