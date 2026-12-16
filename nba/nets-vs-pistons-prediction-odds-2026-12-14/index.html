@@ -865,7 +865,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Isaiah Joe","market":"pra","side":"under","line":24.5},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Daniss Jenkins","market":"ast","side":"under","line":5.5},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Julius Randle","market":"ast","side":"over","line":3.5},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"John Collins","market":"pra","side":"under","line":21.5},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Kevin Huerter","market":"ast","side":"under","line":3.5}];
+  const leanCalls = [{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Isaiah Joe","market":"pra","side":"under","line":24.5,"price":-126},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Daniss Jenkins","market":"ast","side":"under","line":5.5,"price":-162},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Julius Randle","market":"ast","side":"over","line":3.5,"price":-137},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"John Collins","market":"pra","side":"under","line":21.5,"price":-107},{"game_id":"401910105","tip_utc":"2026-12-15T00:00:00.000Z","player":"Kevin Huerter","market":"ast","side":"under","line":3.5,"price":-161}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

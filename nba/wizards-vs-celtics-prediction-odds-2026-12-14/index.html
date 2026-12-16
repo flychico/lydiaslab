@@ -850,7 +850,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Sam Hauser","market":"pts","side":"under","line":10.5},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Paul George","market":"pra","side":"under","line":34.5},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Alex Sarr","market":"pts","side":"over","line":7.5},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Kyshawn George","market":"pts","side":"over","line":14.5},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Payton Pritchard","market":"pra","side":"under","line":27.5}];
+  const leanCalls = [{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Sam Hauser","market":"pts","side":"under","line":10.5,"price":-121},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Paul George","market":"pra","side":"under","line":34.5,"price":-114},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Alex Sarr","market":"pts","side":"over","line":7.5,"price":-118},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Kyshawn George","market":"pts","side":"over","line":14.5,"price":-122},{"game_id":"401910107","tip_utc":"2026-12-15T00:30:00.000Z","player":"Payton Pritchard","market":"pra","side":"under","line":27.5,"price":-118}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

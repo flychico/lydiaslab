@@ -813,7 +813,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Isaac Okoro","market":"pra","side":"under","line":13.5},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Nic Claxton","market":"pra","side":"over","line":12.5},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Jalen Smith","market":"ast","side":"over","line":1.5},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Reed Sheppard","market":"pra","side":"over","line":12.5}];
+  const leanCalls = [{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Isaac Okoro","market":"pra","side":"under","line":13.5,"price":-123},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Nic Claxton","market":"pra","side":"over","line":12.5,"price":-128},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5,"price":104},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Jalen Smith","market":"ast","side":"over","line":1.5,"price":-144},{"game_id":"401910101","tip_utc":"2026-12-13T23:00:00.000Z","player":"Reed Sheppard","market":"pra","side":"over","line":12.5,"price":-124}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
