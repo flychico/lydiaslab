@@ -858,7 +858,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Kelly Oubre Jr.","market":"ast","side":"under","line":1.5},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Isaiah Joe","market":"pra","side":"under","line":24.5},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Aaron Nesmith","market":"ast","side":"over","line":1.5},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Ivica Zubac","market":"reb","side":"under","line":11.5},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Kevin Huerter","market":"pts","side":"over","line":9.5}];
+  const leanCalls = [{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Kelly Oubre Jr.","market":"ast","side":"under","line":1.5,"price":-195},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Isaiah Joe","market":"pra","side":"under","line":24.5,"price":-122},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Aaron Nesmith","market":"ast","side":"over","line":1.5,"price":-175},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Ivica Zubac","market":"reb","side":"under","line":11.5,"price":-139},{"game_id":"401910100","tip_utc":"2026-12-13T22:00:00.000Z","player":"Kevin Huerter","market":"pts","side":"over","line":9.5,"price":-128}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

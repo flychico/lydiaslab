@@ -805,7 +805,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Herbert Jones","market":"ast","side":"over","line":1.5},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Jordan Poole","market":"pts","side":"over","line":10.5},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Deni Avdija","market":"ast","side":"over","line":5.5},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Toumani Camara","market":"ast","side":"over","line":1.5},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Saddiq Bey","market":"reb","side":"over","line":4.5}];
+  const leanCalls = [{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Herbert Jones","market":"ast","side":"over","line":1.5,"price":-178},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Jordan Poole","market":"pts","side":"over","line":10.5,"price":-101},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Deni Avdija","market":"ast","side":"over","line":5.5,"price":-133},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Toumani Camara","market":"ast","side":"over","line":1.5,"price":-119},{"game_id":"401910058","tip_utc":"2026-11-29T23:00:00.000Z","player":"Saddiq Bey","market":"reb","side":"over","line":4.5,"price":-114}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

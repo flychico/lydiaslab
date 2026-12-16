@@ -774,7 +774,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Cedric Coward","market":"pra","side":"under","line":27.5},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Cam Spencer","market":"pts","side":"over","line":11.5},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Ziaire Williams","market":"pts","side":"over","line":5.5},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Quentin Grimes","market":"pra","side":"over","line":13.5},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Jake LaRavia","market":"pra","side":"over","line":11.5}];
+  const leanCalls = [{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Cedric Coward","market":"pra","side":"under","line":27.5,"price":-119},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Cam Spencer","market":"pts","side":"over","line":11.5,"price":-121},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Ziaire Williams","market":"pts","side":"over","line":5.5,"price":-120},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Quentin Grimes","market":"pra","side":"over","line":13.5,"price":-118},{"game_id":"401910051","tip_utc":"2026-11-29T21:00:00.000Z","player":"Jake LaRavia","market":"pra","side":"over","line":11.5,"price":-127}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

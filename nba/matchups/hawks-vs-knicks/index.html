@@ -794,7 +794,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Luguentz Dort","market":"reb","side":"over","line":2.5},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Mikal Bridges","market":"reb","side":"over","line":3.5},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Onyeka Okongwu","market":"ast","side":"under","line":2.5},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"OG Anunoby","market":"pts","side":"over","line":13.5},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Aaron Wiggins","market":"ast","side":"over","line":1.5}];
+  const leanCalls = [{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Luguentz Dort","market":"reb","side":"over","line":2.5,"price":-147},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Mikal Bridges","market":"reb","side":"over","line":3.5,"price":-102},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Onyeka Okongwu","market":"ast","side":"under","line":2.5,"price":-159},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"OG Anunoby","market":"pts","side":"over","line":13.5,"price":-119},{"game_id":"401910056","tip_utc":"2026-11-29T23:00:00.000Z","player":"Aaron Wiggins","market":"ast","side":"over","line":1.5,"price":-163}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

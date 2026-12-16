@@ -778,7 +778,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Jakob Poeltl","market":"reb","side":"under","line":8.5},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Ja'Kobe Walter","market":"pts","side":"under","line":12.5},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Jamal Shead","market":"ast","side":"over","line":5.5},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Scottie Barnes","market":"pra","side":"under","line":37.5},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"DeMar DeRozan","market":"ast","side":"over","line":1.5}];
+  const leanCalls = [{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Jakob Poeltl","market":"reb","side":"under","line":8.5,"price":-130},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Ja'Kobe Walter","market":"pts","side":"under","line":12.5,"price":-122},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Jamal Shead","market":"ast","side":"over","line":5.5,"price":-102},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"Scottie Barnes","market":"pra","side":"under","line":37.5,"price":-113},{"game_id":"401910057","tip_utc":"2026-11-29T23:00:00.000Z","player":"DeMar DeRozan","market":"ast","side":"over","line":1.5,"price":-159}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

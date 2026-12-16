@@ -736,7 +736,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Grayson Allen","market":"pra","side":"over","line":15.5},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Moussa Diabate","market":"pts","side":"over","line":6.5},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Coby White","market":"reb","side":"under","line":3.5},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Neemias Queta","market":"pts","side":"over","line":8.5}];
+  const leanCalls = [{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5,"price":-128},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Grayson Allen","market":"pra","side":"over","line":15.5,"price":-126},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Moussa Diabate","market":"pts","side":"over","line":6.5,"price":-109},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Coby White","market":"reb","side":"under","line":3.5,"price":-152},{"game_id":"401910078","tip_utc":"2026-12-03T00:30:00.000Z","player":"Neemias Queta","market":"pts","side":"over","line":8.5,"price":-119}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

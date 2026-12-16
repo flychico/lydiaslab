@@ -803,7 +803,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Victor Wembanyama","market":"ast","side":"under","line":3.5},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Neemias Queta","market":"pts","side":"over","line":8.5},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Jayson Tatum","market":"ast","side":"under","line":6.5},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Baylor Scheierman","market":"reb","side":"over","line":2.5},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Payton Pritchard","market":"reb","side":"under","line":3.5}];
+  const leanCalls = [{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Victor Wembanyama","market":"ast","side":"under","line":3.5,"price":-158},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Neemias Queta","market":"pts","side":"over","line":8.5,"price":-124},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Jayson Tatum","market":"ast","side":"under","line":6.5,"price":-140},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Baylor Scheierman","market":"reb","side":"over","line":2.5,"price":-150},{"game_id":"401909456","tip_utc":"2026-12-12T01:00:00.000Z","player":"Payton Pritchard","market":"reb","side":"under","line":3.5,"price":-159}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -840,7 +840,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Austin Reaves","market":"ast","side":"under","line":6.5},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Quentin Grimes","market":"pra","side":"under","line":25.5},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Saddiq Bey","market":"ast","side":"over","line":1.5},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Derik Queen","market":"ast","side":"over","line":1.5},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Michael Porter Jr.","market":"ast","side":"under","line":2.5}];
+  const leanCalls = [{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Austin Reaves","market":"ast","side":"under","line":6.5,"price":-144},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Quentin Grimes","market":"pra","side":"under","line":25.5,"price":-122},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Saddiq Bey","market":"ast","side":"over","line":1.5,"price":-124},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Derik Queen","market":"ast","side":"over","line":1.5,"price":-167},{"game_id":"401910114","tip_utc":"2026-12-15T03:00:00.000Z","player":"Michael Porter Jr.","market":"ast","side":"under","line":2.5,"price":-184}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -767,7 +767,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Anfernee Simons","market":"ast","side":"under","line":2.5},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Kentavious Caldwell-Pope","market":"pra","side":"under","line":14.5},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Tyrese Maxey","market":"ast","side":"over","line":5.5},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"VJ Edgecombe","market":"ast","side":"over","line":4.5},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5}];
+  const leanCalls = [{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Anfernee Simons","market":"ast","side":"under","line":2.5,"price":-164},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Kentavious Caldwell-Pope","market":"pra","side":"under","line":14.5,"price":-122},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Tyrese Maxey","market":"ast","side":"over","line":5.5,"price":-136},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"VJ Edgecombe","market":"ast","side":"over","line":4.5,"price":-158},{"game_id":"401910050","tip_utc":"2026-11-29T01:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5,"price":-130}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -799,7 +799,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Matas Buzelis","market":"reb","side":"under","line":5.5},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Isaac Okoro","market":"pts","side":"under","line":9.5},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Nic Claxton","market":"pts","side":"over","line":7.5},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Landry Shamet","market":"reb","side":"under","line":2.5},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Miles McBride","market":"pts","side":"over","line":6.5}];
+  const leanCalls = [{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Matas Buzelis","market":"reb","side":"under","line":5.5,"price":-124},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Isaac Okoro","market":"pts","side":"under","line":9.5,"price":-128},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Nic Claxton","market":"pts","side":"over","line":7.5,"price":-112},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Landry Shamet","market":"reb","side":"under","line":2.5,"price":-127},{"game_id":"401910071","tip_utc":"2026-12-02T01:00:00.000Z","player":"Miles McBride","market":"pts","side":"over","line":6.5,"price":-123}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

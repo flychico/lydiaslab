@@ -767,7 +767,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Kenrich Williams","market":"reb","side":"under","line":5.5},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Jared McCain","market":"reb","side":"over","line":2.5},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Ryan Rollins","market":"pra","side":"under","line":25.5},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Nate Ament","market":"pts","side":"under","line":12.5},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Kel'el Ware","market":"pts","side":"under","line":13.5}];
+  const leanCalls = [{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Kenrich Williams","market":"reb","side":"under","line":5.5,"price":-140},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Jared McCain","market":"reb","side":"over","line":2.5,"price":-170},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Ryan Rollins","market":"pra","side":"under","line":25.5,"price":-111},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Nate Ament","market":"pts","side":"under","line":12.5,"price":-127},{"game_id":"401910049","tip_utc":"2026-11-29T01:00:00.000Z","player":"Kel'el Ware","market":"pts","side":"under","line":13.5,"price":-127}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -868,7 +868,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Terrence Shannon Jr.","market":"pra","side":"under","line":23.5},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Ayo Dosunmu","market":"ast","side":"under","line":4.5},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Jonathan Kuminga","market":"pts","side":"under","line":16.5},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Trey Lyles","market":"reb","side":"under","line":5.5},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Rudy Gobert","market":"ast","side":"under","line":2.5}];
+  const leanCalls = [{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Terrence Shannon Jr.","market":"pra","side":"under","line":23.5,"price":-121},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Ayo Dosunmu","market":"ast","side":"under","line":4.5,"price":-134},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Jonathan Kuminga","market":"pts","side":"under","line":16.5,"price":-127},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Trey Lyles","market":"reb","side":"under","line":5.5,"price":-153},{"game_id":"401937116","tip_utc":"2026-12-11T03:00:00.000Z","player":"Rudy Gobert","market":"ast","side":"under","line":2.5,"price":-177}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -824,7 +824,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Darryn Peterson","market":"pts","side":"under","line":18.5},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Ja Morant","market":"reb","side":"under","line":3.5},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Scoot Henderson","market":"pts","side":"under","line":13.5},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Toumani Camara","market":"pts","side":"over","line":11.5},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Ace Bailey","market":"reb","side":"under","line":5.5}];
+  const leanCalls = [{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Darryn Peterson","market":"pts","side":"under","line":18.5,"price":-125},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Ja Morant","market":"reb","side":"under","line":3.5,"price":-161},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Scoot Henderson","market":"pts","side":"under","line":13.5,"price":-115},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Toumani Camara","market":"pts","side":"over","line":11.5,"price":-115},{"game_id":"401910089","tip_utc":"2026-12-04T03:00:00.000Z","player":"Ace Bailey","market":"reb","side":"under","line":5.5,"price":-130}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

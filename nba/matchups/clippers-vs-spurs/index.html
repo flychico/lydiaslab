@@ -809,7 +809,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Luke Kornet","market":"pra","side":"under","line":16.5},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Victor Wembanyama","market":"pra","side":"over","line":46.5},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Max Strus","market":"reb","side":"over","line":3.5},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Devin Vassell","market":"reb","side":"over","line":3.5},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Darius Garland","market":"reb","side":"under","line":2.5}];
+  const leanCalls = [{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Luke Kornet","market":"pra","side":"under","line":16.5,"price":-127},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Victor Wembanyama","market":"pra","side":"over","line":46.5,"price":-111},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Max Strus","market":"reb","side":"over","line":3.5,"price":-146},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Devin Vassell","market":"reb","side":"over","line":3.5,"price":-148},{"game_id":"401910102","tip_utc":"2026-12-14T00:00:00.000Z","player":"Darius Garland","market":"reb","side":"under","line":2.5,"price":-146}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -868,7 +868,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Brice Sensabaugh","market":"pts","side":"over","line":10.5},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Darryn Peterson","market":"reb","side":"over","line":3.5},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Ayo Dosunmu","market":"pts","side":"over","line":16.5},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Jonathan Kuminga","market":"pra","side":"over","line":22.5},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Jusuf Nurkic","market":"pts","side":"over","line":6.5}];
+  const leanCalls = [{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Brice Sensabaugh","market":"pts","side":"over","line":10.5,"price":-124},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Darryn Peterson","market":"reb","side":"over","line":3.5,"price":-160},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Ayo Dosunmu","market":"pts","side":"over","line":16.5,"price":-126},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Jonathan Kuminga","market":"pra","side":"over","line":22.5,"price":-115},{"game_id":"401910113","tip_utc":"2026-12-15T02:00:00.000Z","player":"Jusuf Nurkic","market":"pts","side":"over","line":6.5,"price":-126}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

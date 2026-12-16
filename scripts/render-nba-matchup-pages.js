@@ -338,7 +338,26 @@ function nbaPropsForGame(g) {
     } catch (e) {}
     _nbaPropCache.set(g.date, arr);
   }
-  return _nbaPropCache.get(g.date).filter(c => String(c.game_id) === String(g.game_id));
+  return _nbaPropCache.get(g.date).filter(c => String(c.game_id) === String(g.game_id) && c.source !== "lean");
+}
+// Leans are Official Prop Calls from 2026-12-16 (Lynold, 2026-12-16 1:54am ET). They keep their own section on the page,
+// now showing the calls frozen in data/nba/prop-picks/<date>.json (source "lean") instead of the moving board.
+const LEANS_OFFICIAL_FROM = "2026-12-16";
+function leansOfficial(g) { return !!(g && g.date && g.date >= LEANS_OFFICIAL_FROM); }
+function officialLeanBundle(g, b) {
+  if (!leansOfficial(g) || !b) return b;
+  nbaPropsForGame(g);
+  const frozen = (_nbaPropCache.get(g.date) || []).filter(c => String(c.game_id) === String(g.game_id) && c.source === "lean");
+  if (!frozen.length) return b;
+  const LBL = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
+  const fmt = v => v == null ? null : (v > 0 ? "+" + v : String(v));
+  const items = frozen.map(c => ({
+    player: c.player, team: c.team, teamNick: URLS.nick(c.team), market: c.market, marketLabel: LBL[c.market] || String(c.market).toUpperCase(),
+    side: c.side === "under" ? "Under" : "Over", leo: c.proj, line: c.line, gap: c.gap, odds: fmt(c.price), isStepUp: !!c.step_up,
+    result: c.result || null, actual: c.actual,
+    note: c.step_up ? `Step up role with key teammate out; Leo ${c.proj} vs ${c.line} line.` : `Leo projects ${c.proj} ${LBL[c.market] || ""} against a ${c.line} line.`
+  }));
+  return { ...b, props: { hasLines: true, official: true, items } };
 }
 function nbaFadesForGame(g) {
   if (!g || !g.date || !g.game_id) return [];
@@ -569,6 +588,7 @@ function focusPropLeansSection(g, b) {
   const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const normN = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
   const hasTrackable = pr.items.slice(0, 5).some(p => p.line != null && p.market);
+  const OFF = !!pr.official;
   const cards = pr.items.slice(0, 5).map(p => {
     const title = p.line != null ? `${p.player} ${p.side} ${p.line} ${p.marketLabel}` : `${p.player} (${p.marketLabel})`;
     const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Posts Mon AM";
@@ -577,7 +597,7 @@ function focusPropLeansSection(g, b) {
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
-        <span class="vl-badge">LEAN · NOT GRADED</span>
+        <span class="vl-badge">${OFF ? "OFFICIAL CALL · GRADED" : "LEAN · NOT GRADED"}</span>
       </div>
       <h3 class="vl-title">${esc(title)}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>
@@ -591,19 +611,19 @@ function focusPropLeansSection(g, b) {
     </article>`;
   }).join("");
   return `
-  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, leans, not graded">
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "official calls" : "leans, not graded"}">
     <div class="vl-hdr">
       <div>
         <span class="vl-eye">LEO'S NUMBERS VS THE LINE · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</span>
-        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, leans, not graded</h2>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "official calls" : "leans, not graded"}</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">LEANS · NOT GRADED</span>
+        <span class="vl-pill">${OFF ? "OFFICIAL CALLS · GRADED" : "LEANS · NOT GRADED"}</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(NA)} vs ${esc(NH)} card on X">${xSvg}<span>Share Card</span></button>
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Not official calls:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>
+      ${OFF ? `<p class="vl-disc"><b>Official calls:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are Official Calls. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA prop record.</p>` : `<p class="vl-disc"><b>Not official calls:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>`}
       ${hasTrackable ? `<div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>` : ""}
       <div class="vl-grid">${cards}</div>
     </div>
@@ -921,7 +941,7 @@ function page(g, res, opts = {}) {
     + (!g.completed && SW.line(g) ? `<p class="gapread"><b>${esc(SW.line(g))}</b></p>` : "");   // HO-0097
   const FAQ = EX.faqItems(g, res);
   const lede = COPY.opening(g, { sched: SCHED, lostCoef: MODEL.coef && MODEL.coef.lost_d });
-  const FB = FOCUS.getGameFocusBundle(g);
+  const FB = officialLeanBundle(g, FOCUS.getGameFocusBundle(g));
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1203,7 +1223,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
 (function(){
   const propCalls = ${JSON.stringify(nbaPropsForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
   const fadeCalls = ${JSON.stringify(nbaFadesForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
-  const leanCalls = ${JSON.stringify(((FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line) }))).replace(/</g, "\\u003c")};
+  const leanCalls = ${JSON.stringify(((FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line), price: p.odds != null && Number.isFinite(Number(p.odds)) ? Number(p.odds) : null }))).replace(/</g, "\\u003c")};
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -1232,11 +1252,11 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, label: ${JSON.stringify(leansOfficial(g) ? "LIVE OFFICIAL CALLS TRACKER" : "LIVE LEANS TRACKER (NOT GRADED)")} });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true, hideUnits: true });
+        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"} });
       });
     });
   }

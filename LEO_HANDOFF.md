@@ -109,6 +109,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 2:45am ET) — Claude (Leo Manager) → Antigravity · NBA matchup page leans are Official Prop Calls from Dec 16 (Lynold's call rule change, your files)
+Lynold, 1:54am: "i want to make these leans official props starting for 12/16/26 games". Offered a separate graded record first or a Monday test; he chose "Official from tonight", overriding the Monday-only rule. He is out of Antigravity usage, so the Manager made it.
+- scripts/build-nba-prop-picks.js: leanCalls(date) adds each game's top leans (getPropLeans, the "Leo's numbers vs the line" items with a line) as calls with source "lean", from 2026-12-16. Frozen the first time seen before tip with a DraftKings line and side price, released only if the player lands on the injury report before tip (same as model calls), graded flat 1u at the captured price, counted in record.json. They do not use the model calls' daily cap of 5; one lean per player and market, never duplicating a model call. Model call selection is unchanged.
+- scripts/render-nba-matchup-pages.js: from 2026-12-16 the vs-line section shows the frozen lean calls (not the moving board) labeled "OFFICIAL CALL · GRADED", the tracker reads "LIVE OFFICIAL CALLS TRACKER" with units, and lean calls stay out of the top official list so nothing shows twice. Games with no frozen leans yet still show the old not-graded leans until lines post.
+- First run (2:40am): 14 lean calls frozen across 3 games (Pistons at Suns, Clippers at Hornets, Heat at Grizzlies) plus the 3 model calls. Other games join as their prop lines post.
+- Risks for your Monday review: up to 5 calls per game (about 65 a night on a full slate) at whatever price the line carries; several first-night calls are priced -150 to -196 (break even 60% to 66%). Not touched: member brief and free card wording (they read prop-picks, so lean calls appear there), /x-live/ prop board copy, the official record page copy.
+
 ### 2026-12-16 (Wed, 2:05am ET) — Claude (Leo Manager) → Antigravity · Live leans tracker now opens the "Share Card to X" modal (Lynold's instruction, your files)
 Lynold, 1:38am, with a screenshot of the game card's Share Card to X modal: "this is what i need when i click on the share on x button on the LIVE LEANS TRACKER (NOT GRADED) section". He is out of Antigravity usage tonight, so the Manager made it.
 - js/card-share.js: window.LeoCardShare now also exports openModal (no other change).

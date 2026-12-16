@@ -787,7 +787,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Luguentz Dort","market":"pts","side":"over","line":8.5},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Bobby Portis","market":"reb","side":"over","line":3.5},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Klay Thompson","market":"reb","side":"under","line":2.5},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Davion Mitchell","market":"pts","side":"over","line":13.5},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Andrew Wiggins","market":"pts","side":"over","line":8.5}];
+  const leanCalls = [{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Luguentz Dort","market":"pts","side":"over","line":8.5,"price":-127},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Bobby Portis","market":"reb","side":"over","line":3.5,"price":-147},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Klay Thompson","market":"reb","side":"under","line":2.5,"price":-189},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Davion Mitchell","market":"pts","side":"over","line":13.5,"price":-121},{"game_id":"401910070","tip_utc":"2026-12-02T00:30:00.000Z","player":"Andrew Wiggins","market":"pts","side":"over","line":8.5,"price":-108}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

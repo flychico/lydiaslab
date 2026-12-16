@@ -805,7 +805,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Josh Green","market":"reb","side":"under","line":2.5},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Darryn Peterson","market":"pra","side":"under","line":26.5},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Ace Bailey","market":"ast","side":"over","line":1.5},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Yaxel Lendeborg","market":"pts","side":"under","line":21.5},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"De'Anthony Melton","market":"reb","side":"under","line":4.5}];
+  const leanCalls = [{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Josh Green","market":"reb","side":"under","line":2.5,"price":-156},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Darryn Peterson","market":"pra","side":"under","line":26.5,"price":-123},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Ace Bailey","market":"ast","side":"over","line":1.5,"price":-167},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"Yaxel Lendeborg","market":"pts","side":"under","line":21.5,"price":-118},{"game_id":"401910075","tip_utc":"2026-12-02T03:00:00.000Z","player":"De'Anthony Melton","market":"reb","side":"under","line":4.5,"price":-165}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -791,7 +791,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Scottie Barnes","market":"ast","side":"under","line":5.5},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Reed Sheppard","market":"reb","side":"under","line":2.5},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Jamal Shead","market":"ast","side":"over","line":4.5},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Jakob Poeltl","market":"reb","side":"under","line":7.5},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Tari Eason","market":"reb","side":"under","line":5.5}];
+  const leanCalls = [{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Scottie Barnes","market":"ast","side":"under","line":5.5,"price":-152},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Reed Sheppard","market":"reb","side":"under","line":2.5,"price":-161},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Jamal Shead","market":"ast","side":"over","line":4.5,"price":-127},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Jakob Poeltl","market":"reb","side":"under","line":7.5,"price":-110},{"game_id":"401910072","tip_utc":"2026-12-02T01:30:00.000Z","player":"Tari Eason","market":"reb","side":"under","line":5.5,"price":-152}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

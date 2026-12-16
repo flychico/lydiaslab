@@ -166,6 +166,53 @@ function gradeCall(call, box) {
   return { ...call, actual, actual_minutes: +p.minutes, result, units };
 }
 
+
+// Leans become Official Prop Calls from 2026-12-16 (Lynold, Wed 2026-12-16 1:54am ET: "i want to make these leans
+// official props starting for 12/16/26 games"; he chose "Official from tonight" over a separate record or a test).
+// Each game's top leans (the "Leo's numbers vs the line" section, scripts/lib/nba-focus-data.js getPropLeans) are
+// added here as calls with source "lean", frozen the first time they are seen before tip with a line and a price,
+// graded like every other call (flat 1u at the captured price) and counted in record.json.
+const LEANS_OFFICIAL_FROM = "2026-12-16";
+function leanCalls(date, takenKeys) {
+  if (date < LEANS_OFFICIAL_FROM) return [];
+  let FOCUS;
+  try { FOCUS = require("./lib/nba-focus-data"); } catch (e) { return []; }
+  const slate = readJson(path.join(NBA, `picks-${date}.json`));
+  const propDoc = readJson(path.join(NBA, `props-${date}.json`)) || readJson(path.join(NBA, "props-today.json"));
+  if (!slate || !Array.isArray(slate.games) || !propDoc || propDoc.date !== date) return [];
+  const pid = new Map((propDoc.players || []).map(p => [`${p.game_id}|${String(p.player).toLowerCase()}`, p]));
+  const out = [];
+  for (const g of slate.games) {
+    const tip = Date.parse(g.tip_utc || g.start || "");
+    let b;
+    try { b = FOCUS.getPropLeans({ ...g, date }, FOCUS.getStepUps({ ...g, date })); } catch (e) { continue; }
+    if (!b || !b.hasLines) continue;
+    for (const it of b.items || []) {
+      if (it.line == null || !it.side || !it.market) continue;
+      const p = pid.get(`${g.game_id}|${String(it.player).toLowerCase()}`);
+      if (!p) continue;
+      const t = Date.parse(p.tip_utc) || tip;
+      if (Number.isFinite(t) && NOW >= t) continue;
+      if (CALLS.isInjuredStatus(p.status)) continue;
+      const mk = (p.markets || {})[it.market] || {};
+      const side = it.side.toLowerCase();
+      const price = num(side === "over" ? mk.over_odds : mk.under_odds);
+      if (price == null) continue;
+      const key = `${p.id}|${it.market}`;
+      if (takenKeys.has(key)) continue;
+      takenKeys.add(key);
+      out.push({
+        source: "lean", game_id: String(g.game_id), tip_utc: p.tip_utc || g.tip_utc || "", player_id: String(p.id),
+        player: p.player, team: p.team, opp: p.opp, home: !!p.home, market: it.market, side, line: num(mk.line),
+        proj: num(mk.proj), gap: r1(num(mk.proj) - num(mk.line)), price, step_up: !!it.isStepUp,
+        edge: null, minutes: p.minutes, games: p.games, close_line: num(mk.line), clv: 0,
+        locked_at: new Date(NOW).toISOString(), actual: null, actual_minutes: null, result: null, units: null
+      });
+    }
+  }
+  return out;
+}
+
 function build(date) {
   if (date < CALLS.OFFICIAL_FROM) return null;
   const file = path.join(OUT, `${date}.json`);
@@ -205,7 +252,7 @@ function build(date) {
     locked.push({ ...c, close_line: closeLine, clv });
   }
   const lockedPlayers = new Set(locked.map(c => String(c.player_id)));
-  const remainingSlots = Math.max(0, dailyCap - locked.length);
+  const remainingSlots = Math.max(0, dailyCap - locked.filter(c => c.source !== "lean").length);
 
   let fresh = [];
   if (remainingSlots > 0 && players.length) {
@@ -222,14 +269,16 @@ function build(date) {
     }));
   }
 
-  const calls = [...locked, ...fresh]
-    .sort((a, b) => (b.edge - a.edge) || String(a.player).localeCompare(String(b.player)))
+  const taken = new Set([...locked, ...fresh].map(c => `${c.player_id}|${c.market}`));
+  const leans = leanCalls(date, taken);
+  const calls = [...locked, ...fresh, ...leans]
+    .sort((a, b) => ((a.source === "lean") - (b.source === "lean")) || ((b.edge || 0) - (a.edge || 0)) || String(a.player).localeCompare(String(b.player)))
     .map(c => gradeCall(c, box));
 
   const doc = {
     date,
     built_at: new Date(NOW).toISOString(),
-    rule: CALLS.RULE_SUMMARY,
+    rule: CALLS.RULE_SUMMARY + (date >= LEANS_OFFICIAL_FROM ? "; plus each game's top matchup page leans as official calls from 2026-12-16 (source lean)" : ""),
     eligible_markets: allowedMarkets,
     calls
   };

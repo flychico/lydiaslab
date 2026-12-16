@@ -816,7 +816,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Daniss Jenkins","market":"ast","side":"under","line":6.5},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Kevin Huerter","market":"pra","side":"under","line":20.5},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Isaiah Joe","market":"pts","side":"under","line":15.5},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Franz Wagner","market":"pra","side":"under","line":37.5},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Tristan da Silva","market":"pts","side":"over","line":10.5}];
+  const leanCalls = [{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Daniss Jenkins","market":"ast","side":"under","line":6.5,"price":-126},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Kevin Huerter","market":"pra","side":"under","line":20.5,"price":-126},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Isaiah Joe","market":"pts","side":"under","line":15.5,"price":-117},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Franz Wagner","market":"pra","side":"under","line":37.5,"price":-119},{"game_id":"401910055","tip_utc":"2026-11-29T23:00:00.000Z","player":"Tristan da Silva","market":"pts","side":"over","line":10.5,"price":-121}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

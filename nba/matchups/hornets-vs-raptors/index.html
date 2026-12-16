@@ -844,7 +844,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Jakob Poeltl","market":"reb","side":"under","line":8.5},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Scottie Barnes","market":"ast","side":"over","line":5.5},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Jamal Shead","market":"pts","side":"over","line":7.5},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Moussa Diabate","market":"ast","side":"over","line":1.5},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Dennis Schroder","market":"ast","side":"over","line":2.5}];
+  const leanCalls = [{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Jakob Poeltl","market":"reb","side":"under","line":8.5,"price":-144},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Scottie Barnes","market":"ast","side":"over","line":5.5,"price":-123},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Jamal Shead","market":"pts","side":"over","line":7.5,"price":-107},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Moussa Diabate","market":"ast","side":"over","line":1.5,"price":-151},{"game_id":"401910104","tip_utc":"2026-12-15T00:00:00.000Z","player":"Dennis Schroder","market":"ast","side":"over","line":2.5,"price":-101}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

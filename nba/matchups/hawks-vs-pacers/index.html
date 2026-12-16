@@ -809,7 +809,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Luguentz Dort","market":"reb","side":"over","line":2.5},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Andrew Nembhard","market":"ast","side":"under","line":7.5},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Quenton Jackson","market":"reb","side":"over","line":2.5},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Kingston Flemings","market":"ast","side":"under","line":4.5},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Ivica Zubac","market":"ast","side":"under","line":2.5}];
+  const leanCalls = [{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Luguentz Dort","market":"reb","side":"over","line":2.5,"price":-167},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Andrew Nembhard","market":"ast","side":"under","line":7.5,"price":-117},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Quenton Jackson","market":"reb","side":"over","line":2.5,"price":-119},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Kingston Flemings","market":"ast","side":"under","line":4.5,"price":-165},{"game_id":"401910085","tip_utc":"2026-12-03T01:00:00.000Z","player":"Ivica Zubac","market":"ast","side":"under","line":2.5,"price":-171}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

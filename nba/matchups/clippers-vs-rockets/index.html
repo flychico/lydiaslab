@@ -795,7 +795,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Derrick Jones Jr.","market":"ast","side":"under","line":1.5},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Kris Dunn","market":"pra","side":"over","line":10.5},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Brandon Ingram","market":"reb","side":"under","line":5.5},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Tari Eason","market":"pts","side":"over","line":7.5},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Darius Garland","market":"reb","side":"under","line":2.5}];
+  const leanCalls = [{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Derrick Jones Jr.","market":"ast","side":"under","line":1.5,"price":-222},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Kris Dunn","market":"pra","side":"over","line":10.5,"price":-130},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Brandon Ingram","market":"reb","side":"under","line":5.5,"price":-138},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Tari Eason","market":"pts","side":"over","line":7.5,"price":-122},{"game_id":"401937117","tip_utc":"2026-12-11T03:30:00.000Z","player":"Darius Garland","market":"reb","side":"under","line":2.5,"price":-182}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

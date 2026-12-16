@@ -829,7 +829,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Nic Claxton","market":"reb","side":"under","line":5.5},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Norman Powell","market":"ast","side":"over","line":1.5},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Andrew Wiggins","market":"pts","side":"over","line":7.5},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Matas Buzelis","market":"reb","side":"under","line":5.5},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Ryan Conwell","market":"pts","side":"over","line":7.5}];
+  const leanCalls = [{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Nic Claxton","market":"reb","side":"under","line":5.5,"price":-144},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Norman Powell","market":"ast","side":"over","line":1.5,"price":-180},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Andrew Wiggins","market":"pts","side":"over","line":7.5,"price":-108},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Matas Buzelis","market":"reb","side":"under","line":5.5,"price":-142},{"game_id":"401910108","tip_utc":"2026-12-15T01:00:00.000Z","player":"Ryan Conwell","market":"pts","side":"over","line":7.5,"price":-127}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

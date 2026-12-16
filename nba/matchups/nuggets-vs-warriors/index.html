@@ -794,7 +794,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Yaxel Lendeborg","market":"reb","side":"under","line":7.5},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Gui Santos","market":"reb","side":"under","line":4.5},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"De'Anthony Melton","market":"pra","side":"over","line":14.5},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Draymond Green","market":"ast","side":"under","line":6.5},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Stephen Curry","market":"ast","side":"under","line":4.5}];
+  const leanCalls = [{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Yaxel Lendeborg","market":"reb","side":"under","line":7.5,"price":-127},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Gui Santos","market":"reb","side":"under","line":4.5,"price":-152},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"De'Anthony Melton","market":"pra","side":"over","line":14.5,"price":-104},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Draymond Green","market":"ast","side":"under","line":6.5,"price":-132},{"game_id":"401937114","tip_utc":"2026-12-11T03:00:00.000Z","player":"Stephen Curry","market":"ast","side":"under","line":4.5,"price":-125}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

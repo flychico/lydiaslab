@@ -828,7 +828,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Ayo Dosunmu","market":"ast","side":"under","line":4.5},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Trey Lyles","market":"pts","side":"over","line":6.5},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Scoot Henderson","market":"pts","side":"under","line":13.5},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Ja Morant","market":"ast","side":"over","line":5.5},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Sidy Cissoko","market":"pra","side":"under","line":14.5}];
+  const leanCalls = [{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Ayo Dosunmu","market":"ast","side":"under","line":4.5,"price":-150},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Trey Lyles","market":"pts","side":"over","line":6.5,"price":-123},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Scoot Henderson","market":"pts","side":"under","line":13.5,"price":-127},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Ja Morant","market":"ast","side":"over","line":5.5,"price":-154},{"game_id":"401910074","tip_utc":"2026-12-02T04:00:00.000Z","player":"Sidy Cissoko","market":"pra","side":"under","line":14.5,"price":-122}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

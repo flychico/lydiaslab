@@ -763,7 +763,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Franz Wagner","market":"reb","side":"under","line":6.5},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Desmond Bane","market":"ast","side":"under","line":3.5},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"P.J. Washington","market":"reb","side":"over","line":4.5},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Anthony Black","market":"ast","side":"over","line":3.5},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Goga Bitadze","market":"reb","side":"under","line":6.5}];
+  const leanCalls = [{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Franz Wagner","market":"reb","side":"under","line":6.5,"price":-154},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Desmond Bane","market":"ast","side":"under","line":3.5,"price":-145},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"P.J. Washington","market":"reb","side":"over","line":4.5,"price":-154},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Anthony Black","market":"ast","side":"over","line":3.5,"price":-119},{"game_id":"401910079","tip_utc":"2026-12-03T01:00:00.000Z","player":"Goga Bitadze","market":"reb","side":"under","line":6.5,"price":-133}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

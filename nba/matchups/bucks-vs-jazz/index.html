@@ -795,7 +795,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Ryan Rollins","market":"ast","side":"under","line":5.5},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Kel'el Ware","market":"reb","side":"under","line":10.5},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Ace Bailey","market":"ast","side":"over","line":1.5},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Darryn Peterson","market":"pra","side":"under","line":27.5},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Brayden Burries","market":"ast","side":"over","line":1.5}];
+  const leanCalls = [{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Ryan Rollins","market":"ast","side":"under","line":5.5,"price":-142},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Kel'el Ware","market":"reb","side":"under","line":10.5,"price":-135},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Ace Bailey","market":"ast","side":"over","line":1.5,"price":-152},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Darryn Peterson","market":"pra","side":"under","line":27.5,"price":-109},{"game_id":"401937097","tip_utc":"2026-12-06T22:00:00.000Z","player":"Brayden Burries","market":"ast","side":"over","line":1.5,"price":-183}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

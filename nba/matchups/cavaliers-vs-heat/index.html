@@ -848,7 +848,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Donovan Mitchell","market":"ast","side":"over","line":4.5},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"James Harden","market":"pra","side":"over","line":29.5},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Evan Mobley","market":"pra","side":"over","line":22.5},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Andrew Wiggins","market":"pts","side":"over","line":7.5},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Jaylon Tyson","market":"ast","side":"over","line":1.5}];
+  const leanCalls = [{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Donovan Mitchell","market":"ast","side":"over","line":4.5,"price":-158},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"James Harden","market":"pra","side":"over","line":29.5,"price":-118},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Evan Mobley","market":"pra","side":"over","line":22.5,"price":-123},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Andrew Wiggins","market":"pts","side":"over","line":7.5,"price":-131},{"game_id":"401937111","tip_utc":"2026-12-11T00:30:00.000Z","player":"Jaylon Tyson","market":"ast","side":"over","line":1.5,"price":-180}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

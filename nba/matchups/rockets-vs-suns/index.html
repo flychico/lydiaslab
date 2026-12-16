@@ -776,7 +776,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Khaman Maluach","market":"pts","side":"under","line":8.5},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Collin Gillespie","market":"pra","side":"under","line":21.5},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Devin Booker","market":"reb","side":"under","line":3.5},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Tari Eason","market":"pts","side":"over","line":7.5},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5}];
+  const leanCalls = [{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Khaman Maluach","market":"pts","side":"under","line":8.5,"price":-124},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Collin Gillespie","market":"pra","side":"under","line":21.5,"price":-121},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Devin Booker","market":"reb","side":"under","line":3.5,"price":-155},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Tari Eason","market":"pts","side":"over","line":7.5,"price":-127},{"game_id":"401937096","tip_utc":"2026-12-06T20:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5,"price":-117}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

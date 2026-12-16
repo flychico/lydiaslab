@@ -812,7 +812,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Brandon Miller","market":"ast","side":"under","line":3.5},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Mikel Brown Jr.","market":"ast","side":"under","line":3.5},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Coby White","market":"pra","side":"under","line":24.5},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Noah Clowney","market":"pts","side":"over","line":7.5},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Julius Randle","market":"pts","side":"over","line":20.5}];
+  const leanCalls = [{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Brandon Miller","market":"ast","side":"under","line":3.5,"price":-133},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Mikel Brown Jr.","market":"ast","side":"under","line":3.5,"price":-117},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Coby White","market":"pra","side":"under","line":24.5,"price":-120},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Noah Clowney","market":"pts","side":"over","line":7.5,"price":-120},{"game_id":"401910047","tip_utc":"2026-11-28T23:00:00.000Z","player":"Julius Randle","market":"pts","side":"over","line":20.5,"price":-107}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

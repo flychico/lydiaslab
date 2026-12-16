@@ -852,7 +852,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Jakob Poeltl","market":"ast","side":"over","line":1.5},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Scottie Barnes","market":"reb","side":"under","line":7.5},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"RJ Barrett","market":"ast","side":"over","line":2.5},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Kel'el Ware","market":"pra","side":"under","line":25.5},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Kyle Kuzma","market":"ast","side":"under","line":2.5}];
+  const leanCalls = [{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Jakob Poeltl","market":"ast","side":"over","line":1.5,"price":-187},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Scottie Barnes","market":"reb","side":"under","line":7.5,"price":-148},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"RJ Barrett","market":"ast","side":"over","line":2.5,"price":-171},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Kel'el Ware","market":"pra","side":"under","line":25.5,"price":-116},{"game_id":"401937112","tip_utc":"2026-12-11T01:00:00.000Z","player":"Kyle Kuzma","market":"ast","side":"under","line":2.5,"price":-167}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

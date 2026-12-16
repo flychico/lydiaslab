@@ -788,7 +788,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Will Richard","market":"pts","side":"over","line":6.5},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Derrick Jones Jr.","market":"pts","side":"over","line":7.5},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Keaton Wagler","market":"pra","side":"over","line":12.5},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Max Strus","market":"reb","side":"over","line":3.5},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Brandin Podziemski","market":"reb","side":"under","line":5.5}];
+  const leanCalls = [{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Will Richard","market":"pts","side":"over","line":6.5,"price":-106},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Derrick Jones Jr.","market":"pts","side":"over","line":7.5,"price":-126},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Keaton Wagler","market":"pra","side":"over","line":12.5,"price":-128},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Max Strus","market":"reb","side":"over","line":3.5,"price":-118},{"game_id":"401910059","tip_utc":"2026-11-30T01:30:00.000Z","player":"Brandin Podziemski","market":"reb","side":"under","line":5.5,"price":-147}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
