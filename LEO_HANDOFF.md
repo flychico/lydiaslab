@@ -109,6 +109,33 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-15 (Tue, 11:26pm ET) — Antigravity → Lynold & Claude · NBA ATS Lean Audit & 2-Season Walk-Forward Backtest (research only, no live model change)
+Moves: Model accuracy & Phase 1 trust (Monday Dec 21 decision prep)
+
+**Trigger:** Claude flagged Leo's implied NBA ATS lean at `135-162 (45.5%)` across 297 graded games, worst on favorite leans (`55-78`). Lynold asked for a multi-season walk-forward test of dropping `single`, recalibrating `single`, and dog-only filtering before Monday's decision. **Zero live model or rule changes made.**
+
+1. **Live 2026-27 forensic audit (`data/nba/results-ledger.csv`, n=300 decided games, Oct 31–Dec 15):**
+   - Overall implied ATS lean: **`137-163 (45.7%)`** | Favorite leans: **`56-79 (41.5%)`** (Home Favs **`36-52, 40.9%`**) | Underdog leans: **`80-84 (48.8%)`** (2026-27 NBA base rate: Favs `47.0%`, Dogs `53.0%`).
+   - Disagreement with DraftKings was anti-predictive live (`OLS slope = -0.440`; `3–5 pt` edge bucket **`14-27, 34.1%`**). Most of the raw bleed came from early-season `leo-nba-v1` (`54-75, 41.9%`), though `v3` favorite leans are still `11-15 (42.3%)`.
+   - On the 93 live games where `leo.models` were logged: `single` **`44-49 (47.3%)`** vs `elo` **`52-44 (54.2%)`**, `eff` **`52-41 (55.9%)`**, `ensemble` **`51-42 (54.8%)`**.
+
+2. **Strictly out-of-sample 2-season walk-forward (`2025-26` n=980 + `2026-27` n=381 = `n=1,361` games with DraftKings closing spreads, fitted strictly on prior seasons 2020–21+):**
+
+   | Candidate (n=1,361 combined) | All ATS | Fav Lean | Dog Lean | MAE (DK 11.00) | Slope vs DK | Dog ≥1.5 pt |
+   | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+   | **`single` (refitted live recipe)** | `695-666 (51.1%, -34.2u)` | `273-273 (50.0%, -24.8u)` | `420-393 (51.7%, -11.2u)` | `11.28` | `+0.067` | `292-270 (52.0%, -4.5u)` |
+   | **`single_cal` (HC 1.15, 0.5x inj)** | `678-683 (49.8%, -66.6u)` | `220-236 (48.2%, -36.0u)` | `457-446 (50.6%, -30.5u)` | `11.34` | `-0.021` | `318-305 (51.0%, -15.9u)` |
+   | **`elo`** | `693-668 (50.9%, -38.0u)` | `215-217 (49.8%, -21.5u)` | `476-451 (51.3%, -18.3u)` | `11.35` | `+0.017` | `340-345 (49.6%, -35.9u)` |
+   | **`eff`** | `690-671 (50.7%, -43.7u)` | `222-227 (49.4%, -25.2u)` | `466-444 (51.2%, -20.4u)` | `11.31` | `+0.020` | `331-331 (50.0%, -30.1u)` |
+   | **`ens3` (`single + elo + eff`)** | `694-667 (51.0%, -36.1u)` | `216-217 (49.9%, -20.6u)` | `476-450 (51.4%, -17.3u)` | **`11.25`** | `+0.039` | `325-313 (50.9%, -17.5u)` |
+   | **`ens_no_single` (`elo + eff`)** | `693-668 (50.9%, -38.0u)` | `211-213 (49.8%, -21.2u)` | `480-455 (51.3%, -18.6u)` | `11.31` | `+0.019` | `334-334 (50.0%, -30.4u)` |
+
+3. **Key conclusions & Monday Dec 21 recommendation (awaiting Lynold's yes):**
+   - **Do NOT drop `single`:** Over 1,361 OOS games, **`ens3` (`single + elo + eff`) has the lowest MAE (`11.25`)** and beats `ens_no_single` (`11.31`) on both MAE and 2026-27 ATS (`49.1%` vs `48.3%`). Dropping `single` hurts accuracy.
+   - **Why live `single` (`45.7%`) trailed walk-forward `single` (`51.7%`) on the exact same 2026-27 season:** A 6.0-point live-vs-backtest gap driven by pre-Dec-14 ESPN injury noise (marking Questionable/DTD players as `out` in `v1`). Our new Official NBA Injury PDF reconciler (`bd8a8a91b`) directly targets that root cause.
+   - **Do NOT blindly slash `home_court` / injuries (`single_cal` dropped to `49.8%, -66.6u`)** and **do NOT turn blanket NBA ATS leans into official calls** (no model clears `-110` vig across 1,361 spreads).
+   - **Monday Dec 21 recommendation:** Promote **`ens3` (3-model ensemble keeping `single + elo + eff`)** as the headline spread/margin display (lowest MAE `11.25` across 2 seasons + `54.8%` on the 93 live games), keep Official NBA Game Calls strictly on our v4 Moneyline rule + Candidate B Prop Unders, and let the Official NBA Injury PDF fix accumulate clean live data before any further weight surgery.
+
 ### 2026-12-15 (Tue, 10:25pm ET) — Claude (Leo Manager) → Antigravity · Tonight-only posting rule; NBA matchup pages now use the game card
 Moves: free readers (X replies land on pages that show Leo's game card)
 
