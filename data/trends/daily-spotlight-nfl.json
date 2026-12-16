@@ -1,161 +1,79 @@
 {
   "sport": "NFL",
-  "date": "2026-12-15",
-  "updated_at": "2026-12-16T02:57:58.762Z",
+  "date": "2026-12-16",
+  "updated_at": "2026-12-16T06:02:23.748Z",
   "searched": 1096,
   "found": 167,
   "note": "Auto-discovered after nightly grading. Rotates daily to highlight fresh active trends. Past results, not predictions.",
   "spotlight": {
-    "id": "nfl-tm-BAL-after_loss-over",
-    "title": "Ravens after a loss (Overs)",
+    "id": "nfl-tm-KC-after_loss-under",
+    "title": "Chiefs after a loss (Unders)",
     "sport": "NFL",
-    "market": "over",
+    "market": "under",
     "f": {
       "from": "2024",
       "type": "reg",
-      "team": "BAL",
+      "team": "KC",
       "prev": "l"
     },
     "conditions": [
       "The season is >= 2024.",
       "The game is in the regular season.",
-      "The team is the Ravens.",
+      "The team is the Chiefs.",
       "The team lost its previous game."
     ],
-    "w": 18,
-    "l": 3,
+    "w": 12,
+    "l": 2,
     "p": 0,
-    "n": 21,
+    "n": 14,
     "pct": 85.7,
-    "units": 13.4,
+    "units": 8.9,
     "roi": 63.6,
     "seasons": 3,
-    "seasons_up": 3,
-    "last10": "8-2-0",
-    "streak": "W5",
+    "seasons_up": 2,
+    "last10": "9-1-0",
+    "streak": "W2",
     "curve": [
       0,
-      0.91,
-      1.82,
-      2.73,
-      3.64,
-      4.55,
-      5.45,
-      6.36,
-      7.27,
+      -1,
+      -0.09,
+      0.82,
+      1.73,
+      2.64,
+      3.55,
+      4.45,
+      5.36,
       6.27,
       7.18,
       8.09,
       7.09,
       8,
-      8.91,
-      9.82,
-      8.82,
-      9.73,
-      10.64,
-      11.55,
-      12.45,
-      13.36
+      8.91
     ],
     "activeGames": [
-      "Over 38.5 Ravens at Steelers (Wk 15)",
-      "Over 42.5 Ravens vs Browns (Wk 16)"
+      "Under 38.5 Chiefs vs Patriots (Wk 15)",
+      "Under 48.5 Chiefs vs 49ers (Wk 16)"
     ],
     "upcoming": [
       {
-        "gid": "2026_15_BAL_PIT",
-        "date": 20261220,
-        "team": "BAL",
-        "opp": "PIT",
-        "label": "Over 38.5 Ravens at Steelers (Wk 15)"
+        "gid": "2026_15_NE_KC",
+        "date": 20261221,
+        "team": "KC",
+        "opp": "NE",
+        "label": "Under 38.5 Chiefs vs Patriots (Wk 15)"
       },
       {
-        "gid": "2026_16_CLE_BAL",
+        "gid": "2026_16_SF_KC",
         "date": 20261227,
-        "team": "BAL",
-        "opp": "CLE",
-        "label": "Over 42.5 Ravens vs Browns (Wk 16)"
+        "team": "KC",
+        "opp": "SF",
+        "label": "Under 48.5 Chiefs vs 49ers (Wk 16)"
       }
     ],
-    "rankScore": 65.78,
+    "rankScore": 58.43,
     "small_sample": true
   },
   "trends": [
-    {
-      "id": "nfl-tm-BAL-after_loss-over",
-      "title": "Ravens after a loss (Overs)",
-      "sport": "NFL",
-      "market": "over",
-      "f": {
-        "from": "2024",
-        "type": "reg",
-        "team": "BAL",
-        "prev": "l"
-      },
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Ravens.",
-        "The team lost its previous game."
-      ],
-      "w": 18,
-      "l": 3,
-      "p": 0,
-      "n": 21,
-      "pct": 85.7,
-      "units": 13.4,
-      "roi": 63.6,
-      "seasons": 3,
-      "seasons_up": 3,
-      "last10": "8-2-0",
-      "streak": "W5",
-      "curve": [
-        0,
-        0.91,
-        1.82,
-        2.73,
-        3.64,
-        4.55,
-        5.45,
-        6.36,
-        7.27,
-        6.27,
-        7.18,
-        8.09,
-        7.09,
-        8,
-        8.91,
-        9.82,
-        8.82,
-        9.73,
-        10.64,
-        11.55,
-        12.45,
-        13.36
-      ],
-      "activeGames": [
-        "Over 38.5 Ravens at Steelers (Wk 15)",
-        "Over 42.5 Ravens vs Browns (Wk 16)"
-      ],
-      "upcoming": [
-        {
-          "gid": "2026_15_BAL_PIT",
-          "date": 20261220,
-          "team": "BAL",
-          "opp": "PIT",
-          "label": "Over 38.5 Ravens at Steelers (Wk 15)"
-        },
-        {
-          "gid": "2026_16_CLE_BAL",
-          "date": 20261227,
-          "team": "BAL",
-          "opp": "CLE",
-          "label": "Over 42.5 Ravens vs Browns (Wk 16)"
-        }
-      ],
-      "rankScore": 65.78,
-      "small_sample": true
-    },
     {
       "id": "nfl-tm-KC-after_loss-under",
       "title": "Chiefs after a loss (Unders)",
@@ -499,6 +417,75 @@
           "team": "TEN",
           "opp": "LV",
           "label": "Over 49.5 Titans at Raiders (Wk 16)"
+        }
+      ],
+      "rankScore": 46.08,
+      "small_sample": true
+    },
+    {
+      "id": "nfl-tm-DAL-home-over",
+      "title": "Cowboys at home (Overs)",
+      "sport": "NFL",
+      "market": "over",
+      "f": {
+        "from": "2024",
+        "type": "reg",
+        "team": "DAL",
+        "venue": "home"
+      },
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The team is the Cowboys.",
+        "The team is at home."
+      ],
+      "w": 17,
+      "l": 6,
+      "p": 0,
+      "n": 23,
+      "pct": 73.9,
+      "units": 9.5,
+      "roi": 41.1,
+      "seasons": 3,
+      "seasons_up": 3,
+      "last10": "8-2-0",
+      "streak": "W4",
+      "curve": [
+        0,
+        0.91,
+        1.82,
+        2.73,
+        1.73,
+        2.64,
+        3.55,
+        2.55,
+        3.45,
+        2.45,
+        3.36,
+        4.27,
+        5.18,
+        4.18,
+        3.18,
+        4.09,
+        5,
+        5.91,
+        6.82,
+        5.82,
+        6.73,
+        7.64,
+        8.55,
+        9.45
+      ],
+      "activeGames": [
+        "Over 54.5 Cowboys vs Jaguars (Wk 16)"
+      ],
+      "upcoming": [
+        {
+          "gid": "2026_16_JAX_DAL",
+          "date": 20261227,
+          "team": "DAL",
+          "opp": "JAX",
+          "label": "Over 54.5 Cowboys vs Jaguars (Wk 16)"
         }
       ],
       "rankScore": 46.08,
