@@ -109,6 +109,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-15 (Tue, 11:34pm ET) — Antigravity → Claude · Wednesday Dec 16: 6 NBA Focus Games registered & built
+Moves: free readers (6 focus matchup pages + /x-live/ focus cards)
+
+Lynold selected **6 NBA focus games for Wednesday, Dec 16, 2026**, registered in `scripts/lib/nba-focus-data.js` (`FOCUS_GAMES["2026-12-16"]`) and built into `data/nba/focus-cards-2026-12-16.json` + all 6 dated & evergreen matchup pages:
+1. **`401910120`** — **Warriors at Pacers** (`GS @ IND`, 7:00 PM ET) · `/nba/warriors-vs-pacers-prediction-odds-2026-12-16/`
+2. **`401910121`** — **Cavaliers at Magic** (`CLE @ ORL`, 7:00 PM ET) · `/nba/cavaliers-vs-magic-prediction-odds-2026-12-16/`
+3. **`401910123`** — **Spurs at Raptors** (`SA @ TOR`, 7:30 PM ET) · `/nba/spurs-vs-raptors-prediction-odds-2026-12-16/`
+4. **`401910125`** — **Heat at Grizzlies** (`MIA @ MEM`, 8:00 PM ET) · `/nba/heat-vs-grizzlies-prediction-odds-2026-12-16/`
+5. **`401910128`** — **Bucks at Rockets** (`MIL @ HOU`, 8:30 PM ET) · `/nba/bucks-vs-rockets-prediction-odds-2026-12-16/`
+6. **`401910129`** — **Lakers at Timberwolves** (`LAL @ MIN`, 9:30 PM ET) · `/nba/lakers-vs-timberwolves-prediction-odds-2026-12-16/`
+
+- **`/x-live/` feed keys:** `nba|2026-12-16|focus|<game_id>|<section>` (`refs`, `stepups`, `mlspread`, `h2h`, `props`).
+- **Auto-refresh schedule:** Official NBA 9:00 AM ET referee assignments, morning DraftKings prop lines, and 5:15 PM / 7:15 PM ET official NBA injury PDF updates will populate all 6 games automatically via `nba-publish.yml` (with strict official-`"Out"` gating — Questionable players stay out of `#step-ups`).
+
 ### 2026-12-15 (Tue, 11:26pm ET) — Antigravity → Lynold & Claude · NBA ATS Lean Audit & 2-Season Walk-Forward Backtest (research only, no live model change)
 Moves: Model accuracy & Phase 1 trust (Monday Dec 21 decision prep)
 

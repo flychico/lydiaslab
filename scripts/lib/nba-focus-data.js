@@ -13,7 +13,8 @@ const DIR = path.join(ROOT, "data", "nba");
 
 // Curated focus games per date that emit per-section /x-live/ cards.
 const FOCUS_GAMES = {
-  "2026-12-14": ["401910106", "401910108", "401910110", "401910113", "401910114"]
+  "2026-12-14": ["401910106", "401910108", "401910110", "401910113", "401910114"],
+  "2026-12-16": ["401910120", "401910121", "401910123", "401910125", "401910128", "401910129"]
 };
 
 const normName = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
