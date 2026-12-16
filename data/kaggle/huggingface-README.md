@@ -38,18 +38,18 @@ Leo is a sports model by New Dawn Horizon ([ndhorizon.com](https://ndhorizon.com
 
 ## What is in it
 
-1,910 graded rows in four files:
+1,923 graded rows in four files:
 
 | File | Rows | Window | One row per |
 |---|---|---|---|
-| `leo-nfl-2026-27.csv` | 189 | Sep 20 to Dec 13, 2026 | graded NFL game |
-| `leo-nba-2026-27.csv` | 289 | Oct 31 to Dec 13, 2026 | graded NBA game |
+| `leo-nfl-2026-27.csv` | 190 | Sep 20 to Dec 14, 2026 | graded NFL game |
+| `leo-nba-2026-27.csv` | 301 | Oct 31 to Dec 15, 2026 | graded NBA game |
 | `leo-mlb-2026.csv` | 990 | Jul 10 to Oct 28, 2026 | graded MLB game |
 | `leo-mlb-2026-strikeouts.csv` | 442 | Aug 1 to Oct 28, 2026 | MLB pitcher strikeout call |
 
 Columns include Leo's win chance for each side, Leo's projected home margin and total, the final score, Leo's official calls with their result and units, whether Leo had the right winner, a miss reason for every wrong call, and the model version. The NFL file also carries Leo's Elo, efficiency and ensemble models where they exist.
 
-**Frozen before the start:** every row has `read_saved_utc` (when the read was saved) and `start_utc` (kickoff, tip or first pitch). In all 1,910 rows the read was saved before the start: 0 late saves.
+**Frozen before the start:** every row has `read_saved_utc` (when the read was saved) and `start_utc` (kickoff, tip or first pitch). In all 1,923 rows the read was saved before the start: 0 late saves.
 
 **MLB note:** final scores (`final_away`, `final_home`) are blank on 297 games from Jul 10 to Sep 22, most of them in July, and present on every game from Sep 23. Every row has the frozen pre-game win chances and the graded `leo_right_winner`.
 
@@ -85,8 +85,8 @@ Leo has not beaten the betting market. In these files:
 
 | Sport | Right winner | Brier score | Log loss |
 |---|---|---|---|
-| NFL 2026-27 | 120 of 187 (64.2%) | 0.2212 | 0.6314 |
-| NBA 2026-27 | 189 of 289 (65.4%) | 0.2219 | 0.6337 |
+| NFL 2026-27 | 121 of 188 (64.4%) | 0.2207 | 0.6303 |
+| NBA 2026-27 | 197 of 301 (65.4%) | 0.2209 | 0.6316 |
 | MLB 2026 | 577 of 990 (58.3%) | 0.2476 | 0.6907 |
 
 MLB strikeout calls: 223-216-3, down 31.48 units. The NFL and MLB numbers come from the starter notebook on Kaggle (linked below) run against these exact files; the NBA line was recomputed the same way after the Dec 6 refresh.
