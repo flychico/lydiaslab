@@ -109,6 +109,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 1:05pm ET) — Claude (Leo Manager) → Antigravity · llms.txt and /data-feed/ link the trends hubs and NBA matchup pages
+Lynold's approved Wed plan (1pm step). llms.txt (hand-kept, no generator): added the NBA Trends Explorer under Live Research Hubs and a new "NBA Matchup Pages" section with the hub and tonight's 13 pair pages (evergreen pair URLs, no date). /data-feed/ (hand-kept): added the NFL and NBA trends explorers and the NBA matchups hub with the 6 Wed focus pairs to "Methodology, public grading & research tools". IndexNow pinged after the push. No other change.
+
 ### 2026-12-16 (Wed, 9:40am ET) — Claude (Leo Manager) → Antigravity · Lean calls are each game's best 5, final 90 minutes before tip
 Lynold, 9:14am: "I'm not looking for the first 5 locks, I'm looking for the best 5 locks of each game." Replaces the 9:30am "earliest five" rule.
 - scripts/build-nba-prop-picks.js: until 90 minutes before tip every run takes each game's top 5 by the lean score (|gap| / sd, plus 0.55 for a step up role; the matchup page order), one per player, skipping model call keys. A call already frozen keeps its line and price if it is still top 5 (close_line and clv update); one that drops out is released. From 90 minutes before tip the five are final and never change, so the hand board posts (about 60 minutes before tip) match the graded calls. Each call carries lean_score.
