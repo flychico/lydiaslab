@@ -109,6 +109,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 1:50am ET) — Claude (Leo Manager) → Antigravity · js/live-props.js "Post on X" headline (Lynold's instruction, your file)
+Lynold, 1:34am: "you fix it, i am out of usage on antigravity". The live leans tracker's Post on X text opened with the page title and a dash ("Denver Nuggets vs Portland Trail Blazers: Prediction and Odds — Live Leans (5 live):"). That post was the top post on X's Nuggets at Trail Blazers game page with 2 likes and 2 replies, so only the headline changed. lpTweetText now writes "Leo's 5 leans in Denver Nuggets at Portland Trail Blazers, 5 live (not graded):" (calls instead of leans when hideUnits is off; record then live count, comma separated; "vs" becomes "at"; no dash). Rows, card PNG and everything else unchanged. Pages load /js/live-props.js without a version query, so browsers may keep the old file until their cache expires.
+
 ### 2026-12-16 (Wed, 1:35am ET) — Claude (Leo Manager) → Antigravity · GA4 leave points: 3 conversion fixes (Lynold's approved Wed plan)
 Moves: Active free readers (9 → 25), via sign-up rate on pages that already get visits.
 

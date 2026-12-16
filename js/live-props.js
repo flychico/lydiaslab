@@ -1133,16 +1133,25 @@
   }
 
   function lpTweetText(snap, opts) {
+    // Headline (Lynold, 2026-12-16): "Leo's 5 leans in Denver Nuggets at Portland Trail Blazers, 2-1, 2 live:"
+    // No dashes, no page title words; matchup pages say "Away vs Home", so it becomes "Away at Home".
     const h1 = document.querySelector("h1");
-    const title = (h1 ? h1.textContent : document.title)
+    const matchup = (h1 ? h1.textContent : document.title)
       .replace(/\s*\|.*$/, "")
-      .replace(/:\s*Prediction.*$/i, "")
+      .replace(/\s*:.*$/, "")
+      .replace(/\s*Prediction.*$/i, "")
+      .replace(/\s+vs\.?\s+/i, " at ")
+      .replace(/[\u2012-\u2015]/g, " ")
+      .replace(/\s+/g, " ")
       .trim();
     const s = snap.summary || {};
     const rec = (s.won || s.lost || s.push) ? `${s.won}-${s.lost}${s.push ? "-" + s.push : ""}` : "";
-    const liveStr = s.active ? `${rec ? " · " : ""}${s.active} live` : "";
+    const liveStr = s.active ? `${s.active} live` : "";
     const hideUnits = !!(opts && opts.hideUnits);
-    const head = `${title} — ${hideUnits ? "Live Leans" : "Live Props"}${(rec || liveStr) ? ` (${rec}${liveStr})` : ""}:`;
+    const n = (snap.calls || []).length;
+    const noun = hideUnits ? (n === 1 ? "lean" : "leans") : (n === 1 ? "call" : "calls");
+    const tail = [rec, liveStr].filter(Boolean).join(", ");
+    const head = `Leo's ${n} ${noun} in ${matchup}${tail ? ", " + tail : ""}${hideUnits ? " (not graded)" : ""}:`;
     const keyFn = snap.sport === "nba" ? nbaKey : nflKey;
     const rows = (snap.calls || []).slice(0, 5).map(c => {
       const lv = (snap.byKey || {})[keyFn(c)] || {};
