@@ -64,7 +64,7 @@ function write(rows, archiveName) {
 function closeArchives() {
   const dir = path.join(ROOT, "data", "predictions", sport);
   if (!fs.existsSync(dir)) return;
-  for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".json"))) {
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".json") && x !== "index.json")) {
     const file = path.join(dir, f);
     let doc; try { doc = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { continue; }
     const late = (doc.games || []).filter(r => r.status === "open" && r.start_utc && Date.parse(r.start_utc) <= NOW);
@@ -74,6 +74,57 @@ function closeArchives() {
     fs.writeFileSync(file.replace(/\.json$/, ".csv"), [COLS.join(","), ...doc.games.map(r => COLS.map(c => csvCell(r[c])).join(","))].join("\n") + "\n");
     console.log(`${sport}: ${f} ${late.length} started game(s) marked frozen`);
   }
+}
+
+// Machine-readable archive index (data/predictions/<sport>/index.json) for trackers and /data-feed/.
+function writeArchiveIndex() {
+  const dir = path.join(ROOT, "data", "predictions", sport);
+  if (!fs.existsSync(dir)) return;
+  const archives = [];
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith(".json") && x !== "index.json")) {
+    const base = f.replace(/\.json$/, "");
+    let doc; try { doc = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { continue; }
+    const rows = Array.isArray(doc.games) ? doc.games : [];
+    const frozen = rows.filter(r => r.status === "frozen").length;
+    const open = rows.filter(r => r.status === "open").length;
+    if (sport === "nfl") {
+      const m = /^(\d{4})-week-(\d+)$/.exec(base);
+      if (!m) continue;
+      archives.push({
+        id: base,
+        season: +m[1],
+        week: +m[2],
+        label: `${m[1]} Week ${m[2]}`,
+        csv: `/data/predictions/nfl/${base}.csv`,
+        json: `/data/predictions/nfl/${base}.json`,
+        games: rows.length,
+        frozen,
+        open,
+      });
+    } else {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(base)) continue;
+      archives.push({
+        id: base,
+        date: base,
+        label: base,
+        csv: `/data/predictions/nba/${base}.csv`,
+        json: `/data/predictions/nba/${base}.json`,
+        games: rows.length,
+        frozen,
+        open,
+      });
+    }
+  }
+  if (sport === "nfl") archives.sort((a, b) => (b.season - a.season) || (b.week - a.week));
+  else archives.sort((a, b) => b.date.localeCompare(a.date));
+  const manifest = {
+    sport,
+    updated_utc: new Date(NOW).toISOString().replace(/\.\d+Z$/, "Z"),
+    count: archives.length,
+    archives,
+  };
+  fs.writeFileSync(path.join(dir, "index.json"), JSON.stringify(manifest, null, 2) + "\n");
+  console.log(`${sport}: wrote archive index (${archives.length} files) -> data/predictions/${sport}/index.json`);
 }
 
 if (sport === "nfl") {
@@ -123,3 +174,4 @@ if (sport === "nfl") {
   write(rows, date);
 }
 closeArchives();
+writeArchiveIndex();

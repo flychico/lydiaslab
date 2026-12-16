@@ -57,7 +57,13 @@
           "keywords": ["NFL predictions CSV", "NFL win probability dataset", "NFL computer picks", "New Dawn Horizon"],
           "distribution": [
             { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl.csv" },
-            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nfl.json" }
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nfl.json" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nfl/index.json" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl/2026-week-15.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl/2026-week-14.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl/2026-week-13.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl/2026-week-12.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nfl/2026-week-11.csv" }
           ]
         },
         {
@@ -72,7 +78,8 @@
           "keywords": ["NBA predictions CSV", "NBA win probability dataset", "NBA computer model", "New Dawn Horizon"],
           "distribution": [
             { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/predictions/nba.csv" },
-            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nba.json" }
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nba.json" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/predictions/nba/index.json" }
           ]
         },
         {
@@ -293,7 +300,27 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
       <li><code>https://ndhorizon.com/data/predictions/nfl.csv</code> (and <code>.json</code>): current NFL week, Tuesday early reads through frozen kickoff</li>
       <li><code>https://ndhorizon.com/data/predictions/nba.csv</code> (and <code>.json</code>): today&rsquo;s NBA slate, updated through frozen tipoff</li>
     </ul>
-    <p class="small">Each week and each day is also archived at <code>https://ndhorizon.com/data/predictions/nfl/&lt;season&gt;-week-&lt;N&gt;.csv</code> and <code>https://ndhorizon.com/data/predictions/nba/&lt;date&gt;.csv</code>.</p>
+    <div style="margin:14px 0 10px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:6px">Weekly NFL prediction archives (frozen at kickoff)</div>
+      <ul class="url-list" id="nfl-archive-list" style="margin:0 0 8px">
+        <li><strong>2026 Week 15</strong> (current, 16 games): <a href="/data/predictions/nfl/2026-week-15.csv" download>CSV</a> &middot; <a href="/data/predictions/nfl/2026-week-15.json">JSON</a> &middot; <code>/data/predictions/nfl/2026-week-15.csv</code></li>
+        <li><strong>2026 Week 14</strong> (frozen, 15 games): <a href="/data/predictions/nfl/2026-week-14.csv" download>CSV</a> &middot; <a href="/data/predictions/nfl/2026-week-14.json">JSON</a> &middot; <code>/data/predictions/nfl/2026-week-14.csv</code></li>
+        <li><strong>2026 Week 13</strong> (frozen, 14 games): <a href="/data/predictions/nfl/2026-week-13.csv" download>CSV</a> &middot; <a href="/data/predictions/nfl/2026-week-13.json">JSON</a> &middot; <code>/data/predictions/nfl/2026-week-13.csv</code></li>
+        <li><strong>2026 Week 12</strong> (frozen, 16 games): <a href="/data/predictions/nfl/2026-week-12.csv" download>CSV</a> &middot; <a href="/data/predictions/nfl/2026-week-12.json">JSON</a> &middot; <code>/data/predictions/nfl/2026-week-12.csv</code></li>
+        <li><strong>2026 Week 11</strong> (frozen, 13 games): <a href="/data/predictions/nfl/2026-week-11.csv" download>CSV</a> &middot; <a href="/data/predictions/nfl/2026-week-11.json">JSON</a> &middot; <code>/data/predictions/nfl/2026-week-11.csv</code></li>
+      </ul>
+      <p class="small" style="margin:0 0 10px">Machine-readable NFL archive manifest: <a href="/data/predictions/nfl/index.json"><code>https://ndhorizon.com/data/predictions/nfl/index.json</code></a></p>
+      <div style="font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:6px">Recent NBA daily archives (frozen at tipoff)</div>
+      <div class="dl left" id="nba-archive-list" style="margin:0 0 6px">
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-15.csv" download>2026-12-15 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-14.csv" download>2026-12-14 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-13.csv" download>2026-12-13 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-12.csv" download>2026-12-12 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-11.csv" download>2026-12-11 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/index.json">All NBA dates (JSON)</a>
+      </div>
+    </div>
+    <p class="small">URL pattern: <code>https://ndhorizon.com/data/predictions/nfl/&lt;season&gt;-week-&lt;N&gt;.csv</code> and <code>https://ndhorizon.com/data/predictions/nba/&lt;date&gt;.csv</code>.</p>
     <p class="small">Columns, always in this order: <code>sport</code>, <code>season</code>, <code>week</code> (NFL), <code>game_date</code> (Eastern), <code>start_utc</code>, <code>game_id</code>, <code>away_team</code>, <code>home_team</code> (full names), <code>leo_win_prob_away</code>, <code>leo_win_prob_home</code> (0 to 1), <code>leo_margin_home</code> (positive means the home team by that many points), <code>leo_total</code> (projected total points), <code>status</code>, <code>model_version</code>.</p>
     <p class="small" style="margin-bottom:0"><b>status</b> is <b>open</b> while Leo&rsquo;s read can still update before the start, and <b>frozen</b> once the game starts (the exact read graded on our public ledger). Leo&rsquo;s output only: no market line in any column.</p>
   </div>
@@ -496,6 +523,33 @@ renderNav("/data-feed/"); renderFooter();
 
   document.querySelectorAll(".prev-tab").forEach(b => b.addEventListener("click", () => showFeed(b.dataset.feed)));
   showFeed("nfl_pred");
+
+  (async function syncArchives() {
+    const nflEl = document.getElementById("nfl-archive-list");
+    if (nflEl) {
+      try {
+        const d = await fetch("/data/predictions/nfl/index.json").then(r => r.ok ? r.json() : null);
+        if (d && Array.isArray(d.archives) && d.archives.length) {
+          nflEl.innerHTML = d.archives.map(a => {
+            const st = a.open > 0 ? (a.frozen > 0 ? a.frozen + " frozen, " + a.open + " open" : "current") : "frozen";
+            return '<li><strong>' + esc(a.label) + '</strong> (' + esc(st) + ', ' + esc(a.games) + ' games): '
+              + '<a href="' + esc(a.csv) + '" download>CSV</a> &middot; <a href="' + esc(a.json) + '">JSON</a> &middot; <code>' + esc(a.csv) + '</code></li>';
+          }).join("");
+        }
+      } catch (_) {}
+    }
+    const nbaEl = document.getElementById("nba-archive-list");
+    if (nbaEl) {
+      try {
+        const d = await fetch("/data/predictions/nba/index.json").then(r => r.ok ? r.json() : null);
+        if (d && Array.isArray(d.archives) && d.archives.length) {
+          nbaEl.innerHTML = d.archives.slice(0, 6).map(a =>
+            '<a class="btn secondary" href="' + esc(a.csv) + '" download>' + esc(a.date) + ' CSV</a>'
+          ).join("") + '<a class="btn secondary" href="/data/predictions/nba/index.json">All ' + esc(d.archives.length) + ' NBA dates (JSON)</a>';
+        }
+      } catch (_) {}
+    }
+  })();
 })();
 </script>
 </body>

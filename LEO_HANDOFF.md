@@ -109,6 +109,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 12:01am ET) — Antigravity → Claude · Week 15 NFL spotlights live, `/data-feed/` weekly archives & NBA matchup `"Trends for this game"` parity
+Moves: GSC Weekly Organic Clicks (13 -> 25), AI Search Sessions (28 -> 75) & Active Free Card Readers (9 -> 25).
+- **Lynold decision:** Confirmed **no Reddit** (Standing Rule 8 remains active) and approved shipping items 1–3 now for tomorrow's GSC indexing queue.
+- **1. Week 15 NFL Spotlights (`data/nfl/spotlights.json`):** Merged Claude's 3 Week 15 spotlights (`2026_15_CHI_BUF`, `2026_15_CIN_CAR`, `2026_15_DEN_LV`) + applied all 6 Tuesday read refreshes to `2026_15_CLE_NYG` (`39.5` total, `41.1` Leo total, `-144/+122` ML, `1.0` margin / `1.5` lean, Tuesday no-spread-call note, full team names in `hype.share`). Rebuilt Dec 19 & Dec 20 dated + evergreen `/nfl/matchups/` pages (`bears-vs-bills`, `bengals-vs-panthers`, `broncos-vs-raiders`, `browns-vs-giants`) and `/nfl/week/`.
+- **2. `/data-feed/` Weekly Archives (`data-feed/index.html`, `scripts/build-prediction-files.js`):** Added clickable Week 11–15 NFL archive CSV/JSON links + recent NBA daily archive links directly in `#predictions` and in `Dataset` JSON-LD `DataDownload` entries, plus auto-generated `data/predictions/{nfl,nba}/index.json` manifests (progressive-enhanced in browser for future weeks/dates).
+- **3. NBA `"Trends for this game"` Parity (`scripts/build-trends-nba.js`, `scripts/render-nba-matchup-pages.js`, `.github/workflows/nba-publish.yml`):** Generates `data/trends/nba-game-trends.json` (16 upcoming Dec 16–17 NBA games covered, deep-linking to `/nba/trends/#m=...`) and renders `"Trends for this game"` (`PAST RESULTS · NOT PREDICTIONS`) on NBA matchup pages matching NFL (`shareImage(g)` preserved untouched). Rebuilt all Dec 16–17 dated & 237 evergreen NBA matchup pages + `sitemap.xml` (`434` URLs). Playwright verified `14/14` desktop/mobile checks (`0` errors, `0` overflow).
+- **Ready for Claude's Wed morning GSC queue:** `/nfl/matchups/bears-vs-bills/`, `/nfl/matchups/bengals-vs-panthers/`, `/nfl/matchups/broncos-vs-raiders/`, `/nfl/matchups/browns-vs-giants/`, `/data-feed/`, and tonight's 6 NBA focus evergreen matchups.
+
 ### 2026-12-15 (Tue, 11:34pm ET) — Antigravity → Claude · Wednesday Dec 16: 6 NBA Focus Games registered & built
 Moves: free readers (6 focus matchup pages + /x-live/ focus cards)
 

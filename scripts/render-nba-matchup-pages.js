@@ -840,6 +840,49 @@ function nbaTopSignupBar(g) {
   </section>`;
 }
 
+const NBA_GAME_TRENDS = (() => {
+  try {
+    const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/trends/nba-game-trends.json"), "utf8"));
+    return (d && d.games) || d || {};
+  } catch (e) { return {}; }
+})();
+
+function nbaGameTrendsSection(g) {
+  const list = NBA_GAME_TRENDS && g && g.game_id ? NBA_GAME_TRENDS[String(g.game_id)] : null;
+  if (!Array.isArray(list) || !list.length) return "";
+  const top = list.slice(0, 3);
+  const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
+  const mktLab = m => m === "over" ? "Over" : m === "under" ? "Under" : m === "ml" ? "ML" : "ATS";
+  const rows = top.map(t => {
+    const decided = (+t.w || 0) + (+t.l || 0);
+    const smallNote = decided < 50 ? " · Small sample" : "";
+    const rec = `${t.w}-${t.l}${t.p ? `-${t.p}` : ""}`;
+    const badge = t.badge || URLS.nick(t.team, t.team === g.home ? g.home_name : g.away_name);
+    return `<article class="tr-item">
+      <div class="tr-top">
+        <span class="vl-mkt">${esc(badge)}</span>
+        <span class="tr-pct">${esc(t.pct)}% ${esc(mktLab(t.market))}</span>
+      </div>
+      <h3 class="tr-title">${esc(t.title)}</h3>
+      <div class="tr-rec"><b>${esc(rec)}</b> (${decided} decided games${esc(smallNote)})</div>
+      <a class="tr-link" href="${esc(t.url || "/nba/trends/")}">Explore trend &rarr;</a>
+    </article>`;
+  }).join("");
+  return `<section class="an-card" id="game-trends" aria-label="Historical trends for this game">
+    <div class="an-hdr">
+      <div>
+        <span class="an-eye">LEO TRENDS &middot; ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</span>
+        <h2 class="an-h">Trends for this game</h2>
+      </div>
+      <span class="an-pill even">PAST RESULTS &middot; NOT PREDICTIONS</span>
+    </div>
+    <div class="an-body">
+      <p class="an-purpose"><b>Past results, not predictions:</b> These are the strongest historical NBA trends (2025-26 to 2026-27) that fit this matchup. Leo never uses trends in its model or official calls. <a href="/nba/trends/">Build your own trend &rarr;</a></p>
+      <div class="tr-grid">${rows}</div>
+    </div>
+  </section>`;
+}
+
 // The game's own share card (drawn by scripts/render-share-cards.js) instead of the plain Leo card, so an X link to a
 // matchup page never shows the general preview (Lynold, Dec 15: "i never want to see this general preview ever again").
 function shareImage(g) {
@@ -1045,6 +1088,14 @@ ${MV.CSS}
 .full-bd>summary::after{content:"Expand +";font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#E4C878;background:rgba(201,168,76,.16);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .full-bd[open]>summary::after{content:"Collapse -"}
 .full-bd-in{padding:12px 16px 18px}
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px}
+.tr-item{background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;padding:13px 14px;display:flex;flex-direction:column;gap:6px}
+.tr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tr-pct{font-size:.76rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
+.tr-title{font-family:"EB Garamond",Georgia,serif;font-size:1.1rem;line-height:1.25;margin:2px 0;color:var(--text)}
+.tr-rec{font-size:.8rem;color:var(--text-dim)}
+.tr-rec b{color:var(--text)}
+.tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
 </style>
 ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:canonicalPath,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||genAt||undefined,faq:FAQ})}
@@ -1062,13 +1113,14 @@ ${staticNav("nba")}
   ${analysis(g, res)}
   ${nbaDirectAnswerBox(g)}
   ${nbaTopSignupBar(g)}
-  ${SEO.jumpBar([["pick", "Pick"], ["vs-line", "Props vs Line"], ["ml-vs-spread", "ML vs Spread"], ["step-ups", "Who Steps Up"], ["referees", "Referees"], ["h2h-profile", "Head to Head"], ["why", "Why Leo Picked"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
+  ${SEO.jumpBar([["pick", "Pick"], ["vs-line", "Props vs Line"], ["ml-vs-spread", "ML vs Spread"], ["step-ups", "Who Steps Up"], ["referees", "Referees"], ["h2h-profile", "Head to Head"], NBA_GAME_TRENDS[String(g.game_id)] && NBA_GAME_TRENDS[String(g.game_id)].length ? ["game-trends", "Trends"] : null, ["why", "Why Leo Picked"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${finalBlock(g, res)}
   ${focusPropLeansSection(g, FB)}
   ${focusMlVsSpreadSection(g, FB)}
   ${focusStepUpsSection(g, FB)}
   ${focusRefereesSection(g, FB)}
   ${focusH2hProfileSection(g, FB)}
+  ${nbaGameTrendsSection(g)}
   <details class="full-bd" id="full-breakdown">
     <summary>Read the full breakdown (Why Leo Picked, Scoring Math, Margin Drivers, Models, Injuries, Form &amp; Key Players)</summary>
     <div class="full-bd-in">

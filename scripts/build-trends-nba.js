@@ -31,7 +31,7 @@ const TEAM_NAMES = {
 };
 const ABBR_FIX = { GSW: "GS", NOP: "NO", NYK: "NY", SAS: "SA", UTA: "UTAH", WAS: "WSH" };
 const normTeam = (t) => ABBR_FIX[t] || t;
-const nick = (t) => (TEAM_NAMES[t] ? TEAM_NAMES[t].split(" ").pop() : t);
+const nick = (t) => (t === "POR" ? "Trail Blazers" : (TEAM_NAMES[t] ? TEAM_NAMES[t].split(" ").pop() : t));
 
 function readJson(p, fb = null) {
   try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return fb; }
@@ -284,28 +284,7 @@ function buildLibrary(C) {
   ];
 
   function matches(i, f) {
-    if (f.venue === "home" && C.ha[i] !== 1) return false;
-    if (f.venue === "road" && C.ha[i] !== 0) return false;
-    if (f.role === "fav" && !(C.sl[i] != null && C.sl[i] < 0)) return false;
-    if (f.role === "dog" && !(C.sl[i] != null && C.sl[i] > 0)) return false;
-    if (f.smin != null && !(C.sl[i] != null && C.sl[i] >= +f.smin)) return false;
-    if (f.smax != null && !(C.sl[i] != null && C.sl[i] <= +f.smax)) return false;
-    if (f.tmin != null && !(C.tl[i] != null && C.tl[i] >= +f.tmin)) return false;
-    if (f.tmax != null && !(C.tl[i] != null && C.tl[i] <= +f.tmax)) return false;
-    if (f.prev === "l" && C.pW[i] !== 0) return false;
-    if (f.prev === "w" && C.pW[i] !== 1) return false;
-    if (f.prevats === "n" && C.pA[i] !== 0) return false;
-    if (f.prevats === "c" && C.pA[i] !== 1) return false;
-    if (f.prevmin != null && !(C.pM[i] != null && C.pM[i] >= +f.prevmin)) return false;
-    if (f.prevmax != null && !(C.pM[i] != null && C.pM[i] <= +f.prevmax)) return false;
-    if (f.prevou === "o" && C.pO[i] !== 1) return false;
-    if (f.prevou === "u" && C.pO[i] !== 0) return false;
-    if (f.lstk != null && !(C.stk[i] <= -(+f.lstk))) return false;
-    if (f.rest === "b2b" && C.rst[i] !== 0) return false;
-    if (f.rest === "1d" && C.rst[i] !== 1) return false;
-    if (f.rest === "oppb2b" && C.ors[i] !== 0) return false;
-    if (f.rest === "more" && !(C.rst[i] != null && C.ors[i] != null && C.rst[i] > C.ors[i])) return false;
-    return true;
+    return matchesRow(C, i, f);
   }
 
   const out = [];
@@ -373,16 +352,189 @@ function buildLibrary(C) {
   return out;
 }
 
+function matchesRow(C, i, f) {
+  if (f.team && C.tm[i] !== f.team) return false;
+  if (f.venue === "home" && C.ha[i] !== 1) return false;
+  if (f.venue === "road" && C.ha[i] !== 0) return false;
+  if (f.role === "fav" && !(C.sl[i] != null && C.sl[i] < 0)) return false;
+  if (f.role === "dog" && !(C.sl[i] != null && C.sl[i] > 0)) return false;
+  if (f.smin != null && !(C.sl[i] != null && C.sl[i] >= +f.smin)) return false;
+  if (f.smax != null && !(C.sl[i] != null && C.sl[i] <= +f.smax)) return false;
+  if (f.tmin != null && !(C.tl[i] != null && C.tl[i] >= +f.tmin)) return false;
+  if (f.tmax != null && !(C.tl[i] != null && C.tl[i] <= +f.tmax)) return false;
+  if (f.prev === "l" && C.pW[i] !== 0) return false;
+  if (f.prev === "w" && C.pW[i] !== 1) return false;
+  if (f.prevats === "n" && C.pA[i] !== 0) return false;
+  if (f.prevats === "c" && C.pA[i] !== 1) return false;
+  if (f.prevmin != null && !(C.pM[i] != null && C.pM[i] >= +f.prevmin)) return false;
+  if (f.prevmax != null && !(C.pM[i] != null && C.pM[i] <= +f.prevmax)) return false;
+  if (f.prevou === "o" && C.pO[i] !== 1) return false;
+  if (f.prevou === "u" && C.pO[i] !== 0) return false;
+  if (f.lstk != null && !(C.stk[i] <= -(+f.lstk))) return false;
+  if (f.rest === "b2b" && C.rst[i] !== 0) return false;
+  if (f.rest === "1d" && C.rst[i] !== 1) return false;
+  if (f.rest === "oppb2b" && C.ors[i] !== 0) return false;
+  if (f.rest === "more" && !(C.rst[i] != null && C.ors[i] != null && C.rst[i] > C.ors[i])) return false;
+  return true;
+}
+
+function evalHistorical(C, f, market) {
+  const totals = market === "over" || market === "under";
+  const seen = new Set();
+  let w = 0, l = 0, push = 0, u = 0;
+  for (let i = 0; i < C.s.length; i++) {
+    if (C.pf[i] == null || !matchesRow(C, i, f)) continue;
+    if (totals) { if (seen.has(C.gid[i])) continue; seen.add(C.gid[i]); }
+    const g = gradeRow(C, i, market);
+    if (g == null) continue;
+    if (g === 1) w++; else if (g === 0) l++; else push++;
+    u += unitsRow(C, i, market, g);
+  }
+  const decided = w + l;
+  const n = decided + push;
+  if (!decided) return null;
+  return {
+    w, l, p: push, n, decided,
+    pct: +((100 * w) / decided).toFixed(1),
+    units: +u.toFixed(1),
+    roi: +((100 * u) / n).toFixed(1),
+  };
+}
+
+function trendHashUrl(market, f) {
+  return "/nba/trends/#" + new URLSearchParams({ m: market, ...f }).toString();
+}
+
+function buildGameTrends(C, library) {
+  const byGame = {};
+  const statCache = new Map();
+  const evalCached = (f, market) => {
+    const key = market + "|" + JSON.stringify(f);
+    if (statCache.has(key)) return statCache.get(key);
+    const r = evalHistorical(C, f, market);
+    statCache.set(key, r);
+    return r;
+  };
+
+  const spotTag = (C, i, market) => {
+    const tm = nick(C.tm[i]);
+    if (market === "over") return C.tl[i] != null ? `Over ${C.tl[i]}` : `${tm} Overs`;
+    if (market === "under") return C.tl[i] != null ? `Under ${C.tl[i]}` : `${tm} Unders`;
+    if (market === "ml") return `${tm} ML`;
+    if (C.sl[i] != null) return `${tm} ${C.sl[i] > 0 ? "+" : ""}${C.sl[i]}`;
+    return C.ha[i] === 1 ? `${tm} at home` : `${tm} on the road`;
+  };
+
+  for (let i = 0; i < C.s.length; i++) {
+    if (C.pf[i] != null) continue; // upcoming only
+    const gid = C.gid[i];
+    if (!byGame[gid]) byGame[gid] = [];
+    const tm = C.tm[i];
+    const tmNick = nick(tm);
+    const venue = C.ha[i] === 1 ? "home" : "road";
+    const venueTxt = venue === "home" ? "at home" : "on the road";
+
+    // 1) League-wide library presets fitting this game
+    for (const p of library) {
+      if (!matchesRow(C, i, p.f)) continue;
+      if (p.w + p.l < 20 || p.pct < 51.5) continue;
+      byGame[gid].push({
+        team: tm,
+        market: p.market,
+        spread: C.sl[i],
+        total: C.tl[i],
+        badge: spotTag(C, i, p.market),
+        title: p.title,
+        w: p.w,
+        l: p.l,
+        p: p.p || 0,
+        pct: p.pct,
+        roi: p.roi,
+        scope: "league",
+        url: trendHashUrl(p.market, p.f),
+      });
+    }
+
+    // 2) Clean per-team venue & recent situational trends (strictly historical 2025-26 to 2026-27)
+    const teamSpecs = [
+      { f: { team: tm, venue }, label: `${tmNick} ${venueTxt}`, markets: ["ats", "over", "under"] },
+      ...(C.pW[i] === 0 ? [{ f: { team: tm, prev: "l" }, label: `${tmNick} after a loss`, markets: ["ats", "over", "under"] }] : []),
+      ...(C.pW[i] === 1 ? [{ f: { team: tm, prev: "w" }, label: `${tmNick} after a win`, markets: ["ats", "over", "under"] }] : []),
+      ...(C.pO[i] === 1 ? [{ f: { team: tm, prevou: "o" }, label: `${tmNick} after an Over`, markets: ["over", "under"] }] : []),
+      ...(C.pO[i] === 0 ? [{ f: { team: tm, prevou: "u" }, label: `${tmNick} after an Under`, markets: ["over", "under"] }] : []),
+      ...(C.rst[i] === 0 ? [{ f: { team: tm, rest: "b2b" }, label: `${tmNick} on a back to back`, markets: ["ats", "over", "under"] }] : []),
+    ];
+
+    for (const sp of teamSpecs) {
+      for (const m of sp.markets) {
+        const r = evalCached(sp.f, m);
+        if (!r || r.decided < 15) continue;
+        if (r.pct < 56.0 || (r.decided < 20 && r.pct < 58.0)) continue;
+        const mSuffix = m === "ats" ? "ATS" : m === "over" ? "(Overs)" : "(Unders)";
+        byGame[gid].push({
+          team: tm,
+          market: m,
+          spread: C.sl[i],
+          total: C.tl[i],
+          badge: spotTag(C, i, m),
+          title: `${sp.label} ${mSuffix}`,
+          w: r.w,
+          l: r.l,
+          p: r.p,
+          pct: r.pct,
+          roi: r.roi,
+          scope: "team",
+          url: trendHashUrl(m, sp.f),
+        });
+      }
+    }
+  }
+
+  const out = {};
+  for (const [gid, raw] of Object.entries(byGame)) {
+    const seen = new Set();
+    const dedup = [];
+    for (const item of raw) {
+      const k = (item.scope === "league" && (item.market === "over" || item.market === "under"))
+        ? `${item.market}|${item.title}`
+        : `${item.team}|${item.market}|${item.title}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      dedup.push(item);
+    }
+    const score = (x) => {
+      const dec = x.w + x.l;
+      const edge = Math.max(0, x.pct - 50) + (x.scope === "league" ? Math.abs(x.pct - 50) * 0.6 : 0);
+      return edge * Math.min(1.25, Math.sqrt(dec / 35));
+    };
+    dedup.sort((a, b) => score(b) - score(a));
+    // Balance teams so one side doesn't crowd out the other when both have real trends
+    const picked = [];
+    const teamCounts = {};
+    for (const x of dedup) {
+      if (picked.length >= 6) break;
+      const tc = teamCounts[x.team] || 0;
+      if (tc >= 2 && dedup.some(y => !picked.includes(y) && (teamCounts[y.team] || 0) < 2)) continue;
+      picked.push(x);
+      teamCounts[x.team] = tc + 1;
+    }
+    if (picked.length) out[gid] = picked;
+  }
+  return out;
+}
+
 function main() {
   const games = loadAllGames();
   const cols = buildColumns(games);
   const seasons = [...new Set(games.map(g => g.season))].sort((a, b) => a - b);
   const library = buildLibrary(cols);
+  const gameTrends = buildGameTrends(cols, library);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  const nowIso = new Date().toISOString();
   const gamesDoc = {
     sport: "NBA",
-    updated_at: new Date().toISOString(),
+    updated_at: nowIso,
     first_season: seasons[0] || 2026,
     last_season: seasons[seasons.length - 1] || 2027,
     games_count: games.length,
@@ -392,14 +544,23 @@ function main() {
 
   const libDoc = {
     sport: "NBA",
-    updated_at: new Date().toISOString(),
+    updated_at: nowIso,
     window: `${seasons[0] || 2026} to ${seasons[seasons.length - 1] || 2027}`,
     min_games: 20,
     note: "Past results, not predictions. Sorted by largest ROI across 2025-26 and 2026-27 NBA games.",
     trends: library,
   };
   fs.writeFileSync(path.join(OUT_DIR, "nba-library.json"), JSON.stringify(libDoc, null, 2) + "\n");
-  console.log(`NBA Trends built: ${games.length} games (${cols.s.length} team rows), ${library.length} library trends.`);
+
+  const gameTrendsDoc = {
+    sport: "NBA",
+    updated_at: nowIso,
+    note: "Historical NBA library and team situational trends (2025-26 to 2026-27) that fit each upcoming game, by ESPN game id. Past results, not predictions.",
+    games: gameTrends,
+  };
+  fs.writeFileSync(path.join(OUT_DIR, "nba-game-trends.json"), JSON.stringify(gameTrendsDoc, null, 2) + "\n");
+
+  console.log(`NBA Trends built: ${games.length} games (${cols.s.length} team rows), ${library.length} library trends, ${Object.keys(gameTrends).length} upcoming games with trends.`);
 }
 
 main();

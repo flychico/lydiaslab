@@ -209,6 +209,7 @@ jobs:
           node scripts/build-nba-referees.js || true   # 9 AM ET official.nba.com crews + ESPN history
           node scripts/build-nba-referees-page.js || true   # /nba/referees/ ATS hub & official profiles
           node scripts/build-nba-ref-dog-shadow.js || true   # private shadow tracker (Lynold, 2026-12-14)
+          node scripts/build-trends-nba.js || true   # refresh data/trends/nba-game-trends.json with live lines
           node scripts/render-nba-matchup-pages.js ${{ steps.d.outputs.dates }}
           # Night pages for today, yesterday and every early-read date: early game pages link their night page,
           # which used to 404 until game day (Lynold, 2026-11-27: /nba/predictions/2026-11-29/ "what the hell?").
@@ -307,7 +308,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings data/officiating data/status nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings data/officiating data/status data/trends/nba-game-trends.json data/trends/nba-games.json data/trends/nba-library.json nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA card ${{ steps.d.outputs.date }}"
           # Discard unstaged edits outside the NBA commit (e.g. render-share-cards.js touching nfl/matchups/)
