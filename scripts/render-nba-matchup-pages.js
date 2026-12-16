@@ -840,6 +840,13 @@ function nbaTopSignupBar(g) {
   </section>`;
 }
 
+// The game's own share card (drawn by scripts/render-share-cards.js) instead of the plain Leo card, so an X link to a
+// matchup page never shows the general preview (Lynold, Dec 15: "i never want to see this general preview ever again").
+function shareImage(g) {
+  const f = g && g.game_id ? `img/share/game-nba-${g.game_id}.jpg` : "";
+  return f && fs.existsSync(path.join(ROOT, f)) ? `https://ndhorizon.com/${f}` : "https://ndhorizon.com/img/leo-card.png";
+}
+
 function page(g, res, opts = {}) {
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
@@ -874,7 +881,7 @@ function page(g, res, opts = {}) {
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="New Dawn Horizon">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="${shareImage(g)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${shareImage(g)}">
 <link rel="canonical" href="${canonicalUrl}">${noindex ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/live-props.css">
