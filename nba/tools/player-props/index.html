@@ -5809,7 +5809,7 @@ renderFooter();
         return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}">
           <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="pp-off-badge" style="margin-left:auto">Official</span></div>
           <div class="pp-chip-val">${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.market] || c.market.toUpperCase()} &middot; ${fmtOdd(c.price)}</div>
-          <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} (${Math.round((c.model_p || 0.5) * 100)}%, ${edgePct}) &middot; $50 pays $${pay50}${esc(resTag)}</div>
+          <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} ${c.model_p != null ? `(${Math.round(c.model_p * 100)}%${edgePct ? ", " + edgePct : ""})` : `(gap ${c.gap > 0 ? "+" : ""}${fmt1(c.gap)})`} &middot; $50 pays $${pay50}${esc(resTag)}</div>
           <div class="lp-slot" data-lp-key="${esc(lpKey(c))}"></div>
         </button>`;
       }).join("");
@@ -5899,7 +5899,7 @@ renderFooter();
           return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}">
             <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="pp-off-badge" style="margin-left:auto;background:#F3EBDD;color:#7A5D14">Fade ${jLabel} ${fmtOdd(c.juiced_price)}</span></div>
             <div class="pp-chip-val">${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.market] || c.market.toUpperCase()} &middot; ${fmtOdd(c.price)}</div>
-            <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} (${Math.round((c.model_p || 0.5) * 100)}%, ${edgePct}) &middot; $50 pays $${pay50}${esc(resTag)}</div>
+            <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} ${c.model_p != null ? `(${Math.round(c.model_p * 100)}%${edgePct ? ", " + edgePct : ""})` : `(gap ${c.gap > 0 ? "+" : ""}${fmt1(c.gap)})`} &middot; $50 pays $${pay50}${esc(resTag)}</div>
             <div class="lp-slot" data-jf-key="${esc(lpKey(c))}"></div>
           </button>`;
         }).join("");
