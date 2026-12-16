@@ -10,6 +10,8 @@
   const MKT_MAP = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
   const NFL_FROM_ESPN = { LAR: "LA", WSH: "WAS" };
   let _lastSnap = null;
+  const _snaps = {};
+  let _snapSeq = 0;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
@@ -188,6 +190,7 @@
 
   function watchNba(calls, onUpdate, opts) {
     const list = Array.isArray(calls) ? calls.filter(c => c && c.game_id) : [];
+    const snapId = "nba-" + (++_snapSeq);
     let stopped = false, timer = null;
     const doneGames = new Set();
     const gameCache = {};
@@ -211,7 +214,8 @@
       const byKey = {};
       for (const c of list) byKey[nbaKey(c)] = evalNbaCall(c, gameCache[String(c.game_id)]);
       const summary = summarizeNba(list, byKey);
-      _lastSnap = { sport: "nba", calls: list, byKey, summary };
+      summary._snapId = snapId;
+      _snaps[snapId] = _lastSnap = { sport: "nba", calls: list, byKey, summary };
       try { onUpdate({ byKey, summary }); } catch (e) {}
 
       // Keep polling if any game is live, or if a pre-game tips within 25 minutes
@@ -290,8 +294,8 @@
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 30s at tipoff";
     const shareBtns = `<span class="lp-share-btns" style="display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle">` +
-      `<button type="button" data-lp-share="x" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button>` +
-      `<button type="button" data-lp-share="png" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button>` +
+      `<button type="button" data-lp-share="x" data-lp-snap="${esc(s._snapId || "")}" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button>` +
+      `<button type="button" data-lp-share="png" data-lp-snap="${esc(s._snapId || "")}" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button>` +
     `</span>`;
     return `<div class="lp-bar${dark}">` +
       `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${esc(tag)}:</span> ${parts.join(" &middot; ")}</span>` +
@@ -515,6 +519,7 @@
 
   function watchNflYards(calls, onUpdate, opts) {
     const list = Array.isArray(calls) ? calls.filter(c => c && c.player && c.date) : [];
+    const snapId = "nfl-" + (++_snapSeq);
     let stopped = false, timer = null;
     const doneEvents = new Set();
     const boxCache = {};
@@ -597,7 +602,8 @@
         };
       }
       const summary = { won, lost, push, active, pre, total: list.length, units, anyLive, updatedAt: new Date() };
-      _lastSnap = { sport: "nfl", calls: list, byKey, summary };
+      summary._snapId = snapId;
+      _snaps[snapId] = _lastSnap = { sport: "nfl", calls: list, byKey, summary };
       try { onUpdate({ byKey, summary }); } catch (e) {}
       if (anyLive) timer = setTimeout(() => { if (!document.hidden) tick(); }, intervalMs);
     }
@@ -663,8 +669,8 @@
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 45s at kickoff";
     const shareBtns = `<span class="lp-share-btns" style="display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle">` +
-      `<button type="button" data-lp-share="x" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button>` +
-      `<button type="button" data-lp-share="png" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button>` +
+      `<button type="button" data-lp-share="x" data-lp-snap="${esc(s._snapId || "")}" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button>` +
+      `<button type="button" data-lp-share="png" data-lp-snap="${esc(s._snapId || "")}" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button>` +
     `</span>`;
     return `<div class="lp-bar${dark}">` +
       `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${esc(tag)}:</span> ${parts.join(" &middot; ")}</span>` +
@@ -864,19 +870,22 @@
 
   document.addEventListener("click", function (ev) {
     const btn = ev.target && ev.target.closest ? ev.target.closest("[data-lp-share]") : null;
-    if (!btn || !_lastSnap) return;
+    if (!btn) return;
+    const snapId = btn.getAttribute("data-lp-snap") || "";
+    const snap = (snapId && _snaps[snapId]) || _lastSnap;
+    if (!snap) return;
     const mode = btn.getAttribute("data-lp-share");
     const opts = {
       label: btn.getAttribute("data-lp-label") || "LIVE PROPS TRACKER",
       hideUnits: btn.getAttribute("data-lp-hideunits") === "1"
     };
-    const dataUrl = drawLivePropsPng(_lastSnap, opts);
+    const dataUrl = drawLivePropsPng(snap, opts);
     if (mode === "png") {
       lpDownloadPng(dataUrl);
       return;
     }
     const copyP = lpCopyPng(dataUrl);
-    const text = lpTweetText(_lastSnap, opts);
+    const text = lpTweetText(snap, opts);
     window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
     copyP.then(copied => {
       if (!copied) lpDownloadPng(dataUrl);
