@@ -9,6 +9,7 @@
   const NFL_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=";
   const MKT_MAP = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
   const NFL_FROM_ESPN = { LAR: "LA", WSH: "WAS" };
+  let _lastSnap = null;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
@@ -210,6 +211,7 @@
       const byKey = {};
       for (const c of list) byKey[nbaKey(c)] = evalNbaCall(c, gameCache[String(c.game_id)]);
       const summary = summarizeNba(list, byKey);
+      _lastSnap = { sport: "nba", calls: list, byKey, summary };
       try { onUpdate({ byKey, summary }); } catch (e) {}
 
       // Keep polling if any game is live, or if a pre-game tips within 25 minutes
@@ -287,9 +289,13 @@
     const right = s.anyLive ? `Auto-updates 30s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 30s at tipoff";
+    const shareBtns = `<span class="lp-share-btns" style="display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle">` +
+      `<button type="button" data-lp-share="x" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button>` +
+      `<button type="button" data-lp-share="png" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button>` +
+    `</span>`;
     return `<div class="lp-bar${dark}">` +
       `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${esc(tag)}:</span> ${parts.join(" &middot; ")}</span>` +
-      `<span class="lp-bar-right">${right}</span>` +
+      `<span class="lp-bar-right">${right}${shareBtns}</span>` +
     `</div>`;
   }
 
@@ -591,6 +597,7 @@
         };
       }
       const summary = { won, lost, push, active, pre, total: list.length, units, anyLive, updatedAt: new Date() };
+      _lastSnap = { sport: "nfl", calls: list, byKey, summary };
       try { onUpdate({ byKey, summary }); } catch (e) {}
       if (anyLive) timer = setTimeout(() => { if (!document.hidden) tick(); }, intervalMs);
     }
@@ -655,16 +662,237 @@
     const right = s.anyLive ? `Auto-updates 45s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 45s at kickoff";
+    const shareBtns = `<span class="lp-share-btns" style="display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle">` +
+      `<button type="button" data-lp-share="x" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button>` +
+      `<button type="button" data-lp-share="png" data-lp-label="${esc(tag)}" data-lp-hideunits="${hideUnits ? "1" : "0"}" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button>` +
+    `</span>`;
     return `<div class="lp-bar${dark}">` +
       `<span class="lp-bar-left"><span class="lp-dot${s.anyLive ? "" : " done"}"></span><span>${esc(tag)}:</span> ${parts.join(" &middot; ")}</span>` +
-      `<span class="lp-bar-right">${right}</span>` +
+      `<span class="lp-bar-right">${right}${shareBtns}</span>` +
     `</div>`;
   }
+
+  /* ---------------- 1-CLICK FIRST LIGHT PNG + X SHARE ---------------- */
+
+  function lpRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawLivePropsPng(snap, opts) {
+    const W = 1080, H = 1080;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+
+    // First Light Navy background + gold top bar
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, "#1A2535");
+    bg.addColorStop(1, "#121B28");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#C9A84C";
+    ctx.fillRect(0, 0, W, 10);
+
+    const h1 = document.querySelector("h1");
+    const pageTitle = (h1 ? h1.textContent : document.title).replace(/\s*\|.*$/, "").trim();
+    const label = (opts && opts.label) || "LIVE PROPS TRACKER";
+    const hideUnits = !!(opts && opts.hideUnits);
+    const s = snap.summary || {};
+
+    // Eyebrow + Title
+    ctx.fillStyle = "#E4C878";
+    ctx.font = "800 22px system-ui, -apple-system, sans-serif";
+    ctx.fillText(`@NDHORIZON  ·  ${label.toUpperCase()}`, 60, 74);
+
+    ctx.fillStyle = "#F5F0E8";
+    ctx.font = "700 46px Georgia, 'EB Garamond', serif";
+    const titleShort = pageTitle.length > 36 ? pageTitle.slice(0, 35) + "…" : pageTitle;
+    ctx.fillText(titleShort, 60, 134);
+
+    // Record pill top-right
+    const recParts = [];
+    if (s.won || s.lost || s.push) recParts.push(`${s.won}-${s.lost}${s.push ? "-" + s.push : ""}`);
+    if (s.active) recParts.push(`${s.active} LIVE`);
+    if (!recParts.length) recParts.push(`${(snap.calls || []).length} PLAYS`);
+    const recTxt = recParts.join(" · ");
+    ctx.font = "800 26px system-ui, -apple-system, sans-serif";
+    const pw = Math.max(180, ctx.measureText(recTxt).width + 44);
+    lpRoundRect(ctx, W - 60 - pw, 48, pw, 54, 27);
+    ctx.fillStyle = (s.won || 0) >= (s.lost || 0) ? "rgba(52,211,153,0.18)" : "rgba(248,113,113,0.18)";
+    ctx.fill();
+    ctx.strokeStyle = (s.won || 0) >= (s.lost || 0) ? "#34D399" : "#F87171";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = (s.won || 0) >= (s.lost || 0) ? "#6EE7B7" : "#FCA5A5";
+    ctx.textAlign = "center";
+    ctx.fillText(recTxt, W - 60 - pw / 2, 84);
+    ctx.textAlign = "left";
+
+    // Rows (up to 6)
+    const calls = (snap.calls || []).slice(0, 6);
+    const keyFn = snap.sport === "nba" ? nbaKey : nflKey;
+    const startY = 178;
+    const rowH = calls.length <= 4 ? 176 : calls.length === 5 ? 148 : 124;
+    const gap = 14;
+
+    calls.forEach((c, idx) => {
+      const lv = (snap.byKey || {})[keyFn(c)] || {};
+      const y = startY + idx * (rowH + gap);
+      lpRoundRect(ctx, 60, y, W - 120, rowH, 18);
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(201,168,76,0.28)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const mk = snap.sport === "nba"
+        ? (MKT_MAP[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase())
+        : "YDS";
+      const sideStr = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+      const playLine = `${c.player} ${sideStr} ${c.line} ${mk}`;
+
+      ctx.fillStyle = "#F5F0E8";
+      ctx.font = "800 30px system-ui, -apple-system, sans-serif";
+      ctx.fillText(playLine, 88, y + 48);
+
+      const statStr = lv.dnp ? "DNP" : `${lv.actual != null ? lv.actual : 0} / ${c.line} ${mk}` + (lv.minutes != null && !lv.dnp ? `  ·  ${lv.minutes} min` : "") + (lv.clock ? `  ·  ${lv.clock}` : "");
+      ctx.fillStyle = "rgba(245,240,232,0.78)";
+      ctx.font = "600 22px system-ui, -apple-system, sans-serif";
+      ctx.fillText(statStr, 88, y + 84);
+
+      // Status pill on right
+      const st = String(lv.status || "live");
+      const stLbl = String(lv.label || "Live").toUpperCase();
+      const colors = {
+        cashed: { bg: "rgba(52,211,153,0.22)", bd: "#34D399", fg: "#6EE7B7" },
+        won: { bg: "rgba(52,211,153,0.22)", bd: "#34D399", fg: "#6EE7B7" },
+        busted: { bg: "rgba(248,113,113,0.22)", bd: "#F87171", fg: "#FCA5A5" },
+        lost: { bg: "rgba(248,113,113,0.22)", bd: "#F87171", fg: "#FCA5A5" },
+        close: { bg: "rgba(251,191,36,0.22)", bd: "#FBBF24", fg: "#FDE68A" },
+        holding: { bg: "rgba(201,168,76,0.22)", bd: "#C9A84C", fg: "#E4C878" }
+      }[st] || { bg: "rgba(148,163,184,0.22)", bd: "#94A3B8", fg: "#E2E8F0" };
+
+      ctx.font = "800 20px system-ui, -apple-system, sans-serif";
+      const sw = Math.max(122, ctx.measureText(stLbl).width + 34);
+      lpRoundRect(ctx, W - 88 - sw, y + 22, sw, 40, 20);
+      ctx.fillStyle = colors.bg;
+      ctx.fill();
+      ctx.strokeStyle = colors.bd;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = colors.fg;
+      ctx.textAlign = "center";
+      ctx.fillText(stLbl, W - 88 - sw / 2, y + 49);
+      ctx.textAlign = "left";
+
+      // Progress bar
+      const barY = y + rowH - 28;
+      const barW = W - 176;
+      lpRoundRect(ctx, 88, barY, barW, 10, 5);
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      ctx.fill();
+      const fillW = Math.max(10, Math.round(barW * Math.min(100, lv.pct || 0) / 100));
+      lpRoundRect(ctx, 88, barY, fillW, 10, 5);
+      ctx.fillStyle = colors.bd;
+      ctx.fill();
+    });
+
+    // Footer
+    ctx.fillStyle = "rgba(245,240,232,0.58)";
+    ctx.font = "600 22px system-ui, -apple-system, sans-serif";
+    ctx.fillText("via Leo  ·  ndhorizon.com", 60, H - 38);
+    ctx.textAlign = "right";
+    ctx.fillText(hideUnits ? "Leans (not graded)" : "Graded in public", W - 60, H - 38);
+    ctx.textAlign = "left";
+
+    return cv.toDataURL("image/png");
+  }
+
+  function lpDataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(",");
+    const bin = atob(parts[1]);
+    const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    return new Blob([buf], { type: "image/png" });
+  }
+
+  function lpDownloadPng(dataUrl) {
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "leo-live-leans.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function lpCopyPng(dataUrl) {
+    if (!navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof window.ClipboardItem !== "function") {
+      return Promise.resolve(false);
+    }
+    try {
+      return navigator.clipboard.write([new window.ClipboardItem({ "image/png": lpDataUrlToBlob(dataUrl) })])
+        .then(() => true).catch(() => false);
+    } catch (_) {
+      return Promise.resolve(false);
+    }
+  }
+
+  function lpTweetText(snap, opts) {
+    const h1 = document.querySelector("h1");
+    const title = (h1 ? h1.textContent : document.title).replace(/\s*\|.*$/, "").trim();
+    const s = snap.summary || {};
+    const rec = (s.won || s.lost || s.push) ? `${s.won}-${s.lost}${s.push ? "-" + s.push : ""}` : "";
+    const liveStr = s.active ? ` · ${s.active} live` : "";
+    const hideUnits = !!(opts && opts.hideUnits);
+    const head = `${title} — ${hideUnits ? "Live Leans" : "Live Props"}${rec ? ` (${rec}${liveStr})` : ""}:`;
+    const keyFn = snap.sport === "nba" ? nbaKey : nflKey;
+    const rows = (snap.calls || []).slice(0, 5).map(c => {
+      const lv = (snap.byKey || {})[keyFn(c)] || {};
+      const mk = snap.sport === "nba" ? (MKT_MAP[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase()) : "yds";
+      const sideStr = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+      const icon = (lv.status === "cashed" || lv.status === "won") ? "✅" : (lv.status === "busted" || lv.status === "lost") ? "❌" : "⏳";
+      return `${icon} ${c.player} ${sideStr} ${c.line} ${mk} (${lv.actual != null ? lv.actual : 0} ${mk})`;
+    });
+    return [head, "", ...rows].join("\n");
+  }
+
+  document.addEventListener("click", function (ev) {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("[data-lp-share]") : null;
+    if (!btn || !_lastSnap) return;
+    const mode = btn.getAttribute("data-lp-share");
+    const opts = {
+      label: btn.getAttribute("data-lp-label") || "LIVE PROPS TRACKER",
+      hideUnits: btn.getAttribute("data-lp-hideunits") === "1"
+    };
+    const dataUrl = drawLivePropsPng(_lastSnap, opts);
+    if (mode === "png") {
+      lpDownloadPng(dataUrl);
+      return;
+    }
+    const copyP = lpCopyPng(dataUrl);
+    const text = lpTweetText(_lastSnap, opts);
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
+    copyP.then(copied => {
+      if (!copied) lpDownloadPng(dataUrl);
+      const old = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = old;
+      btn.textContent = copied ? "Copied — Ctrl/Cmd+V in X" : "PNG saved";
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.textContent = old; }, 4000);
+    });
+  });
 
   window.LeoLiveProps = {
     parseClockElapsed,
     nbaKey, nflKey, watchNba, nbaCardMeter, nbaInlineBadge, nbaTallyBar,
     watchNflTds, nflTdBadge, nflTdMeter, nflTallyBar,
-    watchNflRec, watchNflYards, nflRecMeter, nflRecInlineBadge, nflRecTallyBar
+    watchNflRec, watchNflYards, nflRecMeter, nflRecInlineBadge, nflRecTallyBar,
+    drawLivePropsPng
   };
 })();
