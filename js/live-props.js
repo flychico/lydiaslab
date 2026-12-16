@@ -1134,7 +1134,10 @@
 
   function lpTweetText(snap, opts) {
     const h1 = document.querySelector("h1");
-    const title = (h1 ? h1.textContent : document.title).replace(/\s*\|.*$/, "").trim();
+    const title = (h1 ? h1.textContent : document.title)
+      .replace(/\s*\|.*$/, "")
+      .replace(/:\s*Prediction.*$/i, "")
+      .trim();
     const s = snap.summary || {};
     const rec = (s.won || s.lost || s.push) ? `${s.won}-${s.lost}${s.push ? "-" + s.push : ""}` : "";
     const liveStr = s.active ? `${rec ? " · " : ""}${s.active} live` : "";
@@ -1167,16 +1170,26 @@
       lpDownloadPng(dataUrl);
       return;
     }
-    const copyP = lpCopyPng(dataUrl);
     const text = lpTweetText(snap, opts);
-    window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
+    const blob = lpDataUrlToBlob(dataUrl);
+    const file = typeof File === "function" ? new File([blob], "leo-live-leans.png", { type: "image/png" }) : null;
+
+    // On iPhone/Android Safari/Chrome: use native Share Sheet with the PNG image file attached (no URL!)
+    if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text }).catch(() => {});
+      return;
+    }
+
+    // Desktop fallback: auto-copy PNG image to clipboard (or download) + open X with text only (no link)
+    const copyP = lpCopyPng(dataUrl);
+    window.open("https://x.com/intent/post?text=" + encodeURIComponent(text), "_blank", "noopener");
     copyP.then(copied => {
       if (!copied) lpDownloadPng(dataUrl);
       const old = btn.dataset.origLabel || btn.textContent;
       btn.dataset.origLabel = old;
-      btn.textContent = copied ? "Copied — Ctrl/Cmd+V in X" : "PNG saved";
+      btn.textContent = copied ? "Image copied — paste in X" : "PNG saved — attach in X";
       clearTimeout(btn._t);
-      btn._t = setTimeout(() => { btn.textContent = old; }, 4000);
+      btn._t = setTimeout(() => { btn.textContent = old; }, 4500);
     });
   });
 

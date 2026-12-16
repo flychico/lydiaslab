@@ -416,16 +416,30 @@
     const doX = (btn) => {
       if (!lastCardPayload) return;
       const text = window.LeoTrendCard ? window.LeoTrendCard.tweetText(lastCardPayload) : (describe() + ": Past results, not predictions.");
+      if (window.LeoTrendCard && window.LeoTrendCard.drawPngDataUrl && navigator.share && navigator.canShare && typeof File === "function") {
+        try {
+          const dataUrl = window.LeoTrendCard.drawPngDataUrl(lastCardPayload);
+          const bin = atob(dataUrl.split(",")[1]);
+          const buf = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+          const file = new File([new Blob([buf], { type: "image/png" })], "leo-trend.png", { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            navigator.share({ files: [file], text }).catch(() => {});
+            track("trend_share", { how: "x_native_image", sport: SPORT });
+            return;
+          }
+        } catch (_) {}
+      }
       const copyPromise = window.LeoTrendCard && window.LeoTrendCard.copyPngToClipboard
         ? window.LeoTrendCard.copyPngToClipboard(lastCardPayload)
         : Promise.resolve(false);
-      window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.href), "_blank", "noopener");
+      window.open("https://x.com/intent/post?text=" + encodeURIComponent(text), "_blank", "noopener");
       copyPromise.then((copied) => {
         if (!copied && window.LeoTrendCard) window.LeoTrendCard.downloadPng(lastCardPayload);
         if (btn) {
           const old = btn.dataset.origLabel || btn.textContent;
           btn.dataset.origLabel = old;
-          btn.textContent = copied ? "Card copied — paste (Ctrl/Cmd+V) in X" : "PNG saved — attach in X";
+          btn.textContent = copied ? "Image copied — paste in X" : "PNG saved — attach in X";
           clearTimeout(btn._t);
           btn._t = setTimeout(() => { btn.textContent = old; }, 4500);
         }
