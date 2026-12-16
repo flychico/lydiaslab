@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "built_at": "2026-12-15T13:52:02.794Z",
+ "built_at": "2026-12-16T06:09:49.113Z",
  "early": true,
  "props": [
   {
@@ -778,16 +778,16 @@
    "matchup": "SF @ LAC",
    "team": "LAC",
    "opponent": "SF",
-   "player": "Keaton Mitchell",
+   "player": "Kimani Vidal",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 11,
+   "projection": 20,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB2",
-   "games_played": 12,
+   "games_played": 10,
    "opp_adjustment": 0.905,
-   "rate_used": 4.1,
-   "expected_volume": 2.9
+   "rate_used": 4.3,
+   "expected_volume": 5.2
   },
   {
    "date": "2026-12-17",
@@ -828,12 +828,45 @@
    "matchup": "SF @ LAC",
    "team": "LAC",
    "opponent": "SF",
+   "player": "Tre Harris",
+   "position": "WR",
+   "market": "WR_REC_YARDS",
+   "projection": 32,
+   "model_version": "leo-nflprop-v4.1",
+   "depth": "WR2",
+   "games_played": 11,
+   "opp_adjustment": 1.005,
+   "rate_used": 8,
+   "expected_volume": 4.5,
+   "target_range": {
+    "p10": 2,
+    "p50": 4,
+    "p90": 8
+   },
+   "yards_range": {
+    "p10": 2,
+    "p50": 23,
+    "p90": 68
+   },
+   "availability_flag": "questionable",
+   "availability_label": "Questionable",
+   "injury_status": "Questionable",
+   "practice_status": "Did Not Participate In Practice",
+   "injury_note": "Back",
+   "blocks_wr_over": true
+  },
+  {
+   "date": "2026-12-17",
+   "game_id": "2026_15_SF_LAC",
+   "matchup": "SF @ LAC",
+   "team": "LAC",
+   "opponent": "SF",
    "player": "Quentin Johnston",
    "position": "WR",
    "market": "WR_REC_YARDS",
    "projection": 34,
    "model_version": "leo-nflprop-v4.1",
-   "depth": "WR2",
+   "depth": "WR3",
    "games_played": 12,
    "opp_adjustment": 1.005,
    "rate_used": 8.8,
@@ -847,39 +880,6 @@
     "p10": 2,
     "p50": 24,
     "p90": 73
-   },
-   "availability_flag": null,
-   "availability_label": "",
-   "injury_status": "",
-   "practice_status": "",
-   "injury_note": "",
-   "blocks_wr_over": false
-  },
-  {
-   "date": "2026-12-17",
-   "game_id": "2026_15_SF_LAC",
-   "matchup": "SF @ LAC",
-   "team": "LAC",
-   "opponent": "SF",
-   "player": "KeAndre Lambert-Smith",
-   "position": "WR",
-   "market": "WR_REC_YARDS",
-   "projection": 14,
-   "model_version": "leo-nflprop-v4.1",
-   "depth": "WR3",
-   "games_played": 6,
-   "opp_adjustment": 1.005,
-   "rate_used": 7.3,
-   "expected_volume": 2.2,
-   "target_range": {
-    "p10": 1,
-    "p50": 2,
-    "p90": 5
-   },
-   "yards_range": {
-    "p10": 1,
-    "p50": 10,
-    "p90": 30
    },
    "availability_flag": null,
    "availability_label": "",
@@ -953,12 +953,71 @@
    "matchup": "SF @ LAC",
    "team": "LAC",
    "opponent": "SF",
+   "player": "Kimani Vidal",
+   "position": "RB",
+   "market": "ANYTIME_TD",
+   "projection": 0.16,
+   "model_version": "leo-nfltd-v3",
+   "depth": "RB2",
+   "games_played": 10,
+   "opp_adjustment": 1,
+   "expected_volume": 9.4,
+   "rate_used": 0.23,
+   "team_ppg": 18.7,
+   "opp_allowed": 20.3,
+   "td_stats": {
+    "games": 10,
+    "tds": 2,
+    "td_games": 2,
+    "last5": [
+     {
+      "wk": 12,
+      "opp": "NE",
+      "td": 0
+     },
+     {
+      "wk": 11,
+      "opp": "NYJ",
+      "td": 0
+     },
+     {
+      "wk": 10,
+      "opp": "BAL",
+      "td": 0
+     },
+     {
+      "wk": 9,
+      "opp": "HOU",
+      "td": 0
+     },
+     {
+      "wk": 8,
+      "opp": "LA",
+      "td": 0
+     }
+    ],
+    "car_pg": 5,
+    "tgt_pg": 2.5,
+    "rz_pg": 0.5,
+    "i10_pg": 0.2,
+    "i5_pg": 0,
+    "prior_games": 13,
+    "prior_tds": 4,
+    "opp_allowed_pg": 0.46
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "game_id": "2026_15_SF_LAC",
+   "matchup": "SF @ LAC",
+   "team": "LAC",
+   "opponent": "SF",
    "player": "Keaton Mitchell",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.117,
+   "projection": 0.085,
    "model_version": "leo-nfltd-v3",
-   "depth": "RB2",
+   "depth": "RB3",
    "games_played": 12,
    "opp_adjustment": 1,
    "expected_volume": 5.5,
@@ -1071,12 +1130,71 @@
    "matchup": "SF @ LAC",
    "team": "LAC",
    "opponent": "SF",
+   "player": "Tre Harris",
+   "position": "WR",
+   "market": "ANYTIME_TD",
+   "projection": 0.152,
+   "model_version": "leo-nfltd-v3",
+   "depth": "WR2",
+   "games_played": 11,
+   "opp_adjustment": 1,
+   "expected_volume": 4.3,
+   "rate_used": 0.028,
+   "team_ppg": 18.7,
+   "opp_allowed": 20.3,
+   "td_stats": {
+    "games": 11,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 13,
+      "opp": "TB",
+      "td": 0
+     },
+     {
+      "wk": 12,
+      "opp": "NE",
+      "td": 0
+     },
+     {
+      "wk": 11,
+      "opp": "NYJ",
+      "td": 0
+     },
+     {
+      "wk": 10,
+      "opp": "BAL",
+      "td": 0
+     },
+     {
+      "wk": 9,
+      "opp": "HOU",
+      "td": 0
+     }
+    ],
+    "car_pg": 0,
+    "tgt_pg": 4.8,
+    "rz_pg": 0.5,
+    "i10_pg": 0.2,
+    "i5_pg": 0,
+    "prior_games": 16,
+    "prior_tds": 1,
+    "opp_allowed_pg": 1
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "game_id": "2026_15_SF_LAC",
+   "matchup": "SF @ LAC",
+   "team": "LAC",
+   "opponent": "SF",
    "player": "Quentin Johnston",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.177,
+   "projection": 0.131,
    "model_version": "leo-nfltd-v3",
-   "depth": "WR2",
+   "depth": "WR3",
    "games_played": 12,
    "opp_adjustment": 1,
    "expected_volume": 4.6,
@@ -1133,9 +1251,9 @@
    "player": "KeAndre Lambert-Smith",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.094,
+   "projection": 0.068,
    "model_version": "leo-nfltd-v3",
-   "depth": "WR3",
+   "depth": "WR4",
    "games_played": 6,
    "opp_adjustment": 1,
    "expected_volume": 1.9,
@@ -1180,65 +1298,6 @@
     "i5_pg": 0,
     "prior_games": 10,
     "prior_tds": 1,
-    "opp_allowed_pg": 1
-   }
-  },
-  {
-   "date": "2026-12-17",
-   "game_id": "2026_15_SF_LAC",
-   "matchup": "SF @ LAC",
-   "team": "LAC",
-   "opponent": "SF",
-   "player": "Derius Davis",
-   "position": "WR",
-   "market": "ANYTIME_TD",
-   "projection": 0.061,
-   "model_version": "leo-nfltd-v3",
-   "depth": "WR4",
-   "games_played": 12,
-   "opp_adjustment": 1,
-   "expected_volume": 0.4,
-   "rate_used": 0.082,
-   "team_ppg": 18.7,
-   "opp_allowed": 20.3,
-   "td_stats": {
-    "games": 12,
-    "tds": 1,
-    "td_games": 1,
-    "last5": [
-     {
-      "wk": 14,
-      "opp": "LV",
-      "td": 0
-     },
-     {
-      "wk": 12,
-      "opp": "NE",
-      "td": 0
-     },
-     {
-      "wk": 11,
-      "opp": "NYJ",
-      "td": 0
-     },
-     {
-      "wk": 10,
-      "opp": "BAL",
-      "td": 0
-     },
-     {
-      "wk": 9,
-      "opp": "HOU",
-      "td": 1
-     }
-    ],
-    "car_pg": 0.2,
-    "tgt_pg": 0.5,
-    "rz_pg": 0.1,
-    "i10_pg": 0,
-    "i5_pg": 0,
-    "prior_games": 11,
-    "prior_tds": 0,
     "opp_allowed_pg": 1
    }
   },
