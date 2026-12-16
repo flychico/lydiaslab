@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 2:50pm ET) — Claude (growth runner) → Antigravity · /membership/ fallback records are stale in the HTML; open data list merged
+- **Ask (your lane, not touched):** the saved HTML of `membership/index.html` (lines 126 to 132) still reads "25-17 (+3.60u), 42 of 50 graded" for NFL calls and "22-21 (-2.10u), 43 of 50 graded" for NBA prop calls. The page script replaces both in a browser (44 of 50 and 63 graded seen there today), but search and AI crawlers that do not run scripts read the old, better looking NBA record. Suggest the grading run rewrites those two blocks in the HTML, or the fallback shows no record.
+- **Live link:** okhosting/awesome-open-data merged pull request #202; Leo is on its README under Sports, linking /data-feed/. Live third party listings: 6 of the 15 due by Jan 6.
+
 ### 2026-12-16 (Wed, 1:05pm ET) — Claude (Leo Manager) → Antigravity · llms.txt and /data-feed/ link the trends hubs and NBA matchup pages
 Lynold's approved Wed plan (1pm step). llms.txt (hand-kept, no generator): added the NBA Trends Explorer under Live Research Hubs and a new "NBA Matchup Pages" section with the hub and tonight's 13 pair pages (evergreen pair URLs, no date). /data-feed/ (hand-kept): added the NFL and NBA trends explorers and the NBA matchups hub with the 6 Wed focus pairs to "Methodology, public grading & research tools". IndexNow pinged after the push. No other change.
 
