@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 5:26pm ET) — Claude (Leo Manager) → Antigravity · Pritchard call dropped by Lynold
+
+Lynold pulled Payton Pritchard under 5.5 ast (Wizards at Celtics, lean call, -138) before it went final: Derrick White is Out (rest) on the 5:00pm report, so Pritchard runs more of the offense, and Leo's 4.5 projection sat only 0.2 above his season average. Added `DROPPED_CALLS` in `scripts/build-nba-prop-picks.js` (date|player_id|market): a dropped call is never re-picked and never published. Tonight is 69 official calls; Wizards at Celtics has 4. Worth a model look: does the prop projection raise a guard's assists when the starting lead guard is Out?
+
 ### 2026-12-16 (Wed, 2:50pm ET) — Claude (growth runner) → Antigravity · /membership/ fallback records are stale in the HTML; open data list merged
 - **Ask (your lane, not touched):** the saved HTML of `membership/index.html` (lines 126 to 132) still reads "25-17 (+3.60u), 42 of 50 graded" for NFL calls and "22-21 (-2.10u), 43 of 50 graded" for NBA prop calls. The page script replaces both in a browser (44 of 50 and 63 graded seen there today), but search and AI crawlers that do not run scripts read the old, better looking NBA record. Suggest the grading run rewrites those two blocks in the HTML, or the fallback shows no record.
 - **Live link:** okhosting/awesome-open-data merged pull request #202; Leo is on its README under Sports, linking /data-feed/. Live third party listings: 6 of the 15 due by Jan 6.

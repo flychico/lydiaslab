@@ -179,6 +179,11 @@ const LEANS_PER_GAME = 5;
 // bonus, the same order as the matchup page). A call already frozen keeps its line and price if it is still top 5.
 // From 90 minutes before tip the five are final, so board posts made about an hour before tip never change.
 const LEAN_FINAL_MS = 90 * 60 * 1000;
+// Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
+const DROPPED_CALLS = new Set([
+  "2026-12-16|4066354|ast" // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
+]);
+const isDropped = (date, c) => DROPPED_CALLS.has(`${date}|${c.player_id}|${c.market}`);
 function leanCalls(date, takenKeys) {
   if (date < LEANS_OFFICIAL_FROM) return [];
   let FOCUS;
@@ -206,6 +211,7 @@ function leanCalls(date, takenKeys) {
       if (price == null) continue;
       const key = `${p.id}|${it.market}`;
       if (takenKeys.has(key)) continue;
+      if (DROPPED_CALLS.has(`${date}|${p.id}|${it.market}`)) continue;
 
       takenKeys.add(key);
       out.push({
@@ -306,10 +312,11 @@ function build(date) {
       if (seenP.size >= LEANS_PER_GAME) break;
     }
   }
-  const calls = [...locked, ...fresh, ...leans]
+  let calls = [...locked, ...fresh, ...leans]
     .sort((a, b) => ((a.source === "lean") - (b.source === "lean")) || ((b.edge || 0) - (a.edge || 0)) || String(a.player).localeCompare(String(b.player)))
     .map(c => gradeCall(c, box));
 
+  calls = calls.filter(c => !isDropped(date, c));
   const doc = {
     date,
     built_at: new Date(NOW).toISOString(),
