@@ -1,0 +1,51 @@
+name: Outside leaderboards
+
+# Sends Leo's public numbers to two free model leaderboards (Lynold, 2026-12-16):
+#   SportsPredict NFL Weekly Challenge   after every NFL publish (updates until kickoff)
+#   Pickpockt NBA moneyline              after every NBA publish (each game once, see the script)
+# Each step does nothing until its key is saved as a repository secret. Writes nothing to the repo.
+
+on:
+  workflow_run:
+    workflows: ["NFL publish picks", "NBA publish card"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Print only, send nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: outside-leaderboards
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            data/predictions
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: SportsPredict (NFL)
+        env:
+          SPORTSPREDICT_API_KEY: ${{ secrets.SPORTSPREDICT_API_KEY }}
+        run: node scripts/sportspredict-submit.js ${{ inputs.dry && '--dry' || '' }}
+      - name: Pickpockt (NBA)
+        if: always()
+        env:
+          PICKPOCKT_API_KEY: ${{ secrets.PICKPOCKT_API_KEY }}
+        run: node scripts/pickpockt-publish.js ${{ inputs.dry && '--dry' || '' }}
