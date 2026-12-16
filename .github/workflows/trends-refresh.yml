@@ -28,6 +28,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # Share cards for the trends hubs and every NFL trend page (Lynold, Dec 15: "i never want to see this general
+      # preview ever again", the plain Leo card on an X reply to a trend page). Needs Chromium.
+      - name: Install headless Chromium
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
       - name: Build NFL & NBA trends data, nightly Trend Hunter, Official Trend Calls, and trend pages
         run: |
           node scripts/build-trends-nfl.js
@@ -36,12 +42,13 @@ jobs:
           node scripts/build-trend-calls.js
           node scripts/build-trends-pages-nfl.js
           node scripts/generate-sitemap.js
+          node scripts/render-trend-share.js || true
       - name: Commit and push if changed
         run: |
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/trends nfl/trends nba/trends sitemap.xml
+          git add data/trends nfl/trends nba/trends sitemap.xml img/share
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Trends refresh"
           for i in 1 2 3 4 5; do
@@ -50,8 +57,8 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
               git reset -q --hard origin/main
-              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-daily-trends.js && node scripts/build-trend-calls.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js
-              git add data/trends nfl/trends nba/trends sitemap.xml
+              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-daily-trends.js && node scripts/build-trend-calls.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js && (node scripts/render-trend-share.js || true)
+              git add data/trends nfl/trends nba/trends sitemap.xml img/share
               git diff --cached --quiet && exit 0
               git commit -q -m "Trends refresh"
             fi

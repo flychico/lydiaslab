@@ -71,6 +71,11 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js
 
+      # Trends hubs and NFL trend pages (Lynold, Dec 15: "i never want to see this general preview ever again").
+      - name: Trend page share cards
+        continue-on-error: true
+        run: node scripts/render-trend-share.js
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
@@ -80,7 +85,7 @@ jobs:
                   nba/scoreboard nba/previews nba/results nba/recaps nba/stats nba/players nba/tools/injury-tracker \
                   nba/predictions img/share \
                   nba/tools/player-props \
-                  parlay nfl/week data/share-cards.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
+                  parlay nfl/week nfl/trends nba/trends data/share-cards.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Prerender hub pages"
           # Another workflow (NFL or NBA publish, grade) often pushes the same pages
