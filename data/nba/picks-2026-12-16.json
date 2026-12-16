@@ -1,8 +1,8 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T23:37:24.923Z",
+ "generated_at": "2026-12-16T23:51:50.074Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-16T23:37:16Z",
+ "injuries_as_of": "2026-12-16T23:51:39Z",
  "data_through": "2026-12-15",
  "games_rated": 383,
  "lean_edge_pts": 4,
@@ -24,13 +24,13 @@
    "venue": "TD Garden",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -11.5,
-    "home_ml": -543,
-    "away_ml": 409,
-    "total": 218.5,
-    "home_spread_odds": -111,
-    "away_spread_odds": -108,
-    "p_home": 0.8112637112657659,
+    "home_spread": -10.5,
+    "home_ml": -446,
+    "away_ml": 347,
+    "total": 217.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.7850072058024429,
     "open_market": {
      "home_spread": -11.5,
      "home_ml": -630,
@@ -106,7 +106,7 @@
        "ppg": 18.4,
        "rpg": 5.2,
        "apg": 4,
-       "status": ""
+       "status": "out"
       },
       {
        "name": "Derrick White",
@@ -165,11 +165,32 @@
      ],
      "injuries": [
       {
+       "name": "Paul George",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Stiffness",
+       "source": "official_nba"
+      },
+      {
+       "name": "Dillon Mitchell",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
        "name": "Derrick White",
        "status": "out",
        "official_status": "out",
        "detail": "Rest",
-       "source": "espn_fallback"
+       "source": "official_nba"
+      },
+      {
+       "name": "Amari Williams",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       }
      ]
     },
@@ -298,25 +319,25 @@
      ],
      "injuries": [
       {
-       "name": "Tristan Vukcevic",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hip Pinched Nerve",
-       "source": "espn_fallback"
-      },
-      {
        "name": "Justin Champagnie",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Not Specified",
-       "source": "espn_fallback"
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Tristan Vukcevic",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Hip Impingement",
+       "source": "official_nba"
       },
       {
        "name": "Jamir Watkins",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": "espn_fallback"
+       "detail": "Left ACL Repair / Surgery",
+       "source": "official_nba"
       }
      ]
     }
@@ -479,10 +500,10 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
-    "p_home": 0.795,
-    "home_margin": 11.4,
-    "home_spread": -11.5,
+    "captured_at": "2026-12-16T23:51:50.074Z",
+    "p_home": 0.768,
+    "home_margin": 10.1,
+    "home_spread": -10.5,
     "missing": {
      "home": [
       {
@@ -494,6 +515,16 @@
        "status": "out",
        "official_status": "out",
        "detail": "Rest"
+      },
+      {
+       "name": "Paul George",
+       "id": "4251",
+       "mpg": 31.1,
+       "value": 3.4,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Stiffness"
       }
      ],
      "away": [
@@ -505,39 +536,39 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Not Specified"
+       "detail": "Right Foot Surgery"
       }
      ]
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 11.4,
-      "p_home": 0.795
+      "home_margin": 10.1,
+      "p_home": 0.768
      },
      "elo": {
-      "home_margin": 13.7,
-      "p_home": 0.841
+      "home_margin": 13,
+      "p_home": 0.828
      },
      "eff": {
-      "home_margin": 15.3,
-      "p_home": 0.868
+      "home_margin": 14.6,
+      "p_home": 0.857
      },
      "ensemble": {
-      "home_margin": 13.5,
-      "p_home": 0.835,
+      "home_margin": 12.6,
+      "p_home": 0.818,
       "pick": {
        "side": "home",
        "team": "BOS",
-       "p": 0.835,
-       "price": -543,
+       "p": 0.818,
+       "price": -446,
        "ok": false,
-       "why": "priced -543, steeper than -230"
+       "why": "priced -446, steeper than -230"
       }
      },
      "scoring": {
-      "home_margin": 10.2,
-      "p_home": 0.769,
+      "home_margin": 9,
+      "p_home": 0.742,
       "shadow": true
      }
     }
@@ -1036,7 +1067,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.61,
     "home_margin": 3.9,
     "home_spread": -4,
@@ -1248,7 +1279,7 @@
        "ppg": 11.3,
        "rpg": 6.9,
        "apg": 2.1,
-       "status": ""
+       "status": "out"
       }
      ],
      "injuries": [
@@ -1288,31 +1319,10 @@
        "source": "official_nba"
       },
       {
-       "name": "Drake Powell",
+       "name": "Paul Reed",
        "status": "out",
        "official_status": "out",
-       "detail": "G League - On Assignment",
-       "source": "official_nba"
-      },
-      {
-       "name": "Ben Saraf",
-       "status": "out",
-       "official_status": "out",
-       "detail": "G League - On Assignment",
-       "source": "official_nba"
-      },
-      {
-       "name": "Nolan Traore",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Right Hamstring Strain",
-       "source": "official_nba"
-      },
-      {
-       "name": "Moritz Wagner",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Left Knee Injury Management",
+       "detail": "Right Ankle Sprain",
        "source": "official_nba"
       }
      ]
@@ -1671,10 +1681,10 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
-    "p_home": 0.608,
-    "home_margin": 3.8,
-    "home_spread": -4,
+    "captured_at": "2026-12-16T23:51:50.074Z",
+    "p_home": 0.552,
+    "home_margin": 1.8,
+    "home_spread": -2,
     "missing": {
      "home": [
       {
@@ -1696,6 +1706,16 @@
        "status": "out",
        "official_status": "out",
        "detail": "Illness"
+      },
+      {
+       "name": "Paul Reed",
+       "id": "4278562",
+       "mpg": 23.2,
+       "value": 7,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Ankle Sprain"
       },
       {
        "name": "Javonte Green",
@@ -1734,25 +1754,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 3.8,
-      "p_home": 0.608
+      "home_margin": 1.8,
+      "p_home": 0.552
      },
      "elo": {
-      "home_margin": 1.9,
-      "p_home": 0.556
+      "home_margin": 0.6,
+      "p_home": 0.516
      },
      "eff": {
-      "home_margin": 2.5,
-      "p_home": 0.574
+      "home_margin": 1.2,
+      "p_home": 0.534
      },
      "ensemble": {
-      "home_margin": 2.8,
-      "p_home": 0.579,
+      "home_margin": 1.2,
+      "p_home": 0.534,
       "pick": null
      },
      "scoring": {
-      "home_margin": 5.1,
-      "p_home": 0.644,
+      "home_margin": 2.6,
+      "p_home": 0.574,
       "shadow": true
      }
     }
@@ -1777,12 +1797,12 @@
    "venue": "Gainbridge Fieldhouse",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -6.5,
+    "home_spread": -7.5,
     "home_ml": -249,
     "away_ml": 205,
-    "total": 226.5,
-    "home_spread_odds": -115,
-    "away_spread_odds": -105,
+    "total": 225.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -117,
     "p_home": 0.6851459244891515,
     "open_market": {
      "home_spread": -1.5,
@@ -2297,7 +2317,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.71,
     "home_margin": 7.6,
     "home_spread": -7.5,
@@ -2414,12 +2434,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -2.5,
-    "home_ml": -136,
-    "away_ml": 115,
+    "home_ml": -130,
+    "away_ml": 110,
     "total": 220.5,
-    "home_spread_odds": -113,
-    "away_spread_odds": -107,
-    "p_home": 0.5533686601059804,
+    "home_spread_odds": -105,
+    "away_spread_odds": -115,
+    "p_home": 0.5427435387673957,
     "open_market": {
      "home_spread": -3.5,
      "home_ml": -161,
@@ -2886,7 +2906,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.529,
     "home_margin": 1,
     "home_spread": -1,
@@ -3102,18 +3122,39 @@
      ],
      "injuries": [
       {
-       "name": "Moritz Wagner",
+       "name": "Joshua Jefferson",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Soreness",
-       "source": "espn_fallback"
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
+       "name": "Drake Powell",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
+       "name": "Ben Saraf",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
       },
       {
        "name": "Nolan Traore",
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": "espn_fallback"
+       "detail": "Right Hamstring Strain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Moritz Wagner",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management",
+       "source": "official_nba"
       }
      ]
     },
@@ -3242,39 +3283,46 @@
      ],
      "injuries": [
       {
-       "name": "P.J. Washington",
+       "name": "Tarik Biberovic",
        "status": "out",
        "official_status": "out",
-       "detail": "Finger Sprain",
-       "source": "espn_fallback"
+       "detail": "Right Heel Bursitis de",
+       "source": "official_nba"
+      },
+      {
+       "name": "Sergio Larrea",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jett Howard",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Tobi Lawal",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Sergio de Larrea",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Strain",
-       "source": "espn_fallback"
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Dereck Lively II",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Surgery",
-       "source": "espn_fallback"
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
       },
       {
-       "name": "Tarik Biberovic",
+       "name": "P.J. Washington",
        "status": "out",
        "official_status": "out",
-       "detail": "Heel Inflammation",
-       "source": "espn_fallback"
+       "detail": "Left Fourth Finger Sprain",
+       "source": "official_nba"
       }
      ]
     }
@@ -3440,10 +3488,10 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
-    "p_home": 0.348,
-    "home_margin": -5.4,
-    "home_spread": 5,
+    "captured_at": "2026-12-16T23:51:50.074Z",
+    "p_home": 0.344,
+    "home_margin": -5.6,
+    "home_spread": 5.5,
     "missing": {
      "home": [
       {
@@ -3454,7 +3502,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain"
+       "detail": "Right Hamstring Strain"
       },
       {
        "name": "Moritz Wagner",
@@ -3464,7 +3512,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Soreness"
+       "detail": "Left Knee Injury Management"
       }
      ],
      "away": [
@@ -3476,42 +3524,32 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Finger Sprain"
-      },
-      {
-       "name": "Sergio de Larrea",
-       "id": "5279129",
-       "mpg": 11.8,
-       "value": 1,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Strain"
+       "detail": "Left Fourth Finger Sprain"
       }
      ]
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -5.4,
-      "p_home": 0.348
+      "home_margin": -5.6,
+      "p_home": 0.344
      },
      "elo": {
-      "home_margin": -3.7,
-      "p_home": 0.393
+      "home_margin": -3.9,
+      "p_home": 0.388
      },
      "eff": {
-      "home_margin": -3.4,
-      "p_home": 0.402
+      "home_margin": -3.6,
+      "p_home": 0.396
      },
      "ensemble": {
-      "home_margin": -4.2,
-      "p_home": 0.381,
+      "home_margin": -4.4,
+      "p_home": 0.376,
       "pick": null
      },
      "scoring": {
       "home_margin": -5.6,
-      "p_home": 0.344,
+      "p_home": 0.343,
       "shadow": true
      }
     }
@@ -3537,12 +3575,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 1.5,
-    "home_ml": -109,
-    "away_ml": -108,
-    "total": 218.5,
-    "home_spread_odds": -121,
-    "away_spread_odds": 100,
-    "p_home": 0.5011051189107947,
+    "home_ml": 105,
+    "away_ml": null,
+    "total": 217.5,
+    "home_spread_odds": null,
+    "away_spread_odds": null,
+    "p_home": null,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 104,
@@ -4136,7 +4174,7 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.568,
     "home_margin": 2.4,
     "home_spread": -2,
@@ -4769,7 +4807,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.525,
     "home_margin": 0.9,
     "home_spread": -0.5,
@@ -5336,7 +5374,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.477,
     "home_margin": -0.8,
     "home_spread": 1,
@@ -5424,7 +5462,7 @@
     "home_spread": 6.5,
     "home_ml": 209,
     "away_ml": -254,
-    "total": 225.5,
+    "total": 224.5,
     "home_spread_odds": -112,
     "away_spread_odds": -108,
     "p_home": 0.31083715294241604,
@@ -5935,7 +5973,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.411,
     "home_margin": -3.1,
     "home_spread": 3.5,
@@ -6564,7 +6602,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.843,
     "home_margin": 13.9,
     "home_spread": -14,
@@ -7214,7 +7252,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.886,
     "home_margin": 16.6,
     "home_spread": -16.5,
@@ -7338,12 +7376,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -3.5,
-    "home_ml": -154,
-    "away_ml": 130,
+    "home_ml": -148,
+    "away_ml": 125,
     "total": 223.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.5823742190069057,
+    "home_spread_odds": -105,
+    "away_spread_odds": -116,
+    "p_home": 0.5731497418244406,
     "open_market": {
      "home_spread": -2.5,
      "home_ml": -147,
@@ -7861,7 +7899,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-16T23:37:24.923Z",
+    "captured_at": "2026-12-16T23:51:50.074Z",
     "p_home": 0.446,
     "home_margin": -1.9,
     "home_spread": 1.5,
@@ -7952,7 +7990,7 @@
        "side": "away",
        "team": "LAL",
        "p": 0.556,
-       "price": 130,
+       "price": 125,
        "ok": false,
        "why": "upset lean (see Spread + ML options)"
       }
