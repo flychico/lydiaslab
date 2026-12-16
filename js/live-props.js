@@ -690,7 +690,293 @@
     ctx.closePath();
   }
 
-  function drawLivePropsPng(snap, opts) {
+  function lpWrapLines(ctx, text, maxW, maxLines) {
+    const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = "";
+    for (const w of words) {
+      const next = cur ? cur + " " + w : w;
+      if (ctx.measureText(next).width <= maxW || !cur) {
+        cur = next;
+      } else {
+        lines.push(cur);
+        cur = w;
+        if (maxLines && lines.length >= maxLines - 1) break;
+      }
+    }
+    if (cur) {
+      if (maxLines && lines.length >= maxLines) lines[maxLines - 1] = cur;
+      else lines.push(cur);
+    }
+    return maxLines ? lines.slice(0, maxLines) : lines;
+  }
+
+  function lpReadDomCards(btn) {
+    const root = btn && btn.closest ? (btn.closest(".vl-body") || btn.closest("section")) : null;
+    if (!root) return null;
+    const els = Array.from(root.querySelectorAll(".vl-item"));
+    if (!els.length) return null;
+    return els.slice(0, 6).map(el => {
+      const mkt = (el.querySelector(".vl-mkt") || {}).textContent || "";
+      const badge = (el.querySelector(".vl-badge") || {}).textContent || "LEAN · NOT GRADED";
+      const title = (el.querySelector(".vl-title") || {}).textContent || "";
+      const sub = (el.querySelector(".vl-sub") || {}).textContent || "";
+      const nums = Array.from(el.querySelectorAll(".vl-nums .vl-num b")).map(b => b.textContent.trim());
+      const statEl = el.querySelector(".lp-stat");
+      const statTxt = statEl ? statEl.textContent.trim() : "";
+      const pillEl = el.querySelector(".lp-pill");
+      const pillTxt = pillEl ? pillEl.textContent.trim().toUpperCase() : "";
+      const pillCls = pillEl ? pillEl.className : "";
+      let st = "live";
+      if (/cashed|won/.test(pillCls)) st = "cashed";
+      else if (/busted|lost/.test(pillCls)) st = "busted";
+      else if (/close/.test(pillCls)) st = "close";
+      else if (/holding/.test(pillCls)) st = "holding";
+      else if (/pre/.test(pillCls)) st = "pre";
+      const fillEl = el.querySelector(".lp-fill");
+      const pct = fillEl && fillEl.style.width ? parseFloat(fillEl.style.width) || 0 : 0;
+      const bots = Array.from(el.querySelectorAll(".lp-meter-bot span")).map(s => s.textContent.trim());
+      const note = (el.querySelector(".vl-note") || {}).textContent || "";
+      return {
+        mkt: mkt.trim(),
+        badge: badge.trim(),
+        title: title.trim(),
+        sub: sub.trim(),
+        leo: nums[0] || "—",
+        line: nums[1] || "—",
+        gap: nums[2] || "—",
+        statTxt,
+        pillTxt,
+        status: st,
+        pct,
+        clock: bots[0] || "",
+        target: bots[1] || "",
+        note: note.trim()
+      };
+    });
+  }
+
+  function drawGridLeansPng(cards, snap, opts) {
+    const cols = cards.length <= 2 ? cards.length : 3;
+    const rowsN = Math.ceil(cards.length / cols);
+    const padX = 28, padTop = 26, headerH = 56, gap = 18;
+    const cardW = cols === 3 ? 368 : 561;
+    const cardH = 382;
+    const footH = 44;
+    const W = padX * 2 + cols * cardW + (cols - 1) * gap;
+    const H = padTop + headerH + 18 + rowsN * cardH + (rowsN - 1) * gap + footH + 16;
+
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+
+    // Warm First Light parchment canvas
+    ctx.fillStyle = "#F5F0E8";
+    ctx.fillRect(0, 0, W, H);
+
+    // Outer white rounded container
+    lpRoundRect(ctx, 10, 10, W - 20, H - 20, 18);
+    ctx.fillStyle = "#FDFBF7";
+    ctx.fill();
+    ctx.strokeStyle = "#E2D9CA";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Top tracker header bar (matches screenshot)
+    const barX = padX, barY = padTop, barW = W - padX * 2;
+    lpRoundRect(ctx, barX, barY, barW, headerH, 12);
+    ctx.fillStyle = "#F3EEE4";
+    ctx.fill();
+    ctx.strokeStyle = "#DFD6C5";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const s = (snap && snap.summary) || {};
+    const label = (opts && opts.label) || "LIVE LEANS TRACKER (NOT GRADED)";
+    const recParts = [];
+    if (s.won || s.lost || s.push) recParts.push(`${s.won}-${s.lost}${s.push ? "-" + s.push : ""}`);
+    if (s.active) recParts.push(`${s.active} live`);
+    if (s.pre) recParts.push(`${s.pre} upcoming`);
+    const tallyTxt = recParts.join(" · ") || `${cards.length} leans`;
+
+    // Live green dot
+    ctx.beginPath();
+    ctx.arc(barX + 22, barY + headerH / 2, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = s.anyLive ? "#2F6E4A" : "#8A6816";
+    ctx.fill();
+
+    ctx.fillStyle = "#1A2535";
+    ctx.font = "800 16px system-ui, -apple-system, sans-serif";
+    const leftPrefix = `${label.toUpperCase()}:  `;
+    ctx.fillText(leftPrefix, barX + 38, barY + 34);
+    const prefW = ctx.measureText(leftPrefix).width;
+    ctx.fillStyle = "#141D29";
+    ctx.font = "800 17px system-ui, -apple-system, sans-serif";
+    ctx.fillText(tallyTxt, barX + 38 + prefW, barY + 34);
+
+    // Matchup title on right of header bar
+    const h1 = document.querySelector("h1");
+    const pageTitle = (h1 ? h1.textContent : document.title).replace(/\s*\|.*$/, "").replace(/Prediction.*$/i, "").trim();
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#5C6470";
+    ctx.font = "700 15px system-ui, -apple-system, sans-serif";
+    ctx.fillText(`${pageTitle}  ·  ndhorizon.com`, barX + barW - 18, barY + 34);
+    ctx.textAlign = "left";
+
+    // Draw each card matching the screenshot
+    const gridY = barY + headerH + 18;
+    const pillPalette = {
+      cashed: { bg: "#DDF1E5", fg: "#235C3B", bar: "#2F6E4A" },
+      holding: { bg: "#DDF1E5", fg: "#235C3B", bar: "#2F6E4A" },
+      busted: { bg: "#F6DFDC", fg: "#9B2C24", bar: "#B83B32" },
+      close: { bg: "#F6EBD0", fg: "#8A6414", bar: "#C99A2E" },
+      pre: { bg: "#E7E1D6", fg: "#5C6470", bar: "#9CA3AF" },
+      live: { bg: "#E7E1D6", fg: "#1A2535", bar: "#1A2535" }
+    };
+
+    cards.forEach((c, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = padX + col * (cardW + gap);
+      const y = gridY + row * (cardH + gap);
+
+      // Card container
+      lpRoundRect(ctx, x, y, cardW, cardH, 16);
+      ctx.fillStyle = "#EFEAE0";
+      ctx.fill();
+      ctx.strokeStyle = "#DCD3C3";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Top pills row
+      ctx.font = "800 12px system-ui, -apple-system, sans-serif";
+      const mktTxt = (c.mkt || "PROP").toUpperCase();
+      const mktW = ctx.measureText(mktTxt).width + 20;
+      lpRoundRect(ctx, x + 18, y + 18, mktW, 24, 12);
+      ctx.fillStyle = "#E4DDD0";
+      ctx.fill();
+      ctx.fillStyle = "#1A2535";
+      ctx.textAlign = "center";
+      ctx.fillText(mktTxt, x + 18 + mktW / 2, y + 34);
+
+      const bdgTxt = (c.badge || "LEAN · NOT GRADED").toUpperCase();
+      const bdgW = ctx.measureText(bdgTxt).width + 20;
+      lpRoundRect(ctx, x + cardW - 18 - bdgW, y + 18, bdgW, 24, 12);
+      ctx.fillStyle = "#F5ECD4";
+      ctx.fill();
+      ctx.strokeStyle = "#D4B86A";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#8A6816";
+      ctx.fillText(bdgTxt, x + cardW - 18 - bdgW / 2, y + 34);
+
+      // Centered serif title + team subtitle
+      ctx.fillStyle = "#141D29";
+      ctx.font = "700 22px Georgia, 'EB Garamond', serif";
+      const tLines = lpWrapLines(ctx, c.title, cardW - 36, 2);
+      let cy = y + 72;
+      tLines.forEach(ln => { ctx.fillText(ln, x + cardW / 2, cy); cy += 26; });
+
+      ctx.fillStyle = "#6B7280";
+      ctx.font = "600 14px system-ui, -apple-system, sans-serif";
+      ctx.fillText(c.sub, x + cardW / 2, cy - 2);
+      cy += 16;
+
+      // White inner metrics box (LEO | LINE | GAP)
+      const boxX = x + 18, boxW = cardW - 36, boxH = 74;
+      lpRoundRect(ctx, boxX, cy, boxW, boxH, 12);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#E5DDD0";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      const colW = boxW / 3;
+      const metrics = [
+        { k: "LEO", v: c.leo, color: "#141D29" },
+        { k: "LINE", v: c.line, color: "#141D29" },
+        { k: "GAP", v: c.gap, color: "#2F6E4A" }
+      ];
+      metrics.forEach((m, mi) => {
+        const mx = boxX + colW * mi + colW / 2;
+        ctx.fillStyle = "#78716C";
+        ctx.font = "700 11px system-ui, -apple-system, sans-serif";
+        ctx.fillText(m.k, mx, cy + 22);
+        ctx.fillStyle = m.color;
+        ctx.font = "800 17px system-ui, -apple-system, sans-serif";
+        const vLines = lpWrapLines(ctx, m.v, colW - 10, 2);
+        if (vLines.length === 1) {
+          ctx.fillText(vLines[0], mx, cy + 50);
+        } else {
+          ctx.font = "800 15px system-ui, -apple-system, sans-serif";
+          ctx.fillText(vLines[0], mx, cy + 43);
+          ctx.fillText(vLines[1], mx, cy + 62);
+        }
+      });
+
+      // Live meter block
+      const mY = cy + boxH + 28;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#1A2535";
+      ctx.font = "800 14px system-ui, -apple-system, sans-serif";
+      ctx.fillText(c.statTxt || "Live", boxX, mY);
+
+      const pal = pillPalette[c.status] || pillPalette.live;
+      if (c.pillTxt) {
+        ctx.font = "800 11px system-ui, -apple-system, sans-serif";
+        const sw = Math.max(76, ctx.measureText(c.pillTxt).width + 18);
+        lpRoundRect(ctx, boxX + boxW - sw, mY - 16, sw, 22, 11);
+        ctx.fillStyle = pal.bg;
+        ctx.fill();
+        ctx.fillStyle = pal.fg;
+        ctx.textAlign = "center";
+        ctx.fillText(c.pillTxt, boxX + boxW - sw / 2, mY - 1);
+        ctx.textAlign = "left";
+      }
+
+      // Progress bar
+      const pbY = mY + 11;
+      lpRoundRect(ctx, boxX, pbY, boxW, 8, 4);
+      ctx.fillStyle = "#DDD5C6";
+      ctx.fill();
+      const fw = Math.max(8, Math.round(boxW * Math.min(100, c.pct || 0) / 100));
+      lpRoundRect(ctx, boxX, pbY, fw, 8, 4);
+      ctx.fillStyle = pal.bar;
+      ctx.fill();
+
+      // Clock & Target row
+      ctx.fillStyle = "#6B7280";
+      ctx.font = "600 12px system-ui, -apple-system, sans-serif";
+      ctx.fillText(c.clock || "", boxX, pbY + 24);
+      ctx.textAlign = "right";
+      ctx.fillText(c.target || "", boxX + boxW, pbY + 24);
+
+      // Bottom centered note
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#5C6470";
+      ctx.font = "500 13px system-ui, -apple-system, sans-serif";
+      const nLines = lpWrapLines(ctx, c.note, cardW - 40, 2);
+      let ny = y + cardH - 36;
+      if (nLines.length === 1) ny = y + cardH - 24;
+      nLines.forEach(ln => { ctx.fillText(ln, x + cardW / 2, ny); ny += 18; });
+      ctx.textAlign = "left";
+    });
+
+    // Clean footer
+    ctx.fillStyle = "#5C6470";
+    ctx.font = "700 14px system-ui, -apple-system, sans-serif";
+    ctx.fillText("Leo by New Dawn Horizon  ·  ndhorizon.com", padX, H - 24);
+    ctx.textAlign = "right";
+    ctx.fillText((opts && opts.hideUnits) ? "Leans (not graded in Leo's record)" : "Official calls graded in public", W - padX, H - 24);
+    ctx.textAlign = "left";
+
+    return cv.toDataURL("image/png");
+  }
+
+  function drawLivePropsPng(snap, opts, btn) {
+    const domCards = lpReadDomCards(btn);
+    if (domCards && domCards.length) return drawGridLeansPng(domCards, snap, opts);
+
     const W = 1080, H = 1080;
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
@@ -772,7 +1058,6 @@
       ctx.font = "600 22px system-ui, -apple-system, sans-serif";
       ctx.fillText(statStr, 88, y + 84);
 
-      // Status pill on right
       const st = String(lv.status || "live");
       const stLbl = String(lv.label || "Live").toUpperCase();
       const colors = {
@@ -797,7 +1082,6 @@
       ctx.fillText(stLbl, W - 88 - sw / 2, y + 49);
       ctx.textAlign = "left";
 
-      // Progress bar
       const barY = y + rowH - 28;
       const barW = W - 176;
       lpRoundRect(ctx, 88, barY, barW, 10, 5);
@@ -809,7 +1093,6 @@
       ctx.fill();
     });
 
-    // Footer
     ctx.fillStyle = "rgba(245,240,232,0.58)";
     ctx.font = "600 22px system-ui, -apple-system, sans-serif";
     ctx.fillText("via Leo  ·  ndhorizon.com", 60, H - 38);
@@ -854,16 +1137,16 @@
     const title = (h1 ? h1.textContent : document.title).replace(/\s*\|.*$/, "").trim();
     const s = snap.summary || {};
     const rec = (s.won || s.lost || s.push) ? `${s.won}-${s.lost}${s.push ? "-" + s.push : ""}` : "";
-    const liveStr = s.active ? ` · ${s.active} live` : "";
+    const liveStr = s.active ? `${rec ? " · " : ""}${s.active} live` : "";
     const hideUnits = !!(opts && opts.hideUnits);
-    const head = `${title} — ${hideUnits ? "Live Leans" : "Live Props"}${rec ? ` (${rec}${liveStr})` : ""}:`;
+    const head = `${title} — ${hideUnits ? "Live Leans" : "Live Props"}${(rec || liveStr) ? ` (${rec}${liveStr})` : ""}:`;
     const keyFn = snap.sport === "nba" ? nbaKey : nflKey;
     const rows = (snap.calls || []).slice(0, 5).map(c => {
       const lv = (snap.byKey || {})[keyFn(c)] || {};
       const mk = snap.sport === "nba" ? (MKT_MAP[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase()) : "yds";
       const sideStr = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
       const icon = (lv.status === "cashed" || lv.status === "won") ? "✅" : (lv.status === "busted" || lv.status === "lost") ? "❌" : "⏳";
-      return `${icon} ${c.player} ${sideStr} ${c.line} ${mk} (${lv.actual != null ? lv.actual : 0} ${mk})`;
+      return `${icon} ${c.player} ${sideStr} ${c.line} ${mk} (${lv.dnp ? "DNP" : (lv.actual != null ? lv.actual : 0) + " " + mk})`;
     });
     return [head, "", ...rows].join("\n");
   }
@@ -879,7 +1162,7 @@
       label: btn.getAttribute("data-lp-label") || "LIVE PROPS TRACKER",
       hideUnits: btn.getAttribute("data-lp-hideunits") === "1"
     };
-    const dataUrl = drawLivePropsPng(snap, opts);
+    const dataUrl = drawLivePropsPng(snap, opts, btn);
     if (mode === "png") {
       lpDownloadPng(dataUrl);
       return;
