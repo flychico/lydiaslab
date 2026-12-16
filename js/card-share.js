@@ -1954,6 +1954,7 @@
 
   window.LeoCardShare = {
     open,
+    openModal,
     openPropBoard,
     renderCardPng,
     renderPropBoardPng,

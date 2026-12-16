@@ -1133,14 +1133,16 @@
   }
 
   function lpTweetText(snap, opts) {
-    // Headline (Lynold, 2026-12-16): "Leo's 5 leans in Denver Nuggets at Portland Trail Blazers, 2-1, 2 live:"
+    // Headline (Lynold, 2026-12-16): "Leo's 5 leans in Nuggets at Trail Blazers, 2-1, 2 live (not graded):"
     // No dashes, no page title words; matchup pages say "Away vs Home", so it becomes "Away at Home".
     const h1 = document.querySelector("h1");
     const matchup = (h1 ? h1.textContent : document.title)
       .replace(/\s*\|.*$/, "")
       .replace(/\s*:.*$/, "")
       .replace(/\s*Prediction.*$/i, "")
-      .replace(/\s+vs\.?\s+/i, " at ")
+      .split(/\s+vs\.?\s+|\s+at\s+/i)
+      .map(t => { const w = t.trim().split(/\s+/); return /^blazers$/i.test(w[w.length - 1]) && w.length > 1 ? w.slice(-2).join(" ") : w[w.length - 1]; })
+      .join(" at ")
       .replace(/[\u2012-\u2015]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
@@ -1158,9 +1160,52 @@
       const mk = snap.sport === "nba" ? (MKT_MAP[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase()) : "yds";
       const sideStr = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
       const icon = (lv.status === "cashed" || lv.status === "won") ? "✅" : (lv.status === "busted" || lv.status === "lost") ? "❌" : "⏳";
-      return `${icon} ${c.player} ${sideStr} ${c.line} ${mk} (${lv.dnp ? "DNP" : (lv.actual != null ? lv.actual : 0) + " " + mk})`;
+      // Short rows so all five fit in 280 (Lynold, 2026-12-16): last name, no repeated unit.
+      const nm = String(c.player || "").trim().split(/\s+/).filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w));
+      const last = nm.length ? nm[nm.length - 1] : String(c.player || "");
+      return `${icon} ${last} ${sideStr} ${c.line} ${mk}: ${lv.dnp ? "DNP" : (lv.actual != null ? lv.actual : 0)}`;
     });
     return [head, "", ...rows].join("\n");
+  }
+
+  // Share modal variants for the live tracker (Lynold, 2026-12-16: same "Share Card to X" modal as the game cards).
+  function lpMatchupPath() {
+    const can = document.querySelector('link[rel="canonical"]');
+    let p = window.location.pathname;
+    try { if (can && can.href) p = new URL(can.href).pathname; } catch (_) {}
+    return p;
+  }
+  function lpReplyText(snap, opts) {
+    const sp = snap.sport === "nfl" ? "NFL" : "NBA";
+    const link = "ndhorizon.com" + lpMatchupPath() + "?c=2&src=x-tracker#signup";
+    const noun = (opts && opts.hideUnits) ? "leans" : "calls";
+    return "Track Leo's " + noun + " live and get the free " + sp + " card by email before lines move:\n" + link;
+  }
+  function lpXLen(t) {
+    try { if (window.LeoCardShare && window.LeoCardShare.xLen) return window.LeoCardShare.xLen(t); } catch (_) {}
+    return Array.from(String(t || "")).reduce((n, ch) => n + (ch.codePointAt(0) > 0x2000 ? 2 : 1), 0);
+  }
+  function lpTweetVariants(snap, opts) {
+    const clean = lpTweetText(snap, opts);
+    const lines = clean.split("\n");
+    const head = lines[0];
+    const rows = lines.slice(2);
+    const noun = (opts && opts.hideUnits) ? "lean" : "call";
+    function fit(top, bottom) {
+      let r = rows.slice();
+      let out = [top, "", ...r, "", bottom].join("\n");
+      while (lpXLen(out) > 280 && r.length > 1) {
+        r = r.slice(0, -1);
+        const more = rows.length - r.length;
+        out = [top, "", ...r, "+" + more + " more on the card", "", bottom].join("\n");
+      }
+      return out;
+    }
+    return {
+      timeline: fit("\uD83D\uDD25 " + head, "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47 Live tracker in reply"),
+      debate: fit(head.replace(/:$/, "") + ". Which " + noun + " misses?", "Drop your take below \uD83D\uDC47 Live tracker in reply"),
+      clean: fit(head, "Live tracker in reply \uD83D\uDC47")
+    };
   }
 
   function openLpDesktopShareModal(dataUrl, text) {
@@ -1222,6 +1267,23 @@
     }
     const text = lpTweetText(snap, opts);
     const blob = lpDataUrlToBlob(dataUrl);
+
+    // Same "Share Card to X" modal as the game cards: preview, Hook / Debate / Clean, Post to X, copy first reply.
+    if (window.LeoCardShare && typeof window.LeoCardShare.openModal === "function") {
+      const variants = lpTweetVariants(snap, opts);
+      const replyText = lpReplyText(snap, opts);
+      window.LeoCardShare.openModal({
+        filename: "leo-live-" + (opts.hideUnits ? "leans" : "props") + ".png",
+        tweetText: variants.timeline,
+        tweetVariants: variants,
+        replyUrl: "https://" + replyText.split("\n").pop(),
+        replyText: replyText,
+        renderBlob: () => Promise.resolve(blob),
+        title: "Share Card to X",
+        subtitle: "Live tracker card + timeline-ready post text (switch style in 1 tap)."
+      });
+      return;
+    }
     const file = typeof File === "function" ? new File([blob], "leo-live-leans.png", { type: "image/png" }) : null;
 
     // On iPhone/Android: native Share Sheet attaches the actual PNG file straight into the X app

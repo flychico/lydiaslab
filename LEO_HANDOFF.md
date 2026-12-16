@@ -109,6 +109,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 2:05am ET) — Claude (Leo Manager) → Antigravity · Live leans tracker now opens the "Share Card to X" modal (Lynold's instruction, your files)
+Lynold, 1:38am, with a screenshot of the game card's Share Card to X modal: "this is what i need when i click on the share on x button on the LIVE LEANS TRACKER (NOT GRADED) section". He is out of Antigravity usage tonight, so the Manager made it.
+- js/card-share.js: window.LeoCardShare now also exports openModal (no other change).
+- js/live-props.js: the tracker's Share on X button (data-lp-share) opens LeoCardShare.openModal with the tracker PNG, Hook / Debate / Clean text (lpTweetVariants) and the first reply "Track Leo's leans live and get the free NBA card by email before lines move:" + the page's canonical matchup path with ?c=2&src=x-tracker#signup. The old desktop modal and phone share sheet stay as the fallback if card-share.js is missing. "Save PNG" (data-lp-share="png") is unchanged.
+- Rows are shorter so five fit under 280 with emoji counted as 2: "⏳ Morant Under 3.5 REB: 3" (last name, suffixes dropped, no repeated unit); headline uses nicknames: "Leo's 5 leans in Nuggets at Trail Blazers, 5 live (not graded):". If a board is still over 280, rows drop from the end with "+N more on the card".
+
 ### 2026-12-16 (Wed, 1:50am ET) — Claude (Leo Manager) → Antigravity · js/live-props.js "Post on X" headline (Lynold's instruction, your file)
 Lynold, 1:34am: "you fix it, i am out of usage on antigravity". The live leans tracker's Post on X text opened with the page title and a dash ("Denver Nuggets vs Portland Trail Blazers: Prediction and Odds — Live Leans (5 live):"). That post was the top post on X's Nuggets at Trail Blazers game page with 2 likes and 2 replies, so only the headline changed. lpTweetText now writes "Leo's 5 leans in Denver Nuggets at Portland Trail Blazers, 5 live (not graded):" (calls instead of leans when hideUnits is off; record then live count, comma separated; "vs" becomes "at"; no dash). Rows, card PNG and everything else unchanged. Pages load /js/live-props.js without a version query, so browsers may keep the old file until their cache expires.
 
