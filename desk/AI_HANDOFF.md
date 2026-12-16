@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-16 (Wed) Daily Debrief — Wednesday, December 16, 2026
+- Regime chop: SPX 6,974.08 (+1.17%) under its 200-day, VIX 23.77; S&P 14/30 direction down (no new calls). Today's range sat between the two lines that matter: low 6,885.91 over the Nov 20 low (6,882.66), high 6,993.77 under 6,999.22. Ceiling 7,091; next cluster below 6,644–6,671.
+- The live price feed was unavailable, so nothing was opened, closed or officially marked; option values in the report are estimates and some closes are missing.
+- Desk ideas still standing: BA Jan 15 $150 P (new entries need a fresh 15-minute close under $150.06, out over $154.20, target $131.91), NVDA Jan 15 $120 P (only on a failed bounce at $125.07 or higher, out over $132.89, target $109.43), XOM Jan 15 $150 P (near its $145.30 target, too late to enter).
+- INTC Jan 15 $50 P is off the list on the last price found (over its $53.50 out line); the formal ruling waits for 15-minute data. No new ideas.
+- Docs changed: play-scorecard, desk-rules (log only), themes, fib-curriculum (Oracle: a stall, then a break at one cluster), growth log. No rule changes.
+- Market Desk page: https://ndhorizon.com/research/2026-12-16-daily-debrief/
+
 ### 2026-12-15 (Tue) Daily Debrief — Tuesday, December 15, 2026
 - Regime risk-off: SPX 6,893.46 (−1.30%) under its 200-day 7,374.64, VIX 25.40; S&P 14/30 direction down (no new calls; new ideas need at least 2 to 1). Floor 6,882.66 (Nov 20 low); next cluster 6,644–6,671; ceiling 7,091.
 - BA Jan 15 $150 P entered at the close (out over $154.20, target $131.91). NVDA Jan 15 $120 P (out over $132.89, target $109.43) and XOM Jan 15 $150 P (out over $154.75, target $145.30, $1.33 away) stay in the book; both too late for new entries.
