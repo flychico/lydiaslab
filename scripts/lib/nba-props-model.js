@@ -28,17 +28,19 @@
 "use strict";
 
 const P = {
-  MODEL_VERSION: "leo-nbaprop-v2",
+  MODEL_VERSION: "leo-nbaprop-v3",
   MIN_HALF_LIFE: 6,       // games
   MIN_PRIOR_GAMES: 4,     // last season's minutes are worth this many games early in the season
   RATE_HALF_LIFE: 20,     // games
   RATE_PRIOR_MIN: 120,    // minutes of last season's (or the league's) rate (250 and 500 tested worse, 60 mixed)
   B2B_MIN_CUT: 0.04,      // share of minutes cut on the second night of a back to back (small gain in all 8 cells)
-  TEAMMATE_SHARE: 0.3,    // share of new absent rotation minutes handed to the players who play (0.6 and 1.0 worse)
-  BOOST_CAP: 4.0,         // max extra minutes any single player gets from absent teammates (prevents 44-min star blowups)
+  TEAMMATE_SHARE: 0.45,   // share of absent rotation minutes redistributed (walk-forward verified 8/8 MAE lift in v3)
+  BOOST_CAP: 5.0,         // max extra minutes any single player gets from absent teammates
+  EMP_SPLIT_K: 12,        // empirical Bayes shrinkage (games) for upward-only zero-double-count teammate-out step-up blend
+  EMP_RATE_K: 0,          // rate multiplier off (pure minutes step-up won 8/8 cells walk-forward)
   MIN_CAP: 38.5,          // realistic regular-season starter minute ceiling (was 44, caused Jokic 44-min blowup)
   BLOWOUT_CUT: 0.04,      // starter minutes cut when Leo's own game margin >= 10 pts (zero sportsbook lines used)
-  TEAMMATE_RATE: 0,       // per-minute scoring bump per 48 absent rotation minutes (tested worse, off)
+  TEAMMATE_RATE: 0,       // legacy flat rate bump (off)
   OPP_EXP: 0.5,           // opponent allowed factor exponent (1.0 tested worse)
   ROTATION_MPG: 20,       // a "rotation" player for absences: 20+ minutes a game over 5+ games
   MEDIAN_SCALE: 0.97,     // default fallback right-skew adjustment toward median
@@ -65,6 +67,7 @@ class Tracker {
     this.prior = prior || new Map();
     this.pl = new Map();            // id -> { team, games: [{ date, min, pts, reb, ast }] } played games this season
     this.teamDates = new Map();     // team -> sorted dates played
+    this.playedByDateTeam = new Map(); // "date|team" -> Set(player_id) who played >0 min
     this.opp = new Map();           // team -> { g, pts, reb, ast } allowed (opponents' totals)
     this.lg = { min: 0, pts: 0, reb: 0, ast: 0, tg: 0, tpts: 0, treb: 0, tast: 0 };
     this.lgPrior = null;            // league per-minute rates from last season (set by setLeaguePrior)
@@ -77,6 +80,7 @@ class Tracker {
   /** rows: one game's player rows { id, team, min, pts, reb, ast, played }. */
   addGame(date, home, away, rows) {
     const tot = { [home]: { pts: 0, reb: 0, ast: 0 }, [away]: { pts: 0, reb: 0, ast: 0 } };
+    const playedHome = new Set(), playedAway = new Set();
     for (const r of rows) {
       if (!tot[r.team]) continue;
       for (const k of STATS) tot[r.team][k] += r[k] || 0;
@@ -84,8 +88,12 @@ class Tracker {
       const p = this.pl.get(r.id) || { team: r.team, games: [] };
       p.team = r.team; p.games.push({ date, min: r.min, pts: r.pts, reb: r.reb, ast: r.ast });
       this.pl.set(r.id, p);
+      if (r.team === home) playedHome.add(String(r.id));
+      else if (r.team === away) playedAway.add(String(r.id));
       this.lg.min += r.min; for (const k of STATS) this.lg[k] += r[k] || 0;
     }
+    this.playedByDateTeam.set(`${date}|${home}`, playedHome);
+    this.playedByDateTeam.set(`${date}|${away}`, playedAway);
     for (const [t, o] of [[home, away], [away, home]]) {
       const a = this.opp.get(t) || { g: 0, pts: 0, reb: 0, ast: 0 };
       a.g++; for (const k of STATS) a[k] += tot[o][k];
@@ -93,6 +101,40 @@ class Tracker {
       const ds = this.teamDates.get(t) || []; ds.push(date); this.teamDates.set(t, ds);
     }
     this.lg.tg += 2; this.lg.tpts += tot[home].pts + tot[away].pts; this.lg.treb += tot[home].reb + tot[away].reb; this.lg.tast += tot[home].ast + tot[away].ast;
+  }
+  /**
+   * Empirical teammate-out target minutes from strictly prior played games (zero double-counting).
+   * Returns the player's average minutes in prior games where at least one of today's officially-OUT
+   * rotation teammates sat (preferring games where ALL listed OUT starters sat if >= 2g).
+   */
+  teammateAbsenceTarget(id, team, absentIds) {
+    const P_ = this.P;
+    if (!(P_.EMP_SPLIT_K > 0) || !Array.isArray(absentIds) || !absentIds.length) return null;
+    const p = this.pl.get(id);
+    if (!p || !p.games || p.games.length < 5) return null;
+    const absRot = absentIds.map(String).filter(aid => {
+      if (aid === String(id)) return false;
+      const ap = this.pl.get(aid);
+      if (!ap || ap.team !== team || ap.games.length < 3) return false;
+      const mpg = ap.games.reduce((s, g) => s + g.min, 0) / ap.games.length;
+      return mpg >= P_.ROTATION_MPG;
+    });
+    if (!absRot.length) return null;
+
+    const withoutAll = [], withoutAny = [];
+    for (const g of p.games) {
+      const set = this.playedByDateTeam.get(`${g.date}|${team}`);
+      if (!set) continue;
+      let missCount = 0;
+      for (const aid of absRot) if (!set.has(aid)) missCount++;
+      if (missCount === absRot.length) withoutAll.push(g);
+      if (missCount > 0) withoutAny.push(g);
+    }
+    const withoutG = withoutAll.length >= 2 ? withoutAll : withoutAny;
+    if (withoutG.length < 2) return null;
+
+    const avgWithoutMin = withoutG.reduce((s, g) => s + g.min, 0) / withoutG.length;
+    return { avgWithoutMin, nWithout: withoutG.length };
   }
   /** Rotation players of a team (season minutes per game, played games). */
   rotation(team) {
@@ -113,7 +155,7 @@ class Tracker {
   }
   /**
    * Projection for player id on `date` against `opp`.
-   * ctx: { b2b, absentMinutes, teamMinutesPresent, expMargin (Leo's own projected margin, never a sportsbook line) }
+   * ctx: { b2b, absentMinutes, teamMinutesPresent, absentIds, expMargin (Leo's own projected margin, never a sportsbook line) }
    */
   project(id, team, opp, date, ctx = {}) {
     const P_ = this.P, p = this.pl.get(id), pr = this.prior.get(id);
@@ -127,9 +169,16 @@ class Tracker {
     else if (priorMin == null) min = recent;
     else min = (recent * games.length + priorMin * P_.MIN_PRIOR_GAMES) / (games.length + P_.MIN_PRIOR_GAMES);
     if (ctx.b2b) min *= 1 - P_.B2B_MIN_CUT;
-    if (ctx.absentMinutes > 0 && ctx.teamMinutesPresent > 0) {
-      const rawBoost = P_.TEAMMATE_SHARE * ctx.absentMinutes * (min / ctx.teamMinutesPresent);
-      min += P_.BOOST_CAP > 0 ? Math.min(P_.BOOST_CAP, rawBoost) : rawBoost;
+    const flatBoost = (ctx.absentMinutes > 0 && ctx.teamMinutesPresent > 0)
+      ? P_.TEAMMATE_SHARE * ctx.absentMinutes * (min / ctx.teamMinutesPresent)
+      : 0;
+    const boostCap = P_.BOOST_CAP > 0 ? P_.BOOST_CAP : 99;
+    if (flatBoost > 0) min += Math.min(boostCap, flatBoost);
+    // Upward-only zero-double-count blend toward empirical teammate-out minutes (8/8 MAE improvement walk-forward)
+    const emp = (ctx.absentIds && ctx.absentIds.length) ? this.teammateAbsenceTarget(id, team, ctx.absentIds) : null;
+    if (emp && emp.avgWithoutMin > min) {
+      const w = emp.nWithout / (emp.nWithout + P_.EMP_SPLIT_K);
+      min += Math.min(4.0, w * (emp.avgWithoutMin - min));
     }
     const absMargin = ctx.expMargin != null && Number.isFinite(+ctx.expMargin) ? Math.abs(+ctx.expMargin) : 0;
     if (P_.BLOWOUT_CUT > 0 && absMargin >= 10 && min >= 28) {

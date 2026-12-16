@@ -295,6 +295,57 @@ function getStepUps(g) {
         note: cands.length ? "" : `No active teammate logged a clear minutes or scoring increase across ${withoutG.length} games without ${mp.name}.`
       });
     }
+    // When 2+ key starters are OUT together, compute ONE unified, deduplicated step-up table
+    // so teammates never appear twice with conflicting minutes across separate single-player tables.
+    if (keyOuts.length >= 2) {
+      const outChecks = keyOuts.map(mp => {
+        const id = String(mp.id || ""), nm = normName(mp.name);
+        return gm => gm.players.some(p => ((id && p.id === id) || normName(p.name) === nm) && p.min > 0);
+      });
+      const withAll = gms.filter(gm => outChecks.every(fn => fn(gm)));
+      const withoutAll = gms.filter(gm => outChecks.every(fn => !fn(gm)));
+      const withoutAny = gms.filter(gm => outChecks.some(fn => !fn(gm)));
+      const useAll = withoutAll.length >= 2;
+      const woList = useAll ? withoutAll : withoutAny;
+      if (woList.length) {
+        const cStats = {};
+        const accC = (list, k) => {
+          for (const gm of list) {
+            for (const p of gm.players) {
+              if (p.min <= 0) continue;
+              if ((p.id && outIds.has(p.id)) || outNames.has(normName(p.name))) continue;
+              if (!cStats[p.name]) cStats[p.name] = { w: { n: 0, m: 0, p: 0, f: 0, u: 0 }, wo: { n: 0, m: 0, p: 0, f: 0, u: 0 } };
+              const s = cStats[p.name][k];
+              s.n++; s.m += p.min; s.p += p.pts; s.f += p.fga; s.u += (p.fga + 0.44 * p.fta);
+            }
+          }
+        };
+        accC(withAll, "w");
+        accC(woList, "wo");
+        const needW = withAll.length >= 2;
+        const cRows = Object.entries(cStats)
+          .filter(([, s]) => s.wo.n >= Math.min(2, woList.length) && (!needW || s.w.n >= 2))
+          .map(([name, s]) => {
+            const mW = s.w.n ? r1(s.w.m / s.w.n) : null;
+            const mWo = r1(s.wo.m / s.wo.n);
+            const pW = s.w.n ? r1(s.w.p / s.w.n) : null;
+            const pWo = r1(s.wo.p / s.wo.n);
+            const fW = s.w.n ? r1(s.w.f / s.w.n) : null;
+            const fWo = r1(s.wo.f / s.wo.n);
+            const uW = s.w.n ? r1(s.w.u / s.w.n) : null;
+            const uWo = r1(s.wo.u / s.wo.n);
+            const lift = mW != null ? (pWo - pW) + 0.5 * (mWo - mW) + 0.7 * (fWo - fW) : pWo;
+            return { name, gamesWith: s.w.n, gamesWithout: s.wo.n, minWith: mW, minWithout: mWo, ptsWith: pW, ptsWithout: pWo, fgaWith: fW, fgaWithout: fWo, usgWith: uW, usgWithout: uWo, lift };
+          })
+          .filter(x => x.minWithout >= 14 && (x.minWith == null ? x.minWithout >= 20 : (x.ptsWithout > x.ptsWith + 0.5 || x.minWithout > x.minWith + 1.5 || x.fgaWithout > x.fgaWith + 0.6)))
+          .sort((a, b) => b.lift - a.lift)
+          .slice(0, 4);
+        result[side].combinedStepUps = {
+          basis: useAll ? `${woList.length}g without all ${keyOuts.length} · ${withAll.length}g with all` : `${woList.length}g without at least one · ${withAll.length}g with all`,
+          rows: cRows
+        };
+      }
+    }
   }
   return result;
 }

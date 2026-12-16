@@ -655,24 +655,33 @@ function focusStepUpsSection(g, b) {
   const totalDtd = (su.away.dtd.length || 0) + (su.home.dtd.length || 0);
   if (!totalOuts && !totalDtd) return "";
   const sideHtml = s => {
-    const blocks = s.outs.map(o => {
-      const rows = o.stepUps.length
-        ? `<div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody>`
-          + o.stepUps.map(t => `<tr>
-              <td><b>${esc(t.name)}</b></td>
-              <td class="num">${t.minWith != null ? `${t.minWith} &rarr; ` : ""}<b>${t.minWithout}</b></td>
-              <td class="num">${t.ptsWith != null ? `${t.ptsWith} &rarr; ` : ""}<b>${t.ptsWithout}</b></td>
-              <td class="num">${t.fgaWith != null ? `${t.fgaWith} &rarr; ` : ""}<b>${t.fgaWithout}</b></td>
-              <td class="num">${t.usgWith != null ? `${t.usgWith} &rarr; ` : ""}<b>${t.usgWithout}</b></td>
-              <td class="num">${t.gamesWithout}</td>
-            </tr>`).join("")
-          + `</tbody></table></div>`
-        : `<p class="dim" style="margin:6px 0 0">${esc(o.note)}</p>`;
-      return `<div class="su-out">
-        <div class="su-out-h"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""} &middot; ${o.gamesWithout}g without, ${o.gamesWith}g with</span></div>
-        ${rows}
-      </div>`;
-    }).join("");
+    const renderTbl = rows => `<div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody>`
+      + rows.map(t => `<tr>
+          <td><b>${esc(t.name)}</b></td>
+          <td class="num">${t.minWith != null ? `${t.minWith} &rarr; ` : ""}<b>${t.minWithout}</b></td>
+          <td class="num">${t.ptsWith != null ? `${t.ptsWith} &rarr; ` : ""}<b>${t.ptsWithout}</b></td>
+          <td class="num">${t.fgaWith != null ? `${t.fgaWith} &rarr; ` : ""}<b>${t.fgaWithout}</b></td>
+          <td class="num">${t.usgWith != null ? `${t.usgWith} &rarr; ` : ""}<b>${t.usgWithout}</b></td>
+          <td class="num">${t.gamesWithout}</td>
+        </tr>`).join("")
+      + `</tbody></table></div>`;
+    let blocks = "";
+    if (s.outs.length >= 2 && s.combinedStepUps && s.combinedStepUps.rows && s.combinedStepUps.rows.length) {
+      const outHeaders = s.outs.map(o =>
+        `<div class="su-out-h" style="margin-bottom:4px"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""}</span></div>`
+      ).join("");
+      blocks = `<div class="su-out">${outHeaders}<div class="dim" style="font-size:.74rem;margin:6px 0">Combined step-up splits (${esc(s.combinedStepUps.basis)}):</div>${renderTbl(s.combinedStepUps.rows)}</div>`;
+    } else {
+      blocks = s.outs.map(o => {
+        const rows = o.stepUps.length
+          ? renderTbl(o.stepUps)
+          : `<p class="dim" style="margin:6px 0 0">${esc(o.note)}</p>`;
+        return `<div class="su-out">
+          <div class="su-out-h"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""} &middot; ${o.gamesWithout}g without, ${o.gamesWith}g with</span></div>
+          ${rows}
+        </div>`;
+      }).join("");
+    }
     const dtdHtml = s.dtd.length
       ? `<div class="su-dtd" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:.82rem"><div class="dim" style="margin-bottom:4px"><b>Questionable / Game-time decisions</b> (excluded from step-up splits until ruled Out):</div>${s.dtd.map(d => {
           const lbl = String(d.status || "questionable").toUpperCase();

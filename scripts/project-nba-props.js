@@ -107,9 +107,15 @@ async function main() {
       const expMargin = (g.latest && g.latest.home_margin != null) ? g.latest.home_margin : (g.leo && g.leo.home_margin != null ? g.leo.home_margin : null);
       const base = playing.map(([id]) => ({ id, p: T.project(id, team, opp, DATE, { b2b, expMargin }) })).filter(x => x.p);
       const present = base.reduce((s, x) => s + x.p.min, 0);
+      const outIdArr = [...outIds];
       for (const { id } of base) {
         const selfAbsent = selfAbsentById.get(id) || 0;
-        const p = T.project(id, team, opp, DATE, { b2b, expMargin, absentMinutes: Math.max(0, absent - selfAbsent), teamMinutesPresent: present });
+        const p = T.project(id, team, opp, DATE, {
+          b2b, expMargin,
+          absentMinutes: Math.max(0, absent - selfAbsent),
+          teamMinutesPresent: present,
+          absentIds: outIdArr.filter(x => x !== id)
+        });
         if (!p) continue;
         const lg = lineGamesByPlayer.get(id);
         const hasLineHere = !!(lg && lg.has(gid));

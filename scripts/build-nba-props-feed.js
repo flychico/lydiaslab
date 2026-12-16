@@ -178,12 +178,13 @@ function main() {
     const line = num(L ? L.line : null);
     const openLine = num(L && L.open_line);
     const edge = (proj != null && line != null) ? r1(proj - line) : null;
-    const vals = entry.log.map(row => statOf(row, mk));
+    const playedLog = entry.log.filter(row => Number(row[2]) > 0 && row[3] != null);
+    const vals = playedLog.map(row => statOf(row, mk));
     const l5 = vals.slice(-5);
     const l10 = vals.slice(-10);
     const avg = a => a.length ? r1(a.reduce((s, x) => s + x, 0) / a.length) : null;
     const hitRate = (a, ln) => (a.length && ln != null) ? r2(a.filter(x => x > ln).length / a.length) : null;
-    // Empirical standard deviation (for normal over/under probability estimate in research drawer)
+    // Empirical standard deviation across played games only (never counting DNP 0s)
     let sd = null;
     if (vals.length >= 4) {
       const m = vals.reduce((s, x) => s + x, 0) / vals.length;
