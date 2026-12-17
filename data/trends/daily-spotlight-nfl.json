@@ -1,147 +1,87 @@
 {
   "sport": "NFL",
-  "date": "2026-12-16",
-  "updated_at": "2026-12-17T04:21:33.646Z",
+  "date": "2026-12-17",
+  "updated_at": "2026-12-17T07:52:08.563Z",
   "searched": 1096,
   "found": 167,
   "note": "Auto-discovered after nightly grading. Rotates daily to highlight fresh active trends. Past results, not predictions.",
   "spotlight": {
-    "id": "nfl-tm-KC-after_loss-under",
-    "title": "Chiefs after a loss (Unders)",
+    "id": "nfl-tm-PIT-home-ats",
+    "title": "Steelers at home (ATS)",
     "sport": "NFL",
-    "market": "under",
+    "market": "ats",
     "f": {
       "from": "2024",
       "type": "reg",
-      "team": "KC",
-      "prev": "l"
+      "team": "PIT",
+      "venue": "home"
     },
     "conditions": [
       "The season is >= 2024.",
       "The game is in the regular season.",
-      "The team is the Chiefs.",
-      "The team lost its previous game."
+      "The team is the Steelers.",
+      "The team is at home."
     ],
-    "w": 12,
-    "l": 2,
+    "w": 17,
+    "l": 5,
     "p": 0,
-    "n": 14,
-    "pct": 85.7,
-    "units": 8.9,
-    "roi": 63.6,
+    "n": 22,
+    "pct": 77.3,
+    "units": 10.5,
+    "roi": 47.5,
     "seasons": 3,
-    "seasons_up": 2,
+    "seasons_up": 3,
     "last10": "9-1-0",
-    "streak": "W2",
+    "streak": "W8",
     "curve": [
       0,
-      -1,
+      0.91,
       -0.09,
       0.82,
       1.73,
       2.64,
       3.55,
-      4.45,
-      5.36,
-      6.27,
-      7.18,
-      8.09,
-      7.09,
-      8,
-      8.91
+      2.55,
+      3.45,
+      2.45,
+      3.36,
+      2.36,
+      3.27,
+      4.18,
+      3.18,
+      4.09,
+      5,
+      5.91,
+      6.82,
+      7.73,
+      8.64,
+      9.55,
+      10.45
     ],
     "activeGames": [
-      "Under 37.5 Chiefs vs Patriots (Wk 15)",
-      "Under 48.5 Chiefs vs 49ers (Wk 16)"
+      "Steelers -2.5 vs Ravens (Wk 15)",
+      "Steelers -2.5 vs Panthers (Wk 16)"
     ],
     "upcoming": [
       {
-        "gid": "2026_15_NE_KC",
-        "date": 20261221,
-        "team": "KC",
-        "opp": "NE",
-        "label": "Under 37.5 Chiefs vs Patriots (Wk 15)"
+        "gid": "2026_15_BAL_PIT",
+        "date": 20261220,
+        "team": "PIT",
+        "opp": "BAL",
+        "label": "Steelers -2.5 vs Ravens (Wk 15)"
       },
       {
-        "gid": "2026_16_SF_KC",
+        "gid": "2026_16_CAR_PIT",
         "date": 20261227,
-        "team": "KC",
-        "opp": "SF",
-        "label": "Under 48.5 Chiefs vs 49ers (Wk 16)"
+        "team": "PIT",
+        "opp": "CAR",
+        "label": "Steelers -2.5 vs Panthers (Wk 16)"
       }
     ],
-    "rankScore": 58.43,
+    "rankScore": 51.59,
     "small_sample": true
   },
   "trends": [
-    {
-      "id": "nfl-tm-KC-after_loss-under",
-      "title": "Chiefs after a loss (Unders)",
-      "sport": "NFL",
-      "market": "under",
-      "f": {
-        "from": "2024",
-        "type": "reg",
-        "team": "KC",
-        "prev": "l"
-      },
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Chiefs.",
-        "The team lost its previous game."
-      ],
-      "w": 12,
-      "l": 2,
-      "p": 0,
-      "n": 14,
-      "pct": 85.7,
-      "units": 8.9,
-      "roi": 63.6,
-      "seasons": 3,
-      "seasons_up": 2,
-      "last10": "9-1-0",
-      "streak": "W2",
-      "curve": [
-        0,
-        -1,
-        -0.09,
-        0.82,
-        1.73,
-        2.64,
-        3.55,
-        4.45,
-        5.36,
-        6.27,
-        7.18,
-        8.09,
-        7.09,
-        8,
-        8.91
-      ],
-      "activeGames": [
-        "Under 37.5 Chiefs vs Patriots (Wk 15)",
-        "Under 48.5 Chiefs vs 49ers (Wk 16)"
-      ],
-      "upcoming": [
-        {
-          "gid": "2026_15_NE_KC",
-          "date": 20261221,
-          "team": "KC",
-          "opp": "NE",
-          "label": "Under 37.5 Chiefs vs Patriots (Wk 15)"
-        },
-        {
-          "gid": "2026_16_SF_KC",
-          "date": 20261227,
-          "team": "KC",
-          "opp": "SF",
-          "label": "Under 48.5 Chiefs vs 49ers (Wk 16)"
-        }
-      ],
-      "rankScore": 58.43,
-      "small_sample": true
-    },
     {
       "id": "nfl-tm-PIT-home-ats",
       "title": "Steelers at home (ATS)",
@@ -486,6 +426,75 @@
           "team": "DAL",
           "opp": "JAX",
           "label": "Over 54.5 Cowboys vs Jaguars (Wk 16)"
+        }
+      ],
+      "rankScore": 46.08,
+      "small_sample": true
+    },
+    {
+      "id": "nfl-tm-DEN-home-ats",
+      "title": "Broncos at home (ATS)",
+      "sport": "NFL",
+      "market": "ats",
+      "f": {
+        "from": "2024",
+        "type": "reg",
+        "team": "DEN",
+        "venue": "home"
+      },
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The team is the Broncos.",
+        "The team is at home."
+      ],
+      "w": 17,
+      "l": 6,
+      "p": 0,
+      "n": 23,
+      "pct": 73.9,
+      "units": 9.5,
+      "roi": 41.1,
+      "seasons": 3,
+      "seasons_up": 3,
+      "last10": "9-1-0",
+      "streak": "W7",
+      "curve": [
+        0,
+        -1,
+        -0.09,
+        -1.09,
+        -0.18,
+        0.73,
+        1.64,
+        2.55,
+        3.45,
+        2.45,
+        3.36,
+        2.36,
+        3.27,
+        2.27,
+        3.18,
+        4.09,
+        3.09,
+        4,
+        4.91,
+        5.82,
+        6.73,
+        7.64,
+        8.55,
+        9.45
+      ],
+      "activeGames": [
+        "Broncos +2.5 vs Bills (Wk 16)"
+      ],
+      "upcoming": [
+        {
+          "gid": "2026_16_BUF_DEN",
+          "date": 20261225,
+          "team": "DEN",
+          "opp": "BUF",
+          "label": "Broncos +2.5 vs Bills (Wk 16)"
         }
       ],
       "rankScore": 46.08,
