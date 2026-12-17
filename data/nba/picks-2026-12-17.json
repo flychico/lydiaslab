@@ -1,9 +1,8 @@
 {
  "date": "2026-12-17",
- "early": true,
- "generated_at": "2026-12-17T21:35:02.006Z",
+ "generated_at": "2026-12-17T22:44:27.072Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-17T21:34:59Z",
+ "injuries_as_of": "2026-12-17T22:44:20Z",
  "data_through": "2026-12-16",
  "games_rated": 396,
  "lean_edge_pts": 4,
@@ -24,14 +23,14 @@
    "neutral": false,
    "venue": "Gainbridge Fieldhouse",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 1.5,
-    "home_ml": 109,
-    "away_ml": -129,
+    "home_ml": 105,
+    "away_ml": -124,
     "total": 227.5,
     "home_spread_odds": -106,
     "away_spread_odds": -114,
-    "p_home": 0.4592767894747398,
+    "p_home": 0.46842325386867417,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 105,
@@ -295,7 +294,7 @@
        "ppg": 13.8,
        "rpg": 3.8,
        "apg": 4.5,
-       "status": "doubtful"
+       "status": "out"
       },
       {
        "name": "Donovan Clingan",
@@ -328,8 +327,8 @@
      "injuries": [
       {
        "name": "Jrue Holiday",
-       "status": "day-to-day",
-       "official_status": "doubtful",
+       "status": "out",
+       "official_status": "out",
        "detail": "Left Shoulder Strain",
        "source": "official_nba"
       },
@@ -365,10 +364,10 @@
     }
    },
    "leo": {
-    "home_margin": -1.6,
-    "home_spread": 1.5,
-    "p_home": 0.454,
-    "p_away": 0.546,
+    "home_margin": -0.7,
+    "home_spread": 1,
+    "p_home": 0.481,
+    "p_away": 0.519,
     "rating": {
      "home": 0.7,
      "away": 3.3,
@@ -441,9 +440,9 @@
        "id": "3995",
        "mpg": 30.3,
        "value": 6.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "doubtful",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Left Shoulder Strain"
       },
       {
@@ -460,17 +459,17 @@
     },
     "lost": {
      "home": 20.9,
-     "away": 11.1
+     "away": 15
     },
-    "edge_pts": -0.1,
+    "edge_pts": 0.8,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -2.1,
      "back_to_back": -2,
      "rest": 0,
-     "missing_players": -1.9,
-     "active_lineup": -0.1,
+     "missing_players": -1.2,
+     "active_lineup": 0,
      "workload": 0.4,
      "jet_lag": 1.7,
      "rebounding": -0.3,
@@ -480,24 +479,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -1.6,
-      "p_home": 0.454
+      "home_margin": -0.7,
+      "p_home": 0.481
      },
      "elo": {
-      "home_margin": -1.9,
-      "p_home": 0.445
+      "home_margin": -1.1,
+      "p_home": 0.467
      },
      "eff": {
-      "home_margin": -3.9,
-      "p_home": 0.387
+      "home_margin": -3.1,
+      "p_home": 0.409
      },
      "ensemble": {
-      "home_margin": -2.5,
-      "p_home": 0.429
+      "home_margin": -1.6,
+      "p_home": 0.453,
+      "pick": null
      },
      "scoring": {
-      "home_margin": -0.4,
-      "p_home": 0.49,
+      "home_margin": 0.3,
+      "p_home": 0.509,
       "shadow": true
      }
     },
@@ -507,12 +507,12 @@
      "home": 113,
      "away": 114,
      "pace": 102.4,
-     "home_ortg": 110.7,
-     "away_ortg": 111.1,
-     "scoring_home": 113.3,
-     "scoring_away": 113.7,
-     "scoring_margin": -0.4,
-     "scoring_p_home": 0.49,
+     "home_ortg": 111,
+     "away_ortg": 110.7,
+     "scoring_home": 113.6,
+     "scoring_away": 113.3,
+     "scoring_margin": 0.3,
+     "scoring_p_home": 0.509,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -520,11 +520,11 @@
        "opp_def": -1.2,
        "home_court": 1.5,
        "four_factors": 0.1,
-       "injuries": -0.8,
+       "injuries": -0.6,
        "active_lineup": 3.4,
        "fatigue_travel": -0.7,
-       "ortg": 110.7,
-       "pts": 113.3,
+       "ortg": 111,
+       "pts": 113.6,
        "off_rtg_raw": 113.5,
        "opp_def_raw": 112,
        "efg_pct": 54.7,
@@ -538,11 +538,11 @@
        "opp_def": -0.2,
        "home_court": 0,
        "four_factors": -0.6,
-       "injuries": 1,
-       "active_lineup": 2.7,
+       "injuries": 0.8,
+       "active_lineup": 2.5,
        "fatigue_travel": -0.4,
-       "ortg": 111.1,
-       "pts": 113.7,
+       "ortg": 110.7,
+       "pts": 113.3,
        "off_rtg_raw": 114,
        "opp_def_raw": 113.3,
        "efg_pct": 52.4,
@@ -552,11 +552,9 @@
       }
      }
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-17T22:44:27.072Z",
    "url": "/nba/trail-blazers-vs-pacers-prediction-odds-2026-12-17/"
   },
   {
@@ -575,14 +573,14 @@
    "neutral": false,
    "venue": "Xfinity Mobile Arena",
    "market": {
-    "provider": "DraftKings",
-    "home_spread": -8.5,
-    "home_ml": -323,
-    "away_ml": 260,
-    "total": 224.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.7332576617480137,
+    "provider": "Draft Kings",
+    "home_spread": -7.5,
+    "home_ml": -331,
+    "away_ml": 266,
+    "total": 223.5,
+    "home_spread_odds": -116,
+    "away_spread_odds": -104,
+    "p_home": 0.7375887388429551,
     "open_market": {
      "home_spread": -5.5,
      "home_ml": null,
@@ -731,13 +729,6 @@
        "source": "official_nba"
       },
       {
-       "name": "Labaron Philon Jr.",
-       "status": "day-to-day",
-       "official_status": "probable",
-       "detail": "Illness",
-       "source": "official_nba"
-      },
-      {
        "name": "Dean Wade",
        "status": "day-to-day",
        "official_status": "questionable",
@@ -746,8 +737,8 @@
       },
       {
        "name": "Jabari Walker",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Illness",
        "source": "official_nba"
       }
@@ -930,10 +921,10 @@
     }
    },
    "leo": {
-    "home_margin": 5.2,
+    "home_margin": 5.3,
     "home_spread": -5.5,
-    "p_home": 0.646,
-    "p_away": 0.354,
+    "p_home": 0.649,
+    "p_away": 0.351,
     "rating": {
      "home": 0.6,
      "away": 1,
@@ -960,13 +951,13 @@
        "detail": "Left Hamstring Injury Management"
       },
       {
-       "name": "Labaron Philon Jr.",
-       "id": "4873090",
-       "mpg": 10.3,
-       "value": 1.6,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "probable",
+       "name": "Jabari Walker",
+       "id": "4432446",
+       "mpg": 15.4,
+       "value": 0.2,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Illness"
       },
       {
@@ -978,16 +969,6 @@
        "status": "day-to-day",
        "official_status": "questionable",
        "detail": "Left Hamstring Injury Management"
-      },
-      {
-       "name": "Jabari Walker",
-       "id": "4432446",
-       "mpg": 15.4,
-       "value": 0.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Illness"
       }
      ],
      "away": [
@@ -1014,17 +995,17 @@
      ]
     },
     "lost": {
-     "home": 4.8,
+     "home": 4.4,
      "away": 11.8
     },
-    "edge_pts": -3.3,
+    "edge_pts": -2.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -0.3,
      "back_to_back": 2,
      "rest": 0,
-     "missing_players": 1.4,
+     "missing_players": 1.5,
      "active_lineup": 0.4,
      "workload": 0.4,
      "jet_lag": 0,
@@ -1035,24 +1016,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 5.2,
-      "p_home": 0.646
+      "home_margin": 5.3,
+      "p_home": 0.649
      },
      "elo": {
-      "home_margin": 2.2,
-      "p_home": 0.564
+      "home_margin": 2.3,
+      "p_home": 0.567
      },
      "eff": {
-      "home_margin": 3.7,
-      "p_home": 0.606
+      "home_margin": 3.8,
+      "p_home": 0.608
      },
      "ensemble": {
-      "home_margin": 3.7,
-      "p_home": 0.605
+      "home_margin": 3.8,
+      "p_home": 0.608,
+      "pick": null
      },
      "scoring": {
-      "home_margin": 3.6,
-      "p_home": 0.601,
+      "home_margin": 3.7,
+      "p_home": 0.604,
       "shadow": true
      }
     },
@@ -1066,8 +1048,8 @@
      "away_ortg": 111.6,
      "scoring_home": 115,
      "scoring_away": 111.4,
-     "scoring_margin": 3.6,
-     "scoring_p_home": 0.601,
+     "scoring_margin": 3.7,
+     "scoring_p_home": 0.604,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -1075,8 +1057,8 @@
        "opp_def": -0.2,
        "home_court": 1.5,
        "four_factors": 0,
-       "injuries": 0.6,
-       "active_lineup": 3.3,
+       "injuries": 0.5,
+       "active_lineup": 3.4,
        "fatigue_travel": 1,
        "ortg": 115.2,
        "pts": 115,
@@ -1108,10 +1090,18 @@
      }
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "PHI",
+     "p": 0.649,
+     "price": -331,
+     "ok": false,
+     "why": "just under 65%",
+     "edge": -0.119,
+     "v4": true,
+     "under": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-17T22:44:27.072Z",
    "url": "/nba/mavericks-vs-76ers-prediction-odds-2026-12-17/"
   },
   {
@@ -1130,7 +1120,7 @@
    "neutral": false,
    "venue": "Ball Arena",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -4.5,
     "home_ml": -178,
     "away_ml": 149,
@@ -1231,7 +1221,7 @@
        "ppg": 10,
        "rpg": 4.9,
        "apg": 2.4,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Cameron Johnson",
@@ -1478,10 +1468,10 @@
     }
    },
    "leo": {
-    "home_margin": 4.1,
-    "home_spread": -4.5,
-    "p_home": 0.616,
-    "p_away": 0.384,
+    "home_margin": 3.6,
+    "home_spread": -4,
+    "p_home": 0.603,
+    "p_away": 0.397,
     "rating": {
      "home": -0.1,
      "away": 1.3,
@@ -1502,9 +1492,9 @@
        "id": "3064290",
        "mpg": 27,
        "value": 3.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Not Injury Related"
       },
       {
@@ -1552,17 +1542,17 @@
      ]
     },
     "lost": {
-     "home": 1.2,
+     "home": 3.2,
      "away": 15.3
     },
-    "edge_pts": -0.4,
+    "edge_pts": -0.9,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -1.1,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 2.8,
+     "missing_players": 2.4,
      "active_lineup": 1.6,
      "workload": 0,
      "jet_lag": -0.6,
@@ -1573,24 +1563,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 4.1,
-      "p_home": 0.616
+      "home_margin": 3.6,
+      "p_home": 0.603
      },
      "elo": {
-      "home_margin": 3.6,
-      "p_home": 0.604
+      "home_margin": 3.2,
+      "p_home": 0.593
      },
      "eff": {
-      "home_margin": 3.4,
-      "p_home": 0.597
+      "home_margin": 3,
+      "p_home": 0.585
      },
      "ensemble": {
-      "home_margin": 3.7,
-      "p_home": 0.606
+      "home_margin": 3.3,
+      "p_home": 0.594,
+      "pick": null
      },
      "scoring": {
-      "home_margin": 4.8,
-      "p_home": 0.637,
+      "home_margin": 4.7,
+      "p_home": 0.632,
       "shadow": true
      }
     },
@@ -1600,12 +1591,12 @@
      "home": 119,
      "away": 115,
      "pace": 103.5,
-     "home_ortg": 115.2,
-     "away_ortg": 110.5,
-     "scoring_home": 119.3,
-     "scoring_away": 114.4,
-     "scoring_margin": 4.8,
-     "scoring_p_home": 0.637,
+     "home_ortg": 115.1,
+     "away_ortg": 110.6,
+     "scoring_home": 119.2,
+     "scoring_away": 114.5,
+     "scoring_margin": 4.7,
+     "scoring_p_home": 0.632,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -1613,11 +1604,11 @@
        "opp_def": -1.3,
        "home_court": 1.5,
        "four_factors": -0.5,
-       "injuries": 0.9,
-       "active_lineup": 5.6,
+       "injuries": 0.7,
+       "active_lineup": 5.7,
        "fatigue_travel": -0.5,
-       "ortg": 115.2,
-       "pts": 119.3,
+       "ortg": 115.1,
+       "pts": 119.2,
        "off_rtg_raw": 115.9,
        "opp_def_raw": 112,
        "efg_pct": 54.7,
@@ -1631,11 +1622,11 @@
        "opp_def": 1.4,
        "home_court": 0,
        "four_factors": -0.2,
-       "injuries": -1.1,
+       "injuries": -0.9,
        "active_lineup": 2,
        "fatigue_travel": 0.1,
-       "ortg": 110.5,
-       "pts": 114.4,
+       "ortg": 110.6,
+       "pts": 114.5,
        "off_rtg_raw": 113,
        "opp_def_raw": 115.2,
        "efg_pct": 52.9,
@@ -1645,11 +1636,9 @@
       }
      }
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-17T22:44:27.072Z",
    "url": "/nba/hawks-vs-nuggets-prediction-odds-2026-12-17/"
   }
  ],
