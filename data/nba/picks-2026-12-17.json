@@ -1,9 +1,9 @@
 {
  "date": "2026-12-17",
  "early": true,
- "generated_at": "2026-12-17T17:51:55.943Z",
+ "generated_at": "2026-12-17T18:23:35.782Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-17T17:51:54Z",
+ "injuries_as_of": "2026-12-17T18:23:26Z",
  "data_through": "2026-12-16",
  "games_rated": 396,
  "lean_edge_pts": 4,
@@ -24,14 +24,14 @@
    "neutral": false,
    "venue": "Gainbridge Fieldhouse",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 2.5,
-    "home_ml": 113,
-    "away_ml": -134,
-    "total": 228.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.4505024835393324,
+    "home_ml": 119,
+    "away_ml": -141,
+    "total": 227.5,
+    "home_spread_odds": -113,
+    "away_spread_odds": -107,
+    "p_home": 0.4383491878717329,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 105,
@@ -125,7 +125,7 @@
        "ppg": 19.9,
        "rpg": 3.4,
        "apg": 7.9,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Kelly Oubre Jr.",
@@ -166,32 +166,39 @@
      ],
      "injuries": [
       {
-       "name": "Tyrese Haliburton",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Leg Soreness",
-       "source": "espn_fallback"
-      },
-      {
        "name": "Johnny Furphy",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": "espn_fallback"
+       "detail": "Return to Competition Reconditioning",
+       "source": "official_nba"
+      },
+      {
+       "name": "Tyrese Haliburton",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Hamstring Tightness / Soreness",
+       "source": "official_nba"
       },
       {
        "name": "Quenton Jackson",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Fracture",
-       "source": "espn_fallback"
+       "detail": "Left 5th Metatarsal Fracture (Jones Fracture)",
+       "source": "official_nba"
+      },
+      {
+       "name": "T.J. McConnell",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Left Hamstring Injury Management",
+       "source": "official_nba"
       },
       {
        "name": "Ben Sheppard",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": "espn_fallback"
+       "detail": "Left Meniscus Surgery",
+       "source": "official_nba"
       }
      ]
     },
@@ -358,10 +365,10 @@
     }
    },
    "leo": {
-    "home_margin": 0.3,
-    "home_spread": 0,
-    "p_home": 0.509,
-    "p_away": 0.491,
+    "home_margin": -1.6,
+    "home_spread": 2,
+    "p_home": 0.454,
+    "p_away": 0.546,
     "rating": {
      "home": 0.7,
      "away": 3.3,
@@ -382,10 +389,20 @@
        "id": "4396993",
        "mpg": 26.8,
        "value": 13,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Hamstring Tightness / Soreness"
+      },
+      {
+       "name": "T.J. McConnell",
+       "id": "2530530",
+       "mpg": 16.1,
+       "value": 4.8,
        "weight": 0.65,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Leg Soreness"
+       "status": "",
+       "official_status": "",
+       "detail": ""
       },
       {
        "name": "Quenton Jackson",
@@ -395,7 +412,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Fracture"
+       "detail": "Left 5th Metatarsal Fracture (Jones Fracture)"
       },
       {
        "name": "Ben Sheppard",
@@ -405,7 +422,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee"
+       "detail": "Left Meniscus Surgery"
       }
      ],
      "away": [
@@ -442,18 +459,18 @@
      ]
     },
     "lost": {
-     "home": 13.2,
+     "home": 20.9,
      "away": 11.1
     },
-    "edge_pts": 2.8,
+    "edge_pts": 0.9,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -2.1,
      "back_to_back": -2,
      "rest": 0,
-     "missing_players": -0.4,
-     "active_lineup": 0.3,
+     "missing_players": -1.9,
+     "active_lineup": -0.1,
      "workload": 0.4,
      "jet_lag": 1.7,
      "rebounding": -0.3,
@@ -463,39 +480,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 0.3,
-      "p_home": 0.509
+      "home_margin": -1.6,
+      "p_home": 0.454
      },
      "elo": {
-      "home_margin": -0.4,
-      "p_home": 0.489
+      "home_margin": -1.9,
+      "p_home": 0.445
      },
      "eff": {
-      "home_margin": -2.4,
-      "p_home": 0.43
+      "home_margin": -3.9,
+      "p_home": 0.387
      },
      "ensemble": {
-      "home_margin": -0.8,
-      "p_home": 0.476
+      "home_margin": -2.5,
+      "p_home": 0.429
      },
      "scoring": {
-      "home_margin": 1.7,
-      "p_home": 0.548,
+      "home_margin": -0.4,
+      "p_home": 0.49,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
      "total": 227,
-     "home": 114,
+     "home": 113,
      "away": 114,
      "pace": 102.4,
-     "home_ortg": 111.9,
-     "away_ortg": 110.3,
-     "scoring_home": 114.6,
-     "scoring_away": 112.9,
-     "scoring_margin": 1.7,
-     "scoring_p_home": 0.548,
+     "home_ortg": 110.7,
+     "away_ortg": 111.1,
+     "scoring_home": 113.3,
+     "scoring_away": 113.7,
+     "scoring_margin": -0.4,
+     "scoring_p_home": 0.49,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -503,11 +520,11 @@
        "opp_def": -1.2,
        "home_court": 1.5,
        "four_factors": 0.1,
-       "injuries": -0.2,
-       "active_lineup": 4,
+       "injuries": -0.8,
+       "active_lineup": 3.4,
        "fatigue_travel": -0.7,
-       "ortg": 111.9,
-       "pts": 114.6,
+       "ortg": 110.7,
+       "pts": 113.3,
        "off_rtg_raw": 113.5,
        "opp_def_raw": 112,
        "efg_pct": 54.7,
@@ -521,11 +538,11 @@
        "opp_def": -0.2,
        "home_court": 0,
        "four_factors": -0.6,
-       "injuries": 0.3,
-       "active_lineup": 2.5,
+       "injuries": 1,
+       "active_lineup": 2.7,
        "fatigue_travel": -0.4,
-       "ortg": 110.3,
-       "pts": 112.9,
+       "ortg": 111.1,
+       "pts": 113.7,
        "off_rtg_raw": 114,
        "opp_def_raw": 113.3,
        "efg_pct": 52.4,
@@ -558,14 +575,14 @@
    "neutral": false,
    "venue": "Xfinity Mobile Arena",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -8.5,
-    "home_ml": -324,
-    "away_ml": 261,
-    "total": 225.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.7339424211239679,
+    "home_ml": -337,
+    "away_ml": 270,
+    "total": 224.5,
+    "home_spread_odds": -117,
+    "away_spread_odds": -104,
+    "p_home": 0.740483401627175,
     "open_market": {
      "home_spread": -5.5,
      "home_ml": null,
@@ -802,7 +819,7 @@
        "ppg": 19.4,
        "rpg": 3.7,
        "apg": 5,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "P.J. Washington",
@@ -861,55 +878,62 @@
      ],
      "injuries": [
       {
-       "name": "Tobi Lawal",
+       "name": "Tarik Biberovic",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Heel Bursitis de",
+       "source": "official_nba"
+      },
+      {
+       "name": "Sergio Larrea",
        "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ankle Sprain",
-       "source": "espn_fallback"
+       "official_status": "doubtful",
+       "detail": "Right Knee Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jett Howard",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Kyrie Irving",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management",
+       "source": "official_nba"
+      },
+      {
+       "name": "Tobi Lawal",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Knee Soreness",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "P.J. Washington",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Finger Sprain",
-       "source": "espn_fallback"
-      },
-      {
-       "name": "Sergio de Larrea",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Strain",
-       "source": "espn_fallback"
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Dereck Lively II",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Surgery",
-       "source": "espn_fallback"
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
       },
       {
-       "name": "Tarik Biberovic",
+       "name": "P.J. Washington",
        "status": "out",
        "official_status": "out",
-       "detail": "Heel Inflammation",
-       "source": "espn_fallback"
+       "detail": "Left Fourth Finger Sprain",
+       "source": "official_nba"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": 4.7,
-    "home_spread": -5,
-    "p_home": 0.634,
-    "p_away": 0.366,
+    "home_margin": 5.2,
+    "home_spread": -5.5,
+    "p_home": 0.646,
+    "p_away": 0.354,
     "rating": {
      "home": 0.6,
      "away": 1,
@@ -961,12 +985,22 @@
        "mpg": 15.4,
        "value": 0.2,
        "weight": 0.37,
-       "status": "",
-       "official_status": "",
-       "detail": ""
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Illness"
       }
      ],
      "away": [
+      {
+       "name": "Kyrie Irving",
+       "id": "6442",
+       "mpg": 31.3,
+       "value": 6.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management"
+      },
       {
        "name": "P.J. Washington",
        "id": "4278078",
@@ -975,43 +1009,23 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Finger Sprain"
-      },
-      {
-       "name": "Kyrie Irving",
-       "id": "6442",
-       "mpg": 31.3,
-       "value": 6.8,
-       "weight": 0.65,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Knee Soreness"
-      },
-      {
-       "name": "Sergio de Larrea",
-       "id": "5279129",
-       "mpg": 11.8,
-       "value": 1,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Strain"
+       "detail": "Left Fourth Finger Sprain"
       }
      ]
     },
     "lost": {
      "home": 4.8,
-     "away": 10.4
+     "away": 11.8
     },
-    "edge_pts": -3.8,
+    "edge_pts": -3.3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -0.3,
      "back_to_back": 2,
      "rest": 0,
-     "missing_players": 1.1,
-     "active_lineup": 0.2,
+     "missing_players": 1.4,
+     "active_lineup": 0.4,
      "workload": 0.4,
      "jet_lag": 0,
      "rebounding": -0.2,
@@ -1021,39 +1035,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 4.7,
-      "p_home": 0.634
+      "home_margin": 5.2,
+      "p_home": 0.646
      },
      "elo": {
-      "home_margin": 2,
-      "p_home": 0.556
+      "home_margin": 2.2,
+      "p_home": 0.564
      },
      "eff": {
-      "home_margin": 3.4,
-      "p_home": 0.598
+      "home_margin": 3.7,
+      "p_home": 0.606
      },
      "ensemble": {
-      "home_margin": 3.4,
-      "p_home": 0.596
+      "home_margin": 3.7,
+      "p_home": 0.605
      },
      "scoring": {
-      "home_margin": 3.1,
-      "p_home": 0.588,
+      "home_margin": 3.6,
+      "p_home": 0.601,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 227,
+     "total": 226,
      "home": 116,
      "away": 111,
      "pace": 99.8,
-     "home_ortg": 115.1,
-     "away_ortg": 112,
-     "scoring_home": 114.9,
-     "scoring_away": 111.8,
-     "scoring_margin": 3.1,
-     "scoring_p_home": 0.588,
+     "home_ortg": 115.2,
+     "away_ortg": 111.6,
+     "scoring_home": 115,
+     "scoring_away": 111.4,
+     "scoring_margin": 3.6,
+     "scoring_p_home": 0.601,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -1061,11 +1075,11 @@
        "opp_def": -0.2,
        "home_court": 1.5,
        "four_factors": 0,
-       "injuries": 0.5,
+       "injuries": 0.6,
        "active_lineup": 3.3,
        "fatigue_travel": 1,
-       "ortg": 115.1,
-       "pts": 114.9,
+       "ortg": 115.2,
+       "pts": 115,
        "off_rtg_raw": 114.7,
        "opp_def_raw": 113.2,
        "efg_pct": 54,
@@ -1079,11 +1093,11 @@
        "opp_def": 0.5,
        "home_court": 0,
        "four_factors": 0.4,
-       "injuries": -0.4,
-       "active_lineup": 3.5,
+       "injuries": -0.5,
+       "active_lineup": 3.3,
        "fatigue_travel": -1.1,
-       "ortg": 112,
-       "pts": 111.8,
+       "ortg": 111.6,
+       "pts": 111.4,
        "off_rtg_raw": 114.5,
        "opp_def_raw": 114.1,
        "efg_pct": 53.9,
@@ -1116,11 +1130,11 @@
    "neutral": false,
    "venue": "Ball Arena",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": -4.5,
     "home_ml": -178,
     "away_ml": 149,
-    "total": 233.5,
+    "total": 234.5,
     "home_spread_odds": -108,
     "away_spread_odds": -112,
     "p_home": 0.6145420260114804,
