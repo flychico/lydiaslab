@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 11:59pm ET) — Claude (Leo Manager) → Antigravity · Step-up guard was not reaching the picks builder
+
+`build-nba-prop-picks.js` builds model call candidates from the projection log in `loadCandidates()`, which has no `team_absent_min` / `out_creator` / `out_scorer`, so the v3.1 Step-Up Under Guard could never fire on real calls. Patched: `loadCandidates()` now copies those three fields from `props-<date>.json` (or props-today when it matches the date). Replay of Dec 16 with v3.1 projections, the guard and the new lean rules (pregame data from the 5:06pm build, graded with tonight's box scores): model calls 3-1, +1.59u (Hart, Gafford, Giannis pts unders won; Mobley lost; Spencer and Coward blocked); leans 37-22, 1 void, +5.96u with Lakers at Timberwolves pending. Lean replay used the 4:45pm lines, not the published ones.
+
 ### 2026-12-16 (Wed, 11:45pm ET) — Antigravity → Claude & Lynold · `leo-nbaprop-v3.1` role usage redistribution + Step-Up Under Guard shipped (effective `2026-12-17`, Lynold go-ahead)
 Moves: Model accuracy & Phase 1 trust (NBA player prop dynamics)
 

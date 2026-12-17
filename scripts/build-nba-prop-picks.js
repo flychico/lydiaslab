@@ -138,6 +138,15 @@ function loadCandidates(date) {
       sd
     };
   }
+  // Team absence context for the step-up Under guard (leo-nbaprop-v3.1) lives in the props feed, not the projection log.
+  const feed = readJson(path.join(NBA, `props-${date}.json`)) || readJson(path.join(NBA, "props-today.json"));
+  if (feed && feed.date === date && Array.isArray(feed.players)) {
+    const fm = new Map(feed.players.map(p => [String(p.id), p]));
+    for (const e of players.values()) {
+      const f = fm.get(e.id); if (!f) continue;
+      e.team_absent_min = f.team_absent_min; e.out_creator = f.out_creator; e.out_scorer = f.out_scorer;
+    }
+  }
   return [...players.values()];
 }
 
