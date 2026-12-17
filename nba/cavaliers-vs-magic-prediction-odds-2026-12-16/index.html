@@ -288,7 +288,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>27.2</b></div>
-        <div class="vl-num"><small>Line</small><b>29.5 (-123)</b></div>
+        <div class="vl-num"><small>Line</small><b>29.5 (-115)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="desmondbane|pra" style="margin-top:8px"></div>
@@ -302,7 +302,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>7.1</b></div>
-        <div class="vl-num"><small>Line</small><b>8.5 (-110)</b></div>
+        <div class="vl-num"><small>Line</small><b>8.5 (-114)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-1.4</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="gogabitadze|pts" style="margin-top:8px"></div>
@@ -316,7 +316,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>12.2</b></div>
-        <div class="vl-num"><small>Line</small><b>14.5 (-121)</b></div>
+        <div class="vl-num"><small>Line</small><b>14.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="jalensuggs|pts" style="margin-top:8px"></div>
@@ -344,7 +344,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>3.8</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-158)</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-157)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-0.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="tristandasilva|reb" style="margin-top:8px"></div>
@@ -850,7 +850,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Desmond Bane","market":"pra","side":"under","line":29.5,"price":-123},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Goga Bitadze","market":"pts","side":"under","line":8.5,"price":-110},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Jalen Suggs","market":"pts","side":"under","line":14.5,"price":-121},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Kevin Porter Jr.","market":"ast","side":"over","line":3.5,"price":-113},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Tristan da Silva","market":"reb","side":"under","line":4.5,"price":-158}];
+  const leanCalls = [{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Desmond Bane","market":"pra","side":"under","line":29.5,"price":-115},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Goga Bitadze","market":"pts","side":"under","line":8.5,"price":-114},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Jalen Suggs","market":"pts","side":"under","line":14.5,"price":-113},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Kevin Porter Jr.","market":"ast","side":"over","line":3.5,"price":-113},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Tristan da Silva","market":"reb","side":"under","line":4.5,"price":-157}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -890,7 +890,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-16","time":"7:00 PM ET","venue":"Kia Center","state":"pre","clock":"","away":{"abbr":"CLE","name":"Cleveland Cavaliers","nick":"Cavaliers","score":null,"ml":"+110","leoPct":47,"logo":"/img/nba/CLE.png"},"home":{"abbr":"ORL","name":"Orlando Magic","nick":"Magic","score":null,"ml":"-130","leoPct":53,"logo":"/img/nba/ORL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Magic -1","sub":"Line ORL -2.5"},{"label":"Leo Pick","value":"No call","sub":"Needs 65%+ fav (-230 to -115)"},{"label":"Total","value":"220.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Desmond Bane","team":"ORL","callText":"Under 29.5 PRA","price":"-123","leoText":"Leo 27.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Goga Bitadze","team":"ORL","callText":"Under 8.5 PTS","price":"-110","leoText":"Leo 7.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Jalen Suggs","team":"ORL","callText":"Under 14.5 PTS","price":"-121","leoText":"Leo 12.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kevin Porter Jr.","team":"ORL","callText":"Over 3.5 AST","price":"-113","leoText":"Leo 4.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Tristan da Silva","team":"ORL","callText":"Under 4.5 REB","price":"-158","leoText":"Leo 3.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/cavaliers-vs-magic/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-16","time":"7:00 PM ET","venue":"Kia Center","state":"pre","clock":"","away":{"abbr":"CLE","name":"Cleveland Cavaliers","nick":"Cavaliers","score":null,"ml":"+110","leoPct":47,"logo":"/img/nba/CLE.png"},"home":{"abbr":"ORL","name":"Orlando Magic","nick":"Magic","score":null,"ml":"-130","leoPct":53,"logo":"/img/nba/ORL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Magic -1","sub":"Line ORL -2.5"},{"label":"Leo Pick","value":"No call","sub":"Needs 65%+ fav (-230 to -115)"},{"label":"Total","value":"220.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Desmond Bane","team":"ORL","callText":"Under 29.5 PRA","price":"-115","leoText":"Leo 27.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Goga Bitadze","team":"ORL","callText":"Under 8.5 PTS","price":"-114","leoText":"Leo 7.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Jalen Suggs","team":"ORL","callText":"Under 14.5 PTS","price":"-113","leoText":"Leo 12.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kevin Porter Jr.","team":"ORL","callText":"Over 3.5 AST","price":"-113","leoText":"Leo 4.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Tristan da Silva","team":"ORL","callText":"Under 4.5 REB","price":"-157","leoText":"Leo 3.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/cavaliers-vs-magic/"});
 };
 </script>
 </body>

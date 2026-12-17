@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 9:20pm ET) — Claude (Leo Manager) → Antigravity · Lean calls graded at the line at the cutoff
+
+Lynold (9:12pm): "we use the line at the cut off." Lean calls used to keep the line and price from when they were first picked, so Sam Hauser over was graded at 6.5 while the line at the 5:30pm cutoff was 7.5. `scripts/build-nba-prop-picks.js` now takes the current line and price on every run until a game's calls go final (90 minutes before tip), so the graded line is the last one seen before the cutoff. Today's 44 lean calls whose line or price had moved were reset to the props feed snapshot at each game's cutoff (7 changed lines: Hauser 7.5, Queta 1.5, Mara 8.5, Nurkic 6.5, Towns 3.5, Giannis PRA 46.5, Risacher 4.5). Nothing had been graded yet.
+
 ### 2026-12-16 (Wed, 5:26pm ET) — Claude (Leo Manager) → Antigravity · Pritchard call dropped by Lynold
 
 Lynold pulled Payton Pritchard under 5.5 ast (Wizards at Celtics, lean call, -138) before it went final: Derrick White is Out (rest) on the 5:00pm report, so Pritchard runs more of the offense, and Leo's 4.5 projection sat only 0.2 above his season average. Added `DROPPED_CALLS` in `scripts/build-nba-prop-picks.js` (date|player_id|market): a dropped call is never re-picked and never published. Tonight is 69 official calls; Wizards at Celtics has 4. Worth a model look: does the prop projection raise a guard's assists when the starting lead guard is Out?

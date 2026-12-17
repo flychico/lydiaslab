@@ -288,7 +288,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>18.1</b></div>
-        <div class="vl-num"><small>Line</small><b>16.5 (-123)</b></div>
+        <div class="vl-num"><small>Line</small><b>16.5 (-125)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.6</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="amenthompson|pts" style="margin-top:8px"></div>
@@ -302,7 +302,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>3</b></div>
-        <div class="vl-num"><small>Line</small><b>2.5 (-109)</b></div>
+        <div class="vl-num"><small>Line</small><b>2.5 (-116)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="fredvanvleet|reb" style="margin-top:8px"></div>
@@ -316,7 +316,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Bucks</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>12.6</b></div>
-        <div class="vl-num"><small>Line</small><b>14.5 (-125)</b></div>
+        <div class="vl-num"><small>Line</small><b>14.5 (-121)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-1.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="kelelware|pts" style="margin-top:8px"></div>
@@ -330,7 +330,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>3</b></div>
-        <div class="vl-num"><small>Line</small><b>3.5 (-147)</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-164)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-0.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="marcussmart|ast" style="margin-top:8px"></div>
@@ -344,7 +344,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Bucks</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>3.9</b></div>
-        <div class="vl-num"><small>Line</small><b>3.5 (-156)</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-112)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.4</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="ryanrollins|reb" style="margin-top:8px"></div>
@@ -841,7 +841,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Amen Thompson","market":"pts","side":"over","line":16.5,"price":-123},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5,"price":-109},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Kel'el Ware","market":"pts","side":"under","line":14.5,"price":-125},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Marcus Smart","market":"ast","side":"under","line":3.5,"price":-147},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Ryan Rollins","market":"reb","side":"over","line":3.5,"price":-156}];
+  const leanCalls = [{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Amen Thompson","market":"pts","side":"over","line":16.5,"price":-125},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5,"price":-116},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Kel'el Ware","market":"pts","side":"under","line":14.5,"price":-121},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Marcus Smart","market":"ast","side":"under","line":3.5,"price":-164},{"game_id":"401910128","tip_utc":"2026-12-17T01:30:00.000Z","player":"Ryan Rollins","market":"reb","side":"over","line":3.5,"price":-112}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -881,7 +881,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-16","time":"8:30 PM ET","venue":"Toyota Center (Houston)","state":"pre","clock":"","away":{"abbr":"MIL","name":"Milwaukee Bucks","nick":"Bucks","score":null,"ml":"+620","leoPct":11,"logo":"/img/nba/MIL.png"},"home":{"abbr":"HOU","name":"Houston Rockets","nick":"Rockets","score":null,"ml":"-920","leoPct":89,"logo":"/img/nba/HOU.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Rockets -16.5","sub":"Line HOU -15.5"},{"label":"Leo Pick","value":"No call","sub":"priced -920, steeper than -230"},{"label":"Total","value":"230.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Amen Thompson","team":"HOU","callText":"Over 16.5 PTS","price":"-123","leoText":"Leo 18.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Fred VanVleet","team":"HOU","callText":"Over 2.5 REB","price":"-109","leoText":"Leo 3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kel'el Ware","team":"MIL","callText":"Under 14.5 PTS","price":"-125","leoText":"Leo 12.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Marcus Smart","team":"HOU","callText":"Under 3.5 AST","price":"-147","leoText":"Leo 3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Ryan Rollins","team":"MIL","callText":"Over 3.5 REB","price":"-156","leoText":"Leo 3.9","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/bucks-vs-rockets/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-16","time":"8:30 PM ET","venue":"Toyota Center (Houston)","state":"pre","clock":"","away":{"abbr":"MIL","name":"Milwaukee Bucks","nick":"Bucks","score":null,"ml":"+620","leoPct":11,"logo":"/img/nba/MIL.png"},"home":{"abbr":"HOU","name":"Houston Rockets","nick":"Rockets","score":null,"ml":"-920","leoPct":89,"logo":"/img/nba/HOU.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Rockets -16.5","sub":"Line HOU -15.5"},{"label":"Leo Pick","value":"No call","sub":"priced -920, steeper than -230"},{"label":"Total","value":"230.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Amen Thompson","team":"HOU","callText":"Over 16.5 PTS","price":"-125","leoText":"Leo 18.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Fred VanVleet","team":"HOU","callText":"Over 2.5 REB","price":"-116","leoText":"Leo 3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kel'el Ware","team":"MIL","callText":"Under 14.5 PTS","price":"-121","leoText":"Leo 12.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Marcus Smart","team":"HOU","callText":"Under 3.5 AST","price":"-164","leoText":"Leo 3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Ryan Rollins","team":"MIL","callText":"Over 3.5 REB","price":"-112","leoText":"Leo 3.9","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/bucks-vs-rockets/"});
 };
 </script>
 </body>

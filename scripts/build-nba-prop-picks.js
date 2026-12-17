@@ -176,7 +176,7 @@ const LEANS_OFFICIAL_FROM = "2026-12-16";
 const LEANS_PER_GAME = 5;
 // Best 5, not first 5 (Lynold, 2026-12-16 9:14am: "I'm looking for the best 5 locks of each game"): until 90 minutes
 // before tip every run takes the game's current top 5 by Leo's lean score (gap in standard deviations, plus the step up
-// bonus, the same order as the matchup page). A call already frozen keeps its line and price if it is still top 5.
+// bonus, the same order as the matchup page), each at the current line and price, so the graded line is the line at the cutoff.
 // From 90 minutes before tip the five are final, so board posts made about an hour before tip never change.
 const LEAN_FINAL_MS = 90 * 60 * 1000;
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
@@ -294,8 +294,9 @@ function build(date) {
   for (const c of locked) if (c.source === "lean") finalPerGame.set(String(c.game_id), (finalPerGame.get(String(c.game_id)) || 0) + 1);
   const byGame = new Map();
   for (const c of leanCalls(date, taken)) {
-    const prev = openLeans.get(`${c.player_id}|${c.market}`);
-    const pick = prev ? { ...prev, proj: c.proj, lean_score: c.lean_score, step_up: c.step_up, close_line: c.line, clv: prev.line != null && c.line != null ? r1(prev.side === "over" ? c.line - prev.line : prev.line - c.line) : (prev.clv ?? 0) } : c;
+    // Line at the cutoff (Lynold, 2026-12-16 9:12pm: "we use the line at the cut off"): until a game's calls go final
+    // every run takes the current line and price, so the graded line is the last one seen before the 90 minute cutoff.
+    const pick = c;
     const k = String(c.game_id);
     if (!byGame.has(k)) byGame.set(k, []);
     byGame.get(k).push(pick);
