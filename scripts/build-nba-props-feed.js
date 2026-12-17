@@ -144,6 +144,32 @@ function main() {
     logById.set(String(p.id), { ...p, pre });
   }
 
+  // Team absence context per (game_id, team) for Step-Up Under Guard (from official OUT players in picks-<date>.json)
+  const teamAbsence = new Map();
+  for (const g of (picks && picks.games) || []) {
+    const gid = String(g.game_id);
+    const missing = (g.latest && g.latest.missing) || (g.leo && g.leo.missing) || {};
+    for (const side of ["home", "away"]) {
+      const tm = g[side];
+      const list = Array.isArray(missing[side]) ? missing[side] : [];
+      let absMin = 0, outCreator = false, outScorer = false;
+      for (const m of list) {
+        const isOut = String(m.status || "").toLowerCase() === "out" || Number(m.weight || 0) >= 1;
+        if (!isOut) continue;
+        const mpg = Number(m.mpg || 0);
+        if (mpg >= 18) absMin += mpg;
+        const pl = logById.get(String(m.id));
+        const played = pl ? pl.pre.filter(row => Number(row[2]) > 0 && row[3] != null) : [];
+        const n = played.length;
+        const ppg = n >= 3 ? played.reduce((s, r) => s + Number(r[3] || 0), 0) / n : 0;
+        const apg = n >= 3 ? played.reduce((s, r) => s + Number(r[5] || 0), 0) / n : 0;
+        if (apg >= 3.5 || (mpg > 0 && apg / mpg >= 0.14)) outCreator = true;
+        if (ppg >= 14.0 || Number(m.value || 0) >= 5.0) outScorer = true;
+      }
+      teamAbsence.set(`${gid}|${tm}`, { team_absent_min: r1(absMin), out_creator: outCreator, out_scorer: outScorer });
+    }
+  }
+
   // Group projections by player_id
   const playersMap = new Map();
   for (const r of latestProj.values()) {
@@ -154,6 +180,7 @@ function main() {
       const pl = logById.get(pid);
       const log = pl ? pl.pre.slice(-20) : [];
       const b2b = g ? (home ? g.b2b_home : g.b2b_away) : false;
+      const ta = teamAbsence.get(`${r.game_id}|${r.team}`) || { team_absent_min: 0, out_creator: false, out_scorer: false };
       playersMap.set(pid, {
         id: pid,
         player: r.player || (pl && pl.name) || "",
@@ -166,6 +193,9 @@ function main() {
         minutes: num(r.minutes),
         games: num(r.games) || log.length,
         b2b,
+        team_absent_min: ta.team_absent_min,
+        out_creator: ta.out_creator,
+        out_scorer: ta.out_scorer,
         log,
         markets: {}
       });
@@ -250,11 +280,12 @@ function main() {
     picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, by_market: {}, days: []
   };
 
+  const PM = require("./lib/nba-props-model");
   const summary = readJson(path.join(PROJ_DIR, "summary.json"));
   const feed = {
     date,
     built_at: new Date().toISOString(),
-    model_version: "leo-nbaprop-v1.1",
+    model_version: (PM && PM.P && PM.P.MODEL_VERSION) || "leo-nbaprop-v3.1",
     official_rule: CALLS.RULE_SUMMARY,
     official_from: CALLS.OFFICIAL_FROM,
     official_calls: officialCalls,

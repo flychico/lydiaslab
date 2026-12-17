@@ -23,6 +23,7 @@
   const OFFICIAL_FROM = "2026-11-30";
   const MULTI_MARKET_FROM = "2026-12-01";
   const CANDIDATE_B_FROM = "2026-12-14"; // Monday rule window (Lynold 2026-12-11): UNDERs only + max edge +20% trap cap
+  const STEPUP_GUARD_FROM = "2026-12-17"; // Lynold 2026-12-16 override: block UNDERs into heavy step-up usage spikes (45+ absent min or OUT creator/scorer)
   const ELIGIBLE_MARKETS = ["pts", "reb", "ast"];
   const LEGACY_MARKETS = ["reb"];
   const MIN_GAP = { pts: 2.0, reb: 0.8, ast: 0.8, pra: 2.5 };
@@ -41,8 +42,9 @@
   const eligibleMarketsFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MARKETS : ELIGIBLE_MARKETS;
   const maxPerDayFor = date => (date && String(date).slice(0, 10) < MULTI_MARKET_FROM) ? LEGACY_MAX_PER_DAY : MAX_PER_DAY;
   const isCandidateB = date => !!(date && String(date).slice(0, 10) >= CANDIDATE_B_FROM);
+  const isStepUpGuard = date => !!(date && String(date).slice(0, 10) >= STEPUP_GUARD_FROM);
 
-  const RULE_SUMMARY = "Points, Rebounds & Assists (UNDERs only, +5% to +20% edge from 2026-12-14), up to 5/night";
+  const RULE_SUMMARY = "Points, Rebounds & Assists (UNDERs only, +5% to +20% edge, step-up Under guard from 2026-12-17), up to 5/night";
 
   // Heavy-Juice Fade separate tracker (effective 2026-12-05, Lynold 2026-12-04):
   // Opposite plus-money side (+100..+250) when the other side is heavily juiced (-135 or heavier)
@@ -135,6 +137,18 @@
     const candidateB = isCandidateB(evalDate);
     if (candidateB && side !== "under") {
       return { ok: false, side, gap, why: "OVER blocked (Candidate B: UNDERs only from 2026-12-14)" };
+    }
+    if (side === "under" && isStepUpGuard(evalDate)) {
+      const teamAbsMin = Number(player.team_absent_min || 0);
+      if (teamAbsMin >= 45) {
+        return { ok: false, side, gap, why: `UNDER blocked: team missing ${teamAbsMin} starter min (step-up risk)` };
+      }
+      if (mk === "ast" && player.out_creator && Number(m.season_avg || m.l10_avg || proj || 0) >= 2.5) {
+        return { ok: false, side, gap, why: "UNDER blocked: lead creator OUT (guard AST step-up risk)" };
+      }
+      if (mk === "pts" && player.out_scorer && minutes >= 24) {
+        return { ok: false, side, gap, why: "UNDER blocked: key scorer OUT (PTS usage step-up risk)" };
+      }
     }
     const odds = side === "over" ? (m.over_odds ?? m.price_1) : (m.under_odds ?? m.price_2);
     if (odds == null || !Number.isFinite(Number(odds))) {

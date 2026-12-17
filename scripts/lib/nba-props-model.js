@@ -28,7 +28,7 @@
 "use strict";
 
 const P = {
-  MODEL_VERSION: "leo-nbaprop-v3",
+  MODEL_VERSION: "leo-nbaprop-v3.1",
   MIN_HALF_LIFE: 6,       // games
   MIN_PRIOR_GAMES: 4,     // last season's minutes are worth this many games early in the season
   RATE_HALF_LIFE: 20,     // games
@@ -37,10 +37,13 @@ const P = {
   TEAMMATE_SHARE: 0.45,   // share of absent rotation minutes redistributed (walk-forward verified 8/8 MAE lift in v3)
   BOOST_CAP: 5.0,         // max extra minutes any single player gets from absent teammates
   EMP_SPLIT_K: 12,        // empirical Bayes shrinkage (games) for upward-only zero-double-count teammate-out step-up blend
-  EMP_RATE_K: 0,          // rate multiplier off (pure minutes step-up won 8/8 cells walk-forward)
+  ROLE_AST_BOOST: 0.022,  // AST/min boost per missing APG from OUT creators (>=3.5 APG), capped at +18%
+  ROLE_AST_CAP: 0.18,
+  ROLE_PTS_BOOST: 0.004,  // PTS/min boost per missing PPG from OUT scorers (>=14 PPG), capped at +12%
+  ROLE_PTS_CAP: 0.12,
   MIN_CAP: 38.5,          // realistic regular-season starter minute ceiling (was 44, caused Jokic 44-min blowup)
   BLOWOUT_CUT: 0.04,      // starter minutes cut when Leo's own game margin >= 10 pts (zero sportsbook lines used)
-  TEAMMATE_RATE: 0,       // legacy flat rate bump (off)
+  TEAMMATE_RATE: 0,       // legacy flat rate bump (off; replaced by role-aware usage redistribution in v3.1)
   OPP_EXP: 0.5,           // opponent allowed factor exponent (1.0 tested worse)
   ROTATION_MPG: 20,       // a "rotation" player for absences: 20+ minutes a game over 5+ games
   MEDIAN_SCALE: 0.97,     // default fallback right-skew adjustment toward median
@@ -136,6 +139,38 @@ class Tracker {
     const avgWithoutMin = withoutG.reduce((s, g) => s + g.min, 0) / withoutG.length;
     return { avgWithoutMin, nWithout: withoutG.length };
   }
+  /**
+   * Role-aware usage & playmaking redistribution (leo-nbaprop-v3.1).
+   * When an officially-OUT teammate is a primary creator (>=3.5 APG or >=0.14 AST/min),
+   * boost remaining ball-handlers' AST/min. When an OUT teammate is a high-usage scorer
+   * (>=14 PPG or >=0.48 PTS/min), boost remaining primary/secondary scorers' PTS/min.
+   */
+  roleUsageBoost(id, team, absentIds, baseRates) {
+    const P_ = this.P;
+    const mult = { pts: 1, reb: 1, ast: 1 };
+    if (!Array.isArray(absentIds) || !absentIds.length) return mult;
+    let missingAst = 0, missingPts = 0;
+    for (const rawAid of absentIds) {
+      const aid = String(rawAid);
+      if (aid === String(id)) continue;
+      const ap = this.pl.get(aid);
+      if (!ap || ap.team !== team || ap.games.length < 3) continue;
+      const n = ap.games.length;
+      const mpg = ap.games.reduce((s, g) => s + g.min, 0) / n;
+      if (mpg < P_.ROTATION_MPG) continue;
+      const apg = ap.games.reduce((s, g) => s + g.ast, 0) / n;
+      const ppg = ap.games.reduce((s, g) => s + g.pts, 0) / n;
+      if (apg >= 3.5 || (mpg > 0 && apg / mpg >= 0.14)) missingAst += apg;
+      if (ppg >= 14.0 || (mpg > 0 && ppg / mpg >= 0.48)) missingPts += ppg;
+    }
+    if (P_.ROLE_AST_BOOST > 0 && missingAst > 0 && (baseRates.ast || 0) >= 0.09) {
+      mult.ast = 1 + Math.min(P_.ROLE_AST_CAP || 0.18, P_.ROLE_AST_BOOST * missingAst);
+    }
+    if (P_.ROLE_PTS_BOOST > 0 && missingPts > 0 && (baseRates.pts || 0) >= 0.38) {
+      mult.pts = 1 + Math.min(P_.ROLE_PTS_CAP || 0.12, P_.ROLE_PTS_BOOST * missingPts);
+    }
+    return mult;
+  }
   /** Rotation players of a team (season minutes per game, played games). */
   rotation(team) {
     // Only players who played in one of the team's last two games: a long absence is already in his teammates'
@@ -186,13 +221,19 @@ class Tracker {
     }
     min = Math.max(0, Math.min(P_.MIN_CAP || 38.5, min));
     // Rates
-    const out = { min }, raw = {};
+    const out = { min }, raw = {}, baseRates = {};
     const a = Math.pow(0.5, 1 / P_.RATE_HALF_LIFE);
     for (const k of STATS) {
       let s = 0, m = 0, w = 1;
       for (let i = games.length - 1; i >= 0; i--) { s += w * games[i][k]; m += w * games[i].min; w *= a; }
       const priorRate = pr && pr.min > 0 ? pr[k] / pr.min : this.leagueRate(k);
-      let rate = (s + P_.RATE_PRIOR_MIN * priorRate) / (m + P_.RATE_PRIOR_MIN);
+      baseRates[k] = (s + P_.RATE_PRIOR_MIN * priorRate) / (m + P_.RATE_PRIOR_MIN);
+    }
+    const roleMult = (ctx.absentIds && ctx.absentIds.length)
+      ? this.roleUsageBoost(id, team, ctx.absentIds, baseRates)
+      : { pts: 1, reb: 1, ast: 1 };
+    for (const k of STATS) {
+      let rate = baseRates[k] * (roleMult[k] || 1);
       if (P_.OPP_EXP && opp) {
         const o = this.opp.get(opp);
         if (o && o.g >= 5 && this.lg.tg > 20) {
