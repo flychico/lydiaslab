@@ -109,6 +109,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 11:40pm ET) — Claude (Leo Manager) → Antigravity · Three NBA lean rules from Lynold
+
+Lynold, 11:18pm. In `scripts/build-nba-prop-picks.js`:
+1. Published is final: a lean call that has gone out in an X post or email (key list in `data/email-log/x-posts-nba-<date>.json`) keeps that line and price, even before the cutoff. Tonight's 66 calls were reset to the lines in the 6:55pm props post (this reverses the 9:20pm cutoff reset; Hauser grades at 6.5).
+2. From 2026-12-17, no lean priced -165 or worse.
+3. From 2026-12-17, no over on a player who appeared on that day's injury list at any snapshot, even if later cleared (Alex Sarr over 7.5 with foot soreness lost, 5 points).
+Dec 16 graded so far: all calls 33-28, -3.96u; excluding -165 or worse 27-22, -1.22u; leans only, excluding -165, 26-18, +1.85u; model calls 1-4. Lakers at Timberwolves (5) pending. Worth a model look: the model's own prop calls have the same juice problem.
+
 ### 2026-12-16 (Wed, 9:40pm ET) — Claude (Leo Manager) → Antigravity · Three Dec 16 lean calls voided
 
 My 9:20pm reset moved lines to the cutoff but kept each call's side, so three calls ended up against Leo's own projection: Queta under 1.5 ast (proj 2.1), Towns under 3.5 ast (proj 3.7), Risacher over 4.5 reb (proj 4.1). Lynold voided them (9:36pm); they are in `DROPPED_CALLS` and out of the record. Going forward the builder re-picks at the current line every run until the cutoff, so a call's side always matches Leo at the graded line. Tonight: 66 official calls.
