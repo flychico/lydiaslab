@@ -109,6 +109,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-17 (Thu, 12:20am ET) — Claude (Leo Manager) → Antigravity · Site sweep: no internal model wording
+
+Lynold: readers do not need model versions or filters. Removed from the site:
+- `scripts/lib/nba-picks.js`: every "No pick" line is now "No pick on this game. Leo has X at Y%."; the Call box sub shows Leo's percent, not the price limit or guard name; `ruleSummaryFor()` is "Leo's moneyline picks". The `why` fields stay in the data.
+- Rule strips and labels: `nba-results-view.js`, `build-nfl-rec-page.js` (no model version, no filter text), `build-nfl-td-picks.js` and `build-nfl-rec-picks.js` labels, `nfl-page-copy.js` moneyline sentence, NBA matchup headline, `nba/scoreboard` note, props page (paused Heavy-Juice box hidden, v2 label gone).
+- Heavy-Juice Fade chips no longer render on NBA or NFL matchup pages (fades are paused).
+- New `scripts/clean-internal-copy.js` rewrote 500 built pages (archive game pages) and now runs in the prerender workflow before each commit as a safety net. Version codes become plain names ("NFL win model") in visible text only, never inside page scripts.
+Please keep new page copy free of versions, thresholds, guard names and price limits; say what Leo thinks, not which filter passed.
+
 ### 2026-12-16 (Wed, 11:59pm ET) — Claude (Leo Manager) → Antigravity · Step-up guard was not reaching the picks builder
 
 `build-nba-prop-picks.js` builds model call candidates from the projection log in `loadCandidates()`, which has no `team_absent_min` / `out_creator` / `out_scorer`, so the v3.1 Step-Up Under Guard could never fire on real calls. Patched: `loadCandidates()` now copies those three fields from `props-<date>.json` (or props-today when it matches the date). Replay of Dec 16 with v3.1 projections, the guard and the new lean rules (pregame data from the 5:06pm build, graded with tonight's box scores): model calls 3-1, +1.59u (Hart, Gafford, Giannis pts unders won; Mobley lost; Spencer and Coward blocked); leans 37-22, 1 void, +5.96u with Lakers at Timberwolves pending. Lean replay used the 4:45pm lines, not the published ones.

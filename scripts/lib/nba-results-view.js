@@ -171,7 +171,7 @@ function make(nick) {
       }).join("");
       return '<article class="sep-card" id="prop-calls"><div class="sep-head"><span class="sep-lab">Official NBA Prop Calls</span><a class="sep-link" href="/nba/tools/player-props/">Workbench &rarr;</a></div>' +
         '<div class="sep-stat"><span class="sep-rec">' + pcRec + '</span><span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span><span class="sep-sample">' + pcSample + '</span></div>' +
-        '<p class="sep-desc">' + esc(PC.rule || "PTS, REB & AST locked on morning market odds (up to 5/night)") + ', 1u each, kept apart from moneyline picks.</p>' +
+        '<p class="sep-desc">' + 'Points, rebounds and assists calls, locked before tip, 1 unit each, kept apart from moneyline picks.</p>' +
         (rows.length ? '<details class="sep-log"><summary>Prop Calls log (' + rows.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Call</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
         '</article>';
     })();
@@ -214,7 +214,7 @@ function make(nick) {
     const sepStrip = (propCard || juiceFadeCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls, Juice Fades, and retired trackers">' + propCard + juiceFadeCard + lottoCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
-      '<div class="rule-strip"><b>How Leo Picks work (v4):</b> Leo projected favorite (65%+) priced -230 to -115 with edge -5% to +7%, passing steam, DTD star, and ensemble guards (1u each at frozen pre-tip odds). Official NBA Prop Calls (effective Dec 14): UNDERs only, +5% to +20% edge.</div>';
+      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick and Official Prop Call is locked before tip and graded at 1 unit each at the posted price, wins and losses.</div>';
 
     const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel ? " selected" : "") + ">" + t + "</option>";
     const filterBar = '<section class="res-bar" aria-label="Filter graded NBA games">' +

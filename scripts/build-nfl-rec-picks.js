@@ -244,7 +244,7 @@ function rebuildRecord() {
     updated_at: new Date().toISOString(),
     since: PUBLIC_FROM,
     rule: "official",
-    label: `Leo's Official WR1/WR2 Receiving Yards Calls (${REC_CALLS.RULE_SUMMARY}), 1 unit each at captured market odds`,
+    label: `Leo's Official WR1/WR2 Receiving Yards Calls, 1 unit each at the posted price`,
     picks, graded, won, lost, push, void: voidN,
     units: Math.round(units * 100) / 100,
     days
@@ -273,7 +273,7 @@ function patchResultsPage(rec) {
   const logHtml = allRows.length
     ? `<details class="sep-log"><summary>WR Receiving Yards log (${allRows.length})</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player</th><th>Call</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details>`
     : "";
-  const block = `${start}<article class="sep-card" id="rec-picks" aria-label="Official WR Receiving Yards Calls"><div class="sep-head"><span class="sep-lab">Official WR Rec Yards &middot; since Dec 6</span><a class="sep-link" href="/nfl/receiving-yards/">Projections &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${recStr}</span><span class="kpi-unit ${uCls}">${esc(u)}</span><span class="sep-sample">${countTxt}</span></div><p class="sep-desc">${esc(REC_CALLS.RULE_SUMMARY)}. ${rec.picks ? "" : "First official slate: Week 13 Sunday (Dec 6)."}</p>${logHtml}</article>${end}`;
+  const block = `${start}<article class="sep-card" id="rec-picks" aria-label="Official WR Receiving Yards Calls"><div class="sep-head"><span class="sep-lab">Official WR Rec Yards &middot; since Dec 6</span><a class="sep-link" href="/nfl/receiving-yards/">Projections &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${recStr}</span><span class="kpi-unit ${uCls}">${esc(u)}</span><span class="sep-sample">${countTxt}</span></div><p class="sep-desc">Leo's receiving yards calls for WR1s and WR2s, locked before kickoff. ${rec.picks ? "" : "First official slate: Week 13 Sunday (Dec 6)."}</p>${logHtml}</article>${end}`;
   const re = new RegExp(`${start}[\\s\\S]*?${end}`);
   html = html.replace(re, block);
   fs.writeFileSync(RESULTS_PAGE, html);

@@ -153,7 +153,7 @@
     <li><strong>Strictly prior rolling window:</strong> Before each game, a head referee's lean was calculated solely from regular-season games he officiated in the <em>previous 4 seasons plus completed prior weeks of the current season</em> (minimum <code>n = 20</code> true-home games).</li>
     <li><strong>Neutral sites excluded:</strong> International games in London, Munich, Sao Paulo, and Madrid have no true home crowd influence, so neutral-site games are always treated as neutral by the referee filter.</li>
     <li><strong>Simple, fixed thresholds:</strong> Crews with a prior rolling true-home ATS rate of <strong>55.0% or higher</strong> receive a <em>Home lean</em>; crews at <strong>45.0% or lower</strong> receive an <em>Away (Road) lean</em>; everyone between 45.1% and 54.9% stays <em>Neutral</em>.</li>
-    <li><strong>Filter only, never a model feature:</strong> Sportsbook lines and referee names never enter Leo's win probability (<code>leo-nflml-v2.2</code>) or point margin (<code>leo-nflmargin-v2.1</code>) equations. The referee signal acts strictly as a pre-kickoff call gate.</li>
+    <li><strong>Filter only, never a model feature:</strong> Sportsbook lines and referee names never enter Leo's win probability (<code>NFL win model</code>) or point margin (<code>NFL margin model</code>) equations. The referee signal acts strictly as a pre-kickoff call gate.</li>
   </ol>
 
   <h2>2. Walk-Forward Backtest on Leo's NFL Call Rules (2023 to 2026)</h2>

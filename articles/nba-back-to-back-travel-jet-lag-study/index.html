@@ -96,7 +96,7 @@
   <div class="bc"><a href="/">Home</a> &rsaquo; <a href="/articles/">Research Studies</a> &rsaquo; NBA Back-to-Back &amp; Jet-Lag Study</div>
   <p style="font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin:0">Empirical Walk-Forward Study &middot; 1,268 NBA Games &middot; Zero Market Inputs</p>
   <h1>NBA Back-to-Back Fatigue, Starter Workload &amp; Timezone Jet Lag</h1>
-  <p class="lede">Every NBA schedule contains hidden physical drag that raw season net rating misses: back-to-back travel, heavy starter minutes the night before, multi-timezone shifts, and teams arriving fresh off a fourth-quarter blowout rest. We tested these schedule-fatigue signals in a strict walk-forward ridge model (<code>leo-nba-v3</code>) across 1,268 out-of-sample games without ever feeding a single market line into the equations.</p>
+  <p class="lede">Every NBA schedule contains hidden physical drag that raw season net rating misses: back-to-back travel, heavy starter minutes the night before, multi-timezone shifts, and teams arriving fresh off a fourth-quarter blowout rest. We tested these schedule-fatigue signals in a strict walk-forward ridge model (<code>NBA model</code>) across 1,268 out-of-sample games without ever feeding a single market line into the equations.</p>
 
   <div class="kpi-row">
     <div class="kpi"><div class="l">Back-to-Back Penalty</div><div class="v">-1.97 pts</div><div class="s">Ridge margin coef (2024 to 2026)</div></div>
@@ -107,13 +107,13 @@
 
   <h2>1. Why Simple Back-to-Back Flags Are Not Enough</h2>
   <p>Most public NBA power ratings treat every back-to-back identically, applying a flat binary deduction. In practice, two back-to-backs can impose very different physical costs depending on starter minutes, recent four-day game density, and circadian travel direction.</p>
-  <p>When we rebuilt Leo's NBA margin model (<code>leo-nba-v3</code>, ridge penalty <code>&lambda; = 20</code>, trained on the 2024 to 2026 regular seasons), we decomposed schedule stress into five independent, strictly pre-game variables alongside team strength and active rotation BPM:</p>
+  <p>When we rebuilt Leo's NBA margin model (<code>NBA model</code>, ridge penalty <code>&lambda; = 20</code>, trained on the 2024 to 2026 regular seasons), we decomposed schedule stress into five independent, strictly pre-game variables alongside team strength and active rotation BPM:</p>
 
   <div class="tbl-wrap">
     <table>
       <thead>
         <tr>
-          <th>Model Feature (<code>leo-nba-v3</code>)</th>
+          <th>Model Feature (<code>NBA model</code>)</th>
           <th>Learned Coefficient</th>
           <th>Plain-English Interpretation</th>
         </tr>
@@ -134,7 +134,7 @@
   </div>
 
   <h2>2. 1,268-Game Walk-Forward Backtest (v2.1 Baseline vs. v3 Schedule Model)</h2>
-  <p>Leo began publishing live NBA picks in October 2026 and deployed <code>leo-nba-v3</code> live on <strong>December 3, 2026</strong>. The table below reports the out-of-sample walk-forward backtest across 1,268 regular-season games from 2025-26 and early 2026-27 (not live published calls), comparing the earlier <code>v2.1</code> baseline against <code>v3</code> under identical pre-tip rules:</p>
+  <p>Leo began publishing live NBA picks in October 2026 and deployed <code>NBA model</code> live on <strong>December 3, 2026</strong>. The table below reports the out-of-sample walk-forward backtest across 1,268 regular-season games from 2025-26 and early 2026-27 (not live published calls), comparing the earlier <code>v2.1</code> baseline against <code>v3</code> under identical pre-tip rules:</p>
 
   <div class="tbl-wrap">
     <table>
@@ -180,7 +180,7 @@
     </table>
   </div>
 
-  <p>On 213 live 2026-27 games replayed with actual pre-tip injury reports, <code>leo-nba-v3</code> reduced mean absolute margin error from <strong>11.073 to 10.844 points</strong> (closing 60% of the gap to closing market spreads at 10.692) and improved Brier score from <strong>0.2129 to 0.2072</strong>.</p>
+  <p>On 213 live 2026-27 games replayed with actual pre-tip injury reports, <code>NBA model</code> reduced mean absolute margin error from <strong>11.073 to 10.844 points</strong> (closing 60% of the gap to closing market spreads at 10.692) and improved Brier score from <strong>0.2129 to 0.2072</strong>.</p>
 
   <h2>3. Probability Calibration Audit (1,268 Walk-Forward Games)</h2>
   <p>A margin model only produces reliable expected value if its win probabilities are well calibrated. Across all 1,268 walk-forward games, Leo's predicted win rates tracked realized outcomes closely across every confidence tier:</p>

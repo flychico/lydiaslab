@@ -76,6 +76,10 @@ jobs:
         continue-on-error: true
         run: node scripts/render-trend-share.js
 
+      - name: Remove internal model wording from pages
+        continue-on-error: true
+        run: node scripts/clean-internal-copy.js
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail

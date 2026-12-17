@@ -99,7 +99,7 @@
 <main class="study">
   <p class="eyebrow">Empirical Research &middot; New Dawn Horizon (ND Horizon)</p>
   <h1>What Actually Predicts NFL Player Props? A 4,274-Game Walk-Forward Study (2025&ndash;2026)</h1>
-  <p class="meta">By <a href="/writers/lynold/">Lynold Rivera</a> &middot; Published December 2, 2026 &middot; Model: <code>leo-nflprop-v3</code> &middot; Data: open <code>nflverse</code> play-by-play &amp; weekly player stats</p>
+  <p class="meta">By <a href="/writers/lynold/">Lynold Rivera</a> &middot; Published December 2, 2026 &middot; Model: <code>NFL player props model</code> &middot; Data: open <code>nflverse</code> play-by-play &amp; weekly player stats</p>
 
   <p class="subtitle">Most NFL player-prop advice leans on &ldquo;last 3 games&rdquo; hot streaks and recent opponent defense rankings. When we tested those assumptions strictly out of sample across <strong>4,274 NFL player-games</strong> (the full 2025 season plus 2026 Weeks 1&ndash;12), we found the opposite: aggressive recency weighting and small-sample calibration offsets consistently <em>hurt</em> accuracy, while heavy Empirical-Bayes shrinkage, opponent yards-per-carry (YPC) allowed, and air-yards aDOT priors cut error across every single position.</p>
 
@@ -114,7 +114,7 @@
     <p><strong>Key findings</strong></p>
     <ul style="margin:6px 0 8px 18px;padding:0">
       <li>4,274 NFL player games tested strictly out of sample: 2,612 in the 2025 season and 1,662 in 2026 Weeks 1 to 12.</li>
-      <li><code>leo-nflprop-v3</code> beat both the player&rsquo;s season average and his last three games at every position in both seasons.</li>
+      <li><code>NFL player props model</code> beat both the player&rsquo;s season average and his last three games at every position in both seasons.</li>
       <li>2026 mean absolute error: QB passing 58.54 yards (season average 66.64, last three 70.07), RB rushing 24.92 (25.75, 26.41), WR receiving 26.12 (28.23, 29.42).</li>
       <li>A player&rsquo;s last three games was the worst baseline at every position; heavy shrinkage toward season and league priors cut error.</li>
       <li>The biggest gains came from season-only opponent pass defense, opponent yards per carry allowed, and air yards with shrunk yards per target. No sportsbook prop lines were inputs.</li>
@@ -127,12 +127,12 @@
   <ul>
     <li><strong>2025 full regular season (development &amp; ablation):</strong> 445 QB starts, 857 RB games, and 1,310 WR games (2,612 player-games total).</li>
     <li><strong>2026 Weeks 1&ndash;12 (out-of-sample holdout):</strong> 293 QB starts, 535 RB games, and 834 WR games (1,662 player-games total).</li>
-    <li><strong>Baselines tested against:</strong> (1) each player&rsquo;s raw <strong>season-to-date average</strong>, (2) each player&rsquo;s <strong>last-3-game average</strong>, and (3) Leo&rsquo;s prior production model (<code>leo-nflprop-v2</code>).</li>
+    <li><strong>Baselines tested against:</strong> (1) each player&rsquo;s raw <strong>season-to-date average</strong>, (2) each player&rsquo;s <strong>last-3-game average</strong>, and (3) Leo&rsquo;s prior production model (<code>NFL player props model</code>).</li>
     <li><strong>Reproducibility:</strong> All constants live in one shared file (<a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><code>scripts/lib/nfl-props-model.js</code></a>) and the full walk-forward summaries are published openly in <a href="/data/nfl/backtest-props-2025.json"><code>backtest-props-2025.json</code></a> and <a href="/data/nfl/backtest-props-2026.json"><code>backtest-props-2026.json</code></a>.</li>
   </ul>
 
   <h2>2. Headline Walk-Forward Results (MAE in Yards)</h2>
-  <p>Lower Mean Absolute Error (MAE) is better. Across both 2025 and 2026 out-of-sample, <code>leo-nflprop-v3</code> beat <code>v2</code>, the player&rsquo;s season average, and the player&rsquo;s last-3-game average in every single position group.</p>
+  <p>Lower Mean Absolute Error (MAE) is better. Across both 2025 and 2026 out-of-sample, <code>NFL player props model</code> beat <code>v2</code>, the player&rsquo;s season average, and the player&rsquo;s last-3-game average in every single position group.</p>
 
   <h3>2026 Out-of-Sample Holdout (Weeks 1&ndash;12, n = 1,662)</h3>
   <div class="tbl-wrap">
@@ -246,7 +246,7 @@
   <p>Raw rushing yards allowed per game confounds run-defense skill with team win-loss script: a bad offense that falls behind 24&ndash;3 faces 38 clock-killing carries even if its defensive line is average. Replacing L3 rush yards allowed with <strong>season opponent YPC allowed</strong> shrunk toward league YPC (<code>k = 100</code> carries, clamped to <code>[0.88, 1.12]</code>) improved RB rushing MAE by <strong>&minus;0.09 yds in 2025</strong> and <strong>&minus;0.43 yds in 2026 OOS</strong>.</p>
 
   <h3>Finding 4: Air-yards aDOT + volume-weighted Empirical-Bayes YPT was the single biggest breakthrough</h3>
-  <p>Receiver yards-per-target (YPT) is notoriously noisy early in the season—a wide receiver with 11 targets and one 65-yard broken-coverage touchdown looks like a 14 YPT superstar. In <code>leo-nflprop-v3</code>, we replaced the unweighted 60% L3 / 40% season per-game YPT blend with:</p>
+  <p>Receiver yards-per-target (YPT) is notoriously noisy early in the season—a wide receiver with 11 targets and one 65-yard broken-coverage touchdown looks like a 14 YPT superstar. In <code>NFL player props model</code>, we replaced the unweighted 60% L3 / 40% season per-game YPT blend with:</p>
   <ul>
     <li><strong>Volume-weighted Empirical-Bayes YPT</strong> shrunk toward a player-specific prior (<code>k = 45</code> targets, prior-season weight <code>0.5</code>).</li>
     <li><strong>An air-yards-informed aDOT prior</strong> (shrunk <code>receiving_air_yards / targets</code> with <code>k = 25</code> targets and <code>slope = 0.15</code>), because average depth of target stabilizes far faster than realized yards per target and cleanly separates deep threats from slot/checkdown roles.</li>
@@ -264,8 +264,8 @@
   <h2>4. Explore the Live Projections &amp; Open Data</h2>
   <div class="card">
     <ul style="margin:0;line-height:1.9">
-      <li><a href="/nfl/receiving-yards/"><strong>NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls</strong></a> &mdash; live <code>leo-nflprop-v3</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with Official Calls and Heavy-Juice Fade tracking.</li>
-      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdowns &amp; Official TD Calls</strong></a> &mdash; powered by <code>leo-nfltd-v3</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
+      <li><a href="/nfl/receiving-yards/"><strong>NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls</strong></a> &mdash; live <code>NFL player props model</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with Official Calls.</li>
+      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdowns &amp; Official TD Calls</strong></a> &mdash; powered by <code>NFL touchdown model</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
       <li><a href="/data-feed/"><strong>Leo Open Sports Data Feed</strong></a> &mdash; free CSV &amp; JSON NFL/NBA weekly predictions and team power ratings for aggregators and researchers.</li>
       <li><a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><strong>Inspect the Model Code on GitHub</strong></a> &mdash; read every constant and run <code>scripts/backtest-nfl-props.js</code> yourself.</li>
     </ul>

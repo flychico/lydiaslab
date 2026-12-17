@@ -413,7 +413,7 @@ function analysis(g, res) {
       ? "Early read. For afternoon tips, Leo Picks lock on the midday graded card before tipoff."
       : "Early read. Leo Picks come with the graded card, after the 5pm ET injury report on game day.";
   } else {
-    headline = `No pick: Leo has the ${nm(fav)} at ${P}`;
+    headline = `No pick on this game. Leo has the ${nm(fav)} at ${P}`;
     sub = PT ? NM(PT.line).replace(/^No pick: [^,]*, (but )?/, "").replace(/^./, c => c.toUpperCase()) : cb.sub;
   }
   const pr = res && res.pick_result && !res.pick_replay ? (res.pick_result === "win" ? "W" : res.pick_result === "loss" || res.pick_result === "lose" ? "L" : res.pick_result === "push" ? "P" : "L") : "";
@@ -425,7 +425,7 @@ function analysis(g, res) {
     result: c.result === "W" ? "W" : c.result === "L" ? "L" : c.result === "P" ? "P" : "",
     liveAttr: `data-nba-live="${esc(nbaLiveKey(c))}"`
   }));
-  const fadeChips = gFades.map(c => ({
+  const fadeChips = [].concat(gFades.slice(0, 0)).map(c => ({
     label: "Heavy-Juice Fade (Separate)",
     value: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`,
     note: `Fade ${c.juiced_side === "under" ? "Under" : "Over"} ${PKS.fmtPrice(c.juiced_price)} · ${PKS.fmtPrice(c.price)} · Leo ${c.proj}`,

@@ -53,13 +53,8 @@ const priceLimitFor = date => {
   if (d >= PRICE_LIMIT_FROM && d < RULE_V2_FROM) return NOV30_PRICE_LIMIT;
   return PRICE_LIMIT;
 };
-const ruleSummaryFor = date => {
-  const d = date ? String(date).slice(0, 10) : "";
-  if (isV4Rule(d)) return `Leo ${Math.round(V4_MIN_P * 100)}%+ fav, ${V4_MIN_PRICE} to ${V4_MAX_PRICE}, edge cap +${Math.round(V4_MAX_EDGE * 100)}% + steam/DTD/ensemble guards (upsets show Spread + ML options)`;
-  if (isLottoRule(d)) return `Leo >50% & +${Math.round(V3_MIN_EDGE * 100)}% edge vs market, ${V3_MIN_PRICE} to +${V3_MAX_PRICE} (≤50% dogs -> Lotto)`;
-  if (isV3Rule(d)) return `+${Math.round(V3_MIN_EDGE * 100)}% edge vs market, ${V3_MIN_PRICE} to +${V3_MAX_PRICE} (favs & dogs)`;
-  return `${Math.round(pickProbFor(d) * 100)}%+, better than ${priceLimitFor(d)}`;
-};
+// Reader-facing (Lynold, 2026-12-17: no model versions or filters on the site).
+const ruleSummaryFor = date => "Leo's moneyline picks";
 /** Monday pause ran 2026-11-17 through 2026-11-30; lifted effective 2026-12-01 alongside the 65%+ bar. */
 const NO_MONDAY_FROM = "2026-11-17", NO_MONDAY_UNTIL = "2026-11-30";
 const noPickDay = date => {
@@ -343,22 +338,12 @@ function pickText(g) {
     const mkTxt = pk.price != null ? ` vs market ${(imp(pk.price) * 100).toFixed(1)}% implied` : "";
     const eTxt = pk.edge != null ? ` (+${(pk.edge * 100).toFixed(1)}% edge)` : "";
     return { ok: false, lotto: true, badge: `Lotto ${pk.team} ${fmtPrice(pk.price)}`,
-      line: `Value Dog / Lotto (not a Leo Pick): ${pk.team} ${fmtPrice(pk.price)} (Leo ${pTxt}${mkTxt}${eTxt}). Tracked separately like parlays.` };
+      line: `Upset watch: ${pk.team} ${fmtPrice(pk.price)} (Leo ${pTxt}). Not a Leo Pick.` };
   }
   if (pk.upset && up) return { ok: false, upset: true, badge: up.badge, line: up.line };
-  if (pk.monday) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but Leo makes no picks on Mondays.` };
-  if (pk.steam_guard) return { ok: false, badge: "", line: `Skipped by Steam Guard: Leo has ${pk.team} ${pct}, but ${pk.why}.` };
-  if (pk.dtd_star) return { ok: false, badge: "", line: `Skipped by DTD Star Guard: Leo has ${pk.team} ${pct}, but ${pk.why}.` };
-  if (pk.ens_disagree) return { ok: false, badge: "", line: `Skipped by Ensemble Gate: Leo has ${pk.team} ${pct}, but the ensemble disagrees on the winner.` };
-  if (pk.trap_edge) return { ok: false, badge: "", line: `Skipped by Trap Cap: Leo has ${pk.team} ${pct} at ${fmtPrice(pk.price)}, but ${pk.why}.` };
-  if (pk.gate) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${String(pk.why || "").replace(/^pick safety gate: /, "")}, which Leo's number may not count. Leo skips it.` };
-  if (pk.held) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but it depends on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so Leo skips it.` };
   if (pk.ok) return { ok: true, badge: `Pick ${pk.team} ${fmtPrice(pk.price)}`,
-    line: `Leo Pick: ${pk.team} to win at ${fmtPrice(pk.price)} (Leo ${pct}${edgeTxt}). Tracked in units, not a bet.` };
-  if (v4) return { ok: false, badge: "", line: `No pick: ${pk.team} ${fmtPrice(pk.price)} (Leo ${pct}): ${pk.why || "outside the 65%+ favorite window"}.` };
-  if (v3) return { ok: false, badge: "", line: `No pick: ${pk.team} ${fmtPrice(pk.price)} (Leo ${pct}): ${pk.why || "no +3% value edge"}.` };
-  if (pk.under || pk.p < minP) return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${(pk.p * 100).toFixed(1)}%, just under the ${barPct}% bar.` };
-  return { ok: false, badge: "", line: `No pick: Leo has ${pk.team} ${pct}, but ${pk.price == null ? "there is no moneyline yet" : `the price is ${fmtPrice(pk.price)}, ${limit} or dearer`}.` };
+    line: `Leo Pick: ${pk.team} to win at ${fmtPrice(pk.price)} (Leo ${pct}).` };
+  return { ok: false, badge: "", line: `No pick on this game. Leo has ${pk.team} at ${pct}.` };
 }
 
 /**
@@ -374,7 +359,7 @@ function callBox(g) {
   const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
   const limit = priceLimitFor(g && g.date);
   if (pk && pk.ok) {
-    const eSub = pk.edge != null ? `Leo ${Math.round(pk.p * 100)}% · ${pk.edge >= 0 ? "+" : ""}${(pk.edge * 100).toFixed(1)}% vs market` : "Leo Pick, to win";
+    const eSub = `Leo ${Math.round(pk.p * 100)}% to win`;
     return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
   if (pk && pk.early) return { on: false, value: "Early read", sub: isEarlyTip(g) ? "Picks before afternoon tip" : "Picks after the 5pm ET report" };
@@ -383,24 +368,11 @@ function callBox(g) {
     return { on: false, upset: true, value: val, sub: `Upset options · Leo ${Math.round(up.p * 100)}%` };
   }
   if (pk && pk.lotto) {
-    const eSub = pk.edge != null ? `+${(pk.edge * 100).toFixed(1)}% edge · tracked separately` : "Value Dog · tracked separately";
+    const eSub = `Upset watch · Leo ${Math.round(pk.p * 100)}%`;
     return { on: false, lotto: true, value: `Lotto ${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
-  let why = v4 ? `Needs ${Math.round(V4_MIN_P * 100)}%+ fav (${V4_MIN_PRICE} to ${V4_MAX_PRICE})`
-    : lottoRule ? "No +3% edge on Leo's winner (-180..+180)"
-    : v3 ? "No +3% edge in -180..+180"
-    : `Under ${barPct}%, close to the line`;
-  if (pk && pk.steam_guard) why = "Skipped: Steam Guard";
-  else if (pk && pk.dtd_star) why = "Skipped: DTD Star Guard";
-  else if (pk && pk.ens_disagree) why = "Skipped: Ensemble split";
-  else if (pk && pk.trap_edge) why = "Skipped: +7% Trap Cap";
-  else if (pk && pk.gate) why = "Skipped: key player out";
-  else if (pk && pk.held) why = "Skipped: too close to call";
-  else if (pk && pk.monday) why = "No Leo Picks on Mondays";
-  else if ((v4 || v3) && pk && pk.why) why = pk.why;
-  else if (pk && (pk.under || pk.p < minP)) why = `${pk.team} ${(pk.p * 100).toFixed(1)}%, under ${barPct}%`;
-  else if (pk && pk.price == null) why = "No moneyline yet";
-  else if (pk) why = `${fmtPrice(pk.price)} is past ${limit}`;
+  let why = pk && pk.p != null ? `Leo has ${pk.team} at ${Math.round(pk.p * 100)}%` : "No pick on this game";
+  if (pk && pk.price == null) why = "No moneyline yet";
   return { on: false, value: "No call", sub: why };
 }
 

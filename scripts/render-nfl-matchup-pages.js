@@ -1722,7 +1722,7 @@ function pickBox(m){
     liveAttr:`data-nfl-rec-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
   }));
   const MK_JF={QB_PASS_YARDS:"Pass Yds",RB_RUSH_YARDS:"Rush Yds",WR_REC_YARDS:"Rec Yds"};
-  const jfChips=jfCalls.map(c=>({
+  const jfChips=jfCalls.slice(0,0).map(c=>({
     label:"Heavy-Juice Fade (Separate)",
     value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line} ${MK_JF[c.market]||c.market}`,
     note:`Fade ${c.juiced_side==="over"?"Over":"Under"} ${c.juiced_price>0?"+"+c.juiced_price:c.juiced_price} · +${c.price} · Leo ${c.projection}`,

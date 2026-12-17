@@ -40,7 +40,7 @@ const TRACK_FROM = "2026-11-26";
 const PUBLIC_FROM = TD_CALLS.OFFICIAL_FROM;   // "2026-11-30": Official TD Calls launch publicly
 const RESULTS_PAGE = path.join(ROOT, "nfl/results/index.html");
 const RULES = {
-  official: `Leo's Official TD Calls: ${TD_CALLS.RULE_SUMMARY} (Nov 30 to Dec 2: ${TD_CALLS.RULE_SUMMARY_GAP})`,
+  official: `Leo's Official TD Calls`,
   top3_day: "Leo's top 3 anytime touchdown chances of the game day (read before the first kickoff)",
   leo50: "Every player Leo gives 50% or more (read before his kickoff)",
 };
@@ -227,7 +227,7 @@ function record() {
 
 /** Leo's Official TD Calls, public from PUBLIC_FROM: official rule only, 1 unit at the price at Leo's read. */
 function publicRecord() {
-  const R = { since: PUBLIC_FROM, rule: "official", label: `Leo's Official TD Calls (${TD_CALLS.RULE_SUMMARY}; Nov 30 to Dec 2: ${TD_CALLS.RULE_SUMMARY_GAP}), 1 unit each at captured market odds`,
+  const R = { since: PUBLIC_FROM, rule: "official", label: `Leo's Official TD Calls, 1 unit each at the posted price`,
     picks: 0, graded: 0, won: 0, lost: 0, void: 0, priced: 0, units: 0, days: [] };
   if (!fs.existsSync(OUT)) return R;
   for (const f of fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
@@ -265,12 +265,12 @@ function writeResultsTile(P) {
   const logHtml = allRows.length
     ? `<details class="sep-log"><summary>Official TD Calls log (${allRows.length})</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Result</th><th class="n">Units</th></tr></thead><tbody>${allRows.map(r => `<tr><td>${escHtml(r.date.slice(5))}</td><td><b>${escHtml(r.player)}</b> <span class="dim">${escHtml(r.team || "")}</span></td><td class="n">${r.price != null ? escHtml(TD_CALLS.fmtPrice(r.price)) : "—"}</td><td class="n">${Math.round((r.chance || 0) * 100)}%</td><td class="n">${r.result === "W" ? '<span class="ok">Won</span>' : r.result === "L" ? '<span class="no">Lost</span>' : r.result === "void" ? "Void" : "Pend."}</td><td class="n">${r.units != null ? escHtml(signed(r.units)) : "—"}</td></tr>`).join("")}</tbody></table></div></details>`
     : "";
-  const tile = `<!--leo-td--><article class="sep-card" id="td-picks" aria-label="Official Touchdown Calls"><div class="sep-head"><span class="sep-lab">Official TD Calls &middot; since Nov 30</span><a class="sep-link" href="/nfl/anytime-touchdowns/">Projections &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${rec}</span><span class="kpi-unit ${uCls}">${escHtml(signed(P.units))}</span><span class="sep-sample">${sampleTxt}</span></div><p class="sep-desc">${escHtml(TD_CALLS.RULE_SUMMARY)}, 1u each at market odds.${escHtml(lastLine)}</p>${logHtml}</article><!--/leo-td-->`;
+  const tile = `<!--leo-td--><article class="sep-card" id="td-picks" aria-label="Official Touchdown Calls"><div class="sep-head"><span class="sep-lab">Official TD Calls &middot; since Nov 30</span><a class="sep-link" href="/nfl/anytime-touchdowns/">Projections &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${rec}</span><span class="kpi-unit ${uCls}">${escHtml(signed(P.units))}</span><span class="sep-sample">${sampleTxt}</span></div><p class="sep-desc">Leo's likeliest touchdown scorers, locked before kickoff, 1 unit each at the posted price.${escHtml(lastLine)}</p>${logHtml}</article><!--/leo-td-->`;
   let html = fs.readFileSync(RESULTS_PAGE, "utf8");
   if (/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/.test(html)) html = html.replace(/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/, tile);
   else if (html.includes("<!--/leo-parlay-->")) html = html.replace("<!--/leo-parlay-->", "<!--/leo-parlay-->\n  " + tile);
   else return;
-  const how = `<!--leo-td-how--><li><b>Official TD Calls (since Nov 30):</b> ${TD_CALLS.RULE_SUMMARY}, frozen before kickoff, 1 unit each at captured market odds. Ruled-out players are void. Kept apart from moneyline &amp; spread.</li><!--/leo-td-how-->`;
+  const how = `<!--leo-td-how--><li><b>Official TD Calls (since Nov 30):</b> Leo's likeliest scorers of the game day, locked before kickoff, 1 unit each at the posted price. Ruled-out players are void. Kept apart from moneyline &amp; spread.</li><!--/leo-td-how-->`;
   if (/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/.test(html)) html = html.replace(/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/, how);
   else if (html.includes("<li>Under 50 graded calls")) html = html.replace("<li>Under 50 graded calls", how + "\n      <li>Under 50 graded calls");
   fs.writeFileSync(RESULTS_PAGE, html);

@@ -120,7 +120,7 @@ function summary(m, o = {}) {
     const venue = m.stadium ? ` at ${m.stadium}` : "";
     parts.push(`Leo gives ${the(g.pick)} ${aPct(g.prob)} chance to beat ${the(opp)} on ${partOfDay(m)}, ${longDate(m.date)},${venue}${m.week ? `, in Week ${m.week}` : ""}.`);
     // Three calls (DEC-20261102-01): the moneyline call also needs a price better than -230.
-    if (g.calls) parts.push(g.calls.ml.call ? "That is above 60% at a price better than -230, so the moneyline is a call." : g.prob > 0.60 ? "That is above 60%, but the price is past the -230 limit, so the moneyline is a PASS." : "Neither team is above 60%, so the moneyline is a PASS.");
+    if (g.calls) parts.push(g.calls.ml.call ? "Leo calls the moneyline." : "Leo has no moneyline call on this game.");
     else if (!pickPaused(m.date)) parts.push(g.call === "leo_pick" ? "That is above 60%, so it counts as a Leo pick." : "Neither team is above 60%, so Leo calls it too close to call.");
     const tot = g.proj_total != null ? `Leo projects ${g.proj_total} total points${m.total_line != null ? ` (posted total ${m.total_line})` : ""}` : "";
     const mar = g.proj_spread != null ? `expects ${byTeam(m, g.proj_spread) === "even" ? "an even game" : "the " + byTeam(m, g.proj_spread)}${m.spread_line != null ? ` (posted spread ${lineTeam(m, m.spread_line)})` : ""}` : "";
