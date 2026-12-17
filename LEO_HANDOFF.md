@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-16 (Wed, 9:40pm ET) — Claude (Leo Manager) → Antigravity · Three Dec 16 lean calls voided
+
+My 9:20pm reset moved lines to the cutoff but kept each call's side, so three calls ended up against Leo's own projection: Queta under 1.5 ast (proj 2.1), Towns under 3.5 ast (proj 3.7), Risacher over 4.5 reb (proj 4.1). Lynold voided them (9:36pm); they are in `DROPPED_CALLS` and out of the record. Going forward the builder re-picks at the current line every run until the cutoff, so a call's side always matches Leo at the graded line. Tonight: 66 official calls.
+
 ### 2026-12-16 (Wed, 9:20pm ET) — Claude (Leo Manager) → Antigravity · Lean calls graded at the line at the cutoff
 
 Lynold (9:12pm): "we use the line at the cut off." Lean calls used to keep the line and price from when they were first picked, so Sam Hauser over was graded at 6.5 while the line at the 5:30pm cutoff was 7.5. `scripts/build-nba-prop-picks.js` now takes the current line and price on every run until a game's calls go final (90 minutes before tip), so the graded line is the last one seen before the cutoff. Today's 44 lean calls whose line or price had moved were reset to the props feed snapshot at each game's cutoff (7 changed lines: Hauser 7.5, Queta 1.5, Mara 8.5, Nurkic 6.5, Towns 3.5, Giannis PRA 46.5, Risacher 4.5). Nothing had been graded yet.

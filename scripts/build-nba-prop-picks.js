@@ -181,7 +181,10 @@ const LEANS_PER_GAME = 5;
 const LEAN_FINAL_MS = 90 * 60 * 1000;
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
 const DROPPED_CALLS = new Set([
-  "2026-12-16|4066354|ast" // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
+  "2026-12-16|4066354|ast", // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
+  "2026-12-16|3136195|ast", // Karl-Anthony Towns: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
+  "2026-12-16|4397424|ast", // Neemias Queta: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
+  "2026-12-16|5211175|reb" // Zaccharie Risacher: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
 ]);
 const isDropped = (date, c) => DROPPED_CALLS.has(`${date}|${c.player_id}|${c.market}`);
 function leanCalls(date, takenKeys) {
