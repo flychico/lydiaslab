@@ -179,6 +179,8 @@ const LEANS_PER_GAME = 5;
 // bonus, the same order as the matchup page), each at the current line and price, so the graded line is the line at the cutoff.
 // From 90 minutes before tip the five are final, so board posts made about an hour before tip never change.
 const LEAN_FINAL_MS = 90 * 60 * 1000;
+const LEAN_RULES_FROM = "2026-12-17";
+const LEAN_MAX_JUICE = -165;
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
 const DROPPED_CALLS = new Set([
   "2026-12-16|4066354|ast", // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
@@ -186,6 +188,21 @@ const DROPPED_CALLS = new Set([
   "2026-12-16|4397424|ast", // Neemias Queta: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
   "2026-12-16|5211175|reb" // Zaccharie Risacher: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
 ]);
+// Every call key ("player|market|side|line") that has gone out in an X post or email for the date.
+function publishedKeys(date) {
+  const out = new Set();
+  const dir = path.join(ROOT, "data/email-log");
+  let files = [];
+  try { files = fs.readdirSync(dir).filter(f => f.includes(date) && f.startsWith("x-posts-nba") || f.includes(date) && f.startsWith("nba-")); } catch (e) {}
+  for (const f of files) {
+    const j = readJson(path.join(dir, f)) || {};
+    for (const v of Object.values(j.sent || {})) {
+      const h = v && typeof v.hash === "string" ? v.hash : "";
+      if (h.startsWith("key:")) for (const k of h.slice(4).split("||")) if (k) out.add(k.replace(/\|(\d+(?:\.\d+)?)$/, (m, n) => "|" + Number(n)));
+    }
+  }
+  return out;
+}
 const isDropped = (date, c) => DROPPED_CALLS.has(`${date}|${c.player_id}|${c.market}`);
 function leanCalls(date, takenKeys) {
   if (date < LEANS_OFFICIAL_FROM) return [];
@@ -195,6 +212,13 @@ function leanCalls(date, takenKeys) {
   const propDoc = readJson(path.join(NBA, `props-${date}.json`)) || readJson(path.join(NBA, "props-today.json"));
   if (!slate || !Array.isArray(slate.games) || !propDoc || propDoc.date !== date) return [];
   const pid = new Map((propDoc.players || []).map(p => [`${p.game_id}|${String(p.player).toLowerCase()}`, p]));
+  const injuredToday = new Set();
+  try {
+    for (const line of fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      for (const x of (JSON.parse(line).injuries || [])) injuredToday.add(String(x.id));
+    }
+  } catch (e) {}
   const out = [];
   for (const g of slate.games) {
     const tip = Date.parse(g.tip_utc || g.start || "");
@@ -212,6 +236,10 @@ function leanCalls(date, takenKeys) {
       const side = it.side.toLowerCase();
       const price = num(side === "over" ? mk.over_odds : mk.under_odds);
       if (price == null) continue;
+      // No heavy juice (Lynold, 2026-12-16 11:18pm): skip lean calls priced -165 or worse.
+      if (date >= LEAN_RULES_FROM && price <= LEAN_MAX_JUICE) continue;
+      // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
+      if (date >= LEAN_RULES_FROM && side === "over" && injuredToday.has(String(p.id))) continue;
       const key = `${p.id}|${it.market}`;
       if (takenKeys.has(key)) continue;
       if (DROPPED_CALLS.has(`${date}|${p.id}|${it.market}`)) continue;
@@ -269,10 +297,14 @@ function build(date) {
   }
   // Lean calls before their final window are re-picked every run (best 5); frozen ones are reused if still picked.
   const tippedOrFinal = c => { const t = Date.parse(c.tip_utc); return Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS; };
+  // Published is final (Lynold, 2026-12-16 11:18pm: "once it gets sent to the public, that is our final line"): a call that
+  // has gone out in an X post or email keeps the line and price it went out with, even before the cutoff.
+  const published = publishedKeys(date);
+  const pubKey = c => `${c.player}|${c.market}|${c.side}|${c.line}`;
   const openLeans = new Map();
   for (let i = locked.length - 1; i >= 0; i--) {
     const c = locked[i];
-    if (c.source === "lean" && !tippedOrFinal(c)) { openLeans.set(`${c.player_id}|${c.market}`, c); locked.splice(i, 1); }
+    if (c.source === "lean" && !tippedOrFinal(c) && !published.has(pubKey(c))) { openLeans.set(`${c.player_id}|${c.market}`, c); locked.splice(i, 1); }
   }
   const lockedPlayers = new Set(locked.map(c => String(c.player_id)));
   const remainingSlots = Math.max(0, dailyCap - locked.filter(c => c.source !== "lean").length);
@@ -294,7 +326,11 @@ function build(date) {
 
   const taken = new Set([...locked, ...fresh].map(c => `${c.player_id}|${c.market}`));
   const finalPerGame = new Map();
-  for (const c of locked) if (c.source === "lean") finalPerGame.set(String(c.game_id), (finalPerGame.get(String(c.game_id)) || 0) + 1);
+  const fixedPerGame = new Map(); // published but not yet final: they keep their place and fill part of the five
+  for (const c of locked) if (c.source === "lean") {
+    const m = tippedOrFinal(c) ? finalPerGame : fixedPerGame;
+    m.set(String(c.game_id), (m.get(String(c.game_id)) || 0) + 1);
+  }
   const byGame = new Map();
   for (const c of leanCalls(date, taken)) {
     // Line at the cutoff (Lynold, 2026-12-16 9:12pm: "we use the line at the cut off"): until a game's calls go final
@@ -307,13 +343,16 @@ function build(date) {
   const leans = [];
   for (const [k, arr] of byGame) {
     if (finalPerGame.get(k)) continue; // this game's five are already final
-    const seenP = new Set();
+    const seenP = new Set(locked.filter(c => c.source === "lean" && String(c.game_id) === k).map(c => String(c.player_id)));
+    const room = LEANS_PER_GAME - (fixedPerGame.get(k) || 0);
+    let added = 0;
     arr.sort((x, y) => (y.lean_score || 0) - (x.lean_score || 0));
     for (const c of arr) {
+      if (added >= room) break;
       if (seenP.has(String(c.player_id))) continue;
       seenP.add(String(c.player_id));
       leans.push(c);
-      if (seenP.size >= LEANS_PER_GAME) break;
+      added++;
     }
   }
   let calls = [...locked, ...fresh, ...leans]
