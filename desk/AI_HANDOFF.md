@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-17 (Thu) Daily Debrief — Thursday, December 17, 2026
+- Regime chop: SPX 7,196.60 (+3.19%) under its 200-day (about 7,375), VIX about 20.4. The close tied its 14-day (7,196.60), so the S&P 14/30 direction is none. Ceiling 7,219–7,250; Thursday's gap 6,994–7,055 below.
+- The live price feed was unavailable for a second night: option values are estimates.
+- NVDA Jan 15 $120 P ended on a gap (NVDA +11.8% to $137.77, over the $132.89 out line and the $129.31 thesis line); its exit price is booked when quotes return. INTC Jan 15 $50 P cancelled, never entered.
+- Desk ideas still standing: BA Jan 15 $150 P (a fresh 15-minute close under $150.06, out over $154.20, target $131.91) and XOM Jan 15 $150 P (only on a failed push at $151.14, out over $154.75, target $145.30). No new ideas.
+- Docs changed: play-scorecard, desk-rules (NVDA post-mortem 4/8; review notes on gap-sized risk), themes, fib-curriculum (NVDA re-anchored retracement), earnings-log (Micron). No rule changes.
+- Market Desk pages: https://ndhorizon.com/research/2026-12-17-daily-debrief/ and https://ndhorizon.com/research/mu-earnings-q1-fy2027-breakdown/
+
 ### 2026-12-16 (Wed) Daily Debrief — Wednesday, December 16, 2026
 - Regime chop: SPX 6,974.08 (+1.17%) under its 200-day, VIX 23.77; S&P 14/30 direction down (no new calls). Today's range sat between the two lines that matter: low 6,885.91 over the Nov 20 low (6,882.66), high 6,993.77 under 6,999.22. Ceiling 7,091; next cluster below 6,644–6,671.
 - The live price feed was unavailable, so nothing was opened, closed or officially marked; option values in the report are estimates and some closes are missing.
