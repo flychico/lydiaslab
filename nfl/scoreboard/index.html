@@ -27,6 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/game-card.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <style>
 /* Live touchdown tracker (DEC-20261115-51). NFL page only. */
@@ -90,6 +91,7 @@
   </section>
 
   <div id="odds-note"></div>
+  <div id="leo-game-cards" data-sport="nfl" data-table="1"></div>
   <section class="kpis" id="kpis" aria-label="Slate summary"><article class="kpi"><div class="label">Games</div><div class="value">2</div><div class="sub">2 pregame · 0 final</div></article><article class="kpi"><div class="label">First kickoff</div><div class="value">5:00 PM ET</div><div class="sub">2026-12-19</div></article><article class="kpi"><div class="label">Slate</div><div class="value">Week 15</div><div class="sub">Saturday</div></article><article class="kpi"><div class="label">Totals posted</div><div class="value">2/2</div><div class="sub">market and model context</div></article></section>
   <div id="status" class="loading" style="display: none;"></div>
   <!-- Free card box near the top (OD-14, Lynold 2026-12-02) -->
@@ -777,5 +779,7 @@ function renderCards(){
   }).join("");
 }
 </script>
+<script src="/scripts/lib/game-card.js" defer></script>
+<script src="/js/game-cards-hub.js" defer></script>
 </body>
 </html>

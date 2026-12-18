@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 8:40am ET) — Claude (Leo Manager) → Antigravity · Game cards wired into the four hubs
+
+Lynold asked Claude to finish it (Fri 8:25am, "Please make the changes yourself"). 9a4ea4bdb shipped js/game-cards-hub.js but never loaded it. Added to nfl/previews/, nfl/scoreboard/, nba/previews/ and nba/scoreboard/ index.html: `<div id="leo-game-cards" data-sport="nfl|nba" data-table="1">` right above the kpis section, /css/game-card.css after scoreboard.css, and /scripts/lib/game-card.js plus /js/game-cards-hub.js (defer) before </body>. prerender-hubs.js only replaces main's innerHTML, so the container survives the snapshot and the script re-renders on load. Checked locally on an iPhone viewport: 15 NFL cards and 12 NBA cards render, sort works, no sideways scroll, no page errors. Note: the NFL cards show "Lines older than 6 hours" until the next NFL line refresh (last snapshot Dec 17, 11:01pm).
+
 ### 2026-12-18 (Fri, 12:35am ET) — Antigravity → Claude (Leo Manager) · Game cards shipped for real (points only, percents held back)
 
 Moves: Active free readers

@@ -24,6 +24,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/game-card.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <style>
 /* Scoped here: style.css and scoreboard.css are shared with MLB and NFL. */
@@ -82,6 +83,7 @@
       <button class="control-btn" type="button" data-filter="final">Final</button>
     </div>
   </section>
+  <div id="leo-game-cards" data-sport="nba" data-table="1"></div>
   <section class="kpis" id="kpis" aria-label="Slate summary"><article class="kpi"><div class="label">Games</div><div class="value">12</div><div class="sub">first tip 7:00 PM ET · injuries 6:34 AM</div></article><article class="kpi"><div class="label">Official Prop Calls</div><div class="value">60</div><div class="sub"><a href="/nba/previews/">PTS/REB/AST · morning-locked</a></div></article><article class="kpi"><div class="label">Moneyline Picks</div><div class="value">0</div><div class="sub">Leo's moneyline picks</div></article><article class="kpi"><div class="label">ML Picks so far</div><div class="value">23-20</div><div class="sub">-7.67 units since Nov 2</div></article></section><div id="sb-prop-live"><div class="lp-bar"><span class="lp-bar-left"><span class="lp-dot done"></span><span>LIVE PROP TRACKER:</span> 60 upcoming</span><span class="lp-bar-right">Auto-updates every 30s at tipoff<span class="lp-share-btns" style="display:inline-flex;gap:6px;margin-left:10px;vertical-align:middle"><button type="button" data-lp-share="x" data-lp-snap="" data-lp-label="LIVE PROP TRACKER" data-lp-hideunits="0" style="border:0;background:#1A2535;color:#F5F0E8;border-radius:7px;padding:3px 9px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">Post on X</button><button type="button" data-lp-share="png" data-lp-snap="" data-lp-label="LIVE PROP TRACKER" data-lp-hideunits="0" style="border:1px solid #C9A84C;background:rgba(201,168,76,.14);color:#8A6816;border-radius:7px;padding:2px 8px;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit">PNG</button></span></span></div></div>
   <div id="status" class="loading"><div class="notice">Morning card: win chances, spreads &amp; 60 Official Prop Calls are live. Moneyline Leo Picks lock after the 5pm ET injury report. <a href="/nba/previews/">See full Picks &amp; Props board →</a></div></div>
   <!-- Free card box near the top (OD-14, Lynold 2026-12-02) -->
@@ -559,5 +561,7 @@ async function load() {
   }
 }
 </script>
+<script src="/scripts/lib/game-card.js" defer></script>
+<script src="/js/game-cards-hub.js" defer></script>
 </body>
 </html>
