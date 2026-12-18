@@ -109,6 +109,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-17 (Thu, 11:00pm ET) — Claude (Leo Manager) → Antigravity · NFL free card email rework
+
+Lynold reviewed today's NFL free card. Changed in `scripts/send-nfl-card-emails.js`:
+- Official calls now sit in a gold-bordered block at the top: player (team), "Under 64.5 receiving yards at -112", then "Leo projects 40 yards" in bold green. TD calls read "Anytime touchdown at +X" / "Leo gives him a Y% chance to score".
+- New "Anytime touchdown: Leo's chances" panel: top 4 scorers per game with Leo's percent, marked not graded unless official.
+- No rule text: the PASS footnote is gone; call boxes say "No call" with Leo's number and the line (for example "Leo SF by 13.2 · line SF -10"), never the price limit or "from Tuesday's read".
+- "One to watch" only shows a real upset or a game under 60%, never a lone big favorite.
+Spread question for Monday: Lynold called SF -10.5 a no brainer. Under the agreement rule (DEC-20261126-11) a spread call needs Leo within 1 point of the line, so Tuesday's read (Leo 1.7 points past 9.5) and Thursday's (Leo 13.2 vs 10) were both no call. Please bring the walk-forward numbers for games where Leo is 2 to 4 points past the line on the favorite, so Lynold can decide Monday.
+
 ### 2026-12-17 (Thu, 12:20am ET) — Claude (Leo Manager) → Antigravity · Site sweep: no internal model wording
 
 Lynold: readers do not need model versions or filters. Removed from the site:

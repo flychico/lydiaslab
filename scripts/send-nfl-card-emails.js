@@ -85,10 +85,10 @@ const callsOf = (m, g) => g && m.date >= CALLS.RULES.FROM ? CALLS.current(g.call
 // The whole slate at a glance: one row per game, one column per market.
 function callsTable(list) {
   const th = t => `<td style="font-family:${E.SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${E.T.dim};padding:4px 4px 6px">${t}</td>`;
-  const td = (c, first) => `<td style="font-family:${E.SANS};font-size:${first ? 13 : 14}px;padding:7px 4px;border-top:1px solid ${E.X.line};${c && c.call ? `font-weight:800;color:${E.T.good}` : `color:${E.T.dim}`}">${c === true ? "" : c && c.call ? esc(c.label) : "PASS"}</td>`;
+  const td = (c, first) => `<td style="font-family:${E.SANS};font-size:${first ? 13 : 14}px;padding:7px 4px;border-top:1px solid ${E.X.line};${c && c.call ? `font-weight:800;color:${E.T.good}` : `color:${E.T.dim}`}">${c === true ? "" : c && c.call ? esc(c.label) : "No call"}</td>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${th("Game")}${th("Moneyline")}${th("Spread")}</tr>` +
     list.filter(r => r.C).map(({ m, C }) => `<tr><td style="font-family:${E.SANS};font-size:13px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${E.T.text}"><b>${esc(m.away)} @ ${esc(m.home)}</b><br><span style="color:${E.T.dim};font-size:11px">${esc(clock(m.kickoff))}</span></td>${td(C.ml)}${td(C.spread)}</tr>`).join("") +
-    `</table><div style="font-family:${E.SANS};font-size:11px;color:${E.T.dim};margin-top:8px">PASS means no call. Moneyline needs more than 60% and a price better than -230. Spread needs Leo 1 point off the line. Leo&rsquo;s total is shown for information, not called.</div>`;
+    `</table>`;
 }
 
 function cardHtml(games, rows, props, nice, week, subject) {
@@ -101,10 +101,28 @@ function cardHtml(games, rows, props, nice, week, subject) {
   const nCalls = nGameCalls + recCalls.length + tdCalls.length;
   const firstKick = games[0] ? clock(games[0].kickoff) : "";
   const allTd = rows.flatMap(r => r.top).sort((a, b) => b.prob - a.prob);
+  // Official calls stand out (Lynold, 2026-12-17: "blends in with the background and its easy to over look").
+  const callBlock = (who, bet, leo) => `<tr><td style="padding:12px 14px;border-top:1px solid #E6D9B4">
+      <div style="font-family:${E.SANS};font-size:17px;font-weight:800;color:${E.T.text}">${who}</div>
+      <div style="font-family:${E.SANS};font-size:15px;color:${E.T.text};margin-top:3px">${bet}</div>
+      <div style="font-family:${E.SANS};font-size:15px;font-weight:800;color:${E.T.good};margin-top:3px">${leo}</div></td></tr>`;
   const propSummaryRows = [
-    ...recCalls.map(c => [`<b>${esc(c.player)}</b> (${esc(TEAMS.nick(c.team))})`, `${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} Rec Yds (${esc(am(c.price))}) &middot; Leo ${Math.round(c.projection * 10) / 10} yds`]),
-    ...tdCalls.map(c => [`<b>${esc(c.player)}</b> (${esc(TEAMS.nick(c.team))})`, `Anytime TD (${esc(am(c.price))}) &middot; Leo ${pct(c.chance || c.prob || 0)}`])
+    ...recCalls.map(c => callBlock(`${esc(c.player)} <span style="font-weight:600;color:${E.T.dim}">(${esc(TEAMS.nick(c.team))})</span>`,
+      `${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} receiving yards at ${esc(am(c.price))}`,
+      `Leo projects ${Math.round(c.projection)} yards`)),
+    ...tdCalls.map(c => callBlock(`${esc(c.player)} <span style="font-weight:600;color:${E.T.dim}">(${esc(TEAMS.nick(c.team))})</span>`,
+      `Anytime touchdown at ${esc(am(c.price))}`,
+      `Leo gives him a ${pct(c.chance || c.prob || 0)} chance to score`))
   ];
+  const officialPanel = propSummaryRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:#FBF3DC;border:2px solid ${E.T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${E.SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${E.T.goldDeep}">&#9733; Leo&rsquo;s official calls today</td></tr>${propSummaryRows.join("")}<tr><td style="padding:4px 14px 12px;font-family:${E.SANS};font-size:12px;color:${E.T.dim}">Locked before kickoff and graded in public.</td></tr></table>` : "";
+  // Anytime touchdowns: Leo's top chances in every game, official or not (Lynold: "this section is missing the any time touch downs").
+  const tdRows = rows.map(r => {
+    const T = r.m.td_props || {};
+    const list = [...(T[r.m.away] || []), ...(T[r.m.home] || [])].filter(x => x.prob != null).sort((a, b) => b.prob - a.prob).slice(0, 4);
+    return list.length ? [`<b>${esc(TEAMS.nick(r.m.away))} at ${esc(TEAMS.nick(r.m.home))}</b>`, list.map(x => `${esc(x.player)} <b>${Math.round(x.prob * 100)}%</b>`).join(" &middot; ")] : null;
+  }).filter(Boolean);
+  const tdPanel = tdRows.length ? E.panel("Anytime touchdown: Leo&rsquo;s chances", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores. Only players listed under official calls are graded.</div>`) : "";
+
   const body = [
     E.header("NFL"),
     E.hero({ eyebrow: `Leo NFL &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
@@ -117,7 +135,8 @@ function cardHtml(games, rows, props, nice, week, subject) {
       newRules ? { label: "Official calls", value: nCalls, sub: `${nGameCalls} game &middot; ${tdCalls.length} TD &middot; ${recCalls.length} WR` } : { label: "Leo picks", value: picks.length, sub: "more than 60%" },
       { label: "Top TD chance", value: allTd[0] ? `${Math.round(allTd[0].prob * 100)}%` : "n/a", sub: allTd[0] ? esc(allTd[0].player) : "" }
     ]),
-    propSummaryRows.length ? E.panel("Official WR &amp; TD calls", E.rows(propSummaryRows, "")) : "",
+    officialPanel,
+    tdPanel,
     newRules ? E.panel("Game calls (Moneyline &amp; Spread)", callsTable(withCalls)) : E.panel("Leo&rsquo;s picks", E.rows(picks.map(({ m, g }) => [
       `<b>${esc(TEAMS.full(g.pick))}</b> ${Math.round(g.prob * 100)}%${g.price != null && g.price !== "" ? ` <span style="color:${E.T.dim}">${esc(am(g.price))}</span>` : ""}`,
       `${esc(m.away)} at ${esc(m.home)} &middot; ${esc(clock(m.kickoff))}`]),
@@ -148,10 +167,10 @@ function cardHtml(games, rows, props, nice, week, subject) {
         away: team(m.away, "away"), home: team(m.home, "home"),
         prob: leoHome == null ? null : { away: 1 - leoHome, label: "Leo win chance", text: `${esc(m.away)} ${Math.round((1 - leoHome) * 100)}% &middot; ${esc(m.home)} ${Math.round(leoHome * 100)}%` },
         boxes: C ? [
-          { label: "Moneyline", value: C.ml.call ? esc(C.ml.label) : "PASS", sub: esc(C.ml.call ? `${Math.round(g.prob * 100)}% to win` : C.ml.pass), tone: C.ml.call ? "good" : "muted" },
-          { label: "Spread", value: C.spread.call ? esc(C.spread.label) : "PASS", sub: esc(C.spread.call ? `Leo ${fav(m, g.exp_margin)}` : C.spread.pass), tone: C.spread.call ? "good" : "muted" },
+          { label: "Moneyline", value: C.ml.call ? esc(C.ml.label) : "No call", sub: esc(`Leo ${TEAMS.nick(g.pick)} ${Math.round(g.prob * 100)}% to win`), tone: C.ml.call ? "good" : "muted" },
+          { label: "Spread", value: C.spread.call ? esc(C.spread.label) : "No call", sub: esc(`Leo ${fav(m, g.exp_margin)} · line ${spreadTxt(m, g.spread_line != null ? g.spread_line : m.spread_line)}`), tone: C.spread.call ? "good" : "muted" },
           C.total.info ? { label: "Leo total", value: esc(g.proj_total ?? "n/a"), sub: esc(g.total_line != null ? `line ${g.total_line}, information` : "information"), tone: "steel" }
-            : { label: "Total", value: C.total.call ? esc(C.total.label) : "PASS", sub: esc(C.total.call ? `Leo ${g.proj_total}` : C.total.pass), tone: C.total.call ? "good" : "muted" }
+            : { label: "Total", value: C.total.call ? esc(C.total.label) : "No call", sub: esc(`Leo ${g.proj_total ?? "n/a"} · line ${g.total_line ?? "n/a"}`), tone: C.total.call ? "good" : "muted" }
         ] : [
           { label: "Spread", value: esc(spreadTxt(m, g ? g.spread_line : m.spread_line)), sub: g ? `Leo ${esc(fav(m, g.exp_margin))}` : "" , tone: "steel" },
           { label: "Total", value: esc(g && g.total_line != null ? g.total_line : (m.total_line ?? "n/a")), sub: g && g.proj_total != null ? `Leo ${esc(g.proj_total)}` : "", tone: "steel" },
@@ -201,7 +220,7 @@ function watchNote(rows) {
   const d = xs.filter(x => x.dog).sort((a, b) => b.p - a.p)[0];
   if (d) return `Leo has the ${TEAMS.nick(d.r.g.pick)} at ${Math.round(d.p * 100)}% against the ${TEAMS.nick(d.side === "home" ? d.r.m.away : d.r.m.home)}, and the moneyline has them as the underdog.`;
   const c = xs.sort((a, b) => a.p - b.p)[0];
-  return c ? `The closest game is the ${TEAMS.nick(c.r.m.away)} at the ${TEAMS.nick(c.r.m.home)}, with Leo at ${Math.round(c.p * 100)}% on the ${TEAMS.nick(c.r.g.pick)}.` : "";
+  return c && xs.length > 1 && c.p < 0.6 ? `The closest game is the ${TEAMS.nick(c.r.m.away)} at the ${TEAMS.nick(c.r.m.home)}, with Leo at ${Math.round(c.p * 100)}% on the ${TEAMS.nick(c.r.g.pick)}.` : "";
 }
 
 function build(games) {
