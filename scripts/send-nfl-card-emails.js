@@ -85,9 +85,9 @@ const callsOf = (m, g) => g && m.date >= CALLS.RULES.FROM ? CALLS.current(g.call
 // The whole slate at a glance: one row per game, one column per market.
 function callsTable(list) {
   const th = t => `<td style="font-family:${E.SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${E.T.dim};padding:4px 4px 6px">${t}</td>`;
-  const td = (c, first) => `<td style="font-family:${E.SANS};font-size:${first ? 13 : 14}px;padding:7px 4px;border-top:1px solid ${E.X.line};${c && c.call ? `font-weight:800;color:${E.T.good}` : `color:${E.T.dim}`}">${c === true ? "" : c && c.call ? esc(c.label) : "No call"}</td>`;
+  const td = (c, first) => `<td style="font-family:${E.SANS};font-size:${first ? 13 : 14}px;padding:7px 4px;border-top:1px solid ${E.X.line};${c && c.call ? `font-weight:800;color:${E.T.good}` : `color:${E.T.dim}`}">${c === true ? "" : c && c.call ? esc(TEAMS.nick(c.call) ? c.label.replace(c.call, TEAMS.nick(c.call)) : c.label) : ""}</td>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${th("Game")}${th("Moneyline")}${th("Spread")}</tr>` +
-    list.filter(r => r.C).map(({ m, C }) => `<tr><td style="font-family:${E.SANS};font-size:13px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${E.T.text}"><b>${esc(m.away)} @ ${esc(m.home)}</b><br><span style="color:${E.T.dim};font-size:11px">${esc(clock(m.kickoff))}</span></td>${td(C.ml)}${td(C.spread)}</tr>`).join("") +
+    list.filter(r => r.C && (r.C.ml.call || r.C.spread.call)).map(({ m, C }) => `<tr><td style="font-family:${E.SANS};font-size:13px;padding:7px 4px;border-top:1px solid ${E.X.line};color:${E.T.text}"><b>${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}</b><br><span style="color:${E.T.dim};font-size:11px">${esc(clock(m.kickoff))}</span></td>${td(C.ml)}${td(C.spread)}</tr>`).join("") +
     `</table>`;
 }
 
@@ -140,48 +140,22 @@ function cardHtml(games, rows, props, nice, week, subject) {
     ]),
     officialPanel,
     tdPanel,
-    newRules ? E.panel("Game calls (Moneyline &amp; Spread)", callsTable(withCalls)) : E.panel("Leo&rsquo;s picks", E.rows(picks.map(({ m, g }) => [
+    newRules ? (withCalls.some(r => r.C && (r.C.ml.call || r.C.spread.call)) ? E.panel("Game calls (Moneyline &amp; Spread)", callsTable(withCalls)) : "") : E.panel("Leo&rsquo;s picks", E.rows(picks.map(({ m, g }) => [
       `<b>${esc(TEAMS.full(g.pick))}</b> ${Math.round(g.prob * 100)}%${g.price != null && g.price !== "" ? ` <span style="color:${E.T.dim}">${esc(am(g.price))}</span>` : ""}`,
       `${esc(m.away)} at ${esc(m.home)} &middot; ${esc(clock(m.kickoff))}`]),
       "No team clears 60% on this slate, so Leo makes no pick. Every game below still has his read.")),
     (() => { const w = watchNote(rows); return w ? E.panel("One to watch", `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:${E.T.text}">${esc(w)}</div>`) : ""; })(),
     ...withCalls.map(({ m, g, top, C }) => {
-      const [ac, hc] = E.pairColors(E.NFL_COLORS, m.away, m.home);
-      const P = PICKS[m.matchup] || {};
-      const leoHome = g && g.prob != null ? (g.pick === m.home ? g.prob : 1 - g.prob) : null;
-      const isPick = g && g.call === "leo_pick";
-      const href = `${E.SITE}${m.url}`;
-      const team = (abbr, side) => ({
-        abbr, logo: `${E.SITE}/img/nfl/${encodeURIComponent(abbr)}.png`, name: TEAMS.full(abbr),
-        sub: (P[side + "_qb"] || m[side + "_qb_name"]) ? `QB ${esc(P[side + "_qb"] || m[side + "_qb_name"])}` : "",
-        right: esc(am(m[side + "_moneyline"])) || "&nbsp;",
-        rightSub: leoHome == null ? "" : `Leo ${Math.round((side === "home" ? leoHome : 1 - leoHome) * 100)}%`
-      });
-      const gRecN = recCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup).length;
-      const gTdN = tdCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup).length;
-      const gTotalCalls = (C ? C.count : 0) + gRecN + gTdN;
-      const td = top.length ? `<b style="color:${E.T.text}">Most likely to score:</b> ${top.map(x => `${esc(x.player)} <span style="color:${E.T.text}">${Math.round(x.prob * 100)}%</span>`).join(", ")}` : "";
+      const GC = require("./lib/game-card");
+      const gRecs = recCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup)
+        .map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} receiving yards (${am(c.price)})`);
+      const gTds = tdCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup)
+        .map(c => `${c.player} anytime touchdown (${am(c.price)})`);
+      const td = top.length ? `<b style="color:#1A2535">Most likely to score:</b> ${top.map(x => `${esc(x.player)} <span style="color:#1A2535">${Math.round(x.prob * 100)}%</span>`).join(", ")}` : "";
       const ref = m.referee;
-      const refLine = ref && ref.name ? `<b style="color:${E.T.text}">Head referee:</b> ${esc(ref.name)} &middot; ${esc(ref.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)})` : ref.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)})` : "Neutral crew")}${ref.rolling_4y && ref.rolling_4y.home_ats ? ` (Home ATS ${esc(ref.rolling_4y.home_ats)})` : ""}` : "";
-      return E.gameCard({
-        href, awayColor: ac, homeColor: hc,
-        time: esc(clock(m.kickoff)), venue: esc(m.stadium || ""),
-        badges: [C ? E.pill(gTotalCalls ? `${gTotalCalls} call${gTotalCalls === 1 ? "" : "s"}` : "All pass", gTotalCalls ? "good" : "muted") : isPick ? E.pill(`Leo pick ${esc(g.pick)}`, "good") : g ? E.pill("Too close to call", "muted") : E.pill("Read pending", "muted")],
-        away: team(m.away, "away"), home: team(m.home, "home"),
-        prob: leoHome == null ? null : { away: 1 - leoHome, label: "Leo win chance", text: `${esc(m.away)} ${Math.round((1 - leoHome) * 100)}% &middot; ${esc(m.home)} ${Math.round(leoHome * 100)}%` },
-        boxes: C ? [
-          { label: "Moneyline", value: C.ml.call ? esc(C.ml.label) : "No call", sub: esc(`Leo ${TEAMS.nick(g.pick)} ${Math.round(g.prob * 100)}% to win`), tone: C.ml.call ? "good" : "muted" },
-          { label: "Spread", value: C.spread.call ? esc(C.spread.label) : "No call", sub: esc(`Leo ${fav(m, g.exp_margin)} · line ${spreadTxt(m, g.spread_line != null ? g.spread_line : m.spread_line)}`), tone: C.spread.call ? "good" : "muted" },
-          C.total.info ? { label: "Leo total", value: esc(g.proj_total ?? "n/a"), sub: esc(g.total_line != null ? `line ${g.total_line}, information` : "information"), tone: "steel" }
-            : { label: "Total", value: C.total.call ? esc(C.total.label) : "No call", sub: esc(`Leo ${g.proj_total ?? "n/a"} · line ${g.total_line ?? "n/a"}`), tone: C.total.call ? "good" : "muted" }
-        ] : [
-          { label: "Spread", value: esc(spreadTxt(m, g ? g.spread_line : m.spread_line)), sub: g ? `Leo ${esc(fav(m, g.exp_margin))}` : "" , tone: "steel" },
-          { label: "Total", value: esc(g && g.total_line != null ? g.total_line : (m.total_line ?? "n/a")), sub: g && g.proj_total != null ? `Leo ${esc(g.proj_total)}` : "", tone: "steel" },
-          { label: isPick ? "Leo pick" : "Leo", value: g ? `${esc(g.pick)} ${Math.round(g.prob * 100)}%` : "n/a", sub: isPick ? "more than 60%, graded" : "under 60%, no pick", tone: isPick ? "good" : "gold" }
-        ],
-        notes: [refLine, td].filter(Boolean),
-        cta: "Full preview: injuries, props and why"
-      });
+      const refLine = ref && ref.name ? `<b style="color:#1A2535">Head referee:</b> ${esc(ref.name)} &middot; ${esc(ref.lean === "home" ? `Ref favors ${TEAMS.nick(m.home)}` : ref.lean === "away" ? `Ref favors ${TEAMS.nick(m.away)}` : "Neutral crew")}${ref.rolling_4y && ref.rolling_4y.home_ats ? ` (Home ATS ${esc(ref.rolling_4y.home_ats)})` : ""}` : "";
+      const cardData = GC.fromNflMatchup(m, { calls: C, extraCalls: [...gRecs, ...gTds] });
+      return GC.renderEmailCard(cardData, { site: E.SITE, notes: [refLine, td].filter(Boolean) });
     }),
     M.upsell(lastWin(), nflMemberToday(games, nGameCalls, tdCalls.length, recCalls.length)).html,
     E.footer({

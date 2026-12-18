@@ -15,6 +15,7 @@
 const { execFileSync } = require("child_process");
 const CALLS = require("./lib/nfl-calls");   // DEC-20261102-01
 const URLS = require("./lib/nfl-urls");     // SEO-09: nickname addresses from Week 10
+const GC = require("./lib/game-card");      // shared cover_prob, over_prob, under_prob, market_p_home, reliability
 const { buildRatings, headToHead } = require("./lib/nfl-ratings.js");
 const { frozenPredictions, frozenProps } = require("./lib/prediction-history.js");
 const { splitCsv } = require("./lib/odds-history.js");
@@ -401,7 +402,9 @@ function teamProfile(rows, team, active, starter){
       team_offense: { this_season: teamAgg(wkCur,team), last_season: teamAgg(wkPri,team) },
       team_defense: { this_season: defAgg(wkCur,team),  last_season: defAgg(wkPri,team) }
     });
-    return {
+    const leoObj = leoRead(g, `${g.away_team} @ ${g.home_team}`);
+    const injObj = injuryReport(g);
+    const rec = {
       date:target, game_id:g.game_id, slug:pageSlug,
       url:`/nfl/${pageSlug}/`,
       matchup:`${g.away_team} @ ${g.home_team}`,
@@ -416,11 +419,11 @@ function teamProfile(rows, team, active, starter){
       away_coach:g.away_coach, home_coach:g.home_coach,
       sides:{ away: build(g.away_team), home: build(g.home_team) },
       pregame_through_week: gameWeek-1,
-      leo: leoRead(g, `${g.away_team} @ ${g.home_team}`),
+      leo: leoObj,
       final_report: finalReport(g, `${g.away_team} @ ${g.home_team}`),
       td_props: tdProps(`${g.away_team} @ ${g.home_team}`, [g.away_team, g.home_team]),
       td_props_early: tdPropsIsEarly(`${g.away_team} @ ${g.home_team}`),
-      injuries: injuryReport(g),
+      injuries: injObj,
       referee: (()=>{
         if (!REF_DOC) return null;
         const rg = (REF_DOC.games && REF_DOC.games[g.game_id]) || null;
@@ -442,6 +445,28 @@ function teamProfile(rows, team, active, starter){
         h2h: headToHead(RTG, g.away_team, g.home_team)
       }
     };
+    if (rec.leo && rec.leo.game) {
+      const lg = rec.leo.game;
+      const probs = GC.computeProbs({
+        sport: "nfl",
+        leoHomeMargin: num(lg.exp_margin) ?? num(lg.proj_spread),
+        mktHomeMargin: lg.spread_line != null ? num(lg.spread_line) : rec.spread_line,
+        leoTotal: num(lg.proj_total),
+        mktTotal: lg.total_line != null ? num(lg.total_line) : rec.total_line,
+        homeMl: rec.home_moneyline,
+        awayMl: rec.away_moneyline
+      });
+      lg.cover_prob = probs.cover_prob;
+      lg.cover_side = probs.cover_side;
+      lg.spread_diff = probs.spread_diff;
+      lg.over_prob = probs.over_prob;
+      lg.under_prob = probs.under_prob;
+      lg.market_p_home = probs.market_p_home;
+      rec.leo.reliability = GC.nflReliability(rec);
+      rec.leo.model_at = rec.leo.captured_at || new Date().toISOString();
+      rec.leo.lines_at = rec.leo.captured_at || new Date().toISOString();
+    }
+    return rec;
   });
 
   const dir=path.join(ROOT,"data/nfl/matchups");

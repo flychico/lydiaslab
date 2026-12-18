@@ -1,0 +1,321 @@
+/* Leo shared game card component (First Light + Dark mode)
+ * Used across NFL/NBA matchup pages, scoreboards, and previews.
+ */
+:root {
+  --lgc-bg: #F6F1E6;
+  --lgc-card: #FFFDF8;
+  --lgc-ink: #1A2535;
+  --lgc-mute: #5E6878;
+  --lgc-line: #E4DCCB;
+  --lgc-gold: #C9A84C;
+  --lgc-goldbg: #FBF3DC;
+  --lgc-goldink: #7A5D14;
+  --lgc-good: #1F7A4D;
+  --lgc-goodbg: #E6F3EC;
+  --lgc-warn: #9A6B00;
+  --lgc-warnbg: #FFF4D6;
+  --lgc-bad: #A23B2A;
+  --lgc-badbg: #FBE9E5;
+  --lgc-bar: #E9E2D2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --lgc-bg: #10161F;
+    --lgc-card: #18212D;
+    --lgc-ink: #EEF1F5;
+    --lgc-mute: #9AA6B5;
+    --lgc-line: #2A3646;
+    --lgc-gold: #D8B95E;
+    --lgc-goldbg: #2A2615;
+    --lgc-goldink: #E5C76B;
+    --lgc-good: #5CC08A;
+    --lgc-goodbg: #15291F;
+    --lgc-warn: #E5B94A;
+    --lgc-warnbg: #2B2412;
+    --lgc-bad: #E57B66;
+    --lgc-badbg: #2E1814;
+    --lgc-bar: #253142;
+  }
+}
+:root[data-theme="dark"], body.dark {
+  --lgc-bg: #10161F;
+  --lgc-card: #18212D;
+  --lgc-ink: #EEF1F5;
+  --lgc-mute: #9AA6B5;
+  --lgc-line: #2A3646;
+  --lgc-gold: #D8B95E;
+  --lgc-goldbg: #2A2615;
+  --lgc-goldink: #E5C76B;
+  --lgc-good: #5CC08A;
+  --lgc-goodbg: #15291F;
+  --lgc-warn: #E5B94A;
+  --lgc-warnbg: #2B2412;
+  --lgc-bad: #E57B66;
+  --lgc-badbg: #2E1814;
+  --lgc-bar: #253142;
+}
+
+.lgc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+.lgc-ctrl {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--lgc-card);
+  border: 1px solid var(--lgc-line);
+  border-radius: 10px;
+  padding: 3px;
+  align-items: center;
+}
+.lgc-ctrl-label {
+  font-size: 12px;
+  color: var(--lgc-mute);
+  padding: 0 6px;
+  font-weight: 600;
+}
+.lgc-btn {
+  font: 600 13px/1.2 Onest, system-ui, -apple-system, sans-serif;
+  border: 0;
+  background: transparent;
+  color: var(--lgc-mute);
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.lgc-btn.is-on {
+  background: var(--lgc-ink);
+  color: var(--lgc-bg);
+}
+
+.lgc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.lgc-card {
+  background: var(--lgc-card);
+  color: var(--lgc-ink);
+  border: 1px solid var(--lgc-line);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: 15px/1.45 Onest, system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+.lgc-card * {
+  box-sizing: border-box;
+}
+.lgc-card.is-call {
+  border-color: var(--lgc-gold);
+  box-shadow: 0 0 0 1px var(--lgc-gold) inset;
+}
+
+.lgc-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+}
+.lgc-matchup {
+  font: 700 20px/1.15 "EB Garamond", Georgia, serif;
+  color: var(--lgc-ink);
+}
+.lgc-time {
+  font-size: 12px;
+  color: var(--lgc-mute);
+  white-space: nowrap;
+}
+
+.lgc-badge {
+  background: var(--lgc-goldbg);
+  border: 1px solid var(--lgc-gold);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  color: var(--lgc-ink);
+}
+.lgc-badge-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lgc-goldink);
+  margin-bottom: 2px;
+}
+
+.lgc-res {
+  background: var(--lgc-goodbg);
+  color: var(--lgc-ink);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+.lgc-res.is-miss {
+  background: var(--lgc-badbg);
+}
+.lgc-res.is-neutral {
+  background: var(--lgc-bg);
+  border: 1px solid var(--lgc-line);
+}
+.lgc-res strong {
+  color: var(--lgc-ink);
+}
+
+.lgc-row {
+  border-top: 1px solid var(--lgc-line);
+  padding-top: 9px;
+}
+.lgc-lab {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--lgc-mute);
+  margin-bottom: 4px;
+}
+.lgc-vs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 14px;
+}
+.lgc-vs-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--lgc-mute);
+}
+.lgc-vs strong {
+  font-size: 16px;
+  color: var(--lgc-ink);
+}
+.lgc-edge {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--lgc-ink);
+}
+.lgc-edge .lgc-n {
+  font-weight: 700;
+}
+.lgc-ungraded {
+  font-size: 11.5px;
+  color: var(--lgc-mute);
+  font-weight: 500;
+}
+.lgc-meter {
+  height: 6px;
+  background: var(--lgc-bar);
+  border-radius: 3px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.lgc-meter i {
+  display: block;
+  height: 100%;
+  background: var(--lgc-good);
+  border-radius: 3px;
+}
+.lgc-small {
+  font-size: 13px;
+  color: var(--lgc-mute);
+}
+
+.lgc-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--lgc-mute);
+  border-top: 1px solid var(--lgc-line);
+  padding-top: 9px;
+}
+.lgc-rel {
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+}
+.lgc-rel.High {
+  background: var(--lgc-goodbg);
+  color: var(--lgc-good);
+}
+.lgc-rel.Medium {
+  background: var(--lgc-warnbg);
+  color: var(--lgc-warn);
+}
+.lgc-rel.Low {
+  background: var(--lgc-badbg);
+  color: var(--lgc-bad);
+}
+.lgc-stale {
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11.5px;
+  background: var(--lgc-warnbg);
+  color: var(--lgc-warn);
+}
+.lgc-link {
+  color: var(--lgc-ink);
+  font-weight: 600;
+  margin-left: auto;
+  text-decoration: none;
+  border-bottom: 1px solid var(--lgc-gold);
+}
+.lgc-link:hover {
+  opacity: 0.82;
+}
+
+/* Compact table view for /previews/ */
+.lgc-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--lgc-card);
+  border: 1px solid var(--lgc-line);
+  border-radius: 14px;
+}
+.lgc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 13.5px/1.4 Onest, system-ui, sans-serif;
+  color: var(--lgc-ink);
+}
+.lgc-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lgc-mute);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--lgc-line);
+  white-space: nowrap;
+}
+.lgc-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--lgc-line);
+  vertical-align: middle;
+}
+.lgc-table tr:last-child td {
+  border-bottom: 0;
+}
+.lgc-table tr.is-call td {
+  background: var(--lgc-goldbg);
+}
+
+@media (max-width: 560px) {
+  .lgc-grid {
+    grid-template-columns: 1fr;
+  }
+  .lgc-bar {
+    gap: 6px;
+  }
+}

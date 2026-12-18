@@ -919,6 +919,18 @@ function shareImage(g) {
   return f && fs.existsSync(path.join(ROOT, f)) ? `https://ndhorizon.com/${f}` : "https://ndhorizon.com/img/leo-card.png";
 }
 
+
+// Shared game card (handoffs/2026-12-18-game-card-prototype.md).
+const GC = require("./lib/game-card");
+function sharedGameCardNba(g) {
+  try {
+    if (!g.leo || g.leo.early && g.leo.home_margin == null) return "";
+    const props = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/nba/prop-picks", `${g.date}.json`), "utf8")).calls || []; } catch (e) { return []; } })()
+      .filter(c => String(c.game_id) === String(g.game_id))
+      .map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${({ pts: "points", reb: "rebounds", ast: "assists", pra: "points, rebounds and assists", "3pm": "threes" })[c.market] || c.market}`);
+    return `<div style="margin:14px 0">${GC.renderCard(GC.fromNbaGame(g, null, { extraCalls: props }), { showLink: false })}</div>`;
+  } catch (e) { console.log("  shared card skipped on " + g.game_id + ": " + e.message); return ""; }
+}
 function page(g, res, opts = {}) {
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
@@ -957,6 +969,7 @@ function page(g, res, opts = {}) {
 <link rel="canonical" href="${canonicalUrl}">${noindex ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/live-props.css">
+<link rel="stylesheet" href="/css/game-card.css">
 <style>
 .mx{max-width:900px;margin:0 auto;padding:26px 16px 40px}
 .mx h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:6px 0 4px}
@@ -1136,6 +1149,7 @@ ${staticNav("nba")}
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; ${esc(longDate(g.date))} &middot; ${esc(tip(g.tip_utc))}${g.venue ? " &middot; " + esc(g.venue) : ""}${g.early ? " &middot; <b>Early read</b>" : ""}</p>
   <h1>${esc(g.away_name)} vs ${esc(g.home_name)}: ${OCC ? esc(OCC) + " " : ""}Prediction and Odds</h1>
   ${SEO.byline(g.public_at || genAt, HOW)}
+  ${sharedGameCardNba(g)}
   ${(c => c && !g.public_at ? `<p class="moved">${esc(c.text)}</p>` : "")(RC.change(g, { nick: (a, n) => URLS.nick(a, n) }))}
   ${latestNote(g)}
 

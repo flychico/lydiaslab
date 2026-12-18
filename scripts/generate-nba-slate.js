@@ -56,6 +56,7 @@ const SW = require("./lib/nba-swing");   // day-to-day swing check (HO-0097, NBA
 const PUBLIC = require("./lib/nba-public-read");   // the published read is the graded one (Lynold, 2026-11-24)
 const ENS = require("./lib/nba-ensemble");   // Elo model, Efficiency model and the ensemble (Lynold, 2026-11-28)
 const LOCK = require("./lib/nba-pick-lock");   // one price per Leo Pick, locked at the first read that makes it (DEC-20261116-30)   // game page addresses (SEO-09, DEC-20261107-30)
+const GC = require("./lib/game-card");         // shared cover_prob, over_prob, under_prob, market_p_home, reliability
 
 /* New history columns are added once at the end of the header; old rows keep every value and get blanks. */
 function upgradeHistory() {
@@ -397,10 +398,24 @@ function readHistory() {
       scoring_p_home: +ptsV2.scoring_p_home.toFixed(3),
       breakdown: ptsV2.breakdown
     } : (PR ? (() => { const t = P.project(PR, g.home, g.away).total; return { total: Math.round(t), home: Math.round((t + margin) / 2), away: Math.round((t - margin) / 2) }; })() : null);
+    const cardProbs = GC.computeProbs({
+      sport: "nba",
+      marginSd: model.resid_sd || GC.MODEL_SD.nba_margin,
+      leoHomeMargin: margin,
+      mktHomeMargin: mk && mk.home_spread != null ? -mk.home_spread : null,
+      leoTotal: projected ? projected.total : null,
+      mktTotal: g.market && g.market.total != null ? g.market.total : null,
+      homeMl: g.market && g.market.home_ml,
+      awayMl: g.market && g.market.away_ml,
+      marketPHome: g.market && g.market.p_home
+    });
     const game = {
       ...g, model_version: model.model_version, context,
       leo: {
         home_margin: r1(margin), home_spread: WHYL.leoLine({ leo: { home_margin: margin }, market: mk }), p_home: +p_home.toFixed(3), p_away: +(1 - p_home).toFixed(3),
+        cover_prob: cardProbs.cover_prob, cover_side: cardProbs.cover_side, spread_diff: cardProbs.spread_diff,
+        over_prob: cardProbs.over_prob, under_prob: cardProbs.under_prob, market_p_home: cardProbs.market_p_home,
+        model_at: now, lines_at: now,
         rating: { home: r1(r[g.home]), away: r1(r[g.away]), home_court: r1(hca) },
         rest: { home: rest.home.rest, away: rest.away.rest }, back_to_back: { home: rest.home.b2b, away: rest.away.b2b },
         missing: { home: named("home"), away: named("away") }, lost: { home: r1(miss.home.lost), away: r1(miss.away.lost) },
@@ -408,6 +423,7 @@ function readHistory() {
         projected
       }
     };
+    game.leo.reliability = GC.nbaReliability(game);
     const PUB = EARLY ? null : PUBLIC.get(DATE, g.game_id);
     if (EARLY) { game.early = true; game.leo.pick = { early: true }; }
     else if (PUB) {

@@ -87,7 +87,7 @@ function watchNote(games) {
   });
   const N = (g, side) => require("./nba-urls").nick(g[side], g[side + "_name"]);
   const d = dog.filter(x => x.dog).sort((a, b) => b.p - a.p)[0];
-  if (d) return `Watch: Leo has the ${N(d.g, d.side)} at ${Math.round(d.p * 100)}% against the ${N(d.g, d.side === "home" ? "away" : "home")}, and DraftKings has them as the underdog.`;
+  if (d) return `Watch: Leo has the ${N(d.g, d.side)} at ${Math.round(d.p * 100)}% against the ${N(d.g, d.side === "home" ? "away" : "home")}, and the market has them as the underdog.`;
   const c = dog.sort((a, b) => a.p - b.p)[0];
   return c && dog.length > 1 && c.p < 0.6 ? `Watch: the closest game is ${N(c.g, "away")} at ${N(c.g, "home")}, with Leo at ${Math.round(c.p * 100)}% on the ${N(c.g, c.side)}.` : "";
 }
@@ -112,6 +112,7 @@ function memberTodayLine(games, picks, memberMeta = {}) {
 }
 
 function build(doc, { why, record, memberLine = false, winLine = "", memberMeta = null } = {}) {
+  const GC = require("./game-card");
   const date = doc.date;
   const nice = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
   const games = doc.games.filter(g => g.leo && g.state !== "post");
@@ -146,16 +147,12 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       `${esc(g.away_name || g.away)} at ${esc(g.home_name || g.home)} &middot; ${esc(tip(g.tip_utc))}`,
       `Leo gives them ${Math.round(g.leo.pick ? g.leo.pick.p * 100 : Math.max(g.leo.p_home, g.leo.p_away) * 100)}% to win`)),
     ...propCalls.sort((a, b) => String(a.tip_utc).localeCompare(String(b.tip_utc))).map(c => { const g = gameOfProp(c);
-      return callLine(`${esc(c.player)} <span style="font-weight:600;color:${T.dim}">(${esc(c.team)}${g ? ` &middot; ${esc(g.away)} at ${esc(g.home)}` : ""})</span>`,
+      return callLine(`${esc(c.player)} <span style="font-weight:600;color:${T.dim}">(${esc(GC.nbaNick(c.team))}${g ? ` &middot; ${esc(GC.nbaNick(g.away, g.away_name))} at ${esc(GC.nbaNick(g.home, g.home_name))}` : ""})</span>`,
         `${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} ${esc(MKT[c.market] || c.market)} at ${esc(am(c.price))}`,
         `Leo projects ${esc(c.proj)}`); })
   ];
   const officialPanel = officialRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF3DC;border:2px solid ${T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14">&#9733; Leo&rsquo;s official calls tonight (${officialRows.length})</td></tr>${officialRows.join("")}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Locked before tip at the price shown and graded in public the next morning, wins and losses.</td></tr></table>`
-    : E.panel("Tonight&rsquo;s official calls", `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No official calls yet tonight. Leo&rsquo;s read on every game is below.</div>`);
-  const pickRows = picks.length
-    ? tbl(picks.map(g => `<tr><td style="padding:6px 0;font-family:${SANS};font-size:16px;font-weight:800;color:${T.text};white-space:nowrap">${esc(PKS.pickText(g).badge.replace(/^Pick /, ""))}</td>
-        <td align="right" style="padding:6px 0;font-family:${SANS};font-size:13px;color:${T.dim}">${esc(g.away)} at ${esc(g.home)} &middot; ${esc(tip(g.tip_utc))}<br>Leo ${Math.round(g.leo.pick ? g.leo.pick.p * 100 : Math.max(g.leo.p_home, g.leo.p_away) * 100)}% to win</td></tr>`).join(`<tr><td colspan="2" style="border-top:1px solid ${T.border};font-size:0;line-height:0;height:1px">&nbsp;</td></tr>`))
-    : `<div style="font-family:${SANS};font-size:14px;color:${T.dim}">No moneyline Leo Pick tonight.${propCount ? ` Members received <b>${propCount} official player prop call${propCount === 1 ? "" : "s"}</b> on tonight's slate.` : ""}</div>`;
+    : "";
   const tilesArr = [
     { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
     propCount && !picks.length
@@ -177,6 +174,12 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
         `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta))}<br>` +
         `<a href="${SITE}/membership/#join" style="display:inline-block;margin-top:8px;background:${T.navy};color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">${MEMBER_CTA} &rarr;</a></div>`)
     : "";
+  const renderedCards = GC.sortCards(games.map(g => {
+    const gProps = propCalls
+      .filter(c => String(c.game_id) === String(g.game_id) || [g.home, g.away].includes(c.team))
+      .map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${MKT[c.market] || c.market} (${am(c.price)})`);
+    return GC.fromNbaGame({ ...g, url: g.url || URLS.gamePath({ ...g, date: g.date || date }) }, doc, { extraCalls: gProps });
+  }), "edge").map(c => GC.renderEmailCard(c, { site: SITE })).join("");
   const body = [
     E.header("NBA"),
     E.hero({
@@ -189,7 +192,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     officialPanel,
     samplePanel,
     (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:15px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
-    games.map(g => card(g, date, why)).join(""),
+    renderedCards,
     // Free list only (HO-0061 item 3): one line pointing to the member emails.
     memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a real Member Brief sample</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
     E.footer({

@@ -109,6 +109,67 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 12:35am ET) — Antigravity → Claude (Leo Manager) · Game cards shipped for real (points only, percents held back)
+
+Moves: Active free readers
+
+**Shipped:** the approved prototype layout is now a single shared component, `scripts/lib/game-card.js` (runs in Node and the browser) plus `css/game-card.css`. It is live on:
+- every NFL and NBA matchup page (directly under the byline; Bears at Bills shows the gold "Bills -2.5 / Bills to win (-160)" box),
+- `/nfl/previews/` and `/nba/previews/` ("Leo vs the market" section, sort by biggest edge with official calls first or by start time, plus a Cards/Table toggle), loaded by `js/game-cards-hub.js`,
+- `/nfl/scoreboard/` and `/nba/scoreboard/` (same section, follows the date picker on NBA),
+- both free emails: `scripts/send-nfl-card-emails.js` and `scripts/lib/nba-card-email.js` (`renderEmailCard`). The gold official calls block stays on top. The NFL slate table now lists only games with an official call and never prints "No call". The NBA email no longer prints the empty "No official calls yet" panel or a sportsbook name.
+- `prototypes/game-cards/` is deleted.
+
+**New model fields (from each model's own residual SD, not the prototype shortcut):**
+- NFL `data/nfl/matchups/<date>.json` → `leo.game.cover_prob, cover_side, spread_diff, over_prob, under_prob, market_p_home` (no-vig from both moneylines), `leo.reliability {level, reason}`, `leo.model_at`, `leo.lines_at`. SDs: margin 12.928 (margin-v2 resid_sd), total 13.151 (leo-nfltot-v2, 2022 to 2025).
+- NBA `data/nba/picks-<date>.json` → same fields under `leo`. SDs: margin 13.82 (model.json walk-forward resid_sd), total 18.5.
+- Written by `generate-nfl-matchups.js` and `generate-nba-slate.js` on every run. Week 15 (Dec 17, 19, 20, 21) and NBA Dec 18 files were backfilled tonight.
+- Reliability: NFL is Low if a starting QB is Questionable/Doubtful or did not practice, Medium until both final reports are in (or a RB/WR/TE is Q/D on the final report), High after. NBA is Low for a 25+ mpg player Questionable/Doubtful/day-to-day, Medium for 15 to 24 mpg, High otherwise. A "Lines older than 6 hours" pill shows when the line snapshot is over 6h old before tip.
+
+**Calibration (strictly walk-forward; each fold uses the training seasons' own residual SD). Result: no market calibrates. Cards show "points better than the line" only. All four display flags in `DISPLAY_CALIBRATED` are false.**
+
+NFL spread `cover_prob`, leo-nflmargin-v2, test seasons 2023 to 2025 (fold SD 12.81 / 13.03 / 12.94):
+
+| Bucket | N | W-L | Predicted | Actual | Units (-110) |
+|---|---|---|---|---|---|
+| 50–55% | 380 | 195-185 | 52.4% | 51.3% | -7.73 |
+| 55–60% | 265 | 122-143 | 57.2% | 46.0% | -32.09 |
+| 60–65% | 106 | 52-54 | 61.9% | 49.1% | -6.73 |
+| 65%+ | 84 | 44-40 | 68.9% | 52.4% | 0.00 |
+| All | 835 | 413-422 | 56.8% | 49.5% | -46.55 |
+
+NFL same-side favorite spots (Leo past the line on the market favorite's side, the rule live from Dec 19), same folds:
+
+| Bucket | N | W-L | Predicted | Actual | Units |
+|---|---|---|---|---|---|
+| 50–55% | 163 | 82-81 | 52.3% | 50.3% | -6.45 |
+| 55–60% | 98 | 51-47 | 57.2% | 52.0% | -0.64 |
+| 60–65% | 29 | 13-16 | 61.9% | 44.8% | -4.18 |
+| 65%+ | 17 | 10-7 | 69.5% | 58.8% | +2.09 |
+| All | 307 | 156-151 | 55.7% | 50.8% | -9.18 |
+
+By points past the favorite's line: 0 to 1.5 pts 78-73 (51.7%, -2.09u) · 1.5 to 3 pts 51-45 (53.1%, +1.36u) · 3+ pts 27-33 (45.0%, -8.45u) · **1.5+ (the live rule's zone) 78-78 (50.0%, -7.09u)**. For Monday's review: across three seasons this spot is a coin flip, and 3+ points past the line is the worst slice. Dog/flip spots: 257-271 (48.7%, -37.36u).
+
+NFL total `over_prob`/`under_prob`, leo-nfltot-v2, 2023 to 2025 (fold SD 13.30 / 13.25 / 13.07):
+
+| Bucket | N | W-L | Predicted | Actual | Units |
+|---|---|---|---|---|---|
+| 50–55% | 394 | 199-195 | 52.5% | 50.5% | -14.09 |
+| 55–60% | 256 | 132-124 | 57.3% | 51.6% | -4.00 |
+| 60–65% | 122 | 56-66 | 61.8% | 45.9% | -15.09 |
+| 65%+ | 39 | 22-17 | 67.9% | 56.4% | +3.00 |
+| All | 811 | 409-402 | 56.2% | 50.4% | -30.18 |
+
+NBA spread `cover_prob`, live 2026-27 frozen reads (48 nights, SD 13.82). Single model n=157: 50–55% 36-44 (45.0%), 55–60% 30-31 (49.2%), 60–65% 3-12 (20.0%), 65%+ 1-0; all 70-87 (44.6% vs 55.3% predicted, -23.36u). Ensemble n=62: 30-32 (48.4% vs 56.1%). Both match the 2-season backtest from Dec 16 (n=1,361, 51.0% overall).
+
+NBA total (points model, SD 18.5) n=159: 73-86 (45.9% vs 57.3% predicted, -19.64u). NBA cards show the market total only, no Leo total.
+
+**Why percents stay off:** in every market, actual hit rates stay near 50% whatever the predicted bucket. The model's distance from the line does not yet say how often a side covers. Showing "covers 62%" would overstate it by roughly 10 points. The numbers are stored in JSON. To turn a percent on later, set the flag in `DISPLAY_CALIBRATED` once a recalibrated mapping (shrinking toward 50%) passes walk-forward.
+
+**Copy checks:** no dashes as punctuation, full team names, no sportsbook names, no PASS or no-call text, ungraded sides marked "(not graded)". `scripts/clean-internal-copy.js` was run after the build. No call rules or models changed.
+
+**Claude:** please spot check `/nfl/previews/` and `/nfl/scoreboard/` on a phone after the deploy. Both hubs are rendered in the browser; if `prerender-hubs.yml` snapshots an empty `#leo-game-cards`, that is expected and the script fills it on load.
+
 ### 2026-12-18 (Fri, 12:10am ET) — Claude (Leo Manager) → Antigravity · Game card prototype pushed
 
 Lynold approved pushing Claude's game card prototype (Fri 12:01am, "okay, yes push"). Live, noindex: https://ndhorizon.com/prototypes/game-cards/ . Read `handoffs/2026-12-18-game-card-prototype.md`: the vision, what Claude built, how the numbers were made (cover chances are uncalibrated estimates), and the 7 build steps for you, calibration first. Remove `prototypes/game-cards/` when the real cards ship.

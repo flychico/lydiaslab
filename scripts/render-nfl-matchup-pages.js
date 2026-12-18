@@ -1847,6 +1847,16 @@ function lineVsLeo(m){
 
 const nickLabel=(m,t)=>String(t||"").replace(new RegExp(`\\b(${m.away}|${m.home})\\b`,"g"),a=>TEAMS.nick(a));
 
+
+// Shared game card (handoffs/2026-12-18-game-card-prototype.md): one layout across pages, scoreboards, previews and emails.
+const GC=require("./lib/game-card");
+function sharedGameCard(m){
+  try{
+    const g=m.leo&&m.leo.game; if(!g) return "";
+    let C=null; try{ C = m.date>=CALLS.RULES.FROM ? CALLS.current(g.calls||CALLS.calls({...g,away:m.away,home:m.home,model_prob:g.prob}),g) : null; }catch(e){ C=g.calls||null; }
+    return `<div style="margin:14px 0">${GC.renderCard(GC.fromNflMatchup(m,{calls:C}),{showLink:false})}</div>`;
+  }catch(e){ console.log("  shared card skipped on "+m.game_id+": "+e.message); return ""; }
+}
 function page(m, opts = {}){
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(m.away, m.home);
@@ -1907,6 +1917,7 @@ ${require("./lib/ga").GA_HEAD}
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
+<link rel="stylesheet" href="/css/game-card.css">
 <style>
 .mh{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:6px 0 4px}
 .mh .t{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
@@ -2284,6 +2295,7 @@ ${staticNav("nfl")}
   <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${(() => { const sub = (SP && SP.h1_sub) ? SP.h1_sub : OCC ? `${OCC} Prediction, Odds & Props${qbSub ? ` · ${qbSub}` : ""}` : qbSub ? `Week ${v(m.week,"")} Prediction, Odds & Props · ${qbSub}` : ""; return sub ? `<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">${esc(sub)}</span>` : ""; })()}</h1>
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
+  ${sharedGameCard(m)}
   ${pickBox(m)}
   ${directAnswerBox(m)}
   ${topSignupBar(m)}
