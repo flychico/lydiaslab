@@ -29,7 +29,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
-<link rel="stylesheet" href="/css/game-card.css">
 <style>
 .pick-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
 .pick-card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); }
@@ -82,7 +81,6 @@ details.rules p{font-size:.9rem;line-height:1.55;margin:10px 0 0;color:var(--tex
   <div data-leo-cta="" data-filled="1"><p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p></div>
   <p class="td-link">NFL player props this week: <a href="/nfl/anytime-touchdowns/">Anytime Touchdowns</a> · <a href="/nfl/receiving-yards/">WR Receiving Yards</a>.</p>
 
-  <div id="leo-game-cards" data-sport="nfl" data-table="1"></div>
   <section class="kpis" id="kpis" aria-label="Slate summary"><article class="kpi"><div class="label">Games</div><div class="value">15</div><div class="sub">Week 15 · Sat, Dec 19 to Mon, Dec 21</div></article><article class="kpi"><div class="label">Moneyline calls</div><div class="value">1</div><div class="sub">above 60%, better than -230</div></article><article class="kpi"><div class="label">Spread calls</div><div class="value">2</div><div class="sub">Leo within 1 point of the line</div></article><article class="kpi"><div class="label">Totals</div><div class="value">Info</div><div class="sub">Leo’s total is shown, not called</div></article></section>
   <div id="note"></div>
   <div id="status" class="loading" style="display: none;">Loading Leo’s NFL reads…</div>
@@ -309,7 +307,5 @@ const by=(m,h,a)=>m==null?"—":Math.abs(m)<0.05?"pick'em":(m>0?h:a)+" by "+Math
   if(first&&window.NBA_SIGNUP){ first.insertAdjacentHTML("afterend",NBA_SIGNUP.box(NBA_SIGNUP.nflKind(),"grid-column:1/-1;")); if(typeof wireAllSignupForms==="function") wireAllSignupForms(el); }
 })();
 </script>
-<script src="/scripts/lib/game-card.js" defer></script>
-<script src="/js/game-cards-hub.js" defer></script>
 </body>
 </html>

@@ -30,7 +30,6 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
-<link rel="stylesheet" href="/css/game-card.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <style>
 .pick-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }
@@ -138,7 +137,6 @@ details.rules p{font-size:.9rem;line-height:1.55;margin:10px 0 0;color:var(--tex
   <div data-leo-cta="" data-filled="1"><p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p></div>
   <p class="night-link" id="night-link">Every game tonight on one page: <a href="/nba/predictions/2026-12-18/">NBA predictions for Friday, December 18</a> · <a href="/nba/tools/player-props/">All NBA player props</a>.</p>
 
-  <div id="leo-game-cards" data-sport="nba" data-table="1"></div>
   <section class="kpis" id="kpis" aria-label="Slate summary"><article class="kpi"><div class="label">Games</div><div class="value">12</div><div class="sub">Friday, December 18</div></article><article class="kpi" id="kpi-props"><div class="label">Official Prop Calls</div><div class="value">60</div><div class="sub">PTS/REB/AST · morning-locked</div></article><article class="kpi"><div class="label">Moneyline Picks</div><div class="value">0</div><div class="sub">Leo's moneyline picks</div></article><article class="kpi"><div class="label">ML Picks so far</div><div class="value">23-20</div><div class="sub">-7.67 units since Nov 2</div></article><article class="kpi"><div class="label">Injury report</div><div class="value">6:34 AM</div><div class="sub">as of, Eastern</div></article></section>
   <div id="note"><div class="notice">Official Prop Calls (60) are locked above on morning lines. Moneyline Leo Picks (Leo's moneyline picks) lock after the 5pm ET injury report.</div></div>
   <div id="status" class="loading" style="display: none;">Loading Leo’s NBA reads…</div>
@@ -493,7 +491,5 @@ let MODEL=null;
 })();
 
 </script>
-<script src="/scripts/lib/game-card.js" defer></script>
-<script src="/js/game-cards-hub.js" defer></script>
 </body>
 </html>
