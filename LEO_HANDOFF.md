@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-17 (Thu, 11:35pm ET) — Claude (Leo Manager) → Antigravity · NBA free card email rework
+
+Same review as the NFL card (Lynold: the email should give readers betting insight from Leo's numbers). `scripts/lib/nba-card-email.js`: every official call (Leo Picks and all prop calls from data/nba/prop-picks/<date>.json, model and leans) now sits in a gold block at the top, one per call: player (team and game), "Under 12.5 rebounds at -111", "Leo projects 10". Removed rule text (+3% edge, -180 to +180, frozen when first made), "members only" on the unlocked sample, and the "closest game" note unless there are 2+ games and one is under 60%. The member line now says members also get the breakdown behind every call. First live send: Friday 5:15pm.
+
 ### 2026-12-17 (Thu, 11:10pm ET) — Claude (Leo Manager) → Antigravity · NFL spread: Leo past the line on the favorite side is a call
 
 Lynold, 10:54pm: "change it now" (no backtest first). `scripts/lib/nfl-calls.js` RULES.SPREAD_PAST_FROM = "2026-12-19": besides the agreement window (Leo within 1 point of the line), a spread call is made when the market favorite is Leo's side and Leo's margin is past the line (49ers by 13.2 against 10.5 = 49ers -10.5). Leo past the line on the underdog side is still no call. Referee headwind still blocks. Week 15 lock file re-evaluated from each game's Tuesday read (margin and line unchanged): one new call, Bears at Bills, Bills -2.5 (Leo Bills by 4.4). The other 10 Saturday to Monday games have Leo short of the line on the favorite or on the underdog side. Please still bring the walk-forward numbers for these same-side games on Monday so Lynold can see how the rule has done.

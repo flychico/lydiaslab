@@ -473,7 +473,7 @@ function freePreviewSample(doc) {
   const spreadTxt = `Leo: ${N(L.p_home >= 0.5 ? pickGame.home : pickGame.away)} ${pct1(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(pickGame, LS)}), Line: ${mk.home_spread == null ? "none" : fav(pickGame, mk.home_spread)}`;
   const gProps = extras.propCalls.filter(c => String(c.game_id) === String(pickGame.game_id));
   const lockedNote = gProps.length
-    ? `${gProps.length} official player prop call${gProps.length === 1 ? "" : "s"} in this game (members only)`
+    ? `${gProps.length} official player prop call${gProps.length === 1 ? "" : "s"} in this game, listed above`
     : "";
   const html = `<div style="padding:2px 0">` +
     `<div style="font-family:${SANS};font-size:15px;font-weight:800;color:${T.text}"><a href="${href}" style="color:${T.navy};text-decoration:none">${esc(N(pickGame.away))} at ${esc(N(pickGame.home))}</a> <span style="font-weight:600;color:${T.dim};font-size:12px">&middot; ${esc(tip(pickGame.tip_utc))}</span></div>` +
