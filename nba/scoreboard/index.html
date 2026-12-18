@@ -157,7 +157,7 @@ function shiftDay(n) { const i = DAYS.findIndex(d => d.date === pick.value), k =
 function outList(g, side) {
   const m = (g.leo.missing || {})[side] || [];
   if (!m.length) return "";
-  return "<div><b>" + esc(g[side]) + ":</b> " + m.slice(0, 5).map(p => esc(p.name) + ' <span class="st">' + esc(p.status === "day-to-day" ? "day to day" : p.status) + "</span>").join(", ") + "</div>";
+  return "<div><b>" + esc(nbaNick(g[side + "_name"], g[side])) + ":</b> " + m.slice(0, 5).map(p => esc(p.name) + ' <span class="st">' + esc(p.status === "day-to-day" ? "day to day" : p.status) + "</span>").join(", ") + "</div>";
 }
 function teamRow(g, side) {
   const hp = Math.round(g.leo.p_home * 100), pPct = side === "home" ? hp : (100 - hp);
@@ -196,7 +196,10 @@ function card(g) {
   const W = window.NBA_WHY ? NBA_WHY.why(g, { lostCoef: MODEL && MODEL.coef && MODEL.coef.lost_d, leanPts: MODEL && MODEL.lean_edge_pts }) : null;
   const LS = (window.NBA_WHY && NBA_WHY.leoLine) ? NBA_WHY.leoLine(g) : L.home_spread, GS = (window.NBA_WHY && NBA_WHY.gapShown) ? NBA_WHY.gapShown(g) : (L.edge_pts == null ? null : Math.abs(L.edge_pts));
   // Spreads are written from the favorite's side ("ORL -4.5"), never as the underdog plus points.
-  const fav = v => v == null ? "—" : (window.NBA_WHY && NBA_WHY.favLine) ? NBA_WHY.favLine(g, v) : (v === 0 ? "Pick'em" : (v < 0 ? g.home : g.away) + " -" + Math.abs(v));
+  // Team names, not codes (Lynold, 2026-12-18).
+  const NM = c => c === g.home ? nbaNick(g.home_name, g.home) : c === g.away ? nbaNick(g.away_name, g.away) : c;
+  const nmText = t => String(t || "").replace(new RegExp("\\b(" + g.away + "|" + g.home + ")\\b", "g"), NM);
+  const fav = v => v == null ? "—" : (window.NBA_WHY && NBA_WHY.favLine) ? NBA_WHY.favLine(g, v, NM) : (v === 0 ? "Pick'em" : NM(v < 0 ? g.home : g.away) + " -" + Math.abs(v));
   const leoLine = fav(LS);
   const mkLine = fav(mk.home_spread);
   const PT = window.NBA_PICKS ? NBA_PICKS.pickText(g) : null, CB = window.NBA_PICKS && NBA_PICKS.callBox ? NBA_PICKS.callBox(g) : null;
@@ -218,7 +221,7 @@ function card(g) {
   const propBox = gProps.length ? '<div class="sb-props"><span class="sb-plab">Official Prop Call' + (gProps.length === 1 ? "" : "s") + '</span>' + gProps.map(c => {
     const lv = window.LeoLiveProps ? PROP_LIVE[LeoLiveProps.nbaKey(c)] : null;
     const badge = lv ? LeoLiveProps.nbaInlineBadge(c, lv) : "";
-    return '<div><b>' + esc(c.player) + '</b> (' + esc(c.team) + ') · <b>' + sideLab(c.side) + ' ' + esc(c.line) + ' ' + esc(mktLab(c.market)) + '</b> ' + esc(am(c.price)) + ' <span style="color:var(--text-dim)">(Leo ' + esc(c.proj) + ')</span>' + badge + '</div>';
+    return '<div><b>' + esc(c.player) + '</b> (' + esc(NM(c.team)) + ') · <b>' + sideLab(c.side) + ' ' + esc(c.line) + ' ' + esc(mktLab(c.market)) + '</b> ' + esc(am(c.price)) + ' <span style="color:var(--text-dim)">(Leo ' + esc(c.proj) + ')</span>' + badge + '</div>';
   }).join("") + '</div>' : "";
   const fadeBox = gFades.length ? '<div class="sb-props" style="margin-top:6px"><span class="sb-plab">Heavy-Juice Fade' + (gFades.length === 1 ? "" : "s") + '</span>' + gFades.map(c => {
     const lv = window.LeoLiveProps ? PROP_LIVE[LeoLiveProps.nbaKey(c)] : null;
@@ -272,9 +275,10 @@ function card(g) {
     '<div class="card-top"><div class="game-meta"><span class="game-time">' + tip(g.tip_utc) + '</span><span class="game-venue">' + esc(g.venue || "") + '</span></div>' +
     '<div class="card-top-badges">' + (PT && PT.ok ? '<span class="lean-badge">' + esc(PT.badge) + "</span> " : PT && PT.upset ? '<span class="lotto-badge">' + esc(PT.badge) + "</span> " : PT && PT.lotto ? '<span class="lotto-badge">' + esc(PT.badge) + "</span> " : "") + (gProps.length ? '<span class="prop-badge">' + gProps.length + ' Prop' + (gProps.length === 1 ? '' : 's') + '</span> ' : "") + (gFades.length ? '<span class="prop-badge">' + gFades.length + ' Fade' + (gFades.length === 1 ? '' : 's') + '</span> ' : "") + statusBadge(g, res) + "</div></div>" +
     '<div class="teams">' + teamRow(g, "away") + teamRow(g, "home") + "</div>" +
-    '<div class="prob-compare"><div class="prob-line"><span>Leo win chance</span><span>' + esc(g.away) + " " + ap + "% · " + esc(g.home) + " " + hp + '%</span></div><div class="prob-track"><div class="prob-away" style="width:' + (L.p_away * 100).toFixed(1) + '%"></div><div class="prob-home" style="width:' + (L.p_home * 100).toFixed(1) + '%"></div></div>' +
+    '<div class="prob-compare"><div class="prob-line"><span>Leo win chance</span><span>' + esc(NM(g.away)) + " " + ap + "% · " + esc(NM(g.home)) + " " + hp + '%</span></div><div class="prob-track"><div class="prob-away" style="width:' + (L.p_away * 100).toFixed(1) + '%"></div><div class="prob-home" style="width:' + (L.p_home * 100).toFixed(1) + '%"></div></div>' +
       // Ensemble beside Leo's number (Lynold, 2026-11-28). Leo (single) stays the main number.
-      (ehp != null ? '<div class="prob-line ens-line"><span>Ensemble</span><span>' + esc(g.away) + " " + (100 - ehp) + "% · " + esc(g.home) + " " + ehp + "%</span></div>" : "") + "</div>" +
+      // Market chance (price margin removed) beside Leo's, in place of the ensemble line (Lynold, 2026-12-18).
+      (mk.p_home != null ? '<div class="prob-line ens-line"><span>Market win chance</span><span>' + esc(NM(g.away)) + " " + Math.round((1 - mk.p_home) * 100) + "% · " + esc(NM(g.home)) + " " + Math.round(mk.p_home * 100) + "%</span></div>" : "") + "</div>" +
     (() => {
       const aMl = mk.away_ml != null && Number.isFinite(+mk.away_ml) ? +mk.away_ml : null;
       const hMl = mk.home_ml != null && Number.isFinite(+mk.home_ml) ? +mk.home_ml : null;
@@ -282,13 +286,13 @@ function card(g) {
       let mlH = "";
       if (aMl != null && hMl != null) {
         const hf = hMl < aMl;
-        mlH = '<span><span class="os-k">ML</span><b>' + esc(hf ? g.home : g.away) + " " + esc(am(hf ? hMl : aMl)) + '</b> &middot; <b>' + esc(hf ? g.away : g.home) + " " + esc(am(hf ? aMl : hMl)) + "</b></span>";
+        mlH = '<span><span class="os-k">ML</span><b>' + esc(NM(hf ? g.home : g.away)) + " " + esc(am(hf ? hMl : aMl)) + '</b> &middot; <b>' + esc(NM(hf ? g.away : g.home)) + " " + esc(am(hf ? aMl : hMl)) + "</b></span>";
       }
       return '<div class="odds-strip">' + (mk.home_spread != null ? '<span><span class="os-k">Spread</span><b>' + esc(mkLine) + "</b></span>" : "") + mlH + "</div>";
     })() +
     '<div class="market-grid">' +
       '<div class="market-box rating"><span class="market-label">Leo spread</span><span class="market-value">' + esc(leoLine) + '</span><span class="market-sub">Leo projected margin</span></div>' +
-      '<div class="market-box"><span class="market-label">The Line</span><span class="market-value">' + esc(mkLine) + '</span><span class="market-sub">' + (mk.p_home != null ? "Market " + esc(g.home) + " " + pct(mk.p_home) : "") + "</span></div>" +
+      '<div class="market-box"><span class="market-label">The Line</span><span class="market-value">' + esc(mkLine) + '</span><span class="market-sub">' + (mk.p_home != null ? "Market " + esc(NM(g.home)) + " " + pct(mk.p_home) : "") + "</span></div>" +
       (CB ? '<div class="market-box total"><span class="market-label">' + (CB.upset ? "Upset Options" : CB.lotto ? "Value Dog / Lotto" : "ML Call") + '</span><span class="market-value">' + esc(CB.value) + '</span><span class="market-sub" style="white-space:normal">' + esc(CB.sub) + "</span></div>" : "") +
     "</div>" +
     (() => {
@@ -303,8 +307,20 @@ function card(g) {
     })() + propBox + fadeBox + result +
     pickLine + moveLine +
     (PT && !PT.upset && !(ST && ST.result) ? '<div class="why-line pick">' + esc(PT.line) + "</div>" : "") +
-    (W && W.compare ? '<div class="why-line compare">' + esc(W.compare) + "</div>" : "") +
-    (W && W.summary ? '<div class="why-line">' + esc(W.summary) + (W.lean && W.lean.status === "none" && !(PT && (PT.ok || PT.lotto || PT.upset)) ? ' <span class="nolean">Not a call.</span>' : "") + "</div>" : "") +
+    (W && W.compare ? '<div class="why-line compare">' + esc(nmText(W.compare)) + "</div>" : "") +
+    // Reliability and update time (Lynold, 2026-12-18). The "Why ... Not a call" line is gone.
+    (() => {
+      if (res || stKey !== "pre") return "";
+      const miss = [].concat((L.missing || {}).home || [], (L.missing || {}).away || [])
+        .filter(p => /questionable|doubtful|day-to-day/.test(String(p.official_status || p.status || "")))
+        .sort((a, b) => (+b.mpg || 0) - (+a.mpg || 0));
+      const top = miss[0], mpg = top ? (+top.mpg || 0) : 0;
+      const lvl = mpg >= 25 ? "Low" : mpg >= 15 ? "Medium" : "High";
+      const why = lvl === "High" ? "no key player in doubt" : esc(top.name) + " " + esc(String(top.official_status || top.status).replace("day-to-day", "day to day"));
+      const col = lvl === "Low" ? "#A23B2A" : lvl === "Medium" ? "#9A6B00" : "#1F7A4D";
+      const ga = LAST_DOC && LAST_DOC.generated_at ? new Date(LAST_DOC.generated_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : "";
+      return '<div class="why-line" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center"><span style="font-weight:800;color:' + col + '">' + lvl + ' confidence</span><span>' + why + '</span>' + (ga ? '<span style="color:var(--text-dim);flex-basis:100%">Leo updated ' + ga + " ET</span>" : "") + "</div>";
+    })() +
     (() => {
       const rg = REFS_DOC && ((REFS_DOC.games && REFS_DOC.games[String(g.game_id)]) || (REFS_DOC.today && Array.isArray(REFS_DOC.today.games) && REFS_DOC.today.games.find(x => x.date === g.date && x.away === g.away && x.home === g.home)));
       if (!rg || !rg.crew_chief) return "";

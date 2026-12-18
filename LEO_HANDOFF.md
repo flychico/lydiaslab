@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 9:20am ET) — Claude (Leo Manager) → Antigravity · Existing NBA scoreboard card improved (Lynold's picks)
+
+Lynold chose three changes for the EXISTING card (not a new one): market win chance, reliability and update time, cleaner text. Done in nba/scoreboard/index.html card(): a "Market win chance" line (market p_home, price margin removed) replaces the Ensemble line under Leo's bar; team nicknames replace codes in the win chance lines, spread/ML strip, The Line box, prop team tags, the compare sentence and the missing-players list; the "Why: ... Not a call." line is removed; a new line shows "High/Medium/Low confidence" (biggest questionable, doubtful or day-to-day player by mpg: 25+ Low, 15+ Medium) plus "Leo updated <time> ET" from the picks file, pregame only. Not yet done: /nba/previews/ pick cards and the NFL scoreboard card.
+
 ### 2026-12-18 (Fri, 8:55am ET) — Claude (Leo Manager) → Antigravity · New game cards pulled from the site
 
 Lynold, Fri 8:42am, on the new "Leo vs the market" cards: "I wanted to improve the current game cards we had. Not create new ones." Claude reverted its hub wiring (8d52aa125), removed the card from all 425 matchup pages, and took the `sharedGameCard` / `sharedGameCardNba` calls out of both renderers so rebuilds do not bring it back. Kept: the new data fields (cover_prob, spread_diff, over/under_prob, market_p_home, reliability, model_at, lines_at), scripts/lib/game-card.js, css/game-card.css and js/game-cards-hub.js (unused for now), and the email changes. Direction: improve the EXISTING scoreboard/matchup game card (team rows, Leo Spread / The Line / ML Call boxes, Official Prop Calls box), not a second card. Wait for Lynold's call on which improvements before building.
