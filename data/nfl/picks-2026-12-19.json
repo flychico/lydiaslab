@@ -35,7 +35,7 @@
     },
     "pick": "SEA",
     "model_prob": 0.716,
-    "market_prob": 0.833,
+    "market_prob": 0.832,
     "edge": -0.117,
     "price": -650,
     "value_side": "PHI",
@@ -100,7 +100,7 @@
     "away_rating": 7.7,
     "home_rating": -5.5,
     "away_ml": -650,
-    "home_ml": 474,
+    "home_ml": 473,
     "referee": "Brad Allen",
     "ref_source": "footballzebras",
     "ref_lean": "away",
@@ -207,9 +207,9 @@
     },
     "pick": "BUF",
     "model_prob": 0.621,
-    "market_prob": 0.595,
-    "edge": 0.026,
-    "price": -163,
+    "market_prob": 0.591,
+    "edge": 0.03,
+    "price": -160,
     "value_side": "BUF",
     "value_side_differs": false,
     "exp_margin": 4.4,
@@ -220,7 +220,7 @@
     "home_out_beyond_qb": [],
     "away_out_beyond_qb": [],
     "model_weight": 1,
-    "raw_disagreement": 0.026,
+    "raw_disagreement": 0.03,
     "spread_line": 3,
     "total_line": 56.5,
     "h2h": {
@@ -265,14 +265,14 @@
     "away_exp_points": 22.9,
     "home_exp_points": 26.7,
     "spread_status": "pass",
-    "spread_side": null,
+    "spread_side": "BUF",
     "proj_spread": 4.4,
     "spread_edge": 1.4,
     "cover_prob": 0.543,
     "away_rating": 5.6,
     "home_rating": 7.6,
-    "away_ml": 137,
-    "home_ml": -163,
+    "away_ml": 135,
+    "home_ml": -160,
     "referee": "Carl Cheffers",
     "ref_source": "footballzebras",
     "ref_lean": "home",
@@ -305,16 +305,20 @@
         "call": "BUF",
         "team": "BUF",
         "prob": 0.621,
-        "price": -163,
+        "price": -160,
         "ref_alignment": "tailwind",
         "ref_boosted": false,
-        "label": "BUF -163"
+        "label": "BUF -160"
       },
       "spread": {
-        "call": null,
+        "call": "BUF",
         "gap": 1.9,
-        "pass": "No spread call from Tuesday's read: too far from the line",
-        "short": "too far from the line"
+        "line": "-2.5",
+        "lineValue": 2.5,
+        "locked": true,
+        "lockedAt": "2026-12-15T07:52:30.075Z",
+        "ref_alignment": "tailwind",
+        "label": "BUF -2.5"
       },
       "total": {
         "call": null,
@@ -325,7 +329,7 @@
         "pass": "Leo's total is shown for information, not called",
         "short": "information only"
       },
-      "count": 1
+      "count": 2
     },
     "ens_model": "leo-nfl-ens-v1",
     "elo_home_prob": 0.511,
@@ -336,11 +340,11 @@
     "ens_margin": 2.5,
     "ens_pick": "BUF",
     "ens_prob": 0.571,
-    "ens_price": -163,
-    "spread_lock_status": "none",
-    "spread_lock_side": "",
+    "ens_price": -160,
+    "spread_lock_status": "locked",
+    "spread_lock_side": "BUF",
     "spread_lock_line": 2.5,
-    "spread_lock_reason": "too far from the line",
+    "spread_lock_reason": "",
     "spread_lock_at": "2026-12-15T07:52:30.075Z"
   }
 ]
