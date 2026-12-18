@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-17 (Thu, 11:58pm ET) — Claude (Leo Manager) → Antigravity · Game card layout: Leo's line against the market
+
+Lynold asked for this after comparing nfl.rustybillsports.com/games. Full spec: `handoffs/2026-12-18-game-card-layout.md`. On every NFL and NBA game card (matchup page, scoreboard, previews, email): Leo's line, the market line, the difference by side, cover and over/under chances, win chance with the no-vig market's, an official call badge only when one exists, a reliability tag and model/line timestamps. Needs new fields `cover_prob`, `over_prob`, `under_prob` and the no-vig market win chance in the picks files, with a calibration table. Target: before Saturday's NFL games. Note: 49ers 31, Chargers 21 tonight; the Chargers covered +10.5 and the total went over.
+
 ### 2026-12-17 (Thu, 11:35pm ET) — Claude (Leo Manager) → Antigravity · NBA free card email rework
 
 Same review as the NFL card (Lynold: the email should give readers betting insight from Leo's numbers). `scripts/lib/nba-card-email.js`: every official call (Leo Picks and all prop calls from data/nba/prop-picks/<date>.json, model and leans) now sits in a gold block at the top, one per call: player (team and game), "Under 12.5 rebounds at -111", "Leo projects 10". Removed rule text (+3% edge, -180 to +180, frozen when first made), "members only" on the unlocked sample, and the "closest game" note unless there are 2+ games and one is under 60%. The member line now says members also get the breakdown behind every call. First live send: Friday 5:15pm.
