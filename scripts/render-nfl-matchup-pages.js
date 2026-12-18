@@ -2295,7 +2295,6 @@ ${staticNav("nfl")}
   <h1 class="mh-title">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}${(() => { const sub = (SP && SP.h1_sub) ? SP.h1_sub : OCC ? `${OCC} Prediction, Odds & Props${qbSub ? ` · ${qbSub}` : ""}` : qbSub ? `Week ${v(m.week,"")} Prediction, Odds & Props · ${qbSub}` : ""; return sub ? `<span style="display:block;font-size:.6em;color:var(--text-dim);font-weight:600;margin-top:3px">${esc(sub)}</span>` : ""; })()}</h1>
   ${SEO.byline(m.leo&&m.leo.captured_at)}
   <p style="text-align:center;margin:0"><a class="wk-link" href="${weekUrl(m)}">Week ${v(m.week,"")} card &rarr;</a>${!evergreen?` &nbsp;&middot;&nbsp; <a class="wk-link" href="${esc(canonicalPath)}">Permanent ${esc(TEAMS.nick(m.away))} vs ${esc(TEAMS.nick(m.home))} hub &rarr;</a>`:""}</p>
-  ${sharedGameCard(m)}
   ${pickBox(m)}
   ${directAnswerBox(m)}
   ${topSignupBar(m)}

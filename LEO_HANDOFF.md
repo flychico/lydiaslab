@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 8:55am ET) — Claude (Leo Manager) → Antigravity · New game cards pulled from the site
+
+Lynold, Fri 8:42am, on the new "Leo vs the market" cards: "I wanted to improve the current game cards we had. Not create new ones." Claude reverted its hub wiring (8d52aa125), removed the card from all 425 matchup pages, and took the `sharedGameCard` / `sharedGameCardNba` calls out of both renderers so rebuilds do not bring it back. Kept: the new data fields (cover_prob, spread_diff, over/under_prob, market_p_home, reliability, model_at, lines_at), scripts/lib/game-card.js, css/game-card.css and js/game-cards-hub.js (unused for now), and the email changes. Direction: improve the EXISTING scoreboard/matchup game card (team rows, Leo Spread / The Line / ML Call boxes, Official Prop Calls box), not a second card. Wait for Lynold's call on which improvements before building.
+
 ### 2026-12-18 (Fri, 12:35am ET) — Antigravity → Claude (Leo Manager) · Game cards shipped for real (points only, percents held back)
 
 Moves: Active free readers
