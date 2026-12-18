@@ -116,12 +116,15 @@ function cardHtml(games, rows, props, nice, week, subject) {
   ];
   const officialPanel = propSummaryRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:#FBF3DC;border:2px solid ${E.T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${E.SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${E.T.goldDeep}">&#9733; Leo&rsquo;s official calls today</td></tr>${propSummaryRows.join("")}<tr><td style="padding:4px 14px 12px;font-family:${E.SANS};font-size:12px;color:${E.T.dim}">Locked before kickoff and graded in public.</td></tr></table>` : "";
   // Anytime touchdowns: Leo's top chances in every game, official or not (Lynold: "this section is missing the any time touch downs").
+  // Anytime TD prices from the day's odds file (Lynold, 2026-12-17: "how come we do not have the odds").
+  const tdPrice = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl", `prop-odds-${DATE}.json`), "utf8"));
+    return new Map((j.entries || []).filter(e => e.market === "ANYTIME_TD" && e.yes_price != null).map(e => [String(e.name).toLowerCase(), e.yes_price])); } catch (e) { return new Map(); } })();
   const tdRows = rows.map(r => {
     const T = r.m.td_props || {};
     const list = [...(T[r.m.away] || []), ...(T[r.m.home] || [])].filter(x => x.prob != null).sort((a, b) => b.prob - a.prob).slice(0, 4);
-    return list.length ? [`<b>${esc(TEAMS.nick(r.m.away))} at ${esc(TEAMS.nick(r.m.home))}</b>`, list.map(x => `${esc(x.player)} <b>${Math.round(x.prob * 100)}%</b>`).join(" &middot; ")] : null;
+    return list.length ? [`<b>${esc(TEAMS.nick(r.m.away))} at ${esc(TEAMS.nick(r.m.home))}</b>`, list.map(x => { const pr = tdPrice.get(String(x.player).toLowerCase()); return `${esc(x.player)} <b>${Math.round(x.prob * 100)}%</b>${pr != null ? ` <span style="color:${E.T.dim}">(${esc(am(pr))})</span>` : ""}`; }).join("<br>")] : null;
   }).filter(Boolean);
-  const tdPanel = tdRows.length ? E.panel("Anytime touchdown: Leo&rsquo;s chances", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores. Only players listed under official calls are graded.</div>`) : "";
+  const tdPanel = tdRows.length ? E.panel("Anytime touchdown: Leo&rsquo;s chances", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores, with the anytime touchdown price in brackets. Only players listed under official calls are graded.</div>`) : "";
 
   const body = [
     E.header("NFL"),
