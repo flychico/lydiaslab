@@ -50,6 +50,9 @@ const RULES = {
   // the team his win chance favours). 1 point or more off the line is no call. Still made from Tuesday's read.
   SPREAD_AGREE_FROM: "2026-12-03",
   SPREAD_AGREE_MAX: 1.0,
+  // From the 2026-12-19 games (Lynold, 2026-12-17 10:54pm, "change it now", live without a backtest): Leo past the
+  // line on the market favorite's side is a spread call too (49ers by 13.2 against 10.5 = 49ers to cover).
+  SPREAD_PAST_FROM: "2026-12-19",
   // From Week 13 Sunday (2026-12-06; Lynold 2026-12-03): head referee tendency (rolling 4-season true-home ATS,
   // n >= 20, >=55% home lean / <=45% away lean, neutral on neutral sites; zero lines inside the model).
   // Walk-forward 2023-2026: vetoing headwinds + lowering ML bar to >56% on tailwinds lifted ML +5.08u -> +13.30u
@@ -141,7 +144,11 @@ function calls(g) {
     if (agree) {
       const aside = gap > 0 ? home : gap < 0 ? away : (g.pick || (margin >= 0 ? home : away));
       const spRef = refAlignment(g, aside);
-      if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX) out.spread = { call: null, gap: r1(gap), pass: `Leo ${r1(Math.abs(gap))} points off the line; spread calls need Leo within ${RULES.SPREAD_AGREE_MAX} point of it`, short: "too far from the line" };
+      const favSide = sLine > 0 ? home : sLine < 0 ? away : null;
+      const pastSameSide = String(g.date || "") >= RULES.SPREAD_PAST_FROM && favSide && aside === favSide && marginWinner === favSide;
+      if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX && pastSameSide && spRef !== "headwind")
+        out.spread = { call: aside, gap: r1(gap), line: teamLine(aside, home, sLine), ref_alignment: spRef, past_line: true, label: `${aside} ${teamLine(aside, home, sLine)}` };
+      else if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX) out.spread = { call: null, gap: r1(gap), pass: `Leo ${r1(Math.abs(gap))} points off the line; spread calls need Leo within ${RULES.SPREAD_AGREE_MAX} point of it`, short: "too far from the line" };
       else if (spRef === "headwind") out.spread = { call: null, gap: r1(gap), ref_alignment: "headwind", pass: `${aside} blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
       else out.spread = { call: aside, gap: r1(gap), line: teamLine(aside, home, sLine), ref_alignment: spRef, label: `${aside} ${teamLine(aside, home, sLine)}` };
     }
