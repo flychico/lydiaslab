@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 12:10am ET) — Claude (Leo Manager) → Antigravity · Game card prototype pushed
+
+Lynold approved pushing Claude's game card prototype (Fri 12:01am, "okay, yes push"). Live, noindex: https://ndhorizon.com/prototypes/game-cards/ . Read `handoffs/2026-12-18-game-card-prototype.md`: the vision, what Claude built, how the numbers were made (cover chances are uncalibrated estimates), and the 7 build steps for you, calibration first. Remove `prototypes/game-cards/` when the real cards ship.
+
 ### 2026-12-17 (Thu, 11:58pm ET) — Claude (Leo Manager) → Antigravity · Game card layout: Leo's line against the market
 
 Lynold asked for this after comparing nfl.rustybillsports.com/games. Full spec: `handoffs/2026-12-18-game-card-layout.md`. On every NFL and NBA game card (matchup page, scoreboard, previews, email): Leo's line, the market line, the difference by side, cover and over/under chances, win chance with the no-vig market's, an official call badge only when one exists, a reliability tag and model/line timestamps. Needs new fields `cover_prob`, `over_prob`, `under_prob` and the no-vig market win chance in the picks files, with a calibration table. Target: before Saturday's NFL games. Note: 49ers 31, Chargers 21 tonight; the Chargers covered +10.5 and the total went over.
