@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-18 (Friday) Weekly Coaching — Week of Dec 14–18, 2026
+- Regime chop: SPX 7,301.33 (+1.46%, week +3.33%), over the 7,250 drop 38.2% and its 30-day (7,278.54); 14-day (7,193.47) still under the 30-day, so no direction. Next ceiling 7,364–7,376 (50% of the Oct 6 → Nov 20 drop plus the 200-day). VIX 17.39.
+- Desk ideas: BA Jan 15 $150 P ended (traded $156.84, over its $154.20 out line; ≈ −$267 est., price pending). NVDA Jan 15 $120 P still price pending (≈ −$417 est.). XOM Jan 15 $150 P still running (close $154.31, 44 cents under its out line). New listing: XOM Jan 15 $150 P re-entry on a failed push into $154.75–155.85 (out over $156, target $145.30, R:R 4.4).
+- Week Dec 14–18 paper record: 1-2, ≈ −$644 (two estimates).
+- Docs changed: play-scorecard (BA moved to closed, Dec 18 header), desk-rules (BA post-mortem 4/8, Edge Registry, January review items), themes (Dec 18 evidence), watchlist (Friday review: no changes).
+- No live price feed for a third night (Webull sign-in refused); prices from published reports, option values estimated.
+- Market Desk page: https://ndhorizon.com/research/2026-12-18-weekly-coaching/
+
 ### 2026-12-17 (Thu) Daily Debrief — Thursday, December 17, 2026
 - Regime chop: SPX 7,196.60 (+3.19%) under its 200-day (about 7,375), VIX about 20.4. The close tied its 14-day (7,196.60), so the S&P 14/30 direction is none. Ceiling 7,219–7,250; Thursday's gap 6,994–7,055 below.
 - The live price feed was unavailable for a second night: option values are estimates.
