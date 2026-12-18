@@ -215,8 +215,8 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-05\|props | posted by hand | 2026-12-05 ~00:50 | https://x.com/Kid_lynold/status/2129091822542520797 | https://x.com/Kid_lynold/status/2129091888611287060 | posted before the auto-poster existed |
 
 ## Run notes
-- 2026-12-17 20:40 ET storyline poster: posted Mavericks at 76ers live board (6 official calls, 5 on track, 1 live), picked over Trail Blazers at Pacers (3 of 7 at watch); reply links /nba/matchups/76ers-vs-mavericks/ per the game plan.
 Newest on top, one short line per run that did something or hit a problem.
+- 2026-12-17 20:40 ET storyline poster: posted Mavericks at 76ers live board (6 official calls, 5 on track, 1 live), picked over Trail Blazers at Pacers (3 of 7 at watch); reply links /nba/matchups/76ers-vs-mavericks/ per the game plan.
 - 2026-12-17 20:09 ET: posted nothing; daily limit reached (13 posts logged today, newest nba|2026-12-17|board|hawks-vs-nuggets at 19:31). Engagement read for the 11 newest posts from their own pages; older rows keep their last numbers.
 - 2026-12-17 19:07 ET: posted nothing; too soon after the last post (nfl|2026-12-17|board|49ers-vs-chargers at 18:51, under 20 minutes). Engagement read for the 14 newest posts from their own pages (X's profile timeline no longer shows view counts); older rows keep their last numbers.
 - 2026-12-17 18:09 ET: posted nothing; nothing left for tonight on /x-live/. Every pregame card for today's games is already posted, no live or final item was eligible, and the one trend card left (Steelers at home) is tied to a game on a later date and was passed over. No skips and no final held. Engagement read for 50 posts within 72 hours; not read: 2133094161536721216.
