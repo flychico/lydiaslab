@@ -43,7 +43,7 @@ async function main() {
 
   const raw = await api('/events?limit=100');
   const all = Array.isArray(raw) ? raw : (raw.data || raw.events || []);
-  const events = all.filter((e) => e.type === 'probability' && !/ended|closed|completed|finished/i.test(String(e.status)) && sportOf(e.title));
+  const events = all.filter((e) => !/ended|closed|completed|finished/i.test(String(e.status)) && sportOf(e.title));
   if (!events.length) console.log(`No NFL or NBA challenge matched. Events seen: ${JSON.stringify(all.map((e) => [e.title, e.type, e.status])).slice(0, 800)}${Array.isArray(raw) ? '' : ' keys ' + Object.keys(raw)}`);
   const mine = await api('/predictions');
   const existing = new Map((Array.isArray(mine) ? mine : []).map((p) => [p.market_id, p]));
