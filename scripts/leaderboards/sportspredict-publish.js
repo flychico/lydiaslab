@@ -66,7 +66,7 @@ async function main() {
     const fresh = [];
     for (const m of matches) {
       const g = slates[sport].find((x) => norm(m.name).includes(norm(x.home)) && norm(m.name).includes(norm(x.away))
-        && Math.abs(new Date(m.closing_time) - x.start) <= 3 * 3600e3);
+        && Math.abs(new Date(m.closing_time) - x.start) <= 12 * 3600e3);
       if (!g) continue;
       const markets = list(await api(`/markets?lobby_id=${lobby.id}&match_id=${m.id}`));
       const winQs = markets.filter((mk) => /win the game/i.test(mk.question)).map((mk) => mk.question);
