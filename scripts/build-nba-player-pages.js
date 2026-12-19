@@ -139,7 +139,27 @@ function existingSlugs() {
   return set;
 }
 
-function selectStars(allPlayers, propsById) {
+// Lean records by type since Dec 16, and Leo's three focus types (Lynold, 2026-12-18 11:10pm).
+const FOCUS_TYPES = new Set(["reb|under", "ast|under", "pra|over"]);
+const MKT_WORD = { pts: "points", reb: "rebounds", ast: "assists", pra: "points + rebounds + assists" };
+function leanTypeRecords() {
+  const out = {};
+  const dir = path.join(DATA_DIR, "prop-picks");
+  if (!fs.existsSync(dir)) return out;
+  for (const f of fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f >= "2026-12-16")) {
+    const d = readJson(path.join(dir, f), { calls: [] });
+    for (const c of d.calls || []) {
+      if (c.source !== "lean" || !["W", "L"].includes(c.result)) continue;
+      const k = `${c.market}|${c.side}`;
+      const r = out[k] || (out[k] = { w: 0, l: 0 });
+      if (c.result === "W") r.w++; else r.l++;
+    }
+  }
+  return out;
+}
+const TYPE_REC = leanTypeRecords();
+
+function selectStars(allPlayers, propsById, mustInclude = new Set()) {
   const existing = existingSlugs();
   const scored = allPlayers
     .filter(p => p.gp >= 3 && p.name && p.team)
@@ -161,7 +181,8 @@ function selectStars(allPlayers, propsById) {
   const chosen = [];
   for (const p of scored) {
     if (!p.slug || seenSlugs.has(p.slug)) continue;
-    if (chosen.length < TARGET_COUNT || existing.has(p.slug)) {
+    // Every player with an official lean today gets a page too, so prop searches find it (Lynold, 2026-12-18).
+    if (chosen.length < TARGET_COUNT || existing.has(p.slug) || mustInclude.has(String(p.id))) {
       seenSlugs.add(p.slug);
       chosen.push(p);
     }
@@ -253,13 +274,18 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       </tr>`;
     }).filter(Boolean).join("");
 
-    const callBanner = officialCalls.length ? officialCalls.map(c => `
-      <div class="call-banner">
-        <strong>Active Official Leo Prop Call (${esc(todayDate)}):</strong>
-        ${esc(player.name)} <strong>${esc(String(c.side || "").toUpperCase())} ${c.line} ${esc(String(c.market || "").toUpperCase())}</strong>
-        at ${fmtAm(c.price)} (Leo projection: ${c.proj}, model win probability: ${Math.round((c.model_p || 0) * 100)}%).
-      </div>
-    `).join("") : "";
+    const callBanner = officialCalls.length ? officialCalls.map(c => {
+      const k = `${c.market}|${String(c.side || "").toLowerCase()}`;
+      const rec = TYPE_REC[k];
+      const typeWord = `${MKT_WORD[c.market] || c.market} ${String(c.side || "").toLowerCase()}s`;
+      const focus = FOCUS_TYPES.has(k);
+      return `
+      <div class="call-banner"${focus ? ' style="border-color:#C9A84C;background:#FBF3DC"' : ""}>
+        ${focus ? '<span style="display:inline-block;background:#1A2535;color:#C9A84C;font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px">LEO FOCUS</span>' : ""}<strong>Leo's official lean tonight:</strong>
+        ${esc(player.name)} <strong>${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${esc(MKT_WORD[c.market] || c.market)}</strong>
+        at ${fmtAm(c.price)}. Leo projects ${c.proj}.${rec ? ` Leo's ${esc(typeWord)} are ${rec.w}-${rec.l} since Dec 16.` : ""}
+      </div>`;
+    }).join("") : "";
 
     const ptsM = propEntry.markets.pts || {};
     const rebM = propEntry.markets.reb || {};
@@ -699,7 +725,7 @@ function main() {
     callsByPlayerId.get(k).push(c);
   }
 
-  const stars = selectStars(pl.players, propsById);
+  const stars = selectStars(pl.players, propsById, new Set(callsByPlayerId.keys()));
   const byTeam = new Map();
   for (const s of stars) {
     if (!byTeam.has(s.team)) byTeam.set(s.team, []);
