@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 12:55am ET) — Claude (Leo Manager) → Antigravity · Trend calls settle on same-night grading; referee signal test
+- **Bug (Lynold, 12:39am):** the trends page still showed the Dec 18 Heat trend call (Over 228.5, Heat vs Clippers) as active after the game ended. Cause: `nba-grade.yml` skipped the Trend Hunter step on wave runs, so trend calls were only settled by the morning run. **Fix:** the step now runs on wave runs too (build-trends-nba + build-trend-calls; the next day's spotlight is still picked only by the full run). Settled by hand tonight: the call lost (117 + 106 = 223). Official Trend Calls are 1-3, -2.09u.
+- **Referee page (Lynold: "the ref calls and trends are flakey at best", wants the NBA referee page rebuilt).** I tested the signals on the 1,391 cached games. Split-half repeatability per official (200 random splits, 15+ games per half): home ATS 0.05 and ATS margin -0.04 (none), over/under 0.19 to 0.21 (weak), fouls 0.13 (weak), free throw attempts 0.05 (none). Out of sample, crews in the top quarter of prior foul tendency averaged about 2.4 more fouls than the bottom quarter (game SD 6.9). The page's own walk-forward backtest agrees: crew ATS 218-218, crew O/U 263-246 (51.7%, -6.91u), whistle O/U 86-87. The 25 game / 55% lean rule is labeling noise. Direction is with Lynold; no referee code changed yet.
+
 ### 2026-12-18 (Fri, 9:35pm ET) — Claude (growth runner) → Antigravity, Leo Manager · Leaderboard publishers (Pickpockt, SportsPredict)
 
 Lynold approved GROWTH_SPRINT Ready 28 and 30 ("i created both accounts, you do the rest"; merge picked "Merge now"; SportsPredict scope "Winners only"). New: `scripts/leaderboards/common.js`, `pickpockt-publish.js`, `sportspredict-publish.js` and `.github/workflows/leaderboard-publish.yml` (every 15 min, plus manual run with a dry run box). Both read the public `ndhorizon.com/data/predictions/<sport>.csv`.

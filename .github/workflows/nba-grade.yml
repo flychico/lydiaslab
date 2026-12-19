@@ -189,11 +189,13 @@ jobs:
 
       # Nightly Trend Hunter & Official Trend Calls (Lynold, 2026-12-15): grade & lock next day's active trend call.
       - name: Nightly Trend Hunter & Official Trend Calls (NBA & NFL)
-        if: github.event.inputs.wave != 'true'
         continue-on-error: true
         run: |
+          # Wave runs (finished games graded the same night) settle pending trend calls too, so the trends
+          # page never shows a finished game as active (Lynold, 2026-12-19). The next day's spotlight is
+          # still picked only by the full morning run.
           node scripts/build-trends-nba.js || true
-          node scripts/build-daily-trends.js || true
+          if [ "${{ github.event.inputs.wave }}" != "true" ]; then node scripts/build-daily-trends.js || true; fi
           node scripts/build-trend-calls.js || true
 
       - name: Update pipeline health status
