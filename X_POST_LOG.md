@@ -233,6 +233,7 @@ Rules for writers of this doc: one row per key, newest on top. Status: posting (
 | nba\|2026-12-05\|props | posted by hand | 2026-12-05 ~00:50 | https://x.com/Kid_lynold/status/2129091822542520797 | https://x.com/Kid_lynold/status/2129091888611287060 | posted before the auto-poster existed |
 
 ## Run notes
+- 2026-12-18 21:38 ET: storyline posted nothing: a post went out 6 minutes earlier (21:32 hand post, Knicks at Wizards calls 3-1, https://x.com/Kid_lynold/status/2134114551595741261, no log row), inside the 15 minute gap. Storyline 1 of 4 today.
 - 2026-12-18 21:12 ET: posted nothing: 12 posts already logged for Dec 18 (limit 12). Engagement: views read for 11 of today's posts from their own pages; the Clippers at Heat card page did not load, so it keeps its last numbers.
 - 2026-12-18 20:40 ET: storyline posted nothing: the built-in browser on Lynold's computer did not answer (3 tries, "Could not verify the remote session"). Storyline 1 of 4 today so far.
 - 2026-12-18 20:25 ET: storyline posted nba|2026-12-18|storyline|thunder-hornets-board-live https://x.com/Kid_lynold/status/2134097609648128221 (Thunder at Hornets live board, 6 official calls, none settled; first reply sent). Storyline 1 of 4 today. It went out 12 minutes after Lynold's 20:12 hand post, which had no log row and was seen only after posting.
