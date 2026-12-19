@@ -143,9 +143,10 @@ async function injuries() {
       if (!mv.name || !mv.from || (mv.effective && mv.effective > DATE)) continue;
       const key = OFF_INJ.normName(mv.name);
       const detail = `Traded to the ${mv.to_name || mv.to}`;
-      const hit = list.find(r => OFF_INJ.normName(r.name) === key && r.team === mv.from);
-      if (hit) Object.assign(hit, { status: "out", official_status: "out", detail, short_comment: detail, traded: true });
-      else list.push({ id: "", name: mv.name, team: mv.from, status: "out", official_status: "out", detail, short_comment: detail, updated: mv.effective || "", traded: true });
+      // Every row for him (ESPN and the official report can both list him), not just the first.
+      const hits = list.filter(r => OFF_INJ.normName(r.name) === key && (r.team === mv.from || !r.team));
+      for (const hit of hits) Object.assign(hit, { team: mv.from, status: "out", official_status: "out", detail, short_comment: detail, traded: true });
+      if (!hits.length) list.push({ id: "", name: mv.name, team: mv.from, status: "out", official_status: "out", detail, short_comment: detail, updated: mv.effective || "", traded: true });
     }
   } catch (e) { /* no roster moves file */ }
   const byId = new Map(), byName = new Map();
