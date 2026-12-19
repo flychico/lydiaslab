@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 8:20pm ET) — Claude (Leo Manager) · Anthony Davis (out) call removed; tipped calls now drop Out players
+
+Lynold, 8:07pm: Anthony Davis did not play. He was listed Out at 5:51pm, before the 7pm Knicks at Wizards tip, but the 7:38pm rebuild could not release calls for games that had already tipped. scripts/build-nba-prop-picks.js now drops a tipped call when the latest injury snapshot lists the player Out and he logged no minutes. Davis Under 37.5 PRA removed (64 calls). Cross-check of all 64 calls against every Dec 18 injury snapshot: no other called player is listed with any status. DNPs that never appear on the report are still voided at grading (0 minutes = void).
+
 ### 2026-12-18 (Fri, 7:40pm ET) — Claude (Leo Manager) · Clippers at Heat updated for Wiggins
 
 Lynold, 7:30pm: "Update the Miami game and its props." Leo's read already counted Andrew Wiggins out (Heat 76.9%, market -406). His call was dropped; the game's slot went to the top-ranked lean at current lines: Giannis Antetokounmpo Over 46.5 points, rebounds and assists (-114, Leo 53.4), locked 7:38pm, added after the 6:30pm cutoff on Lynold's instruction (note field on the call). The other four published calls keep their published lines. Matchup pages and props feed rebuilt.

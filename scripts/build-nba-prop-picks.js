@@ -287,16 +287,22 @@ function build(date) {
   //   captured morning line/odds to preserve CLV, unless the player himself lands on
   //   the injury report before tip. On subsequent pre-tip runs we update close_line & clv.
   const locked = [];
-  const latestInjured = new Set();
+  const latestInjured = new Set(), latestOut = new Set();
   try {
     const lines = fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n").filter(l => l.trim());
     const last = lines.length ? JSON.parse(lines[lines.length - 1]) : null;
-    for (const x of ((last && last.injuries) || [])) if (CALLS.isInjuredStatus(x.status)) latestInjured.add(`${String(x.name).toLowerCase()}|${x.team}`);
+    for (const x of ((last && last.injuries) || [])) {
+      if (CALLS.isInjuredStatus(x.status)) latestInjured.add(`${String(x.name).toLowerCase()}|${x.team}`);
+      if (String(x.status).toLowerCase() === "out") latestOut.add(`${String(x.name).toLowerCase()}|${x.team}`);
+    }
   } catch (e) {}
   for (const c of (old.calls || [])) {
     const t = Date.parse(c.tip_utc);
     const tipped = Number.isFinite(t) && NOW >= t;
     if (tipped) {
+      // A player the injury report listed Out before tip never played: drop the call instead of carrying it
+      // (Lynold, 2026-12-18 8:07pm: Anthony Davis was out and still showed as a call).
+      if (latestOut.has(`${String(c.player).toLowerCase()}|${c.team}`) && !(c.actual_minutes > 0)) continue;
       locked.push(c);
       continue;
     }
