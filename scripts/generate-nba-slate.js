@@ -231,11 +231,16 @@ function readHistory() {
   const inj = await injuries();
   // A traded player's old-team row wins over his id row: ESPN files him under the new team by id
   // (Aaron Gordon showed as a Clippers day to day while Leo still counted him for Denver).
-  const statusOf = p => {
-    const t = inj.byName.get(p.name.toLowerCase() + "|" + p.team);
-    if (t && t.traded) return t;
-    return inj.byId.get(p.id) || t;
+  let MOVES = [];
+  try { MOVES = (JSON.parse(fs.readFileSync(path.join(DIR, "roster-moves.json"), "utf8")).moves || []).filter(mv => mv.name && mv.from && !(mv.effective && mv.effective > DATE)); } catch (e) {}
+  const tradedRow = p => {
+    const k = OFF_INJ.normName(p.name || "");
+    const mv = MOVES.find(m => m.from === p.team && OFF_INJ.normName(m.name) === k);
+    if (!mv) return null;
+    const detail = `Traded to the ${mv.to_name || mv.to}`;
+    return { id: p.id || "", name: p.name, team: p.team, status: "out", official_status: "out", detail, short_comment: detail, traded: true };
   };
+  const statusOf = p => tradedRow(p) || inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team);
 
   // Matchup context for the game pages: form, key players, the full injury list.
   const seasonPlayers = players.filter(p => p.date < DATE);
