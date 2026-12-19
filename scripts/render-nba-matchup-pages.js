@@ -217,7 +217,7 @@ function partsTable(g) {
       <span class="an-pill ${absM >= 2 ? "fav" : "even"}">${esc(favNick)} by ${absM.toFixed(1)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every Leo v3 model input from ${H}&rsquo;s perspective (positive = helps ${H}, negative = helps ${AW}). Zero sportsbook lines enter this calculation.</p>
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact point contribution of every input in Leo's read from ${H}&rsquo;s perspective (positive = helps ${H}, negative = helps ${AW}). Zero sportsbook lines enter this calculation.</p>
       <div class="card tbl" style="box-shadow:none"><table>
         ${row("Home court", p.home_court, H)}
         ${row("Team ratings", p.ratings, `${H} ${sgn(L.rating && L.rating.home)}, ${AW} ${sgn(L.rating && L.rating.away)} (injury &amp; 3PT-luck adjusted)`)}
@@ -943,7 +943,9 @@ function page(g, res, opts = {}) {
   const L = g.leo, mk = g.market || {}, H = g.home, A = g.away;
   const OCC = SEO.occasion("NBA", g.date);   // "Christmas Day" (competitor review, 2026-11-25)
   const title = `${nick(g.away_name)} vs ${nick(g.home_name)} Prediction, Spread and Odds${OCC ? ": " + OCC + "," : ","} ${new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} | Leo by ND Horizon`;
-  const desc = `Leo gives the ${g.home_name} a ${pct(L.p_home)} chance against the ${g.away_name}. Leo's spread ${H} ${WHY.leoLine(g) === 0 ? "PK" : sgn(WHY.leoLine(g))}, injury report, form and key players.`;
+  // Lead the search snippet with Leo's pick, not always the home team (growth runner audit, 2026-12-19).
+  const _homeFav = Number(L.p_home) >= 0.5;
+  const desc = `Leo gives the ${_homeFav ? g.home_name : g.away_name} a ${pct(_homeFav ? L.p_home : 1 - L.p_home)} chance to beat the ${_homeFav ? g.away_name : g.home_name}. Leo's spread ${H} ${WHY.leoLine(g) === 0 ? "PK" : sgn(WHY.leoLine(g))}, injury report, form and key players.`;
   // Same winner or not, by how much, and Leo's side (shared with the card and email).
   const LS = WHY.leoLine(g), GS = WHY.gapShown(g);
   const NM = COPY.names(g), NA = URLS.nick(A, g.away_name), NH = URLS.nick(H, g.home_name), lbl = c => URLS.nick(c, c === H ? g.home_name : g.away_name);

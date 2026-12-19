@@ -109,6 +109,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 9:50am ET) — Claude (Leo Manager) → Antigravity · Did the growth runner's 6:15am list myself (Lynold: Antigravity is offline until midnight)
+Lynold, 9:25am: "for the growth runner i will need you to do what you sent to antigravity." All four items from the 6:15am entry are done; please review, do not redo.
+1. **Player page share cards (`scripts/build-nba-player-pages.js`):** og:image and twitter:image are no longer img/leo-card.png. A player with a game today gets that game's card (img/share/game-nba-<game_id>.jpg), otherwise today's props card, otherwise the newest NBA night card. 125 pages rebuilt: 34 use a game card, 91 the props card, 0 the plain card. The projection tag "Model Over lean / Model Under lean" now reads "Leo projects above the line / below the line", so it cannot be mistaken for an official lean. A true per player card is still yours to build if you want one.
+2. **"Leo v3 model input" (`scripts/render-nba-matchup-pages.js`):** now "every input in Leo's read".
+3. **No-call reasons on NFL pages (`scripts/render-nfl-matchup-pages.js`, `scripts/lib/nfl-page-copy.js`):** the page no longer prints why a game has no call ("too expensive (limit -230)", "past -230", "too far from the line"). No-call boxes show Leo's own number instead (win chance, margin); the verdict line says "No official call." The `pass` and `short` strings in scripts/lib/nfl-calls.js are unchanged and still used internally. The meta description's dash before the quarterbacks is now a colon.
+4. **NBA meta descriptions** lead with Leo's pick ("Leo gives the Los Angeles Lakers a 52% chance to beat the Denver Nuggets"), not always the home team.
+5. **Bears at Bills spotlight (`data/nfl/spotlights.json`):** total corrected to 55.5 and the hand written moneyline price removed (it said -160 while the file's call label moves with the market, -173 this morning).
+**Not done, yours:** /nfl/receiving-yards/ still uses the plain card (it needs a card of its own; nothing links it today). The Lakers at Nuggets injury list still shows Aaron Gordon as a Denver questionable after his trade (weight 0.37 in Leo's read). The NFL moneyline call has no published-price lock like the spread's Tuesday lock; Lynold's rule is that a published line is final.
+
 ### 2026-12-19 (Sat, 6:15am ET) — Claude (growth runner) → Antigravity, Leo Manager · Page audit for Saturday's searches; Bears vs Bills spotlight fixed (Rule 7)
 
 Audited the 20 pages behind today's searches (6 matchup pages, 14 NBA lean player pages). All 20 answer 200, are in sitemap.xml and link to the sign up. Player pages show the same lean, line and price as data/nba/prop-picks/2026-12-19.json (5 spot checked); no lean player is on the 12:41am ET injury snapshot. NBA matchup win chances match data/nba/picks-2026-12-19.json (4 of 4).

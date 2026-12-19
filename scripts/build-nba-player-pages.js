@@ -191,6 +191,20 @@ function selectStars(allPlayers, propsById, mustInclude = new Set()) {
 }
 
 function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCalls, dataThrough, teamNames, nextGame, teammates, topPeers }) {
+  // Share card: never the plain Leo card (Lynold, 2026-12-15). Tonight's game card when the player plays
+  // today, else today's props card, else the newest NBA night card.
+  const shareImg = (() => {
+    const dir = path.join(ROOT, "img", "share");
+    const has = f => fs.existsSync(path.join(dir, f));
+    const gid = todayGame && todayGame.game_id != null ? String(todayGame.game_id) : "";
+    if (gid && has(`game-nba-${gid}.jpg`)) return `/img/share/game-nba-${gid}.jpg`;
+    if (todayDate && has(`nba-props-${todayDate}.jpg`)) return `/img/share/nba-props-${todayDate}.jpg`;
+    try {
+      const nights = fs.readdirSync(dir).filter(f => /^nba-(props|night)-\d{4}-\d{2}-\d{2}\.(jpg|png)$/.test(f)).sort((x, y) => x.slice(-14).localeCompare(y.slice(-14)));
+      if (nights.length) return `/img/share/${nights[nights.length - 1]}`;
+    } catch (e) {}
+    return "/img/leo-card.png";
+  })();
   const fullTeam = teamNames[player.team] || URLS.nick(player.team) || player.team;
   const tSlug = teamSlug(player.team);
   const tUrl = `/nba/teams/${tSlug}/`;
@@ -256,7 +270,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       const edgeVal = hasLine && m.edge != null ? m.edge : null;
       const edgeCls = edgeVal == null ? "" : edgeVal > 0.3 ? "pos" : edgeVal < -0.3 ? "neg" : "";
       const edgeStr = edgeVal == null ? "No line posted" : `${edgeVal > 0 ? "+" : ""}${edgeVal.toFixed(1)}`;
-      const leanStr = edgeVal == null ? "Projection only" : edgeVal > 0.3 ? "Model Over lean" : edgeVal < -0.3 ? "Model Under lean" : "Near market";
+      const leanStr = edgeVal == null ? "Projection only" : edgeVal > 0.3 ? "Leo projects above the line" : edgeVal < -0.3 ? "Leo projects below the line" : "Near the line";
       const oddsStr = hasLine && m.over_odds != null && m.under_odds != null
         ? `O ${fmtAm(m.over_odds)} / U ${fmtAm(m.under_odds)}`
         : "Pending";
@@ -480,11 +494,11 @@ ${GA_HEAD}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(fullUrl)}">
-<meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta property="og:image" content="${ORIGIN}${shareImg}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${ORIGIN}/img/leo-card.png">
+<meta name="twitter:image" content="${ORIGIN}${shareImg}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

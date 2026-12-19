@@ -366,9 +366,9 @@ function why(m) {
   const verdictBits = [];
   if (C) {
     if (C.ml && C.ml.call) verdictBits.push(`<b>Moneyline:</b> Official Call on ${esc(nickLabel(m, C.ml.label))}.`);
-    else if (C.ml) verdictBits.push(`<b>Moneyline:</b> No call (${esc(cleanRef(C.ml.pass || C.ml.short || "outside rules"))}).`);
+    else if (C.ml) verdictBits.push(`<b>Moneyline:</b> No official call.`);
     if (C.spread && C.spread.call) verdictBits.push(`<b>Spread:</b> Official Call on ${esc(nickLabel(m, C.spread.label))}.`);
-    else if (C.spread) verdictBits.push(`<b>Spread:</b> No call (${esc(cleanRef(C.spread.pass || C.spread.short || "outside rules"))}).`);
+    else if (C.spread) verdictBits.push(`<b>Spread:</b> No official call.`);
     if (g.proj_total != null) verdictBits.push(`<b>Total:</b> Leo ${g.proj_total}${m.total_line != null ? ` vs ${m.total_line} line` : ""} (information only).`);
   }
 

@@ -777,7 +777,7 @@ function leoSection(m){
       if(key==="total"){const l=+g.total_line,t=hs+as;r=t===l?"P":((t>l)===(c.call==="Over")?"W":"L");}
     }
     const tag=r==="W"?' <span class="ok">RIGHT</span>':r==="L"?' <span class="no">WRONG</span>':r==="P"?" PUSH":"";
-    return `<div class="box${c.call?" call":" pass"}"><span class="lbl">${label}</span><span class="val">${c.call?esc(c.label):"No call"}${tag}</span><span class="lbl2">${esc(c.call?ctx:c.pass)}</span></div>`;
+    return `<div class="box${c.call?" call":" pass"}"><span class="lbl">${label}</span><span class="val">${c.call?esc(c.label):"No call"}${tag}</span><span class="lbl2">${esc(c.call?ctx:"")}</span></div>`;
   };
   const callsHtml=C?`
   <div class="leo-grid calls">
@@ -1704,7 +1704,7 @@ function pickBox(m){
     const fav = m.referee && m.referee.lean === "home" ? "Ref favors Home" : m.referee && m.referee.lean === "away" ? "Ref favors Away" : "Ref favors other team";
     return t.replace(/blocked by referee headwind/ig, `blocked: ${fav} team`).replace(/\bref(eree)? headwind\b/ig, fav);
   };
-  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?(m.referee&&m.referee.lean==="home"?"Ref favors Home · unlocked":"Ref favors Away · unlocked"):"")):cleanRefTxt(c.short||c.pass||""),on:!!c.call,result:res(key,c)};
+  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?(m.referee&&m.referee.lean==="home"?"Ref favors Home · unlocked":"Ref favors Away · unlocked"):"")):"",on:!!c.call,result:res(key,c)};
   const tdChips=tdCalls.map(c=>({
     label:c.frozen?"Official TD Call":"Official TD Call (Early)",
     value:c.player,
@@ -1880,7 +1880,7 @@ function page(m, opts = {}){
   const desc=(SP&&SP.seo_desc)
     ? SP.seo_desc
     : G0&&G0.pick&&G0.prob!=null
-      ? `Leo gives the ${TEAMS.nick(G0.pick)} a ${pctSafe(G0.prob)} chance against the ${TEAMS.nick(G0.pick===m.home?m.away:m.home)} (${niceDate(m.date)})${qbSub?` — ${qbSub}`:""}. Projected total${G0.proj_total!=null?" "+G0.proj_total:""}, player props, anytime TD scorers and injury report, graded after the game.`
+      ? `Leo gives the ${TEAMS.nick(G0.pick)} a ${pctSafe(G0.prob)} chance against the ${TEAMS.nick(G0.pick===m.home?m.away:m.home)} (${niceDate(m.date)})${qbSub?`: ${qbSub}`:""}. Projected total${G0.proj_total!=null?" "+G0.proj_total:""}, player props, anytime TD scorers and injury report, graded after the game.`
       : `Leo's prediction for the ${TEAMS.full(m.away)} at the ${TEAMS.full(m.home)}, ${niceDate(m.date)}${qbSub?` (${qbSub})`:""}: win probability, projected total, player props, anytime touchdown scorers and injury report, graded after the game.`;
   const shareFile=m.game_id?`img/share/game-nfl-${m.game_id}.jpg`:"";
   const hasShare=shareFile&&fs.existsSync(path.join(ROOT,shareFile));
@@ -2469,8 +2469,8 @@ window.__leoShareMatchup = function(){
     const offCallSum = C ? ([C.ml && C.ml.call ? nickLabel(m, C.ml.label) : null, C.spread && C.spread.call ? nickLabel(m, C.spread.label) : null].filter(Boolean).join(", ") || null) : null;
     const ensH = g.models && g.models.ensemble && g.models.ensemble.home_prob != null ? g.models.ensemble.home_prob : null;
     const boxes = C ? [
-      { label: "Moneyline", value: C.ml && C.ml.call ? nickLabel(m, C.ml.label) : "No call", sub: C.ml && C.ml.call ? (pctSafe(g.prob) + " to win") : (C.ml && (C.ml.short || C.ml.pass) || "") },
-      { label: "Spread", value: C.spread && C.spread.call ? nickLabel(m, C.spread.label) : "No call", sub: C.spread && C.spread.call ? ("Leo " + (g.proj_spread > 0 ? m.home + " by " + n1(g.proj_spread) : m.away + " by " + n1(-g.proj_spread))) : (C.spread && (C.spread.short || C.spread.pass) || "") },
+      { label: "Moneyline", value: C.ml && C.ml.call ? nickLabel(m, C.ml.label) : "No call", sub: C.ml && C.ml.call ? (pctSafe(g.prob) + " to win") : ("Leo " + pctSafe(g.prob) + " to win") },
+      { label: "Spread", value: C.spread && C.spread.call ? nickLabel(m, C.spread.label) : "No call", sub: C.spread && C.spread.call ? ("Leo " + (g.proj_spread > 0 ? m.home + " by " + n1(g.proj_spread) : m.away + " by " + n1(-g.proj_spread))) : (g.proj_spread != null ? ("Leo " + (g.proj_spread > 0 ? m.home + " by " + n1(g.proj_spread) : m.away + " by " + n1(-g.proj_spread))) : "") },
       { label: "Leo Total", value: g.proj_total != null ? String(g.proj_total) : "n/a", sub: m.total_line != null && m.total_line !== "" ? ("Line " + m.total_line) : "Model total" }
     ] : [
       { label: "Spread", value: spread, sub: "" },
