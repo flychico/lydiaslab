@@ -301,7 +301,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">REB · STEP UP</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Cam Spencer Under 3.5 REB</h3>
       <div class="vl-sub">Grizzlies</div>
@@ -331,20 +331,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <span class="vl-mkt">PTS</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
-      <h3 class="vl-title">Isaiah Stewart Over 9.5 PTS</h3>
-      <div class="vl-sub">Grizzlies</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>11.2</b></div>
-        <div class="vl-num"><small>Line</small><b>9.5 (-118)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.7</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="isaiahstewart|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 11.2 PTS against a 9.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PTS</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
       <h3 class="vl-title">Jaylen Wells Over 8.5 PTS</h3>
       <div class="vl-sub">Grizzlies</div>
       <div class="vl-nums">
@@ -368,6 +354,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="jeramigrant|pts" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 13 PTS against a 10.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+      </div>
+      <h3 class="vl-title">Isaiah Stewart Over 9.5 PTS</h3>
+      <div class="vl-sub">Grizzlies</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>11.2</b></div>
+        <div class="vl-num"><small>Line</small><b>9.5 (-118)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.7</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="isaiahstewart|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 11.2 PTS against a 9.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -834,7 +834,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Cam Spencer","market":"reb","side":"under","line":3.5,"price":-144},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Cedric Coward","market":"ast","side":"over","line":3.5,"price":-133},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Isaiah Stewart","market":"pts","side":"over","line":9.5,"price":-118},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Jaylen Wells","market":"pts","side":"over","line":8.5,"price":-116},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Jerami Grant","market":"pts","side":"over","line":10.5,"price":-101}];
+  const leanCalls = [{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Cam Spencer","market":"reb","side":"under","line":3.5,"price":-144},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Cedric Coward","market":"ast","side":"over","line":3.5,"price":-133},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Jaylen Wells","market":"pts","side":"over","line":8.5,"price":-116},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Jerami Grant","market":"pts","side":"over","line":10.5,"price":-101},{"game_id":"401910140","tip_utc":"2026-12-19T01:00:00.000Z","player":"Isaiah Stewart","market":"pts","side":"over","line":9.5,"price":-118}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

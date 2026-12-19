@@ -300,6 +300,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
+        <span class="vl-mkt">REB · STEP UP</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title">Tristan da Silva Under 4.5 REB</h3>
+      <div class="vl-sub">Magic</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>3.8</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-158)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-0.7</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="tristandasilva|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Step up role with key teammate out; Leo 3.8 vs 4.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
@@ -354,20 +368,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="kevinporter|ast" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 4.5 AST against a 3.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">REB · STEP UP</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
-      <h3 class="vl-title">Tristan da Silva Under 4.5 REB</h3>
-      <div class="vl-sub">Magic</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>3.8</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-158)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-0.7</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="tristandasilva|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 3.8 vs 4.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -846,7 +846,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Desmond Bane","market":"pra","side":"under","line":29.5,"price":-123},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Goga Bitadze","market":"pts","side":"under","line":8.5,"price":-110},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Jalen Suggs","market":"pts","side":"under","line":14.5,"price":-121},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Kevin Porter Jr.","market":"ast","side":"over","line":3.5,"price":-113},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Tristan da Silva","market":"reb","side":"under","line":4.5,"price":-158}];
+  const leanCalls = [{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Tristan da Silva","market":"reb","side":"under","line":4.5,"price":-158},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Desmond Bane","market":"pra","side":"under","line":29.5,"price":-123},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Goga Bitadze","market":"pts","side":"under","line":8.5,"price":-110},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Jalen Suggs","market":"pts","side":"under","line":14.5,"price":-121},{"game_id":"401910121","tip_utc":"2026-12-17T00:00:00.000Z","player":"Kevin Porter Jr.","market":"ast","side":"over","line":3.5,"price":-113}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

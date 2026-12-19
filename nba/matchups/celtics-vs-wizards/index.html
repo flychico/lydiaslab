@@ -300,22 +300,8 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PTS · STEP UP</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
-      <h3 class="vl-title">Alex Sarr Over 7.5 PTS</h3>
-      <div class="vl-sub">Wizards</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>10.6</b></div>
-        <div class="vl-num"><small>Line</small><b>7.5 (-125)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+3.1</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="alexsarr|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 10.6 vs 7.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Anthony Davis Over 33.5 PRA</h3>
       <div class="vl-sub">Wizards</div>
@@ -340,6 +326,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="samhauser|pts" style="margin-top:8px"></div>
       <p class="vl-note">Step up role with key teammate out; Leo 8.3 vs 6.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+      </div>
+      <h3 class="vl-title">Alex Sarr Over 7.5 PTS</h3>
+      <div class="vl-sub">Wizards</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>10.6</b></div>
+        <div class="vl-num"><small>Line</small><b>7.5 (-125)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+3.1</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="alexsarr|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Step up role with key teammate out; Leo 10.6 vs 7.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -839,7 +839,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910117","tip_utc":"2026-12-17T00:00:00.000Z","player":"Alex Sarr","market":"pts","side":"over","line":7.5,"price":-125},{"game_id":"401910117","tip_utc":"2026-12-17T00:00:00.000Z","player":"Anthony Davis","market":"pra","side":"over","line":33.5,"price":-125},{"game_id":"401910117","tip_utc":"2026-12-17T00:00:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":6.5,"price":-119}];
+  const leanCalls = [{"game_id":"401910117","tip_utc":"2026-12-17T00:00:00.000Z","player":"Anthony Davis","market":"pra","side":"over","line":33.5,"price":-125},{"game_id":"401910117","tip_utc":"2026-12-17T00:00:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":6.5,"price":-119},{"game_id":"401910117","tip_utc":"2026-12-17T00:00:00.000Z","player":"Alex Sarr","market":"pts","side":"over","line":7.5,"price":-125}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

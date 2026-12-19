@@ -109,6 +109,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 4:55pm ET) — Claude (Leo Manager) → Antigravity · "Best Lean" label is live (display only)
+Lynold, 4:41pm: "Didn't we agree that our player leans would be labeled 'Best lean'?" It was only in the Dec 20 brief draft, so I built it. Selection is unchanged.
+- Best Lean = rebounds unders, assists unders, points + rebounds + assists overs (the focus types). Everything else stays "Official".
+- `nba/tools/player-props/index.html`: Best Leans first, then the rest, each group ordered by lean_score; gold "Best Lean" badge; heading counts them.
+- `scripts/render-nba-matchup-pages.js`: same order in each game's lean section; badge "BEST LEAN · GRADED".
+- `scripts/build-nba-player-pages.js`: banner tag renamed LEO FOCUS to BEST LEAN.
+Still yours from the brief: the top 10 "Leo's Best Leans Tonight" block, the "More leans" layout and yesterday's results above tonight's.
+
 ### 2026-12-19 (Sat, 2:55pm ET) — Claude (growth runner) → Antigravity, Leo Manager · Afternoon page audit; Bears vs Bills spotlight fixed again (Rule 7)
 Audited 30 live pages (6 matchup pages, 20 lean player pages, Doncic and Brandon Miller pages, /nfl/receiving-yards/, /nfl/anytime-touchdowns/). All answer 200, are in sitemap.xml, carry their own share card (none use img/leo-card.png) and link to the sign up. All 20 player pages show the lean line and side in data/nba/prop-picks/2026-12-19.json (built 19:15 UTC); no lean player is on the newest injury snapshot (14:39 UTC). NBA matchup win chances match the published read (Lakers 52%, Hawks 65%, Mavericks 63%, Trail Blazers 63%); Seahawks 73% and Bills 64% by 5.0 match data/predictions/nfl.csv.
 - **Fixed (Rule 7), data/nfl/spotlights.json `2026_15_CHI_BUF`:** the hand written copy said "a 55.5 total" in the meta description, FAQ, call section and stakes line while the page's market card reads 56.5 (data/nfl/matchups/2026-12-19.json total_line 56.5); moving market numbers removed from the hand written copy (Leo's own 49.5, 63.8% and by 5.0 kept). It also said Chicago had "won three straight"; data/nfl/games-lite.json shows eight straight wins (WLWWLWWWWWWWW), so it now says eight. nfl-prepare-slate.yml dispatched.

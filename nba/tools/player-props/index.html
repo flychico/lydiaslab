@@ -1963,7 +1963,12 @@ renderFooter();
     }
     if (offSel && !offGames.some(g => g.id === offSel)) offSel = offGames.length ? offGames[0].id : "";
     window.__ppOffGame = offSel;
-    const offShown = offSel ? offList.filter(c => String(c.game_id) === offSel) : offList;
+    // Best Leans (Lynold, 2026-12-18): rebounds unders, assists unders and points + rebounds + assists overs
+    // are labeled "Best Lean" and shown first; every call is ranked by lean_score. Selection is unchanged.
+    const isBest = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+    const rankSort = (a, b) => (isBest(b) - isBest(a)) || ((b.lean_score || 0) - (a.lean_score || 0));
+    const offShown = (offSel ? offList.filter(c => String(c.game_id) === offSel) : offList).slice().sort(rankSort);
+    const bestCount = offShown.filter(isBest).length;
     const selGame = offGames.find(g => g.id === offSel) || null;
     const tipTxt = ms => ms ? new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : "";
     let tabsEl = document.getElementById("top3-games");
@@ -1997,7 +2002,7 @@ renderFooter();
     const liveBarEl = document.getElementById("top3-live-bar");
     if (liveBarEl) liveBarEl.innerHTML = "";
     if (offShown.length) {
-      document.getElementById("top3-head").textContent = selGame ? `${selGame.away} at ${selGame.home}: ${offShown.length} Official Call${offShown.length === 1 ? "" : "s"}` : `${offList.length} Official Calls across ${offGames.length} games`;
+      document.getElementById("top3-head").textContent = selGame ? `${selGame.away} at ${selGame.home}: ${offShown.length} Official Call${offShown.length === 1 ? "" : "s"}` : `${offList.length} Official Calls across ${offGames.length} games${bestCount ? ` · ${bestCount} Best Lean${bestCount === 1 ? "" : "s"} first` : ""}`;
       document.getElementById("top3-chips").innerHTML = offShown.map(c => {
         const sideLabel = c.side === "over" ? "Over" : "Under";
         const dec = Odds.amToDec(c.price || -110);
@@ -2005,7 +2010,7 @@ renderFooter();
         const edgePct = c.edge != null ? `+${(c.edge * 100).toFixed(1)} pts` : "";
         const resTag = c.result === "W" ? ` · Won (+${Number(c.units || 0).toFixed(2)}u)` : c.result === "L" ? " · Lost (-1.00u)" : c.result === "P" ? " · Push (0.00u)" : c.result === "void" ? " · Void (DNP)" : "";
         return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}">
-          <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="pp-off-badge" style="margin-left:auto">Official</span></div>
+          <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span>${isBest(c) ? '<span class="pp-off-badge" style="margin-left:auto;background:#1A2535;color:#C9A84C;border-color:#C9A84C">Best Lean</span>' : '<span class="pp-off-badge" style="margin-left:auto">Official</span>'}</div>
           <div class="pp-chip-val">${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.market] || c.market.toUpperCase()} &middot; ${fmtOdd(c.price)}</div>
           <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} ${c.model_p != null ? `(${Math.round(c.model_p * 100)}%${edgePct ? ", " + edgePct : ""})` : `(gap ${c.gap > 0 ? "+" : ""}${fmt1(c.gap)})`} &middot; $50 pays $${pay50}${esc(resTag)}</div>
           <div class="lp-slot" data-lp-key="${esc(lpKey(c))}"></div>

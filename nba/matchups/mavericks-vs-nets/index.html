@@ -300,18 +300,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">AST</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-mkt">REB · STEP UP</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
-      <h3 class="vl-title">Danny Wolf Over 1.5 AST</h3>
+      <h3 class="vl-title">Noah Clowney Under 4.5 REB</h3>
       <div class="vl-sub">Nets</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>2.2</b></div>
-        <div class="vl-num"><small>Line</small><b>1.5 (-192)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+0.7</b></div>
+        <div class="vl-num"><small>Leo</small><b>3.9</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-163)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-0.6</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="dannywolf|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 2.2 AST against a 1.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="noahclowney|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Step up role with key teammate out; Leo 3.9 vs 4.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST · STEP UP</span>
@@ -342,18 +342,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="vl-note">Step up role with key teammate out; Leo 2.8 vs 2.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">REB · STEP UP</span>
+        <span class="vl-mkt">AST</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
-      <h3 class="vl-title">Noah Clowney Under 4.5 REB</h3>
+      <h3 class="vl-title">Danny Wolf Over 1.5 AST</h3>
       <div class="vl-sub">Nets</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>3.9</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-163)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-0.6</b></div>
+        <div class="vl-num"><small>Leo</small><b>2.2</b></div>
+        <div class="vl-num"><small>Line</small><b>1.5 (-192)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+0.7</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="noahclowney|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 3.9 vs 4.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="dannywolf|ast" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 2.2 AST against a 1.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -848,7 +848,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Danny Wolf","market":"ast","side":"over","line":1.5,"price":-192},{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Julius Randle","market":"ast","side":"over","line":3.5,"price":-161},{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Mikel Brown Jr.","market":"reb","side":"over","line":2.5,"price":-136},{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Noah Clowney","market":"reb","side":"under","line":4.5,"price":-163}];
+  const leanCalls = [{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Noah Clowney","market":"reb","side":"under","line":4.5,"price":-163},{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Julius Randle","market":"ast","side":"over","line":3.5,"price":-161},{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Mikel Brown Jr.","market":"reb","side":"over","line":2.5,"price":-136},{"game_id":"401910122","tip_utc":"2026-12-17T00:30:00.000Z","player":"Danny Wolf","market":"ast","side":"over","line":1.5,"price":-192}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -351,7 +351,11 @@ function officialLeanBundle(g, b) {
   if (!frozen.length) return b;
   const LBL = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
   const fmt = v => v == null ? null : (v > 0 ? "+" + v : String(v));
-  const items = frozen.map(c => ({
+  // Best Leans (Lynold, 2026-12-18): rebounds unders, assists unders and points + rebounds + assists overs are
+  // labeled "Best Lean" and shown first; the rest are ranked by lean_score. Selection is unchanged.
+  const isBest = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+  const ranked = frozen.slice().sort((a, b) => (isBest(b) - isBest(a)) || ((b.lean_score || 0) - (a.lean_score || 0)));
+  const items = ranked.map(c => ({ best: isBest(c),
     player: c.player, team: c.team, teamNick: URLS.nick(c.team), market: c.market, marketLabel: LBL[c.market] || String(c.market).toUpperCase(),
     side: c.side === "under" ? "Under" : "Over", leo: c.proj, line: c.line, gap: c.gap, odds: fmt(c.price), isStepUp: !!c.step_up,
     result: c.result || null, actual: c.actual,
@@ -597,7 +601,7 @@ function focusPropLeansSection(g, b) {
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
-        <span class="vl-badge">${OFF ? "OFFICIAL CALL · GRADED" : "LEAN · NOT GRADED"}</span>
+        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "BEST LEAN · GRADED" : "OFFICIAL CALL · GRADED") : "LEAN · NOT GRADED"}</span>
       </div>
       <h3 class="vl-title">${esc(title)}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>

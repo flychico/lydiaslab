@@ -301,7 +301,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Devin Vassell Under 3.5 AST</h3>
       <div class="vl-sub">Spurs</div>
@@ -314,8 +314,22 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="vl-note">Leo projects 2.6 AST against a 3.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
+        <span class="vl-mkt">PRA</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title">RJ Barrett Over 25.5 PRA</h3>
+      <div class="vl-sub">Raptors</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>28.6</b></div>
+        <div class="vl-num"><small>Line</small><b>25.5 (-112)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+3.1</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="rjbarrett|pra" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 28.6 PRA against a 25.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
         <span class="vl-mkt">REB</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Immanuel Quickley Under 4.5 REB</h3>
       <div class="vl-sub">Raptors</div>
@@ -354,20 +368,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="julianchampagnie|pra" style="margin-top:8px"></div>
       <p class="vl-note">Step up role with key teammate out; Leo 16.6 vs 17.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
-      <h3 class="vl-title">RJ Barrett Over 25.5 PRA</h3>
-      <div class="vl-sub">Raptors</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>28.6</b></div>
-        <div class="vl-num"><small>Line</small><b>25.5 (-112)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+3.1</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="rjbarrett|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 28.6 PRA against a 25.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -837,7 +837,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Devin Vassell","market":"ast","side":"under","line":3.5,"price":-158},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Immanuel Quickley","market":"reb","side":"under","line":4.5,"price":-165},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Jakob Poeltl","market":"ast","side":"over","line":1.5,"price":-161},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Julian Champagnie","market":"pra","side":"under","line":17.5,"price":-123},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"RJ Barrett","market":"pra","side":"over","line":25.5,"price":-112}];
+  const leanCalls = [{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Devin Vassell","market":"ast","side":"under","line":3.5,"price":-158},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"RJ Barrett","market":"pra","side":"over","line":25.5,"price":-112},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Immanuel Quickley","market":"reb","side":"under","line":4.5,"price":-165},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Jakob Poeltl","market":"ast","side":"over","line":1.5,"price":-161},{"game_id":"401910123","tip_utc":"2026-12-17T00:30:00.000Z","player":"Julian Champagnie","market":"pra","side":"under","line":17.5,"price":-123}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

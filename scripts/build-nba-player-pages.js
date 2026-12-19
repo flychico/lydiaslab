@@ -295,7 +295,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       const focus = FOCUS_TYPES.has(k);
       return `
       <div class="call-banner"${focus ? ' style="border-color:#C9A84C;background:#FBF3DC"' : ""}>
-        ${focus ? '<span style="display:inline-block;background:#1A2535;color:#C9A84C;font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px">LEO FOCUS</span>' : ""}<strong>Leo's official lean tonight:</strong>
+        ${focus ? '<span style="display:inline-block;background:#1A2535;color:#C9A84C;font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px">BEST LEAN</span>' : ""}<strong>Leo's official lean tonight:</strong>
         ${esc(player.name)} <strong>${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${esc(MKT_WORD[c.market] || c.market)}</strong>
         at ${fmtAm(c.price)}. Leo projects ${c.proj}.${rec ? ` Leo's ${esc(typeWord)} are ${rec.w}-${rec.l} since Dec 16.` : ""}
       </div>`;
