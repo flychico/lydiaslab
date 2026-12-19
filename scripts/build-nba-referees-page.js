@@ -407,7 +407,7 @@ function build() {
     const tcDoc = JSON.parse(fs.readFileSync(path.join(ROOT, "data/trends/calls/record.json"), "utf8"));
     for (const c of (tcDoc.calls || [])) {
       if (c.sport !== "nba") continue;
-      if (c.status === "pending" || c.game_date === todayDoc.date) {
+      if (c.status === "pending") { // a graded call is never shown as active (Lynold, 2026-12-19)
         trendCallByGid[String(c.gid)] = {
           market: c.market,
           team: c.team,
