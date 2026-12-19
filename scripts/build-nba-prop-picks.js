@@ -397,10 +397,22 @@ function build(date) {
   return doc;
 }
 
+// The public record is the matchup-page lean calls since Dec 16 only (Lynold, 2026-12-18 8:45pm:
+// "i only want us to show the match up page leans since dec 16"). Every call stays in the daily files and in
+// record-all.json for the team.
+const PUBLIC_RECORD_FROM = "2026-12-16";
 function record() {
+  const all = recordFor(CALLS.OFFICIAL_FROM, () => true, "record-all.json");
+  const pub = recordFor(PUBLIC_RECORD_FROM, c => c.source === "lean", "record.json");
+  pub.scope = "Official prop calls from Leo's matchup pages, since Dec 16";
+  fs.writeFileSync(path.join(OUT, "record.json"), JSON.stringify(pub, null, 1) + "\n");
+  console.log(`(all calls since ${CALLS.OFFICIAL_FROM}: ${all.won}-${all.lost}, ${all.units}u)`);
+  return pub;
+}
+function recordFor(FROM, keep, file) {
   fs.mkdirSync(OUT, { recursive: true });
   const R = {
-    since: CALLS.OFFICIAL_FROM,
+    since: FROM,
     built_at: new Date(NOW).toISOString(),
     rule: CALLS.RULE_SUMMARY,
     eligible_markets: CALLS.ELIGIBLE_MARKETS,
@@ -420,9 +432,9 @@ function record() {
     : [];
   for (const f of files) {
     const date = f.slice(0, 10);
-    if (date < CALLS.OFFICIAL_FROM) continue;
+    if (date < FROM) continue;
     const d = readJson(path.join(OUT, f));
-    const cs = (d && d.calls) || [];
+    const cs = ((d && d.calls) || []).filter(keep);
     if (!cs.length) continue;
     const day = { date, won: 0, lost: 0, push: 0, void: 0, units: 0, graded: cs.every(c => c.result), calls: cs };
     for (const c of cs) {
@@ -445,8 +457,8 @@ function record() {
     R.days.push(day);
   }
   R.roi = R.graded ? r1((R.units / R.graded) * 100) : null;
-  fs.writeFileSync(path.join(OUT, "record.json"), JSON.stringify(R, null, 1) + "\n");
-  console.log(`nba prop calls record: ${R.won}-${R.lost}${R.push ? `-${R.push}` : ""}${R.void ? `, ${R.void} void` : ""}, ${R.units >= 0 ? "+" : ""}${R.units.toFixed(2)}u (${R.graded} graded)`);
+  fs.writeFileSync(path.join(OUT, file), JSON.stringify(R, null, 1) + "\n");
+  console.log(`nba prop calls ${file}: ${R.won}-${R.lost}${R.push ? `-${R.push}` : ""}${R.void ? `, ${R.void} void` : ""}, ${R.units >= 0 ? "+" : ""}${R.units.toFixed(2)}u (${R.graded} graded)`);
   return R;
 }
 

@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 9:00pm ET) — Claude (Leo Manager) → Antigravity · Public prop record is now matchup-page leans since Dec 16
+
+Lynold, 8:45pm: "i only want us to show the match up page leans since dec 16." data/nba/prop-picks/record.json now counts only source "lean" calls from 2026-12-16 (44-32, +0.06u, 76 graded); the full record of every call since Nov 30 (78-70, -8.41u) moved to record-all.json for the team. Everything that reads record.json (scoreboard tile, player props page, previews, results page, social and recap scripts, props feed) shows the leans record. Hardcoded "since Nov 30" labels on /nba/tools/player-props/ and in scripts/lib/nba-results-view.js changed to Dec 16. Daily call files are unchanged. Open question for Lynold: the model's own prop calls are still posted and graded as official calls each night but are no longer in the public record.
+
 ### 2026-12-18 (Fri, 8:20pm ET) — Claude (Leo Manager) · Anthony Davis (out) call removed; tipped calls now drop Out players
 
 Lynold, 8:07pm: Anthony Davis did not play. He was listed Out at 5:51pm, before the 7pm Knicks at Wizards tip, but the 7:38pm rebuild could not release calls for games that had already tipped. scripts/build-nba-prop-picks.js now drops a tipped call when the latest injury snapshot lists the player Out and he logged no minutes. Davis Under 37.5 PRA removed (64 calls). Cross-check of all 64 calls against every Dec 18 injury snapshot: no other called player is listed with any status. DNPs that never appear on the report are still voided at grading (0 minutes = void).
