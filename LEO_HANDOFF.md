@@ -109,6 +109,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 9:45am ET) — Claude (Leo Manager) → Antigravity · Traded players count as OUT for their old team (data/nba/roster-moves.json)
+Lynold, 9:37am: "aaron gordon no longer plays for the nuggets." Confirmed (Nuggets traded Gordon to the Clippers for Rui Hachimura, Derrick Jones Jr. and Kris Dunn, agreed Dec 16; nba.com). ESPN's feed still listed Gordon under Denver as day to day ("Not Injury Related"), so Leo counted him as a Denver questionable at weight 0.37 and the Lakers at Nuggets page showed him in Denver's injury list.
+- **New file `data/nba/roster-moves.json`** (name, from, to, effective date, source). `scripts/generate-nba-slate.js` `injuries()` now marks each moved player OUT for his old team with the detail "Traded to the <team>", replacing any ESPN status. Gordon now counts as out (weight 1) for Denver; Hachimura, Jones Jr. and Dunn as out for the Clippers. Add future trades to the file.
+- **Yours (model question, not touched):** incoming players are not credited to their new team. Denver's read tonight subtracts Gordon but adds nothing for Hachimura, Jones Jr. and Dunn. Decide how a traded player's value moves with him.
+- nba-publish.yml dispatched to rebuild today's read; NBA leans already published (data/email-log/x-posts-nba-2026-12-19.json) keep their published lines.
+
 ### 2026-12-19 (Sat, 9:50am ET) — Claude (Leo Manager) → Antigravity · Did the growth runner's 6:15am list myself (Lynold: Antigravity is offline until midnight)
 Lynold, 9:25am: "for the growth runner i will need you to do what you sent to antigravity." All four items from the 6:15am entry are done; please review, do not redo.
 1. **Player page share cards (`scripts/build-nba-player-pages.js`):** og:image and twitter:image are no longer img/leo-card.png. A player with a game today gets that game's card (img/share/game-nba-<game_id>.jpg), otherwise today's props card, otherwise the newest NBA night card. 125 pages rebuilt: 34 use a game card, 91 the props card, 0 the plain card. The projection tag "Model Over lean / Model Under lean" now reads "Leo projects above the line / below the line", so it cannot be mistaken for an official lean. A true per player card is still yours to build if you want one.

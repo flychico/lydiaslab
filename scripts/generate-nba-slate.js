@@ -135,6 +135,19 @@ async function injuries() {
     const ref = OFF_INJ.refineFromEspnComment(r.status, r.short_comment);
     return ref.official_status === "available" ? null : { ...r, status: ref.status, official_status: ref.official_status };
   }).filter(Boolean);
+  // Roster moves (data/nba/roster-moves.json): a traded player is OUT for his old team, never "questionable"
+  // (Lynold, 2026-12-19, Aaron Gordon). Overrides whatever ESPN still lists under the old team.
+  try {
+    const RM = JSON.parse(fs.readFileSync(path.join(DIR, "roster-moves.json"), "utf8"));
+    for (const mv of RM.moves || []) {
+      if (!mv.name || !mv.from || (mv.effective && mv.effective > DATE)) continue;
+      const key = OFF_INJ.normName(mv.name);
+      const detail = `Traded to the ${mv.to_name || mv.to}`;
+      const hit = list.find(r => OFF_INJ.normName(r.name) === key && r.team === mv.from);
+      if (hit) Object.assign(hit, { status: "out", official_status: "out", detail, short_comment: detail, traded: true });
+      else list.push({ id: "", name: mv.name, team: mv.from, status: "out", official_status: "out", detail, short_comment: detail, updated: mv.effective || "", traded: true });
+    }
+  } catch (e) { /* no roster moves file */ }
   const byId = new Map(), byName = new Map();
   for (const row of list) {
     if (row.id) byId.set(row.id, row);
