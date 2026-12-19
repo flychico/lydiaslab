@@ -28,6 +28,7 @@ async function api(path, opts = {}) {
   return body;
 }
 
+const list = (x) => (Array.isArray(x) ? x : (x && (x.data || x.items || x.results || x.matches || x.markets || x.lobbies || x.predictions)) || []);
 const sportOf = (title) => (/\bnfl\b/i.test(title) ? 'nfl' : /\bnba\b/i.test(title) ? 'nba' : null);
 const clamp = (p) => Math.min(99, Math.max(1, Math.round(p * 100)));
 
@@ -45,26 +46,31 @@ async function main() {
   const all = Array.isArray(raw) ? raw : (raw.data || raw.events || []);
   const events = all.filter((e) => !/ended|closed|completed|finished/i.test(String(e.status)) && sportOf(e.title));
   if (!events.length) console.log(`No NFL or NBA challenge matched. Events seen: ${JSON.stringify(all.map((e) => [e.title, e.type, e.status])).slice(0, 800)}${Array.isArray(raw) ? '' : ' keys ' + Object.keys(raw)}`);
-  const mine = await api('/predictions');
+  const mine = list(await api('/predictions'));
   const existing = new Map((Array.isArray(mine) ? mine : []).map((p) => [p.market_id, p]));
 
   console.log(`Key works: ${events.length} active challenge(s): ${events.map((e) => e.title).join(', ')}; ${existing.size} answer(s) on record`);
   for (const ev of events) {
     const sport = sportOf(ev.title);
     if (!slates[sport].length) continue;
-    const lobby = (await api(`/lobbies?event_id=${ev.id}`))[0];
+    const lobbies = list(await api(`/lobbies?event_id=${ev.id}`));
+    const lobby = lobbies[0];
+    console.log(`Lobbies: ${lobbies.length}${lobby ? `, joined ${lobby.joined}` : ''}`);
     if (!lobby) continue;
     if (!lobby.joined) {
       if (DRY) { console.log(`Would join lobby ${lobby.name}`); continue; }
       await api(`/lobbies/${lobby.id}/join`, { method: 'POST', allow409: true });
     }
-    const matches = await api(`/matches?event_id=${ev.id}&lobby_id=${lobby.id}`);
+    const matches = list(await api(`/matches?event_id=${ev.id}&lobby_id=${lobby.id}`));
+    console.log(`Matches open: ${matches.length}; ${matches.slice(0, 3).map((m) => `${m.name} @ ${m.closing_time}`).join(' | ')}`);
     const fresh = [];
     for (const m of matches) {
       const g = slates[sport].find((x) => norm(m.name).includes(norm(x.home)) && norm(m.name).includes(norm(x.away))
         && Math.abs(new Date(m.closing_time) - x.start) <= 3 * 3600e3);
       if (!g) continue;
-      const markets = await api(`/markets?lobby_id=${lobby.id}&match_id=${m.id}`);
+      const markets = list(await api(`/markets?lobby_id=${lobby.id}&match_id=${m.id}`));
+      const winQs = markets.filter((mk) => /win the game/i.test(mk.question)).map((mk) => mk.question);
+      console.log(`${m.name}: ${markets.length} markets, winner questions: ${JSON.stringify(winQs)}`);
       for (const mk of markets) {
         const hit = /^Will (.+) win the game\?$/i.exec(String(mk.question).trim());
         if (!hit) continue;
