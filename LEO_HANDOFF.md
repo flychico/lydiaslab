@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 11:10pm ET) — Claude (Leo Manager) → Antigravity · Model prop calls retired; leans only
+
+Lynold, 10:57pm: "let's drop those. remove those calls from the grading. I only want us to be focusing on the leans." The model's own NBA prop calls (CALLS.selectSlate, UNDERs only, up to 5 a night) are no longer made: scripts/build-nba-prop-picks.js skips them and drops any locked ones from MODEL_CALLS_OFF_FROM = 2026-12-16. They were removed from the Dec 16, 17 and 18 call files (5, 4 and 5 calls; kept for the team in data/nba/prop-picks/retired-model-calls-2026-12-16_18.json). Official NBA prop calls are now only the matchup-page leans (best 5 per game, -165 cap, no overs on injured players). Public record 78-57, +1.75u since Dec 16. Files before Dec 16 are untouched. Please do not re-enable the model's prop calls; any prop model work should feed the leans.
+
 ### 2026-12-18 (Fri, 9:00pm ET) — Claude (Leo Manager) → Antigravity · Public prop record is now matchup-page leans since Dec 16
 
 Lynold, 8:45pm: "i only want us to show the match up page leans since dec 16." data/nba/prop-picks/record.json now counts only source "lean" calls from 2026-12-16 (44-32, +0.06u, 76 graded); the full record of every call since Nov 30 (78-70, -8.41u) moved to record-all.json for the team. Everything that reads record.json (scoreboard tile, player props page, previews, results page, social and recap scripts, props feed) shows the leans record. Hardcoded "since Nov 30" labels on /nba/tools/player-props/ and in scripts/lib/nba-results-view.js changed to Dec 16. Daily call files are unchanged. Open question for Lynold: the model's own prop calls are still posted and graded as official calls each night but are no longer in the public record.

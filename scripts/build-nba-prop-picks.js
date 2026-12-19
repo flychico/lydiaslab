@@ -334,7 +334,11 @@ function build(date) {
   const remainingSlots = Math.max(0, dailyCap - locked.filter(c => c.source !== "lean").length);
 
   let fresh = [];
-  if (remainingSlots > 0 && players.length) {
+  // The model's own prop calls are retired from Dec 16 on (Lynold, 2026-12-18 10:57pm: "let's drop those. remove those
+  // calls from the grading. I only want us to be focusing on the leans."). Only the matchup-page lean calls are made.
+  const MODEL_CALLS_OFF = date >= MODEL_CALLS_OFF_FROM;
+  if (MODEL_CALLS_OFF) for (let i = locked.length - 1; i >= 0; i--) if (locked[i].source !== "lean") locked.splice(i, 1);
+  if (!MODEL_CALLS_OFF && remainingSlots > 0 && players.length) {
     const preTipPlayers = players.filter(p => {
       if (lockedPlayers.has(String(p.id))) return false;
       const t = Date.parse(p.tip_utc);
@@ -401,6 +405,7 @@ function build(date) {
 // "i only want us to show the match up page leans since dec 16"). Every call stays in the daily files and in
 // record-all.json for the team.
 const PUBLIC_RECORD_FROM = "2026-12-16";
+const MODEL_CALLS_OFF_FROM = "2026-12-16";
 function record() {
   const all = recordFor(CALLS.OFFICIAL_FROM, () => true, "record-all.json");
   const pub = recordFor(PUBLIC_RECORD_FROM, c => c.source === "lean", "record.json");
