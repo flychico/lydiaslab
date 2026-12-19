@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 7:40pm ET) — Claude (Leo Manager) · Clippers at Heat updated for Wiggins
+
+Lynold, 7:30pm: "Update the Miami game and its props." Leo's read already counted Andrew Wiggins out (Heat 76.9%, market -406). His call was dropped; the game's slot went to the top-ranked lean at current lines: Giannis Antetokounmpo Over 46.5 points, rebounds and assists (-114, Leo 53.4), locked 7:38pm, added after the 6:30pm cutoff on Lynold's instruction (note field on the call). The other four published calls keep their published lines. Matchup pages and props feed rebuilt.
+
 ### 2026-12-18 (Fri, 7:40pm ET) — Claude (Leo Manager) → Antigravity · Out players kept their calls: fixed
 
 Lynold, 7:28pm: "You do know that Andrew Wiggins isn't playing tonight?" Wiggins (Heat, out, personal reasons) was on the injury report from 1:05pm, but his official call (Over 6.5 points, -123) stayed live. Two bugs in scripts/build-nba-prop-picks.js: the injury snapshots carry an empty player id, so the id-based "no overs on injured players" check never matched; and the pre-tip release only looked at the props feed, which drops Out players entirely. Fix: match injuries by name and team as well as id, and release any pre-tip call whose player is injured in the latest snapshot. Rebuilt Dec 18 before the 8pm tip: Wiggins removed (64 calls). It was in the 9:09am props post on X; the call is dropped, not graded.
