@@ -241,6 +241,7 @@ function readHistory() {
     return { id: p.id || "", name: p.name, team: p.team, status: "out", official_status: "out", detail, short_comment: detail, traded: true };
   };
   const statusOf = p => tradedRow(p) || inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team);
+  console.log(`NBA ${DATE}: roster moves loaded: ${MOVES.map(m => m.name + " " + m.from + "->" + m.to).join(", ") || "none"}`);
 
   // Matchup context for the game pages: form, key players, the full injury list.
   const seasonPlayers = players.filter(p => p.date < DATE);
@@ -344,6 +345,7 @@ function readHistory() {
       };
       sitFns[side] = sitFn;
       miss[side] = M.lostValue(regs, g[side], sitFn);
+      for (const r0 of regs) if (r0.team === g[side] && tradedRow(r0)) console.log(`  roster move: ${r0.name} counted out for ${g[side]} (weight ${sitFn(r0)})`);
       if (isV3) actImpact[side] = M.activeLineupImpact(impacts, g[side], sitFn);
     }
     f.lost_d = miss.home.lost - miss.away.lost;
