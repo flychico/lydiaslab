@@ -1,0 +1,43 @@
+name: Leaderboards (Pickpockt and SportsPredict)
+# Growth runner, Dec 18 (GROWTH_SPRINT Ready 28 and 30, approved by Lynold).
+# Sends Leo's pregame win chances to two outside leaderboards:
+#  - Pickpockt "Leo NBA Moneyline" (private model): Leo's winner for each NBA
+#    game at its fair price, inside 60 minutes of tip. Permanent once sent.
+#  - SportsPredict probability challenges: Leo's win chance on each
+#    "Will <team> win the game?" question, updated until kickoff.
+# With no key saved, each step is a dry run that sends nothing.
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print only, send nothing"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: leaderboard-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pickpockt (NBA winners)
+        continue-on-error: true
+        env:
+          PICKPOCKT_API_KEY: ${{ secrets.PICKPOCT_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+        run: node scripts/leaderboards/pickpockt-publish.js
+      - name: SportsPredict (winner questions)
+        continue-on-error: true
+        env:
+          SPORTSPREDICT_API_KEY: ${{ secrets.SPORTSPREDICT_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+        run: node scripts/leaderboards/sportspredict-publish.js

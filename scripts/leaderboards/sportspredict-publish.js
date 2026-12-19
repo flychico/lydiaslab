@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Answers the "Will <team> win the game?" questions in SportsPredict's
+// probability challenges (NFL Weekly Challenge 2026, and NBA if joined) with
+// Leo's pregame win chance (Ready 30 in business/growth/GROWTH_SPRINT.md).
+//
+// Only winner questions are answered: Leo does not model third downs,
+// turnovers or player yards, and its total and margin chances are not yet
+// shown to be calibrated (LEO_HANDOFF.md, Dec 18). Each answer is sent once
+// the game is inside the window and then updated (PATCH) on later runs until
+// kickoff, so the scored number is Leo's last pregame read.
+//
+// Env: SPORTSPREDICT_API_KEY, DRY_RUN=1 to print only, WINDOW_MIN (default 360).
+'use strict';
+const { leoSlate, norm, minutesUntil } = require('./common');
+
+const BASE = 'https://api.sportspredict.com/api/v1';
+const KEY = process.env.SPORTSPREDICT_API_KEY || '';
+const DRY = process.env.DRY_RUN === '1' || !KEY;
+const WINDOW = Number(process.env.WINDOW_MIN || 360);
+
+async function api(path, opts = {}) {
+  const res = await fetch(BASE + path, {
+    ...opts,
+    headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) },
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok && !(res.status === 409 && opts.allow409)) throw new Error(`${opts.method || 'GET'} ${path} -> ${res.status} ${JSON.stringify(body)}`);
+  return body;
+}
+
+const sportOf = (title) => (/\bnfl\b/i.test(title) ? 'nfl' : /\bnba\b/i.test(title) ? 'nba' : null);
+const clamp = (p) => Math.min(99, Math.max(1, Math.round(p * 100)));
+
+async function main() {
+  if (!KEY) { console.log('No SPORTSPREDICT_API_KEY: dry run against Leo files only.'); }
+  const now = new Date();
+  const slates = {};
+  for (const s of ['nfl', 'nba']) {
+    slates[s] = (await leoSlate(s)).filter((g) => g.status === 'open' && minutesUntil(g.start, now) > 2 && minutesUntil(g.start, now) <= WINDOW);
+    console.log(`Leo ${s.toUpperCase()} games inside the ${WINDOW} minute window: ${slates[s].length}`);
+  }
+  if (!KEY) return;
+
+  const events = (await api('/events?limit=100')).filter((e) => e.type === 'probability' && e.status === 'active' && sportOf(e.title));
+  const mine = await api('/predictions');
+  const existing = new Map((Array.isArray(mine) ? mine : []).map((p) => [p.market_id, p]));
+
+  for (const ev of events) {
+    const sport = sportOf(ev.title);
+    if (!slates[sport].length) continue;
+    const lobby = (await api(`/lobbies?event_id=${ev.id}`))[0];
+    if (!lobby) continue;
+    if (!lobby.joined) {
+      if (DRY) { console.log(`Would join lobby ${lobby.name}`); continue; }
+      await api(`/lobbies/${lobby.id}/join`, { method: 'POST', allow409: true });
+    }
+    const matches = await api(`/matches?event_id=${ev.id}&lobby_id=${lobby.id}`);
+    const fresh = [];
+    for (const m of matches) {
+      const g = slates[sport].find((x) => norm(m.name).includes(norm(x.home)) && norm(m.name).includes(norm(x.away))
+        && Math.abs(new Date(m.closing_time) - x.start) <= 3 * 3600e3);
+      if (!g) continue;
+      const markets = await api(`/markets?lobby_id=${lobby.id}&match_id=${m.id}`);
+      for (const mk of markets) {
+        const hit = /^Will (.+) win the game\?$/i.exec(String(mk.question).trim());
+        if (!hit) continue;
+        const team = norm(hit[1]);
+        const p = team === norm(g.home) ? g.pHome : team === norm(g.away) ? g.pAway : null;
+        if (p == null) continue;
+        const prob = clamp(p);
+        const had = existing.get(mk.id);
+        console.log(`${ev.title} | ${mk.question} -> ${prob}${had ? ` (now ${had.probability})` : ''}`);
+        if (DRY) continue;
+        if (had) { if (had.probability !== prob) await api(`/predictions/${had.id}`, { method: 'PATCH', body: JSON.stringify({ probability: prob }) }); }
+        else fresh.push({ market_id: mk.id, lobby_id: lobby.id, probability: prob });
+      }
+    }
+    for (let i = 0; i < fresh.length; i += 50) {
+      const r = await api('/predictions/batch', { method: 'POST', body: JSON.stringify({ predictions: fresh.slice(i, i + 50) }) });
+      console.log(`Batch: ${r.succeeded}/${r.total} sent`);
+      for (const x of r.results || []) if (!x.success) console.log(`  failed ${x.market_id}: ${x.error}`);
+    }
+  }
+}
+
+main().catch((e) => { console.error(e.message); process.exit(1); });
