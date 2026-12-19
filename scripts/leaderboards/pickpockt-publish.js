@@ -4,19 +4,19 @@
 //
 // One pick per game: the side Leo gives the higher win chance, at Leo's fair
 // American price. Published only once the game is inside the publish window
-// (default 60 minutes before tip) so the number is Leo's last pregame read.
+// (default 3 hours before tip; the run after each Leo NBA publish catches it) so the number is Leo's last pregame read.
 // Pickpockt picks are permanent and cannot be edited; externalId is
 // deterministic, so a rerun returns "existing" instead of a duplicate.
 //
 // Env: PICKPOCKT_API_KEY (GitHub secret PICKPOCT_API_KEY), DRY_RUN=1 to print only,
-//      WINDOW_MIN (default 60).
+//      WINDOW_MIN (default 180).
 'use strict';
 const { leoSlate, norm, fairAmerican, minutesUntil } = require('./common');
 
 const BASE = 'https://pickpockt.com/api/publisher/v1';
 const KEY = process.env.PICKPOCKT_API_KEY || '';
 const DRY = process.env.DRY_RUN === '1' || !KEY;
-const WINDOW = Number(process.env.WINDOW_MIN || 60);
+const WINDOW = Number(process.env.WINDOW_MIN || 180);
 
 async function api(path, opts = {}) {
   const res = await fetch(BASE + path, {

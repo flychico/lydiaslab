@@ -2,11 +2,16 @@ name: Leaderboards (Pickpockt and SportsPredict)
 # Growth runner, Dec 18 (GROWTH_SPRINT Ready 28 and 30, approved by Lynold).
 # Sends Leo's pregame win chances to two outside leaderboards:
 #  - Pickpockt "Leo NBA Moneyline" (private model): Leo's winner for each NBA
-#    game at its fair price, inside 60 minutes of tip. Permanent once sent.
+#    game at its fair price, inside 3 hours of tip. Permanent once sent.
 #  - SportsPredict probability challenges: Leo's win chance on each
 #    "Will <team> win the game?" question, updated until kickoff.
 # With no key saved, each step is a dry run that sends nothing.
 on:
+  # GitHub runs the cron only every few hours in practice (Dec 19: 2 runs in
+  # 12 hours), so also run right after each Leo publish updates the files.
+  workflow_run:
+    workflows: ["NBA publish card", "NFL publish picks", "NFL prepare slate (gather data)"]
+    types: [completed]
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
