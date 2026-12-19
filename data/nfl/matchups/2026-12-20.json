@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -188,
-    "home_moneyline": 158,
+    "away_moneyline": -186,
+    "home_moneyline": 156,
     "spread_line": -3.5,
     "total_line": 55.5,
     "away_qb_name": "Joe Burrow",
@@ -1138,27 +1138,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "CIN",
-        "prob": 0.506,
-        "market_prob": 0.627,
-        "price": -188,
+        "prob": 0.555,
+        "market_prob": 0.625,
+        "price": -186,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "CIN",
-            "prob": 0.506,
-            "price": -188,
+            "prob": 0.555,
+            "price": -186,
             "ref_alignment": "headwind",
-            "pass": "CIN 51%, blocked: Ref favors Home team (John Hussey, 44-29-4 (60.3% home ATS))",
+            "pass": "CIN 56%, blocked: Ref favors Home team (John Hussey, 44-29-4 (60.3% home ATS))",
             "short": "Ref favors Home"
           },
           "spread": {
             "call": null,
-            "gap": 3.5,
+            "gap": 2,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
@@ -1176,15 +1176,15 @@
         "proj_total": 51.7,
         "total_line": 55.5,
         "total_side": null,
-        "proj_spread": 0,
+        "proj_spread": -1.5,
         "spread_line": -3.5,
         "spread_side": null,
-        "exp_margin": 0,
+        "exp_margin": -1.5,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.494,
-            "margin": 0
+            "home_prob": 0.445,
+            "margin": -1.5
           },
           "elo": {
             "home_prob": 0.402,
@@ -1195,16 +1195,16 @@
             "margin": -1.5
           },
           "ensemble": {
-            "home_prob": 0.45,
-            "margin": -1.5
+            "home_prob": 0.434,
+            "margin": -2
           }
         },
-        "cover_prob": 0.607,
+        "cover_prob": 0.561,
         "cover_side": "home",
-        "spread_diff": 3.5,
+        "spread_diff": 2,
         "over_prob": 0.386,
         "under_prob": 0.614,
-        "market_p_home": 0.3726
+        "market_p_home": 0.3752
       },
       "props": [
         {
@@ -1342,10 +1342,10 @@
       ],
       "reliability": {
         "level": "Medium",
-        "reason": "final injury report not out yet"
+        "reason": "Samaje Perine (RB) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -1393,11 +1393,26 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.387Z",
+      "captured_at": "2026-12-19T13:53:17.266Z",
       "away": {
         "team": "CIN",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Oren Burks",
+            "pos": "LB",
+            "status": "Doubtful",
+            "injury": "Groin",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Samaje Perine",
+            "pos": "RB",
+            "status": "Questionable",
+            "injury": "Hip",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Joe Burrow",
@@ -1406,35 +1421,79 @@
             "injury": "Ribs"
           },
           {
-            "player": "Samaje Perine",
-            "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hip"
-          },
-          {
             "player": "B.J. Hill",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
+            "practice": "Did Not Participate In Practice",
             "injury": "Not injury related - resting player / Illness"
           },
           {
-            "player": "Jonathan Allen",
+            "player": "Dexter Lawrence",
             "pos": "DT",
             "practice": "Did Not Participate In Practice",
             "injury": "Not injury related - resting player"
           },
           {
-            "player": "Oren Burks",
-            "pos": "LB",
-            "practice": "Full Participation in Practice",
-            "injury": "Groin"
+            "player": "Jonathan Allen",
+            "pos": "DT",
+            "practice": "Limited Participation in Practice",
+            "injury": "Not injury related - resting player"
           }
         ]
       },
       "home": {
         "team": "CAR",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Feleipe Franks",
+            "pos": "TE",
+            "status": "Out",
+            "injury": "Wrist",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Devin Lloyd",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Groin",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Patrick Jones II",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Darren Waller",
+            "pos": "TE",
+            "status": "Doubtful",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Ikem Ekwonu",
+            "pos": "T",
+            "status": "Questionable",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Damien Lewis",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Jaycee Horn",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Quadricep",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Bryce Young",
@@ -1449,52 +1508,10 @@
             "injury": "Not injury related - resting player"
           },
           {
-            "player": "Darren Waller",
-            "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Feleipe Franks",
-            "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Wrist"
-          },
-          {
-            "player": "Ikem Ekwonu",
-            "pos": "T",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Damien Lewis",
-            "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
             "player": "Derrick Brown",
             "pos": "DT",
             "practice": "Limited Participation in Practice",
             "injury": "Calf"
-          },
-          {
-            "player": "Devin Lloyd",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Groin"
-          },
-          {
-            "player": "Patrick Jones II",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Jaycee Horn",
-            "pos": "CB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Quadricep"
           }
         ]
       }
@@ -1750,9 +1767,9 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 600,
-    "home_moneyline": -880,
-    "spread_line": 13.5,
+    "away_moneyline": 650,
+    "home_moneyline": -980,
+    "spread_line": 14,
     "total_line": 42.5,
     "away_qb_name": "Kyle McCord",
     "home_qb_name": "Jordan Love",
@@ -2874,27 +2891,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "GB",
-        "prob": 0.802,
-        "market_prob": 0.863,
-        "price": -880,
+        "prob": 0.795,
+        "market_prob": 0.872,
+        "price": -980,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "GB",
-            "prob": 0.802,
-            "price": -880,
+            "prob": 0.795,
+            "price": -980,
             "ref_alignment": "neutral",
-            "pass": "GB -880, too expensive (limit -230)",
-            "short": "GB -880, past -230"
+            "pass": "GB -980, too expensive (limit -230)",
+            "short": "GB -980, past -230"
           },
           "spread": {
             "call": null,
-            "gap": -2.2,
+            "gap": -2.5,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
@@ -2912,15 +2929,15 @@
         "proj_total": 43.3,
         "total_line": 42.5,
         "total_side": null,
-        "proj_spread": 11.3,
-        "spread_line": 13.5,
+        "proj_spread": 11,
+        "spread_line": 14,
         "spread_side": null,
-        "exp_margin": 11.3,
+        "exp_margin": 11,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.802,
-            "margin": 11.3
+            "home_prob": 0.795,
+            "margin": 11
           },
           "elo": {
             "home_prob": 0.784,
@@ -2931,16 +2948,16 @@
             "margin": 13.5
           },
           "ensemble": {
-            "home_prob": 0.812,
-            "margin": 11.5
+            "home_prob": 0.809,
+            "margin": 11.4
           }
         },
-        "cover_prob": 0.568,
+        "cover_prob": 0.592,
         "cover_side": "away",
-        "spread_diff": 2.2,
+        "spread_diff": 3,
         "over_prob": 0.524,
         "under_prob": 0.476,
-        "market_p_home": 0.8627
+        "market_p_home": 0.8719
       },
       "props": [
         {
@@ -3077,11 +3094,11 @@
         }
       ],
       "reliability": {
-        "level": "Medium",
-        "reason": "final injury report not out yet"
+        "level": "Low",
+        "reason": "Malik Willis (QB) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -3129,24 +3146,48 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.412Z",
+      "captured_at": "2026-12-19T13:53:17.289Z",
       "away": {
         "team": "MIA",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
+          {
+            "player": "Dante Trader Jr.",
+            "pos": "S",
+            "status": "Doubtful",
+            "injury": "Groin / Quadricep",
+            "practice": "Did Not Participate In Practice"
+          },
           {
             "player": "Malik Willis",
             "pos": "QB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Groin"
+            "status": "Questionable",
+            "injury": "Groin",
+            "practice": "Limited Participation in Practice"
           },
           {
             "player": "Ollie Gordon II",
             "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
           },
+          {
+            "player": "Trey Moore",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Zayne Anderson",
+            "pos": "S",
+            "status": "Questionable",
+            "injury": "Neck",
+            "practice": "Full Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Caleb Douglas",
             "pos": "WR",
@@ -3162,13 +3203,13 @@
           {
             "player": "Greg Dulcich",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
             "player": "Will Kacmarek",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
@@ -3200,72 +3241,74 @@
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Hand"
-          },
-          {
-            "player": "Trey Moore",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Dante Trader Jr.",
-            "pos": "S",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Groin / Quadricep"
-          },
-          {
-            "player": "Zayne Anderson",
-            "pos": "S",
-            "practice": "Full Participation in Practice",
-            "injury": "Neck"
           }
         ]
       },
       "home": {
         "team": "GB",
-        "final": false,
-        "listed": [],
-        "practice": [
-          {
-            "player": "Josh Jacobs",
-            "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Finger / Quadricep"
-          },
-          {
-            "player": "Skyy Moore",
-            "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Rib"
-          },
-          {
-            "player": "Aaron Banks",
-            "pos": "G",
-            "practice": "Limited Participation in Practice",
-            "injury": "Elbow / Shoulder"
-          },
+        "final": true,
+        "listed": [
           {
             "player": "Karl Brooks",
             "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Warren Brinson",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Groin"
+            "status": "Out",
+            "injury": "Groin",
+            "practice": "Limited Participation in Practice"
           },
           {
             "player": "Collin Oliver",
             "pos": "LB",
-            "practice": "Full Participation in Practice",
-            "injury": "Calf"
+            "status": "Out",
+            "injury": "Calf",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Brandon Cisse",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Skyy Moore",
+            "pos": "WR",
+            "status": "Questionable",
+            "injury": "Rib",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Aaron Banks",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Elbow / Shoulder",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Kamal Hadden",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
+          {
+            "player": "Josh Jacobs",
+            "pos": "RB",
+            "practice": "Limited Participation in Practice",
+            "injury": "Finger / Quadricep"
           },
           {
             "player": "Lukas Van Ness",
             "pos": "LB",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Limited Participation in Practice",
             "injury": "Toe / Biceps"
           },
           {
@@ -3273,12 +3316,6 @@
             "pos": "LB",
             "practice": "Limited Participation in Practice",
             "injury": "Knee"
-          },
-          {
-            "player": "Brandon Cisse",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
           }
         ]
       }
@@ -3444,7 +3481,7 @@
           "_z": {
             "qb": 0.9627942705397847,
             "off": 0.521409484861637,
-            "def": 0.3078684976786196
+            "def": 0.3078684976786197
           }
         }
       },
@@ -3534,11 +3571,11 @@
     "roof": "",
     "surface": "astroturf",
     "div_game": true,
-    "away_moneyline": 167,
-    "home_moneyline": -200,
+    "away_moneyline": 171,
+    "home_moneyline": -205,
     "spread_line": 3.5,
     "total_line": 40.5,
-    "away_qb_name": "Trevor Lawrence",
+    "away_qb_name": "Quinn Ewers",
     "home_qb_name": "C.J. Stroud",
     "listed_qb": {
       "away": "Trevor Lawrence",
@@ -3551,24 +3588,24 @@
         "team": "JAX",
         "this_season": {
           "qb": {
-            "name": "Trevor Lawrence",
+            "name": "Quinn Ewers",
             "pos": "QB",
-            "games": 13,
-            "att": 403,
-            "cmp": 256,
-            "comp_pct": 63.5,
-            "pass_yds": 3167,
-            "pass_ypg": 243.6,
-            "pass_td": 23,
-            "ints": 11,
-            "ypa": 7.9,
-            "sacks": 20,
-            "td_int": 2.09,
-            "car": 42,
-            "rush_yds": 162,
-            "rush_ypg": 12.5,
-            "rush_td": 2,
-            "ypc": 3.9,
+            "games": 1,
+            "att": 3,
+            "cmp": 1,
+            "comp_pct": 33.3,
+            "pass_yds": 8,
+            "pass_ypg": 8,
+            "pass_td": 0,
+            "ints": 0,
+            "ypa": 2.7,
+            "sacks": 0,
+            "td_int": 0,
+            "car": 0,
+            "rush_yds": 0,
+            "rush_ypg": 0,
+            "rush_td": 0,
+            "ypc": null,
             "tgt": 0,
             "rec": 0,
             "rec_yds": 0,
@@ -3576,10 +3613,10 @@
             "rec_td": 0,
             "ypr": null,
             "catch_pct": null,
-            "total_td": 25,
-            "scrim_td": 2,
-            "epa": 71.4,
-            "leo_rating": 69.3
+            "total_td": 0,
+            "scrim_td": 0,
+            "epa": -1.2,
+            "leo_rating": 46.1
           },
           "rb1": {
             "name": "Bhayshul Tuten",
@@ -3786,7 +3823,16 @@
             "epa": 155.4
           }
         },
-        "qb_change": null,
+        "qb_change": {
+          "starter": "Quinn Ewers",
+          "last_starter": "Trevor Lawrence",
+          "earlier": [
+            {
+              "name": "Trevor Lawrence",
+              "starts": 13
+            }
+          ]
+        },
         "last_season": {
           "qb": {
             "name": "Trevor Lawrence",
@@ -4658,85 +4704,85 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
-        "pick": "JAX",
-        "prob": 0.579,
-        "market_prob": 0.36,
-        "price": 167,
+        "pick": "HOU",
+        "prob": 0.519,
+        "market_prob": 0.646,
+        "price": -205,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
-            "team": "JAX",
-            "prob": 0.579,
-            "price": 167,
+            "team": "HOU",
+            "prob": 0.519,
+            "price": -205,
             "ref_alignment": "neutral",
-            "pass": "JAX 58%, under 60%",
+            "pass": "HOU 52%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": -3.9,
+            "gap": -1.6,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 45.5,
+            "proj": 42.9,
             "line": 40.5,
-            "gap": 5,
+            "gap": 2.4,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 45.5,
+        "proj_total": 42.9,
         "total_line": 40.5,
         "total_side": null,
-        "proj_spread": -2.4,
+        "proj_spread": -0.1,
         "spread_line": 3.5,
         "spread_side": null,
-        "exp_margin": -2.4,
+        "exp_margin": -0.1,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.421,
-            "margin": -2.4
+            "home_prob": 0.519,
+            "margin": -0.1
           },
           "elo": {
-            "home_prob": 0.349,
-            "margin": -4.7
+            "home_prob": 0.493,
+            "margin": -0.2
           },
           "eff": {
-            "home_prob": 0.394,
-            "margin": -3.5
+            "home_prob": 0.464,
+            "margin": -1.2
           },
           "ensemble": {
-            "home_prob": 0.388,
-            "margin": -3.6
+            "home_prob": 0.492,
+            "margin": -0.5
           }
         },
-        "cover_prob": 0.676,
+        "cover_prob": 0.61,
         "cover_side": "away",
-        "spread_diff": 5.9,
-        "over_prob": 0.648,
-        "under_prob": 0.352,
-        "market_p_home": 0.6403
+        "spread_diff": 3.6,
+        "over_prob": 0.572,
+        "under_prob": 0.428,
+        "market_p_home": 0.6456
       },
       "props": [
         {
-          "player": "Trevor Lawrence",
+          "player": "Quinn Ewers",
           "team": "JAX",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 250,
-          "rate": 7.5,
-          "volume": 33.3,
+          "projection": 227,
+          "rate": 7,
+          "volume": 32.2,
           "adj": 1.014,
-          "games_played": 13
+          "games_played": 1
         },
         {
           "player": "Bhayshul Tuten",
@@ -4861,11 +4907,11 @@
         }
       ],
       "reliability": {
-        "level": "Low",
-        "reason": "Trevor Lawrence (QB) did not practice"
+        "level": "High",
+        "reason": "final injury report in"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -4913,18 +4959,34 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.427Z",
+      "captured_at": "2026-12-19T13:53:17.303Z",
       "away": {
         "team": "JAX",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Trevor Lawrence",
             "pos": "QB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Jalen McLeod",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Kaevon Merriweather",
+            "pos": "S",
+            "status": "Questionable",
+            "injury": "Foot",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Bhayshul Tuten",
             "pos": "RB",
@@ -4946,33 +5008,78 @@
           {
             "player": "Dennis Gardeck",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Neck"
-          },
-          {
-            "player": "Jalen McLeod",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
           },
           {
             "player": "Antonio Johnson",
             "pos": "S",
             "practice": "Limited Participation in Practice",
             "injury": "Shoulder"
-          },
-          {
-            "player": "Kaevon Merriweather",
-            "pos": "S",
-            "practice": "Limited Participation in Practice",
-            "injury": "Foot"
           }
         ]
       },
       "home": {
         "team": "HOU",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Marlin Klein",
+            "pos": "TE",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Ed Ingram",
+            "pos": "G",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Aireontae Ersery",
+            "pos": "T",
+            "status": "Questionable",
+            "injury": "Groin",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Trent Brown",
+            "pos": "T",
+            "status": "Questionable",
+            "injury": "Finger",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Logan Hall",
+            "pos": "DE",
+            "status": "Questionable",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Christian Barmore",
+            "pos": "DT",
+            "status": "Questionable",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Henry To'oTo'o",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Hand",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Jake Hansen",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Back",
+            "practice": "Full Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Kayshon Boutte",
@@ -4983,68 +5090,20 @@
           {
             "player": "Tank Dell",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Shoulder"
           },
           {
             "player": "Xavier Hutchinson",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Hip"
-          },
-          {
-            "player": "Marlin Klein",
-            "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
-          },
-          {
-            "player": "Aireontae Ersery",
-            "pos": "T",
-            "practice": "Limited Participation in Practice",
-            "injury": "Groin"
-          },
-          {
-            "player": "Trent Brown",
-            "pos": "T",
-            "practice": "Limited Participation in Practice",
-            "injury": "Finger"
-          },
-          {
-            "player": "Ed Ingram",
-            "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Logan Hall",
-            "pos": "DE",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Christian Barmore",
-            "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee"
           },
           {
             "player": "Naquan Jones",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Hip"
-          },
-          {
-            "player": "Henry To'oTo'o",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hand"
-          },
-          {
-            "player": "Jake Hansen",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back"
           },
           {
             "player": "Kamari Lassiter",
@@ -5192,7 +5251,7 @@
           "_z": {
             "qb": 0.6093399223455127,
             "off": 0.7466887679042112,
-            "def": 0.9533759006537708
+            "def": 0.9533759006537709
           }
         },
         "home": {
@@ -5220,8 +5279,8 @@
           "def_int_rate": 0.011,
           "def_yards_per_play": 5.5,
           "_z": {
-            "qb": 0.48927235722568074,
-            "off": 0.1351864571944419,
+            "qb": 0.4892723572256805,
+            "off": 0.13518645719444178,
             "def": 0.581761361229098
           }
         }
@@ -5312,8 +5371,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": false,
-    "away_moneyline": 128,
-    "home_moneyline": -151,
+    "away_moneyline": 127,
+    "home_moneyline": -150,
     "spread_line": 3,
     "total_line": 41.5,
     "away_qb_name": "Shedeur Sanders",
@@ -6436,27 +6495,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
-        "pick": "NYG",
-        "prob": 0.502,
-        "market_prob": 0.578,
-        "price": -151,
+        "pick": "CLE",
+        "prob": 0.535,
+        "market_prob": 0.423,
+        "price": 127,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
-            "team": "NYG",
-            "prob": 0.502,
-            "price": -151,
+            "team": "CLE",
+            "prob": 0.535,
+            "price": 127,
             "ref_alignment": "neutral",
-            "pass": "NYG 50%, under 60%",
+            "pass": "CLE 54%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": -1.5,
+            "gap": -2.6,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
@@ -6474,15 +6533,15 @@
         "proj_total": 41.1,
         "total_line": 41.5,
         "total_side": null,
-        "proj_spread": 1,
+        "proj_spread": -0.1,
         "spread_line": 3,
         "spread_side": null,
-        "exp_margin": 1,
+        "exp_margin": -0.1,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.502,
-            "margin": 1
+            "home_prob": 0.465,
+            "margin": -0.1
           },
           "elo": {
             "home_prob": 0.496,
@@ -6493,16 +6552,16 @@
             "margin": -3.7
           },
           "ensemble": {
-            "home_prob": 0.463,
-            "margin": -0.9
+            "home_prob": 0.45,
+            "margin": -1.3
           }
         },
-        "cover_prob": 0.561,
+        "cover_prob": 0.595,
         "cover_side": "away",
-        "spread_diff": 2,
+        "spread_diff": 3.1,
         "over_prob": 0.488,
         "under_prob": 0.512,
-        "market_p_home": 0.5783
+        "market_p_home": 0.5766
       },
       "props": [
         {
@@ -6517,24 +6576,24 @@
           "games_played": 6
         },
         {
-          "player": "Quinshon Judkins",
-          "team": "CLE",
-          "depth": "RB1",
-          "market": "RB_RUSH_YARDS",
-          "projection": 53,
-          "rate": 3.8,
-          "volume": 13.2,
-          "adj": 1.081,
-          "games_played": 11
-        },
-        {
           "player": "Raheim Sanders",
           "team": "CLE",
-          "depth": "RB2",
+          "depth": "RB1",
           "market": "RB_RUSH_YARDS",
           "projection": 28,
           "rate": 4.3,
           "volume": 6.2,
+          "adj": 1.081,
+          "games_played": 8
+        },
+        {
+          "player": "Dylan Sampson",
+          "team": "CLE",
+          "depth": "RB2",
+          "market": "RB_RUSH_YARDS",
+          "projection": 20,
+          "rate": 4.1,
+          "volume": 4.6,
           "adj": 1.081,
           "games_played": 8
         },
@@ -6627,33 +6686,27 @@
           "games_played": 13
         },
         {
-          "player": "Darnell Mooney",
+          "player": "Jalin Hyatt",
           "team": "NYG",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 22,
-          "rate": 7,
-          "volume": 3.6,
+          "projection": 11,
+          "rate": 7.2,
+          "volume": 1.7,
           "adj": 0.983,
-          "games_played": 13
+          "games_played": 3
         }
       ],
       "reliability": {
         "level": "Medium",
-        "reason": "final injury report not out yet"
+        "reason": "Denzel Boston (WR) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
       "CLE": [
-        {
-          "player": "Quinshon Judkins",
-          "team": "CLE",
-          "depth": "RB1",
-          "prob": 0.364
-        },
         {
           "player": "KC Concepcion",
           "team": "CLE",
@@ -6665,6 +6718,12 @@
           "team": "CLE",
           "depth": "TE1",
           "prob": 0.261
+        },
+        {
+          "player": "Dylan Sampson",
+          "team": "CLE",
+          "depth": "RB1",
+          "prob": 0.198
         }
       ],
       "NYG": [
@@ -6691,40 +6750,50 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.445Z",
+      "captured_at": "2026-12-19T13:53:17.320Z",
       "away": {
         "team": "CLE",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Quinshon Judkins",
             "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Mike Hall Jr.",
+            "pos": "DT",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Denzel Boston",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion / Quadricep"
-          },
+            "status": "Questionable",
+            "injury": "Concussion / Quadricep",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Harold Fannin Jr.",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Groin"
           },
           {
             "player": "Tytus Howard",
             "pos": "T",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
             "player": "Elgton Jenkins",
             "pos": "C",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee / Groin"
           },
           {
@@ -6742,28 +6811,38 @@
           {
             "player": "Maliek Collins",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Elbow"
-          },
-          {
-            "player": "Mike Hall Jr.",
-            "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
           }
         ]
       },
       "home": {
         "team": "NYG",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Darnell Mooney",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Francis Mauigoa",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Korie Black",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Groin",
+            "practice": "Full Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Malachi Fields",
             "pos": "WR",
@@ -6773,7 +6852,7 @@
           {
             "player": "Xavier Gipson",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
@@ -6781,12 +6860,6 @@
             "pos": "TE",
             "practice": "Full Participation in Practice",
             "injury": "Calf"
-          },
-          {
-            "player": "Francis Mauigoa",
-            "pos": "T",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Shoulder"
           },
           {
             "player": "Jermaine Eluemunor",
@@ -6801,15 +6874,15 @@
             "injury": "Ankle"
           },
           {
-            "player": "Korie Black",
-            "pos": "CB",
-            "practice": "Full Participation in Practice",
-            "injury": "Groin"
+            "player": "Darius Alexander",
+            "pos": "DT",
+            "practice": "Did Not Participate In Practice",
+            "injury": "Not injury related - personal matter"
           },
           {
             "player": "Jevon Holland",
             "pos": "S",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Shoulder / Groin"
           }
         ]
@@ -7066,8 +7139,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": 115,
-    "home_moneyline": -136,
+    "away_moneyline": 118,
+    "home_moneyline": -140,
     "spread_line": 2.5,
     "total_line": 39.5,
     "away_qb_name": "Jacoby Brissett",
@@ -8190,27 +8263,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "PIT",
-        "prob": 0.552,
-        "market_prob": 0.553,
-        "price": -136,
+        "prob": 0.587,
+        "market_prob": 0.56,
+        "price": -140,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "PIT",
-            "prob": 0.552,
-            "price": -136,
+            "prob": 0.587,
+            "price": -140,
             "ref_alignment": "neutral",
-            "pass": "PIT 55%, under 60%",
+            "pass": "PIT 59%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": "PIT",
-            "gap": 0.7,
+            "gap": 1.7,
             "line": "-2.5",
             "lineValue": 2.5,
             "locked": true,
@@ -8232,15 +8305,15 @@
         "proj_total": 43.9,
         "total_line": 39.5,
         "total_side": null,
-        "proj_spread": 3.2,
+        "proj_spread": 4.2,
         "spread_line": 2.5,
         "spread_side": "PIT",
-        "exp_margin": 3.2,
+        "exp_margin": 4.2,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.552,
-            "margin": 3.2
+            "home_prob": 0.587,
+            "margin": 4.2
           },
           "elo": {
             "home_prob": 0.754,
@@ -8251,16 +8324,16 @@
             "margin": 2.4
           },
           "ensemble": {
-            "home_prob": 0.626,
-            "margin": 4.7
+            "home_prob": 0.638,
+            "margin": 5
           }
         },
-        "cover_prob": 0.522,
+        "cover_prob": 0.552,
         "cover_side": "home",
-        "spread_diff": 0.7,
+        "spread_diff": 1.7,
         "over_prob": 0.631,
         "under_prob": 0.369,
-        "market_p_home": 0.5534
+        "market_p_home": 0.5598
       },
       "props": [
         {
@@ -8397,11 +8470,11 @@
         }
       ],
       "reliability": {
-        "level": "Medium",
-        "reason": "final injury report not out yet"
+        "level": "High",
+        "reason": "final injury report in"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -8449,18 +8522,62 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.460Z",
+      "captured_at": "2026-12-19T13:53:17.334Z",
       "away": {
         "team": "BAL",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Devontez Walker",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Trey Hendrickson",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Elbow",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Keyon Martin",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Nate Wiggins",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Mike Green",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Foot",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Bilhal Kone",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Quadricep",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Tyler Loop",
+            "pos": "K",
+            "status": "Questionable",
+            "injury": "Groin",
+            "practice": "Full Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Rashod Bateman",
             "pos": "WR",
@@ -8470,7 +8587,7 @@
           {
             "player": "Zay Flowers",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Foot"
           },
           {
@@ -8478,6 +8595,12 @@
             "pos": "T",
             "practice": "Full Participation in Practice",
             "injury": "Knee"
+          },
+          {
+            "player": "Ronnie Stanley",
+            "pos": "T",
+            "practice": "Did Not Participate In Practice",
+            "injury": "Not injury related - resting player / Toe"
           },
           {
             "player": "John Simpson",
@@ -8494,44 +8617,14 @@
           {
             "player": "Calais Campbell",
             "pos": "DT",
-            "practice": "Full Participation in Practice",
+            "practice": "Did Not Participate In Practice",
             "injury": "Not injury related - resting player / Ribs"
           },
           {
             "player": "Nnamdi Madubuike",
             "pos": "DT",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Limited Participation in Practice",
             "injury": "Hamstring"
-          },
-          {
-            "player": "Mike Green",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Foot"
-          },
-          {
-            "player": "Trey Hendrickson",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Elbow"
-          },
-          {
-            "player": "Bilhal Kone",
-            "pos": "CB",
-            "practice": "Full Participation in Practice",
-            "injury": "Quadricep"
-          },
-          {
-            "player": "Keyon Martin",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
-          },
-          {
-            "player": "Nate Wiggins",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
           },
           {
             "player": "T.J. Tampa",
@@ -8544,19 +8637,42 @@
             "pos": "S",
             "practice": "Full Participation in Practice",
             "injury": "Hip"
-          },
-          {
-            "player": "Tyler Loop",
-            "pos": "K",
-            "practice": "Full Participation in Practice",
-            "injury": "Groin"
           }
         ]
       },
       "home": {
         "team": "PIT",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Jack Sawyer",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Donte Kent",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Sean Murphy-Bunting",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Quadricep",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Chris Boswell",
+            "pos": "K",
+            "status": "Questionable",
+            "injury": "Back",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Darnell Washington",
@@ -8567,13 +8683,13 @@
           {
             "player": "Zach Frazier",
             "pos": "C",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
             "player": "Cameron Heyward",
             "pos": "DT",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
           },
           {
@@ -8583,21 +8699,15 @@
             "injury": "Knee"
           },
           {
-            "player": "Jack Sawyer",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee"
-          },
-          {
             "player": "Patrick Queen",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
           },
           {
             "player": "T.J. Watt",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
           },
           {
@@ -8607,28 +8717,10 @@
             "injury": "Quadricep"
           },
           {
-            "player": "Donte Kent",
-            "pos": "CB",
-            "practice": "Full Participation in Practice",
-            "injury": "Knee"
-          },
-          {
             "player": "Jalen Ramsey",
             "pos": "CB",
-            "practice": "Full Participation in Practice",
-            "injury": "Not injury related - resting player"
-          },
-          {
-            "player": "Sean Murphy-Bunting",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Quadricep"
-          },
-          {
-            "player": "Chris Boswell",
-            "pos": "K",
             "practice": "Limited Participation in Practice",
-            "injury": "Back"
+            "injury": "Not injury related - resting player"
           }
         ]
       }
@@ -8858,11 +8950,11 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": 246,
+    "away_moneyline": 245,
     "home_moneyline": -302,
     "spread_line": 6.5,
     "total_line": 42.5,
-    "away_qb_name": "Tyler Shough",
+    "away_qb_name": "Spencer Rattler",
     "home_qb_name": "Baker Mayfield",
     "listed_qb": {
       "away": "Spencer Rattler",
@@ -8875,24 +8967,24 @@
         "team": "NO",
         "this_season": {
           "qb": {
-            "name": "Tyler Shough",
+            "name": "Spencer Rattler",
             "pos": "QB",
-            "games": 11,
-            "att": 423,
-            "cmp": 274,
-            "comp_pct": 64.8,
-            "pass_yds": 2633,
-            "pass_ypg": 239.4,
-            "pass_td": 17,
-            "ints": 9,
-            "ypa": 6.2,
-            "sacks": 31,
-            "td_int": 1.89,
-            "car": 47,
-            "rush_yds": 238,
-            "rush_ypg": 21.6,
+            "games": 3,
+            "att": 60,
+            "cmp": 36,
+            "comp_pct": 60,
+            "pass_yds": 441,
+            "pass_ypg": 147,
+            "pass_td": 4,
+            "ints": 3,
+            "ypa": 7.4,
+            "sacks": 7,
+            "td_int": 1.33,
+            "car": 8,
+            "rush_yds": 43,
+            "rush_ypg": 14.3,
             "rush_td": 2,
-            "ypc": 5.1,
+            "ypc": 5.4,
             "tgt": 0,
             "rec": 0,
             "rec_yds": 0,
@@ -8900,10 +8992,10 @@
             "rec_td": 0,
             "ypr": null,
             "catch_pct": null,
-            "total_td": 19,
+            "total_td": 6,
             "scrim_td": 2,
-            "epa": 4.4,
-            "leo_rating": 55.8
+            "epa": 2.4,
+            "leo_rating": 52.1
           },
           "rb1": {
             "name": "Travis Etienne",
@@ -9110,16 +9202,7 @@
             "epa": 36.2
           }
         },
-        "qb_change": {
-          "starter": "Tyler Shough",
-          "last_starter": "Spencer Rattler",
-          "earlier": [
-            {
-              "name": "Spencer Rattler",
-              "starts": 2
-            }
-          ]
-        },
+        "qb_change": null,
         "last_season": {
           "qb": {
             "name": "Tyler Shough",
@@ -9991,11 +10074,11 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "TB",
-        "prob": 0.625,
+        "prob": 0.645,
         "market_prob": 0.722,
         "price": -302,
         "call": "leo_pick",
@@ -10003,7 +10086,7 @@
           "ml": {
             "call": null,
             "team": "TB",
-            "prob": 0.625,
+            "prob": 0.645,
             "price": -302,
             "ref_alignment": "neutral",
             "pass": "TB -302, too expensive (limit -230)",
@@ -10011,65 +10094,65 @@
           },
           "spread": {
             "call": null,
-            "gap": -1.2,
+            "gap": -0.6,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 43.6,
+            "proj": 43.2,
             "line": 42.5,
-            "gap": 1.1,
+            "gap": 0.7,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 43.6,
+        "proj_total": 43.2,
         "total_line": 42.5,
         "total_side": null,
-        "proj_spread": 5.3,
+        "proj_spread": 5.9,
         "spread_line": 6.5,
         "spread_side": null,
-        "exp_margin": 5.3,
+        "exp_margin": 5.9,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.625,
-            "margin": 5.3
+            "home_prob": 0.645,
+            "margin": 5.9
           },
           "elo": {
-            "home_prob": 0.643,
-            "margin": 4.4
+            "home_prob": 0.723,
+            "margin": 7.3
           },
           "eff": {
-            "home_prob": 0.666,
-            "margin": 5.6
+            "home_prob": 0.676,
+            "margin": 6
           },
           "ensemble": {
-            "home_prob": 0.645,
-            "margin": 5.1
+            "home_prob": 0.682,
+            "margin": 6.4
           }
         },
-        "cover_prob": 0.537,
+        "cover_prob": 0.519,
         "cover_side": "away",
-        "spread_diff": 1.2,
-        "over_prob": 0.533,
-        "under_prob": 0.467,
-        "market_p_home": 0.7222
+        "spread_diff": 0.6,
+        "over_prob": 0.521,
+        "under_prob": 0.479,
+        "market_p_home": 0.7216
       },
       "props": [
         {
-          "player": "Tyler Shough",
+          "player": "Spencer Rattler",
           "team": "NO",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 228,
-          "rate": 6.5,
-          "volume": 35.2,
+          "projection": 196,
+          "rate": 6.6,
+          "volume": 29.8,
           "adj": 1.012,
-          "games_played": 11
+          "games_played": 3
         },
         {
           "player": "Travis Etienne",
@@ -10098,8 +10181,8 @@
           "team": "NO",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 74,
-          "rate": 8.3,
+          "projection": 72,
+          "rate": 8.1,
           "volume": 10,
           "adj": 1.012,
           "games_played": 13
@@ -10109,8 +10192,8 @@
           "team": "NO",
           "depth": "WR2",
           "market": "WR_REC_YARDS",
-          "projection": 37,
-          "rate": 7.3,
+          "projection": 36,
+          "rate": 7.1,
           "volume": 5.6,
           "adj": 1.012,
           "games_played": 13
@@ -10121,7 +10204,7 @@
           "depth": "WR3",
           "market": "WR_REC_YARDS",
           "projection": 34,
-          "rate": 7.1,
+          "rate": 6.9,
           "volume": 5.5,
           "adj": 1.012,
           "games_played": 6
@@ -10138,24 +10221,13 @@
           "games_played": 10
         },
         {
-          "player": "Bucky Irving",
+          "player": "Sean Tucker",
           "team": "TB",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 91,
-          "rate": 4.2,
-          "volume": 21,
-          "adj": 1.022,
-          "games_played": 13
-        },
-        {
-          "player": "Sean Tucker",
-          "team": "TB",
-          "depth": "RB2",
-          "market": "RB_RUSH_YARDS",
-          "projection": 12,
+          "projection": 51,
           "rate": 4.6,
-          "volume": 2.6,
+          "volume": 10.8,
           "adj": 1.022,
           "games_played": 8
         },
@@ -10194,11 +10266,11 @@
         }
       ],
       "reliability": {
-        "level": "Low",
-        "reason": "Tyler Shough (QB) did not practice"
+        "level": "High",
+        "reason": "final injury report in"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -10224,12 +10296,6 @@
       ],
       "TB": [
         {
-          "player": "Bucky Irving",
-          "team": "TB",
-          "depth": "RB1",
-          "prob": 0.631
-        },
-        {
           "player": "Emeka Egbuka",
           "team": "TB",
           "depth": "WR1",
@@ -10240,40 +10306,77 @@
           "team": "TB",
           "depth": "TE1",
           "prob": 0.242
+        },
+        {
+          "player": "Chris Godwin Jr.",
+          "team": "TB",
+          "depth": "WR2",
+          "prob": 0.22
         }
       ]
     },
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.475Z",
+      "captured_at": "2026-12-19T13:53:17.349Z",
       "away": {
         "team": "NO",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Tyler Shough",
             "pos": "QB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Shoulder"
-          },
-          {
-            "player": "Alvin Kamara",
-            "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Not injury related - resting player / Illness"
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Barion Brown",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Pete Werner",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Martin Emerson",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Shin",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Isaiah Stalbird",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Illness",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Kaden Elliss",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
+          {
+            "player": "Alvin Kamara",
+            "pos": "RB",
+            "practice": "Full Participation in Practice",
+            "injury": "Not injury related - resting player / Illness"
           },
           {
             "player": "Kelvin Banks Jr.",
             "pos": "T",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Toe"
           },
           {
@@ -10281,30 +10384,6 @@
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Hip"
-          },
-          {
-            "player": "Isaiah Stalbird",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Illness"
-          },
-          {
-            "player": "Kaden Elliss",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring"
-          },
-          {
-            "player": "Pete Werner",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring"
-          },
-          {
-            "player": "Martin Emerson",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Shin"
           },
           {
             "player": "Quincy Riley",
@@ -10315,26 +10394,49 @@
           {
             "player": "Charlie Smyth",
             "pos": "K",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Hip"
           }
         ]
       },
       "home": {
         "team": "TB",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Bucky Irving",
             "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle / Not injury related - personal matter"
+            "status": "Out",
+            "injury": "Ankle / Not injury related - personal matter",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Justin Skule",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Calf",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Antoine Winfield Jr.",
+            "pos": "S",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Alex Anzalone",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Full Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Chris Godwin Jr.",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Shoulder / Not injury related - resting player"
           },
           {
@@ -10356,21 +10458,9 @@
             "injury": "Elbow"
           },
           {
-            "player": "Justin Skule",
-            "pos": "T",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Calf"
-          },
-          {
             "player": "Calijah Kancey",
             "pos": "DT",
             "practice": "Full Participation in Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Alex Anzalone",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
             "injury": "Ankle"
           },
           {
@@ -10380,15 +10470,9 @@
             "injury": "Knee"
           },
           {
-            "player": "Antoine Winfield Jr.",
-            "pos": "S",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
             "player": "Tykee Smith",
             "pos": "S",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
@@ -10531,7 +10615,7 @@
           "_z": {
             "qb": -0.2859837394075343,
             "off": -0.7271172575585383,
-            "def": -0.41152601345646145
+            "def": -0.41152601345646134
           }
         },
         "home": {
@@ -10561,7 +10645,7 @@
           "_z": {
             "qb": -0.8534075097279672,
             "off": -0.46763045000606707,
-            "def": 0.43710063586673537
+            "def": 0.43710063586673525
           }
         }
       },
@@ -10651,8 +10735,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": -116,
-    "home_moneyline": -101,
+    "away_moneyline": -118,
+    "home_moneyline": 100,
     "spread_line": -1.5,
     "total_line": 48.5,
     "away_qb_name": "Anthony Richardson",
@@ -11775,20 +11859,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "IND",
         "prob": 0.524,
-        "market_prob": 0.517,
-        "price": -116,
+        "market_prob": 0.52,
+        "price": -118,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "IND",
             "prob": 0.524,
-            "price": -116,
+            "price": -118,
             "ref_alignment": "headwind",
             "pass": "IND 52%, blocked: Ref favors Home team (Alan Eck, 35-26 (57.4% home ATS))",
             "short": "Ref favors Home"
@@ -11841,7 +11925,7 @@
         "spread_diff": 0.9,
         "over_prob": 0.428,
         "under_prob": 0.572,
-        "market_p_home": 0.4834
+        "market_p_home": 0.4802
       },
       "props": [
         {
@@ -11978,11 +12062,11 @@
         }
       ],
       "reliability": {
-        "level": "Medium",
-        "reason": "final injury report not out yet"
+        "level": "High",
+        "reason": "final injury report in"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -12030,11 +12114,54 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.487Z",
+      "captured_at": "2026-12-19T13:53:17.361Z",
       "away": {
         "team": "IND",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Andrew Ogletree",
+            "pos": "TE",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Will Mallory",
+            "pos": "TE",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Arden Key",
+            "pos": "DE",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Micheal Clemons",
+            "pos": "DE",
+            "status": "Questionable",
+            "injury": "Toe",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Johnathan Edwards",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Illness",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Justin Walley",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Hip",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Seth McGowan",
@@ -12055,39 +12182,15 @@
             "injury": "Toe"
           },
           {
-            "player": "Andrew Ogletree",
-            "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Will Mallory",
-            "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring"
-          },
-          {
             "player": "Bernhard Raimann",
             "pos": "T",
             "practice": "Full Participation in Practice",
             "injury": "Illness"
           },
           {
-            "player": "Arden Key",
-            "pos": "DE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Micheal Clemons",
-            "pos": "DE",
-            "practice": "Full Participation in Practice",
-            "injury": "Toe"
-          },
-          {
             "player": "Grover Stewart",
             "pos": "DT",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
           },
           {
@@ -12106,8 +12209,51 @@
       },
       "home": {
         "team": "TEN",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Truman Jones",
+            "pos": "DE",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "JC Latham",
+            "pos": "T",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Jackson Slater",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Foot",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Peter Skoronski",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "James Williams",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Groin",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Tommy Townsend",
+            "pos": "P",
+            "status": "Questionable",
+            "injury": "Knee / Achilles",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Tony Pollard",
@@ -12118,38 +12264,14 @@
           {
             "player": "Dan Moore Jr.",
             "pos": "T",
-            "practice": "Limited Participation in Practice",
-            "injury": "Biceps"
-          },
-          {
-            "player": "JC Latham",
-            "pos": "T",
-            "practice": "Limited Participation in Practice",
-            "injury": "Shoulder"
-          },
-          {
-            "player": "Jackson Slater",
-            "pos": "G",
             "practice": "Full Participation in Practice",
-            "injury": "Foot"
-          },
-          {
-            "player": "Peter Skoronski",
-            "pos": "G",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hamstring"
+            "injury": "Biceps"
           },
           {
             "player": "John Franklin-Myers",
             "pos": "DE",
             "practice": "Full Participation in Practice",
             "injury": "Back / Foot"
-          },
-          {
-            "player": "Truman Jones",
-            "pos": "DE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring"
           },
           {
             "player": "Solomon Thomas",
@@ -12164,22 +12286,10 @@
             "injury": "Illness"
           },
           {
-            "player": "James Williams",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Groin"
-          },
-          {
             "player": "Tony Adams",
             "pos": "S",
             "practice": "Full Participation in Practice",
             "injury": "Hand"
-          },
-          {
-            "player": "Tommy Townsend",
-            "pos": "P",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee / Achilles"
           }
         ]
       }
@@ -12343,9 +12453,9 @@
           "def_int_rate": 0.01,
           "def_yards_per_play": 6.2,
           "_z": {
-            "qb": -0.37634665904530684,
-            "off": -0.5638084431149707,
-            "def": -1.397133854661352
+            "qb": -0.37634665904530695,
+            "off": -0.5638084431149709,
+            "def": -1.3971338546613516
           }
         }
       },
@@ -12435,8 +12545,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 207,
-    "home_moneyline": -250,
+    "away_moneyline": 211,
+    "home_moneyline": -256,
     "spread_line": 5.5,
     "total_line": 41.5,
     "away_qb_name": "Andy Dalton",
@@ -13559,27 +13669,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "WAS",
-        "prob": 0.617,
-        "market_prob": 0.687,
-        "price": -250,
+        "prob": 0.602,
+        "market_prob": 0.691,
+        "price": -256,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "WAS",
-            "prob": 0.617,
-            "price": -250,
+            "prob": 0.602,
+            "price": -256,
             "ref_alignment": "neutral",
-            "pass": "WAS -250, too expensive (limit -230)",
-            "short": "WAS -250, past -230"
+            "pass": "WAS -256, too expensive (limit -230)",
+            "short": "WAS -256, past -230"
           },
           "spread": {
             "call": null,
-            "gap": -1.2,
+            "gap": -1.7,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
@@ -13597,15 +13707,15 @@
         "proj_total": 44.7,
         "total_line": 41.5,
         "total_side": null,
-        "proj_spread": 4.3,
+        "proj_spread": 3.8,
         "spread_line": 5.5,
         "spread_side": null,
-        "exp_margin": 4.3,
+        "exp_margin": 3.8,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.617,
-            "margin": 4.3
+            "home_prob": 0.602,
+            "margin": 3.8
           },
           "elo": {
             "home_prob": 0.675,
@@ -13616,16 +13726,16 @@
             "margin": 7.5
           },
           "ensemble": {
-            "home_prob": 0.67,
-            "margin": 5.8
+            "home_prob": 0.665,
+            "margin": 5.6
           }
         },
-        "cover_prob": 0.537,
+        "cover_prob": 0.552,
         "cover_side": "away",
-        "spread_diff": 1.2,
+        "spread_diff": 1.7,
         "over_prob": 0.596,
         "under_prob": 0.404,
-        "market_p_home": 0.6868
+        "market_p_home": 0.691
       },
       "props": [
         {
@@ -13763,10 +13873,10 @@
       ],
       "reliability": {
         "level": "Medium",
-        "reason": "final injury report not out yet"
+        "reason": "Brian Robinson (RB) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -13814,18 +13924,48 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.502Z",
+      "captured_at": "2026-12-19T13:53:17.375Z",
       "away": {
         "team": "ATL",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
+          {
+            "player": "Billy Bowman Jr.",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": "Did Not Participate In Practice"
+          },
           {
             "player": "Brian Robinson",
             "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hamstring"
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Limited Participation in Practice"
           },
+          {
+            "player": "LaCale London",
+            "pos": "DT",
+            "status": "Questionable",
+            "injury": "Hip",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Josh Woods",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Back",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "DeMarcco Hellams",
+            "pos": "S",
+            "status": "Questionable",
+            "injury": "Foot",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Beaux Collins",
             "pos": "WR",
@@ -13835,7 +13975,7 @@
           {
             "player": "Zachariah Branch",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Hamstring"
           },
           {
@@ -13845,16 +13985,34 @@
             "injury": "Foot"
           },
           {
+            "player": "Jake Matthews",
+            "pos": "T",
+            "practice": "Limited Participation in Practice",
+            "injury": "Not injury related - resting player"
+          },
+          {
             "player": "Jawaan Taylor",
             "pos": "T",
-            "practice": "Did Not Participate In Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
+          },
+          {
+            "player": "Matthew Bergeron",
+            "pos": "G",
+            "practice": "Full Participation in Practice",
+            "injury": "Back"
           },
           {
             "player": "Cameron Thomas",
             "pos": "DE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Groin"
+          },
+          {
+            "player": "Samson Ebukam",
+            "pos": "DE",
+            "practice": "Limited Participation in Practice",
+            "injury": "Hamstring"
           },
           {
             "player": "Za'Darius Smith",
@@ -13865,7 +14023,7 @@
           {
             "player": "Zach Harrison",
             "pos": "DE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
@@ -13881,53 +14039,58 @@
             "injury": "Knee"
           },
           {
-            "player": "LaCale London",
-            "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hip"
-          },
-          {
-            "player": "Josh Woods",
-            "pos": "LB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back"
-          },
-          {
             "player": "Kendal Daniels",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Achilles"
-          },
-          {
-            "player": "Billy Bowman Jr.",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring"
           },
           {
             "player": "C.J. Henderson",
             "pos": "CB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
-          },
-          {
-            "player": "DeMarcco Hellams",
-            "pos": "S",
-            "practice": "Limited Participation in Practice",
-            "injury": "Foot"
           },
           {
             "player": "Sydney Brown",
             "pos": "S",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Calf"
           }
         ]
       },
       "home": {
         "team": "WAS",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Dyami Brown",
+            "pos": "WR",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Charles Omenihu",
+            "pos": "DE",
+            "status": "Out",
+            "injury": "Calf",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Antonio Williams",
+            "pos": "WR",
+            "status": "Questionable",
+            "injury": "Knee",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Sam Cosmi",
+            "pos": "G",
+            "status": "Questionable",
+            "injury": "Ankle / Knee",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Jayden Daniels",
@@ -13942,18 +14105,6 @@
             "injury": "Illness"
           },
           {
-            "player": "Antonio Williams",
-            "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Dyami Brown",
-            "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
             "player": "Stefon Diggs",
             "pos": "WR",
             "practice": "Did Not Participate In Practice",
@@ -13962,26 +14113,20 @@
           {
             "player": "Colson Yankoff",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Neck"
-          },
-          {
-            "player": "Sam Cosmi",
-            "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle / Knee"
           },
           {
             "player": "Lucas Patrick",
             "pos": "C",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
-            "player": "Charles Omenihu",
+            "player": "Deatrich Wise",
             "pos": "DE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Calf"
+            "practice": "Limited Participation in Practice",
+            "injury": "Not injury related - resting player"
           },
           {
             "player": "Tim Settle",
@@ -13998,13 +14143,13 @@
           {
             "player": "K'Lavon Chaisson",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
             "player": "Amik Robertson",
             "pos": "CB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           }
         ]
@@ -14171,7 +14316,7 @@
           "_z": {
             "qb": -0.09306325286095685,
             "off": 0.19198931188573393,
-            "def": -0.550775700406117
+            "def": -0.5507757004061168
           }
         }
       },
@@ -14261,8 +14406,8 @@
     "roof": "",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -241,
-    "home_moneyline": 200,
+    "away_moneyline": -246,
+    "home_moneyline": 203,
     "spread_line": -5.5,
     "total_line": 43.5,
     "away_qb_name": "Geno Smith",
@@ -15385,20 +15530,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "NYJ",
         "prob": 0.538,
-        "market_prob": 0.68,
-        "price": -241,
+        "market_prob": 0.683,
+        "price": -246,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "NYJ",
             "prob": 0.538,
-            "price": -241,
+            "price": -246,
             "ref_alignment": "tailwind",
             "pass": "NYJ 54%, under 56%",
             "short": "under 56%"
@@ -15451,7 +15596,7 @@
         "spread_diff": 4.9,
         "over_prob": 0.569,
         "under_prob": 0.431,
-        "market_p_home": 0.3205
+        "market_p_home": 0.317
       },
       "props": [
         {
@@ -15588,11 +15733,11 @@
         }
       ],
       "reliability": {
-        "level": "Medium",
-        "reason": "final injury report not out yet"
+        "level": "Low",
+        "reason": "Carson Beck (QB) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -15640,11 +15785,40 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.516Z",
+      "captured_at": "2026-12-19T13:53:17.388Z",
       "away": {
         "team": "NYJ",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Anez Cooper",
+            "pos": "G",
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Tyler Baron",
+            "pos": "DE",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Max Mitchell",
+            "pos": "T",
+            "status": "Questionable",
+            "injury": "Concussion",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Marcelino McCrary-Ball",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Full Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Adonai Mitchell",
@@ -15653,32 +15827,8 @@
             "injury": "Hip"
           },
           {
-            "player": "Max Mitchell",
-            "pos": "T",
-            "practice": "Full Participation in Practice",
-            "injury": "Concussion"
-          },
-          {
-            "player": "Anez Cooper",
-            "pos": "G",
-            "practice": "Full Participation in Practice",
-            "injury": "Shoulder"
-          },
-          {
-            "player": "Tyler Baron",
-            "pos": "DE",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee"
-          },
-          {
             "player": "Harrison Phillips",
             "pos": "DT",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Marcelino McCrary-Ball",
-            "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Ankle"
           }
@@ -15686,26 +15836,43 @@
       },
       "home": {
         "team": "ARI",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Carson Beck",
             "pos": "QB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back"
-          },
-          {
-            "player": "Bam Knight",
-            "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back"
+            "status": "Questionable",
+            "injury": "Back",
+            "practice": "Limited Participation in Practice"
           },
           {
             "player": "Jeremiyah Love",
             "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Teagan Quitoriano",
+            "pos": "TE",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Wydett Williams Jr.",
+            "pos": "S",
+            "status": "Questionable",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
+        "practice": [
+          {
+            "player": "Bam Knight",
+            "pos": "RB",
+            "practice": "Full Participation in Practice",
+            "injury": "Back"
           },
           {
             "player": "Isaac Seumalo",
@@ -15716,7 +15883,7 @@
           {
             "player": "Jon Gaines II",
             "pos": "G",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ankle"
           },
           {
@@ -15728,13 +15895,13 @@
           {
             "player": "Cody Simon",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Shoulder"
           },
           {
             "player": "Eku Leota",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Ribs"
           },
           {
@@ -15746,7 +15913,7 @@
           {
             "player": "Max Melton",
             "pos": "CB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Foot"
           },
           {
@@ -15754,12 +15921,6 @@
             "pos": "S",
             "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
-          },
-          {
-            "player": "Wydett Williams Jr.",
-            "pos": "S",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee"
           }
         ]
       }
@@ -15925,7 +16086,7 @@
           "_z": {
             "qb": -0.5801802267064828,
             "off": -0.781271166860697,
-            "def": -1.052595788500998
+            "def": -1.0525957885009978
           }
         }
       },
@@ -16015,8 +16176,8 @@
     "roof": "dome",
     "surface": "matrixturf",
     "div_game": false,
-    "away_moneyline": 176,
-    "home_moneyline": -212,
+    "away_moneyline": 172,
+    "home_moneyline": -206,
     "spread_line": 3.5,
     "total_line": 51.5,
     "away_qb_name": "Dak Prescott",
@@ -17139,27 +17300,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "LA",
-        "prob": 0.582,
-        "market_prob": 0.652,
-        "price": -212,
+        "prob": 0.56,
+        "market_prob": 0.647,
+        "price": -206,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "LA",
-            "prob": 0.582,
-            "price": -212,
+            "prob": 0.56,
+            "price": -206,
             "ref_alignment": "headwind",
-            "pass": "LA 58%, blocked: Ref favors Away team (Land Clark, 28-46-3 (37.8% home ATS))",
+            "pass": "LA 56%, blocked: Ref favors Away team (Land Clark, 28-46-3 (37.8% home ATS))",
             "short": "Ref favors Away"
           },
           "spread": {
             "call": null,
-            "gap": 0.8,
+            "gap": 0.1,
             "pass": "Tuesday's spread call removed before kickoff: Ref favors Away team (Land Clark, 28-46-3 (37.8% home ATS))",
             "short": "Ref favors Away"
           },
@@ -17177,15 +17338,15 @@
         "proj_total": 55.4,
         "total_line": 51.5,
         "total_side": null,
-        "proj_spread": 4.3,
+        "proj_spread": 3.6,
         "spread_line": 3.5,
         "spread_side": null,
-        "exp_margin": 4.3,
+        "exp_margin": 3.6,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.582,
-            "margin": 4.3
+            "home_prob": 0.56,
+            "margin": 3.6
           },
           "elo": {
             "home_prob": 0.731,
@@ -17196,16 +17357,16 @@
             "margin": 3
           },
           "ensemble": {
-            "home_prob": 0.634,
-            "margin": 4.9
+            "home_prob": 0.627,
+            "margin": 4.7
           }
         },
-        "cover_prob": 0.525,
+        "cover_prob": 0.503,
         "cover_side": "home",
-        "spread_diff": 0.8,
+        "spread_diff": 0.1,
         "over_prob": 0.617,
         "under_prob": 0.383,
-        "market_p_home": 0.6522
+        "market_p_home": 0.6468
       },
       "props": [
         {
@@ -17343,10 +17504,10 @@
       ],
       "reliability": {
         "level": "Medium",
-        "reason": "final injury report not out yet"
+        "reason": "KaVontae Turpin (WR) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -17394,29 +17555,32 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.530Z",
+      "captured_at": "2026-12-19T13:53:17.401Z",
       "away": {
         "team": "DAL",
-        "final": false,
-        "listed": [],
-        "practice": [
-          {
-            "player": "Jonathan Mingo",
-            "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
-          },
+        "final": true,
+        "listed": [
           {
             "player": "KaVontae Turpin",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Toe"
+            "status": "Questionable",
+            "injury": "Toe",
+            "practice": "Limited Participation in Practice"
           },
           {
             "player": "Jake Ferguson",
             "pos": "TE",
-            "practice": "Limited Participation in Practice",
-            "injury": "Knee / Ankle"
+            "status": "Questionable",
+            "injury": "Knee / Ankle",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
+          {
+            "player": "Jonathan Mingo",
+            "pos": "WR",
+            "practice": "Full Participation in Practice",
+            "injury": "Ankle"
           },
           {
             "player": "Broderick Jones",
@@ -17435,13 +17599,41 @@
             "pos": "DT",
             "practice": "Full Participation in Practice",
             "injury": "Ribs"
+          },
+          {
+            "player": "Caleb Downs",
+            "pos": "S",
+            "practice": "Full Participation in Practice",
+            "injury": "Hamstring"
           }
         ]
       },
       "home": {
         "team": "LA",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Omar Speights",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Josh Wallace",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Hamstring",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Myles Garrett",
+            "pos": "LB",
+            "status": "Questionable",
+            "injury": "Knee",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Matthew Stafford",
@@ -17462,22 +17654,22 @@
             "injury": "Chest"
           },
           {
-            "player": "Myles Garrett",
-            "pos": "LB",
+            "player": "Tyler Higbee",
+            "pos": "TE",
             "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "injury": "Not injury related - resting player"
           },
           {
-            "player": "Omar Speights",
-            "pos": "LB",
+            "player": "Aaron Donald",
+            "pos": "DT",
             "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "injury": "Not injury related - resting player"
           },
           {
-            "player": "Josh Wallace",
-            "pos": "CB",
+            "player": "Byron Young",
+            "pos": "LB",
             "practice": "Did Not Participate In Practice",
-            "injury": "Hamstring"
+            "injury": "Not injury related - resting player"
           },
           {
             "player": "Trent McDuffie",
@@ -17617,8 +17809,8 @@
           "def_int_rate": 0.006,
           "def_yards_per_play": 6.37,
           "_z": {
-            "qb": 1.0495909297618995,
-            "off": 1.0235838960591552,
+            "qb": 1.0495909297618997,
+            "off": 1.0235838960591555,
             "def": -1.512076481811947
           }
         },
@@ -17739,8 +17931,8 @@
     "roof": "dome",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": -304,
-    "home_moneyline": 247,
+    "away_moneyline": -306,
+    "home_moneyline": 249,
     "spread_line": -7,
     "total_line": 45.5,
     "away_qb_name": "Bo Nix",
@@ -18863,27 +19055,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "DEN",
-        "prob": 0.706,
-        "market_prob": 0.723,
-        "price": -304,
+        "prob": 0.695,
+        "market_prob": 0.725,
+        "price": -306,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "DEN",
-            "prob": 0.706,
-            "price": -304,
+            "prob": 0.695,
+            "price": -306,
             "ref_alignment": "tailwind",
-            "pass": "DEN -304, too expensive (limit -230)",
-            "short": "DEN -304, past -230"
+            "pass": "DEN -306, too expensive (limit -230)",
+            "short": "DEN -306, past -230"
           },
           "spread": {
             "call": null,
-            "gap": 0.1,
+            "gap": 0.5,
             "pass": "Tuesday's spread call removed before kickoff: Ref favors Away team (Bill Vinovich, 31-45-2 (40.8% home ATS))",
             "short": "Ref favors Away"
           },
@@ -18901,15 +19093,15 @@
         "proj_total": 45.1,
         "total_line": 45.5,
         "total_side": null,
-        "proj_spread": -6.4,
+        "proj_spread": -6,
         "spread_line": -7,
         "spread_side": null,
-        "exp_margin": -6.4,
+        "exp_margin": -6,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.294,
-            "margin": -6.4
+            "home_prob": 0.305,
+            "margin": -6
           },
           "elo": {
             "home_prob": 0.229,
@@ -18920,16 +19112,16 @@
             "margin": -7.5
           },
           "ensemble": {
-            "home_prob": 0.269,
-            "margin": -7.7
+            "home_prob": 0.272,
+            "margin": -7.6
           }
         },
-        "cover_prob": 0.519,
+        "cover_prob": 0.531,
         "cover_side": "home",
-        "spread_diff": 0.6,
+        "spread_diff": 1,
         "over_prob": 0.488,
         "under_prob": 0.512,
-        "market_p_home": 0.2769
+        "market_p_home": 0.2755
       },
       "props": [
         {
@@ -19067,10 +19259,10 @@
       ],
       "reliability": {
         "level": "Medium",
-        "reason": "final injury report not out yet"
+        "reason": "Jack Bech (WR) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -19118,11 +19310,19 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.543Z",
+      "captured_at": "2026-12-19T13:53:17.413Z",
       "away": {
         "team": "DEN",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "Jonathon Cooper",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Jaylen Waddle",
@@ -19137,6 +19337,12 @@
             "injury": "Foot"
           },
           {
+            "player": "Garett Bolles",
+            "pos": "T",
+            "practice": "Did Not Participate In Practice",
+            "injury": "Illness"
+          },
+          {
             "player": "Luke Wattenberg",
             "pos": "C",
             "practice": "Full Participation in Practice",
@@ -19147,12 +19353,6 @@
             "pos": "DE",
             "practice": "Full Participation in Practice",
             "injury": "Not injury related - resting player"
-          },
-          {
-            "player": "Jonathon Cooper",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
           },
           {
             "player": "Justin Strnad",
@@ -19176,19 +19376,42 @@
       },
       "home": {
         "team": "LV",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Jack Bech",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Concussion / Neck"
+            "status": "Questionable",
+            "injury": "Concussion / Neck",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Trey Zuhn III",
+            "pos": "C",
+            "status": "Questionable",
+            "injury": "Illness",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "JJ Pegues",
+            "pos": "DT",
+            "status": "Questionable",
+            "injury": "Elbow",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Darrell Luter Jr.",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Full Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Jalen Nailor",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
@@ -19206,26 +19429,14 @@
           {
             "player": "Connor Heyward",
             "pos": "FB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Illness"
           },
           {
             "player": "Spencer Burford",
             "pos": "G",
-            "practice": "Limited Participation in Practice",
-            "injury": "Concussion"
-          },
-          {
-            "player": "Trey Zuhn III",
-            "pos": "C",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Illness"
-          },
-          {
-            "player": "JJ Pegues",
-            "pos": "DT",
             "practice": "Full Participation in Practice",
-            "injury": "Elbow"
+            "injury": "Concussion"
           },
           {
             "player": "Nakobe Dean",
@@ -19238,12 +19449,6 @@
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Hand"
-          },
-          {
-            "player": "Darrell Luter Jr.",
-            "pos": "CB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hamstring"
           }
         ]
       }
@@ -19499,8 +19704,8 @@
     "roof": "dome",
     "surface": "sportturf",
     "div_game": true,
-    "away_moneyline": 171,
-    "home_moneyline": -204,
+    "away_moneyline": 172,
+    "home_moneyline": -206,
     "spread_line": 4.5,
     "total_line": 44.5,
     "away_qb_name": "Jared Goff",
@@ -20623,27 +20828,27 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-18T17:56:00.327Z",
+      "captured_at": "2026-12-19T13:53:17.212Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "DET",
-        "prob": 0.585,
-        "market_prob": 0.355,
-        "price": 171,
+        "prob": 0.564,
+        "market_prob": 0.353,
+        "price": 172,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "DET",
-            "prob": 0.585,
-            "price": 171,
+            "prob": 0.564,
+            "price": 172,
             "ref_alignment": "neutral",
-            "pass": "DET 59%, under 60%",
+            "pass": "DET 56%, under 60%",
             "short": "under 60%"
           },
           "spread": {
             "call": null,
-            "gap": -4.9,
+            "gap": -4.3,
             "pass": "No spread call from Tuesday's read: too far from the line",
             "short": "too far from the line"
           },
@@ -20661,15 +20866,15 @@
         "proj_total": 48.6,
         "total_line": 44.5,
         "total_side": null,
-        "proj_spread": -1.4,
+        "proj_spread": -0.8,
         "spread_line": 4.5,
         "spread_side": null,
-        "exp_margin": -1.4,
+        "exp_margin": -0.8,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.415,
-            "margin": -1.4
+            "home_prob": 0.436,
+            "margin": -0.8
           },
           "elo": {
             "home_prob": 0.557,
@@ -20680,16 +20885,16 @@
             "margin": -1.9
           },
           "ensemble": {
-            "home_prob": 0.472,
-            "margin": -0.5
+            "home_prob": 0.479,
+            "margin": -0.3
           }
         },
-        "cover_prob": 0.676,
+        "cover_prob": 0.659,
         "cover_side": "away",
-        "spread_diff": 5.9,
+        "spread_diff": 5.3,
         "over_prob": 0.622,
         "under_prob": 0.378,
-        "market_p_home": 0.6452
+        "market_p_home": 0.6468
       },
       "props": [
         {
@@ -20708,22 +20913,22 @@
           "team": "DET",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 92,
+          "projection": 132,
           "rate": 5,
-          "volume": 18.6,
+          "volume": 26.7,
           "adj": 0.99,
           "games_played": 12
         },
         {
-          "player": "Isiah Pacheco",
+          "player": "Jacob Saylors",
           "team": "DET",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 48,
-          "rate": 4,
-          "volume": 12.1,
+          "projection": 2,
+          "rate": 4.4,
+          "volume": 0.5,
           "adj": 0.99,
-          "games_played": 1
+          "games_played": 12
         },
         {
           "player": "Amon-Ra St. Brown",
@@ -20827,10 +21032,10 @@
       ],
       "reliability": {
         "level": "Medium",
-        "reason": "final injury report not out yet"
+        "reason": "DeAndre Carter (WR) questionable"
       },
-      "model_at": "2026-12-18T17:56:00.327Z",
-      "lines_at": "2026-12-18T17:56:00.327Z"
+      "model_at": "2026-12-19T13:53:17.212Z",
+      "lines_at": "2026-12-19T13:53:17.212Z"
     },
     "final_report": null,
     "td_props": {
@@ -20878,18 +21083,76 @@
     "td_props_early": true,
     "injuries": {
       "week": 15,
-      "captured_at": "2026-12-18T17:56:00.557Z",
+      "captured_at": "2026-12-19T13:53:17.425Z",
       "away": {
         "team": "DET",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Isiah Pacheco",
             "pos": "RB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Sione Vaki",
+            "pos": "RB",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Blake Miller",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Devin Cochran",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Giovanni Manu",
+            "pos": "T",
+            "status": "Out",
+            "injury": "Achilles",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "Tyler Lacy",
+            "pos": "DE",
+            "status": "Out",
+            "injury": "Shoulder",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Thomas Harper",
+            "pos": "S",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Full Participation in Practice"
+          },
+          {
+            "player": "DeAndre Carter",
+            "pos": "WR",
+            "status": "Questionable",
+            "injury": "Abdomen",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Ennis Rakestraw Jr.",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Shoulder",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Jahmyr Gibbs",
             "pos": "RB",
@@ -20897,65 +21160,25 @@
             "injury": "Ankle"
           },
           {
-            "player": "Sione Vaki",
-            "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
-          },
-          {
-            "player": "DeAndre Carter",
-            "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Abdomen"
-          },
-          {
-            "player": "Blake Miller",
-            "pos": "T",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Devin Cochran",
-            "pos": "T",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
-          },
-          {
-            "player": "Giovanni Manu",
-            "pos": "T",
-            "practice": "Full Participation in Practice",
-            "injury": "Achilles"
-          },
-          {
             "player": "Seth McLaughlin",
             "pos": "C",
-            "practice": "Limited Participation in Practice",
-            "injury": "Back"
-          },
-          {
-            "player": "Tyler Lacy",
-            "pos": "DE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Shoulder"
-          },
-          {
-            "player": "Ennis Rakestraw Jr.",
-            "pos": "CB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Shoulder"
-          },
-          {
-            "player": "Thomas Harper",
-            "pos": "S",
             "practice": "Full Participation in Practice",
-            "injury": "Ankle"
+            "injury": "Back"
           }
         ]
       },
       "home": {
         "team": "MIN",
-        "final": false,
-        "listed": [],
+        "final": true,
+        "listed": [
+          {
+            "player": "T.J. Hockenson",
+            "pos": "TE",
+            "status": "Questionable",
+            "injury": "Chest / Illness",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
         "practice": [
           {
             "player": "Justin Jefferson",
@@ -20966,14 +21189,8 @@
           {
             "player": "Myles Price",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Groin"
-          },
-          {
-            "player": "T.J. Hockenson",
-            "pos": "TE",
-            "practice": "Limited Participation in Practice",
-            "injury": "Chest / Illness"
           },
           {
             "player": "Brian O'Neill",
@@ -20982,10 +21199,28 @@
             "injury": "Not injury related - personal matter"
           },
           {
+            "player": "Christian Darrisaw",
+            "pos": "T",
+            "practice": "Did Not Participate In Practice",
+            "injury": "Not injury related - resting player"
+          },
+          {
+            "player": "Kyle Van Noy",
+            "pos": "LB",
+            "practice": "Limited Participation in Practice",
+            "injury": "Not injury related - resting player"
+          },
+          {
             "player": "Isaiah Rodgers",
             "pos": "CB",
             "practice": "Full Participation in Practice",
             "injury": "Thigh"
+          },
+          {
+            "player": "Harrison Smith",
+            "pos": "S",
+            "practice": "Limited Participation in Practice",
+            "injury": "Not injury related - resting player"
           }
         ]
       }
@@ -21150,7 +21385,7 @@
           "def_yards_per_play": 5.13,
           "_z": {
             "qb": -0.9449245248740266,
-            "off": -0.8869487554908826,
+            "off": -0.8869487554908828,
             "def": 1.601716038642116
           }
         }
