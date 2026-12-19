@@ -287,7 +287,7 @@ function build() {
   const coldestWhistle = qual.filter(r => r.avgFouls != null).sort((a, b) => a.avgFouls - b.avgFouls)[0];
   const topHomeFta = qual.filter(r => r.hFtaDiff != null).sort((a, b) => b.hFtaDiff - a.hFtaDiff)[0];
 
-  const leanBadge = l => l === "home_ats" ? '<span class="rb home">Home ATS</span>' : l === "road_ats" ? '<span class="rb road">Road ATS</span>' : '<span class="rb neut">Neutral</span>';
+  const leanBadge = l => l === "home_ats" ? '<span class="rb home">Home ATS</span>' : l === "road_ats" ? '<span class="rb road">Road ATS</span>' : '<span class="rb neut">No reliable lean</span>';
   const ouBadge = l => l === "over" ? '<span class="rb over">Over Lean</span>' : l === "under" ? '<span class="rb under">Under Lean</span>' : "";
   const whistleBadge = (t, ftaDelta) => t === "hot"
     ? `<span class="rb hot">Hot Whistle${ftaDelta != null ? ` ${sgn1(ftaDelta)} FTA` : ""}</span>`
@@ -305,7 +305,7 @@ function build() {
     if (ch.lean && ch.lean !== "neutral") sc += 2;
     if (ch.ou_lean && ch.ou_lean !== "neutral") sc += 2;
     if (cs.whistle_tier === "hot" || cs.whistle_tier === "cold") sc += 2;
-    return sc + Math.abs((ch.home_ats_pct ?? 0.5) - 0.5) * 10 + Math.abs((cs.avg_over_pct ?? 0.5) - 0.5) * 10;
+    return sc + Math.abs(cs.fouls_delta ?? 0) * 2 + Math.abs(cs.fta_delta ?? 0); // biggest whistle difference first
   };
   const sortedToday = todayGames.slice().sort((a, b) => signalScore(b) - signalScore(a));
 
@@ -362,6 +362,7 @@ function build() {
             <img src="${logo(g.home)}" alt="" width="24" height="24" loading="lazy">
           </a>
           ${oddsStrip}
+          ${cs.expected_fouls != null ? `<div class="ac-props" style="margin-top:6px"><b>Expected whistle:</b> about ${cs.expected_fouls} fouls and ${cs.expected_fta} free throws (${sgn1(cs.fouls_delta)} fouls, ${sgn1(cs.fta_delta)} free throws vs the league)</div>` : ""}
           ${alignBar}
           <table class="crew-mini"><thead><tr><th>Official</th><th class="n">H-ATS</th><th class="n">Over%</th><th class="n">Fls</th><th class="n">H-FTA</th></tr></thead><tbody>${memberRows}</tbody></table>
           ${propBox}
@@ -378,7 +379,7 @@ function build() {
 
   const btHtml = bt.crew_ats_follow ? `<section class="bt-box" aria-label="Walk-forward backtest">
     <div style="font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816">Strictly Out-of-Sample Walk-Forward Backtest (${esc(doc.seasons)} &middot; ${doc.total_games_analyzed.toLocaleString()} Games)</div>
-    <p style="margin:4px auto 0;max-width:780px;font-size:.82rem;color:var(--text-dim);line-height:1.45">Every game evaluated using strictly prior dates (zero lookahead). Unlike tout sheets, we publish every angle honestly so you see what clears vig and what stays informational context.</p>
+    <p style="margin:4px auto 0;max-width:780px;font-size:.82rem;color:var(--text-dim);line-height:1.45">How following each referee signal would have done, using only what was known before each game. None of these beat the price, which is why this page treats referee records as context and leads with the whistle.</p>
     <div class="bt-grid">
       <div class="bt-item"><div class="bk">3-Man Crew ATS</div><div class="bv">${esc(bt.crew_ats_follow.record)} (${pct1(bt.crew_ats_follow.pct)})</div><div class="bs">${uFmt(bt.crew_ats_follow.units)} &middot; &ge;54% / &le;46%</div></div>
       <div class="bt-item"><div class="bk">Crew Chief ATS</div><div class="bv">${esc(bt.chief_ats_follow.record)} (${pct1(bt.chief_ats_follow.pct)})</div><div class="bs">${uFmt(bt.chief_ats_follow.units)} &middot; chief &ge;55% / &le;45%</div></div>
@@ -595,17 +596,27 @@ ${GA_HEAD}
   <header class="ref-hero">
     <p class="eyebrow">NBA Officiating Intelligence &middot; ${esc(doc.seasons)} &middot; ${doc.total_games_analyzed.toLocaleString()} Games &middot; ${rows.length} Active Officials</p>
     <h1>NBA Referee ATS Trends, Over/Under &amp; Whistle Intelligence</h1>
-    <p class="subtitle">Track every active NBA official&rsquo;s Home ATS record, Over/Under margin, foul volume, Home vs. Road FTA whistle edge, and Team &times; Referee splits, synced daily at 9:00 AM ET with Leo&rsquo;s projections.</p>
+    <p class="subtitle">Every active NBA official&rsquo;s home ATS record, over/under record, foul and free throw rates, and team splits, with tonight&rsquo;s crews synced at 9:00 AM ET. Leo tests each signal before calling it a lean, and shows you which ones hold up.</p>
   </header>
+
+  <section class="bt-box" aria-label="What the referee data says" style="text-align:left">
+    <div style="font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816">What ${doc.total_games_analyzed.toLocaleString()} games say about referees</div>
+    <ul style="margin:8px 0 0;padding-left:18px;font-size:.88rem;line-height:1.55;color:var(--text)">
+      <li><b>Whistle is the real trait.</b> Fouls carry over from one stretch of an official&rsquo;s games to the next. Crews with the heaviest foul history called about 2 more fouls a game than the lightest crews, tested only on games after the history was known. Leo adjusts every whistle number for sample size.</li>
+      <li><b>ATS records do not repeat.</b> An official&rsquo;s home ATS record in half his games says nothing about the other half. Following crew ATS records went ${esc((bt.crew_ats_follow || {}).record || "even")}.</li>
+      <li><b>Over/under records repeat only weakly.</b> Following crew over/under records went ${esc((bt.crew_ou_follow || {}).record || "about even")}, short of what it takes to beat the price.</li>
+      <li><b>So a lean is rare here.</b> A record is called a lean only with ${(doc.rule_thresholds || {}).min_games || 60}+ decided games and a result far enough from even that chance is an unlikely explanation. Most officials show &ldquo;No reliable lean&rdquo;, and that is the honest answer.</li>
+    </ul>
+  </section>
 
   <section class="spot-grid" aria-label="NBA referee ATS and O/U highlights">
     <a class="spot-card navy" href="${mostRoad ? esc(mostRoad.href) : url}" style="text-decoration:none;display:block">
-      <span class="spot-k">Most Road-Friendly ATS</span>
+      <span class="spot-k">Lowest Home ATS Record</span>
       <div class="spot-v">${mostRoad ? esc(mostRoad.name) : "—"}</div>
       <div class="spot-s">${mostRoad ? `Home ATS <b>${esc(mostRoad.homeAts)}</b> (${pct1(mostRoad.homeAtsPct)}) in ${mostRoad.n} GP &middot; ${uFmt(mostRoad.homeAtsU)}` : ""}</div>
     </a>
     <a class="spot-card" href="${mostHome ? esc(mostHome.href) : url}" style="text-decoration:none;display:block">
-      <span class="spot-k">Most Home-Friendly ATS</span>
+      <span class="spot-k">Highest Home ATS Record</span>
       <div class="spot-v">${mostHome ? esc(mostHome.name) : "—"}</div>
       <div class="spot-s">${mostHome ? `Home ATS <b>${esc(mostHome.homeAts)}</b> (${pct1(mostHome.homeAtsPct)}) in ${mostHome.n} GP &middot; ${uFmt(mostHome.homeAtsU)}` : ""}</div>
     </a>
@@ -644,7 +655,7 @@ ${GA_HEAD}
     </a>
   </section>
 
-  <h2 class="sec-h"><span>NBA Referee Crew Assignments (${esc(todayDoc.date || "Latest Slate")})</span><small>Sorted by strongest crew/chief edge &middot; 9:00 AM ET auto-sync</small></h2>
+  <h2 class="sec-h"><span>NBA Referee Crew Assignments (${esc(todayDoc.date || "Latest Slate")})</span><small>Expected whistle for each crew &middot; 9:00 AM ET auto-sync</small></h2>
   ${assignCards}
 
   <section class="lookup-box" aria-label="Team by Referee Lookup">
@@ -715,6 +726,7 @@ ${GA_HEAD}
 renderNav("/nba/referees/"); renderFooter();
 (function(){
   const DATA = ${JSON.stringify(tablePayload).replace(/</g, "\\u003c")};
+  const REF_LEAGUE = ${JSON.stringify({ avg_fouls: lg.avg_fouls, avg_fta: lg.avg_fta })};
   const GAMES = ${JSON.stringify(gamesPayload).replace(/</g, "\\u003c")};
   const TEAMS = ${JSON.stringify(teamLookupPayload).replace(/</g, "\\u003c")};
   const DEFAULT_TM = ${JSON.stringify(defaultTeam)};
@@ -817,60 +829,39 @@ renderNav("/nba/referees/"); renderFooter();
       else { spScore -= 1.1; spAwayReasons.push("Leo backs " + g.awayNick + " (" + Math.round(align.leo_prob * 100) + "%)"); }
     }
 
-    // Build Spread Call
-    let spTitle = "Pass / Neutral", spSub = "Crew ATS & whistle splits are balanced.", spStrong = false, spSide = null;
-    if (spScore >= 1.5) {
-      spSide = "home"; spStrong = true;
-      spTitle = g.homeNick + (hSp != null ? " " + spFmt(hSp) : " ATS");
-      spSub = spHomeReasons.slice(0, 3).join(" · ");
-    } else if (spScore <= -1.5) {
-      spSide = "away"; spStrong = true;
-      spTitle = g.awayNick + (aSp != null ? " " + spFmt(aSp) : " ATS");
-      spSub = spAwayReasons.slice(0, 3).join(" · ");
+    // Honest crew read (Lynold, 2026-12-19). The old point system turned 3 game team splits and 54% averages
+    // into spread, total and moneyline calls; walk-forward those went 218-218 ATS and 263-246 on totals.
+    // A side is now named only when the crew's pooled record clears the reliability bar set in
+    // build-nba-referees.js (150+ crew games and 2 standard errors from even). Everything else is context.
+    void spScore; void ouScore;
+    const crewGames = cs.crew_games != null ? cs.crew_games : null;
+    let spTitle = "No reliable ref lean", spStrong = false, spSide = null;
+    let spSub = "Combined crew home ATS " + (cs.avg_home_ats_pct != null ? pct(cs.avg_home_ats_pct) : "n/a") + (crewGames ? " over " + crewGames + " official-games" : "") + ". Inside coin-flip range.";
+    if (cs.lean === "home" || cs.lean === "away") {
+      spSide = cs.lean; spStrong = true;
+      spTitle = "Crew record leans " + (spSide === "home" ? g.homeNick + " (home)" : g.awayNick + " (road)");
+      spSub = "Pooled home ATS " + pct(cs.avg_home_ats_pct) + " over " + crewGames + " official-games clears Leo's test. Context, not a call: ref ATS records have not repeated out of sample.";
     }
-
-    // Build Total Call
-    let ouTitle = "Pass / Neutral", ouSub = "No strong crew O/U or whistle tilt.", ouStrong = false, ouSide = null;
-    if (ouScore >= 1.8) {
-      ouSide = "over"; ouStrong = true;
-      ouTitle = "OVER " + (tot != null ? tot : "Total");
-      ouSub = ouOverReasons.slice(0, 3).join(" · ");
-    } else if (ouScore <= -1.8) {
-      ouSide = "under"; ouStrong = true;
-      ouTitle = "UNDER " + (tot != null ? tot : "Total");
-      ouSub = ouUnderReasons.slice(0, 3).join(" · ");
+    let ouTitle = "No reliable ref lean", ouStrong = false, ouSide = null;
+    let ouSub = "Combined crew over rate " + (cs.avg_over_pct != null ? pct(cs.avg_over_pct) : "n/a") + ". Inside coin-flip range.";
+    if (cs.ou_lean === "over" || cs.ou_lean === "under") {
+      ouSide = cs.ou_lean; ouStrong = true;
+      ouTitle = "Crew record leans " + ouSide.toUpperCase() + (tot != null ? " " + tot : "");
+      ouSub = "Pooled over rate " + pct(cs.avg_over_pct) + " over " + crewGames + " official-games clears Leo's test. Context, not a call.";
     }
-
-    // Build Moneyline Call
-    let mlTitle = "Pass / Spread Preferred", mlSub = "Take the spread cushion unless Leo holds a strong ML edge.", mlStrong = false;
-    if (align && align.leo_prob != null) {
-      const leoMl = align.leo_side === "home" ? hMl : aMl;
-      const leoNick = align.leo_side === "home" ? g.homeNick : g.awayNick;
-      const leoSp = align.leo_side === "home" ? hSp : aSp;
-      const agrees = spSide === align.leo_side;
-      const opposes = spSide && spSide !== align.leo_side;
-      if (opposes) {
-        const oppSideTxt = spSide === "home" ? ("Ref favors Home team (" + g.home + ")") : ("Ref favors Away team (" + g.away + ")");
-        mlTitle = "Pass ML (" + oppSideTxt + ")";
-        mlSub = "Leo favors " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%), but " + oppSideTxt + ".";
-      } else if (leoMl != null && leoMl > 0 && align.leo_prob >= 0.52 && agrees) {
-        const agTxt = spSide === "home" ? "Ref favors Home team" : "Ref favors Away team";
-        mlStrong = true;
-        mlTitle = leoNick + " ML " + mlFmt(leoMl);
-        mlSub = "Upset value with Leo (" + Math.round(align.leo_prob * 100) + "%) + " + agTxt + "; pair with " + leoNick + (leoSp != null ? " " + spFmt(leoSp) : "") + " cushion.";
-      } else if (leoMl != null && leoMl >= -200 && align.leo_prob >= 0.60 && !opposes) {
-        const agTxt = spSide === "home" ? "Ref favors Home team" : spSide === "away" ? "Ref favors Away team" : "neutral ref crew";
-        mlStrong = true;
-        mlTitle = leoNick + " ML " + mlFmt(leoMl);
-        mlSub = "Leo " + Math.round(align.leo_prob * 100) + "% win chance with " + (agrees ? agTxt : "neutral ref crew") + ".";
-      } else {
-        mlSub = "Leo has " + leoNick + " (" + Math.round(align.leo_prob * 100) + "%)" + (leoMl != null ? " at " + mlFmt(leoMl) : "") + "; spread offers cleaner value.";
-      }
-    } else if (spStrong) {
-      const sideMl = spSide === "home" ? hMl : aMl;
-      const sideNick = spSide === "home" ? g.homeNick : g.awayNick;
-      mlSub = sideMl != null && sideMl > 0 ? "Optional sprinkle on " + sideNick + " ML " + mlFmt(sideMl) + " alongside the spread." : "Spread is preferred over laying ML juice.";
+    // Third box: the whistle, the one ref trait with some carry-over (adjusted for sample size).
+    const lgF = REF_LEAGUE.avg_fouls, lgT = REF_LEAGUE.avg_fta;
+    let mlTitle = "Average whistle expected", mlStrong = false;
+    let mlSub = "This crew projects close to the league's " + lgF + " fouls and " + lgT + " free throws a game.";
+    if (cs.expected_fouls != null && cs.expected_fta != null) {
+      mlTitle = "About " + cs.expected_fouls + " fouls, " + cs.expected_fta + " free throws";
+      mlSub = (cs.whistle_tier === "hot" ? "Heavier whistle than average" : cs.whistle_tier === "cold" ? "Lighter whistle than average" : "Close to average") +
+        " (" + sgn1(cs.fouls_delta) + " fouls, " + sgn1(cs.fta_delta) + " free throws vs the league, adjusted for sample size).";
+      mlStrong = cs.whistle_tier === "hot" || cs.whistle_tier === "cold";
     }
+    const leoLine = align && align.leo_prob != null
+      ? "Leo's own number: " + (align.leo_side === "home" ? g.homeNick : g.awayNick) + " " + Math.round(align.leo_prob * 100) + "% to win."
+      : "";
 
     // Cross-page check against Leo Trends (Official Trend Call + active spotlight trends)
     const trendList = [];
@@ -904,7 +895,7 @@ renderNav("/nba/referees/"); renderFooter();
         "<b>Total Conflict:</b> This referee crew leans <b>" + esc(ouTitle) + "</b>, while " +
         (ouConflict.isOfficial ? "Leo&rsquo;s Official Trend Call" : "an active Leo Trend") +
         " is <b>" + esc(ouConflict.market.toUpperCase()) + (tot != null ? " " + tot : "") + "</b> (" +
-        esc(ouConflict.title) + ", " + esc(ouConflict.record) + ", " + esc(ouConflict.pct) + "%). Treat the total as a pass or size down."
+        esc(ouConflict.title) + ", " + esc(ouConflict.record) + ", " + esc(ouConflict.pct) + "%). A ref record is context only."
       );
     }
     if (spConflict) {
@@ -918,16 +909,15 @@ renderNav("/nba/referees/"); renderFooter();
       ? '<div class="ga-conflict-banner">&#9888; <b>Cross-Page Signal Conflict:</b> ' + conflictMsgs.join(" ") + ' <a href="/nba/trends/">View NBA Trends &rarr;</a></div>'
       : '';
 
-    // Bottom-line Verdict (exclude conflicted angles from "strongest angles")
-    const picks = [];
-    if (spStrong && !spConflict) picks.push("<b>" + esc(spTitle) + "</b>");
-    if (ouStrong && !ouConflict) picks.push("<b>" + esc(ouTitle) + "</b>");
-    if (mlStrong) picks.push("<b>" + esc(mlTitle) + "</b>");
-    const verdict = picks.length
-      ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> Based on the lines and all three officials, the cleanest unconflicted angles are " + picks.join(" and ") + "." + (ouSide === "over" && g.propWatch && g.propWatch.length ? " High-whistle games also boost points/FT props (" + g.propWatch.map(p => esc(p.player)).join(", ") + ")." : "")
-      : (conflictMsgs.length
-        ? "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> Referee signals conflict with active Leo Trends on this game — pass or size down rather than forcing a side."
-        : "<b>Bottom-Line Crew Read (" + esc(g.key) + "):</b> This crew&rsquo;s signals cancel out across ATS, O/U, and whistle volume, so stick strictly to Leo&rsquo;s pure model edge rather than forcing a ref angle.");
+    // Bottom line: what the crew tells you and what it does not.
+    const whistleTxt = cs.expected_fouls != null
+      ? "Expect about <b>" + cs.expected_fouls + " fouls</b> and <b>" + cs.expected_fta + " free throws</b>" + (cs.whistle_tier === "hot" ? ", a heavier whistle than average" : cs.whistle_tier === "cold" ? ", a lighter whistle than average" : ", close to average") + "."
+      : "No whistle estimate for this crew yet.";
+    const leanTxt = (spSide || ouSide)
+      ? " The crew's record clears Leo's reliability test on " + [spSide ? "the spread" : "", ouSide ? "the total" : ""].filter(Boolean).join(" and ") + ", which is context, not a call."
+      : " No spread or total lean: this crew's records are inside coin-flip range.";
+    const verdict = "<b>What this crew tells you (" + esc(g.key) + "):</b> " + whistleTxt + leanTxt + (leoLine ? " " + esc(leoLine) : "") +
+      (conflictMsgs.length ? " A Leo trend on this game points the other way from the crew's record." : "");
 
     const lineChips = [
       hSp != null ? '<span class="ga-chip">Spread <b>' + esc(g.home) + ' ' + spFmt(hSp) + '</b></span>' : "",
@@ -940,7 +930,7 @@ renderNav("/nba/referees/"); renderFooter();
     gaBox.classList.remove("hidden");
     gaBox.innerHTML =
       '<div class="ga-head">' +
-        '<div><div class="ga-eyebrow">Filtered Game Crew Betting Analysis &middot; ' + esc(g.date) + '</div>' +
+        '<div><div class="ga-eyebrow">Crew Read &middot; ' + esc(g.date) + '</div>' +
         '<div class="ga-title"><img src="' + esc(g.awayLogo) + '" alt=""><span>' + esc(g.awayNick) + ' @ ' + esc(g.homeNick) + '</span><img src="' + esc(g.homeLogo) + '" alt=""></div></div>' +
         '<div class="ga-actions"><a class="ga-btn gold" href="' + esc(g.href) + '">Full Matchup Page &rarr;</a><button type="button" class="ga-btn" id="ga-clear">Clear Filter &times;</button></div>' +
       '</div>' +
@@ -948,7 +938,7 @@ renderNav("/nba/referees/"); renderFooter();
       '<div class="ga-grid">' +
         '<div class="ga-play' + (spConflict ? ' conflict' : (spStrong ? ' strong' : '')) + '"><div class="ga-play-k">Spread Read</div><div class="ga-play-v">' + esc(spTitle) + '</div><div class="ga-play-s">' + esc(spSub) + '</div>' + spTag + '</div>' +
         '<div class="ga-play' + (ouConflict ? ' conflict' : (ouStrong ? ' strong' : '')) + '"><div class="ga-play-k">Total (O/U) Read</div><div class="ga-play-v">' + esc(ouTitle) + '</div><div class="ga-play-s">' + esc(ouSub) + '</div>' + ouTag + '</div>' +
-        '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Moneyline Read</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
+        '<div class="ga-play' + (mlStrong ? ' strong' : '') + '"><div class="ga-play-k">Expected Whistle</div><div class="ga-play-v">' + esc(mlTitle) + '</div><div class="ga-play-s">' + esc(mlSub) + '</div></div>' +
       '</div>' +
       conflictBanner +
       '<ul class="ga-notes">' + memberBullets.join("") + '</ul>' +

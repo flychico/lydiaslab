@@ -24,7 +24,18 @@ const NBA_DIR = path.join(ROOT, "data", "nba");
 const OUT = path.join(NBA_DIR, "referees.json");
 const NBA_ASSIGN_URL = "https://official.nba.com/referee-assignments/";
 
-const MIN_GAMES = 25;
+// Honest rebuild (Lynold, 2026-12-19: "the ref calls and trends are flakey at best"). A split-half test on
+// 1,391 games showed an official's home ATS record does not repeat (r about 0.05) and over/under repeats
+// only weakly (about 0.2); the old 25 game / 55% rule was labeling noise (crew ATS follow 218-218).
+// A lean now needs 60+ decided games AND a record at least 2 standard errors from a coin flip.
+const MIN_GAMES = 60;
+const LEAN_Z = 2.0;
+const CREW_MIN_GAMES = 150;
+// Whistle (fouls, free throws) is the one trait with some carry-over, so it is shrunk toward the league
+// average by sample size before it is shown or used: adjusted = raw delta * n / (n + SHRINK_K).
+const SHRINK_K = 40;
+const zOf = (w, l) => (w + l) ? (w - l) / Math.sqrt(w + l) : 0;
+const shrink = (delta, n) => delta == null ? null : delta * n / (n + SHRINK_K);
 const HOME_LEAN_PCT = 0.55;
 const AWAY_LEAN_PCT = 0.45;
 const OVER_LEAN_PCT = 0.55;
@@ -211,16 +222,20 @@ function summarize(list) {
   const atsPct = atsDec ? atsW / atsDec : 0.5;
   const mlPct = mlDec ? mlW / mlDec : 0.5;
   const ovPct = ovDec ? ovW / ovDec : 0.5;
+  const atsZ = zOf(atsW, atsL), ouZ = zOf(ovW, ovL);
   const lean = atsDec >= MIN_GAMES
-    ? (atsPct >= HOME_LEAN_PCT ? "home" : atsPct <= AWAY_LEAN_PCT ? "away" : "neutral")
+    ? (atsZ >= LEAN_Z ? "home" : atsZ <= -LEAN_Z ? "away" : "neutral")
     : "neutral";
   const ouLean = ovDec >= MIN_GAMES
-    ? (ovPct >= OVER_LEAN_PCT ? "over" : ovPct <= UNDER_LEAN_PCT ? "under" : "neutral")
+    ? (ouZ >= LEAN_Z ? "over" : ouZ <= -LEAN_Z ? "under" : "neutral")
     : "neutral";
   return {
     n,
     lean,
     ou_lean: ouLean,
+    ats_z: r2(atsZ),
+    ou_z: r2(ouZ),
+    sample: atsDec >= MIN_GAMES ? "full" : atsDec >= 25 ? "small" : "tiny",
     home_ats: `${atsW}-${atsL}${atsP ? "-" + atsP : ""}`,
     home_ats_w: atsW, home_ats_l: atsL, home_ats_p: atsP,
     home_ats_pct: r3(atsPct),
@@ -279,16 +294,30 @@ function crewStats(crew, refSummaryMap, leagueAvg) {
   const ftaDiffVals = members.map(m => m.stats.avg_home_fta_diff).filter(v => v != null);
   const ouDiffVals = members.map(m => m.stats.avg_ou_diff).filter(v => v != null);
   const totN = members.reduce((s, m) => s + m.stats.n, 0);
-  const lean = totN >= 60 ? (atsWAvg >= 0.54 ? "home" : atsWAvg <= 0.46 ? "away" : "neutral") : "neutral";
-  const ouLean = totN >= 60 ? (ovWAvg >= 0.54 ? "over" : ovWAvg <= 0.46 ? "under" : "neutral") : "neutral";
+  // Crew lean: pool the members' records and require the pooled record to clear the same 2 standard error bar.
+  const cAtsW = members.reduce((s, m) => s + (m.stats.home_ats_w || 0), 0), cAtsL = members.reduce((s, m) => s + (m.stats.home_ats_l || 0), 0);
+  const cOvW = members.reduce((s, m) => s + (m.stats.over_w || 0), 0), cOvL = members.reduce((s, m) => s + (m.stats.over_l || 0), 0);
+  const cAtsZ = zOf(cAtsW, cAtsL), cOuZ = zOf(cOvW, cOvL);
+  const lean = totN >= CREW_MIN_GAMES ? (cAtsZ >= LEAN_Z ? "home" : cAtsZ <= -LEAN_Z ? "away" : "neutral") : "neutral";
+  const ouLean = totN >= CREW_MIN_GAMES ? (cOuZ >= LEAN_Z ? "over" : cOuZ <= -LEAN_Z ? "under" : "neutral") : "neutral";
   const avgFouls = fVals.length ? r1(fVals.reduce((a, b) => a + b, 0) / fVals.length) : null;
   const avgFta = ftaVals.length ? r1(ftaVals.reduce((a, b) => a + b, 0) / ftaVals.length) : null;
-  const foulsDelta = avgFouls != null && leagueAvg && leagueAvg.avg_fouls != null ? r1(avgFouls - leagueAvg.avg_fouls) : null;
-  const ftaDelta = avgFta != null && leagueAvg && leagueAvg.avg_fta != null ? r1(avgFta - leagueAvg.avg_fta) : null;
+  // Whistle: each member's delta is shrunk by his own sample, then averaged.
+  const lgF = leagueAvg && leagueAvg.avg_fouls != null ? leagueAvg.avg_fouls : null;
+  const lgT = leagueAvg && leagueAvg.avg_fta != null ? leagueAvg.avg_fta : null;
+  const fAdj = lgF == null ? [] : members.filter(m => m.stats.avg_fouls != null).map(m => shrink(m.stats.avg_fouls - lgF, m.stats.n));
+  const tAdj = lgT == null ? [] : members.filter(m => m.stats.avg_fta != null).map(m => shrink(m.stats.avg_fta - lgT, m.stats.n));
+  const foulsDelta = fAdj.length ? r1(fAdj.reduce((a, b) => a + b, 0) / fAdj.length) : null;
+  const ftaDelta = tAdj.length ? r1(tAdj.reduce((a, b) => a + b, 0) / tAdj.length) : null;
   let whistleTier = "avg";
-  if ((foulsDelta != null && foulsDelta >= 1.2) || (ftaDelta != null && ftaDelta >= 1.8)) whistleTier = "hot";
-  else if ((foulsDelta != null && foulsDelta <= -1.2) || (ftaDelta != null && ftaDelta <= -1.8)) whistleTier = "cold";
+  if ((foulsDelta != null && foulsDelta >= 0.8) || (ftaDelta != null && ftaDelta >= 1.2)) whistleTier = "hot";
+  else if ((foulsDelta != null && foulsDelta <= -0.8) || (ftaDelta != null && ftaDelta <= -1.2)) whistleTier = "cold";
   return {
+    crew_games: totN,
+    ats_z: r2(cAtsZ),
+    ou_z: r2(cOuZ),
+    expected_fouls: lgF != null && foulsDelta != null ? r1(lgF + foulsDelta) : null,
+    expected_fta: lgT != null && ftaDelta != null ? r1(lgT + ftaDelta) : null,
     n_members: members.length,
     avg_home_ats_pct: r3(atsWAvg),
     avg_over_pct: r3(ovWAvg),
@@ -713,15 +742,17 @@ async function main() {
   const hftArr = qualRefs.map(([, d]) => d.overall.avg_home_fta_diff).filter(v => v != null).sort((a, b) => a - b);
   for (const [, d] of Object.entries(referees)) {
     const o = d.overall;
-    o.fouls_delta = o.avg_fouls != null && leagueAvg.avg_fouls != null ? r1(o.avg_fouls - leagueAvg.avg_fouls) : null;
-    o.fta_delta = o.avg_fta != null && leagueAvg.avg_fta != null ? r1(o.avg_fta - leagueAvg.avg_fta) : null;
+    o.fouls_delta_raw = o.avg_fouls != null && leagueAvg.avg_fouls != null ? r1(o.avg_fouls - leagueAvg.avg_fouls) : null;
+    o.fta_delta_raw = o.avg_fta != null && leagueAvg.avg_fta != null ? r1(o.avg_fta - leagueAvg.avg_fta) : null;
+    o.fouls_delta = o.fouls_delta_raw != null ? r1(shrink(o.avg_fouls - leagueAvg.avg_fouls, o.n)) : null;
+    o.fta_delta = o.fta_delta_raw != null ? r1(shrink(o.avg_fta - leagueAvg.avg_fta, o.n)) : null;
     o.fouls_pctile = pctile(o.avg_fouls, foulArr);
     o.fta_pctile = pctile(o.avg_fta, ftaArr);
     o.pts_pctile = pctile(o.avg_total_pts, ptsArr);
     o.home_fta_diff_pctile = pctile(o.avg_home_fta_diff, hftArr);
-    o.whistle_tier = (o.fouls_delta != null && o.fouls_delta >= 1.2) || (o.fta_delta != null && o.fta_delta >= 1.8)
+    o.whistle_tier = (o.fouls_delta != null && o.fouls_delta >= 0.8) || (o.fta_delta != null && o.fta_delta >= 1.2)
       ? "hot"
-      : ((o.fouls_delta != null && o.fouls_delta <= -1.2) || (o.fta_delta != null && o.fta_delta <= -1.8) ? "cold" : "avg");
+      : ((o.fouls_delta != null && o.fouls_delta <= -0.8) || (o.fta_delta != null && o.fta_delta <= -1.2) ? "cold" : "avg");
   }
 
   // Helper to enrich a slate game entry with market lines, Leo projection, alignment, chief team splits & prop spotlight
@@ -862,6 +893,9 @@ async function main() {
       away_ats_lean: AWAY_LEAN_PCT,
       over_lean: OVER_LEAN_PCT,
       under_lean: UNDER_LEAN_PCT,
+      lean_z: LEAN_Z,
+      crew_min_games: CREW_MIN_GAMES,
+      whistle_shrink_k: SHRINK_K,
       crew_home_lean: 0.54,
       crew_away_lean: 0.46
     },
