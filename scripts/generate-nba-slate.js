@@ -229,7 +229,13 @@ function readHistory() {
     ENS_STATE = ENS.liveState(ENSM, games, await ENS.loadPossessions(season), DATE);
   } catch (e) { ENSM = null; console.log("Secondary models skipped: " + e.message); }
   const inj = await injuries();
-  const statusOf = p => inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team);
+  // A traded player's old-team row wins over his id row: ESPN files him under the new team by id
+  // (Aaron Gordon showed as a Clippers day to day while Leo still counted him for Denver).
+  const statusOf = p => {
+    const t = inj.byName.get(p.name.toLowerCase() + "|" + p.team);
+    if (t && t.traded) return t;
+    return inj.byId.get(p.id) || t;
+  };
 
   // Matchup context for the game pages: form, key players, the full injury list.
   const seasonPlayers = players.filter(p => p.date < DATE);
