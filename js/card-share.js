@@ -1023,6 +1023,7 @@
   function lastNameOnly(name) {
     const clean = String(name || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV|V)$/i, "").trim();
     const parts = clean.split(/\s+/);
+    if (parts.length > 2 && /^(da|de|del|della|di|du|van|von|der|la|le|st\.?)$/i.test(parts[parts.length - 2])) return parts.slice(-2).join(" ");
     return parts.length > 1 ? parts[parts.length - 1] : clean;
   }
 
@@ -1175,6 +1176,34 @@
       return hText + "\n\n" + lines.join("\n") + (footer ? "\n\n" + footer : "");
     };
 
+    // Pre-game boards with Best Leans lead with them (Lynold, 2026-12-19): list only the Best Leans and
+    // point to the board for the rest.
+    const bestCalls = calls.filter(c => c && c.best);
+    if (bestCalls.length && !(settled > 0 || anyLive) && !isFade && mode !== "clean") {
+      const restN = calls.length - bestCalls.length;
+      const bHead = em + " " + kindShort + forDate + (d.recordShort ? " (Season " + d.recordShort + ")" : "") + ": Leo's " + bestCalls.length + " Best Lean" + (bestCalls.length === 1 ? "" : "s") + " tonight:";
+      const bHeadShort = em + " Leo's Best Leans" + forShortDate + ":";
+      const bFoot = (restN > 0 ? "+" + restN + " more calls on the board. " : "") + "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47";
+      const bFootShort = (restN > 0 ? "+" + restN + " more on the board \uD83D\uDC47" : "Board in reply \uD83D\uDC47");
+      const renderBest = (hText, nameMode, compactLine, footer, list) => {
+        const lines = list.map(c => {
+          const nm = nameMode === "full" ? c.player : nameMode === "short" ? shortPlayer(c.player) : lastNameOnly(c.player);
+          const callTxt = compactLine ? compactCall(c.callText) : (c.callText || "");
+          return "\u2B50 " + nm + " " + callTxt + (!compactLine && c.price ? " (" + c.price + ")" : "");
+        });
+        return hText + "\n\n" + lines.join("\n") + (footer ? "\n\n" + footer : "");
+      };
+      const opts = [];
+      for (let k = bestCalls.length; k >= Math.min(3, bestCalls.length); k--) {
+        const list = bestCalls.slice(0, k), more = calls.length - k;
+        const f = more > 0 ? "+" + more + " more on the board \uD83D\uDC47" : "Board in reply \uD83D\uDC47";
+        opts.push(renderBest(bHead, "full", false, k === bestCalls.length ? bFoot : f, list));
+        opts.push(renderBest(bHead, "short", true, k === bestCalls.length ? bFootShort : f, list));
+        opts.push(renderBest(bHeadShort, "last", true, f, list));
+      }
+      const fit = opts.find(t => xLen(t) <= 278);
+      if (fit) return fit;
+    }
     return fitFirst([
       render(head, "full", false, cta),
       render(head, "full", false, ctaShort),

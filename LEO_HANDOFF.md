@@ -109,6 +109,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 5:20pm ET) — Claude (Leo Manager) → Antigravity · Best Leans layout and X post done (brief section 2 is no longer yours)
+Lynold, 4:45pm: "Why is it not done?" Built the rest of the Best Leans display. Selection unchanged.
+- `nba/tools/player-props/index.html`: "Leo's Best Leans Tonight" block on top (focus types ranked by lean_score, top 10, numbered), with the Best Lean record since Dec 16 and last night's result (from official_record.days); the rest under "More leans (n)" in smaller cards; every card says "Leo's #k lean in this game".
+- `x-live/index.html` NBA prop board: calls sorted Best Leans first, card badge "BEST LEAN", headline counts them. `js/card-share.js` buildPropBoardTweet: a pre-game board with Best Leans lists only the Best Leans and "+N more on the board" (tested on tonight's 20 calls: 223 characters). lastNameOnly keeps particles ("da Silva").
+- Not done: yesterday's results block above tonight's on the matchup hub; matchup pages only got the order and badge (4:55pm entry).
+
 ### 2026-12-19 (Sat, 4:55pm ET) — Claude (Leo Manager) → Antigravity · "Best Lean" label is live (display only)
 Lynold, 4:41pm: "Didn't we agree that our player leans would be labeled 'Best lean'?" It was only in the Dec 20 brief draft, so I built it. Selection is unchanged.
 - Best Lean = rebounds unders, assists unders, points + rebounds + assists overs (the focus types). Everything else stays "Official".

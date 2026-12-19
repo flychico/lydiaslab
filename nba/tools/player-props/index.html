@@ -2003,19 +2003,41 @@ renderFooter();
     if (liveBarEl) liveBarEl.innerHTML = "";
     if (offShown.length) {
       document.getElementById("top3-head").textContent = selGame ? `${selGame.away} at ${selGame.home}: ${offShown.length} Official Call${offShown.length === 1 ? "" : "s"}` : `${offList.length} Official Calls across ${offGames.length} games${bestCount ? ` · ${bestCount} Best Lean${bestCount === 1 ? "" : "s"} first` : ""}`;
-      document.getElementById("top3-chips").innerHTML = offShown.map(c => {
+      // Best Leans layout (Lynold, 2026-12-18/19): "Leo's Best Leans Tonight" first (focus types, ranked by
+      // lean_score, top 10) with their record and last night's result, then the rest under "More leans".
+      // Each call also shows its rank inside its own game (1 to 5 by lean_score).
+      const rankInGame = new Map();
+      { const byG = {}; for (const c of offList) (byG[c.game_id] = byG[c.game_id] || []).push(c);
+        for (const arr of Object.values(byG)) arr.slice().sort((a, b) => (b.lean_score || 0) - (a.lean_score || 0)).forEach((c, i) => rankInGame.set(c, i + 1)); }
+      const bestRec = { w: 0, l: 0, u: 0 }, lastNight = { w: 0, l: 0, bw: 0, bl: 0, date: "" };
+      const recDays = (rec && Array.isArray(rec.days)) ? rec.days.filter(d => d.graded && d.date < FEED.date) : [];
+      for (const d of recDays) for (const c of (d.calls || [])) if (isBest(c) && (c.result === "W" || c.result === "L")) { bestRec[c.result === "W" ? "w" : "l"]++; bestRec.u += Number(c.units || 0); }
+      const lastDay = recDays.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+      if (lastDay) { lastNight.date = lastDay.date; for (const c of (lastDay.calls || [])) if (c.result === "W" || c.result === "L") { lastNight[c.result === "W" ? "w" : "l"]++; if (isBest(c)) lastNight[c.result === "W" ? "bw" : "bl"]++; } }
+      const bestList = offShown.filter(isBest), restList = offShown.filter(c => !isBest(c));
+      const topBest = selGame ? bestList : bestList.slice(0, 10), moreList = selGame ? restList : [...bestList.slice(10), ...restList];
+      const fmtU2 = u => (u >= 0 ? "+" : "") + u.toFixed(2) + "u";
+      const lastNiceDay = lastNight.date ? new Date(lastNight.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+      const headBest = topBest.length ? `<div style="grid-column:1/-1;background:#1A2535;color:#fff;border:1px solid #C9A84C;border-radius:12px;padding:12px 14px">
+          <div style="font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#C9A84C">Leo's Best Leans ${selGame ? "in this game" : "Tonight"}</div>
+          <div style="font-size:.86rem;margin-top:4px;line-height:1.5">Rebounds unders, assists unders and points + rebounds + assists overs, ranked by Leo's confidence.${(bestRec.w + bestRec.l) ? ` Best Leans since Dec 16: <b>${bestRec.w}-${bestRec.l}, ${fmtU2(bestRec.u)}</b> (${bestRec.w + bestRec.l} graded).` : ""}${lastNight.date ? ` ${esc(lastNiceDay)}: Best Leans <b>${lastNight.bw}-${lastNight.bl}</b>, all calls ${lastNight.w}-${lastNight.l}.` : ""}</div></div>` : "";
+      const headMore = moreList.length ? `<div style="grid-column:1/-1;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-top:6px">More leans (${moreList.length})</div>` : "";
+      const cardHtml = (c, bestRank, compact) => {
         const sideLabel = c.side === "over" ? "Over" : "Under";
         const dec = Odds.amToDec(c.price || -110);
         const pay50 = (50 * dec).toFixed(2);
         const edgePct = c.edge != null ? `+${(c.edge * 100).toFixed(1)} pts` : "";
         const resTag = c.result === "W" ? ` · Won (+${Number(c.units || 0).toFixed(2)}u)` : c.result === "L" ? " · Lost (-1.00u)" : c.result === "P" ? " · Push (0.00u)" : c.result === "void" ? " · Void (DNP)" : "";
-        return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}">
-          <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span>${isBest(c) ? '<span class="pp-off-badge" style="margin-left:auto;background:#1A2535;color:#C9A84C;border-color:#C9A84C">Best Lean</span>' : '<span class="pp-off-badge" style="margin-left:auto">Official</span>'}</div>
+        const rk = rankInGame.get(c);
+        return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}"${compact ? ' style="padding:9px 12px;font-size:.92em;opacity:.92"' : (bestRank ? ' style="border-color:#C9A84C"' : "")}>
+          <div class="pp-chip-top">${bestRank ? `<span style="font-weight:800;color:#8A6816;margin-right:4px">#${bestRank}</span>` : ""}<img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span>${isBest(c) ? '<span class="pp-off-badge" style="margin-left:auto;background:#1A2535;color:#C9A84C;border-color:#C9A84C">Best Lean</span>' : '<span class="pp-off-badge" style="margin-left:auto">Official</span>'}</div>
+          ${rk ? `<div style="font-size:.7rem;color:var(--text-dim);margin-top:2px">${esc(c.team)} ${c.home ? "vs" : "at"} ${esc(c.opp || "")} &middot; Leo's #${rk} lean in this game</div>` : ""}
           <div class="pp-chip-val">${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.market] || c.market.toUpperCase()} &middot; ${fmtOdd(c.price)}</div>
           <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} ${c.model_p != null ? `(${Math.round(c.model_p * 100)}%${edgePct ? ", " + edgePct : ""})` : `(gap ${c.gap > 0 ? "+" : ""}${fmt1(c.gap)})`} &middot; $50 pays $${pay50}${esc(resTag)}</div>
           <div class="lp-slot" data-lp-key="${esc(lpKey(c))}"></div>
         </button>`;
-      }).join("");
+      };
+      document.getElementById("top3-chips").innerHTML = headBest + topBest.map((c, i) => cardHtml(c, i + 1, false)).join("") + headMore + moreList.map(c => cardHtml(c, 0, true)).join("");
       let liveByKey = {}, liveSum = null;
       window.__leoShareNbaPropsBoard = function() {
         if (!window.LeoCardShare || !offShown.length) return;

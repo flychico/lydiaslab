@@ -428,7 +428,11 @@ renderNav("/"); renderFooter();
           const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
           const recShort = nbaPropRec && nbaPropRec.graded ? (nbaPropRec.won + "-" + nbaPropRec.lost + ", " + fmtU(nbaPropRec.units)) : "";
           const recLine = nbaPropRec && nbaPropRec.graded ? ("Season record: " + nbaPropRec.won + "-" + nbaPropRec.lost + " (" + fmtU(nbaPropRec.units) + ")") : "Set before tip · graded flat 1u";
-          const cards = propCalls.map(c => {
+          // Best Leans first (Lynold, 2026-12-18/19): rebounds unders, assists unders, points + rebounds + assists overs.
+          const isBestNba = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+          const propSorted = propCalls.slice().sort((a, b) => (isBestNba(b) - isBestNba(a)) || ((b.lean_score || 0) - (a.lean_score || 0)));
+          const bestN = propSorted.filter(isBestNba).length;
+          const cards = propSorted.map(c => {
             const lv = propLive.byKey[LeoLiveProps.nbaKey(c)] || null;
             const mkU = mktLab(c.market);
             const edgePct = c.edge != null ? Math.round(c.edge * 100) : null;
@@ -442,7 +446,8 @@ renderNav("/"); renderFooter();
               clvText: clvTxt,
               status: lv ? lv.status : "pre",
               label: lv && lv.gameState !== "pre" ? lv.label : "",
-              badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : "SET",
+              best: isBestNba(c),
+              badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : (isBestNba(c) ? "BEST LEAN" : "SET"),
               statShort: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " " + mkU)) : "",
               meterStat: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " " + mkU + (lv.minutes != null ? " · " + lv.minutes + " min" : ""))) : "",
               meterRight: lv && lv.gameState !== "pre" ? ((lv.clock || "") + (lv.clock ? " · " : "") + (String(c.side).toLowerCase() === "under" ? "Stay < " + c.line : "Need > " + c.line)) : "",
@@ -452,7 +457,7 @@ renderNav("/"); renderFooter();
           const payload = {
             sport: "nba", boardKind: "props", date: dt, whenLabel: whenLbl,
             eyebrow: "OFFICIAL NBA PROP CALLS · " + dtShort.toUpperCase(),
-            headline: "Official Player Prop Calls (" + propCalls.length + ")",
+            headline: "Official Player Prop Calls (" + propCalls.length + ")" + (bestN ? " · " + bestN + " Best Lean" + (bestN === 1 ? "" : "s") : ""),
             recordShort: recShort, recordLine: recLine, summary: sum, calls: cards,
             boardUrl: "/nba/tools/player-props/"
           };
