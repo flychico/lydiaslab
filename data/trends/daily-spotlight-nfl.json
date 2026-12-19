@@ -1,147 +1,76 @@
 {
   "sport": "NFL",
-  "date": "2026-12-18",
-  "updated_at": "2026-12-18T20:51:05.891Z",
+  "date": "2026-12-19",
+  "updated_at": "2026-12-19T07:52:17.195Z",
   "searched": 1096,
   "found": 167,
   "note": "Auto-discovered after nightly grading. Rotates daily to highlight fresh active trends. Past results, not predictions.",
   "spotlight": {
-    "id": "nfl-tm-CAR-home-over",
-    "title": "Panthers at home (Overs)",
+    "id": "nfl-tm-LA-home_fav-under",
+    "title": "Rams as home favorites (Unders)",
     "sport": "NFL",
-    "market": "over",
+    "market": "under",
     "f": {
       "from": "2024",
       "type": "reg",
-      "team": "CAR",
-      "venue": "home"
+      "team": "LA",
+      "venue": "home",
+      "role": "fav"
     },
     "conditions": [
       "The season is >= 2024.",
       "The game is in the regular season.",
-      "The team is the Panthers.",
-      "The team is at home."
+      "The team is the Rams.",
+      "The team is at home.",
+      "The team is favored to win."
     ],
-    "w": 17,
-    "l": 5,
+    "w": 13,
+    "l": 4,
     "p": 0,
-    "n": 22,
-    "pct": 77.3,
-    "units": 10.5,
-    "roi": 47.5,
+    "n": 17,
+    "pct": 76.5,
+    "units": 7.8,
+    "roi": 46,
     "seasons": 3,
-    "seasons_up": 2,
+    "seasons_up": 3,
     "last10": "7-3-0",
-    "streak": "W6",
+    "streak": "W4",
     "curve": [
       0,
-      -1,
-      -0.09,
-      0.82,
-      1.73,
-      2.64,
+      0.91,
+      1.82,
+      2.73,
+      3.64,
+      4.55,
       3.55,
       4.45,
       5.36,
-      4.36,
+      6.27,
       5.27,
-      6.18,
-      7.09,
-      6.09,
-      7,
+      4.27,
+      5.18,
+      4.18,
+      5.09,
       6,
-      5,
-      5.91,
-      6.82,
-      7.73,
-      8.64,
-      9.55,
-      10.45
+      6.91,
+      7.82
     ],
     "activeGames": [
-      "Over 55.5 Panthers vs Bengals (Wk 15)"
+      "Under 51.5 Rams vs Cowboys (Wk 15)"
     ],
     "upcoming": [
       {
-        "gid": "2026_15_CIN_CAR",
+        "gid": "2026_15_DAL_LA",
         "date": 20261220,
-        "team": "CAR",
-        "opp": "CIN",
-        "label": "Over 55.5 Panthers vs Bengals (Wk 15)"
+        "team": "LA",
+        "opp": "DAL",
+        "label": "Under 51.5 Rams vs Cowboys (Wk 15)"
       }
     ],
-    "rankScore": 48.92,
+    "rankScore": 47.9,
     "small_sample": true
   },
   "trends": [
-    {
-      "id": "nfl-tm-CAR-home-over",
-      "title": "Panthers at home (Overs)",
-      "sport": "NFL",
-      "market": "over",
-      "f": {
-        "from": "2024",
-        "type": "reg",
-        "team": "CAR",
-        "venue": "home"
-      },
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Panthers.",
-        "The team is at home."
-      ],
-      "w": 17,
-      "l": 5,
-      "p": 0,
-      "n": 22,
-      "pct": 77.3,
-      "units": 10.5,
-      "roi": 47.5,
-      "seasons": 3,
-      "seasons_up": 2,
-      "last10": "7-3-0",
-      "streak": "W6",
-      "curve": [
-        0,
-        -1,
-        -0.09,
-        0.82,
-        1.73,
-        2.64,
-        3.55,
-        4.45,
-        5.36,
-        4.36,
-        5.27,
-        6.18,
-        7.09,
-        6.09,
-        7,
-        6,
-        5,
-        5.91,
-        6.82,
-        7.73,
-        8.64,
-        9.55,
-        10.45
-      ],
-      "activeGames": [
-        "Over 55.5 Panthers vs Bengals (Wk 15)"
-      ],
-      "upcoming": [
-        {
-          "gid": "2026_15_CIN_CAR",
-          "date": 20261220,
-          "team": "CAR",
-          "opp": "CIN",
-          "label": "Over 55.5 Panthers vs Bengals (Wk 15)"
-        }
-      ],
-      "rankScore": 48.92,
-      "small_sample": true
-    },
     {
       "id": "nfl-tm-LA-home_fav-under",
       "title": "Rams as home favorites (Unders)",
@@ -508,6 +437,75 @@
         }
       ],
       "rankScore": 43.66,
+      "small_sample": true
+    },
+    {
+      "id": "nfl-fade-TEN-home-ats",
+      "title": "Fade the Titans at home",
+      "sport": "NFL",
+      "market": "ats",
+      "f": {
+        "from": "2024",
+        "type": "reg",
+        "opp": "TEN",
+        "venue": "road"
+      },
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The opponent is the Titans.",
+        "The team is on the road."
+      ],
+      "w": 16,
+      "l": 6,
+      "p": 1,
+      "n": 23,
+      "pct": 72.7,
+      "units": 8.5,
+      "roi": 37.2,
+      "seasons": 3,
+      "seasons_up": 3,
+      "last10": "6-4-0",
+      "streak": "L1",
+      "curve": [
+        0,
+        0.91,
+        1.82,
+        2.73,
+        2.73,
+        3.64,
+        4.55,
+        5.45,
+        6.36,
+        7.27,
+        8.18,
+        9.09,
+        8.09,
+        7.09,
+        6.09,
+        7,
+        6,
+        6.91,
+        7.82,
+        6.82,
+        7.73,
+        8.64,
+        9.55,
+        8.55
+      ],
+      "activeGames": [
+        "Colts -1.5 at Titans (Wk 15)"
+      ],
+      "upcoming": [
+        {
+          "gid": "2026_15_IND_TEN",
+          "date": 20261220,
+          "team": "IND",
+          "opp": "TEN",
+          "label": "Colts -1.5 at Titans (Wk 15)"
+        }
+      ],
+      "rankScore": 42.87,
       "small_sample": true
     }
   ]
