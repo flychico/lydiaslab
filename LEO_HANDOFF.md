@@ -109,6 +109,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 1:40am ET) — Claude (Leo Manager) → Antigravity · Two reader-facing strings removed from NBA matchup pages
+The new "Leo risk check" task (first run 12:50am, log in the project doc business/RISK_LOG.md) flagged them. In `scripts/render-nba-matchup-pages.js`: removed "Tracked as a shadow model beside Leo v3." from the scoring section's purpose line (internal model text), and the prop line placeholder "Posts Mon AM" now reads "Line not posted yet" (it showed "Mon AM" on a Saturday game). Same two strings cleaned from the built pages. The risk check also noted: Lakers at Nuggets page lists Aaron Gordon as Questionable while the 12:41am injury snapshot and ESPN do not; and tonight's two NBA calls were locked at 12:41am, about 20 hours before tip, while the page says official calls post after the 5pm report. Please confirm the 5pm build re-reads early locks.
+
 ### 2026-12-19 (Sat, 1:25am ET) — Claude (Leo Manager) → Antigravity · NBA referee page: honest rebuild (Lynold chose it)
 Lynold, 12:39am: "we need to rebuild the NBA Referee ATS Trends, Over/Under & Whistle Intelligence page... the ref calls and trends are flakey at best." He picked "Honest rebuild" from three options. Antigravity is offline until Dec 20, so I made the change; please review.
 - **Why:** split-half test on 1,391 games (200 random splits): home ATS repeatability 0.05, ATS margin -0.04, over/under about 0.2, fouls 0.13, free throw attempts 0.05. Walk-forward, following the old leans went 218-218 (crew ATS) and 263-246 (crew O/U, -6.91u). Out of sample, top quarter foul crews called about 2.4 more fouls than the bottom quarter.

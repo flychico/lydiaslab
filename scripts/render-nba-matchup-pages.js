@@ -273,7 +273,7 @@ function scoringBlock(g) {
       <span class="an-pill fav">Total ${pr.total} &middot; Pace ${Number(pr.pace).toFixed(1)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact basketball mechanics behind each team&rsquo;s projected score: expected possessions (pace) multiplied by opponent-adjusted scoring efficiency (Pts/100), Four Factors matchups (eFG%, TOV%, ORB% vs DRB%, FTR), role-split scorer/defender injuries, and B2B/travel fatigue. Tracked as a shadow model beside Leo v3.</p>
+      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact basketball mechanics behind each team&rsquo;s projected score: expected possessions (pace) multiplied by opponent-adjusted scoring efficiency (Pts/100), Four Factors matchups (eFG%, TOV%, ORB% vs DRB%, FTR), role-split scorer/defender injuries, and B2B/travel fatigue.</p>
       <div class="two">${sideCard(g.away, AWraw, ba, Hraw)}${sideCard(g.home, Hraw, bh, AWraw)}</div>
       <div class="an-verdict"><b>Scoring Takeaway:</b> ${totNote} Shadow scoring margin: <b>${esc(smFav)} by ${Math.abs(sm).toFixed(1)}</b> (${Math.round(Math.max(pr.scoring_p_home, 1 - pr.scoring_p_home) * 100)}%).</div>
     </div>
@@ -591,7 +591,7 @@ function focusPropLeansSection(g, b) {
   const OFF = !!pr.official;
   const cards = pr.items.slice(0, 5).map(p => {
     const title = p.line != null ? `${p.player} ${p.side} ${p.line} ${p.marketLabel}` : `${p.player} (${p.marketLabel})`;
-    const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Posts Mon AM";
+    const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Line not posted yet";
     const gapVal = p.gap != null ? `${p.gap >= 0 ? "+" : ""}${p.gap}` : "Line pending";
     const liveKey = p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
     return `<article class="vl-item${p.line == null ? " early" : ""}">
