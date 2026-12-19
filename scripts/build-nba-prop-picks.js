@@ -225,7 +225,7 @@ function leanCalls(date, takenKeys) {
   try {
     for (const line of fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n")) {
       if (!line.trim()) continue;
-      for (const x of (JSON.parse(line).injuries || [])) injuredToday.add(String(x.id));
+      for (const x of (JSON.parse(line).injuries || [])) { if (x.id) injuredToday.add(String(x.id)); injuredToday.add(`${String(x.name).toLowerCase()}|${x.team}`); }
     }
   } catch (e) {}
   const out = [];
@@ -248,7 +248,7 @@ function leanCalls(date, takenKeys) {
       // No heavy juice (Lynold, 2026-12-16 11:18pm): skip lean calls priced -165 or worse.
       if (date >= LEAN_RULES_FROM && price <= LEAN_MAX_JUICE) continue;
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
-      if (date >= LEAN_RULES_FROM && side === "over" && injuredToday.has(String(p.id))) continue;
+      if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${String(p.player || p.name || "").toLowerCase()}|${p.team}`))) continue;
       const key = `${p.id}|${it.market}`;
       if (takenKeys.has(key)) continue;
       if (DROPPED_CALLS.has(`${date}|${p.id}|${it.market}`)) continue;
@@ -287,6 +287,12 @@ function build(date) {
   //   captured morning line/odds to preserve CLV, unless the player himself lands on
   //   the injury report before tip. On subsequent pre-tip runs we update close_line & clv.
   const locked = [];
+  const latestInjured = new Set();
+  try {
+    const lines = fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n").filter(l => l.trim());
+    const last = lines.length ? JSON.parse(lines[lines.length - 1]) : null;
+    for (const x of ((last && last.injuries) || [])) if (CALLS.isInjuredStatus(x.status)) latestInjured.add(`${String(x.name).toLowerCase()}|${x.team}`);
+  } catch (e) {}
   for (const c of (old.calls || [])) {
     const t = Date.parse(c.tip_utc);
     const tipped = Number.isFinite(t) && NOW >= t;
@@ -297,6 +303,9 @@ function build(date) {
     if (!earlyLock) continue;
     const cur = playerById.get(String(c.player_id));
     if (cur && CALLS.isInjuredStatus(cur.status)) continue; // release pre-tip if player becomes Out/DTD/Questionable
+    // The injury snapshots carry no player id, and an Out player can drop out of the props feed entirely, so also
+    // check the latest snapshot by name and team (Lynold, 2026-12-18 7:28pm: Andrew Wiggins out, call still live).
+    if (latestInjured.has(`${String(c.player).toLowerCase()}|${c.team}`)) continue;
     const curMk = cur && cur.markets && cur.markets[c.market];
     const closeLine = (curMk && curMk.line != null) ? curMk.line : (c.close_line ?? c.line);
     const clv = (closeLine != null && c.line != null)

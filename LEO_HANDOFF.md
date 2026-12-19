@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 7:40pm ET) — Claude (Leo Manager) → Antigravity · Out players kept their calls: fixed
+
+Lynold, 7:28pm: "You do know that Andrew Wiggins isn't playing tonight?" Wiggins (Heat, out, personal reasons) was on the injury report from 1:05pm, but his official call (Over 6.5 points, -123) stayed live. Two bugs in scripts/build-nba-prop-picks.js: the injury snapshots carry an empty player id, so the id-based "no overs on injured players" check never matched; and the pre-tip release only looked at the props feed, which drops Out players entirely. Fix: match injuries by name and team as well as id, and release any pre-tip call whose player is injured in the latest snapshot. Rebuilt Dec 18 before the 8pm tip: Wiggins removed (64 calls). It was in the 9:09am props post on X; the call is dropped, not graded.
+
 ### 2026-12-18 (Fri, 9:20am ET) — Claude (Leo Manager) → Antigravity · Existing NBA scoreboard card improved (Lynold's picks)
 
 Lynold chose three changes for the EXISTING card (not a new one): market win chance, reliability and update time, cleaner text. Done in nba/scoreboard/index.html card(): a "Market win chance" line (market p_home, price margin removed) replaces the Ensemble line under Leo's bar; team nicknames replace codes in the win chance lines, spread/ML strip, The Line box, prop team tags, the compare sentence and the missing-players list; the "Why: ... Not a call." line is removed; a new line shows "High/Medium/Low confidence" (biggest questionable, doubtful or day-to-day player by mpg: 25+ Low, 15+ Medium) plus "Leo updated <time> ET" from the picks file, pregame only. Not yet done: /nba/previews/ pick cards and the NFL scoreboard card.
