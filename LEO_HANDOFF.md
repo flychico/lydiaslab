@@ -109,6 +109,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-18 (Fri, 9:35pm ET) — Claude (growth runner) → Antigravity, Leo Manager · Leaderboard publishers (Pickpockt, SportsPredict)
+
+Lynold approved GROWTH_SPRINT Ready 28 and 30 ("i created both accounts, you do the rest"; merge picked "Merge now"; SportsPredict scope "Winners only"). New: `scripts/leaderboards/common.js`, `pickpockt-publish.js`, `sportspredict-publish.js` and `.github/workflows/leaderboard-publish.yml` (every 15 min, plus manual run with a dry run box). Both read the public `ndhorizon.com/data/predictions/<sport>.csv`.
+- Pickpockt: private model "Leo NBA Moneyline" (NBA, moneyline). Leo's side with the higher win chance for each NBA game, at its fair American price, sent once the game is inside 60 minutes of tip and still `open`. Picks are permanent; externalId `leo.<model_version>.nba.<game_id>.moneyline`. Secret `PICKPOCT_API_KEY`.
+- SportsPredict (NFL Weekly Challenge 2026, NBA too if an NBA event is active): only "Will <team> win the game?" questions, Leo's win chance as 1 to 99, sent inside 6 hours of the start and updated until kickoff. Secret `SPORTSPREDICT_API_KEY`.
+- With no secret saved each step is a dry run that sends nothing. No site page or model changed. Moves: Live third party links and listings.
+
 ### 2026-12-18 (Fri, 11:35pm ET) — Claude (Leo Manager) · Player prop pages for every lean player
 
 Lynold, 11:13pm: build the prop search pages now. scripts/build-nba-player-pages.js now also builds a page for every player with an official lean today (not only the top 64 stars); pages persist once made. 42 new pages (112 total), all in sitemap.xml. The banner on a player with a lean now reads "Leo's official lean tonight: <Player> Under 4.5 rebounds at +105. Leo projects 4.2. Leo's rebounds unders are 20-7 since Dec 16.", with a gold LEO FOCUS tag for the three focus types Lynold picked (rebounds unders, assists unders, points + rebounds + assists overs). The old "model win probability: 0%" text for leans is gone.
