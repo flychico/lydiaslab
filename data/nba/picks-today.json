@@ -1,8 +1,8 @@
 {
  "date": "2026-12-19",
- "generated_at": "2026-12-19T14:45:33.322Z",
+ "generated_at": "2026-12-19T14:47:56.679Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-19T14:45:22Z",
+ "injuries_as_of": "2026-12-19T14:47:47Z",
  "data_through": "2026-12-18",
  "games_rated": 411,
  "lean_edge_pts": 4,
@@ -540,7 +540,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-19T14:45:33.322Z",
+    "captured_at": "2026-12-19T14:47:56.679Z",
     "p_home": 0.366,
     "home_margin": -4.7,
     "home_spread": 4.5,
@@ -1251,7 +1251,7 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-19T14:45:33.322Z",
+    "captured_at": "2026-12-19T14:47:56.679Z",
     "p_home": 0.652,
     "home_margin": 5.4,
     "home_spread": -5,
@@ -1876,7 +1876,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-19T14:45:33.322Z",
+    "captured_at": "2026-12-19T14:47:56.679Z",
     "p_home": 0.63,
     "home_margin": 4.6,
     "home_spread": -5,
@@ -2072,7 +2072,7 @@
        "ppg": 10,
        "rpg": 4.9,
        "apg": 2.4,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Cameron Johnson",
@@ -2478,12 +2478,22 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-19T14:45:33.322Z",
-    "p_home": 0.479,
-    "home_margin": -0.7,
-    "home_spread": 0.5,
+    "captured_at": "2026-12-19T14:47:56.679Z",
+    "p_home": 0.465,
+    "home_margin": -1.2,
+    "home_spread": 1,
     "missing": {
      "home": [
+      {
+       "name": "Aaron Gordon",
+       "id": "3064290",
+       "mpg": 27,
+       "value": 3.2,
+       "weight": 1,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Not Injury Related"
+      },
       {
        "name": "Trevon Brazile",
        "id": "4698719",
@@ -2493,16 +2503,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Right Thumb Sprain"
-      },
-      {
-       "name": "Aaron Gordon",
-       "id": "3064290",
-       "mpg": 27,
-       "value": 3.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Not Injury Related"
       }
      ],
      "away": [
@@ -2521,32 +2521,32 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -0.7,
-      "p_home": 0.479
+      "home_margin": -1.2,
+      "p_home": 0.465
      },
      "elo": {
-      "home_margin": -2.9,
-      "p_home": 0.415
+      "home_margin": -3.3,
+      "p_home": 0.404
      },
      "eff": {
-      "home_margin": 0,
-      "p_home": 0.501
+      "home_margin": -0.4,
+      "p_home": 0.489
      },
      "ensemble": {
-      "home_margin": -1.2,
-      "p_home": 0.465,
+      "home_margin": -1.6,
+      "p_home": 0.453,
       "pick": {
        "side": "away",
        "team": "LAL",
-       "p": 0.535,
+       "p": 0.547,
        "price": 169,
        "ok": false,
        "why": "upset lean (see Spread + ML options)"
       }
      },
      "scoring": {
-      "home_margin": 0.5,
-      "p_home": 0.514,
+      "home_margin": 0.3,
+      "p_home": 0.508,
       "shadow": true
      }
     }
