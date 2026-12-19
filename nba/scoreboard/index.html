@@ -512,18 +512,26 @@ function renderKpis(d) {
   const inj = d.injuries_as_of ? new Date(d.injuries_as_of).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : null;
   const ps = PROP_SUMMARY;
   const psSettled = ps ? (ps.won + ps.lost + ps.push) : 0;
-  const propVal = psSettled ? (ps.won + "-" + ps.lost + (ps.push ? "-" + ps.push : "")) : String(PROP_CALLS.length);
+  // Graded results from the day's file win over the live tally (Lynold, 2026-12-18 10:51pm: tile still said 64 after the finals).
+  // Same scope as the season record: matchup-page lean calls (Lynold, 2026-12-18 8:45pm).
+  const LC = PROP_CALLS.filter(c => c.source === "lean");
+  const gW = LC.filter(c => c.result === "W").length, gL = LC.filter(c => c.result === "L").length, gP = LC.filter(c => c.result === "P").length;
+  const gU = LC.reduce((t, c) => t + (+c.units || 0), 0), gOpen = LC.filter(c => c.result == null).length;
+  const graded = gW + gL + gP > 0;
+  const propVal = graded ? (gW + "-" + gL + (gP ? "-" + gP : "")) : psSettled ? (ps.won + "-" + ps.lost + (ps.push ? "-" + ps.push : "")) : String(PROP_CALLS.length);
+  const dayWord = (d && d.date === new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" })) ? "Tonight's" : new Date(d.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
   const propSubBits = [];
   if (ps && (psSettled || ps.anyLive)) {
     if (psSettled) propSubBits.push(u(ps.units) + "u");
     if (ps.active) propSubBits.push(ps.active + " live");
     if (ps.pre) propSubBits.push(ps.pre + " upcoming");
   }
+  if (graded) { propSubBits.length = 0; propSubBits.push(u(gU) + "u" + (gOpen ? " · " + gOpen + " still open" : " · final")); }
   const propSub = propSubBits.length ? '<a href="/nba/tools/player-props/">' + esc(propSubBits.join(" · ")) + "</a>" : '<a href="/nba/tools/player-props/">tonight\'s calls</a>';
   kpisEl.innerHTML =
     '<article class="kpi"><div class="label">Games</div><div class="value">' + games.length + '</div><div class="sub">' + (games[0] ? "first tip " + tip(games[0].tip_utc) : "") + (inj ? " · injuries " + inj : "") + "</div></article>" +
-    '<article class="kpi"><div class="label">Tonight\'s Prop Calls</div><div class="value">' + esc(propVal) + '</div><div class="sub">' + propSub + "</div></article>" +
-    '<article class="kpi"><div class="label">Tonight\'s ML Picks</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : (window.NBA_PICKS && NBA_PICKS.ruleSummaryFor ? NBA_PICKS.ruleSummaryFor(d.date) : "65%+ fav, -230 to -115, guarded")) + "</div></article>" +
+    '<article class="kpi"><div class="label">' + dayWord + ' Prop Calls</div><div class="value">' + esc(propVal) + '</div><div class="sub">' + propSub + "</div></article>" +
+    '<article class="kpi"><div class="label">' + dayWord + ' ML Picks</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : (window.NBA_PICKS && NBA_PICKS.ruleSummaryFor ? NBA_PICKS.ruleSummaryFor(d.date) : "65%+ fav, -230 to -115, guarded")) + "</div></article>" +
     '<article class="kpi"><div class="label">ML Picks Season</div><div class="value">' + (S && S.n ? S.won + "-" + S.lost : "0-0") + '</div><div class="sub">' + (S && S.n ? u(S.units) + " units since " + new Date(S.from + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "first picks graded tomorrow") + "</div></article>" +
     // Season record of every graded official prop call (Lynold, 2026-12-18 7:57pm).
     (PROP_REC && PROP_REC.graded ? '<article class="kpi"><div class="label">Prop Calls Season</div><div class="value">' + PROP_REC.won + "-" + PROP_REC.lost + (PROP_REC.push ? "-" + PROP_REC.push : "") + '</div><div class="sub"><a href="/nba/tools/player-props/">' + u(PROP_REC.units) + " units since " + new Date(PROP_REC.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) + (PROP_REC.graded < 50 ? ", " + PROP_REC.graded + " graded" : "") + "</a></div></article>" : "");;
