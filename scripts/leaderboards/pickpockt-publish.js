@@ -49,6 +49,10 @@ const sameTeam = (leoName, comp) => {
 
 async function main() {
   const now = new Date();
+  if (KEY) {
+    const me = await api('/me');
+    console.log(`Key model: ${me.account.displayName} (${me.account.visibility}), scope ${JSON.stringify(me.account.scope)}`);
+  }
   const slate = (await leoSlate('nba')).filter((g) => {
     const m = minutesUntil(g.start, now);
     return g.status === 'open' && m > 2 && m <= WINDOW;
@@ -59,8 +63,6 @@ async function main() {
   if (DRY && !KEY) console.log('No PICKPOCKT_API_KEY: dry run, nothing is sent.');
   let events = [];
   if (KEY) {
-    const me = await api('/me');
-    console.log(`Key model: ${me.account.displayName} (${me.account.visibility}), scope ${JSON.stringify(me.account.scope)}`);
     events = await listEvents(new Date(now.getTime() - 3600e3), new Date(now.getTime() + (WINDOW + 180) * 60e3));
   }
 

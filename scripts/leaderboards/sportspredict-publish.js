@@ -45,6 +45,7 @@ async function main() {
   const mine = await api('/predictions');
   const existing = new Map((Array.isArray(mine) ? mine : []).map((p) => [p.market_id, p]));
 
+  console.log(`Key works: ${events.length} active challenge(s): ${events.map((e) => e.title).join(', ')}; ${existing.size} answer(s) on record`);
   for (const ev of events) {
     const sport = sportOf(ev.title);
     if (!slates[sport].length) continue;
