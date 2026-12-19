@@ -392,7 +392,8 @@ function readHistory() {
       const side = edge > 0 ? "home" : "away";
       lean = { side, team: g[side], line: side === "home" ? mk.home_spread : -mk.home_spread, edge_pts: r1(Math.abs(edge)) };
     }
-    const named = side => miss[side].missing.map(p => ({ ...p, status: (statusOf(p) || {}).status || "", official_status: (statusOf(p) || {}).official_status || (statusOf(p) || {}).status || "", detail: (statusOf(p) || {}).detail || "" }));
+    const named = side => miss[side].missing.map(p => { const st = statusOf({ ...p, team: g[side] }) || {};
+      return { ...p, status: st.status || "", official_status: st.official_status || st.status || "", detail: st.detail || "" }; });
     const c = model.coef;
     const parts = {
       home_court: r1(c.intercept),
