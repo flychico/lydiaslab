@@ -69,18 +69,20 @@ ${tbl(`<tr><td>${taggedBody}</td></tr>`, "max-width:600px", 'align="center"')}
 </body></html>`;
 }
 
-/** Leo wordmark and the sport, like the site's nav bar. */
+/** Leo wordmark and the sport, centered cleanly at top. */
 function header(sport) {
   return tbl(`<tr>
-    <td style="padding:2px 4px 14px;font-family:${SANS};font-size:24px;font-weight:800;letter-spacing:-.02em;color:${T.gold}"><a href="${SITE}/" style="color:${T.gold};text-decoration:none">Leo</a></td>
-    <td align="right" style="padding:2px 4px 14px;font-family:${SANS}"><span style="display:inline-block;font-size:12px;font-weight:700;padding:5px 12px;border-radius:9px;background:${T.gold};color:#ffffff">${esc(sport)}</span></td>
+    <td align="center" style="padding:2px 4px 14px;font-family:${SANS};text-align:center">
+      <a href="${SITE}/" style="font-size:24px;font-weight:800;letter-spacing:-.02em;color:${T.gold};text-decoration:none;vertical-align:middle">Leo</a>
+      &nbsp;&nbsp;<span style="display:inline-block;font-size:12px;font-weight:700;padding:5px 12px;border-radius:9px;background:${T.gold};color:#ffffff;vertical-align:middle">${esc(sport)}</span>
+    </td>
   </tr>`);
 }
 
 /** The headline panel (.score-hero): eyebrow, serif headline, subtitle, chips. */
 function hero({ eyebrow, title, subtitle, chips = [] }) {
-  const chipHtml = chips.map(c => `<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 11px;border:1px solid ${T.border};border-radius:999px;background:${T.card};font-family:${SANS};font-size:12px;font-weight:600;color:${T.text}">${c}</span>`).join("");
-  return tbl(`<tr><td style="padding:24px 22px 18px;font-family:${SANS}">
+  const chipHtml = chips.map(c => `<span style="display:inline-block;margin:0 4px 6px;padding:6px 11px;border:1px solid ${T.border};border-radius:999px;background:${T.card};font-family:${SANS};font-size:12px;font-weight:600;color:${T.text}">${c}</span>`).join("");
+  return tbl(`<tr><td align="center" style="padding:24px 22px 18px;font-family:${SANS};text-align:center">
     <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${T.goldDeep}">${eyebrow}</div>
     <div style="font-family:${SERIF};font-size:32px;line-height:1.05;font-weight:600;color:${T.text};margin:8px 0 10px">${title}</div>
     <div style="font-size:15px;line-height:1.55;color:${T.dim}">${subtitle}</div>
@@ -90,7 +92,7 @@ function hero({ eyebrow, title, subtitle, chips = [] }) {
 
 /** Summary tiles (.kpi), two per row so they read on a phone. */
 function tiles(items) {
-  const cell = it => `<td width="50%" valign="top" style="padding:5px">${tbl(`<tr><td style="padding:13px 14px;font-family:${SANS}">
+  const cell = it => `<td width="50%" valign="top" style="padding:5px">${tbl(`<tr><td align="center" style="padding:13px 14px;font-family:${SANS};text-align:center">
     <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${T.dim}">${it.label}</div>
     <div style="font-size:22px;font-weight:800;letter-spacing:-.02em;color:${T.text};margin-top:4px">${it.value}</div>
     <div style="font-size:12px;color:${T.dim};margin-top:3px">${it.sub || "&nbsp;"}</div></td></tr>`, `background:${T.card};border:1px solid ${T.border};border-radius:16px`)}</td>`;
@@ -101,15 +103,15 @@ function tiles(items) {
 
 /** A plain white panel with a small uppercase label (used for the leans list). */
 function panel(label, inner) {
-  return tbl(`<tr><td style="padding:14px 16px;font-family:${SANS}">
-    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${T.dim};margin-bottom:6px">${label}</div>${inner}</td></tr>`,
+  return tbl(`<tr><td align="center" style="padding:14px 16px;font-family:${SANS};text-align:center">
+    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${T.dim};margin-bottom:8px">${label}</div>${inner}</td></tr>`,
     `background:${T.card};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`);
 }
 
 /** Links, the record promise, responsible gambling, address, unsubscribe. */
 function footer({ links = [], note = "" } = {}) {
   const addr = (process.env.EMAIL_POSTAL_ADDRESS || "").trim();
-  return tbl(`<tr><td style="padding:6px 4px 0;font-family:${SANS}">
+  return tbl(`<tr><td align="center" style="padding:6px 4px 0;font-family:${SANS};text-align:center">
     <div style="font-size:14px;margin-bottom:16px">${links.map(([h, t], i) => `<a href="${h}" style="color:${T.navy};font-weight:${i ? 600 : 800};text-decoration:none">${t} &rarr;</a>`).join(" &nbsp;&nbsp; ")}</div>
     <div style="font-size:12px;line-height:1.6;color:#8C8273;border-top:1px solid ${T.border};padding-top:14px">
       ${note ? note + "<br>" : ""}Leo provides analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).<br>

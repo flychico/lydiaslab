@@ -195,12 +195,14 @@ function nflSamplePanel(games, withCalls, recCalls, tdCalls) {
   const mktTxt = spreadTxt(m, g ? g.spread_line : m.spread_line);
   const href = `${SITE}${m.url}`;
   const html = E.panel("Inside today&rsquo;s Member Brief (1 unlocked game)",
+    `<div style="text-align:center">` +
     `<div style="font-family:${E.SANS};font-size:15px;font-weight:800;color:${E.T.text}"><a href="${href}" style="color:${E.T.navy};text-decoration:none">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}</a> <span style="font-weight:600;color:${E.T.dim};font-size:12px">&middot; ${esc(clock(m.kickoff))}</span></div>` +
     `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.text};margin-top:5px"><b>Leo:</b> ${esc(leoTxt)} &middot; <b>Line:</b> ${esc(mktTxt)}</div>` +
     (qbLine ? `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.dim};margin-top:4px"><b>QBs:</b> ${esc(qbLine)}</div>` : "") +
     (refLine ? `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.dim};margin-top:4px"><b>Ref:</b> ${esc(refLine)}</div>` : "") +
     (lockedParts ? `<div style="font-family:${E.SANS};font-size:12px;font-weight:700;color:${E.T.goldDeep};margin-top:6px">&#128274; ${esc(lockedParts)} in this game (members only)</div>` : "") +
-    `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${E.T.border}"><a href="${SITE}/membership/#join" style="display:inline-block;background:${E.T.navy};color:#ffffff;text-decoration:none;font-family:${E.SANS};font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Start a 7 day free trial (then $10 a week) &rarr;</a></div>`);
+    `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${E.T.border};text-align:center"><a href="${SITE}/membership/#join" style="display:inline-block;background:${E.T.navy};color:#ffffff;text-decoration:none;font-family:${E.SANS};font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Start a 7 day free trial (then $10 a week) &rarr;</a></div>` +
+    `</div>`);
   const text = [
     "INSIDE TODAY'S MEMBER BRIEF (1 UNLOCKED GAME)",
     `${TEAMS.full(m.away)} at ${TEAMS.full(m.home)} (${clock(m.kickoff)})`,
