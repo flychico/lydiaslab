@@ -117,8 +117,8 @@ function cardType(post) {
   if (post.id === "qbfacts") return { noPick: false, type: "QB matchup facts" };
   if (post.id === "td" && post.kind === "picks") return { noPick: false, type: "official touchdown calls" };
   if (post.id === "tdres") return { noPick: false, type: "official touchdown calls results" };
-  if (post.id === "props" && post.kind === "picks") return { noPick: false, type: "official prop calls" };
-  if (post.id === "propres") return { noPick: false, type: "official prop calls results" };
+  if (post.id === "props" && post.kind === "picks") return { noPick: false, type: "leans" };
+  if (post.id === "propres") return { noPick: false, type: "leans results" };
   if (post.id === "ptssheet") return { noPick: false, type: "points cheat sheet" };
   if (post.kind === "reads") return { noPick: false, type: post.id === "upset" ? "upset watch" : /^g\d$/.test(post.id) ? "game spotlight" : "Leo's reads" };
   if (post.id === "rday") return { noPick: false, type: "results (Leo's reads)" };
@@ -138,8 +138,8 @@ function chatMessage(sport, date, post) {
     post.id === "rday" ? 'Use the results card look with the headline "LEO\'S READS" and the line "' + post.record + ' winners"; these are win chances graded, not picks.' : null,
     post.id === "td" && post.kind === "picks" ? 'Use the picks card look with the headline "OFFICIAL TD CALLS", each player on his own bar with the price, small photoreal headshots of the players named in their current uniforms. Do not show any bet amount or payout.' : null,
     post.id === "tdres" ? 'Use the results card look with the headline "OFFICIAL TD CALLS" and the record line; each player on his own bar with a check or a cross.' : null,
-    post.id === "props" && post.kind === "picks" ? 'Use the picks card look with the headline "OFFICIAL PROP CALLS", each player on his own bar with the Over/Under line and odds in gold, small photoreal headshots of the players named in their current uniforms. Do not show any bet amount or payout.' : null,
-    post.id === "propres" ? 'Use the results card look with the headline "OFFICIAL PROP CALLS" and the record line; each player on his own bar with a check or a cross.' : null,
+    post.id === "props" && post.kind === "picks" ? 'Use the picks card look with the headline "LEO’S LEANS", each player on his own bar with the Over/Under line and odds in gold, small photoreal headshots of the players named in their current uniforms. Do not show any bet amount or payout.' : null,
+    post.id === "propres" ? 'Use the results card look with the headline "LEO’S LEANS" and the record line; each player on his own bar with a check or a cross.' : null,
     who ? "Players to use: " + who : null,
     noPick && post.note ? "Reason line: " + post.note : null,
     "Post:",

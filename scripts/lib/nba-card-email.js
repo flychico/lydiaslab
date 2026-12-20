@@ -128,7 +128,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const subject = picks.length
     ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} pick${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})${propCount ? ` + ${propCount} prop calls` : ""}`
     : propCount
-      ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"} (${propCount} official prop call${propCount === 1 ? "" : "s"})`
+      ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"} (${propCount} lean${propCount === 1 ? "" : "s"})`
       : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, full slate read`;
   const WATCH = memberLine ? watchNote(games) : "";
   // Every official call in one gold block at the top (Lynold, 2026-12-17: the email is "to provide the reader with
@@ -201,15 +201,15 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     })
   ].join("\n");
   const preheader = picks.length
-    ? `Leo Picks: ${pickList.join(", ")}.${propCount ? ` Plus ${propCount} official prop calls tonight.` : ""}`
+    ? `Leo Picks: ${pickList.join(", ")}.${propCount ? ` Plus ${propCount} leans tonight.` : ""}`
     : propCount
-      ? `${propCount} official player prop calls tonight, each with Leo's projection.`
+      ? `${propCount} player leans tonight, each with Leo's projection.`
       : "Leo's win chance and spread on every game tonight, plus 1 unlocked Member Brief breakdown.";
   const html = E.shell({ title: subject, preheader, body });
   const text = [`Leo NBA card, ${nice}`, "",
     picks.length
       ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price.`
-      : `No moneyline Leo Picks tonight.${propCount ? ` Plus ${propCount} official prop calls, each with Leo's projection, on the site.` : ""}`,
+      : `No moneyline Leo Picks tonight.${propCount ? ` Plus ${propCount} leans, each with Leo's projection, on the site.` : ""}`,
     ...(memberLine && meta.sample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : []),
     ...(WATCH ? ["", WATCH] : []),
     "",

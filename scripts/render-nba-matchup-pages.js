@@ -413,7 +413,7 @@ function analysis(g, res) {
     const parts = [];
     if (gProps.length) parts.push(gProps.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", "));
     if (!gProps.length && gFades.length) parts.push(`Juice Fade: ${gFades.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", ")}`);
-    headline = `${gProps.length ? "Official Prop Call" : "Heavy-Juice Fade"}: ${parts.join(" · ")}`;
+    headline = `${gProps.length ? "Leo’s Lean" : "Heavy-Juice Fade"}: ${parts.join(" · ")}`;
     sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read: ML picks lock before afternoon tip." : ". Early read: ML picks lock after the 5pm ET injury report.") : "."}`;
   } else if (pk && pk.early) {
     headline = `Leo has the ${nm(fav)} at ${P}`;
@@ -426,7 +426,7 @@ function analysis(g, res) {
   }
   const pr = res && res.pick_result && !res.pick_replay ? (res.pick_result === "win" ? "W" : res.pick_result === "loss" || res.pick_result === "lose" ? "L" : res.pick_result === "push" ? "P" : "L") : "";
   const propChips = gProps.map(c => ({
-    label: "Official Prop Call",
+    label: "Leo’s Lean",
     value: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`,
     note: `Leo ${c.proj} · ${PKS.fmtPrice(c.price)}`,
     on: true,
@@ -634,7 +634,7 @@ function focusPropLeansSection(g, b) {
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
-        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "BEST LEAN · GRADED" : "OFFICIAL CALL · GRADED") : "LEAN · NOT GRADED"}</span>
+        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "BEST LEAN · GRADED" : "LEAN · GRADED") : "LEAN · NOT GRADED"}</span>
       </div>
       <h3 class="vl-title">${titleHtml}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>
@@ -913,7 +913,7 @@ function nbaTopSignupBar(g) {
   return `<section class="top-su leo-conv" id="signup" aria-label="Free NBA card sign up">
     <div class="top-su-txt">
       <b>Get Leo&rsquo;s free NBA card before tipoff</b>
-      <span>${esc(NA)} vs ${esc(NH)} final read, official prop calls &amp; live tracker by email. Free, graded in public.</span>
+      <span>${esc(NA)} vs ${esc(NH)} final read, leans &amp; live tracker by email. Free, graded in public.</span>
     </div>
     <form class="lydia-signup-form top-su-form" data-list="free-preview" data-slot="matchup-top" data-thanks="You&rsquo;re on the list. Leo&rsquo;s free NBA card arrives before tipoff.">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
@@ -1306,7 +1306,7 @@ ${staticNav("nba")}
     <div>
       <b>Get ${esc(NA)} at ${esc(NH)} Final Read &amp; Free NBA Card</b>
       <div class="leo-proof-strip" data-leo-proof-strip="nba"></div>
-      <p>Pre-tip win probabilities, Official Prop Calls, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
+      <p>Pre-tip win probabilities, Leo’s Leans, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Tonight&rsquo;s free NBA &amp; NFL card arrives before tip or kickoff.">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
@@ -1363,7 +1363,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, label: ${JSON.stringify(leansOfficial(g) ? "LIVE OFFICIAL CALLS TRACKER" : "LIVE LEANS TRACKER (NOT GRADED)")} });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, label: ${JSON.stringify(leansOfficial(g) ? "LIVE LEANS TRACKER" : "LIVE LEANS TRACKER (NOT GRADED)")} });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\\"') + '"]');

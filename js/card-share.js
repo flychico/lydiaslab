@@ -860,7 +860,7 @@
       ctx.font = "800 21px " + FONT_SANS;
       const propHeader = d.sport === "nfl"
         ? "OFFICIAL PROP CALL" + (props.length === 1 ? "" : "S")
-        : "OFFICIAL PROP CALL" + (props.length === 1 ? "" : "S");
+        : "LEO’S LEAN" + (props.length === 1 ? "" : "S");
       ctx.fillText(propHeader, px, y + 20);
 
       // Summary rollup pill in top-right of prop box when live/final
@@ -1284,11 +1284,11 @@
     ctx.textBaseline = "top";
     ctx.fillStyle = C.goldDeep;
     ctx.font = "800 22px " + FONT_SANS;
-    ctx.fillText(String(d.eyebrow || ("OFFICIAL " + sportLabel(d.sport) + " PROP CALLS")).toUpperCase(), innerX, y);
+    ctx.fillText(String(d.eyebrow || (d.sport === "nba" ? "LEO’S NBA LEANS" : ("OFFICIAL " + sportLabel(d.sport) + " PROP CALLS"))).toUpperCase(), innerX, y);
 
     ctx.fillStyle = C.navy;
     ctx.font = "700 38px " + FONT_SERIF;
-    ctx.fillText(d.headline || ("Official Prop Calls (" + calls.length + ")"), innerX, y + 30);
+    ctx.fillText(d.headline || ((d.sport === "nba" ? "Leo’s Leans (" : "Official Prop Calls (") + calls.length + ")"), innerX, y + 30);
 
     if (d.recordLine) {
       ctx.fillStyle = C.muted;

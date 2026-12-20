@@ -289,7 +289,7 @@
     if (s.active) parts.push(`${s.active} live`);
     if (s.pre) parts.push(`${s.pre} upcoming`);
     if (s.void) parts.push(`${s.void} void`);
-    const tag = (opts && opts.label) || (s.anyLive ? "LIVE PROP TRACKER" : (s.won || s.lost || s.push) ? "TONIGHT'S PROP CALLS" : "LIVE PROP TRACKER");
+    const tag = (opts && opts.label) || (s.anyLive ? "LIVE PROP TRACKER" : (s.won || s.lost || s.push) ? "TONIGHT’S LEANS" : "LIVE PROP TRACKER");
     const right = s.anyLive ? `Auto-updates 30s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 30s at tipoff";

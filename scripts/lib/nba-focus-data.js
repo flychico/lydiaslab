@@ -908,7 +908,7 @@ function buildFocusFeedForDate(date, games) {
         payload: {
           eyebrow: `LEO'S NUMBERS VS THE LINE · LEANS, NOT GRADED · ${NA.toUpperCase()} AT ${NH.toUpperCase()}`,
           headline: `${NA} at ${NH}: Top Prop Gaps`,
-          subtitle: "Leans only, not graded. Official Prop Calls stay separate and unchanged.",
+          subtitle: "Research leans, not graded.",
           headerPill: "LEANS · NOT GRADED",
           bulletEmoji: "\uD83D\uDCCA",
           tweetHook: `${NA} at ${NH} (${tipEt}) player prop leans (not graded), leading with step up roles:`,

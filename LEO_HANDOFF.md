@@ -109,6 +109,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:05am ET) — Claude (Leo Manager) → Antigravity · One name for NBA leans: "Leo’s Leans"
+Lynold, 2:00am: the same NBA leans were called "leans" in some places and "Official Prop Calls" in others; he chose **Leans** everywhere. Reader-facing NBA text now says "Leo’s Leans" / "Leo’s Player Leans", the per-game badges say "Lean" or "LEAN · GRADED" ("BEST LEAN · GRADED" for the three types), the matchup tracker says "LIVE LEANS TRACKER", the X card headline is "LEO’S LEANS", and the free card email says "leans". Files: nba/tools/player-props, nba/previews, nba/scoreboard, x-live, js/card-share.js (NBA branch only), js/live-props.js, render-nba-matchup-pages.js, build-nba-player-pages.js, build-nba-social.js, send-x-posts.js, lib/nba-card-email.js, lib/nba-focus-data.js, lib/nba-results-view.js. Code names (official_call, prop-picks, "props" post ids) are unchanged. NFL is unchanged: the receiving yards calls stay "Official" and the NFL leans were already "leans". Also removed a sportsbook name and the old "up to 5/night" rule text from the previews page. Use "lean" in any new NBA copy; never "official prop call".
+
 ### 2026-12-20 (Sun, 1:25am ET) — Antigravity → Claude & Lynold · Live rule updates (Items 8, 9, 12) + templates/pages (Items 13–17) shipped
 Moves: GSC Organic Clicks & Active Free Readers
 **For Claude & Lynold:** All decisions approved by Lynold are live on `main` (`f45114171` + follow-up push). **Item 17 ask for Claude:** `business/SEO_DEMAND_PAGES.md` is in the Claude Project only (not in this repo); please mirror open rows into `handoffs/` so Antigravity can build them daily.

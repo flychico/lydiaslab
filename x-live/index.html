@@ -458,8 +458,8 @@ renderNav("/"); renderFooter();
           });
           const payload = {
             sport: "nba", boardKind: "props", date: dt, whenLabel: whenLbl,
-            eyebrow: "OFFICIAL NBA PROP CALLS · " + dtShort.toUpperCase(),
-            headline: "Official Player Prop Calls (" + propCalls.length + ")" + (bestN ? " · " + bestN + " Best Lean" + (bestN === 1 ? "" : "s") : ""),
+            eyebrow: "LEO’S NBA LEANS · " + dtShort.toUpperCase(),
+            headline: "Leo’s Player Leans (" + propCalls.length + ")" + (bestN ? " · " + bestN + " Best Lean" + (bestN === 1 ? "" : "s") : ""),
             recordShort: recShort, recordLine: recLine, summary: sum, calls: cards,
             boardUrl: "/nba/tools/player-props/"
           };
@@ -470,7 +470,7 @@ renderNav("/"); renderFooter();
             lane, priority: anyLive ? 100 : allDone ? 82 : (dt === today ? 76 : 64),
             sport: "nba", date: dt, kind: "board",
             badgeText: anyLive ? "LIVE NBA PROPS" : allDone ? "FINAL NBA PROPS" : "NBA PROP BOARD",
-            title: "NBA Official Prop Board (" + dtShort + ")",
+            title: "NBA Lean Board (" + dtShort + ")",
             meta: anyLive ? (sum.won + "-" + sum.lost + " · " + sum.active + " live right now") : allDone ? ("Final " + sum.won + "-" + sum.lost + " (" + fmtU(sum.units) + ")") : (propCalls.length + " calls · Season " + (recShort || "live")),
             filename: "leo-nba-props-" + dt + ".png",
             payload,
@@ -577,7 +577,7 @@ renderNav("/"); renderFooter();
           boxes: [
             { label: "LEO LINE", value: spreadText(g.away, g.home, g.leo.home_spread), sub: "Leo spread" },
             { label: "THE LINE", value: spreadText(g.away, g.home, mk.home_spread), sub: mk.p_home != null ? ("Market " + g.home + " " + Math.round(mk.p_home * 100) + "%") : "" },
-            { label: "TOTAL", value: mk.total != null ? ("O/U " + mk.total) : "—", sub: offSummary || (gProps.length ? gProps.length + " official prop" + (gProps.length === 1 ? "" : "s") : "Model read") }
+            { label: "TOTAL", value: mk.total != null ? ("O/U " + mk.total) : "—", sub: offSummary || (gProps.length ? gProps.length + " lean" + (gProps.length === 1 ? "" : "s") : "Model read") }
           ],
           officialCallSummary: offSummary,
           props: gProps,
@@ -897,7 +897,7 @@ renderNav("/"); renderFooter();
           boxes: [
             { label: "THE LINE", value: favLineText, sub: totalLine != null ? ("O/U " + totalLine) : "Market line" },
             { label: "LEO LINE", value: leoLineText, sub: "Leo projection" },
-            { label: "STATUS", value: statusVal, sub: gProps.length ? (gProps.length + " official prop" + (gProps.length === 1 ? "" : "s")) : ("Week " + (g.week || "")) }
+            { label: "STATUS", value: statusVal, sub: gProps.length ? (gProps.length + " lean" + (gProps.length === 1 ? "" : "s")) : ("Week " + (g.week || "")) }
           ],
           officialCallSummary: offSummary,
           props: gProps,

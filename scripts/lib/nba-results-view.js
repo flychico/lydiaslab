@@ -235,7 +235,7 @@ function make(nick) {
     const sepStrip = (propCard || juiceFadeCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls, Juice Fades, and retired trackers">' + propCard + juiceFadeCard + lottoCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
-      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick and Official Prop Call is locked before tip and graded at 1 unit each at the posted price, wins and losses.</div>';
+      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick and Leo’s Lean is locked before tip and graded at 1 unit each at the posted price, wins and losses.</div>';
 
     const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel ? " selected" : "") + ">" + t + "</option>";
     const filterBar = '<section class="res-bar" aria-label="Filter graded NBA games">' +

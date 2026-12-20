@@ -327,10 +327,10 @@ function propsPicksPost(existing) {
     ? `${recDoc.won}-${recDoc.lost}${recDoc.push ? `-${recDoc.push}` : ""} (${fmtU(recDoc.units)})`
     : "";
   const hook = recBit
-    ? `🔥 ${recBit} on Official NBA Props. ${EXV.Word(calls.length)} call${calls.length === 1 ? "" : "s"} set before tip:`
+    ? `🔥 ${recBit} on NBA leans. ${EXV.Word(calls.length)} lean${calls.length === 1 ? "" : "s"} set before tip:`
     : calls.length === 1
-      ? "🔥 Leo's one official NBA prop call set before tip:"
-      : `🔥 ${EXV.Word(calls.length)} official NBA prop calls set before tip:`;
+      ? "🔥 Leo's one NBA lean set before tip:"
+      : `🔥 ${EXV.Word(calls.length)} NBA leans set before tip:`;
   const lines = calls.map(c => `${c.player} ${c.side === "over" ? "O" : "U"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}`);
   const full = calls.map(c => `🏀 ${c.player} (${teamNickByCode(c.team)}) ${c.side === "over" ? "Over" : "Under"} ${c.line} ${PROP_MK[c.market] || c.market.toUpperCase()} ${fmtPrice(c.price)}, Leo ${c.proj}`);
   const link = tagged("https://ndhorizon.com/nba/tools/player-props/", "props");
@@ -405,7 +405,7 @@ function propsResultsPost() {
     record,
     facts: [],
     hashtags: [],
-    reply_lead: "Every official NBA prop call and public record:",
+    reply_lead: "Every NBA lean and public record:",
     text: EXV.fitAll([[header, "", open, "", ...lines, "", record], [header, "", ...lines, "", record], [header, "", ...lines]]),
     link
   };
@@ -469,7 +469,7 @@ function pointsCheatSheetPost(existing) {
 
 /* ---------- write ---------- */
 const changed = [];
-const ONLY = arg("only");   // replays: "picks", "results", or "props" (early-night Points Cheat Sheet + Official Prop Calls)
+const ONLY = arg("only");   // replays: "picks", "results", or "props" (early-night Points Cheat Sheet + Leo’s Leans)
 const isPropsOnly = ONLY === "props";
 // The picks post follows the card until the LAST game tips, not the first (Nov 22: on Nov 21 the Knicks pick was
 // dropped and the Timberwolves added after the 1pm tip, and no updated post went out). Picks on games already

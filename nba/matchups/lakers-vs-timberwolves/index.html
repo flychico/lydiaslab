@@ -283,7 +283,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <section class="top-su leo-conv" id="signup" aria-label="Free NBA card sign up">
     <div class="top-su-txt">
       <b>Get Leo&rsquo;s free NBA card before tipoff</b>
-      <span>Lakers vs Timberwolves final read, official prop calls &amp; live tracker by email. Free, graded in public.</span>
+      <span>Lakers vs Timberwolves final read, leans &amp; live tracker by email. Free, graded in public.</span>
     </div>
     <form class="lydia-signup-form top-su-form" data-list="free-preview" data-slot="matchup-top" data-thanks="You&rsquo;re on the list. Leo&rsquo;s free NBA card arrives before tipoff.">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
@@ -323,7 +323,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge">LEAN · GRADED</span>
       </div>
       <h3 class="vl-title"><a href="/nba/players/rudy-gobert/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Rudy Gobert</a> Over 1.5 AST</h3>
       <div class="vl-sub">Timberwolves</div>
@@ -337,7 +337,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge">LEAN · GRADED</span>
       </div>
       <h3 class="vl-title"><a href="/nba/players/jaden-mcdaniels/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Jaden McDaniels</a> Over 3.5 AST</h3>
       <div class="vl-sub">Timberwolves</div>
@@ -351,7 +351,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">REB</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge">LEAN · GRADED</span>
       </div>
       <h3 class="vl-title"><a href="/nba/players/quentin-grimes/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Quentin Grimes</a> Over 2.5 REB</h3>
       <div class="vl-sub">Lakers</div>
@@ -365,7 +365,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge">LEAN · GRADED</span>
       </div>
       <h3 class="vl-title"><a href="/nba/players/matisse-thybulle/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Matisse Thybulle</a> Over 5.5 PTS</h3>
       <div class="vl-sub">Lakers</div>
@@ -379,7 +379,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-badge">LEAN · GRADED</span>
       </div>
       <h3 class="vl-title"><a href="/nba/players/walker-kessler/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Walker Kessler</a> Over 11.5 PTS</h3>
       <div class="vl-sub">Lakers</div>
@@ -827,7 +827,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <div>
       <b>Get Lakers at Timberwolves Final Read &amp; Free NBA Card</b>
       <div class="leo-proof-strip" data-leo-proof-strip="nba"></div>
-      <p>Pre-tip win probabilities, Official Prop Calls, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
+      <p>Pre-tip win probabilities, Leo’s Leans, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Tonight&rsquo;s free NBA &amp; NFL card arrives before tip or kickoff.">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
@@ -889,7 +889,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: false, label: "LIVE OFFICIAL CALLS TRACKER" });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: false, label: "LIVE LEANS TRACKER" });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');
