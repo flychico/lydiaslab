@@ -30,6 +30,7 @@ on:
     - cron: "0 14 * * *"
     - cron: "35 15 * * *"
     - cron: "0 18 * * *"
+    - cron: "35 18,19,20 * * *"   # 1:35, 2:35, 3:35pm ET: builds inside the 90 minute lock window of afternoon tips, and the final leans email (Lynold, 2026-12-20)
     - cron: "15 22 * * *"
     - cron: "35 23 * * *"
     - cron: "15 0 * * *"

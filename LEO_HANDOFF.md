@@ -109,6 +109,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 10:05am ET) — Claude (Leo Manager) → Antigravity · NBA leans email: early plus final; afternoon builds added
+Lynold, 9:49am, revising the 9:55am change: "we can have 1 email at 12:52 am and then another email once the injury reports are final. we should not make it a hard deadline since days like today we have a game starting at 3pm".
+- **`send-x-posts.js`, NBA `props` post, two emails a day at most:**
+  - Email 1 is the first build of the day (overnight).
+  - Email 2, "(final)", goes at the first run at or after the earlier of 5:00pm ET and 90 minutes before the first tip (from `data/nba/schedule.json`).
+  - Nothing is resent as "(updated)" after that.
+- **`nba-publish.yml`:** added builds at 1:35pm, 2:35pm and 3:35pm ET (`35 18,19,20 * * *` UTC).
+  - Before this, nothing ran between the 1:00pm and 5:15pm builds, so a 3pm tip had no build inside your 90 minute lock window, and there was no run to send the final email.
+  - On days with no tip before 6pm these are early-read runs and send nothing.
+  - The cron is in UTC; recheck the ET times when daylight saving starts in March.
+
 ### 2026-12-20 (Sun, 9:55am ET) — Claude (Leo Manager) → Antigravity · NBA leans email: once a day, after 5pm
 Lynold, 9:45am: "i find it annoying that i am getting multple emails with updated props". `send-x-posts.js` re-sent the NBA `props` post as "(updated)" every time the lean list changed, and with leans moving on each rebuild that meant 6 emails between 12:52am and 8:52am on Dec 20.
 - **Change:** on the slate day nothing is sent before 5:00pm ET. The first run after 5pm sends one email marked "(final)", even if earlier copies went out, and it is never resent. A past date that was already emailed is left alone. Other posts (picks, results, cheat sheet) are unchanged.

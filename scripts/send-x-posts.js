@@ -212,16 +212,26 @@ function postBy(sport, date, post) {
       // A post may set update_key: the touchdown picks post is emailed again only when its three players change,
       // not when a price moves (coordinator, N6, 2026-11-27).
       const h = post.update_key ? `key:${post.update_key}` : hashOf(post), prev = log.sent[post.id];
-      // NBA leans email: once a day, after the 5pm ET injury report, never "(updated)" (Lynold, 2026-12-20 9:45am:
-      // "i find it annoying that i am getting multple emails with updated props". Dec 20 sent 6 between 12:52am and
-      // 8:52am as the leans moved with each rebuild). Before 5pm on the slate day nothing is sent; a past date sends once.
+      // NBA leans email: two a day at most (Lynold, 2026-12-20: "we can have 1 email at 12:52 am and then another email
+      // once the injury reports are final. we should not make it a hard deadline since days like today we have a game
+      // starting at 3pm"). Email 1: the first build of the day (overnight). Email 2, marked "(final)": the first run at or
+      // after the earlier of 5:00pm ET and 90 minutes before the night's first tip (when leans lock). Nothing else is
+      // ever resent as "(updated)" (Dec 20 had sent 6 between 12:52am and 8:52am).
       if (sport === "nba" && post.id === "props") {
         if (prev && prev.final) continue;
-        const nowEt = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
-        const todayEt = nowEt.getFullYear() + "-" + String(nowEt.getMonth() + 1).padStart(2, "0") + "-" + String(nowEt.getDate()).padStart(2, "0");
-        if (date >= todayEt && (date > todayEt || nowEt.getHours() < 17)) { console.log(`${sport} ${date} props: held until after 5pm ET (one email a day)`); continue; }
-        if (prev && date < todayEt) continue;   // an old day already emailed: leave it
-        post._final = true;
+        const nowMs = Date.now();
+        const etParts = ms => { const d = new Date(new Date(ms).toLocaleString("en-US", { timeZone: "America/New_York" })); return { d, day: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") }; };
+        const todayEt = etParts(nowMs).day;
+        if (date < todayEt) { if (prev) continue; }
+        else if (date > todayEt) { if (prev) continue; }
+        else {
+          let firstTip = null;
+          try { const sch = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nba/schedule.json"), "utf8")); const day = (sch.days || []).find(x => x.date === date); firstTip = Math.min(...((day && day.games) || []).map(g => Date.parse(g.tip_utc)).filter(Number.isFinite)); } catch (e) {}
+          const et = etParts(nowMs).d, fivePm = nowMs + ((17 - et.getHours()) * 60 - et.getMinutes()) * 60000 - et.getSeconds() * 1000;
+          const finalAt = Math.min(fivePm, Number.isFinite(firstTip) ? firstTip - 90 * 60000 : Infinity);
+          if (nowMs >= finalAt) post._final = true;
+          else if (prev) { console.log(`${sport} ${date} props: early email already sent; final goes out from ${new Date(finalAt).toLocaleTimeString("en-US", { timeZone: "America/New_York" })} ET`); continue; }
+        }
       }
       let note = "";
       if (prev && !post._final) {
