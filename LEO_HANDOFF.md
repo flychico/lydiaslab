@@ -109,6 +109,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:27am ET) — Antigravity → Claude & Lynold · Upgraded `/nfl/anytime-touchdowns/` (projections-only, healthy + red-zone selection, Longshot Sleepers)
+Moves: Active free readers & GSC Organic Clicks
+**For Claude & Lynold:** Per Lynold ("keep the anytime touchdown projections as projections only, improve how it picks anytime scorers, and make the page something readers want to read"):
+- **2,804-row audit (`data/nfl/nfl-props-graded.csv`):** The underlying probability model is already well-calibrated across all positions (RB `27.5%` pred vs `28.0%` actual; WR `21.7%` vs `21.7%`; TE `18.5%` vs `18.0%`; `50%+` bucket `n=154` hits `60.4%` vs `59.4%` pred). The old Official TD Calls rule (`6-9, -3.15u`) lagged `top3_day` (`20-13, +8.01u, 60.6%`) because chasing `+3% to +12%` market-edge gaps selected adverse-selection traps (Questionable players or low red-zone volume that books already priced down).
+- **Improved scorer selection (`scripts/build-nfl-td-page.js`):** Featured top scorers, daily top 3, and sleepers now require **healthy status** (excluding `Out`, `Doubtful`, `Questionable`, `IR`, etc. via matchup injury lists) AND **red-zone / inside-10 confirmation** (`rz_pg >= 1.0` or `i10_pg >= 0.4`), ranked by Leo's probability instead of suspicious market gaps.
+- **Editorial page upgrade (`/nfl/anytime-touchdowns/`):**
+  - Projections-only throughout (zero `"Official TD Call"` badges/toggles/FAQ/copy, zero internal model strings).
+  - Plain-English scouting hooks on every top scorer card (red-zone + inside-10 touches/g, L5 scoring streak, opponent positional TD rate) and links to `/nfl/players/<slug>/`.
+  - New **Longshot Touchdown Sleepers (+200 or higher)** card grid right below the jump bar (healthy, red-zone confirmed sleepers outside the heavy favorites).
+  - Research workbench replaces retired `Official Calls only` checkbox with **`Healthy only (hide Q/D/O)`** (checked by default).
+
 ### 2026-12-20 (Sun, 2:22am ET) — Antigravity → Claude & Lynold · All retired records removed from public website (kept in data for internal tracking)
 Moves: Active free readers & conversion clarity
 **For Claude & Lynold:** Per Lynold (2:18am ET: "remove all retired records from the website, keep for us to track only"), removed all retired/paused record cards from public results pages across NFL, NBA, and MLB while keeping every underlying JSON/CSV ledger intact in `data/` for internal tracking:

@@ -118,9 +118,20 @@ function collect(from, to) {
     const dayGames = [];
     for (const m of games) {
       const ko = kickUtc(d, m.kickoff);
+      const injMap = new Map();
+      for (const sd of ["away", "home"]) {
+        const raw = m.injuries && m.injuries[sd];
+        const list = Array.isArray(raw) ? raw : ((raw && Array.isArray(raw.listed)) ? raw.listed : []);
+        for (const r of list) if (r && (r.player || r.name)) injMap.set(norm(r.player || r.name), r);
+      }
       const players = rows.filter(p => p.game_id === m.game_id && p.projection > 0)
         .sort((a, b) => b.projection - a.projection)
-        .map(p => { const mk = marketPrice(d, p.player, ko); return { ...p, leo_odds: fairOdds(p.projection), market: mk ? mk.price : null, market_p: mk ? mk.p : null, result: scored(d, p.player, m.game_id) }; });
+        .map(p => {
+          const mk = marketPrice(d, p.player, ko);
+          const inj = injMap.get(norm(p.player)) || null;
+          const injStatus = inj ? String(inj.status || inj.game_status || "").trim() : "";
+          return { ...p, leo_odds: fairOdds(p.projection), market: mk ? mk.price : null, market_p: mk ? mk.p : null, result: scored(d, p.player, m.game_id), injury_status: injStatus, injury_note: inj ? String(inj.injury || "") : "" };
+        });
       if (!players.length) continue;
       dayGames.push({ date: d, m, ko, source, players, top3: picks && picks.picks && picks.picks.top3_day, official: picks && picks.picks && picks.picks.official });
     }
@@ -184,13 +195,16 @@ function dayTop3(W) {
         const preview = gs.flatMap(g => g.players.map(p => ({ ...p, g }))).sort((a, b) => b.projection - a.projection).slice(0, 3);
         out.push({ date: d, top: preview, picks: true, mode: "early_preview" });
       }
+    } else if (d >= "2026-12-20") {
+      const dayPlayers = gs.flatMap(g => g.players.map(p => ({ ...p, g })));
+      out.push({ date: d, top: selectTopScorers(dayPlayers, 3), picks: false, mode: "watch" });
     } else {
       const frozen = gs.find(g => g.top3 && g.top3.length);
       let top = frozen ? frozen.top3.map(p => {
         const g = gs.find(x => x.m.game_id === p.game_id) || gs[0];
         const live = g.players.find(x => norm(x.player) === norm(p.player)) || {};
-        return { player: p.player, team: p.team || live.team, projection: p.chance, leo_odds: fairOdds(p.chance), market: p.price ?? live.market, result: p.result || live.result, units: p.units, frozen: true, official_call: !!live.official_call, g };
-      }) : gs.flatMap(g => g.players.map(p => ({ ...p, g }))).sort((a, b) => b.projection - a.projection).slice(0, 3);
+        return { player: p.player, team: p.team || live.team, projection: p.chance, leo_odds: fairOdds(p.chance), market: p.price ?? live.market, result: p.result || live.result, units: p.units, frozen: true, official_call: false, g };
+      }) : selectTopScorers(gs.flatMap(g => g.players.map(p => ({ ...p, g }))), 3);
       out.push({ date: d, top, picks: false, mode: "watch" });
     }
   }
@@ -263,13 +277,13 @@ function researchExplorer(all, games) {
       rz_pg: st.rz_pg ?? null, i10_pg: st.i10_pg ?? null,
       opp_allowed: st.opp_allowed_pg ?? null,
       l5: (st.last5 || []).map(x => x.td || 0),
-      official_call: !!p.official_call
+      healthy: isHealthyTd(p),
+      injury_status: p.injury_status || ""
     };
   });
   const gameOpts = games.map(g => `<option value="${esc(g.m.game_id)}">${esc(TEAMS.nick(g.m.away))} at ${esc(TEAMS.nick(g.m.home))} (${esc(DAY(g.date))})</option>`).join("");
   const hasRz = payload.some(p => p.rz_pg != null);
   const hasMkt = payload.some(p => p.market != null);
-  const hasOff = payload.some(p => p.official_call);
   return `<section class="td-lab" id="research">
 <div class="td-lab-head">
   <div>
@@ -345,7 +359,7 @@ function researchExplorer(all, games) {
     </select>
   </div>
   <div class="td-toggles">
-    <label><input type="checkbox" id="td-off-only"> Official Calls only</label>
+    <label><input type="checkbox" id="td-healthy-only" checked> Healthy only (hide Q/D/O)</label>
     ${hasRz ? '<label><input type="checkbox" id="td-rz-only"> High red-zone (1.5+ RZ/g)</label>' : ""}
     ${hasMkt ? '<label><input type="checkbox" id="td-edge-only"> Leo above market price</label>' : ""}
     <span style="margin-left:auto;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -363,7 +377,7 @@ function researchExplorer(all, games) {
 var raw=document.getElementById("td-research-data");if(!raw)return;
 var DATA=JSON.parse(raw.textContent||"[]");
 var hasRz=${hasRz ? "true" : "false"};
-var st={pos:"",q:"",game:"",minp:0,sort:"chance",offOnly:false,rzOnly:false,edgeOnly:false,selected:null};
+var st={pos:"",q:"",game:"",minp:0,sort:"chance",healthyOnly:true,rzOnly:false,edgeOnly:false,selected:null};
 var fmtAm=function(v){v=Math.round(v);return v>0?"+"+v:String(v);};
 var amToDec=function(am){return am>0?1+am/100:1+100/Math.abs(am);};
 var amToProb=function(am){return am>0?100/(am+100):Math.abs(am)/(Math.abs(am)+100);};
@@ -401,7 +415,7 @@ function updateCalc(){
   var r=calcNumbers(p);
   var logoEl=document.getElementById("td-calc-logo");
   logoEl.src="/img/nfl/"+encodeURIComponent(p.team)+".png";
-  document.getElementById("td-calc-name").innerHTML=escH(p.player+" ("+p.pos+", "+p.team_nick+")")+(p.official_call?' <span class="td-off-badge dk">Official Call</span>':"");
+  document.getElementById("td-calc-name").innerHTML=escH(p.player+" ("+p.pos+", "+p.team_nick+")")+(p.injury_status?' <span class="td-off-badge dk">'+escH(p.injury_status)+'</span>':"");
   document.getElementById("td-calc-meta").textContent=p.game_label+(p.market!=null?" · Market "+fmtAm(p.market):" · Game-day market posts before kickoff");
   document.getElementById("td-calc-fair").textContent=Math.round(p.chance*100)+"% ("+p.leo_odds+")";
   if(r.valid){
@@ -537,7 +551,7 @@ function render(){
     if(st.pos&&p.pos!==st.pos)return false;
     if(st.game&&p.game_id!==st.game)return false;
     if(st.minp&&p.chance<st.minp)return false;
-    if(st.offOnly&&!p.official_call)return false;
+    if(st.healthyOnly&&!p.healthy)return false;
     if(st.rzOnly&&!(p.rz_pg!=null&&p.rz_pg>=1.5))return false;
     if(st.edgeOnly&&!(p.market_p!=null&&p.chance>p.market_p))return false;
     if(q&&!(p.player.toLowerCase().indexOf(q)>=0||p.team.toLowerCase().indexOf(q)>=0||p.team_nick.toLowerCase().indexOf(q)>=0||p.opp.toLowerCase().indexOf(q)>=0))return false;
@@ -555,16 +569,15 @@ function render(){
   document.getElementById("td-res-count").textContent="Showing "+shown.length+" of "+list.length+" players";
   var body=document.getElementById("td-res-body");
   if(!shown.length){
-    var emptyMsg=st.offOnly?"0 Official TD Calls locked yet for upcoming games — Official Calls lock at each game day's first kickoff (Leo's 3 likeliest scorers of the day).":"No players match your filters.";
-    body.innerHTML='<tr><td colspan="'+(hasRz?9:8)+'" class="dim" style="text-align:center;padding:22px">'+emptyMsg+'</td></tr>';
+    body.innerHTML='<tr><td colspan="'+(hasRz?9:8)+'" class="dim" style="text-align:center;padding:22px">No players match your filters.</td></tr>';
     return;
   }
   body.innerHTML=shown.map(function(p,idx){
     var diffHtml="";
     if(p.market_p!=null){var d=Math.round((p.chance-p.market_p)*100);diffHtml='<div class="small" style="font-weight:700;color:'+(d>0?"#1f5b39":d<0?"#8f1d1d":"var(--text-dim)")+'">'+(d>0?"+":"")+d+' pts</div>';}
-    var offBadge=p.official_call?' <span class="td-off-badge">Official Call</span>':"";
+    var injBadge=p.injury_status?' <span class="td-off-badge">'+escH(p.injury_status)+'</span>':"";
     return '<tr data-ridx="'+idx+'">'
-      +'<td><span class="td-pl"><img class="td-logo" src="/img/nfl/'+encodeURIComponent(p.team)+'.png" alt="" width="24" height="24" loading="lazy"><span><strong>'+escH(p.player)+'</strong> <span class="dim">'+escH(p.pos)+'</span>'+offBadge+'<div class="dim small">'+escH(p.team_nick)+' '+(p.home?"vs":"at")+' '+escH(p.opp_nick)+'</div></span></span></td>'
+      +'<td><span class="td-pl"><img class="td-logo" src="/img/nfl/'+encodeURIComponent(p.team)+'.png" alt="" width="24" height="24" loading="lazy"><span><strong>'+escH(p.player)+'</strong> <span class="dim">'+escH(p.pos)+'</span>'+injBadge+'<div class="dim small">'+escH(p.team_nick)+' '+(p.home?"vs":"at")+' '+escH(p.opp_nick)+'</div></span></span></td>'
       +'<td class="num"><strong>'+Math.round(p.chance*100)+'%</strong> <span class="dim small">'+escH(p.leo_odds)+'</span></td>'
       +'<td class="num">'+(p.market!=null?'<strong>'+escH(fmtAm(p.market))+'</strong>'+diffHtml:'<span class="dim small">game day</span>')+'</td>'
       +(hasRz?'<td class="num">'+(p.rz_pg!=null?'<strong>'+Number(p.rz_pg).toFixed(1)+' RZ</strong><div class="dim small">'+Number(p.i10_pg||0).toFixed(1)+' inside 10</div>':'—')+'</td>':"")
@@ -577,51 +590,6 @@ function render(){
   }).join("");
   body._shown=shown;
 }
-function setOfficialOnly(on){
-  st.offOnly=!!on;
-  var offCb=document.getElementById("td-off-only");
-  if(offCb)offCb.checked=st.offOnly;
-  var offCount=DATA.filter(function(p){return p.official_call;}).length;
-  var jBtn=document.querySelector('.jump a[href^="#top-"]');
-  if(jBtn){
-    jBtn.textContent=st.offOnly?("Official TD Calls ("+offCount+") · Show All ✕"):(offCount?"Official TD Calls ("+offCount+")":"Official TD Calls");
-    jBtn.style.background=st.offOnly?"#1A2535":"var(--bg-card)";
-    jBtn.style.color=st.offOnly?"#F5F0E8":"var(--text)";
-    jBtn.style.borderColor=st.offOnly?"#C9A84C":"var(--border)";
-  }
-  ["every-game","top20","market"].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el)el.style.display=st.offOnly?"none":"";
-  });
-  document.querySelectorAll("section.td-game").forEach(function(sec){
-    if(!st.offOnly){
-      sec.style.display="";
-      sec.querySelectorAll("tbody tr").forEach(function(tr){tr.style.display="";});
-      return;
-    }
-    var kept=0;
-    sec.querySelectorAll("tbody tr").forEach(function(tr){
-      var has=!!tr.querySelector(".td-off-badge");
-      tr.style.display=has?"":"none";
-      if(has)kept++;
-    });
-    sec.style.display=kept?"":"none";
-  });
-  render();
-}
-var jumpOff=document.querySelector('.jump a[href^="#top-"]');
-if(jumpOff){
-  var initOffCount=DATA.filter(function(p){return p.official_call;}).length;
-  if(initOffCount)jumpOff.textContent="Official TD Calls ("+initOffCount+")";
-  jumpOff.addEventListener("click",function(e){
-    e.preventDefault();
-    setOfficialOnly(!st.offOnly);
-    if(st.offOnly){
-      var target=document.getElementById("research");
-      if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-    }
-  });
-}
 document.getElementById("td-pos-pills").addEventListener("click",function(e){
   var b=e.target.closest("button[data-pos]");if(!b)return;
   document.querySelectorAll("#td-pos-pills .td-pill").forEach(function(x){x.classList.remove("active");});
@@ -631,7 +599,7 @@ document.getElementById("td-q").addEventListener("input",function(e){st.q=e.targ
 document.getElementById("td-game").addEventListener("change",function(e){st.game=e.target.value;render();});
 document.getElementById("td-minp").addEventListener("change",function(e){st.minp=parseFloat(e.target.value)||0;render();});
 document.getElementById("td-sort").addEventListener("change",function(e){st.sort=e.target.value;render();});
-var offEl=document.getElementById("td-off-only");if(offEl)offEl.addEventListener("change",function(e){setOfficialOnly(e.target.checked);});
+var hEl=document.getElementById("td-healthy-only");if(hEl)hEl.addEventListener("change",function(e){st.healthyOnly=e.target.checked;render();});
 var rzEl=document.getElementById("td-rz-only");if(rzEl)rzEl.addEventListener("change",function(e){st.rzOnly=e.target.checked;render();});
 var edEl=document.getElementById("td-edge-only");if(edEl)edEl.addEventListener("change",function(e){st.edgeOnly=e.target.checked;render();});
 document.getElementById("td-res-body").addEventListener("click",function(e){
@@ -663,7 +631,7 @@ function toTdShareCard(p, customOdds){
     subText: p.team_nick + " " + (p.home ? "vs" : "at") + " " + p.opp_nick + " · Leo " + Math.round(p.chance * 100) + "%" + rzTxt,
     status: "pre",
     label: "",
-    badgeLabel: p.official_call ? "Official Call" : (Math.round(p.chance * 100) + "% Leo"),
+    badgeLabel: Math.round(p.chance * 100) + "% Leo",
     statShort: "",
     meterStat: "",
     meterRight: "",
@@ -677,7 +645,7 @@ window.__leoShareNflTdWorkbench = function(singlePlayer){
   var list = singlePlayer ? [singlePlayer] : ((body && body._shown) || []).slice(0, 5);
   if (!list.length) return;
   var tags = [];
-  if (st.offOnly) tags.push("Official TD Calls");
+  if (st.healthyOnly) tags.push("Healthy");
   if (st.rzOnly) tags.push("High Red-Zone");
   if (st.edgeOnly) tags.push("Leo Above Market");
   if (st.pos) tags.push(st.pos);
@@ -694,7 +662,7 @@ window.__leoShareNflTdWorkbench = function(singlePlayer){
     eyebrow: "LEO NFL ANYTIME TOUCHDOWNS · WEEK ${wkNum}",
     headline: headline,
     recordShort: "",
-    recordLine: "Zero sportsbook inputs · leo-nfltd-v3 projections",
+    recordLine: "Zero sportsbook inputs · Leo touchdown model",
     summary: null,
     calls: list.map(function(p){ return toTdShareCard(p, singlePlayer ? customOdds : null); }),
     boardUrl: "/nfl/anytime-touchdowns/"
@@ -773,20 +741,84 @@ const LOGO = t => `<img class="td-logo" src="/img/nfl/${encodeURIComponent(t)}.p
 const BAR = p => `<span class="td-bar"><span style="width:${Math.round(Math.min(1, p) * 100)}%"></span></span>`;
 // Lynold, 2026-11-27: "you have good content here but i do think people are reading it because the appearnace".
 // The page opens with a visual leaderboard instead of a paragraph, the free card box right under it, and bars for chances.
-function leaderboard(best, W) {
-  const rows = best.map((p, i) => { const st = p.td_stats || {};
+const playerSlug = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function playerLinkHtml(name) {
+  const sl = playerSlug(name);
+  if (sl && fs.existsSync(path.join(ROOT, "nfl", "players", sl, "index.html"))) {
+    return `<a href="/nfl/players/${esc(sl)}/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">${esc(name)}</a>`;
+  }
+  return esc(name);
+}
+const isHealthyTd = p => !p.sidelined && !/^(out|doubtful|questionable|ir|injured|inactive|suspended|pup)/i.test(String(p.injury_status || ""));
+const hasRzConfirm = p => {
+  const st = p.td_stats || {};
+  if (st.rz_pg == null && st.i10_pg == null) return true;
+  return Number(st.rz_pg || 0) >= 1.0 || Number(st.i10_pg || 0) >= 0.4;
+};
+function tdScoutHook(p) {
+  const st = p.td_stats || {};
+  const bits = [];
+  if (st.rz_pg != null && Number(st.rz_pg) >= 0.8) {
+    bits.push(`${Number(st.rz_pg).toFixed(1)} red-zone touches/g` + (st.i10_pg != null && Number(st.i10_pg) >= 0.3 ? ` (${Number(st.i10_pg).toFixed(1)} inside the 10)` : ""));
+  }
+  const l5 = Array.isArray(st.last5) ? st.last5 : [];
+  if (l5.length >= 3) {
+    const scoredN = l5.filter(x => x.td > 0).length;
+    bits.push(`scored in ${scoredN} of last ${l5.length}`);
+  } else if (st.games) {
+    bits.push(`${st.tds} TD in ${st.games} games`);
+  }
+  if (st.opp_allowed_pg != null && Number(st.opp_allowed_pg) >= 0.7) {
+    bits.push(`opponent allows ${Number(st.opp_allowed_pg).toFixed(2)} ${p.position || ""} TDs/g`);
+  }
+  return bits.join(" · ");
+}
+function selectTopScorers(all, n = 6) {
+  const sorted = all.slice().sort((a, b) => (b.projection - a.projection) || String(a.player || "").localeCompare(String(b.player || "")));
+  const healthyRz = sorted.filter(p => isHealthyTd(p) && hasRzConfirm(p));
+  const pool = healthyRz.length >= n ? healthyRz : sorted.filter(isHealthyTd);
+  return (pool.length ? pool : sorted).slice(0, n);
+}
+function leaderboard(all, W) {
+  const best = selectTopScorers(all, 6);
+  const rows = best.map((p, i) => {
+    const hook = tdScoutHook(p);
     return `<li class="ldr-row">
 <span class="ldr-rank">${i + 1}</span>${LOGO(p.team)}
-<span class="ldr-who"><span class="ldr-name">${esc(p.player)}${p.official_call ? ' <span class="td-off-badge dk">Official Call</span>' : ""}</span><span class="ldr-meta">${esc(p.position || "")} · ${esc(TEAMS.nick(p.team))} ${esc(matchup(p))}${st.games ? ` · ${st.tds} TD in ${st.games} games` : ""}</span></span>
+<span class="ldr-who"><span class="ldr-name">${playerLinkHtml(p.player)}</span><span class="ldr-meta">${esc(p.position || "")} · ${esc(TEAMS.nick(p.team))} ${esc(matchup(p))}${p.market != null ? ` · Market ${esc(fmtPrice(p.market))}` : ""}</span>${hook ? `<span class="ldr-meta" style="color:#E8CF86;margin-top:2px">${esc(hook)}</span>` : ""}</span>
 <span class="ldr-num"><span class="ldr-pct">${pct(p.projection)}</span><span class="ldr-odds">${esc(p.leo_odds)}</span></span>
 <span class="ldr-bar"><span style="width:${Math.round(p.projection * 100)}%"></span></span>
-</li>`; }).join("\n");
+</li>`;
+  }).join("\n");
   return `<section class="ldr" id="leaders">
-<p class="ldr-eye">Week ${W.week} · Most likely to score</p>
+<p class="ldr-eye">Week ${W.week} · Leo's Top Healthy Touchdown Scorers (Red-Zone Confirmed · Projections Only)</p>
 <ol class="ldr-list">
 ${rows}
 </ol>
-<p class="ldr-foot"><a href="#research">Research workbench &amp; EV calc</a> · <a href="#top20">See the top 20</a> · <a href="#how">How Leo works this out</a></p>
+<p class="ldr-foot"><a href="#sleepers">Longshot sleepers (+200+)</a> · <a href="#research">Research workbench &amp; EV calc</a> · <a href="#top20">Top 20</a> · <a href="#how">How Leo works this out</a></p>
+</section>`;
+}
+function longshotSleepersSection(all, W) {
+  const hasMarket = all.some(p => p.market != null);
+  const sleepers = all
+    .filter(p => isHealthyTd(p) && hasRzConfirm(p) && (hasMarket ? (p.market != null && p.market >= 200 && p.projection >= 0.22) : (p.projection >= 0.22 && p.projection <= 0.38)))
+    .sort((a, b) => b.projection - a.projection)
+    .slice(0, 6);
+  if (!sleepers.length) return "";
+  const cards = sleepers.map(p => {
+    const hook = tdScoutHook(p) || `Projected ${pct(p.projection)} to find the end zone.`;
+    return `<article style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid #C9A84C;border-radius:12px;padding:12px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">${LOGO(p.team)}<div><div style="font-weight:800;font-size:.96rem">${playerLinkHtml(p.player)} <span class="dim" style="font-weight:600;font-size:.8rem">${esc(p.position || "")}</span></div><div class="dim small">${esc(TEAMS.nick(p.team))} ${esc(matchup(p))}</div></div></div>
+        <div style="text-align:right;white-space:nowrap"><div style="font-weight:900;font-size:1.05rem;color:#8A6816">${pct(p.projection)}</div><div class="dim small">${p.market != null ? `Market ${esc(fmtPrice(p.market))}` : `Fair ${esc(p.leo_odds)}`}</div></div>
+      </div>
+      <p style="margin:8px 0 0;font-size:.82rem;color:var(--text-dim);line-height:1.45">${esc(hook)}</p>
+    </article>`;
+  }).join("\n");
+  return `<section id="sleepers" style="margin:18px 0 22px">
+<h2 style="margin:0 0 4px">Week ${W.week} Longshot Touchdown Sleepers${hasMarket ? " (+200 or higher)" : ""}</h2>
+<p class="dim small" style="margin:0 0 12px">Healthy players with real red-zone volume who sit outside the heavy favorites. Information only, not graded calls.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">${cards}</div>
 </section>`;
 }
 // Lynold, 2026-11-27, liking Covers' weekly anytime touchdown article: a "likeliest scorer in every game" table up
@@ -839,7 +871,7 @@ function everyGameTable(games) {
 <tbody>
 ${rows}
 </tbody></table></div>
-<p class="dim small">Information, not graded picks. Leo's graded touchdown picks are his top 3 of each game day.</p>
+<p class="dim small">Projections only, not part of Leo's official graded record.</p>
 </section>`;
 }
 const CARD_LINE = `<p class="td-next"><a class="td-cta" href="#free-card">Get the final game-day numbers free by email &rarr;</a></p>`;
@@ -853,7 +885,7 @@ function page(W, { hub, prev, next, current }) {
   const upcoming = W.games.filter(g => Date.parse(g.ko) > NOW), played = W.games.filter(g => !(Date.parse(g.ko) > NOW)).reverse();
   const focus = upcoming.length ? upcoming : W.games;
   const all = focus.flatMap(g => g.players.map(p => ({ ...p, g })));
-  const best = all.slice().sort((a, b) => b.projection - a.projection).slice(0, 5);
+  const best = selectTopScorers(all, 6);
   const upDates = new Set(upcoming.map(g => g.date));
   const days = dayTop3(W).sort((a, b) => (upDates.has(b.date) - upDates.has(a.date)) || (upDates.has(a.date) ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
   const early = W.games.some(g => g.source === "early");
@@ -871,74 +903,61 @@ function page(W, { hub, prev, next, current }) {
     if (d.mode === "official") {
       return SEO.analysisBox({
         id: `top-${d.date}`,
-        eyebrow: `Leo's Official TD Calls · ${dayStr}`,
+        eyebrow: `Leo's Top Touchdown Projections · ${dayStr}`,
         headline: d.top.map(p => lastNm(p.player)).join(", "),
-        sub: `${TD_CALLS.summaryFor(d.date)} · 1u flat at captured market odds.${dayLine(d)}`,
+        sub: `Historical touchdown projections for ${dayStr}.${dayLine(d)}`,
         chips: d.top.map(p => {
           const edgePts = p.edge != null ? Math.round(p.edge * 100) : (p.market_p != null ? Math.round((p.projection - p.market_p) * 100) : null);
-          const pay50 = p.market != null ? (50 * (1 + TD_CALLS.payout(p.market))).toFixed(2) : null;
           return {
             label: `${p.player} (${TEAMS.nick(p.team)})`,
             value: p.market != null ? `${fmtPrice(p.market)} · Leo ${pct(p.projection)}` : `${pct(p.projection)} · ${p.leo_odds}`,
             on: true,
-            note: [edgePts != null ? `${edgePts > 0 ? "+" : ""}${edgePts} pts vs market` : null, pay50 ? `$50 pays $${pay50}` : null, p.result === "void" ? "did not play, void" : null, p.units != null && /^[WL]$/.test(p.result || "") ? `${p.units >= 0 ? "+" : ""}${p.units.toFixed(2)}u` : null].filter(Boolean).join(" · "),
+            note: [edgePts != null ? `${edgePts > 0 ? "+" : ""}${edgePts} pts vs market` : null, p.result === "void" ? "did not play, void" : null].filter(Boolean).join(" · "),
             result: /^[WL]$/.test(p.result || "") ? p.result : null
           };
         }),
         foot: publicFoot()
       });
     }
-    if (d.mode === "official_none") {
-      return SEO.analysisBox({
-        id: `top-${d.date}`,
-        eyebrow: `Leo's Official TD Calls · ${dayStr}`,
-        headline: "No Official TD Call today",
-        sub: `No player cleared every Official Call filter today (${TD_CALLS.summaryFor(d.date)}). Leo skips marginal spots rather than forcing action.`,
-        chips: [],
-        foot: publicFoot()
-      });
-    }
-    if (d.mode === "early_preview") {
-      return SEO.analysisBox({
-        id: `top-${d.date}`,
-        eyebrow: `Official TD Calls Preview · ${dayStr}`,
-        headline: d.top.map(p => lastNm(p.player)).join(", "),
-        sub: `Early preview before sportsbook odds post. Official TD Calls lock on game day (${TD_CALLS.summaryFor(d.date)}).`,
-        chips: d.top.map(p => ({ label: `${p.player} (${TEAMS.nick(p.team)})`, value: `${pct(p.projection)} · ${p.leo_odds}`, on: false, note: "Waiting on game-day market odds" })),
-        foot: publicFoot()
-      });
-    }
     return SEO.analysisBox({
       id: `top-${d.date}`,
-      eyebrow: `Leo's top 3 · ${dayStr}`,
+      eyebrow: `Leo's Top 3 Touchdown Projections · ${dayStr}`,
       headline: d.top.map(p => lastNm(p.player)).join(", "),
-      sub: "The three players Leo gave the best chance to score. Official TD Calls are tracked publicly starting Nov 30 (Leo's top 3 per game day from Dec 3).",
-      chips: d.top.map(p => ({ label: `${p.player} (${TEAMS.nick(p.team)})`, value: `${pct(p.projection)} · ${p.leo_odds}`, on: true,
-        note: [p.market != null ? `market ${fmtPrice(p.market)}` : "market price on game day", p.official_call ? "Official Call criteria met" : null].filter(Boolean).join(" · "),
-        result: /^[WL]$/.test(p.result || "") ? p.result : null })),
+      sub: "Three healthy players with the strongest combination of Leo touchdown probability and red-zone usage. Projections only, not part of Leo's official graded record.",
+      chips: d.top.map(p => {
+        const hook = tdScoutHook(p);
+        return {
+          label: `${p.player} (${TEAMS.nick(p.team)})`,
+          value: p.market != null ? `${pct(p.projection)} · Market ${fmtPrice(p.market)}` : `${pct(p.projection)} · ${p.leo_odds}`,
+          on: true,
+          note: hook || (p.market != null ? `Fair ${p.leo_odds}` : "Market posts on game day"),
+          result: /^[WL]$/.test(p.result || "") ? p.result : null
+        };
+      }),
       foot: publicFoot()
     });
   }).join("\n");
   const faq = [
     { q: `Who is most likely to score a touchdown in Week ${W.week}?`, a: `In Leo's read, ${best.slice(0, 3).map(p => `${p.player} (${pct(p.projection)})`).join(", ")}.` },
-    { q: "What makes a player an Official TD Call?", a: `From Dec 8, Leo's Official TD Calls are up to 3 of his likeliest scorers of each game day with a 35%+ chance, +3 to +12 pts edge over market implied, and priced -180 to +350, frozen at the first kickoff and graded 1 unit at captured market odds. Dec 6 to Dec 7 used top 3 priced -180 to +350, Dec 3 to Dec 5 used top 3 at any price, and Nov 30 to Dec 2 used a red-zone price-gap rule (${TD_CALLS.RULE_SUMMARY_GAP}); prior grades stand.` },
+    { q: "How does Leo pick the top scorers and longshot sleepers?", a: "Leo filters out players listed Out, Doubtful, or Questionable and requires real red-zone or inside-the-10 usage (at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game), then ranks by touchdown probability. Longshot sleepers apply the same health and red-zone filter to players priced +200 or higher. Anytime touchdown projections are information only and are not part of Leo's official graded record." },
     { q: "What are Leo's odds?", a: "Leo's chance turned into a fair American price with no bookmaker margin. A 60% chance is -150; a 25% chance is +300. When the market's price is longer than Leo's odds, Leo rates the player above the market." },
-    { q: "How does Leo work out a touchdown chance?", a: "From each player's recency-weighted carries and targets, inside-the-10 red-zone usage, his touchdown rate this season and last, his team's scoring and game script, the opponent's points allowed, home field and his place on the depth chart. Players listed out or doubtful are left out." },
+    { q: "How does Leo work out a touchdown chance?", a: "From each player's recency-weighted carries and targets, inside-the-10 red-zone usage, his touchdown rate this season and last, his team's scoring and game script, the opponent's points allowed, home field and his place on the depth chart. Players listed out, doubtful, or questionable are excluded from featured boards." },
     { q: "When does this page update?", a: "It goes up days before the games from Leo's early read and updates on game day with the final read and the market prices. After the games, each player shows whether he scored." }
   ];
-  const jump = SEO.jumpBar([["top-" + firstDate, "Official TD Calls"], ["research", "Research & EV Calc"], ["every-game", "Every game"], ["top20", "Top 20"], ["market", "Leo and the market"], ...upcoming.map(g => [g.m.slug || g.m.game_id, `${TEAMS.nick(g.m.away)} vs ${TEAMS.nick(g.m.home)}`]), played.length ? ["played", "Already played"] : null, ["faq", "FAQ"]]);
+  const jump = SEO.jumpBar([["leaders", "Top Scorers"], ["sleepers", "Longshot Sleepers"], ["research", "Research & EV Calc"], ["every-game", "Every game"], ["top20", "Top 20"], ["market", "Leo and the market"], ...upcoming.map(g => [g.m.slug || g.m.game_id, `${TEAMS.nick(g.m.away)} vs ${TEAMS.nick(g.m.home)}`]), played.length ? ["played", "Already played"] : null, ["faq", "FAQ"]]);
   const finishedBanner = (hub && !upcoming.length)
     ? `<div style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">Week ${W.week} is complete.</b> Week ${W.week + 1} anytime touchdown board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">Week ${W.week + 1} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>`
     : "";
   const body = `
 <p class="eyebrow"><a href="/nfl/">NFL</a> · Anytime touchdowns</p>
 <h1>NFL anytime touchdown predictions, Week ${W.week}</h1>
-<p class="td-dek">Leo's chance that each player scores, set before kickoff and graded after.${early ? " Early read, final numbers on game day." : ""}</p>
+<p class="td-dek">Leo's anytime touchdown probabilities, red-zone usage, and longshot sleepers for Week ${W.week}. Projections only, not part of Leo's official graded record.${early ? " Early read, final numbers on game day." : ""}</p>
 <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${finishedBanner}
-${leaderboard(best, W)}
+${leaderboard(all, W)}
 <div id="signup"><div id="free-card">${SIGNUP.box("td")}</div></div>
 ${jump}
+${longshotSleepersSection(all, W)}
 ${top3Box}
 ${laterLine}
 ${researchExplorer(all, focus)}
@@ -1025,7 +1044,7 @@ ${CARD_LINE}
         subText: (c.team + (c.matchup ? " " + c.matchup : "")) + (chTxt ? " · " + chTxt : ""),
         status: lv ? lv.status : "pre",
         label: lv && lv.status !== "pre" ? lv.label : "",
-        badgeLabel: lv && lv.status !== "pre" ? lv.label : "Official Call",
+        badgeLabel: lv && lv.status !== "pre" ? lv.label : "Top Projection",
         statShort: lv && lv.status === "scored" ? "TD" : "",
         meterStat: lv && lv.status !== "pre" ? lv.label : "Upcoming",
         meterRight: lv && lv.clock ? lv.clock : "",
@@ -1036,9 +1055,9 @@ ${CARD_LINE}
     LeoCardShare.openPropBoard({
       sport: "nfl", boardKind: "td", date: target.date,
       whenLabel: "Week " + weekNum,
-      eyebrow: "OFFICIAL NFL ANYTIME TD CALLS · WEEK " + weekNum,
-      headline: "Top " + target.calls.length + " Anytime TD Calls",
-      recordShort: "", recordLine: "Leo's top 3 TD chances (-180 or better) · Frozen at kickoff",
+      eyebrow: "LEO NFL ANYTIME TD PROJECTIONS · WEEK " + weekNum,
+      headline: "Top " + target.calls.length + " Anytime TD Projections",
+      recordShort: "", recordLine: "Healthy, red-zone confirmed touchdown projections · Information only",
       summary: sumByDate[target.date] || null, calls: cards, boardUrl: "/nfl/anytime-touchdowns/"
     });
   };
