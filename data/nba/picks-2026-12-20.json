@@ -1,9 +1,8 @@
 {
  "date": "2026-12-20",
- "early": true,
- "generated_at": "2026-12-20T08:42:53.968Z",
+ "generated_at": "2026-12-20T11:03:56.967Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-20T08:42:43Z",
+ "injuries_as_of": "2026-12-20T11:03:48Z",
  "data_through": "2026-12-19",
  "games_rated": 415,
  "lean_edge_pts": 4,
@@ -28,7 +27,7 @@
     "home_spread": -3.5,
     "home_ml": -148,
     "away_ml": 125,
-    "total": 223.5,
+    "total": 224.5,
     "home_spread_odds": -103,
     "away_spread_odds": -118,
     "p_home": 0.5731497418244406,
@@ -386,11 +385,11 @@
     "cover_prob": 0.53,
     "cover_side": "away",
     "spread_diff": 1,
-    "over_prob": 0.532,
-    "under_prob": 0.468,
+    "over_prob": 0.511,
+    "under_prob": 0.489,
     "market_p_home": 0.573,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": -5.2,
      "away": -4.4,
@@ -485,7 +484,8 @@
      },
      "ensemble": {
       "home_margin": 3.4,
-      "p_home": 0.598
+      "p_home": 0.598,
+      "pick": null
      },
      "scoring": {
       "home_margin": 1.6,
@@ -548,11 +548,9 @@
      "level": "Low",
      "reason": "Anthony Davis questionable"
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/wizards-vs-nets-prediction-odds-2026-12-20/"
   },
   {
@@ -929,8 +927,8 @@
     "over_prob": 0.554,
     "under_prob": 0.446,
     "market_p_home": 0.294,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": 2.4,
      "away": 3.9,
@@ -1045,7 +1043,15 @@
      },
      "ensemble": {
       "home_margin": -10.5,
-      "p_home": 0.223
+      "p_home": 0.223,
+      "pick": {
+       "side": "away",
+       "team": "HOU",
+       "p": 0.777,
+       "price": -277,
+       "ok": false,
+       "why": "priced -277, steeper than -230"
+      }
      },
      "scoring": {
       "home_margin": -11,
@@ -1109,10 +1115,17 @@
      "reason": "Jakob Poeltl questionable"
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "HOU",
+     "p": 0.775,
+     "price": -277,
+     "ok": false,
+     "why": "priced -277, steeper than -230",
+     "edge": 0.0403,
+     "v4": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/rockets-vs-raptors-prediction-odds-2026-12-20/"
   },
   {
@@ -1133,12 +1146,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -4.5,
-    "home_ml": -184,
-    "away_ml": 154,
-    "total": 222.5,
+    "home_ml": -178,
+    "away_ml": 149,
+    "total": 221.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
-    "p_home": 0.6220187393526406,
+    "p_home": 0.6145420260114804,
     "open_market": {
      "home_spread": -4.5,
      "home_ml": -179,
@@ -1486,11 +1499,11 @@
     "cover_prob": 0.562,
     "cover_side": "home",
     "spread_diff": 2.2,
-    "over_prob": 0.511,
-    "under_prob": 0.489,
-    "market_p_home": 0.622,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "over_prob": 0.532,
+    "under_prob": 0.468,
+    "market_p_home": 0.615,
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": 2.7,
      "away": -1.6,
@@ -1605,7 +1618,8 @@
      },
      "ensemble": {
       "home_margin": 3.6,
-      "p_home": 0.602
+      "p_home": 0.602,
+      "pick": null
      },
      "scoring": {
       "home_margin": 2.8,
@@ -1669,10 +1683,49 @@
      "reason": "Cameron Boozer doubtful"
     },
     "pick": {
-     "early": true
-    }
+     "side": "home",
+     "team": "MEM",
+     "p": 0.685,
+     "price": -178,
+     "ok": false,
+     "why": "key starter day to day (Cameron Boozer)",
+     "edge": 0.0447,
+     "v4": true,
+     "dtd_star": true
+    },
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "PHX",
+      "players": [
+       {
+        "name": "Dillon Brooks",
+        "status": "day-to-day",
+        "detail": "Left Knee Soreness",
+        "value": 7.8,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": true,
+       "side": "home",
+       "p": 0.686092607098537,
+       "price": -178
+      },
+      "after": {
+       "ok": false,
+       "side": "home",
+       "p": 0.7195,
+       "price": -178,
+       "p_team": 0.7195
+      },
+      "home_margin": 8.03,
+      "text": "Depends on Dillon Brooks (day-to-day, left knee). If he sits, Leo drops to 72% on the Grizzlies and this is no pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/suns-vs-grizzlies-prediction-odds-2026-12-20/"
   },
   {
@@ -1693,12 +1746,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -7.5,
-    "home_ml": -283,
-    "away_ml": 231,
-    "total": 239.5,
+    "home_ml": -282,
+    "away_ml": 230,
+    "total": 237.5,
     "home_spread_odds": -111,
     "away_spread_odds": -109,
-    "p_home": 0.7097891235328438,
+    "p_home": 0.7089745543196708,
     "open_market": {
      "home_spread": -8.5,
      "home_ml": -332,
@@ -2032,11 +2085,11 @@
     "cover_prob": 0.542,
     "cover_side": "away",
     "spread_diff": 1.5,
-    "over_prob": 0.383,
-    "under_prob": 0.617,
-    "market_p_home": 0.71,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "over_prob": 0.425,
+    "under_prob": 0.575,
+    "market_p_home": 0.709,
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": -0.2,
      "away": -3.5,
@@ -2110,7 +2163,15 @@
      },
      "ensemble": {
       "home_margin": 6.2,
-      "p_home": 0.675
+      "p_home": 0.675,
+      "pick": {
+       "side": "home",
+       "team": "CLE",
+       "p": 0.675,
+       "price": -282,
+       "ok": false,
+       "why": "priced -282, steeper than -230"
+      }
      },
      "scoring": {
       "home_margin": 4.2,
@@ -2174,10 +2235,17 @@
      "reason": "no key player questionable"
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "CLE",
+     "p": 0.669,
+     "price": -282,
+     "ok": false,
+     "why": "priced -282, steeper than -230",
+     "edge": -0.0692,
+     "v4": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/jazz-vs-cavaliers-prediction-odds-2026-12-20/"
   },
   {
@@ -2540,8 +2608,8 @@
     "over_prob": 0.468,
     "under_prob": 0.532,
     "market_p_home": 0.834,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": 1.3,
      "away": -8.4,
@@ -2636,7 +2704,15 @@
      },
      "ensemble": {
       "home_margin": 12.4,
-      "p_home": 0.814
+      "p_home": 0.814,
+      "pick": {
+       "side": "home",
+       "team": "MIA",
+       "p": 0.814,
+       "price": -660,
+       "ok": false,
+       "why": "priced -660, steeper than -230"
+      }
      },
      "scoring": {
       "home_margin": 14.9,
@@ -2700,10 +2776,17 @@
      "reason": "Andrew Wiggins questionable"
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "MIA",
+     "p": 0.857,
+     "price": -660,
+     "ok": false,
+     "why": "priced -660, steeper than -230",
+     "edge": -0.0114,
+     "v4": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/kings-vs-heat-prediction-odds-2026-12-20/"
   },
   {
@@ -2724,12 +2807,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 1.5,
-    "home_ml": 101,
-    "away_ml": -120,
-    "total": 224.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.47701647875108416,
+    "home_ml": -106,
+    "away_ml": -112,
+    "total": 225.5,
+    "home_spread_odds": -116,
+    "away_spread_odds": -104,
+    "p_home": 0.4934129632882487,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 106,
@@ -3091,11 +3174,11 @@
     "cover_prob": 0.51,
     "cover_side": "home",
     "spread_diff": 0.3,
-    "over_prob": 0.511,
-    "under_prob": 0.489,
-    "market_p_home": 0.477,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "over_prob": 0.489,
+    "under_prob": 0.511,
+    "market_p_home": 0.493,
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": 1.7,
      "away": 3.6,
@@ -3250,7 +3333,8 @@
      },
      "ensemble": {
       "home_margin": 1.1,
-      "p_home": 0.532
+      "p_home": 0.532,
+      "pick": null
      },
      "scoring": {
       "home_margin": 0.8,
@@ -3313,11 +3397,9 @@
      "level": "Medium",
      "reason": "Jaylin Williams questionable"
     },
-    "pick": {
-     "early": true
-    }
+    "pick": null
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/thunder-vs-hawks-prediction-odds-2026-12-20/"
   },
   {
@@ -3340,7 +3422,7 @@
     "home_spread": 10.5,
     "home_ml": 330,
     "away_ml": -422,
-    "total": 225.5,
+    "total": 226.5,
     "home_spread_odds": -117,
     "away_spread_odds": -104,
     "p_home": 0.2234015235812719,
@@ -3705,11 +3787,11 @@
     "cover_prob": 0.521,
     "cover_side": "home",
     "spread_diff": 0.7,
-    "over_prob": 0.637,
-    "under_prob": 0.363,
+    "over_prob": 0.617,
+    "under_prob": 0.383,
     "market_p_home": 0.223,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": -3.8,
      "away": 7.1,
@@ -3844,7 +3926,15 @@
      },
      "ensemble": {
       "home_margin": -8.9,
-      "p_home": 0.259
+      "p_home": 0.259,
+      "pick": {
+       "side": "away",
+       "team": "SA",
+       "p": 0.741,
+       "price": -422,
+       "ok": false,
+       "why": "priced -422, steeper than -230"
+      }
      },
      "scoring": {
       "home_margin": -9.9,
@@ -3908,10 +3998,17 @@
      "reason": "Trendon Watford questionable"
     },
     "pick": {
-     "early": true
+     "side": "away",
+     "team": "SA",
+     "p": 0.76,
+     "price": -422,
+     "ok": false,
+     "why": "priced -422, steeper than -230",
+     "edge": -0.0484,
+     "v4": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/spurs-vs-pelicans-prediction-odds-2026-12-20/"
   },
   {
@@ -3931,12 +4028,12 @@
    "venue": "TD Garden",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -6.5,
+    "home_spread": -7.5,
     "home_ml": -280,
     "away_ml": 229,
-    "total": 212.5,
-    "home_spread_odds": -116,
-    "away_spread_odds": -104,
+    "total": 213.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -118,
     "p_home": 0.7079618813403012,
     "open_market": {
      "home_spread": -6.5,
@@ -4286,17 +4383,17 @@
    },
    "leo": {
     "home_margin": 7.3,
-    "home_spread": -7,
+    "home_spread": -7.5,
     "p_home": 0.701,
     "p_away": 0.299,
-    "cover_prob": 0.523,
-    "cover_side": "home",
-    "spread_diff": 0.8,
-    "over_prob": 0.532,
-    "under_prob": 0.468,
+    "cover_prob": 0.506,
+    "cover_side": "away",
+    "spread_diff": 0.2,
+    "over_prob": 0.511,
+    "under_prob": 0.489,
     "market_p_home": 0.708,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": 3.7,
      "away": 3.7,
@@ -4370,7 +4467,7 @@
      "home": 1.8,
      "away": 20.2
     },
-    "edge_pts": 0.8,
+    "edge_pts": -0.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -4401,7 +4498,15 @@
      },
      "ensemble": {
       "home_margin": 8.6,
-      "p_home": 0.733
+      "p_home": 0.733,
+      "pick": {
+       "side": "home",
+       "team": "BOS",
+       "p": 0.733,
+       "price": -280,
+       "ok": false,
+       "why": "priced -280, steeper than -230"
+      }
      },
      "scoring": {
       "home_margin": 6.5,
@@ -4465,10 +4570,17 @@
      "reason": "Paul Reed questionable"
     },
     "pick": {
-     "early": true
+     "side": "home",
+     "team": "BOS",
+     "p": 0.701,
+     "price": -280,
+     "ok": false,
+     "why": "priced -280, steeper than -230",
+     "edge": -0.0358,
+     "v4": true
     }
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/pistons-vs-celtics-prediction-odds-2026-12-20/"
   },
   {
@@ -4489,12 +4601,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 5.5,
-    "home_ml": 179,
-    "away_ml": -215,
+    "home_ml": 170,
+    "away_ml": -204,
     "total": 232.5,
     "home_spread_odds": -109,
     "away_spread_odds": -111,
-    "p_home": 0.34431874077717656,
+    "p_home": 0.355638745905475,
     "open_market": {
      "home_spread": 5.5,
      "home_ml": 179,
@@ -4858,9 +4970,9 @@
     "spread_diff": 0.2,
     "over_prob": 0.404,
     "under_prob": 0.596,
-    "market_p_home": 0.344,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "market_p_home": 0.356,
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": -7.5,
      "away": -0.4,
@@ -4995,7 +5107,8 @@
      },
      "ensemble": {
       "home_margin": -4.2,
-      "p_home": 0.382
+      "p_home": 0.382,
+      "pick": null
      },
      "scoring": {
       "home_margin": -3.8,
@@ -5059,10 +5172,107 @@
      "reason": "Stephen Curry questionable"
     },
     "pick": {
-     "early": true
-    }
+     "side": "away",
+     "team": "GS",
+     "p": 0.648,
+     "price": -204,
+     "ok": false,
+     "why": "just under 65%",
+     "edge": -0.0231,
+     "v4": true,
+     "under": true
+    },
+    "depends": [
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "GS",
+      "players": [
+       {
+        "name": "Stephen Curry",
+        "status": "day-to-day",
+        "detail": "Right Elbow Injury Management",
+        "value": 17.6,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6493263087132248,
+       "price": -204
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6955,
+       "price": -204,
+       "p_team": 0.6955
+      },
+      "home_margin": -7.07,
+      "text": "Depends on Stephen Curry (day-to-day, right elbow injury management). If he plays, Leo moves to 70% on the Warriors at -204 and this is a Leo Pick."
+     },
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "GS",
+      "players": [
+       {
+        "name": "Gui Santos",
+        "status": "day-to-day",
+        "detail": "Right Pelvic Contusion",
+        "value": 4.8,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6493263087132248,
+       "price": -204
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6622,
+       "price": -204,
+       "p_team": 0.6622
+      },
+      "home_margin": -5.78,
+      "text": "Depends on Gui Santos (day-to-day, right pelvic contusion). If he plays, Leo moves to 66% on the Warriors at -204 and this is a Leo Pick."
+     },
+     {
+      "if": "plays",
+      "scope": "player",
+      "team": "GS",
+      "players": [
+       {
+        "name": "De'Anthony Melton",
+        "status": "day-to-day",
+        "detail": "Left Knee Injury Management",
+        "value": 3.8,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6493263087132248,
+       "price": -204
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6595,
+       "price": -204,
+       "p_team": 0.6595
+      },
+      "home_margin": -5.68,
+      "text": "Depends on De'Anthony Melton (day-to-day, left knee injury management). If he plays, Leo moves to 66% on the Warriors at -204 and this is a Leo Pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/warriors-vs-bucks-prediction-odds-2026-12-20/"
   },
   {
@@ -5082,13 +5292,13 @@
    "venue": "Intuit Dome",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 3.5,
-    "home_ml": 136,
-    "away_ml": -161,
+    "home_spread": 4.5,
+    "home_ml": 145,
+    "away_ml": -173,
     "total": 223.5,
-    "home_spread_odds": -107,
-    "away_spread_odds": -113,
-    "p_home": 0.40720169745381923,
+    "home_spread_odds": -117,
+    "away_spread_odds": -104,
+    "p_home": 0.3917629331993973,
     "open_market": {
      "home_spread": 3.5,
      "home_ml": 128,
@@ -5454,14 +5664,14 @@
     "home_spread": 5,
     "p_home": 0.354,
     "p_away": 0.646,
-    "cover_prob": 0.549,
+    "cover_prob": 0.52,
     "cover_side": "away",
-    "spread_diff": 1.7,
+    "spread_diff": 0.7,
     "over_prob": 0.468,
     "under_prob": 0.532,
-    "market_p_home": 0.407,
-    "model_at": "2026-12-20T08:42:53.968Z",
-    "lines_at": "2026-12-20T08:42:53.968Z",
+    "market_p_home": 0.392,
+    "model_at": "2026-12-20T11:03:56.967Z",
+    "lines_at": "2026-12-20T11:03:56.967Z",
     "rating": {
      "home": -5.3,
      "away": 0.6,
@@ -5585,7 +5795,7 @@
      "home": 15.5,
      "away": 18.2
     },
-    "edge_pts": -1.7,
+    "edge_pts": -0.7,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -5616,7 +5826,8 @@
      },
      "ensemble": {
       "home_margin": -2.2,
-      "p_home": 0.437
+      "p_home": 0.437,
+      "pick": null
      },
      "scoring": {
       "home_margin": -4.6,
@@ -5706,12 +5917,99 @@
      "reason": "Brandon Ingram questionable"
     },
     "pick": {
-     "early": true
-    }
+     "side": "away",
+     "team": "IND",
+     "p": 0.646,
+     "price": -173,
+     "ok": false,
+     "why": "just under 65%",
+     "edge": 0.0123,
+     "v4": true,
+     "under": true
+    },
+    "depends": [
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "LAC",
+      "players": [
+       {
+        "name": "Brandon Ingram",
+        "status": "day-to-day",
+        "detail": "Head Contusion",
+        "value": 5.2,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6466405653807348,
+       "price": -173
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6703,
+       "price": -173,
+       "p_team": 0.6703
+      },
+      "home_margin": -6.09,
+      "text": "Depends on Brandon Ingram (day-to-day, head contusion). If he sits, Leo moves to 67% on the Pacers at -173 and this is a Leo Pick."
+     },
+     {
+      "if": "sits",
+      "scope": "player",
+      "team": "LAC",
+      "players": [
+       {
+        "name": "Isaiah Jackson",
+        "status": "day-to-day",
+        "detail": "Head Contusion",
+        "value": 4.3,
+        "weight": 0.37
+       }
+      ],
+      "before": {
+       "ok": false,
+       "side": "away",
+       "p": 0.6466405653807348,
+       "price": -173
+      },
+      "after": {
+       "ok": true,
+       "side": "away",
+       "p": 0.6662,
+       "price": -173,
+       "p_team": 0.6662
+      },
+      "home_margin": -5.94,
+      "text": "Depends on Isaiah Jackson (day-to-day, head contusion). If he sits, Leo moves to 67% on the Pacers at -173 and this is a Leo Pick."
+     }
+    ]
    },
-   "early": true,
+   "public_at": "2026-12-20T11:03:56.967Z",
    "url": "/nba/pacers-vs-clippers-prediction-odds-2026-12-20/"
   }
  ],
- "rechecks": []
+ "rechecks": [
+  {
+   "game_id": "401910151",
+   "tip_utc": "2026-12-20T21:00:00.000Z",
+   "recheck_utc": "2026-12-20T20:20:00.000Z",
+   "player": "Dillon Brooks"
+  },
+  {
+   "game_id": "401910157",
+   "tip_utc": "2026-12-21T01:00:00.000Z",
+   "recheck_utc": "2026-12-21T00:20:00.000Z",
+   "player": "Stephen Curry"
+  },
+  {
+   "game_id": "401910158",
+   "tip_utc": "2026-12-21T03:00:00.000Z",
+   "recheck_utc": "2026-12-21T02:20:00.000Z",
+   "player": "Brandon Ingram"
+  }
+ ]
 }
