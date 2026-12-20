@@ -183,6 +183,22 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 12px}
+.dn-a{display:flex;flex-direction:column;gap:1px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:8px 11px;text-decoration:none;color:var(--text);min-width:0}
+.dn-a:hover{border-color:#C9A84C;text-decoration:none}
+.dn-a.next{text-align:right}
+.dn-a.off{background:transparent;border-color:transparent}
+.dn-a small{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6816}
+.dn-a b{font-size:.9rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.dn-a span{font-size:.76rem;color:var(--text-dim)}
+.dn-mid{align-self:center;text-align:center;font-size:.74rem;color:var(--text-dim);line-height:1.4;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:5px 8px}
+@media(max-width:520px){.dn-a b{font-size:.82rem}.dn-mid{font-size:.68rem}}
+.story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
+.story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
+.story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
+.story-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.story-sec h3{margin:0 0 4px;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#C9A84C}
+.story-sec p{margin:0;font-size:.92rem;line-height:1.5;color:#E8E2D6}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/#article","headline":"Heat vs Grizzlies Prediction, Spread and Odds, Dec 16, 2026","description":"Leo gives the Miami Heat a 52% chance to beat the Memphis Grizzlies. Leo's spread MEM +1, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/#event"},"dateModified":"2026-12-16T22:51:47.420Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/#event","name":"Miami Heat at Memphis Grizzlies","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/","homeTeam":{"@type":"SportsTeam","name":"Memphis Grizzlies"},"awayTeam":{"@type":"SportsTeam","name":"Miami Heat"},"competitor":[{"@type":"SportsTeam","name":"Miami Heat"},{"@type":"SportsTeam","name":"Memphis Grizzlies"}],"startDate":"2026-12-17T01:00:00Z","location":{"@type":"Place","name":"FedExForum"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"Miami Heat at Memphis Grizzlies","item":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/grizzlies-vs-heat/#faq","mainEntity":[{"@type":"Question","name":"Who won Heat vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"Grizzlies won 113-106 on Wednesday, December 16 (pregame Leo: Heat 52%)."}},{"@type":"Question","name":"What is the Heat vs Grizzlies spread?","acceptedAnswer":{"@type":"Answer","text":"Market line: Heat -1.5. Leo fair line: Heat -1."}},{"@type":"Question","name":"What is the Heat vs Grizzlies over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 228.5. Leo projects 233 (Heat 117, Grizzlies 116)."}},{"@type":"Question","name":"Who is out for Heat vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"Heat: none ruled out. Grizzlies: Cameron Boozer, GG Jackson, Ty Jerome, Karim Lopez, Richie Saunders."}},{"@type":"Question","name":"How have Heat and Grizzlies matched up?","acceptedAnswer":{"@type":"Answer","text":"Last season: Heat 2, Grizzlies 0."}},{"@type":"Question","name":"When is Heat vs Grizzlies?","acceptedAnswer":{"@type":"Answer","text":"Wednesday, December 16, 8:00 PM ET at FedExForum."}}]}]}</script>
 </head>
@@ -203,8 +219,9 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
   </section>
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Wednesday, December 16, 2026 &middot; 8:00 PM ET &middot; FedExForum</p>
+  <nav class="day-nav" aria-label="Other games this night"><a class="dn-a prev" href="/nba/jazz-vs-bulls-prediction-odds-2026-12-16/"><small>&larr; Previous game</small><b>Jazz at Bulls</b><span>8:00 PM</span></a><span class="dn-mid">Game 9 of 13<br><a href="/nba/scoreboard/?d=1216">All games</a></span><a class="dn-a next" href="/nba/knicks-vs-pelicans-prediction-odds-2026-12-16/"><small>Next game &rarr;</small><b>Knicks at Pelicans</b><span>8:00 PM</span></a></nav>
   <h1>Miami Heat vs Memphis Grizzlies: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 16, 5:51 PM ET &middot; 13 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 16, 5:51 PM ET &middot; 14 min read</p>
   
   
 
@@ -212,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Heat vs Grizzlies</p>
   <h2 class="lx-h">Final: Heat 106, Grizzlies 113</h2>
   <p class="lx-sub">Leo had the Heat at 52%: wrong winner.</p>
-  <div class="lx-ref headwind"><div><span class="lx-ref-tag">&#x1F993; REF FAVORS HOME TEAM (MEM)</span><strong>Eric Dalen (Crew Chief)</strong> &middot; Crew Home ATS 60.4% · Over 44.3% · 39.8 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Eric Dalen · Mark Lindsay · Pat O&#39;Connell</div></div><a href="/nba/referees/eric-dalen/">Crew splits &rarr;</a></div>
+  <div class="lx-ref headwind"><div><span class="lx-ref-tag">&#x1F993; REF FAVORS HOME TEAM (MEM)</span><strong>Eric Dalen (Crew Chief)</strong> &middot; Crew Home ATS 60.3% · Over 43.8% · 39.9 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Eric Dalen · Mark Lindsay · Pat O&#39;Connell</div></div><a href="/nba/referees/eric-dalen/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Heat 52%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Heat -1</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Heat -1.5</span><span class="lx-n">MIA -120 · MEM +101</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Leo&#39;s biggest factor: injuries. Cameron Boozer is out for the Grizzlies (right medial ankle sprain), pulling 16.6 PPG out of their rotation (16 games).</li><li>The Heat (17-8) average 119 points a game against a Grizzlies defense allowing 109, so Leo expects the Heat on the lower end of their scoring range around 114 points (5 below their season pace).</li><li>Leo expects the Heat to win by 1, compared to the market line at 1.5. Leo and the market line are closely aligned here, leaving minimal spread discrepancy.</li></ul>
@@ -274,6 +291,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <button type="submit">Send Free Card &rarr;</button>
     </form>
   </section>
+  
   <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Props vs Line</a><a href="#ml-vs-spread" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">ML vs Spread</a><a href="#step-ups" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Who Steps Up</a><a href="#referees" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referees</a><a href="#h2h-profile" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#scoring-breakdown" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Scoring Math</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Heat vs Grizzlies final score</h2><div class="card final">
@@ -297,25 +315,12 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Official calls:</b> From December 16, the 5 player props where Leo&rsquo;s projection differs most from the line are Official Calls. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA prop record.</p>
+      
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PTS</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
-      <h3 class="vl-title">Bobby Portis Over 6.5 PTS</h3>
-      <div class="vl-sub">Heat</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>8</b></div>
-        <div class="vl-num"><small>Line</small><b>6.5 (-122)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.5</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="bobbyportis|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 8 PTS against a 6.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">AST · STEP UP</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+        <span class="vl-mkt">AST</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Cedric Coward Under 4.5 AST</h3>
       <div class="vl-sub">Grizzlies</div>
@@ -325,7 +330,35 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="cedriccoward|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 3.5 vs 4.5 line.</p>
+      <p class="vl-note">A key teammate is out, but Leo still projects 3.5 AST on about 31 minutes, under the 4.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PRA</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title">Ryan Conwell Over 11.5 PRA</h3>
+      <div class="vl-sub">Heat</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>13.7</b></div>
+        <div class="vl-num"><small>Line</small><b>11.5 (-122)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+2.2</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="ryanconwell|pra" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 13.7 PRA on about 22 minutes against a 11.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">REB</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title">Jerami Grant Under 2.5 REB</h3>
+      <div class="vl-sub">Grizzlies</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>1.9</b></div>
+        <div class="vl-num"><small>Line</small><b>2.5 (-193)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-0.6</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="jeramigrant|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 1.9 REB on about 22 minutes against a 2.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA</span>
@@ -339,35 +372,21 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-2.4</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="giannisantetokounmpo|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 43.1 PRA against a 45.5 line.</p>
+      <p class="vl-note">Leo projects 43.1 PRA on about 32 minutes against a 45.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">REB</span>
+        <span class="vl-mkt">PTS</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
-      <h3 class="vl-title">Jerami Grant Under 2.5 REB</h3>
-      <div class="vl-sub">Grizzlies</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>1.9</b></div>
-        <div class="vl-num"><small>Line</small><b>2.5 (-193)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-0.6</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="jeramigrant|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 1.9 REB against a 2.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
-      <h3 class="vl-title">Ryan Conwell Over 11.5 PRA</h3>
+      <h3 class="vl-title">Bobby Portis Over 6.5 PTS</h3>
       <div class="vl-sub">Heat</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>13.7</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-122)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.2</b></div>
+        <div class="vl-num"><small>Leo</small><b>8</b></div>
+        <div class="vl-num"><small>Line</small><b>6.5 (-122)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.5</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="ryanconwell|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 13.7 PRA against a 11.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="bobbyportis|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 8 PTS on about 18 minutes against a 6.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -420,7 +439,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       
     </div><div class="km-box">
       <div class="km-subt">Grizzlies</div>
-      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Cameron Boozer</b> <span class="tag">OUT</span> <span class="dim">30.6 min, Right Medial Ankle Sprain</span></div><div class="su-out-h" style="margin-bottom:4px"><b>Ty Jerome</b> <span class="tag">OUT</span> <span class="dim">27.8 min, Right Hamstring Strain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">Combined step-up splits (3g without all 2 · 11g with all):</div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Cameron Boozer</b> <span class="tag">OUT</span> <span class="dim">30.6 min, Right Medial Ankle Sprain</span></div><div class="su-out-h" style="margin-bottom:4px"><b>Ty Jerome</b> <span class="tag">OUT</span> <span class="dim">27.8 min, Right Hamstring Strain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (3g without all 2 · 11g with all). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the leans. <b style="color:#a12a2a">Small sample: 3 games.</b></div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Cedric Coward</b></td>
           <td class="num">29 &rarr; <b>33.3</b></td>
           <td class="num">13.2 &rarr; <b>28.7</b></td>
@@ -468,18 +487,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
         <tbody><tr>
     <td><b>Eric Dalen</b> <span class="vl-mkt">CHIEF</span></td>
-    <td class="num">67</td>
-    <td class="num"><b>59.7%</b> <span class="dim">(40-27)</span></td>
-    <td class="num"><b>50.7%</b> <span class="dim">(34-33)</span></td>
-    <td class="num">40.8 <span class="dim">(+0.5)</span></td>
-    <td class="num">46.7 <span class="dim">(+0.1)</span></td>
+    <td class="num">68</td>
+    <td class="num"><b>58.8%</b> <span class="dim">(40-28)</span></td>
+    <td class="num"><b>50%</b> <span class="dim">(34-34)</span></td>
+    <td class="num">41 <span class="dim">(+0.6)</span></td>
+    <td class="num">46.9 <span class="dim">(+0.2)</span></td>
   </tr><tr>
     <td><b>Mark Lindsay</b></td>
-    <td class="num">71</td>
-    <td class="num"><b>62%</b> <span class="dim">(44-27)</span></td>
-    <td class="num"><b>45.1%</b> <span class="dim">(32-39)</span></td>
+    <td class="num">72</td>
+    <td class="num"><b>62.5%</b> <span class="dim">(45-27)</span></td>
+    <td class="num"><b>44.4%</b> <span class="dim">(32-40)</span></td>
     <td class="num">40.2 <span class="dim">(+0.1)</span></td>
-    <td class="num">47.5 <span class="dim">(+0.6)</span></td>
+    <td class="num">47.3 <span class="dim">(+0.4)</span></td>
   </tr><tr>
     <td><b>Pat O&#39;Connell</b> <span class="vl-badge">SMALL SAMPLE</span></td>
     <td class="num">47</td>
@@ -814,7 +833,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Bobby Portis","market":"pts","side":"over","line":6.5,"price":-122},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Cedric Coward","market":"ast","side":"under","line":4.5,"price":-154},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Giannis Antetokounmpo","market":"pra","side":"under","line":45.5,"price":-115},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Jerami Grant","market":"reb","side":"under","line":2.5,"price":-193},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Ryan Conwell","market":"pra","side":"over","line":11.5,"price":-122}];
+  const leanCalls = [{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Cedric Coward","market":"ast","side":"under","line":4.5,"price":-154},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Ryan Conwell","market":"pra","side":"over","line":11.5,"price":-122},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Jerami Grant","market":"reb","side":"under","line":2.5,"price":-193},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Giannis Antetokounmpo","market":"pra","side":"under","line":45.5,"price":-115},{"game_id":"401910125","tip_utc":"2026-12-17T01:00:00.000Z","player":"Bobby Portis","market":"pts","side":"over","line":6.5,"price":-122}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

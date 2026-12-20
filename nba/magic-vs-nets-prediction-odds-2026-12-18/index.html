@@ -183,6 +183,22 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 12px}
+.dn-a{display:flex;flex-direction:column;gap:1px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:8px 11px;text-decoration:none;color:var(--text);min-width:0}
+.dn-a:hover{border-color:#C9A84C;text-decoration:none}
+.dn-a.next{text-align:right}
+.dn-a.off{background:transparent;border-color:transparent}
+.dn-a small{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6816}
+.dn-a b{font-size:.9rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.dn-a span{font-size:.76rem;color:var(--text-dim)}
+.dn-mid{align-self:center;text-align:center;font-size:.74rem;color:var(--text-dim);line-height:1.4;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:5px 8px}
+@media(max-width:520px){.dn-a b{font-size:.82rem}.dn-mid{font-size:.68rem}}
+.story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
+.story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
+.story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
+.story-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.story-sec h3{margin:0 0 4px;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#C9A84C}
+.story-sec p{margin:0;font-size:.92rem;line-height:1.5;color:#E8E2D6}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://ndhorizon.com/nba/matchups/magic-vs-nets/#article","headline":"Magic vs Nets Prediction, Spread and Odds, Dec 18, 2026","description":"Leo gives the Orlando Magic a 50% chance to beat the Brooklyn Nets. Leo's spread BKN +0.5, injury report, form and key players.","url":"https://ndhorizon.com/nba/matchups/magic-vs-nets/","mainEntityOfPage":"https://ndhorizon.com/nba/matchups/magic-vs-nets/","author":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"},"about":{"@id":"https://ndhorizon.com/nba/matchups/magic-vs-nets/#event"},"dateModified":"2026-12-18T22:22:20.118Z"},{"@type":"SportsEvent","@id":"https://ndhorizon.com/nba/matchups/magic-vs-nets/#event","name":"Orlando Magic at Brooklyn Nets","sport":"Basketball","url":"https://ndhorizon.com/nba/matchups/magic-vs-nets/","homeTeam":{"@type":"SportsTeam","name":"Brooklyn Nets"},"awayTeam":{"@type":"SportsTeam","name":"Orlando Magic"},"competitor":[{"@type":"SportsTeam","name":"Orlando Magic"},{"@type":"SportsTeam","name":"Brooklyn Nets"}],"startDate":"2026-12-19T00:30:00Z","location":{"@type":"Place","name":"Barclays Center"},"eventStatus":"https://schema.org/EventCompleted"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Leo","item":"https://ndhorizon.com/"},{"@type":"ListItem","position":2,"name":"NBA","item":"https://ndhorizon.com/nba/scoreboard/"},{"@type":"ListItem","position":3,"name":"Orlando Magic at Brooklyn Nets","item":"https://ndhorizon.com/nba/matchups/magic-vs-nets/"}]},{"@type":"FAQPage","@id":"https://ndhorizon.com/nba/matchups/magic-vs-nets/#faq","mainEntity":[{"@type":"Question","name":"Who won Magic vs Nets?","acceptedAnswer":{"@type":"Answer","text":"Magic won 101-97 on Friday, December 18 (pregame Leo: Magic 50%)."}},{"@type":"Question","name":"What is the Magic vs Nets spread?","acceptedAnswer":{"@type":"Answer","text":"Market line: Magic -3.5. Leo fair line: Magic -0.5."}},{"@type":"Question","name":"What is the Magic vs Nets over/under?","acceptedAnswer":{"@type":"Answer","text":"Market total: 214.5. Leo projects 217 (Magic 109, Nets 108)."}},{"@type":"Question","name":"Who is out for Magic vs Nets?","acceptedAnswer":{"@type":"Answer","text":"Magic: Paolo Banchero, Wendell Carter Jr., Jonathan Isaac, Izaiyah Nelson, Noah Penda, Franz Wagner. Nets: Egor Demin, Joshua Jefferson, Chaney Johnson, Drake Powell, Ben Saraf, Nolan Traore."}},{"@type":"Question","name":"How have Magic and Nets matched up?","acceptedAnswer":{"@type":"Answer","text":"This season: Magic 1, Nets 0. Last season: Magic 3, Nets 0."}},{"@type":"Question","name":"When is Magic vs Nets?","acceptedAnswer":{"@type":"Answer","text":"Friday, December 18, 7:30 PM ET at Barclays Center."}}]}]}</script>
 </head>
@@ -203,8 +219,9 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
   </section>
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Friday, December 18, 2026 &middot; 7:30 PM ET &middot; Barclays Center</p>
+  <nav class="day-nav" aria-label="Other games this night"><a class="dn-a prev" href="/nba/jazz-vs-celtics-prediction-odds-2026-12-18/"><small>&larr; Previous game</small><b>Jazz at Celtics</b><span>7:30 PM</span></a><span class="dn-mid">Game 5 of 12<br><a href="/nba/scoreboard/?d=1218">All games</a></span><a class="dn-a next" href="/nba/cavaliers-vs-pistons-prediction-odds-2026-12-18/"><small>Next game &rarr;</small><b>Cavaliers at Pistons</b><span>7:30 PM</span></a></nav>
   <h1>Orlando Magic vs Brooklyn Nets: Prediction and Odds</h1>
-  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 18, 5:22 PM ET &middot; 14 min read</p>
+  <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 18, 5:22 PM ET &middot; 15 min read</p>
   
   <p class="moved">Leo&rsquo;s later read (6:51 PM ET) has the Nets at 51%. Leo is graded on the read it published (5:22 PM ET): the Magic at 50%.</p>
 
@@ -274,6 +291,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <button type="submit">Send Free Card &rarr;</button>
     </form>
   </section>
+  
   <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Props vs Line</a><a href="#ml-vs-spread" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">ML vs Spread</a><a href="#step-ups" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Who Steps Up</a><a href="#referees" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Referees</a><a href="#h2h-profile" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#numbers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo&#39;s numbers</a><a href="#scoring-breakdown" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Scoring Math</a><a href="#box" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Box score</a><a href="#models" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#form" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Form</a><a href="#players" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Players</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   <h2 id="final">Magic vs Nets final score</h2><div class="card final">
@@ -297,35 +315,25 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Official calls:</b> From December 16, the 5 player props where Leo&rsquo;s projection differs most from the line are Official Calls. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA prop record.</p>
+      <div class="vl-prev" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#F7F3EA;border:1px solid #DFD4BC;border-left:3px solid #C9A84C;border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:.82rem;color:#1A2535">
+    <div><span style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A6816;font-size:.72rem;margin-right:6px">Last night (Dec 17)</span><b>9-6</b> (+0.80u) &middot; Best Leans 7-2 (+3.10u)</div>
+    <div style="color:#4A5568">Since Dec 16: <b>92-63</b> (+6.55u) &middot; Best Leans <b>49-17</b> (+19.06u) &middot; <a href="/nba/tools/player-props/" style="color:#8A6816;font-weight:700;text-decoration:none">Full board &rarr;</a></div>
+  </div>
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-mkt">AST · STEP UP</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
-      <h3 class="vl-title">Desmond Bane Over 19.5 PTS</h3>
+      <h3 class="vl-title">Kevin Porter Jr. Over 3.5 AST</h3>
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>20.7</b></div>
-        <div class="vl-num"><small>Line</small><b>19.5 (-124)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.2</b></div>
+        <div class="vl-num"><small>Leo</small><b>5.1</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-121)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.6</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="desmondbane|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 20.7 vs 19.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PRA · STEP UP</span>
-        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
-      </div>
-      <h3 class="vl-title">Goga Bitadze Under 18.5 PRA</h3>
-      <div class="vl-sub">Magic</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>15.4</b></div>
-        <div class="vl-num"><small>Line</small><b>18.5 (-117)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-3.1</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="gogabitadze|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 15.4 vs 18.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="kevinporter|ast" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 5.1 AST on about 24 minutes against a 3.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS · STEP UP</span>
@@ -339,21 +347,21 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>+3.1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="juliusrandle|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 23.6 vs 20.5 line.</p>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 23.6 PTS on about 35 minutes against a 20.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">AST · STEP UP</span>
+        <span class="vl-mkt">PRA</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
-      <h3 class="vl-title">Kevin Porter Jr. Over 3.5 AST</h3>
+      <h3 class="vl-title">Goga Bitadze Under 18.5 PRA</h3>
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>5.1</b></div>
-        <div class="vl-num"><small>Line</small><b>3.5 (-121)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.6</b></div>
+        <div class="vl-num"><small>Leo</small><b>15.4</b></div>
+        <div class="vl-num"><small>Line</small><b>18.5 (-117)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-3.1</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="kevinporter|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 5.1 vs 3.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="gogabitadze|pra" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out, but Leo still projects 15.4 PRA on about 23 minutes, under the 18.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS · STEP UP</span>
@@ -367,7 +375,21 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>+2.6</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="noahclowney|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 10.1 vs 7.5 line.</p>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 10.1 PTS on about 26 minutes against a 7.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">OFFICIAL CALL · GRADED</span>
+      </div>
+      <h3 class="vl-title">Desmond Bane Over 19.5 PTS</h3>
+      <div class="vl-sub">Magic</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>20.7</b></div>
+        <div class="vl-num"><small>Line</small><b>19.5 (-124)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.2</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="desmondbane|pts" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 20.7 PTS on about 34 minutes against a 19.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -416,7 +438,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players with an official NBA <b>Out</b> status appear in step-up splits (Questionable and Doubtful players are labeled separately and excluded). For each starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
       <div class="two"><div class="km-box">
       <div class="km-subt">Magic</div>
-      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Franz Wagner</b> <span class="tag">OUT</span> <span class="dim">33.9 min, Left Ankle Sprain</span></div><div class="su-out-h" style="margin-bottom:4px"><b>Paolo Banchero</b> <span class="tag">OUT</span> <span class="dim">33.5 min, Right High Ankle Sprain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">Combined step-up splits (2g without all 2 · 2g with all):</div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Franz Wagner</b> <span class="tag">OUT</span> <span class="dim">33.9 min, Left Ankle Sprain</span></div><div class="su-out-h" style="margin-bottom:4px"><b>Paolo Banchero</b> <span class="tag">OUT</span> <span class="dim">33.5 min, Right High Ankle Sprain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (2g without all 2 · 2g with all). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the leans. <b style="color:#a12a2a">Small sample: 2 games.</b></div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Goga Bitadze</b></td>
           <td class="num">12 &rarr; <b>30</b></td>
           <td class="num">5 &rarr; <b>12.5</b></td>
@@ -449,7 +471,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div><div class="km-box">
       <div class="km-subt">Nets</div>
       <div class="su-out">
-          <div class="su-out-h"><b>Nolan Traore</b> <span class="tag">OUT</span> <span class="dim">24.2 min, Right Hamstring Strain &middot; 12g without, 14g with</span></div>
+          <div class="su-out-h"><b>Nolan Traore</b> <span class="tag">OUT</span> <span class="dim">24.2 min, Right Hamstring Strain &middot; 12g without, 14g with &middot; past averages, not Leo&rsquo;s projection</span></div>
           <div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Noah Clowney</b></td>
           <td class="num">21.3 &rarr; <b>25.7</b></td>
@@ -773,7 +795,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="an-body">
       <p class="an-purpose"><b>Why this section matters:</b> Offensive and Defensive Ratings drive side and spread value, Pace shapes the Over/Under, and 3PT shooting, rebounding, and turnovers expose upset risk and player prop lanes (PTS, REB, AST).</p>
-      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill fav">Magic +6.7 NetRtg</span></div><p>Magic offense (110.6, 20th) faces Nets defense (115.7, 28th). Nets offense (109.6, 23rd) faces Magic defense (110.0, 11th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 99.8 poss/g</span></div><p>Mid-tempo game: Magic play at 98.9 vs Nets at 100.6. Combined scoring pace: 219.8 PPG vs 214.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill fav">Magic +2.6 REB</span></div><p>3PT%: Magic 36.7% vs Nets 36.8%. Rebounds: Magic 44.2 vs Nets 41.6/g (Magic glass edge). Turnovers: Magic 15.2 vs Nets 16.4/g (Magic cleaner).</p></div></div>
+      <div class="an-lenses"><div class="an-lens"><div class="an-lt"><b>Offense vs Defense Efficiency</b><span class="case-pill fav">Magic +6.7 NetRtg</span></div><p>Magic offense (110.6, 20th) faces Nets defense (115.7, 28th). Nets offense (109.6, 23rd) faces Magic defense (110.0, 11th).</p></div><div class="an-lens"><div class="an-lt"><b>Pace &amp; Scoring Tempo (Total)</b><span class="case-pill even">Avg 99.8 poss/g</span></div><p>Mid-tempo game: Magic play at 98.9 vs Nets at 100.6. Combined scoring pace: 219.8 PPG vs 214.5 market total.</p></div><div class="an-lens"><div class="an-lt"><b>Shooting, Glass &amp; Turnovers (Props)</b><span class="case-pill fav">Magic +3.0 REB</span></div><p>3PT%: Magic 36.3% vs Nets 36.8%. Rebounds: Magic 44.6 vs Nets 41.6/g (Magic glass edge). Turnovers: Magic 15.1 vs Nets 16.4/g (Magic cleaner).</p></div></div>
       <div class="card tbl" style="box-shadow:none"><table class="cmp">
         <thead><tr><th>Magic</th><th>Through Dec 18</th><th>Nets</th></tr></thead><tbody>
         <tr><td><b>14-12</b></td><th>Record</th><td><b>9-18</b></td></tr>
@@ -787,13 +809,13 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <tr><td class="lead">110.0</td><th>Defensive rating<span>lower = better · 11th / 28th</span></th><td class="">115.7</td></tr>
         <tr><td>98.9</td><th>Pace<span>possessions per 48 min</span></th><td>100.6</td></tr>
         
-        <tr><td class="lead">45.7%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">45.2%</td></tr>
-        <tr><td class="">36.7%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">36.8%</td></tr>
-        <tr><td class="">14.3</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">15.1</td></tr>
-        <tr><td class="">78.2%</td><th>Free throw %<span>late-game closing</span></th><td class="lead">78.3%</td></tr>
-        <tr><td class="lead">44.2</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">41.6</td></tr>
-        <tr><td class="lead">26.4</td><th>Assists / g<span>ball movement & AST props</span></th><td class="">24.9</td></tr>
-        <tr><td class="lead">15.2</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">16.4</td></tr>
+        <tr><td class="lead">45.4%</td><th>Field goal %<span>overall shot efficiency</span></th><td class="">45.2%</td></tr>
+        <tr><td class="">36.3%</td><th>Three point %<span>perimeter variance</span></th><td class="lead">36.8%</td></tr>
+        <tr><td class="">14.2</td><th>Threes made / g<span>3PT volume</span></th><td class="lead">15.1</td></tr>
+        <tr><td class="">78.1%</td><th>Free throw %<span>late-game closing</span></th><td class="lead">78.3%</td></tr>
+        <tr><td class="lead">44.6</td><th>Rebounds / g<span>second-chance & REB props</span></th><td class="">41.6</td></tr>
+        <tr><td class="lead">26.3</td><th>Assists / g<span>ball movement & AST props</span></th><td class="">24.9</td></tr>
+        <tr><td class="lead">15.1</td><th>Turnovers / g<span>lower = fewer free possessions</span></th><td class="">16.4</td></tr>
         <tr><td>-0.2 <span class="dim">(18th)</span></td><th>Leo rating<span>overall net strength</span></th><td>-4.7 <span class="dim">(28th)</span></td></tr>
       </tbody></table></div>
       <div class="an-verdict"><b>Decision Takeaway:</b> Season efficiency backs the Magic (+4.5 Leo net edge), supporting their win chance on both ends of the floor. The Magic offense (20th) faces the Nets defense (28th). <a href="/nba/tools/player-props/" style="color:#E8CF86;font-weight:800;margin-left:6px">NBA Player Props &rarr;</a> &middot; <a href="/nba/stats/" style="color:#E8CF86;font-weight:800">All Team Stats &rarr;</a></div>
@@ -855,7 +877,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Desmond Bane","market":"pts","side":"over","line":19.5,"price":-124},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Goga Bitadze","market":"pra","side":"under","line":18.5,"price":-117},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Julius Randle","market":"pts","side":"over","line":20.5,"price":-120},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Kevin Porter Jr.","market":"ast","side":"over","line":3.5,"price":-121},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Noah Clowney","market":"pts","side":"over","line":7.5,"price":-130}];
+  const leanCalls = [{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Kevin Porter Jr.","market":"ast","side":"over","line":3.5,"price":-121},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Julius Randle","market":"pts","side":"over","line":20.5,"price":-120},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Goga Bitadze","market":"pra","side":"under","line":18.5,"price":-117},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Noah Clowney","market":"pts","side":"over","line":7.5,"price":-130},{"game_id":"401910137","tip_utc":"2026-12-19T00:30:00.000Z","player":"Desmond Bane","market":"pts","side":"over","line":19.5,"price":-124}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
