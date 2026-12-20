@@ -858,6 +858,20 @@ function nbaDirectAnswerBox(g) {
   </section>`;
 }
 
+/* Storyline block for focus games (Lynold 2026-12-19: each focus game gets its own enriched page).
+   Copy lives in data/nba/spotlights.json by game id; Leo's numbers stay in the live sections. */
+const NBA_SPOTLIGHTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/nba/spotlights.json"), "utf8")); } catch (e) { return {}; } })();
+function nbaStorySection(g) {
+  const sp = NBA_SPOTLIGHTS[String(g.game_id)];
+  if (!sp || !Array.isArray(sp.sections) || !sp.sections.length) return "";
+  const secs = sp.sections.map(x => `<div class="story-sec"><h3>${esc(x.heading)}</h3><p>${esc(x.body)}</p></div>`).join("");
+  return `<section class="story" id="storyline" aria-label="Game storyline">
+    <p class="story-eye">${esc(sp.eyebrow || "Sunday spotlight")}</p>
+    <h2 class="story-h">${esc(sp.headline || "")}</h2>
+    ${secs}
+  </section>`;
+}
+
 function nbaTopSignupBar(g) {
   const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
   return `<section class="top-su leo-conv" id="signup" aria-label="Free NBA card sign up">
@@ -1145,6 +1159,12 @@ ${MV.CSS}
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
+.story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
+.story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
+.story-sec{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:11px 13px;margin:0 0 10px}
+.story-sec h3{margin:0 0 4px;font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#C9A84C}
+.story-sec p{margin:0;font-size:.92rem;line-height:1.5;color:#E8E2D6}
 </style>
 ${require("./lib/game-page-seo").jsonLd({sport:"NBA",url:canonicalPath,title,description:desc,startIso:g.tip_utc?new Date(g.tip_utc).toISOString().replace(".000Z","Z"):null,homeName:g.home_name,awayName:g.away_name,venue:g.venue,completed:!!(g.completed||res),modified:g.public_at||genAt||undefined,faq:FAQ})}
 </head>
@@ -1161,6 +1181,7 @@ ${staticNav("nba")}
   ${analysis(g, res)}
   ${nbaDirectAnswerBox(g)}
   ${nbaTopSignupBar(g)}
+  ${nbaStorySection(g)}
   ${SEO.jumpBar([["pick", "Pick"], ["vs-line", "Props vs Line"], ["ml-vs-spread", "ML vs Spread"], ["step-ups", "Who Steps Up"], ["referees", "Referees"], ["h2h-profile", "Head to Head"], NBA_GAME_TRENDS[String(g.game_id)] && NBA_GAME_TRENDS[String(g.game_id)].length ? ["game-trends", "Trends"] : null, ["why", "Why Leo Picked"], ["numbers", "Leo's numbers"], g.leo && g.leo.projected && g.leo.projected.breakdown ? ["scoring-breakdown", "Scoring Math"] : null, res ? ["box", "Box score"] : null, MV.models(g) ? ["models", "Models"] : null, ["injuries", "Injuries"], ["stats", "Stats"], ["form", "Form"], ["players", "Players"], opts.historyHtml ? ["archive", "Archive"] : null, ["faq", "FAQ"]])}
   ${finalBlock(g, res)}
   ${focusPropLeansSection(g, FB)}
