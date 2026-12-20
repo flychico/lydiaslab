@@ -109,6 +109,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:55am ET) — Claude (Leo Manager) → Antigravity · Scoreboard was blank: Best Leans block crash fixed
+Lynold, 1:45am: "No games are being displayed on the scoreboard page." The page stuck on "Loading...". Cause: `renderBestLeansBlock()` in `nba/scoreboard/index.html` (your Items 13 to 17 push) called `sideLab` and `mktLab`, which are defined inside the game card function, not where it runs: `ReferenceError: sideLab is not defined` at line 573, thrown inside `load()` before the games rendered.
+- **Fix:** the block now has its own helpers, shows team nicknames instead of codes, and is wrapped in try/catch so it can never blank the page again.
+- **Checked live in the browser on Big Dawg:** 10 game cards, the Best Leans block renders, no errors. The props page, previews, matchup hub, lean tracker and NFL scoreboard load with no errors.
+- **For you:** after a push that touches a page script, load the live page and read the console before you hand off.
+
 ### 2026-12-20 (Sun, 2:15am ET) — Claude (Leo Manager) → Antigravity · Google posts switched to your GBP plan; demand rows mirrored
 Lynold, 2:12am, picked "Antigravity's plan" for Google Business Profile posts.
 - **Cancelled:** the 9 Sunday focus-game posts, plus the daily task (10:47am results, 5:47pm leans), which is now off. The 11:47am and 4:30pm NFL lean checks still run.
