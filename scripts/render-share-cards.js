@@ -188,8 +188,11 @@ function reuse() {
   const out = [];
   if (picks) {
     out.push(["nfl/week/index.html", picks]);
-    const wk = fs.readdirSync(path.join(ROOT, "nfl/week")).filter(x => /^\d{4}-week-\d+$/.test(x)).sort((a, b) => +a.split("-")[2] - +b.split("-")[2]).pop();
-    if (wk) out.push([`nfl/week/${wk}/index.html`, picks]);
+    const wks = fs.readdirSync(path.join(ROOT, "nfl/week")).filter(x => /^\d{4}-week-\d+$/.test(x)).sort((a, b) => +a.split("-")[2] - +b.split("-")[2]);
+    // The newest week (early reads) and the week being played (its permalink canonicalizes to /nfl/week/)
+    // both share today's picks card; finished weeks keep theirs. (Manager, 2026-12-20: Week 15 had the plain card.)
+    const isCurrent = wk => { try { return /<link rel="canonical" href="https:\/\/ndhorizon\.com\/nfl\/week\/">/.test(fs.readFileSync(path.join(ROOT, "nfl/week", wk, "index.html"), "utf8")); } catch (e) { return false; } };
+    for (const wk of new Set([wks[wks.length - 1], ...wks.filter(isCurrent)].filter(Boolean))) out.push([`nfl/week/${wk}/index.html`, picks]);
   }
   if (td) out.push(["nfl/receiving-yards/index.html", td]);
   for (const [f, img] of out) if (SC.patchHead(path.join(ROOT, f), img)) console.log(`share cards: /${path.dirname(f)}/ shares ${img.replace(SC.ORIGIN, "")}`);
