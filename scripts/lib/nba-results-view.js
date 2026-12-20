@@ -55,11 +55,9 @@ function make(nick) {
     const p = g.pick, lt = g.lotto, mk = r => r === "win" ? "&#10004;" : r === "loss" ? "&#10008;" : "&#8213;";
     const tone = p
       ? (" has-call" + (p.result === "win" ? " call-win" : p.result === "loss" ? " call-loss" : ""))
-      : lt ? " has-call call-lotto" : "";
+      : "";
     const callHtml = p
       ? '<div class="call-pill ' + (p.result === "win" ? "ok" : p.result === "loss" ? "no" : "") + '"><span class="cp-left"><span class="cp-mk">' + mk(p.result) + '</span><span class="cp-txt"><small>Leo Pick</small><strong>' + N(p.team) + ' ML ' + sgn(p.price) + '</strong></span></span><span class="cp-u">' + u(p.units) + '</span></div>'
-      : lt
-      ? '<div class="call-pill lotto ' + (lt.result === "win" ? "ok" : lt.result === "loss" ? "no" : "") + '"><span class="cp-left"><span class="cp-mk">' + mk(lt.result) + '</span><span class="cp-txt"><small>Value Dog / Lotto (separate)</small><strong>' + N(lt.team) + ' ML ' + sgn(lt.price) + '</strong></span></span><span class="cp-u">' + u(lt.units) + '</span></div>'
       : '<div class="call-pill none"><span>No Leo Pick</span></div>';
 
     const tags = [];
@@ -151,15 +149,12 @@ function make(nick) {
       (PC ? kpiCard("Player Leans &middot; since Dec 16", pcRec,
         '<span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span>',
         pcSample + ' &middot; <a href="#prop-calls">every lean, day by day</a>', PC.units > 0.004 ? "good" : PC.units < -0.004 ? "bad" : "accent") : "") +
-      kpiCard("Value Dog / Lotto (Retired)", ltRec,
-        '<span class="kpi-unit ' + uCls((LT && LT.units) || 0) + '">' + u((LT && LT.units) || 0) + '</span>',
-        ltSample + " &middot; Dec 4&ndash;8 archive", "accent") +
       kpiCard("Straight-Up Winners", S.games ? (S.right + "-" + (S.games - S.right)) : "0-0",
         '<span class="kpi-unit ' + (winPct >= 60 ? "pos" : "flat") + '">' + winPct + '%</span>',
         "<b>" + S.right + " of " + S.games + "</b> vs market fav " + S.mkt_right + "/" + S.mkt_games, "") +
       '</section>';
 
-    // Separate logs strip (Official Prop Calls log + Value Dog / Lotto archive)
+    // Active public player leans log (retired Value Dog / Lotto and paused NBA Juice Fades kept in data files for internal tracking only)
     const propCard = (() => {
       if (!PC || team || date) return "";
       // Leo's player leans: record, Best Lean record, by type, then every graded day (Lynold, Dec 20:
@@ -197,42 +192,7 @@ function make(nick) {
         '</article>';
     })();
 
-    const lottoCard = (() => {
-      if (!LT || team || date) return "";
-      const items = LT.items || [];
-      const body = items.map(x => {
-        const res = x.result === "win" ? '<span class="ok">Won</span>' : x.result === "loss" ? '<span class="no">Lost</span>' : "Push";
-        return '<tr><td>' + esc(x.date.slice(5)) + '</td><td><a href="' + esc(x.url) + '">' + N(x.away) + ' @ ' + N(x.home) + '</a></td><td><b>' + N(x.team) + ' ' + sgn(x.price) + '</b></td><td class="n">' + (x.p * 100).toFixed(0) + '%</td><td class="n">+' + (x.edge * 100).toFixed(1) + '%</td><td class="n">' + res + '</td><td class="n">' + u(x.units) + '</td></tr>';
-      }).join("");
-      return '<article class="sep-card" id="value-lotto"><div class="sep-head"><span class="sep-lab">Value Dog / Lotto &middot; Dec 4&ndash;8 (Retired)</span><a class="sep-link" href="/nba/previews/">Tonight&rsquo;s Slate &rarr;</a></div>' +
-        '<div class="sep-stat"><span class="sep-rec">' + ltRec + '</span><span class="kpi-unit ' + uCls(LT.units || 0) + '">' + u(LT.units || 0) + '</span><span class="sep-sample">' + ltSample + '</span></div>' +
-        '<p class="sep-desc">Retired after Dec 8 (4-13 live, steam-trap prone). Historical Dec 4&ndash;8 plays stay on the record; Leo no longer posts plays against its projected winner.</p>' +
-        (items.length ? '<details class="sep-log"><summary>Value Dog / Lotto log (' + items.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Matchup</th><th>Play</th><th class="n">Leo</th><th class="n">Edge</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
-        '</article>';
-    })();
-
-    const JF = doc.juice_fade || null;
-    const juiceFadeCard = (() => {
-      if (!JF || team || date) return "";
-      const jfSince = JF.since ? esc(dayShort(JF.since).replace(/^\w+, /, "")) : "Dec 5";
-      const jfRec = JF.graded ? (JF.won + "-" + JF.lost + (JF.push ? "-" + JF.push : "")) : "0-0";
-      const jfSample = JF.graded ? (JF.graded < 50 ? JF.graded + " of 50 graded" : JF.graded + " graded") : (JF.picks ? JF.picks + " pending" : "0 of 50 graded · since " + jfSince);
-      const rows = (JF.days || []).slice().reverse().flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c })));
-      const body = rows.map(c => {
-        const mk = String(c.market || "").toUpperCase();
-        const sd = c.side === "over" ? "O" : "U";
-        const jSd = c.juiced_side === "over" ? "O" : "U";
-        const res = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
-        return '<tr><td>' + esc(c.date.slice(5)) + '</td><td><b>' + esc(c.player) + '</b> <span class="dim">' + esc(c.team || "") + '</span> &middot; ' + sd + ' ' + esc(c.line) + ' ' + esc(mk) + ' <span class="dim">(fade ' + jSd + ' ' + sgn(c.juiced_price) + ')</span></td><td class="n">' + sgn(c.price) + '</td><td class="n">' + esc(c.proj) + '</td><td class="n">' + (c.actual != null ? esc(c.actual) : "&mdash;") + '</td><td class="n">' + res + '</td><td class="n">' + (c.units != null ? u(c.units) : "&mdash;") + '</td></tr>';
-      }).join("");
-      return '<article class="sep-card" id="juice-fade"><div class="sep-head"><span class="sep-lab">Prop Juice Fades (Paused after Dec 10) &middot; Dec 5&ndash;10 archive</span><a class="sep-link" href="/nba/tools/player-props/">Player Props &rarr;</a></div>' +
-        '<div class="sep-stat"><span class="sep-rec">' + jfRec + '</span><span class="kpi-unit ' + uCls(JF.units || 0) + '">' + u(JF.units || 0) + '</span><span class="sep-sample">' + jfSample + '</span></div>' +
-        '<p class="sep-desc">Paused effective Dec 11 after 5-10 (-4.09u) live. Historical Dec 5&ndash;10 calls stay on the public record untouched.</p>' +
-        (rows.length ? '<details class="sep-log"><summary>Juice Fade log (' + rows.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Fade</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
-        '</article>';
-    })();
-
-    const sepStrip = (propCard || juiceFadeCard || lottoCard) ? '<section class="sep-strip" aria-label="Prop calls, Juice Fades, and retired trackers">' + propCard + juiceFadeCard + lottoCard + '</section>' : "";
+    const sepStrip = propCard ? '<section class="sep-strip" aria-label="Player leans record">' + propCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
       '<div class="rule-strip"><b>How the record works:</b> every Leo Pick and Leo’s Lean is locked before tip and graded at 1 unit each at the posted price, wins and losses.</div>';

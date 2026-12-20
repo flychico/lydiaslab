@@ -279,7 +279,6 @@ ${GA_HEAD}
 
   <section class="kpi-grid" aria-label="MLB ${SEASON} final scorecard">
     ${kpi("Moneyline Picks (Frozen)", rec(ML.w, ML.l), `<span class="kpi-unit ${uCls(ML.units)}">${uStr(ML.units)}</span>`, `${mlPct}% hit rate &middot; 1 unit each`, "navy")}
-    ${kpi("Strikeout Picks (Retired)", rec(KS.w, KS.l), `<span class="kpi-unit ${uCls(KS.units)}">${uStr(KS.units)}</span>`, `${ksPct}% hit rate &middot; retired for ${Number(SEASON) + 1}`, KS.units >= 0 ? "good" : "bad")}
     ${kpi("Straight-Up Winners", rec(sideW, sideL), `<span class="kpi-unit ${sidePct >= 55 ? "pos" : "flat"}">${sidePct}%</span>`, `Across <b>${games.length.toLocaleString("en-US")}</b> games analyzed`, "accent")}
     ${kpi("Upsets Spotted", `${seen} of ${ups.length}`, `<span class="kpi-unit flat">${ups.length ? Math.round((seen / ups.length) * 100) : 0}%</span>`, `Market favorite lost; Leo had the winner`, "")}
   </section>

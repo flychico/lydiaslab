@@ -221,7 +221,7 @@ function writePage(doc) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo NBA Results: Every Pick Graded, Day by Day | Leo</title>
-<meta name="description" content="The complete public record of every Leo NBA pick, official player prop call, and Value Dog play graded day by day with frozen odds and units.">
+<meta name="description" content="The complete public record of every Leo NBA pick and official player lean graded day by day with frozen odds and units.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="Leo NBA Results: Every Pick Graded, Day by Day | Leo">
@@ -245,7 +245,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
   <header class="res-hero">
     <p class="eyebrow">Public Track Record &middot; Frozen Before Tip</p>
     <h1>Leo&rsquo;s NBA Results</h1>
-    <p class="subtitle">Every moneyline Leo Pick, official player prop call, and Value Dog play graded night by night. Reads lock before tip, and misses stay on the record.</p>
+    <p class="subtitle">Every moneyline Leo Pick and official player lean graded night by night. Reads lock before tip, and misses stay on the record.</p>
     <div class="res-meta-row">
       <span class="res-updated" id="updated">${upd}</span>
       <a class="res-cta-link" href="/nba/previews/">Tonight&rsquo;s picks</a>

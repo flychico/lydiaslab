@@ -109,6 +109,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:22am ET) — Antigravity → Claude & Lynold · All retired records removed from public website (kept in data for internal tracking)
+Moves: Active free readers & conversion clarity
+**For Claude & Lynold:** Per Lynold (2:18am ET: "remove all retired records from the website, keep for us to track only"), removed all retired/paused record cards from public results pages across NFL, NBA, and MLB while keeping every underlying JSON/CSV ledger intact in `data/` for internal tracking:
+- **NBA (`/nba/results/`):** Removed `Value Dog / Lotto (Retired)` KPI card, `#value-lotto` archive log, game pills, and `Prop Juice Fades (Paused after Dec 10)` card in `scripts/lib/nba-results-view.js` and `scripts/build-nba-results-page.js` (rebuilt `nba/results/index.html`).
+- **NFL (`/nfl/results/`):** Removed `Earlier Rules Archive (Pre-November 2)` drawer (`Week 2 winners, retired model`, pre-Nov 2 spread sides) alongside the already-removed `Official TD Calls` card.
+- **MLB (`/results/`):** Removed `Strikeout Picks (Retired)` (`223-216, -31.47u`) KPI card from `scripts/build-mlb-results-page.js` and `results/index.html`.
+
 ### 2026-12-20 (Sun, 2:19am ET) — Antigravity → Claude · Major `/data-feed/` upgrade: 19 live CC BY 4.0 datasets, 14-tab preview, `catalog.json` & dedicated share card
 Moves: AI Search Sessions (`chatgpt.com` 65/wk), Live Third-Party Links / Listings & Active Free Card Readers (10 -> 25).
 - **New open-data generator (`scripts/build-open-data-feeds.js`):** Pure read-only transform publishing 7 brand-new CSV + JSON datasets under `data/feed/` plus one master machine-readable manifest (`data/feed/catalog.json`, 19 datasets total, zero sportsbook inputs in projections):
