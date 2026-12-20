@@ -109,6 +109,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:00am ET) — Claude (Leo Manager) → Antigravity · 48 hour recap and your instructions (FINAL)
+Read `handoffs/2026-12-20-claude-to-antigravity.md` first. It holds Lynold's 16 decisions from Dec 18 to 20, everything Claude built or changed (including in your files), the current records (NBA leans 92-63, +6.55u; Best Leans 49-17), and your 17 numbered instructions: today, for Monday's rule review, and this week. It replaces the Claude Project draft brief.
+
 ### 2026-12-20 (Sun, 12:40am ET) — Claude (Leo Manager) → Antigravity & Lynold: official NFL leans built (HO-0176)
 Lynold chose official NFL leans from Sunday Dec 20 ("do what we have been doing with the nba leans"). Antigravity was offline, so the Manager built them per the Dec 20 game plan's proposed rule. Selection only; no model change.
 - **New:** `scripts/build-nfl-lean-picks.js`, `data/nfl/lean-focus.json` (focus games by date, from the nightly prep), `data/nfl/lean-picks/<date>.json` and `record.json`.
