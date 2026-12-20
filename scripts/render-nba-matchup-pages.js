@@ -551,7 +551,7 @@ function nbaReasons(g, fav, P) {
     const out = ((L.missing || {})[sideOf(ab)] || []).filter(x => x.status === "out").sort((a, b) => b.value - a.value)[0];
     if (!out) return "";
     const s = seasonPpg(ab, out.name, g.date);
-    return `${out.name} is out for the ${nm(ab)}${out.detail ? ` (${out.detail.toLowerCase().replace(/\s*not specified$/, "")})` : ""}${s ? `, pulling ${s.ppg} PPG out of their rotation (${s.games} ${s.games === 1 ? "game" : "games"})` : "; he has not played this season"}`;
+    return `${out.name} is out for the ${nm(ab)}${out.detail ? ` (${/^Traded to the /.test(out.detail) ? "traded to the " + out.detail.slice(14) : out.detail.toLowerCase().replace(/\s*not specified$/, "")})` : ""}${s ? `, pulling ${s.ppg} PPG out of their rotation (${s.games} ${s.games === 1 ? "game" : "games"})` : "; he has not played this season"}`;
   };
   const cap = t => t ? t[0].toUpperCase() + t.slice(1) + "." : "";
   const w = WHY.why(g, { lostCoef: MODEL.coef && MODEL.coef.lost_d, leanPts: MODEL.lean_edge_pts });
