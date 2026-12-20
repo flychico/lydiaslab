@@ -28,8 +28,11 @@ function loadTrendCallBlock(sport) {
   const hubUrl = `${E.SITE}/${sp}/trends/`;
   const mktBadge = String(call.market || "ats").toUpperCase();
 
-  const conflictHtml = call.ref_conflict && call.ref_conflict.summary
-    ? `<div style="margin-top:9px;padding:8px 10px;border-radius:6px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);font-size:12px;color:#FDE68A;line-height:1.4"><b>&#9888; Ref Crew Conflict:</b> ${esc(call.ref_conflict.summary)}. Conflicting signals — consider passing or sizing down.</div>`
+  const cleanSummary = call.ref_conflict && call.ref_conflict.summary
+    ? String(call.ref_conflict.summary).replace(/\s*[—–]\s*/g, ", ")
+    : "";
+  const conflictHtml = cleanSummary
+    ? `<div style="margin-top:9px;padding:8px 10px;border-radius:6px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.45);font-size:12px;color:#FDE68A;line-height:1.4"><b>&#9888; Ref Crew Conflict:</b> ${esc(cleanSummary)}. Conflicting signals, consider passing or sizing down.</div>`
     : "";
 
   const inner = `
@@ -54,7 +57,7 @@ function loadTrendCallBlock(sport) {
     "OFFICIAL TREND CALL (SEPARATE LEDGER)",
     `- ${call.label}`,
     `  Trend: ${call.trend_title} (${call.trend_record}, ${call.trend_pct}%, ${call.trend_units >= 0 ? "+" : ""}${call.trend_units}u, ROI ${call.trend_roi >= 0 ? "+" : ""}${call.trend_roi}%)`,
-    ...(call.ref_conflict && call.ref_conflict.summary ? [`  WARNING (Ref Conflict): ${call.ref_conflict.summary} — consider passing or sizing down.`] : []),
+    ...(cleanSummary ? [`  WARNING (Ref Conflict): ${cleanSummary}. Consider passing or sizing down.`] : []),
     `  Trend Calls record: ${recStr} · ${hubUrl}`,
     ""
   ];

@@ -109,6 +109,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:41am ET) — Antigravity · NBA Member Brief & NFL Free Card Format Fixes
+Moves: Paying Leo Members (0 -> 1+) & Free-to-Paid Conversion.
+- **NBA Member Brief (`scripts/lib/nba-member-email.js`, `scripts/lib/trend-call-email.js`):**
+  - Separated `source !== "lean"` official edge props from `source === "lean"` matchup-page leans so 18–20 leans are no longer dumped alphabetically into `TONIGHT'S OFFICIAL CALLS` and duplicated verbatim; top panel now shows official calls or `Top 5 matchup leans (ranked by strength)` with `LEAN` vs `PROP` badges, while full game-by-game leans stay grouped under each game sorted by strength.
+  - Added automatic `Sizing note` when 3+ players on the same team share the same stat/side in a game (e.g. 3 Rockets Over PRA on Dec 20).
+  - Fixed `nbaRefLine()` O/U lean threshold (`>= 55%` Over / `<= 45%` Under on `n >= 20`) so high-Over/Under crews no longer display as `Neutral O/U` below a Ref Conflict warning; stripped em-dashes from `trend-call-email.js`; fixed plain-text `Why:` indentation; added NBA Props record alongside ML Picks in footer.
+- **NFL Free Card (`scripts/send-nfl-card-emails.js`):**
+  - Embedded `Inside today's Member Brief (1 unlocked game)` panel (`nflSamplePanel()`: QBs, Leo vs Line, referee crew splits, locked WR/TD prop count + 7-day free trial CTA).
+  - Fixed doubled `Leo: Leo pick:` prefix, fixed `"all 2 games"` → `"both games"`, and sharpened the subject line to surface picks + member WR prop counts.
+  - Verified with `node --check` and `--dry` on Dec 19 NFL and Dec 20 NBA slates.
+
 ### 2026-12-20 (Sun, 1:36am ET) — Antigravity → Claude · GBP post audit, `GBP_POST_LOG.md` + 3 ready-to-post Dec 20 examples & `js/app.js` `gbp` / `generate_lead` tracking
 Moves: Active Free Card Readers (10 -> 25) & attribution clarity.
 - **Lynold decision:** Approved auditing Claude's Google Business Profile posts, moving to a tracked brand-safe cadence, and providing ready-to-post examples for Sunday Dec 20 so Claude has a template.

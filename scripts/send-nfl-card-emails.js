@@ -157,6 +157,7 @@ function cardHtml(games, rows, props, nice, week, subject) {
       const cardData = GC.fromNflMatchup(m, { calls: C, extraCalls: [...gRecs, ...gTds] });
       return GC.renderEmailCard(cardData, { site: E.SITE, notes: [refLine, td].filter(Boolean) });
     }),
+    nflSamplePanel(games, withCalls, recCalls, tdCalls).html,
     M.upsell(lastWin(), nflMemberToday(games, nGameCalls, tdCalls.length, recCalls.length)).html,
     E.footer({
       links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
@@ -164,6 +165,51 @@ function cardHtml(games, rows, props, nice, week, subject) {
     })
   ].filter(Boolean).join("\n");
   return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} (${nGameCalls} game, ${tdCalls.length} TD, ${recCalls.length} WR) across ${games.length} game${games.length === 1 ? "" : "s"}` : `${games.length} games, Leo's read on each`, body });
+}
+
+function nflGameCountWords(n) {
+  return n === 1 ? "the game" : n === 2 ? "both games" : `all ${n} games`;
+}
+
+function nflSamplePanel(games, withCalls, recCalls, tdCalls) {
+  if (!games || !games.length) return { html: "", text: [] };
+  const byRec = m => recCalls.filter(c => c.game_id === m.game_id).length;
+  const byTd = m => tdCalls.filter(c => c.game_id === m.game_id).length;
+  const pickRow = withCalls.slice().sort((a, b) => (byRec(b.m) - byRec(a.m)) || ((b.C ? b.C.count : 0) - (a.C ? a.C.count : 0)))[0];
+  if (!pickRow) return { html: "", text: [] };
+  const m = pickRow.m, g = pickRow.g;
+  const pInfo = PICKS[`${m.away} @ ${m.home}`] || {};
+  const qbLine = (pInfo.away_qb || m.away_qb) && (pInfo.home_qb || m.home_qb)
+    ? `${pInfo.away_qb || m.away_qb} (${TEAMS.nick(m.away)}) vs ${pInfo.home_qb || m.home_qb} (${TEAMS.nick(m.home)})`
+    : "";
+  const ref = m.referee;
+  const refLine = ref && ref.name
+    ? `${ref.name} · ${ref.lean === "home" ? `Ref favors Home (${TEAMS.nick(m.home)})` : ref.lean === "away" ? `Ref favors Away (${TEAMS.nick(m.away)})` : "Neutral crew"}${ref.rolling_4y && ref.rolling_4y.home_ats ? ` (Home ATS ${ref.rolling_4y.home_ats})` : ""}`
+    : "";
+  const recN = byRec(m), tdN = byTd(m);
+  const lockedParts = [
+    recN ? `${recN} official WR receiving yards call${recN === 1 ? "" : "s"}` : "",
+    tdN ? `${tdN} official TD call${tdN === 1 ? "" : "s"}` : ""
+  ].filter(Boolean).join(" and ");
+  const leoTxt = g ? `${TEAMS.nick(g.pick)} ${pct(g.prob)} (Leo ${fav(m, g.exp_margin)})` : "Read pending";
+  const mktTxt = spreadTxt(m, g ? g.spread_line : m.spread_line);
+  const href = `${SITE}${m.url}`;
+  const html = E.panel("Inside today&rsquo;s Member Brief (1 unlocked game)",
+    `<div style="font-family:${E.SANS};font-size:15px;font-weight:800;color:${E.T.text}"><a href="${href}" style="color:${E.T.navy};text-decoration:none">${esc(TEAMS.full(m.away))} at ${esc(TEAMS.full(m.home))}</a> <span style="font-weight:600;color:${E.T.dim};font-size:12px">&middot; ${esc(clock(m.kickoff))}</span></div>` +
+    `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.text};margin-top:5px"><b>Leo:</b> ${esc(leoTxt)} &middot; <b>Line:</b> ${esc(mktTxt)}</div>` +
+    (qbLine ? `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.dim};margin-top:4px"><b>QBs:</b> ${esc(qbLine)}</div>` : "") +
+    (refLine ? `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.dim};margin-top:4px"><b>Ref:</b> ${esc(refLine)}</div>` : "") +
+    (lockedParts ? `<div style="font-family:${E.SANS};font-size:12px;font-weight:700;color:${E.T.goldDeep};margin-top:6px">&#128274; ${esc(lockedParts)} in this game (members only)</div>` : "") +
+    `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${E.T.border}"><a href="${SITE}/membership/#join" style="display:inline-block;background:${E.T.navy};color:#ffffff;text-decoration:none;font-family:${E.SANS};font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Start a 7 day free trial (then $10 a week) &rarr;</a></div>`);
+  const text = [
+    "INSIDE TODAY'S MEMBER BRIEF (1 UNLOCKED GAME)",
+    `${TEAMS.full(m.away)} at ${TEAMS.full(m.home)} (${clock(m.kickoff)})`,
+    `  Leo: ${leoTxt}, Line: ${mktTxt}`,
+    ...(qbLine ? [`  QBs: ${qbLine}`] : []),
+    ...(refLine ? [`  Ref: ${refLine}`] : []),
+    ...(lockedParts ? [`  Locked for members: ${lockedParts} in this game`] : [])
+  ];
+  return { html, text };
 }
 
 function nflMemberToday(games, nGameCalls = 0, tdN = 0, recN = 0) {
@@ -184,7 +230,7 @@ function nflMemberToday(games, nGameCalls = 0, tdN = 0, recN = 0) {
     return "";
   })();
   const callLead = total ? `${total} official call${total === 1 ? "" : "s"} (${parts}), plus ` : "";
-  return `Members got this today: ${callLead}the full breakdown, quarterback and injury inputs, and referee splits on ${games.length === 1 ? "the game" : `all ${games.length} games`}, plus tomorrow morning's miss review.${recProof}`;
+  return `Members got this today: ${callLead}the full breakdown, quarterback and injury inputs, and referee splits on ${nflGameCountWords(games.length)}, plus tomorrow morning's miss review.${recProof}`;
 }
 
 // One watch note for the slate (Lynold, 2026-11-23, free card vs member split): the strongest game where Leo's
@@ -210,17 +256,23 @@ function build(games) {
     const top = [...(T[m.away] || []), ...(T[m.home] || [])].filter(x => x.prob != null).sort((a, b) => b.prob - a.prob).slice(0, 2);
     // Leo pick above 60% (DEC-20261101-01, back from 2026-11-01); otherwise
     // too close to call with the win chance shown.
-    const winner = !g ? "No read yet" : g.call === "leo_pick" ? `Leo pick: ${TEAMS.nick(g.pick)} ${pct(g.prob)}` : `Too close to call (${TEAMS.nick(g.pick)} ${pct(g.prob)})`;
+    const winner = !g ? "Leo: No read yet" : g.call === "leo_pick" ? `Leo pick: ${TEAMS.nick(g.pick)} ${pct(g.prob)}` : `Leo: Too close to call (${TEAMS.nick(g.pick)} ${pct(g.prob)})`;
     return { m, g, top, winner };
   });
-  const subject = `${props ? "Members: " : ""}Leo NFL card, Week ${week}: ${games.length} game${games.length === 1 ? "" : "s"} ${games.length > 1 ? "on " : ""}${nice}`;
-  const html = cardHtml(games, rows, props, nice, week, subject);
   const withCalls = rows.map(r => ({ ...r, C: callsOf(r.m, r.g) }));
   const nGameCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
   const recCalls = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks", `${DATE}.json`), "utf8")).calls || []; } catch (e) { return []; } })();
   const tdCalls = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })();
+  const hookParts = [
+    nGameCalls ? `${nGameCalls} pick${nGameCalls === 1 ? "" : "s"}` : "",
+    recCalls.length ? `${recCalls.length} member WR props` : ""
+  ].filter(Boolean).join(", ");
+  const subject = `${props ? "Members: " : ""}Leo NFL card, Week ${week}: ${games.length} game${games.length === 1 ? "" : "s"} ${games.length > 1 ? "on " : ""}${nice}${hookParts ? ` (${hookParts})` : ""}`;
+  const html = cardHtml(games, rows, props, nice, week, subject);
+  const sample = nflSamplePanel(games, withCalls, recCalls, tdCalls);
   const text = [`Leo's NFL card, Week ${week}, ${nice}`, "",
-    ...rows.map(({ m, g, top, winner }) => `${TEAMS.full(m.away)} at ${TEAMS.full(m.home)} (${clock(m.kickoff)})\n  Leo: ${winner}\n  Leo total: ${g && g.proj_total != null ? g.proj_total : "n/a"}\n  Most likely TD: ${top.map(x => `${x.player} ${pct(x.prob)}`).join(", ") || "n/a"}\n  ${SITE}${m.url}`),
+    ...rows.map(({ m, g, top, winner }) => `${TEAMS.full(m.away)} at ${TEAMS.full(m.home)} (${clock(m.kickoff)})\n  ${winner}\n  Leo total: ${g && g.proj_total != null ? g.proj_total : "n/a"}\n  Most likely TD: ${top.map(x => `${x.player} ${pct(x.prob)}`).join(", ") || "n/a"}\n  ${SITE}${m.url}`),
+    ...(sample.text.length ? ["", ...sample.text] : []),
     ...(watchNote(rows) ? ["", "One to watch: " + watchNote(rows)] : []),
     "", M.upsell(lastWin(), nflMemberToday(games, nGameCalls, tdCalls.length, recCalls.length)).text, "", `Full card: ${SITE}/nfl/week/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.", 'Reply "unsubscribe" to stop these.'].join("\n");
   return { subject, html, text };

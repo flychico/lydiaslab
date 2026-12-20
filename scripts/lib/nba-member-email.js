@@ -81,7 +81,18 @@ function nbaRefLine(rg, g) {
   const chiefTxt = others.length ? `${rg.crew_chief} (with ${others.join(", ")})` : rg.crew_chief;
   const atsLean = st.lean === "home" ? `Ref favors Home (${N(g.home)})`
     : st.lean === "away" ? `Ref favors Away (${N(g.away)})` : "Neutral ATS";
-  const ouLean = st.ou_lean === "over" ? "Over lean" : st.ou_lean === "under" ? "Under lean" : "Neutral O/U";
+  let ouTag = st.ou_lean || "";
+  if ((!ouTag || ouTag === "neutral") && st.over_under) {
+    const m = String(st.over_under).match(/^(\d+)-(\d+)/);
+    if (m) {
+      const ov = Number(m[1]), un = Number(m[2]), tot = ov + un;
+      if (tot >= 20) {
+        if (ov / tot >= 0.55) ouTag = "over";
+        else if (ov / tot <= 0.45) ouTag = "under";
+      }
+    }
+  }
+  const ouLean = ouTag === "over" ? "Over lean" : ouTag === "under" ? "Under lean" : "Neutral O/U";
   const stats = [
     st.home_ats ? `Home ATS ${st.home_ats}` : "",
     st.over_under ? `O/U ${st.over_under}` : "",
@@ -181,13 +192,42 @@ function shortOuts(g) {
   return [a.length ? `${N(g.away)}: ${a.join(", ")}` : "", h.length ? `${N(g.home)}: ${h.join(", ")}` : ""].filter(Boolean).join("; ");
 }
 
+function propRankScore(c) {
+  if (c.edge != null && Number.isFinite(Number(c.edge))) return 1000 + Number(c.edge);
+  if (c.lean_score != null && Number.isFinite(Number(c.lean_score))) return 100 + Number(c.lean_score) * 100;
+  return Math.abs(Number(c.gap || 0));
+}
+
+function sortPropsByStrength(list) {
+  return (list || []).slice().sort((a, b) => propRankScore(b) - propRankScore(a));
+}
+
+function correlationWarning(gProps) {
+  const counts = new Map();
+  for (const c of gProps) {
+    const key = `${c.team}|${String(c.side || "").toLowerCase()}|${String(c.market || "").toLowerCase()}`;
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const warns = [];
+  for (const [k, n] of counts.entries()) {
+    if (n >= 3) {
+      const [team, side, mkt] = k.split("|");
+      const sLabel = side === "under" ? "Under" : "Over";
+      const mLabel = MKT_LABEL[mkt] || mkt.toUpperCase();
+      warns.push(`${n} ${N(team)} players share ${sLabel} ${mLabel} in this game, so size them together rather than as independent plays.`);
+    }
+  }
+  return warns.join(" ");
+}
+
 function propRowHtml(c, showTeam = true, badge = "PROP") {
   const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
   const mkt = MKT_LABEL[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
   const gapStr = c.gap != null ? `${c.gap > 0 ? "+" : ""}${Number(c.gap).toFixed(1)}` : "";
   const isFade = badge === "FADE";
-  const bBg = isFade ? "#FBF2D6" : "#E3F2E8";
-  const bCol = isFade ? "#7A5D14" : "#1E5634";
+  const isLean = badge === "LEAN";
+  const bBg = isFade ? "#FBF2D6" : isLean ? "#EDF2F7" : "#E3F2E8";
+  const bCol = isFade ? "#7A5D14" : isLean ? "#334155" : "#1E5634";
   return `<tr>
     <td style="padding:9px 0;border-top:1px solid ${T.border};vertical-align:middle">
       <span style="display:inline-block;font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:${bBg};color:${bCol};vertical-align:middle;margin-right:6px">${badge}</span>
@@ -218,10 +258,11 @@ function mlRowHtml(g, compact = false) {
 
 function compactGameBlock(g, extras) {
   const L = g.leo, mk = g.market || {}, C = callText(g);
-  const gProps = (extras.propCalls || []).filter(c => String(c.game_id) === String(g.game_id));
-  const gFades = (extras.fadeCalls || []).filter(c => String(c.game_id) === String(g.game_id));
+  const gProps = sortPropsByStrength((extras.propCalls || []).filter(c => String(c.game_id) === String(g.game_id)));
+  const gFades = sortPropsByStrength((extras.fadeCalls || []).filter(c => String(c.game_id) === String(g.game_id)));
   const rg = extras.refByGame && extras.refByGame.get(String(g.game_id));
   const refLine = nbaRefLine(rg, g);
+  const corrWarn = correlationWarning(gProps);
   const totalGameCalls = (C.on ? 1 : 0) + gProps.length;
   const LS = NW.leoLine(g);
   const leoFavTxt = `${N(L.p_home >= 0.5 ? g.home : g.away)} ${pct1(Math.max(L.p_home, L.p_away))}`;
@@ -234,12 +275,12 @@ function compactGameBlock(g, extras) {
   const href = pageUrl(g);
   const callBits = [
     ...(C.on ? [C.head] : []),
-    ...gProps.map(c => `Prop: ${fmtNbaProp(c)}`),
+    ...gProps.map(c => `${c.source === "lean" ? "Lean" : "Prop"}: ${fmtNbaProp(c)}`),
     ...gFades.map(c => `Fade: ${fmtNbaProp(c)}`)
   ];
   const callRows = [
     ...(C.on ? [mlRowHtml(g, true)] : []),
-    ...gProps.map(c => propRowHtml(c, false, "PROP")),
+    ...gProps.map(c => propRowHtml(c, false, c.source === "lean" ? "LEAN" : "PROP")),
     ...gFades.map(c => propRowHtml(c, false, "FADE"))
   ].join("");
   const metaRow = (k, v) => v ? `<tr><td style="font-family:${SANS};font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:${T.dim};padding:4px 8px 4px 0;vertical-align:top;white-space:nowrap;width:64px">${k}</td><td style="font-family:${SANS};font-size:12px;line-height:1.45;color:${T.text};padding:4px 0;vertical-align:top">${esc(v)}</td></tr>` : "";
@@ -266,15 +307,18 @@ function compactGameBlock(g, extras) {
         </tr>`)}
       </div>
       ${callRows ? tbl(callRows.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : ""}
+      ${corrWarn ? `<div style="margin-top:8px;padding:7px 10px;border-radius:6px;background:#FEF9E7;border:1px solid #E7D8AC;font-family:${SANS};font-size:12px;color:#7A5D14;line-height:1.4"><b>Sizing note:</b> ${esc(corrWarn)}</div>` : ""}
       ${(drivers || outs || refLine) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">${tbl(metaRow("Why", drivers) + metaRow("Key out", outs) + metaRow("Ref crew", refLine))}</div>` : ""}
       <div style="margin-top:10px;text-align:right"><a href="${href}" style="display:inline-block;font-family:${SANS};font-size:12px;font-weight:800;color:#1A2535;background:#F3EBDD;border:1px solid #DFD3BC;padding:6px 12px;border-radius:8px;text-decoration:none">Full matchup breakdown &rarr;</a></div>
     </div>
   </div>`;
+  const whyLineTxt = [drivers ? `Why: ${drivers}.` : "", outs ? `Key out: ${outs}.` : ""].filter(Boolean).join(" ");
   const text = [
     `${N(g.away)} at ${N(g.home)} (${tip(g.tip_utc)})`,
-    ...callBits.map(b => `  CALL: ${b}`),
+    ...callBits.map(b => `  ${b}`),
+    ...(corrWarn ? [`  Sizing note: ${corrWarn}`] : []),
     `  ${spreadTxt}`,
-    ...(drivers || outs ? [`  ${drivers ? `Why: ${drivers}.` : ""}${outs ? ` Key out: ${outs}.` : ""}`.trim()] : []),
+    ...(whyLineTxt ? [`  ${whyLineTxt}`] : []),
     ...(refLine ? [`  Ref: ${refLine}`] : []),
     `  ${href}`
   ].join("\n");
@@ -315,40 +359,68 @@ function brief(doc, { record } = {}) {
   const hasProp = g => extras.propCalls.some(c => String(c.game_id) === String(g.game_id));
   games.sort((a, b) => (isPick(b) - isPick(a)) || (hasProp(b) - hasProp(a)) || a.tip_utc.localeCompare(b.tip_utc));
   const picks = games.filter(isPick), pickList = picks.map(g => `${N(g.leo.pick.team)} ${money(g.leo.pick.price)}`);
-  const nProps = extras.propCalls.length;
-  const totalCalls = picks.length + nProps;
+  const edgeProps = sortPropsByStrength(extras.propCalls.filter(c => c.source !== "lean"));
+  const leanProps = sortPropsByStrength(extras.propCalls.filter(c => c.source === "lean"));
+  const topLeans = edgeProps.length ? [] : leanProps.slice(0, 5);
+  const headlineProps = edgeProps.length ? edgeProps : topLeans;
+  const nEdge = edgeProps.length;
+  const nLeans = leanProps.length;
+  const totalOfficial = picks.length + nEdge;
   const allBlocks = games.map(g => compactGameBlock(g, extras));
   const featured = games.length <= 3 ? allBlocks : allBlocks.filter(b => b.totalGameCalls > 0);
   const rest = games.length <= 3 ? [] : allBlocks.filter(b => b.totalGameCalls === 0);
   const RT = nbaRestTable(rest);
 
-  const callSummary = totalCalls ? `${totalCalls} official call${totalCalls === 1 ? "" : "s"} (${picks.length} ML, ${nProps} prop${nProps === 1 ? "" : "s"})` : "no official calls";
+  const summaryBits = [
+    picks.length ? `${picks.length} ML` : "",
+    nEdge ? `${nEdge} official prop${nEdge === 1 ? "" : "s"}` : "",
+    nLeans ? `${nLeans} matchup lean${nLeans === 1 ? "" : "s"}` : ""
+  ].filter(Boolean);
+  const callSummary = totalOfficial
+    ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} (${[picks.length ? `${picks.length} ML` : "", nEdge ? `${nEdge} prop${nEdge === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ")})${nLeans ? ` + ${nLeans} leans` : ""}`
+    : nLeans
+      ? `Top ${topLeans.length} matchup leans (${nLeans} across ${games.length} games)`
+      : "no official calls";
   const subject = `Leo NBA Member Brief, ${nice}: ${callSummary}`;
   const rec = recordLine(record);
+  const propRecDoc = readJsonSafe("data/nba/prop-picks/record.json");
+  const propRec = propRecDoc && propRecDoc.graded
+    ? `${propRecDoc.won}-${propRecDoc.lost}, ${units(+propRecDoc.units)} (${propRecDoc.graded < 50 ? `${propRecDoc.graded} of 50 graded` : `${propRecDoc.graded} graded`})`
+    : "";
 
   const callRowsHtml = [
     ...picks.map(g => mlRowHtml(g, false)),
-    ...extras.propCalls.map(c => propRowHtml(c, true, "PROP")),
+    ...headlineProps.map(c => propRowHtml(c, true, c.source === "lean" ? "LEAN" : "PROP")),
     ...extras.fadeCalls.map(c => propRowHtml(c, true, "FADE"))
   ].join("");
+  const topPanelTitle = totalOfficial ? "Tonight&rsquo;s official calls" : nLeans ? `Top ${topLeans.length} matchup leans tonight (ranked by strength)` : "Tonight&rsquo;s official calls";
+  const moreLeansNote = !nEdge && nLeans > topLeans.length
+    ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">Showing the top ${topLeans.length} of ${nLeans} matchup leans here. All ${nLeans} leans are grouped under their games below.</div>`
+    : "";
   const noMlNote = !picks.length
     ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">No moneyline Leo Picks tonight (65%+ win chance, -230 to -115, +7% edge cap + guardrails).</div>`
     : "";
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nba");
   const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim}">Live boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Trends</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
+  const footerRecBits = [
+    propRec ? `Props: ${propRec}` : "",
+    `ML Picks: ${rec}`
+  ].filter(Boolean).join(" · ");
 
   const body = [
     E.header("NBA members"),
     E.hero({ eyebrow: `Leo NBA Member Brief &middot; ${esc(nice)}`,
-      title: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: `${esc(callSummary)} &middot; Read at ${esc(readAt)}` }),
-    E.panel("Tonight&rsquo;s official calls",
+      title: totalOfficial
+        ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`
+        : `${games.length} game${games.length === 1 ? "" : "s"} tonight: ${nLeans ? `top ${topLeans.length} matchup leans` : "full slate brief"}`,
+      subtitle: `${esc(summaryBits.join(" · ") || "No official calls")} &middot; Read at ${esc(readAt)}` }),
+    E.panel(topPanelTitle,
       (callRowsHtml ? tbl(callRowsHtml.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;font-family:${SANS};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates tonight.</p>`) +
-      noMlNote + quickBoards),
+      moreLeansNote + noMlNote + quickBoards),
     trendBlock.html,
-    featured.length ? `<div style="font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; referee crews" : "Games with official calls"}</div>` + featured.map(b => b.html).join("") : "",
+    featured.length ? `<div style="font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; referee crews" : "Game-by-game brief &amp; referee crews"}</div>` + featured.map(b => b.html).join("") : "",
     RT.html,
-    `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px">Leo ML Picks so far: ${esc(rec)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>`,
+    `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px">${esc(footerRecBits)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>`,
     E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"], [`${SITE}/nba/trends/`, "NBA Trends"], [`${SITE}/nba/referees/`, "NBA referees"]],
       note: "Numbers are frozen at tip and graded on the site, wins and losses alike." })
   ].filter(Boolean).join("\n");
@@ -356,18 +428,19 @@ function brief(doc, { record } = {}) {
   const html = E.shell({ title: subject, preheader: `${callSummary} across ${games.length} games, plus referee crews.`, body });
   const text = [
     `Leo NBA Member Brief, ${nice}`,
-    `Official calls: ${callSummary} · Read at ${readAt}`,
+    `${callSummary} · Read at ${readAt}`,
     "",
-    "TONIGHT'S OFFICIAL CALLS",
+    totalOfficial ? "TONIGHT'S OFFICIAL CALLS" : nLeans ? `TOP ${topLeans.length} MATCHUP LEANS TONIGHT (RANKED BY STRENGTH)` : "TONIGHT'S OFFICIAL CALLS",
     ...(picks.length ? picks.map(g => `- ML Pick: ${N(g.leo.pick.team)} ${money(g.leo.pick.price)} (${N(g.away)} at ${N(g.home)}, Leo ${pct(g.leo.pick.p)})`) : ["- No moneyline Leo Picks tonight."]),
-    ...extras.propCalls.map(c => `- Prop: ${fmtNbaProp(c)}`),
+    ...headlineProps.map(c => `- ${c.source === "lean" ? "Lean" : "Prop"}: ${fmtNbaProp(c)}`),
     ...extras.fadeCalls.map(c => `- Heavy-Juice Fade (separate): ${fmtNbaProp(c)}`),
+    ...(!nEdge && nLeans > topLeans.length ? [`(Showing top ${topLeans.length} of ${nLeans} leans; full game-by-game list below.)`] : []),
     "",
     ...trendBlock.text,
-    ...(featured.length ? ["GAMES WITH OFFICIAL CALLS", ...featured.map(b => b.text), ""] : []),
+    ...(featured.length ? ["GAME-BY-GAME BRIEF & REFEREE CREWS", ...featured.map(b => b.text), ""] : []),
     ...RT.text,
     "",
-    `Leo ML Picks so far: ${rec}. Full record: ${SITE}/nba/results/`,
+    `${footerRecBits}. Full record: ${SITE}/nba/results/`,
     "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []),
     'Reply "unsubscribe" to stop these.'
