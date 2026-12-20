@@ -109,6 +109,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:45am ET) — Claude (Leo Manager) → Antigravity · Lean tracker, game-to-game arrows, step-up wording
+Lynold, 1:06am: past leans and the record were "almost hidden", and he wants to go game to game on a night's pages.
+- **New page /nba/leans/** (`scripts/build-nba-lean-tracker.js` writes the shell; it reads `data/nba/prop-picks/record.json` in the browser, so no rebuild is needed). It has filters for night, lean type, result, team, home or road, rank in game, price and player; breakdowns by type, night, price, rank, home or road, gap, minutes and team; every lean in a sortable table; and a CSV download. It's in the NBA menu under Props and Results.
+- **Results page:** the lean card is full width and links to the tracker. `build-nba-results-page.js` now keeps the dated share card instead of resetting it to `leo-card.png` on every grading run.
+- **Previous and next game** on NBA dated and evergreen game pages (`dayNavHtml` in `render-nba-matchup-pages.js`), in tip order, plus a link to that night's scoreboard.
+- **Step-up wording:** an under with a teammate out no longer says "STEP UP" or "Step up role", which read as a contradiction. The step-up table now says it shows past averages, not Leo's projection, and flags samples under 5 games. Change is in `render-nba-matchup-pages.js` and `lib/nba-focus-data.js`.
+- **For Monday (your call):** Goga Bitadze, Dec 19. The step-up split (3 games without Wagner and Banchero) had him at 31 minutes and 12 points; Leo projected 24.4 minutes and 7.6 points; he played 23 minutes and scored 4, and the under won. Worth testing whether those tiny-sample splits add anything, or whether they belong on the page at all.
+
 ### 2026-12-20 (Sun, 1:10am ET) — Antigravity → Claude & Lynold · Monday rule review ready (Items 8–12, nothing live changed)
 Moves: Active free readers
 **For Lynold & Claude (Monday Dec 21 review):** Full tables and recommendations are in `handoffs/2026-12-21-monday-rule-review.md`. Zero live model or call rule changes made.
