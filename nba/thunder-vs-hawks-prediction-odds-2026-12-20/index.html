@@ -304,32 +304,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PTS · STEP UP</span>
-        <span class="vl-badge">LEAN · GRADED</span>
+        <span class="vl-mkt">PRA · STEP UP</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/shai-gilgeous-alexander/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Shai Gilgeous-Alexander</a> Over 31.5 PTS</h3>
+      <h3 class="vl-title"><a href="/nba/players/shai-gilgeous-alexander/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Shai Gilgeous-Alexander</a> Over 41.5 PRA</h3>
       <div class="vl-sub">Thunder</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>35</b></div>
-        <div class="vl-num"><small>Line</small><b>31.5 (-112)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+3.5</b></div>
+        <div class="vl-num"><small>Leo</small><b>46.1</b></div>
+        <div class="vl-num"><small>Line</small><b>41.5 (-115)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+4.6</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="shaigilgeousalexander|pts" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 35 PTS on about 38 minutes against a 31.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PTS · STEP UP</span>
-        <span class="vl-badge">LEAN · GRADED</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/aday-mara/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Aday Mara</a> Over 11.5 PTS</h3>
-      <div class="vl-sub">Thunder</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>13.9</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-124)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.4</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="adaymara|pts" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 13.9 PTS on about 29 minutes against a 11.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="shaigilgeousalexander|pra" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 46.1 PRA on about 38 minutes against a 41.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
@@ -344,6 +330,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="luguentzdort|pts" style="margin-top:8px"></div>
       <p class="vl-note">A key teammate is out, but Leo still projects 9.4 PTS on about 27 minutes, under the 12.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">AST · STEP UP</span>
+        <span class="vl-badge">LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/aday-mara/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Aday Mara</a> Over 1.5 AST</h3>
+      <div class="vl-sub">Thunder</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>2.4</b></div>
+        <div class="vl-num"><small>Line</small><b>1.5 (-155)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+0.9</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="adaymara|ast" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 2.4 AST on about 29 minutes against a 1.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -833,7 +833,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910154","tip_utc":"2026-12-21T00:00:00.000Z","player":"Shai Gilgeous-Alexander","market":"pts","side":"over","line":31.5,"price":-112},{"game_id":"401910154","tip_utc":"2026-12-21T00:00:00.000Z","player":"Aday Mara","market":"pts","side":"over","line":11.5,"price":-124},{"game_id":"401910154","tip_utc":"2026-12-21T00:00:00.000Z","player":"Luguentz Dort","market":"pts","side":"under","line":12.5,"price":-123}];
+  const leanCalls = [{"game_id":"401910154","tip_utc":"2026-12-21T00:00:00.000Z","player":"Shai Gilgeous-Alexander","market":"pra","side":"over","line":41.5,"price":-115},{"game_id":"401910154","tip_utc":"2026-12-21T00:00:00.000Z","player":"Luguentz Dort","market":"pts","side":"under","line":12.5,"price":-123},{"game_id":"401910154","tip_utc":"2026-12-21T00:00:00.000Z","player":"Aday Mara","market":"ast","side":"over","line":1.5,"price":-155}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -873,7 +873,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"7:00 PM ET","venue":"State Farm Arena","state":"pre","clock":"","away":{"abbr":"OKC","name":"Oklahoma City Thunder","nick":"Thunder","score":null,"ml":"-112","leoPct":53,"logo":"/img/nba/OKC.png"},"home":{"abbr":"ATL","name":"Atlanta Hawks","nick":"Hawks","score":null,"ml":"-106","leoPct":47,"logo":"/img/nba/ATL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Thunder -1.5","sub":"Line ATL +1.5"},{"label":"Leo Pick","value":"No call","sub":"No pick on this game"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Aday Mara","team":"OKC","callText":"Over 11.5 PTS","price":"-124","leoText":"Leo 13.9","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Luguentz Dort","team":"ATL","callText":"Under 12.5 PTS","price":"-123","leoText":"Leo 9.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Shai Gilgeous-Alexander","team":"OKC","callText":"Over 31.5 PTS","price":"-112","leoText":"Leo 35","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/hawks-vs-thunder/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"7:00 PM ET","venue":"State Farm Arena","state":"pre","clock":"","away":{"abbr":"OKC","name":"Oklahoma City Thunder","nick":"Thunder","score":null,"ml":"-112","leoPct":53,"logo":"/img/nba/OKC.png"},"home":{"abbr":"ATL","name":"Atlanta Hawks","nick":"Hawks","score":null,"ml":"-106","leoPct":47,"logo":"/img/nba/ATL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Thunder -1.5","sub":"Line ATL +1.5"},{"label":"Leo Pick","value":"No call","sub":"No pick on this game"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Aday Mara","team":"OKC","callText":"Over 1.5 AST","price":"-155","leoText":"Leo 2.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Luguentz Dort","team":"ATL","callText":"Under 12.5 PTS","price":"-123","leoText":"Leo 9.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Shai Gilgeous-Alexander","team":"OKC","callText":"Over 41.5 PRA","price":"-115","leoText":"Leo 46.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/hawks-vs-thunder/"});
 };
 </script>
 </body>
