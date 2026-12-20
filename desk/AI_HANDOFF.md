@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-20 (Sun) Week Ahead — Week of Dec 21, 2026
+- Regime chop: SPX 7,301.33 under its 200-day (≈ 7,375), VIX under 17.5; S&P 14/30 direction none (14-day 7,193 under 30-day 7,278, price over both).
+- SPX levels for the week: ceiling 7,364–7,375 (drop 50% + 200-day); floor 7,250–7,278 (drop 38.2% + 30-day); then 7,219 and 7,151.
+- Desk ideas: none opened or closed. XOM Jan 15 $150 put re-entry stays WATCHING (a trade into $154.75–155.85 and a 15-minute close back under $154; out over $156; target $145.30). On the radar, no contract: SPX ceiling put, BA call over its 30-day, NVDA at the $144.88–147.65 cluster.
+- Data: no live option quotes for a fourth night; prices from published reports, charts rebuilt from the Dec 18 published charts, option values estimated.
+- Docs changed: play-scorecard (header, log), desk-rules (log), themes (rates and oil evidence), watchlist (log).
+- Page: https://ndhorizon.com/research/2026-12-20-week-ahead/
+
 ### 2026-12-18 (Friday) Weekly Coaching — Week of Dec 14–18, 2026
 - Regime chop: SPX 7,301.33 (+1.46%, week +3.33%), over the 7,250 drop 38.2% and its 30-day (7,278.54); 14-day (7,193.47) still under the 30-day, so no direction. Next ceiling 7,364–7,376 (50% of the Oct 6 → Nov 20 drop plus the 200-day). VIX 17.39.
 - Desk ideas: BA Jan 15 $150 P ended (traded $156.84, over its $154.20 out line; ≈ −$267 est., price pending). NVDA Jan 15 $120 P still price pending (≈ −$417 est.). XOM Jan 15 $150 P still running (close $154.31, 44 cents under its out line). New listing: XOM Jan 15 $150 P re-entry on a failed push into $154.75–155.85 (out over $156, target $145.30, R:R 4.4).
