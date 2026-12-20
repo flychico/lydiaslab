@@ -305,9 +305,39 @@ function nba() {
     : "";
   const allHtml = `<h2>All 2026&ndash;27 NBA matchups (${alpha.length})</h2>
   <ul class="hub-grid" id="mx-all">${alpha.map(x => `<li data-q="${esc((x.label + " " + x.t1 + " " + x.t2).toLowerCase())}"><a href="${esc(x.url)}"><b>${esc(x.label)}</b><span>${x.upcoming ? esc(shortDate(x.date)) : x.scoreTxt ? esc(x.scoreTxt) : esc(shortDate(x.date))}${x.meetings > 1 ? ` &middot; ${x.meetings} games` : ""}</span></a></li>`).join("")}</ul>`;
+  // Item 15: Leo's Best Leans Tonight block on /nba/matchups/ hub (focus types: REB under, AST under, PRA over)
+  const bestLeansHtml = (() => {
+    const isBest = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+    const slugP = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const mkLbl = m => ({ pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" }[m] || String(m || "").toUpperCase());
+    const fmtO = o => o == null ? "" : (Number(o) > 0 ? `+${o}` : `${o}`);
+    const rec = readJson(path.join(ROOT, "data/nba/prop-picks/record.json"));
+    const todayIso = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    const dayDoc = readJson(path.join(ROOT, `data/nba/prop-picks/${todayIso}.json`));
+    const best = ((dayDoc && dayDoc.calls) || []).filter(c => c.source === "lean" && isBest(c)).sort((a, b) => (b.lean_score || 0) - (a.lean_score || 0)).slice(0, 10);
+    if (!best.length) return "";
+    const allB = ((rec && rec.days) || []).flatMap(d => d.calls || []).filter(c => isBest(c) && (c.result === "W" || c.result === "L"));
+    const bw = allB.filter(c => c.result === "W").length, bl = allB.filter(c => c.result === "L").length;
+    const bu = allB.reduce((s, c) => s + (Number(c.units) || 0), 0);
+    const recBit = (bw + bl) ? ` &middot; Best Leans ${bw}-${bl} (${bu >= 0 ? "+" : ""}${bu.toFixed(2)}u since Dec 16)` : "";
+    const cards = best.map((c, i) => `<a href="/nba/players/${esc(slugP(c.player))}/" style="display:block;background:#fff;border:1px solid #DFD4BC;border-top:2px solid #C9A84C;border-radius:10px;padding:9px 11px;text-decoration:none;color:#1A2535">
+      <div style="font-size:.7rem;font-weight:800;color:#8A6816;text-transform:uppercase;letter-spacing:.05em">#${i + 1} Best Lean &middot; ${esc(c.team)}</div>
+      <div style="font-weight:800;font-size:.92rem;margin-top:2px">${esc(c.player)}</div>
+      <div style="font-size:.82rem;font-weight:700;color:#1A2535;margin-top:2px">${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} ${esc(mkLbl(c.market))} ${esc(fmtO(c.price))}</div>
+      <div style="font-size:.74rem;color:#5A6475;margin-top:2px">Leo projects ${esc(c.proj)}</div>
+    </a>`).join("");
+    return `<section id="best-leans" aria-label="Leo's Best Leans Tonight" style="background:#FAF7F0;border:1px solid #DFD4BC;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 16px;margin:14px 0 18px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+        <div><div style="font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A6816">Leo&rsquo;s Best Leans Tonight (${best.length})${recBit}</div><h2 style="margin:2px 0 0;font-size:1.15rem">Top Graded Player Leans</h2></div>
+        <a href="/nba/tools/player-props/" style="font-size:.82rem;font-weight:700;color:#8A6816;text-decoration:none">Full props board &rarr;</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px">${cards}</div>
+    </section>`;
+  })();
   const hubBody = `
   <p class="dim">Permanent matchup pages for all ${alpha.length} NBA pairings Leo has covered this season. Each page keeps the next meeting up top and the full graded archive underneath.</p>
   <p class="links"><a href="/nba/scoreboard/">Tonight&rsquo;s NBA card</a> <a href="/nba/predictions/">NBA predictions by night</a> <a href="/nba/tools/player-props/">NBA player props</a> <a href="/nba/teams/">NBA teams</a> <a href="/nba/results/">Leo&rsquo;s NBA record</a></p>
+  ${bestLeansHtml}
   <div class="hub-search"><input type="search" id="mx-q" placeholder="Filter by team (e.g. Lakers, Celtics, OKC)..." aria-label="Filter NBA matchups by team"><span class="dim" id="mx-cnt"></span></div>
   ${upHtml}
   ${allHtml}

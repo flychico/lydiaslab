@@ -74,6 +74,42 @@ function nbaProps() {
   add(`nba-props|${JSON.stringify(rows)}`, `nba-props-${date}.jpg`, SC.shell(inner, ["every player's projection beside the line", "Leo's projection"]), ["nba/tools/player-props/index.html"]);
 }
 
+function nflReceiving() {
+  const dir = path.join(ROOT, "data/nfl/rec-picks");
+  const rec = readJson("data/nfl/rec-picks/record.json");
+  let date = TODAY, calls = [];
+  if (fs.existsSync(dir)) {
+    const files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+    for (let i = files.length - 1; i >= 0; i--) {
+      const d = readJson(`data/nfl/rec-picks/${files[i]}`);
+      if (d && Array.isArray(d.calls) && d.calls.length) { date = d.date || files[i].slice(0, 10); calls = d.calls; break; }
+    }
+  }
+  const rows = [];
+  for (const c of calls.slice(0, 5)) {
+    const sideStr = c.side === "under" ? "Under" : "Over";
+    const meta = [T.nick(c.team), c.opponent ? `vs ${T.nick(c.opponent)}` : "", `${sideStr} ${c.line} yds${c.price != null ? ` (${am(c.price)})` : ""}`].filter(Boolean).join(" · ");
+    rows.push({ badge: nflBadge(c.team), name: c.player, meta, bar: null, value: Math.round(Number(c.projection || 0)), unit: "YDS" });
+  }
+  if (!rows.length) {
+    // Fallback to upcoming NFL WR projections so the card never falls back to the TD card
+    for (let k = 0; k <= 6 && !rows.length; k++) {
+      const dt = iso(k), props = readJson(`data/nfl/props-${dt}.json`);
+      const wrs = (Array.isArray(props) ? props : []).filter(p => p.market === "WR_REC_YARDS" && !p.sidelined && p.projection != null).sort((a, b) => Number(b.projection) - Number(a.projection));
+      if (wrs.length) {
+        date = dt;
+        for (const p of wrs.slice(0, 5)) {
+          rows.push({ badge: nflBadge(p.team), name: p.player, meta: `${T.nick(p.team)} vs ${T.nick(p.opponent)}${p.line != null ? ` · line ${p.line}` : ""}`, bar: null, value: Math.round(Number(p.projection)), unit: "YDS" });
+        }
+      }
+    }
+  }
+  if (!rows.length) return;
+  const recStr = rec && rec.graded ? `Official WR calls: ${rec.won}-${rec.lost}, ${units(rec.units)}` : "WR1 and WR2 receiving yards";
+  const inner = `<div class="eye">NFL · ${esc(dayLabel(date))} · receiving yards</div><h1>Leo's WR receiving yards projections</h1>${SC.rowsHtml(rows)}`;
+  add(`nfl-receiving|${JSON.stringify([rows, recStr])}`, `nfl-receiving-${date}.jpg`, SC.shell(inner, [recStr, "Leo's projection"]), ["nfl/receiving-yards/index.html"]);
+}
+
 /* ---------- results ---------- */
 function tiles(list) { return `<div class="tiles" style="grid-template-columns:repeat(${list.length},1fr)">${list.map(t => `<div class="tile"><div class="k">${esc(t.k)}</div><div class="v">${esc(t.v)}</div><div class="s">${esc(t.s)}</div></div>`).join("")}</div>`; }
 function nbaResults() {
@@ -194,14 +230,13 @@ function reuse() {
     const isCurrent = wk => { try { return /<link rel="canonical" href="https:\/\/ndhorizon\.com\/nfl\/week\/">/.test(fs.readFileSync(path.join(ROOT, "nfl/week", wk, "index.html"), "utf8")); } catch (e) { return false; } };
     for (const wk of new Set([wks[wks.length - 1], ...wks.filter(isCurrent)].filter(Boolean))) out.push([`nfl/week/${wk}/index.html`, picks]);
   }
-  if (td) out.push(["nfl/receiving-yards/index.html", td]);
   const nbaRes = ogOf("nba/results/index.html");
   if (nbaRes) out.push(["nba/leans/index.html", nbaRes]);
   for (const [f, img] of out) if (SC.patchHead(path.join(ROOT, f), img)) console.log(`share cards: /${path.dirname(f)}/ shares ${img.replace(SC.ORIGIN, "")}`);
 }
 
 async function main() {
-  for (const f of [nbaProps, nbaResults, nflResults, parlay, nbaGames, nflGames]) { try { f(); } catch (e) { console.error(`share cards ${f.name}: ${e.message}`); } }
+  for (const f of [nbaProps, nflReceiving, nbaResults, nflResults, parlay, nbaGames, nflGames]) { try { f(); } catch (e) { console.error(`share cards ${f.name}: ${e.message}`); } }
   const manFile = path.join(ROOT, "data/share-cards.json");
   let man = {}; try { man = JSON.parse(fs.readFileSync(manFile, "utf8")); } catch (e) { /* first run */ }
   const hash = s => crypto.createHash("sha1").update(s).digest("hex").slice(0, 12);

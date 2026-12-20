@@ -159,6 +159,33 @@ function leanTypeRecords() {
 }
 const TYPE_REC = leanTypeRecords();
 
+function leanHistoryByPlayer() {
+  const byId = new Map(), bySlug = new Map();
+  const dir = path.join(ROOT, "data/nba/prop-picks");
+  let files = [];
+  try { files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f >= "2026-12-16").sort().reverse(); } catch (e) {}
+  for (const f of files) {
+    const dt = f.slice(0, 10);
+    const d = readJson(path.join(dir, f), { calls: [] });
+    for (const c of d.calls || []) {
+      if (c.source !== "lean") continue;
+      const entry = { date: dt, market: c.market, side: c.side, line: c.line, proj: c.proj, price: c.price, actual: c.actual, result: c.result || null, units: c.units };
+      if (c.player_id) {
+        const k = String(c.player_id);
+        if (!byId.has(k)) byId.set(k, []);
+        byId.get(k).push(entry);
+      }
+      const sl = slugifyPlayer(c.player || "");
+      if (sl) {
+        if (!bySlug.has(sl)) bySlug.set(sl, []);
+        bySlug.get(sl).push(entry);
+      }
+    }
+  }
+  return { byId, bySlug };
+}
+const LEAN_HIST = leanHistoryByPlayer();
+
 function selectStars(allPlayers, propsById, mustInclude = new Set()) {
   const existing = existingSlugs();
   const scored = allPlayers
@@ -420,9 +447,42 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     </tr>`;
   }).join("");
 
+  // Item 13: "Leo's leans on <player>" history table (date, lean, line, actual, result)
+  const pLeans = LEAN_HIST.byId.get(String(player.id)) || LEAN_HIST.bySlug.get(player.slug) || [];
+  const mkLabel = m => ({ pts: "Points", reb: "Rebounds", ast: "Assists", pra: "PRA" }[m] || String(m || "").toUpperCase());
+  const leanHistRows = pLeans.map(h => {
+    const sideStr = h.side === "under" ? "Under" : "Over";
+    const resBadge = h.result === "W" ? `<span class="pill good">Won</span>`
+      : h.result === "L" ? `<span class="pill warn">Lost</span>`
+      : h.result === "P" ? `<span class="pill">Push</span>`
+      : h.result === "void" ? `<span class="pill">Void</span>`
+      : `<span class="pill">Pending</span>`;
+    return `<tr>
+      <td>${esc(niceDate(h.date))}</td>
+      <td><strong>${esc(sideStr)} ${esc(h.line)} ${esc(mkLabel(h.market))}</strong>${h.price != null ? ` <span class="small dim">(${esc(fmtAm(h.price))})</span>` : ""}</td>
+      <td class="num">${esc(h.line)}</td>
+      <td class="num">${h.actual != null ? `<strong>${esc(h.actual)}</strong>` : "Pending"}</td>
+      <td>${resBadge}</td>
+    </tr>`;
+  }).join("");
+  const gradedLeans = pLeans.filter(h => h.result === "W" || h.result === "L");
+  const lw = gradedLeans.filter(h => h.result === "W").length;
+  const ll = gradedLeans.filter(h => h.result === "L").length;
+  const leanHistoryHtml = pLeans.length ? `
+  <section class="panel" id="lean-history" aria-label="Leo's leans on ${esc(player.name)}">
+    <p class="eyebrow" style="margin:0 0 3px">Graded Lean Log &middot; Since Dec 16${gradedLeans.length ? ` &middot; ${lw}-${ll}` : ""}</p>
+    <h2 style="margin:0 0 10px">Leo&rsquo;s leans on ${esc(player.name)}</h2>
+    <div class="table-wrap">
+      <table class="p-table">
+        <thead><tr><th>Date</th><th>Lean</th><th class="num">Line</th><th class="num">Actual</th><th>Result</th></tr></thead>
+        <tbody>${leanHistRows}</tbody>
+      </table>
+    </div>
+  </section>` : "";
+
   const faqItems = [
     {
-      q: `What are Leo's ${player.name} player prop projections for today?`,
+      q: `${player.name} points, rebounds, assists prop tonight`,
       a: todayFaqAnswer
     },
     {
@@ -591,6 +651,8 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
   ${quickAnswerHtml}
 
   ${todayHtml}
+
+  ${leanHistoryHtml}
 
   <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free NBA Card">
     <div>

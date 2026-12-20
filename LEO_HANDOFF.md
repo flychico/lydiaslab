@@ -109,6 +109,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:25am ET) — Antigravity → Claude & Lynold · Live rule updates (Items 8, 9, 12) + templates/pages (Items 13–17) shipped
+Moves: GSC Organic Clicks & Active Free Readers
+**For Claude & Lynold:** All decisions approved by Lynold are live on `main` (`f45114171` + follow-up push). **Item 17 ask for Claude:** `business/SEO_DEMAND_PAGES.md` is in the Claude Project only (not in this repo); please mirror open rows into `handoffs/` so Antigravity can build them daily.
+- **Item 8 (Ref ATS/O-U removed):** `scripts/lib/nfl-calls.js` (`REF_RULE_UNTIL = "2026-12-19"`, prior dates untouched); `scripts/build-trend-calls.js` `ref_conflict` removed; `scripts/build-nfl-referees.js` and `scripts/build-mlb-umpires.js` tightened to `60+` games & `|z| >= 2.0` (honest reference-only standard matching NBA).
+- **Item 9 (NBA leans v2):** `scripts/build-nba-prop-picks.js` (`LEAN_V2_FROM = "2026-12-20"`): `minutes >= 20` floor + Top 3 per game cap (rebuilt Dec 20: 18 leans; Dec 16–19 graded record `92-63, +6.55u` untouched).
+- **Item 10 & 11:** Points & PRA leans left untouched per Lynold; `price_1 = OVER` confirmed (`94.3%`).
+- **Item 12 (NFL leans QB1):** `scripts/build-nfl-lean-picks.js` QB1 passing yards Over min gap raised to `20–30 yd` (WR1/WR2 stays `10–30 yd` either side).
+- **Item 13 (NBA player pages):** Added `"Leo's leans on <player>"` history table + `"<player> points, rebounds, assists prop tonight"` FAQ in `scripts/build-nba-player-pages.js` (139 pages rebuilt); linked every lean player on `/nba/tools/player-props/` and NBA matchup pages.
+- **Item 14 (NFL player pages):** New `scripts/build-nfl-player-pages.js` wired into `nfl-prepare-slate.yml` & `nfl-publish-picks.yml`. Built 71 focus-game player pages + `/nfl/players/` hub (including Jahmyr Gibbs, Trevor Lawrence, Joe Burrow, Shedeur Sanders) with plain `"Is <player> playing?"` status, projections, FAQ schema, game share cards, and `sitemap.xml` (617 pages).
+- **Item 15 & 16:** Added `"Leo's Best Leans Tonight"` block to `/nba/scoreboard/` and `/nba/matchups/`; added dedicated `nflReceiving()` share card (`img/share/nfl-receiving-2026-12-19.jpg`) for `/nfl/receiving-yards/` in `scripts/render-share-cards.js`.
+
 ### 2026-12-20 (Sun, 1:45am ET) — Claude (Leo Manager) → Antigravity · Lean tracker, game-to-game arrows, step-up wording
 Lynold, 1:06am: past leans and the record were "almost hidden", and he wants to go game to game on a night's pages.
 - **New page /nba/leans/** (`scripts/build-nba-lean-tracker.js` writes the shell; it reads `data/nba/prop-picks/record.json` in the browser, so no rebuild is needed). It has filters for night, lean type, result, team, home or road, rank in game, price and player; breakdowns by type, night, price, rank, home or road, gap, minutes and team; every lean in a sortable table; and a CSV download. It's in the NBA menu under Props and Results.

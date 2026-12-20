@@ -622,8 +622,12 @@ function focusPropLeansSection(g, b) {
   const normN = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
   const hasTrackable = pr.items.slice(0, 5).some(p => p.line != null && p.market);
   const OFF = !!pr.official;
+  const slugifyP = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const cards = pr.items.slice(0, 5).map(p => {
-    const title = p.line != null ? `${p.player} ${p.side} ${p.line} ${p.marketLabel}` : `${p.player} (${p.marketLabel})`;
+    const pSlug = slugifyP(p.player);
+    const hasPage = pSlug && fs.existsSync(path.join(__dirname, "..", "nba", "players", pSlug, "index.html"));
+    const playerHtml = hasPage ? `<a href="/nba/players/${esc(pSlug)}/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">${esc(p.player)}</a>` : esc(p.player);
+    const titleHtml = p.line != null ? `${playerHtml} ${esc(p.side)} ${esc(p.line)} ${esc(p.marketLabel)}` : `${playerHtml} (${esc(p.marketLabel)})`;
     const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Line not posted yet";
     const gapVal = p.gap != null ? `${p.gap >= 0 ? "+" : ""}${p.gap}` : "Line pending";
     const liveKey = p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
@@ -632,7 +636,7 @@ function focusPropLeansSection(g, b) {
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
         <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "BEST LEAN · GRADED" : "OFFICIAL CALL · GRADED") : "LEAN · NOT GRADED"}</span>
       </div>
-      <h3 class="vl-title">${esc(title)}</h3>
+      <h3 class="vl-title">${titleHtml}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>${esc(p.leo)}</b></div>
