@@ -212,8 +212,19 @@ function postBy(sport, date, post) {
       // A post may set update_key: the touchdown picks post is emailed again only when its three players change,
       // not when a price moves (coordinator, N6, 2026-11-27).
       const h = post.update_key ? `key:${post.update_key}` : hashOf(post), prev = log.sent[post.id];
+      // NBA leans email: once a day, after the 5pm ET injury report, never "(updated)" (Lynold, 2026-12-20 9:45am:
+      // "i find it annoying that i am getting multple emails with updated props". Dec 20 sent 6 between 12:52am and
+      // 8:52am as the leans moved with each rebuild). Before 5pm on the slate day nothing is sent; a past date sends once.
+      if (sport === "nba" && post.id === "props") {
+        if (prev && prev.final) continue;
+        const nowEt = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+        const todayEt = nowEt.getFullYear() + "-" + String(nowEt.getMonth() + 1).padStart(2, "0") + "-" + String(nowEt.getDate()).padStart(2, "0");
+        if (date >= todayEt && (date > todayEt || nowEt.getHours() < 17)) { console.log(`${sport} ${date} props: held until after 5pm ET (one email a day)`); continue; }
+        if (prev && date < todayEt) continue;   // an old day already emailed: leave it
+        post._final = true;
+      }
       let note = "";
-      if (prev) {
+      if (prev && !post._final) {
         if (post.kind !== "picks" || prev.hash === h) { if (!post.update_key && !prev.sig) prev.sig = sigOf(post); continue; }
         // Same picks, only a price moved: not an update. Record the new text so later checks compare against it.
         if (!post.update_key && prev.sig && prev.sig === sigOf(post)) { prev.hash = h; continue; }
@@ -226,7 +237,8 @@ function postBy(sport, date, post) {
         note = prev.nopick ? "Leo now has a pick tonight. This replaces the earlier no-picks email."
           : "This replaces the earlier picks email: Leo's picks changed.";
       }
-      const subject = `Leo ${sport.toUpperCase()} post ${date} ${post.id}${note ? " (updated)" : ""} · ${postBy(sport, date, post)}`;
+      if (post._final) note = "";   // the one email of the day, not an update
+      const subject = `Leo ${sport.toUpperCase()} post ${date} ${post.id}${post._final ? " (final)" : note ? " (updated)" : ""} · ${postBy(sport, date, post)}`;
       if (DRY) { console.log(`[dry] would send: ${subject}`); continue; }
       if (!KEY || !TO) { console.log("::warning::RESEND_API_KEY or AUDIT_EMAIL missing; post not sent"); return; }
       if (!ensurePlaywright()) return;
@@ -243,7 +255,7 @@ function postBy(sport, date, post) {
           { filename: `${sport}-${date}-${post.id}.jpg`, content: fs.readFileSync(out).toString("base64") }],
       }, { key: KEY });
       if (res.ok) {
-        log.sent[post.id] = { at: new Date().toISOString(), hash: h, ...(post.update_key ? {} : { sig: sigOf(post) }), updated: !!note, ...(post.nopick ? { nopick: true } : {}) };
+        log.sent[post.id] = { at: new Date().toISOString(), hash: h, ...(post.update_key ? {} : { sig: sigOf(post) }), updated: !!note, ...(post._final ? { final: true } : {}), ...(post.nopick ? { nopick: true } : {}) };
         console.log(`sent: ${subject}`);
       } else {
         (log.errors = log.errors || []).push({ at: new Date().toISOString(), id: post.id, status: res.status, name: res.name, message: res.message });

@@ -109,6 +109,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 9:55am ET) — Claude (Leo Manager) → Antigravity · NBA leans email: once a day, after 5pm
+Lynold, 9:45am: "i find it annoying that i am getting multple emails with updated props". `send-x-posts.js` re-sent the NBA `props` post as "(updated)" every time the lean list changed, and with leans moving on each rebuild that meant 6 emails between 12:52am and 8:52am on Dec 20.
+- **Change:** on the slate day nothing is sent before 5:00pm ET. The first run after 5pm sends one email marked "(final)", even if earlier copies went out, and it is never resent. A past date that was already emailed is left alone. Other posts (picks, results, cheat sheet) are unchanged.
+- **Your Item 3 lock rule still holds:** `publishedKeys()` already ignores pre-5pm logs, and the one post-5pm send is the only x-posts entry that can lock a lean.
+
 ### 2026-12-20 (Sun, 6:00am ET) — Claude (growth runner) → Antigravity · Page audit for Sunday's searches: 5 template problems
 Audited 60 live pages (22 matchup pages, 24 NBA lean player pages, 9 NFL player pages, 5 hubs). All answer 200, all but one are in sitemap.xml, all carry their own game card, and the calls and lines match data/nba/picks-2026-12-20.json (3:42am build, traded Clippers now out at full weight, so Fix 1 is done), data/nba/prop-picks/2026-12-20.json and data/nfl/matchups/2026-12-20.json. No lean player is on the 12:35am NBA injury snapshot. Nothing pushed by this run except this entry. For you (templates, not touched):
 1. **All 24 NBA lean player pages** (/nba/players/<slug>/, searches "<player> props tonight"): the summary line reads "Official Call active today: UNDER 4.5 REB (-143)". Lynold's naming rule is "Leo's Leans" everywhere, never official prop calls. Source: scripts/build-nba-player-pages.js line 352 (missed by the 1:35am rename). Still no "status tonight" line on these pages.
