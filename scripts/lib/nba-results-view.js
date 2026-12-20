@@ -148,9 +148,9 @@ function make(nick) {
       kpiCard("Leo Picks (ML) &middot; since " + esc(dayShort(P.from).replace(/^\w+, /, "")), P.n ? rec(P) : "0-0",
         '<span class="kpi-unit ' + uCls(P.units || 0) + '">' + u(P.units || 0) + '</span>',
         (P.n < 50 ? P.n + " of 50 graded calls" : P.n + " graded calls") + " &middot; 65%+ fav (-230 to -115, guarded)", "navy") +
-      (PC ? kpiCard("Official Prop Calls &middot; since Dec 16", pcRec,
+      (PC ? kpiCard("Player Leans &middot; since Dec 16", pcRec,
         '<span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span>',
-        pcSample + " &middot; PTS/REB/AST", PC.units > 0.004 ? "good" : PC.units < -0.004 ? "bad" : "accent") : "") +
+        pcSample + ' &middot; <a href="#prop-calls">every lean, day by day</a>', PC.units > 0.004 ? "good" : PC.units < -0.004 ? "bad" : "accent") : "") +
       kpiCard("Value Dog / Lotto (Retired)", ltRec,
         '<span class="kpi-unit ' + uCls((LT && LT.units) || 0) + '">' + u((LT && LT.units) || 0) + '</span>',
         ltSample + " &middot; Dec 4&ndash;8 archive", "accent") +
@@ -162,17 +162,38 @@ function make(nick) {
     // Separate logs strip (Official Prop Calls log + Value Dog / Lotto archive)
     const propCard = (() => {
       if (!PC || team || date) return "";
-      const rows = (PC.days || []).slice().reverse().flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c })));
-      const body = rows.map(c => {
-        const mk = String(c.market || "").toUpperCase();
-        const sd = c.side === "over" ? "O" : "U";
-        const res = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
-        return '<tr><td>' + esc(c.date.slice(5)) + '</td><td><b>' + esc(c.player) + '</b> <span class="dim">' + esc(c.team || "") + '</span> &middot; ' + sd + ' ' + esc(c.line) + ' ' + esc(mk) + '</td><td class="n">' + sgn(c.price) + '</td><td class="n">' + esc(c.proj) + '</td><td class="n">' + (c.actual != null ? esc(c.actual) : "&mdash;") + '</td><td class="n">' + res + '</td><td class="n">' + (c.units != null ? u(c.units) : "&mdash;") + '</td></tr>';
+      // Leo's player leans: record, Best Lean record, by type, then every graded day (Lynold, Dec 20:
+      // "where on the website i click to see our previous day's leans or even so where do i see the record").
+      const MK = { pts: "points", reb: "rebounds", ast: "assists", pra: "points + rebounds + assists" };
+      const isBest = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+      const tally = list => { let w = 0, l = 0, un = 0; list.forEach(c => { if (c.result === "W") w++; else if (c.result === "L") l++; if (c.units != null) un += c.units; }); return { w: w, l: l, un: Math.round(un * 100) / 100, n: w + l }; };
+      const recTxt = t => t.w + "-" + t.l + ' <span class="kpi-unit ' + uCls(t.un) + '">' + u(t.un) + '</span>';
+      const all = (PC.days || []).flatMap(d => (d.calls || []).map(c => ({ date: d.date, ...c })));
+      const graded = all.filter(c => c.result === "W" || c.result === "L" || c.result === "P" || c.result === "void");
+      const best = tally(graded.filter(isBest));
+      const types = [["reb", "under"], ["ast", "under"], ["pra", "over"], ["pts", "under"], ["pts", "over"], ["reb", "over"], ["ast", "over"], ["pra", "under"]].map(([m, sd]) => {
+        const t = tally(graded.filter(c => c.market === m && c.side === sd));
+        if (!t.n) return "";
+        const b = isBest({ market: m, side: sd });
+        return '<tr' + (b ? ' style="font-weight:700"' : '') + '><td>' + (sd === "over" ? "Over" : "Under") + " " + esc(MK[m]) + (b ? ' <span style="background:#C9A84C;color:#111;border-radius:6px;padding:1px 6px;font-size:.72rem">BEST LEAN</span>' : '') + '</td><td class="n">' + t.w + "-" + t.l + '</td><td class="n">' + u(t.un) + '</td></tr>';
       }).join("");
-      return '<article class="sep-card" id="prop-calls"><div class="sep-head"><span class="sep-lab">Official NBA Prop Calls</span><a class="sep-link" href="/nba/tools/player-props/">Workbench &rarr;</a></div>' +
+      const days = (PC.days || []).slice().reverse().filter(d => (d.calls || []).some(c => c.result));
+      const pending = (PC.days || []).filter(d => (d.calls || []).length && (d.calls || []).every(c => !c.result));
+      const dayHtml = days.map((d, i) => {
+        const t = tally(d.calls || []);
+        const rows = (d.calls || []).slice().sort((a, b) => (isBest(b) - isBest(a)) || ((b.lean_score || 0) - (a.lean_score || 0))).map(c => {
+          const res = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
+          return '<tr><td><b>' + esc(c.player) + '</b> <span class="dim">' + N(c.team || "") + '</span>' + (isBest(c) ? ' <span style="color:#8A6816;font-weight:800;font-size:.72rem">BEST</span>' : '') + '<br><span class="dim">' + (c.side === "over" ? "Over" : "Under") + ' ' + esc(c.line) + ' ' + esc(MK[c.market] || c.market) + '</span></td><td class="n">' + sgn(c.price) + '</td><td class="n">' + esc(c.proj) + '</td><td class="n">' + (c.actual != null ? esc(c.actual) : "&mdash;") + '</td><td class="n">' + res + '</td><td class="n">' + (c.units != null ? u(c.units) : "&mdash;") + '</td></tr>';
+        }).join("");
+        return '<details class="sep-log"' + (i === 0 ? ' open' : '') + '><summary>' + esc(dayShort(d.date)) + ': ' + recTxt(t) + '</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Player &amp; lean</th><th class="n">Price</th><th class="n">Leo</th><th class="n">Final</th><th class="n">Result</th><th class="n">Units</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+      }).join("");
+      const pendN = pending.reduce((n, d) => n + d.calls.length, 0);
+      return '<article class="sep-card" id="prop-calls"><div class="sep-head"><span class="sep-lab">Leo&rsquo;s player leans &middot; since Dec 16</span><a class="sep-link" href="/nba/tools/player-props/">Tonight&rsquo;s leans &rarr;</a></div>' +
         '<div class="sep-stat"><span class="sep-rec">' + pcRec + '</span><span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span><span class="sep-sample">' + pcSample + '</span></div>' +
-        '<p class="sep-desc">' + 'Points, rebounds and assists calls, locked before tip, 1 unit each, kept apart from moneyline picks.</p>' +
-        (rows.length ? '<details class="sep-log"><summary>Prop Calls log (' + rows.length + ')</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player &amp; Call</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>' + body + '</tbody></table></div></details>' : '') +
+        (best.n ? '<p class="sep-desc"><b>Best Leans: ' + recTxt(best) + '</b> (rebounds unders, assists unders, points + rebounds + assists overs).</p>' : '') +
+        '<p class="sep-desc">Every lean is posted before tip and graded the next morning at 1 unit, wins and misses.' + (pendN ? ' Tonight&rsquo;s ' + pendN + ' leans are on the <a href="/nba/tools/player-props/">player props page</a> and get graded tomorrow.' : '') + '</p>' +
+        (types ? '<div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Lean type</th><th class="n">Record</th><th class="n">Units</th></tr></thead><tbody>' + types + '</tbody></table></div>' : '') +
+        dayHtml +
         '</article>';
     })();
 
