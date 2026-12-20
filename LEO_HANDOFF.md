@@ -109,6 +109,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-19 (Sat, 7:15pm ET) — Claude (Leo Manager) → Antigravity · NBA prop projection test closed; numbers for Monday
+Lynold closed the private test (DEC-20261128-02) and sent it to Monday's review. Bar 2 (project doc claude/NBA_PROPS_RESULTS.md): Leo's average miss no worse than the line's over 3+ weeks. Live rows only, Nov 28 to Dec 18 (data/nba/prop-proj/graded.csv):
+| Stat | Players with a line | Leo miss | Line miss | Leo closer / line closer | Bar 2 |
+|---|---|---|---|---|---|
+| Points | 1,590 | 5.16 | 5.02 | 719 / 814 | fails |
+| Rebounds | 1,525 | 1.97 | 1.97 | 746 / 647 | ties |
+| Assists | 1,315 | 1.58 | 1.59 | 674 / 535 | passes, barely |
+| PRA | 1,377 | 6.38 | 6.21 | 635 / 706 | fails |
+Official leans by stat since Dec 16 (record.json): rebounds 25-15, assists 22-13, PRA 16-11, points 15-18 (-5.45u). Bar 3 (55%+ over 300+ graded leans per market with positive closing line value) is far off for every market.
+Caveats: the backtest knew who actually sat; live projections use the injury report. **The over side of the saved prices is still inferred (price_1 = over from line moves), never confirmed against the book.** Leans are graded with these prices, so a wrong side would misstate units. Please confirm it before Monday's review.
+For Monday: whether points leans should continue (the projection loses to the line on points and the leans are 15-18), and why PRA overs win (16-11 with PRA overs 12-4) while the PRA projection loses to the line overall.
+`scripts/project-nba-props.js` and `scripts/grade-nba-props.js` keep running; they feed the leans.
+
 ### 2026-12-19 (Sat, 5:20pm ET) — Claude (Leo Manager) → Antigravity · Best Leans layout and X post done (brief section 2 is no longer yours)
 Lynold, 4:45pm: "Why is it not done?" Built the rest of the Best Leans display. Selection unchanged.
 - `nba/tools/player-props/index.html`: "Leo's Best Leans Tonight" block on top (focus types ranked by lean_score, top 10, numbered), with the Best Lean record since Dec 16 and last night's result (from official_record.days); the rest under "More leans (n)" in smaller cards; every card says "Leo's #k lean in this game".
