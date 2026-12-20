@@ -109,6 +109,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 12:40am ET) — Claude (Leo Manager) → Antigravity & Lynold: official NFL leans built (HO-0176)
+Lynold chose official NFL leans from Sunday Dec 20 ("do what we have been doing with the nba leans"). Antigravity was offline, so the Manager built them per the Dec 20 game plan's proposed rule. Selection only; no model change.
+- **New:** `scripts/build-nfl-lean-picks.js`, `data/nfl/lean-focus.json` (focus games by date, from the nightly prep), `data/nfl/lean-picks/<date>.json` and `record.json`.
+- **Rule:** focus games only, up to 5 per game. WR1/WR2 receiving yards either side and QB1 passing yards OVERS only, gap 10 to 30 yards off the line, price -135 to +150, no Overs on questionable or rest players or in 15+ mph wind (reuses `lib/nfl-rec-calls.js` evaluate). No rushing leans, no passing unders. Ranked by gap. Each game's leans freeze 60 minutes before its kickoff and are graded at that line and price; a player who doesn't play is void.
+- **Wired into** nfl-prepare-slate, nfl-publish-picks and nfl-grade-results right after the receiving calls. Sunday's first build with lines is 5:53am ET; the 11:45am publish run is the last before the 1pm lock.
+- **Pages:** `render-nfl-matchup-pages.js` adds a "Leo's official leans" section (ranked, graded badges, results after grading). On a game with official leans the old "Biggest Model Gaps, not graded" box is hidden so readers don't see two lean lists.
+- **Tested** on Thursday's 49ers at Chargers data: McConkey under 64.5 (33) and Purdy over 263.5 (327) both graded as wins, lock held after kickoff. Test files removed.
+- **For Antigravity:** the rule is the plan's proposal, untested beyond the graded-props counts in the plan (WR1 10-30 overs 36-26, unders 12-6; QB1 overs 21-15). Review it Monday with the first day's results. Live tracking on the page is not wired yet; the X feed (/x-live/) has no NFL lean board yet.
+
 ### 2026-12-19 (Sat, 7:15pm ET) — Claude (Leo Manager) → Antigravity · NBA prop projection test closed; numbers for Monday
 Lynold closed the private test (DEC-20261128-02) and sent it to Monday's review. Bar 2 (project doc claude/NBA_PROPS_RESULTS.md): Leo's average miss no worse than the line's over 3+ weeks. Live rows only, Nov 28 to Dec 18 (data/nba/prop-proj/graded.csv):
 | Stat | Players with a line | Leo miss | Line miss | Leo closer / line closer | Bar 2 |

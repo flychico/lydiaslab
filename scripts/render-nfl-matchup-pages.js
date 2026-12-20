@@ -1197,6 +1197,65 @@ function propLinesForGame(m){
   }
   return out;
 }
+/* Leo's official NFL leans (Lynold 2026-12-19, HO-0176): focus games, graded at the posted line.
+   Built by scripts/build-nfl-lean-picks.js into data/nfl/lean-picks/<date>.json. */
+const _leanDayCache=new Map();
+function officialLeansForGame(m){
+  if(!m||!m.date||!m.game_id) return [];
+  if(!_leanDayCache.has(m.date)){
+    let calls=[];
+    try{ const d=JSON.parse(fs.readFileSync(path.join(ROOT,"data/nfl/lean-picks",`${m.date}.json`),"utf8")); calls=Array.isArray(d.calls)?d.calls:[]; }catch(e){}
+    _leanDayCache.set(m.date,calls);
+  }
+  return _leanDayCache.get(m.date).filter(c=>String(c.game_id)===String(m.game_id)).sort((a,b)=>(a.rank||9)-(b.rank||9));
+}
+let _leanRec;
+function leanRecord(){
+  if(_leanRec!==undefined) return _leanRec;
+  try{ _leanRec=JSON.parse(fs.readFileSync(path.join(ROOT,"data/nfl/lean-picks/record.json"),"utf8")); }catch(e){ _leanRec=null; }
+  return _leanRec;
+}
+function officialLeanSection(m){
+  const leans=officialLeansForGame(m);
+  if(!leans.length) return "";
+  const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home);
+  const MK={WR_REC_YARDS:"Receiving yards",QB_PASS_YARDS:"Passing yards"};
+  const fp=v=>v==null||!Number.isFinite(+v)?"":(+v>0?"+"+Math.round(+v):String(Math.round(+v)));
+  const locked=leans.every(c=>c.locked_at);
+  const cards=leans.map(c=>{
+    const res=c.result==="W"?`<span class="vl-badge" style="background:#14532d;color:#fff">WON &middot; ${esc(c.actual)}</span>`
+      :c.result==="L"?`<span class="vl-badge" style="background:#7f1d1d;color:#fff">LOST &middot; ${esc(c.actual)}</span>`
+      :c.result==="P"?`<span class="vl-badge">PUSH</span>`:c.result==="void"?`<span class="vl-badge">VOID (DID NOT PLAY)</span>`
+      :`<span class="vl-badge" style="background:#b8860b;color:#111">#${esc(c.rank)} LEAN &middot; GRADED</span>`;
+    return `
+    <article class="vl-item">
+      <div class="vl-top"><span class="vl-mkt">${esc((MK[c.market]||c.market).toUpperCase())}</span>${res}</div>
+      <h3 class="vl-title">${esc(c.player)} ${c.side==="over"?"Over":"Under"} ${esc(c.line)}</h3>
+      <div class="vl-sub">${esc(TEAMS.nick(c.team))}${c.price!=null?` &middot; ${esc(fp(c.price))}`:""}</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo projects</small><b>${esc(c.projection)} yds</b></div>
+        <div class="vl-num"><small>Line</small><b>${esc(c.line)}</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>${c.gap>0?"+":""}${esc(c.gap)}</b></div>
+      </div>
+    </article>`;
+  }).join("");
+  const rec=leanRecord();
+  const recTxt=rec&&rec.graded?`Leo's NFL leans so far: ${rec.won}-${rec.lost}${rec.push?"-"+rec.push:""}, ${rec.units>0?"+":""}${(+rec.units).toFixed(2)} units (${rec.graded} graded since Dec 20).`:"First official NFL lean slate: Sunday, Dec 20.";
+  return `
+  <section class="vl-card" id="leans">
+    <div class="vl-hdr">
+      <div>
+        <span class="vl-eye">LEO'S OFFICIAL LEANS &middot; ${esc(A.toUpperCase())} AT ${esc(H.toUpperCase())}</span>
+        <h2 class="vl-h">Leo's ${leans.length} player lean${leans.length===1?"":"s"} for this game</h2>
+      </div>
+      <div class="vl-hdr-r"><span class="vl-pill">${locked?"FINAL LINE &middot; GRADED":"GRADED &middot; LINE FINAL 1 HR BEFORE KICKOFF"}</span></div>
+    </div>
+    <div class="vl-body">
+      <p class="vl-disc">Ranked by how far Leo's projection sits from the line. Each lean is graded the next morning at the line and price shown, wins and misses. ${esc(recTxt)}</p>
+      <div class="vl-grid">${cards}</div>
+    </div>
+  </section>`;
+}
 function vsLineSection(m){
   const g=m.leo&&m.leo.game;
   if(!g) return "";
@@ -2305,7 +2364,8 @@ ${staticNav("nfl")}
     <div class="box"><span class="lbl">Total</span><span class="val">${v(m.total_line)}</span></div>
   </section>
   ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null,SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],(GAME_TRENDS&&GAME_TRENDS[m.game_id]&&GAME_TRENDS[m.game_id].length)?["game-trends","Trends"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
-  ${vsLineSection(m)}
+  ${officialLeanSection(m)}
+  ${officialLeansForGame(m).length?"":vsLineSection(m)}
   ${spotlightSection(m)}
   ${keyMatchupFormSection(m)}
   ${gameTrendsSection(m)}
