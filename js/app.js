@@ -413,6 +413,7 @@ const LEO_SRC_ALIAS = {
   openai: "chatgpt", chatgpt: "chatgpt", perplexity: "perplexity", claude: "claude",
   gemini: "gemini", grok: "grok", github: "github", kaggle: "kaggle",
   substack: "substack", alternativeto: "alternativeto", saashub: "saashub",
+  gbp: "gbp", "google-business": "gbp", google_business: "gbp", "google-business-profile": "gbp", googlebusiness: "gbp", "google-post": "gbp",
   outreach: "outreach", invite: "invite", "direct-invite": "invite"
 };
 function sanitizeSourceTag(raw, allowDot) {
@@ -436,6 +437,7 @@ function sourceFromReferrer(ref) {
   if (host === "t.co" || host === "x.com" || host === "twitter.com" || /\.twitter\.com$/.test(host)) return "x";
   if (host === "producthunt.com" || /\.producthunt\.com$/.test(host)) return "ph";
   if (host === "gemini.google.com") return "gemini";
+  if (host === "business.google.com" || host === "posts.gle" || host === "share.google") return "gbp";
   if (/(^|\.)google\.[a-z.]+$/.test(host)) return "google";
   if (host === "bing.com" || /\.bing\.com$/.test(host)) return "bing";
   if (host === "duckduckgo.com" || /\.duckduckgo\.com$/.test(host)) return "ddg";
@@ -603,8 +605,21 @@ function wireAllSignupForms(root) {
         let emailed = false;
         try { const body = await res.json(); emailed = !!(body && body.emailed); } catch (_) { /* older service: no note */ }
         try { localStorage.setItem("leo_signed_up", String(Date.now())); } catch (_) {}   // the sign-up pop up never shows again
-        // GA4 key event (Lynold, Nov 27: "Fix both"): list, page, slot, and channel source. No email or name is sent.
-        try { if (typeof gtag === "function") gtag("event", "sign_up", { method: list, signup_page: location.pathname, signup_form: signupSlot, signup_source: (attrSnap && attrSnap.src) || "direct" }); } catch (_) {}
+        // GA4 key events (Lynold, Nov 27 & Dec 16): list, page, slot, form_id, and channel source. No email or name is sent.
+        try {
+          if (typeof gtag === "function") {
+            const evParams = {
+              method: list,
+              page_path: location.pathname,
+              signup_page: location.pathname,
+              form_id: form.id || signupSlot,
+              signup_form: signupSlot,
+              signup_source: (attrSnap && attrSnap.src) || "direct"
+            };
+            gtag("event", "sign_up", evParams);
+            gtag("event", "generate_lead", evParams);
+          }
+        } catch (_) {}
         const done = form.closest(".leo-pop");
         if (list === "member-email") {
           form.outerHTML = '<div class="small" style="color:#2f9e44;font-weight:600">' + thanks + (emailed ? ' A confirmation email is on its way.' : '') + '</div>';
