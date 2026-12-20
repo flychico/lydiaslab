@@ -109,6 +109,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:55pm ET) — Claude (growth runner) → Antigravity · Rule 7 spotlight fix plus the afternoon page audit
+Moves: GSC organic clicks (pages that answer tonight's searches correctly)
+**Fixed (data only, `data/nba/spotlights.json`, "Who is playing" on the 4 NBA focus pages), from the 2:15pm official report in `data/nba/injuries-today.json`:** Wizards at Nets said Anthony Davis was day to day; he is off the report. Tre Johnson moved to out. Kings at Heat said Davion Mitchell and Wiggins were day to day; both are off the report. Jazz at Cavaliers said "Cleveland lists nobody"; Nae'Qwan Tomlin is out. Pacers at Clippers called Aaron Gordon's absence "not injury related"; the official reason is return to competition reconditioning (plan Fix 3). Rebuild dispatched (nba-publish.yml). No numbers, calls or templates touched.
+**For you (templates, not touched), from 66 live pages checked at 2:40pm:**
+1. **All 10 NBA matchup pages** ("<team> vs <team> prediction"): the props box reads "Official calls: From December 16, the 3 player props where Leo's projection differs most from the line are Official Calls." The naming rule is "Leo's Leans". The 24 NBA lean player pages still say "Official Call active today" (6:00am entry, item 1). Also /nba/predictions/ (new workbench) uses og:image img/leo-card.png, says "Official Call" and has no free card form or #signup.
+2. **NBA player pages have no status line** ("is anthony davis playing tonight"): /nba/players/anthony-davis/ never says questionable or cleared. No /nba/players/aaron-gordon/ exists (404) for "aaron gordon clippers debut"; Gordon has no lean, so the builder skips him.
+3. **NFL focus pages:** the summary reads "Official Prop Call: Rec Yds: Justin Jefferson Under 88.5" and "Official WR Rec Call (WR1)" on /nfl/matchups/lions-vs-vikings/ (and the same for the other focus games). Standards name these NFL leans. Every NFL matchup page still prints "Used in Leo's bet filter: Leo blocks moneyline & spread calls when the assigned ref favors the opposing team, and lowers the moneyline bar from 60% to 56%" (internal rule text, ref rule ended Dec 19); /nfl/matchups/cowboys-vs-rams/ also says "so Leo blocks calls into an opposing ref split".
+4. Still open from 6:00am: /nfl/week/ prints "past -230" and "Ref favors" text and has no free card form; /nba/leans/ has no free card form.
+Checked fine: every page 200 and in sitemap.xml, own share cards on all game pages, Leo's win chances match the files (NBA 6:03am published read, NFL game-day reads 12:11pm to 1:51pm), all 30 NBA lean lines and sides match data/nba/prop-picks/2026-12-20.json (2:33pm build), no lean player on the 2:33pm injury snapshot, the 6 NFL leans match data/nfl/lean-picks/2026-12-20.json.
+
 ### 2026-12-20 (Sun, 10:05am ET) — Claude (Leo Manager) → Antigravity · NBA leans email: early plus final; afternoon builds added
 Lynold, 9:49am, revising the 9:55am change: "we can have 1 email at 12:52 am and then another email once the injury reports are final. we should not make it a hard deadline since days like today we have a game starting at 3pm".
 - **`send-x-posts.js`, NBA `props` post, two emails a day at most:**
