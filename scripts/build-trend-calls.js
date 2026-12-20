@@ -335,15 +335,10 @@ function main() {
 
   fs.writeFileSync(locksFile, JSON.stringify(locks, null, 2) + "\n");
 
-  // 2) Grade all locked calls + attach Option A NBA referee crew conflict warnings
-  const nbaRefMap = buildNbaRefConflictMap();
+  // 2) Grade all locked calls (referee ATS/O-U conflict signal removed 2026-12-20 per Lynold, Item 8)
   const all = Object.values(locks)
     .filter(x => x.game_date >= FROM)
-    .map(lock => {
-      const graded = gradeCall(lock, idx[lock.sport] ? idx[lock.sport].get(`${lock.gid}|${lock.team}`) : null);
-      const rc = detectRefConflict(graded, nbaRefMap);
-      return rc ? { ...graded, ref_conflict: rc } : graded;
-    })
+    .map(lock => gradeCall(lock, idx[lock.sport] ? idx[lock.sport].get(`${lock.gid}|${lock.team}`) : null))
     .sort((a, b) => a.game_date.localeCompare(b.game_date) || a.sport.localeCompare(b.sport));
 
   const doc = {

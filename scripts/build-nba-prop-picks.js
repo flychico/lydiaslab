@@ -196,6 +196,11 @@ const LEANS_PER_GAME = 5;
 const LEAN_FINAL_MS = 90 * 60 * 1000;
 const LEAN_RULES_FROM = "2026-12-17";
 const LEAN_MAX_JUICE = -165;
+// Item 9 (Lynold approval, 2026-12-20): enforce 20+ projected minutes and cap official leans at Top 3 per game.
+// Prior Dec 16-19 graded calls stay untouched.
+const LEAN_V2_FROM = "2026-12-20";
+const LEAN_MIN_MINUTES = 20;
+const LEANS_PER_GAME_V2 = 3;
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
 const DROPPED_CALLS = new Set([
   "2026-12-16|4066354|ast", // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
@@ -273,6 +278,8 @@ function leanCalls(date, takenKeys) {
       if (price == null) continue;
       // No heavy juice (Lynold, 2026-12-16 11:18pm): skip lean calls priced -165 or worse.
       if (date >= LEAN_RULES_FROM && price <= LEAN_MAX_JUICE) continue;
+      // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
+      if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
       if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${normName(p.player || p.name)}|${p.team}`))) continue;
       const key = `${p.id}|${it.market}`;
@@ -416,7 +423,8 @@ function build(date) {
   for (const [k, arr] of byGame) {
     if (finalPerGame.get(k)) continue; // this game's five are already final
     const seenP = new Set(locked.filter(c => c.source === "lean" && String(c.game_id) === k).map(c => String(c.player_id)));
-    const room = LEANS_PER_GAME - (fixedPerGame.get(k) || 0);
+    const perGameCap = date >= LEAN_V2_FROM ? LEANS_PER_GAME_V2 : LEANS_PER_GAME;
+    const room = perGameCap - (fixedPerGame.get(k) || 0);
     let added = 0;
     arr.sort((x, y) => (y.lean_score || 0) - (x.lean_score || 0));
     for (const c of arr) {

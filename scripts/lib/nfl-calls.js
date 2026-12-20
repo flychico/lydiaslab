@@ -53,11 +53,10 @@ const RULES = {
   // From the 2026-12-19 games (Lynold, 2026-12-17 10:54pm, "change it now", live without a backtest): Leo past the
   // line on the market favorite's side is a spread call too (49ers by 13.2 against 10.5 = 49ers to cover).
   SPREAD_PAST_FROM: "2026-12-19",
-  // From Week 13 Sunday (2026-12-06; Lynold 2026-12-03): head referee tendency (rolling 4-season true-home ATS,
-  // n >= 20, >=55% home lean / <=45% away lean, neutral on neutral sites; zero lines inside the model).
-  // Walk-forward 2023-2026: vetoing headwinds + lowering ML bar to >56% on tailwinds lifted ML +5.08u -> +13.30u
-  // (61.9% -> 64.5%) and Agree Spread +6.00u -> +13.09u. Prior dates untouched.
+  // From Week 13 Sunday (2026-12-06) through 2026-12-19: head referee ATS filter.
+  // Retired effective 2026-12-20 (Lynold approval, Item 8): split-half repeatability r = -0.026 (noise). Prior dates untouched.
   REF_RULE_FROM: "2026-12-06",
+  REF_RULE_UNTIL: "2026-12-19",
   REF_ML_TAILWIND_PROB: 0.56,
   TOTAL_FLOOR: 1.5,
   TOTAL_CAP: 7.0,
@@ -76,7 +75,8 @@ const teamLine = (team, home, homeLine) => {
 };
 
 function refAlignment(g, sideTeam) {
-  if (!g || !sideTeam || String(g.date || "") < RULES.REF_RULE_FROM) return "neutral";
+  const dt = String((g && g.date) || "");
+  if (!g || !sideTeam || dt < RULES.REF_RULE_FROM || (RULES.REF_RULE_UNTIL && dt > RULES.REF_RULE_UNTIL)) return "neutral";
   const lean = String(g.ref_lean || "").toLowerCase();
   if (lean !== "home" && lean !== "away") return "neutral";
   return (lean === "home") === (sideTeam === g.home) ? "tailwind" : "headwind";

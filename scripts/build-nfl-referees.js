@@ -135,12 +135,18 @@ function summarize(list) {
   const ovDec = ovW + ovL;
   const atsPct = atsDec ? atsW / atsDec : 0.5;
   const mlPct = mlDec ? mlW / mlDec : 0.5;
-  const lean = n >= MIN_GAMES
-    ? (atsPct >= HOME_LEAN_PCT ? "home" : atsPct <= AWAY_LEAN_PCT ? "away" : "neutral")
-    : "neutral";
+  const ovPct = ovDec ? ovW / ovDec : 0.5;
+  // Strict bar matching NBA honest rebuild (Lynold, 2026-12-20, Item 8): 60+ decided games and >= 2 SE from 50%.
+  const atsZ = atsDec ? (atsPct - 0.5) / Math.sqrt(0.25 / atsDec) : 0;
+  const ouZ = ovDec ? (ovPct - 0.5) / Math.sqrt(0.25 / ovDec) : 0;
+  const lean = (atsDec >= 60 && Math.abs(atsZ) >= 2.0) ? (atsZ > 0 ? "home" : "away") : "neutral";
+  const ouLean = (ovDec >= 60 && Math.abs(ouZ) >= 2.0) ? (ouZ > 0 ? "over" : "under") : "neutral";
   return {
     n,
     lean,
+    ou_lean: ouLean,
+    ats_z: r2(atsZ),
+    ou_z: r2(ouZ),
     home_ats: `${atsW}-${atsL}${atsP ? "-" + atsP : ""}`,
     home_ats_w: atsW, home_ats_l: atsL, home_ats_p: atsP,
     home_ats_pct: r3(atsPct),

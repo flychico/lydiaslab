@@ -149,17 +149,18 @@ function summarize(list, lgAvgRuns, lgHomePct) {
   const ovDec = ovW + ovL;
   const ovPct = ovDec ? ovW / ovDec : null;
 
-  const lean = n >= MIN_GAMES
-    ? (homeVsLg >= 0.045 ? "home" : homeVsLg <= -0.045 ? "away" : "neutral")
-    : "neutral";
-  const zoneLean = n >= MIN_GAMES
-    ? (runsVsLg >= 0.40 ? "over" : runsVsLg <= -0.40 ? "under" : "neutral")
-    : "neutral";
+  // Strict bar matching NBA/NFL honest rebuild (Lynold, 2026-12-20, Item 8): 60+ decided games and >= 2 SE.
+  const homeZ = hDec ? (hPct - lgHomePct) / Math.sqrt(lgHomePct * (1 - lgHomePct) / hDec) : 0;
+  const ouZ = ovDec ? (ovPct - 0.5) / Math.sqrt(0.25 / ovDec) : 0;
+  const lean = (hDec >= 60 && Math.abs(homeZ) >= 2.0) ? (homeZ > 0 ? "home" : "away") : "neutral";
+  const zoneLean = (ovDec >= 60 && Math.abs(ouZ) >= 2.0) ? (ouZ > 0 ? "over" : "under") : "neutral";
 
   return {
     n,
     lean,
     zone_lean: zoneLean,
+    home_z: r2(homeZ),
+    ou_z: r2(ouZ),
     home_ml: `${hw}-${hl}`,
     home_w: hw, home_l: hl,
     home_win_pct: r3(hPct),

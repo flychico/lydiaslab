@@ -29,7 +29,7 @@ const ALLOW_MS = 15 * 60 * 1000;
 const PER_GAME = 5;
 const MARKETS = ["WR_REC_YARDS", "QB_PASS_YARDS"];
 const NOW = process.env.LEAN_NOW ? Date.parse(process.env.LEAN_NOW) : Date.now();
-const RULE = "Focus games: WR1/WR2 receiving yards either side and QB1 passing yards overs, 10 to 30 yards off the line, priced -135 to +150, no Overs on questionable players or in 15+ mph wind, up to 5 per game, frozen 60 minutes before kickoff";
+const RULE = "Focus games: WR1/WR2 receiving yards either side (10 to 30 yards off the line) and QB1 passing yards overs (20 to 30 yards off the line), priced -135 to +150, no Overs on questionable players or in 15+ mph wind, up to 5 per game, frozen 60 minutes before kickoff";
 
 function parseCsv(text) {
   const rows = []; let row = [], cur = "", q = false;
@@ -92,9 +92,10 @@ function oddsAt(date, market, player, readCap, kick) {
 function evaluate(c) {
   if (c.market === "QB_PASS_YARDS") {
     if (String(c.depth || "").toUpperCase() !== "QB1") return { ok: false, why: "QB1 only" };
-    // Same gap, price, wind and availability guards as the receiving calls; overs only.
+    // Same gap, price, wind and availability guards as the receiving calls; overs only, 20-30 yd gap (Lynold 2026-12-20, Item 12: 10-20 yd lost 15-17, -3.78u; 20-30 yd went 13-9, +2.45u).
     const ev = REC.evaluate({ ...c, depth: "WR1" });
     if (ev.ok && ev.side !== "over") return { ok: false, why: "no passing unders" };
+    if (ev.ok && ev.absGap < 20) return { ok: false, why: "QB1 over needs 20-30 yd gap" };
     return ev;
   }
   return REC.evaluate(c);
