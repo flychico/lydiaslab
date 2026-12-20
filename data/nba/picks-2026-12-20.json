@@ -1,8 +1,8 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T15:29:36.154Z",
+ "generated_at": "2026-12-20T17:35:05.626Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-20T15:29:24Z",
+ "injuries_as_of": "2026-12-20T17:35:03Z",
  "data_through": "2026-12-19",
  "games_rated": 415,
  "lean_edge_pts": 4,
@@ -24,12 +24,12 @@
    "venue": "Barclays Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -3.5,
+    "home_spread": -2.5,
     "home_ml": -148,
     "away_ml": 125,
     "total": 224.5,
-    "home_spread_odds": -103,
-    "away_spread_odds": -118,
+    "home_spread_odds": -116,
+    "away_spread_odds": -104,
     "p_home": 0.5731497418244406,
     "open_market": {
      "home_spread": -3.5,
@@ -551,7 +551,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.57,
     "home_margin": 2.5,
     "home_spread": -2.5,
@@ -1203,7 +1203,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.225,
     "home_margin": -10.4,
     "home_spread": 10,
@@ -1399,7 +1399,7 @@
        "ppg": 16.6,
        "rpg": 9.2,
        "apg": 5.3,
-       "status": "doubtful"
+       "status": "out"
       },
       {
        "name": "Cedric Coward",
@@ -1468,8 +1468,8 @@
      "injuries": [
       {
        "name": "Cameron Boozer",
-       "status": "day-to-day",
-       "official_status": "doubtful",
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Medial Ankle Sprain",
        "source": "official_nba"
       },
@@ -1907,12 +1907,22 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
-    "p_home": 0.685,
-    "home_margin": 6.7,
-    "home_spread": -6.5,
+    "captured_at": "2026-12-20T17:35:05.626Z",
+    "p_home": 0.652,
+    "home_margin": 5.4,
+    "home_spread": -5.5,
     "missing": {
      "home": [
+      {
+       "name": "Cameron Boozer",
+       "id": "5041935",
+       "mpg": 30.6,
+       "value": 7.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Medial Ankle Sprain"
+      },
       {
        "name": "Ty Jerome",
        "id": "4065733",
@@ -1922,16 +1932,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Right Hamstring Strain"
-      },
-      {
-       "name": "Cameron Boozer",
-       "id": "5041935",
-       "mpg": 30.6,
-       "value": 7.8,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "doubtful",
-       "detail": "Right Medial Ankle Sprain"
       },
       {
        "name": "GG Jackson",
@@ -1980,25 +1980,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 6.7,
-      "p_home": 0.685
+      "home_margin": 5.4,
+      "p_home": 0.652
      },
      "elo": {
-      "home_margin": 2.2,
-      "p_home": 0.563
+      "home_margin": 1.2,
+      "p_home": 0.535
      },
      "eff": {
-      "home_margin": 2,
-      "p_home": 0.557
+      "home_margin": 1,
+      "p_home": 0.529
      },
      "ensemble": {
-      "home_margin": 3.6,
-      "p_home": 0.602,
+      "home_margin": 2.5,
+      "p_home": 0.572,
       "pick": null
      },
      "scoring": {
-      "home_margin": 2.8,
-      "p_home": 0.579,
+      "home_margin": 1.4,
+      "p_home": 0.54,
       "shadow": true
      }
     }
@@ -2024,12 +2024,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -7.5,
-    "home_ml": -286,
-    "away_ml": 233,
-    "total": 236.5,
-    "home_spread_odds": -106,
-    "away_spread_odds": -114,
-    "p_home": 0.711591625696738,
+    "home_ml": -287,
+    "away_ml": 234,
+    "total": 237.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.7123916823971819,
     "open_market": {
      "home_spread": -8.5,
      "home_ml": -332,
@@ -2524,7 +2524,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.669,
     "home_margin": 6,
     "home_spread": -6.5,
@@ -2574,9 +2574,9 @@
        "side": "home",
        "team": "CLE",
        "p": 0.675,
-       "price": -286,
+       "price": -287,
        "ok": false,
-       "why": "priced -286, steeper than -230"
+       "why": "priced -287, steeper than -230"
       }
      },
      "scoring": {
@@ -3128,7 +3128,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.857,
     "home_margin": 14.8,
     "home_spread": -14.5,
@@ -3232,12 +3232,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 1.5,
-    "home_ml": -106,
-    "away_ml": -112,
-    "total": 224.5,
-    "home_spread_odds": -121,
-    "away_spread_odds": 100,
-    "p_home": 0.4934129632882487,
+    "home_ml": 100,
+    "away_ml": -118,
+    "total": 226.5,
+    "home_spread_odds": -111,
+    "away_spread_odds": -109,
+    "p_home": 0.48017621145374445,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 106,
@@ -3825,7 +3825,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.46,
     "home_margin": -1.4,
     "home_spread": 1.5,
@@ -3952,7 +3952,14 @@
      "ensemble": {
       "home_margin": 1,
       "p_home": 0.53,
-      "pick": null
+      "pick": {
+       "side": "home",
+       "team": "ATL",
+       "p": 0.53,
+       "price": 100,
+       "ok": false,
+       "why": "upset lean (see Spread + ML options)"
+      }
      },
      "scoring": {
       "home_margin": 0.6,
@@ -3982,12 +3989,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 10.5,
-    "home_ml": 329,
-    "away_ml": -420,
+    "home_ml": 340,
+    "away_ml": -436,
     "total": 225.5,
-    "home_spread_odds": -117,
-    "away_spread_odds": -104,
-    "p_home": 0.22396416573348266,
+    "home_spread_odds": -112,
+    "away_spread_odds": -108,
+    "p_home": 0.21838331160365057,
     "open_market": {
      "home_spread": 10.5,
      "home_ml": 330,
@@ -4571,7 +4578,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.239,
     "home_margin": -9.8,
     "home_spread": 10,
@@ -4682,9 +4689,9 @@
        "side": "away",
        "team": "SA",
        "p": 0.741,
-       "price": -420,
+       "price": -436,
        "ok": false,
-       "why": "priced -420, steeper than -230"
+       "why": "priced -436, steeper than -230"
       }
      },
      "scoring": {
@@ -4715,12 +4722,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -8.5,
-    "home_ml": -296,
-    "away_ml": 241,
-    "total": 213.5,
-    "home_spread_odds": -105,
-    "away_spread_odds": -115,
-    "p_home": 0.7182216656230431,
+    "home_ml": -335,
+    "away_ml": 269,
+    "total": 214.5,
+    "home_spread_odds": -111,
+    "away_spread_odds": -109,
+    "p_home": 0.7397002064446638,
     "open_market": {
      "home_spread": -6.5,
      "home_ml": -280,
@@ -5267,7 +5274,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.701,
     "home_margin": 7.3,
     "home_spread": -7.5,
@@ -5348,9 +5355,9 @@
        "side": "home",
        "team": "BOS",
        "p": 0.733,
-       "price": -296,
+       "price": -335,
        "ok": false,
-       "why": "priced -296, steeper than -230"
+       "why": "priced -335, steeper than -230"
       }
      },
      "scoring": {
@@ -6053,7 +6060,7 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.352,
     "home_margin": -5.3,
     "home_spread": 5,
@@ -6192,7 +6199,7 @@
     "home_spread": 5.5,
     "home_ml": 168,
     "away_ml": -202,
-    "total": 224.5,
+    "total": 223.5,
     "home_spread_odds": -116,
     "away_spread_odds": -105,
     "p_home": 0.3580914437488143,
@@ -6886,7 +6893,7 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-20T15:29:36.154Z",
+    "captured_at": "2026-12-20T17:35:05.626Z",
     "p_home": 0.42,
     "home_margin": -2.8,
     "home_spread": 3,

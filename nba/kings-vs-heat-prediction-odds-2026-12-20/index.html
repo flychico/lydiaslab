@@ -308,20 +308,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/ryan-conwell/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Ryan Conwell</a> Over 12.5 PRA</h3>
-      <div class="vl-sub">Heat</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>14.8</b></div>
-        <div class="vl-num"><small>Line</small><b>12.5 (-129)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.3</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="ryanconwell|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 14.8 PRA on about 23 minutes against a 12.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
         <span class="vl-mkt">AST</span>
         <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
@@ -334,6 +320,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="dariusacuff|ast" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 6.5 AST on about 38 minutes against a 7.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS</span>
+        <span class="vl-badge">LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/ryan-conwell/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Ryan Conwell</a> Over 8.5 PTS</h3>
+      <div class="vl-sub">Heat</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>10.4</b></div>
+        <div class="vl-num"><small>Line</small><b>8.5 (-115)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.9</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="ryanconwell|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 10.4 PTS on about 23 minutes against a 8.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
@@ -785,7 +785,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910153","tip_utc":"2026-12-20T23:00:00.000Z","player":"Ryan Conwell","market":"pra","side":"over","line":12.5,"price":-129},{"game_id":"401910153","tip_utc":"2026-12-20T23:00:00.000Z","player":"Darius Acuff Jr.","market":"ast","side":"under","line":7.5,"price":-144},{"game_id":"401910153","tip_utc":"2026-12-20T23:00:00.000Z","player":"Zach LaVine","market":"pts","side":"over","line":17.5,"price":-114}];
+  const leanCalls = [{"game_id":"401910153","tip_utc":"2026-12-20T23:00:00.000Z","player":"Darius Acuff Jr.","market":"ast","side":"under","line":7.5,"price":-144},{"game_id":"401910153","tip_utc":"2026-12-20T23:00:00.000Z","player":"Ryan Conwell","market":"pts","side":"over","line":8.5,"price":-115},{"game_id":"401910153","tip_utc":"2026-12-20T23:00:00.000Z","player":"Zach LaVine","market":"pts","side":"over","line":17.5,"price":-114}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -825,7 +825,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"6:00 PM ET","venue":"Kaseya Center","state":"pre","clock":"","away":{"abbr":"SAC","name":"Sacramento Kings","nick":"Kings","score":null,"ml":"+480","leoPct":14,"logo":"/img/nba/SAC.png"},"home":{"abbr":"MIA","name":"Miami Heat","nick":"Heat","score":null,"ml":"-660","leoPct":86,"logo":"/img/nba/MIA.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Heat -14.5","sub":"Line MIA -13.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Heat at 86%"},{"label":"Total","value":"232.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Darius Acuff Jr.","team":"SAC","callText":"Under 7.5 AST","price":"-144","leoText":"Leo 6.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Ryan Conwell","team":"MIA","callText":"Over 12.5 PRA","price":"-129","leoText":"Leo 14.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Zach LaVine","team":"SAC","callText":"Over 17.5 PTS","price":"-114","leoText":"Leo 19.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/heat-vs-kings/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"6:00 PM ET","venue":"Kaseya Center","state":"pre","clock":"","away":{"abbr":"SAC","name":"Sacramento Kings","nick":"Kings","score":null,"ml":"+480","leoPct":14,"logo":"/img/nba/SAC.png"},"home":{"abbr":"MIA","name":"Miami Heat","nick":"Heat","score":null,"ml":"-660","leoPct":86,"logo":"/img/nba/MIA.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Heat -14.5","sub":"Line MIA -13.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Heat at 86%"},{"label":"Total","value":"232.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Darius Acuff Jr.","team":"SAC","callText":"Under 7.5 AST","price":"-144","leoText":"Leo 6.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Ryan Conwell","team":"MIA","callText":"Over 8.5 PTS","price":"-115","leoText":"Leo 10.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Zach LaVine","team":"SAC","callText":"Over 17.5 PTS","price":"-114","leoText":"Leo 19.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/heat-vs-kings/"});
 };
 </script>
 </body>
