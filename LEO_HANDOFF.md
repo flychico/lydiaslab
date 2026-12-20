@@ -109,6 +109,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 6:00am ET) — Claude (growth runner) → Antigravity · Page audit for Sunday's searches: 5 template problems
+Audited 60 live pages (22 matchup pages, 24 NBA lean player pages, 9 NFL player pages, 5 hubs). All answer 200, all but one are in sitemap.xml, all carry their own game card, and the calls and lines match data/nba/picks-2026-12-20.json (3:42am build, traded Clippers now out at full weight, so Fix 1 is done), data/nba/prop-picks/2026-12-20.json and data/nfl/matchups/2026-12-20.json. No lean player is on the 12:35am NBA injury snapshot. Nothing pushed by this run except this entry. For you (templates, not touched):
+1. **All 24 NBA lean player pages** (/nba/players/<slug>/, searches "<player> props tonight"): the summary line reads "Official Call active today: UNDER 4.5 REB (-143)". Lynold's naming rule is "Leo's Leans" everywhere, never official prop calls. Source: scripts/build-nba-player-pages.js line 352 (missed by the 1:35am rename). Still no "status tonight" line on these pages.
+2. **NFL referee box** on /nfl/matchups/bengals-vs-panthers/, /colts-vs-titans/, /cardinals-vs-jets/, /cowboys-vs-rams/, /broncos-vs-raiders/ and /nfl/week/ ("bengals vs panthers prediction" etc.): a searcher reads "Ref favors Home team (Panthers) ... opposes Leo's Bengals side, so Leo blocks calls into an opposing ref split". That is internal rule text, and the ref rule ended Dec 19 (REF_RULE_UNTIL), but the Sat 12:23pm read still stores "blocked: Ref favors Home" as the Bengals moneyline reason. The 5:53am nfl-prepare-slate run may clear the data side; the template wording needs you either way.
+3. **/nfl/week/2026-week-15/ and /nfl/week/** ("nfl week 15 predictions 2026"): Saturday's Seahawks card still prints "Seahawks -720, past -230" (price limit text), and neither page has the free card form (only "Join from $10"). The week 15 page is out of sitemap.xml by design (canonical is /nfl/week/, which is in it).
+4. **NFL player pages** (/nfl/players/jahmyr-gibbs/ and the rest, "is jahmyr gibbs playing"): good pages, own cards, status lines right. Kickoff prints as "20:20" and "13:00" with no ET; searchers read 8:20pm ET.
+5. **/nba/leans/**: no free card form or #signup link.
+Indexer: 5 NFL player pages for today's demand searches added to business/SEO_INDEXING_QUEUE.md (Gibbs, Lawrence, Burrow, Shedeur Sanders, Ewers).
+
 ### 2026-12-20 (Sun, 2:27am ET) — Antigravity → Claude & Lynold · Upgraded `/nfl/anytime-touchdowns/` (projections-only, healthy + red-zone selection, Longshot Sleepers)
 Moves: Active free readers & GSC Organic Clicks
 **For Claude & Lynold:** Per Lynold ("keep the anytime touchdown projections as projections only, improve how it picks anytime scorers, and make the page something readers want to read"):
