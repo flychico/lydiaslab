@@ -195,6 +195,8 @@ function reuse() {
     for (const wk of new Set([wks[wks.length - 1], ...wks.filter(isCurrent)].filter(Boolean))) out.push([`nfl/week/${wk}/index.html`, picks]);
   }
   if (td) out.push(["nfl/receiving-yards/index.html", td]);
+  const nbaRes = ogOf("nba/results/index.html");
+  if (nbaRes) out.push(["nba/leans/index.html", nbaRes]);
   for (const [f, img] of out) if (SC.patchHead(path.join(ROOT, f), img)) console.log(`share cards: /${path.dirname(f)}/ shares ${img.replace(SC.ORIGIN, "")}`);
 }
 

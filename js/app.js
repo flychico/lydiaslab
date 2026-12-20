@@ -158,12 +158,18 @@ function renderNav(active) {
       [prefix + "predictions/", "Predictions by night"],
       [prefix + "matchups/", "Matchups"]
     ]],
-    [prefix + "tools/player-props/", "Props"],
+    [prefix + "tools/player-props/", "Props", [
+      [prefix + "tools/player-props/", "Tonight\u2019s leans"],
+      [prefix + "leans/", "Lean tracker"]
+    ]],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
     [prefix + "stats/", "Stats"],
-    [prefix + "results/", "Results"]
+    [prefix + "results/", "Results", [
+      [prefix + "results/", "Season results"],
+      [prefix + "leans/", "Lean tracker"]
+    ]]
   ] : sport === "MLB" ? [
     ["/scoreboard/", "Scoreboard"],
     ["/previews/", "Picks", [

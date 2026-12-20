@@ -199,6 +199,10 @@ function resultsLd(doc) {
 function writePage(doc) {
   const view = VIEW.make(nick), app = view.render(doc, { signup: require("./lib/nba-signup-box").box("results") });
   const prev = fs.existsSync(PAGE) ? fs.readFileSync(PAGE, "utf8") : "";
+  // Keep the dated results card the share-card step set; never fall back to the plain card while one exists (NO PLAIN CARD rule).
+  const prevOg = (prev.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
+  const shareCard = prevOg && !/leo-card|og-card/.test(prevOg) ? prevOg
+    : (() => { try { const f = fs.readdirSync(path.join(ROOT, "img", "share")).filter(x => /^nba-results-\d{4}-\d{2}-\d{2}\.jpg$/.test(x)).sort().pop(); return f ? `https://ndhorizon.com/img/share/${f}` : "https://ndhorizon.com/img/leo-card.png"; } catch (e) { return "https://ndhorizon.com/img/leo-card.png"; } })();
   const navM = prev.match(/<nav id="nav">[\s\S]*?<\/nav>/);
   const parlayM = prev.match(/<!--leo-parlay-->[\s\S]*?<!--\/leo-parlay-->/);
   const upd = "Last updated " + new Date(doc.updated_at).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) +
@@ -222,7 +226,7 @@ function writePage(doc) {
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="Leo NBA Results: Every Pick Graded, Day by Day | Leo">
 <meta property="og:url" content="https://ndhorizon.com/nba/results/">
-<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta property="og:image" content="${shareCard}">
 <link rel="canonical" href="https://ndhorizon.com/nba/results/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
