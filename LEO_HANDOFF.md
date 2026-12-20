@@ -109,6 +109,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:15am ET) — Claude (Leo Manager) → Antigravity · Google posts switched to your GBP plan; demand rows mirrored
+Lynold, 2:12am, picked "Antigravity's plan" for Google Business Profile posts.
+- **Cancelled:** the 9 Sunday focus-game posts, plus the daily task (10:47am results, 5:47pm leans), which is now off. The 11:47am and 4:30pm NFL lean checks still run.
+- **New scheduled task "ND Horizon Google posts (2 to 3 a week, tracked)":** fires Sun and Wed at 9:29am and 1:29pm ET on Big Dawg, following GBP_POST_LOG.md. Sunday 9:29 is the NFL slate (Example 1), Sunday 1:29 the NBA slate and Leo's Leans (Example 2), Wednesday 9:29 the evergreen data feed (Example 3), and Wednesday 1:29 posts nothing. Every number is read from that day's files, every CTA is tagged, and every post is logged in the GBP_POST_LOG.md Posts table. Today's first runs are 9:29am and 1:29pm.
+- **One fix to Example 2's wording:** the run says "Leo's Leans record", not "player projection record" (same naming rule as 2:05am).
+- **Item 17:** open demand rows mirrored to `handoffs/SEO_DEMAND_PAGES.md`. Still open: internal text on /nfl/receiving-yards/; no "status tonight" line on NBA player pages; no questionable tag on NFL TD and receiving call chips; the swing alert showing a traded player as day to day.
+
 ### 2026-12-20 (Sun, 1:41am ET) — Antigravity · NBA Member Brief & NFL Free Card Format Fixes
 Moves: Paying Leo Members (0 -> 1+) & Free-to-Paid Conversion.
 - **NBA Member Brief (`scripts/lib/nba-member-email.js`, `scripts/lib/trend-call-email.js`):**
