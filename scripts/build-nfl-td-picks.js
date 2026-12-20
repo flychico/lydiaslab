@@ -38,6 +38,7 @@ const DIR = path.join(ROOT, "data/nfl");
 const OUT = path.join(DIR, "td-picks");
 const TRACK_FROM = "2026-11-26";
 const PUBLIC_FROM = TD_CALLS.OFFICIAL_FROM;   // "2026-11-30": Official TD Calls launch publicly
+const OFFICIAL_OFF_FROM = "2026-12-20";       // Lynold, 2026-12-20: Anytime TDs retired from official public records (projections remain information-only)
 const RESULTS_PAGE = path.join(ROOT, "nfl/results/index.html");
 const RULES = {
   official: `Leo's Official TD Calls`,
@@ -157,9 +158,11 @@ function build(date) {
     leo50: old.picks.leo50 || [],
   };
 
-  // official: frozen as a set at the first kickoff of the day (35%+ chance, +3 pts edge, -150 to +350, RZ confirmed, max 3/day).
+  // official: retired from OFFICIAL_OFF_FROM on (zero new Official TD Calls); prior dates untouched.
   const officialFrozen = (old.picks.official || []).length && NOW >= firstKick;
-  if (!officialFrozen) {
+  if (date >= OFFICIAL_OFF_FROM) {
+    picks.official = [];
+  } else if (!officialFrozen) {
     const before = reads(date, () => firstKick).filter(isAvailable);
     const enriched = before.map(r => {
       const base = pick(date, r);
@@ -188,17 +191,18 @@ function build(date) {
   picks.leo50 = [...kept, ...fresh].sort((a, b) => a.kickoff_utc.localeCompare(b.kickoff_utc) || b.chance - a.chance);
 
   for (const k of Object.keys(picks)) picks[k] = picks[k].map(p => grade(p, date));
-  const doc = { date, built_at: new Date(NOW).toISOString(), tracking: date >= PUBLIC_FROM ? "official public (Leo's Official TD Calls); top3_day & leo50 private benchmarks" : "private test, not on the site", rules: RULES, first_kickoff_utc: new Date(firstKick).toISOString(), picks };
+  const doc = { date, built_at: new Date(NOW).toISOString(), tracking: date >= OFFICIAL_OFF_FROM ? "projections only (Official TD Calls retired 2026-12-20); top3_day & leo50 private benchmarks" : (date >= PUBLIC_FROM ? "official public (archived); top3_day & leo50 private benchmarks" : "private test, not on the site"), rules: RULES, first_kickoff_utc: new Date(firstKick).toISOString(), picks };
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
-  console.log(`td picks ${date}: official ${picks.official.map(p => `${p.player} ${Math.round(p.chance * 100)}% ${TD_CALLS.fmtPrice(p.price)}${p.result ? " " + p.result : ""}`).join(", ") || "none"}; top3_day ${picks.top3_day.length}; leo50 ${picks.leo50.length}`);
+  console.log(`td picks ${date}: official ${picks.official.map(p => `${p.player} ${Math.round(p.chance * 100)}% ${TD_CALLS.fmtPrice(p.price)}${p.result ? " " + p.result : ""}`).join(", ") || "none (retired)"}; top3_day ${picks.top3_day.length}; leo50 ${picks.leo50.length}`);
   return doc;
 }
 
 function record() {
   if (!fs.existsSync(OUT)) return;
   const out = { since: TRACK_FROM, built_at: new Date(NOW).toISOString(),
-    tracking: "rules: private benchmark tracking since Nov 26 (top3_day, leo50, official). public: Leo's Official TD Calls public record from Nov 30 (official rule only)", rules: {} };
+    retired: true, retired_on: OFFICIAL_OFF_FROM,
+    tracking: "Official TD Calls retired from public records on 2026-12-20 (Lynold). Historical Nov 30-Dec 19 ledger archived in record-archive.json; top3_day & leo50 remain private benchmarks.", rules: {} };
   for (const k of Object.keys(RULES)) out.rules[k] = { label: RULES[k], picks: 0, graded: 0, won: 0, lost: 0, void: 0, priced: 0, units: 0, avg_chance: null, avg_book_chance: null };
   for (const f of fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
     const d = readJson(path.join(OUT, f)); if (!d) continue;
@@ -219,19 +223,21 @@ function record() {
     if (R._nb) R.avg_book_chance = Math.round(1000 * R._b / R._nb) / 1000;
     delete R._c; delete R._b; delete R._nb;
   }
-  out.public = publicRecord();
+  const archivedPublic = publicRecord();
+  fs.writeFileSync(path.join(OUT, "record-archive.json"), JSON.stringify({ ...out, public: archivedPublic }, null, 1) + "\n");
+  out.public = null;
   fs.writeFileSync(path.join(OUT, "record.json"), JSON.stringify(out, null, 1) + "\n");
-  writeResultsTile(out.public);
+  writeResultsTile(null);
   for (const [k, R] of Object.entries(out.rules)) console.log(`  ${k}: ${R.won}-${R.lost}${R.void ? `, ${R.void} void` : ""}, ${R.units >= 0 ? "+" : ""}${R.units}u on ${R.priced} priced`);
 }
 
-/** Leo's Official TD Calls, public from PUBLIC_FROM: official rule only, 1 unit at the price at Leo's read. */
+/** Archived Official TD Calls ledger (Nov 30 - Dec 19, saved to record-archive.json). */
 function publicRecord() {
-  const R = { since: PUBLIC_FROM, rule: "official", label: `Leo's Official TD Calls, 1 unit each at the posted price`,
+  const R = { since: PUBLIC_FROM, until: "2026-12-19", rule: "official", label: `Archived Official TD Calls (retired 2026-12-20)`,
     picks: 0, graded: 0, won: 0, lost: 0, void: 0, priced: 0, units: 0, days: [] };
   if (!fs.existsSync(OUT)) return R;
   for (const f of fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()) {
-    const date = f.slice(0, 10); if (date < PUBLIC_FROM) continue;
+    const date = f.slice(0, 10); if (date < PUBLIC_FROM || date >= OFFICIAL_OFF_FROM) continue;
     const d = readJson(path.join(OUT, f)); const ps = (d && d.picks && d.picks.official) || [];
     if (!ps.length) continue;
     const day = { date, won: 0, lost: 0, void: 0, units: 0, graded: ps.every(p => p.result), picks: ps.map(p => ({ player: p.player, team: p.team, position: p.position, game_id: p.game_id, chance: p.chance, price: p.price, edge: p.edge ?? null, result: p.result, units: p.units })) };
@@ -246,34 +252,16 @@ function publicRecord() {
   }
   return R;
 }
-const signed = u => `${u >= 0 ? "+" : ""}${Number(u).toFixed(2)}u`;
-const lastName = n => String(n || "").replace(/\s+(Jr\.?|Sr\.?|II|III|IV)$/i, "").split(" ").pop();
-const escHtml = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-/** The Official TD Calls card + graded log on /nfl/results/ (between <!--leo-td--> markers). */
+/** Remove Official TD Calls tile from /nfl/results/ once retired (P === null). */
 function writeResultsTile(P) {
   if (!fs.existsSync(RESULTS_PAGE)) return;
-  const last = P.days.filter(d => d.graded).pop();
-  const day = last ? new Date(last.date + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) : "";
-  const mark = r => r === "W" ? " ✅" : r === "L" ? " ❌" : r === "void" ? " (void)" : "";
-  const lastLine = last
-    ? ` Last: ${day} (${last.picks.map(p => `${lastName(p.player)}${mark(p.result)}`).join(", ")}).`
-    : P.picks ? " First calls pending grade." : " Locks once game-day market odds post.";
-  const rec = P.graded ? `${P.won}-${P.lost}` : "0-0";
-  const uCls = P.units > 0.004 ? "pos" : P.units < -0.004 ? "neg" : "flat";
-  const sampleTxt = `${P.graded < 50 ? `${P.graded} of 50 graded` : `${P.graded} graded`}${P.void ? ` · ${P.void} void` : ""}`;
-  const allRows = P.days.slice().reverse().flatMap(d => d.picks.map(p => ({ date: d.date, ...p })));
-  const logHtml = allRows.length
-    ? `<details class="sep-log"><summary>Official TD Calls log (${allRows.length})</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Result</th><th class="n">Units</th></tr></thead><tbody>${allRows.map(r => `<tr><td>${escHtml(r.date.slice(5))}</td><td><b>${escHtml(r.player)}</b> <span class="dim">${escHtml(r.team || "")}</span></td><td class="n">${r.price != null ? escHtml(TD_CALLS.fmtPrice(r.price)) : "—"}</td><td class="n">${Math.round((r.chance || 0) * 100)}%</td><td class="n">${r.result === "W" ? '<span class="ok">Won</span>' : r.result === "L" ? '<span class="no">Lost</span>' : r.result === "void" ? "Void" : "Pend."}</td><td class="n">${r.units != null ? escHtml(signed(r.units)) : "—"}</td></tr>`).join("")}</tbody></table></div></details>`
-    : "";
-  const tile = `<!--leo-td--><article class="sep-card" id="td-picks" aria-label="Official Touchdown Calls"><div class="sep-head"><span class="sep-lab">Official TD Calls &middot; since Nov 30</span><a class="sep-link" href="/nfl/anytime-touchdowns/">Projections &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${rec}</span><span class="kpi-unit ${uCls}">${escHtml(signed(P.units))}</span><span class="sep-sample">${sampleTxt}</span></div><p class="sep-desc">Leo's likeliest touchdown scorers, locked before kickoff, 1 unit each at the posted price.${escHtml(lastLine)}</p>${logHtml}</article><!--/leo-td-->`;
   let html = fs.readFileSync(RESULTS_PAGE, "utf8");
-  if (/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/.test(html)) html = html.replace(/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/, tile);
-  else if (html.includes("<!--/leo-parlay-->")) html = html.replace("<!--/leo-parlay-->", "<!--/leo-parlay-->\n  " + tile);
-  else return;
-  const how = `<!--leo-td-how--><li><b>Official TD Calls (since Nov 30):</b> Leo's likeliest scorers of the game day, locked before kickoff, 1 unit each at the posted price. Ruled-out players are void. Kept apart from moneyline &amp; spread.</li><!--/leo-td-how-->`;
-  if (/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/.test(html)) html = html.replace(/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/, how);
-  else if (html.includes("<li>Under 50 graded calls")) html = html.replace("<li>Under 50 graded calls", how + "\n      <li>Under 50 graded calls");
-  fs.writeFileSync(RESULTS_PAGE, html);
+  if (!P) {
+    if (/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/.test(html)) html = html.replace(/<!--leo-td-->[\s\S]*?<!--\/leo-td-->/, "<!--leo-td--><!--/leo-td-->");
+    if (/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/.test(html)) html = html.replace(/<!--leo-td-how-->[\s\S]*?<!--\/leo-td-how-->/, "<!--leo-td-how--><!--/leo-td-how-->");
+    fs.writeFileSync(RESULTS_PAGE, html);
+    return;
+  }
 }
 
 if (require.main === module) {
@@ -282,4 +270,4 @@ if (require.main === module) {
   for (const d of [...new Set(dates)]) build(d);
   record();
 }
-module.exports = { build, record, publicRecord, RULES, TRACK_FROM, PUBLIC_FROM };
+module.exports = { build, record, publicRecord, RULES, TRACK_FROM, PUBLIC_FROM, OFFICIAL_OFF_FROM };

@@ -109,6 +109,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:18am ET) — Antigravity → Claude & Lynold · NFL Anytime TD Official Calls retired from public records
+Moves: Active free readers & public record trust
+**For Claude & Lynold:** Per Lynold (2:14am ET: "we should not have anytime touch downs be in our official records. its going to drag down our numbers"), Anytime Touchdowns are retired from official public records effective `2026-12-20` and remain **information-only projections** on `/nfl/anytime-touchdowns/`.
+- `scripts/build-nfl-td-picks.js`: `OFFICIAL_OFF_FROM = "2026-12-20"` stops generating `picks.official` (`[]` from Dec 20 on); archives the Nov 30–Dec 19 ledger (`6-9, -3.15u`) to `data/nfl/td-picks/record-archive.json` (zero historical erasure), sets `public: null` / `retired: true` in `data/nfl/td-picks/record.json`, and removes the `Official TD Calls` card from `/nfl/results/`.
+- `scripts/build-nfl-td-page.js` & `scripts/render-nfl-matchup-pages.js`: `/nfl/anytime-touchdowns/` stays live as projections-only (`not part of Leo's official graded record`); matchup pages, scoreboard, `/x-live/`, player pages, and free emails no longer emit Official TD Calls from `2026-12-20`.
+
 ### 2026-12-20 (Sun, 1:55am ET) — Claude (Leo Manager) → Antigravity · Scoreboard was blank: Best Leans block crash fixed
 Lynold, 1:45am: "No games are being displayed on the scoreboard page." The page stuck on "Loading...". Cause: `renderBestLeansBlock()` in `nba/scoreboard/index.html` (your Items 13 to 17 push) called `sideLab` and `mktLab`, which are defined inside the game card function, not where it runs: `ReferenceError: sideLab is not defined` at line 573, thrown inside `load()` before the games rendered.
 - **Fix:** the block now has its own helpers, shows team nicknames instead of codes, and is wrapped in try/catch so it can never blank the page again.

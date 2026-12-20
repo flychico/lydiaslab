@@ -124,14 +124,15 @@ function collect(from, to) {
       if (!players.length) continue;
       dayGames.push({ date: d, m, ko, source, players, top3: picks && picks.picks && picks.picks.top3_day, official: picks && picks.picks && picks.picks.official });
     }
-    // Tag Official TD Calls for this date (frozen picks.official if saved, else live TD_CALLS.selectDay)
-    const frozenOff = picks && picks.picks && Array.isArray(picks.picks.official) && picks.picks.official.length ? picks.picks.official : null;
-    const liveOff = frozenOff ? null : TD_CALLS.selectDay(
+    // Official TD Calls retired from public records on 2026-12-20 (Lynold): projections remain information-only.
+    const OFFICIAL_OFF_FROM = "2026-12-20";
+    const frozenOff = d < OFFICIAL_OFF_FROM && picks && picks.picks && Array.isArray(picks.picks.official) && picks.picks.official.length ? picks.picks.official : null;
+    const liveOff = d >= OFFICIAL_OFF_FROM || frozenOff ? null : TD_CALLS.selectDay(
       dayGames.flatMap(g => g.players.map(p => ({ game_id: g.m.game_id, player: p.player, team: p.team, position: p.position, chance: p.projection, price: p.market, book_chance: p.market_p, sidelined: p.sidelined, td_stats: p.td_stats }))), null, d
     );
     const offKeys = new Set((frozenOff || liveOff || []).map(x => `${x.game_id}|${norm(x.player)}`));
     for (const g of dayGames) {
-      g.players = g.players.map(p => ({ ...p, official_call: offKeys.has(`${g.m.game_id}|${norm(p.player)}`) }));
+      g.players = g.players.map(p => ({ ...p, official_call: d < OFFICIAL_OFF_FROM && offKeys.has(`${g.m.game_id}|${norm(p.player)}`) }));
       const w = g.m.week;
       const W = weeks.get(w) || weeks.set(w, { week: w, season: Number(String(g.m.game_id).slice(0, 4)) || 2026, games: [], dates: new Set() }).get(w);
       W.dates.add(d);
@@ -142,23 +143,23 @@ function collect(from, to) {
   return [...weeks.values()].sort((a, b) => a.week - b.week);
 }
 
-/** The public Official TD Calls record (record.json "public", from PICKS_FROM; build-nfl-td-picks.js). */
+/** The public Official TD Calls record (null once retired 2026-12-20). */
 const PUB = (() => { const r = readJson(path.join(DIR, "td-picks", "record.json")); return (r && r.public) || null; })();
 const su = u => `${u >= 0 ? "+" : ""}${Number(u).toFixed(2)}u`;
 function dayLine(d) {
-  const day = PUB && PUB.days.find(x => x.date === d.date);
+  const day = PUB && PUB.days && PUB.days.find(x => x.date === d.date);
   return day && day.graded ? ` This day: ${day.won}-${day.lost}${day.void ? `, ${day.void} void` : ""}, ${su(day.units)}.` : "";
 }
 function publicFoot() {
-  if (!PUB || !PUB.graded) return `Leo's Official TD Calls record starts Nov 30 (1u flat at captured market odds). <a href="/nfl/results/">Every result</a>`;
+  if (!PUB || !PUB.graded) return `Anytime touchdown projections are information only (not part of Leo's official graded record). <a href="/nfl/results/">Leo's official NFL record</a>`;
   return `Leo's Official TD Calls since Nov 30: <strong>${PUB.won}-${PUB.lost}, ${su(PUB.units)}</strong>${PUB.void ? `, ${PUB.void} void` : ""}${PUB.graded < 50 ? `, ${PUB.graded} of 50 graded` : ""}. <a href="/nfl/results/">Every result</a>`;
 }
-/** Leo's featured calls of each game day: Official TD Calls from PICKS_FROM (or early top-3 preview before odds post). */
+/** Leo's top touchdown chances of each game day (information-only from 2026-12-20). */
 function dayTop3(W) {
   const out = [];
   for (const d of [...W.dates].sort()) {
     const gs = W.games.filter(g => g.date === d);
-    const isOfficialEra = d >= PICKS_FROM;
+    const isOfficialEra = d >= PICKS_FROM && d < "2026-12-20";
     const hasOdds = gs.some(g => g.players.some(p => p.market != null));
     if (isOfficialEra) {
       const frozen = gs.find(g => g.official && g.official.length);

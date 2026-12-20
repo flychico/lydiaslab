@@ -67,7 +67,7 @@ function officialTdCallsForDate(date){
   return out;
 }
 function officialTdCallsForGame(m){
-  if(!m||!m.date||!m.game_id) return [];
+  if(!m||!m.date||!m.game_id||String(m.date)>="2026-12-20") return [];
   return officialTdCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
 }
 function fairTdOdds(p){
