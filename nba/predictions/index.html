@@ -11,73 +11,786 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NBA Predictions by Night, 2026-27 Season | Leo by ND Horizon</title>
-<meta name="description" content="Every night of Leo&#39;s NBA predictions this season: win chance and spread for every game beside the DraftKings line, with the Leo Picks and the graded results.">
+<title>NBA Predictions &amp; Interactive Game Analyzer, 2026-27 Season | Leo by ND Horizon</title>
+<meta name="description" content="Interactive NBA predictions workbench for Sunday, December 20, 2026 and every night of the 2026-27 season. Filter matchups, simulate questionable injuries live, inspect model drivers, and calculate fair odds and EV.">
 <link rel="canonical" href="https://ndhorizon.com/nba/predictions/">
-<meta property="og:type" content="article"><meta property="og:site_name" content="New Dawn Horizon">
-<meta property="og:title" content="NBA Predictions by Night, 2026-27 Season | Leo by ND Horizon"><meta property="og:description" content="Every night of Leo&#39;s NBA predictions this season: win chance and spread for every game beside the DraftKings line, with the Leo Picks and the graded results.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="New Dawn Horizon">
+<meta property="og:title" content="NBA Predictions &amp; Interactive Game Analyzer, 2026-27 Season | Leo by ND Horizon"><meta property="og:description" content="Interactive NBA predictions workbench for Sunday, December 20, 2026 and every night of the 2026-27 season. Filter matchups, simulate questionable injuries live, inspect model drivers, and calculate fair odds and EV.">
 <meta property="og:url" content="https://ndhorizon.com/nba/predictions/"><meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <style>
-.dn-grid{display:grid;gap:14px;margin-top:14px}
-.nc{background:var(--bg-card);border:1px solid rgba(26,37,53,.16);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm)}
-.nc-stripe{display:flex;height:6px}.nc-stripe i{flex:1}
-.nc-body{padding:14px 16px 16px}
-.nc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.nc-time{display:block;font-size:.95rem}.nc-dim{color:var(--text-dim);font-size:.8rem}
-.nc-badge{font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--bg);color:var(--text-dim);white-space:nowrap}
-.nc-badge.on{background:#E6EFE6;color:var(--good)}
-.nc-h{font-size:.82rem;margin:8px 0 2px;font-weight:700}.nc-h a{color:var(--text-dim);text-decoration:none}
-.nc-team{display:flex;align-items:center;gap:10px;padding:6px 0}
-.nc-team img{width:36px;height:36px;object-fit:contain;flex:none}
-.nc-name{flex:1;font-weight:600;font-size:1rem}
-.nc-pct{text-align:right;white-space:nowrap}.nc-pct b{display:block;font-size:1.05rem}.nc-pct small{color:var(--text-dim);font-size:.72rem}
-.nc-bar{height:8px;border-radius:999px;background:var(--navy,#1A2535);margin:10px 0 12px;overflow:hidden}.nc-bar i{display:block;height:100%;background:var(--gold,#C9A84C)}
-.nc-boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.nc-box{border:1px solid var(--border);border-radius:12px;padding:9px 4px;text-align:center;background:#fff}
-.nc-box.gold{background:#FBF5E4;border-color:#E7D8AC}
-.nc-box small{display:block;font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
-.nc-box b{display:block;font-size:.95rem;margin:4px 0 2px}.nc-box span{font-size:.68rem;color:var(--text-dim)}
-.nc-pick{margin:12px 0 0;font-size:.9rem;color:var(--text-dim)}.nc-pick.on{background:#E6EFE6;color:var(--text);font-weight:700;border-radius:10px;padding:9px 12px}
-.nc-moved{margin:10px 0 0;padding:6px 10px;border-left:3px solid var(--gold,#C9A84C);font-size:.88rem;line-height:1.45}
-.nc-dep{margin:10px 0 0;border-left:3px solid var(--gold,#C9A84C);padding:2px 0 2px 10px;font-size:.9rem}
-.nc-cmp{margin:12px 0 0;font-size:.9rem}
-.nc-ens{margin:6px 0 10px;font-size:.8rem;font-weight:700}.nc-ens span{font-weight:400;color:var(--text-dim)}
-.nc-why{margin:12px 0 0;padding-top:11px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.88rem;line-height:1.55}
-.nc-final{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:var(--bg);font-size:.9rem}
-.nc-final .ok{color:var(--good);font-weight:800}.nc-final .no{color:var(--danger);font-weight:800}
-.nc-more{display:inline-block;margin-top:11px;font-weight:800;font-size:.88rem;text-decoration:none}
-.nc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
-.nc-tile{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
-.nc-tile small{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
-.nc-tile b{display:block;font-size:1.5rem;margin:2px 0}.nc-tile span{font-size:.78rem;color:var(--text-dim)}
-.nc-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-top:12px}
-.nc-panel h2{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin:0 0 6px}
-.nc-prow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border)}.nc-prow:first-of-type{border-top:0}
-.nc-prow b{font-size:1rem;white-space:nowrap}.nc-prow span{text-align:right;font-size:.8rem;color:var(--text-dim)}
-.dn-list{list-style:none;padding:0;display:grid;gap:6px}.dn-list a{display:block;padding:9px 12px;border:1px solid var(--border);border-radius:10px}
+.nba-lab-shell{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
+.lab-hero{background:linear-gradient(135deg,#1A2535 0%,#24344B 100%);color:#F5F0E8;border-radius:20px;padding:22px 22px 20px;border-top:4px solid #C9A84C;box-shadow:0 10px 28px rgba(26,37,53,.14)}
+.lab-hero .eyebrow{color:#E8CF86;font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.lab-hero h1{margin:0;font-size:clamp(1.45rem,3vw,2.1rem);color:#F5F0E8;line-height:1.18}
+.lab-hero-sub{margin:8px 0 0;color:rgba(245,240,232,.84);font-size:.94rem;max-width:740px;line-height:1.5}
+.date-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.date-btn{background:rgba(255,255,255,.08);color:#F5F0E8;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;cursor:pointer;transition:.15s}
+.date-btn:hover{background:rgba(201,168,76,.22);border-color:#E8CF86}
+.date-btn.active{background:#C9A84C;color:#1A2535;border-color:#C9A84C}
+.date-sel{background:#121B28;color:#F5F0E8;border:1px solid rgba(201,168,76,.55);border-radius:10px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+.date-night-link{margin-left:auto;color:#E8CF86;font-size:.82rem;font-weight:700;text-decoration:none}
+.date-night-link:hover{text-decoration:underline}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.kpi-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.kpi-card small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text-dim)}
+.kpi-card b{display:block;font-size:1.35rem;color:var(--navy,#1A2535);margin:3px 0 2px}
+.kpi-card span{font-size:.76rem;color:var(--text-dim)}
+
+.ctrl-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.flt-pill{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:700;cursor:pointer;transition:.14s}
+.flt-pill:hover{border-color:#C9A84C}
+.flt-pill.active{background:#1A2535;color:#F5F0E8;border-color:#1A2535}
+.ctrl-grid{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center}
+@media(max-width:720px){.ctrl-grid{grid-template-columns:1fr}}
+.ctrl-in,.ctrl-sel{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:.86rem}
+.ctrl-count{font-size:.8rem;color:var(--text-dim);font-weight:700;white-space:nowrap}
+
+.workbench-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:960px){.workbench-grid{grid-template-columns:1fr}}
+
+.slate-list{display:grid;gap:10px}
+.g-row{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:13px 15px;cursor:pointer;transition:.15s;position:relative}
+.g-row:hover{border-color:#C9A84C;transform:translateY(-1px);box-shadow:0 6px 18px rgba(26,37,53,.08)}
+.g-row.selected{border:2px solid #1A2535;box-shadow:0 8px 22px rgba(26,37,53,.13);background:#FFFDF8}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:.76rem;color:var(--text-dim)}
+.g-badges{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.tag{font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--text-dim)}
+.tag.pick{background:#E6EFE6;color:#1F5B39}
+.tag.upset{background:#FDF1DC;color:#8A5A00}
+.tag.rel-low{background:#FCE8E8;color:#9B1C1C}
+.tag.rel-med{background:#FEF5E1;color:#8A5A00}
+.tag.rel-high{background:#E8F3EC;color:#1F5B39}
+.tag.b2b{background:#E8EEF6;color:#1A2535}
+.g-teams{display:grid;gap:6px}
+.g-tline{display:flex;align-items:center;gap:9px}
+.g-tline img{width:26px;height:26px;object-fit:contain;flex:none}
+.g-tname{flex:1;font-weight:700;font-size:.94rem}
+.g-tpct{font-weight:800;font-size:.96rem;color:var(--navy,#1A2535)}
+.g-bar{height:6px;border-radius:999px;background:#1A2535;margin:8px 0;overflow:hidden}.g-bar i{display:block;height:100%;background:#C9A84C}
+.g-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.g-m{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:6px 8px;text-align:center}
+.g-m small{display:block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim)}
+.g-m b{display:block;font-size:.86rem;margin-top:2px;color:var(--text)}
+.g-m span{display:block;font-size:.68rem;color:var(--text-dim)}
+.g-m.edge{background:#FBF5E4;border-color:#E7D8AC}
+.g-final{margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--bg);font-size:.8rem;font-weight:700}
+.g-final .ok{color:#1F5B39}.g-final .no{color:#9B1C1C}
+
+.analyzer{background:var(--bg-card);border:1px solid rgba(26,37,53,.18);border-radius:18px;padding:18px;box-shadow:0 10px 26px rgba(26,37,53,.09);position:sticky;top:14px}
+@media(max-width:960px){.analyzer{position:static}}
+.an-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.an-title{margin:0;font-size:1.15rem;color:var(--navy,#1A2535)}
+.an-sub{margin:3px 0 0;font-size:.8rem;color:var(--text-dim)}
+.an-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.an-tab{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:7px 12px;font-size:.8rem;font-weight:800;cursor:pointer}
+.an-tab.active{background:#1A2535;color:#F5F0E8;border-color:#1A2535}
+
+.sim-banner{background:#1A2535;color:#F5F0E8;border-radius:14px;padding:13px 14px;margin-bottom:12px;border-left:4px solid #C9A84C}
+.sim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.sim-stat{background:rgba(255,255,255,.08);border-radius:10px;padding:8px;text-align:center}
+.sim-stat small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:#E8CF86;font-weight:800}
+.sim-stat b{display:block;font-size:1.05rem;margin-top:2px;color:#fff}
+.sim-stat span{display:block;font-size:.7rem;color:rgba(245,240,232,.75)}
+.sim-delta{font-size:.76rem;color:#E8CF86;font-weight:700;margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sim-reset{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 10px;font-size:.74rem;font-weight:700;cursor:pointer}
+
+.inj-group{margin-top:10px}
+.inj-group h4{margin:0 0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim)}
+.inj-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;background:#fff}
+.inj-who{min-width:0}
+.inj-who b{display:block;font-size:.86rem}
+.inj-who small{display:block;font-size:.72rem;color:var(--text-dim)}
+.tri-tog{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;flex:none}
+.tri-tog button{border:0;background:var(--bg);color:var(--text-dim);padding:5px 9px;font-size:.72rem;font-weight:800;cursor:pointer}
+.tri-tog button.on-play{background:#1F5B39;color:#fff}
+.tri-tog button.on-mod{background:#1A2535;color:#F5F0E8}
+.tri-tog button.on-out{background:#9B1C1C;color:#fff}
+
+.drv-row{display:grid;grid-template-columns:118px 1fr 48px;gap:8px;align-items:center;margin-bottom:8px;font-size:.8rem}
+.drv-track{height:12px;background:var(--bg);border-radius:999px;position:relative;overflow:hidden;border:1px solid var(--border)}
+.drv-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(26,37,53,.35)}
+.drv-fill{position:absolute;top:1px;bottom:1px;border-radius:999px}
+.drv-val{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+
+.mod-tbl{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:6px}
+.mod-tbl th,.mod-tbl td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}
+.mod-tbl th.num,.mod-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
+.mod-tbl th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim)}
+
+.ev-box{display:grid;gap:10px}
+.ev-modes{display:flex;gap:6px;flex-wrap:wrap}
+.ev-mbtn{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:.78rem;font-weight:700;cursor:pointer}
+.ev-mbtn.active{background:#C9A84C;color:#1A2535;border-color:#C9A84C}
+.ev-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ev-inputs label{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:4px}
+.ev-inputs input{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:.94rem;font-weight:700}
+.ev-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ev-cell{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 10px}
+.ev-cell small{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);font-weight:800}
+.ev-cell b{display:block;font-size:1.05rem;margin-top:2px}
+.ev-cell b.pos{color:#1F5B39}.ev-cell b.neg{color:#9B1C1C}
+
+.an-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.82rem;font-weight:800}
+.an-links a{text-decoration:none;color:var(--navy,#1A2535)}
+.an-links a:hover{text-decoration:underline}
+
+.arch-sec{margin-top:28px;background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:18px}
+.arch-sec h2{margin:0 0 4px;font-size:1.1rem}
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;margin-top:12px}
+.arch-tile{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);background:#fff;transition:.14s}
+.arch-tile:hover{border-color:#C9A84C;background:#FFFDF8}
+.arch-tile strong{font-size:.86rem}
+.arch-rec{font-size:.74rem;color:var(--text-dim);font-weight:700}
+.arch-rec.upcoming{color:#8A6816}
 .leo-cta{margin:14px 0;padding:12px 14px;border:1px solid var(--border,#e2d9c8);border-left:4px solid #C9A84C;border-radius:12px;background:var(--bg-elev,#fbf8f2);font-size:.95rem;line-height:1.5}.leo-cta a{font-weight:700}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"NBA predictions by night","url":"https://ndhorizon.com/nba/predictions/","description":"Every night of Leo's NBA predictions this season: win chance and spread for every game beside the DraftKings line, with the Leo Picks and the graded results.","publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Leo NBA Interactive Predictions & Matchup Analyzer","applicationCategory":"SportsApplication","operatingSystem":"Any","url":"https://ndhorizon.com/nba/predictions/","description":"Interactive NBA predictions workbench for Sunday, December 20, 2026 and every night of the 2026-27 season. Filter matchups, simulate questionable injuries live, inspect model drivers, and calculate fair odds and EV.","publisher":{"@type":"Organization","@id":"https://ndhorizon.com/#organization","name":"New Dawn Horizon","alternateName":"ND Horizon","url":"https://ndhorizon.com/"}}</script>
 </head>
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><a class="navlink" href="/nba/previews/">Picks</a><a class="navlink" href="/nba/matchups/">Matchups</a><a class="navlink" href="/nba/tools/player-props/">Props</a><a class="navlink" href="/nba/teams/">Teams</a><a class="navlink" href="/nba/tools/">Lab</a><a class="navlink" href="/nba/stats/">Stats</a><a class="navlink" href="/nba/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
-<main class="scoreboard-shell">
-  <section class="score-hero">
-    <p class="eyebrow">NBA · Every night this season</p>
-    <h1>NBA predictions by night</h1>
+<main class="nba-lab-shell">
+  <section class="lab-hero">
+    <p class="eyebrow">NBA · Interactive Predictions &amp; Analysis Workbench</p>
+    <h1>NBA Predictions &amp; Matchup Analyzer</h1>
+    <p class="lab-hero-sub">Filter tonight's slate, toggle Questionable or Out players to simulate how injuries move Leo's spread and win probability in real time, inspect model drivers, and test fair odds against your own number.</p>
+    <div class="date-bar">
+      <button type="button" class="date-btn" data-date="2026-12-19">Yesterday</button><button type="button" class="date-btn active" data-date="2026-12-20">Today</button><button type="button" class="date-btn" data-date="2026-12-21">Tomorrow</button>
+      <select id="nba-date-sel" class="date-sel" aria-label="Choose slate date">
+        <option value="2026-12-22">Tue, Dec 22</option><option value="2026-12-21">Mon, Dec 21</option><option value="2026-12-20" selected>Sun, Dec 20</option><option value="2026-12-19">Sat, Dec 19 (4-0)</option><option value="2026-12-18">Fri, Dec 18 (6-6)</option><option value="2026-12-17">Thu, Dec 17 (2-1)</option><option value="2026-12-16">Wed, Dec 16 (9-4)</option><option value="2026-12-15">Tue, Dec 15 (1-1)</option><option value="2026-12-14">Mon, Dec 14 (7-4)</option><option value="2026-12-13">Sun, Dec 13 (5-1)</option><option value="2026-12-12">Sat, Dec 12 (5-3)</option><option value="2026-12-11">Fri, Dec 11 (0-1)</option><option value="2026-12-10">Thu, Dec 10 (6-7)</option><option value="2026-12-08">Tue, Dec 8 (2-0)</option><option value="2026-12-07">Mon, Dec 7 (2-2)</option><option value="2026-12-06">Sun, Dec 6 (5-2)</option><option value="2026-12-05">Sat, Dec 5 (1-1)</option><option value="2026-12-04">Fri, Dec 4 (2-0)</option><option value="2026-12-03">Thu, Dec 3 (3-0)</option><option value="2026-12-02">Wed, Dec 2 (6-5)</option><option value="2026-12-01">Tue, Dec 1 (3-5)</option><option value="2026-11-30">Mon, Nov 30 (4-3)</option><option value="2026-11-29">Sun, Nov 29 (6-4)</option><option value="2026-11-28">Sat, Nov 28 (3-2)</option><option value="2026-11-27">Fri, Nov 27 (6-5)</option><option value="2026-11-25">Wed, Nov 25 (6-3)</option><option value="2026-11-24">Tue, Nov 24 (2-1)</option><option value="2026-11-23">Mon, Nov 23 (7-3)</option><option value="2026-11-22">Sun, Nov 22 (4-3)</option><option value="2026-11-21">Sat, Nov 21 (5-1)</option><option value="2026-11-20">Fri, Nov 20 (6-3)</option><option value="2026-11-19">Thu, Nov 19 (4-0)</option><option value="2026-11-18">Wed, Nov 18 (5-7)</option><option value="2026-11-17">Tue, Nov 17 (3-2)</option><option value="2026-11-16">Mon, Nov 16 (4-4)</option><option value="2026-11-15">Sun, Nov 15 (9-0)</option><option value="2026-11-14">Sat, Nov 14 (2-3)</option><option value="2026-11-13">Fri, Nov 13 (5-4)</option><option value="2026-11-12">Thu, Nov 12 (4-0)</option><option value="2026-11-11">Wed, Nov 11 (8-2)</option><option value="2026-11-10">Tue, Nov 10 (4-2)</option><option value="2026-11-09">Mon, Nov 9 (5-3)</option><option value="2026-11-08">Sun, Nov 8 (6-1)</option><option value="2026-11-07">Sat, Nov 7 (6-1)</option><option value="2026-11-06">Fri, Nov 6 (8-1)</option><option value="2026-11-05">Thu, Nov 5 (1-1)</option><option value="2026-11-04">Wed, Nov 4 (8-6)</option><option value="2026-11-02">Mon, Nov 2 (10-5)</option><option value="2026-11-01">Sun, Nov 1 (3-1)</option><option value="2026-10-31">Sat, Oct 31 (5-2)</option>
+      </select>
+      <a id="nba-night-link" class="date-night-link" href="/nba/predictions/2026-12-20/">Open full Sun, Dec 20 page &rarr;</a>
+    </div>
   </section>
-  <p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p>
-  <section class="card"><p style="margin:0">Leo's NBA read for every night of the season, newest first. Each night lists every game with Leo's win chance, Leo's spread beside DraftKings and how it turned out.</p>
-  <p class="small" style="margin:10px 0 0"><a href="/nba/matchups/">All NBA matchups</a> &middot; <a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/games/">Every NBA game</a> &middot; <a href="/nba/results/">Leo's NBA record</a></p></section>
-  <ul class="dn-list"><li><a href="/nba/predictions/2026-12-22/">NBA predictions for Tuesday, December 22, 2026</a></li><li><a href="/nba/predictions/2026-12-21/">NBA predictions for Monday, December 21, 2026</a></li><li><a href="/nba/predictions/2026-12-20/">NBA predictions for Sunday, December 20, 2026</a></li><li><a href="/nba/predictions/2026-12-19/">NBA predictions for Saturday, December 19, 2026</a></li><li><a href="/nba/predictions/2026-12-18/">NBA predictions for Friday, December 18, 2026</a></li><li><a href="/nba/predictions/2026-12-17/">NBA predictions for Thursday, December 17, 2026</a></li><li><a href="/nba/predictions/2026-12-16/">NBA predictions for Wednesday, December 16, 2026</a></li><li><a href="/nba/predictions/2026-12-15/">NBA predictions for Tuesday, December 15, 2026</a></li><li><a href="/nba/predictions/2026-12-14/">NBA predictions for Monday, December 14, 2026</a></li><li><a href="/nba/predictions/2026-12-13/">NBA predictions for Sunday, December 13, 2026</a></li><li><a href="/nba/predictions/2026-12-12/">NBA predictions for Saturday, December 12, 2026</a></li><li><a href="/nba/predictions/2026-12-11/">NBA predictions for Friday, December 11, 2026</a></li><li><a href="/nba/predictions/2026-12-10/">NBA predictions for Thursday, December 10, 2026</a></li><li><a href="/nba/predictions/2026-12-08/">NBA predictions for Tuesday, December 8, 2026</a></li><li><a href="/nba/predictions/2026-12-07/">NBA predictions for Monday, December 7, 2026</a></li><li><a href="/nba/predictions/2026-12-06/">NBA predictions for Sunday, December 6, 2026</a></li><li><a href="/nba/predictions/2026-12-05/">NBA predictions for Saturday, December 5, 2026</a></li><li><a href="/nba/predictions/2026-12-04/">NBA predictions for Friday, December 4, 2026</a></li><li><a href="/nba/predictions/2026-12-03/">NBA predictions for Thursday, December 3, 2026</a></li><li><a href="/nba/predictions/2026-12-02/">NBA predictions for Wednesday, December 2, 2026</a></li><li><a href="/nba/predictions/2026-12-01/">NBA predictions for Tuesday, December 1, 2026</a></li><li><a href="/nba/predictions/2026-11-30/">NBA predictions for Monday, November 30, 2026</a></li><li><a href="/nba/predictions/2026-11-29/">NBA predictions for Sunday, November 29, 2026</a></li><li><a href="/nba/predictions/2026-11-28/">NBA predictions for Saturday, November 28, 2026</a></li><li><a href="/nba/predictions/2026-11-27/">NBA predictions for Friday, November 27, 2026</a></li><li><a href="/nba/predictions/2026-11-25/">NBA predictions for Wednesday, November 25, 2026</a></li><li><a href="/nba/predictions/2026-11-24/">NBA predictions for Tuesday, November 24, 2026</a></li><li><a href="/nba/predictions/2026-11-23/">NBA predictions for Monday, November 23, 2026</a></li><li><a href="/nba/predictions/2026-11-22/">NBA predictions for Sunday, November 22, 2026</a></li><li><a href="/nba/predictions/2026-11-21/">NBA predictions for Saturday, November 21, 2026</a></li><li><a href="/nba/predictions/2026-11-20/">NBA predictions for Friday, November 20, 2026</a></li><li><a href="/nba/predictions/2026-11-19/">NBA predictions for Thursday, November 19, 2026</a></li><li><a href="/nba/predictions/2026-11-18/">NBA predictions for Wednesday, November 18, 2026</a></li><li><a href="/nba/predictions/2026-11-17/">NBA predictions for Tuesday, November 17, 2026</a></li><li><a href="/nba/predictions/2026-11-16/">NBA predictions for Monday, November 16, 2026</a></li><li><a href="/nba/predictions/2026-11-15/">NBA predictions for Sunday, November 15, 2026</a></li><li><a href="/nba/predictions/2026-11-14/">NBA predictions for Saturday, November 14, 2026</a></li><li><a href="/nba/predictions/2026-11-13/">NBA predictions for Friday, November 13, 2026</a></li><li><a href="/nba/predictions/2026-11-12/">NBA predictions for Thursday, November 12, 2026</a></li><li><a href="/nba/predictions/2026-11-11/">NBA predictions for Wednesday, November 11, 2026</a></li><li><a href="/nba/predictions/2026-11-10/">NBA predictions for Tuesday, November 10, 2026</a></li><li><a href="/nba/predictions/2026-11-09/">NBA predictions for Monday, November 9, 2026</a></li><li><a href="/nba/predictions/2026-11-08/">NBA predictions for Sunday, November 8, 2026</a></li><li><a href="/nba/predictions/2026-11-07/">NBA predictions for Saturday, November 7, 2026</a></li><li><a href="/nba/predictions/2026-11-06/">NBA predictions for Friday, November 6, 2026</a></li><li><a href="/nba/predictions/2026-11-05/">NBA predictions for Thursday, November 5, 2026</a></li><li><a href="/nba/predictions/2026-11-04/">NBA predictions for Wednesday, November 4, 2026</a></li><li><a href="/nba/predictions/2026-11-02/">NBA predictions for Monday, November 2, 2026</a></li><li><a href="/nba/predictions/2026-11-01/">NBA predictions for Sunday, November 1, 2026</a></li><li><a href="/nba/predictions/2026-10-31/">NBA predictions for Saturday, October 31, 2026</a></li></ul>
-  <p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo's win chance. Full brief for <a href="/membership/">members</a>.</p>
-  <p class="data-note">Leo's win chance and spread come from team results, rest and the injury report, frozen before tip. The DraftKings line is shown for comparison and is never an input. Analysis only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
+
+  <section class="kpi-strip" id="nba-kpis"></section>
+
+  <section class="ctrl-panel">
+    <div class="pill-row" id="nba-flt-pills">
+      <button type="button" class="flt-pill active" data-flt="all">All Games</button>
+      <button type="button" class="flt-pill" data-flt="picks">Leo Picks</button>
+      <button type="button" class="flt-pill" data-flt="spread_edge">Spread Edges (2+ pts)</button>
+      <button type="button" class="flt-pill" data-flt="upsets">Upset Alerts (Dog &gt;50%)</button>
+      <button type="button" class="flt-pill" data-flt="b2b">B2B / Fatigue Spots</button>
+      <button type="button" class="flt-pill" data-flt="injuries">Injury Watch</button>
+    </div>
+    <div class="ctrl-grid">
+      <input type="search" id="nba-q" class="ctrl-in" placeholder="Search team or injured player (e.g. Lakers, Anthony Davis)...">
+      <select id="nba-sort" class="ctrl-sel" aria-label="Sort games">
+        <option value="default">Sort: Picks first, then tip time</option>
+        <option value="winp">Sort: Highest Leo win %</option>
+        <option value="spread_edge">Sort: Biggest spread edge vs market</option>
+        <option value="total_edge">Sort: Biggest total gap vs market</option>
+        <option value="pace">Sort: Highest projected total</option>
+        <option value="inj">Sort: Most injury impact</option>
+      </select>
+      <span class="ctrl-count" id="nba-count"></span>
+    </div>
+  </section>
+
+  <section class="workbench-grid">
+    <div class="slate-list" id="nba-slate-list"></div>
+    <aside class="analyzer" id="nba-analyzer" aria-live="polite"></aside>
+  </section>
+
+  <div style="margin-top:20px"><section class="nba-signup leo-conv" aria-label="Free card by email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)"><div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div><h2 style="font-family:'EB Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">Get Leo&rsquo;s Free Card Before Every Slate</h2><div class="leo-proof-strip" data-leo-proof-strip="auto"></div><p style="margin:6px 0 12px;color:rgba(245,240,232,.84);font-size:.88rem;line-height:1.48">Pre-game win probabilities, top Official Calls, and referee crew alerts in one morning email before kickoff or tip. Graded every morning, misses kept.</p><form class="lydia-signup-form" data-list="free-preview" data-thanks="You are on the list. The next free card arrives before the next slate." style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:#1A2535;font-size:.94rem"><input type="hidden" name="bot-field"><button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:10px;padding:11px 18px;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap">Send Free Card &rarr;</button></form><div style="margin-top:8px;font-size:.76rem;color:rgba(245,240,232,.78)">Want every call&rsquo;s reasoning &amp; morning miss reviews? <a href="/membership/#samples" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Read a Member Brief sample</a> &middot; <a href="/membership/#join" style="color:#E4C878;font-weight:800;text-decoration:none">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div></section></div>
+
+  <section class="arch-sec" id="archive">
+    <h2>Every NBA Night, 2026-27 Season (50 slates)</h2>
+    <p class="small" style="color:var(--text-dim);margin:0">Click any date to open its permanent recap page, or use the date picker at the top to load that slate into the interactive analyzer above.</p>
+    <p class="small" style="margin:8px 0 0"><a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/matchups/">All NBA matchups</a> &middot; <a href="/nba/referees/">NBA referees</a> &middot; <a href="/nba/results/">Leo's NBA record</a></p>
+    <div class="arch-grid">
+<a class="arch-tile" href="/nba/predictions/2026-12-22/" data-date="2026-12-22"><strong>Tue, Dec 22</strong><span class="arch-rec upcoming">Upcoming</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-21/" data-date="2026-12-21"><strong>Mon, Dec 21</strong><span class="arch-rec upcoming">Upcoming</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-20/" data-date="2026-12-20"><strong>Sun, Dec 20</strong><span class="arch-rec upcoming">Upcoming</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-19/" data-date="2026-12-19"><strong>Sat, Dec 19</strong><span class="arch-rec">4-0 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-18/" data-date="2026-12-18"><strong>Fri, Dec 18</strong><span class="arch-rec">6-6 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-17/" data-date="2026-12-17"><strong>Thu, Dec 17</strong><span class="arch-rec">2-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-16/" data-date="2026-12-16"><strong>Wed, Dec 16</strong><span class="arch-rec">9-4 SU · 1-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-15/" data-date="2026-12-15"><strong>Tue, Dec 15</strong><span class="arch-rec">1-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-14/" data-date="2026-12-14"><strong>Mon, Dec 14</strong><span class="arch-rec">7-4 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-13/" data-date="2026-12-13"><strong>Sun, Dec 13</strong><span class="arch-rec">5-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-12/" data-date="2026-12-12"><strong>Sat, Dec 12</strong><span class="arch-rec">5-3 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-11/" data-date="2026-12-11"><strong>Fri, Dec 11</strong><span class="arch-rec">0-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-10/" data-date="2026-12-10"><strong>Thu, Dec 10</strong><span class="arch-rec">6-7 SU · 0-2 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-08/" data-date="2026-12-08"><strong>Tue, Dec 8</strong><span class="arch-rec">2-0 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-07/" data-date="2026-12-07"><strong>Mon, Dec 7</strong><span class="arch-rec">2-2 SU · 0-2 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-06/" data-date="2026-12-06"><strong>Sun, Dec 6</strong><span class="arch-rec">5-2 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-05/" data-date="2026-12-05"><strong>Sat, Dec 5</strong><span class="arch-rec">1-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-04/" data-date="2026-12-04"><strong>Fri, Dec 4</strong><span class="arch-rec">2-0 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-03/" data-date="2026-12-03"><strong>Thu, Dec 3</strong><span class="arch-rec">3-0 SU · 0-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-02/" data-date="2026-12-02"><strong>Wed, Dec 2</strong><span class="arch-rec">6-5 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-12-01/" data-date="2026-12-01"><strong>Tue, Dec 1</strong><span class="arch-rec">3-5 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-30/" data-date="2026-11-30"><strong>Mon, Nov 30</strong><span class="arch-rec">4-3 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-29/" data-date="2026-11-29"><strong>Sun, Nov 29</strong><span class="arch-rec">6-4 SU · 2-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-28/" data-date="2026-11-28"><strong>Sat, Nov 28</strong><span class="arch-rec">3-2 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-27/" data-date="2026-11-27"><strong>Fri, Nov 27</strong><span class="arch-rec">6-5 SU · 1-2 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-25/" data-date="2026-11-25"><strong>Wed, Nov 25</strong><span class="arch-rec">6-3 SU · 0-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-24/" data-date="2026-11-24"><strong>Tue, Nov 24</strong><span class="arch-rec">2-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-23/" data-date="2026-11-23"><strong>Mon, Nov 23</strong><span class="arch-rec">7-3 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-22/" data-date="2026-11-22"><strong>Sun, Nov 22</strong><span class="arch-rec">4-3 SU · 0-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-21/" data-date="2026-11-21"><strong>Sat, Nov 21</strong><span class="arch-rec">5-1 SU · 2-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-20/" data-date="2026-11-20"><strong>Fri, Nov 20</strong><span class="arch-rec">6-3 SU · 1-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-19/" data-date="2026-11-19"><strong>Thu, Nov 19</strong><span class="arch-rec">4-0 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-18/" data-date="2026-11-18"><strong>Wed, Nov 18</strong><span class="arch-rec">5-7 SU · 1-2 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-17/" data-date="2026-11-17"><strong>Tue, Nov 17</strong><span class="arch-rec">3-2 SU · 0-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-16/" data-date="2026-11-16"><strong>Mon, Nov 16</strong><span class="arch-rec">4-4 SU · 1-2 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-15/" data-date="2026-11-15"><strong>Sun, Nov 15</strong><span class="arch-rec">9-0 SU · 1-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-14/" data-date="2026-11-14"><strong>Sat, Nov 14</strong><span class="arch-rec">2-3 SU · 1-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-13/" data-date="2026-11-13"><strong>Fri, Nov 13</strong><span class="arch-rec">5-4 SU · 1-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-12/" data-date="2026-11-12"><strong>Thu, Nov 12</strong><span class="arch-rec">4-0 SU · 2-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-11/" data-date="2026-11-11"><strong>Wed, Nov 11</strong><span class="arch-rec">8-2 SU · 1-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-10/" data-date="2026-11-10"><strong>Tue, Nov 10</strong><span class="arch-rec">4-2 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-09/" data-date="2026-11-09"><strong>Mon, Nov 9</strong><span class="arch-rec">5-3 SU · 2-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-08/" data-date="2026-11-08"><strong>Sun, Nov 8</strong><span class="arch-rec">6-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-07/" data-date="2026-11-07"><strong>Sat, Nov 7</strong><span class="arch-rec">6-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-06/" data-date="2026-11-06"><strong>Fri, Nov 6</strong><span class="arch-rec">8-1 SU · 1-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-05/" data-date="2026-11-05"><strong>Thu, Nov 5</strong><span class="arch-rec">1-1 SU · 1-0 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-04/" data-date="2026-11-04"><strong>Wed, Nov 4</strong><span class="arch-rec">8-6 SU · 1-1 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-02/" data-date="2026-11-02"><strong>Mon, Nov 2</strong><span class="arch-rec">10-5 SU · 3-2 Picks</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-11-01/" data-date="2026-11-01"><strong>Sun, Nov 1</strong><span class="arch-rec">3-1 SU</span></a>
+<a class="arch-tile" href="/nba/predictions/2026-10-31/" data-date="2026-10-31"><strong>Sat, Oct 31</strong><span class="arch-rec">5-2 SU</span></a>
+    </div>
+  </section>
+
+  <p class="data-note" style="margin-top:18px">Leo's win probabilities, spreads, and totals come from team ratings, rest, travel, and injury reports frozen before tip. Market lines are shown for comparison only and are never model inputs. Analysis only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
 </main>
-<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer><script src="/js/app.js"></script>
-<script>renderNav("/nba/scoreboard/"); renderFooter();</script>
+<footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
+<script src="/js/app.js"></script>
+<script>renderNav("/nba/predictions/"); renderFooter();</script>
+<script type="application/json" id="nba-init-data">{"defaultDate":"2026-12-20","games":[{"game_id":"401910149","date":"2026-12-20","tip_utc":"2026-12-20T20:00:00.000Z","venue":"Barclays Center","away":"WSH","home":"BKN","away_name":"Washington Wizards","home_name":"Brooklyn Nets","url":"/nba/matchups/nets-vs-wizards/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"","upset":false,"call_val":"No call","call_sub":"No pick on this game","leo":{"p_home":0.57,"home_margin":2.5,"home_spread":-2.5,"cover_prob":0.53,"cover_side":"away","spread_diff":1,"over_prob":0.511,"under_prob":0.489,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":-5.2,"away":-4.4,"home_court":1.1},"parts":{"home_court":1.6,"ratings":-0.7,"back_to_back":0,"rest":0,"missing_players":1.1,"active_lineup":0.5,"workload":0,"jet_lag":0,"rebounding":0.2,"free_throws":-0.2,"blowout_rest":0},"missing":{"home":[{"name":"Nolan Traore","id":"5279130","mpg":24.2,"value":5.8,"weight":1,"status":"out","official_status":"out","detail":"Right Hamstring Strain"}],"away":[{"name":"Anthony Davis","id":"6583","mpg":35.5,"value":16,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Mid / Upper Back Spasm"},{"name":"Justin Champagnie","id":"4432907","mpg":18.5,"value":5.2,"weight":1,"status":"out","official_status":"out","detail":"Right Foot Surgery"},{"name":"Tre Johnson","id":"5238230","mpg":15.7,"value":0.3,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Knee Contusion / Bone Bruise"}]},"lost":{"home":5.8,"away":11.3},"models":{"single":{"home_margin":2.5,"p_home":0.57},"elo":{"home_margin":3.7,"p_home":0.605},"eff":{"home_margin":4.1,"p_home":0.617},"scoring":{"home_margin":1.6,"p_home":0.546,"shadow":true},"ensemble":{"home_margin":3.4,"p_home":0.598,"pick":null}},"projected":{"home":114,"away":111,"total":225,"pace":99.7,"home_ortg":113.6,"away_ortg":112,"breakdown":{"home":{"base_lg":108.5,"team_off":-1,"opp_def":1.9,"home_court":1.5,"four_factors":0,"injuries":1,"active_lineup":1.7,"fatigue_travel":0,"ortg":113.6,"pts":113.2,"off_rtg_raw":111.1,"opp_def_raw":115.9,"efg_pct":54.9,"opp_efg_pct":55.1,"orb_pct":26.5,"opp_drb_pct":73.8},"away":{"base_lg":108.5,"team_off":-0.6,"opp_def":2.4,"home_court":0,"four_factors":0.4,"injuries":-0.3,"active_lineup":1.7,"fatigue_travel":0,"ortg":112,"pts":111.6,"off_rtg_raw":112.1,"opp_def_raw":116.4,"efg_pct":53.4,"opp_efg_pct":55.3,"orb_pct":24,"opp_drb_pct":73}}},"reliability":{"level":"Low","reason":"Anthony Davis questionable"}},"market":{"home_spread":-3.5,"home_ml":-148,"away_ml":125,"total":223.5,"p_home":0.5731497418244406,"open_spread":-3.5}},{"game_id":"401910150","date":"2026-12-20","tip_utc":"2026-12-20T20:30:00.000Z","venue":"Scotiabank Arena","away":"HOU","home":"TOR","away_name":"Houston Rockets","home_name":"Toronto Raptors","url":"/nba/matchups/raptors-vs-rockets/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has HOU at 78%.","upset":false,"call_val":"No call","call_sub":"Leo has HOU at 78%","leo":{"p_home":0.225,"home_margin":-10.4,"home_spread":10,"cover_prob":0.584,"cover_side":"away","spread_diff":2.9,"over_prob":0.554,"under_prob":0.446,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":2.4,"away":3.9,"home_court":1.1},"parts":{"home_court":1.6,"ratings":-1.2,"back_to_back":0,"rest":0,"missing_players":-6.1,"active_lineup":-4.1,"workload":0,"jet_lag":0.6,"rebounding":0.1,"free_throws":-0.4,"blowout_rest":-0.9},"missing":{"home":[{"name":"Scottie Barnes","id":"4433134","mpg":36.2,"value":18.5,"weight":1,"status":"out","official_status":"out","detail":"Right Knee Strain"},{"name":"Kawhi Leonard","id":"6450","mpg":26,"value":9.8,"weight":1,"status":"out","official_status":"out","detail":"Left Knee Surgery"},{"name":"Jakob Poeltl","id":"3134908","mpg":28.4,"value":6.3,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Oblique Strain"},{"name":"Jamison Battle","id":"4431893","mpg":22.6,"value":4,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Low Back Tightness"},{"name":"Jamal Shead","id":"4432241","mpg":23,"value":2.2,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Illness"}],"away":[{"name":"Steven Adams","id":"2991235","mpg":13.9,"value":2.3,"weight":1,"status":"out","official_status":"out","detail":"Low Back Spasms"}]},"lost":{"home":33,"away":2.3},"models":{"single":{"home_margin":-10.4,"p_home":0.225},"elo":{"home_margin":-10.9,"p_home":0.213},"eff":{"home_margin":-10.1,"p_home":0.231},"scoring":{"home_margin":-11,"p_home":0.214,"shadow":true},"ensemble":{"home_margin":-10.5,"p_home":0.223,"pick":{"side":"away","team":"HOU","p":0.777,"price":-277,"ok":false,"why":"priced -277, steeper than -230"}}},"projected":{"home":108,"away":118,"total":226,"pace":98.2,"home_ortg":109.4,"away_ortg":120.6,"breakdown":{"home":{"base_lg":108.5,"team_off":0.5,"opp_def":-0.3,"home_court":1.5,"four_factors":0.2,"injuries":-2.5,"active_lineup":1.4,"fatigue_travel":0.1,"ortg":109.4,"pts":107.4,"off_rtg_raw":114.6,"opp_def_raw":113.1,"efg_pct":53.4,"opp_efg_pct":53.7,"orb_pct":27,"opp_drb_pct":75.2},"away":{"base_lg":108.5,"team_off":1.8,"opp_def":0.3,"home_court":0,"four_factors":1,"injuries":2.7,"active_lineup":6.9,"fatigue_travel":-0.6,"ortg":120.6,"pts":118.4,"off_rtg_raw":117.5,"opp_def_raw":113.9,"efg_pct":56.3,"opp_efg_pct":55,"orb_pct":28.4,"opp_drb_pct":74}}},"reliability":{"level":"Low","reason":"Jakob Poeltl questionable"}},"market":{"home_spread":7.5,"home_ml":235,"away_ml":-288,"total":223.5,"p_home":0.28681253696037845,"open_spread":7.5}},{"game_id":"401910151","date":"2026-12-20","tip_utc":"2026-12-20T21:00:00.000Z","venue":"FedExForum","away":"PHX","home":"MEM","away_name":"Phoenix Suns","home_name":"Memphis Grizzlies","url":"/nba/matchups/grizzlies-vs-suns/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has MEM at 69%.","upset":false,"call_val":"No call","call_sub":"Leo has MEM at 69%","leo":{"p_home":0.685,"home_margin":6.7,"home_spread":-6.5,"cover_prob":0.562,"cover_side":"home","spread_diff":2.2,"over_prob":0.532,"under_prob":0.468,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":2.7,"away":-1.6,"home_court":1.1},"parts":{"home_court":1.6,"ratings":3.4,"back_to_back":0,"rest":0,"missing_players":-0.5,"active_lineup":2,"workload":0.1,"jet_lag":0,"rebounding":0.3,"free_throws":-0.2,"blowout_rest":0},"missing":{"home":[{"name":"Ty Jerome","id":"4065733","mpg":27.8,"value":6,"weight":1,"status":"out","official_status":"out","detail":"Right Hamstring Strain"},{"name":"Cameron Boozer","id":"5041935","mpg":30.6,"value":7.8,"weight":0.37,"status":"day-to-day","official_status":"doubtful","detail":"Right Medial Ankle Sprain"},{"name":"GG Jackson","id":"5105550","mpg":14.6,"value":1.4,"weight":1,"status":"out","official_status":"out","detail":"Left 5th Metatarsal Fracture"}],"away":[{"name":"Collin Gillespie","id":"4278585","mpg":27.5,"value":4.8,"weight":1,"status":"out","official_status":"out","detail":"Right Ankle Sprain"},{"name":"Dillon Brooks","id":"3155526","mpg":28.9,"value":7.8,"weight":0.37,"status":"day-to-day","official_status":"doubtful","detail":"Left Knee Soreness"},{"name":"Luke Kennard","id":"3913174","mpg":16.8,"value":0.4,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Cervical Thoracic Sprain"}]},"lost":{"home":10.3,"away":7.9},"models":{"single":{"home_margin":6.7,"p_home":0.685},"elo":{"home_margin":2.2,"p_home":0.563},"eff":{"home_margin":2,"p_home":0.557},"scoring":{"home_margin":2.8,"p_home":0.579,"shadow":true},"ensemble":{"home_margin":3.6,"p_home":0.602,"pick":null}},"projected":{"home":115,"away":108,"total":223,"pace":99.1,"home_ortg":113.9,"away_ortg":111.1,"breakdown":{"home":{"base_lg":108.5,"team_off":0.5,"opp_def":0.6,"home_court":1.5,"four_factors":-0.1,"injuries":-0.5,"active_lineup":3.5,"fatigue_travel":-0.1,"ortg":113.9,"pts":112.9,"off_rtg_raw":114.5,"opp_def_raw":114.2,"efg_pct":54,"opp_efg_pct":54.3,"orb_pct":27.6,"opp_drb_pct":72.5},"away":{"base_lg":108.5,"team_off":0,"opp_def":0.2,"home_court":0,"four_factors":0,"injuries":0.2,"active_lineup":2.3,"fatigue_travel":0,"ortg":111.1,"pts":110.1,"off_rtg_raw":113.4,"opp_def_raw":113.8,"efg_pct":54.7,"opp_efg_pct":53.5,"orb_pct":27.2,"opp_drb_pct":73.7}}},"reliability":{"level":"Low","reason":"Cameron Boozer doubtful"}},"market":{"home_spread":-4.5,"home_ml":-191,"away_ml":160,"total":220.5,"p_home":0.6305231081767394,"open_spread":-4.5}},{"game_id":"401910152","date":"2026-12-20","tip_utc":"2026-12-20T23:00:00.000Z","venue":"Rocket Arena","away":"UTAH","home":"CLE","away_name":"Utah Jazz","home_name":"Cleveland Cavaliers","url":"/nba/matchups/cavaliers-vs-jazz/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has CLE at 67%.","upset":false,"call_val":"No call","call_sub":"Leo has CLE at 67%","leo":{"p_home":0.669,"home_margin":6,"home_spread":-6.5,"cover_prob":0.542,"cover_side":"away","spread_diff":1.5,"over_prob":0.425,"under_prob":0.575,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":-0.2,"away":-3.5,"home_court":1.1},"parts":{"home_court":1.6,"ratings":2.7,"back_to_back":0,"rest":0,"missing_players":0.8,"active_lineup":1,"workload":-0.1,"jet_lag":0,"rebounding":0.1,"free_throws":0,"blowout_rest":0},"missing":{"home":[],"away":[{"name":"Darryn Peterson","id":"5041955","mpg":30.6,"value":4,"weight":1,"status":"out","official_status":"out","detail":"Right Adductor Strain"},{"name":"Josh Green","id":"4432811","mpg":19.7,"value":0,"weight":1,"status":"out","official_status":"out","detail":"Right Ankle Sprain"}]},"lost":{"home":0,"away":4},"models":{"single":{"home_margin":6,"p_home":0.669},"elo":{"home_margin":6.3,"p_home":0.676},"eff":{"home_margin":6.4,"p_home":0.68},"scoring":{"home_margin":4.2,"p_home":0.62,"shadow":true},"ensemble":{"home_margin":6.2,"p_home":0.675,"pick":{"side":"home","team":"CLE","p":0.675,"price":-282,"ok":false,"why":"priced -282, steeper than -230"}}},"projected":{"home":120,"away":114,"total":234,"pace":102.9,"home_ortg":115.9,"away_ortg":111.8,"breakdown":{"home":{"base_lg":108.5,"team_off":0.9,"opp_def":1.3,"home_court":1.5,"four_factors":0.2,"injuries":0.4,"active_lineup":3.1,"fatigue_travel":0,"ortg":115.9,"pts":119.2,"off_rtg_raw":115.4,"opp_def_raw":115.1,"efg_pct":54.3,"opp_efg_pct":54.3,"orb_pct":26.6,"opp_drb_pct":74.3},"away":{"base_lg":108.5,"team_off":-0.8,"opp_def":1.5,"home_court":0,"four_factors":0,"injuries":-0.2,"active_lineup":3,"fatigue_travel":0,"ortg":111.8,"pts":115,"off_rtg_raw":111.6,"opp_def_raw":115.3,"efg_pct":55.8,"opp_efg_pct":56.2,"orb_pct":24.4,"opp_drb_pct":74.6}}},"reliability":{"level":"High","reason":"no key player questionable"}},"market":{"home_spread":-7.5,"home_ml":-276,"away_ml":226,"total":236.5,"p_home":0.7052737191948328,"open_spread":-8.5}},{"game_id":"401910153","date":"2026-12-20","tip_utc":"2026-12-20T23:00:00.000Z","venue":"Kaseya Center","away":"SAC","home":"MIA","away_name":"Sacramento Kings","home_name":"Miami Heat","url":"/nba/matchups/heat-vs-kings/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has MIA at 86%.","upset":false,"call_val":"No call","call_sub":"Leo has MIA at 86%","leo":{"p_home":0.857,"home_margin":14.8,"home_spread":-14.5,"cover_prob":0.536,"cover_side":"home","spread_diff":1.3,"over_prob":0.468,"under_prob":0.532,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":1.3,"away":-8.4,"home_court":1.1},"parts":{"home_court":1.6,"ratings":7.8,"back_to_back":0,"rest":0,"missing_players":-0.3,"active_lineup":4.5,"workload":0.1,"jet_lag":0.6,"rebounding":0.1,"free_throws":0.5,"blowout_rest":0},"missing":{"home":[{"name":"Davion Mitchell","id":"4278053","mpg":35.5,"value":5.6,"weight":0.37,"status":"day-to-day","official_status":"probable","detail":"Bilateral Hamstring Soreness"},{"name":"Andrew Wiggins","id":"3059319","mpg":20.7,"value":1.6,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Personal Reasons"}],"away":[{"name":"Keegan Murray","id":"4594327","mpg":32.9,"value":1.2,"weight":1,"status":"out","official_status":"out","detail":"Left Ankle Injury Management"},{"name":"Jonathan Mogbo","id":"5107897","mpg":14.2,"value":0,"weight":1,"status":"out","official_status":"out","detail":"G League - Two - Way"}]},"lost":{"home":2.6,"away":1.2},"models":{"single":{"home_margin":14.8,"p_home":0.857},"elo":{"home_margin":11.5,"p_home":0.8},"eff":{"home_margin":10.8,"p_home":0.786},"scoring":{"home_margin":14.9,"p_home":0.859,"shadow":true},"ensemble":{"home_margin":12.4,"p_home":0.814,"pick":{"side":"home","team":"MIA","p":0.814,"price":-660,"ok":false,"why":"priced -660, steeper than -230"}}},"projected":{"home":123,"away":108,"total":232,"pace":103,"home_ortg":119.6,"away_ortg":105.1,"breakdown":{"home":{"base_lg":108.5,"team_off":0.6,"opp_def":2.9,"home_court":1.5,"four_factors":0.9,"injuries":0,"active_lineup":5.2,"fatigue_travel":0.1,"ortg":119.6,"pts":123.2,"off_rtg_raw":114.8,"opp_def_raw":117.1,"efg_pct":55.7,"opp_efg_pct":54.5,"orb_pct":26.3,"opp_drb_pct":73.6},"away":{"base_lg":108.5,"team_off":-1.7,"opp_def":-0.3,"home_court":0,"four_factors":-0.8,"injuries":0.2,"active_lineup":-0.1,"fatigue_travel":-0.5,"ortg":105.1,"pts":108.3,"off_rtg_raw":109.6,"opp_def_raw":113.1,"efg_pct":52.5,"opp_efg_pct":53.4,"orb_pct":26.3,"opp_drb_pct":73.1}}},"reliability":{"level":"Medium","reason":"Andrew Wiggins questionable"}},"market":{"home_spread":-13.5,"home_ml":-660,"away_ml":480,"total":233.5,"p_home":0.8343504795117699,"open_spread":-13.5}},{"game_id":"401910154","date":"2026-12-20","tip_utc":"2026-12-21T00:00:00.000Z","venue":"State Farm Arena","away":"OKC","home":"ATL","away_name":"Oklahoma City Thunder","home_name":"Atlanta Hawks","url":"/nba/matchups/hawks-vs-thunder/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"","upset":false,"call_val":"No call","call_sub":"No pick on this game","leo":{"p_home":0.467,"home_margin":-1.2,"home_spread":1.5,"cover_prob":0.51,"cover_side":"home","spread_diff":0.3,"over_prob":0.489,"under_prob":0.511,"rest":{"home":1,"away":2},"b2b":{"home":1,"away":0},"rating":{"home":1.7,"away":3.6,"home_court":1.1},"parts":{"home_court":1.6,"ratings":-1.5,"back_to_back":-2,"rest":0,"missing_players":1.2,"active_lineup":-0.3,"workload":-0.4,"jet_lag":0,"rebounding":0.4,"free_throws":0,"blowout_rest":0},"missing":{"home":[{"name":"Jalen Johnson","id":"4701230","mpg":31.6,"value":9.8,"weight":1,"status":"out","official_status":"out","detail":"Ankle Sprain"},{"name":"CJ McCollum","id":"2490149","mpg":26.2,"value":4.8,"weight":1,"status":"out","official_status":"out","detail":"Calf Strain"},{"name":"Aaron Wiggins","id":"4397183","mpg":24.8,"value":2.3,"weight":1,"status":"out","official_status":"out","detail":"Achilles Tendinitis"},{"name":"Asa Newell","id":"4873201","mpg":11,"value":0.6,"weight":1,"status":"out","official_status":"out","detail":"Toe"}],"away":[{"name":"Chet Holmgren","id":"4433255","mpg":30,"value":7.2,"weight":1,"status":"out","official_status":"out","detail":"Left Knee/ Injury Recovery"},{"name":"Ajay Mitchell","id":"4900671","mpg":30.9,"value":6.9,"weight":1,"status":"out","official_status":"out","detail":"Left Knee/ Torn ACL/ MCL"},{"name":"Alex Caruso","id":"2991350","mpg":22.5,"value":4.6,"weight":1,"status":"out","official_status":"out","detail":"Left Ankle Sprain"},{"name":"Jalen Williams","id":"4593803","mpg":31.7,"value":2.8,"weight":1,"status":"out","official_status":"out","detail":"Left Ankle Surgery"},{"name":"Cason Wallace","id":"4683692","mpg":16.3,"value":1.7,"weight":1,"status":"out","official_status":"out","detail":"Left Shoulder Surgery"},{"name":"Jaylin Williams","id":"4432823","mpg":17.5,"value":0,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Low Back Spasms"}]},"lost":{"home":17.5,"away":23.3},"models":{"single":{"home_margin":-1.2,"p_home":0.467},"elo":{"home_margin":4.4,"p_home":0.624},"eff":{"home_margin":0.1,"p_home":0.504},"scoring":{"home_margin":0.8,"p_home":0.523,"shadow":true},"ensemble":{"home_margin":1.1,"p_home":0.532,"pick":null}},"projected":{"home":112,"away":113,"total":225,"pace":102.1,"home_ortg":110.8,"away_ortg":110,"breakdown":{"home":{"base_lg":108.5,"team_off":-0.2,"opp_def":-2.1,"home_court":1.5,"four_factors":-0.3,"injuries":2.2,"active_lineup":2.2,"fatigue_travel":-1,"ortg":110.8,"pts":113.1,"off_rtg_raw":113.1,"opp_def_raw":110.9,"efg_pct":52.9,"opp_efg_pct":54.7,"orb_pct":26.7,"opp_drb_pct":72.9},"away":{"base_lg":108.5,"team_off":0.5,"opp_def":-1.4,"home_court":0,"four_factors":-0.3,"injuries":-0.7,"active_lineup":2.4,"fatigue_travel":1,"ortg":110,"pts":112.3,"off_rtg_raw":114.6,"opp_def_raw":111.8,"efg_pct":54.1,"opp_efg_pct":54,"orb_pct":26.2,"opp_drb_pct":75.7}}},"reliability":{"level":"Medium","reason":"Jaylin Williams questionable"}},"market":{"home_spread":1.5,"home_ml":-106,"away_ml":-112,"total":225.5,"p_home":0.4934129632882487,"open_spread":1.5}},{"game_id":"401910155","date":"2026-12-20","tip_utc":"2026-12-21T00:00:00.000Z","venue":"Smoothie King Center","away":"SA","home":"NO","away_name":"San Antonio Spurs","home_name":"New Orleans Pelicans","url":"/nba/matchups/pelicans-vs-spurs/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has SA at 76%.","upset":false,"call_val":"No call","call_sub":"Leo has SA at 76%","leo":{"p_home":0.24,"home_margin":-9.8,"home_spread":10,"cover_prob":0.521,"cover_side":"home","spread_diff":0.7,"over_prob":0.617,"under_prob":0.383,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":-3.8,"away":7.1,"home_court":1.1},"parts":{"home_court":1.6,"ratings":-8.7,"back_to_back":0,"rest":0,"missing_players":1.2,"active_lineup":-3.8,"workload":0,"jet_lag":0,"rebounding":-0.1,"free_throws":0.1,"blowout_rest":0},"missing":{"home":[{"name":"Bryce McGowens","id":"4576086","mpg":18.5,"value":3.9,"weight":0.37,"status":"day-to-day","official_status":"probable","detail":"Flu - Like Symptoms"},{"name":"Trendon Watford","id":"4431675","mpg":16.9,"value":0.8,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Ankle Sprain"},{"name":"Bennedict Mathurin","id":"4683634","mpg":13.6,"value":0,"weight":1,"status":"out","official_status":"out","detail":"Left Plantar Fasciitis"},{"name":"Karlo Matkovic","id":"4997538","mpg":13.5,"value":0,"weight":1,"status":"out","official_status":"out","detail":"Left Achilles Tendinitis"},{"name":"Jaron Pierre Jr.","id":"4703115","mpg":14.1,"value":0,"weight":1,"status":"out","official_status":"out","detail":"G League - Two - Way"}],"away":[{"name":"Tobias Harris","id":"6440","mpg":20,"value":3.8,"weight":1,"status":"out","official_status":"out","detail":"Left Calf Injury Management"},{"name":"Keldon Johnson","id":"4395723","mpg":22.5,"value":2.1,"weight":1,"status":"out","official_status":"out","detail":"Right Hamstring Strain"},{"name":"De'Aaron Fox","id":"4066259","mpg":30.1,"value":1.8,"weight":1,"status":"out","official_status":"out","detail":"Right Hamstring Strain"}]},"lost":{"home":1.7,"away":7.6},"models":{"single":{"home_margin":-9.8,"p_home":0.24},"elo":{"home_margin":-9.4,"p_home":0.248},"eff":{"home_margin":-7.6,"p_home":0.288},"scoring":{"home_margin":-9.9,"p_home":0.237,"shadow":true},"ensemble":{"home_margin":-8.9,"p_home":0.259,"pick":{"side":"away","team":"SA","p":0.741,"price":-422,"ok":false,"why":"priced -422, steeper than -230"}}},"projected":{"home":111,"away":121,"total":232,"pace":102.8,"home_ortg":107.8,"away_ortg":117.4,"breakdown":{"home":{"base_lg":108.5,"team_off":-0.4,"opp_def":-3.4,"home_court":1.5,"four_factors":-0.4,"injuries":1,"active_lineup":1,"fatigue_travel":0,"ortg":107.8,"pts":110.8,"off_rtg_raw":112.7,"opp_def_raw":109.4,"efg_pct":52.1,"opp_efg_pct":52.8,"orb_pct":26.5,"opp_drb_pct":75.6},"away":{"base_lg":108.5,"team_off":1,"opp_def":2.6,"home_court":0,"four_factors":0.2,"injuries":-0.6,"active_lineup":5.8,"fatigue_travel":0,"ortg":117.4,"pts":120.7,"off_rtg_raw":115.7,"opp_def_raw":116.7,"efg_pct":54,"opp_efg_pct":54.2,"orb_pct":24.5,"opp_drb_pct":72.8}}},"reliability":{"level":"Medium","reason":"Trendon Watford questionable"}},"market":{"home_spread":10.5,"home_ml":318,"away_ml":-404,"total":225.5,"p_home":0.22985150862855266,"open_spread":10.5}},{"game_id":"401910156","date":"2026-12-20","tip_utc":"2026-12-21T01:00:00.000Z","venue":"TD Garden","away":"DET","home":"BOS","away_name":"Detroit Pistons","home_name":"Boston Celtics","url":"/nba/matchups/celtics-vs-pistons/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has BOS at 70%.","upset":false,"call_val":"No call","call_sub":"Leo has BOS at 70%","leo":{"p_home":0.701,"home_margin":7.3,"home_spread":-7.5,"cover_prob":0.506,"cover_side":"away","spread_diff":0.2,"over_prob":0.511,"under_prob":0.489,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":3.7,"away":3.7,"home_court":1.1},"parts":{"home_court":1.6,"ratings":0,"back_to_back":0,"rest":0,"missing_players":3.7,"active_lineup":1.4,"workload":0,"jet_lag":0,"rebounding":0.6,"free_throws":0,"blowout_rest":0},"missing":{"home":[{"name":"Neemias Queta","id":"4397424","mpg":23.4,"value":4.9,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Knee Contusion / Bone Bruise"}],"away":[{"name":"Cade Cunningham","id":"4432166","mpg":35.1,"value":13.5,"weight":1,"status":"out","official_status":"out","detail":"Right Knee Tendinopathy"},{"name":"Jalen Duren","id":"4433621","mpg":18.3,"value":8.7,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Hamstring Tightness / Soreness"},{"name":"Paul Reed","id":"4278562","mpg":23.2,"value":7,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Ankle Sprain"},{"name":"Javonte Green","id":"2596112","mpg":20.3,"value":2.4,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Left Adductor Strain"}]},"lost":{"home":1.8,"away":20.2},"models":{"single":{"home_margin":7.3,"p_home":0.701},"elo":{"home_margin":9.3,"p_home":0.752},"eff":{"home_margin":9.1,"p_home":0.747},"scoring":{"home_margin":6.5,"p_home":0.68,"shadow":true},"ensemble":{"home_margin":8.6,"p_home":0.733,"pick":{"side":"home","team":"BOS","p":0.733,"price":-280,"ok":false,"why":"priced -280, steeper than -230"}}},"projected":{"home":111,"away":103,"total":214,"pace":97.2,"home_ortg":113.4,"away_ortg":106.8,"breakdown":{"home":{"base_lg":108.5,"team_off":0,"opp_def":-2.3,"home_court":1.5,"four_factors":-0.4,"injuries":1.6,"active_lineup":4.6,"fatigue_travel":0,"ortg":113.4,"pts":110.3,"off_rtg_raw":113.6,"opp_def_raw":110.7,"efg_pct":54.2,"opp_efg_pct":53,"orb_pct":27.1,"opp_drb_pct":71.4},"away":{"base_lg":108.5,"team_off":0.2,"opp_def":-2.6,"home_court":0,"four_factors":-1,"injuries":-1.5,"active_lineup":3.2,"fatigue_travel":0,"ortg":106.8,"pts":103.8,"off_rtg_raw":114,"opp_def_raw":110.4,"efg_pct":54.4,"opp_efg_pct":52.3,"orb_pct":24.3,"opp_drb_pct":74.1}}},"reliability":{"level":"Low","reason":"Paul Reed questionable"}},"market":{"home_spread":-7.5,"home_ml":-296,"away_ml":241,"total":213.5,"p_home":0.7182216656230431,"open_spread":-6.5}},{"game_id":"401910157","date":"2026-12-20","tip_utc":"2026-12-21T01:00:00.000Z","venue":"Fiserv Forum","away":"GS","home":"MIL","away_name":"Golden State Warriors","home_name":"Milwaukee Bucks","url":"/nba/matchups/bucks-vs-warriors/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has GS at 65%.","upset":false,"call_val":"No call","call_sub":"Leo has GS at 65%","leo":{"p_home":0.352,"home_margin":-5.3,"home_spread":5.5,"cover_prob":0.507,"cover_side":"home","spread_diff":0.2,"over_prob":0.404,"under_prob":0.596,"rest":{"home":2,"away":2},"b2b":{"home":0,"away":0},"rating":{"home":-7.5,"away":-0.4,"home_court":1.1},"parts":{"home_court":1.6,"ratings":-5.7,"back_to_back":0,"rest":0,"missing_players":0.6,"active_lineup":-1.8,"workload":0,"jet_lag":0.6,"rebounding":-0.4,"free_throws":-0.2,"blowout_rest":0},"missing":{"home":[{"name":"Jaime Jaquez Jr.","id":"4432848","mpg":27.4,"value":4.3,"weight":1,"status":"out","official_status":"out","detail":"Left Ankle Synovitis"},{"name":"Myles Turner","id":"3133628","mpg":25,"value":2.4,"weight":1,"status":"out","official_status":"out","detail":"Right MCL Sprain"},{"name":"Nate Ament","id":"5164559","mpg":20.1,"value":0,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Lumbar Spine Spasm"},{"name":"Caris LeVert","id":"2991043","mpg":11.3,"value":0,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Left Patellar Tendinopathy"}],"away":[{"name":"Stephen Curry","id":"3975","mpg":27.9,"value":17.6,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Elbow Injury Management"},{"name":"Gui Santos","id":"4997536","mpg":21.9,"value":4.8,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Pelvic Contusion"},{"name":"De'Anthony Melton","id":"4066436","mpg":25,"value":3.8,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Left Knee Injury Management"},{"name":"Draymond Green","id":"6589","mpg":26.1,"value":0.2,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Left Abdominal Injury Management"}]},"lost":{"home":6.8,"away":9.8},"models":{"single":{"home_margin":-5.3,"p_home":0.352},"elo":{"home_margin":-3.3,"p_home":0.404},"eff":{"home_margin":-3.9,"p_home":0.389},"scoring":{"home_margin":-3.8,"p_home":0.391,"shadow":true},"ensemble":{"home_margin":-4.2,"p_home":0.382,"pick":null}},"projected":{"home":111,"away":117,"total":228,"pace":101,"home_ortg":110.9,"away_ortg":114.7,"breakdown":{"home":{"base_lg":108.5,"team_off":-1,"opp_def":0.4,"home_court":1.5,"four_factors":-0.1,"injuries":0.2,"active_lineup":1.4,"fatigue_travel":0.1,"ortg":110.9,"pts":112,"off_rtg_raw":111.3,"opp_def_raw":114,"efg_pct":54.7,"opp_efg_pct":55.3,"orb_pct":25.3,"opp_drb_pct":73.5},"away":{"base_lg":108.5,"team_off":-0.1,"opp_def":3.1,"home_court":0,"four_factors":0.1,"injuries":0.3,"active_lineup":3.5,"fatigue_travel":-0.5,"ortg":114.7,"pts":115.8,"off_rtg_raw":113.3,"opp_def_raw":117.2,"efg_pct":53.5,"opp_efg_pct":55.8,"orb_pct":27.1,"opp_drb_pct":74.1}}},"reliability":{"level":"Low","reason":"Stephen Curry questionable"}},"market":{"home_spread":5.5,"home_ml":170,"away_ml":-204,"total":232.5,"p_home":0.355638745905475,"open_spread":5.5}},{"game_id":"401910158","date":"2026-12-20","tip_utc":"2026-12-21T03:00:00.000Z","venue":"Intuit Dome","away":"IND","home":"LAC","away_name":"Indiana Pacers","home_name":"LA Clippers","url":"/nba/matchups/clippers-vs-pacers/","completed":false,"as":0,"hs":0,"winner_ok":null,"pick_ok":false,"pick_badge":"","pick_line":"No pick on this game. Leo has IND at 65%.","upset":false,"call_val":"No call","call_sub":"Leo has IND at 65%","leo":{"p_home":0.354,"home_margin":-5.2,"home_spread":5,"cover_prob":0.52,"cover_side":"away","spread_diff":0.7,"over_prob":0.468,"under_prob":0.532,"rest":{"home":2,"away":3},"b2b":{"home":0,"away":0},"rating":{"home":-5.3,"away":0.6,"home_court":1.1},"parts":{"home_court":1.6,"ratings":-4.7,"back_to_back":0,"rest":0,"missing_players":0.5,"active_lineup":-2,"workload":0.1,"jet_lag":0,"rebounding":-0.4,"free_throws":-0.2,"blowout_rest":0},"missing":{"home":[{"name":"Rui Hachimura","id":"4066648","mpg":30.4,"value":5.7,"weight":1,"status":"out","official_status":"out","detail":"Traded to the Nuggets"},{"name":"Derrick Jones Jr.","id":"3936099","mpg":26.9,"value":5.2,"weight":1,"status":"out","official_status":"out","detail":"Traded to the Nuggets"},{"name":"Brandon Ingram","id":"3913176","mpg":29.7,"value":5.2,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Head Contusion"},{"name":"Isaiah Jackson","id":"4432170","mpg":14.3,"value":4.3,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Head Contusion"},{"name":"Kris Dunn","id":"2991139","mpg":20.6,"value":1.1,"weight":1,"status":"out","official_status":"out","detail":"Traded to the Nuggets"},{"name":"Yanic Konan Niederhauser","id":"5108024","mpg":13.8,"value":0,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Toe Injury Management"}],"away":[{"name":"Tyrese Haliburton","id":"4396993","mpg":26.8,"value":13,"weight":1,"status":"out","official_status":"out","detail":"Left Hamstring Strain"},{"name":"Quenton Jackson","id":"4592829","mpg":20.2,"value":3.1,"weight":1,"status":"out","official_status":"out","detail":"Left 5th Metatarsal Fracture (Jones Fracture)"},{"name":"Ben Sheppard","id":"4433076","mpg":12,"value":1.7,"weight":1,"status":"out","official_status":"out","detail":"Left Meniscus Surgery"},{"name":"Braden Smith","id":"5105854","mpg":14.7,"value":1,"weight":0.37,"status":"day-to-day","official_status":"questionable","detail":"Right Shoulder Strain"}]},"lost":{"home":15.5,"away":18.2},"models":{"single":{"home_margin":-5.2,"p_home":0.354},"elo":{"home_margin":-1.1,"p_home":0.469},"eff":{"home_margin":-0.4,"p_home":0.489},"scoring":{"home_margin":-4.6,"p_home":0.371,"shadow":true},"ensemble":{"home_margin":-2.2,"p_home":0.437,"pick":null}},"projected":{"home":108,"away":114,"total":222,"pace":101.1,"home_ortg":107.6,"away_ortg":112.1,"breakdown":{"home":{"base_lg":108.5,"team_off":-1.4,"opp_def":-0.2,"home_court":1.5,"four_factors":-1.1,"injuries":0.8,"active_lineup":0.6,"fatigue_travel":-1.1,"ortg":107.6,"pts":108.7,"off_rtg_raw":110.4,"opp_def_raw":113.2,"efg_pct":53.3,"opp_efg_pct":54.7,"orb_pct":23.2,"opp_drb_pct":75.9},"away":{"base_lg":108.5,"team_off":0,"opp_def":0.3,"home_court":0,"four_factors":0.2,"injuries":0.2,"active_lineup":4.1,"fatigue_travel":-1.1,"ortg":112.1,"pts":113.3,"off_rtg_raw":113.5,"opp_def_raw":113.8,"efg_pct":54.6,"opp_efg_pct":54.5,"orb_pct":25,"opp_drb_pct":73.1}}},"reliability":{"level":"Low","reason":"Brandon Ingram questionable"}},"market":{"home_spread":4.5,"home_ml":149,"away_ml":-178,"total":223.5,"p_home":0.3854579739885194,"open_spread":3.5}}]}</script>
+<script>
+(function(){
+  var INIT = JSON.parse(document.getElementById("nba-init-data").textContent || "{}");
+  var SIGMA = 13.82;
+  var LOST_COEF = -0.1983;
+  var slateCache = {};
+  slateCache[INIT.defaultDate] = INIT.games || [];
+  var resultsCache = null;
+
+  var state = {
+    date: INIT.defaultDate,
+    games: INIT.games || [],
+    flt: "all",
+    q: "",
+    sort: "default",
+    selectedId: (INIT.games && INIT.games[0]) ? INIT.games[0].game_id : null,
+    tab: "sim",
+    simOverrides: {},
+    evMode: "ml_home",
+    evOdds: "",
+    evStake: 100
+  };
+
+  function escH(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function nickOf(n){ var w = String(n || "").split(" ").pop(); return w === "Blazers" ? "Trail Blazers" : w; }
+  function logoUrl(t){ return "https://a.espncdn.com/i/teamlogos/nba/500/" + String(t || "").toLowerCase() + ".png"; }
+  function fmtTip(iso){
+    if(!iso) return "";
+    try { return new Date(iso).toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit", timeZone:"America/New_York" }) + " ET"; } catch(e){ return ""; }
+  }
+  function fmtAm(v){
+    if(v == null || !isFinite(v)) return "n/a";
+    v = Math.round(v);
+    return v > 0 ? "+" + v : String(v);
+  }
+  function probToAm(p){
+    if(p == null || p <= 0.005 || p >= 0.995) return "n/a";
+    return p >= 0.5 ? fmtAm(-Math.round((p / (1 - p)) * 100)) : fmtAm(Math.round(((1 - p) / p) * 100));
+  }
+  function amToProb(am){
+    if(!isFinite(am) || am === 0) return null;
+    return am > 0 ? 100 / (am + 100) : Math.abs(am) / (Math.abs(am) + 100);
+  }
+  function amToDec(am){
+    return am > 0 ? 1 + am / 100 : 1 + 100 / Math.abs(am);
+  }
+  function normCdf(z){
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989422804014327 * Math.exp(-z * z / 2);
+    var p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    return z >= 0 ? 1 - p : p;
+  }
+  function fmtSpread(homeMargin, awayName, homeName){
+    if(homeMargin == null) return "n/a";
+    var favHome = homeMargin >= 0;
+    var val = Math.abs(homeMargin).toFixed(1);
+    if(Math.abs(homeMargin) < 0.05) return "PK";
+    return (favHome ? nickOf(homeName) : nickOf(awayName)) + " -" + val;
+  }
+  function fmtMktSpread(homeSpread, awayName, homeName){
+    if(homeSpread == null) return "n/a";
+    if(Math.abs(homeSpread) < 0.05) return "PK";
+    return (homeSpread < 0 ? nickOf(homeName) : nickOf(awayName)) + " -" + Math.abs(homeSpread).toFixed(1);
+  }
+  function spreadGap(g){
+    if(g.leo.home_margin == null || g.market.home_spread == null) return 0;
+    return Math.abs(g.leo.home_margin + g.market.home_spread);
+  }
+  function totalGap(g){
+    if(!g.leo.projected || g.leo.projected.total == null || g.market.total == null) return 0;
+    return Math.abs(g.leo.projected.total - g.market.total);
+  }
+  function isUpset(g){
+    if(g.leo.p_home == null || g.market.home_spread == null) return false;
+    return (g.leo.p_home > 0.5 && g.market.home_spread >= 1.5) || (g.leo.p_home < 0.5 && g.market.home_spread <= -1.5);
+  }
+  function hasB2b(g){
+    return !!(g.leo.b2b && (g.leo.b2b.home || g.leo.b2b.away));
+  }
+  function injImpact(g){
+    return (g.leo.lost ? ((g.leo.lost.home || 0) + (g.leo.lost.away || 0)) : 0);
+  }
+
+  function simForGame(g){
+    var ov = state.simOverrides[g.game_id] || {};
+    var baseMargin = g.leo.home_margin != null ? g.leo.home_margin : 0;
+    var deltaLostD = 0;
+    var changedCount = 0;
+    ["home", "away"].forEach(function(side){
+      var list = (g.leo.missing && g.leo.missing[side]) || [];
+      list.forEach(function(p){
+        var key = side + ":" + (p.id || p.name);
+        if(ov[key] != null){
+          var newW = ov[key];
+          var oldW = p.weight != null ? p.weight : 1;
+          var dLost = (newW - oldW) * (p.value || 0);
+          deltaLostD += (side === "home" ? dLost : -dLost);
+          if(Math.abs(newW - oldW) > 0.001) changedCount++;
+        }
+      });
+    });
+    var deltaMargin = deltaLostD * LOST_COEF;
+    var adjMargin = baseMargin + deltaMargin;
+    var adjPHome = changedCount ? normCdf(adjMargin / SIGMA) : (g.leo.p_home != null ? g.leo.p_home : normCdf(adjMargin / SIGMA));
+    var adjCoverHome = g.market.home_spread != null ? normCdf((adjMargin + g.market.home_spread) / SIGMA) : null;
+    return {
+      changedCount: changedCount,
+      deltaMargin: deltaMargin,
+      margin: adjMargin,
+      pHome: adjPHome,
+      pAway: 1 - adjPHome,
+      coverHome: adjCoverHome,
+      coverAway: adjCoverHome != null ? 1 - adjCoverHome : null
+    };
+  }
+
+  function renderKpis(){
+    var gs = state.games;
+    var picks = gs.filter(function(g){ return g.pick_ok; }).length;
+    var graded = gs.filter(function(g){ return g.winner_ok === 0 || g.winner_ok === 1; });
+    var won = graded.filter(function(g){ return g.winner_ok === 1; }).length;
+    var topSpread = gs.slice().sort(function(a,b){ return spreadGap(b) - spreadGap(a); })[0];
+    var topTotal = gs.slice().sort(function(a,b){ return totalGap(b) - totalGap(a); })[0];
+    var lowRel = gs.filter(function(g){ return g.leo.reliability && g.leo.reliability.level !== "High"; }).length;
+    var cards = [
+      { l: "Slate", b: gs.length + " games", s: state.date },
+      graded.length
+        ? { l: "Graded Winners", b: won + "-" + (graded.length - won), s: Math.round(won / graded.length * 100) + "% straight up" }
+        : { l: "Leo Picks", b: String(picks), s: picks ? "Qualified ML calls" : "No qualified ML call" },
+      topSpread && spreadGap(topSpread) > 0
+        ? { l: "Biggest Spread Gap", b: "+" + spreadGap(topSpread).toFixed(1) + " pts", s: nickOf(topSpread.away_name) + " at " + nickOf(topSpread.home_name) }
+        : { l: "Biggest Spread Gap", b: "n/a", s: "Waiting on market lines" },
+      topTotal && totalGap(topTotal) > 0
+        ? { l: "Biggest Total Gap", b: "+" + totalGap(topTotal).toFixed(1) + " pts", s: nickOf(topTotal.away_name) + " at " + nickOf(topTotal.home_name) }
+        : { l: "Injury Watch", b: lowRel + " games", s: "Med/Low reliability" }
+    ];
+    document.getElementById("nba-kpis").innerHTML = cards.map(function(c){
+      return '<div class="kpi-card"><small>' + escH(c.l) + '</small><b>' + escH(c.b) + '</b><span>' + escH(c.s) + '</span></div>';
+    }).join("");
+  }
+
+  function filteredGames(){
+    var q = state.q.trim().toLowerCase();
+    var list = state.games.filter(function(g){
+      if(state.flt === "picks" && !g.pick_ok) return false;
+      if(state.flt === "spread_edge" && spreadGap(g) < 2) return false;
+      if(state.flt === "upsets" && !isUpset(g)) return false;
+      if(state.flt === "b2b" && !hasB2b(g)) return false;
+      if(state.flt === "injuries" && !(g.leo.reliability && g.leo.reliability.level !== "High")) return false;
+      if(q){
+        var hay = [g.away, g.home, g.away_name, g.home_name]
+          .concat(((g.leo.missing && g.leo.missing.away) || []).map(function(p){ return p.name; }))
+          .concat(((g.leo.missing && g.leo.missing.home) || []).map(function(p){ return p.name; }))
+          .join(" ").toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    list.sort(function(a, b){
+      if(state.sort === "winp"){
+        var pa = Math.max(a.leo.p_home || 0.5, 1 - (a.leo.p_home || 0.5));
+        var pb = Math.max(b.leo.p_home || 0.5, 1 - (b.leo.p_home || 0.5));
+        return pb - pa;
+      }
+      if(state.sort === "spread_edge") return spreadGap(b) - spreadGap(a);
+      if(state.sort === "total_edge") return totalGap(b) - totalGap(a);
+      if(state.sort === "pace") return ((b.leo.projected && b.leo.projected.total) || 0) - ((a.leo.projected && a.leo.projected.total) || 0);
+      if(state.sort === "inj") return injImpact(b) - injImpact(a);
+      return (b.pick_ok - a.pick_ok) || String(a.tip_utc).localeCompare(String(b.tip_utc));
+    });
+    return list;
+  }
+
+  function renderList(){
+    var list = filteredGames();
+    document.getElementById("nba-count").textContent = "Showing " + list.length + " of " + state.games.length + " games";
+    var wrap = document.getElementById("nba-slate-list");
+    if(!list.length){
+      wrap.innerHTML = '<div class="card" style="text-align:center;padding:24px;color:var(--text-dim)">No games match your current filter. Try switching filters or dates.</div>';
+      return;
+    }
+    if(!list.some(function(g){ return g.game_id === state.selectedId; })){
+      state.selectedId = list[0].game_id;
+    }
+    wrap.innerHTML = list.map(function(g){
+      var sim = simForGame(g);
+      var pa = Math.round(sim.pAway * 100), ph = Math.round(sim.pHome * 100);
+      var sGap = g.market.home_spread != null ? (sim.margin + g.market.home_spread) : null;
+      var rel = g.leo.reliability && g.leo.reliability.level;
+      var badges = [];
+      if(g.pick_ok) badges.push('<span class="tag pick">' + escH(g.pick_badge) + '</span>');
+      else if(isUpset(g)) badges.push('<span class="tag upset">Upset Alert</span>');
+      if(hasB2b(g)) badges.push('<span class="tag b2b">B2B</span>');
+      if(rel) badges.push('<span class="tag rel-' + escH(rel.toLowerCase()) + '">' + escH(rel) + ' Rel</span>');
+      if(sim.changedCount) badges.push('<span class="tag upset">Sim Active</span>');
+      var finHtml = "";
+      if(g.as != null && g.hs != null){
+        finHtml = '<div class="g-final">Final: ' + escH(nickOf(g.away_name)) + ' ' + g.as + ', ' + escH(nickOf(g.home_name)) + ' ' + g.hs + (g.winner_ok === 1 ? ' · <span class="ok">Leo Right</span>' : g.winner_ok === 0 ? ' · <span class="no">Leo Missed</span>' : '') + '</div>';
+      }
+      return '<article class="g-row' + (g.game_id === state.selectedId ? ' selected' : '') + '" data-gid="' + escH(g.game_id) + '">'
+        + '<div class="g-top"><span>' + escH(fmtTip(g.tip_utc) || g.date) + '</span><span class="g-badges">' + badges.join("") + '</span></div>'
+        + '<div class="g-teams">'
+        + '<div class="g-tline"><img src="' + logoUrl(g.away) + '" alt="" width="26" height="26" loading="lazy"><span class="g-tname">' + escH(g.away_name) + '</span><span class="g-tpct">' + pa + '%</span></div>'
+        + '<div class="g-tline"><img src="' + logoUrl(g.home) + '" alt="" width="26" height="26" loading="lazy"><span class="g-tname">' + escH(g.home_name) + '</span><span class="g-tpct">' + ph + '%</span></div>'
+        + '</div>'
+        + '<div class="g-bar"><i style="width:' + Math.max(4, Math.min(96, pa)) + '%"></i></div>'
+        + '<div class="g-metrics">'
+        + '<div class="g-m' + (sGap != null && Math.abs(sGap) >= 2 ? ' edge' : '') + '"><small>Leo Spread</small><b>' + escH(fmtSpread(sim.margin, g.away_name, g.home_name)) + '</b><span>Mkt ' + escH(fmtMktSpread(g.market.home_spread, g.away_name, g.home_name)) + '</span></div>'
+        + '<div class="g-m"><small>Leo Total</small><b>' + (g.leo.projected && g.leo.projected.total != null ? escH(g.leo.projected.total) : 'n/a') + '</b><span>Mkt ' + (g.market.total != null ? escH(g.market.total) : 'n/a') + '</span></div>'
+        + '<div class="g-m"><small>Spread Edge</small><b>' + (sGap != null ? (Math.abs(sGap).toFixed(1) + ' pts') : 'n/a') + '</b><span>' + (sGap != null ? ('Lean ' + escH(sGap >= 0 ? nickOf(g.home_name) : nickOf(g.away_name))) : 'Click to analyze') + '</span></div>'
+        + '</div>'
+        + finHtml
+        + '</article>';
+    }).join("");
+  }
+
+  function renderAnalyzer(){
+    var el = document.getElementById("nba-analyzer");
+    var g = state.games.find(function(x){ return x.game_id === state.selectedId; }) || state.games[0];
+    if(!g){
+      el.innerHTML = '<p style="color:var(--text-dim);margin:0">Select a game on the left to launch the interactive analyzer.</p>';
+      return;
+    }
+    var sim = simForGame(g);
+    var awayN = nickOf(g.away_name), homeN = nickOf(g.home_name);
+    var tabs = [
+      { id: "sim", label: "What-If Injury Sim" },
+      { id: "drivers", label: "Model Drivers" },
+      { id: "models", label: "4-Model Consensus" },
+      { id: "ev", label: "Odds & EV Calc" }
+    ];
+    var tabHtml = "";
+
+    if(state.tab === "sim"){
+      var ov = state.simOverrides[g.game_id] || {};
+      var renderTeamInj = function(side, teamName){
+        var list = (g.leo.missing && g.leo.missing[side]) || [];
+        if(!list.length) return '<div class="inj-group"><h4>' + escH(teamName) + ' Injury Report</h4><p class="small" style="color:var(--text-dim);margin:0">No rotation regulars listed out or questionable.</p></div>';
+        return '<div class="inj-group"><h4>' + escH(teamName) + ' (' + list.length + ' listed)</h4>' + list.map(function(p){
+          var key = side + ":" + (p.id || p.name);
+          var cur = ov[key] != null ? ov[key] : "mod";
+          var stLab = p.official_status || p.status || "listed";
+          var ptsSwing = ((p.value || 0) * Math.abs(LOST_COEF)).toFixed(1);
+          return '<div class="inj-row">'
+            + '<div class="inj-who"><b>' + escH(p.name) + ' <span style="font-weight:600;color:var(--text-dim);font-size:.76rem">(' + escH(stLab) + ')</span></b>'
+            + '<small>' + (p.mpg ? Number(p.mpg).toFixed(1) + ' mpg · ' : '') + 'Impact ~' + ptsSwing + ' pts' + (p.detail ? ' · ' + escH(p.detail) : '') + '</small></div>'
+            + '<div class="tri-tog">'
+            + '<button type="button" data-simkey="' + escH(key) + '" data-simval="0" class="' + (cur === 0 ? 'on-play' : '') + '">Plays</button>'
+            + '<button type="button" data-simkey="' + escH(key) + '" data-simval="mod" class="' + (cur === 'mod' ? 'on-mod' : '') + '">Model</button>'
+            + '<button type="button" data-simkey="' + escH(key) + '" data-simval="1" class="' + (cur === 1 ? 'on-out' : '') + '">Out</button>'
+            + '</div></div>';
+        }).join("") + '</div>';
+      };
+      var sEdge = g.market.home_spread != null ? (sim.margin + g.market.home_spread) : null;
+      tabHtml = '<div class="sim-banner">'
+        + '<div style="font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E8CF86">Live What-If Output</div>'
+        + '<div class="sim-grid">'
+        + '<div class="sim-stat"><small>Leo Spread</small><b>' + escH(fmtSpread(sim.margin, g.away_name, g.home_name)) + '</b><span>Mkt ' + escH(fmtMktSpread(g.market.home_spread, g.away_name, g.home_name)) + '</span></div>'
+        + '<div class="sim-stat"><small>Win Prob</small><b>' + Math.round(sim.pAway * 100) + '% / ' + Math.round(sim.pHome * 100) + '%</b><span>' + escH(awayN) + ' / ' + escH(homeN) + '</span></div>'
+        + '<div class="sim-stat"><small>Fair ML (' + escH(sim.pHome >= 0.5 ? homeN : awayN) + ')</small><b>' + escH(probToAm(Math.max(sim.pHome, sim.pAway))) + '</b><span>' + (sEdge != null ? ('Edge ' + Math.abs(sEdge).toFixed(1) + ' pts') : 'No market line') + '</span></div>'
+        + '</div>'
+        + (sim.changedCount ? '<div class="sim-delta"><span>Simulated shift: ' + (sim.deltaMargin >= 0 ? '+' : '') + sim.deltaMargin.toFixed(1) + ' pts toward ' + escH(homeN) + ' (' + sim.changedCount + ' toggle' + (sim.changedCount > 1 ? 's' : '') + ')</span><button type="button" class="sim-reset" id="nba-sim-reset">Reset</button></div>' : '<div class="sim-delta"><span style="color:rgba(245,240,232,.75)">Toggle any player below between Plays and Out to recalculate Leo&rsquo;s spread and win % instantly.</span></div>')
+        + '</div>'
+        + renderTeamInj("away", g.away_name)
+        + renderTeamInj("home", g.home_name);
+    } else if(state.tab === "drivers"){
+      var parts = g.leo.parts || {};
+      var items = [
+        ["Team Ratings", parts.ratings],
+        ["Home Court", parts.home_court],
+        ["Missing Players", parts.missing_players],
+        ["Active Lineup", parts.active_lineup],
+        ["Back-to-Back", parts.back_to_back],
+        ["Rest Advantage", parts.rest],
+        ["Workload (4-day)", parts.workload],
+        ["Travel / Jet Lag", parts.jet_lag],
+        ["Rebounding (ORB%)", parts.rebounding],
+        ["Free-Throw Rate", parts.free_throws]
+      ].filter(function(x){ return x[1] != null; });
+      var maxAbs = Math.max(3, Math.max.apply(null, items.map(function(x){ return Math.abs(x[1]); }).concat([1])));
+      tabHtml = '<p class="small" style="color:var(--text-dim);margin:0 0 10px">Positive gold bars favor <strong>' + escH(homeN) + '</strong> (home). Negative navy bars favor <strong>' + escH(awayN) + '</strong> (away). Values are points of projected margin.</p>'
+        + items.map(function(x){
+          var v = Number(x[1]) || 0;
+          var w = Math.min(48, Math.abs(v) / maxAbs * 48);
+          var left = v >= 0 ? 50 : (50 - w);
+          var bg = v >= 0 ? "#C9A84C" : "#1A2535";
+          return '<div class="drv-row"><span>' + escH(x[0]) + '</span><div class="drv-track"><div class="drv-mid"></div><div class="drv-fill" style="left:' + left.toFixed(1) + '%;width:' + w.toFixed(1) + '%;background:' + bg + '"></div></div><span class="drv-val">' + (v > 0 ? '+' : '') + v.toFixed(1) + '</span></div>';
+        }).join("")
+        + (g.leo.rest ? '<p class="small" style="margin:10px 0 0;color:var(--text-dim)"><strong>Rest days:</strong> ' + escH(awayN) + ' ' + g.leo.rest.away + 'd' + (g.leo.b2b && g.leo.b2b.away ? ' (B2B)' : '') + ' · ' + escH(homeN) + ' ' + g.leo.rest.home + 'd' + (g.leo.b2b && g.leo.b2b.home ? ' (B2B)' : '') + '</p>' : '');
+    } else if(state.tab === "models"){
+      var ms = g.leo.models || {};
+      var rows = [
+        ["Leo Primary", ms.single || { home_margin: g.leo.home_margin, p_home: g.leo.p_home }],
+        ["Elo Ratings", ms.elo],
+        ["Team Efficiency", ms.eff],
+        ["Points-First Scoring", ms.scoring],
+        ["Ensemble Average", ms.ensemble]
+      ].filter(function(r){ return r[1] && r[1].p_home != null; });
+      var proj = g.leo.projected;
+      tabHtml = '<table class="mod-tbl"><thead><tr><th>Model</th><th class="num">Spread</th><th class="num">' + escH(awayN) + '</th><th class="num">' + escH(homeN) + '</th></tr></thead><tbody>'
+        + rows.map(function(r){
+          var m = r[1], ph = Math.round(m.p_home * 100);
+          return '<tr><td><strong>' + escH(r[0]) + '</strong></td><td class="num">' + escH(fmtSpread(m.home_margin, g.away_name, g.home_name)) + '</td><td class="num">' + (100 - ph) + '%</td><td class="num">' + ph + '%</td></tr>';
+        }).join("")
+        + '</tbody></table>'
+        + (proj ? '<div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--border)">'
+          + '<div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:6px">Projected Score &amp; Pace</div>'
+          + '<div style="display:flex;justify-content:space-between;font-weight:800;font-size:1rem"><span>' + escH(awayN) + ' ' + proj.away + ' - ' + escH(homeN) + ' ' + proj.home + '</span><span>Total ' + proj.total + ' (Pace ' + proj.pace + ')</span></div>'
+          + (proj.home_ortg ? '<div class="small" style="color:var(--text-dim);margin-top:4px">Projected ORtg: ' + escH(awayN) + ' ' + proj.away_ortg + ' · ' + escH(homeN) + ' ' + proj.home_ortg + (g.market.total != null ? ' · Market Total ' + g.market.total : '') + '</div>' : '')
+          + '</div>' : '');
+    } else if(state.tab === "ev"){
+      var opts = [
+        { id: "ml_home", label: homeN + " ML", prob: sim.pHome, defOdds: g.market.home_ml != null ? g.market.home_ml : -110 },
+        { id: "ml_away", label: awayN + " ML", prob: sim.pAway, defOdds: g.market.away_ml != null ? g.market.away_ml : -110 },
+        { id: "spr_home", label: homeN + " Spread", prob: sim.coverHome != null ? sim.coverHome : 0.5, defOdds: -110 },
+        { id: "spr_away", label: awayN + " Spread", prob: sim.coverAway != null ? sim.coverAway : 0.5, defOdds: -110 },
+        { id: "tot_over", label: "Over " + (g.market.total != null ? g.market.total : ""), prob: g.leo.over_prob != null ? g.leo.over_prob : 0.5, defOdds: -110 },
+        { id: "tot_under", label: "Under " + (g.market.total != null ? g.market.total : ""), prob: g.leo.under_prob != null ? g.leo.under_prob : 0.5, defOdds: -110 }
+      ];
+      var curOpt = opts.find(function(o){ return o.id === state.evMode; }) || opts[0];
+      var oddsVal = state.evOdds !== "" ? Number(state.evOdds) : curOpt.defOdds;
+      var stake = Math.max(1, Number(state.evStake) || 100);
+      tabHtml = '<div class="ev-box">'
+        + '<div class="ev-modes">' + opts.map(function(o){ return '<button type="button" class="ev-mbtn' + (o.id === curOpt.id ? ' active' : '') + '" data-evmode="' + escH(o.id) + '" data-defodds="' + escH(o.defOdds) + '">' + escH(o.label) + '</button>'; }).join("") + '</div>'
+        + '<div class="ev-inputs">'
+        + '<div><label for="ev-odds-in">Your American Odds</label><input type="number" id="ev-odds-in" value="' + escH(oddsVal) + '" step="5"></div>'
+        + '<div><label for="ev-stake-in">Stake ($)</label><input type="number" id="ev-stake-in" value="' + escH(stake) + '" min="1" step="10"></div>'
+        + '</div>'
+        + '<div id="ev-out-wrap">' + buildEvOutHtml(curOpt.prob, oddsVal, stake, sim.changedCount) + '</div>'
+        + '</div>';
+    }
+
+    el.innerHTML = '<div class="an-head">'
+      + '<div><h2 class="an-title">' + escH(g.away_name) + ' at ' + escH(g.home_name) + '</h2>'
+      + '<p class="an-sub">' + escH(fmtTip(g.tip_utc) || g.date) + (g.venue ? ' · ' + escH(g.venue) : '') + (g.leo.reliability ? ' · ' + escH(g.leo.reliability.level) + ' reliability' + (g.leo.reliability.reason ? ' (' + escH(g.leo.reliability.reason) + ')' : '') : '') + '</p></div>'
+      + '</div>'
+      + '<div class="an-tabs">' + tabs.map(function(t){ return '<button type="button" class="an-tab' + (state.tab === t.id ? ' active' : '') + '" data-tab="' + t.id + '">' + escH(t.label) + '</button>'; }).join("") + '</div>'
+      + tabHtml
+      + '<div class="an-links"><a href="' + escH(g.url) + '">Full Matchup Preview &rarr;</a><a href="/nba/predictions/' + escH(state.date) + '/">Full ' + escH(state.date) + ' Slate &rarr;</a><a href="/nba/tools/player-props/">NBA Player Props &rarr;</a></div>';
+  }
+
+  function buildEvOutHtml(prob, oddsVal, stake, simActive){
+    var imp = amToProb(oddsVal);
+    var edgePts = imp != null ? ((prob - imp) * 100) : null;
+    var dec = isFinite(oddsVal) && oddsVal !== 0 ? amToDec(oddsVal) : null;
+    var evDollar = dec != null ? (stake * (prob * (dec - 1) - (1 - prob))) : null;
+    var winPay = dec != null ? (stake * dec) : null;
+    return '<div class="ev-out">'
+      + '<div class="ev-cell"><small>Leo Probability' + (simActive ? ' (Sim)' : '') + '</small><b>' + (prob * 100).toFixed(1) + '%</b></div>'
+      + '<div class="ev-cell"><small>Leo Fair Odds</small><b>' + escH(probToAm(prob)) + '</b></div>'
+      + '<div class="ev-cell"><small>Edge vs Your Price</small><b class="' + (edgePts != null ? (edgePts >= 0 ? 'pos' : 'neg') : '') + '">' + (edgePts != null ? ((edgePts >= 0 ? '+' : '') + edgePts.toFixed(1) + ' pts') : 'n/a') + '</b></div>'
+      + '<div class="ev-cell"><small>Expected Value</small><b class="' + (evDollar != null ? (evDollar >= 0 ? 'pos' : 'neg') : '') + '">' + (evDollar != null ? ((evDollar >= 0 ? '+$' : '-$') + Math.abs(evDollar).toFixed(2)) : 'n/a') + '</b></div>'
+      + '</div>'
+      + (winPay != null ? '<p class="small" style="margin:8px 0 0;color:var(--text-dim)">Implied break-even: <strong>' + (imp * 100).toFixed(1) + '%</strong> · Total return on win: <strong>$' + winPay.toFixed(2) + '</strong></p>' : '');
+  }
+
+  function updateEvInPlace(){
+    var wrap = document.getElementById("ev-out-wrap");
+    var g = state.games.find(function(x){ return x.game_id === state.selectedId; });
+    if(!wrap || !g) return;
+    var sim = simForGame(g);
+    var probMap = {
+      ml_home: sim.pHome, ml_away: sim.pAway,
+      spr_home: sim.coverHome != null ? sim.coverHome : 0.5,
+      spr_away: sim.coverAway != null ? sim.coverAway : 0.5,
+      tot_over: g.leo.over_prob != null ? g.leo.over_prob : 0.5,
+      tot_under: g.leo.under_prob != null ? g.leo.under_prob : 0.5
+    };
+    var prob = probMap[state.evMode] != null ? probMap[state.evMode] : 0.5;
+    var oddsVal = Number(state.evOdds);
+    var stake = Math.max(1, Number(state.evStake) || 100);
+    wrap.innerHTML = buildEvOutHtml(prob, oddsVal, stake, sim.changedCount);
+  }
+
+  function renderAll(){
+    renderKpis();
+    renderList();
+    renderAnalyzer();
+  }
+
+  function normalizeFetchedGame(g, resMap){
+    var r = resMap[String(g.game_id)];
+    var L = g.leo || {};
+    var mk = g.market || {};
+    var pk = L.pick && L.pick.team ? L.pick : null;
+    var slugify = function(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+    var pair = [slugify(nickOf(g.away_name || g.away)), slugify(nickOf(g.home_name || g.home))].sort().join("-vs-");
+    return {
+      game_id: String(g.game_id || ""),
+      date: g.date || state.date,
+      tip_utc: g.tip_utc || "",
+      venue: g.venue || "",
+      away: g.away || "",
+      home: g.home || "",
+      away_name: g.away_name || g.away || "",
+      home_name: g.home_name || g.home || "",
+      url: "/nba/matchups/" + pair + "/",
+      completed: !!g.completed,
+      as: r ? r.away_score : (g.as ?? null),
+      hs: r ? r.home_score : (g.hs ?? null),
+      winner_ok: r ? r.leo_winner_correct : null,
+      pick_ok: !!pk,
+      pick_badge: pk ? ("Pick " + nickOf(pk.team === g.home ? g.home_name : g.away_name) + " " + fmtAm(pk.price)) : "",
+      upset: false,
+      leo: {
+        p_home: L.p_home ?? null,
+        home_margin: L.home_margin ?? null,
+        home_spread: L.home_spread ?? null,
+        cover_prob: L.cover_prob ?? null,
+        cover_side: L.cover_side || null,
+        spread_diff: L.spread_diff ?? null,
+        over_prob: L.over_prob ?? null,
+        under_prob: L.under_prob ?? null,
+        rest: L.rest || null,
+        b2b: L.back_to_back || null,
+        rating: L.rating || null,
+        parts: L.parts || null,
+        missing: L.missing || { home: [], away: [] },
+        lost: L.lost || { home: 0, away: 0 },
+        models: L.models || null,
+        projected: L.projected || null,
+        reliability: L.reliability || null
+      },
+      market: {
+        home_spread: mk.home_spread ?? null,
+        home_ml: mk.home_ml ?? null,
+        away_ml: mk.away_ml ?? null,
+        total: mk.total ?? null,
+        p_home: mk.p_home ?? null
+      }
+    };
+  }
+
+  function loadDate(dateStr){
+    state.date = dateStr;
+    state.evOdds = "";
+    document.getElementById("nba-date-sel").value = dateStr;
+    document.querySelectorAll(".date-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-date") === dateStr); });
+    var nl = document.getElementById("nba-night-link");
+    if(nl){ nl.href = "/nba/predictions/" + dateStr + "/"; nl.textContent = "Open full " + dateStr + " page →"; }
+    if(slateCache[dateStr]){
+      state.games = slateCache[dateStr];
+      state.selectedId = state.games[0] ? state.games[0].game_id : null;
+      renderAll();
+      return;
+    }
+    document.getElementById("nba-slate-list").innerHTML = '<div class="card" style="text-align:center;padding:24px;color:var(--text-dim)">Loading ' + escH(dateStr) + ' slate...</div>';
+    var resPromise = resultsCache ? Promise.resolve(resultsCache) : fetch("/data/nba/results.json").then(function(r){ return r.ok ? r.json() : { games: [] }; }).then(function(d){ resultsCache = d.games || []; return resultsCache; }).catch(function(){ return []; });
+    Promise.all([
+      fetch("/data/nba/picks-" + dateStr + ".json").then(function(r){ return r.ok ? r.json() : { games: [] }; }),
+      resPromise
+    ]).then(function(arr){
+      var raw = arr[0] || { games: [] };
+      var resList = (arr[1] || []).filter(function(r){ return r.date === dateStr; });
+      var resMap = {};
+      resList.forEach(function(r){ resMap[String(r.game_id)] = r; });
+      var games = (raw.games || []).filter(function(g){ return g.date === dateStr || !g.date; }).map(function(g){ return normalizeFetchedGame(g, resMap); });
+      slateCache[dateStr] = games;
+      state.games = games;
+      state.selectedId = games[0] ? games[0].game_id : null;
+      renderAll();
+    }).catch(function(){
+      document.getElementById("nba-slate-list").innerHTML = '<div class="card" style="text-align:center;padding:24px;color:var(--text-dim)">Could not load ' + escH(dateStr) + '.</div>';
+    });
+  }
+
+  document.querySelectorAll(".date-btn").forEach(function(b){
+    b.addEventListener("click", function(){ loadDate(b.getAttribute("data-date")); });
+  });
+  document.getElementById("nba-date-sel").addEventListener("change", function(e){ loadDate(e.target.value); });
+  document.getElementById("nba-flt-pills").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-flt]"); if(!b) return;
+    document.querySelectorAll("#nba-flt-pills .flt-pill").forEach(function(x){ x.classList.remove("active"); });
+    b.classList.add("active");
+    state.flt = b.getAttribute("data-flt");
+    renderList();
+    renderAnalyzer();
+  });
+  document.getElementById("nba-q").addEventListener("input", function(e){ state.q = e.target.value; renderList(); renderAnalyzer(); });
+  document.getElementById("nba-sort").addEventListener("change", function(e){ state.sort = e.target.value; renderList(); renderAnalyzer(); });
+
+  document.getElementById("nba-slate-list").addEventListener("click", function(e){
+    var row = e.target.closest(".g-row[data-gid]"); if(!row) return;
+    state.selectedId = row.getAttribute("data-gid");
+    state.evOdds = "";
+    renderList();
+    renderAnalyzer();
+    if(window.innerWidth <= 960){
+      var an = document.getElementById("nba-analyzer");
+      if(an) an.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  document.getElementById("nba-analyzer").addEventListener("click", function(e){
+    var tab = e.target.closest("button[data-tab]");
+    if(tab){ state.tab = tab.getAttribute("data-tab"); renderAnalyzer(); return; }
+    var simBtn = e.target.closest("button[data-simkey]");
+    if(simBtn){
+      var k = simBtn.getAttribute("data-simkey");
+      var v = simBtn.getAttribute("data-simval");
+      state.simOverrides[state.selectedId] = state.simOverrides[state.selectedId] || {};
+      if(v === "mod") delete state.simOverrides[state.selectedId][k];
+      else state.simOverrides[state.selectedId][k] = Number(v);
+      renderList();
+      renderAnalyzer();
+      return;
+    }
+    if(e.target.id === "nba-sim-reset"){
+      delete state.simOverrides[state.selectedId];
+      renderList();
+      renderAnalyzer();
+      return;
+    }
+    var evBtn = e.target.closest("button[data-evmode]");
+    if(evBtn){
+      state.evMode = evBtn.getAttribute("data-evmode");
+      state.evOdds = evBtn.getAttribute("data-defodds") || "";
+      renderAnalyzer();
+      return;
+    }
+  });
+  document.getElementById("nba-analyzer").addEventListener("input", function(e){
+    if(e.target.id === "ev-odds-in"){ state.evOdds = e.target.value; updateEvInPlace(); }
+    if(e.target.id === "ev-stake-in"){ state.evStake = e.target.value; updateEvInPlace(); }
+  });
+
+  renderAll();
+})();
+</script>
 </body>
 </html>

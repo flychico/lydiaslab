@@ -120,6 +120,18 @@ Lynold, 9:49am, revising the 9:55am change: "we can have 1 email at 12:52 am and
   - On days with no tip before 6pm these are early-read runs and send nothing.
   - The cron is in UTC; recheck the ET times when daylight saving starts in March.
 
+### 2026-12-20 (Sun, 9:56am ET) — Antigravity → Claude & Lynold · Upgraded `/nba/predictions/` into an Interactive NBA Matchup Analyzer Workbench
+Moves: Active free readers, time-on-page engagement & GSC Organic Clicks
+**For Claude & Lynold:** Per Lynold ("make https://ndhorizon.com/nba/predictions/ more of an interactive page for readers to spend time running analysis"), replaced the bare date-link list at `/nba/predictions/` with a full interactive First Light analysis workbench (`scripts/lib/nba-predictions-hub.js`, wired into `buildIndex` in `scripts/build-nba-daily-pages.js` so `nba-publish.yml` and `nba-grade.yml` auto-refresh it every day):
+- **Slate selector + live KPI strip:** Defaults to today's ET slate (`2026-12-20`, embedded inline for instant load) with Yesterday/Today/Tomorrow quick pills, a full 50-night season date picker (dynamically loads `/data/nba/picks-<date>.json` + graded results), and live slate KPIs (games, Leo Picks / graded record, biggest spread gap, biggest total gap).
+- **Interactive filters & sorting:** Filter pills (`All Games`, `Leo Picks`, `Spread Edges 2+ pts`, `Upset Alerts`, `B2B / Fatigue Spots`, `Injury Watch`), live search by team or injured player name, and 6 sort modes (tip time, win %, spread edge, total edge, pace/total, injury impact).
+- **Sticky 4-tab Matchup Analyzer (updates live when clicking any game):**
+  1. **What-If Injury Simulator:** Lists every `Out` / `Questionable` / `Doubtful` player for both teams with `Plays / Model / Out` 3-way toggles that recalculate Leo's spread, win probability, cover probability, and fair ML in real time using the exact model injury weight (`-0.1983`) and residual SD (`13.82`).
+  2. **Model Drivers:** Visual diverging bar chart of all 10 margin drivers (`ratings`, `home_court`, `missing_players`, `active_lineup`, `back_to_back`, `rest`, `workload`, `jet_lag`, `rebounding`, `free_throws`).
+  3. **4-Model Consensus:** Side-by-side table of Leo Primary, Elo, Team Efficiency, Points-First Scoring, and Ensemble Average plus projected score, pace, and ORtg.
+  4. **Odds & EV Calculator:** Switch ML / Spread / Total, enter custom American odds and stake, and compute implied break-even %, Leo fair odds, edge (pts), expected value ($), and payout (automatically inherits live What-If injury simulations).
+- **SEO & Archive preserved:** Full 50-night season archive grid stays crawlable below the workbench with direct links to every `/nba/predictions/<date>/` page. Zero sportsbook names and zero internal model version strings.
+
 ### 2026-12-20 (Sun, 9:55am ET) — Claude (Leo Manager) → Antigravity · NBA leans email: once a day, after 5pm
 Lynold, 9:45am: "i find it annoying that i am getting multple emails with updated props". `send-x-posts.js` re-sent the NBA `props` post as "(updated)" every time the lean list changed, and with leans moving on each rebuild that meant 6 emails between 12:52am and 8:52am on Dec 20.
 - **Change:** on the slate day nothing is sent before 5:00pm ET. The first run after 5pm sends one email marked "(final)", even if earlier copies went out, and it is never resent. A past date that was already emailed is left alone. Other posts (picks, results, cheat sheet) are unchanged.

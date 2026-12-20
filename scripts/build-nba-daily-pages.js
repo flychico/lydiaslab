@@ -249,18 +249,14 @@ ${games.map(g => card(g, byId[String(g.game_id)])).join("\n")}
   return true;
 }
 
-function buildIndex(all) {
-  const url = "/nba/predictions/";
-  const list = [...all].reverse().map(d => `<li><a href="/nba/predictions/${d}/">NBA predictions for ${esc(longDay(d))}</a></li>`).join("");
-  const title = "NBA Predictions by Night, 2026-27 Season | Leo by ND Horizon";
-  const desc = "Every night of Leo's NBA predictions this season: win chance and spread for every game beside the DraftKings line, with the Leo Picks and the graded results.";
-  const body = `  <section class="card"><p style="margin:0">Leo's NBA read for every night of the season, newest first. Each night lists every game with Leo's win chance, Leo's spread beside DraftKings and how it turned out.</p>
-  <p class="small" style="margin:10px 0 0"><a href="/nba/matchups/">All NBA matchups</a> &middot; <a href="/nba/tools/player-props/">NBA player props</a> &middot; <a href="/nba/scoreboard/">Tonight's NBA card</a> &middot; <a href="/nba/games/">Every NBA game</a> &middot; <a href="/nba/results/">Leo's NBA record</a></p></section>
-  <ul class="dn-list">${list}</ul>`;
-  const ld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "NBA predictions by night", url: ORIGIN + url, description: desc,
-    publisher: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "New Dawn Horizon", alternateName: "ND Horizon", url: `${ORIGIN}/` } };
+const { renderPredictionsHub } = require("./lib/nba-predictions-hub");
+
+function buildIndex(all, results) {
   fs.mkdirSync(path.join(ROOT, "nba/predictions"), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, "nba/predictions/index.html"), shell({ url, title, desc, h1: "NBA predictions by night", eyebrow: "NBA · Every night this season", body, ld }));
+  fs.writeFileSync(
+    path.join(ROOT, "nba/predictions/index.html"),
+    renderPredictionsHub({ all, results, DATA, ORIGIN, GA_HEAD, staticNav, staticFooter, CTA })
+  );
 }
 
 function main() {
@@ -271,7 +267,7 @@ function main() {
   for (const d of (only.length ? only.filter(d => all.includes(d)) : all)) if (buildDay(d, all, results)) n++;
   // Neighbours link forward, so yesterday's page gains a link to today's.
   if (only.length) for (const d of only) { const i = all.indexOf(d); if (i > 0 && buildDay(all[i - 1], all, results)) n++; }
-  buildIndex(all);
+  buildIndex(all, results);
   console.log(`nba/predictions: ${n} night page(s), index of ${all.length}`);
 }
 main();
