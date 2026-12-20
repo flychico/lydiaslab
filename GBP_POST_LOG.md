@@ -74,7 +74,7 @@ Shared log and standards for **ND Horizon** Google Business Profile updates (`bu
 
 | Date (ET) | Slot / Topic | CTA Button | Tagged URL | Image | Status | Weekly GBP Views | Website Clicks | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
-| *(pending)* | *(log first tracked post here)* | | | | | | | |
+| 2026-12-20 9:32am | Sun 9:29am NFL slate: Week 15 win probabilities (Packers 75%, Broncos 70%, Steelers 59%, Lions 56%) + receiving yards record 11-8 (19 graded since Dec 6) | Learn more | https://ndhorizon.com/nfl/week/?src=gbp&utm_source=gbp&utm_medium=gbp&utm_campaign=nfl-wk15 | img/share/nfl-picks-2026-12-20.png | Published (listed at top of Your posts) | | | 390 chars. Numbers from data/nfl/picks-2026-12-20.json and rec-picks/record.json read 9:30am; NFL leans 0 graded so not quoted. CTA 200, og:image nfl-picks-2026-12-20.png, page shows the same four numbers. No players named. |
 
 ---
 
