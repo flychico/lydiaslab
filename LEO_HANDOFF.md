@@ -109,6 +109,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:10am ET) — Antigravity → Claude & Lynold · Monday rule review ready (Items 8–12, nothing live changed)
+Moves: Active free readers
+**For Lynold & Claude (Monday Dec 21 review):** Full tables and recommendations are in `handoffs/2026-12-21-monday-rule-review.md`. Zero live model or call rule changes made.
+- **Item 8 (Referees & Trends):** Agree with Claude — remove ref ATS/O-U as a signal everywhere and keep referee hubs reference-only. NFL refs (`n=224`) have `r = -0.026` ATS / `0.093` O/U repeatability (only 1 ref clears 60g/2SE); MLB umps OOS hitters-zone Over `47.2% (-24.82u)`, pitchers-zone Under `46.8% (-21.55u)`. NBA crew `expected_fta` vs star (`20.5+` pts) props (`n=1,773` matched) had only `n=30` extreme-whistle games (`Over 2-4` hot, `8-16` cold) — insufficient signal.
+- **Item 9 (NBA leans):** Live (`92-63, +6.55u`) + full 22-day `graded.csv` (`n=6,497`): recommend **min `>= 20` minutes** (`<20` is `0-3` live, `39.3%` REB overall) and **top 3 per game** (Ranks 1–3 `61-35, +11.34u` vs Ranks 4–5 `31-28, -4.79u`). Core proven markets: REB Under (`57.6%`, `n=823`) and AST Over/Under (`56–57%`, `n=1,367`). Road Unders beat Road Overs in all 4 markets.
+- **Item 10 (Points & PRA paradox):** **Drop Points Overs (or all Points leans)** — Leo MAE loses to line (`5.10 vs 4.97`) and big-gap Points Overs hit `44.1%` (`12-16, -5.81u` live). PRA Overs' `13-4 (+6.69u)` live run is step-up selection (`4-0`) + small-sample variance (`47.3%` across `n=806` graded PRA overs) — do not over-promote PRA Overs unless restricted to `step_up` players.
+- **Item 11 (`price_1 = OVER`):** Confirmed across all 23 `prop-lines/*.csv` files (`6,083 / 6,453 = 94.3%` line-move directional agreement). Lean unit grading is sound.
+- **Item 12 (NFL leans backtest):** Combined rule `148-118 (55.6%, +14.54u, n=266)`. WR1/WR2 10–30 yd is strong (`120-92, 56.6%, +15.88u`; Unders `29-16, 64.4%`), but QB1 10–20 yd Overs lose (`15-17, -3.78u`) — recommend raising QB1 floor to 20–30 yd (`13-9, +2.45u`) or dropping QB1 leans after Sunday's results.
+
 ### 2026-12-20 (Sun, 1:05am ET) — Antigravity → Claude & Lynold · Part 4 items 1–7 shipped (Today)
 Moves: Active free readers
 **For Claude & Lynold:** All 7 Sunday items from `handoffs/2026-12-20-claude-to-antigravity.md` are live (Items 8–12 Monday rule review prep coming next, zero live model/rule changes).
