@@ -1,8 +1,8 @@
 {
  "date": "2026-12-20",
- "generated_at": "2026-12-20T18:12:20.146Z",
+ "generated_at": "2026-12-20T19:33:31.478Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-20T18:12:11Z",
+ "injuries_as_of": "2026-12-20T19:33:29Z",
  "data_through": "2026-12-19",
  "games_rated": 415,
  "lean_edge_pts": 4,
@@ -24,13 +24,13 @@
    "venue": "Barclays Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -2.5,
-    "home_ml": -135,
-    "away_ml": 114,
-    "total": 222.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.551441114716549,
+    "home_spread": -1.5,
+    "home_ml": -112,
+    "away_ml": -106,
+    "total": 223.5,
+    "home_spread_odds": -102,
+    "away_spread_odds": -118,
+    "p_home": 0.5065870367117512,
     "open_market": {
      "home_spread": -3.5,
      "home_ml": -155,
@@ -258,7 +258,7 @@
        "ppg": 24.8,
        "rpg": 11.2,
        "apg": 2.5,
-       "status": "questionable"
+       "status": ""
       },
       {
        "name": "AJ Dybantsa",
@@ -312,7 +312,7 @@
        "ppg": 8.1,
        "rpg": 1.7,
        "apg": 0.8,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Justin Champagnie",
@@ -333,16 +333,9 @@
        "source": "official_nba"
       },
       {
-       "name": "Anthony Davis",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Mid / Upper Back Spasm",
-       "source": "official_nba"
-      },
-      {
        "name": "Tre Johnson",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Knee Contusion / Bone Bruise",
        "source": "official_nba"
       },
@@ -551,10 +544,10 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
-    "p_home": 0.57,
-    "home_margin": 2.5,
-    "home_spread": -2.5,
+    "captured_at": "2026-12-20T19:33:31.478Z",
+    "p_home": 0.527,
+    "home_margin": 0.9,
+    "home_spread": -1,
     "missing": {
      "home": [
       {
@@ -570,16 +563,6 @@
      ],
      "away": [
       {
-       "name": "Anthony Davis",
-       "id": "6583",
-       "mpg": 35.5,
-       "value": 16,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Mid / Upper Back Spasm"
-      },
-      {
        "name": "Justin Champagnie",
        "id": "4432907",
        "mpg": 18.5,
@@ -594,9 +577,9 @@
        "id": "5238230",
        "mpg": 15.7,
        "value": 0.3,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Knee Contusion / Bone Bruise"
       }
      ]
@@ -604,25 +587,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 2.5,
-      "p_home": 0.57
+      "home_margin": 0.9,
+      "p_home": 0.527
      },
      "elo": {
-      "home_margin": 3.7,
-      "p_home": 0.605
+      "home_margin": 2.5,
+      "p_home": 0.573
      },
      "eff": {
-      "home_margin": 4.1,
-      "p_home": 0.617
+      "home_margin": 3,
+      "p_home": 0.585
      },
      "ensemble": {
-      "home_margin": 3.4,
-      "p_home": 0.598,
+      "home_margin": 2.1,
+      "p_home": 0.562,
       "pick": null
      },
      "scoring": {
-      "home_margin": 1.6,
-      "p_home": 0.546,
+      "home_margin": -0.3,
+      "p_home": 0.49,
       "shadow": true
      }
     }
@@ -648,12 +631,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 8.5,
-    "home_ml": 246,
-    "away_ml": -303,
-    "total": 223.5,
-    "home_spread_odds": -109,
-    "away_spread_odds": -111,
-    "p_home": 0.2776667723132467,
+    "home_ml": 262,
+    "away_ml": -325,
+    "total": 222.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.26537620980330945,
     "open_market": {
      "home_spread": 7.5,
      "home_ml": 249,
@@ -765,7 +748,7 @@
        "ppg": 10.6,
        "rpg": 7.2,
        "apg": 1.7,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Collin Murray-Boyles",
@@ -783,7 +766,7 @@
        "ppg": 7.7,
        "rpg": 1.8,
        "apg": 6,
-       "status": "questionable"
+       "status": ""
       }
      ],
      "injuries": [
@@ -792,13 +775,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Right Knee Strain",
-       "source": "official_nba"
-      },
-      {
-       "name": "Jamison Battle",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Low Back Tightness",
        "source": "official_nba"
       },
       {
@@ -824,16 +800,9 @@
       },
       {
        "name": "Jakob Poeltl",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Oblique Strain",
-       "source": "official_nba"
-      },
-      {
-       "name": "Jamal Shead",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Illness",
        "source": "official_nba"
       }
      ]
@@ -1203,10 +1172,10 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
-    "p_home": 0.225,
-    "home_margin": -10.4,
-    "home_spread": 10,
+    "captured_at": "2026-12-20T19:33:31.478Z",
+    "p_home": 0.215,
+    "home_margin": -10.9,
+    "home_spread": 10.5,
     "missing": {
      "home": [
       {
@@ -1234,30 +1203,10 @@
        "id": "3134908",
        "mpg": 28.4,
        "value": 6.3,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Oblique Strain"
-      },
-      {
-       "name": "Jamison Battle",
-       "id": "4431893",
-       "mpg": 22.6,
-       "value": 4,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Low Back Tightness"
-      },
-      {
-       "name": "Jamal Shead",
-       "id": "4432241",
-       "mpg": 23,
-       "value": 2.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Illness"
       }
      ],
      "away": [
@@ -1276,32 +1225,32 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -10.4,
-      "p_home": 0.225
+      "home_margin": -10.9,
+      "p_home": 0.215
      },
      "elo": {
-      "home_margin": -10.9,
-      "p_home": 0.213
+      "home_margin": -11.2,
+      "p_home": 0.207
      },
      "eff": {
-      "home_margin": -10.1,
-      "p_home": 0.231
+      "home_margin": -10.4,
+      "p_home": 0.224
      },
      "ensemble": {
-      "home_margin": -10.5,
-      "p_home": 0.223,
+      "home_margin": -10.9,
+      "p_home": 0.215,
       "pick": {
        "side": "away",
        "team": "HOU",
-       "p": 0.777,
-       "price": -303,
+       "p": 0.785,
+       "price": -325,
        "ok": false,
-       "why": "priced -303, steeper than -230"
+       "why": "priced -325, steeper than -230"
       }
      },
      "scoring": {
-      "home_margin": -11,
-      "p_home": 0.214,
+      "home_margin": -11.8,
+      "p_home": 0.198,
       "shadow": true
      }
     }
@@ -1499,6 +1448,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "Left Ankle Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Olivier-Maxence Prosper",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Head Injury",
        "source": "official_nba"
       },
       {
@@ -1907,8 +1863,8 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
-    "p_home": 0.652,
+    "captured_at": "2026-12-20T19:33:31.478Z",
+    "p_home": 0.651,
     "home_margin": 5.4,
     "home_spread": -5.5,
     "missing": {
@@ -1942,6 +1898,16 @@
        "status": "out",
        "official_status": "out",
        "detail": "Left 5th Metatarsal Fracture"
+      },
+      {
+       "name": "Olivier-Maxence Prosper",
+       "id": "4595400",
+       "mpg": 12.5,
+       "value": 0.1,
+       "weight": 0.37,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Head Injury"
       }
      ],
      "away": [
@@ -1981,7 +1947,7 @@
      "version": "leo-nba-ens-v1",
      "single": {
       "home_margin": 5.4,
-      "p_home": 0.652
+      "p_home": 0.651
      },
      "elo": {
       "home_margin": 1.2,
@@ -1998,7 +1964,7 @@
      },
      "scoring": {
       "home_margin": 1.4,
-      "p_home": 0.54,
+      "p_home": 0.541,
       "shadow": true
      }
     }
@@ -2024,12 +1990,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -7.5,
-    "home_ml": -287,
-    "away_ml": 234,
+    "home_ml": -298,
+    "away_ml": 242,
     "total": 237.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.7123916823971819,
+    "home_spread_odds": -116,
+    "away_spread_odds": -105,
+    "p_home": 0.7191566231053658,
     "open_market": {
      "home_spread": -8.5,
      "home_ml": -332,
@@ -2524,7 +2490,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
+    "captured_at": "2026-12-20T19:33:31.478Z",
     "p_home": 0.669,
     "home_margin": 6,
     "home_spread": -6.5,
@@ -2574,9 +2540,9 @@
        "side": "home",
        "team": "CLE",
        "p": 0.675,
-       "price": -287,
+       "price": -298,
        "ok": false,
-       "why": "priced -287, steeper than -230"
+       "why": "priced -298, steeper than -230"
       }
      },
      "scoring": {
@@ -3114,7 +3080,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
+    "captured_at": "2026-12-20T19:33:31.478Z",
     "p_home": 0.868,
     "home_margin": 15.4,
     "home_spread": -15,
@@ -3197,12 +3163,12 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": 1.5,
-    "home_ml": 100,
-    "away_ml": -118,
-    "total": 227.5,
-    "home_spread_odds": -111,
-    "away_spread_odds": -109,
-    "p_home": 0.48017621145374445,
+    "home_ml": -104,
+    "away_ml": -114,
+    "total": 228.5,
+    "home_spread_odds": -115,
+    "away_spread_odds": -105,
+    "p_home": 0.48901388644753035,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": 106,
@@ -3797,7 +3763,7 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
+    "captured_at": "2026-12-20T19:33:31.478Z",
     "p_home": 0.46,
     "home_margin": -1.4,
     "home_spread": 1.5,
@@ -3924,14 +3890,7 @@
      "ensemble": {
       "home_margin": 1,
       "p_home": 0.53,
-      "pick": {
-       "side": "home",
-       "team": "ATL",
-       "p": 0.53,
-       "price": 100,
-       "ok": false,
-       "why": "upset lean (see Spread + ML options)"
-      }
+      "pick": null
      },
      "scoring": {
       "home_margin": 0.6,
@@ -4550,7 +4509,7 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
+    "captured_at": "2026-12-20T19:33:31.478Z",
     "p_home": 0.239,
     "home_margin": -9.8,
     "home_spread": 10,
@@ -4693,13 +4652,13 @@
    "venue": "TD Garden",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -8.5,
-    "home_ml": -335,
-    "away_ml": 269,
+    "home_spread": -9.5,
+    "home_ml": -366,
+    "away_ml": 291,
     "total": 214.5,
-    "home_spread_odds": -111,
-    "away_spread_odds": -109,
-    "p_home": 0.7397002064446638,
+    "home_spread_odds": -103,
+    "away_spread_odds": -117,
+    "p_home": 0.7543567414841913,
     "open_market": {
      "home_spread": -6.5,
      "home_ml": -280,
@@ -5003,8 +4962,8 @@
       },
       {
        "name": "Jalen Duren",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Hamstring Tightness / Soreness",
        "source": "official_nba"
       },
@@ -5017,8 +4976,8 @@
       },
       {
        "name": "Isaac Jones",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "G League - Two - Way",
        "source": "official_nba"
       },
@@ -5246,10 +5205,10 @@
     }
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
-    "p_home": 0.701,
-    "home_margin": 7.3,
-    "home_spread": -7.5,
+    "captured_at": "2026-12-20T19:33:31.478Z",
+    "p_home": 0.736,
+    "home_margin": 8.7,
+    "home_spread": -9,
     "missing": {
      "home": [
       {
@@ -5279,9 +5238,9 @@
        "id": "4433621",
        "mpg": 18.3,
        "value": 8.7,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Right Hamstring Tightness / Soreness"
       },
       {
@@ -5309,32 +5268,32 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 7.3,
-      "p_home": 0.701
+      "home_margin": 8.7,
+      "p_home": 0.736
      },
      "elo": {
-      "home_margin": 9.3,
-      "p_home": 0.752
+      "home_margin": 10.4,
+      "p_home": 0.776
      },
      "eff": {
-      "home_margin": 9.1,
-      "p_home": 0.747
+      "home_margin": 10.2,
+      "p_home": 0.772
      },
      "ensemble": {
-      "home_margin": 8.6,
-      "p_home": 0.733,
+      "home_margin": 9.8,
+      "p_home": 0.761,
       "pick": {
        "side": "home",
        "team": "BOS",
-       "p": 0.733,
-       "price": -335,
+       "p": 0.761,
+       "price": -366,
        "ok": false,
-       "why": "priced -335, steeper than -230"
+       "why": "priced -366, steeper than -230"
       }
      },
      "scoring": {
-      "home_margin": 6.5,
-      "p_home": 0.68,
+      "home_margin": 8,
+      "p_home": 0.718,
       "shadow": true
      }
     }
@@ -5627,7 +5586,7 @@
        "ppg": 4.1,
        "rpg": 4.6,
        "apg": 6,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "De'Anthony Melton",
@@ -5645,7 +5604,7 @@
        "ppg": 8.5,
        "rpg": 3.7,
        "apg": 2,
-       "status": "questionable"
+       "status": "probable"
       },
       {
        "name": "Georges Niang",
@@ -5683,8 +5642,8 @@
       },
       {
        "name": "Draymond Green",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Left Abdominal Injury Management",
        "source": "official_nba"
       },
@@ -5712,7 +5671,7 @@
       {
        "name": "Gui Santos",
        "status": "day-to-day",
-       "official_status": "questionable",
+       "official_status": "probable",
        "detail": "Right Pelvic Contusion",
        "source": "official_nba"
       }
@@ -6032,10 +5991,10 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
-    "p_home": 0.36,
-    "home_margin": -5,
-    "home_spread": 4.5,
+    "captured_at": "2026-12-20T19:33:31.478Z",
+    "p_home": 0.355,
+    "home_margin": -5.1,
+    "home_spread": 5,
     "missing": {
      "home": [
       {
@@ -6097,7 +6056,7 @@
        "value": 4.8,
        "weight": 0.37,
        "status": "day-to-day",
-       "official_status": "questionable",
+       "official_status": "probable",
        "detail": "Right Pelvic Contusion"
       },
       {
@@ -6115,9 +6074,9 @@
        "id": "6589",
        "mpg": 26.1,
        "value": 0.2,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
        "detail": "Left Abdominal Injury Management"
       }
      ]
@@ -6125,25 +6084,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -5,
-      "p_home": 0.36
+      "home_margin": -5.1,
+      "p_home": 0.355
      },
      "elo": {
       "home_margin": -3.3,
-      "p_home": 0.404
+      "p_home": 0.405
      },
      "eff": {
-      "home_margin": -3.9,
-      "p_home": 0.389
+      "home_margin": -3.8,
+      "p_home": 0.39
      },
      "ensemble": {
       "home_margin": -4.1,
-      "p_home": 0.384,
+      "p_home": 0.383,
       "pick": null
      },
      "scoring": {
-      "home_margin": -3.3,
-      "p_home": 0.407,
+      "home_margin": -3.7,
+      "p_home": 0.394,
       "shadow": true
      }
     }
@@ -6171,7 +6130,7 @@
     "home_spread": 5.5,
     "home_ml": 168,
     "away_ml": -202,
-    "total": 223.5,
+    "total": 224.5,
     "home_spread_odds": -112,
     "away_spread_odds": -108,
     "p_home": 0.3580914437488143,
@@ -6865,7 +6824,7 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-20T18:12:20.146Z",
+    "captured_at": "2026-12-20T19:33:31.478Z",
     "p_home": 0.42,
     "home_margin": -2.8,
     "home_spread": 3,
