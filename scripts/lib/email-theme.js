@@ -119,4 +119,80 @@ function footer({ links = [], note = "" } = {}) {
     </div></td></tr>`);
 }
 
-module.exports = { T, SANS, SERIF, SITE, esc, tbl, emailCampaign, tagEmailLinks, shell, header, hero, tiles, panel, footer };
+/** Centered top banner showing yesterday's / last slate's graded record + units strictly from data files. */
+function yesterdayBanner(sport, date) {
+  const fs = require("fs"), path = require("path");
+  const ROOT = path.join(__dirname, "..", "..");
+  const sp = String(sport || "").toLowerCase();
+  const readJ = rel => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8")); } catch (_) { return null; } };
+  const fmtU = v => `${v >= 0 ? "+" : ""}${Number(v).toFixed(2)}u`;
+  const fmtDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const isYesterday = d => {
+    const t1 = Date.parse(`${date}T12:00:00Z`), t0 = Date.parse(`${d}T12:00:00Z`);
+    return Number.isFinite(t1) && Number.isFinite(t0) && Math.round((t1 - t0) / 864e5) === 1;
+  };
+
+  let lastDate = "", w = 0, l = 0, p = 0, u = 0, detail = "", resultsUrl = `${SITE}/${sp}/results/`;
+
+  if (sp === "nba") {
+    const propDoc = readJ("data/nba/prop-picks/record.json");
+    const mlDoc = readJ("data/nba/results-days.json");
+    const propDays = ((propDoc && propDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);
+    const mlDays = ((mlDoc && mlDoc.days) || []).filter(d => d.date < date && d.calls && ((d.calls.w || 0) + (d.calls.l || 0)) > 0);
+    const dates = [...new Set([...propDays.map(d => d.date), ...mlDays.map(d => d.date)])].sort();
+    lastDate = dates[dates.length - 1] || "";
+    if (!lastDate) return { html: "", text: "" };
+    const pd = propDays.find(d => d.date === lastDate);
+    const md = mlDays.find(d => d.date === lastDate);
+    const pw = pd ? (pd.won || 0) : 0, pl = pd ? (pd.lost || 0) : 0, pp = pd ? (pd.push || 0) : 0, pu = pd ? Number(pd.units || 0) : 0;
+    const mw = md ? (md.calls.w || 0) : 0, ml = md ? (md.calls.l || 0) : 0, mp = md ? (md.calls.p || 0) : 0, mu = md ? Number(md.calls.units || 0) : 0;
+    w = pw + mw; l = pl + ml; p = pp + mp; u = Math.round((pu + mu) * 100) / 100;
+    const parts = [];
+    if (mw + ml) parts.push(`ML ${mw}-${ml} (${fmtU(mu)})`);
+    if (pw + pl) parts.push(`Props ${pw}-${pl} (${fmtU(pu)})`);
+    if (parts.length > 1) detail = parts.join(" · ");
+  } else if (sp === "nfl") {
+    const rv = readJ("data/nfl/results-review.json");
+    const recDoc = readJ("data/nfl/rec-picks/record.json");
+    const tdDoc = readJ("data/nfl/td-picks/record.json");
+    const rvDates = [...new Set(((rv && rv.games) || []).filter(g => g.date < date && (g.calls || []).some(c => c.result)).map(g => g.date))];
+    const recDays = ((recDoc && recDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);
+    const tdDays = (((tdDoc && tdDoc.public && tdDoc.public.days) || [])).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);
+    const dates = [...new Set([...rvDates, ...recDays.map(d => d.date), ...tdDays.map(d => d.date)])].sort();
+    lastDate = dates[dates.length - 1] || "";
+    if (!lastDate) return { html: "", text: "" };
+    const gCalls = ((rv && rv.games) || []).filter(g => g.date === lastDate).flatMap(g => (g.calls || []).filter(c => c.result));
+    const gw = gCalls.filter(c => c.result === "W").length, gl = gCalls.filter(c => c.result === "L").length, gp = gCalls.filter(c => c.result === "P").length;
+    const gu = gCalls.reduce((a, c) => a + Number(c.units || 0), 0);
+    const rd = recDays.find(d => d.date === lastDate);
+    const td = tdDays.find(d => d.date === lastDate);
+    const rw = rd ? (rd.won || 0) : 0, rl = rd ? (rd.lost || 0) : 0, rp = rd ? (rd.push || 0) : 0, ru = rd ? Number(rd.units || 0) : 0;
+    const tw = td ? (td.won || 0) : 0, tl = td ? (td.lost || 0) : 0, tu = td ? Number(td.units || 0) : 0;
+    w = gw + rw + tw; l = gl + rl + tl; p = gp + rp; u = Math.round((gu + ru + tu) * 100) / 100;
+    const parts = [];
+    if (gw + gl) parts.push(`Game ${gw}-${gl} (${fmtU(gu)})`);
+    if (rw + rl) parts.push(`WR Yards ${rw}-${rl} (${fmtU(ru)})`);
+    if (tw + tl) parts.push(`TD ${tw}-${tl} (${fmtU(tu)})`);
+    if (parts.length > 1) detail = parts.join(" · ");
+  } else {
+    return { html: "", text: "" };
+  }
+
+  if (w + l === 0) return { html: "", text: "" };
+  const labelTxt = isYesterday(lastDate) ? `Yesterday's record (${fmtDate(lastDate)})` : `Last slate record (${fmtDate(lastDate)})`;
+  const recTxt = `${w}-${l}${p ? `-${p}` : ""} (${fmtU(u)})`;
+  const pos = u > 0;
+  const bg = pos ? "#E3F2E8" : "#FBF7EE";
+  const bd = pos ? "#B7DEC4" : T.border;
+  const valCol = pos ? "#1E5634" : T.navy;
+  const html = tbl(`<tr><td align="center" style="padding:12px 16px;font-family:${SANS};text-align:center">
+    <div style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${T.dim}">${esc(labelTxt)}</div>
+    <div style="font-size:20px;font-weight:800;color:${valCol};margin-top:3px">${esc(recTxt)}</div>
+    ${detail ? `<div style="font-size:12px;color:${T.dim};margin-top:3px">${esc(detail)}</div>` : ""}
+    <div style="font-size:11px;margin-top:5px"><a href="${resultsUrl}" style="color:${T.navy};font-weight:700;text-decoration:none">Graded in public &rarr;</a></div>
+  </td></tr>`, `background:${bg};border:1px solid ${bd};border-radius:14px;margin:0 0 14px`);
+  const text = `${labelTxt}: ${recTxt}${detail ? ` · ${detail}` : ""}`;
+  return { html, text };
+}
+
+module.exports = { T, SANS, SERIF, SITE, esc, tbl, emailCampaign, tagEmailLinks, shell, header, hero, tiles, panel, footer, yesterdayBanner };

@@ -388,12 +388,14 @@ function brief(games, opts = {}) {
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nfl");
   const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Trends</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
 
+  const yest = E.yesterdayBanner("nfl", date);
   const body = [
     E.header("NFL"),
     sample ? E.panel("A sample for you", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${esc(sample)} <a href="${MEMBERSHIP}" style="color:${T.navy};font-weight:800">See membership &rarr;</a></div>`) : "",
     E.hero({ eyebrow: `Leo NFL Member Brief &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
       title: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`,
       subtitle: `${esc(callBreakdown)} &middot; First kickoff ${esc(clock(games[0].kickoff))}` }),
+    yest.html,
     E.panel("Official calls",
       (topCallRows.length ? E.tbl(topCallRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;${F};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates on this slate.</p>`) +
       notesHtml + boardsHtml),

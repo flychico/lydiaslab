@@ -180,6 +180,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       .map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${MKT[c.market] || c.market} (${am(c.price)})`);
     return GC.fromNbaGame({ ...g, url: g.url || URLS.gamePath({ ...g, date: g.date || date }) }, doc, { extraCalls: gProps });
   }), "edge").map(c => GC.renderEmailCard(c, { site: SITE })).join("");
+  const yest = E.yesterdayBanner("nba", date);
   const body = [
     E.header("NBA"),
     E.hero({
@@ -188,6 +189,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       subtitle: "Leo&rsquo;s win chance and spread for every game, with the market line beside it. Every call is frozen before tip and graded in public the next morning.",
       chips: ["&#127936; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before tip"]
     }),
+    yest.html,
     E.tiles(tilesArr),
     officialPanel,
     samplePanel,

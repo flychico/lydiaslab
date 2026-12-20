@@ -381,6 +381,7 @@ function brief(doc, { record } = {}) {
     `ML Picks: ${rec}`
   ].filter(Boolean).join(" · ");
 
+  const yest = E.yesterdayBanner("nba", date);
   const body = [
     E.header("NBA members"),
     E.hero({ eyebrow: `Leo NBA Member Brief &middot; ${esc(nice)}`,
@@ -388,6 +389,7 @@ function brief(doc, { record } = {}) {
         ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`
         : `${games.length} game${games.length === 1 ? "" : "s"} tonight: ${nLeans ? `top ${topLeans.length} matchup leans` : "full slate brief"}`,
       subtitle: `${esc(summaryBits.join(" · ") || "No official calls")} &middot; Read at ${esc(readAt)}` }),
+    yest.html,
     E.panel(topPanelTitle,
       (callRowsHtml ? tbl(callRowsHtml.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;font-family:${SANS};font-size:13px;color:${T.dim};text-align:center">No official calls cleared Leo&rsquo;s gates tonight.</p>`) +
       moreLeansNote + quickBoards),
@@ -399,10 +401,11 @@ function brief(doc, { record } = {}) {
       note: "Numbers are frozen at tip and graded on the site, wins and losses alike." })
   ].filter(Boolean).join("\n");
 
-  const html = E.shell({ title: subject, preheader: `${callSummary} across ${games.length} games, plus referee crews.`, body });
+  const html = E.shell({ title: subject, preheader: `${yest.text ? yest.text + " · " : ""}${callSummary} across ${games.length} games, plus referee crews.`, body });
   const text = [
     `Leo NBA Member Brief, ${nice}`,
     `${callSummary} · Read at ${readAt}`,
+    ...(yest.text ? [yest.text] : []),
     "",
     totalOfficial ? "TONIGHT'S OFFICIAL CALLS" : nLeans ? `TOP ${topLeans.length} MATCHUP LEANS TONIGHT (RANKED BY STRENGTH)` : "TONIGHT'S OFFICIAL CALLS",
     ...picks.map(g => `- ML Pick: ${N(g.leo.pick.team)} ${money(g.leo.pick.price)} (${N(g.away)} at ${N(g.home)}, Leo ${pct(g.leo.pick.p)})`),

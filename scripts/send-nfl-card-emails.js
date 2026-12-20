@@ -126,12 +126,14 @@ function cardHtml(games, rows, props, nice, week, subject) {
   }).filter(Boolean);
   const tdPanel = tdRows.length ? E.panel("Anytime touchdown: Leo&rsquo;s chances", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores, with the anytime touchdown price in brackets. Only players listed under official calls are graded.</div>`) : "";
 
+  const yest = E.yesterdayBanner("nfl", DATE);
   const body = [
     E.header("NFL"),
     E.hero({ eyebrow: `Leo NFL &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
       title: `Week ${esc(week)} card: ${games.length} game${games.length === 1 ? "" : "s"}, ${nCalls} official call${nCalls === 1 ? "" : "s"}`,
       subtitle: newRules ? "Moneyline, spread, WR receiving yards, and anytime TD calls plus head referee splits. Every call is frozen before kickoff and graded in public." : "Leo&rsquo;s pick where he gives a team more than a 60% chance, his spread and total beside the market, and the players most likely to score. Every number is frozen before kickoff and graded on the site.",
       chips: ["&#127944; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before kickoff", "&#128202; Graded every game"] }),
+    yest.html,
     E.tiles([
       { label: "Games", value: games.length, sub: esc(nice.split(",")[0]) },
       { label: "First kickoff", value: esc(firstKick.replace(" ET", "")), sub: "Eastern time" },

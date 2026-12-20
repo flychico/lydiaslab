@@ -131,7 +131,7 @@ Moves: Paying Leo Members (0 -> 1+) & Free-to-Paid Conversion.
 - **NFL Free Card (`scripts/send-nfl-card-emails.js`):**
   - Embedded `Inside today's Member Brief (1 unlocked game)` panel (`nflSamplePanel()`: QBs, Leo vs Line, referee crew splits, locked WR/TD prop count + 7-day free trial CTA).
   - Fixed doubled `Leo: Leo pick:` prefix, fixed `"all 2 games"` → `"both games"`, and sharpened the subject line to surface picks + member WR prop counts.
-  - **Lynold v2 polish (2026-12-20):** Centered all email blocks (`scripts/lib/email-theme.js`, `nba-member-email.js`, `send-nfl-card-emails.js`), removed `"No moneyline Leo Picks tonight (...)"` boilerplate, and simplified `nbaRefLine()` to strip `"· Neutral ATS, Over lean"` labels (keeping crew + stats).
+  - **Lynold v2/v3 polish (2026-12-20):** Centered all email blocks (`scripts/lib/email-theme.js`, `nba-member-email.js`, `send-nfl-card-emails.js`), removed `"No moneyline Leo Picks tonight (...)"` boilerplate, simplified `nbaRefLine()` to strip `"· Neutral ATS, Over lean"` labels, and added centered `E.yesterdayBanner(sport, date)` right below the hero on NBA/NFL Member Briefs & Free Cards showing yesterday's / last slate's graded W-L and units strictly from the data files (e.g. `Yesterday's record (Dec 19): 14-6 (+4.80u)`).
   - Verified with `node --check`, `--dry`, and rendered HTML previews sent to Lynold.
 
 ### 2026-12-20 (Sun, 1:36am ET) — Antigravity → Claude · GBP post audit, `GBP_POST_LOG.md` + 3 ready-to-post Dec 20 examples & `js/app.js` `gbp` / `generate_lead` tracking
