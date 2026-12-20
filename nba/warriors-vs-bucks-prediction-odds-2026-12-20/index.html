@@ -304,6 +304,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
+        <span class="vl-mkt">AST</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title">Brayden Burries Under 3.5 AST</h3>
+      <div class="vl-sub">Bucks</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>3.1</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-155)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-0.4</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="braydenburries|ast" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 3.1 AST on about 26 minutes against a 3.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
         <span class="vl-mkt">REB · STEP UP</span>
         <span class="vl-badge">LEAN · GRADED</span>
       </div>
@@ -311,7 +325,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Bucks</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>4</b></div>
-        <div class="vl-num"><small>Line</small><b>3.5 (-151)</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-153)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="ryanrollins|reb" style="margin-top:8px"></div>
@@ -325,25 +339,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Bucks</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>24.7</b></div>
-        <div class="vl-num"><small>Line</small><b>26.5 (-123)</b></div>
+        <div class="vl-num"><small>Line</small><b>26.5 (-118)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-1.8</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="kelelware|pra" style="margin-top:8px"></div>
       <p class="vl-note">A key teammate is out, but Leo still projects 24.7 PRA on about 28 minutes, under the 26.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge">LEAN · GRADED</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/yaxel-lendeborg/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Yaxel Lendeborg</a> Under 32.5 PRA</h3>
-      <div class="vl-sub">Warriors</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>29.6</b></div>
-        <div class="vl-num"><small>Line</small><b>32.5 (-119)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-2.9</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="yaxellendeborg|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 29.6 PRA on about 33 minutes against a 32.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -808,7 +808,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910157","tip_utc":"2026-12-21T01:00:00.000Z","player":"Ryan Rollins","market":"reb","side":"over","line":3.5,"price":-151},{"game_id":"401910157","tip_utc":"2026-12-21T01:00:00.000Z","player":"Kel'el Ware","market":"pra","side":"under","line":26.5,"price":-123},{"game_id":"401910157","tip_utc":"2026-12-21T01:00:00.000Z","player":"Yaxel Lendeborg","market":"pra","side":"under","line":32.5,"price":-119}];
+  const leanCalls = [{"game_id":"401910157","tip_utc":"2026-12-21T01:00:00.000Z","player":"Brayden Burries","market":"ast","side":"under","line":3.5,"price":-155},{"game_id":"401910157","tip_utc":"2026-12-21T01:00:00.000Z","player":"Ryan Rollins","market":"reb","side":"over","line":3.5,"price":-153},{"game_id":"401910157","tip_utc":"2026-12-21T01:00:00.000Z","player":"Kel'el Ware","market":"pra","side":"under","line":26.5,"price":-118}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -848,7 +848,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"8:00 PM ET","venue":"Fiserv Forum","state":"pre","clock":"","away":{"abbr":"GS","name":"Golden State Warriors","nick":"Warriors","score":null,"ml":"-155","leoPct":65,"logo":"/img/nba/GS.png"},"home":{"abbr":"MIL","name":"Milwaukee Bucks","nick":"Bucks","score":null,"ml":"+131","leoPct":35,"logo":"/img/nba/MIL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Warriors -5","sub":"Line MIL +3.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Warriors at 65%"},{"label":"Total","value":"232.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Kel'el Ware","team":"MIL","callText":"Under 26.5 PRA","price":"-123","leoText":"Leo 24.7","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Ryan Rollins","team":"MIL","callText":"Over 3.5 REB","price":"-151","leoText":"Leo 4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Yaxel Lendeborg","team":"GS","callText":"Under 32.5 PRA","price":"-119","leoText":"Leo 29.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/bucks-vs-warriors/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"8:00 PM ET","venue":"Fiserv Forum","state":"pre","clock":"","away":{"abbr":"GS","name":"Golden State Warriors","nick":"Warriors","score":null,"ml":"-155","leoPct":65,"logo":"/img/nba/GS.png"},"home":{"abbr":"MIL","name":"Milwaukee Bucks","nick":"Bucks","score":null,"ml":"+131","leoPct":35,"logo":"/img/nba/MIL.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Warriors -5","sub":"Line MIL +3.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Warriors at 65%"},{"label":"Total","value":"232.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Brayden Burries","team":"MIL","callText":"Under 3.5 AST","price":"-155","leoText":"Leo 3.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kel'el Ware","team":"MIL","callText":"Under 26.5 PRA","price":"-118","leoText":"Leo 24.7","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Ryan Rollins","team":"MIL","callText":"Over 3.5 REB","price":"-153","leoText":"Leo 4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/bucks-vs-warriors/"});
 };
 </script>
 </body>
