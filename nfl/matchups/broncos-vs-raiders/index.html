@@ -543,21 +543,6 @@ table.bx tr:last-child td{border-bottom:0}
     </article>
     <article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">RUSHING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
-      </div>
-      <h3 class="vl-title">Jonah Coleman Under 73.5 Rush Yds</h3>
-      <div class="vl-sub">Broncos RB1</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>62 yds</b></div>
-        <div class="vl-num"><small>Line</small><b>73.5 (-115)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-11.5 yds</b></div>
-      </div>
-      <div class="vl-live" data-nfl-vl-yards="2026_15_DEN_LV|jonahcoleman" style="margin-top:8px"></div>
-      <p class="vl-note">4.1 yds/car on 13.6 proj vol (9 GP).</p>
-    </article>
-    <article class="vl-item">
-      <div class="vl-top">
         <span class="vl-mkt">ANYTIME TD</span>
         <span class="vl-badge">LEAN &middot; NOT GRADED</span>
       </div>
@@ -570,6 +555,21 @@ table.bx tr:last-child td{border-bottom:0}
       </div>
       <div class="vl-live" data-nfl-vl-td="2026_15_DEN_LV|tretucker" style="margin-top:8px"></div>
       <p class="vl-note">Leo&#39;s fair TD price (+250) beats the current market (+390).</p>
+    </article>
+    <article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">RUSHING YARDS</span>
+        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+      </div>
+      <h3 class="vl-title">Jonah Coleman Under 71.5 Rush Yds</h3>
+      <div class="vl-sub">Broncos RB1</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>62 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>71.5 (-113)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-9.5 yds</b></div>
+      </div>
+      <div class="vl-live" data-nfl-vl-yards="2026_15_DEN_LV|jonahcoleman" style="margin-top:8px"></div>
+      <p class="vl-note">4.1 yds/car on 13.6 proj vol (9 GP).</p>
     </article>
     <article class="vl-item">
       <div class="vl-top">
@@ -942,7 +942,7 @@ table.bx tr:last-child td{border-bottom:0}
 
       
   <h2 class="sec" id="injuries">Broncos vs Raiders injury report</h2>
-  <p class="sub">Broncos and Raiders, Week 15, Sun, Dec 20, 8:37 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
+  <p class="sub">Broncos and Raiders, Week 15, Sun, Dec 20, 8:52 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
   <div class="tdgrid"><div class="tdcard injcard"><div class="td-head"><img src="/img/nfl/DEN.png" alt=""><b>DEN</b>
       <span class="sc-season">Game status</span></div>
     <p class="injsum">1 out</p>
@@ -1314,7 +1314,7 @@ table.bx tr:last-child td{border-bottom:0}
   const recCalls = [];
   const leanCalls = [];
   const jfCalls = [];
-  const vlYardLeans = [{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"DEN","player":"Pat Bryant","market":"WR_REC_YARDS","side":"under","line":44.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"LV","player":"Tre Tucker","market":"WR_REC_YARDS","side":"over","line":27.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"DEN","player":"Jonah Coleman","market":"RB_RUSH_YARDS","side":"under","line":73.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"LV","player":"Fernando Mendoza","market":"QB_PASS_YARDS","side":"over","line":189.5}];
+  const vlYardLeans = [{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"DEN","player":"Pat Bryant","market":"WR_REC_YARDS","side":"under","line":44.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"LV","player":"Tre Tucker","market":"WR_REC_YARDS","side":"over","line":27.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"DEN","player":"Jonah Coleman","market":"RB_RUSH_YARDS","side":"under","line":71.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"LV","player":"Fernando Mendoza","market":"QB_PASS_YARDS","side":"over","line":189.5}];
   const vlTdLeans = [{"type":"td","date":"2026-12-20","game_id":"2026_15_DEN_LV","team":"LV","player":"Tre Tucker"}];
   if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {

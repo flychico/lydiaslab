@@ -502,12 +502,12 @@ table.bx tr:last-child td{border-bottom:0}
         <span class="vl-mkt">PASSING YARDS</span>
         <span class="vl-badge">LEAN &middot; NOT GRADED</span>
       </div>
-      <h3 class="vl-title">Andy Dalton Over 216.5 Pass Yds</h3>
+      <h3 class="vl-title">Andy Dalton Over 212.5 Pass Yds</h3>
       <div class="vl-sub">Falcons QB1</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>232 yds</b></div>
-        <div class="vl-num"><small>Line</small><b>216.5 (+110)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+15.5 yds</b></div>
+        <div class="vl-num"><small>Line</small><b>212.5 (-111)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+19.5 yds</b></div>
       </div>
       <div class="vl-live" data-nfl-vl-yards="2026_15_ATL_WAS|andydalton" style="margin-top:8px"></div>
       <p class="vl-note">6.7 yds/att on 33.2 proj vol (3 GP).</p>
@@ -847,7 +847,7 @@ table.bx tr:last-child td{border-bottom:0}
 <tr>
         <td><div class="td-pl"><img class="td-logo" src="/img/nfl/ATL.png" alt="" width="24" height="24" loading="lazy"><div><strong>Drake London</strong> <span class="dim">WR, Falcons</span></div></div></td>
         <td class="num"><strong>34%</strong> <span class="dim small">+195</span><span class="td-bar"><span style="width:42%"></span></span></td>
-        <td class="num hide-sm">+195</td>
+        <td class="num hide-sm">+200</td>
         <td class="num">3<div class="dim small">scored in 3 of 13</div></td>
         <td class="hide-sm"><span class="td-dots"><span class="td-dot y" title="Week 14 vs CLE: 1 TD">1</span><span class="td-dot y" title="Week 13 vs DET: 1 TD">1</span><span class="td-dot" title="Week 12 vs MIN: 0 TD"></span><span class="td-dot" title="Week 10 vs KC: 0 TD"></span><span class="td-dot" title="Week 9 vs CIN: 0 TD"></span></span></td>
         <td class="num hide-sm"><strong>1.1 RZ</strong><div class="dim small">0.3 inside 10</div></td>
@@ -958,7 +958,7 @@ table.bx tr:last-child td{border-bottom:0}
 
       
   <h2 class="sec" id="injuries">Falcons vs Commanders injury report</h2>
-  <p class="sub">Falcons and Commanders, Week 15, Sun, Dec 20, 8:37 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
+  <p class="sub">Falcons and Commanders, Week 15, Sun, Dec 20, 8:52 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
   <div class="tdgrid"><div class="tdcard injcard"><div class="td-head"><img src="/img/nfl/ATL.png" alt=""><b>ATL</b>
       <span class="sc-season">Game status</span></div>
     <p class="injsum">1 out &middot; 4 questionable</p>
@@ -1337,7 +1337,7 @@ table.bx tr:last-child td{border-bottom:0}
   const recCalls = [];
   const leanCalls = [];
   const jfCalls = [];
-  const vlYardLeans = [{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"ATL","player":"Andy Dalton","market":"QB_PASS_YARDS","side":"over","line":216.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"WAS","player":"Austin Ekeler","market":"RB_RUSH_YARDS","side":"over","line":17.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"ATL","player":"Drake London","market":"WR_REC_YARDS","side":"under","line":79.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"ATL","player":"Jahan Dotson","market":"WR_REC_YARDS","side":"over","line":24.5}];
+  const vlYardLeans = [{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"ATL","player":"Andy Dalton","market":"QB_PASS_YARDS","side":"over","line":212.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"WAS","player":"Austin Ekeler","market":"RB_RUSH_YARDS","side":"over","line":17.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"ATL","player":"Drake London","market":"WR_REC_YARDS","side":"under","line":79.5},{"type":"yards","date":"2026-12-20","game_id":"2026_15_ATL_WAS","team":"ATL","player":"Jahan Dotson","market":"WR_REC_YARDS","side":"over","line":24.5}];
   const vlTdLeans = [];
   if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
