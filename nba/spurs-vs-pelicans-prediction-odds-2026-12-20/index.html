@@ -311,7 +311,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Spurs</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>5</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-108)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-0.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="julianchampagnie|reb" style="margin-top:8px"></div>
@@ -335,15 +335,15 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <span class="vl-mkt">PTS</span>
         <span class="vl-badge">LEAN · GRADED</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/herbert-jones/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Herbert Jones</a> Over 4.5 PTS</h3>
+      <h3 class="vl-title"><a href="/nba/players/michael-porter-jr/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Michael Porter Jr.</a> Over 17.5 PTS</h3>
       <div class="vl-sub">Pelicans</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>6</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-142)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.5</b></div>
+        <div class="vl-num"><small>Leo</small><b>19.9</b></div>
+        <div class="vl-num"><small>Line</small><b>17.5 (-104)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+2.4</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="herbertjones|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 6 PTS on about 26 minutes against a 4.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="michaelporter|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 19.9 PTS on about 34 minutes against a 17.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -833,7 +833,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Julian Champagnie","market":"reb","side":"under","line":5.5,"price":-108},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Victor Wembanyama","market":"ast","side":"over","line":2.5,"price":-136},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Herbert Jones","market":"pts","side":"over","line":4.5,"price":-142}];
+  const leanCalls = [{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Julian Champagnie","market":"reb","side":"under","line":5.5,"price":-113},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Victor Wembanyama","market":"ast","side":"over","line":2.5,"price":-136},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Michael Porter Jr.","market":"pts","side":"over","line":17.5,"price":-104}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -873,7 +873,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"7:00 PM ET","venue":"Smoothie King Center","state":"pre","clock":"","away":{"abbr":"SA","name":"San Antonio Spurs","nick":"Spurs","score":null,"ml":"-420","leoPct":76,"logo":"/img/nba/SA.png"},"home":{"abbr":"NO","name":"New Orleans Pelicans","nick":"Pelicans","score":null,"ml":"+329","leoPct":24,"logo":"/img/nba/NO.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Spurs -10","sub":"Line NO +10.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Spurs at 76%"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Herbert Jones","team":"NO","callText":"Over 4.5 PTS","price":"-142","leoText":"Leo 6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Julian Champagnie","team":"SA","callText":"Under 5.5 REB","price":"-108","leoText":"Leo 5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Victor Wembanyama","team":"SA","callText":"Over 2.5 AST","price":"-136","leoText":"Leo 3.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/pelicans-vs-spurs/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"7:00 PM ET","venue":"Smoothie King Center","state":"pre","clock":"","away":{"abbr":"SA","name":"San Antonio Spurs","nick":"Spurs","score":null,"ml":"-420","leoPct":76,"logo":"/img/nba/SA.png"},"home":{"abbr":"NO","name":"New Orleans Pelicans","nick":"Pelicans","score":null,"ml":"+329","leoPct":24,"logo":"/img/nba/NO.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Spurs -10","sub":"Line NO +10.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Spurs at 76%"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Julian Champagnie","team":"SA","callText":"Under 5.5 REB","price":"-113","leoText":"Leo 5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Michael Porter Jr.","team":"NO","callText":"Over 17.5 PTS","price":"-104","leoText":"Leo 19.9","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Victor Wembanyama","team":"SA","callText":"Over 2.5 AST","price":"-136","leoText":"Leo 3.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/pelicans-vs-spurs/"});
 };
 </script>
 </body>

@@ -325,7 +325,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Suns</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>8</b></div>
-        <div class="vl-num"><small>Line</small><b>9.5 (-109)</b></div>
+        <div class="vl-num"><small>Line</small><b>9.5 (-113)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-1.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="khamanmaluach|pts" style="margin-top:8px"></div>
@@ -853,7 +853,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910151","tip_utc":"2026-12-20T21:00:00.000Z","player":"Devin Booker","market":"pra","side":"under","line":37.5,"price":-122},{"game_id":"401910151","tip_utc":"2026-12-20T21:00:00.000Z","player":"Khaman Maluach","market":"pts","side":"under","line":9.5,"price":-109},{"game_id":"401910151","tip_utc":"2026-12-20T21:00:00.000Z","player":"Cedric Coward","market":"pra","side":"under","line":32.5,"price":-115}];
+  const leanCalls = [{"game_id":"401910151","tip_utc":"2026-12-20T21:00:00.000Z","player":"Devin Booker","market":"pra","side":"under","line":37.5,"price":-122},{"game_id":"401910151","tip_utc":"2026-12-20T21:00:00.000Z","player":"Khaman Maluach","market":"pts","side":"under","line":9.5,"price":-113},{"game_id":"401910151","tip_utc":"2026-12-20T21:00:00.000Z","player":"Cedric Coward","market":"pra","side":"under","line":32.5,"price":-115}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -893,7 +893,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"4:00 PM ET","venue":"FedExForum","state":"pre","clock":"","away":{"abbr":"PHX","name":"Phoenix Suns","nick":"Suns","score":null,"ml":"+160","leoPct":31,"logo":"/img/nba/PHX.png"},"home":{"abbr":"MEM","name":"Memphis Grizzlies","nick":"Grizzlies","score":null,"ml":"-191","leoPct":69,"logo":"/img/nba/MEM.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Grizzlies -6.5","sub":"Line MEM -5.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Grizzlies at 69%"},{"label":"Total","value":"220.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Cedric Coward","team":"MEM","callText":"Under 32.5 PRA","price":"-115","leoText":"Leo 30","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Devin Booker","team":"PHX","callText":"Under 37.5 PRA","price":"-122","leoText":"Leo 34.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Khaman Maluach","team":"PHX","callText":"Under 9.5 PTS","price":"-109","leoText":"Leo 8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/grizzlies-vs-suns/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"4:00 PM ET","venue":"FedExForum","state":"pre","clock":"","away":{"abbr":"PHX","name":"Phoenix Suns","nick":"Suns","score":null,"ml":"+160","leoPct":31,"logo":"/img/nba/PHX.png"},"home":{"abbr":"MEM","name":"Memphis Grizzlies","nick":"Grizzlies","score":null,"ml":"-191","leoPct":69,"logo":"/img/nba/MEM.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Grizzlies -6.5","sub":"Line MEM -5.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Grizzlies at 69%"},{"label":"Total","value":"220.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Cedric Coward","team":"MEM","callText":"Under 32.5 PRA","price":"-115","leoText":"Leo 30","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Devin Booker","team":"PHX","callText":"Under 37.5 PRA","price":"-122","leoText":"Leo 34.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Khaman Maluach","team":"PHX","callText":"Under 9.5 PTS","price":"-113","leoText":"Leo 8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/grizzlies-vs-suns/"});
 };
 </script>
 </body>
