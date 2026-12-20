@@ -183,6 +183,16 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 12px}
+.dn-a{display:flex;flex-direction:column;gap:1px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:8px 11px;text-decoration:none;color:var(--text);min-width:0}
+.dn-a:hover{border-color:#C9A84C;text-decoration:none}
+.dn-a.next{text-align:right}
+.dn-a.off{background:transparent;border-color:transparent}
+.dn-a small{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6816}
+.dn-a b{font-size:.9rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.dn-a span{font-size:.76rem;color:var(--text-dim)}
+.dn-mid{align-self:center;text-align:center;font-size:.74rem;color:var(--text-dim);line-height:1.4;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:5px 8px}
+@media(max-width:520px){.dn-a b{font-size:.82rem}.dn-mid{font-size:.68rem}}
 .story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
 .story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
 .story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
@@ -209,6 +219,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
   </section>
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Monday, November 23, 2026 &middot; 7:00 PM ET &middot; Xfinity Mobile Arena</p>
+  <nav class="day-nav" aria-label="Other games this night"><a class="dn-a prev" href="/nba/matchups/grizzlies-vs-hornets/"><small>&larr; Previous game</small><b>Grizzlies at Hornets</b><span>7:00 PM</span></a><span class="dn-mid">Game 2 of 10<br><a href="/nba/scoreboard/?d=1123">All games</a></span><a class="dn-a next" href="/nba/matchups/pacers-vs-thunder/"><small>Next game &rarr;</small><b>Thunder at Pacers</b><span>7:30 PM</span></a></nav>
   <h1>Portland Trail Blazers vs Philadelphia 76ers: Prediction and Odds</h1>
   <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Nov 23, 10:31 PM ET &middot; 13 min read</p>
   
@@ -425,7 +436,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="two"><div class="km-box">
       <div class="km-subt">Trail Blazers</div>
       <div class="su-out">
-          <div class="su-out-h"><b>Ja Morant</b> <span class="tag">OUT</span> <span class="dim">20.8 min, Hamstring Not Specified &middot; 12g without, 4g with</span></div>
+          <div class="su-out-h"><b>Ja Morant</b> <span class="tag">OUT</span> <span class="dim">20.8 min, Hamstring Not Specified &middot; 12g without, 4g with &middot; past averages, not Leo&rsquo;s projection</span></div>
           <div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Scoot Henderson</b></td>
           <td class="num">19 &rarr; <b>24.4</b></td>
@@ -453,7 +464,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div><div class="km-box">
       <div class="km-subt">76ers</div>
       <div class="su-out">
-          <div class="su-out-h"><b>Joel Embiid</b> <span class="tag">OUT</span> <span class="dim">30.6 min, Illness &middot; 3g without, 14g with</span></div>
+          <div class="su-out-h"><b>Joel Embiid</b> <span class="tag">OUT</span> <span class="dim">30.6 min, Illness &middot; 3g without, 14g with &middot; <b style="color:#a12a2a">small sample</b> &middot; past averages, not Leo&rsquo;s projection</span></div>
           <div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Jabari Walker</b></td>
           <td class="num">12.5 &rarr; <b>22</b></td>

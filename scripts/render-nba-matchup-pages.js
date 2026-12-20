@@ -357,9 +357,13 @@ function officialLeanBundle(g, b) {
   const ranked = frozen.slice().sort((a, b) => (isBest(b) - isBest(a)) || ((b.lean_score || 0) - (a.lean_score || 0)));
   const items = ranked.map(c => ({ best: isBest(c),
     player: c.player, team: c.team, teamNick: URLS.nick(c.team), market: c.market, marketLabel: LBL[c.market] || String(c.market).toUpperCase(),
-    side: c.side === "under" ? "Under" : "Over", leo: c.proj, line: c.line, gap: c.gap, odds: fmt(c.price), isStepUp: !!c.step_up,
+    side: c.side === "under" ? "Under" : "Over", leo: c.proj, line: c.line, gap: c.gap, odds: fmt(c.price), isStepUp: !!c.step_up && c.side === "over",
     result: c.result || null, actual: c.actual,
-    note: c.step_up ? `Step up role with key teammate out; Leo ${c.proj} vs ${c.line} line.` : `Leo projects ${c.proj} ${LBL[c.market] || ""} against a ${c.line} line.`
+    // Step up wording only fits an over. On an under it read as a contradiction (Lynold, Dec 20, Goga Bitadze).
+    note: (() => { const mn = c.minutes != null ? ` on about ${Math.round(c.minutes)} minutes` : "";
+      if (c.step_up && c.side === "over") return `A key teammate is out and Leo projects a bigger role: ${c.proj} ${LBL[c.market] || ""}${mn} against a ${c.line} line.`;
+      if (c.step_up) return `A key teammate is out, but Leo still projects ${c.proj} ${LBL[c.market] || ""}${mn}, under the ${c.line} line.`;
+      return `Leo projects ${c.proj} ${LBL[c.market] || ""}${mn} against a ${c.line} line.`; })()
   }));
   return { ...b, props: { hasLines: true, official: true, items } };
 }
@@ -720,14 +724,16 @@ function focusStepUpsSection(g, b) {
       const outHeaders = s.outs.map(o =>
         `<div class="su-out-h" style="margin-bottom:4px"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""}</span></div>`
       ).join("");
-      blocks = `<div class="su-out">${outHeaders}<div class="dim" style="font-size:.74rem;margin:6px 0">Combined step-up splits (${esc(s.combinedStepUps.basis)}):</div>${renderTbl(s.combinedStepUps.rows)}</div>`;
+      const nW = +(String(s.combinedStepUps.basis || "").match(/(\d+)g without/) || [])[1];
+      const small = Number.isFinite(nW) && nW < 5 ? ` <b style="color:#a12a2a">Small sample: ${nW} game${nW === 1 ? "" : "s"}.</b>` : "";
+      blocks = `<div class="su-out">${outHeaders}<div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (${esc(s.combinedStepUps.basis)}). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the leans.${small}</div>${renderTbl(s.combinedStepUps.rows)}</div>`;
     } else {
       blocks = s.outs.map(o => {
         const rows = o.stepUps.length
           ? renderTbl(o.stepUps)
           : `<p class="dim" style="margin:6px 0 0">${esc(o.note)}</p>`;
         return `<div class="su-out">
-          <div class="su-out-h"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""} &middot; ${o.gamesWithout}g without, ${o.gamesWith}g with</span></div>
+          <div class="su-out-h"><b>${esc(o.name)}</b> <span class="tag">OUT</span> <span class="dim">${o.mpg} min${o.detail ? `, ${esc(o.detail)}` : ""} &middot; ${o.gamesWithout}g without, ${o.gamesWith}g with${o.gamesWithout < 5 ? ` &middot; <b style="color:#a12a2a">small sample</b>` : ""} &middot; past averages, not Leo&rsquo;s projection</span></div>
           ${rows}
         </div>`;
       }).join("");
@@ -975,6 +981,30 @@ function sharedGameCardNba(g) {
     return `<div style="margin:14px 0">${GC.renderCard(GC.fromNbaGame(g, null, { extraCalls: props }), { showLink: false })}</div>`;
   } catch (e) { console.log("  shared card skipped on " + g.game_id + ": " + e.message); return ""; }
 }
+/* Previous / next game of the same night (Lynold, Dec 20: "i want to be able to go from game to game on
+   the scoreboard / match up pages for that day"). Dated pages link dated pages; evergreen pages link evergreen pages. */
+const _dayGames = new Map();
+function dayGames(date) {
+  if (!_dayGames.has(date)) {
+    let list = [];
+    try { list = (JSON.parse(fs.readFileSync(path.join(DIR, `picks-${date}.json`), "utf8")).games || [])
+      .filter(x => x.leo && x.away && x.home && !/^tbd$/i.test(x.away) && !/^tbd$/i.test(x.home))
+      .sort((a, b) => String(a.tip_utc || "").localeCompare(String(b.tip_utc || "")) || String(a.game_id).localeCompare(String(b.game_id))); } catch (e) {}
+    _dayGames.set(date, list);
+  }
+  return _dayGames.get(date);
+}
+function dayNavHtml(g, evergreen) {
+  const list = dayGames(g.date), i = list.findIndex(x => String(x.game_id) === String(g.game_id));
+  if (i < 0 || list.length < 2) return "";
+  const href = x => evergreen ? URLS.matchupUrl(x.away, x.home, x.away_name, x.home_name) : URLS.gamePath(x);
+  const lab = x => `${URLS.nick(x.away, x.away_name)} at ${URLS.nick(x.home, x.home_name)}`;
+  const t = x => x.tip_utc ? new Date(x.tip_utc).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) : "";
+  const prev = list[i - 1], next = list[i + 1];
+  const a = (x, dir) => x ? `<a class="dn-a ${dir}" href="${esc(href(x))}"><small>${dir === "prev" ? "&larr; Previous game" : "Next game &rarr;"}</small><b>${esc(lab(x))}</b><span>${esc(t(x))}</span></a>` : `<span class="dn-a ${dir} off"></span>`;
+  return `<nav class="day-nav" aria-label="Other games this night">${a(prev, "prev")}<span class="dn-mid">Game ${i + 1} of ${list.length}<br><a href="/nba/scoreboard/?d=${esc(String(g.date).slice(5, 7) + String(g.date).slice(8, 10))}">All games</a></span>${a(next, "next")}</nav>`;
+}
+
 function page(g, res, opts = {}) {
   const evergreen = !!opts.evergreen;
   const canonicalPath = opts.canonicalPath || URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
@@ -1185,6 +1215,16 @@ ${MV.CSS}
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 12px}
+.dn-a{display:flex;flex-direction:column;gap:1px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:8px 11px;text-decoration:none;color:var(--text);min-width:0}
+.dn-a:hover{border-color:#C9A84C;text-decoration:none}
+.dn-a.next{text-align:right}
+.dn-a.off{background:transparent;border-color:transparent}
+.dn-a small{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6816}
+.dn-a b{font-size:.9rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.dn-a span{font-size:.76rem;color:var(--text-dim)}
+.dn-mid{align-self:center;text-align:center;font-size:.74rem;color:var(--text-dim);line-height:1.4;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:5px 8px}
+@media(max-width:520px){.dn-a b{font-size:.82rem}.dn-mid{font-size:.68rem}}
 .story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
 .story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
 .story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
@@ -1199,6 +1239,7 @@ ${staticNav("nba")}
 <main class="mx">
   ${nbaFinalTopBanner(g, res)}
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; ${esc(longDate(g.date))} &middot; ${esc(tip(g.tip_utc))}${g.venue ? " &middot; " + esc(g.venue) : ""}${g.early ? " &middot; <b>Early read</b>" : ""}</p>
+  ${dayNavHtml(g, evergreen)}
   <h1>${esc(g.away_name)} vs ${esc(g.home_name)}: ${OCC ? esc(OCC) + " " : ""}Prediction and Odds</h1>
   ${SEO.byline(g.public_at || genAt, HOW)}
   ${(c => c && !g.public_at ? `<p class="moved">${esc(c.text)}</p>` : "")(RC.change(g, { nick: (a, n) => URLS.nick(a, n) }))}

@@ -183,6 +183,16 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 12px}
+.dn-a{display:flex;flex-direction:column;gap:1px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:8px 11px;text-decoration:none;color:var(--text);min-width:0}
+.dn-a:hover{border-color:#C9A84C;text-decoration:none}
+.dn-a.next{text-align:right}
+.dn-a.off{background:transparent;border-color:transparent}
+.dn-a small{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6816}
+.dn-a b{font-size:.9rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.dn-a span{font-size:.76rem;color:var(--text-dim)}
+.dn-mid{align-self:center;text-align:center;font-size:.74rem;color:var(--text-dim);line-height:1.4;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:5px 8px}
+@media(max-width:520px){.dn-a b{font-size:.82rem}.dn-mid{font-size:.68rem}}
 .story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
 .story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
 .story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
@@ -209,6 +219,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
   </section>
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Thursday, December 17, 2026 &middot; 9:00 PM ET &middot; Ball Arena</p>
+  <nav class="day-nav" aria-label="Other games this night"><a class="dn-a prev" href="/nba/matchups/76ers-vs-mavericks/"><small>&larr; Previous game</small><b>Mavericks at 76ers</b><span>7:00 PM</span></a><span class="dn-mid">Game 3 of 3<br><a href="/nba/scoreboard/?d=1217">All games</a></span><span class="dn-a next off"></span></nav>
   <h1>Atlanta Hawks vs Denver Nuggets: Prediction and Odds</h1>
   <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 17, 5:44 PM ET &middot; 14 min read</p>
   
@@ -322,7 +333,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>+2.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="nickeilalexanderwalker|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 30.8 vs 28.5 line.</p>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 30.8 PRA on about 34 minutes against a 28.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">REB</span>
@@ -336,10 +347,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-0.6</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="jamalmurray|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 3.9 REB against a 4.5 line.</p>
+      <p class="vl-note">Leo projects 3.9 REB on about 35 minutes against a 4.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-mkt">PTS</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
       <h3 class="vl-title">Luguentz Dort Under 11.5 PTS</h3>
@@ -350,10 +361,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-1.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="luguentzdort|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 9.8 vs 11.5 line.</p>
+      <p class="vl-note">A key teammate is out, but Leo still projects 9.8 PTS on about 27 minutes, under the 11.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PRA · STEP UP</span>
+        <span class="vl-mkt">PRA</span>
         <span class="vl-badge">OFFICIAL CALL · GRADED</span>
       </div>
       <h3 class="vl-title">Kingston Flemings Under 22.5 PRA</h3>
@@ -364,7 +375,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-2.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="kingstonflemings|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 20.2 vs 22.5 line.</p>
+      <p class="vl-note">A key teammate is out, but Leo still projects 20.2 PRA on about 29 minutes, under the 22.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA</span>
@@ -378,7 +389,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-5.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="nikolajokic|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 42.8 PRA against a 48.5 line.</p>
+      <p class="vl-note">Leo projects 42.8 PRA on about 35 minutes against a 48.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -427,7 +438,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players with an official NBA <b>Out</b> status appear in step-up splits (Questionable and Doubtful players are labeled separately and excluded). For each starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
       <div class="two"><div class="km-box">
       <div class="km-subt">Hawks</div>
-      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Jalen Johnson</b> <span class="tag">OUT</span> <span class="dim">31.6 min, Left Ankle Sprain</span></div><div class="su-out-h" style="margin-bottom:4px"><b>CJ McCollum</b> <span class="tag">OUT</span> <span class="dim">26.2 min, Left Calf Strain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">Combined step-up splits (14g without at least one · 11g with all):</div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Jalen Johnson</b> <span class="tag">OUT</span> <span class="dim">31.6 min, Left Ankle Sprain</span></div><div class="su-out-h" style="margin-bottom:4px"><b>CJ McCollum</b> <span class="tag">OUT</span> <span class="dim">26.2 min, Left Calf Strain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (14g without at least one · 11g with all). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the leans.</div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Zuby Ejiofor</b></td>
           <td class="num">8.6 &rarr; <b>16.9</b></td>
           <td class="num">2.8 &rarr; <b>6.1</b></td>
@@ -460,7 +471,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div><div class="km-box">
       <div class="km-subt">Nuggets</div>
       <div class="su-out">
-          <div class="su-out-h"><b>Aaron Gordon</b> <span class="tag">OUT</span> <span class="dim">27 min, Not Injury Related &middot; 1g without, 23g with</span></div>
+          <div class="su-out-h"><b>Aaron Gordon</b> <span class="tag">OUT</span> <span class="dim">27 min, Not Injury Related &middot; 1g without, 23g with &middot; <b style="color:#a12a2a">small sample</b> &middot; past averages, not Leo&rsquo;s projection</span></div>
           <div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Ryan Nembhard</b></td>
           <td class="num">10.5 &rarr; <b>35</b></td>

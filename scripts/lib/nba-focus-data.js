@@ -554,8 +554,10 @@ function getPropLeans(g, stepUps, limit) {
             odds: odds != null ? fmtAm(odds) : null,
             isStepUp,
             score,
-            note: isStepUp
-              ? `Step up role with key teammate out; Leo ${r1(m.proj)} vs ${r1(m.line)} line.`
+            note: isStepUp && side === "Over"
+              ? `A key teammate is out and Leo projects a bigger role: ${r1(m.proj)} against a ${r1(m.line)} line.`
+              : isStepUp
+              ? `A key teammate is out, but Leo still projects ${r1(m.proj)}, under the ${r1(m.line)} line.`
               : `Leo projects ${r1(m.proj)} ${meta.label} against a ${r1(m.line)} line (${m.l5_avg != null ? `last 5 avg ${r1(m.l5_avg)}` : `${p.games || 0} GP`}).`
           };
         }

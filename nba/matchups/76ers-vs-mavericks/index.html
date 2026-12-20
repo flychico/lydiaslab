@@ -183,6 +183,16 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 .tr-rec b{color:var(--text)}
 .tr-link{margin-top:auto;font-size:.8rem;font-weight:800;color:#8A6816;text-decoration:none}
 @media(max-width:620px){.top-su-form{max-width:none}.full-bd-in{padding:10px 10px 14px}}
+.day-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0 12px}
+.dn-a{display:flex;flex-direction:column;gap:1px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:8px 11px;text-decoration:none;color:var(--text);min-width:0}
+.dn-a:hover{border-color:#C9A84C;text-decoration:none}
+.dn-a.next{text-align:right}
+.dn-a.off{background:transparent;border-color:transparent}
+.dn-a small{font-size:.68rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6816}
+.dn-a b{font-size:.9rem;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.dn-a span{font-size:.76rem;color:var(--text-dim)}
+.dn-mid{align-self:center;text-align:center;font-size:.74rem;color:var(--text-dim);line-height:1.4;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:5px 8px}
+@media(max-width:520px){.dn-a b{font-size:.82rem}.dn-mid{font-size:.68rem}}
 .story{background:linear-gradient(160deg,#1A2535 0%,#141D2B 75%,#2a2a22 100%);color:#F5F0E8;border-radius:18px;padding:18px 16px 8px;margin:14px 0 16px;border-top:3px solid #C9A84C}
 .story-eye{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C}
 .story-h{margin:0 0 10px;font-family:"EB Garamond",Georgia,serif;font-size:1.35rem;line-height:1.2;color:#F5F0E8}
@@ -209,6 +219,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
   </section>
   <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> &middot; Thursday, December 17, 2026 &middot; 7:00 PM ET &middot; Xfinity Mobile Arena</p>
+  <nav class="day-nav" aria-label="Other games this night"><a class="dn-a prev" href="/nba/matchups/pacers-vs-trail-blazers/"><small>&larr; Previous game</small><b>Trail Blazers at Pacers</b><span>7:00 PM</span></a><span class="dn-mid">Game 2 of 3<br><a href="/nba/scoreboard/?d=1217">All games</a></span><a class="dn-a next" href="/nba/matchups/hawks-vs-nuggets/"><small>Next game &rarr;</small><b>Hawks at Nuggets</b><span>9:00 PM</span></a></nav>
   <h1>Dallas Mavericks vs Philadelphia 76ers: Prediction and Odds</h1>
   <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 0"><a href="/nba/how-leo-works/">Leo</a> &middot; Dec 17, 5:44 PM ET &middot; 14 min read</p>
   
@@ -311,7 +322,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">REB · STEP UP</span>
+        <span class="vl-mkt">REB</span>
         <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Caleb Martin Under 4.5 REB</h3>
@@ -322,10 +333,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-0.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="calebmartin|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 3.6 vs 4.5 line.</p>
+      <p class="vl-note">A key teammate is out, but Leo still projects 3.6 REB on about 24 minutes, under the 4.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">REB · STEP UP</span>
+        <span class="vl-mkt">REB</span>
         <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
       <h3 class="vl-title">Morez Johnson Jr. Under 6.5 REB</h3>
@@ -336,7 +347,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-1.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="morezjohnson|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Step up role with key teammate out; Leo 4.8 vs 6.5 line.</p>
+      <p class="vl-note">A key teammate is out, but Leo still projects 4.8 REB on about 21 minutes, under the 6.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST</span>
@@ -350,7 +361,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-0.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="najimarshall|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 2.6 AST against a 3.5 line.</p>
+      <p class="vl-note">Leo projects 2.6 AST on about 23 minutes against a 3.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST</span>
@@ -364,7 +375,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>+0.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="vjedgecombe|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 4.4 AST against a 3.5 line.</p>
+      <p class="vl-note">Leo projects 4.4 AST on about 34 minutes against a 3.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA</span>
@@ -378,7 +389,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num gap"><small>Gap</small><b>-1.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="cooperflagg|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 41.6 PRA against a 43.5 line.</p>
+      <p class="vl-note">Leo projects 41.6 PRA on about 37 minutes against a 43.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -427,7 +438,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players with an official NBA <b>Out</b> status appear in step-up splits (Questionable and Doubtful players are labeled separately and excluded). For each starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
       <div class="two"><div class="km-box">
       <div class="km-subt">Mavericks</div>
-      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Kyrie Irving</b> <span class="tag">OUT</span> <span class="dim">31.3 min, Left Knee Injury Management</span></div><div class="su-out-h" style="margin-bottom:4px"><b>P.J. Washington</b> <span class="tag">OUT</span> <span class="dim">28.5 min, Left Fourth Finger Sprain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">Combined step-up splits (8g without at least one · 17g with all):</div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
+      <div class="su-out"><div class="su-out-h" style="margin-bottom:4px"><b>Kyrie Irving</b> <span class="tag">OUT</span> <span class="dim">31.3 min, Left Knee Injury Management</span></div><div class="su-out-h" style="margin-bottom:4px"><b>P.J. Washington</b> <span class="tag">OUT</span> <span class="dim">28.5 min, Left Fourth Finger Sprain</span></div><div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (8g without at least one · 17g with all). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the leans.</div><div class="su-scroll"><table class="su-tbl"><thead><tr><th>Teammate</th><th class="num">MIN</th><th class="num">PTS</th><th class="num">FGA</th><th class="num">USG</th><th class="num">GP</th></tr></thead><tbody><tr>
           <td><b>Walter Clayton Jr.</b></td>
           <td class="num">15.1 &rarr; <b>19.5</b></td>
           <td class="num">5.1 &rarr; <b>11.4</b></td>
