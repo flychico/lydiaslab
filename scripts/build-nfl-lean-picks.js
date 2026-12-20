@@ -101,7 +101,7 @@ function evaluate(c) {
 }
 
 function gradeLean(p, date) {
-  const g = GRADED.find(x => x.date === date && x.market === p.market && x.game_id === p.game_id && norm(x.player) === norm(p.player) && !x.excluded);
+  const g = GRADED.find(x => x.date === date && x.market === p.market && x.game_id === p.game_id && norm(x.player) === norm(p.player) && !(x.excluded && x.excluded !== "0" && x.excluded !== "false"));
   if (!g || g.actual === "") {
     const gameGraded = GRADED.some(x => x.date === date && x.game_id === p.game_id);
     return gameGraded ? { ...p, actual: null, result: "void", units: 0 } : { ...p, actual: null, result: null, units: null };

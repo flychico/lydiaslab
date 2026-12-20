@@ -286,6 +286,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Official calls:</b> From December 16, the 5 player props where Leo&rsquo;s projection differs most from the line are Official Calls. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA prop record.</p>
+      <div class="vl-prev" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#F7F3EA;border:1px solid #DFD4BC;border-left:3px solid #C9A84C;border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:.82rem;color:#1A2535">
+    <div><span style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A6816;font-size:.72rem;margin-right:6px">Last night (Dec 19)</span><b>14-6</b> (+4.80u) &middot; Best Leans 7-3 (+2.12u)</div>
+    <div style="color:#4A5568">Since Dec 16: <b>92-63</b> (+6.55u) &middot; Best Leans <b>49-17</b> (+19.06u) &middot; <a href="/nba/tools/player-props/" style="color:#8A6816;font-weight:700;text-decoration:none">Full board &rarr;</a></div>
+  </div>
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
@@ -338,7 +342,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Pelicans</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>6</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-144)</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-145)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="herbertjones|pts" style="margin-top:8px"></div>
@@ -828,7 +832,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Julian Champagnie","market":"reb","side":"under","line":5.5,"price":111},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Devin Vassell","market":"reb","side":"under","line":4.5,"price":-158},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Victor Wembanyama","market":"ast","side":"over","line":2.5,"price":-132},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Herbert Jones","market":"pts","side":"over","line":4.5,"price":-144},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Zion Williamson","market":"pts","side":"over","line":20.5,"price":-109}];
+  const leanCalls = [{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Julian Champagnie","market":"reb","side":"under","line":5.5,"price":111},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Devin Vassell","market":"reb","side":"under","line":4.5,"price":-158},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Victor Wembanyama","market":"ast","side":"over","line":2.5,"price":-132},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Herbert Jones","market":"pts","side":"over","line":4.5,"price":-145},{"game_id":"401910155","tip_utc":"2026-12-21T00:00:00.000Z","player":"Zion Williamson","market":"pts","side":"over","line":20.5,"price":-109}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -868,7 +872,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"7:00 PM ET","venue":"Smoothie King Center","state":"pre","clock":"","away":{"abbr":"SA","name":"San Antonio Spurs","nick":"Spurs","score":null,"ml":"-422","leoPct":76,"logo":"/img/nba/SA.png"},"home":{"abbr":"NO","name":"New Orleans Pelicans","nick":"Pelicans","score":null,"ml":"+330","leoPct":24,"logo":"/img/nba/NO.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Spurs -10","sub":"Line NO +10.5"},{"label":"Leo Pick","value":"Early read","sub":"Picks after the 5pm ET report"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Devin Vassell","team":"SA","callText":"Under 4.5 REB","price":"-158","leoText":"Leo 3.7","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Herbert Jones","team":"NO","callText":"Over 4.5 PTS","price":"-144","leoText":"Leo 6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Julian Champagnie","team":"SA","callText":"Under 5.5 REB","price":"+111","leoText":"Leo 5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Victor Wembanyama","team":"SA","callText":"Over 2.5 AST","price":"-132","leoText":"Leo 3.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Zion Williamson","team":"NO","callText":"Over 20.5 PTS","price":"-109","leoText":"Leo 22.3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/pelicans-vs-spurs/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-20","time":"7:00 PM ET","venue":"Smoothie King Center","state":"pre","clock":"","away":{"abbr":"SA","name":"San Antonio Spurs","nick":"Spurs","score":null,"ml":"-422","leoPct":76,"logo":"/img/nba/SA.png"},"home":{"abbr":"NO","name":"New Orleans Pelicans","nick":"Pelicans","score":null,"ml":"+330","leoPct":24,"logo":"/img/nba/NO.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Spurs -10","sub":"Line NO +10.5"},{"label":"Leo Pick","value":"Early read","sub":"Picks after the 5pm ET report"},{"label":"Total","value":"225.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Devin Vassell","team":"SA","callText":"Under 4.5 REB","price":"-158","leoText":"Leo 3.7","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Herbert Jones","team":"NO","callText":"Over 4.5 PTS","price":"-145","leoText":"Leo 6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Julian Champagnie","team":"SA","callText":"Under 5.5 REB","price":"+111","leoText":"Leo 5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Victor Wembanyama","team":"SA","callText":"Over 2.5 AST","price":"-132","leoText":"Leo 3.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Zion Williamson","team":"NO","callText":"Over 20.5 PTS","price":"-109","leoText":"Leo 22.3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/pelicans-vs-spurs/"});
 };
 </script>
 </body>

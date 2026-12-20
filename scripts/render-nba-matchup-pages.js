@@ -585,6 +585,31 @@ function nbaReasons(g, fav, P) {
   return out.filter(Boolean).slice(0, 4);
 }
 
+const NBA_PROP_REC = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/nba/prop-picks/record.json"), "utf8")); } catch (e) { return null; } })();
+const isBestNbaLean = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+function yesterdayLeansStrip(gameDate) {
+  const rec = NBA_PROP_REC;
+  if (!rec || !Array.isArray(rec.days) || !rec.days.length) return "";
+  const prev = rec.days.filter(d => d.date && d.date < gameDate && (d.won + d.lost) > 0).sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (!prev) return "";
+  const fmtU = u => `${u >= 0 ? "+" : ""}${Number(u || 0).toFixed(2)}u`;
+  const shortDt = new Date(prev.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const prevBest = (prev.calls || []).filter(c => isBestNbaLean(c) && (c.result === "W" || c.result === "L"));
+  const pbW = prevBest.filter(c => c.result === "W").length;
+  const pbL = prevBest.filter(c => c.result === "L").length;
+  const pbU = prevBest.reduce((s, c) => s + (Number(c.units) || 0), 0);
+  const allBest = rec.days.flatMap(d => d.calls || []).filter(c => isBestNbaLean(c) && (c.result === "W" || c.result === "L"));
+  const abW = allBest.filter(c => c.result === "W").length;
+  const abL = allBest.filter(c => c.result === "L").length;
+  const abU = allBest.reduce((s, c) => s + (Number(c.units) || 0), 0);
+  const prevBestTxt = (pbW + pbL) > 0 ? ` &middot; Best Leans ${pbW}-${pbL} (${fmtU(pbU)})` : "";
+  const sinceTxt = rec.graded ? `Since Dec 16: <b>${rec.won}-${rec.lost}</b> (${fmtU(rec.units)})${(abW + abL) > 0 ? ` &middot; Best Leans <b>${abW}-${abL}</b> (${fmtU(abU)})` : ""}` : "";
+  return `<div class="vl-prev" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#F7F3EA;border:1px solid #DFD4BC;border-left:3px solid #C9A84C;border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:.82rem;color:#1A2535">
+    <div><span style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A6816;font-size:.72rem;margin-right:6px">Last night (${esc(shortDt)})</span><b>${prev.won}-${prev.lost}</b> (${fmtU(prev.units)})${prevBestTxt}</div>
+    <div style="color:#4A5568">${sinceTxt} &middot; <a href="/nba/tools/player-props/" style="color:#8A6816;font-weight:700;text-decoration:none">Full board &rarr;</a></div>
+  </div>`;
+}
+
 function focusPropLeansSection(g, b) {
   const pr = b && b.props;
   if (!pr || !pr.items || !pr.items.length) return "";
@@ -628,6 +653,7 @@ function focusPropLeansSection(g, b) {
     </div>
     <div class="vl-body">
       ${OFF ? `<p class="vl-disc"><b>Official calls:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are Official Calls. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA prop record.</p>` : `<p class="vl-disc"><b>Not official calls:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>`}
+      ${OFF ? yesterdayLeansStrip(g.date) : ""}
       ${hasTrackable ? `<div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>` : ""}
       <div class="vl-grid">${cards}</div>
     </div>
@@ -866,7 +892,7 @@ function nbaStorySection(g) {
   if (!sp || !Array.isArray(sp.sections) || !sp.sections.length) return "";
   const secs = sp.sections.map(x => `<div class="story-sec"><h3>${esc(x.heading)}</h3><p>${esc(x.body)}</p></div>`).join("");
   return `<section class="story" id="storyline" aria-label="Game storyline">
-    <p class="story-eye">${esc(sp.eyebrow || "Sunday spotlight")}</p>
+    <p class="story-eye">${esc(sp.eyebrow || "Game spotlight")}</p>
     <h2 class="story-h">${esc(sp.headline || "")}</h2>
     ${secs}
   </section>`;

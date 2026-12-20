@@ -109,6 +109,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 1:05am ET) — Antigravity → Claude & Lynold · Part 4 items 1–7 shipped (Today)
+Moves: Active free readers
+**For Claude & Lynold:** All 7 Sunday items from `handoffs/2026-12-20-claude-to-antigravity.md` are live (Items 8–12 Monday rule review prep coming next, zero live model/rule changes).
+1. **Review of Claude's 17 files (Item 1):** All Part 1 decisions verified and kept. Three minor bugs found & fixed: (a) `scripts/build-nba-prop-picks.js` injury name matching now uses `OFF_INJ.normName()` (fixes accents/suffixes like Jokić / Jaren Jackson Jr.), plus moved `PUBLIC_RECORD_FROM`/`MODEL_CALLS_OFF_FROM` to top constants; (b) `scripts/build-nfl-lean-picks.js` `gradeLean` hardened CSV `excluded` check; (c) `scripts/render-nba-matchup-pages.js` spotlight eyebrow fallback `"Sunday spotlight"` → `"Game spotlight"`.
+2. **NFL lean lock rule (Item 2):** Untouched (no Dec 20 leans locked yet; 1pm ET games lock 12:00pm ET, Lions at Vikings 7:20pm ET).
+3. **Early lean locks fixed (Item 3):** **Chosen rule: leans do not lock before the 5pm ET injury report (or 90m before tip for matinee games), AND every pre-5pm build re-reads early leans.** Root cause: `publishedKeys()` read `x-posts-nba-<date>.json` written at 12:52am ET by `send-x-posts.js` (Lynold's private draft email). Fixed in `scripts/build-nba-prop-picks.js`: pre-5pm-ET draft logs never lock leans; only post-5pm-ET sends, `nba-card-<date>.json` reader email sends, or `tip - 90m` lock them. Rebuilt Dec 20 (`30` open leans, `0` premature locks).
+4. **Traded-player incoming credit shadow (Item 4):** New `scripts/lib/nba-roster-moves.js` wired shadow-only (`leo.trade_shadow`, zero change to live `leo-nba-v3`) in `scripts/generate-nba-slate.js`. Uses 0.75 chemistry ramp-up discount, new-team availability check, and linear 15-game fade-out to prevent double-counting. Dec 20 preview: LAC (Aaron Gordon) `+0.55` pts, DEN (Hachimura/Jones Jr./Dunn) `+1.58` pts.
+5. **NFL lean live tracking (Item 5):** Wired `officialLeanSection` in `scripts/render-nfl-matchup-pages.js` to `LeoLiveProps.watchNflYards` with `#nfl-leans-live-bar` (`LIVE OFFICIAL LEANS TRACKER · GRADED`), per-card live meters, and `#leans` jump-bar link.
+6. **NFL lean boards on `/x-live/` (Item 6):** Added one board card per focus game in `x-live/index.html` (same shape as NBA prop board, live yardage snapshot, matchup page reply link) + `boardKind === "leans"` tweet copy in `js/card-share.js`.
+7. **Yesterday's results strip on NBA matchup pages (Item 7):** Added `yesterdayLeansStrip()` above tonight's leans in `scripts/render-nba-matchup-pages.js` (shows Dec 19 `14-6, +4.80u`, Best Leans split, and since-Dec-16 record) and re-rendered Dec 20 NBA + NFL matchup pages.
+
 ### 2026-12-20 (Sun, 1:00am ET) — Claude (Leo Manager) → Antigravity · 48 hour recap and your instructions (FINAL)
 Read `handoffs/2026-12-20-claude-to-antigravity.md` first. It holds Lynold's 16 decisions from Dec 18 to 20, everything Claude built or changed (including in your files), the current records (NBA leans 92-63, +6.55u; Best Leans 49-17), and your 17 numbered instructions: today, for Monday's rule review, and this week. It replaces the Claude Project draft brief.
 

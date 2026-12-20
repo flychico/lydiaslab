@@ -481,6 +481,7 @@ table.bx tr:last-child td{border-bottom:0}
   <div class="jump" role="navigation" aria-label="Jump to section" style="display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 8px;margin:14px 0 4px;scrollbar-width:none"><a href="#pick" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Pick</a><a href="#vs-line" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Leo vs Line</a><a href="#key-matchup" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Key Matchup &amp; Form</a><a href="#game-trends" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Trends</a><a href="#why" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Why Leo Picked</a><a href="#h2h" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Head to Head</a><a href="#touchdowns" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Anytime TDs</a><a href="#read" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Models</a><a href="#props" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Player Props</a><a href="#injuries" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Injuries</a><a href="#ratings" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Ratings</a><a href="#efficiency" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Efficiency</a><a href="#turnovers" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Turnovers</a><a href="#stats" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">Stats</a><a href="#archive" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">History</a><a href="#faq" style="flex:none;white-space:nowrap;font-size:.82rem;font-weight:700;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg-card);color:var(--text);text-decoration:none">FAQ</a></div>
 <style>[id]{scroll-margin-top:72px}.jump::-webkit-scrollbar{display:none}</style>
   
+  
   <section class="vl-card" id="vs-line">
     <div class="vl-hdr">
       <div>
@@ -1307,10 +1308,11 @@ table.bx tr:last-child td{border-bottom:0}
 (function(){
   const tdCalls = [];
   const recCalls = [];
+  const leanCalls = [];
   const jfCalls = [];
   const vlYardLeans = [];
   const vlTdLeans = [{"type":"td","date":"2026-12-27","game_id":"2026_16_TEN_LV","team":"TEN","player":"Tony Pollard"}];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1329,6 +1331,17 @@ table.bx tr:last-child td{border-bottom:0}
       recCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-rec-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (leanCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-leans-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, label: "LIVE OFFICIAL LEANS TRACKER · GRADED" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

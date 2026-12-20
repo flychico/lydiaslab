@@ -362,11 +362,12 @@ renderNav("/"); renderFooter();
     const primeRecapOk = isPrimeRecapWindow(etNow);
 
     // Load season records + referee hubs + focus cards + trend spotlights + trend calls in parallel
-    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib, trendCallsRec] = await Promise.all([
+    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflLeanRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib, trendCallsRec] = await Promise.all([
       getJson("/data/nba/prop-picks/record.json"),
       getJson("/data/nba/juice-fade/record.json"),
       getJson("/data/nfl/td-picks/record.json"),
       getJson("/data/nfl/rec-picks/record.json"),
+      getJson("/data/nfl/lean-picks/record.json"),
       getJson("/data/nfl/juice-fade/record.json"),
       getJson("/data/nfl/referees.json"),
       getJson("/data/nba/referees.json"),
@@ -390,15 +391,16 @@ renderNav("/"); renderFooter();
         return { date: dt, picks, props, jf, sb };
       })),
       Promise.all(nflDates.map(async dt => {
-        const [picks, matchups, td, rec, jf, sb] = await Promise.all([
+        const [picks, matchups, td, rec, leans, jf, sb] = await Promise.all([
           getJson("/data/nfl/picks-" + dt + ".json"),
           getJson("/data/nfl/matchups/" + dt + ".json"),
           getJson("/data/nfl/td-picks/" + dt + ".json"),
           getJson("/data/nfl/rec-picks/" + dt + ".json"),
+          getJson("/data/nfl/lean-picks/" + dt + ".json"),
           getJson("/data/nfl/juice-fade/" + dt + ".json"),
           dt <= today ? fetchEspnBoard(NFL_SB, dt, NFL_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
         ]);
-        return { date: dt, picks, matchups, td, rec, jf, sb };
+        return { date: dt, picks, matchups, td, rec, leans, jf, sb };
       }))
     ]);
 
@@ -615,10 +617,12 @@ renderNav("/"); renderFooter();
       matchupList.forEach(m => { matchupById[m.game_id] = m; });
       const tdCalls = ((day.td && day.td.picks && day.td.picks.official) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
       const recCalls = ((day.rec && day.rec.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
+      const leanCalls = ((day.leans && day.leans.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
       const jfCalls = ((day.jf && day.jf.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
 
       const tdLive = tdCalls.length ? await watchOnce(LeoLiveProps.watchNflTds, tdCalls) : { byKey: {}, summary: null };
       const recLive = recCalls.length ? await watchOnce(LeoLiveProps.watchNflRec, recCalls) : { byKey: {}, summary: null };
+      const leanLive = leanCalls.length ? await watchOnce(LeoLiveProps.watchNflYards, leanCalls) : { byKey: {}, summary: null };
 
       // 2A. NFL Official TD Calls Board
       if (tdCalls.length) {
@@ -710,6 +714,86 @@ renderNav("/"); renderFooter();
             payload,
             replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nfl/receiving-yards/", date: dt }),
             reply: makeReply("Full NFL WR receiving yards projections and live tracker:", "/nfl/receiving-yards/", dt)
+          });
+        }
+      }
+
+      // 2B-2. NFL Official Leans Boards (one card per focus game, same shape as NBA prop board)
+      if (leanCalls.length) {
+        const byGameLeans = {};
+        leanCalls.forEach(c => {
+          const gid = String(c.game_id || c.matchup || "");
+          if (!gid) return;
+          if (!byGameLeans[gid]) byGameLeans[gid] = [];
+          byGameLeans[gid].push(c);
+        });
+        const recShort = nflLeanRec && nflLeanRec.graded ? (nflLeanRec.won + "-" + nflLeanRec.lost + ", " + fmtU(nflLeanRec.units)) : "";
+        const recLine = nflLeanRec && nflLeanRec.graded
+          ? ("Season record: " + nflLeanRec.won + "-" + nflLeanRec.lost + " (" + fmtU(nflLeanRec.units) + ")")
+          : "Graded flat 1u · line final 1 hr before kickoff";
+        for (const [gid, gList] of Object.entries(byGameLeans)) {
+          const gCalls = gList.slice().sort((a, b) => (a.rank || 99) - (b.rank || 99));
+          const m = matchupById[gid] || {};
+          const parts = String(gCalls[0].matchup || "").split(/\s*@\s*/);
+          const aCode = m.away || parts[0] || "", hCode = m.home || parts[1] || "";
+          const aNick = nickOnly(NFL_NAMES[aCode] || aCode, aCode);
+          const hNick = nickOnly(NFL_NAMES[hCode] || hCode, hCode);
+          const matchupTitle = (aNick && hNick) ? (aNick + " at " + hNick) : (gCalls[0].matchup || "Focus Game");
+          const boardUrl = m.url || "/nfl/previews/";
+          // Per-game live summary from leanLive.byKey
+          let won = 0, lost = 0, push = 0, active = 0, pre = 0, units = 0;
+          gCalls.forEach(c => {
+            const lv = leanLive.byKey[LeoLiveProps.nflKey(c)] || null;
+            const st = lv ? lv.status : (c.result === "W" ? "won" : c.result === "L" ? "lost" : c.result === "P" ? "push" : "pre");
+            if (st === "won") { won++; units += c.units != null ? Number(c.units) : 0.91; }
+            else if (st === "lost") { lost++; units -= 1; }
+            else if (st === "push") { push++; }
+            else if (lv && lv.gameState === "in") { active++; }
+            else { pre++; }
+          });
+          const settled = won + lost + push;
+          const anyLive = active > 0;
+          const allDone = !anyLive && settled > 0 && pre === 0;
+          if (!(anyLive || (allDone && dt >= yesterday) || (!allDone && dt >= today))) continue;
+          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
+          const sum = { won, lost, push, active, pre, anyLive, units: Math.round(units * 100) / 100 };
+          const cards = gCalls.map((c, idx) => {
+            const lv = leanLive.byKey[LeoLiveProps.nflKey(c)] || null;
+            const isPass = c.market === "QB_PASS_YARDS";
+            const mkBadge = isPass ? "PASS YDS" : "REC YDS";
+            const mkUnit = isPass ? "Pass Yds" : "Rec Yds";
+            const tNick = nickOnly(NFL_NAMES[c.team] || c.team, c.team);
+            return {
+              kind: "rec", player: c.player, team: c.team, logo: nflLogo(c.team), marketBadge: mkBadge,
+              callText: sideLab(c.side) + " " + c.line + " " + mkUnit, price: fmtAm(c.price),
+              subText: tNick + " · Leo " + Number(c.projection != null ? c.projection : (c.proj || 0)).toFixed(1) + " yds",
+              status: lv ? lv.status : "pre",
+              label: lv && lv.gameState !== "pre" ? lv.label : "",
+              badgeLabel: lv && lv.gameState !== "pre" ? lv.label : ("#" + (c.rank || (idx + 1)) + " LEAN"),
+              statShort: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " yds") : "",
+              meterStat: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " yds") : "Upcoming",
+              meterRight: lv && lv.gameState !== "pre" ? ((lv.clock || "") + (lv.clock ? " · " : "") + (String(c.side).toLowerCase() === "under" ? "Stay < " + c.line : "Need > " + c.line)) : "",
+              clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
+            };
+          });
+          const payload = {
+            sport: "nfl", boardKind: "leans", date: dt, whenLabel: whenLbl, matchupTitle,
+            eyebrow: "LEO'S OFFICIAL NFL LEANS · " + matchupTitle.toUpperCase(),
+            headline: matchupTitle + " (" + gCalls.length + " Lean" + (gCalls.length === 1 ? "" : "s") + ")",
+            recordShort: recShort, recordLine: recLine, summary: sum, calls: cards, boardUrl
+          };
+          const sig = anyLive ? (won + "-" + lost + "-" + active + "live") : allDone ? ("final-" + won + "-" + lost) : "pre";
+          items.push({
+            id: "nfl-leans-" + dt + "-" + gid, dedupKey: "nfl|" + dt + "|leans|" + gid + "|" + sig,
+            lane, priority: anyLive ? 98 : allDone ? 81 : 78,
+            sport: "nfl", date: dt, kind: "board",
+            badgeText: anyLive ? "LIVE NFL LEANS" : allDone ? "FINAL NFL LEANS" : "NFL OFFICIAL LEANS",
+            title: "NFL Leans: " + matchupTitle + " (" + dtShort + ")",
+            meta: anyLive ? (won + "-" + lost + " · " + active + " live") : allDone ? ("Final " + won + "-" + lost) : (gCalls.length + " official leans"),
+            filename: "leo-nfl-leans-" + dt + "-" + gid + ".png",
+            payload,
+            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: boardUrl, date: dt }),
+            reply: makeReply("Full " + matchupTitle + " breakdown and live lean tracker:", boardUrl, dt)
           });
         }
       }

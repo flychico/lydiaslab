@@ -1305,10 +1305,11 @@ table.bx tr:last-child td{border-bottom:0}
 (function(){
   const tdCalls = [{"game_id":"2026_15_CIN_CAR","player":"Chuba Hubbard","team":"CAR","position":"RB","chance":0.702,"price":null,"book_chance":null,"td_stats":{"games":13,"tds":17,"td_games":9,"last5":[{"wk":14,"opp":"NO","td":3},{"wk":13,"opp":"MIN","td":0},{"wk":12,"opp":"TB","td":3},{"wk":11,"opp":"BAL","td":2},{"wk":10,"opp":"NO","td":2}],"car_pg":19.6,"tgt_pg":3.8,"rz_pg":4.9,"i10_pg":3,"i5_pg":2.1,"prior_games":15,"prior_tds":4,"opp_allowed_pg":0.62},"edge":null,"score":0.702,"frozen":false,"date":"2026-12-20"}];
   const recCalls = [];
+  const leanCalls = [];
   const jfCalls = [];
   const vlYardLeans = [];
   const vlTdLeans = [{"type":"td","date":"2026-12-20","game_id":"2026_15_CIN_CAR","team":"CAR","player":"Chuba Hubbard"}];
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -1327,6 +1328,17 @@ table.bx tr:last-child td{border-bottom:0}
       recCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-rec-live="' + k.replace(/"/g, '\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (leanCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-leans-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, label: "LIVE OFFICIAL LEANS TRACKER · GRADED" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

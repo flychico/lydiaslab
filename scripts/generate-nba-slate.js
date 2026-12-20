@@ -56,7 +56,8 @@ const SW = require("./lib/nba-swing");   // day-to-day swing check (HO-0097, NBA
 const PUBLIC = require("./lib/nba-public-read");   // the published read is the graded one (Lynold, 2026-11-24)
 const ENS = require("./lib/nba-ensemble");   // Elo model, Efficiency model and the ensemble (Lynold, 2026-11-28)
 const LOCK = require("./lib/nba-pick-lock");   // one price per Leo Pick, locked at the first read that makes it (DEC-20261116-30)   // game page addresses (SEO-09, DEC-20261107-30)
-const GC = require("./lib/game-card");         // shared cover_prob, over_prob, under_prob, market_p_home, reliability
+const GC = require("./lib/game-card");
+const RM_SHADOW = require("./lib/nba-roster-moves");         // shared cover_prob, over_prob, under_prob, market_p_home, reliability
 
 /* New history columns are added once at the end of the header; old rows keep every value and get blanks. */
 function upgradeHistory() {
@@ -360,6 +361,19 @@ function readHistory() {
       f.blowW_d = ch.blowW - ca.blowW;
     }
     const { margin, p_home } = M.predict(model, f);
+    // Shadow-only (Monday rule review, Item 4): credit incoming traded players to their new team without touching live margin/p_home.
+    let tradeShadow = null;
+    if (MOVES.length) {
+      try {
+        const newTeamSit = side => p => {
+          const st = inj.byId.get(p.id) || inj.byName.get(String(p.name || "").toLowerCase() + "|" + p.team);
+          return st ? M.statusWeight(st.status, { b2b: !!rest[side].b2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
+        };
+        const hc = RM_SHADOW.incomingCredit(g.home, DATE, MOVES, { regs, impacts, seasonPlayers, newTeamSitWeight: newTeamSit("home") });
+        const ac = RM_SHADOW.incomingCredit(g.away, DATE, MOVES, { regs, impacts, seasonPlayers, newTeamSitWeight: newTeamSit("away") });
+        tradeShadow = RM_SHADOW.shadowPredict(model, f, { margin, p_home }, hc, ac);
+      } catch (e) { /* shadow only */ }
+    }
     const openMk = openMarketByGame.get(String(g.game_id)) || null;
     if (g.market && openMk) g.market.open_market = openMk;
     const mk = g.market && g.market.home_spread != null ? g.market : null;
@@ -448,6 +462,7 @@ function readHistory() {
         rest: { home: rest.home.rest, away: rest.away.rest }, back_to_back: { home: rest.home.b2b, away: rest.away.b2b },
         missing: { home: named("home"), away: named("away") }, lost: { home: r1(miss.home.lost), away: r1(miss.away.lost) },
         edge_pts: r1(edge), lean, parts, ...(models ? { models } : {}),
+        ...(tradeShadow ? { trade_shadow: tradeShadow } : {}),
         projected
       }
     };

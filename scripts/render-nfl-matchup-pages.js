@@ -1227,6 +1227,7 @@ function officialLeanSection(m){
       :c.result==="L"?`<span class="vl-badge" style="background:#7f1d1d;color:#fff">LOST &middot; ${esc(c.actual)}</span>`
       :c.result==="P"?`<span class="vl-badge">PUSH</span>`:c.result==="void"?`<span class="vl-badge">VOID (DID NOT PLAY)</span>`
       :`<span class="vl-badge" style="background:#b8860b;color:#111">#${esc(c.rank)} LEAN &middot; GRADED</span>`;
+    const liveKey=`${c.game_id||m.game_id||m.date||""}|${normTdName(c.player)}`;
     return `
     <article class="vl-item">
       <div class="vl-top"><span class="vl-mkt">${esc((MK[c.market]||c.market).toUpperCase())}</span>${res}</div>
@@ -1237,6 +1238,7 @@ function officialLeanSection(m){
         <div class="vl-num"><small>Line</small><b>${esc(c.line)}</b></div>
         <div class="vl-num gap"><small>Gap</small><b>${c.gap>0?"+":""}${esc(c.gap)}</b></div>
       </div>
+      <div data-nfl-lean-live="${esc(liveKey)}"></div>
     </article>`;
   }).join("");
   const rec=leanRecord();
@@ -1252,6 +1254,7 @@ function officialLeanSection(m){
     </div>
     <div class="vl-body">
       <p class="vl-disc">Ranked by how far Leo's projection sits from the line. Each lean is graded the next morning at the line and price shown, wins and misses. ${esc(recTxt)}</p>
+      <div id="nfl-leans-live-bar"></div>
       <div class="vl-grid">${cards}</div>
     </div>
   </section>`;
@@ -2363,7 +2366,7 @@ ${staticNav("nfl")}
     <div class="box"><span class="lbl">Spread</span><span class="val">${esc(spread)}</span></div>
     <div class="box"><span class="lbl">Total</span><span class="val">${v(m.total_line)}</span></div>
   </section>
-  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null,SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],(GAME_TRENDS&&GAME_TRENDS[m.game_id]&&GAME_TRENDS[m.game_id].length)?["game-trends","Trends"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
+  ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,officialLeansForGame(m).length?["leans","Official Leans"]:(m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null),SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],(GAME_TRENDS&&GAME_TRENDS[m.game_id]&&GAME_TRENDS[m.game_id].length)?["game-trends","Trends"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${officialLeanSection(m)}
   ${officialLeansForGame(m).length?"":vsLineSection(m)}
   ${spotlightSection(m)}
@@ -2432,10 +2435,11 @@ ${staticFooter()}<script src="/js/app.js"></script>
 (function(){
   const tdCalls = ${JSON.stringify(officialTdCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const recCalls = ${JSON.stringify(officialRecCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
+  const leanCalls = ${JSON.stringify(officialLeansForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const jfCalls = ${JSON.stringify(officialJuiceFadeForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const vlYardLeans = ${JSON.stringify((m._vlLive && m._vlLive.yards) || []).replace(/</g, "\\u003c")};
   const vlTdLeans = ${JSON.stringify((m._vlLive && m._vlLive.td) || []).replace(/</g, "\\u003c")};
-  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
+  if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-game-live-bar");
@@ -2454,6 +2458,17 @@ ${staticFooter()}<script src="/js/app.js"></script>
       recCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-rec-live="' + k.replace(/"/g, '\\"') + '"]');
+        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
+      });
+    });
+  }
+  if (leanCalls.length && LeoLiveProps.watchNflYards) {
+    LeoLiveProps.watchNflYards(leanCalls, ({ byKey, summary }) => {
+      const bar = document.getElementById("nfl-leans-live-bar");
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, label: "LIVE OFFICIAL LEANS TRACKER · GRADED" });
+      leanCalls.forEach(c => {
+        const k = LeoLiveProps.nflKey(c);
+        const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

@@ -1045,14 +1045,18 @@
         ? "Leo NFL Official TD Calls"
         : d.boardKind === "rec"
           ? "Leo NFL WR Rec Yards Calls"
-          : ("Leo " + sportTag + " Official Props");
+          : d.boardKind === "leans"
+            ? (d.matchupTitle ? ("Leo NFL Leans: " + d.matchupTitle) : "Leo NFL Official Leans")
+            : ("Leo " + sportTag + " Official Props");
     const kindShort = isFade
       ? (sportTag + " Heavy-Juice Fades")
       : d.boardKind === "td"
         ? "NFL Official TD Calls"
         : d.boardKind === "rec"
           ? "NFL WR Rec Yards"
-          : (sportTag + " Official Props");
+          : d.boardKind === "leans"
+            ? (d.matchupTitle ? ("NFL Leans: " + d.matchupTitle) : "NFL Official Leans")
+            : (sportTag + " Official Props");
     const whenTag = d.whenLabel || "tonight";
     const fmtFullDate = (iso) => {
       const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);

@@ -18,6 +18,12 @@
 const fs = require("fs");
 const path = require("path");
 const CALLS = require("./lib/nba-prop-calls");
+let OFF_INJ = null;
+try { OFF_INJ = require("./lib/nba-official-injuries"); } catch (e) {}
+const normName = s => OFF_INJ && OFF_INJ.normName ? OFF_INJ.normName(s) : String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+
+const PUBLIC_RECORD_FROM = "2026-12-16";
+const MODEL_CALLS_OFF_FROM = "2026-12-16";
 
 const ROOT = path.join(__dirname, "..");
 const NBA = path.join(ROOT, "data/nba");
@@ -197,20 +203,37 @@ const DROPPED_CALLS = new Set([
   "2026-12-16|4397424|ast", // Neemias Queta: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
   "2026-12-16|5211175|reb" // Zaccharie Risacher: voided (Lynold 9:36pm), side contradicted Leo at the cutoff line
 ]);
-// Every call key ("player|market|side|line") that has gone out in an X post or email for the date.
-function publishedKeys(date) {
-  const out = new Set();
+// True once ms is at or after 5:00pm ET on `date` (official NBA injury report release).
+function isAfter5pmEt(ms, date) {
+  if (!Number.isFinite(ms)) return false;
+  const d = etDate(ms);
+  if (d > date) return true;
+  if (d < date) return false;
+  const hr = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", hour12: false }).format(new Date(ms)));
+  return Number.isFinite(hr) && hr >= 17;
+}
+// Every call key ("player|market|side|line") that has actually gone out to readers or X AFTER the 5pm ET report
+// (overnight 12:35am/morning draft emails to Lynold in x-posts-nba-*.json must never lock leans early).
+function publishedInfo(date) {
+  const keys = new Set();
+  let readerCardSentAt = null;
   const dir = path.join(ROOT, "data/email-log");
   let files = [];
-  try { files = fs.readdirSync(dir).filter(f => f.includes(date) && f.startsWith("x-posts-nba") || f.includes(date) && f.startsWith("nba-")); } catch (e) {}
+  try { files = fs.readdirSync(dir).filter(f => (f.includes(date) && f.startsWith("x-posts-nba")) || (f.includes(date) && f.startsWith("nba-"))); } catch (e) {}
   for (const f of files) {
     const j = readJson(path.join(dir, f)) || {};
+    if (f.startsWith("nba-card-") && j.sent_at && Number(j.sent) > 0) {
+      const t = Date.parse(j.sent_at);
+      if (Number.isFinite(t) && (readerCardSentAt == null || t < readerCardSentAt)) readerCardSentAt = t;
+    }
     for (const v of Object.values(j.sent || {})) {
       const h = v && typeof v.hash === "string" ? v.hash : "";
-      if (h.startsWith("key:")) for (const k of h.slice(4).split("||")) if (k) out.add(k.replace(/\|(\d+(?:\.\d+)?)$/, (m, n) => "|" + Number(n)));
+      const at = v && v.at ? Date.parse(v.at) : NaN;
+      if (!isAfter5pmEt(at, date)) continue;
+      if (h.startsWith("key:")) for (const k of h.slice(4).split("||")) if (k) keys.add(k.replace(/\|(\d+(?:\.\d+)?)$/, (m, n) => "|" + Number(n)));
     }
   }
-  return out;
+  return { keys, readerCardSentAt };
 }
 const isDropped = (date, c) => DROPPED_CALLS.has(`${date}|${c.player_id}|${c.market}`);
 function leanCalls(date, takenKeys) {
@@ -225,7 +248,10 @@ function leanCalls(date, takenKeys) {
   try {
     for (const line of fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n")) {
       if (!line.trim()) continue;
-      for (const x of (JSON.parse(line).injuries || [])) { if (x.id) injuredToday.add(String(x.id)); injuredToday.add(`${String(x.name).toLowerCase()}|${x.team}`); }
+      for (const x of (JSON.parse(line).injuries || [])) {
+        if (x.id) injuredToday.add(String(x.id));
+        injuredToday.add(`${normName(x.name)}|${x.team}`);
+      }
     }
   } catch (e) {}
   const out = [];
@@ -248,18 +274,22 @@ function leanCalls(date, takenKeys) {
       // No heavy juice (Lynold, 2026-12-16 11:18pm): skip lean calls priced -165 or worse.
       if (date >= LEAN_RULES_FROM && price <= LEAN_MAX_JUICE) continue;
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
-      if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${String(p.player || p.name || "").toLowerCase()}|${p.team}`))) continue;
+      if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${normName(p.player || p.name)}|${p.team}`))) continue;
       const key = `${p.id}|${it.market}`;
       if (takenKeys.has(key)) continue;
       if (DROPPED_CALLS.has(`${date}|${p.id}|${it.market}`)) continue;
 
       takenKeys.add(key);
+      // Do not stamp locked_at before the 5pm ET report (or final 90m pre-tip window); early builds stay open
+      // so the 5pm ET injury report always re-reads and updates lines/players cleanly.
+      const isFinalNow = isAfter5pmEt(NOW, date) || (Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS);
       out.push({
         source: "lean", game_id: String(g.game_id), tip_utc: p.tip_utc || g.tip_utc || "", player_id: String(p.id),
         player: p.player, team: p.team, opp: p.opp, home: !!p.home, market: it.market, side, line: num(mk.line),
         proj: num(mk.proj), gap: r1(num(mk.proj) - num(mk.line)), price, step_up: !!it.isStepUp, lean_score: it.score != null ? Math.round(it.score * 1000) / 1000 : null,
         edge: null, minutes: p.minutes, games: p.games, close_line: num(mk.line), clv: 0,
-        locked_at: new Date(NOW).toISOString(), actual: null, actual_minutes: null, result: null, units: null
+        locked_at: isFinalNow ? new Date(NOW).toISOString() : null, updated_at: new Date(NOW).toISOString(),
+        actual: null, actual_minutes: null, result: null, units: null
       });
     }
   }
@@ -292,8 +322,8 @@ function build(date) {
     const lines = fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n").filter(l => l.trim());
     const last = lines.length ? JSON.parse(lines[lines.length - 1]) : null;
     for (const x of ((last && last.injuries) || [])) {
-      if (CALLS.isInjuredStatus(x.status)) latestInjured.add(`${String(x.name).toLowerCase()}|${x.team}`);
-      if (String(x.status).toLowerCase() === "out") latestOut.add(`${String(x.name).toLowerCase()}|${x.team}`);
+      if (CALLS.isInjuredStatus(x.status)) latestInjured.add(`${normName(x.name)}|${x.team}`);
+      if (String(x.status).toLowerCase() === "out") latestOut.add(`${normName(x.name)}|${x.team}`);
     }
   } catch (e) {}
   for (const c of (old.calls || [])) {
@@ -302,7 +332,7 @@ function build(date) {
     if (tipped) {
       // A player the injury report listed Out before tip never played: drop the call instead of carrying it
       // (Lynold, 2026-12-18 8:07pm: Anthony Davis was out and still showed as a call).
-      if (latestOut.has(`${String(c.player).toLowerCase()}|${c.team}`) && !(c.actual_minutes > 0)) continue;
+      if (latestOut.has(`${normName(c.player)}|${c.team}`) && !(c.actual_minutes > 0)) continue;
       locked.push(c);
       continue;
     }
@@ -310,8 +340,8 @@ function build(date) {
     const cur = playerById.get(String(c.player_id));
     if (cur && CALLS.isInjuredStatus(cur.status)) continue; // release pre-tip if player becomes Out/DTD/Questionable
     // The injury snapshots carry no player id, and an Out player can drop out of the props feed entirely, so also
-    // check the latest snapshot by name and team (Lynold, 2026-12-18 7:28pm: Andrew Wiggins out, call still live).
-    if (latestInjured.has(`${String(c.player).toLowerCase()}|${c.team}`)) continue;
+    // check the latest snapshot by normalized name and team (Lynold, 2026-12-18 7:28pm: Andrew Wiggins out, call still live).
+    if (latestInjured.has(`${normName(c.player)}|${c.team}`)) continue;
     const curMk = cur && cur.markets && cur.markets[c.market];
     const closeLine = (curMk && curMk.line != null) ? curMk.line : (c.close_line ?? c.line);
     const clv = (closeLine != null && c.line != null)
@@ -319,16 +349,30 @@ function build(date) {
       : (c.clv ?? null);
     locked.push({ ...c, close_line: closeLine, clv });
   }
-  // Lean calls before their final window are re-picked every run (best 5); frozen ones are reused if still picked.
+  // Lean calls before their final window (90m before tip) AND not yet published after the 5pm ET report
+  // are re-read on every run so the 5pm ET injury report always updates lines and players cleanly.
   const tippedOrFinal = c => { const t = Date.parse(c.tip_utc); return Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS; };
-  // Published is final (Lynold, 2026-12-16 11:18pm: "once it gets sent to the public, that is our final line"): a call that
-  // has gone out in an X post or email keeps the line and price it went out with, even before the cutoff.
-  const published = publishedKeys(date);
+  // Published is final (Lynold, 2026-12-16 11:18pm): a call sent in the 5pm+ reader email or post-5pm X post
+  // keeps the line and price it went out with. Overnight draft emails before 5pm ET never lock leans.
+  const pubInfo = publishedInfo(date);
   const pubKey = c => `${c.player}|${c.market}|${c.side}|${c.line}`;
+  const isPublishedLean = c => {
+    if (pubInfo.keys.has(pubKey(c))) return true;
+    if (pubInfo.readerCardSentAt != null) {
+      const stamp = Date.parse(c.locked_at || c.updated_at || "");
+      if (Number.isFinite(stamp) && stamp <= pubInfo.readerCardSentAt) return true;
+    }
+    return false;
+  };
   const openLeans = new Map();
   for (let i = locked.length - 1; i >= 0; i--) {
     const c = locked[i];
-    if (c.source === "lean" && !tippedOrFinal(c) && !published.has(pubKey(c))) { openLeans.set(`${c.player_id}|${c.market}`, c); locked.splice(i, 1); }
+    if (c.source === "lean" && !tippedOrFinal(c) && !isPublishedLean(c)) {
+      openLeans.set(`${c.player_id}|${c.market}`, c);
+      locked.splice(i, 1);
+    } else if (c.source === "lean" && !c.locked_at) {
+      locked[i] = { ...c, locked_at: new Date(NOW).toISOString() };
+    }
   }
   const lockedPlayers = new Set(locked.map(c => String(c.player_id)));
   const remainingSlots = Math.max(0, dailyCap - locked.filter(c => c.source !== "lean").length);
@@ -404,8 +448,6 @@ function build(date) {
 // The public record is the matchup-page lean calls since Dec 16 only (Lynold, 2026-12-18 8:45pm:
 // "i only want us to show the match up page leans since dec 16"). Every call stays in the daily files and in
 // record-all.json for the team.
-const PUBLIC_RECORD_FROM = "2026-12-16";
-const MODEL_CALLS_OFF_FROM = "2026-12-16";
 function record() {
   const all = recordFor(CALLS.OFFICIAL_FROM, () => true, "record-all.json");
   const pub = recordFor(PUBLIC_RECORD_FROM, c => c.source === "lean", "record.json");
