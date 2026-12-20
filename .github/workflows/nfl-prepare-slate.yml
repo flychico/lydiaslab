@@ -188,6 +188,7 @@ jobs:
         run: |
           node scripts/build-prediction-files.js nfl || true
           node scripts/build-rating-files.js nfl || true   # team ratings for aggregators (Lynold, 2026-11-25)
+          node scripts/build-open-data-feeds.js || true   # expanded /data-feed/ CSV/JSON + catalog.json
 
       - name: Commit and push if changed
         if: steps.slate.outputs.games != '0'
@@ -243,6 +244,7 @@ jobs:
           node scripts/generate-sitemap.js || true
           node scripts/build-prediction-files.js nfl || true
           node scripts/build-rating-files.js nfl || true
+          node scripts/build-open-data-feeds.js || true
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A

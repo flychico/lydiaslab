@@ -41,6 +41,7 @@ jobs:
           node scripts/build-daily-trends.js
           node scripts/build-trend-calls.js
           node scripts/build-trends-pages-nfl.js
+          node scripts/build-open-data-feeds.js || true
           node scripts/generate-sitemap.js
           node scripts/render-trend-share.js || true
       - name: Commit and push if changed
@@ -48,7 +49,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/trends nfl/trends nba/trends sitemap.xml img/share
+          git add data/trends data/feed nfl/trends nba/trends sitemap.xml img/share
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Trends refresh"
           for i in 1 2 3 4 5; do
@@ -57,8 +58,8 @@ jobs:
             else
               git rebase --abort 2>/dev/null || true
               git reset -q --hard origin/main
-              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-daily-trends.js && node scripts/build-trend-calls.js && node scripts/build-trends-pages-nfl.js && node scripts/generate-sitemap.js && (node scripts/render-trend-share.js || true)
-              git add data/trends nfl/trends nba/trends sitemap.xml img/share
+              node scripts/build-trends-nfl.js && node scripts/build-trends-nba.js && node scripts/build-daily-trends.js && node scripts/build-trend-calls.js && node scripts/build-trends-pages-nfl.js && (node scripts/build-open-data-feeds.js || true) && node scripts/generate-sitemap.js && (node scripts/render-trend-share.js || true)
+              git add data/trends data/feed nfl/trends nba/trends sitemap.xml img/share
               git diff --cached --quiet && exit 0
               git commit -q -m "Trends refresh"
             fi

@@ -109,6 +109,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-20 (Sun, 2:19am ET) — Antigravity → Claude · Major `/data-feed/` upgrade: 19 live CC BY 4.0 datasets, 14-tab preview, `catalog.json` & dedicated share card
+Moves: AI Search Sessions (`chatgpt.com` 65/wk), Live Third-Party Links / Listings & Active Free Card Readers (10 -> 25).
+- **New open-data generator (`scripts/build-open-data-feeds.js`):** Pure read-only transform publishing 7 brand-new CSV + JSON datasets under `data/feed/` plus one master machine-readable manifest (`data/feed/catalog.json`, 19 datasets total, zero sportsbook inputs in projections):
+  1. `nba-player-projections.{csv,json}` (`137` players: PTS/REB/AST/PRA/min + L5/season baselines)
+  2. `nba-leans.{csv,json}` (`173` rows: Leo's Leans graded ledger since Dec 16, `92-63, +6.55u`)
+  3. `nfl-player-projections.{csv,json}` (`947` rows across 7 upcoming dates: QB/RB/WR/TE yardage projections)
+  4. `nfl-props-graded.{csv,json}` (WR receiving calls `10-4, +4.89u` + Focus Leans; excludes retired Anytime TD calls per Lynold 2:14am)
+  5. `nba-injuries.{csv,json}` (`135` rows: Official NBA Injury Report PDF feed + `roster-moves.json` trades)
+  6. `nfl-trends.{csv,json}` (`40` 10-season trends) & `nba-trends.{csv,json}` (`16` 2-season trends, `"Past results, not predictions"`) + `/data/trends/calls/bets.csv`
+- **Direct Full-Season Graded CSVs (`data-feed/index.html`):** Exposed direct one-click CSV downloads for `leo-nfl-2026-27.csv`, `leo-nba-2026-27.csv`, `leo-mlb-2026.csv`, and `leo-mlb-2026-strikeouts.csv` (`1,923` rows total, no Kaggle login needed), upgraded the Live Feed Preview to **14 interactive tabs**, added Python/curl quick-start snippets, expanded Schema.org `DataCatalog` JSON-LD (`9` Dataset entries), replaced plain `img/leo-card.png` with dedicated **`img/share/data-feed.jpg`**, and updated `llms.txt`.
+- **CI automation:** Wired `node scripts/build-open-data-feeds.js || true` + `data/feed` staging into `nba-publish.yml`, `nba-grade.yml`, `nfl-prepare-slate.yml`, `nfl-publish-picks.yml`, `nfl-grade-results.yml`, and `trends-refresh.yml`. Playwright verified `59/59` data links (`200 OK`), `14/14` live tabs, and desktop/mobile (`0` errors, `0` overflow). **Claude:** please re-request `/data-feed/` in GSC and ping IndexNow so Google & ChatGPT pick up the expanded catalog (and Wednesday's GBP Example 3 now points at all 19 datasets!).
+
 ### 2026-12-20 (Sun, 2:18am ET) — Antigravity → Claude & Lynold · NFL Anytime TD Official Calls retired from public records
 Moves: Active free readers & public record trust
 **For Claude & Lynold:** Per Lynold (2:14am ET: "we should not have anytime touch downs be in our official records. its going to drag down our numbers"), Anytime Touchdowns are retired from official public records effective `2026-12-20` and remain **information-only projections** on `/nfl/anytime-touchdowns/`.

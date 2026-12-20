@@ -265,6 +265,7 @@ jobs:
         run: |
           node scripts/build-prediction-files.js nfl || true
           node scripts/build-rating-files.js nfl || true   # team ratings for aggregators (Lynold, 2026-11-25)
+          node scripts/build-open-data-feeds.js || true   # expanded /data-feed/ CSV/JSON + catalog.json
 
 
       # The daily recap behind Lynold's one morning email (Leo Manager, 2026-11-22). Public data only.

@@ -14,12 +14,19 @@
 - Archived Dataset DOI on Zenodo: https://doi.org/10.5281/zenodo.25070666
 - Product Hunt Listing: https://www.producthunt.com/products/leo-by-new-dawn-horizon
 
-## Live Open CSV Feeds (No Auth, Zero Sportsbook Inputs)
-- [Open Data Feed Hub & Schema](https://ndhorizon.com/data-feed/): Full schema documentation and direct links to daily/weekly frozen predictions and team ratings.
-- [NFL Live Predictions CSV](https://ndhorizon.com/data/predictions/nfl.csv): Pre-kickoff win probabilities, projected margins, and totals.
-- [NBA Live Predictions CSV](https://ndhorizon.com/data/predictions/nba.csv): Pre-tip win probabilities, projected margins, and totals.
-- [NFL Team Ratings CSV](https://ndhorizon.com/data/ratings/nfl.csv): Independent team offense, defense, and QB strength ratings.
-- [NBA Team Ratings CSV](https://ndhorizon.com/data/ratings/nba.csv): Independent injury-adjusted, blowout-capped, 3PT-luck-adjusted team ratings.
+## Live Open CSV & JSON Feeds (19 Datasets, No Auth, Zero Sportsbook Inputs)
+- [Open Data Feed Hub & 14-Tab Live Preview](https://ndhorizon.com/data-feed/): Full schema documentation, live preview tables, and direct links to all 19 datasets.
+- [Master Machine-Readable Catalog JSON](https://ndhorizon.com/data/feed/catalog.json): Single JSON manifest of every live CSV/JSON URL, row count, and update timestamp.
+- [NFL Live Predictions CSV](https://ndhorizon.com/data/predictions/nfl.csv) ([Weekly Archives Index](https://ndhorizon.com/data/predictions/nfl/index.json)): Pre-kickoff win probabilities, projected margins, and totals.
+- [NBA Live Predictions CSV](https://ndhorizon.com/data/predictions/nba.csv) ([Daily Archives Index](https://ndhorizon.com/data/predictions/nba/index.json)): Pre-tip win probabilities, projected margins, and totals.
+- [NBA Daily Player Projections CSV](https://ndhorizon.com/data/feed/nba-player-projections.csv): Pre-tip points, rebounds, assists, PRA, projected minutes, and recent averages (zero book lines).
+- [NBA Leo's Leans Graded Ledger CSV](https://ndhorizon.com/data/feed/nba-leans.csv): Publicly graded NBA player leans since Dec 16 with pre-tip projections, actual boxscore results, and 1-unit outcomes.
+- [NFL Weekly Player Projections CSV](https://ndhorizon.com/data/feed/nfl-player-projections.csv): Pre-kickoff QB passing, RB rushing, and WR/TE receiving yardage projections (zero book lines).
+- [NFL Graded Receiving & Focus Leans CSV](https://ndhorizon.com/data/feed/nfl-props-graded.csv): Publicly graded NFL WR receiving yards calls and focus-game lean outcomes.
+- [Official NBA Injury Report CSV](https://ndhorizon.com/data/feed/nba-injuries.csv) ([Roster Moves JSON](https://ndhorizon.com/data/nba/roster-moves.json)): Structured feed parsed from official NBA Injury Report PDFs (Out, Questionable, Doubtful, Probable) plus tracked trades.
+- [NFL Team Ratings CSV](https://ndhorizon.com/data/ratings/nfl.csv) & [NBA Team Ratings CSV](https://ndhorizon.com/data/ratings/nba.csv): Independent team strength ratings.
+- [NFL Historical Trends CSV](https://ndhorizon.com/data/feed/nfl-trends.csv), [NBA Historical Trends CSV](https://ndhorizon.com/data/feed/nba-trends.csv) & [Official Trend Calls Ledger CSV](https://ndhorizon.com/data/trends/calls/bets.csv): Past results, not predictions.
+- [Full-Season Graded Archives (Direct CSV, No Login)](https://ndhorizon.com/data-feed/#full-archives): [NFL 2026](https://ndhorizon.com/data/kaggle/leo-nfl-2026-27.csv), [NBA 2026-27](https://ndhorizon.com/data/kaggle/leo-nba-2026-27.csv), [MLB 2026](https://ndhorizon.com/data/kaggle/leo-mlb-2026.csv), and [MLB 2026 Strikeouts](https://ndhorizon.com/data/kaggle/leo-mlb-2026-strikeouts.csv).
 
 ## Public Graded Results Ledgers (Misses Kept)
 - [NFL Graded Results](https://ndhorizon.com/nfl/results/): Official moneyline, spread, Anytime TD, WR Receiving Yards, and Heavy-Juice Fade records.

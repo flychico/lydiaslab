@@ -11,18 +11,18 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leo Open Sports Data Feed: NFL, NBA &amp; MLB Predictions, Ratings &amp; Officiating | New Dawn Horizon</title>
-<meta name="description" content="Free CSV and JSON sports prediction feeds, team power ratings, and NFL, NBA, and MLB officiating trend datasets from Leo by New Dawn Horizon (ND Horizon). Frozen before every game with zero sportsbook line inputs.">
+<title>Leo Open Sports Data Feed: NFL, NBA &amp; MLB Predictions, Player Projections, Injuries &amp; Graded Archives | New Dawn Horizon</title>
+<meta name="description" content="19 free CSV and JSON sports datasets from Leo by New Dawn Horizon (ND Horizon): NFL &amp; NBA win probabilities, 1,080+ player projections, official NBA injury reports, graded ledgers, team power ratings, officiating summaries, historical trends, and full-season archives under CC BY 4.0.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="New Dawn Horizon">
-<meta property="og:title" content="Leo Open Sports Data Feed: Predictions, Ratings &amp; Officiating Trends">
-<meta property="og:description" content="Free CSV and JSON NFL, NBA, and MLB predictions, team power ratings, officiating ATS/O-U trends, and graded results frozen before kickoff or tip.">
+<meta property="og:title" content="Leo Open Sports Data Feed: 19 Free NFL, NBA &amp; MLB Datasets (CSV &amp; JSON)">
+<meta property="og:description" content="Free CC BY 4.0 CSV and JSON feeds: NFL &amp; NBA predictions, player projections, official NBA injury reports, graded ledgers, team ratings, officiating summaries, trends, and full-season archives.">
 <meta property="og:url" content="https://ndhorizon.com/data-feed/">
-<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta property="og:image" content="https://ndhorizon.com/img/share/data-feed.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Leo Open Sports Data Feed | New Dawn Horizon (ND Horizon)">
-<meta name="twitter:description" content="Free CSV and JSON NFL, NBA &amp; MLB win probabilities, team ratings, and officiating ATS/O-U trend datasets.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta name="twitter:description" content="19 free CSV and JSON NFL, NBA &amp; MLB datasets: win probabilities, player projections, official NBA injury PDFs, graded ledgers, ratings, officiating &amp; trends.">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/data-feed.jpg">
 <link rel="canonical" href="https://ndhorizon.com/data-feed/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
@@ -33,9 +33,9 @@
     {
       "@type": "DataCatalog",
       "@id": "https://ndhorizon.com/data-feed/#catalog",
-      "name": "Leo Open Sports Prediction, Rating & Officiating Data Feeds",
+      "name": "Leo Open Sports Data Feed (NFL, NBA & MLB)",
       "url": "https://ndhorizon.com/data-feed/",
-      "description": "Free, automatically updated CSV and JSON feeds of independent NFL, NBA, and MLB win probabilities, projected margins, team power ratings, officiating ATS/O-U summaries, and publicly graded results from Leo by New Dawn Horizon (ND Horizon).",
+      "description": "19 free, automatically updated CSV and JSON datasets from Leo by New Dawn Horizon (ND Horizon): independent NFL, NBA, and MLB win probabilities, player projections, official NBA injury reports, graded ledgers, team power ratings, officiating reference tables, historical situational trends, and full-season graded archives.",
       "publisher": {
         "@type": "Organization",
         "@id": "https://ndhorizon.com/#organization",
@@ -84,6 +84,56 @@
         },
         {
           "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#nba-player-projections",
+          "name": "Leo NBA Daily Player Projections & Graded Leans Ledger (2026-27)",
+          "description": "Daily pre-tip NBA player projections (points, rebounds, assists, PRA, projected minutes, and recent averages with zero sportsbook line inputs) plus the publicly graded Leo's Leans ledger.",
+          "url": "https://ndhorizon.com/data-feed/#player-data",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NBA player projections CSV", "NBA player stats dataset", "NBA graded leans CSV", "New Dawn Horizon"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nba-player-projections.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nba-player-projections.json" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nba-leans.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nba-leans.json" }
+          ]
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#nfl-player-projections",
+          "name": "Leo NFL Weekly Player Yardage Projections & Graded Player Ledger (2026)",
+          "description": "Independent pre-kickoff NFL player yardage projections across QB passing, RB rushing, and WR/TE receiving yards (zero sportsbook inputs) plus publicly graded NFL receiver and touchdown outcomes.",
+          "url": "https://ndhorizon.com/data-feed/#player-data",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NFL player projections CSV", "NFL receiving yards dataset", "NFL touchdown projections", "New Dawn Horizon"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nfl-player-projections.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nfl-player-projections.json" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nfl-props-graded.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nfl-props-graded.json" }
+          ]
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#nba-injuries",
+          "name": "Official NBA Injury Report Structured CSV & JSON Feed (2026-27)",
+          "description": "Structured CSV and JSON feed parsed from official NBA Injury Report PDFs with strict Out, Questionable, Doubtful, and Probable statuses, report timestamps, injury details, and tracked roster trades.",
+          "url": "https://ndhorizon.com/data-feed/#injuries-feed",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NBA injury report CSV", "NBA injury report JSON", "official NBA injuries API", "NBA trades JSON"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nba-injuries.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nba-injuries.json" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/nba/roster-moves.json" }
+          ]
+        },
+        {
+          "@type": "Dataset",
           "@id": "https://ndhorizon.com/data-feed/#team-ratings",
           "name": "Leo Independent NFL & NBA Team Power Ratings (2026)",
           "description": "Season-long NFL (overall, quarterback, offense, defense on a 0-100 scale) and NBA (neutral-court point spread rating) team ratings built from open play-by-play and box-score data.",
@@ -101,14 +151,32 @@
         },
         {
           "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#trends-library",
+          "name": "Leo Historical NFL & NBA Situational Trends Libraries",
+          "description": "Historical NFL (2017 to 2026) and NBA (2025-26 to 2026-27) situational trends libraries with win-loss records, flat-unit returns, ROI, and active upcoming matchups. Past results, not predictions.",
+          "url": "https://ndhorizon.com/data-feed/#trends-feed",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NFL trends CSV", "NBA trends CSV", "historical sports trends dataset"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nfl-trends.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nfl-trends.json" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/feed/nba-trends.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/nba-trends.json" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/trends/calls/bets.csv" }
+          ]
+        },
+        {
+          "@type": "Dataset",
           "@id": "https://ndhorizon.com/data-feed/#officiating",
-          "name": "Leo NFL, NBA & MLB Officiating ATS, Over/Under & Run Environment Summaries",
-          "description": "Multi-season officiating summary datasets across NFL head referees (2023-2026), NBA officials (2025-26 to 2026-27, including fouls, FTA, and Home FTA splits), and MLB home plate umpires (2024-2026 run environments and home win rates).",
+          "name": "Leo NFL, NBA & MLB Officiating Reference Datasets",
+          "description": "Multi-season officiating reference datasets across NFL head referees (2023-2026), NBA officials (2025-26 to 2026-27, fouls, FTA, and expected whistle splits), and MLB home plate umpires (2024-2026 run environments across 7,296 games).",
           "url": "https://ndhorizon.com/data-feed/#officiating",
           "isAccessibleForFree": true,
           "license": "https://creativecommons.org/licenses/by/4.0/",
           "creator": { "@id": "https://ndhorizon.com/#organization" },
-          "keywords": ["NFL referee ATS CSV", "NBA referee trends dataset", "MLB umpire run totals CSV", "sports officiating data"],
+          "keywords": ["NFL referee CSV", "NBA referee whistle dataset", "MLB umpire run totals CSV", "sports officiating data"],
           "distribution": [
             { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/officiating/nfl-referees.csv" },
             { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/officiating/nfl-referees.json" },
@@ -117,26 +185,48 @@
             { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/officiating/mlb-umpires.csv" },
             { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/officiating/mlb-umpires.json" }
           ]
+        },
+        {
+          "@type": "Dataset",
+          "@id": "https://ndhorizon.com/data-feed/#full-archives",
+          "name": "Leo Full-Season Graded Prediction Archives (NFL, NBA & MLB 2026)",
+          "description": "Complete 2026 graded prediction logs across NFL, NBA, and MLB games plus MLB pitcher strikeouts, frozen before game start with every outcome and miss preserved.",
+          "url": "https://ndhorizon.com/data-feed/#full-archives",
+          "isAccessibleForFree": true,
+          "license": "https://creativecommons.org/licenses/by/4.0/",
+          "creator": { "@id": "https://ndhorizon.com/#organization" },
+          "keywords": ["NFL graded predictions CSV", "NBA graded predictions CSV", "MLB graded predictions CSV", "calibration dataset"],
+          "distribution": [
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/kaggle/leo-nfl-2026-27.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/kaggle/leo-nba-2026-27.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/kaggle/leo-mlb-2026.csv" },
+            { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://ndhorizon.com/data/kaggle/leo-mlb-2026-strikeouts.csv" },
+            { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://ndhorizon.com/data/feed/catalog.json" }
+          ]
         }
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "New Dawn Horizon", "item": "https://ndhorizon.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Leo Data Feed", "item": "https://ndhorizon.com/data-feed/" }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ndhorizon.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Open Data Feed", "item": "https://ndhorizon.com/data-feed/" }
       ]
     }
   ]
 }
 </script>
 <style>
-.df-hero{text-align:center;margin:4px 0 20px}
-.df-hero .eyebrow{color:var(--gold-deep);font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
-.df-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,3.6vw,2.7rem);font-weight:600;color:var(--accent2);margin:0 0 8px;line-height:1.08}
-.df-hero .subtitle{max-width:780px;margin:0 auto;color:var(--text-dim);font-size:.96rem;line-height:1.55}
-.df-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px}
-@media(max-width:860px){.df-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main{max-width:1040px;margin:0 auto;padding:24px 18px 56px}
+.df-hero{text-align:center;max-width:820px;margin:0 auto 20px;padding:12px 0 6px}
+.df-hero .eyebrow{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
+.df-hero h1{font-family:"EB Garamond",Georgia,serif;font-size:clamp(2rem,4.5vw,2.75rem);font-weight:600;line-height:1.1;margin:0 0 10px;color:var(--accent2)}
+.df-hero .subtitle{font-size:.98rem;line-height:1.58;color:var(--text-dim);margin:0}
+.df-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 18px}
+.df-jump a{font-size:.76rem;font-weight:800;padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--accent2);text-decoration:none}
+.df-jump a:hover{border-color:var(--accent);background:#FBF5E4;text-decoration:none}
+.df-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}
+@media(max-width:780px){.df-kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.df-kpis{grid-template-columns:1fr}}
 .df-kpi{background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:14px;padding:14px;text-align:center;box-shadow:var(--shadow-sm)}
 .df-kpi.navy{background:var(--accent2);border-color:var(--accent2);border-top-color:var(--accent);color:#F5F0E8}
@@ -150,24 +240,26 @@
 .prev-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .prev-head h2{margin:0;font-family:"EB Garamond",Georgia,serif;font-size:1.45rem;color:var(--accent2)}
 .prev-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.prev-tab{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:800;cursor:pointer;font-family:inherit}
+.prev-tab{border:1px solid var(--border);background:var(--bg);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:.76rem;font-weight:800;cursor:pointer;font-family:inherit}
 .prev-tab.active{background:var(--accent2);color:#FDFBF7;border-color:var(--accent2)}
 .prev-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem;color:var(--text-dim);margin-bottom:8px}
 .prev-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:#fff}
-table.prev-tbl{width:100%;border-collapse:collapse;font-size:.83rem}
+table.prev-tbl{width:100%;border-collapse:collapse;font-size:.82rem}
 table.prev-tbl th,table.prev-tbl td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
 table.prev-tbl th{background:var(--bg-elev);font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim)}
 table.prev-tbl th.num,table.prev-tbl td.num{text-align:right;font-variant-numeric:tabular-nums}
 table.prev-tbl tbody tr:last-child td{border-bottom:0}
 table.prev-tbl tbody tr:hover{background:#F8F4EC}
-.feed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
-.feed-grid .card{margin:0;text-align:center}
-.feed-grid h3{margin:0 0 6px}
+.feed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.feed-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.feed-grid .card,.feed-grid-2 .card{margin:0;text-align:center}
+.feed-grid h3,.feed-grid-2 h3{margin:0 0 6px}
+.badge-pill{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#F5EBD0;color:#7C5D14;margin-bottom:6px}
 .dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
 .card .dl.left{justify-content:flex-start}
-.cols{font-size:.88rem;line-height:1.6}
-.cols code{font-size:.82rem}
 .url-list{margin:8px 0 0;padding-left:18px;font-size:.86rem;line-height:1.8}
+.code-box{background:#141D29;color:#F5F0E8;border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:.8rem;line-height:1.55;margin:10px 0 0}
+.code-box code{background:transparent;color:#F5F0E8;padding:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .prom-grid .card{text-align:center}
 .mem-cta{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:22px 24px;margin:24px 0 18px;box-shadow:var(--shadow-sm);text-align:center}
 .mem-cta .eye{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878;margin-bottom:5px}
@@ -177,7 +269,7 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
 .mem-cta-btn:hover{text-decoration:none;filter:brightness(1.05)}
 .mem-cta-sub{margin-top:12px;font-size:.78rem;color:rgba(245,240,232,.72)}
 .mem-cta-sub a{color:#E4C878;font-weight:700}
-.top-signup{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 18px;margin:0 0 18px;display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:center;box-shadow:var(--shadow-sm)}
+.top-signup{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 18px;margin:0 0 16px;display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:center;box-shadow:var(--shadow-sm)}
 .top-signup .ts-k{font-size:.64rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin:0 0 2px}
 .top-signup .ts-h{font-family:"EB Garamond",Georgia,serif;font-size:1.25rem;font-weight:600;color:#fff;margin:0 0 2px;line-height:1.15}
 .top-signup .ts-p{margin:0;font-size:.8rem;color:rgba(245,240,232,.82);line-height:1.4}
@@ -188,16 +280,16 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><a class="navlink" href="/nfl/previews/">Picks</a><a class="navlink" href="/nfl/week/">Week card</a><a class="navlink" href="/nfl/matchups/">Matchups</a><a class="navlink" href="/nfl/anytime-touchdowns/">Touchdowns</a><a class="navlink" href="/nfl/receiving-yards/">Props</a><a class="navlink" href="/nfl/teams/">Teams</a><a class="navlink" href="/nfl/tools/">Lab</a><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><a class="navlink" href="/about/">About</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main>
   <header class="df-hero">
-    <p class="eyebrow">New Dawn Horizon (ND Horizon) &middot; Open Sports Data &middot; CC BY 4.0</p>
+    <p class="eyebrow">New Dawn Horizon (ND Horizon) &middot; Open Sports Data Portal &middot; CC BY 4.0</p>
     <h1>Leo Open Sports Data Feed</h1>
-    <p class="subtitle">Free, automatically updated CSV and JSON feeds of Leo&rsquo;s independent NFL, NBA, and MLB win probabilities, team power ratings, officiating ATS/O-U trend summaries, and publicly graded results. Built for rating aggregators, prediction trackers, journalists, and researchers.</p>
+    <p class="subtitle">Leo is an independent NFL, NBA, and MLB forecasting model that freezes every win probability and player projection before games start and grades every win and miss in public. Download 19 live CSV and JSON feeds with zero login and zero sportsbook line inputs inside any model.</p>
   </header>
 
   <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free Daily Card">
     <div>
       <div class="ts-k">Free Daily Email &middot; Frozen Before Games Start</div>
       <div class="ts-h">Get tomorrow&rsquo;s frozen NFL &amp; NBA card + feed alerts free</div>
-      <p class="ts-p">Official calls, win probabilities, and prop baselines delivered before tip or kickoff. Every result graded in public.</p>
+      <p class="ts-p">Pregame win probabilities, Leo&rsquo;s Leans, and player projections delivered before tip or kickoff. Every result graded in public.</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. The next free card goes straight to your inbox." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
@@ -206,39 +298,58 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
     </form>
   </section>
 
+  <nav class="df-jump" aria-label="Jump to dataset category">
+    <a href="#preview">Live Preview</a>
+    <a href="#player-data">Player Projections &amp; Leans</a>
+    <a href="#injuries-feed">Official NBA Injuries</a>
+    <a href="#predictions">Game Predictions &amp; Archives</a>
+    <a href="#ratings">Team Ratings</a>
+    <a href="#trends-feed">Trends Libraries</a>
+    <a href="#officiating">Officiating</a>
+    <a href="#full-archives">Full-Season CSVs</a>
+    <a href="#quickstart">Code Quick-Start</a>
+  </nav>
+
   <section class="df-kpis" aria-label="Open feed highlights">
     <div class="df-kpi navy">
-      <div class="k">License &amp; Access</div>
-      <div class="v">100% Free</div>
-      <div class="s">CC BY 4.0 &middot; No API key or login needed</div>
+      <div class="k">Live Catalog</div>
+      <div class="v">19 Datasets</div>
+      <div class="s">CC BY 4.0 &middot; <a href="/data/feed/catalog.json" style="color:#E4C878;font-weight:700">catalog.json</a></div>
     </div>
     <div class="df-kpi">
-      <div class="k">Sports Covered</div>
-      <div class="v">NFL &middot; NBA &middot; MLB</div>
-      <div class="s">Predictions, team ratings &amp; officiating trends</div>
+      <div class="k">Player Data</div>
+      <div class="v">1,080+ Rows</div>
+      <div class="s">Daily NBA &amp; weekly NFL projections + graded ledgers</div>
     </div>
     <div class="df-kpi">
-      <div class="k">Zero Line Inputs</div>
-      <div class="v">Pure Model</div>
-      <div class="s">No market odds inside any rating or probability</div>
+      <div class="k">Official Injuries</div>
+      <div class="v">NBA PDF Feed</div>
+      <div class="s">Structured Out/Questionable statuses + trades</div>
     </div>
     <div class="df-kpi">
-      <div class="k">Public Archive</div>
-      <div class="v">Kaggle &amp; HF</div>
-      <div class="s">1,838+ graded rows mirrored for calibration audits</div>
+      <div class="k">Graded Archive</div>
+      <div class="v">1,923+ Rows</div>
+      <div class="s">Direct CSVs + Kaggle &amp; Hugging Face mirrors</div>
     </div>
   </section>
 
-  <section class="prev-box" aria-label="Live Interactive Data Preview">
+  <section class="prev-box" id="preview" aria-label="Live Interactive Data Preview">
     <div class="prev-head">
-      <h2>Live Feed Preview</h2>
+      <h2>Live Feed Preview (14 Interactive Views)</h2>
       <div id="prev-dl" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     </div>
     <div class="prev-tabs" role="tablist" aria-label="Select dataset to preview">
       <button type="button" class="prev-tab active" data-feed="nfl_pred">NFL Predictions</button>
       <button type="button" class="prev-tab" data-feed="nba_pred">NBA Predictions</button>
+      <button type="button" class="prev-tab" data-feed="nba_proj">NBA Player Projections</button>
+      <button type="button" class="prev-tab" data-feed="nba_leans">NBA Leo&rsquo;s Leans</button>
+      <button type="button" class="prev-tab" data-feed="nfl_proj">NFL Player Projections</button>
+      <button type="button" class="prev-tab" data-feed="nfl_props_graded">NFL Graded Props</button>
+      <button type="button" class="prev-tab" data-feed="nba_inj">NBA Official Injuries</button>
       <button type="button" class="prev-tab" data-feed="nfl_rat">NFL Ratings</button>
       <button type="button" class="prev-tab" data-feed="nba_rat">NBA Ratings</button>
+      <button type="button" class="prev-tab" data-feed="nfl_tr">NFL Trends</button>
+      <button type="button" class="prev-tab" data-feed="nba_tr">NBA Trends</button>
       <button type="button" class="prev-tab" data-feed="nfl_ref">NFL Referees</button>
       <button type="button" class="prev-tab" data-feed="nba_ref">NBA Referees</button>
       <button type="button" class="prev-tab" data-feed="mlb_ump">MLB Umpires</button>
@@ -256,46 +367,73 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
   </section>
 
   <div class="card">
-    <p style="margin-top:0">Published by <a href="/about/"><strong>New Dawn Horizon (ND Horizon)</strong></a>. Every prediction row is the read of record saved before the game started, and nothing written after kickoff or tip enters the graded files. These feeds contain Leo&rsquo;s outputs and summary officiating statistics only, with zero sportsbook lines or prices in any rating or prediction column.</p>
-    <p><strong>License:</strong> free to use, share, and cite under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Please credit &ldquo;Leo by New Dawn Horizon, ndhorizon.com&rdquo; with a link to this page.</p>
-    <p style="margin-bottom:0"><strong>Full graded history:</strong> graded game and strikeout logs are mirrored on <a href="https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026" rel="noopener" target="_blank">Kaggle</a> (with a starter calibration notebook) and on <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026" rel="noopener" target="_blank">Hugging Face</a>. Full scoring and grading rules: <a href="/methodology/">Leo methodology</a>.</p>
+    <p style="margin-top:0">Published by <a href="/about/"><strong>New Dawn Horizon (ND Horizon)</strong></a>. Every prediction row is the read of record saved before kickoff, tipoff, or first pitch, and nothing written after a game starts enters the graded files. Master machine-readable index: <a href="/data/feed/catalog.json"><code>https://ndhorizon.com/data/feed/catalog.json</code></a>.</p>
+    <p style="margin-bottom:0"><strong>License:</strong> free to use, share, and cite under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. Please credit &ldquo;Leo by New Dawn Horizon, ndhorizon.com&rdquo; with a link to this page. Full scoring and grading rules: <a href="/methodology/">Leo methodology</a>.</p>
   </div>
 
-  <h2 id="officiating">Free 3-sport officiating trend datasets (NFL, NBA &amp; MLB)</h2>
-  <div class="feed-grid">
+  <h2 id="player-data">Player projections &amp; publicly graded player ledgers (NBA &amp; NFL)</h2>
+  <div class="feed-grid-2">
     <div class="card">
-      <h3>NFL Head Referees</h3>
-      <p class="small dim" style="margin:0">2023 to 2026 Home ATS, ATS units, Home ML, Over/Under records, and 4-season true-home ATS leans across active NFL crews.</p>
+      <span class="badge-pill">NBA &middot; Updated Daily</span>
+      <h3>NBA Player Projections (Today&rsquo;s Slate)</h3>
+      <p class="small dim" style="margin:0">Independent pre-tip projections for projected minutes, points, rebounds, assists, and PRA alongside last-5 and season averages across today&rsquo;s rotation players. Zero sportsbook lines.</p>
       <div class="dl">
-        <a class="btn secondary" href="/data/officiating/nfl-referees.csv" download>CSV</a>
-        <a class="btn secondary" href="/data/officiating/nfl-referees.json">JSON</a>
-        <a class="btn secondary" href="/nfl/referees/">Interactive Hub</a>
+        <a class="btn secondary" href="/data/feed/nba-player-projections.csv" download>Download CSV</a>
+        <a class="btn secondary" href="/data/feed/nba-player-projections.json">JSON</a>
+        <a class="btn secondary" href="/nba/tools/player-props/">Props Workbench</a>
       </div>
     </div>
     <div class="card">
-      <h3>NBA Referees</h3>
-      <p class="small dim" style="margin:0">2025-26 to 2026-27 Home ATS, Over/Under margin, fouls/game, FTA/game, and Home vs. Road FTA whistle edges for active NBA officials.</p>
+      <span class="badge-pill">NBA &middot; Graded Publicly</span>
+      <h3>NBA Leo&rsquo;s Leans Graded Ledger</h3>
+      <p class="small dim" style="margin:0">Every graded NBA player lean since December 16, 2026: frozen pre-tip projection, posted line, actual boxscore stat, minutes played, result, and flat 1-unit outcome, misses included.</p>
       <div class="dl">
-        <a class="btn secondary" href="/data/officiating/nba-referees.csv" download>CSV</a>
-        <a class="btn secondary" href="/data/officiating/nba-referees.json">JSON</a>
-        <a class="btn secondary" href="/nba/referees/">Interactive Hub</a>
+        <a class="btn secondary" href="/data/feed/nba-leans.csv" download>Download CSV</a>
+        <a class="btn secondary" href="/data/feed/nba-leans.json">JSON</a>
+        <a class="btn secondary" href="/nba/leans/">Lean Tracker</a>
       </div>
     </div>
     <div class="card">
-      <h3>MLB Home Plate Umpires</h3>
-      <p class="small dim" style="margin:0">2024 to 2026 scoring environment (runs/game vs. league baseline), Home Win %, and Hitter/Pitcher Zone leans across 7,296 games.</p>
+      <span class="badge-pill">NFL &middot; Updated Weekly</span>
+      <h3>NFL Player Yardage Projections</h3>
+      <p class="small dim" style="margin:0">Pre-kickoff yardage projections across QB passing, RB rushing, and WR/TE receiving yards with expected volume, yards-per-opportunity rate, and games played. Zero sportsbook lines.</p>
       <div class="dl">
-        <a class="btn secondary" href="/data/officiating/mlb-umpires.csv" download>CSV</a>
-        <a class="btn secondary" href="/data/officiating/mlb-umpires.json">JSON</a>
-        <a class="btn secondary" href="/umpires/">Interactive Hub</a>
+        <a class="btn secondary" href="/data/feed/nfl-player-projections.csv" download>Download CSV</a>
+        <a class="btn secondary" href="/data/feed/nfl-player-projections.json">JSON</a>
+        <a class="btn secondary" href="/nfl/receiving-yards/">Receiving Hub</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="badge-pill">NFL &middot; Graded Publicly</span>
+      <h3>NFL Graded Receiving &amp; Focus Leans</h3>
+      <p class="small dim" style="margin:0">Graded ledger of Leo&rsquo;s NFL wide receiver receiving yards calls and focus-game leans with frozen pre-kickoff numbers and actual outcomes.</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/feed/nfl-props-graded.csv" download>Download CSV</a>
+        <a class="btn secondary" href="/data/feed/nfl-props-graded.json">JSON</a>
+        <a class="btn secondary" href="/nfl/results/">NFL Results</a>
       </div>
     </div>
   </div>
 
-  <h2 id="predictions">Free prediction files for trackers</h2>
+  <h2 id="injuries-feed">Official NBA injury report &amp; roster trades feed</h2>
+  <div class="card">
+    <p style="margin-top:0">Structured CSV and JSON feed parsed directly from official NBA Injury Report PDFs (strict <code>out</code>, <code>questionable</code>, <code>doubtful</code>, and <code>probable</code> statuses with official Eastern Time report timestamps and injury details), paired with tracked active roster trades.</p>
+    <div class="dl left">
+      <a class="btn secondary" href="/data/feed/nba-injuries.csv" download>Official NBA Injuries (CSV)</a>
+      <a class="btn secondary" href="/data/feed/nba-injuries.json">Injuries + Trades (JSON)</a>
+      <a class="btn secondary" href="/data/nba/roster-moves.json">Roster Moves (JSON)</a>
+      <a class="btn secondary" href="/nba/tools/injury-tracker/">Injury Tracker</a>
+    </div>
+    <ul class="url-list">
+      <li><code>https://ndhorizon.com/data/feed/nba-injuries.csv</code> (and <code>.json</code>): updated automatically on morning, 5:15 PM ET, and pre-tip NBA runs</li>
+      <li><code>https://ndhorizon.com/data/nba/roster-moves.json</code>: tracked NBA trades with effective dates so moved players are never miscounted on former teams</li>
+    </ul>
+  </div>
+
+  <h2 id="predictions">Free game prediction files &amp; frozen weekly/daily archives</h2>
   <div class="card">
     <p style="margin-top:0">Leo&rsquo;s numbers for upcoming games at fixed URLs that stay the same every week, built for prediction trackers and anyone who grades models. Updated automatically on every Leo run.</p>
-    <div class="dl left"><a class="btn secondary" href="/data/predictions/nfl.csv">NFL, this week (CSV)</a><a class="btn secondary" href="/data/predictions/nfl.json">JSON</a><a class="btn secondary" href="/data/predictions/nba.csv">NBA, today (CSV)</a><a class="btn secondary" href="/data/predictions/nba.json">JSON</a></div>
+    <div class="dl left"><a class="btn secondary" href="/data/predictions/nfl.csv" download>NFL, this week (CSV)</a><a class="btn secondary" href="/data/predictions/nfl.json">JSON</a><a class="btn secondary" href="/data/predictions/nba.csv" download>NBA, today (CSV)</a><a class="btn secondary" href="/data/predictions/nba.json">JSON</a></div>
     <ul class="url-list">
       <li><code>https://ndhorizon.com/data/predictions/nfl.csv</code> (and <code>.json</code>): current NFL week, Tuesday early reads through frozen kickoff</li>
       <li><code>https://ndhorizon.com/data/predictions/nba.csv</code> (and <code>.json</code>): today&rsquo;s NBA slate, updated through frozen tipoff</li>
@@ -312,61 +450,125 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
       <p class="small" style="margin:0 0 10px">Machine-readable NFL archive manifest: <a href="/data/predictions/nfl/index.json"><code>https://ndhorizon.com/data/predictions/nfl/index.json</code></a></p>
       <div style="font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin-bottom:6px">Recent NBA daily archives (frozen at tipoff)</div>
       <div class="dl left" id="nba-archive-list" style="margin:0 0 6px">
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-19.csv" download>2026-12-19 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-18.csv" download>2026-12-18 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-17.csv" download>2026-12-17 CSV</a>
+        <a class="btn secondary" href="/data/predictions/nba/2026-12-16.csv" download>2026-12-16 CSV</a>
         <a class="btn secondary" href="/data/predictions/nba/2026-12-15.csv" download>2026-12-15 CSV</a>
-        <a class="btn secondary" href="/data/predictions/nba/2026-12-14.csv" download>2026-12-14 CSV</a>
-        <a class="btn secondary" href="/data/predictions/nba/2026-12-13.csv" download>2026-12-13 CSV</a>
-        <a class="btn secondary" href="/data/predictions/nba/2026-12-12.csv" download>2026-12-12 CSV</a>
-        <a class="btn secondary" href="/data/predictions/nba/2026-12-11.csv" download>2026-12-11 CSV</a>
         <a class="btn secondary" href="/data/predictions/nba/index.json">All NBA dates (JSON)</a>
       </div>
     </div>
-    <p class="small">URL pattern: <code>https://ndhorizon.com/data/predictions/nfl/&lt;season&gt;-week-&lt;N&gt;.csv</code> and <code>https://ndhorizon.com/data/predictions/nba/&lt;date&gt;.csv</code>.</p>
-    <p class="small">Columns, always in this order: <code>sport</code>, <code>season</code>, <code>week</code> (NFL), <code>game_date</code> (Eastern), <code>start_utc</code>, <code>game_id</code>, <code>away_team</code>, <code>home_team</code> (full names), <code>leo_win_prob_away</code>, <code>leo_win_prob_home</code> (0 to 1), <code>leo_margin_home</code> (positive means the home team by that many points), <code>leo_total</code> (projected total points), <code>status</code>, <code>model_version</code>.</p>
-    <p class="small" style="margin-bottom:0"><b>status</b> is <b>open</b> while Leo&rsquo;s read can still update before the start, and <b>frozen</b> once the game starts (the exact read graded on our public ledger). Leo&rsquo;s output only: no market line in any column.</p>
+    <p class="small">Columns, always in this order: <code>sport</code>, <code>season</code>, <code>week</code> (NFL), <code>game_date</code> (Eastern), <code>start_utc</code>, <code>game_id</code>, <code>away_team</code>, <code>home_team</code>, <code>leo_win_prob_away</code>, <code>leo_win_prob_home</code> (0 to 1), <code>leo_margin_home</code>, <code>leo_total</code>, <code>status</code>, <code>model_version</code>.</p>
+    <p class="small" style="margin-bottom:0"><b>status</b> is <b>open</b> while Leo&rsquo;s read can still update before the start, and <b>frozen</b> once the game starts. Leo&rsquo;s output only: no market line in any column.</p>
   </div>
 
-  <h2 id="ratings">Free team rating files for rating aggregators</h2>
+  <h2 id="ratings">Free team power rating files</h2>
   <div class="card">
     <p style="margin-top:0">Leo&rsquo;s current team power ratings, ranked for every NFL and NBA team at fixed URLs that stay the same all season. Updated automatically on every Leo run.</p>
-    <div class="dl left"><a class="btn secondary" href="/data/ratings/nfl.csv">NFL ratings (CSV)</a><a class="btn secondary" href="/data/ratings/nfl.json">JSON</a><a class="btn secondary" href="/data/ratings/nba.csv">NBA ratings (CSV)</a><a class="btn secondary" href="/data/ratings/nba.json">JSON</a></div>
+    <div class="dl left"><a class="btn secondary" href="/data/ratings/nfl.csv" download>NFL ratings (CSV)</a><a class="btn secondary" href="/data/ratings/nfl.json">JSON</a><a class="btn secondary" href="/data/ratings/nba.csv" download>NBA ratings (CSV)</a><a class="btn secondary" href="/data/ratings/nba.json">JSON</a></div>
     <ul class="url-list">
-      <li><code>https://ndhorizon.com/data/ratings/nfl.csv</code> (and <code>.json</code>): all 32 NFL teams (overall, QB, offense, defense)</li>
+      <li><code>https://ndhorizon.com/data/ratings/nfl.csv</code> (and <code>.json</code>): all 32 NFL teams (overall, QB, offense, defense on a 0 to 100 scale)</li>
       <li><code>https://ndhorizon.com/data/ratings/nba.csv</code> (and <code>.json</code>): all 30 NBA teams (neutral-floor point rating)</li>
     </ul>
-    <p class="small">NFL columns: <code>rank</code>, <code>team</code>, <code>abbr</code>, <code>leo_overall</code>, <code>quarterback</code>, <code>offense</code>, <code>defense</code> (0 to 100, 50 is average), <code>games</code>, <code>as_of</code>, <code>model_version</code>.</p>
-    <p class="small" style="margin-bottom:0">NBA columns: <code>rank</code>, <code>team</code>, <code>abbr</code>, <code>leo_rating</code> (points better than an average team on a neutral floor), <code>as_of</code>, <code>model_version</code>. Daily snapshots archive at <code>https://ndhorizon.com/data/ratings/&lt;sport&gt;/&lt;date&gt;.csv</code>.</p>
+    <p class="small" style="margin-bottom:0">Daily snapshots archive at <code>https://ndhorizon.com/data/ratings/&lt;sport&gt;/&lt;date&gt;.csv</code>.</p>
   </div>
 
-  <h2 id="samples">Graded 7-day samples</h2>
+  <h2 id="trends-feed">Historical situational trends libraries (past results, not predictions)</h2>
   <div class="feed-grid">
     <div class="card">
-      <h3>NFL</h3>
-      <p class="small dim" style="margin:0">Win chance, margin, and total for every game plus official calls and graded outcomes.</p>
-      <div class="dl"><a class="btn secondary" href="/data/feed/nfl/sample.csv" download>Sample CSV</a><a class="btn secondary" href="/data/feed/nfl/sample.json">JSON</a><a class="btn secondary" href="/data/feed/nfl/schema.json">Columns</a></div>
+      <h3>NFL 10-Season Trends</h3>
+      <p class="small dim" style="margin:0">40 situational NFL spread trends across 2017 to 2026 with win-loss records, ROI, profitable seasons, and upcoming Week fits.</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/feed/nfl-trends.csv" download>CSV</a>
+        <a class="btn secondary" href="/data/feed/nfl-trends.json">JSON</a>
+        <a class="btn secondary" href="/nfl/trends/">NFL Explorer</a>
+      </div>
     </div>
     <div class="card">
-      <h3>NBA</h3>
-      <p class="small dim" style="margin:0">Win chance and Leo&rsquo;s own spread for every game plus graded Leo Picks with result and units.</p>
-      <div class="dl"><a class="btn secondary" href="/data/feed/nba/sample.csv" download>Sample CSV</a><a class="btn secondary" href="/data/feed/nba/sample.json">JSON</a><a class="btn secondary" href="/data/feed/nba/schema.json">Columns</a></div>
+      <h3>NBA Trends Library</h3>
+      <p class="small dim" style="margin:0">Situational NBA spread, total, and moneyline trends across 2025-26 and 2026-27 (rest edges, back-to-backs, blowout rebounds).</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/feed/nba-trends.csv" download>CSV</a>
+        <a class="btn secondary" href="/data/feed/nba-trends.json">JSON</a>
+        <a class="btn secondary" href="/nba/trends/">NBA Explorer</a>
+      </div>
     </div>
     <div class="card">
-      <h3>MLB</h3>
-      <p class="small dim" style="margin:0">The 2026 season: win chance for every game, moneyline calls, and strikeout calls frozen before first pitch.</p>
-      <div class="dl"><a class="btn secondary" href="/data/feed/mlb/sample.csv" download>Sample CSV</a><a class="btn secondary" href="/data/feed/mlb/sample-strikeouts.csv" download>Strikeouts</a><a class="btn secondary" href="/data/feed/mlb/schema.json">Columns</a></div>
+      <h3>Official Trend Calls Ledger</h3>
+      <p class="small dim" style="margin:0">Separate graded public ledger for Leo&rsquo;s nightly trend calls (never blended into Leo&rsquo;s statistical model records).</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/trends/calls/bets.csv" download>Ledger CSV</a>
+        <a class="btn secondary" href="/data/trends/calls/record.json">Summary JSON</a>
+      </div>
     </div>
   </div>
-  <p class="small dim">Each graded sample covers the last 7 graded days and rebuilds automatically after every grade.</p>
+  <p class="small dim">Historical situational trends are descriptive records of past results, not predictions. Leo never uses situational trends inside its predictive models.</p>
+
+  <h2 id="officiating">Free 3-sport officiating reference datasets (NFL, NBA &amp; MLB)</h2>
+  <div class="feed-grid">
+    <div class="card">
+      <h3>NFL Head Referees</h3>
+      <p class="small dim" style="margin:0">2023 to 2026 historical Home ATS, Home ML, and Over/Under reference tables across active NFL crews (kept strictly as reference data).</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/officiating/nfl-referees.csv" download>CSV</a>
+        <a class="btn secondary" href="/data/officiating/nfl-referees.json">JSON</a>
+        <a class="btn secondary" href="/nfl/referees/">NFL Ref Hub</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>NBA Referees</h3>
+      <p class="small dim" style="margin:0">2025-26 to 2026-27 game logs, shrunk fouls/game and FTA/game whistle deltas, and Over/Under reference records for active NBA officials.</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/officiating/nba-referees.csv" download>CSV</a>
+        <a class="btn secondary" href="/data/officiating/nba-referees.json">JSON</a>
+        <a class="btn secondary" href="/nba/referees/">NBA Ref Hub</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>MLB Home Plate Umpires</h3>
+      <p class="small dim" style="margin:0">2024 to 2026 scoring environment (runs/game vs. league baseline) and Home Win % reference summaries across 7,296 MLB games.</p>
+      <div class="dl">
+        <a class="btn secondary" href="/data/officiating/mlb-umpires.csv" download>CSV</a>
+        <a class="btn secondary" href="/data/officiating/mlb-umpires.json">JSON</a>
+        <a class="btn secondary" href="/umpires/">MLB Umpire Hub</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="full-archives">Full-season graded archives (direct CSV downloads, no login)</h2>
+  <div class="card">
+    <p style="margin-top:0">Download Leo&rsquo;s complete 2026 publicly graded game and strikeout logs directly in CSV format for calibration checks, Brier score audits, and walk-forward research. Also mirrored on <a href="https://www.kaggle.com/datasets/lynoldrivera/leo-nfl-nba-and-mlb-predictions-graded-2026" rel="noopener" target="_blank">Kaggle</a>, <a href="https://huggingface.co/datasets/flychico/leo-graded-predictions-2026" rel="noopener" target="_blank">Hugging Face</a>, and <a href="https://doi.org/10.5281/zenodo.25070666" rel="noopener" target="_blank">Zenodo (DOI)</a>.</p>
+    <div class="dl left">
+      <a class="btn secondary" href="/data/kaggle/leo-nfl-2026-27.csv" download>NFL 2026 Full Archive (CSV)</a>
+      <a class="btn secondary" href="/data/kaggle/leo-nba-2026-27.csv" download>NBA 2026-27 Full Archive (CSV)</a>
+      <a class="btn secondary" href="/data/kaggle/leo-mlb-2026.csv" download>MLB 2026 Full Archive (CSV)</a>
+      <a class="btn secondary" href="/data/kaggle/leo-mlb-2026-strikeouts.csv" download>MLB 2026 Strikeouts (CSV)</a>
+    </div>
+    <p class="small dim" style="margin:10px 0 0">Looking for compact 7-day graded samples with schema JSON? <a href="/data/feed/nfl/sample.csv" download>NFL 7-day CSV</a> (<a href="/data/feed/nfl/schema.json">schema</a>) &middot; <a href="/data/feed/nba/sample.csv" download>NBA 7-day CSV</a> (<a href="/data/feed/nba/schema.json">schema</a>) &middot; <a href="/data/feed/mlb/sample.csv" download>MLB sample CSV</a> (<a href="/data/feed/mlb/schema.json">schema</a>).</p>
+  </div>
+
+  <h2 id="quickstart">Developer &amp; research quick-start</h2>
+  <div class="card">
+    <p style="margin-top:0">Load any feed directly into Python, R, or the terminal with no API key. Inspect every live URL and row count in <a href="/data/feed/catalog.json"><code>catalog.json</code></a>.</p>
+    <pre class="code-box"><code># Python (pandas)
+import pandas as pd
+nba_proj = pd.read_csv("https://ndhorizon.com/data/feed/nba-player-projections.csv")
+nba_inj  = pd.read_csv("https://ndhorizon.com/data/feed/nba-injuries.csv")
+nfl_week = pd.read_csv("https://ndhorizon.com/data/predictions/nfl.csv")
+
+# curl + jq (master catalog of all 19 datasets)
+curl -s https://ndhorizon.com/data/feed/catalog.json | jq '.datasets[] | {id, sport, rows, csv}'</code></pre>
+  </div>
 
   <h2>Methodology, public grading &amp; research tools</h2>
   <div class="card">
     <ul class="url-list" style="margin-top:0">
-      <li><a href="/articles/nfl-player-props-2026-walk-forward-study/"><strong>Walk-Forward Study: What Actually Predicts NFL Passing, Rushing &amp; Receiving Yards (2025&ndash;2026)</strong></a>: empirical ablation behind Leo&rsquo;s NFL player-prop engine</li>
-      <li><a href="/nfl/receiving-yards/"><strong>NFL WR1/WR2 Receiving Yards Workbench</strong></a> &amp; <a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdown Workbench</strong></a></li>
-      <li><a href="/nba/tools/player-props/"><strong>NBA Player Props Research Workbench</strong></a> &amp; <a href="/nba/results/"><strong>Public NBA Graded Record</strong></a></li>
-      <li><a href="/nfl/results/"><strong>Public NFL Graded Record</strong></a> &amp; <a href="/nfl/how-leo-works/"><strong>How Leo Works</strong></a></li>
-      <li><a href="/nfl/trends/"><strong>NFL Trends Explorer</strong></a> &middot; <a href="/nba/trends/"><strong>NBA Trends Explorer</strong></a>: test any betting situation against the spread, straight up and on totals, with season by season results</li>
-      <li><a href="/nba/matchups/"><strong>NBA Matchup Pages</strong></a>: Leo&rsquo;s win chance, spread, total and official prop calls for every pairing, frozen before tip, including <a href="/nba/matchups/pacers-vs-warriors/">Warriors at Pacers</a>, <a href="/nba/matchups/cavaliers-vs-magic/">Cavaliers at Magic</a>, <a href="/nba/matchups/raptors-vs-spurs/">Spurs at Raptors</a>, <a href="/nba/matchups/grizzlies-vs-heat/">Heat at Grizzlies</a>, <a href="/nba/matchups/bucks-vs-rockets/">Bucks at Rockets</a> and <a href="/nba/matchups/lakers-vs-timberwolves/">Lakers at Timberwolves</a></li>
-      <li><a href="/nfl/referees/"><strong>NFL Referees</strong></a> &middot; <a href="/nba/referees/"><strong>NBA Referees</strong></a> &middot; <a href="/umpires/"><strong>MLB Umpires</strong></a>: interactive officiating hubs with Game Filter &amp; Crew Betting Analysis</li>
+      <li><a href="/articles/nfl-player-props-2026-walk-forward-study/"><strong>Walk-Forward Study: What Actually Predicts NFL Passing, Rushing &amp; Receiving Yards (2025 to 2026)</strong></a></li>
+      <li><a href="/articles/nba-back-to-back-travel-jet-lag-study/"><strong>NBA Back-to-Back, Workload &amp; Timezone Jet-Lag Study (2024 to 2026)</strong></a></li>
+      <li><a href="/nba/leans/"><strong>NBA Leo&rsquo;s Leans Tracker</strong></a> &middot; <a href="/nba/tools/player-props/"><strong>NBA Player Props Workbench</strong></a> &middot; <a href="/nba/players/"><strong>NBA Player Pages</strong></a></li>
+      <li><a href="/nfl/receiving-yards/"><strong>NFL Receiving Yards Hub</strong></a> &middot; <a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdowns</strong></a> &middot; <a href="/nfl/players/"><strong>NFL Focus Player Pages</strong></a></li>
+      <li><a href="/nfl/trends/"><strong>NFL Trends Explorer</strong></a> &middot; <a href="/nba/trends/"><strong>NBA Trends Explorer</strong></a> &middot; <a href="/tools/"><strong>7 Free Sports Math Calculators</strong></a></li>
+      <li><a href="/nfl/results/"><strong>Public NFL Graded Record</strong></a> &middot; <a href="/nba/results/"><strong>Public NBA Graded Record</strong></a> &middot; <a href="/methodology/"><strong>Leo Methodology</strong></a></li>
     </ul>
   </div>
 
@@ -380,7 +582,7 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
   <section class="mem-cta" aria-label="Leo Membership 7-Day Free Trial">
     <div class="eye">Want Leo&rsquo;s Full Daily Card Before Lines Move?</div>
     <h2>Start a 7-Day Free Trial of Leo Membership</h2>
-    <p>Get every Official NFL &amp; NBA Game Call, WR Receiving Yards, Anytime Touchdown, and NBA Player Prop card delivered before kickoff or tip, with referee crew context and live box-score tracking built in. Try it free for 7 days, then $10 a week (cancel anytime).</p>
+    <p>Get every NFL and NBA pregame card, Leo&rsquo;s Leans, receiving yards and touchdown projections, and morning miss reviews delivered before kickoff or tip. Try it free for 7 days, then $10 a week (cancel anytime).</p>
     <a class="mem-cta-btn" href="/membership/">Start 7-Day Free Trial &rarr;</a>
     <div class="mem-cta-sub">Press, rating aggregators, or university researchers needing custom historical exports: <a href="mailto:support@ndhorizon.com?subject=Leo%20research%20data%20request">support@ndhorizon.com</a></div>
   </section>
@@ -393,12 +595,13 @@ table.prev-tbl tbody tr:hover{background:#F8F4EC}
 renderNav("/data-feed/"); renderFooter();
 (function(){
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-  const pct = v => (v === "" || v == null) ? "—" : (Number(v) * 100).toFixed(1) + "%";
-  const sgn = v => (v === "" || v == null) ? "—" : (Number(v) > 0 ? "+" : "") + v;
+  const pct = v => (v === "" || v == null) ? "-" : (Number(v) * 100).toFixed(1) + "%";
+  const pctRaw = v => (v === "" || v == null) ? "-" : Number(v).toFixed(1) + "%";
+  const sgn = v => (v === "" || v == null) ? "-" : (Number(v) > 0 ? "+" : "") + v;
 
   const FEEDS = {
     nfl_pred: {
-      json: "/data/predictions/nfl.json", csv: "/data/predictions/nfl.csv", hub: "/nfl/previews/", hubLabel: "Open NFL Picks →",
+      json: "/data/predictions/nfl.json", csv: "/data/predictions/nfl.csv", hub: "/nfl/previews/", hubLabel: "Open NFL Picks ->",
       rowsOf: d => d.games || [],
       meta: d => "Updated " + (d.updated_utc || "").slice(0, 16).replace("T", " ") + " UTC · " + (d.games || []).length + " games",
       cols: [
@@ -412,7 +615,7 @@ renderNav("/data-feed/"); renderFooter();
       ]
     },
     nba_pred: {
-      json: "/data/predictions/nba.json", csv: "/data/predictions/nba.csv", hub: "/nba/previews/", hubLabel: "Open NBA Picks →",
+      json: "/data/predictions/nba.json", csv: "/data/predictions/nba.csv", hub: "/nba/previews/", hubLabel: "Open NBA Picks ->",
       rowsOf: d => d.games || [],
       meta: d => "Updated " + (d.updated_utc || "").slice(0, 16).replace("T", " ") + " UTC · " + (d.games || []).length + " games",
       cols: [
@@ -425,8 +628,87 @@ renderNav("/data-feed/"); renderFooter();
         { k: "status", l: "Status" }
       ]
     },
+    nba_proj: {
+      json: "/data/feed/nba-player-projections.json", csv: "/data/feed/nba-player-projections.csv", hub: "/nba/tools/player-props/", hubLabel: "Open NBA Player Props ->",
+      rowsOf: d => d.rows || [],
+      meta: d => "Slate " + (d.date || "") + " · Top 10 of " + (d.count || 0) + " NBA players (sorted by projected PRA)",
+      cols: [
+        { k: "player", l: "Player" },
+        { k: "team", l: "Team" },
+        { k: "opponent", l: "Opp" },
+        { k: "proj_minutes", l: "Min", num: 1 },
+        { k: "proj_pts", l: "Proj PTS", num: 1 },
+        { k: "proj_reb", l: "Proj REB", num: 1 },
+        { k: "proj_ast", l: "Proj AST", num: 1 },
+        { k: "proj_pra", l: "Proj PRA", num: 1 }
+      ]
+    },
+    nba_leans: {
+      json: "/data/feed/nba-leans.json", csv: "/data/feed/nba-leans.csv", hub: "/nba/leans/", hubLabel: "Open NBA Lean Tracker ->",
+      rowsOf: d => d.rows || [],
+      meta: d => {
+        const s = d.summary || {};
+        return "Since " + (d.since || "2026-12-16") + " · Graded " + (s.won || 0) + "-" + (s.lost || 0) + " (" + sgn(s.units) + "u) · Showing 10 of " + (d.count || 0) + " rows";
+      },
+      cols: [
+        { k: "date", l: "Date" },
+        { k: "player", l: "Player" },
+        { k: "team", l: "Team" },
+        { k: "market", l: "Market" },
+        { k: "side", l: "Side" },
+        { k: "line", l: "Line", num: 1 },
+        { k: "leo_proj", l: "Leo Proj", num: 1 },
+        { k: "actual", l: "Actual", num: 1 },
+        { k: "result", l: "Result" }
+      ]
+    },
+    nfl_proj: {
+      json: "/data/feed/nfl-player-projections.json", csv: "/data/feed/nfl-player-projections.csv", hub: "/nfl/receiving-yards/", hubLabel: "Open NFL Props ->",
+      rowsOf: d => d.rows || [],
+      meta: d => (d.count || 0) + " NFL player projections across " + ((d.dates || []).length) + " upcoming game dates",
+      cols: [
+        { k: "date", l: "Date" },
+        { k: "matchup", l: "Game" },
+        { k: "player", l: "Player" },
+        { k: "depth", l: "Role" },
+        { k: "market", l: "Market" },
+        { k: "leo_proj", l: "Leo Proj", num: 1 },
+        { k: "expected_volume", l: "Vol", num: 1 }
+      ]
+    },
+    nfl_props_graded: {
+      json: "/data/feed/nfl-props-graded.json", csv: "/data/feed/nfl-props-graded.csv", hub: "/nfl/results/", hubLabel: "Open NFL Results ->",
+      rowsOf: d => d.rows || [],
+      meta: d => {
+        const rec = (d.summary && d.summary.receiving_yards) || {};
+        return "Receiving calls " + (rec.won || 0) + "-" + (rec.lost || 0) + " (" + sgn(rec.units) + "u) · Showing 10 of " + (d.count || 0) + " rows";
+      },
+      cols: [
+        { k: "date", l: "Date" },
+        { k: "category", l: "Category" },
+        { k: "player", l: "Player" },
+        { k: "team", l: "Team" },
+        { k: "side", l: "Side" },
+        { k: "line", l: "Line", num: 1 },
+        { k: "leo_proj", l: "Leo", num: 1 },
+        { k: "actual", l: "Actual", num: 1 },
+        { k: "result", l: "Result" }
+      ]
+    },
+    nba_inj: {
+      json: "/data/feed/nba-injuries.json", csv: "/data/feed/nba-injuries.csv", hub: "/nba/tools/injury-tracker/", hubLabel: "Open NBA Injury Tracker ->",
+      rowsOf: d => d.rows || [],
+      meta: d => "Official NBA Report " + (d.date || "") + " " + (d.official_report_et || "") + " ET · " + (d.count || 0) + " listed players",
+      cols: [
+        { k: "team", l: "Team" },
+        { k: "player", l: "Player" },
+        { k: "official_status", l: "Official Status" },
+        { k: "detail", l: "Injury Detail" },
+        { k: "report_et", l: "Report ET" }
+      ]
+    },
     nfl_rat: {
-      json: "/data/ratings/nfl.json", csv: "/data/ratings/nfl.csv", hub: "/nfl/teams/", hubLabel: "Open NFL Teams →",
+      json: "/data/ratings/nfl.json", csv: "/data/ratings/nfl.csv", hub: "/nfl/teams/", hubLabel: "Open NFL Teams ->",
       rowsOf: d => d.teams || [],
       meta: d => "As of " + (d.as_of || "") + " · Top 10 of " + (d.teams || []).length + " NFL teams",
       cols: [
@@ -440,47 +722,71 @@ renderNav("/data-feed/"); renderFooter();
       ]
     },
     nba_rat: {
-      json: "/data/ratings/nba.json", csv: "/data/ratings/nba.csv", hub: "/nba/teams/", hubLabel: "Open NBA Teams →",
+      json: "/data/ratings/nba.json", csv: "/data/ratings/nba.csv", hub: "/nba/teams/", hubLabel: "Open NBA Teams ->",
       rowsOf: d => d.teams || [],
       meta: d => "As of " + (d.as_of || "") + " · Top 10 of " + (d.teams || []).length + " NBA teams",
       cols: [
         { k: "rank", l: "Rank", num: 1 },
         { k: "team", l: "Team" },
-        { k: "abbr", l: "Abbr" },
-        { k: "leo_rating", l: "Neutral Rating", num: 1, fn: r => sgn(r.leo_rating) },
-        { k: "model_version", l: "Model" }
+        { k: "abbr", l: "Code" },
+        { k: "leo_rating", l: "Neutral-Floor Rating", num: 1, fn: r => sgn(r.leo_rating) },
+        { k: "as_of", l: "As Of" }
+      ]
+    },
+    nfl_tr: {
+      json: "/data/feed/nfl-trends.json", csv: "/data/feed/nfl-trends.csv", hub: "/nfl/trends/", hubLabel: "Open NFL Trends Explorer ->",
+      rowsOf: d => d.rows || [],
+      meta: d => (d.window || "2017 to 2026") + " · Past results, not predictions · Top 10 of " + (d.count || 0),
+      cols: [
+        { k: "title", l: "Historical Situation" },
+        { k: "wins", l: "W", num: 1 },
+        { k: "losses", l: "L", num: 1 },
+        { k: "win_pct", l: "Win %", num: 1, fn: r => pctRaw(r.win_pct) },
+        { k: "roi_pct", l: "ROI %", num: 1, fn: r => sgn(r.roi_pct) + "%" },
+        { k: "active_upcoming", l: "Upcoming", num: 1 }
+      ]
+    },
+    nba_tr: {
+      json: "/data/feed/nba-trends.json", csv: "/data/feed/nba-trends.csv", hub: "/nba/trends/", hubLabel: "Open NBA Trends Explorer ->",
+      rowsOf: d => d.rows || [],
+      meta: d => (d.window || "2025-26 to 2026-27") + " · Past results, not predictions · Top 10 of " + (d.count || 0),
+      cols: [
+        { k: "title", l: "Historical Situation" },
+        { k: "market", l: "Mkt" },
+        { k: "wins", l: "W", num: 1 },
+        { k: "losses", l: "L", num: 1 },
+        { k: "win_pct", l: "Win %", num: 1, fn: r => pctRaw(r.win_pct) },
+        { k: "roi_pct", l: "ROI %", num: 1, fn: r => sgn(r.roi_pct) + "%" }
       ]
     },
     nfl_ref: {
-      json: "/data/officiating/nfl-referees.json", csv: "/data/officiating/nfl-referees.csv", hub: "/nfl/referees/", hubLabel: "Open NFL Referees Hub →",
+      json: "/data/officiating/nfl-referees.json", csv: "/data/officiating/nfl-referees.csv", hub: "/nfl/referees/", hubLabel: "Open NFL Referees Hub ->",
       rowsOf: d => d.officials || [],
       meta: d => (d.seasons || "2023 to 2026") + " · Top 10 of " + (d.officials || []).length + " NFL head referees",
       cols: [
-        { k: "referee", l: "Head Official" },
+        { k: "referee", l: "Referee" },
         { k: "games", l: "GP", num: 1 },
         { k: "home_ats", l: "Home ATS", num: 1 },
-        { k: "home_ats_pct", l: "ATS %", num: 1, fn: r => pct(r.home_ats_pct) },
-        { k: "home_ats_units", l: "ATS Units", num: 1, fn: r => sgn(r.home_ats_units) + "u" },
+        { k: "home_ats_pct", l: "Home ATS %", num: 1, fn: r => pct(r.home_ats_pct) },
         { k: "over_under", l: "O/U", num: 1 },
-        { k: "lean", l: "Lean" }
+        { k: "avg_total_pts", l: "Avg Pts", num: 1 }
       ]
     },
     nba_ref: {
-      json: "/data/officiating/nba-referees.json", csv: "/data/officiating/nba-referees.csv", hub: "/nba/referees/", hubLabel: "Open NBA Referees Hub →",
+      json: "/data/officiating/nba-referees.json", csv: "/data/officiating/nba-referees.csv", hub: "/nba/referees/", hubLabel: "Open NBA Referees Hub ->",
       rowsOf: d => d.officials || [],
       meta: d => (d.seasons || "2025-26 to 2026-27") + " · Top 10 of " + (d.officials || []).length + " NBA officials",
       cols: [
-        { k: "official", l: "Official" },
+        { k: "referee", l: "NBA Official" },
         { k: "games", l: "GP", num: 1 },
         { k: "home_ats", l: "Home ATS", num: 1 },
-        { k: "home_ats_pct", l: "ATS %", num: 1, fn: r => pct(r.home_ats_pct) },
-        { k: "over_under", l: "O/U", num: 1 },
-        { k: "avg_fouls", l: "Fls/G", num: 1 },
-        { k: "avg_home_fta_diff", l: "H-FTA Diff", num: 1, fn: r => sgn(r.avg_home_fta_diff) }
+        { k: "avg_fouls", l: "Fouls/G", num: 1 },
+        { k: "avg_fta", l: "FTA/G", num: 1 },
+        { k: "ou_diff", l: "O/U Diff", num: 1, fn: r => sgn(r.ou_diff) }
       ]
     },
     mlb_ump: {
-      json: "/data/officiating/mlb-umpires.json", csv: "/data/officiating/mlb-umpires.csv", hub: "/umpires/", hubLabel: "Open MLB Umpires Hub →",
+      json: "/data/officiating/mlb-umpires.json", csv: "/data/officiating/mlb-umpires.csv", hub: "/umpires/", hubLabel: "Open MLB Umpires Hub ->",
       rowsOf: d => d.officials || [],
       meta: d => (d.seasons || "2024 to 2026") + " · Top 10 of " + (d.officials || []).length + " MLB Home Plate umpires",
       cols: [
@@ -489,8 +795,7 @@ renderNav("/data-feed/"); renderFooter();
         { k: "avg_runs", l: "Runs/G", num: 1 },
         { k: "runs_vs_lg", l: "vs Lg", num: 1, fn: r => sgn(r.runs_vs_lg) },
         { k: "home_ml", l: "Home ML", num: 1 },
-        { k: "home_win_pct", l: "Home %", num: 1, fn: r => pct(r.home_win_pct) },
-        { k: "zone_lean", l: "Zone Lean" }
+        { k: "home_win_pct", l: "Home %", num: 1, fn: r => pct(r.home_win_pct) }
       ]
     }
   };
@@ -515,7 +820,7 @@ renderNav("/data-feed/"); renderFooter();
       statusEl.textContent = cfg.meta(data);
       thead.innerHTML = "<tr>" + cfg.cols.map(c => '<th' + (c.num ? ' class="num"' : '') + '>' + esc(c.l) + '</th>').join("") + "</tr>";
       tbody.innerHTML = rows.length
-        ? rows.map(r => "<tr>" + cfg.cols.map(c => '<td' + (c.num ? ' class="num"' : '') + '>' + esc(c.fn ? c.fn(r) : (r[c.k] ?? "—")) + '</td>').join("") + "</tr>").join("")
+        ? rows.map(r => "<tr>" + cfg.cols.map(c => '<td' + (c.num ? ' class="num"' : '') + '>' + esc(c.fn ? c.fn(r) : (r[c.k] ?? "-")) + '</td>').join("") + "</tr>").join("")
         : '<tr><td colspan="' + cfg.cols.length + '" style="padding:16px;text-align:center;color:var(--text-dim)">No rows published in this feed right now.</td></tr>';
     } catch (e) {
       statusEl.textContent = "Preview unavailable";
