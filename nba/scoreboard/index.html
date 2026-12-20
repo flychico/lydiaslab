@@ -557,9 +557,13 @@ async function load() {
   CURRENT = games; CURRENT_SCHED = []; LAST_DOC = d;
   renderMarquee(games, d.date);
   renderKpis(d);
-  (function renderBestLeansBlock() {
+  (function renderBestLeansBlock() { try {
     const el = document.getElementById("sb-best-leans");
     if (!el) return;
+    // Own helpers: sideLab/mktLab live inside the game card function, not here (crashed the scoreboard Dec 20 1:45am).
+    const sideLab = s => String(s || "").toLowerCase() === "under" ? "Under" : "Over";
+    const mktLab = m => ({ pts: "points", reb: "rebounds", ast: "assists", pra: "PRA" }[m] || String(m || "").toUpperCase());
+    const teamNm = t => { const g = (Array.isArray(CURRENT) ? CURRENT : []).find(x => x.home === t || x.away === t); return g ? nbaNick(t === g.home ? g.home_name : g.away_name, t) : t; };
     const isB = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
     const slugP = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const best = PROP_CALLS.filter(c => c.source === "lean" && isB(c)).sort((a, b) => (b.lean_score || 0) - (a.lean_score || 0)).slice(0, 10);
@@ -569,7 +573,7 @@ async function load() {
     const bu = allB.reduce((s, c) => s + (Number(c.units) || 0), 0);
     const recBit = (bw + bl) ? " · Best Leans " + bw + "-" + bl + " (" + (bu >= 0 ? "+" : "") + bu.toFixed(2) + "u since Dec 16)" : "";
     const cards = best.map((c, i) => '<a href="/nba/players/' + esc(slugP(c.player)) + '/" style="display:block;background:#fff;border:1px solid #DFD4BC;border-top:2px solid #C9A84C;border-radius:10px;padding:9px 11px;text-decoration:none;color:#1A2535">' +
-      '<div style="font-size:.69rem;font-weight:800;color:#8A6816;text-transform:uppercase;letter-spacing:.05em">#' + (i + 1) + ' Best Lean · ' + esc(c.team) + '</div>' +
+      '<div style="font-size:.69rem;font-weight:800;color:#8A6816;text-transform:uppercase;letter-spacing:.05em">#' + (i + 1) + ' Best Lean · ' + esc(teamNm(c.team)) + '</div>' +
       '<div style="font-weight:800;font-size:.9rem;margin-top:2px">' + esc(c.player) + '</div>' +
       '<div style="font-size:.8rem;font-weight:700;margin-top:2px">' + sideLab(c.side) + ' ' + esc(c.line) + ' ' + esc(mktLab(c.market)) + ' ' + esc(am(c.price)) + '</div>' +
       '<div style="font-size:.73rem;color:#5A6475;margin-top:2px">Leo projects ' + esc(c.proj) + (c.result ? ' · <b>' + esc(c.result) + '</b>' : '') + '</div></a>').join("");
@@ -579,7 +583,7 @@ async function load() {
       '<div><div style="font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A6816">Leo\'s Best Leans (' + best.length + ')' + esc(recBit) + '</div><h2 style="margin:2px 0 0;font-size:1.12rem;color:#1A2535">Top Graded Player Leans</h2></div>' +
       '<a href="/nba/tools/player-props/" style="font-size:.82rem;font-weight:700;color:#8A6816;text-decoration:none">Full props board &rarr;</a></div>' +
       '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px">' + cards + '</div></div>';
-  })();
+  } catch (e) { console.warn('Best Leans block skipped:', e); } })();
   statusEl.innerHTML = d.early
     ? '<div class="notice">' + (PROP_CALLS.length ? 'Morning card: win chances, spreads &amp; Leo’s ' + PROP_CALLS.length + ' leans are live. Moneyline Leo Picks lock after the 5pm ET injury report. <a href="/nba/previews/">See full Picks &amp; Props board &rarr;</a>' : 'Morning read: win chances &amp; spreads are live. Moneyline Leo Picks lock after the 5pm ET injury report.') + '</div>'
     : "";
