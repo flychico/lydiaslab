@@ -2,17 +2,17 @@
   "rule": "Official Trend Calls (separate public ledger from Leo model calls; Lynold, 2026-12-15 Option 2). Top 1 active Nightly Trend Hunter spotlight per sport per game-date, locked pre-game, graded flat 1u at -110 (closing ML for moneyline).",
   "separate_ledger": true,
   "from": "2026-12-15",
-  "updated": "2026-12-21T07:52:02.101Z",
+  "updated": "2026-12-21T16:54:44.109Z",
   "record": {
     "overall": {
-      "bets": 6,
+      "bets": 7,
       "pending": 4,
       "won": 2,
-      "lost": 4,
+      "lost": 5,
       "pushed": 0,
-      "units": -2.18,
-      "roi": -36.4,
-      "win_rate": 33.3
+      "units": -3.18,
+      "roi": -45.5,
+      "win_rate": 28.6
     },
     "nba": {
       "bets": 6,
@@ -25,14 +25,14 @@
       "win_rate": 33.3
     },
     "nfl": {
-      "bets": 0,
+      "bets": 1,
       "pending": 3,
       "won": 0,
-      "lost": 0,
+      "lost": 1,
       "pushed": 0,
-      "units": 0,
-      "roi": null,
-      "win_rate": null
+      "units": -1,
+      "roi": -100,
+      "win_rate": 0
     },
     "mlb": {
       "status": "offseason_until_2027_03_25",
@@ -47,37 +47,6 @@
     }
   },
   "pending": [
-    {
-      "id": "nfl|2026-12-20|2026_15_BAL_PIT",
-      "sport": "nfl",
-      "locked_date": "2026-12-15",
-      "game_date": "2026-12-20",
-      "gid": "2026_15_BAL_PIT",
-      "team": "BAL",
-      "opp": "PIT",
-      "market": "over",
-      "line": 39.5,
-      "ml": 120,
-      "label": "Over 39.5 Ravens at Steelers (Wk 15)",
-      "trend_id": "nfl-tm-BAL-after_loss-over",
-      "trend_title": "Ravens after a loss (Overs)",
-      "trend_record": "18-3",
-      "trend_pct": 85.7,
-      "trend_units": 13.4,
-      "trend_roi": 63.6,
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Ravens.",
-        "The team lost its previous game."
-      ],
-      "locked_at": "2026-12-15T15:13:44.921Z",
-      "status": "pending",
-      "team_score": null,
-      "opp_score": null,
-      "result": "",
-      "units": null
-    },
     {
       "id": "nba|2026-12-21|401910160",
       "sport": "nba",
@@ -135,6 +104,38 @@
         "The team lost its previous game."
       ],
       "locked_at": "2026-12-16T06:02:23.802Z",
+      "status": "pending",
+      "team_score": null,
+      "opp_score": null,
+      "result": "",
+      "units": null
+    },
+    {
+      "id": "nfl|2026-12-25|2026_16_BUF_DEN",
+      "sport": "nfl",
+      "locked_date": "2026-12-21",
+      "game_date": "2026-12-25",
+      "gid": "2026_16_BUF_DEN",
+      "team": "DEN",
+      "opp": "BUF",
+      "market": "ats",
+      "line": 3,
+      "ml": 150,
+      "label": "Broncos +3 vs Bills (Wk 16)",
+      "line_source": "nfl-games.json",
+      "trend_id": "nfl-tm-DEN-home-ats",
+      "trend_title": "Broncos at home (ATS)",
+      "trend_record": "17-6",
+      "trend_pct": 73.9,
+      "trend_units": 9.5,
+      "trend_roi": 41.1,
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The team is the Broncos.",
+        "The team is at home."
+      ],
+      "locked_at": "2026-12-21T16:54:44.103Z",
       "status": "pending",
       "team_score": null,
       "opp_score": null,
@@ -386,11 +387,11 @@
         "The team lost its previous game."
       ],
       "locked_at": "2026-12-15T15:13:44.921Z",
-      "status": "pending",
-      "team_score": null,
-      "opp_score": null,
-      "result": "",
-      "units": null
+      "status": "graded",
+      "team_score": 13,
+      "opp_score": 13,
+      "result": "L",
+      "units": -1
     },
     {
       "id": "nba|2026-12-21|401910160",
@@ -449,6 +450,38 @@
         "The team lost its previous game."
       ],
       "locked_at": "2026-12-16T06:02:23.802Z",
+      "status": "pending",
+      "team_score": null,
+      "opp_score": null,
+      "result": "",
+      "units": null
+    },
+    {
+      "id": "nfl|2026-12-25|2026_16_BUF_DEN",
+      "sport": "nfl",
+      "locked_date": "2026-12-21",
+      "game_date": "2026-12-25",
+      "gid": "2026_16_BUF_DEN",
+      "team": "DEN",
+      "opp": "BUF",
+      "market": "ats",
+      "line": 3,
+      "ml": 150,
+      "label": "Broncos +3 vs Bills (Wk 16)",
+      "line_source": "nfl-games.json",
+      "trend_id": "nfl-tm-DEN-home-ats",
+      "trend_title": "Broncos at home (ATS)",
+      "trend_record": "17-6",
+      "trend_pct": 73.9,
+      "trend_units": 9.5,
+      "trend_roi": 41.1,
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The team is the Broncos.",
+        "The team is at home."
+      ],
+      "locked_at": "2026-12-21T16:54:44.103Z",
       "status": "pending",
       "team_score": null,
       "opp_score": null,
