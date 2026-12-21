@@ -186,7 +186,78 @@ function leanHistoryByPlayer() {
 }
 const LEAN_HIST = leanHistoryByPlayer();
 
-function selectStars(allPlayers, propsById, mustInclude = new Set()) {
+function normPlayerKey(s) {
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "").replace(/(jr|sr|ii|iii|iv|v)$/, "");
+}
+
+function loadInjuriesAndMoves() {
+  const injDoc = readJson(path.join(DATA_DIR, "injuries-today.json"), { date: "", official_report_et: "", players: [] });
+  const movesDoc = readJson(path.join(DATA_DIR, "roster-moves.json"), { moves: [] });
+  const injByName = new Map();
+  for (const r of (injDoc.players || [])) {
+    const k = normPlayerKey(r.name || r.player);
+    if (k) injByName.set(k, r);
+  }
+  const moveByName = new Map();
+  const moveSlugs = new Set();
+  for (const mv of (movesDoc.moves || [])) {
+    const k = normPlayerKey(mv.name);
+    if (k) moveByName.set(k, mv);
+    const sl = slugifyPlayer(mv.name);
+    if (sl) moveSlugs.add(sl);
+  }
+  return { injDoc, injByName, moveByName, moveSlugs };
+}
+
+function statusTonightMeta(player, injRow, injDoc, move) {
+  const repTime = injDoc && injDoc.official_report_et ? `${injDoc.date ? niceDate(injDoc.date) + " " : ""}${injDoc.official_report_et} ET` : (injDoc && injDoc.date ? niceDate(injDoc.date) : "latest report");
+  const tradeNote = move ? ` Recently traded to the ${move.to_name || move.to} (${niceDate(move.effective)}).` : "";
+  if (!injRow) {
+    return {
+      pill: "Active · Not on injury report",
+      cls: "good",
+      line: `Status tonight: Available (not listed on the ${repTime} NBA injury report).${tradeNote}`
+    };
+  }
+  const raw = String(injRow.official_status || injRow.status || "").trim();
+  const low = raw.toLowerCase();
+  const detail = injRow.detail ? ` (${injRow.detail})` : "";
+  if (/^out\b/.test(low)) {
+    return {
+      pill: `Out${detail}`,
+      cls: "bad",
+      line: `Status tonight: OUT${detail} per the ${repTime} NBA injury report.${tradeNote}`
+    };
+  }
+  if (/doubtful/.test(low)) {
+    return {
+      pill: `Doubtful${detail}`,
+      cls: "bad",
+      line: `Status tonight: Doubtful${detail} per the ${repTime} NBA injury report.${tradeNote}`
+    };
+  }
+  if (/questionable|day-to-day/.test(low)) {
+    return {
+      pill: `Questionable${detail}`,
+      cls: "warn",
+      line: `Status tonight: Questionable${detail} per the ${repTime} NBA injury report. Final status confirms before tipoff.${tradeNote}`
+    };
+  }
+  if (/probable/.test(low)) {
+    return {
+      pill: `Probable${detail}`,
+      cls: "good",
+      line: `Status tonight: Probable${detail} per the ${repTime} NBA injury report.${tradeNote}`
+    };
+  }
+  return {
+    pill: `${raw || "Active"}${detail}`,
+    cls: "good",
+    line: `Status tonight: ${raw || "Active"}${detail} per the ${repTime} NBA injury report.${tradeNote}`
+  };
+}
+
+function selectStars(allPlayers, propsById, mustInclude = new Set(), mustIncludeSlugs = new Set()) {
   const existing = existingSlugs();
   const scored = allPlayers
     .filter(p => p.gp >= 3 && p.name && p.team)
@@ -208,8 +279,8 @@ function selectStars(allPlayers, propsById, mustInclude = new Set()) {
   const chosen = [];
   for (const p of scored) {
     if (!p.slug || seenSlugs.has(p.slug)) continue;
-    // Every player with an official lean today gets a page too, so prop searches find it (Lynold, 2026-12-18).
-    if (chosen.length < TARGET_COUNT || existing.has(p.slug) || mustInclude.has(String(p.id))) {
+    // Every player with a lean today or active trade gets a page too, so searches find it (Lynold, 2026-12-18).
+    if (chosen.length < TARGET_COUNT || existing.has(p.slug) || mustInclude.has(String(p.id)) || mustIncludeSlugs.has(p.slug)) {
       seenSlugs.add(p.slug);
       chosen.push(p);
     }
@@ -217,7 +288,7 @@ function selectStars(allPlayers, propsById, mustInclude = new Set()) {
   return chosen;
 }
 
-function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCalls, dataThrough, teamNames, nextGame, teammates, topPeers }) {
+function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCalls, dataThrough, teamNames, nextGame, teammates, topPeers, statusTonight }) {
   // Share card: never the plain Leo card (Lynold, 2026-12-15). Tonight's game card when the player plays
   // today, else today's props card, else the newest NBA night card.
   const shareImg = (() => {
@@ -305,7 +376,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
         ? `${Math.round(m.season_hit * 100)}% season`
         : "N/A";
       return `<tr>
-        <td><strong>${label}</strong>${m.official_call ? ' <span class="badge pos">Official Call</span>' : ""}</td>
+        <td><strong>${label}</strong>${m.official_call ? ' <span class="badge pos">Leo&#39;s Lean</span>' : ""}</td>
         <td class="num"><strong>${m.proj.toFixed(1)}</strong></td>
         <td class="num">${hasLine ? m.line.toFixed(1) : "N/A"}</td>
         <td class="num ${edgeCls}"><strong>${edgeStr}</strong></td>
@@ -322,7 +393,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       const focus = FOCUS_TYPES.has(k);
       return `
       <div class="call-banner"${focus ? ' style="border-color:#C9A84C;background:#FBF3DC"' : ""}>
-        ${focus ? '<span style="display:inline-block;background:#1A2535;color:#C9A84C;font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px">BEST LEAN</span>' : ""}<strong>Leo's official lean tonight:</strong>
+        ${focus ? '<span style="display:inline-block;background:#1A2535;color:#C9A84C;font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px">BEST LEAN</span>' : ""}<strong>Leo&#39;s Lean tonight:</strong>
         ${esc(player.name)} <strong>${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${esc(MKT_WORD[c.market] || c.market)}</strong>
         at ${fmtAm(c.price)}. Leo projects ${c.proj}.${rec ? ` Leo's ${esc(typeWord)} are ${rec.w}-${rec.l} since Dec 16.` : ""}
       </div>`;
@@ -349,19 +420,20 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       ? ` Against posted market lines: ${lineComparisons.join("; ")}.`
       : ` Market prop lines update automatically as soon as they post.`;
     const callSentence = officialCalls.length
-      ? ` Official Call active today: ${officialCalls.map(c => `${String(c.side || "").toUpperCase()} ${c.line} ${String(c.market || "").toUpperCase()} (${fmtAm(c.price)})`).join(", ")}.`
-      : ` Projections are model leans only unless badged Official Call.`;
+      ? ` Leo's Lean active today: ${officialCalls.map(c => `${String(c.side || "").toUpperCase()} ${c.line} ${String(c.market || "").toUpperCase()} (${fmtAm(c.price)})`).join(", ")}.`
+      : ` Projections are shown for research unless badged Leo's Lean.`;
 
-    title = `${player.name} Props Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)}): Points, Rebounds & Assists | Leo`;
-    desc = `Leo projects ${player.name} for ${ptsP} PTS, ${rebP} REB, and ${astP} AST ${locTitle} ${oppName} on ${longDate(todayDate)}.${lineComparisons.length ? ` ${lineComparisons[0]}.` : ""} Hit rates and 10-game log.`;
+    title = `${player.name} Props Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)}): Injury Status, Points, Rebounds & Assists | Leo`;
+    desc = `${statusTonight ? statusTonight.line + " " : ""}Leo projects ${player.name} for ${ptsP} PTS, ${rebP} REB, and ${astP} AST ${locTitle} ${oppName} on ${longDate(todayDate)}.${lineComparisons.length ? ` ${lineComparisons[0]}.` : ""}`;
     heroEyebrow = `${fullTeam} ${locWord} ${oppAbbr} &middot; ${longDate(todayDate)} &middot; Live Prop Projections`;
     heroH1 = `${player.name} Props Tonight ${locTitle} ${esc(oppNick)}`;
 
-    todayFaqAnswer = `For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo computes every projection independently with zero sportsbook lines as inputs.`;
+    todayFaqAnswer = `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo computes every projection independently with zero sportsbook lines as inputs.`;
 
     quickAnswerHtml = `
-      <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's props">
+      <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status and props">
         <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(player.team)} ${locWord} ${esc(oppAbbr)})</div>
+        ${statusTonight ? `<p class="qa-p" id="status-tonight" style="margin:0 0 6px"><strong>${esc(statusTonight.line)}</strong></p>` : ""}
         <p class="qa-p">Leo projects <strong>${esc(player.name)}</strong> for <strong>${esc(ptsP)} points, ${esc(rebP)} rebounds, and ${esc(astP)} assists</strong> in ${esc(minP)} projected minutes ${locTitle} the ${esc(oppName)}.${esc(lineSentence)}${esc(callSentence)}</p>
       </section>`;
 
@@ -406,10 +478,13 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const nextLine = ng
       ? `Next scheduled game: <strong>${esc(player.team)} ${ng.home ? "vs" : "@"} ${esc(teamNames[ng.opp] || ng.opp)}</strong> on <strong>${esc(longDate(ng.date))}</strong>. Live prop projections publish automatically each morning on game day.`
       : `Live prop projections publish automatically each morning when the ${esc(fullTeam)} are on the NBA slate.`;
-    todayFaqAnswer = `When the ${fullTeam} are on the slate, Leo publishes pre-tip projections for ${player.name} across points, rebounds, assists, and PRA. Season baseline: ${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG (${player.pra} PRA) in ${player.mpg} MPG.${ng ? ` Next scheduled game is ${longDate(ng.date)} ${ng.home ? "vs" : "@"} ${teamNames[ng.opp] || ng.opp}.` : ""}`;
+    title = `Is ${player.name} Playing Tonight? Injury Status & NBA Props (${player.team}) | Leo`;
+    desc = `${statusTonight ? statusTonight.line + " " : ""}${player.name} (${fullTeam}) averages ${player.ppg} PPG, ${player.rpg} RPG, and ${player.apg} APG with 10-game logs and hit rates on Leo.`;
+    todayFaqAnswer = `${statusTonight ? statusTonight.line + " " : ""}When the ${fullTeam} are on the slate, Leo publishes pre-tip projections for ${player.name} across points, rebounds, assists, and PRA. Season baseline: ${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG (${player.pra} PRA) in ${player.mpg} MPG.${ng ? ` Next scheduled game is ${longDate(ng.date)} ${ng.home ? "vs" : "@"} ${teamNames[ng.opp] || ng.opp}.` : ""}`;
     quickAnswerHtml = `
-      <section class="qa-box" id="quick-answer" aria-label="Season prop baseline">
-        <div class="qa-k">Quick Answer &middot; 2026-27 Season Baseline</div>
+      <section class="qa-box" id="quick-answer" aria-label="Status tonight and season prop baseline">
+        <div class="qa-k">Quick Answer &middot; Status Tonight &amp; 2026-27 Baseline</div>
+        ${statusTonight ? `<p class="qa-p" id="status-tonight" style="margin:0 0 6px"><strong>${esc(statusTonight.line)}</strong></p>` : ""}
         <p class="qa-p"><strong>${esc(player.name)}</strong> (${esc(fullTeam)}) averages <strong>${player.ppg} PPG, ${player.rpg} RPG, and ${player.apg} APG</strong> (${player.pra} PRA) in ${player.mpg} MPG across ${player.gp} games (${player.last5} PPG over his last 5). ${nextLine}</p>
       </section>`;
     todayHtml = `
@@ -481,6 +556,10 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
   </section>` : "";
 
   const faqItems = [
+    ...(statusTonight ? [{
+      q: `Is ${player.name} playing tonight?`,
+      a: statusTonight.line
+    }] : []),
     {
       q: `${player.name} points, rebounds, assists prop tonight`,
       a: todayFaqAnswer
@@ -801,7 +880,16 @@ function main() {
     callsByPlayerId.get(k).push(c);
   }
 
-  const stars = selectStars(pl.players, propsById, new Set(callsByPlayerId.keys()));
+  const { injDoc, injByName, moveByName, moveSlugs } = loadInjuriesAndMoves();
+  const adjustedPlayers = pl.players.map(p => {
+    const mv = moveByName.get(normPlayerKey(p.name));
+    if (mv && mv.to && todayDate >= mv.effective && p.team === mv.from) {
+      return { ...p, team: mv.to };
+    }
+    return p;
+  });
+
+  const stars = selectStars(adjustedPlayers, propsById, new Set(callsByPlayerId.keys()), moveSlugs);
   const byTeam = new Map();
   for (const s of stars) {
     if (!byTeam.has(s.team)) byTeam.set(s.team, []);
@@ -816,6 +904,10 @@ function main() {
     const propEntry = propsById.get(String(player.id)) || null;
     const todayGame = propEntry ? (gamesById.get(String(propEntry.game_id)) || null) : null;
     const officialCalls = callsByPlayerId.get(String(player.id)) || [];
+    const pKey = normPlayerKey(player.name);
+    const injRow = injByName.get(pKey) || null;
+    const move = moveByName.get(pKey) || null;
+    const statusTonight = statusTonightMeta(player, injRow, injDoc, move);
 
     const teammates = (byTeam.get(player.team) || []).filter(t => t.id !== player.id).slice(0, 3);
     const teammateIds = new Set([player.id, ...teammates.map(t => t.id)]);
@@ -833,7 +925,8 @@ function main() {
       teamNames,
       nextGame,
       teammates,
-      topPeers
+      topPeers,
+      statusTonight
     });
 
     const dir = path.join(PLAYERS_DIR, player.slug);

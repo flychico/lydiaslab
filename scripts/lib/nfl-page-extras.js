@@ -375,31 +375,18 @@ function refereeHtml(m) {
   const u = v => (v > 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
   const pct = v => (Number(v || 0) * 100).toFixed(1) + "%";
   const srcLabel = r.source === "footballzebras" ? "Football Zebras" : r.source === "espn" ? "ESPN" : "nflverse";
-  const leanTxt = r.lean === "home" ? `Ref favors Home team (${H})` : r.lean === "away" ? `Ref favors Away team (${A})` : "Neutral";
-  const leanStyle = r.lean === "home"
-    ? "background:rgba(21,128,61,.12);color:#15803d;border:1px solid rgba(21,128,61,.28)"
-    : r.lean === "away"
-      ? "background:rgba(180,83,9,.12);color:#b45309;border:1px solid rgba(180,83,9,.28)"
-      : "background:rgba(100,116,139,.1);color:var(--text-dim);border:1px solid var(--border)";
-  const g = m.leo && m.leo.game;
-  let impactNote = "Used in Leo's bet filter (not a model input): Leo blocks moneyline & spread calls when the assigned ref favors the opposing team, and lowers the moneyline bar from 60% to 56% when the ref favors Leo's side (4-season rolling true-home ATS, min 20 games).";
-  if (g && g.pick && r.lean !== "neutral") {
-    const align = (r.lean === "home") === (g.pick === m.home) ? "tailwind" : "headwind";
-    const favSide = r.lean === "home" ? `Ref favors Home team (${H})` : `Ref favors Away team (${A})`;
-    const pickNick = TEAMS.nick(g.pick);
-    impactNote = align === "tailwind"
-      ? `${favSide}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) aligns with Leo's ${pickNick} side.`
-      : `${favSide}: ${r.name}'s 4-season rolling true-home ATS (${roll.home_ats}, ${pct(roll.home_ats_pct)}) opposes Leo's ${pickNick} side, so Leo blocks calls into an opposing ref split.`;
-  }
+  const leanTxt = r.lean === "home" ? `Historical Home ATS lean (${H})` : r.lean === "away" ? `Historical Away ATS lean (${A})` : "Reference only";
+  const leanStyle = "background:rgba(100,116,139,.1);color:var(--text-dim);border:1px solid var(--border)";
+  const impactNote = "Reference data only: historical referee ATS and Over/Under records are shown for context and do not feed Leo's model or official calls.";
   const refSlug = String(r.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   return `
   <h2 class="sec" id="referee">${esc(A)} vs ${esc(H)} head referee</h2>
-  <p class="sub">Assigned official: <a href="/nfl/referees/${esc(refSlug)}/" style="color:var(--accent2);font-weight:800;text-decoration:underline">${esc(r.name)}</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;${leanStyle}">${esc(leanTxt)}</span> &middot; Source: ${esc(srcLabel)}${r.location === "Neutral" ? " &middot; Neutral site (filter neutral)" : ""} &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
+  <p class="sub">Assigned official: <a href="/nfl/referees/${esc(refSlug)}/" style="color:var(--accent2);font-weight:800;text-decoration:underline">${esc(r.name)}</a> <span style="display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.76rem;font-weight:700;${leanStyle}">${esc(leanTxt)}</span> &middot; Source: ${esc(srcLabel)}${r.location === "Neutral" ? " &middot; Neutral site" : ""} &middot; <a href="/nfl/referees/" style="color:var(--accent2)">All NFL referees</a>.</p>
   ${s && s.n ? `<div class="mkt" style="margin:8px 0 0">
     <div class="box"><span class="lbl">Home ATS (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.home_ats)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.home_ats_pct)} &middot; ${u(s.home_ats_units)}</span></div>
     <div class="box"><span class="lbl">Home ML (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.home_ml)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.home_ml_pct)} &middot; ${u(s.home_ml_units)}</span></div>
     <div class="box"><span class="lbl">Over / Under (since 2023)</span><span class="val" style="font-size:1.08rem">${esc(s.over_under)}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${pct(s.over_pct)} over &middot; ${s.n} games</span></div>
-    <div class="box"><span class="lbl">4-yr filter (true home)</span><span class="val" style="font-size:1.08rem">${roll ? esc(roll.home_ats) : "&mdash;"}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${roll ? `${pct(roll.home_ats_pct)} &middot; ${roll.n} games` : ""}</span></div>
+    <div class="box"><span class="lbl">4-yr true home ATS</span><span class="val" style="font-size:1.08rem">${roll ? esc(roll.home_ats) : "&mdash;"}</span><span class="mut" style="display:block;font-size:.75rem;margin-top:2px">${roll ? `${pct(roll.home_ats_pct)} &middot; ${roll.n} games` : ""}</span></div>
   </div>` : ""}
   <p class="sub" style="margin-top:8px">${esc(impactNote)}</p>`;
 }

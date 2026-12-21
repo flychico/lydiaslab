@@ -660,7 +660,7 @@ function focusPropLeansSection(g, b) {
       </div>
     </div>
     <div class="vl-body">
-      ${OFF ? `<p class="vl-disc"><b>Official calls:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are Official Calls. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA prop record.</p>` : `<p class="vl-disc"><b>Not official calls:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Both overs and unders appear here as leans and are <b>not graded</b>. Only Official Calls at the top of this page count in Leo&rsquo;s record.</p>`}
+      ${OFF ? `<p class="vl-disc"><b>Leo&rsquo;s Leans:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are graded as Leo&rsquo;s Leans. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA lean record.</p>` : `<p class="vl-disc"><b>Early player leans:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Lines and leans finalize after the afternoon injury report.</p>`}
       ${OFF ? yesterdayLeansStrip(g.date) : ""}
       ${hasTrackable ? `<div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>` : ""}
       <div class="vl-grid">${cards}</div>

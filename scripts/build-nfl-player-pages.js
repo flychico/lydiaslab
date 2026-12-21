@@ -36,6 +36,14 @@ const niceDate = iso => {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
   return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 };
+const fmtKickoffET = k => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(k || "").trim());
+  if (!m) return k || "";
+  let h = +m[1];
+  const min = m[2], ap = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return `${h}:${min} ${ap} ET`;
+};
 
 const MKT_LABEL = {
   QB_PASS_YARDS: "Passing Yards",
@@ -270,7 +278,7 @@ ${GA_HEAD}
     <h1>${esc(p.name)}: Injury Status &amp; Week ${esc(game.week || "")} Projections</h1>
     <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
       <span class="pill ${st.cls}">${esc(st.pill)}</span>
-      <span style="font-size:.84rem;color:var(--text-dim)">${esc(nickTeam)} ${isHome ? "vs" : "at"} ${esc(oppNick)}${game.kickoff ? ` &middot; ${esc(game.kickoff)}` : ""}</span>
+      <span style="font-size:.84rem;color:var(--text-dim)">${esc(nickTeam)} ${isHome ? "vs" : "at"} ${esc(oppNick)}${game.kickoff ? ` &middot; ${esc(fmtKickoffET(game.kickoff))}` : ""}</span>
     </div>
   </header>
 
@@ -398,7 +406,10 @@ function main() {
 
   const focusSet = new Set((focusDoc[date] || []).map(gameKey));
   const matchups = readJson(path.join(ROOT, `data/nfl/matchups/${date}.json`), []);
-  const focusGames = (Array.isArray(matchups) ? matchups : []).filter(m => focusSet.has(gameKey(`${m.away}@${m.home}`)));
+  const allMatchups = Array.isArray(matchups) ? matchups : [];
+  const focusGames = focusSet.size
+    ? allMatchups.filter(m => focusSet.has(gameKey(`${m.away}@${m.home}`)))
+    : (allMatchups.length > 0 && allMatchups.length <= 2 ? allMatchups : []);
   if (!focusGames.length) { console.log(`nfl players ${date}: no focus games in matchups JSON`); return; }
 
   const leanDoc = readJson(path.join(ROOT, `data/nfl/lean-picks/${date}.json`), { calls: [] });
