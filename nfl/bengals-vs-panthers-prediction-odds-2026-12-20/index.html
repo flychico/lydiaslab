@@ -19,11 +19,11 @@
 <meta property="og:title" content="Bengals vs Panthers Prediction, Odds &amp; Props: Joe Burrow vs Bryce Young (Week 15) | Leo">
 <meta property="og:description" content="Joe Burrow leads the NFL in passing yards and touchdowns and Carolina can clinch the NFC South. Leo expects a closer, lower scoring game than the market. Player leans graded in public.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/matchups/bengals-vs-panthers/">
-<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_15_CIN_CAR.jpg">
+<meta property="og:image" content="https://ndhorizon.com/img/share/game-nfl-2026_15_CIN_CAR.jpg?v=20261220">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bengals vs Panthers Prediction, Odds &amp; Props: Joe Burrow vs Bryce Young (Week 15) | Leo">
 <meta name="twitter:description" content="Joe Burrow leads the NFL in passing yards and touchdowns and Carolina can clinch the NFC South. Leo expects a closer, lower scoring game than the market. Player leans graded in public.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_15_CIN_CAR.jpg">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/game-nfl-2026_15_CIN_CAR.jpg?v=20261220">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
@@ -884,7 +884,7 @@ table.bx tr:last-child td{border-bottom:0}
 
       
   <h2 class="sec" id="injuries">Bengals vs Panthers injury report</h2>
-  <p class="sub">Bengals and Panthers, Week 15, Sun, Dec 20, 7:51 PM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
+  <p class="sub">Bengals and Panthers, Week 15, Mon, Dec 21, 12:51 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
   <div class="tdgrid"><div class="tdcard injcard"><div class="td-head"><img src="/img/nfl/CIN.png" alt=""><b>CIN</b>
       <span class="sc-season">Game status</span></div>
     <p class="injsum">1 doubtful &middot; 1 questionable</p>
@@ -1318,17 +1318,6 @@ table.bx tr:last-child td{border-bottom:0}
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });
