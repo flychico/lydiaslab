@@ -36,6 +36,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-21 (Mon) Daily Debrief — Monday, December 21, 2026
+- Regime chop: SPX 7,349.16 (+0.66%, fourth straight gain) under its 200-day (≈ 7,378), VIX 17.00; S&P 14/30 direction none (14-day 7,189 under 30-day 7,278, price over both).
+- SPX levels: ceiling 7,364–7,378 (drop 50% + 200-day), 14 points over the close; floor 7,250–7,278 (drop 38.2% + 30-day).
+- Desk ideas: XOM Jan 15 $150 put ended on its $154.75 out line after Mizuho's upgrade (XOM high $156.35; ≈ −$192.50 est., price pending). XOM re-entry not enterable (no 15-minute failure under $154; high over the $156 out line), ruling pending. Nothing open; no new idea (fifth session without option quotes).
+- Docs changed: play-scorecard (Dec 21 header, XOM to closed, log), desk-rules (XOM post-mortem 4/8, Edge Registry, log), fib-curriculum (golden pocket revisit on SPX).
+- Page: https://ndhorizon.com/research/2026-12-21-daily-debrief/
+
 ### 2026-12-20 (Sun) Week Ahead — Week of Dec 21, 2026
 - Regime chop: SPX 7,301.33 under its 200-day (≈ 7,375), VIX under 17.5; S&P 14/30 direction none (14-day 7,193 under 30-day 7,278, price over both).
 - SPX levels for the week: ceiling 7,364–7,375 (drop 50% + 200-day); floor 7,250–7,278 (drop 38.2% + 30-day); then 7,219 and 7,151.
