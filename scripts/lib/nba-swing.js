@@ -21,6 +21,28 @@ const isNode = typeof module !== "undefined" && module.exports;
 const PK = isNode ? require("./nba-picks") : window.NBA_PICKS;
 const URLS = isNode ? require("./nba-urls") : window.NBA_URLS;
 
+const normPlayer = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const ROSTER_MOVES = (() => {
+  if (!isNode) return [];
+  try {
+    const fs = require("fs"), path = require("path");
+    const doc = JSON.parse(fs.readFileSync(path.join(__dirname, "../../data/nba/roster-moves.json"), "utf8"));
+    return Array.isArray(doc.moves) ? doc.moves : [];
+  } catch (_) { return []; }
+})();
+function isTradedPlayer(p, gameDate) {
+  if (!p) return false;
+  if (/\btraded\b/i.test(`${p.status || ""} ${p.detail || ""}`)) return true;
+  const nk = normPlayer(p.name || p.player);
+  if (!nk || !ROSTER_MOVES.length) return false;
+  return ROSTER_MOVES.some(mv => {
+    if (!mv || normPlayer(mv.name || mv.player) !== nk) return false;
+    if (gameDate && mv.effective && gameDate < mv.effective) return false;
+    if (gameDate && mv.until && mv.until < gameDate) return false;
+    return true;
+  });
+}
+
 function normCdf(z) {
   const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
@@ -63,7 +85,7 @@ function check(g, model) {
   if (L.pick && L.pick.ok) Object.assign(before, { ok: true, side: L.pick.side, p: L.pick.p, price: L.pick.price });
   const sets = [];
   for (const side of ["home", "away"]) {
-    const ps = (L.missing[side] || []).filter(open).map(p => ({ ...p, side }));
+    const ps = (L.missing[side] || []).filter(p => open(p) && !isTradedPlayer(p, g.date)).map(p => ({ ...p, side }));
     for (const p of ps) sets.push({ scope: "player", team: side, players: [p] });
     if (ps.length > 1) sets.push({ scope: "team", team: side, players: ps });
   }
@@ -88,12 +110,13 @@ function check(g, model) {
   return { open: sets.filter(s => s.scope === "player").length, flags: kept };
 }
 
-/** The one line to show for a game (the first flag), or "". */
+/** The one line to show for a game (the first non-traded flag), or "". */
 function line(g) {
-  const d = g && g.leo && g.leo.depends;
-  return d && d.length ? d[0].text : "";
+  const d = (g && g.leo && g.leo.depends) || [];
+  const valid = d.filter(f => !(f.players || []).some(p => isTradedPlayer(p, g && g.date)));
+  return valid.length ? valid[0].text : "";
 }
 
-const api = { check, line, sentence };
+const api = { check, line, sentence, isTradedPlayer };
 if (isNode) module.exports = api; else window.NBA_SWING = api;
 })();

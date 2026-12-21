@@ -145,13 +145,7 @@ function gameCard(m) {
     // Totals are information only (DEC-20261119-01): Leo's number, never a call.
     if (c.info) return `<div class="wc-box"><span class="wc-k">Leo&rsquo;s total</span><b>${c.proj != null ? esc(String(c.proj)) : "n/a"}</b><span class="wc-s">${c.line != null ? "line " + esc(String(c.line)) + ", " : ""}information</span></div>`;
     const r = c.call ? res(mk) : null;
-    const cleanRef = txt => {
-      const s = String(txt || "");
-      if (!/ref(eree)? headwind/i.test(s)) return s;
-      const fav = m.referee && m.referee.lean === "home" ? "Ref favors Home" : m.referee && m.referee.lean === "away" ? "Ref favors Away" : "Ref favors other team";
-      return s.replace(/blocked by referee headwind/ig, `blocked: ${fav} team`).replace(/\bref(eree)? headwind\b/ig, fav);
-    };
-    return `<div class="wc-box${c.call ? " on" : ""}${r === "W" ? " win" : r === "L" ? " loss" : ""}"><span class="wc-k">${MK[mk]}</span><b>${c.call ? esc(nickify(m, c.label)) : "No call"}</b><span class="wc-s">${c.call ? tag(r) : esc(nickify(m, cleanRef(c.short || c.pass || "")))}</span></div>`;
+    return `<div class="wc-box${c.call ? " on" : ""}${r === "W" ? " win" : r === "L" ? " loss" : ""}"><span class="wc-k">${MK[mk]}</span><b>${c.call ? esc(nickify(m, c.label)) : "No call"}</b><span class="wc-s">${c.call ? tag(r) : "Below call bar"}</span></div>`;
   };
   const side = t => {
     const p = pHome == null ? null : (t === m.home ? pHome : 1 - pHome);
@@ -170,8 +164,7 @@ function gameCard(m) {
     const r = m.referee; if (!r || !r.name) return "";
     const s = r.since_2023 || r.rolling_4y;
     const rec = s && s.n ? ` &middot; Home ATS ${s.home_ats} (${(s.home_ats_pct * 100).toFixed(1)}%)` : "";
-    const lean = r.lean === "home" ? ` &middot; Ref favors Home team (${esc(TEAMS.nick(m.home))})` : r.lean === "away" ? ` &middot; Ref favors Away team (${esc(TEAMS.nick(m.away))})` : "";
-    return `<p class="wc-why" style="margin-top:6px"><b>Ref:</b> ${esc(r.name)}${rec}${lean}</p>`;
+    return `<p class="wc-why" style="margin-top:6px"><b>Ref:</b> ${esc(r.name)}${rec}</p>`;
   })();
   const fmtAm = v => (v == null || !Number.isFinite(+v) || +v === 0) ? "" : (+v > 0 ? "+" : "") + Math.round(+v);
   const oddsStrip = (() => {
@@ -460,7 +453,7 @@ ${staticNav("nfl")}
   ${CTA.html()}
   ${glance(games)}
 
-  <div class="nfl-signup">
+  <div id="signup" class="nfl-signup">
     ${isThanksgivingWeek(season, week)
       ? `<div><b>${TG_BOX.head}</b><p>${TG_BOX.line}</p></div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="${TG_BOX.thanks}">`

@@ -11,9 +11,9 @@
 (function () {
 const COPY = {
   results: ["Get the Next Graded Card Free",
-    "Pre-game win chances, top Official Calls, and referee alerts in your inbox before start, then graded right here with misses kept."],
+    "Pre-game win chances, top Leo Picks &amp; Leans, and referee alerts in your inbox before start, then graded right here with misses kept."],
   night: ["Get Leo&rsquo;s Free Card Before Every Slate",
-    "Pre-game win probabilities, top Official Calls, and referee crew alerts in one morning email before kickoff or tip. Graded every morning, misses kept."],
+    "Pre-game win probabilities, top Leo Picks &amp; Leans, and referee crew alerts in one morning email before kickoff or tip. Graded every morning, misses kept."],
   td: ["Get Game-Day Anytime TD Calls Free Before Kickoff",
     "Final Sunday morning TD probabilities, Official TD &amp; WR Yards calls, and updated injury adjustments in one free email before kickoff."],
   thanksgiving: ["Free on Thanksgiving: the full member brief",
@@ -25,7 +25,7 @@ const TG_UNTIL = Date.parse("2026-11-26T18:00:00Z");   // Bears at Lions, 1:00pm
 const nflKind = (now) => ((now == null ? Date.now() : now) < TG_UNTIL ? "thanksgiving" : "night");
 function box(kind, extraStyle) {
   const c = COPY[kind] || COPY.night;
-  return '<section class="nba-signup leo-conv" aria-label="Free card by email" style="' + (extraStyle || "") + 'background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)">' +
+  return '<section id="signup" class="nba-signup leo-conv" aria-label="Free card by email" style="' + (extraStyle || "") + 'background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 10px 26px rgba(26,37,53,.14)">' +
     '<div style="font-size:.67rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#E4C878;margin-bottom:4px">Free Pre-Game Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div>' +
     '<h2 style="font-family:\'EB Garamond\',Georgia,serif;font-size:1.45rem;font-weight:600;color:#fff;margin:0 0 6px;line-height:1.15">' + c[0] + '</h2>' +
     '<div class="leo-proof-strip" data-leo-proof-strip="auto"></div>' +

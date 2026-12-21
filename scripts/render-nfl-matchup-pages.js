@@ -1767,22 +1767,44 @@ function pickBox(m){
     return t.replace(/blocked by referee headwind/ig, `blocked: ${fav} team`).replace(/\bref(eree)? headwind\b/ig, fav);
   };
   const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?(m.referee&&m.referee.lean==="home"?"Ref favors Home · unlocked":"Ref favors Away · unlocked"):"")):"",on:!!c.call,result:res(key,c)};
-  const tdChips=tdCalls.map(c=>({
-    label:c.frozen?"Official TD Call":"Official TD Call (Early)",
-    value:c.player,
-    note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · locks at kickoff")].filter(Boolean).join(" · "),
-    on:true,
-    result:c.result==="W"?"W":c.result==="L"?"L":"",
-    liveAttr:`data-nfl-td-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
-  }));
-  const recChips=recCalls.map(c=>({
-    label:c.frozen?`Official WR Rec Call (${c.depth})`:`Official WR Rec Call (${c.depth}, Early)`,
-    value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`,
-    note:[`Leo ${c.projection} yds`,c.price!=null?REC_CALLS.fmtPrice(c.price):null].filter(Boolean).join(" · "),
-    on:true,
-    result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
-    liveAttr:`data-nfl-rec-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
-  }));
+  const injStatusOf = name => {
+    const I = m.injuries; if (!I || !name) return "";
+    const nk = normTdName(name);
+    for (const side of [I.away, I.home]) {
+      if (!side) continue;
+      const list = side.final ? (side.listed || []) : (side.practice || []);
+      const hit = list.find(x => normTdName(x.player) === nk);
+      if (hit) {
+        const st = hit.status || (hit.practice && /did not|limited/i.test(hit.practice) ? hit.practice : "");
+        if (st && /^(Out|Doubtful|Questionable|Did Not Participate|Limited)/i.test(st)) {
+          return hit.injury ? `${st} (${hit.injury})` : st;
+        }
+      }
+    }
+    return "";
+  };
+  const tdChips=tdCalls.map(c=>{
+    const injTag = injStatusOf(c.player);
+    return {
+      label:c.frozen?"Official TD Call":"Official TD Call (Early)",
+      value:c.player,
+      note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · locks at kickoff"),injTag||null].filter(Boolean).join(" · "),
+      on:true,
+      result:c.result==="W"?"W":c.result==="L"?"L":"",
+      liveAttr:`data-nfl-td-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
+    };
+  });
+  const recChips=recCalls.map(c=>{
+    const injTag = injStatusOf(c.player);
+    return {
+      label:c.frozen?`Official WR Rec Call (${c.depth})`:`Official WR Rec Call (${c.depth}, Early)`,
+      value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`,
+      note:[`Leo ${c.projection} yds`,c.price!=null?REC_CALLS.fmtPrice(c.price):null,injTag||null].filter(Boolean).join(" · "),
+      on:true,
+      result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
+      liveAttr:`data-nfl-rec-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
+    };
+  });
   const MK_JF={QB_PASS_YARDS:"Pass Yds",RB_RUSH_YARDS:"Rush Yds",WR_REC_YARDS:"Rec Yds"};
   const jfChips=jfCalls.slice(0,0).map(c=>({
     label:"Heavy-Juice Fade (Separate)",

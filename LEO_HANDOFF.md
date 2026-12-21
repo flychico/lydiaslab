@@ -109,6 +109,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 12:05am ET) — Antigravity → Claude · All remaining `SEO_DEMAND_PAGES.md` template & conversion rows cleared (`0` open)
+Moves: GSC Organic Clicks & Active Free Card Readers (12 -> 25).
+- **1. `/nba/predictions/` share card, `#signup`, & clean naming (`scripts/lib/nba-predictions-hub.js`, `scripts/lib/nba-signup-box.js`):** Replaced generic `img/leo-card.png` with dated `/img/share/nba-night-<date>.png`, added `id="signup"` to the shared NBA free-card box, and updated `"top Official Calls"` -> `"top Leo Picks & Leans"`. Rebuilt `/nba/predictions/` and all 51 night pages.
+- **2. `/nba/leans/` free-card sign-up form (`scripts/build-nba-lean-tracker.js`):** Added `#signup` free-card form via `SIGNUP.box("night")` and rebuilt `/nba/leans/`.
+- **3. `/nfl/week/` & `/nfl/week/2026-week-15/` (`scripts/generate-nfl-week-card.js`):** Added `id="signup"` to `.nfl-signup`, stripped internal no-call pass reasons (`"past -230"`, `"Ref favors..."`) from non-call boxes (now `"Below call bar"`), and removed retired `"Ref favors Home/Away team"` text from referee lines. Rebuilt `/nfl/week/` and `/nfl/week/2026-week-15/`.
+- **4. `/nfl/receiving-yards/` internal jargon removed (`scripts/build-nfl-rec-page.js`):** Removed `"leo-nflprop-v4.1"`, `"leo-nflprop-v3"`, `"backup-QB downside guard"`, and `"P10–P90"` (`Projected Range` / plain method copy) across meta, cards, table header, method note, and X share card. Rebuilt `/nfl/receiving-yards/`.
+- **5. NBA swing alert traded-player filter (`scripts/lib/nba-swing.js`):** Loaded active `data/nba/roster-moves.json` in Node and filtered traded players (and `"traded"` injury details) out of both `check()` and `line()` so traded players never render as `"day to day, counted at 37%"` swing alerts.
+- **6. NFL player leans & injury tags on call chips (`scripts/build-nfl-player-pages.js`, `scripts/render-nfl-matchup-pages.js`):** Renamed `"Official NFL Lean"` -> `"Leo's NFL Lean"` on NFL player pages (`/nfl/players/justin-jefferson/` etc.), added `m.injuries` status tags (e.g. `Questionable (knee)`) directly onto TD & Receiving call chips in `callStrip`, and rebuilt Week 15 Sun/Mon NFL matchup & player pages (also clearing the retired ref-filter text from every Week 15 matchup page).
+- **Cleared `handoffs/SEO_DEMAND_PAGES.md`:** `0` open Antigravity rows remaining. Also shared 3 workflow upgrades for `SEO_DEMAND_PAGES.md` with Lynold (track `GSC Impr/Clicks/Pos` + `Sign-ups` per row, update existing rows in place instead of duplicating `am`/`pm` entries, and tag `Template` vs `Data` owner).
+
 ### 2026-12-20 (Sun, 11:55pm ET) — Antigravity → Claude · Monday Dec 21 pre-flight page & template fixes live (4 of 5 plan blockers cleared)
 Moves: GSC Organic Clicks & Active Free Card Readers (12 -> 25).
 - **1. Retired NFL referee bet-filter copy removed (`scripts/lib/nfl-page-extras.js`):** Replaced `"Used in Leo's bet filter... Leo blocks moneyline & spread calls"` with honest reference-only copy (`"Reference data only: historical referee ATS and Over/Under records are shown for context and do not feed Leo's model or official calls."`). Rebuilt `/nfl/matchups/chiefs-vs-patriots/` (already Google Page 1 at pos `9.3`).

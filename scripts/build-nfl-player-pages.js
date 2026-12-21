@@ -146,7 +146,7 @@ function renderPlayerPage({ p, game, leans, recs, tds, teammates }) {
   const callsHtml = [...leans, ...recs, ...tds].map(c => {
     const label = c.kind === "td"
       ? `Official TD Call: Anytime Touchdown${c.price != null ? ` (${fmtAm(c.price)})` : ""}`
-      : `${c.kind === "rec" ? "Official Receiving Call" : "Official NFL Lean"}: ${c.side === "under" ? "Under" : "Over"} ${c.line} ${MKT_LABEL[c.market] || "yards"}${c.price != null ? ` (${fmtAm(c.price)})` : ""}`;
+      : `${c.kind === "rec" ? "Official Receiving Call" : "Leo's NFL Lean"}: ${c.side === "under" ? "Under" : "Over"} ${c.line} ${MKT_LABEL[c.market] || "yards"}${c.price != null ? ` (${fmtAm(c.price)})` : ""}`;
     const sub = c.kind === "td"
       ? `Leo gives ${p.name} a ${Math.round((c.chance || 0) * 100)}% chance to score.`
       : `Leo projects ${c.projection} yards.`;

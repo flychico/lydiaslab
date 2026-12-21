@@ -127,6 +127,17 @@ function renderPredictionsHub({ all, results, DATA, ORIGIN, GA_HEAD, staticNav, 
     publisher: { "@type": "Organization", "@id": `${ORIGIN}/#organization`, name: "New Dawn Horizon", alternateName: "ND Horizon", url: `${ORIGIN}/` }
   };
 
+  const shareDir = path.join(__dirname, "../../img/share");
+  const datedShare = `nba-night-${defaultDate}.png`;
+  const shareImg = (() => {
+    if (fs.existsSync(path.join(shareDir, datedShare))) return `/img/share/${datedShare}`;
+    try {
+      const files = fs.readdirSync(shareDir).filter(f => /^nba-night-\d{4}-\d{2}-\d{2}\.png$/.test(f)).sort();
+      if (files.length) return `/img/share/${files[files.length - 1]}`;
+    } catch (_) {}
+    return "/img/share/nba-props-2026-12-20.jpg";
+  })();
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,8 +149,8 @@ ${GA_HEAD}
 <link rel="canonical" href="${ORIGIN}${url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="New Dawn Horizon">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${ORIGIN}${url}"><meta property="og:image" content="${ORIGIN}/img/leo-card.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/img/leo-card.png">
+<meta property="og:url" content="${ORIGIN}${url}"><meta property="og:image" content="${ORIGIN}${shareImg}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}${shareImg}">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <style>

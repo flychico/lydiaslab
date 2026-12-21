@@ -95,6 +95,7 @@ ${nav}
     <table><thead><tr><th data-k="date">Night</th><th data-k="game" class="hide-m">Game</th><th data-k="player">Player &amp; lean</th><th data-k="rank" class="n hide-m">Rank</th><th data-k="price" class="n">Price</th><th data-k="proj" class="n">Leo</th><th data-k="actual" class="n">Final</th><th data-k="result" class="n">Result</th><th data-k="units" class="n">Units</th></tr></thead><tbody id="rows"></tbody></table>
     <p class="lt-note">1 unit a lean at the posted price. A push or a player who did not play counts as zero. Records under 50 leans are small samples.</p>
   </section>
+  ${require("./lib/nba-signup-box").box("night")}
 </main>
 <footer id="footer"></footer>
 <script src="/js/app.js"></script>
