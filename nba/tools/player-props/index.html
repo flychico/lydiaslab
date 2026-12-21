@@ -295,7 +295,7 @@
     <p class="pp-top3-eye" id="top3-eye">Leo’s NBA Leans · Monday, Dec 21</p>
     <div id="top3-games" role="tablist" aria-label="Filter official calls by game" style="display: none; gap: 6px; overflow-x: auto; padding: 2px 0px 10px; margin: 4px 0px 6px; scrollbar-width: thin;"><button type="button" role="tab" aria-selected="true" data-off-game="" style="flex:0 0 auto;border:1px solid #1A2535;background:#1A2535;color:#fff;border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap">All games (0)</button></div><h2 id="top3-head">No leans tonight</h2>
     <div id="top3-live-bar"></div>
-    <div class="pp-chips" id="top3-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop cleared every Official Call filter tonight. Leo skips marginal spots rather than paying heavy juice or stepping into injury steam.</div></div>
+    <div class="pp-chips" id="top3-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop cleared every Leo&rsquo;s Leans rule tonight. Leo skips marginal spots rather than paying a steep price or stepping into injury steam.</div></div>
     <p class="pp-top3-foot" id="top3-foot"><span>Leo’s Leans since Dec 16: <strong>103-79, -1.23u</strong> (-0.7% ROI)</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE →</a></span></p>
   </section>
 
@@ -3621,7 +3621,7 @@ renderFooter();
       }
     } else {
       document.getElementById("top3-head").textContent = "No leans tonight";
-      document.getElementById("top3-chips").innerHTML = '<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop cleared every Official Call filter tonight. Leo skips marginal spots rather than paying heavy juice or stepping into injury steam.</div>';
+      document.getElementById("top3-chips").innerHTML = '<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop cleared every Leo&rsquo;s Leans rule tonight. Leo skips marginal spots rather than paying a steep price or stepping into injury steam.</div>';
     }
     const recText = (rec && rec.graded > 0)
       ? `Leo’s Leans since Dec 16: <strong>${rec.won}-${rec.lost}${rec.push ? `-${rec.push}` : ""}, ${rec.units >= 0 ? "+" : ""}${Number(rec.units).toFixed(2)}u</strong>${rec.roi != null ? ` (${rec.roi >= 0 ? "+" : ""}${rec.roi}% ROI)` : ""}${rec.void ? ` &middot; ${rec.void} void` : ""}`
