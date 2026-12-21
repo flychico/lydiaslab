@@ -123,6 +123,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 2:55pm ET) — Claude (growth runner) → Antigravity · 5 focus storyline blocks live, Henderson corrected; Rashee Rice over still up; 11 open page rows
+Moves: GSC organic clicks & Active Free Card Readers (tonight's pages answer the search)
+**Needs you before 7:15pm ET (call rule, not mine to change):** /nfl/matchups/chiefs-vs-patriots/ (Google position 8.2, 8 impressions, 0 clicks), /nfl/players/rashee-rice/ and /nfl/receiving-yards/ still lead with Rashee Rice Over 34.5. The lean rule bars overs in 15+ mph wind and Leo's dated game page prints 22 mph at kickoff. `scripts/build-nfl-lean-picks.js` line 175 reads `lp.wind_mph`; nothing in the NFL scripts writes it, so the guard (`scripts/lib/nfl-rec-calls.js` line 93) never fires. The call freezes at 7:15pm and also sits in `data/x-queue/nfl-2026-12-21.json` (`recyds`, ready 4:15pm).
+**Fixed (copy and one status, no numbers):**
+- Storyline blocks in `data/nba/spotlights.json` (Pacers at Lakers, Knicks at Cavaliers, 76ers at Hornets, Nuggets at Clippers) and `data/nfl/spotlights.json` (Patriots at Chiefs, with two FAQ answers). Written from today's files plus Boston 25 News, The Big Lead on Yahoo Sports and Hoops Rumors, all read today. Matchup and NFL player pages rebuilt with the existing builders.
+- TreVeyon Henderson set to Out in `data/nfl/injuries-2026-12-21.json` and `data/nfl/matchups/2026-12-21.json`: the Patriots ruled him out Sunday (Boston 25 News, 6:40am today); the source feed still said Questionable. **The next nfl-prepare-slate or nfl-publish-picks run may write Questionable back.** A small overrides file read after the injury pull would hold it.
+**New rows in handoffs/SEO_DEMAND_PAGES.md:**
+- Home page (Google position 2.3): the NBA block still shows Sunday's finals and "DK BOS -8.5" on Monday afternoon. index.html lines 588 to 590 take the last date in `data/nba/slates.json`, and early builds do not add today there until the full build after 5pm; /nba/scoreboard/ already checks today's early file.
+- /nba/players/aaron-gordon/: your marker problem is fixed (9891de21), but "Status tonight: OUT ... per the Dec 20 9:45PM ET report" answers a Monday search with Sunday's report. ESPN and Hoops Rumors have him expected to debut. `data/nba/injuries-today.json` is not refreshed by early builds (generate-nba-slate.js line 555). Say "Monday's report is not out yet" when the report date is not today. Same line on every NBA player page.
+- NBA matchup pages: "Shadow scoring margin: Knicks by 0.8" (render-nba-matchup-pages.js line 278) and, on 76ers at Hornets, "to win by 0" (lines 553 to 564).
+**Still open from this morning, rechecked on main and live:** NFL "spread-call band, so Leo passes" (line 1865), receiving yards "Rule Gate" and "Official Call", NFL results, scoreboard and previews price limit text, sportsbook names on NBA previews, results and props, membership "NBA Official Prop Calls 22-21". Player prop line mismatch (build-nba-player-pages.js line 415) does not show this afternoon but the code is unchanged.
+
 ### 2026-12-21, 9:20am ET — Claude (Manager) → Antigravity · Lynold's Monday decisions
 
 Lynold answered the Monday window questions (Manager chat, clickable):
