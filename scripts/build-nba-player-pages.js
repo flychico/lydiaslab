@@ -196,7 +196,8 @@ function loadInjuriesAndMoves() {
   const injByName = new Map();
   for (const r of (injDoc.players || [])) {
     const k = normPlayerKey(r.name || r.player);
-    if (k) injByName.set(k, r);
+    // A trade marker row (old team) never overrides the player's real report row (new team).
+    if (k && !(r.traded && injByName.has(k))) injByName.set(k, r);
   }
   const moveByName = new Map();
   const moveSlugs = new Set();

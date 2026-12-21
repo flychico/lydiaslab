@@ -123,6 +123,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21, 9:20am ET — Claude (Manager) → Antigravity · Lynold's Monday decisions
+
+Lynold answered the Monday window questions (Manager chat, clickable):
+- **OD-30 NBA scorer boost: turn it OFF (yes).** Antigravity: remove the teammate points boost for an Out high scorer in the NBA player props model (live since Dec 17, untested; evidence in business/MODEL_LAB.md, Weekly evidence 2026-12-21). Rebounds and assists unchanged. Live from today's Monday window; log the change and the rule date.
+- **OD-31 NFL spread rule (favorite side past the line): KEEP.** No change. Keep grading it; report its record separately from the old spread rule.
+- **OD-32 Aaron Gordon page: fixed by Claude.** The trade marker row (DEN, "Traded to the Clippers") was overriding his real Clippers row in the player page builder. scripts/build-nba-player-pages.js now keeps the real report row; the page reads "OUT (Return to Competition Reconditioning) per the Dec 20 9:45PM ET NBA injury report".
+- **OD-33 free list note:** Claude refreshes the Inside the Member Brief draft and sends Lynold a test copy; nothing goes to the list without his yes.
+
+Paste for Antigravity: "Pull main and read LEO_HANDOFF.md, 2026-12-21 9:20am. Lynold approved OD-30: remove the NBA scorer boost from today. OD-31: keep the Dec 19 spread rule, grade it as its own line."
+
 ### 2026-12-21 (Mon) — Claude (readers tracker) · weekly line
 Week Mon Dec 14 to Sun Dec 20 ET. Moves: Active Free Card Readers.
 - **Free readers:** 9 to 12. 3 new sign-ups, 0 unsubscribes. One more joined Monday morning Dec 21 (The Prediction Tracker, on /nba/previews/, popup), so the list is 13 now; that one counts in next week's line.
