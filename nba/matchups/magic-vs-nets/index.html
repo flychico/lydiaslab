@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Magic vs Nets</p>
   <h2 class="lx-h">Final: Magic 101, Nets 97</h2>
   <p class="lx-sub">Leo had the Magic at 50%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Courtney Kirkland (Crew Chief)</strong> &middot; Crew Home ATS 48.6% · Over 45.1% · 39.6 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Courtney Kirkland · Suyash Mehta · Ashley Moyer-Gleich</div></div><a href="/nba/referees/courtney-kirkland/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Courtney Kirkland (Crew Chief)</strong> &middot; Crew Home ATS 48.0% · Over 44.5% · 39.5 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Courtney Kirkland · Suyash Mehta · Ashley Moyer-Gleich</div></div><a href="/nba/referees/courtney-kirkland/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Magic 50%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Magic -0.5</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Magic -3.5</span><span class="lx-n">ORL -155 · BKN +130</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Leo&#39;s biggest factor: the Magic rate about 3.7 points a game stronger in Leo&#39;s model. The Magic (13-12) average 109.4 points a game against a Nets defense allowing 116.7, so Leo expects the Magic above their usual scoring pace around 113.1 points (+3.7 over their average).</li><li>The Nets (9-17) average 111.2 points a game against a Magic defense allowing 109.6, putting their projected scoring right near their season pace at around 110.4 points.</li><li>Nolan Traore is out for the Nets (right hamstring strain), pulling 12.9 PPG out of their rotation (14 games).</li><li>Leo expects the Magic to win by 0.5, compared to the market line at 3.5. That 3-point gap is a modest lean rather than a major market mismatch.</li></ul>
@@ -514,9 +514,9 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
         <tbody><tr>
     <td><b>Courtney Kirkland</b> <span class="vl-mkt">CHIEF</span></td>
-    <td class="num">59</td>
-    <td class="num"><b>57.6%</b> <span class="dim">(34-25)</span></td>
-    <td class="num"><b>47.5%</b> <span class="dim">(28-31)</span></td>
+    <td class="num">60</td>
+    <td class="num"><b>56.7%</b> <span class="dim">(34-26)</span></td>
+    <td class="num"><b>46.7%</b> <span class="dim">(28-32)</span></td>
     <td class="num">40.3 <span class="dim">(+0.2)</span></td>
     <td class="num">47.8 <span class="dim">(+0.7)</span></td>
   </tr><tr>
@@ -528,10 +528,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num">45.5 <span class="dim">(-0.6)</span></td>
   </tr><tr>
     <td><b>Ashley Moyer-Gleich</b></td>
-    <td class="num">59</td>
-    <td class="num"><b>55.9%</b> <span class="dim">(33-26)</span></td>
-    <td class="num"><b>49.2%</b> <span class="dim">(29-30)</span></td>
-    <td class="num">39.2 <span class="dim">(-0.5)</span></td>
+    <td class="num">60</td>
+    <td class="num"><b>55%</b> <span class="dim">(33-27)</span></td>
+    <td class="num"><b>48.3%</b> <span class="dim">(29-31)</span></td>
+    <td class="num">39.1 <span class="dim">(-0.5)</span></td>
     <td class="num">44.8 <span class="dim">(-1.1)</span></td>
   </tr></tbody>
       </table></div>
@@ -893,19 +893,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

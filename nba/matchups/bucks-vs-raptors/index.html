@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Raptors vs Bucks</p>
   <h2 class="lx-h">Final: Raptors 130, Bucks 119</h2>
   <p class="lx-sub">Leo had the Raptors at 63%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Nick Buchert (Crew Chief)</strong> &middot; Crew Home ATS 50.0% · Over 42.9% · 39.3 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Nick Buchert · Jenna Schroeder · Ashley Moyer-Gleich</div></div><a href="/nba/referees/nick-buchert/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Nick Buchert (Crew Chief)</strong> &middot; Crew Home ATS 49.7% · Over 42.6% · 39.3 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Nick Buchert · Jenna Schroeder · Ashley Moyer-Gleich</div></div><a href="/nba/referees/nick-buchert/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Raptors 63%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Raptors -5</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Raptors -7.5</span><span class="lx-n">TOR -285 · MIL +232</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 63%: the Raptors rate about 7.5 points a game stronger in Leo&#39;s model. The Raptors (9-13) average 112.6 points a game against a Bucks defense allowing 119.7, so Leo expects the Raptors above their usual scoring pace around 116.2 points (+3.6 over their average).</li><li>The Bucks (5-19) average 110.2 points a game against a Raptors defense allowing 111.5, putting their projected scoring right near their season pace at around 110.9 points.</li><li>Myles Turner is out for the Bucks (knee sprain), pulling 7.9 PPG out of their rotation (19 games).</li><li>Leo expects the Raptors to win by 5, compared to the market line at 7.5. That 2.5-point gap is a modest lean rather than a major market mismatch.</li></ul>
@@ -501,10 +501,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num">47.1 <span class="dim">(+0.3)</span></td>
   </tr><tr>
     <td><b>Ashley Moyer-Gleich</b></td>
-    <td class="num">59</td>
-    <td class="num"><b>55.9%</b> <span class="dim">(33-26)</span></td>
-    <td class="num"><b>49.2%</b> <span class="dim">(29-30)</span></td>
-    <td class="num">39.2 <span class="dim">(-0.5)</span></td>
+    <td class="num">60</td>
+    <td class="num"><b>55%</b> <span class="dim">(33-27)</span></td>
+    <td class="num"><b>48.3%</b> <span class="dim">(29-31)</span></td>
+    <td class="num">39.1 <span class="dim">(-0.5)</span></td>
     <td class="num">44.8 <span class="dim">(-1.1)</span></td>
   </tr></tbody>
       </table></div>
@@ -881,19 +881,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

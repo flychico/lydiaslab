@@ -842,7 +842,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 (function(){
   const propCalls = [{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player_id":"4903027","player":"Cedric Coward","team":"MEM","opp":"POR","home":false,"market":"pts","side":"under","line":17.5,"proj":15.2,"gap":-2.3,"price":-120,"model_p":0.663,"book_p":0.545,"fair_am":-197,"edge":0.1178,"minutes":28.7,"games":22,"close_line":17.5,"clv":0,"locked_at":"2026-12-05T05:48:23.319Z","actual":9,"actual_minutes":28,"result":"W","units":0.83},{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player_id":"4683021","player":"Deni Avdija","team":"POR","opp":"MEM","home":true,"market":"pts","side":"under","line":25.5,"proj":23,"gap":-2.5,"price":-111,"model_p":0.603,"book_p":0.526,"fair_am":-152,"edge":0.0768,"minutes":32.6,"games":20,"close_line":26.5,"clv":-1,"locked_at":"2026-12-05T05:48:23.319Z","actual":23,"actual_minutes":39,"result":"W","units":0.9}];
-  const fadeCalls = [{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player_id":"4600663","player":"Zach Edey","team":"MEM","opp":"POR","home":false,"market":"pts","side":"over","juiced_side":"under","juiced_price":-137,"line":8.5,"proj":9.1,"gap":0.6,"price":107,"model_p":0.546,"book_p":0.483,"fair_am":-120,"edge":0.0631,"minutes":20.5,"games":17,"close_line":8.5,"clv":0,"locked_at":"2026-12-05T14:39:54.633Z","actual":9,"actual_minutes":22,"result":"W","units":1.07},{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player_id":"4431736","player":"Toumani Camara","team":"POR","opp":"MEM","home":true,"market":"reb","side":"under","juiced_side":"over","juiced_price":-139,"line":4.5,"proj":4.4,"gap":-0.1,"price":106,"model_p":0.518,"book_p":0.485,"fair_am":-108,"edge":0.0328,"minutes":33,"games":22,"close_line":4.5,"clv":0,"locked_at":"2026-12-05T16:48:23.126Z","actual":6,"actual_minutes":37,"result":"L","units":-1}];
+  const fadeCalls = [];
   const leanCalls = [{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player":"Scoot Henderson","market":"ast","side":"under","line":3.5,"price":-163},{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player":"Cedric Coward","market":"pra","side":"under","line":28.5,"price":-109},{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player":"Cam Spencer","market":"reb","side":"under","line":3.5,"price":-159},{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player":"Toumani Camara","market":"pra","side":"under","line":20.5,"price":-127},{"game_id":"401909453","tip_utc":"2026-12-06T03:00:00.000Z","player":"Ja Morant","market":"reb","side":"under","line":3.5,"price":-143}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
@@ -852,19 +852,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

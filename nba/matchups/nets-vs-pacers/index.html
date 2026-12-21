@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Nets vs Pacers</p>
   <h2 class="lx-h">Final: Nets 98, Pacers 90</h2>
   <p class="lx-sub">Leo had the Nets at 52%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Bill Kennedy (Crew Chief)</strong> &middot; Crew Home ATS 44.1% · Over 49.0% · 39.3 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Bill Kennedy · Matt Myers · Robert Hussey</div></div><a href="/nba/referees/bill-kennedy/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Bill Kennedy (Crew Chief)</strong> &middot; Crew Home ATS 43.8% · Over 48.6% · 39.3 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Bill Kennedy · Matt Myers · Robert Hussey</div></div><a href="/nba/referees/bill-kennedy/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Nets 52%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Nets -0.5</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Pacers -3.5</span><span class="lx-n">IND -162 · BKN +136</span></div><div class="lx-chip"><span class="lx-l">Upset Options</span><span class="lx-v">Nets +3.5 / ML +136</span><span class="lx-n">Upset options · Leo 52%</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Leo&#39;s biggest factor: injuries. Tyrese Haliburton is out for the Pacers (hamstring strain), pulling 21.8 PPG out of their rotation (4 games).</li><li>The Nets (0-5) average 110.2 points a game against a Pacers defense allowing 119.8, so Leo expects the Nets above their usual scoring pace around 115 points (+4.8 over their average).</li><li>Leo expects the Nets to win by 0.5, while the line makes the Pacers 3.5-point favorites. That 4-point gap signals Leo sees real separation from the market number.</li><li>The Nets have lost their last 5 games.</li></ul>
@@ -493,10 +493,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num">39.8 <span class="dim">(-0.1)</span></td>
     <td class="num">44.9 <span class="dim">(-0.9)</span></td>
   </tr><tr>
-    <td><b>Matt Myers</b> <span class="vl-badge">SMALL SAMPLE</span></td>
-    <td class="num">49</td>
-    <td class="num"><b>57.1%</b> <span class="dim">(28-21)</span></td>
-    <td class="num"><b>55.1%</b> <span class="dim">(27-22)</span></td>
+    <td><b>Matt Myers</b></td>
+    <td class="num">50</td>
+    <td class="num"><b>56%</b> <span class="dim">(28-22)</span></td>
+    <td class="num"><b>54%</b> <span class="dim">(27-23)</span></td>
     <td class="num">39.3 <span class="dim">(-0.4)</span></td>
     <td class="num">45.9 <span class="dim">(-0.4)</span></td>
   </tr><tr>
@@ -813,19 +813,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

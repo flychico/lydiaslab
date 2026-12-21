@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Suns vs Warriors</p>
   <h2 class="lx-h">Final: Suns 113, Warriors 116</h2>
   <p class="lx-sub">Leo had the Warriors at 57%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Sean Wright (Crew Chief)</strong> &middot; Crew Home ATS 46.1% · Over 44.9% · 40.8 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Sean Wright · Kevin Cutler · J.T. Orr</div></div><a href="/nba/referees/sean-wright/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Sean Wright (Crew Chief)</strong> &middot; Crew Home ATS 45.9% · Over 45.1% · 40.8 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Sean Wright · Kevin Cutler · J.T. Orr</div></div><a href="/nba/referees/sean-wright/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Warriors 57%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Warriors -2.5</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Warriors -2.5</span><span class="lx-n">GS -136 · PHX +115</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 57%: the Warriors rate about 4.6 points a game stronger in Leo&#39;s model. The Warriors (4-3) average 117.7 points a game against a Suns defense allowing 124.5, so Leo expects the Warriors above their usual scoring pace around 121.1 points (+3.4 over their average).</li><li>The Suns (1-3) average 112 points a game against a Warriors defense allowing 114.9, putting their projected scoring right near their season pace at around 113.5 points.</li><li>Brandon Williams is out for the Warriors (quadriceps bruise), pulling 11.6 PPG out of their rotation (7 games).</li><li>Leo expects the Warriors to win by 2.5, compared to the market line at 2.5. Leo and the market line are closely aligned here, leaving minimal spread discrepancy.</li></ul>
@@ -462,11 +462,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
         <tbody><tr>
     <td><b>Sean Wright</b> <span class="vl-mkt">CHIEF</span></td>
-    <td class="num">66</td>
-    <td class="num"><b>50%</b> <span class="dim">(33-33)</span></td>
-    <td class="num"><b>47%</b> <span class="dim">(31-35)</span></td>
+    <td class="num">67</td>
+    <td class="num"><b>50.7%</b> <span class="dim">(34-33)</span></td>
+    <td class="num"><b>47.8%</b> <span class="dim">(32-35)</span></td>
     <td class="num">41.3 <span class="dim">(+0.8)</span></td>
-    <td class="num">45.4 <span class="dim">(-0.7)</span></td>
+    <td class="num">45.4 <span class="dim">(-0.8)</span></td>
   </tr><tr>
     <td><b>Kevin Cutler</b></td>
     <td class="num">66</td>
@@ -795,19 +795,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Nuggets vs Jazz</p>
   <h2 class="lx-h">Final: Nuggets 137, Jazz 123</h2>
   <p class="lx-sub">Leo had the Nuggets at 61%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Ben Taylor (Crew Chief)</strong> &middot; Crew Home ATS 50.2% · Over 52.9% · 40.6 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Ben Taylor · Sean Corbin · Mousa Dagher</div></div><a href="/nba/referees/ben-taylor/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Ben Taylor (Crew Chief)</strong> &middot; Crew Home ATS 50.0% · Over 53.2% · 40.6 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Ben Taylor · Sean Corbin · Mousa Dagher</div></div><a href="/nba/referees/ben-taylor/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Nuggets 61%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Nuggets -4</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Nuggets -5.5</span><span class="lx-n">DEN -217 · UTAH +180</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 61%: the Nuggets rate about 1.9 points a game stronger in Leo&#39;s model. The Nuggets (12-10) average 114.3 points a game against a Jazz defense allowing 114.9, putting their projected scoring right near their season pace at around 114.6 points.</li><li>The Jazz (7-18) average 109.9 points a game against a Nuggets defense allowing 115.8, so Leo expects the Jazz above their usual scoring pace around 112.9 points (+3 over their average).</li><li>Jaren Jackson Jr. is out for the Jazz (knee), pulling 16.3 PPG out of their rotation (4 games).</li><li>Leo expects the Nuggets to win by 4, compared to the market line at 5.5. Leo and the market line are closely aligned here, leaving minimal spread discrepancy.</li></ul>
@@ -497,9 +497,9 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num">46.1 <span class="dim">(-0.3)</span></td>
   </tr><tr>
     <td><b>Mousa Dagher</b></td>
-    <td class="num">65</td>
-    <td class="num"><b>47.7%</b> <span class="dim">(31-34)</span></td>
-    <td class="num"><b>56.9%</b> <span class="dim">(37-28)</span></td>
+    <td class="num">66</td>
+    <td class="num"><b>48.5%</b> <span class="dim">(32-34)</span></td>
+    <td class="num"><b>57.6%</b> <span class="dim">(38-28)</span></td>
     <td class="num">42 <span class="dim">(+1.2)</span></td>
     <td class="num">47.8 <span class="dim">(+0.7)</span></td>
   </tr></tbody>
@@ -869,19 +869,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

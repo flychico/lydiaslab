@@ -811,7 +811,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 (function(){
   const propCalls = [{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player_id":"4397183","player":"Aaron Wiggins","team":"ATL","opp":"BOS","home":true,"market":"pts","side":"under","line":14.5,"proj":12.3,"gap":-2.2,"price":-119,"model_p":0.696,"book_p":0.543,"fair_am":-229,"edge":0.153,"minutes":25.5,"games":22,"close_line":13.5,"clv":1,"locked_at":"2026-12-08T05:48:28.043Z","actual":16,"actual_minutes":34,"result":"L","units":-1},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player_id":"4065804","player":"Sam Hauser","team":"BOS","opp":"ATL","home":false,"market":"pts","side":"over","line":5.5,"proj":7.5,"gap":2,"price":-132,"model_p":0.716,"book_p":0.569,"fair_am":-252,"edge":0.1472,"minutes":21.2,"games":23,"close_line":5.5,"clv":0,"locked_at":"2026-12-08T05:48:28.043Z","actual":3,"actual_minutes":13,"result":"L","units":-1},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player_id":"4065648","player":"Jayson Tatum","team":"BOS","opp":"ATL","home":false,"market":"reb","side":"under","line":8.5,"proj":7.5,"gap":-1,"price":-121,"model_p":0.681,"book_p":0.548,"fair_am":-214,"edge":0.1339,"minutes":34.8,"games":21,"close_line":7.5,"clv":1,"locked_at":"2026-12-08T05:48:28.043Z","actual":10,"actual_minutes":37,"result":"L","units":-1}];
-  const fadeCalls = [{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player_id":"4065648","player":"Jayson Tatum","team":"BOS","opp":"ATL","home":false,"market":"ast","side":"under","juiced_side":"over","juiced_price":-149,"line":6.5,"proj":6.2,"gap":-0.3,"price":113,"model_p":0.567,"book_p":0.469,"fair_am":-131,"edge":0.0971,"minutes":34.8,"games":21,"close_line":6.5,"clv":0,"locked_at":"2026-12-08T11:13:32.947Z","actual":3,"actual_minutes":37,"result":"W","units":1.13},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player_id":"4251","player":"Paul George","team":"BOS","opp":"ATL","home":false,"market":"ast","side":"over","juiced_side":"under","juiced_price":-146,"line":3.5,"proj":3.7,"gap":0.2,"price":111,"model_p":0.529,"book_p":0.474,"fair_am":-112,"edge":0.0551,"minutes":30.6,"games":19,"close_line":3.5,"clv":0,"locked_at":"2026-12-08T05:48:28.102Z","actual":3,"actual_minutes":34,"result":"L","units":-1}];
+  const fadeCalls = [];
   const leanCalls = [{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player":"Jalen Johnson","market":"pts","side":"under","line":21.5,"price":-123},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player":"Nickeil Alexander-Walker","market":"reb","side":"over","line":2.5,"price":-157},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5,"price":-143},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player":"Baylor Scheierman","market":"pra","side":"over","line":7.5,"price":-130},{"game_id":"401937079","tip_utc":"2026-12-09T00:00:00.000Z","player":"Aaron Wiggins","market":"ast","side":"over","line":1.5,"price":-190}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
@@ -821,19 +821,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Kings vs Nuggets</p>
   <h2 class="lx-h">Final: Kings 102, Nuggets 115</h2>
   <p class="lx-sub">Leo had the Nuggets at 82%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Courtney Kirkland (Crew Chief)</strong> &middot; Crew Home ATS 46.1% · Over 48.8% · 40.8 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Courtney Kirkland · Eric Lewis · Jenna Reneau</div></div><a href="/nba/referees/courtney-kirkland/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Courtney Kirkland (Crew Chief)</strong> &middot; Crew Home ATS 45.8% · Over 48.5% · 40.8 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Courtney Kirkland · Eric Lewis · Jenna Reneau</div></div><a href="/nba/referees/courtney-kirkland/">Crew splits &rarr;</a></div>
   <div id="nba-game-live-bar"></div>
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Nuggets 82%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Nuggets -13</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Nuggets -14.5</span><span class="lx-n">DEN -880 · SAC +600</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div><div class="lx-chip on"><span class="lx-l">Leo’s Lean</span><span class="lx-v">Darius Acuff Jr. Under 7.5 AST <span class="lx-r w">RIGHT</span></span><span class="lx-n">Leo 6.2 · -122</span><div class="lx-live-slot" data-nba-live="5142620|ast"></div></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 82%: the Nuggets rate about 6.2 points a game stronger in Leo&#39;s model. The Nuggets (11-9) average 114.2 points a game against a Kings defense allowing 119.2, so Leo expects the Nuggets above their usual scoring pace around 116.7 points (+2.5 over their average).</li><li>The Kings (2-19) average 106.2 points a game against a Nuggets defense allowing 115.2, so Leo expects the Kings above their usual scoring pace around 110.7 points (+4.5 over their average).</li><li>Spencer Jones is out for the Nuggets (thumb sprain), pulling 3.5 PPG out of their rotation (11 games).</li><li>Leo expects the Nuggets to win by 13, compared to the market line at 14.5. Leo and the market line are closely aligned here, leaving minimal spread discrepancy.</li></ul>
@@ -483,9 +483,9 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
         <tbody><tr>
     <td><b>Courtney Kirkland</b> <span class="vl-mkt">CHIEF</span></td>
-    <td class="num">59</td>
-    <td class="num"><b>57.6%</b> <span class="dim">(34-25)</span></td>
-    <td class="num"><b>47.5%</b> <span class="dim">(28-31)</span></td>
+    <td class="num">60</td>
+    <td class="num"><b>56.7%</b> <span class="dim">(34-26)</span></td>
+    <td class="num"><b>46.7%</b> <span class="dim">(28-32)</span></td>
     <td class="num">40.3 <span class="dim">(+0.2)</span></td>
     <td class="num">47.8 <span class="dim">(+0.7)</span></td>
   </tr><tr>
@@ -810,19 +810,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

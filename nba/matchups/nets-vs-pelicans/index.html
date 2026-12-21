@@ -850,7 +850,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 (function(){
   const propCalls = [{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player_id":"5101761","player":"Mikel Brown Jr.","team":"BKN","opp":"NO","home":true,"market":"ast","side":"under","line":4.5,"proj":3.4,"gap":-1.1,"price":-116,"model_p":0.744,"book_p":0.537,"fair_am":-290,"edge":0.2067,"minutes":26,"games":18,"close_line":4.5,"clv":0,"locked_at":"2026-12-10T05:51:47.373Z","actual":5,"actual_minutes":34,"result":"L","units":-1}];
-  const fadeCalls = [{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player_id":"4432194","player":"Day'Ron Sharpe","team":"BKN","opp":"NO","home":true,"market":"reb","side":"under","juiced_side":"over","juiced_price":-140,"line":8.5,"proj":7.4,"gap":-1.1,"price":106,"model_p":0.626,"book_p":0.485,"fair_am":-167,"edge":0.1407,"minutes":24.9,"games":22,"close_line":8.5,"clv":0,"locked_at":"2026-12-10T05:51:47.437Z","actual":13,"actual_minutes":34,"result":"L","units":-1}];
+  const fadeCalls = [];
   const leanCalls = [{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player":"Mikel Brown Jr.","market":"ast","side":"under","line":4.5,"price":-128},{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player":"Michael Porter Jr.","market":"reb","side":"under","line":7.5,"price":-138},{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player":"Noah Clowney","market":"reb","side":"under","line":4.5,"price":-156},{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player":"Saddiq Bey","market":"ast","side":"over","line":1.5,"price":-178},{"game_id":"401937110","tip_utc":"2026-12-11T00:30:00.000Z","player":"Dejounte Murray","market":"pts","side":"over","line":10.5,"price":-127}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
@@ -860,19 +860,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

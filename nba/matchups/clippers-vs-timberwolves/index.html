@@ -229,7 +229,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Clippers vs Timberwolves</p>
   <h2 class="lx-h">Final: Clippers 104, Timberwolves 105</h2>
   <p class="lx-sub">Leo had the Timberwolves at 74%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Jason Goldenberg (Crew Chief)</strong> &middot; Crew Home ATS 43.6% · Over 49.0% · 39.2 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Jason Goldenberg · Matt Myers · Justin Van Duyne</div></div><a href="/nba/referees/jason-goldenberg/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Jason Goldenberg (Crew Chief)</strong> &middot; Crew Home ATS 43.3% · Over 48.6% · 39.2 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Jason Goldenberg · Matt Myers · Justin Van Duyne</div></div><a href="/nba/referees/jason-goldenberg/">Crew splits &rarr;</a></div>
   <div id="nba-game-live-bar"></div>
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Timberwolves 74%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Timberwolves -9</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Timberwolves -5.5</span><span class="lx-n">MIN -217 · LAC +180</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div><div class="lx-chip on"><span class="lx-l">Leo’s Lean</span><span class="lx-v">Terrence Shannon Jr. Under 3.5 REB <span class="lx-r w">RIGHT</span></span><span class="lx-n">Leo 2.7 · +100</span><div class="lx-live-slot" data-nba-live="4432847|reb"></div></div><div class="lx-chip on"><span class="lx-l">Leo’s Lean</span><span class="lx-v">Jonathan Kuminga Under 16.5 PTS <span class="lx-r l">WRONG</span></span><span class="lx-n">Leo 14 · -118</span><div class="lx-live-slot" data-nba-live="4433247|pts"></div></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 74%: the Timberwolves rate about 8.2 points a game stronger in Leo&#39;s model. The Timberwolves (17-6) average 116.1 points a game against a Clippers defense allowing 115.4, putting their projected scoring right near their season pace at around 115.8 points.</li><li>The Clippers (5-16) average 109.6 points a game against a Timberwolves defense allowing 106.4, putting their projected scoring right near their season pace at around 108 points.</li><li>Anthony Edwards is out for the Timberwolves (knee surgery), pulling 33.3 PPG out of their rotation (4 games).</li><li>Leo expects the Timberwolves to win by 9, compared to the market line at 5.5. That 3.5-point gap is a modest lean rather than a major market mismatch.</li></ul>
@@ -493,10 +493,10 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num">38.7 <span class="dim">(-0.8)</span></td>
     <td class="num">45.7 <span class="dim">(-0.6)</span></td>
   </tr><tr>
-    <td><b>Matt Myers</b> <span class="vl-badge">SMALL SAMPLE</span></td>
-    <td class="num">49</td>
-    <td class="num"><b>57.1%</b> <span class="dim">(28-21)</span></td>
-    <td class="num"><b>55.1%</b> <span class="dim">(27-22)</span></td>
+    <td><b>Matt Myers</b></td>
+    <td class="num">50</td>
+    <td class="num"><b>56%</b> <span class="dim">(28-22)</span></td>
+    <td class="num"><b>54%</b> <span class="dim">(27-23)</span></td>
     <td class="num">39.3 <span class="dim">(-0.4)</span></td>
     <td class="num">45.9 <span class="dim">(-0.4)</span></td>
   </tr><tr>
@@ -832,19 +832,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });
