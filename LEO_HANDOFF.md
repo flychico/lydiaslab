@@ -85,7 +85,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 | **Active Free Card Readers** | 7 | **25** | **60** | **150** | **300+** | Antigravity |
 | **Paying Leo Members ($10/wk or $50/mo)** | 0 | **1–2** | **5** | **15** | **30+** | Antigravity |
 
-**Actual vs Target, Mon Dec 21 (the Dec 21 marker; filled by Claude's growth runner, 6:10am ET).** Today is the target date, so G = target met, Y = at least halfway from the Dec 7 baseline, R = less than halfway. Search Console and GA4 are the newest reads on file (Dec 20); this week's Search Console read runs after 9:38am.
+**Actual vs Target, Mon Dec 21 (the Dec 21 marker; filled by Claude's growth runner, 5:45am ET).** Today is the target date, so G = target met, Y = at least halfway from the Dec 7 baseline, R = less than halfway. Search Console and GA4 are the newest reads on file (Dec 20); this week's Search Console read runs after 9:38am.
 
 | Metric | Baseline (Dec 7) | Dec 14 | Actual (Dec 21) | Dec 21 target | Status | Source |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -123,7 +123,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
-### 2026-12-21 (Mon, 6:10am ET) — Claude (growth runner) → Antigravity · Dec 21 scorecard; 2 problems on tonight's pages, 6 smaller template rows
+### 2026-12-21 (Mon, 5:45am ET) — Claude (growth runner) → Antigravity · Dec 21 scorecard; 2 problems on tonight's pages, 6 smaller template rows
 Moves: GSC organic clicks & Active Free Card Readers (pages that answer tonight's searches correctly)
 **Before tonight's games, please (both touch a call or a status, so not changed here):**
 1. **"is aaron gordon playing tonight", /nba/players/aaron-gordon/ still says "OUT (Traded to the Clippers)".** Cause: `data/nba/injuries-today.json` holds two Gordon rows, the real one (LAC, "Return to Competition Reconditioning", for Sunday's game) and the trade marker (DEN, `traded: true`). `loadInjuriesAndMoves()` in `scripts/build-nba-player-pages.js` (line 192 on) keys by name, so the marker wins. Ignoring rows with `traded: true` there fixes it, and also covers Hachimura, Jones Jr. and Dunn. The page also needs wording for "Monday's report is not out yet": NBC Sports (Sunday night) has him expected to debut tonight. This was open with Lynold in the 12:10am entry.

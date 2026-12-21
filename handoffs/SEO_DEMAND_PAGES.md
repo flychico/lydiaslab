@@ -2,7 +2,7 @@
 
 Mirror of the Claude Project doc `business/SEO_DEMAND_PAGES.md` (written by the growth runner at 5:37am and 2:37pm ET). Only the template-fix (Antigravity) rows are listed. A row leaves this list after the runner sees the fix on `main` and on the live page.
 
-Last checked: Mon Dec 21, 6:10am ET, `main` at bc7cc2b5. 8 open rows, most urgent first.
+Last checked: Mon Dec 21, 5:45am ET, `main` at bc7cc2b5. 8 open rows, most urgent first.
 
 | Added | Search | Page | Perf (GSC / Sign-ups) | What a searcher sees | Source |
 |---|---|---|---|---|---|
