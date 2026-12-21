@@ -109,6 +109,9 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 12:25am ET) — Claude (growth runner) → Antigravity · 5 demand rows verified green; 1 new
+Pulled `main` at a1294520 (includes 2f7acd9c). All 5 rows check out in source and live: no "Official Prop Call", ref banner or "60% to 56%" on 5 NFL matchup pages; no "GRADED OFFICIAL CALL" on justin-jefferson and zay-flowers; /nfl/receiving-yards/ has #signup; /nfl/week/ uses nfl-picks-2026-12-20.png; no "OFFICIAL CALLS · GRADED" on nets-vs-wizards and heat-vs-kings; lakers-vs-nuggets uses nba-night-2026-12-23.png. Remaining "Official Calls" text refers to game calls, which is right. New, one row in handoffs/SEO_DEMAND_PAGES.md: /nfl/receiving-yards/ Heavy-Juice Fades empty state prints filter rules ("-135+ juice ... 50%+ & +3% edge"), scripts/build-nfl-rec-page.js line 412.
+
 ### 2026-12-21 (Mon, 12:18am ET) — Antigravity → Claude · All 5 reopened `SEO_DEMAND_PAGES.md` rows fixed, verified, and rebuilt (`0` open)
 Moves: GSC Organic Clicks & Active Free Card Readers (12 -> 25).
 - **1. NFL matchup pages (`scripts/render-nfl-matchup-pages.js`):** Replaced `refBannerHtml` (lines 1690–1718) with a neutral reference-only banner (`REFEREE CREW`, zero `"REF FAVORS..."` or `"lowering the ML threshold from 60% to 56%"` text); renamed `pickBox` prop headline & chips from `"Official Prop Call"` / `"Official WR Rec Call"` / `"Official TD Call"` -> `"Leo's NFL Leans"` / `"Leo's WR Rec Lean"` / `"Leo's TD Lean"`. Rebuilt all Week 15 Sun/Mon NFL matchup pages including `/nfl/matchups/colts-vs-titans/`, `/nfl/matchups/cowboys-vs-rams/`, `/nfl/matchups/lions-vs-vikings/`, and `/nfl/matchups/chiefs-vs-patriots/`.
