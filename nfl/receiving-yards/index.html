@@ -145,8 +145,8 @@
       <td><b>Rashee Rice</b> <span class="tag-off">Official Call</span><div class="sub-td">KC &middot; <a href="/nfl/matchups/chiefs-vs-patriots/">NE @ KC</a> &middot; Mon, Dec 21</div></td>
       <td><span class="rc-depth wr1">WR1</span></td>
       <td class="num"><b>47</b></td>
-      <td class="num">35.5</td>
-      <td class="num"><span class="pos">+11.5 (Over)</span></td>
+      <td class="num">34.5</td>
+      <td class="num"><span class="pos">+12.5 (Over)</span></td>
       <td class="num"><b>9&ndash;87 yds</b><div class="sub-td">3&ndash;10 tgts</div></td>
       <td class="num">6.6</td>
       <td class="num">7.9</td>
@@ -196,7 +196,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
 (function(){
   const q=document.getElementById("rec-q"), dp=document.getElementById("rec-depth"), gm=document.getElementById("rec-game");
   const rows=[...document.querySelectorAll("#rec-tbl tbody tr[data-depth]")];
-  const BOARD_ROWS=[{"player":"Rashee Rice","team":"KC","depth":"WR1","matchup":"NE @ KC","date":"2026-12-21","proj":47,"line":35.5,"over_price":-110,"under_price":-114,"official":true},{"player":"Josh Downs","team":"KC","depth":"WR2","matchup":"NE @ KC","date":"2026-12-21","proj":35,"line":41.5,"over_price":-113,"under_price":-110,"official":false},{"player":"DeMario Douglas","team":"NE","depth":"WR2","matchup":"NE @ KC","date":"2026-12-21","proj":29,"line":23.5,"over_price":-105,"under_price":-111,"official":false},{"player":"Mack Hollins","team":"NE","depth":"WR1","matchup":"NE @ KC","date":"2026-12-21","proj":31,"line":28.5,"over_price":-114,"under_price":-110,"official":false}];
+  const BOARD_ROWS=[{"player":"Rashee Rice","team":"KC","depth":"WR1","matchup":"NE @ KC","date":"2026-12-21","proj":47,"line":34.5,"over_price":-113,"under_price":-110,"official":true},{"player":"Josh Downs","team":"KC","depth":"WR2","matchup":"NE @ KC","date":"2026-12-21","proj":35,"line":41.5,"over_price":-113,"under_price":-111,"official":false},{"player":"DeMario Douglas","team":"NE","depth":"WR2","matchup":"NE @ KC","date":"2026-12-21","proj":29,"line":23.5,"over_price":-110,"under_price":-111,"official":false},{"player":"Mack Hollins","team":"NE","depth":"WR1","matchup":"NE @ KC","date":"2026-12-21","proj":31,"line":28.5,"over_price":-111,"under_price":-111,"official":false}];
   function filter(){
     const qs=(q.value||"").trim().toLowerCase(), d=dp.value, g=gm.value;
     for(const r of rows){
