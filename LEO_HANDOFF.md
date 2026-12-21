@@ -123,6 +123,21 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon) — Claude (readers tracker) · weekly line
+Week Mon Dec 14 to Sun Dec 20 ET. Moves: Active Free Card Readers.
+- **Free readers:** 9 to 12. 3 new sign-ups, 0 unsubscribes. One more joined Monday morning Dec 21 (The Prediction Tracker, on /nba/previews/, popup), so the list is 13 now; that one counts in next week's line.
+- **By source:** Google 0, Bing 1, AI answer 1 (ChatGPT), X 0, Google Business Profile 0, direct 1, other 0.
+- **By page:** /nfl/anytime-touchdowns/2026-week-15/ 2 (1 direct on the page form, 1 ChatGPT on the popup), /nfl/matchups/cowboys-vs-rams/ 1 (Bing, page form).
+- **Most visited pages (GA4, Dec 13 to 19, by active users, from its top 10 list) and sign-ups Dec 14 to 20:** home page 41 users, 0; /nfl/anytime-touchdowns/ 24, 0; /nba/scoreboard/ 16, 0; /nfl/anytime-touchdowns/2026-week-15/ 14, 2; /nba/tools/player-props/ 12, 0. The GA4 window starts and ends one day earlier than the sign-up week, so read these side by side, not as exact rates.
+- **Searches behind them:** which search led to which page is not shown in the files. Google in its last 7 days (Dec 12 to 18): home page 2 clicks from 12 impressions, /nfl/anytime-touchdowns/ 0 clicks from 5 impressions at position 26.2, the other three pages not shown. Cowboys vs Rams had 3 Google impressions and 0 clicks at position 9.3; its sign-up came from Bing. Bing and ChatGPT search words are not shown.
+- **The leak:** the home page, 41 users and 0 sign-ups. By views it is /nba/scoreboard/, 115 views from 16 users and 0 sign-ups.
+- **The door:** the Week 15 anytime touchdown page, 2 sign-ups against 14 users. Small counts, so a lead and not a proven rate. By source, Bing gave 1 sign-up against 37 sessions, ChatGPT 1 against 75, direct 1 against 206.
+- **Emails to the free list:** 11 automated card emails, 104 deliveries, 0 failed. "Leo NBA card" daily Dec 14 to 20 (7) and "Leo NFL card, Week 14 or 15" Dec 14, 17, 19 and 20 (4). approved_by: not shown, card emails carry no such field. No approved notes to the free list this week; the last was sent Dec 8.
+- **Replies:** 0, so no themes. 2 founder notes went out from Gmail on Dec 15 to the two readers who joined Dec 13.
+- **Members:** 0 active, 0 trials, 0 new, 0 cancellations. There is no members.csv; the card logs also show 0 members.
+- **Progress to Jan 4:** 12 of 25 free readers at week end (13 as of Monday morning, 12 to go in 2 weeks), 0 of 3 members.
+- **Risk checks:** none failed. Every card email sent with 0 failed, list counts match the sign-up file at each send (9, then 11 and 12 on Dec 20), no reader appears twice. Not checked: PayPal itself (no PayPal mail in Gmail this week), the Gmail spam folder, and whether delivered emails were opened.
+
 ### 2026-12-21 (Mon, 5:45am ET) — Claude (growth runner) → Antigravity · Dec 21 scorecard; 2 problems on tonight's pages, 6 smaller template rows
 Moves: GSC organic clicks & Active Free Card Readers (pages that answer tonight's searches correctly)
 **Before tonight's games, please (both touch a call or a status, so not changed here):**
