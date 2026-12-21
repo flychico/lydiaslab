@@ -159,7 +159,9 @@ jobs:
       # See claude/NFL_WATCH_LIST.md. Fails the publish; warnings do not.
       - name: Health check
         if: steps.slate.outputs.games != '0'
-        run: node scripts/nfl-healthcheck.js
+        run: |
+          node scripts/generate-nfl-tracker.js || true
+          node scripts/nfl-healthcheck.js
 
       # The NFL card to the free list and members (DEC-20261017-07). Once per
       # slate date (data/email-log/nfl-card-<date>.json), never after the

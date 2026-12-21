@@ -293,8 +293,9 @@ for (const f of ["css/style.css","css/scoreboard.css"]) {
     // Sunday Nov 29's 1pm games) has ledger rows but nothing for the tracker, and failed every publish after.
     if (fs.existsSync(gf)) {
       const [gh, ...gl] = fs.readFileSync(gf, "utf8").split(/\r?\n/).filter(Boolean);
-      const ri = gh.split(",").indexOf("result");
-      for (const l of gl) { const c = l.split(","); if (ri < 0 || c[ri]) ledgerDates.add(c[0]); }
+      const hdr = gh.split(",");
+      const ri = hdr.indexOf("result"), si = hdr.indexOf("status");
+      for (const l of gl) { const c = l.split(","); if ((ri < 0 || c[ri]) && (si < 0 || c[si] === "official_pick")) ledgerDates.add(c[0]); }
     }
     const newest = [...ledgerDates].sort().pop();
     if (t.through !== newest) {

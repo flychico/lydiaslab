@@ -521,8 +521,8 @@ function readHistory() {
     date: DATE, ...(EARLY ? { early: true } : {}), generated_at: now, model_version: model.model_version, injuries_as_of: inj.timestamp,
     data_through: prev.length ? prev[prev.length - 1].date : null, games_rated: prev.length, lean_edge_pts: model.lean_edge_pts,
     games: out.sort((a, b) => a.tip_utc.localeCompare(b.tip_utc)),
-    // Flagged games want one more injury read 30 to 45 minutes before tip (HO-0097 ask 4). The dispatch is the Manager's.
-    rechecks: out.filter(g => g.leo && g.leo.depends && g.state === "pre").map(g => ({ game_id: g.game_id, tip_utc: g.tip_utc, recheck_utc: new Date(Date.parse(g.tip_utc) - 40 * 60e3).toISOString(), player: g.leo.depends[0].players.map(p => p.name).join(", ") }))
+    // Flagged games want one more injury read 30 to 45 minutes before tip (HO-0097 ask 4). Drop once passed.
+    rechecks: out.filter(g => g.leo && g.leo.depends && g.state === "pre" && (Date.parse(g.tip_utc) - 40 * 60e3) > Date.now()).map(g => ({ game_id: g.game_id, tip_utc: g.tip_utc, recheck_utc: new Date(Date.parse(g.tip_utc) - 40 * 60e3).toISOString(), player: g.leo.depends[0].players.map(p => p.name).join(", ") }))
   };
   if (locksChanged) LOCK.save(DATE);
   if (publicChanged) PUBLIC.save(DATE);

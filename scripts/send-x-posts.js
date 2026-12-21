@@ -212,25 +212,36 @@ function postBy(sport, date, post) {
       // A post may set update_key: the touchdown picks post is emailed again only when its three players change,
       // not when a price moves (coordinator, N6, 2026-11-27).
       const h = post.update_key ? `key:${post.update_key}` : hashOf(post), prev = log.sent[post.id];
-      // NBA leans email: two a day at most (Lynold, 2026-12-20: "we can have 1 email at 12:52 am and then another email
-      // once the injury reports are final. we should not make it a hard deadline since days like today we have a game
-      // starting at 3pm"). Email 1: the first build of the day (overnight). Email 2, marked "(final)": the first run at or
-      // after the earlier of 5:00pm ET and 90 minutes before the night's first tip (when leans lock). Nothing else is
-      // ever resent as "(updated)" (Dec 20 had sent 6 between 12:52am and 8:52am).
+      // NBA leans email: send once, ONLY after the evening games are locked (Lynold, 2026-12-20:
+      // "the fix needs to be that we only send the email / tweet post once the evening games are locked").
       if (sport === "nba" && post.id === "props") {
         if (prev && prev.final) continue;
         const nowMs = Date.now();
         const etParts = ms => { const d = new Date(new Date(ms).toLocaleString("en-US", { timeZone: "America/New_York" })); return { d, day: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") }; };
         const todayEt = etParts(nowMs).day;
         if (date < todayEt) { if (prev) continue; }
-        else if (date > todayEt) { if (prev) continue; }
+        else if (date > todayEt) { continue; }
         else {
-          let firstTip = null;
-          try { const sch = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nba/schedule.json"), "utf8")); const day = (sch.days || []).find(x => x.date === date); firstTip = Math.min(...((day && day.games) || []).map(g => Date.parse(g.tip_utc)).filter(Number.isFinite)); } catch (e) {}
-          const et = etParts(nowMs).d, fivePm = nowMs + ((17 - et.getHours()) * 60 - et.getMinutes()) * 60000 - et.getSeconds() * 1000;
-          const finalAt = Math.min(fivePm, Number.isFinite(firstTip) ? firstTip - 90 * 60000 : Infinity);
-          if (nowMs >= finalAt) post._final = true;
-          else if (prev) { console.log(`${sport} ${date} props: early email already sent; final goes out from ${new Date(finalAt).toLocaleTimeString("en-US", { timeZone: "America/New_York" })} ET`); continue; }
+          const et = etParts(nowMs).d;
+          const fivePm = nowMs + ((17 - et.getHours()) * 60 - et.getMinutes()) * 60000 - et.getSeconds() * 1000;
+          let eveningIds = [];
+          try {
+            const pk = JSON.parse(fs.readFileSync(path.join(ROOT, `data/nba/picks-${date}.json`), "utf8"));
+            eveningIds = (pk.games || []).filter(g => Date.parse(g.tip_utc) >= fivePm).map(g => String(g.game_id));
+          } catch (e) {}
+          let calls = [];
+          try {
+            const pp = JSON.parse(fs.readFileSync(path.join(ROOT, `data/nba/prop-picks/${date}.json`), "utf8"));
+            calls = (pp && pp.calls) || [];
+          } catch (e) {}
+          const evCalls = eveningIds.length ? calls.filter(c => eveningIds.includes(String(c.game_id))) : calls;
+          const allEveningLocked = evCalls.length > 0 && evCalls.every(c => !!c.locked_at) && (eveningIds.length === 0 || nowMs >= fivePm);
+          if (allEveningLocked) {
+            post._final = true;
+          } else {
+            console.log(`${sport} ${date} props: waiting until evening games are locked before sending email`);
+            continue;
+          }
         }
       }
       let note = "";

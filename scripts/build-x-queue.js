@@ -185,11 +185,26 @@ for (const date of dates) {
     const group = PREGAME[sport].includes(p.id) ? "pregame" : RESULTS[sport].includes(p.id) ? "results" : null;
     if (!group || !p.text) continue;
     if ((p.lines || []).some(l => /^No (Leo )?picks? /i.test(l)) || p.nopick) continue;   // nothing to post
+    // NBA leans X post: only queue once evening games are locked (Lynold, 2026-12-20).
+    let propsNotAfter = null;
+    if (sport === "nba" && p.id === "props") {
+      const fivePm = etToUtc(date, "17:00");
+      const pk = readJson(path.join(ROOT, `data/nba/picks-${date}.json`));
+      const evGames = ((pk && pk.games) || []).filter(g => Date.parse(g.tip_utc) >= fivePm);
+      const evIds = evGames.map(g => String(g.game_id));
+      const pp = readJson(path.join(ROOT, `data/nba/prop-picks/${date}.json`));
+      const calls = (pp && pp.calls) || [];
+      const evCalls = evIds.length ? calls.filter(c => evIds.includes(String(c.game_id))) : calls;
+      const lockedOk = evCalls.length > 0 && evCalls.every(c => !!c.locked_at) && (evIds.length === 0 || Date.now() >= fivePm);
+      if (!lockedOk) continue;
+      const evTips = evGames.map(g => Date.parse(g.tip_utc)).filter(Number.isFinite);
+      if (evTips.length) propsNotAfter = Math.max(...evTips) - CUTOFF_MS;
+    }
     const text = String(p.text).trim();
     const reply = EX.replyText(p);
     const hash = hashOf(text);
     const created = Date.parse(p.created_at || doc.built_at || "") || Date.now();
-    const notAfter = group === "pregame" && Number.isFinite(start) ? start - CUTOFF_MS : null;
+    const notAfter = propsNotAfter != null ? propsNotAfter : (group === "pregame" && Number.isFinite(start) ? start - CUTOFF_MS : null);
     const readyAt = group === "pregame" ? Math.max(created, Number.isFinite(start) ? start - LEAD_MS : created) : created;
     const staleAt = group === "results" ? created + STALE_MS : null;
     const file = path.join(IMG, `${sport}-${date}-${p.id}-${hash}.jpg`);

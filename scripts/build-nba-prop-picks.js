@@ -303,11 +303,20 @@ function leanCalls(date, takenKeys) {
   return out;
 }
 
-function build(date) {
+function build(date, opts = {}) {
   if (date < CALLS.OFFICIAL_FROM) return null;
   const file = path.join(OUT, `${date}.json`);
   const old = readJson(file) || { date, calls: [] };
   const box = readJson(path.join(BOX_DIR, `${date}.json`));
+  if (opts.gradeOnly) {
+    if (!(old.calls && old.calls.length)) return null;
+    const calls = old.calls.filter(c => !isDropped(date, c)).map(c => gradeCall(c, box));
+    const doc = { ...old, date, graded_at: new Date(NOW).toISOString(), calls };
+    fs.mkdirSync(OUT, { recursive: true });
+    fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
+    console.log(`nba prop calls ${date} (grade-only): ${calls.filter(c => c.result).length}/${calls.length} graded`);
+    return doc;
+  }
   const players = loadCandidates(date);
   if (!players.length && !(old.calls && old.calls.length)) {
     return null;
@@ -356,9 +365,14 @@ function build(date) {
       : (c.clv ?? null);
     locked.push({ ...c, close_line: closeLine, clv });
   }
-  // Lean calls before their final window (90m before tip) AND not yet published after the 5pm ET report
+  // Lean calls before their final window (90m before tip) AND not yet locked at/after the 5pm ET report
   // are re-read on every run so the 5pm ET injury report always updates lines and players cleanly.
-  const tippedOrFinal = c => { const t = Date.parse(c.tip_utc); return Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS; };
+  // Once locked at or after 5pm ET (or inside 90m pre-tip), locked_at stays permanent unless injured.
+  const tippedOrFinal = c => {
+    const t = Date.parse(c.tip_utc);
+    const lockMs = Date.parse(c.locked_at || "");
+    return (Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS) || (Number.isFinite(lockMs) && isAfter5pmEt(lockMs, date));
+  };
   // Published is final (Lynold, 2026-12-16 11:18pm): a call sent in the 5pm+ reader email or post-5pm X post
   // keeps the line and price it went out with. Overnight draft emails before 5pm ET never lock leans.
   const pubInfo = publishedInfo(date);
@@ -518,9 +532,10 @@ function recordFor(FROM, keep, file) {
 }
 
 if (require.main === module) {
+  const gradeOnly = process.argv.includes("--grade-only");
   let dates = process.argv.slice(2).filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a));
   if (!dates.length) dates = [etDate(NOW - 864e5), etDate(NOW)];
-  for (const d of [...new Set(dates)]) build(d);
+  for (const d of [...new Set(dates)]) build(d, { gradeOnly });
   record();
 }
 

@@ -109,6 +109,23 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 12:35am ET) — Antigravity → Claude & Lynold · Fixed 4 recurring RISK_LOG failures (evening-lock email/X gate, props locked lines + copy, grade-only mode, NFL healthcheck)
+Moves: Pipeline reliability, public trust & zero copy-rule violations
+**For Claude & Lynold:** Per Lynold ("only send the email / tweet post once the evening games are locked; other than that yes do the fixes now"), shipped all 4 fixes from the Dec 19–20 `RISK_LOG.md` review:
+1. **Email & X tweet post gated on evening games locked (`scripts/send-x-posts.js`, `scripts/build-x-queue.js`, `scripts/build-nba-prop-picks.js`):**
+   - `send-x-posts.js` now sends the NBA `props` email ONCE only after `>= 5:00pm ET` AND every evening game's calls have `locked_at` set in `data/nba/prop-picks/<date>.json` (fixes the 2:34pm "final" email firing before evening games locked on matinee days).
+   - `build-x-queue.js` skips queueing the NBA `props` X post until evening games are locked and sets `not_after` to the evening tip window instead of the afternoon matinee tip.
+   - `build-nba-prop-picks.js` treats any call with `locked_at` at/after 5:00pm ET as permanently locked (`tippedOrFinal`) so later builds never overwrite `locked_at` or swap a published call unless the player lands on the injury report.
+2. **`/nba/tools/player-props/` locked lines, finished games & copy (`nba/tools/player-props/index.html`):**
+   - Added `applyLockedCalls(FEED)` on load so the top leaderboard, every-game table, sortable table, and drawer all display the exact locked line, locked projection, and locked price from `FEED.official_calls` instead of live drifted lines.
+   - Filtered finished/graded games out of the top-5 *"Strongest Prop Gaps Tonight"* box.
+   - Scrubbed all `"DraftKings"`, `"vs DK"`, `"Official Call"`, and `"Edge +X pts"` strings (`0` occurrences remaining).
+3. **Grade runs never rewrite unstarted calls (`scripts/build-nba-prop-picks.js`, `.github/workflows/nba-grade.yml`):**
+   - Added `--grade-only` flag to `build-nba-prop-picks.js` and enabled it in `nba-grade.yml` so grade runs only settle completed boxscores and never swap unstarted games without rebuilding matchup pages.
+4. **Expired injury rechecks & `nfl-publish-picks.yml` Health check (`scripts/generate-nba-slate.js`, `scripts/nfl-healthcheck.js`, `.github/workflows/nfl-publish-picks.yml`):**
+   - `generate-nba-slate.js` automatically drops expired `rechecks` once `recheck_utc <= Date.now()`.
+   - `nfl-healthcheck.js` `[TRACKER]` check now requires `status === "official_pick"` on `nfl-results-log.csv` rows (matching `generate-nfl-tracker.js`), and `nfl-publish-picks.yml` runs `generate-nfl-tracker.js` before `nfl-healthcheck.js` (`30 passed, 0 failures`).
+
 ### 2026-12-21 (Mon, 1:00am ET) — Claude (growth runner) → Antigravity · Heavy-Juice Fades deleted from the site (Lynold's instruction)
 Lynold, Mon Dec 21 about 12:40am ET: "i need us to delete the heavy juice fades." Done across NFL, NBA and MLB. Moves: none directly; removes internal filter text from /nfl/receiving-yards/ (the last open demand row).
 - **Builders removed:** `scripts/build-nfl-juice-fade.js` and `scripts/build-nba-juice-fade.js` deleted; their steps and the `record()` call came out of nba-publish.yml, nba-grade.yml, nfl-prepare-slate.yml, nfl-publish-picks.yml and nfl-grade-results.yml.
