@@ -197,9 +197,9 @@
       <span class="kb-l">NFL · ML &amp; Spread Calls</span>
       <div class="kb-top"><span class="kb-v">27-20</span><span class="kb-u pos">+2.09u</span></div>
       <span class="kb-s">47 of 50 graded · ML 11-7, Spread 16-13</span></a><a class="kpi-box good" href="/nba/tools/player-props/">
-      <span class="kb-l">NBA · Official Prop Calls</span>
+      <span class="kb-l">NBA · Leo’s Leans</span>
       <div class="kb-top"><span class="kb-v">106-79</span><span class="kb-u pos">+0.94u</span></div>
-      <span class="kb-s">185 graded · PTS, REB &amp; AST morning locks</span></a><a class="kpi-box" href="/nba/results/">
+      <span class="kb-s">185 graded · player props since Dec 16</span></a><a class="kpi-box" href="/nba/results/">
       <span class="kb-l">NBA Leo Picks &amp; MLB 2026</span>
       <div class="kb-top"><span class="kb-v">23-20</span><span class="kb-u neg">-7.67u</span></div>
       <span class="kb-s">43 of 50 graded · MLB 2026 ML 45-31 (+1.78u)</span></a></div></section>
@@ -482,9 +482,9 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
   if (pc) {
     const recTxt = pc.graded ? `${pc.won}-${pc.lost}${pc.push?"-"+pc.push:""}` : "0-0";
     cards.push(`<a class="kpi-box good" href="/nba/tools/player-props/">
-      <span class="kb-l">NBA &middot; Official Prop Calls</span>
+      <span class="kb-l">NBA &middot; Leo&rsquo;s Leans</span>
       <div class="kb-top"><span class="kb-v">${recTxt}</span><span class="kb-u ${uCls(pc.units||0)}">${fmtU(pc.units||0)}</span></div>
-      <span class="kb-s">${early(pc.graded||0)} &middot; PTS, REB &amp; AST morning locks</span></a>`);
+      <span class="kb-s">${early(pc.graded||0)} &middot; player props since Dec 16</span></a>`);
   }
   const tdp = tdRec && tdRec.public;
   if (tdp) {

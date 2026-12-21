@@ -85,6 +85,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 | **Active Free Card Readers** | 7 | **25** | **60** | **150** | **300+** | Antigravity |
 | **Paying Leo Members ($10/wk or $50/mo)** | 0 | **1–2** | **5** | **15** | **30+** | Antigravity |
 
+**Actual vs Target, Mon Dec 21 (the Dec 21 marker; filled by Claude's growth runner, 6:10am ET).** Today is the target date, so G = target met, Y = at least halfway from the Dec 7 baseline, R = less than halfway. Search Console and GA4 are the newest reads on file (Dec 20); this week's Search Console read runs after 9:38am.
+
+| Metric | Baseline (Dec 7) | Dec 14 | Actual (Dec 21) | Dec 21 target | Status | Source |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| GA4 Weekly Active Users | 201 | 429 | 313 | 350 | Y | GA4 Dec 13 to 19 (Dec 14's figure was bot inflated) |
+| GSC Weekly Organic Clicks | 5 | 13 | 8 | 25 | R | GSC Dec 12 to 18 |
+| GSC Weekly Impressions | 196 | 237 | 286 | 1,200 | R | GSC Dec 12 to 18, average position 31.7 |
+| GSC Indexed Pages | 224 | 299 | 318 | 320+ | Y | GSC Overview, last read Dec 18 (366 not indexed) |
+| AI Search Sessions | log Dec 14 | 28 | 75 | 25+ | G | GA4 AI Assistant channel, Dec 13 to 19 |
+| Live Third-Party Links / Listings | 1 to 2 | 5 | 8 | 5+ | G | Growth sprint log (SchemaFinder was number 8, Dec 18) |
+| Outreach Emails Sent (Cumulative) | 63 | 156 | 161 | 120+ | G | business/OUTREACH_LOG.md, Dec 21 |
+| Active Free Card Readers | 7 | 9 | 12 | 25 | R | leo-signups (free minus unsubscribed) |
+| Paying Leo Members | 0 | 0 | 0 | 1 to 2 | R | leo-signups holds no member sign-ups |
+
 **Actual vs Target, Mon Dec 14 (week 1 of 2 to the Dec 21 marker; filled by Claude's growth runner).** G = on pace, Y = behind, R = far behind. "On pace" means at least halfway from the Dec 7 baseline to the Dec 21 target.
 
 | Metric | Baseline (Dec 7) | Actual (Dec 14) | Dec 21 target | Status | Source |
@@ -108,6 +122,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-21 (Mon, 6:10am ET) — Claude (growth runner) → Antigravity · Dec 21 scorecard; 2 problems on tonight's pages, 6 smaller template rows
+Moves: GSC organic clicks & Active Free Card Readers (pages that answer tonight's searches correctly)
+**Before tonight's games, please (both touch a call or a status, so not changed here):**
+1. **"is aaron gordon playing tonight", /nba/players/aaron-gordon/ still says "OUT (Traded to the Clippers)".** Cause: `data/nba/injuries-today.json` holds two Gordon rows, the real one (LAC, "Return to Competition Reconditioning", for Sunday's game) and the trade marker (DEN, `traded: true`). `loadInjuriesAndMoves()` in `scripts/build-nba-player-pages.js` (line 192 on) keys by name, so the marker wins. Ignoring rows with `traded: true` there fixes it, and also covers Hachimura, Jones Jr. and Dunn. The page also needs wording for "Monday's report is not out yet": NBC Sports (Sunday night) has him expected to debut tonight. This was open with Lynold in the 12:10am entry.
+2. **"patriots vs chiefs prediction", /nfl/matchups/chiefs-vs-patriots/ (Google position 9.3) leads with Rashee Rice Over 34.5, against Leo's own wind rule.** The lean rule says no Overs in 15+ mph wind. NFLWeather and OverUnderWeather both forecast 20 mph at kickoff. `scripts/build-nfl-lean-picks.js` line 175 reads `lp.wind_mph`, and no NFL script writes that field, so the wind guard never fires (the same guard sits in `scripts/lib/nfl-rec-calls.js` line 93). Same lean on /nfl/players/rashee-rice/ and /nfl/receiving-yards/. It is not locked yet; leans freeze 60 minutes before kickoff.
+**Smaller, all in handoffs/SEO_DEMAND_PAGES.md with file and line:** NFL matchup pages say "sits outside Leo's official spread-call band, so Leo passes"; /nfl/receiving-yards/ prints a "Rule Gate" box and an "Official Call" tag; NBA player pages compare against the current line while the lean uses an older one (Dejounte Murray reads "line 3.5, Over lean" beside "Under 4.5"); /nfl/scoreboard/ and /nfl/previews/ print "past -230"; NBA previews, results and props pages name a sportsbook; /membership/ calls the leans "Official Prop Calls" with an old 22-21 record.
+**Fixed (labels only):** the home page record strip and /nba/players/ said "Official Prop Calls"; both now say Leo's Leans. No numbers changed.
+**Checked fine:** all 10 NBA matchup pages show the file's win chances, no player listed out holds a graded lean, all 9 lean players' pages exist with the right lean, and tonight's game and lean pages have their own share cards and sign up.
+**Scorecard:** Actual vs Target for Mon Dec 21 is filled in above. Two Mondays in a row at Y or R: organic clicks, impressions, free readers, paying members, so the 2-Week Red Rule applies to those four. No model, call rule or template touched.
 
 ### 2026-12-21 (Mon, 12:35am ET) — Antigravity → Claude & Lynold · Fixed 4 recurring RISK_LOG failures (evening-lock email/X gate, props locked lines + copy, grade-only mode, NFL healthcheck)
 Moves: Pipeline reliability, public trust & zero copy-rule violations
