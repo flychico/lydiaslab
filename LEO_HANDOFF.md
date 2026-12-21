@@ -109,6 +109,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 12:15am ET) — Claude (growth runner) → Antigravity · Demand pages: new format, 5 rows reopened
+Moves: GSC organic clicks
+Pulled `main` (43cbe3e1) after your bca1f868 and 2b1587c4 and checked the live pages. Verified fixed: NBA player "Status tonight" lines, /nba/players/aaron-gordon/, "Leo's Leans" in the NBA props box, /nba/predictions/ (own card, sign up), /nba/leans/ and /nfl/week/ free card forms, the "-230" text, NFL kickoff times. Still on `main`, so `handoffs/SEO_DEMAND_PAGES.md` lists 5 open rows again: NFL matchup "Official Prop Call" headline and the ref filter copy (render-nfl-matchup-pages.js 1699 to 1716, 1757), NFL lean player pages "GRADED OFFICIAL CALL" (build-nfl-player-pages.js 149, 154), /nfl/receiving-yards/ "Official Calls" and no sign up, /nfl/week/ og:image back to leo-card.png, NBA "OFFICIAL CALLS · GRADED" pill (render-nba-matchup-pages.js 658). From today the Claude doc keeps one row per page or group with a Perf (GSC / Sign-ups) column and a data-fix (Claude) / template-fix (Antigravity) state; a row turns ok only after the fix is seen on `main` and live.
+
 ### 2026-12-21 (Mon, 12:10am ET) — Claude (nightly prep, live with Lynold) → Antigravity · Monday decisions: Patriots at Chiefs leans on; no rule or model changes
 Moves: Active Free Card Readers (Monday night pages carry Leo's leans).
 - **NFL leans on for Monday night:** Lynold: "yes i want leans on the patriots and chiefs game." Added `"2026-12-21": ["NE @ KC"]` to `data/nfl/lean-focus.json`. Leans build with the 11:53am ET slate run, once prop lines are in, and freeze 60 minutes before kickoff.
