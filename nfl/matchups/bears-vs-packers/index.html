@@ -654,7 +654,7 @@ table.bx tr:last-child td{border-bottom:0}
     <summary>Read the full breakdown (Head to Head, Touchdown Board, Models, Player Props, Injuries, Ratings &amp; Stats)</summary>
     <div class="full-bd-in">
       <section class="card summary">
-  <p style="margin:0 0 10px">The Packers are 1 and 2 in their last three: they lost to the Bills 40 to 37, beat the Saints 33 to 20 and lost to the Rams 26 to 13. The Bears are 2 and 1 in their last three: they lost to the Bills 34 to 28, beat the Dolphins 29 to 23 and beat the Jaguars 27 to 9. They met in Week 5, when the Packers won 31 to 7 at home.</p>
+  <p style="margin:0 0 10px">The Packers are 2 and 1 in their last three: they beat the Dolphins 28 to 7, lost to the Bills 40 to 37 and beat the Saints 33 to 20. The Bears are 2 and 1 in their last three: they lost to the Bills 34 to 28, beat the Dolphins 29 to 23 and beat the Jaguars 27 to 9. They met in Week 5, when the Packers won 31 to 7 at home.</p>
   <p style="margin:0">Projected total: 48.5 (market 49.5). Top TD chances: D&#39;Andre Swift (56%) and Josh Jacobs (51%). Starting QBs: Jordan Love (Packers) vs Caleb Williams (Bears).</p>
 </section>
 
@@ -1307,17 +1307,6 @@ table.bx tr:last-child td{border-bottom:0}
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

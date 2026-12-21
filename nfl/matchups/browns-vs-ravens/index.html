@@ -654,7 +654,7 @@ table.bx tr:last-child td{border-bottom:0}
     <summary>Read the full breakdown (Head to Head, Touchdown Board, Models, Player Props, Injuries, Ratings &amp; Stats)</summary>
     <div class="full-bd-in">
       <section class="card summary">
-  <p style="margin:0 0 10px">The Browns are 2 and 1 in their last three: they beat the Falcons 27 to 13, beat the Bengals 27 to 10 and lost to the Raiders 16 to 13. The Ravens have lost three straight: they lost to the Buccaneers 33 to 32, lost to the Texans 26 to 23 and lost to the Panthers 35 to 33. They met in Week 6, when the Browns won 13 to 10 at home.</p>
+  <p style="margin:0 0 10px">The Browns are 2 and 1 in their last three: they lost to the Giants 21 to 13, beat the Falcons 27 to 13 and beat the Bengals 27 to 10. The Ravens have lost three straight: they tied the Steelers 13 to 13, lost to the Buccaneers 33 to 32 and lost to the Texans 26 to 23. They met in Week 6, when the Browns won 13 to 10 at home.</p>
   <p style="margin:0">Projected total: 43.3 (market 42.5). Top TD chances: Derrick Henry (58%) and Zay Flowers (36%). Starting QBs: Shedeur Sanders (Browns) vs Jacoby Brissett (Ravens).</p>
 </section>
 
@@ -1307,17 +1307,6 @@ table.bx tr:last-child td{border-bottom:0}
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

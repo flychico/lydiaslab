@@ -654,7 +654,7 @@ table.bx tr:last-child td{border-bottom:0}
     <summary>Read the full breakdown (Head to Head, Touchdown Board, Models, Player Props, Injuries, Ratings &amp; Stats)</summary>
     <div class="full-bd-in">
       <section class="card summary">
-  <p style="margin:0 0 10px">The Rams are 1 and 2 in their last three: they lost to the 49ers 27 to 12, lost to the Chiefs 17 to 10 and beat the Packers 26 to 13. The Seahawks have won three straight: they beat the Eagles 25 to 17, beat the Giants 38 to 10 and beat the Cowboys 36 to 10.</p>
+  <p style="margin:0 0 10px">The Rams are 1 and 2 in their last three: they beat the Cowboys 30 to 23, lost to the 49ers 27 to 12 and lost to the Chiefs 17 to 10. The Seahawks have won three straight: they beat the Eagles 25 to 17, beat the Giants 38 to 10 and beat the Cowboys 36 to 10.</p>
   <p style="margin:0">Projected total: 42.8 (market 41.5). Top TD chances: Zach Charbonnet (50%) and Jaxon Smith-Njigba (50%). Starting QBs: Matthew Stafford (Rams) vs Sam Darnold (Seahawks).</p>
 </section>
 
@@ -1306,17 +1306,6 @@ table.bx tr:last-child td{border-bottom:0}
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

@@ -654,7 +654,7 @@ table.bx tr:last-child td{border-bottom:0}
     <summary>Read the full breakdown (Head to Head, Touchdown Board, Models, Player Props, Injuries, Ratings &amp; Stats)</summary>
     <div class="full-bd-in">
       <section class="card summary">
-  <p style="margin:0 0 10px">The Panthers are 2 and 1 in their last three: they beat the Saints 52 to 35, lost to the Vikings 30 to 17 and beat the Buccaneers 38 to 20. The Steelers are 2 and 1 in their last three: they lost to the Jaguars 27 to 9, beat the Texans 13 to 10 and beat the Broncos 27 to 5.</p>
+  <p style="margin:0 0 10px">The Panthers are 2 and 1 in their last three: they beat the Bengals 45 to 20, beat the Saints 52 to 35 and lost to the Vikings 30 to 17. The Steelers are 1 and 2 in their last three: they tied the Ravens 13 to 13, lost to the Jaguars 27 to 9 and beat the Texans 13 to 10.</p>
   <p style="margin:0">Projected total: 45.8 (market 43.5). Top TD chances: Chuba Hubbard (67%) and Jaylen Warren (40%). Starting QBs: Bryce Young (Panthers) vs Mason Rudolph (Steelers).</p>
 </section>
 
@@ -1285,17 +1285,6 @@ table.bx tr:last-child td{border-bottom:0}
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

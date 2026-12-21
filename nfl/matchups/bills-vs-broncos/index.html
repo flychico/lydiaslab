@@ -645,7 +645,7 @@ table.bx tr:last-child td{border-bottom:0}
       <div class="case-cons agree"><b>All 3 Models Agree on Bills</b><span>Leo 61% &middot; Efficiency Bills 54% &middot; Elo Bills 64% &middot; Ensemble Bills 59%</span></div>
     </div>
     <div class="case-grid"><div class="case-item"><div class="case-it-top"><b>Quarterback Matchup</b><span class="case-pill fav">+6% Bills</span></div><p><b>Josh Allen</b> (Leo QB <b>70</b>) vs <b>Bo Nix</b> (Leo QB <b>59</b>). Bills passing averages <b>+0.164 EPA/dropback</b> (+2.1 CPOE, 6.2% sack rate taken) vs Broncos at <b>+0.026 EPA/dropback</b> (-0.7 CPOE, 4.1% sack rate taken).</p></div><div class="case-item"><div class="case-it-top"><b>Offensive Output &amp; Efficiency</b><span class="case-pill fav">+14% Bills</span></div><p>Bills offense rates <b>69/100</b> vs Broncos at <b>47/100</b>. Scoring pace: Bills average <b>30.3 PPG</b> (392 yds/g) compared to Broncos at <b>24.1 PPG</b> (303 yds/g). On the ground and on big plays: Bills post <b>+0.084 rush EPA/car</b> (6.9% explosive) vs Broncos at <b>-0.031</b> (4.8%).</p></div><div class="case-item"><div class="case-it-top"><b>Defensive Matchup</b><span class="case-pill dog">+4% Broncos</span></div><p>Bills defense rates <b>49/100</b> vs Broncos at <b>61/100</b>. Bills allow <b>22.1 PPG</b> (352 yds/g) while Broncos allow <b>21.4 PPG</b> (350 yds/g). Per play allowed: Bills sit at <b>+0.018 Def EPA</b> (5.66 yds/play) vs Broncos at <b>-0.029</b> (5.25 yds/play).</p></div><div class="case-item"><div class="case-it-top"><b>Home Field &amp; Availability</b><span class="case-pill dog">+4% Broncos</span></div><p><b>Broncos</b> play at Empower Field at Mile High. Both rosters enter with roughly even starter availability.</p></div></div>
-    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Broncos Path)</div><ul><li><b>Turnover edge leans Broncos:</b> Broncos sit at <b>+0.62/g</b> turnover margin (1.46 takeaways/g) vs Bills at -0.43/g, and protect the ball better (1.9% INT rate vs 3.1%).</li><li><b>Pass-rush disruption:</b> Broncos generate sacks on <b>4.8%</b> of dropbacks compared to Bills at 3.8%.</li></ul></div>
+    <div class="case-risk"><div class="case-risk-h">What Could Flip This Game (Broncos Path)</div><ul><li><b>Turnover edge leans Broncos:</b> Broncos sit at <b>+0.62/g</b> turnover margin (1.46 takeaways/g) vs Bills at -0.43/g, and protect the ball better (1.9% INT rate vs 3.1%).</li><li><b>Pass-rush disruption:</b> Broncos generate sacks on <b>4.8%</b> of dropbacks compared to Bills at 3.8%.</li><li><b>Recent momentum:</b> Broncos enter <b>3-0</b> over their last three games while Bills are <b>2-1</b>.</li></ul></div>
     <div class="case-verdict"><b>Bottom-Line Call Verdict:</b> <b>Moneyline:</b> Official Call on Bills -154. &middot; <b>Spread:</b> No official call. &middot; <b>Total:</b> Leo 47.5 vs 48.5 line (information only).</div>
     <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of Dec 20, 12:34 PM ET. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
   </section>
@@ -654,7 +654,7 @@ table.bx tr:last-child td{border-bottom:0}
     <summary>Read the full breakdown (Head to Head, Touchdown Board, Models, Player Props, Injuries, Ratings &amp; Stats)</summary>
     <div class="full-bd-in">
       <section class="card summary">
-  <p style="margin:0 0 10px">The Bills are 2 and 1 in their last three: they beat the Bears 34 to 28, beat the Packers 40 to 37 and lost to the Patriots 26 to 24. The Broncos are 2 and 1 in their last three: they beat the Jets 24 to 22, beat the Dolphins 41 to 10 and lost to the Steelers 27 to 5.</p>
+  <p style="margin:0 0 10px">The Bills are 2 and 1 in their last three: they beat the Bears 34 to 28, beat the Packers 40 to 37 and lost to the Patriots 26 to 24. The Broncos have won three straight: they beat the Raiders 31 to 30, beat the Jets 24 to 22 and beat the Dolphins 41 to 10.</p>
   <p style="margin:0">Projected total: 47.5 (market 48.5). Top TD chances: James Cook (61%) and Jonah Coleman (51%). Starting QBs: Josh Allen (Bills) vs Bo Nix (Broncos).</p>
 </section>
 
@@ -1306,17 +1306,6 @@ table.bx tr:last-child td{border-bottom:0}
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });
