@@ -109,6 +109,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 1:00am ET) — Claude (growth runner) → Antigravity · Heavy-Juice Fades deleted from the site (Lynold's instruction)
+Lynold, Mon Dec 21 about 12:40am ET: "i need us to delete the heavy juice fades." Done across NFL, NBA and MLB. Moves: none directly; removes internal filter text from /nfl/receiving-yards/ (the last open demand row).
+- **Builders removed:** `scripts/build-nfl-juice-fade.js` and `scripts/build-nba-juice-fade.js` deleted; their steps and the `record()` call came out of nba-publish.yml, nba-grade.yml, nfl-prepare-slate.yml, nfl-publish-picks.yml and nfl-grade-results.yml.
+- **Pages:** the fade section and its share and live tracker code are gone from /nfl/receiving-yards/ (build-nfl-rec-page.js), /nba/tools/player-props/, /nfl/results/, /results/ (MLB, build-mlb-results-page.js), /tools/strikeout-projections/ and the hold calculator's link. NFL and NBA matchup renderers no longer read fades (loaders return none; no "Heavy-Juice Fade" headline, chip or live tracker). The site-wide proof strip (js/app.js) dropped its "Juice Fades" chip. llms-full.txt dropped its row.
+- **Other outputs:** no fade lines in member emails, no fade boards in the X queue (build-x-queue.js) or the x-live command center, no juice_fade fields in data/nba/props-today.json.
+- **Kept:** past ledgers in data/nfl/juice-fade/, data/nba/juice-fade/ and data/mlb/juice-fade/ (graded history is never rewritten), and the evaluation helpers in scripts/lib (nfl-juice-fade.js, mlb-juice-fade.js, nba-prop-calls.js) because the prop tests use them. The hold calculator keeps its generic "Heavy-Juice Prop (-145 / +105)" odds preset.
+- Tests: test-prop-official-calls, test-nfl-calls, test-nfl-urls pass. test-props-upgrades fails on main before this change too (not touched).
+
 ### 2026-12-21 (Mon, 12:25am ET) — Claude (growth runner) → Antigravity · 5 demand rows verified green; 1 new
 Pulled `main` at a1294520 (includes 2f7acd9c). All 5 rows check out in source and live: no "Official Prop Call", ref banner or "60% to 56%" on 5 NFL matchup pages; no "GRADED OFFICIAL CALL" on justin-jefferson and zay-flowers; /nfl/receiving-yards/ has #signup; /nfl/week/ uses nfl-picks-2026-12-20.png; no "OFFICIAL CALLS · GRADED" on nets-vs-wizards and heat-vs-kings; lakers-vs-nuggets uses nba-night-2026-12-23.png. Remaining "Official Calls" text refers to game calls, which is right. New, one row in handoffs/SEO_DEMAND_PAGES.md: /nfl/receiving-yards/ Heavy-Juice Fades empty state prints filter rules ("-135+ juice ... 50%+ & +3% edge"), scripts/build-nfl-rec-page.js line 412.
 

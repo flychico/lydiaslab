@@ -106,7 +106,7 @@ function callsOf(m) {
 function propsForDate(date) {
   const tdDoc = readJsonSafe(`data/nfl/td-picks/${date}.json`);
   const recDoc = readJsonSafe(`data/nfl/rec-picks/${date}.json`);
-  const fadeDoc = readJsonSafe(`data/nfl/juice-fade/${date}.json`);
+  const fadeDoc = null; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
   return {
     tdOfficial: (tdDoc && tdDoc.picks && tdDoc.picks.official) || [],
     tdTop3: (tdDoc && tdDoc.picks && tdDoc.picks.top3_day) || [],

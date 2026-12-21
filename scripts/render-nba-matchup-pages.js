@@ -367,27 +367,14 @@ function officialLeanBundle(g, b) {
   }));
   return { ...b, props: { hasLines: true, official: true, items } };
 }
-function nbaFadesForGame(g) {
-  if (!g || !g.date || !g.game_id) return [];
-  if (!_nbaJfCache.has(g.date)) {
-    let arr = [];
-    try {
-      const f = path.join(DIR, "juice-fade", `${g.date}.json`);
-      if (fs.existsSync(f)) {
-        const d = JSON.parse(fs.readFileSync(f, "utf8"));
-        if (Array.isArray(d.calls)) arr = d.calls;
-      }
-    } catch (e) {}
-    _nbaJfCache.set(g.date, arr);
-  }
-  return _nbaJfCache.get(g.date).filter(c => String(c.game_id) === String(g.game_id));
-}
+// Heavy-Juice Fades removed from the site (Lynold, 2026-12-21). Past ledger files stay in data/nba/juice-fade/.
+function nbaFadesForGame() { return []; }
 const nbaMktShort = m => ({ pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" }[String(m || "").toLowerCase()] || String(m || "").toUpperCase());
 const nbaNormName = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
 const nbaLiveKey = c => `${c.player_id || nbaNormName(c.player)}|${String(c.market || "").toLowerCase()}`;
 
 /* Leo's analysis panel (Lynold, 2026-11-25 & 2026-12-06): the verdict, every
-   official bet in this game (ML, Official Props, Heavy-Juice Fades, Value Dog)
+   official bet in this game (ML, Leo’s Leans, Value Dog)
    with live progress meters, and the reasons in one dark panel near the top. */
 function analysis(g, res) {
   const L = g.leo, NM = COPY.names(g), nm = ab => URLS.nick(ab, ab === g.home ? g.home_name : g.away_name);
@@ -412,8 +399,7 @@ function analysis(g, res) {
   } else if (gProps.length || gFades.length) {
     const parts = [];
     if (gProps.length) parts.push(gProps.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", "));
-    if (!gProps.length && gFades.length) parts.push(`Juice Fade: ${gFades.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", ")}`);
-    headline = `${gProps.length ? "Leo’s Lean" : "Heavy-Juice Fade"}: ${parts.join(" · ")}`;
+    headline = `Leo’s Lean: ${parts.join(" · ")}`;
     sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read: ML picks lock before afternoon tip." : ". Early read: ML picks lock after the 5pm ET injury report.") : "."}`;
   } else if (pk && pk.early) {
     headline = `Leo has the ${nm(fav)} at ${P}`;
@@ -433,15 +419,7 @@ function analysis(g, res) {
     result: c.result === "W" ? "W" : c.result === "L" ? "L" : c.result === "P" ? "P" : "",
     liveAttr: `data-nba-live="${esc(nbaLiveKey(c))}"`
   }));
-  const fadeChips = [].concat(gFades.slice(0, 0)).map(c => ({
-    label: "Heavy-Juice Fade (Separate)",
-    value: `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`,
-    note: `Fade ${c.juiced_side === "under" ? "Under" : "Over"} ${PKS.fmtPrice(c.juiced_price)} · ${PKS.fmtPrice(c.price)} · Leo ${c.proj}`,
-    on: false,
-    fade: true,
-    result: c.result === "W" ? "W" : c.result === "L" ? "L" : c.result === "P" ? "P" : "",
-    liveAttr: `data-nba-fade-live="${esc(nbaLiveKey(c))}"`
-  }));
+  const fadeChips = [];
   const upsetChip = up ? {
     label: "Upset Play Options",
     value: up.spread != null && up.spread > 0 ? `${nm(up.team)} +${up.spread} (${PKS.fmtPrice(up.spread_odds)})` : `${nm(up.team)} ML ${PKS.fmtPrice(up.ml)}`,
@@ -1340,7 +1318,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
 })();
 (function(){
   const propCalls = ${JSON.stringify(nbaPropsForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
-  const fadeCalls = ${JSON.stringify(nbaFadesForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
+  const fadeCalls = [];
   const leanCalls = ${JSON.stringify(((FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line), price: p.odds != null && Number.isFinite(Number(p.odds)) ? Number(p.odds) : null }))).replace(/</g, "\\u003c")};
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
@@ -1350,19 +1328,6 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
       propCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-live="' + k.replace(/"/g, '\\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
-      });
-    });
-  }
-  if (fadeCalls.length) {
-    LeoLiveProps.watchNba(fadeCalls, ({ byKey, summary }) => {
-      if (!propCalls.length) {
-        const bar = document.getElementById("nba-game-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { dark: true, alwaysShow: true });
-      }
-      fadeCalls.forEach(c => {
-        const k = LeoLiveProps.nbaKey(c);
-        const slot = document.querySelector('[data-nba-fade-live="' + k.replace(/"/g, '\\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nbaCardMeter(c, byKey[k], { alwaysShow: true });
       });
     });

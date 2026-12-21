@@ -73,18 +73,6 @@
   .pos{color:#15803d;font-weight:700}
   .neg{color:#b45309;font-weight:700}
   .mut{color:var(--text-dim)}
-  .jf-box{background:#FAF6EE;border:1px solid var(--border);border-top:3px solid #7A5D14;border-radius:16px;padding:16px 18px;margin:0 0 20px;box-shadow:var(--shadow-sm)}
-  .jf-eye{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7A5D14}
-  .jf-head{margin:4px 0 10px;font-size:1.12rem;color:#1A2535}
-  .jf-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-  .jf-chip{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
-  .jf-chip-top{display:flex;align-items:center;gap:7px}
-  .jf-chip-top img{width:22px;height:22px;object-fit:contain;flex:none}
-  .jf-chip-lbl{font-size:.82rem;font-weight:800;color:#1A2535;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .jf-badge{margin-left:auto;font-size:.64rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:#F3EBDD;color:#7A5D14;white-space:nowrap}
-  .jf-val{font-size:1rem;font-weight:900;color:#1A2535;font-variant-numeric:tabular-nums}
-  .jf-note{font-size:.76rem;color:var(--text-dim);line-height:1.4}
-  .jf-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;font-size:.79rem;color:var(--text-dim);line-height:1.45}
 </style>
 </head>
 <body>
@@ -113,16 +101,6 @@
         <p>Upcoming slate: <b>Mon, Dec 21 &middot; Thu, Dec 24 &middot; Fri, Dec 25 &middot; Sat, Dec 26 &middot; Sun, Dec 27 &middot; Mon, Dec 28</b> (4 WR1 &amp; WR2 projections ready below). Market receiving yards lines post on game morning. Up to <b>5 WR Leans</b> lock automatically at first kickoff when Leo's projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Questionable/Rest Overs and 15+ mph wind Overs).</p>
       </div>
 
-  <section class="jf-box" id="juice-fade-box" aria-label="NFL Heavy-Juice Fade Watch (Tracked Separately)">
-    <div class="jf-eye">Heavy-Juice Fade Watch (Tracked Separately) &middot; Mon, Dec 21</div>
-    <h2 class="jf-head">Waiting for game-day two-sided odds</h2>
-    <div id="jf-live-bar"></div>
-    <div class="jf-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:2px 0">NFL Heavy-Juice Fades populate automatically once game-day two-sided market prop odds post before kickoff (first tracked slate: Week 13 Sunday, Dec 6).</div></div>
-    <p class="jf-foot">
-      <span>Tracked separately from Official Calls starting <strong>Dec 6</strong> &middot; opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/day).</span>
-      <span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nfl/results/#juice-fade" style="font-weight:700;color:#7A5D14;text-decoration:none">Separate ledger &rarr;</a></span>
-    </p>
-  </section>
 
   <section id="signup" aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
     <div>
@@ -260,46 +238,11 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
   });
 
   const CALLS=[];
-  const JF_CALLS=[];
   let REC_LIVE={}, REC_SUM=null;
   const shareSlot=document.getElementById("rec-share-slot");
   if(shareSlot && CALLS.length && window.LeoCardShare){
     shareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflRecBoard","Share WR Board on X");
   }
-  const jfShareSlot=document.getElementById("jf-share-slot");
-  if(jfShareSlot && JF_CALLS.length && window.LeoCardShare){
-    jfShareSlot.innerHTML=LeoCardShare.boardButtonHtml("__leoShareNflJuiceFadeBoard","Share Fades on X");
-  }
-  window.__leoShareNflJuiceFadeBoard=function(){
-    if(!window.LeoCardShare||!JF_CALLS.length) return;
-    const MK_SHORT={QB_PASS_YARDS:"Pass Yds",RB_RUSH_YARDS:"Rush Yds",WR_REC_YARDS:"Rec Yds"};
-    const fmtOdd=v=>v==null?"":(Number(v)>0?"+"+Math.round(Number(v)):String(Math.round(Number(v))));
-    const cards=JF_CALLS.map(c=>{
-      const mk=MK_SHORT[c.market]||c.market;
-      const sideTxt=c.side==="over"?"Over":"Under";
-      const jTxt=c.juiced_side==="over"?"Over":"Under";
-      return {
-        kind:"nfl", player:c.player, team:c.team,
-        logo:"/img/nfl/"+encodeURIComponent(c.team)+".png",
-        marketBadge:mk, callText:sideTxt+" "+c.line+" "+mk, price:fmtOdd(c.price),
-        subText:"Fade "+jTxt+" "+fmtOdd(c.juiced_price)+" · Leo "+c.projection+" ("+Math.round((c.model_p||0.5)*100)+"%)",
-        status:c.result==="W"?"hit":c.result==="L"?"miss":"pre",
-        label:c.result==="W"?"Hit":c.result==="L"?"Miss":"",
-        badgeLabel:c.result==="W"?"Won":c.result==="L"?"Lost":"Juice Fade",
-        statShort:c.actual!=null?(c.actual+" yds"):"",
-        meterStat:"", meterRight:"", clock:"", pct:0
-      };
-    });
-    LeoCardShare.openPropBoard({
-      sport:"nfl", boardKind:"props", date:(JF_CALLS[0]&&JF_CALLS[0].date)||"",
-      whenLabel:"Week 15",
-      eyebrow:"NFL HEAVY-JUICE FADE WATCH · "+"WEEK 15",
-      headline:"Plus-Money Juice Fades ("+JF_CALLS.length+")",
-      recordShort:"",
-      recordLine:"Separate tracker · Opposite side of -135+ juiced props",
-      summary:null, calls:cards, boardUrl:"/nfl/receiving-yards/#juice-fade-box"
-    });
-  };
   window.__leoShareNflRecBoard=function(){
     if(!window.LeoCardShare||!CALLS.length) return;
     const u=v=>(v>=0?"+":"")+Number(v||0).toFixed(2)+"u";
@@ -346,16 +289,6 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
       }
     });
   }
-  if(JF_CALLS.length && window.LeoLiveProps && LeoLiveProps.watchNflYards){
-    LeoLiveProps.watchNflYards(JF_CALLS, ({byKey, summary})=>{
-      const bar=document.getElementById("jf-live-bar");
-      if(bar) bar.innerHTML=LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      for(const c of JF_CALLS){
-        const k=LeoLiveProps.nflKey(c);
-        const slot=document.querySelector('[data-jf-live="'+k.replace(/"/g,'\"')+'"]');
-        if(slot) slot.innerHTML=LeoLiveProps.nflRecMeter(c, byKey[k]);
-      }
-    });
   }
 })();
 </script>

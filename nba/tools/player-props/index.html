@@ -204,7 +204,6 @@
 .pp-kv span{color:var(--text-dim)}
 .pp-empty{padding:36px 20px;text-align:center;color:var(--text-dim)}
 </style>
-<style>#juice-fade-box{display:none!important}</style>
 </head>
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport" data-sport="NFL">NFL</button><button class="nav-sport active" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nba/previews/">Tonight’s picks</a><a href="/nba/predictions/">Predictions by night</a><a href="/nba/matchups/">Matchups</a></span></span><span class="nav-drop active-wrap"><a class="navlink nav-drop-toggle active" href="/nba/tools/player-props/">Props ▾</a><span class="nav-drop-menu"><a href="/nba/tools/player-props/">Tonight’s leans</a><a href="/nba/leans/">Lean tracker</a></span></span><a class="navlink" href="/nba/trends/">Trends</a><a class="navlink" href="/nba/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/nba/referees/">Referee ATS Trends</a><a href="/nba/tools/player-props/">Player Props Workbench</a><a href="/nba/tools/model-tuner/">Model Tuner</a><a href="/nba/member-brief/">Daily Member Brief</a><a href="/nba/tools/injury-tracker/">Injury Tracker</a><a href="/nba/players/">Player Scoring</a><a href="/nba/stats/">Team Ratings</a></span></span><a class="navlink" href="/nba/stats/">Stats</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nba/results/">Results ▾</a><span class="nav-drop-menu"><a href="/nba/results/">Season results</a><a href="/nba/leans/">Lean tracker</a></span></span><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/parlay/">More ▾</a><span class="nav-drop-menu"><a href="/parlay/">Leo Parlay</a><a href="/nfl/trends/">NFL Trends Explorer</a><a href="/nba/trends/">NBA Trends Explorer</a><a href="/no-vig-odds-calculator-guide/">No-Vig &amp; +EV Calculator</a><a href="/tools/hedge-bet-calculator/">Hedge Bet Calculator</a><a href="/tools/arbitrage-calculator/">Arbitrage Calculator</a><a href="/tools/hold-calculator/">Sportsbook Hold Calculator</a><a href="/tools/parlay-odds-calculator/">Parlay Odds &amp; Hold Calculator</a><a href="/tools/kelly-criterion-calculator/">Kelly Criterion Calculator</a><a href="/tools/implied-probability-converter/">Odds &amp; Probability Converter</a><a href="/nfl/referees/">NFL Referee Trends</a><a href="/nba/referees/">NBA Referee Trends</a><a href="/umpires/">MLB Umpire Trends</a><a href="/data-feed/">Data feed</a><a href="/articles/">Studies &amp; guides</a></span></span><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
@@ -320,14 +319,6 @@
     <p class="pp-top3-foot" id="top3-foot"><span>Leo’s Leans since Dec 16: <strong>103-79, -1.23u</strong> (-0.7% ROI)</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE →</a><button type="button" class="card-share-btn" onclick="event.stopPropagation();window.__leoShareNbaPropsBoard &amp;&amp; window.__leoShareNbaPropsBoard()" aria-label="Share official prop board on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Share Board on X</span></button></span></p>
   </section>
 
-  <!-- Separate Heavy-Juice Fade Tracker (never counted in Official Prop Calls) -->
-  <section class="pp-top3" id="juice-fade-box" style="display: block; border-top: 3px solid rgb(122, 93, 20); background: rgb(250, 246, 238);">
-    <p class="pp-top3-eye" id="jf-eye">Heavy-Juice Fade Watch (Tracked Separately) · Sunday, Dec 20</p>
-    <h2 id="jf-head">No Heavy-Juice Fades tonight</h2>
-    <div id="jf-live-bar"></div>
-    <div class="pp-chips" id="jf-chips"><div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside tonight’s Official Calls.</div></div>
-    <p class="pp-top3-foot" id="jf-foot"><span>Juice Fades since Dec 5 (separate): <strong>5-10, -4.09u</strong> (15 of 50 graded)</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nba/results/#juice-fade" style="font-weight:700;color:#9c7f33;text-decoration:none">Separate ledger →</a></span></p>
-  </section>
 
   <!-- Interactive Research Workbench -->
   <section class="pp-lab" id="research">
@@ -4283,94 +4274,6 @@ renderFooter();
     document.getElementById("top3-foot").innerHTML = `<span>${recText}</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="#tracking" style="font-weight:700;color:#9c7f33;text-decoration:none">See record &amp; MAE &rarr;</a>${shareBoardBtn}</span>`;
     box.style.display = "block";
 
-    // Separate Heavy-Juice Fade Watch box (never mixed into Official Prop Calls)
-    const jfBox = document.getElementById("juice-fade-box");
-    const jfList = Array.isArray(FEED.juice_fade_calls) ? FEED.juice_fade_calls : [];
-    const jfRec = FEED.juice_fade_record || null;
-    if (fadeLiveWatcher) { fadeLiveWatcher.stop(); fadeLiveWatcher = null; }
-    if (jfBox) {
-      document.getElementById("jf-eye").textContent = "Heavy-Juice Fade Watch (Tracked Separately) · " + niceDate(FEED.date);
-      const jfBar = document.getElementById("jf-live-bar");
-      if (jfBar) jfBar.innerHTML = "";
-      if (jfList.length) {
-        document.getElementById("jf-head").textContent = jfList.map(c => lastNm(c.player)).join(", ");
-        document.getElementById("jf-chips").innerHTML = jfList.map(c => {
-          const sideLabel = c.side === "over" ? "Over" : "Under";
-          const jLabel = c.juiced_side === "over" ? "Over" : "Under";
-          const dec = Odds.amToDec(c.price || 100);
-          const pay50 = (50 * dec).toFixed(2);
-          const edgePct = c.edge != null ? `+${(c.edge * 100).toFixed(1)} pts` : "";
-          const resTag = c.result === "W" ? ` · Won (+${Number(c.units || 0).toFixed(2)}u)` : c.result === "L" ? " · Lost (-1.00u)" : c.result === "P" ? " · Push (0.00u)" : c.result === "void" ? " · Void (DNP)" : "";
-          return `<button type="button" class="pp-chip-card" data-pid="${esc(c.player_id)}" data-mk="${esc(c.market)}">
-            <div class="pp-chip-top"><img src="${logo(c.team)}" alt=""><span class="pp-chip-lbl">${esc(c.player)} (${esc(c.team)})</span><span class="pp-off-badge" style="margin-left:auto;background:#F3EBDD;color:#7A5D14">Fade ${jLabel} ${fmtOdd(c.juiced_price)}</span></div>
-            <div class="pp-chip-val">${sideLabel} ${fmt1(c.line)} ${MK_SHORT[c.market] || c.market.toUpperCase()} &middot; ${fmtOdd(c.price)}</div>
-            <div class="pp-chip-note">Leo proj ${fmt1(c.proj)} ${c.model_p != null ? `(${Math.round(c.model_p * 100)}%${edgePct ? ", " + edgePct : ""})` : `(gap ${c.gap > 0 ? "+" : ""}${fmt1(c.gap)})`} &middot; $50 pays $${pay50}${esc(resTag)}</div>
-            <div class="lp-slot" data-jf-key="${esc(lpKey(c))}"></div>
-          </button>`;
-        }).join("");
-        let jfByKey = {}, jfSum = null;
-        window.__leoShareJuiceFadeBoard = function() {
-          if (!window.LeoCardShare || !jfList.length) return;
-          const dtShort = new Date(FEED.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
-          const fmtU = v => (v >= 0 ? "+" : "") + Number(v || 0).toFixed(2) + "u";
-          const recShort = (jfRec && jfRec.graded > 0) ? `${jfRec.won}-${jfRec.lost}, ${fmtU(jfRec.units)}` : "";
-          const recLine = (jfRec && jfRec.graded > 0) ? `Separate tracker: ${jfRec.won}-${jfRec.lost} (${fmtU(jfRec.units)}, ${jfRec.graded} of 50 graded)` : "Separate tracker · Opposite side of -135+ juiced props";
-          const cards = jfList.map(c => {
-            const k = lpKey(c), lv = jfByKey[k] || null;
-            const mkU = MK_SHORT[c.market] || String(c.market || "").toUpperCase();
-            const sideLabel = c.side === "over" ? "Over" : "Under";
-            const jLabel = c.juiced_side === "over" ? "Over" : "Under";
-            const uSuffix = lv && lv.settled && lv.units != null ? ` (${fmtU(lv.units)})` : "";
-            const statShort = lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : `${lv.actual != null ? lv.actual : 0} ${mkU}`) : "";
-            const meterStat = lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : `${lv.actual != null ? lv.actual : 0} / ${c.line} ${mkU}${lv.minutes != null ? " · " + lv.minutes + " min" : ""}`) : "";
-            const targetTxt = c.side === "under" ? `Stay < ${c.line}` : `Need > ${c.line}`;
-            const meterRight = lv && lv.gameState !== "pre" ? `${lv.clock || ""}${lv.clock ? " · " : ""}${targetTxt}` : "";
-            return {
-              kind: "nba", player: c.player, team: c.team, logo: logo(c.team),
-              marketBadge: mkU, callText: `${sideLabel} ${fmt1(c.line)} ${mkU}`, price: fmtOdd(c.price),
-              subText: `Fade ${jLabel} ${fmtOdd(c.juiced_price)} · Leo ${fmt1(c.proj)} (${Math.round((c.model_p || 0.5) * 100)}%)`,
-              status: lv ? lv.status : "pre",
-              label: lv && lv.gameState !== "pre" ? lv.label : "",
-              badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : "Juice Fade",
-              statShort, meterStat, meterRight, clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
-            };
-          });
-          LeoCardShare.openPropBoard({
-            sport: "nba", boardKind: "props", date: FEED.date, whenLabel: "tonight",
-            eyebrow: "HEAVY-JUICE FADE WATCH · " + dtShort.toUpperCase(),
-            headline: `Plus-Money Juice Fades (${jfList.length})`,
-            recordShort: recShort, recordLine: recLine,
-            summary: jfSum, calls: cards, boardUrl: "/nba/tools/player-props/#juice-fade-box"
-          });
-        };
-        if (window.LeoLiveProps) {
-          const enrichedJf = jfList.map(c => {
-            const g = GAMES.get(String(c.game_id));
-            return c.tip_utc || !g ? c : { ...c, tip_utc: g.tip_utc };
-          });
-          const jfCallByKey = {};
-          enrichedJf.forEach(c => { jfCallByKey[LeoLiveProps.nbaKey(c)] = c; });
-          fadeLiveWatcher = LeoLiveProps.watchNba(enrichedJf, ({ byKey, summary }) => {
-            jfByKey = byKey; jfSum = summary;
-            const bar = document.getElementById("jf-live-bar");
-            if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary);
-            document.querySelectorAll("#jf-chips [data-jf-key]").forEach(node => {
-              const k = node.getAttribute("data-jf-key");
-              if (jfCallByKey[k]) node.innerHTML = LeoLiveProps.nbaCardMeter(jfCallByKey[k], byKey[k]);
-            });
-          });
-        }
-      } else {
-        document.getElementById("jf-head").textContent = "No Heavy-Juice Fades tonight";
-        document.getElementById("jf-chips").innerHTML = '<div style="grid-column:1/-1;color:var(--text-dim);font-size:.86rem;padding:8px 2px">No prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ &amp; +3% edge) outside tonight&rsquo;s Official Calls.</div>';
-      }
-      const jfRecText = (jfRec && jfRec.graded > 0)
-        ? `Juice Fades since Dec 5 (separate): <strong>${jfRec.won}-${jfRec.lost}${jfRec.push ? `-${jfRec.push}` : ""}, ${jfRec.units >= 0 ? "+" : ""}${Number(jfRec.units).toFixed(2)}u</strong> (${jfRec.graded < 50 ? `${jfRec.graded} of 50 graded` : `${jfRec.graded} graded`})`
-        : `Tracked separately from Leo’s Leans starting <strong>Dec 5</strong> &middot; opposite plus-money side (+100 to +250) of -135+ juiced props where Leo favors our side (50%+ &amp; +3% edge, up to 3/night).`;
-      const jfShareBtn = (jfList.length && window.LeoCardShare) ? LeoCardShare.boardButtonHtml("__leoShareJuiceFadeBoard", "Share Fades on X") : "";
-      document.getElementById("jf-foot").innerHTML = `<span>${jfRecText}</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/nba/results/#juice-fade" style="font-weight:700;color:#9c7f33;text-decoration:none">Separate ledger &rarr;</a>${jfShareBtn}</span>`;
-      jfBox.style.display = "block";
-    }
     const offBtnInit = document.getElementById("btn-official-filter");
     if (offBtnInit && !state.officialOnly) offBtnInit.textContent = offList.length ? `Leo’s Leans (${offList.length})` : "Leo’s Leans";
 
@@ -4852,11 +4755,6 @@ renderFooter();
     const b = e.target.closest("button[data-pid]");
     if (b) openDrawer(b.dataset.pid, b.dataset.mk);
   });
-  const jfChipsEl = document.getElementById("jf-chips");
-  if (jfChipsEl) jfChipsEl.addEventListener("click", e => {
-    const b = e.target.closest("button[data-pid]");
-    if (b) openDrawer(b.dataset.pid, b.dataset.mk);
-  });
   document.getElementById("every-game-body").addEventListener("click", e => {
     const tr = e.target.closest("tr[data-pid]");
     if (tr) openDrawer(tr.dataset.pid, tr.dataset.mk);
@@ -4988,13 +4886,11 @@ renderFooter();
   const safeJson = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([
     fetch("/data/nba/props-today.json" + bust, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
-    safeJson("/data/nba/prop-picks/record.json" + bust),
-    safeJson("/data/nba/juice-fade/record.json" + bust)
+    safeJson("/data/nba/prop-picks/record.json" + bust)
   ])
-    .then(([data, liveOffRec, liveJfRec]) => {
+    .then(([data, liveOffRec]) => {
       FEED = data;
       if (liveOffRec && liveOffRec.graded != null) FEED.official_record = liveOffRec;
-      if (liveJfRec && liveJfRec.graded != null) FEED.juice_fade_record = liveJfRec;
       GAMES = new Map((FEED.games || []).map(g => [String(g.game_id), g]));
       renderHeroAndLeaderboard();
       renderSummary();

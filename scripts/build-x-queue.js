@@ -42,7 +42,7 @@ const dates = rest.join(" ").split(/[\s,]+/).filter(d => /^\d{4}-\d{2}-\d{2}$/.t
 if (!["nba", "nfl"].includes(sport) || !dates.length) { console.log("usage: build-x-queue.js <nba|nfl> <date> [...]"); process.exit(0); }
 
 // Which posts go out automatically, and in what order inside each group (Lynold's list, Dec 5).
-const PREGAME = { nba: ["props", "picks", "fade", "upset"], nfl: ["picks", "td", "recyds", "fade", "upset"] };
+const PREGAME = { nba: ["props", "picks", "upset"], nfl: ["picks", "td", "recyds", "upset"] }; // "fade" removed (Lynold, 2026-12-21)
 const RESULTS = { nba: ["propres", "day"], nfl: ["tdres", "day", "rday"] };
 const MAX_PER_DAY = { pregame: 4, results: 2 };
 const LEAD_MS = 4 * 3600e3;       // a pregame post is due from 4 hours before the first start
@@ -75,7 +75,7 @@ function firstStart(date, posts) {
     for (const g of (Array.isArray(m) ? m : m.games || [])) times.push(etToUtc(date, g.kickoff));
   }
   for (const p of posts) if (p.tip_utc) times.push(Date.parse(p.tip_utc));
-  const jf = readJson(path.join(ROOT, `data/${sport}/juice-fade/${date}.json`));
+  const jf = null /* Heavy-Juice Fades removed (Lynold, 2026-12-21) */;
   for (const c of (jf && jf.calls) || []) times.push(Date.parse(c.tip_utc || c.kickoff_utc));
   const ok = times.filter(Number.isFinite);
   return ok.length ? Math.min(...ok) : NaN;
@@ -121,7 +121,7 @@ function boardPost(id, date, calls, opts) {
 
 function boards(date) {
   const out = [];
-  const jf = readJson(path.join(ROOT, `data/${sport}/juice-fade/${date}.json`));
+  const jf = null /* Heavy-Juice Fades removed (Lynold, 2026-12-21) */;
   const fades = ((jf && jf.calls) || []).filter(c => c.player && c.side && c.line != null && c.price != null);
   if (fades.length) out.push(boardPost("fade", date, fades, {
     title: "HEAVY JUICE FADES", hero: "Heavy Juice Fades", note: "The plus money side of heavily priced props",

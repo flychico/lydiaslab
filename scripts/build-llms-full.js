@@ -100,8 +100,6 @@ if (nbaRes && nbaRes.season && nbaRes.season.picks) {
 }
 const props = readJson("data/nba/prop-picks/record.json");
 if (props) rows.push(["NBA official player prop calls (points, rebounds, assists)", `since ${props.since}`, `${props.won}-${props.lost}${props.push ? "-" + props.push : ""}`, u(props.units), props.graded, `${SITE}/nba/tools/player-props/`]);
-const fade = readJson("data/nba/juice-fade/record.json");
-if (fade) rows.push(["NBA heavy juice fades (tracked test)", `since ${fade.since}`, `${fade.won}-${fade.lost}${fade.push ? "-" + fade.push : ""}`, u(fade.units), fade.graded, `${SITE}/nba/results/#juice-fade`]);
 if (rows.length) {
   push("| Market | Window | Record | Units | Graded | Ledger |", "|---|---|---|---|---|---|");
   rows.forEach(r => push(`| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4] < 50 ? `${r[4]} of 50` : r[4]} | ${r[5]} |`));

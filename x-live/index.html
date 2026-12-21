@@ -412,7 +412,7 @@ renderNav("/"); renderFooter();
       const dtShort = new Date(dt + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
       const whenLbl = shortDateLabel(dt);
       const propCalls = (day.props && day.props.calls) || [];
-      const jfCalls = (day.jf && day.jf.calls) || [];
+      const jfCalls = []; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
       const games = (day.picks && day.picks.games) || [];
 
       // Live ESPN prop evaluation for today/yesterday
@@ -476,57 +476,6 @@ renderNav("/"); renderFooter();
             payload,
             replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nba/tools/player-props/", date: dt }),
             reply: makeReply("Full NBA player prop projections and live tracker:", "/nba/tools/player-props/", dt)
-          });
-        }
-      }
-
-      // 1B. NBA Heavy-Juice Fade Board
-      if (jfCalls.length) {
-        const sum = jfLive.summary;
-        const settled = sum ? (sum.won + sum.lost + sum.push) : 0;
-        const anyLive = !!(sum && sum.anyLive);
-        const allDone = !anyLive && settled > 0 && (sum.pre === 0);
-        if (anyLive || (allDone && dt >= yesterday && sum.won > 0) || (!allDone && dt >= today)) {
-          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
-          const recShort = nbaJfRec && nbaJfRec.graded ? (nbaJfRec.won + "-" + nbaJfRec.lost + ", " + fmtU(nbaJfRec.units)) : "";
-          const cards = jfCalls.map(c => {
-            const lv = jfLive.byKey[LeoLiveProps.nbaKey(c)] || null;
-            const mkU = mktLab(c.market);
-            const uSuffix = lv && lv.settled && lv.units != null ? (" (" + fmtU(lv.units) + ")") : "";
-            return {
-              kind: "nba", player: c.player, team: c.team, logo: nbaLogo(c.team), marketBadge: mkU,
-              callText: sideLab(c.side) + " " + c.line + " " + mkU,
-              price: fmtAm(c.price),
-              subText: c.team + " " + (c.home ? "vs" : "at") + " " + c.opp + " · Leo " + c.proj + " (vs " + fmtAm(c.juiced_price) + " other side)",
-              status: lv ? lv.status : "pre",
-              label: lv && lv.gameState !== "pre" ? lv.label : "",
-              badgeLabel: lv && lv.gameState !== "pre" ? (lv.label + uSuffix) : "FADE",
-              statShort: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " " + mkU)) : "",
-              meterStat: lv && lv.gameState !== "pre" ? (lv.dnp ? "DNP" : ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " " + mkU)) : "",
-              meterRight: lv && lv.gameState !== "pre" ? (lv.clock || "") : "",
-              clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0
-            };
-          });
-          const payload = {
-            sport: "nba", boardKind: "juice-fade", date: dt, whenLabel: whenLbl,
-            eyebrow: "NBA HEAVY-JUICE FADE WATCH · " + dtShort.toUpperCase(),
-            headline: "Plus-Money Heavy-Juice Fades (" + jfCalls.length + ")",
-            recordShort: recShort, recordLine: "Tracked separately from Official Calls · flat 1u",
-            summary: sum, calls: cards, boardUrl: "/nba/tools/player-props/#juice-fade-box"
-          };
-          const stateSig = anyLive ? (sum.won + "-" + sum.lost + "-" + sum.active + "live") : allDone ? ("final-" + sum.won + "-" + sum.lost) : "pre";
-          items.push({
-            id: "nba-fade-" + dt,
-            dedupKey: "nba|" + dt + "|fade|" + stateSig,
-            lane, priority: anyLive ? 92 : allDone ? 74 : (dt === today ? 68 : 56),
-            sport: "nba", date: dt, kind: "board",
-            badgeText: anyLive ? "LIVE JUICE FADES" : allDone ? "FINAL JUICE FADES" : "JUICE FADES",
-            title: "NBA Heavy-Juice Fades (" + dtShort + ")",
-            meta: anyLive ? (sum.won + "-" + sum.lost + " · " + sum.active + " live") : allDone ? ("Final " + sum.won + "-" + sum.lost + " (" + fmtU(sum.units) + ")") : (jfCalls.length + " plus-money fades"),
-            filename: "leo-nba-juice-fade-" + dt + ".png",
-            payload,
-            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nba/tools/player-props/#juice-fade-box", date: dt }),
-            reply: makeReply("Every Heavy-Juice Fade tracked separately in public:", "/nba/tools/player-props/#juice-fade-box", dt)
           });
         }
       }
@@ -618,7 +567,7 @@ renderNav("/"); renderFooter();
       const tdCalls = ((day.td && day.td.picks && day.td.picks.official) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
       const recCalls = ((day.rec && day.rec.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
       const leanCalls = ((day.leans && day.leans.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
-      const jfCalls = ((day.jf && day.jf.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
+      const jfCalls = []; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
 
       const tdLive = tdCalls.length ? await watchOnce(LeoLiveProps.watchNflTds, tdCalls) : { byKey: {}, summary: null };
       const recLive = recCalls.length ? await watchOnce(LeoLiveProps.watchNflRec, recCalls) : { byKey: {}, summary: null };
@@ -796,33 +745,6 @@ renderNav("/"); renderFooter();
             reply: makeReply("Full " + matchupTitle + " breakdown and live lean tracker:", boardUrl, dt)
           });
         }
-      }
-
-      // 2C. NFL Heavy-Juice Fades Board
-      if (jfCalls.length && dt >= today) {
-        const recShort = nflJfRec && nflJfRec.graded ? (nflJfRec.won + "-" + nflJfRec.lost + ", " + fmtU(nflJfRec.units)) : "";
-        const cards = jfCalls.map(c => ({
-          kind: "rec", player: c.player, team: c.team, logo: nflLogo(c.team), marketBadge: mktLab(c.market),
-          callText: sideLab(c.side) + " " + c.line + " " + mktLab(c.market), price: fmtAm(c.price),
-          subText: c.team + " · Leo " + Number(c.projection ?? c.proj ?? 0).toFixed(1),
-          status: "pre", badgeLabel: "FADE"
-        }));
-        const payload = {
-          sport: "nfl", boardKind: "juice-fade", date: dt, whenLabel: whenLbl,
-          eyebrow: "NFL HEAVY-JUICE FADE WATCH · " + dtShort.toUpperCase(),
-          headline: "Plus-Money Heavy-Juice Fades (" + jfCalls.length + ")",
-          recordShort: recShort, recordLine: "Tracked separately from Official Calls · flat 1u",
-          summary: null, calls: cards, boardUrl: "/nfl/receiving-yards/#juice-fade-box"
-        };
-        items.push({
-          id: "nfl-fade-" + dt, dedupKey: "nfl|" + dt + "|fade|pre",
-          lane: "upcoming", priority: 67, sport: "nfl", date: dt, kind: "board",
-          badgeText: "NFL JUICE FADES", title: "NFL Heavy-Juice Fades (" + dtShort + ")",
-          meta: jfCalls.length + " plus-money fades", filename: "leo-nfl-juice-fade-" + dt + ".png",
-          payload,
-          replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nfl/receiving-yards/#juice-fade-box", date: dt }),
-          reply: makeReply("Every NFL Heavy-Juice Fade tracked separately in public:", "/nfl/receiving-yards/#juice-fade-box", dt)
-        });
       }
 
       // 2D. NFL Game Cards (Live sweats + Official Calls + Upset Watch + Marquee Hype)

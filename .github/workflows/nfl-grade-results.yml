@@ -116,7 +116,6 @@ jobs:
           node scripts/build-nfl-td-page.js || true   # who scored, on /nfl/anytime-touchdowns/
           node scripts/build-nfl-rec-picks.js ${{ steps.dates.outputs.list }} || true
           node scripts/build-nfl-lean-picks.js ${{ steps.dates.outputs.list }} || true   # official NFL leans, focus games (Lynold 2026-12-19, HO-0176)
-          node scripts/build-nfl-juice-fade.js ${{ steps.dates.outputs.list }} || true
           node scripts/build-nfl-rec-page.js || true  # graded WR receiving yards on /nfl/receiving-yards/
 
       # Roll both ledgers into the feed /nfl/results/ reads. Cheap, local,
@@ -255,7 +254,7 @@ jobs:
         run: node scripts/x-play.js nfl ${{ steps.dates.outputs.list }} || true
 
       # X auto-post queue: posts and cards for the "Leo X auto-poster" browser task on Lynold's computer
-      # (Lynold, Dec 5: post picks, props, TD, receiving yards, juice fades, upset watch and results automatically).
+      # (Lynold, Dec 5: post picks, props, TD, receiving yards, upset watch and results automatically).
       - name: X auto-post queue
         continue-on-error: true
         run: node scripts/build-x-queue.js nfl ${{ steps.dates.outputs.list }} || true

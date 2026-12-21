@@ -1136,10 +1136,9 @@ wireAllSignupForms();
         needNfl ? fetchJson("/data/nfl/results-review.json") : null,
         needNfl ? fetchJson("/data/nfl/rec-picks/record.json") : null,
         needNba ? fetchJson("/data/nba/prop-picks/record.json") : null,
-        needNba ? fetchJson("/data/nba/juice-fade/record.json") : null,
         needMlb ? fetchJson("/data/review/mlb-2026/summary.json") : null
       ]).then(function (arr) {
-        const nflRev = arr[0], nflRec = arr[1], nbaProps = arr[2], nbaFade = arr[3], mlbSum = arr[4];
+        const nflRev = arr[0], nflRec = arr[1], nbaProps = arr[2], mlbSum = arr[3];
         const nflChips = [];
         if (nflRev && nflRev.three) {
           const sp = nflRev.three.spread, ml = nflRev.three.ml;
@@ -1154,9 +1153,6 @@ wireAllSignupForms();
         const nbaChips = [];
         if (nbaProps && nbaProps.graded > 0 && Number(nbaProps.units) > 0) {
           nbaChips.push('<a class="leo-proof-chip" href="/nba/tools/player-props/">NBA Props ' + nbaProps.won + "-" + nbaProps.lost + " (" + fmtU(nbaProps.units) + ", " + fmtN(nbaProps.graded) + ")</a>");
-        }
-        if (nbaFade && nbaFade.graded > 0 && Number(nbaFade.units) > 0) {
-          nbaChips.push('<a class="leo-proof-chip" href="/nba/results/#juice-fade">Juice Fades ' + nbaFade.won + "-" + nbaFade.lost + " (" + fmtU(nbaFade.units) + ", " + fmtN(nbaFade.graded) + ")</a>");
         }
         if (!nbaChips.length) {
           nbaChips.push('<a class="leo-proof-chip" href="/nba/results/">Every NBA read frozen pre-tip &middot; Graded public</a>');

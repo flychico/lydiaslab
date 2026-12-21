@@ -61,7 +61,7 @@ function fmtNbaProp(c) {
 
 function nbaSlateExtras(date) {
   const propDoc = readJsonSafe(`data/nba/prop-picks/${date}.json`);
-  const fadeDoc = readJsonSafe(`data/nba/juice-fade/${date}.json`);
+  const fadeDoc = null; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
   const refDoc = readJsonSafe("data/nba/referees.json");
   const refByGame = new Map();
   if (refDoc && refDoc.today && refDoc.today.date === date && Array.isArray(refDoc.today.games)) {

@@ -170,21 +170,8 @@ function officialRecCallsForGame(m){
   if(!m||!m.date||!m.game_id) return [];
   return officialRecCallsForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
 }
-const _jfDayCache=new Map();
-function officialJuiceFadeForDate(date){
-  if(!date) return [];
-  if(_jfDayCache.has(date)) return _jfDayCache.get(date);
-  let out=[];
-  try{
-    const f=path.join(ROOT,"data/nfl/juice-fade",`${date}.json`);
-    if(fs.existsSync(f)){
-      const doc=JSON.parse(fs.readFileSync(f,"utf8"));
-      if(doc&&Array.isArray(doc.calls)) out=doc.calls;
-    }
-  }catch(e){}
-  _jfDayCache.set(date,out);
-  return out;
-}
+// Heavy-Juice Fades removed from the site (Lynold, 2026-12-21). Past ledger files stay in data/nfl/juice-fade/.
+function officialJuiceFadeForDate(){ return []; }
 function officialJuiceFadeForGame(m){
   if(!m||!m.date||!m.game_id) return [];
   return officialJuiceFadeForDate(m.date).filter(c=>String(c.game_id)===String(m.game_id));
@@ -1730,8 +1717,7 @@ function pickBox(m){
     const parts=[];
     if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
     if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
-    if(!tdCalls.length && !recCalls.length && jfCalls.length) parts.push(`Juice Fade: ${jfCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
-    headline=`${(tdCalls.length||recCalls.length)?"Leo's NFL Leans":"Heavy-Juice Fade"}: ${parts.join(" · ")}`;
+    headline=`Leo's NFL Leans: ${parts.join(" · ")}`;
     sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; leans lock at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pTxt}`;
@@ -1776,16 +1762,7 @@ function pickBox(m){
       liveAttr:`data-nfl-rec-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
     };
   });
-  const MK_JF={QB_PASS_YARDS:"Pass Yds",RB_RUSH_YARDS:"Rush Yds",WR_REC_YARDS:"Rec Yds"};
-  const jfChips=jfCalls.slice(0,0).map(c=>({
-    label:"Heavy-Juice Fade (Separate)",
-    value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line} ${MK_JF[c.market]||c.market}`,
-    note:`Fade ${c.juiced_side==="over"?"Over":"Under"} ${c.juiced_price>0?"+"+c.juiced_price:c.juiced_price} · +${c.price} · Leo ${c.projection}`,
-    on:false,
-    fade:true,
-    result:c.result==="W"?"W":c.result==="L"?"L":c.result==="P"?"P":"",
-    liveAttr:`data-nfl-jf-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
-  }));
+  const jfChips=[];
   const lineChip=(()=>{
     const sp=m.spread_line!=null&&Number.isFinite(+m.spread_line)?+m.spread_line:(g&&g.spread_line!=null&&Number.isFinite(+g.spread_line)?+g.spread_line:null);
     const aMl=m.away_moneyline!=null&&Number.isFinite(+m.away_moneyline)?+m.away_moneyline:null;
@@ -2429,7 +2406,7 @@ ${staticFooter()}<script src="/js/app.js"></script>
   const tdCalls = ${JSON.stringify(officialTdCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const recCalls = ${JSON.stringify(officialRecCallsForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
   const leanCalls = ${JSON.stringify(officialLeansForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
-  const jfCalls = ${JSON.stringify(officialJuiceFadeForGame(m).map(c => ({ ...c, date: c.date || m.date, game_id: c.game_id || m.game_id }))).replace(/</g, "\\u003c")};
+  const jfCalls = [];
   const vlYardLeans = ${JSON.stringify((m._vlLive && m._vlLive.yards) || []).replace(/</g, "\\u003c")};
   const vlTdLeans = ${JSON.stringify((m._vlLive && m._vlLive.td) || []).replace(/</g, "\\u003c")};
   if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
@@ -2462,17 +2439,6 @@ ${staticFooter()}<script src="/js/app.js"></script>
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-lean-live="' + k.replace(/"/g, '\\"') + '"]');
-        if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
-      });
-    });
-  }
-  if (jfCalls.length && LeoLiveProps.watchNflYards) {
-    LeoLiveProps.watchNflYards(jfCalls, ({ byKey, summary }) => {
-      const bar = document.getElementById("nfl-game-live-bar");
-      if (bar && !recCalls.length && !tdCalls.length) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { dark: true, alwaysShow: true, label: "LIVE JUICE FADE TRACKER" });
-      jfCalls.forEach(c => {
-        const k = LeoLiveProps.nflKey(c);
-        const slot = document.querySelector('[data-nfl-jf-live="' + k.replace(/"/g, '\\"') + '"]');
         if (slot) slot.innerHTML = LeoLiveProps.nflRecMeter(c, byKey[k]);
       });
     });

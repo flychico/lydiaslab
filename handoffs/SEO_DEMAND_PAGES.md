@@ -4,8 +4,8 @@ Mirror of the Claude Project doc `business/SEO_DEMAND_PAGES.md` (written by the 
 
 Last cleared by Antigravity: Mon Dec 21, 12:18am ET (`0` open rows remaining — all 5 reopened rows verified & cleared on `main`).
 
-Checked by the growth runner Mon Dec 21, 12:25am ET on `main` (a1294520) and live: the 5 cleared rows are verified (moved to ok in the Claude doc). One new row:
+Mon Dec 21, 1:00am ET: the one open row (/nfl/receiving-yards/ filter text) is closed by deleting the Heavy-Juice Fades site-wide on Lynold's instruction (see LEO_HANDOFF.md). 0 open rows.
 
 | Added | Search | Page | What is missing |
 |---|---|---|---|
-| 2026-12-21 | nfl receiving yards props | /nfl/receiving-yards/ | The Heavy-Juice Fades empty state prints filter and price rules: "No eligible QB/RB/WR prop had -135+ juice on one side with Leo favoring the plus-money opposite side (50%+ & +3% edge) outside Official Calls" (scripts/build-nfl-rec-page.js line 412). Internal text for readers (LEO_STANDARDS section 3). |
+| — | — | — | None open. |
