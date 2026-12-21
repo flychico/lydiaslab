@@ -159,8 +159,8 @@ function buildHtml() {
   };
 
   const wkLabel = weekNum ? `Week ${weekNum}` : "This Week";
-  const title = `NFL WR1 & WR2 Receiving Yards Props & Official Calls (${wkLabel}) | Leo`;
-  const desc = `Free NFL WR1 and WR2 receiving yards projections and Official Calls for ${wkLabel}: 10-30 yard gap vs market lines, injury availability checks, projected floor-to-ceiling yardage ranges, and live Sunday tracking.`;
+  const title = `NFL WR1 & WR2 Receiving Yards Props & Leo's Leans (${wkLabel}) | Leo`;
+  const desc = `Free NFL WR1 and WR2 receiving yards projections and Leo's Leans for ${wkLabel}: 10-30 yard gap vs market lines, injury availability checks, projected floor-to-ceiling yardage ranges, and live Sunday tracking.`;
   const canonical = "https://ndhorizon.com/nfl/receiving-yards/";
 
   const offKeySet = new Set(officialCalls.map(c => `${c.game_id}|${norm(c.player)}`));
@@ -220,8 +220,8 @@ function buildHtml() {
         </article>`;
       }).join("")}</div>`
     : `<div class="rc-empty">
-        <h3>Official WR1 / WR2 Receiving Yards Calls lock on game day</h3>
-        <p>${activeDates.length ? `Upcoming slate: <b>${activeDates.map(niceDate).join(" &middot; ")}</b> (${sortedRows.length} WR1 &amp; WR2 projections ready below).` : "No active slate right now."} Market receiving yards lines post on game morning. Up to <b>5 Official Calls</b> lock automatically at first kickoff when Leo's projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Questionable/Rest Overs and 15+ mph wind Overs).</p>
+        <h3>Leo&rsquo;s WR1 / WR2 Receiving Yards Leans lock on game day</h3>
+        <p>${activeDates.length ? `Upcoming slate: <b>${activeDates.map(niceDate).join(" &middot; ")}</b> (${sortedRows.length} WR1 &amp; WR2 projections ready below).` : "No active slate right now."} Market receiving yards lines post on game morning. Up to <b>5 WR Leans</b> lock automatically at first kickoff when Leo's projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Questionable/Rest Overs and 15+ mph wind Overs).</p>
       </div>`;
 
   const gamesList = [...new Set(sortedRows.map(r => r.matchup))].sort();
@@ -371,22 +371,22 @@ ${staticNav("nfl")}
 <main class="rc-wrap">
   <section class="rc-hero">
     <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} </p>
-    <h1>WR1 &amp; WR2 Receiving Yards: Official Calls &amp; Projections</h1>
-    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. Official calls are locked before kickoff and graded in public.</p>
+    <h1>WR1 &amp; WR2 Receiving Yards: Leo&rsquo;s Leans &amp; Projections</h1>
+    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. Leo&rsquo;s Leans lock before kickoff and are graded in public.</p>
   </section>
 
   ${activeDates.length && activeDates.every(d => d < etToday()) ? `<div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">${esc(wkLabel)} is complete.</b> ${weekNum ? `Week ${weekNum + 1}` : "Next week's"} WR receiving yards board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">${weekNum ? `Week ${weekNum + 1}` : "Next week"} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>` : ""}
 
   <section class="rc-kpis" aria-label="Receiving yards summary">
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Official Calls (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Official Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Leo&rsquo;s WR Leans (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Graded Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">${sortedRows.length}</div><div class="sub">${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2 projected</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Rule Gate</div><div class="val">10&ndash;30 yds</div><div class="sub">-135 to +150 &middot; no Q/Rest or 15+ mph wind Overs</div></article>
   </section>
 
   <div id="rec-live-bar"></div>
 
-  <h2 class="rc-sec"><span>Official WR1 / WR2 Receiving Yards Calls</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a>${officialCalls.length ? '<span id="rec-share-slot"></span>' : ""}</span></h2>
+  <h2 class="rc-sec"><span>Leo&rsquo;s WR1 / WR2 Receiving Yards Leans</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a>${officialCalls.length ? '<span id="rec-share-slot"></span>' : ""}</span></h2>
   ${callsHtml}
 
   <section class="jf-box" id="juice-fade-box" aria-label="NFL Heavy-Juice Fade Watch (Tracked Separately)">
@@ -416,13 +416,13 @@ ${staticNav("nfl")}
     </p>
   </section>
 
-  <section aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
+  <section id="signup" aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
-      <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Official WR &amp; TD Calls Before Lines Move</div>
-      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email as soon as lines lock. Every call graded publicly in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>.</p>
+      <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Free NFL Card Before Lines Move</div>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and WR leans. Every result graded publicly in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>.</p>
     </div>
-    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Sunday&rsquo;s official calls arrive before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
+    <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
       <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" style="flex:1 1 160px;min-width:0;border:0;border-radius:9px;padding:9px 12px;background:#fff;color:#2A2620">
       <button type="submit" style="background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:9px 15px;font-weight:900;cursor:pointer">Send Free Card</button>

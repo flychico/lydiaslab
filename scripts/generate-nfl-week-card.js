@@ -376,10 +376,23 @@ ${GA_HEAD}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="https://ndhorizon.com${canonical}">
-<meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
+<meta property="og:image" content="${(() => {
+  try {
+    const files = fs.readdirSync(path.join(ROOT, "img/share")).filter(f => /^nfl-picks-\d{4}-\d{2}-\d{2}\.png$/.test(f)).sort();
+    if (files.length) return `https://ndhorizon.com/img/share/${files[files.length - 1]}`;
+  } catch (_) {}
+  return "https://ndhorizon.com/img/share/nfl-td-2026-w15.jpg";
+})()}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${(() => {
+  try {
+    const files = fs.readdirSync(path.join(ROOT, "img/share")).filter(f => /^nfl-picks-\d{4}-\d{2}-\d{2}\.png$/.test(f)).sort();
+    if (files.length) return `https://ndhorizon.com/img/share/${files[files.length - 1]}`;
+  } catch (_) {}
+  return "https://ndhorizon.com/img/share/nfl-td-2026-w15.jpg";
+})()}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">

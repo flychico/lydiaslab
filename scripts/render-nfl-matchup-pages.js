@@ -1691,31 +1691,8 @@ function refBannerHtml(m, C){
   const s = r.since_2023 || null;
   const slug = String(r.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const rec = s && s.n ? `${s.home_ats} home ATS (${(s.home_ats_pct*100).toFixed(1)}% across ${s.n} games since 2023)` : "";
-  const mlAl = C && C.ml && C.ml.ref_alignment;
-  const spAl = C && C.spread && C.spread.ref_alignment;
-  const mlBoost = C && C.ml && C.ml.ref_boosted;
-  const mlBlocked = mlAl === "headwind" && C && C.ml && /referee headwind|ref favors (home|away)/i.test(String(C.ml.pass||""));
-  const spBlocked = spAl === "headwind" && C && C.spread && /referee headwind|ref favors (home|away)/i.test(String(C.spread.pass||""));
-  const favorLabel = r.lean === "home" ? `REF FAVORS HOME TEAM (${TEAMS.nick(m.home).toUpperCase()})` : r.lean === "away" ? `REF FAVORS AWAY TEAM (${TEAMS.nick(m.away).toUpperCase()})` : "REFEREE CREW";
-  let cls = "neutral", tag = favorLabel, detail = "";
-  if(mlBoost || mlAl === "tailwind" || spAl === "tailwind"){
-    cls = "tailwind";
-    tag = mlBoost ? `${favorLabel} · CALL UNLOCKED` : favorLabel;
-    detail = mlBoost
-      ? `Ref favors Leo's side, lowering the ML threshold from 60% to 56% and unlocking ${nickLabel(m, C.ml.label)}.`
-      : (r.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)}) and backs Leo's side.` : r.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)}) and backs Leo's side.` : "");
-  } else if(mlBlocked || spBlocked || mlAl === "headwind" || spAl === "headwind"){
-    cls = "headwind";
-    tag = (mlBlocked || spBlocked) ? `${favorLabel} · CALL BLOCKED` : favorLabel;
-    detail = spBlocked
-      ? `Removed Tuesday's spread call before kickoff because ${r.name} favors the other side.`
-      : mlBlocked
-        ? `Blocked Leo's ML call because ${r.name} favors the other side.`
-        : (r.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)}), opposing Leo's road side.` : r.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)}), opposing Leo's home side.` : "");
-  } else {
-    detail = r.lean === "home" ? `Ref favors Home team (${TEAMS.nick(m.home)}).` : r.lean === "away" ? `Ref favors Away team (${TEAMS.nick(m.away)}).` : "Neutral ATS split (45% to 55% home ATS).";
-  }
-  return `<div class="lx-ref ${cls}"><div><span class="lx-ref-tag">&#x1F993; ${esc(tag)}</span><strong>${esc(r.name)}</strong>${rec ? ` &middot; ${esc(rec)}` : ""}${detail ? `<div style="margin-top:3px;opacity:.92">${esc(detail)}</div>` : ""}</div><a href="/nfl/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
+  const detail = "Reference split only (not used as a call filter).";
+  return `<div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>${esc(r.name)}</strong>${rec ? ` &middot; ${esc(rec)}` : ""}<div style="margin-top:3px;opacity:.92">${esc(detail)}</div></div><a href="/nfl/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
 }
 function pickBox(m){
   const g=m.leo&&m.leo.game; if(!g) return "";
@@ -1754,19 +1731,13 @@ function pickBox(m){
     if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
     if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
     if(!tdCalls.length && !recCalls.length && jfCalls.length) parts.push(`Juice Fade: ${jfCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
-    headline=`${(tdCalls.length||recCalls.length)?"Official Prop Call":"Heavy-Juice Fade"}: ${parts.join(" · ")}`;
-    sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; prop calls lock at kickoff.":""}`;
+    headline=`${(tdCalls.length||recCalls.length)?"Leo's NFL Leans":"Heavy-Juice Fade"}: ${parts.join(" · ")}`;
+    sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; leans lock at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pTxt}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
   }
-  const cleanRefTxt = s => {
-    const t = String(s || "");
-    if (!/ref(eree)? headwind/i.test(t)) return t;
-    const fav = m.referee && m.referee.lean === "home" ? "Ref favors Home" : m.referee && m.referee.lean === "away" ? "Ref favors Away" : "Ref favors other team";
-    return t.replace(/blocked by referee headwind/ig, `blocked: ${fav} team`).replace(/\bref(eree)? headwind\b/ig, fav);
-  };
-  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":(c.ref_boosted?(m.referee&&m.referee.lean==="home"?"Ref favors Home · unlocked":"Ref favors Away · unlocked"):"")):"",on:!!c.call,result:res(key,c)};
+  const chip=(label,c,key)=>!c?null:{label,value:c.call?nickLabel(m,c.label):"No call",note:c.call?(c.manual?"added by hand by Lynold":""):"",on:!!c.call,result:res(key,c)};
   const injStatusOf = name => {
     const I = m.injuries; if (!I || !name) return "";
     const nk = normTdName(name);
@@ -1786,7 +1757,7 @@ function pickBox(m){
   const tdChips=tdCalls.map(c=>{
     const injTag = injStatusOf(c.player);
     return {
-      label:c.frozen?"Official TD Call":"Official TD Call (Early)",
+      label:c.frozen?"Leo's TD Lean":"Leo's TD Lean (Early)",
       value:c.player,
       note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · locks at kickoff"),injTag||null].filter(Boolean).join(" · "),
       on:true,
@@ -1797,7 +1768,7 @@ function pickBox(m){
   const recChips=recCalls.map(c=>{
     const injTag = injStatusOf(c.player);
     return {
-      label:c.frozen?`Official WR Rec Call (${c.depth})`:`Official WR Rec Call (${c.depth}, Early)`,
+      label:c.frozen?`Leo's WR Rec Lean (${c.depth})`:`Leo's WR Rec Lean (${c.depth}, Early)`,
       value:`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`,
       note:[`Leo ${c.projection} yds`,c.price!=null?REC_CALLS.fmtPrice(c.price):null,injTag||null].filter(Boolean).join(" · "),
       on:true,

@@ -648,14 +648,14 @@ function focusPropLeansSection(g, b) {
     </article>`;
   }).join("");
   return `
-  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "official calls" : "leans, not graded"}">
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "Leo's leans" : "early leans, not graded"}">
     <div class="vl-hdr">
       <div>
         <span class="vl-eye">LEO'S NUMBERS VS THE LINE · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</span>
-        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "official calls" : "leans, not graded"}</h2>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "Leo&rsquo;s leans" : "early leans, not graded"}</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">${OFF ? "OFFICIAL CALLS · GRADED" : "LEANS · NOT GRADED"}</span>
+        <span class="vl-pill">${OFF ? "LEO&rsquo;S LEANS &middot; GRADED" : "LEANS &middot; NOT GRADED"}</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(NA)} vs ${esc(NH)} card on X">${xSvg}<span>Share Card</span></button>
       </div>
     </div>
@@ -970,7 +970,14 @@ function nbaGameTrendsSection(g) {
 // matchup page never shows the general preview (Lynold, Dec 15: "i never want to see this general preview ever again").
 function shareImage(g) {
   const f = g && g.game_id ? `img/share/game-nba-${g.game_id}.jpg` : "";
-  return f && fs.existsSync(path.join(ROOT, f)) ? `https://ndhorizon.com/${f}` : "https://ndhorizon.com/img/leo-card.png";
+  if (f && fs.existsSync(path.join(ROOT, f))) return `https://ndhorizon.com/${f}`;
+  const dated = g && g.date ? `img/share/nba-night-${g.date}.png` : "";
+  if (dated && fs.existsSync(path.join(ROOT, dated))) return `https://ndhorizon.com/${dated}`;
+  try {
+    const files = fs.readdirSync(path.join(ROOT, "img/share")).filter(x => /^nba-night-\d{4}-\d{2}-\d{2}\.png$/.test(x)).sort();
+    if (files.length) return `https://ndhorizon.com/img/share/${files[files.length - 1]}`;
+  } catch (_) {}
+  return "https://ndhorizon.com/img/share/nba-props-2026-12-20.jpg";
 }
 
 
