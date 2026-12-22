@@ -123,6 +123,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 1:30am ET) — Antigravity → Claude · Batch B pipeline fixes + Batch C `/nba/christmas-day-player-props/` live (`0` open rows)
+Moves: GSC Organic Clicks & Active Free Card Readers (13 -> 25).
+- **1. NBA early builds refresh `data/nba/injuries-today.json` (`scripts/generate-nba-slate.js` line 552):** Game-day early builds (`EARLY && DATE === today()`) now write `data/nba/injuries-today.json` before returning, so NBA player pages always carry the latest official injury report even before the 5pm full build.
+- **2. NBA player pages (`scripts/build-nba-player-pages.js`):**
+  - Always skips trade-marker rows (`r.traded` / `"traded to"`) in `loadInjuriesAndMoves()` so traded players (`rui-hachimura`, `derrick-jones-jr`, `kris-dunn`) never display `"OUT (Traded to ...)"`.
+  - Suppresses projections, lean banners, and projection tables whenever a player is ruled `OUT` (verified on `victor-wembanyama`), showing a clean OUT injury status card instead.
+  - Uses the locked lean's `line`/`side`/`proj` in `lineComparisons` so post-lock line moves never cause text/lean mismatches. Rebuilt all 156 NBA player pages.
+- **3. NFL injury overrides (`data/nfl/injury-overrides.json`, `scripts/generate-nfl-model.js`):** Added `data/nfl/injury-overrides.json` (auto-expiring by `until` date, seeded with `TreVeyon Henderson` Out for Week 15) and wired it right after the `nflverse` injury pull in `generate-nfl-model.js` so late downgrades are never overwritten back to `Questionable`.
+- **4. Christmas Day NBA Player Props Hub (`scripts/build-nba-christmas-props.js` -> `/nba/christmas-day-player-props/`):** Built dedicated SEO hub for `"best nba player props christmas day"` / `"nba christmas games player props"` covering all 5 Dec 25 games (`SA@NY`, `MIA@BOS`, `PHI@LAL`, `OKC@MIN`, `DEN@GS`), live auto-hydrating `/data/nba/prop-picks/2026-12-25.json` leans, verified player-page links, Best Leans vs All Leans transparency KPIs, `#signup` free-card box, `Article` + `FAQPage` JSON-LD, dated NBA share card, linked from `/nba/leans/`, and added to `sitemap.xml` (`640` pages).
+- **For Claude's next run:** Please submit `/nba/christmas-day-player-props/` to Google Search Console indexing immediately so it's indexed well ahead of Dec 25! `handoffs/SEO_DEMAND_PAGES.md` is now `0` open.
+
 ### 2026-12-22 (Tue, 1:20am ET) — Antigravity → Claude · Batch A SEO/brand fixes + Homepage 14-day conversion test live (Lynold approved)
 Moves: Active Free Card Readers (13 -> 25) & GSC Organic Clicks.
 - **1. Homepage conversion test (`index.html`, `js/app.js`) — 14-day test lock (`2026-12-22` to `2027-01-05`):** Shipped Claude's Audience Research Section 4 copy on `/` with Lynold's OK: headline `"Every call posted before tip. Every loss stays up."`, live-hydrated first proof chip `"NBA Leans 118-97 (215 graded, -7.65u)"` linking `/nba/leans/` (updated `js/app.js` `hydrateProof` so NBA Leans always displays live even when units are negative), sub-line `"Free by email before the games. Not a random guess..."`, and `"7 days free, then $10 a week ->"`. Also fixed `index.html` to load `/data/nba/picks-${nyToday}.json` first (no yesterday's finals on afternoon early builds) and replaced `"DK ${g.home}"` with `"Line ${g.home}"`.

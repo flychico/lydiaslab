@@ -1,0 +1,16 @@
+{
+  "note": "Manual NFL injury status overrides applied after the upstream nflverse injury pull in scripts/generate-nfl-model.js. Use for late downgrades (e.g. Sunday/Monday Out rulings) that the upstream feed misses. Each entry expires automatically after its 'until' date (YYYY-MM-DD).",
+  "overrides": [
+    {
+      "week": 15,
+      "team": "NE",
+      "player": "TreVeyon Henderson",
+      "position": "RB",
+      "status": "Out",
+      "practice": "Did Not Participate",
+      "injury": "Concussion",
+      "until": "2026-12-22",
+      "source": "Ruled out Sunday (Boston 25 News / Patriots official inactive report)"
+    }
+  ]
+}

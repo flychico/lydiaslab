@@ -550,6 +550,32 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
                || [r.practice_primary_injury,r.practice_secondary_injury].filter(Boolean).join(" / ")
       }))
       .sort((a,b)=> a.team.localeCompare(b.team) || a.player.localeCompare(b.player));
+    try {
+      const ovPath = path.join(ROOT, "data/nfl/injury-overrides.json");
+      if (fs.existsSync(ovPath)) {
+        const ovDoc = JSON.parse(fs.readFileSync(ovPath, "utf8"));
+        const ovList = Array.isArray(ovDoc.overrides) ? ovDoc.overrides : [];
+        const normP = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        let applied = 0;
+        for (const ov of ovList) {
+          if (!ov || !ov.team || !ov.player) continue;
+          if (ov.until && TARGET > ov.until) continue;
+          if (ov.week && Number(ov.week) !== maxWk) continue;
+          const idx = injuries.findIndex(r => r.team === ov.team && normP(r.player) === normP(ov.player));
+          const merged = {
+            week: maxWk, team: ov.team, player: ov.player, position: ov.position || (idx >= 0 ? injuries[idx].position : ""),
+            status: ov.status || "", practice: ov.practice || (idx >= 0 ? injuries[idx].practice : ""),
+            injury: ov.injury || (idx >= 0 ? injuries[idx].injury : "")
+          };
+          if (idx >= 0) injuries[idx] = merged; else injuries.push(merged);
+          applied++;
+        }
+        if (applied) {
+          injuries.sort((a,b)=> a.team.localeCompare(b.team) || a.player.localeCompare(b.player));
+          console.log(`  injuries: applied ${applied} override(s) from data/nfl/injury-overrides.json`);
+        }
+      }
+    } catch (e) { console.log("  injury overrides skipped (" + e.message + ")"); }
     console.log(`  injuries: ${injuries.length} listed for week ${maxWk}`);
   }catch(e){ console.log("  injuries: unavailable ("+e.message+")"); }
 

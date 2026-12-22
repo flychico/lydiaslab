@@ -549,6 +549,9 @@ function readHistory() {
       fs.mkdirSync(path.dirname(ef), { recursive: true });
       fs.writeFileSync(ef, JSON.stringify(prevE, null, 1) + "\n");
     } catch (e) { console.log(`NBA ${DATE}: early read log skipped (${e.message})`); }
+    if (DATE === today()) {
+      fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ date: DATE, as_of: inj.timestamp, official_report_et: inj.official_report_et || null, players: inj.list }, null, 1) + "\n");
+    }
     console.log(`NBA ${DATE}: early read written (${out.length} games, not graded)`); return;
   }
   if (DATE === today()) fs.writeFileSync(path.join(DIR, "picks-today.json"), JSON.stringify(doc, null, 1) + "\n");

@@ -76,7 +76,7 @@ ${nav}
 <main class="lt" id="main">
   <p class="dim" style="margin:0"><a href="/nba/results/">NBA Results</a> &middot; Lean tracker</p>
   <h1>Leo&rsquo;s NBA Lean Tracker</h1>
-  <p class="sub">Every player lean since Dec 16, graded at the line and price posted before tip. Filter it any way you like. Tap a row in any table to filter by it. <a href="/nba/tools/player-props/">Tonight&rsquo;s leans &rarr;</a></p>
+  <p class="sub">Every player lean since Dec 16, graded at the line and price posted before tip. Filter it any way you like. Tap a row in any table to filter by it. <a href="/nba/tools/player-props/">Tonight&rsquo;s leans &rarr;</a> &middot; <a href="/nba/christmas-day-player-props/">Christmas Day props &rarr;</a></p>
   <section class="lt-kpis" id="kpis"><div class="lt-kpi"><small>Loading</small><b>&hellip;</b></div></section>
   <section class="lt-filters" id="filters" aria-label="Filters">
     <label>Night<select id="f-date"><option value="">All nights</option></select></label>
