@@ -1,26 +1,28 @@
 {
   "sport": "NFL",
-  "date": "2026-12-21",
-  "updated_at": "2026-12-21T23:17:03.099Z",
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22T07:52:13.717Z",
   "searched": 1096,
-  "found": 115,
+  "found": 113,
   "note": "Auto-discovered after nightly grading. Rotates daily to highlight fresh active trends. Past results, not predictions.",
   "spotlight": {
-    "id": "nfl-tm-DEN-home-ats",
-    "title": "Broncos at home (ATS)",
+    "id": "nfl-tm-TEN-road_dog-over",
+    "title": "Titans as road underdogs (Overs)",
     "sport": "NFL",
-    "market": "ats",
+    "market": "over",
     "f": {
       "from": "2024",
       "type": "reg",
-      "team": "DEN",
-      "venue": "home"
+      "team": "TEN",
+      "venue": "road",
+      "role": "dog"
     },
     "conditions": [
       "The season is >= 2024.",
       "The game is in the regular season.",
-      "The team is the Broncos.",
-      "The team is at home."
+      "The team is the Titans.",
+      "The team is on the road.",
+      "The team is the underdog."
     ],
     "w": 17,
     "l": 6,
@@ -31,27 +33,27 @@
     "roi": 41.1,
     "seasons": 3,
     "seasons_up": 3,
-    "last10": "9-1-0",
-    "streak": "W7",
+    "last10": "8-2-0",
+    "streak": "W5",
     "curve": [
       0,
       -1,
       -0.09,
-      -1.09,
-      -0.18,
-      0.73,
-      1.64,
-      2.55,
-      3.45,
-      2.45,
+      0.82,
+      1.73,
+      2.64,
+      3.55,
+      4.45,
+      5.36,
+      4.36,
       3.36,
-      2.36,
+      4.27,
       3.27,
-      2.27,
-      3.18,
-      4.09,
-      3.09,
-      4,
+      4.18,
+      5.09,
+      6,
+      6.91,
+      5.91,
       4.91,
       5.82,
       6.73,
@@ -60,90 +62,21 @@
       9.45
     ],
     "activeGames": [
-      "Broncos +3 vs Bills (Wk 16)"
+      "Over 51.5 Titans at Raiders (Wk 16)"
     ],
     "upcoming": [
       {
-        "gid": "2026_16_BUF_DEN",
-        "date": 20261225,
-        "team": "DEN",
-        "opp": "BUF",
-        "label": "Broncos +3 vs Bills (Wk 16)"
+        "gid": "2026_16_TEN_LV",
+        "date": 20261227,
+        "team": "TEN",
+        "opp": "LV",
+        "label": "Over 51.5 Titans at Raiders (Wk 16)"
       }
     ],
     "rankScore": 46.08,
     "small_sample": true
   },
   "trends": [
-    {
-      "id": "nfl-tm-DEN-home-ats",
-      "title": "Broncos at home (ATS)",
-      "sport": "NFL",
-      "market": "ats",
-      "f": {
-        "from": "2024",
-        "type": "reg",
-        "team": "DEN",
-        "venue": "home"
-      },
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Broncos.",
-        "The team is at home."
-      ],
-      "w": 17,
-      "l": 6,
-      "p": 0,
-      "n": 23,
-      "pct": 73.9,
-      "units": 9.5,
-      "roi": 41.1,
-      "seasons": 3,
-      "seasons_up": 3,
-      "last10": "9-1-0",
-      "streak": "W7",
-      "curve": [
-        0,
-        -1,
-        -0.09,
-        -1.09,
-        -0.18,
-        0.73,
-        1.64,
-        2.55,
-        3.45,
-        2.45,
-        3.36,
-        2.36,
-        3.27,
-        2.27,
-        3.18,
-        4.09,
-        3.09,
-        4,
-        4.91,
-        5.82,
-        6.73,
-        7.64,
-        8.55,
-        9.45
-      ],
-      "activeGames": [
-        "Broncos +3 vs Bills (Wk 16)"
-      ],
-      "upcoming": [
-        {
-          "gid": "2026_16_BUF_DEN",
-          "date": 20261225,
-          "team": "DEN",
-          "opp": "BUF",
-          "label": "Broncos +3 vs Bills (Wk 16)"
-        }
-      ],
-      "rankScore": 46.08,
-      "small_sample": true
-    },
     {
       "id": "nfl-tm-TEN-road_dog-over",
       "title": "Titans as road underdogs (Overs)",
@@ -403,17 +336,9 @@
         7.64
       ],
       "activeGames": [
-        "Over 36.5 Patriots at Chiefs (Wk 15)",
         "Over 40.5 Patriots at Jets (Wk 16)"
       ],
       "upcoming": [
-        {
-          "gid": "2026_15_NE_KC",
-          "date": 20261221,
-          "team": "NE",
-          "opp": "KC",
-          "label": "Over 36.5 Patriots at Chiefs (Wk 15)"
-        },
         {
           "gid": "2026_16_NE_NYJ",
           "date": 20261227,
@@ -493,6 +418,74 @@
         }
       ],
       "rankScore": 40.95,
+      "small_sample": true
+    },
+    {
+      "id": "nfl-tm-SF-road-over",
+      "title": "49ers on the road (Overs)",
+      "sport": "NFL",
+      "market": "over",
+      "f": {
+        "from": "2024",
+        "type": "reg",
+        "team": "SF",
+        "venue": "road"
+      },
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The team is the 49ers.",
+        "The team is on the road."
+      ],
+      "w": 15,
+      "l": 6,
+      "p": 1,
+      "n": 22,
+      "pct": 71.4,
+      "units": 7.6,
+      "roi": 34.7,
+      "seasons": 3,
+      "seasons_up": 3,
+      "last10": "7-3-0",
+      "streak": "W3",
+      "curve": [
+        0,
+        -1,
+        -0.09,
+        0.82,
+        -0.18,
+        0.73,
+        0.73,
+        1.64,
+        2.55,
+        1.55,
+        2.45,
+        3.36,
+        4.27,
+        3.27,
+        4.18,
+        5.09,
+        4.09,
+        5,
+        5.91,
+        4.91,
+        5.82,
+        6.73,
+        7.64
+      ],
+      "activeGames": [
+        "Over 47.5 49ers at Chiefs (Wk 16)"
+      ],
+      "upcoming": [
+        {
+          "gid": "2026_16_SF_KC",
+          "date": 20261227,
+          "team": "SF",
+          "opp": "KC",
+          "label": "Over 47.5 49ers at Chiefs (Wk 16)"
+        }
+      ],
+      "rankScore": 40.28,
       "small_sample": true
     }
   ]
