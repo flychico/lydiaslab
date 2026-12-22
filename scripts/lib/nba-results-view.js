@@ -38,9 +38,9 @@ function make(nick) {
     return "Leo pre-tip: <b>" + N(fav) + " " + (Math.round(p * 100) === 50 ? (p * 100).toFixed(1) + "%" : pct(p)) + "</b>" + (by ? " (by " + by + ")" : " (even)");
   }
   function dkRead(g) {
-    if (g.mkt_spread == null) return "No DraftKings line saved";
-    if (g.mkt_spread === 0) return "DK pick'em";
-    return "DK " + N(g.mkt_spread < 0 ? g.home : g.away) + " -" + Math.abs(g.mkt_spread);
+    if (g.mkt_spread == null) return "No market line saved";
+    if (g.mkt_spread === 0) return "Market pick'em";
+    return "Line " + N(g.mkt_spread < 0 ? g.home : g.away) + " -" + Math.abs(g.mkt_spread);
   }
 
   function kpiCard(label, big, unitBadge, sub, tone) {
@@ -119,7 +119,7 @@ function make(nick) {
     const st = { testing: "Testing", measuring: "Measuring", next: "Next test", proposed: "Proposed", adopted: "Adopted", rejected: "Rejected" };
     const tests = (L.tests || []).map(t => '<li><span class="t-status t-' + esc(t.status) + '">' + esc(st[t.status] || t.status) + '</span> <b>' + esc(t.title) + '</b>' + (t.result ? " &mdash; " + esc(t.result) : "") + '</li>').join("");
     return '<details class="an-drawer"><summary>Why Leo Misses &amp; Active Model Tests</summary><div class="an-drawer-body">' +
-      '<p class="small dim" style="margin:0 0 8px">Every miss receives one data-backed reason from the box score, injury report, and closing DraftKings line. ' + esc(L.trend) + '</p>' +
+      '<p class="small dim" style="margin:0 0 8px">Every miss receives one data-backed reason from the box score, injury report, and closing market line. ' + esc(L.trend) + '</p>' +
       '<div class="tbl-wrap"><table><thead><tr><th>Miss Reason</th><th class="n">This Wk</th><th class="n">Last Wk</th><th class="n">Season</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       (tests ? '<h3 class="learn-h3">Changes under test</h3><ul class="tests">' + tests + '</ul>' : "") +
       '<p class="small dim" style="margin:10px 0 0">' + esc(L.rule || "Changes are made one at a time, each backed by a backtest.") + '</p></div></details>';

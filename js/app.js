@@ -1151,11 +1151,11 @@ wireAllSignupForms();
         if (!nflChips.length) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">All NFL reads frozen before kickoff &middot; Public ledger</a>');
 
         const nbaChips = [];
-        if (nbaProps && nbaProps.graded > 0 && Number(nbaProps.units) > 0) {
-          nbaChips.push('<a class="leo-proof-chip" href="/nba/tools/player-props/">NBA Props ' + nbaProps.won + "-" + nbaProps.lost + " (" + fmtU(nbaProps.units) + ", " + fmtN(nbaProps.graded) + ")</a>");
+        if (nbaProps && nbaProps.graded > 0) {
+          nbaChips.push('<a class="leo-proof-chip" href="/nba/leans/">NBA Leans ' + nbaProps.won + "-" + nbaProps.lost + " (" + nbaProps.graded + " graded, " + fmtU(nbaProps.units) + ")</a>");
         }
         if (!nbaChips.length) {
-          nbaChips.push('<a class="leo-proof-chip" href="/nba/results/">Every NBA read frozen pre-tip &middot; Graded public</a>');
+          nbaChips.push('<a class="leo-proof-chip" href="/nba/leans/">Every NBA read frozen pre-tip &middot; Graded public</a>');
           nbaChips.push('<a class="leo-proof-chip" href="/methodology/">Zero market inputs inside the model</a>');
         }
 
@@ -1171,7 +1171,7 @@ wireAllSignupForms();
           const chips = k === "nfl" ? nflChips
             : k === "nba" ? nbaChips
             : k === "mlb" ? mlbChips
-            : [].concat(nflChips.slice(0, 2), mlbChips.slice(0, 1));
+            : [].concat(nbaChips.slice(0, 1), nflChips.slice(0, 2), mlbChips.slice(0, 1));
           if (chips.length) el.innerHTML = chips.join("");
         });
       }).catch(function () {});

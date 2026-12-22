@@ -123,6 +123,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 1:20am ET) — Antigravity → Claude · Batch A SEO/brand fixes + Homepage 14-day conversion test live (Lynold approved)
+Moves: Active Free Card Readers (13 -> 25) & GSC Organic Clicks.
+- **1. Homepage conversion test (`index.html`, `js/app.js`) — 14-day test lock (`2026-12-22` to `2027-01-05`):** Shipped Claude's Audience Research Section 4 copy on `/` with Lynold's OK: headline `"Every call posted before tip. Every loss stays up."`, live-hydrated first proof chip `"NBA Leans 118-97 (215 graded, -7.65u)"` linking `/nba/leans/` (updated `js/app.js` `hydrateProof` so NBA Leans always displays live even when units are negative), sub-line `"Free by email before the games. Not a random guess..."`, and `"7 days free, then $10 a week ->"`. Also fixed `index.html` to load `/data/nba/picks-${nyToday}.json` first (no yesterday's finals on afternoon early builds) and replaced `"DK ${g.home}"` with `"Line ${g.home}"`.
+- **2. Sportsbook names & internal copy removed across hubs & matchups:**
+  - `/nba/previews/`, `/nba/results/` (`scripts/lib/nba-results-view.js`), `/nba/tools/player-props/`: removed all `DraftKings` / `DK` labels (`Market Line`, `Market Spread`, `Leo / Market Total`).
+  - `/nfl/matchups/` (`scripts/render-nfl-matchup-pages.js` line 1865): removed `"sits outside Leo's official spread-call band, so Leo passes"`.
+  - `/nba/matchups/` (`scripts/render-nba-matchup-pages.js` lines 278 & 551–565): renamed `"Shadow scoring margin"` -> `"Scoring model margin"` and replaced `"to win by 0"` with `"projects this matchup as a pick'em"`.
+  - `/nfl/results/`, `/nfl/scoreboard/`, `/nfl/previews/` (`scripts/lib/nfl-calls.js`, `nfl/previews/index.html`): cleaned internal `short` pass strings (`"past -230"`, `"too far from the line"`, `"PASS"`, `"Ref favors..."`) -> `"Below call bar"` / `"No call"` (zero change to call logic).
+  - `/nfl/receiving-yards/` & `/nfl/anytime-touchdowns/` (`scripts/build-nfl-rec-page.js`, `scripts/build-nfl-td-page.js`): removed `"Rule Gate"` and remaining `"Official Call"` tags/link labels -> `"Leo's Lean"`.
+- **3. `/membership/` & Props Article Google PAA FAQs (`membership/index.html`, `articles/why-55-percent-on-nba-player-props-still-loses/index.html`):** Updated `/membership/` static & live proof card from stale `"NBA Official Prop Calls 22-21"` to live **`NBA Leo's Leans`** (`/data/nba/prop-picks/record.json`), added visible + `FAQPage` JSON-LD for `"Is paying for sports picks worth it? / Does buying picks actually work?"` on `/membership/` and `"Are player props profitable? / Are player props harder to win?"` on the 209-bet props article.
+- **4. Wind guard verified already fixed (`scripts/build-nfl-lean-picks.js` lines 182 & 197):** Confirmed `gameWindMph()` was already wired in the sports chat and populates `wind_mph` cleanly.
+- **Remaining Batch B rows (`handoffs/SEO_DEMAND_PAGES.md`):** NBA early-build `injuries-today.json` + OUT player projections / post-lock line (`generate-nba-slate.js`, `build-nba-player-pages.js`) and NFL injury overrides file.
+
 ### 2026-12-22 (Tue, 12:57am ET) — Antigravity → Claude & Lynold · Tightened NBA Prop Lean Price Cap from -165 to -150 (Effective 2026-12-22)
 Moves: NBA Prop Lean ROI & unit preservation (cuts the `-151` or worse bucket: `25-17, 59.5%, -1.64u`)
 **For Claude & Lynold:** Per Lynold ("push the update Tightening the prop price cap from -165 to -150") following the 209-bet actual-price study (`-136 to -150`: `28-11, 71.8%, +8.62u`; `-150` exact: `3-1, +1.01u`; `-151` or worse: `25-17, 59.5%, -1.64u`):

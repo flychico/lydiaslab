@@ -275,7 +275,7 @@ function scoringBlock(g) {
     <div class="an-body">
       <p class="an-purpose"><b>Why this section matters:</b> Shows the exact basketball mechanics behind each team&rsquo;s projected score: expected possessions (pace) multiplied by opponent-adjusted scoring efficiency (Pts/100), Four Factors matchups (eFG%, TOV%, ORB% vs DRB%, FTR), role-split scorer/defender injuries, and B2B/travel fatigue.</p>
       <div class="two">${sideCard(g.away, AWraw, ba, Hraw)}${sideCard(g.home, Hraw, bh, AWraw)}</div>
-      <div class="an-verdict"><b>Scoring Takeaway:</b> ${totNote} Shadow scoring margin: <b>${esc(smFav)} by ${Math.abs(sm).toFixed(1)}</b> (${Math.round(Math.max(pr.scoring_p_home, 1 - pr.scoring_p_home) * 100)}%).</div>
+      <div class="an-verdict"><b>Scoring Takeaway:</b> ${totNote} Scoring model margin: <b>${esc(smFav)} by ${Math.abs(sm).toFixed(1)}</b> (${Math.round(Math.max(pr.scoring_p_home, 1 - pr.scoring_p_home) * 100)}%).</div>
     </div>
   </section>`;
 }
@@ -549,8 +549,9 @@ function nbaReasons(g, fav, P) {
   if (key !== "missing_players") { const inj = injury(g.home) || injury(g.away); if (inj && out.length < 3) out.push(cap(inj)); }
   const ms = g.market && g.market.home_spread, LSv = WHY.leoLine(g), leoHomeLine = LSv == null ? -L.home_margin : LSv;
   const lm = r1(Math.abs(leoHomeLine)), LT = nm(leoHomeLine <= 0 ? g.home : g.away);
+  const leoProjPhrase = Number(lm) === 0 ? "Leo projects this matchup as a pick'em" : `Leo expects the ${LT} to win by ${lm}`;
   if (ms == null || ms === "") {
-    out.push(`Leo expects the ${LT} to win by ${lm}. Market lines have not posted yet.`);
+    out.push(`${leoProjPhrase}. Market lines have not posted yet.`);
   } else {
     const gap = Math.abs(leoHomeLine - (+ms));
     const MT = nm(+ms < 0 ? g.home : g.away);
@@ -559,9 +560,9 @@ function nbaReasons(g, fav, P) {
       : gap <= 1.5
         ? ` Leo and the market line are closely aligned here, leaving minimal spread discrepancy.`
         : ` That ${r1(gap)}-point gap is a modest lean rather than a major market mismatch.`;
-    out.push(+ms === 0 ? `Leo expects the ${LT} to win by ${lm}, while the line calls it even.${take}`
-      : MT === LT ? `Leo expects the ${LT} to win by ${lm}, compared to the market line at ${r1(Math.abs(+ms))}.${take}`
-        : `Leo expects the ${LT} to win by ${lm}, while the line makes the ${MT} ${r1(Math.abs(+ms))}-point favorites.${take}`);
+    out.push(+ms === 0 ? `${leoProjPhrase}, while the line calls it even.${take}`
+      : (Number(lm) > 0 && MT === LT) ? `${leoProjPhrase}, compared to the market line at ${r1(Math.abs(+ms))}.${take}`
+        : `${leoProjPhrase}, while the line makes the ${MT} ${r1(Math.abs(+ms))}-point favorites.${take}`);
   }
   const st = EX.statToKnow(g); if (st && out.length < 4) out.push(st);
   return out.filter(Boolean).slice(0, 4);

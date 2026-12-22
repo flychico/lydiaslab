@@ -1862,7 +1862,7 @@ function lineVsLeo(m){
       ? ` That ${n1(gap)}-point gap is wide enough that Leo passes on the spread — large disagreements often mean sportsbooks are pricing late injury or situational news outside season stats.`
       : gap<=1.5
         ? ` Leo and sportsbooks see this matchup nearly the same way, leaving little spread value.`
-        : ` That ${n1(gap)}-point disagreement sits outside Leo's official spread-call band, so Leo passes.`;
+        : ` That ${n1(gap)}-point difference is not wide enough for an NFL spread call.`;
   if(abs<0.5){
     return sl===0?"Leo's spread model projects this game even, matching the betting line — leaving no spread edge."
       :`Leo's spread model projects this game even, while the betting line favors the ${M} by ${x}.${take}`;

@@ -110,10 +110,10 @@ function calls(g) {
   const mlRef = refAlignment(g, g.pick);
   const mlMin = mlRef === "tailwind" ? RULES.REF_ML_TAILWIND_PROB : RULES.ML_MIN_PROB;
   if (prob == null || !g.pick) out.ml = { call: null, pass: "No read yet" };
-  else if (mlRef === "headwind") out.ml = { call: null, team: g.pick, prob, price, ref_alignment: "headwind", pass: `${g.pick} ${Math.round(prob * 100)}%, blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
-  else if (!(prob > mlMin)) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100) >= Math.round(mlMin * 100) ? (prob * 100).toFixed(1) : Math.round(prob * 100)}%, under ${Math.round(mlMin * 100)}%`, short: `under ${Math.round(mlMin * 100)}%` };
+  else if (mlRef === "headwind") out.ml = { call: null, team: g.pick, prob, price, ref_alignment: "headwind", pass: `${g.pick} ${Math.round(prob * 100)}%, below call bar`, short: "below call bar" };
+  else if (!(prob > mlMin)) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100) >= Math.round(mlMin * 100) ? (prob * 100).toFixed(1) : Math.round(prob * 100)}%, below call bar`, short: "below call bar" };
   else if (price == null) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${Math.round(prob * 100)}%, no price yet`, short: "no price yet" };
-  else if (price <= RULES.ML_PRICE_LIMIT) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${am(price)}, too expensive (limit -230)`, short: `${g.pick} ${am(price)}, past -230` };
+  else if (price <= RULES.ML_PRICE_LIMIT) out.ml = { call: null, team: g.pick, prob, price, ref_alignment: mlRef, pass: `${g.pick} ${am(price)}, below call bar`, short: "below call bar" };
   else out.ml = { call: g.pick, team: g.pick, prob, price, ref_alignment: mlRef, ref_boosted: mlRef === "tailwind" && !(prob > RULES.ML_MIN_PROB), label: `${g.pick} ${am(price)}` };
 
   // ---- spread ---------------------------------------------------------------
@@ -125,13 +125,13 @@ function calls(g) {
     if (lst === "locked" && lSide && lLine != null) {
       const spRef = refAlignment(g, lSide);
       if (spRef === "headwind")
-        out.spread = { call: null, gap: gapNow, ref_alignment: "headwind", pass: `Tuesday's spread call blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
+        out.spread = { call: null, gap: gapNow, ref_alignment: "headwind", pass: "No spread call", short: "below call bar" };
       else
         out.spread = { call: lSide, gap: gapNow, line: teamLine(lSide, home, lLine), lineValue: lLine, locked: true, lockedAt: g.spread_lock_at || null, ref_alignment: spRef,
           label: `${lSide} ${teamLine(lSide, home, lLine)}` };
     }
-    else if (lst === "removed") out.spread = { call: null, gap: gapNow, pass: `Tuesday's spread call removed before kickoff: ${g.spread_lock_reason || "injury change"}`, short: /referee|ref favors/i.test(g.spread_lock_reason || "") ? rf.short : "removed before kickoff" };
-    else if (lst === "none") out.spread = { call: null, gap: gapNow, pass: `No spread call from Tuesday's read: ${g.spread_lock_reason || "no edge"}`, short: g.spread_lock_reason || "no Tuesday call" };
+    else if (lst === "removed") out.spread = { call: null, gap: gapNow, pass: "Removed before kickoff", short: "removed before kickoff" };
+    else if (lst === "none") out.spread = { call: null, gap: gapNow, pass: "No Tuesday spread call", short: "no Tuesday call" };
     else out.spread = { call: null, gap: margin != null && sLine != null ? r1(margin - sLine) : null, pass: "The spread call is made from Tuesday's read", short: "call comes Tuesday" };
   }
   else if (margin == null || sLine == null) out.spread = { call: null, pass: "No line yet" };
@@ -148,16 +148,16 @@ function calls(g) {
       const pastSameSide = String(g.date || "") >= RULES.SPREAD_PAST_FROM && favSide && aside === favSide && marginWinner === favSide;
       if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX && pastSameSide && spRef !== "headwind")
         out.spread = { call: aside, gap: r1(gap), line: teamLine(aside, home, sLine), ref_alignment: spRef, past_line: true, label: `${aside} ${teamLine(aside, home, sLine)}` };
-      else if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX) out.spread = { call: null, gap: r1(gap), pass: `Leo ${r1(Math.abs(gap))} points off the line; spread calls need Leo within ${RULES.SPREAD_AGREE_MAX} point of it`, short: "too far from the line" };
-      else if (spRef === "headwind") out.spread = { call: null, gap: r1(gap), ref_alignment: "headwind", pass: `${aside} blocked: ${rf.full} (${refTag(g)})`, short: rf.short };
+      else if (Math.abs(gap) >= RULES.SPREAD_AGREE_MAX) out.spread = { call: null, gap: r1(gap), pass: "No spread call", short: "below call bar" };
+      else if (spRef === "headwind") out.spread = { call: null, gap: r1(gap), ref_alignment: "headwind", pass: "No spread call", short: "below call bar" };
       else out.spread = { call: aside, gap: r1(gap), line: teamLine(aside, home, sLine), ref_alignment: spRef, label: `${aside} ${teamLine(aside, home, sLine)}` };
     }
     else if (v2) {
-      if (Math.abs(gap) < RULES.SPREAD_V2_FLOOR) out.spread = { call: null, gap: r1(gap), pass: `Leo within ${RULES.SPREAD_V2_FLOOR} points of the line`, short: "too close to the line" };
+      if (Math.abs(gap) < RULES.SPREAD_V2_FLOOR) out.spread = { call: null, gap: r1(gap), pass: "No spread call", short: "below call bar" };
       else if (g.pick && side !== g.pick) out.spread = { call: null, gap: r1(gap), pass: `Leo's margin points to ${side}, his win chance to ${g.pick}`, short: "models disagree" };
       else out.spread = { call: side, gap: r1(gap), line: teamLine(side, home, sLine), label: `${side} ${teamLine(side, home, sLine)}` };
     }
-    else if (Math.abs(gap) < RULES.SPREAD_FLOOR) out.spread = { call: null, gap: r1(gap), pass: `Leo within ${RULES.SPREAD_FLOOR} point of the line`, short: "too close to the line" };
+    else if (Math.abs(gap) < RULES.SPREAD_FLOOR) out.spread = { call: null, gap: r1(gap), pass: "No spread call", short: "below call bar" };
     else if (g.pick && marginWinner && marginWinner !== g.pick) out.spread = { call: null, gap: r1(gap), pass: `Leo's models disagree on the winner`, short: "models disagree" };
     else out.spread = { call: side, gap: r1(gap), line: teamLine(side, home, sLine), label: `${side} ${teamLine(side, home, sLine)}` };
   }

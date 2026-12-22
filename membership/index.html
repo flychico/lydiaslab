@@ -123,13 +123,13 @@ table.cmp-table tr:last-child td{border-bottom:0;}
   <section class="proof-strip" id="mem-proof" aria-label="Live public track record">
     <a class="proof-card navy" href="/nfl/results/">
       <span class="pk">NFL ML &amp; Spread Calls</span>
-      <div class="pv">25-17 (+3.60u)</div>
-      <div class="ps">42 of 50 graded &middot; frozen before kickoff</div>
+      <div class="pv">27-20 (+2.09u)</div>
+      <div class="ps">47 of 50 graded &middot; frozen before kickoff</div>
     </a>
-    <a class="proof-card" href="/nba/tools/player-props/">
-      <span class="pk">NBA Official Prop Calls</span>
-      <div class="pv">22-21 (-2.10u)</div>
-      <div class="ps">43 of 50 graded &middot; PTS, REB &amp; AST morning calls</div>
+    <a class="proof-card" href="/nba/leans/">
+      <span class="pk">NBA Leo&rsquo;s Leans</span>
+      <div class="pv">118-97 (-7.65u)</div>
+      <div class="ps">215 graded &middot; player props since Dec 16, losses kept</div>
     </a>
     <a class="proof-card" href="/results/">
       <span class="pk">MLB 2026 Moneyline (Final)</span>
@@ -239,8 +239,9 @@ table.cmp-table tr:last-child td{border-bottom:0;}
 
   <h2 class="sec-h">Frequently Asked Questions</h2>
   <div class="faq-list">
-    <details open><summary>Do I need an account or a password?</summary><p>No. Everything is delivered cleanly to your email inbox so you never have to remember a login.</p></details>
-    <details><summary>How good is Leo&rsquo;s public record?</summary><p>Check every graded call yourself on <a href="/nfl/results/">NFL Results</a>, <a href="/nba/results/">NBA Results</a>, and <a href="/results/">MLB 2026 Results</a>. Every read freezes before kickoff or tip and losses stay on the record permanently.</p></details>
+    <details open><summary>Is paying for sports picks worth it? Does buying picks actually work?</summary><p>Paying for someone&rsquo;s unverified guess is rarely worth it &mdash; most touts only tweet wins and hide losing weeks. A paid service is only worth considering if every call is timestamped before kickoff or tip, every loss stays on the public ledger, and you can inspect the exact inputs behind each number. That is why Leo publishes every graded win and loss on <a href="/nba/leans/">NBA Leans</a>, <a href="/nfl/results/">NFL Results</a>, and <a href="/results/">MLB 2026 Results</a>, lets you read real sample Member Briefs first, and starts with a 7-day free trial ($0 today, then $10 a week).</p></details>
+    <details><summary>Do I need an account or a password?</summary><p>No. Everything is delivered cleanly to your email inbox so you never have to remember a login.</p></details>
+    <details><summary>How good is Leo&rsquo;s public record?</summary><p>Check every graded call yourself on <a href="/nfl/results/">NFL Results</a>, <a href="/nba/leans/">NBA Leans</a>, <a href="/nba/results/">NBA Results</a>, and <a href="/results/">MLB 2026 Results</a>. Every read freezes before kickoff or tip and losses stay on the record permanently.</p></details>
     <details><summary>Will Leo tell me what to bet?</summary><p>No. Leo publishes model probabilities, projections, and transparent grading for informational and entertainment purposes. You make your own decisions.</p></details>
     <details><summary>Can I cancel anytime?</summary><p>Yes. Cancel anytime directly in PayPal or by emailing <a href="mailto:support@ndhorizon.com">support@ndhorizon.com</a>. Your emails continue through the end of the week or month you already paid for.</p></details>
     <details><summary>Already subscribed and need to update your delivery email?</summary>
@@ -252,6 +253,7 @@ table.cmp-table tr:last-child td{border-bottom:0;}
       </form>
     </details>
   </div>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is paying for sports picks worth it?","acceptedAnswer":{"@type":"Answer","text":"Paying for unverified guesses is rarely worth it because most touts hide losing nights. A paid analytics brief is only worth evaluating when every call is timestamped before tip or kickoff, every loss remains on a public ledger, and you can inspect the inputs yourself. Leo publishes all graded wins and losses publicly and offers a 7-day free trial ($0 today, then $10 a week)."}},{"@type":"Question","name":"Does buying picks actually work?","acceptedAnswer":{"@type":"Answer","text":"No model guarantees profits, and variance is real. What works is transparent process: comparing pre-game model probabilities against posted market prices, tracking closing line value, and reviewing every miss openly rather than chasing hype."}}]}</script>
 
   <div class="notice warn" style="margin-top:24px">
     <strong>Disclaimer:</strong> Leo provides analysis and opinions for entertainment and informational purposes only. Nothing on this site is betting or financial advice, and no model can promise outcomes. 21+. If gambling stops being fun, call 1-800-MY-RESET.
@@ -263,17 +265,16 @@ table.cmp-table tr:last-child td{border-bottom:0;}
 renderNav("/membership/"); renderFooter();
 (async function(){
   const get = async u => { try { const r = await fetch(u + "?v=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const [nfl, nba, mlb] = await Promise.all([get("/data/nfl/results-review.json"), get("/data/nba/results-days.json"), get("/data/review/mlb-2026/summary.json")]);
+  const [nfl, nbaLeans, mlb] = await Promise.all([get("/data/nfl/results-review.json"), get("/data/nba/prop-picks/record.json"), get("/data/review/mlb-2026/summary.json")]);
   const el = document.getElementById("mem-proof");
   if (!el || !nfl) return;
   const fmtU = x => (x > 0 ? "+" : "") + Number(x).toFixed(2) + "u";
   const ml = (nfl.three && nfl.three.ml) || { w: 0, l: 0, units: 0 }, sp = (nfl.three && nfl.three.spread) || { w: 0, l: 0, units: 0 };
   const nw = ml.w + sp.w, nl = ml.l + sp.l, nu = ml.units + sp.units;
-  const pc = nba && nba.prop_calls;
   const mlbMl = mlb && mlb.official_picks && mlb.official_picks.moneyline && mlb.official_picks.moneyline.frozen;
   el.innerHTML =
     `<a class="proof-card navy" href="/nfl/results/"><span class="pk">NFL ML &amp; Spread Calls</span><div class="pv">${nw}-${nl} (${fmtU(nu)})</div><div class="ps">${nw + nl < 50 ? (nw + nl) + " of 50 graded" : (nw + nl) + " graded"} &middot; frozen before kickoff</div></a>` +
-    (pc ? `<a class="proof-card" href="/nba/tools/player-props/"><span class="pk">NBA Official Prop Calls</span><div class="pv">${pc.won}-${pc.lost} (${fmtU(pc.units || 0)})</div><div class="ps">${pc.graded < 50 ? pc.graded + " of 50 graded" : pc.graded + " graded"} &middot; PTS, REB &amp; AST morning calls</div></a>` : "") +
+    (nbaLeans && nbaLeans.graded ? `<a class="proof-card" href="/nba/leans/"><span class="pk">NBA Leo&rsquo;s Leans</span><div class="pv">${nbaLeans.won}-${nbaLeans.lost} (${fmtU(nbaLeans.units || 0)})</div><div class="ps">${nbaLeans.graded} graded &middot; player props since Dec 16, losses kept</div></a>` : "") +
     (mlbMl ? `<a class="proof-card" href="/results/"><span class="pk">MLB 2026 Moneyline (Final)</span><div class="pv">${mlbMl.record} (${fmtU(mlbMl.units)})</div><div class="ps">Strictly pre-first-pitch frozen calls &middot; every miss kept</div></a>` : "");
 })();
 </script>

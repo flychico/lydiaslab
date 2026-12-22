@@ -10,15 +10,15 @@
 <meta property="og:description" content="Free NFL WR1 and WR2 receiving yards projections and Leo&#39;s Leans for Week 16: 10-30 yard gap vs market lines, injury availability checks, projected floor-to-ceiling yardage ranges, and live Sunday tracking.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/receiving-yards/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ndhorizon.com/img/share/nfl-picks-2026-12-21.png">
+<meta property="og:image" content="https://ndhorizon.com/img/share/nfl-picks-2026-12-22.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NFL WR1 &amp; WR2 Receiving Yards Props &amp; Leo&#39;s Leans (Week 16) | Leo">
 <meta name="twitter:description" content="Free NFL WR1 and WR2 receiving yards projections and Leo&#39;s Leans for Week 16: 10-30 yard gap vs market lines, injury availability checks, projected floor-to-ceiling yardage ranges, and live Sunday tracking.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/nfl-picks-2026-12-21.png">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/nfl-picks-2026-12-22.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Leo pick Official NFL WR Receiving Yards Calls?","acceptedAnswer":{"@type":"Answer","text":"Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. Official Calls fire when Leo's projection sits 10 to 30 yards off the posted line at -135 to +150, skipping Questionable/Rest Overs and Overs in 15+ mph outdoor wind, ranked WR1 ahead of WR2, capped at 5 calls per game day and frozen at first kickoff."}},{"@type":"Question","name":"Why are WR3 receivers and 35+ yard gaps excluded?","acceptedAnswer":{"@type":"Answer","text":"In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR3 receivers went 47.1% (-20.7u) and 35+ yard gaps went 47.1% (-1.7u) due to stale injury or QB-change traps, while WR1 and WR2 calls inside the 10-30 yard band hit 59.2% (+12.7u capped Top 5/day; 57.6%, +23.6u uncapped)."}},{"@type":"Question","name":"Can I track Official WR Receiving Yards Calls live during Sunday games?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every Official Call card on this page and on the NFL Scoreboard polls ESPN live receiving box scores every 45 seconds during active games, updating live yards, catches, targets, and Over/Under progress automatically."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Leo pick WR Receiving Yards Leans?","acceptedAnswer":{"@type":"Answer","text":"Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. Top WR Leans lock before kickoff when Leo's projection sits meaningfully off the posted market line, accounting for injury availability and weather, and are graded publicly."}},{"@type":"Question","name":"Why does Leo focus on WR1 and WR2 receivers?","acceptedAnswer":{"@type":"Answer","text":"In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR1 and WR2 wide receivers showed steadier target volume and stronger results than depth receivers."}},{"@type":"Question","name":"Can I track Leo's WR Receiving Yards Leans live during Sunday games?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every WR Lean card on this page and on the NFL Scoreboard polls ESPN live receiving box scores every 45 seconds during active games, updating live yards, catches, targets, and Over/Under progress automatically."}}]}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
   .rc-hero{background:linear-gradient(135deg,#1A2535 0%,#243449 100%);color:#fff;border-radius:18px;padding:24px 26px;margin-bottom:18px;border:1px solid rgba(201,168,76,.35)}
@@ -90,7 +90,7 @@
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Leo&rsquo;s WR Leans (Week 16)</div><div class="val">0</div><div class="sub">Locks on game morning</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Graded Record (since Dec 6)</div><div class="val">15-9</div><div class="sub">+4.32u · 24 of 50 graded</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">64</div><div class="sub">32 WR1 &middot; 32 WR2 projected</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Rule Gate</div><div class="val">10&ndash;30 yds</div><div class="sub">-135 to +150 &middot; no Q/Rest or 15+ mph wind Overs</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Frozen before kickoff &middot; graded publicly</div></article>
   </section>
 
   <div id="rec-live-bar"></div>
@@ -806,7 +806,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
       callText:r.line!=null?(side+" "+r.line+" Rec Yds"):("Leo "+r.proj+" Rec Yds"),
       price:fmtOdd(priceNum),
       subText:(r.matchup||r.team)+" · Leo "+r.proj+" yds"+(gap!=null?(" ("+(gap>0?"+":"")+gap.toFixed(1)+" yds)"):""),
-      status:"pre", label:"", badgeLabel:r.official?"Official Call":"Projection",
+      status:"pre", label:"", badgeLabel:r.official?"Leo's Lean":"Projection",
       statShort:"", meterStat:"", meterRight:"", clock:"", pct:0
     };
   }
@@ -870,10 +870,10 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
     LeoCardShare.openPropBoard({
       sport:"nfl", boardKind:"rec", date:(CALLS[0]&&CALLS[0].date)||"",
       whenLabel:"Week 16",
-      eyebrow:"OFFICIAL NFL WR RECEIVING YARDS · "+"WEEK 16",
-      headline:"WR1 & WR2 Official Calls ("+CALLS.length+")",
+      eyebrow:"NFL WR RECEIVING YARDS LEANS · "+"WEEK 16",
+      headline:"WR1 & WR2 Leans ("+CALLS.length+")",
       recordShort:"15-9",
-      recordLine:"Official record: 15-9",
+      recordLine:"Graded record: 15-9",
       summary:REC_SUM, calls:cards, boardUrl:"/nfl/receiving-yards/"
     });
   };

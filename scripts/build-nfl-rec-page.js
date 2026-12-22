@@ -216,7 +216,7 @@ function buildHtml() {
     const yr = r.yards_range || PROPS_MODEL.wrRange(r.expected_volume, r.projection).yards;
     const tr = r.target_range || PROPS_MODEL.wrRange(r.expected_volume, r.projection).targets;
     return `<tr data-depth="${esc(r.depth)}" data-game="${esc(r.matchup)}" data-search="${esc((r.player + " " + r.team + " " + r.matchup).toLowerCase())}"${isOff ? ' class="is-off"' : ""}>
-      <td><b>${esc(r.player)}</b>${isOff ? ' <span class="tag-off">Official Call</span>' : ""}${availBadgeHtml(r)}<div class="sub-td">${esc(r.team)} &middot; <a href="${esc(mUrl)}">${esc(r.matchup)}</a> &middot; ${esc(niceDate(r.date))}</div></td>
+      <td><b>${esc(r.player)}</b>${isOff ? ' <span class="tag-off">Leo&rsquo;s Lean</span>' : ""}${availBadgeHtml(r)}<div class="sub-td">${esc(r.team)} &middot; <a href="${esc(mUrl)}">${esc(r.matchup)}</a> &middot; ${esc(niceDate(r.date))}</div></td>
       <td><span class="rc-depth ${r.depth === "WR1" ? "wr1" : "wr2"}">${esc(r.depth)}</span></td>
       <td class="num"><b>${esc(r.projection)}</b></td>
       <td class="num">${r.line != null ? esc(r.line) : '<span class="mut">Game day</span>'}</td>
@@ -234,18 +234,18 @@ function buildHtml() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "How does Leo pick Official NFL WR Receiving Yards Calls?",
-        acceptedAnswer: { "@type": "Answer", text: `Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. Official Calls fire when Leo's projection sits 10 to 30 yards off the posted line at -135 to +150, skipping Questionable/Rest Overs and Overs in 15+ mph outdoor wind, ranked WR1 ahead of WR2, capped at 5 calls per game day and frozen at first kickoff.` }
+        name: "How does Leo pick WR Receiving Yards Leans?",
+        acceptedAnswer: { "@type": "Answer", text: "Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. Top WR Leans lock before kickoff when Leo's projection sits meaningfully off the posted market line, accounting for injury availability and weather, and are graded publicly." }
       },
       {
         "@type": "Question",
-        name: "Why are WR3 receivers and 35+ yard gaps excluded?",
-        acceptedAnswer: { "@type": "Answer", text: "In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR3 receivers went 47.1% (-20.7u) and 35+ yard gaps went 47.1% (-1.7u) due to stale injury or QB-change traps, while WR1 and WR2 calls inside the 10-30 yard band hit 59.2% (+12.7u capped Top 5/day; 57.6%, +23.6u uncapped)." }
+        name: "Why does Leo focus on WR1 and WR2 receivers?",
+        acceptedAnswer: { "@type": "Answer", text: "In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR1 and WR2 wide receivers showed steadier target volume and stronger results than depth receivers." }
       },
       {
         "@type": "Question",
-        name: "Can I track Official WR Receiving Yards Calls live during Sunday games?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes. Every Official Call card on this page and on the NFL Scoreboard polls ESPN live receiving box scores every 45 seconds during active games, updating live yards, catches, targets, and Over/Under progress automatically." }
+        name: "Can I track Leo's WR Receiving Yards Leans live during Sunday games?",
+        acceptedAnswer: { "@type": "Answer", text: "Yes. Every WR Lean card on this page and on the NFL Scoreboard polls ESPN live receiving box scores every 45 seconds during active games, updating live yards, catches, targets, and Over/Under progress automatically." }
       }
     ]
   };
@@ -350,7 +350,7 @@ ${staticNav("nfl")}
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Leo&rsquo;s WR Leans (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Graded Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">${sortedRows.length}</div><div class="sub">${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2 projected</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Rule Gate</div><div class="val">10&ndash;30 yds</div><div class="sub">-135 to +150 &middot; no Q/Rest or 15+ mph wind Overs</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Frozen before kickoff &middot; graded publicly</div></article>
   </section>
 
   <div id="rec-live-bar"></div>
@@ -427,7 +427,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
       callText:r.line!=null?(side+" "+r.line+" Rec Yds"):("Leo "+r.proj+" Rec Yds"),
       price:fmtOdd(priceNum),
       subText:(r.matchup||r.team)+" · Leo "+r.proj+" yds"+(gap!=null?(" ("+(gap>0?"+":"")+gap.toFixed(1)+" yds)"):""),
-      status:"pre", label:"", badgeLabel:r.official?"Official Call":"Projection",
+      status:"pre", label:"", badgeLabel:r.official?"Leo's Lean":"Projection",
       statShort:"", meterStat:"", meterRight:"", clock:"", pct:0
     };
   }
@@ -491,10 +491,10 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
     LeoCardShare.openPropBoard({
       sport:"nfl", boardKind:"rec", date:(CALLS[0]&&CALLS[0].date)||"",
       whenLabel:${JSON.stringify(wkLabel)},
-      eyebrow:"OFFICIAL NFL WR RECEIVING YARDS · "+${JSON.stringify(wkLabel.toUpperCase())},
-      headline:"WR1 & WR2 Official Calls ("+CALLS.length+")",
+      eyebrow:"NFL WR RECEIVING YARDS LEANS · "+${JSON.stringify(wkLabel.toUpperCase())},
+      headline:"WR1 & WR2 Leans ("+CALLS.length+")",
       recordShort:${JSON.stringify(recStr !== "0-0" ? recStr : "")},
-      recordLine:${JSON.stringify(recStr !== "0-0" ? ("Official record: " + recStr) : "Locked before kickoff, graded flat 1u")},
+      recordLine:${JSON.stringify(recStr !== "0-0" ? ("Graded record: " + recStr) : "Locked before kickoff, graded flat 1u")},
       summary:REC_SUM, calls:cards, boardUrl:"/nfl/receiving-yards/"
     });
   };
