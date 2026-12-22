@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": 157,
-    "home_moneyline": -187,
+    "away_moneyline": 159,
+    "home_moneyline": -189,
     "spread_line": 3.5,
     "total_line": 49.5,
     "away_qb_name": "Jordan Love",
@@ -59,7 +59,7 @@
             "total_td": 33,
             "scrim_td": 4,
             "epa": 79.8,
-            "leo_rating": 72.4
+            "leo_rating": 72.5
           },
           "rb1": {
             "name": "Josh Jacobs",
@@ -1138,29 +1138,33 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-21T21:22:31.162Z",
+      "captured_at": "2026-12-22T07:52:27.778Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "CHI",
-        "prob": 0.548,
-        "market_prob": 0.626,
-        "price": -187,
+        "prob": 0.547,
+        "market_prob": 0.629,
+        "price": -189,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "CHI",
-            "prob": 0.548,
-            "price": -187,
+            "prob": 0.547,
+            "price": -189,
             "ref_alignment": "neutral",
-            "pass": "CHI 55%, under 60%",
-            "short": "under 60%"
+            "pass": "CHI 55%, below call bar",
+            "short": "below call bar"
           },
           "spread": {
-            "call": null,
+            "call": "GB",
             "gap": -0.7,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "line": "+3.5",
+            "lineValue": 3.5,
+            "locked": true,
+            "lockedAt": "2026-12-22T07:52:17.819Z",
+            "ref_alignment": "neutral",
+            "label": "GB +3.5"
           },
           "total": {
             "call": null,
@@ -1171,19 +1175,19 @@
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 0
+          "count": 1
         },
         "proj_total": 48.5,
         "total_line": 49.5,
         "total_side": null,
         "proj_spread": 2.8,
         "spread_line": 3.5,
-        "spread_side": null,
+        "spread_side": "GB",
         "exp_margin": 2.8,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.548,
+            "home_prob": 0.547,
             "margin": 2.8
           },
           "elo": {
@@ -1195,7 +1199,7 @@
             "margin": 0.6
           },
           "ensemble": {
-            "home_prob": 0.606,
+            "home_prob": 0.605,
             "margin": 3.9
           }
         },
@@ -1204,7 +1208,7 @@
         "spread_diff": 0.7,
         "over_prob": 0.47,
         "under_prob": 0.53,
-        "market_p_home": 0.6261
+        "market_p_home": 0.6288
       },
       "props": [
         {
@@ -1212,7 +1216,7 @@
           "team": "GB",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 263,
+          "projection": 264,
           "rate": 7.8,
           "volume": 33.3,
           "adj": 1.022,
@@ -1278,7 +1282,7 @@
           "team": "CHI",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 249,
+          "projection": 250,
           "rate": 7.8,
           "volume": 34.3,
           "adj": 0.94,
@@ -1344,8 +1348,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-21T21:22:31.162Z",
-      "lines_at": "2026-12-21T21:22:31.162Z"
+      "model_at": "2026-12-22T07:52:27.778Z",
+      "lines_at": "2026-12-22T07:52:27.778Z"
     },
     "final_report": null,
     "td_props": {
@@ -1398,10 +1402,10 @@
         "away": {
           "team": "GB",
           "games": 14,
-          "qb_rating": 64.9,
-          "off_rating": 59.7,
+          "qb_rating": 65.1,
+          "off_rating": 60,
           "def_rating": 55.9,
-          "overall": 57.8,
+          "overall": 58,
           "ints_thrown_pg": 0.71,
           "ints_caught_pg": 1.21,
           "fum_lost_pg": 0.43,
@@ -1420,18 +1424,18 @@
           "def_int_rate": 0.016,
           "def_yards_per_play": 5.25,
           "_z": {
-            "qb": 0.9955625547511412,
-            "off": 0.6473306893090492,
-            "def": 0.3927924803285328
+            "qb": 1.003630292585252,
+            "off": 0.6657767245077638,
+            "def": 0.39527093305978095
           }
         },
         "home": {
           "team": "CHI",
           "games": 14,
-          "qb_rating": 56.3,
-          "off_rating": 57.3,
+          "qb_rating": 56.4,
+          "off_rating": 57.4,
           "def_rating": 54.3,
-          "overall": 55.8,
+          "overall": 55.9,
           "ints_thrown_pg": 0.79,
           "ints_caught_pg": 0.93,
           "fum_lost_pg": 0.71,
@@ -1450,9 +1454,9 @@
           "def_int_rate": 0.017,
           "def_yards_per_play": 6.14,
           "_z": {
-            "qb": 0.4182623674017966,
-            "off": 0.48379635700342694,
-            "def": 0.287507314417673
+            "qb": 0.4235862150142664,
+            "off": 0.49433584160928223,
+            "def": 0.289585172215015
           }
         }
       },
@@ -1519,11 +1523,11 @@
         }
       },
       "h2h": {
-        "home_attack": 0.046,
-        "away_attack": 0.18,
-        "qb_edge_home": -0.577,
+        "home_attack": 0.05,
+        "away_attack": 0.188,
+        "qb_edge_home": -0.58,
         "turnover_edge_home": -0.5,
-        "net_home": -0.292
+        "net_home": -0.295
       }
     }
   },
@@ -1542,10 +1546,10 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -173,
+    "away_moneyline": -174,
     "home_moneyline": 146,
     "spread_line": -3,
-    "total_line": 52.5,
+    "total_line": 51.5,
     "away_qb_name": "Josh Allen",
     "home_qb_name": "Bo Nix",
     "listed_qb": {
@@ -2666,53 +2670,57 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-21T21:22:31.162Z",
+      "captured_at": "2026-12-22T07:52:27.778Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "BUF",
-        "prob": 0.593,
-        "market_prob": 0.609,
-        "price": -173,
+        "prob": 0.594,
+        "market_prob": 0.61,
+        "price": -174,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "BUF",
-            "prob": 0.593,
-            "price": -173,
+            "prob": 0.594,
+            "price": -174,
             "ref_alignment": "neutral",
-            "pass": "BUF 59%, under 60%",
-            "short": "under 60%"
+            "pass": "BUF 59%, below call bar",
+            "short": "below call bar"
           },
           "spread": {
-            "call": null,
-            "gap": 0.6,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "call": "DEN",
+            "gap": 0.5,
+            "line": "+3",
+            "lineValue": -3,
+            "locked": true,
+            "lockedAt": "2026-12-22T07:52:17.819Z",
+            "ref_alignment": "neutral",
+            "label": "DEN +3"
           },
           "total": {
             "call": null,
             "info": true,
             "proj": 48.2,
-            "line": 52.5,
-            "gap": -4.3,
+            "line": 51.5,
+            "gap": -3.3,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 0
+          "count": 1
         },
         "proj_total": 48.2,
-        "total_line": 52.5,
+        "total_line": 51.5,
         "total_side": null,
-        "proj_spread": -2.4,
+        "proj_spread": -2.5,
         "spread_line": -3,
-        "spread_side": null,
-        "exp_margin": -2.4,
+        "spread_side": "DEN",
+        "exp_margin": -2.5,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.407,
-            "margin": -2.4
+            "home_prob": 0.406,
+            "margin": -2.5
           },
           "elo": {
             "home_prob": 0.365,
@@ -2720,19 +2728,19 @@
           },
           "eff": {
             "home_prob": 0.483,
-            "margin": -0.5
+            "margin": -0.6
           },
           "ensemble": {
-            "home_prob": 0.419,
+            "home_prob": 0.418,
             "margin": -2.4
           }
         },
-        "cover_prob": 0.519,
+        "cover_prob": 0.515,
         "cover_side": "home",
-        "spread_diff": 0.6,
-        "over_prob": 0.372,
-        "under_prob": 0.628,
-        "market_p_home": 0.3908
+        "spread_diff": 0.5,
+        "over_prob": 0.401,
+        "under_prob": 0.599,
+        "market_p_home": 0.3903
       },
       "props": [
         {
@@ -2809,7 +2817,7 @@
           "projection": 225,
           "rate": 6.4,
           "volume": 34,
-          "adj": 1.0390000000000001,
+          "adj": 1.04,
           "games_played": 14
         },
         {
@@ -2842,7 +2850,7 @@
           "projection": 44,
           "rate": 7.8,
           "volume": 6.2,
-          "adj": 1.0390000000000001,
+          "adj": 1.04,
           "games_played": 14
         },
         {
@@ -2853,7 +2861,7 @@
           "projection": 37,
           "rate": 8.9,
           "volume": 4.5,
-          "adj": 1.0390000000000001,
+          "adj": 1.04,
           "games_played": 10
         },
         {
@@ -2864,7 +2872,7 @@
           "projection": 33,
           "rate": 6.9,
           "volume": 5.2,
-          "adj": 1.0390000000000001,
+          "adj": 1.04,
           "games_played": 13
         }
       ],
@@ -2872,8 +2880,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-21T21:22:31.162Z",
-      "lines_at": "2026-12-21T21:22:31.162Z"
+      "model_at": "2026-12-22T07:52:27.778Z",
+      "lines_at": "2026-12-22T07:52:27.778Z"
     },
     "final_report": null,
     "td_props": {
@@ -2926,10 +2934,10 @@
         "away": {
           "team": "BUF",
           "games": 14,
-          "qb_rating": 61.9,
-          "off_rating": 69.5,
+          "qb_rating": 62,
+          "off_rating": 69.7,
           "def_rating": 48.7,
-          "overall": 59.1,
+          "overall": 59.2,
           "ints_thrown_pg": 1,
           "ints_caught_pg": 0.57,
           "fum_lost_pg": 0.5,
@@ -2948,17 +2956,17 @@
           "def_int_rate": 0.011,
           "def_yards_per_play": 5.66,
           "_z": {
-            "qb": 0.7963771985489732,
-            "off": 1.3009733353516948,
-            "def": -0.08920932291930991
+            "qb": 0.801400658112416,
+            "off": 1.3125088469743238,
+            "def": -0.08722735613177975
           }
         },
         "home": {
           "team": "DEN",
           "games": 14,
-          "qb_rating": 51.3,
+          "qb_rating": 51.4,
           "off_rating": 48.4,
-          "def_rating": 60.5,
+          "def_rating": 60.6,
           "overall": 54.5,
           "ints_thrown_pg": 0.71,
           "ints_caught_pg": 0.71,
@@ -2978,9 +2986,9 @@
           "def_int_rate": 0.011,
           "def_yards_per_play": 5.32,
           "_z": {
-            "qb": 0.08938071222109842,
-            "off": -0.10756891830046637,
-            "def": 0.7017794260341088
+            "qb": 0.0936844824890009,
+            "off": -0.10474379022129716,
+            "def": 0.706403744751142
           }
         }
       },
@@ -3048,10 +3056,10 @@
       },
       "h2h": {
         "home_attack": -0.009,
-        "away_attack": 0.3,
-        "qb_edge_home": -0.707,
+        "away_attack": 0.303,
+        "qb_edge_home": -0.708,
         "turnover_edge_home": 0.93,
-        "net_home": -0.231
+        "net_home": -0.233
       }
     }
   },
@@ -3070,8 +3078,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": true,
-    "away_moneyline": 172,
-    "home_moneyline": -206,
+    "away_moneyline": 164,
+    "home_moneyline": -196,
     "spread_line": 3.5,
     "total_line": 40.5,
     "away_qb_name": "Matthew Stafford",
@@ -4194,29 +4202,29 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-21T21:22:31.162Z",
+      "captured_at": "2026-12-22T07:52:27.778Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "LA",
-        "prob": 0.524,
-        "market_prob": 0.353,
-        "price": 172,
+        "prob": 0.523,
+        "market_prob": 0.364,
+        "price": 164,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "LA",
-            "prob": 0.524,
-            "price": 172,
+            "prob": 0.523,
+            "price": 164,
             "ref_alignment": "neutral",
-            "pass": "LA 52%, under 60%",
-            "short": "under 60%"
+            "pass": "LA 52%, below call bar",
+            "short": "below call bar"
           },
           "spread": {
             "call": null,
             "gap": -2.7,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "pass": "No Tuesday spread call",
+            "short": "no Tuesday call"
           },
           "total": {
             "call": null,
@@ -4239,7 +4247,7 @@
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.476,
+            "home_prob": 0.477,
             "margin": 0.8
           },
           "elo": {
@@ -4260,7 +4268,7 @@
         "spread_diff": 2.7,
         "over_prob": 0.587,
         "under_prob": 0.413,
-        "market_p_home": 0.6468
+        "market_p_home": 0.6361
       },
       "props": [
         {
@@ -4400,8 +4408,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-21T21:22:31.162Z",
-      "lines_at": "2026-12-21T21:22:31.162Z"
+      "model_at": "2026-12-22T07:52:27.778Z",
+      "lines_at": "2026-12-22T07:52:27.778Z"
     },
     "final_report": null,
     "td_props": {
@@ -4454,8 +4462,8 @@
         "away": {
           "team": "LA",
           "games": 14,
-          "qb_rating": 58.3,
-          "off_rating": 60.4,
+          "qb_rating": 58.4,
+          "off_rating": 60.5,
           "def_rating": 60.3,
           "overall": 60.4,
           "ints_thrown_pg": 0.93,
@@ -4476,18 +4484,18 @@
           "def_int_rate": 0.016,
           "def_yards_per_play": 5.35,
           "_z": {
-            "qb": 0.5547111633503671,
-            "off": 0.6924656797772106,
-            "def": 0.6886152661791369
+            "qb": 0.5601298197614965,
+            "off": 0.6979115474486397,
+            "def": 0.6895774644465218
           }
         },
         "home": {
           "team": "SEA",
           "games": 14,
           "qb_rating": 59.6,
-          "off_rating": 51.9,
-          "def_rating": 73.6,
-          "overall": 62.8,
+          "off_rating": 52,
+          "def_rating": 73.7,
+          "overall": 62.9,
           "ints_thrown_pg": 0.79,
           "ints_caught_pg": 1,
           "fum_lost_pg": 0.5,
@@ -4506,9 +4514,9 @@
           "def_int_rate": 0.017,
           "def_yards_per_play": 4.68,
           "_z": {
-            "qb": 0.6377411086621406,
-            "off": 0.12701306965146925,
-            "def": 1.5746394480496029
+            "qb": 0.6426605200321711,
+            "off": 0.13455074220767177,
+            "def": 1.580643565564429
           }
         }
       },
@@ -4575,11 +4583,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.281,
+        "home_attack": -0.278,
         "away_attack": -0.441,
         "qb_edge_home": 0.083,
         "turnover_edge_home": -0.43,
-        "net_home": 0.059
+        "net_home": 0.061
       }
     }
   }
