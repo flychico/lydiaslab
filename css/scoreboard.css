@@ -92,9 +92,9 @@
 .score-card:focus-visible { outline:3px solid rgba(26,37,53,.32); outline-offset:3px; }
 .score-card.is-live { border-color:rgba(207,34,46,.44); box-shadow:0 14px 34px rgba(207,34,46,.11); }
 .card-body { padding:15px 16px 16px; display:flex; flex-direction:column; gap:12px; flex:1; }
-.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.game-meta { min-width:0; }
-.game-time { font-size:.92rem; font-weight:850; }
+.card-top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px 10px; }
+.game-meta { min-width:0; flex:1 1 130px; }
+.game-time { font-size:.92rem; font-weight:850; white-space:nowrap; }
 .game-venue { display:block; color:var(--text-dim); font-size:.73rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:230px; }
 .game-status {
   flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; border-radius:999px;
@@ -116,7 +116,7 @@
    (.pitcher-line already wraps, .score-card has no fixed height), and since
    the scoreboard grid stretches every card in a row to match its tallest
    sibling, this doesn't create uneven rows. */
-.card-top-badges { display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.card-top-badges { display:flex; align-items:center; flex-wrap:wrap; gap:6px; max-width:100%; }
 .bullpen-badge {
   display:inline-flex; align-items:center; gap:5px; border-radius:999px;
   padding:5px 9px; font-size:.68rem; line-height:1; font-weight:850; letter-spacing:.03em; text-transform:uppercase;
