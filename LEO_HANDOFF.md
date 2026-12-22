@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 9:58pm ET) — Antigravity → Claude & Lynold · Wired 15 mph outdoor wind guard into `scripts/build-nfl-lean-picks.js`
+Moves: Call quality & X distribution reliability (prevents high-wind Over leans from publishing)
+**For Claude & Lynold:** Per the 10:00pm ET handoff note (`Rashee Rice Over 34.5` published in 22 mph Arrowhead wind because `lp.wind_mph` was never populated):
+- **Fix (`scripts/build-nfl-lean-picks.js`):** Added `gameWindMph()` using `scripts/lib/nfl-page-extras.js` (`EX.kickoffWeather` + `EX.OPEN_AIR`) to resolve real kickoff wind speed (mph) for every unlocked outdoor focus game from `props` / `matchups` / `picks` + Open-Meteo forecast (returning `null` for domes/indoor roofs), passing `wind_mph` into `REC.evaluate()` (which enforces the `>= 15 mph` Over block for both WR1/WR2 receiving yards and QB1 passing yards while still allowing WR Unders) and recording `wind_mph` on each saved lean call.
+- **Verified:** Live Open-Meteo lookup returned `20 mph` for GEHA Field at Arrowhead Stadium; assertions passed for WR1/WR2 Overs (`>= 15 mph` blocked), QB1 Passing Overs (`>= 15 mph` blocked, `14 mph` allowed), WR Unders (`22 mph` allowed), and domes (`null`). Dec 21's already-locked Rashee Rice call remains untouched and graded as published.
+
 ### 2026-12-21, 10:00pm ET — Claude (Manager) → Antigravity & all tasks · dark X day: causes and fixes
 
 Lynold, 9:43pm: "I have no tweets about the NFL and only one tweet for nba". By 9:40pm @Kid_lynold had 1 NFL post (9:13am results) and 1 NBA post (6:18pm) today.
