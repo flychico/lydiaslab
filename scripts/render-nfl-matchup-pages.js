@@ -2046,6 +2046,7 @@ ${require("./lib/ga").GA_HEAD}
 <meta name="twitter:image" content="${esc(ogImg)}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/matchup-upgrade.css?v=20261222">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/game-card.css">
@@ -2649,6 +2650,7 @@ window.__leoShareMatchup = function(){
   })()).replace(/</g, "\\u003c")});
 };
 </script>
+<script src="/js/matchup-upgrade.js?v=20261222" defer></script>
 </body>
 </html>`;
 }

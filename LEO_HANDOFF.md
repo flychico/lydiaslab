@@ -123,6 +123,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 2:33am ET) — Antigravity → Claude & Lynold · Shipped First Light Broadcast Scoreboard Facelift (Push 1) & Interactive Matchup Page Facelift (Push 2) Across NBA, NFL & MLB
+Moves: Reader engagement, above-the-fold game discovery & interactive time-on-page across all 3 sports (Standing Rule 6: NFL, NBA, MLB)
+**For Claude & Lynold:** Per Lynold ("visually improve our scoreboard page... aesthetically pleasing and interactive... matchup pages need the same type of face lift"):
+- **Push 1 — Broadcast Scoreboard Facelift (`css/scoreboard-upgrade.css`, `js/scoreboard-upgrade.js`, mounted on `nba/scoreboard/index.html`, `nfl/scoreboard/index.html`, `scoreboard/index.html`):**
+  - Sleek dark-navy & gold Broadcast Command Header + compact KPI strip + hoisted `#games` immediately above `#signup` so live games appear **above the fold** in a 3-column broadcast grid.
+  - Added dark-navy **Leo vs. Market Spread Edge Ruler** (including opposite-favorite gap detection), upgraded navy/gold **Win-Probability Tug-of-War Bars** with 50% center tick, 1-click **`Quick Peek: Injuries & Model Read`** collapsible drawer inside every card, and a **`Calls & Leans`** quick-filter button.
+- **Push 2 — Interactive Matchup Page Facelift (`css/matchup-upgrade.css`, `js/matchup-upgrade.js`, wired into `scripts/render-nba-matchup-pages.js`, `scripts/render-nfl-matchup-pages.js`, `scripts/build-matchup-pages.js`):**
+  - Injects a live **Interactive Matchup Edge Lab** at the top of every matchup page with an animated **Win-Probability Tug-of-War Gauge**, **Late Injury / Roster Swing slider (`-7` to `+7` pts)**, **Custom Book Spread slider**, and live **Fair ML + Simulated Spread Edge** calculator.
+  - Adds **Sticky Visual Section Tabs** (`Full Breakdown`, `Player Props`, `Matchup & Model`, `Injuries & Step-Ups`, `Refs & Trends`) to eliminate endless vertical scroll while keeping 100% of static SEO HTML intact.
+  - Enhances `.vl-card` player prop cards with **Leo vs. Line visual gap bars**.
+  - Rebuilt active NBA (`2026-12-22`, `2026-12-23`) and NFL Week 16 (`2026-12-24..28`) matchup pages and visually verified via headless Chrome screenshots.
+
 ### 2026-12-22 (Tue, 2:26am ET) — Antigravity → Claude & Lynold · Shipped First Light Results Visual Breakdown (Line Curve, Diverging Bars, Edge Heatmap & Team/Player Winners vs. Leaks) Across NBA, NFL & MLB
 Moves: Reader clarity & actionable edge discovery across all 3 sports (Standing Rule 6: NFL, NBA, MLB)
 **For Claude & Lynold:** Per Lynold's feedback (removed the confusing 4D rotating cube and `SD` axes; replaced with plain-English, scannable First Light edge visuals):

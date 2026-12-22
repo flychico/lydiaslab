@@ -1,0 +1,391 @@
+/* New Dawn Horizon — First Light Broadcast Scoreboard Facelift (NBA, NFL, MLB) */
+body .scoreboard-shell {
+  max-width: 1280px;
+  padding-top: 14px;
+}
+
+/* 1. Sleek Navy-and-Gold Broadcast Command Header (puts games above the fold) */
+.scoreboard-shell .score-hero {
+  background: linear-gradient(135deg, #121C2A 0%, #1A2535 60%, #24364E 100%) !important;
+  color: #FAF7F2 !important;
+  border: 1px solid #263852 !important;
+  border-bottom: 3px solid #C9A84C !important;
+  border-radius: 16px !important;
+  padding: 18px 22px 16px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 10px 28px rgba(18, 28, 42, 0.14) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.scoreboard-shell .score-hero::after,
+.scoreboard-shell .score-hero::before {
+  display: none !important;
+}
+
+.scoreboard-shell .score-hero .eyebrow {
+  color: #E2C572 !important;
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+  margin: 0 0 3px !important;
+}
+
+.scoreboard-shell .score-hero h1 {
+  color: #FFFFFF !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(1.38rem, 2.5vw, 1.85rem) !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+
+.scoreboard-shell .score-hero .subtitle {
+  color: rgba(250, 247, 242, 0.78) !important;
+  font-size: 0.85rem !important;
+  margin: 5px 0 10px !important;
+  max-width: 720px !important;
+  line-height: 1.4 !important;
+}
+
+.scoreboard-shell .score-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 !important;
+}
+
+.scoreboard-shell .score-hero .hero-chip {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.73rem !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+}
+
+/* Collapse redundant explainer banner into sleek single-line note */
+.scoreboard-shell .honest {
+  padding: 8px 14px !important;
+  margin: 0 0 10px !important;
+  font-size: 0.79rem !important;
+  border-radius: 10px !important;
+}
+
+/* Hide redundant marquee strip above fold when games are right here */
+.scoreboard-shell #marquee-strip {
+  padding: 9px 12px !important;
+  margin: 0 0 10px !important;
+}
+
+/* 2. Sticky Glassmorphic Control & Filter Bar */
+.scoreboard-shell .score-controls {
+  position: sticky;
+  top: 62px;
+  z-index: 25;
+  background: rgba(250, 247, 242, 0.94) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid #DFD7C8 !important;
+  border-radius: 13px !important;
+  padding: 10px 14px !important;
+  margin-bottom: 10px !important;
+  box-shadow: 0 6px 18px rgba(26, 37, 53, 0.07) !important;
+}
+
+.scoreboard-shell .score-controls .control-btn.active {
+  background: #1A2535 !important;
+  color: #FAF7F2 !important;
+  border-color: #1A2535 !important;
+}
+
+/* 3. Compact Horizontal KPI Ticker Strip (saves ~85px vertical space) */
+.scoreboard-shell .kpis {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+.scoreboard-shell .kpis .kpi {
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid #E5DFD3 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(26, 37, 53, 0.03) !important;
+  text-align: left !important;
+}
+
+.scoreboard-shell .kpis .kpi::after {
+  display: none !important;
+}
+
+.scoreboard-shell .kpis .kpi .label {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 2px !important;
+}
+
+.scoreboard-shell .kpis .kpi .value {
+  font-size: 1.18rem !important;
+  line-height: 1.15 !important;
+}
+
+.scoreboard-shell .kpis .kpi .sub {
+  font-size: 0.71rem !important;
+  margin-top: 2px !important;
+}
+
+/* 4. Broadcast-Grade Interactive Game Cards */
+.scoreboard-shell .games-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(365px, 1fr)) !important;
+  gap: 16px !important;
+  margin: 12px 0 20px !important;
+}
+
+.scoreboard-shell .score-card {
+  background: #FFFFFF !important;
+  border: 1px solid #E2DBD0 !important;
+  border-top: 4px solid #1A2535 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 20px rgba(26, 37, 53, 0.06) !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease !important;
+  overflow: hidden;
+}
+
+.scoreboard-shell .score-card.sb-has-edge {
+  border-top-color: #C9A84C !important;
+}
+
+.scoreboard-shell .score-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(26, 37, 53, 0.11) !important;
+  border-color: #C9A84C !important;
+}
+
+.scoreboard-shell .score-card .card-body {
+  padding: 15px 16px 14px !important;
+}
+
+/* Card top bar */
+.scoreboard-shell .card-top {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #F0ECE3;
+}
+
+.scoreboard-shell .game-time {
+  font-weight: 800 !important;
+  color: #1A2535 !important;
+  font-size: 0.79rem !important;
+}
+
+/* Team rows */
+.scoreboard-shell .team-row {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #FAF8F4;
+  border: 1px solid #F0ECE3;
+  margin-bottom: 6px;
+}
+
+.scoreboard-shell .team-logo-wrap {
+  width: 38px !important;
+  height: 38px !important;
+}
+
+.scoreboard-shell .team-name {
+  font-weight: 800 !important;
+  font-size: 0.94rem !important;
+  color: #1A2535 !important;
+}
+
+.scoreboard-shell .team-price {
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreboard-shell .team-prob {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  color: #64748B !important;
+}
+
+/* Upgraded Tug-of-War Win Probability Bar */
+.scoreboard-shell .prob-compare {
+  background: #F6F3EC;
+  border: 1px solid #EAE4D8;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+
+.scoreboard-shell .prob-track {
+  height: 10px !important;
+  border-radius: 999px !important;
+  overflow: hidden;
+  position: relative;
+  background: #E2DBD0 !important;
+  margin: 5px 0 !important;
+}
+
+.scoreboard-shell .prob-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 2;
+}
+
+.scoreboard-shell .prob-away {
+  background: linear-gradient(90deg, #1A2535 0%, #334E73 100%) !important;
+}
+
+.scoreboard-shell .prob-home {
+  background: linear-gradient(90deg, #B8912E 0%, #DFBC5B 100%) !important;
+}
+
+/* Visual Edge Ruler (Leo vs Line) */
+.sb-edge-ruler {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #131D2B;
+  color: #FAF7F2;
+  font-size: 0.74rem;
+}
+
+.sb-edge-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sb-edge-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #E2C572;
+}
+
+.sb-edge-gap {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.74rem;
+  color: #34D399;
+}
+
+.sb-edge-gap.tight {
+  color: #CBD5E1;
+}
+
+.sb-ruler-track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 6px 0 4px;
+}
+
+.sb-ruler-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C9A84C, #34D399);
+}
+
+.sb-ruler-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.69rem;
+  color: rgba(250, 247, 242, 0.78);
+}
+
+/* Market Grid polish */
+.scoreboard-shell .market-grid {
+  gap: 6px !important;
+  margin: 8px 0 !important;
+}
+
+.scoreboard-shell .market-box {
+  background: #FAF8F4 !important;
+  border: 1px solid #EAE4D8 !important;
+  border-radius: 10px !important;
+  padding: 8px 9px !important;
+}
+
+.scoreboard-shell .market-box.rating {
+  background: rgba(201, 168, 76, 0.1) !important;
+  border-color: rgba(201, 168, 76, 0.4) !important;
+}
+
+/* Quick Peek collapsible drawer inside each game card */
+.sb-peek-btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid #E2DBD0;
+  background: #FAF7F2;
+  color: #1A2535;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.sb-peek-btn:hover {
+  background: #F3EDE2;
+  border-color: #C9A84C;
+}
+
+.sb-peek-body {
+  display: none;
+  margin-top: 6px;
+  padding-top: 4px;
+}
+
+.sb-peek-body.open {
+  display: block;
+}
+
+/* Footer CTA button */
+.scoreboard-shell .card-foot-row {
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+  border-top: 1px solid #F0ECE3;
+}
+
+.scoreboard-shell .card-cta {
+  background: #1A2535 !important;
+  color: #FAF7F2 !important;
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.scoreboard-shell .card-cta:hover {
+  background: #283A54 !important;
+}
+
+@media (max-width: 680px) {
+  .scoreboard-shell .games-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .scoreboard-shell .score-controls {
+    position: static;
+  }
+}

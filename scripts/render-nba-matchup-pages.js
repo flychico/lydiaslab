@@ -1034,6 +1034,7 @@ function page(g, res, opts = {}) {
 <meta property="og:url" content="${canonicalUrl}"><meta property="og:image" content="${shareImage(g)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${shareImage(g)}">
 <link rel="canonical" href="${canonicalUrl}">${noindex ? '\n<meta name="robots" content="noindex, follow">' : ""}
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/matchup-upgrade.css?v=20261222">
 <link rel="stylesheet" href="/css/live-props.css">
 <link rel="stylesheet" href="/css/game-card.css">
 <style>
@@ -1393,6 +1394,7 @@ window.__leoShareMatchup = function(){
   })()).replace(/</g, "\\u003c")});
 };
 </script>
+<script src="/js/matchup-upgrade.js?v=20261222" defer></script>
 </body>
 </html>
 `;

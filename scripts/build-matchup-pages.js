@@ -57,6 +57,7 @@ ${require("./lib/ga").GA_HEAD}
 <meta property="og:url" content="${ORIGIN}${url}"><meta property="og:image" content="${ORIGIN}/img/leo-card.png">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/matchup-upgrade.css?v=20261222">
 <style>
 .mx{max-width:900px;margin:0 auto;padding:26px 16px 40px}
 .mx h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:6px 0 6px}
@@ -85,6 +86,7 @@ ${staticNav(sport)}
 ${body}
 </main>
 ${staticFooter()}<script src="/js/app.js"></script><script>renderNav("/${sport}/scoreboard/"); renderFooter();</script>
+<script src="/js/matchup-upgrade.js?v=20261222" defer></script>
 </body>
 </html>
 `;

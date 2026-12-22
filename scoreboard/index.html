@@ -27,6 +27,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
+<link rel="stylesheet" href="/css/scoreboard-upgrade.css?v=20261222">
 </head>
 <body>
 <nav id="nav"></nav>
@@ -744,5 +745,6 @@ function pricePair(over, under) {
   return `Over ${over == null ? "—" : Odds.fmtAm(over)} · Under ${under == null ? "—" : Odds.fmtAm(under)}`;
 }
 </script>
+<script src="/js/scoreboard-upgrade.js?v=20261222" defer></script>
 </body>
 </html>
