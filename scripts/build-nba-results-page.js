@@ -231,6 +231,7 @@ function writePage(doc) {
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/results.css?v=20261204">
+<link rel="stylesheet" href="/css/results-visuals.css?v=20261222">
 ${resultsLd(doc)}
 </head>
 <body>
@@ -253,6 +254,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
       <a class="res-cta-link" href="/nba/tools/player-props/">Player Props</a>
     </div>
   </header>
+  <section id="leo-visual-lab" data-sport="nba" aria-label="Interactive NBA results visual edge lab"></section>
   <div id="status"></div>
   <div id="app">${app}</div>
   <section class="sep-strip" aria-label="Cross-sport Leo Parlay" style="margin-top:16px">
@@ -264,6 +266,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>
 <script src="/scripts/lib/nba-results-view.js?v=${VERSION}"></script>
 <script src="/scripts/lib/nba-signup-box.js?v=20261117"></script>
+<script src="/js/results-visuals.js?v=20261222" defer></script>
 <script>
 renderNav("/nba/results/"); renderFooter();
 let DOC = null, ALL = false, F = { date: "", team: "", mode: "" };

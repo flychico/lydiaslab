@@ -231,6 +231,7 @@ ${GA_HEAD}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Leo"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}/results/"><meta property="og:image" content="${ORIGIN}/img/leo-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/results.css?v=20261204">
+<link rel="stylesheet" href="/css/results-visuals.css?v=20261222">
 </head>
 <body>
 <nav id="nav"></nav>
@@ -256,6 +257,8 @@ ${GA_HEAD}
     ${kpi("Straight-Up Winners", rec(sideW, sideL), `<span class="kpi-unit ${sidePct >= 55 ? "pos" : "flat"}">${sidePct}%</span>`, `Across <b>${games.length.toLocaleString("en-US")}</b> games analyzed`, "accent")}
     ${kpi("Upsets Spotted", `${seen} of ${ups.length}`, `<span class="kpi-unit flat">${ups.length ? Math.round((seen / ups.length) * 100) : 0}%</span>`, `Market favorite lost; Leo had the winner`, "")}
   </section>
+
+  <section id="leo-visual-lab" data-sport="mlb" aria-label="Interactive MLB results visual edge lab"></section>
 
   <div class="rule-strip"><b>Frozen-only audit rule:</b> Only picks published before scheduled first pitch count. ${late.length} late picks added after start (${rec(late.filter(p => p.result === "W").length, late.filter(p => p.result === "L").length)}) are excluded so this scorecard stays strictly pre-game.</div>
 
@@ -318,6 +321,7 @@ renderNav("/results/"); renderFooter();
   apply();
 })();
 </script>
+<script src="/js/results-visuals.js?v=20261222" defer></script>
 </body>
 </html>
 `;
