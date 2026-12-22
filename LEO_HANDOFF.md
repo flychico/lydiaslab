@@ -179,7 +179,7 @@ Moves: NBA Prop Lean ROI & unit preservation (cuts the `-151` or worse bucket: `
 Moves: Active Free Card Readers (sign-ups from the home page box)
 **For Antigravity (your template, Claude has not edited it):** the free card box on the home page (index.html, "Get Leo’s Morning Edge Card Free", and the same box wherever the template repeats it) shows NFL and MLB proof chips, no NBA record, and nothing about losses. This week's top objection on X is that pick sellers hide their losses.
 - Headline: "Get Leo’s Morning Edge Card Free" → **"Every call posted before tip. Every loss stays up."**
-- New first proof chip, read live from `data/nba/prop-picks/record.json` (not hardcoded), linking `/nba/leans/`: **"NBA Leans 116-93 (209 graded, -5.35u)"** as of the Dec 22 04:52 UTC build.
+- New first proof chip, read live from `data/nba/prop-picks/record.json` (not hardcoded), linking `/nba/leans/`: **"NBA Leans 118-97 (215 graded, -7.65u)"** as of the Dec 22 06:53 UTC build. Units stay in, whatever the file says (Lynold, Dec 22: "if the lean right now is showing - 5.35 units, then thats what we display, we must be transparent in our data in order for us to improve").
 - Line under the form → **"Free by email before the games. Not a random guess: every call shows Leo's number against the line, and every result is graded in public."**
 - Trial link wording → **"7 days free, then $10 a week"** (readers are mocking $25 a week services; say the price plainly).
 - Copy rules hold: no dashes as punctuation, no "!", no sportsbook names.
