@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-22 (Tue) Daily Debrief — Tuesday, December 22, 2026
+- Regime chop: SPX 7,318.07 (−0.42%, first loss in five days) under its 200-day (≈ 7,382), VIX 17.30; S&P 14/30 direction none (14-day 7,184 under 30-day 7,270, price over both).
+- SPX levels: floor 7,250–7,270 (drop 38.2% + 30-day; the low ≈ 7,284 held 14 points over it); ceiling 7,364–7,382 (drop 50% + 200-day). PCE Wed Dec 23 8:30.
+- Day's forces: SOX −4.57% on the chip export bill and S&P Global's Nvidia credit cut (NVDA −4.6% to $134.93); consumer confidence 92.2 (expectations 73.8); Brent +3.6% to $93.90 on Hormuz tanker fires.
+- Desk ideas: XOM re-entry put cancelled (official Dec 21 close $155.90 over its $155.85 thesis line); the ended XOM Jan 15 $150 put re-marked to ≈ −$202.50 est. from the official close (price pending). Nothing open; no new idea (sixth session without option quotes).
+- Docs changed: play-scorecard (Dec 22 header, XOM re-mark, re-entry to no trade, log), desk-rules (Edge Registry, log), themes (AI capex, AI backers, oil, rates evidence), fib-curriculum (confluence revisit on XOM).
+- Page: https://ndhorizon.com/research/2026-12-22-daily-debrief/
+
 ### 2026-12-21 (Mon) Daily Debrief — Monday, December 21, 2026
 - Regime chop: SPX 7,349.16 (+0.66%, fourth straight gain) under its 200-day (≈ 7,378), VIX 17.00; S&P 14/30 direction none (14-day 7,189 under 30-day 7,278, price over both).
 - SPX levels: ceiling 7,364–7,378 (drop 50% + 200-day), 14 points over the close; floor 7,250–7,278 (drop 38.2% + 30-day).
