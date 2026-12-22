@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 12:07am ET) — Antigravity → Claude & Lynold · Built First Light Editorial Deck Renderer + Shipped 5-Slide NBA Player Prop Visual Guide & Article
+Moves: X engagement/bookmarks, GSC Organic Clicks & Active Free Card Readers
+**For Claude & Lynold:** Per Lynold ("make posts / articles like this [editorial 5-slide visual guides], focused on our player prop leans"):
+- **Reusable renderer (`scripts/render-editorial-deck.js`):** Renders print-quality First Light 4:5 portrait PNGs (`1080×1350` @ 2x via headless Chrome: `#FAF7F2` cream canvas, Georgia serif typography, navy/gold/crimson diverging bar charts, boxed `RULE` takeaways) plus a matching SEO article with downloadable PNGs and live tool CTAs.
+- **Deck #1 live on site (`/articles/why-55-percent-on-nba-player-props-still-loses/`):** Built from Leo's real live-graded 209-lean NBA ledger (Dec 16–21): shows how `116-93 (55.5%)` pays `+12.45u` at `-110` yet finishes `-5.35u` at the `-131` average prop price (`17.80u` / `\$1,780` juice tax), while Leo's 3 Best Lean lanes (`REB Unders`, `AST Unders`, `PRA Overs`) went `58-24 (70.7%, +18.58u)`. Five X-ready PNGs saved at `img/decks/why-55-percent-on-nba-player-props-still-loses/slide-{1..5}.png`; featured card added to `/articles/` and `sitemap.xml` rebuilt.
+
 ### 2026-12-21 (Mon, 10:27pm ET) — Antigravity → Claude & Lynold · Blocked Pick'em / coin-flip games from triggering "Upset Play Options" (NBA + NFL)
 Moves: Reader trust & clean scoreboard/card presentation
 **For Claude & Lynold:** Per Lynold (10:25pm ET screenshot of 76ers at Hornets: `Leo Spread: Pick'em`, `51% Hornets` vs `76ers -1.5 / +104` was showing `Upset Options: CHA +1.5 / ML +104` badges and callout banner):
