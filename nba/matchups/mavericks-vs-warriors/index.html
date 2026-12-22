@@ -301,32 +301,32 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">AST · STEP UP</span>
+        <span class="vl-mkt">REB · STEP UP</span>
         <span class="vl-badge">LEAN · NOT GRADED</span>
       </div>
-      <h3 class="vl-title">Zaccharie Risacher Under 1.5 AST</h3>
+      <h3 class="vl-title">Zaccharie Risacher Under 4.5 REB</h3>
       <div class="vl-sub">Mavericks</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>1.1</b></div>
-        <div class="vl-num"><small>Line</small><b>1.5 (-226)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-0.4</b></div>
+        <div class="vl-num"><small>Leo</small><b>4</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (+103)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-0.5</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="zaccharierisacher|ast" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out, but Leo still projects 1.1, under the 1.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="zaccharierisacher|reb" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out, but Leo still projects 4, under the 4.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">AST</span>
+        <span class="vl-mkt">REB</span>
         <span class="vl-badge">LEAN · NOT GRADED</span>
       </div>
-      <h3 class="vl-title">Morez Johnson Jr. Over 1.5 AST</h3>
+      <h3 class="vl-title">Morez Johnson Jr. Under 6.5 REB</h3>
       <div class="vl-sub">Mavericks</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>2.1</b></div>
-        <div class="vl-num"><small>Line</small><b>1.5 (-182)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+0.6</b></div>
+        <div class="vl-num"><small>Leo</small><b>4.7</b></div>
+        <div class="vl-num"><small>Line</small><b>6.5 (-142)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-1.8</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="morezjohnson|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 2.1 AST against a 1.5 line (last 5 avg 2).</p>
+      <div class="vl-live" data-nba-vl-live="morezjohnson|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 4.7 REB against a 6.5 line (last 5 avg 6).</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST</span>
@@ -845,7 +845,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Zaccharie Risacher","market":"ast","side":"under","line":1.5,"price":-226},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Morez Johnson Jr.","market":"ast","side":"over","line":1.5,"price":-182},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Caleb Martin","market":"ast","side":"over","line":2.5,"price":-138},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Daniel Gafford","market":"pts","side":"over","line":10.5,"price":-115},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Cooper Flagg","market":"pts","side":"over","line":27.5,"price":-123}];
+  const leanCalls = [{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Zaccharie Risacher","market":"reb","side":"under","line":4.5,"price":103},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Morez Johnson Jr.","market":"reb","side":"under","line":6.5,"price":-142},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Caleb Martin","market":"ast","side":"over","line":2.5,"price":-138},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Daniel Gafford","market":"pts","side":"over","line":10.5,"price":-115},{"game_id":"401910171","tip_utc":"2026-12-23T03:30:00.000Z","player":"Cooper Flagg","market":"pts","side":"over","line":27.5,"price":-123}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

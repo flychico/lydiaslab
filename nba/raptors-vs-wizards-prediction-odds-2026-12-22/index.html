@@ -315,20 +315,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="vl-note">A key teammate is out and Leo projects a bigger role: 11.4 against a 8.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">REB · STEP UP</span>
-        <span class="vl-badge">LEAN · NOT GRADED</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/alex-sarr/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Alex Sarr</a> Under 6.5 REB</h3>
-      <div class="vl-sub">Wizards</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>5.8</b></div>
-        <div class="vl-num"><small>Line</small><b>6.5 (-154)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-0.7</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="alexsarr|reb" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out, but Leo still projects 5.8, under the 6.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
         <span class="vl-badge">LEAN · NOT GRADED</span>
       </div>
@@ -355,6 +341,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="jamalshead|ast" style="margin-top:8px"></div>
       <p class="vl-note">A key teammate is out and Leo projects a bigger role: 7.1 against a 6.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · NOT GRADED</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/alex-sarr/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Alex Sarr</a> Over 10.5 PTS</h3>
+      <div class="vl-sub">Wizards</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>11.1</b></div>
+        <div class="vl-num"><small>Line</small><b>10.5 (+103)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+0.6</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="alexsarr|pts" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 11.1 against a 10.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
@@ -860,7 +860,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Jamison Battle","market":"pts","side":"over","line":8.5,"price":-109},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Alex Sarr","market":"reb","side":"under","line":6.5,"price":-154},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Jakob Poeltl","market":"pra","side":"over","line":20.5,"price":-120},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Jamal Shead","market":"ast","side":"over","line":6.5,"price":-108},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Anthony Davis","market":"pra","side":"under","line":37.5,"price":-115}];
+  const leanCalls = [{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Jamison Battle","market":"pts","side":"over","line":8.5,"price":-109},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Jakob Poeltl","market":"pra","side":"over","line":20.5,"price":-120},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Jamal Shead","market":"ast","side":"over","line":6.5,"price":-108},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Alex Sarr","market":"pts","side":"over","line":10.5,"price":103},{"game_id":"401910169","tip_utc":"2026-12-23T00:00:00.000Z","player":"Anthony Davis","market":"pra","side":"under","line":37.5,"price":-115}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

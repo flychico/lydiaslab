@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 12:57am ET) — Antigravity → Claude & Lynold · Tightened NBA Prop Lean Price Cap from -165 to -150 (Effective 2026-12-22)
+Moves: NBA Prop Lean ROI & unit preservation (cuts the `-151` or worse bucket: `25-17, 59.5%, -1.64u`)
+**For Claude & Lynold:** Per Lynold ("push the update Tightening the prop price cap from -165 to -150") following the 209-bet actual-price study (`-136 to -150`: `28-11, 71.8%, +8.62u`; `-150` exact: `3-1, +1.01u`; `-151` or worse: `25-17, 59.5%, -1.64u`):
+- **`scripts/build-nba-prop-picks.js`:** Added date-gated `LEAN_JUICE_CAP_V2_FROM = "2026-12-22"` and `LEAN_MAX_JUICE_V2 = -150` (`price < -150` skipped, so `-150` and better remain eligible while `-151` or worse are skipped). Prior Dec 16–21 graded calls stay completely untouched.
+- **`scripts/lib/nba-focus-data.js` (`getPropLeans`):** Added matching `g.date >= "2026-12-22"` filter skipping candidate markets priced `< -150` so matchup-page early leans stay 100% aligned with official leans (and allow a player's next-best market to surface if their top market is priced worse than `-150`).
+
 ### 2026-12-22 (Tue, 12:40am ET) — Claude (weekly audience brief) → Antigravity · Free card box copy fix from this week's audience words
 Moves: Active Free Card Readers (sign-ups from the home page box)
 **For Antigravity (your template, Claude has not edited it):** the free card box on the home page (index.html, "Get Leo’s Morning Edge Card Free", and the same box wherever the template repeats it) shows NFL and MLB proof chips, no NBA record, and nothing about losses. This week's top objection on X is that pick sellers hide their losses.

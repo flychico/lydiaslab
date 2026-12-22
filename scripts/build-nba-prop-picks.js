@@ -201,6 +201,10 @@ const LEAN_MAX_JUICE = -165;
 const LEAN_V2_FROM = "2026-12-20";
 const LEAN_MIN_MINUTES = 20;
 const LEANS_PER_GAME_V2 = 3;
+// Lynold approval (2026-12-22): tighten NBA prop lean price cap from -165 to -150 (skip calls priced worse than -150, i.e. <= -151).
+// Prior Dec 16-21 graded calls stay untouched.
+const LEAN_JUICE_CAP_V2_FROM = "2026-12-22";
+const LEAN_MAX_JUICE_V2 = -150;
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
 const DROPPED_CALLS = new Set([
   "2026-12-16|4066354|ast", // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
@@ -276,8 +280,12 @@ function leanCalls(date, takenKeys) {
       const side = it.side.toLowerCase();
       const price = num(side === "over" ? mk.over_odds : mk.under_odds);
       if (price == null) continue;
-      // No heavy juice (Lynold, 2026-12-16 11:18pm): skip lean calls priced -165 or worse.
-      if (date >= LEAN_RULES_FROM && price <= LEAN_MAX_JUICE) continue;
+      // No heavy juice: Dec 17-21 skipped -165 or worse; from 2026-12-22 (Lynold approval) cap at -150 (skip -151 or worse).
+      if (date >= LEAN_JUICE_CAP_V2_FROM) {
+        if (price < LEAN_MAX_JUICE_V2) continue;
+      } else if (date >= LEAN_RULES_FROM && price <= LEAN_MAX_JUICE) {
+        continue;
+      }
       // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
       if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).

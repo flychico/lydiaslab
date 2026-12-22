@@ -536,11 +536,13 @@ function getPropLeans(g, stepUps, limit) {
         if (!m || m.proj == null || m.line == null) continue;
         const gap = r1(+m.proj - +m.line);
         const absGap = Math.abs(gap);
+        const side = gap >= 0 ? "Over" : "Under";
+        const odds = gap >= 0 ? m.over_odds : m.under_odds;
+        // Match official lean cap (Lynold, 2026-12-22): skip props priced worse than -150 from Dec 22 onward.
+        if (g.date >= "2026-12-22" && odds != null && Number.isFinite(+odds) && +odds < -150) continue;
         const sd = m.sd && m.sd > 0 ? +m.sd : meta.sd;
         const score = (absGap / sd) + (isStepUp ? 0.55 : 0);
         if (!best || score > best.score) {
-          const side = gap >= 0 ? "Over" : "Under";
-          const odds = gap >= 0 ? m.over_odds : m.under_odds;
           best = {
             player: p.player,
             team: p.team,
