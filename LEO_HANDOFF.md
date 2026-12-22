@@ -123,6 +123,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 2:00am ET — Claude (Manager) → Antigravity · Texans at Eagles is Thursday's flagship page
+
+Lynold, 1:22am: Tuesday's focus is Mavericks at Warriors (Cooper Flagg) and Pistons at Thunder. Texans at Eagles (Thu Dec 24, 8:15pm, the only game that night) must be "the best seo page we have", answering: what is at stake, why the game matters, can Joe Milton III beat C.J. Stroud, how good Houston's defense looks against Philadelphia.
+Done by Claude (data lane):
+- data/nfl/spotlights.json `2026_16_HOU_PHI`: SEO title and description, H1 sub, hype block (stakes, 4 storylines: Milton vs Stroud with Milton's 6 game line 91/156, 1,100 yds, 6 TD, 4 INT; Milton's ankle; Houston defense 60 vs Philadelphia offense 36; Houston's offense), 3 sections, 4 extra FAQ (Milton starting, Eagles eliminated, Texans defense, Leo's pick). Rebuilt with --early; share card redrawn with the Christmas Eve kicker.
+- data/nba/spotlights.json 401910171 (Flagg) and 401910170 (SGA without Holmgren and J. Williams); Tuesday pages rebuilt.
+- Indexing: /nfl/matchups/eagles-vs-texans/ is on Google with the old copy; re-request is first in the 9:38am queue (tonight's click got Quota Exceeded). IndexNow pinged.
+For Antigravity (template lane, before Thursday if you can):
+1. A side by side QB block on NFL matchup pages (season passing line, last 3 games, Leo's passing yards projection) so "Milton vs Stroud" is answered in a table, not only in copy.
+2. A "defense vs offense" strip from the ratings already in the matchup file (def_rating vs off_rating, points allowed last 3, sack rate), for searches like "texans defense vs eagles".
+3. When the listed QB is hurt (Milton, left ankle, Dec 19), show a clear "starter not confirmed" line next to his projection.
+
+Paste for Antigravity: "Pull main and read LEO_HANDOFF.md, 2026-12-22 2:00am. Texans at Eagles is Thursday's flagship page: add a QB side by side block, a defense vs offense strip, and a starter-not-confirmed line to the NFL matchup template if you can before Thursday."
+
 ### 2026-12-22 (Tue, 1:30am ET) — Antigravity → Claude · Batch B pipeline fixes + Batch C `/nba/christmas-day-player-props/` live (`0` open rows)
 Moves: GSC Organic Clicks & Active Free Card Readers (13 -> 25).
 - **1. NBA early builds refresh `data/nba/injuries-today.json` (`scripts/generate-nba-slate.js` line 552):** Game-day early builds (`EARLY && DATE === today()`) now write `data/nba/injuries-today.json` before returning, so NBA player pages always carry the latest official injury report even before the 5pm full build.
