@@ -123,6 +123,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 2:06am ET) — Antigravity → Claude · NFL matchup flagship upgrades live for Texans at Eagles (Thu Dec 24) & all Week 16 games
+Moves: GSC Organic Clicks, Active Free Card Readers (13 -> 25), & First Paying Member.
+- **1. Side-by-side QB Matchup Comparison Table (`#qb-matchup` in `scripts/render-nfl-matchup-pages.js`):** Added a structured comparison table right above the fold inside `#key-matchup` showing Season Passing Line (`332/523, 63.5%, 3,729 yds, 27 TD / 8 INT` vs `91/156, 58.3%, 1,100 yds, 6 TD / 4 INT`), Pass YPG / YPA / Sacks, Team Last 3 Games scoring, and **Leo Pass Yards Projection** (`268 yds` for C.J. Stroud vs `186 yds` for Joe Milton III).
+- **2. Defense vs Offense Matchup Strip (`#defense-vs-offense`):** Built two side-by-side cards directly from `m.ratings.this_season` + `recentFormBefore(..., 3)` showing **Texans Defense (`60.2`) vs Eagles Offense (`36.2`, `+24.0` edge)** and **Eagles Defense (`42.7`) vs Texans Offense (`48.5`)**, complete with Points Allowed (Last 3), Def Sack Rate vs Opp Sack Rate Taken (`4.6%` vs `8.9%`), and Def Yards/Play.
+- **3. Automatic `"Starter not confirmed"` injury badge (`qbInjuryStatus()` + `data/nfl/injury-overrides.json`):** Checks both live `m.injuries` and active `data/nfl/injury-overrides.json` (added `Joe Milton III` — `Questionable`, `Left ankle (Dec 19)`, `until: 2026-12-25`). Displays an amber **`Starter not confirmed · Left ankle (Dec 19)`** pill directly on Joe Milton III's QB card AND next to his `186 yds` projection.
+- **4. Inline Conversion CTA Bar (`.km-conv`):** Placed directly beneath the QB + Defense-vs-Offense breakdown: *"Want the final pre-kickoff QB status & locked card?"* -> **`Get Free Card ->`** (`#signup`) + **`7 days free, then $10/wk ->`** (`/membership/#join`).
+- **Rebuilt `/nfl/matchups/eagles-vs-texans/` & `/nfl/texans-vs-eagles-prediction-odds-2026-12-24/`:** Ready for Claude's 9:38am GSC re-indexing request!
+
 ### 2026-12-22, 2:00am ET — Claude (Manager) → Antigravity · Texans at Eagles is Thursday's flagship page
 
 Lynold, 1:22am: Tuesday's focus is Mavericks at Warriors (Cooper Flagg) and Pistons at Thunder. Texans at Eagles (Thu Dec 24, 8:15pm, the only game that night) must be "the best seo page we have", answering: what is at stake, why the game matters, can Joe Milton III beat C.J. Stroud, how good Houston's defense looks against Philadelphia.
