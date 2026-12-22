@@ -149,11 +149,15 @@ function upsetPlay(g) {
   const side = ph > 0.5 ? "home" : "away";
   const team = g[side];
   const p = side === "home" ? ph : 1 - ph;
+  const margin = num(L.home_margin);
+  // Never surface Upset Play Options on a Pick'em / coin flip (Lynold, 2026-12-21).
+  if (p < 0.55) return null;
+  if (margin != null && Math.abs(margin) < 1.5) return null;
   const hSp = numZero(mk.home_spread);
   const spread = hSp != null ? (side === "home" ? hSp : -hSp) : null;
   const ml = num(side === "home" ? mk.home_ml : mk.away_ml);
   const spreadOdds = num(side === "home" ? mk.home_spread_odds : mk.away_spread_odds) ?? -110;
-  const isMarketDog = (spread != null && spread >= 1.5) || (ml != null && ml >= 100);
+  const isMarketDog = (spread != null && spread >= 2.5) || (ml != null && ml >= 115);
   if (!isMarketDog) return null;
   const edge = ml != null ? +(p - imp(ml)).toFixed(4) : null;
   const spTxt = spread != null && spread > 0 ? `${team} +${spread} (${fmtPrice(spreadOdds)})` : "";

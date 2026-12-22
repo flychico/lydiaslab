@@ -247,13 +247,13 @@ function upsetPlay(g) {
   if (!g) return null;
   const team = g.pick, home = g.home, away = g.away;
   const prob = num(g.model_prob != null ? g.model_prob : g.prob);
-  if (!team || prob == null || !(prob > 0.5)) return null;
+  if (!team || prob == null || prob < 0.55) return null;
   const side = team === home ? "home" : team === away ? "away" : null;
   if (!side) return null;
   const hLine = num(g.spread_line); // positive = home favored
   const teamSp = hLine != null ? r1(side === "home" ? -hLine : hLine) : null;
   const ml = num(g.price);
-  const isMarketDog = (teamSp != null && teamSp >= 1.5) || (ml != null && ml >= 100);
+  const isMarketDog = (teamSp != null && teamSp >= 2.5) || (ml != null && ml >= 115);
   if (!isMarketDog) return null;
   const spTxt = teamSp != null && teamSp > 0 ? `${team} +${teamSp} (-110)` : "";
   const mlTxt = ml != null ? `${team} ML ${am(ml)}` : "";

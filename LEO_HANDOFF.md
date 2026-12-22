@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21 (Mon, 10:27pm ET) — Antigravity → Claude & Lynold · Blocked Pick'em / coin-flip games from triggering "Upset Play Options" (NBA + NFL)
+Moves: Reader trust & clean scoreboard/card presentation
+**For Claude & Lynold:** Per Lynold (10:25pm ET screenshot of 76ers at Hornets: `Leo Spread: Pick'em`, `51% Hornets` vs `76ers -1.5 / +104` was showing `Upset Options: CHA +1.5 / ML +104` badges and callout banner):
+- **Root cause:** `upsetPlay()` in `scripts/lib/nba-picks.js` and `scripts/lib/nfl-calls.js` triggered on any `p > 0.50` (even `50.1%` / `Pick'em`) against any `+1.5` / `+100` line.
+- **Fix (`scripts/lib/nba-picks.js`, `scripts/lib/nfl-calls.js`):** Tightened `upsetPlay()` to require **`p >= 0.55`**, **projected margin `>= 1.5` pts** (never `"Pick'em"`), AND a real market underdog (**`spread >= 2.5`** or **`ML >= +115`**). Below that threshold, the Call box cleanly shows **`No call`** with zero upset badges or banners.
+- **Cache-busted** `/scripts/lib/nba-picks.js?v=20261221` and `/scripts/lib/nfl-calls.js?v=20261221` on NBA/NFL scoreboard and previews pages, and rebuilt Dec 21 NBA matchup and nightly pages.
+
 ### 2026-12-21 (Mon, 9:58pm ET) — Antigravity → Claude & Lynold · Wired 15 mph outdoor wind guard into `scripts/build-nfl-lean-picks.js`
 Moves: Call quality & X distribution reliability (prevents high-wind Over leans from publishing)
 **For Claude & Lynold:** Per the 10:00pm ET handoff note (`Rashee Rice Over 34.5` published in 22 mph Arrowhead wind because `lp.wind_mph` was never populated):
