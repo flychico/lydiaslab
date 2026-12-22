@@ -1,7 +1,7 @@
 {
   "sport": "NFL",
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T14:53:28.769Z",
+  "updated_at": "2026-12-22T15:00:58.472Z",
   "searched": 1096,
   "found": 113,
   "note": "Auto-discovered after nightly grading. Rotates daily to highlight fresh active trends. Past results, not predictions.",
@@ -203,7 +203,7 @@
         9.45
       ],
       "activeGames": [
-        "Over 53.5 Cowboys vs Jaguars (Wk 16)"
+        "Over 54.5 Cowboys vs Jaguars (Wk 16)"
       ],
       "upcoming": [
         {
@@ -211,7 +211,7 @@
           "date": 20261227,
           "team": "DAL",
           "opp": "JAX",
-          "label": "Over 53.5 Cowboys vs Jaguars (Wk 16)"
+          "label": "Over 54.5 Cowboys vs Jaguars (Wk 16)"
         }
       ],
       "rankScore": 46.08,
@@ -281,73 +281,6 @@
         }
       ],
       "rankScore": 43.24,
-      "small_sample": true
-    },
-    {
-      "id": "nfl-tm-NE-after_loss-over",
-      "title": "Patriots after a loss (Overs)",
-      "sport": "NFL",
-      "market": "over",
-      "f": {
-        "from": "2024",
-        "type": "reg",
-        "team": "NE",
-        "prev": "l"
-      },
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Patriots.",
-        "The team lost its previous game."
-      ],
-      "w": 15,
-      "l": 6,
-      "p": 0,
-      "n": 21,
-      "pct": 71.4,
-      "units": 7.6,
-      "roi": 36.4,
-      "seasons": 3,
-      "seasons_up": 3,
-      "last10": "8-2-0",
-      "streak": "W1",
-      "curve": [
-        0,
-        -1,
-        -0.09,
-        -1.09,
-        -0.18,
-        0.73,
-        1.64,
-        0.64,
-        1.55,
-        2.45,
-        3.36,
-        2.36,
-        3.27,
-        4.18,
-        5.09,
-        6,
-        6.91,
-        5.91,
-        6.82,
-        7.73,
-        6.73,
-        7.64
-      ],
-      "activeGames": [
-        "Over 40.5 Patriots at Jets (Wk 16)"
-      ],
-      "upcoming": [
-        {
-          "gid": "2026_16_NE_NYJ",
-          "date": 20261227,
-          "team": "NE",
-          "opp": "NYJ",
-          "label": "Over 40.5 Patriots at Jets (Wk 16)"
-        }
-      ],
-      "rankScore": 41.01,
       "small_sample": true
     },
     {
@@ -486,6 +419,75 @@
         }
       ],
       "rankScore": 40.28,
+      "small_sample": true
+    },
+    {
+      "id": "nfl-fade-ATL-home-ats",
+      "title": "Fade the Falcons at home",
+      "sport": "NFL",
+      "market": "ats",
+      "f": {
+        "from": "2024",
+        "type": "reg",
+        "opp": "ATL",
+        "venue": "road"
+      },
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The opponent is the Falcons.",
+        "The team is on the road."
+      ],
+      "w": 16,
+      "l": 7,
+      "p": 0,
+      "n": 23,
+      "pct": 69.6,
+      "units": 7.5,
+      "roi": 32.8,
+      "seasons": 3,
+      "seasons_up": 3,
+      "last10": "8-2-0",
+      "streak": "W2",
+      "curve": [
+        0,
+        0.91,
+        1.82,
+        2.73,
+        1.73,
+        2.64,
+        1.64,
+        2.55,
+        1.55,
+        2.45,
+        3.36,
+        2.36,
+        1.36,
+        2.27,
+        3.18,
+        4.09,
+        3.09,
+        4,
+        4.91,
+        5.82,
+        6.73,
+        5.73,
+        6.64,
+        7.55
+      ],
+      "activeGames": [
+        "Buccaneers -3 at Falcons (Wk 16)"
+      ],
+      "upcoming": [
+        {
+          "gid": "2026_16_TB_ATL",
+          "date": 20261227,
+          "team": "TB",
+          "opp": "ATL",
+          "label": "Buccaneers -3 at Falcons (Wk 16)"
+        }
+      ],
+      "rankScore": 38.39,
       "small_sample": true
     }
   ]
