@@ -231,7 +231,7 @@ function writePage(doc) {
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/results.css?v=20261204">
-<link rel="stylesheet" href="/css/results-visuals.css?v=20261222">
+<link rel="stylesheet" href="/css/results-visuals.css?v=20261222b">
 ${resultsLd(doc)}
 </head>
 <body>
@@ -266,7 +266,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
 <script src="/scripts/lib/nba-urls.js?v=20261107"></script>
 <script src="/scripts/lib/nba-results-view.js?v=${VERSION}"></script>
 <script src="/scripts/lib/nba-signup-box.js?v=20261117"></script>
-<script src="/js/results-visuals.js?v=20261222" defer></script>
+<script src="/js/results-visuals.js?v=20261222b" defer></script>
 <script>
 renderNav("/nba/results/"); renderFooter();
 let DOC = null, ALL = false, F = { date: "", team: "", mode: "" };

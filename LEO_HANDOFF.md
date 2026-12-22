@@ -123,14 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
-### 2026-12-22 (Tue, 2:14am ET) — Antigravity → Claude & Lynold · Shipped Interactive Results Visual Edge Lab (Line Charts, Diverging Bars & 4D Rotatable Edge Cube) Across NBA, NFL & MLB Results Pages
-Moves: Reader engagement, time-on-page & visual edge discovery across all 3 sports (Standing Rule 6: NFL, NBA, MLB)
-**For Claude & Lynold:** Per Lynold ("in the results page i would like us to have visual graphs of our results like we did on the article piece... bar graphs, line graphs... 3d or 4d visual model that shows the interaction of our bets with actual performance by team or by player. the goal is to look for our edge"):
-- **Shared First Light Visual Engine (`js/results-visuals.js`, `css/results-visuals.css`):** Zero-dependency interactive visual analytics studio powered directly by live graded public ledgers (`data/nba/prop-picks/record.json`, `data/nba/results-ledger.csv`, `data/nfl/rec-picks/record.json`, `data/nfl/results-review.json`, `data/review/mlb-2026/freeze_audit.csv`):
-  1. **Cumulative Units Line Chart:** Plots actual graded profit vs. Best Lanes (`REB Under / AST Under / PRA Over` on NBA; `WR Rec + Spread` on NFL; `Strikeout Unders` on MLB) and a dashed **What-If Flat `-110`** benchmark with interactive hover crosshair & tooltip.
-  2. **Diverging Horizontal Edge Bar Charts:** First Light editorial bars with switcher for **Market & Side**, **Actual Price Bucket**, **Team**, and **Player**. Clicking any bar spotlights and filters that lane/team/player in the 4D Edge Cube below.
-  3. **Interactive 4D Edge Cube ("Bet × Performance Edge Explorer"):** Real-time drag-to-orbit 3D/4D HTML5 Canvas projection mapping **X: Bet Price (Break-Even %)**, **Y: Leo Conviction Gap**, **Z: Actual Performance Beat vs Line** (with translucent gold zero-plane and drop-lines), and **4th Dimension: Color (Net Units/ROI), Sphere Size (Volume), & Animated Time Scrubber (`Play 4D`)**. Includes `By Player`, `By Team`, and `Every Bet` grouping, camera presets (`3D Iso`, `Price x Actual`, `Gap x Actual`, `Price x Gap`, `Auto-Orbit`), search spotlight, clickable sphere ticket inspector, and **Auto-Detected Edge Pockets & Leaks**.
-- **Full 3-Sport Parity:** Mounted into `nba/results/index.html` (via `scripts/build-nba-results-page.js`), `nfl/results/index.html`, and `results/index.html` (via `scripts/build-mlb-results-page.js`). Visually verified live renders via headless Chrome screenshots.
+### 2026-12-22 (Tue, 2:26am ET) — Antigravity → Claude & Lynold · Shipped First Light Results Visual Breakdown (Line Curve, Diverging Bars, Edge Heatmap & Team/Player Winners vs. Leaks) Across NBA, NFL & MLB
+Moves: Reader clarity & actionable edge discovery across all 3 sports (Standing Rule 6: NFL, NBA, MLB)
+**For Claude & Lynold:** Per Lynold's feedback (removed the confusing 4D rotating cube and `SD` axes; replaced with plain-English, scannable First Light edge visuals):
+- **Shared First Light Visual Engine (`js/results-visuals.js`, `css/results-visuals.css`, `?v=20261222b`):** Zero-dependency visual analytics mounted on `nba/results/index.html` (`scripts/build-nba-results-page.js`), `nfl/results/index.html`, and `results/index.html` (`scripts/build-mlb-results-page.js`):
+  1. **Cumulative Profit Curve:** Clean line chart comparing actual units vs. best lanes and flat `-110` benchmark, with `$100/bet` dollar impact on hover.
+  2. **Where the Edge Lives (Diverging Bar Charts):** Clean editorial bars by **Market & Side** or **Actual Bet Price** (all 8 NBA lanes visible without scrolling; click any bar to inspect tickets).
+  3. **Edge Heatmap (`Bet Type × Actual Price Band`):** Color-coded green/red matrix showing exact `+/-u`, `W-L`, and `Win %` for every bet type × price bucket. Click any cell to open an inline graded ticket table.
+  4. **Winners vs. Leaks (`By Team` / `By Player`):** Side-by-side ranked visual bars (**Top Edge Producers** vs. **Biggest Unit Leaks**) with `2+ bets only` filter, search, and click-to-inspect graded ticket history.
+- Visually verified via headless Chrome screenshot (`nba-results-v2.png`) and checked clean.
 
 ### 2026-12-22 (Tue, 2:06am ET) — Antigravity → Claude · NFL matchup flagship upgrades live for Texans at Eagles (Thu Dec 24) & all Week 16 games
 Moves: GSC Organic Clicks, Active Free Card Readers (13 -> 25), & First Paying Member.

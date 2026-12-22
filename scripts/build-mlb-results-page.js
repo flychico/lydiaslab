@@ -231,7 +231,7 @@ ${GA_HEAD}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Leo"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${ORIGIN}/results/"><meta property="og:image" content="${ORIGIN}/img/leo-card.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/results.css?v=20261204">
-<link rel="stylesheet" href="/css/results-visuals.css?v=20261222">
+<link rel="stylesheet" href="/css/results-visuals.css?v=20261222b">
 </head>
 <body>
 <nav id="nav"></nav>
@@ -321,7 +321,7 @@ renderNav("/results/"); renderFooter();
   apply();
 })();
 </script>
-<script src="/js/results-visuals.js?v=20261222" defer></script>
+<script src="/js/results-visuals.js?v=20261222b" defer></script>
 </body>
 </html>
 `;
