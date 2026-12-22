@@ -20,6 +20,7 @@
 const fs = require("fs");
 const path = require("path");
 const REC_CALLS = require("./lib/nfl-rec-calls");
+const EX = require("./lib/nfl-page-extras");
 
 const ROOT = path.join(__dirname, "..");
 const DIR = path.join(ROOT, "data/nfl");
@@ -108,7 +109,18 @@ function gradePick(p, date) {
   return { ...p, actual, result: won ? "W" : "L", units };
 }
 
-function build(date) {
+async function gameWindMph(date, pickGame, matchupGame) {
+  if (matchupGame && matchupGame.weather && num(matchupGame.weather.wind) != null) return num(matchupGame.weather.wind);
+  const stadium = (matchupGame && matchupGame.stadium) || (pickGame && pickGame.stadium) || "";
+  const roof = String((matchupGame && matchupGame.roof) || (pickGame && pickGame.roof) || "").toLowerCase();
+  const kickoff = (matchupGame && matchupGame.kickoff) || (pickGame && pickGame.kickoff) || "";
+  if (!stadium || !EX.OPEN_AIR[stadium]) return null;
+  if (roof && roof !== "outdoors") return null;
+  const w = await EX.kickoffWeather({ date, kickoff, stadium, roof: "outdoors" });
+  return w && num(w.wind) != null ? num(w.wind) : null;
+}
+
+async function build(date) {
   if (date < PUBLIC_FROM) return null;
   load();
   const file = path.join(OUT, `${date}.json`);
@@ -131,6 +143,14 @@ function build(date) {
       if (x.market === "WR_REC_YARDS") liveByKey.set(`${x.game_id}|${norm(x.player)}`, x);
     }
   }
+  const picksList = readJson(path.join(DIR, `picks-${date}.json`));
+  const pickByGame = new Map();
+  if (Array.isArray(picksList)) for (const g of picksList) if (g && g.game_id) pickByGame.set(g.game_id, g);
+  const matchupsRaw = readJson(path.join(DIR, "matchups", `${date}.json`));
+  const matchupByGame = new Map();
+  const matchupsArr = Array.isArray(matchupsRaw) ? matchupsRaw : ((matchupsRaw && matchupsRaw.games) || []);
+  for (const g of matchupsArr) if (g && g.game_id) matchupByGame.set(g.game_id, g);
+
   const isAvailable = r => !activeKeys || NOW >= r._kick || activeKeys.has(`${r.game_id}|${norm(r.player)}`);
   const firstKick = Math.min(...PROPS.filter(r => r.date === date).map(r => Date.parse(r.kickoff_utc)).filter(Number.isFinite));
 
@@ -139,6 +159,11 @@ function build(date) {
 
   if (!calls.length || !frozen) {
     const pool = reads(date, () => Number.isFinite(firstKick) ? firstKick : Infinity).filter(isAvailable);
+    const windByGame = new Map();
+    const gids = [...new Set(pool.map(r => r.game_id).filter(Boolean))];
+    await Promise.all(gids.map(async gid => {
+      windByGame.set(gid, await gameWindMph(date, pickByGame.get(gid), matchupByGame.get(gid)));
+    }));
     const candidates = pool.map(r => {
       const key = `${r.game_id}|${norm(r.player)}`;
       const lp = liveByKey.get(key) || {};
@@ -172,6 +197,7 @@ function build(date) {
         read_at: r.captured_at,
         price_at: od.price_at || lp.line_captured_at || null,
         sidelined: !!lp.sidelined,
+        wind_mph: num(lp.wind_mph) != null ? num(lp.wind_mph) : (windByGame.get(r.game_id) ?? null),
         availability_flag: avail.flag,
         availability_label: avail.label,
         injury_status: avail.status,
@@ -193,6 +219,7 @@ function build(date) {
       line: s.line,
       projection: s.projection,
       gap: s.gap,
+      wind_mph: s.wind_mph,
       price: s.price,
       books: s.books,
       model_version: s.model_version,
@@ -279,13 +306,13 @@ function patchResultsPage(rec) {
   fs.writeFileSync(RESULTS_PAGE, html);
 }
 
-function main() {
+async function main() {
   const args = process.argv.slice(2).filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a));
   const dates = args.length ? args : [etDate(NOW - 864e5), etDate(NOW)];
-  for (const d of dates) build(d);
+  for (const d of dates) await build(d);
   const rec = rebuildRecord();
   console.log(`rec record: ${rec.won}-${rec.lost}${rec.push ? "-" + rec.push : ""} (${rec.units >= 0 ? "+" : ""}${rec.units}u) across ${rec.picks} calls`);
 }
 
-if (require.main === module) main();
-module.exports = { build, rebuildRecord };
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+module.exports = { build, rebuildRecord, gameWindMph };
