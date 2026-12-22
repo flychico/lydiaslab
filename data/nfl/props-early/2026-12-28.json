@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "built_at": "2026-12-22T13:54:35.627Z",
+ "built_at": "2026-12-22T19:43:44.516Z",
  "early": true,
  "props": [
   {
@@ -126,31 +126,31 @@
    "matchup": "NYG @ DET",
    "team": "NYG",
    "opponent": "DET",
-   "player": "Jalin Hyatt",
+   "player": "Darnell Mooney",
    "position": "WR",
    "market": "WR_REC_YARDS",
-   "projection": 11,
+   "projection": 23,
    "model_version": "leo-nflprop-v4.1",
    "depth": "WR3",
-   "games_played": 4,
+   "games_played": 13,
    "opp_adjustment": 1.069,
    "rate_used": 7.1,
-   "expected_volume": 1.7,
+   "expected_volume": 3.5,
    "target_range": {
     "p10": 1,
-    "p50": 2,
-    "p90": 5
+    "p50": 3,
+    "p90": 7
    },
    "yards_range": {
     "p10": 1,
-    "p50": 8,
-    "p90": 24
+    "p50": 17,
+    "p90": 50
    },
-   "availability_flag": null,
-   "availability_label": "",
-   "injury_status": "",
-   "practice_status": "",
-   "injury_note": "",
+   "availability_flag": "limited",
+   "availability_label": "Limited",
+   "injury_status": "Out",
+   "practice_status": "Did Not Participate In Practice",
+   "injury_note": "Knee",
    "blocks_wr_over": false
   },
   {
@@ -454,12 +454,71 @@
    "matchup": "NYG @ DET",
    "team": "NYG",
    "opponent": "DET",
+   "player": "Darnell Mooney",
+   "position": "WR",
+   "market": "ANYTIME_TD",
+   "projection": 0.107,
+   "model_version": "leo-nfltd-v3",
+   "depth": "WR3",
+   "games_played": 13,
+   "opp_adjustment": 1,
+   "expected_volume": 3.5,
+   "rate_used": 0.026,
+   "team_ppg": 22.4,
+   "opp_allowed": 23.1,
+   "td_stats": {
+    "games": 13,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 14,
+      "opp": "SEA",
+      "td": 0
+     },
+     {
+      "wk": 13,
+      "opp": "SF",
+      "td": 0
+     },
+     {
+      "wk": 12,
+      "opp": "IND",
+      "td": 0
+     },
+     {
+      "wk": 11,
+      "opp": "JAX",
+      "td": 0
+     },
+     {
+      "wk": 10,
+      "opp": "WAS",
+      "td": 0
+     }
+    ],
+    "car_pg": 0.4,
+    "tgt_pg": 3.3,
+    "rz_pg": 0.1,
+    "i10_pg": 0,
+    "i5_pg": 0,
+    "prior_games": 15,
+    "prior_tds": 1,
+    "opp_allowed_pg": 1
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "game_id": "2026_16_NYG_DET",
+   "matchup": "NYG @ DET",
+   "team": "NYG",
+   "opponent": "DET",
    "player": "Jalin Hyatt",
    "position": "WR",
    "market": "ANYTIME_TD",
-   "projection": 0.094,
+   "projection": 0.068,
    "model_version": "leo-nfltd-v3",
-   "depth": "WR3",
+   "depth": "WR4",
    "games_played": 4,
    "opp_adjustment": 1,
    "expected_volume": 1.5,
@@ -494,65 +553,6 @@
     ],
     "car_pg": 0,
     "tgt_pg": 1,
-    "rz_pg": 0,
-    "i10_pg": 0,
-    "i5_pg": 0,
-    "prior_games": 6,
-    "prior_tds": 0,
-    "opp_allowed_pg": 1
-   }
-  },
-  {
-   "date": "2026-12-28",
-   "game_id": "2026_16_NYG_DET",
-   "matchup": "NYG @ DET",
-   "team": "NYG",
-   "opponent": "DET",
-   "player": "Xavier Gipson",
-   "position": "WR",
-   "market": "ANYTIME_TD",
-   "projection": 0.067,
-   "model_version": "leo-nfltd-v3",
-   "depth": "WR4",
-   "games_played": 5,
-   "opp_adjustment": 1,
-   "expected_volume": 0.5,
-   "rate_used": 0.16,
-   "team_ppg": 22.4,
-   "opp_allowed": 23.1,
-   "td_stats": {
-    "games": 5,
-    "tds": 1,
-    "td_games": 1,
-    "last5": [
-     {
-      "wk": 15,
-      "opp": "CLE",
-      "td": 0
-     },
-     {
-      "wk": 14,
-      "opp": "SEA",
-      "td": 0
-     },
-     {
-      "wk": 13,
-      "opp": "SF",
-      "td": 0
-     },
-     {
-      "wk": 12,
-      "opp": "IND",
-      "td": 1
-     },
-     {
-      "wk": 11,
-      "opp": "JAX",
-      "td": 0
-     }
-    ],
-    "car_pg": 0.6,
-    "tgt_pg": 0.6,
     "rz_pg": 0,
     "i10_pg": 0,
     "i5_pg": 0,
@@ -778,16 +778,16 @@
    "matchup": "NYG @ DET",
    "team": "DET",
    "opponent": "NYG",
-   "player": "Jacob Saylors",
+   "player": "Isiah Pacheco",
    "position": "RB",
    "market": "RB_RUSH_YARDS",
-   "projection": 3,
+   "projection": 57,
    "model_version": "leo-nflprop-v4.1",
    "depth": "RB2",
-   "games_played": 13,
+   "games_played": 1,
    "opp_adjustment": 1.0659999999999998,
-   "rate_used": 4.3,
-   "expected_volume": 0.6
+   "rate_used": 4,
+   "expected_volume": 13.3
   },
   {
    "date": "2026-12-28",
@@ -953,16 +953,55 @@
    "matchup": "NYG @ DET",
    "team": "DET",
    "opponent": "NYG",
-   "player": "Jacob Saylors",
+   "player": "Isiah Pacheco",
    "position": "RB",
    "market": "ANYTIME_TD",
-   "projection": 0.121,
+   "projection": 0.259,
    "model_version": "leo-nfltd-v3",
    "depth": "RB2",
+   "games_played": 1,
+   "opp_adjustment": 1,
+   "expected_volume": 12.3,
+   "rate_used": 0.16,
+   "team_ppg": 28.6,
+   "opp_allowed": 24,
+   "td_stats": {
+    "games": 1,
+    "tds": 0,
+    "td_games": 0,
+    "last5": [
+     {
+      "wk": 14,
+      "opp": "TEN",
+      "td": 0
+     }
+    ],
+    "car_pg": 15,
+    "tgt_pg": 1,
+    "rz_pg": 5,
+    "i10_pg": 1,
+    "i5_pg": 0,
+    "prior_games": 13,
+    "prior_tds": 2,
+    "opp_allowed_pg": 0.86
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "game_id": "2026_16_NYG_DET",
+   "matchup": "NYG @ DET",
+   "team": "DET",
+   "opponent": "NYG",
+   "player": "Sione Vaki",
+   "position": "RB",
+   "market": "ANYTIME_TD",
+   "projection": 0.116,
+   "model_version": "leo-nfltd-v3",
+   "depth": "RB3",
    "games_played": 13,
    "opp_adjustment": 1,
-   "expected_volume": 0.7,
-   "rate_used": 0.025,
+   "expected_volume": 5.6,
+   "rate_used": 0.03,
    "team_ppg": 28.6,
    "opp_allowed": 24,
    "td_stats": {
@@ -970,11 +1009,6 @@
     "tds": 0,
     "td_games": 0,
     "last5": [
-     {
-      "wk": 15,
-      "opp": "MIN",
-      "td": 0
-     },
      {
       "wk": 14,
       "opp": "TEN",
@@ -994,14 +1028,19 @@
       "wk": 11,
       "opp": "TB",
       "td": 0
+     },
+     {
+      "wk": 10,
+      "opp": "NE",
+      "td": 0
      }
     ],
-    "car_pg": 0.4,
-    "tgt_pg": 0.1,
-    "rz_pg": 0.1,
-    "i10_pg": 0,
-    "i5_pg": 0,
-    "prior_games": 11,
+    "car_pg": 4.5,
+    "tgt_pg": 1.2,
+    "rz_pg": 0.5,
+    "i10_pg": 0.1,
+    "i5_pg": 0.1,
+    "prior_games": 8,
     "prior_tds": 0,
     "opp_allowed_pg": 0.86
    }

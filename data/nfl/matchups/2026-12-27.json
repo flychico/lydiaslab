@@ -14,15 +14,15 @@
     "roof": "",
     "surface": "fieldturf",
     "div_game": true,
-    "away_moneyline": -159,
-    "home_moneyline": 134,
+    "away_moneyline": -150,
+    "home_moneyline": 127,
     "spread_line": -3,
     "total_line": 42.5,
     "away_qb_name": "Baker Mayfield",
-    "home_qb_name": "Andy Dalton",
+    "home_qb_name": "Daniel Jones",
     "listed_qb": {
       "away": "Baker Mayfield",
-      "home": "Andy Dalton"
+      "home": "Daniel Jones"
     },
     "away_coach": "Todd Bowles",
     "home_coach": "Kevin Stefanski",
@@ -584,24 +584,24 @@
         "team": "ATL",
         "this_season": {
           "qb": {
-            "name": "Andy Dalton",
+            "name": "Daniel Jones",
             "pos": "QB",
-            "games": 3,
-            "att": 118,
-            "cmp": 70,
-            "comp_pct": 59.3,
-            "pass_yds": 812,
-            "pass_ypg": 270.7,
-            "pass_td": 6,
-            "ints": 3,
-            "ypa": 6.9,
-            "sacks": 3,
-            "td_int": 2,
-            "car": 5,
-            "rush_yds": 2,
-            "rush_ypg": 0.7,
-            "rush_td": 0,
-            "ypc": 0.4,
+            "games": 11,
+            "att": 351,
+            "cmp": 205,
+            "comp_pct": 58.4,
+            "pass_yds": 1974,
+            "pass_ypg": 179.5,
+            "pass_td": 7,
+            "ints": 13,
+            "ypa": 5.6,
+            "sacks": 27,
+            "td_int": 0.54,
+            "car": 34,
+            "rush_yds": 98,
+            "rush_ypg": 8.9,
+            "rush_td": 1,
+            "ypc": 2.9,
             "tgt": 0,
             "rec": 0,
             "rec_yds": 0,
@@ -609,10 +609,11 @@
             "rec_td": 0,
             "ypr": null,
             "catch_pct": null,
-            "total_td": 6,
-            "scrim_td": 0,
-            "epa": 1.3,
-            "leo_rating": 50.3
+            "total_td": 8,
+            "scrim_td": 1,
+            "epa": -67.4,
+            "other_team": "IND",
+            "leo_rating": 36.6
           },
           "rb1": {
             "name": "Bijan Robinson",
@@ -819,7 +820,24 @@
             "epa": -65.5
           }
         },
-        "qb_change": null,
+        "qb_change": {
+          "starter": "Daniel Jones",
+          "last_starter": "Andy Dalton",
+          "earlier": [
+            {
+              "name": "Michael Penix Jr.",
+              "starts": 9
+            },
+            {
+              "name": "Andy Dalton",
+              "starts": 3
+            },
+            {
+              "name": "Cooper Rush",
+              "starts": 2
+            }
+          ]
+        },
         "last_season": {
           "qb": {
             "name": "Michael Penix Jr.",
@@ -1138,73 +1156,73 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
-        "pick": "ATL",
-        "prob": 0.545,
-        "market_prob": 0.41,
-        "price": 134,
+        "pick": "TB",
+        "prob": 0.525,
+        "market_prob": 0.577,
+        "price": -150,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
-            "team": "ATL",
-            "prob": 0.545,
-            "price": 134,
+            "team": "TB",
+            "prob": 0.525,
+            "price": -150,
             "ref_alignment": "neutral",
-            "pass": "ATL 55%, below call bar",
+            "pass": "TB 53%, below call bar",
             "short": "below call bar"
           },
           "spread": {
             "call": null,
-            "gap": 4.3,
+            "gap": 2.6,
             "pass": "No Tuesday spread call",
             "short": "no Tuesday call"
           },
           "total": {
             "call": null,
             "info": true,
-            "proj": 43.1,
+            "proj": 41.6,
             "line": 42.5,
-            "gap": 0.6,
+            "gap": -0.9,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
-        "proj_total": 43.1,
+        "proj_total": 41.6,
         "total_line": 42.5,
         "total_side": null,
-        "proj_spread": 1.3,
+        "proj_spread": -0.4,
         "spread_line": -3,
         "spread_side": null,
-        "exp_margin": 1.3,
+        "exp_margin": -0.4,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.545,
-            "margin": 1.3
+            "home_prob": 0.475,
+            "margin": -0.4
           },
           "elo": {
-            "home_prob": 0.557,
-            "margin": 1.7
+            "home_prob": 0.492,
+            "margin": -0.2
           },
           "eff": {
-            "home_prob": 0.437,
-            "margin": -2.1
+            "home_prob": 0.396,
+            "margin": -3.5
           },
           "ensemble": {
-            "home_prob": 0.513,
-            "margin": 0.3
+            "home_prob": 0.455,
+            "margin": -1.4
           }
         },
-        "cover_prob": 0.63,
+        "cover_prob": 0.58,
         "cover_side": "home",
-        "spread_diff": 4.3,
-        "over_prob": 0.518,
-        "under_prob": 0.482,
-        "market_p_home": 0.4104
+        "spread_diff": 2.6,
+        "over_prob": 0.473,
+        "under_prob": 0.527,
+        "market_p_home": 0.4234
       },
       "props": [
         {
@@ -1219,26 +1237,26 @@
           "games_played": 11
         },
         {
-          "player": "Sean Tucker",
+          "player": "Bucky Irving",
           "team": "TB",
           "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 84,
+          "rate": 4.2,
+          "volume": 19.8,
+          "adj": 1.006,
+          "games_played": 13
+        },
+        {
+          "player": "Sean Tucker",
+          "team": "TB",
+          "depth": "RB2",
           "market": "RB_RUSH_YARDS",
           "projection": 26,
           "rate": 4.6,
           "volume": 5.8,
           "adj": 1.006,
           "games_played": 9
-        },
-        {
-          "player": "Josh Williams",
-          "team": "TB",
-          "depth": "RB2",
-          "market": "RB_RUSH_YARDS",
-          "projection": 5,
-          "rate": 4.4,
-          "volume": 1.1,
-          "adj": 1.006,
-          "games_played": 4
         },
         {
           "player": "Emeka Egbuka",
@@ -1274,15 +1292,15 @@
           "games_played": 13
         },
         {
-          "player": "Andy Dalton",
+          "player": "Daniel Jones",
           "team": "ATL",
           "depth": "QB1",
           "market": "QB_PASS_YARDS",
-          "projection": 239,
-          "rate": 7,
-          "volume": 34.4,
+          "projection": 196,
+          "rate": 6.3,
+          "volume": 31.3,
           "adj": 1.013,
-          "games_played": 4
+          "games_played": 11
         },
         {
           "player": "Bijan Robinson",
@@ -1344,23 +1362,23 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
       "TB": [
         {
+          "player": "Bucky Irving",
+          "team": "TB",
+          "depth": "RB1",
+          "prob": 0.591
+        },
+        {
           "player": "Emeka Egbuka",
           "team": "TB",
           "depth": "WR1",
           "prob": 0.327
-        },
-        {
-          "player": "Sean Tucker",
-          "team": "TB",
-          "depth": "RB1",
-          "prob": 0.246
         },
         {
           "player": "Ted Hurst III",
@@ -1392,7 +1410,88 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Alex Moore",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 27,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -0.19,
+        "ou_z": 0.19,
+        "home_ats": "13-14",
+        "home_ats_w": 13,
+        "home_ats_l": 14,
+        "home_ats_p": 0,
+        "home_ats_pct": 0.481,
+        "home_ats_units": -2.18,
+        "home_ats_avg_diff": -0.02,
+        "home_ml": "12-14-1",
+        "home_ml_w": 12,
+        "home_ml_l": 14,
+        "home_ml_pct": 0.462,
+        "home_ml_exp_pct": 0.544,
+        "home_ml_units": -5.79,
+        "home_fav_ats": "7-9",
+        "home_dog_ats": "6-5",
+        "over_under": "14-13",
+        "over_pct": 0.519
+      },
+      "since_2023": {
+        "n": 27,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -0.19,
+        "ou_z": 0.19,
+        "home_ats": "13-14",
+        "home_ats_w": 13,
+        "home_ats_l": 14,
+        "home_ats_p": 0,
+        "home_ats_pct": 0.481,
+        "home_ats_units": -2.18,
+        "home_ats_avg_diff": -0.02,
+        "home_ml": "12-14-1",
+        "home_ml_w": 12,
+        "home_ml_l": 14,
+        "home_ml_pct": 0.462,
+        "home_ml_exp_pct": 0.544,
+        "home_ml_units": -5.79,
+        "home_fav_ats": "7-9",
+        "home_dog_ats": "6-5",
+        "over_under": "14-13",
+        "over_pct": 0.519
+      },
+      "by_season": {
+        "2025": {
+          "n": 16,
+          "home_ats": "10-6",
+          "home_ats_pct": 0.625,
+          "home_ats_units": 3.09,
+          "home_ml": "10-6",
+          "home_ml_pct": 0.625,
+          "home_ml_units": -1.11,
+          "home_fav_ats": "7-5",
+          "home_dog_ats": "3-1",
+          "over_under": "10-6",
+          "over_pct": 0.625
+        },
+        "2026": {
+          "n": 11,
+          "home_ats": "3-8",
+          "home_ats_pct": 0.273,
+          "home_ats_units": -5.27,
+          "home_ml": "2-8-1",
+          "home_ml_pct": 0.2,
+          "home_ml_units": -4.68,
+          "home_fav_ats": "0-4",
+          "home_dog_ats": "3-4",
+          "over_under": "4-7",
+          "over_pct": 0.364
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -1542,10 +1641,10 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": true,
-    "away_moneyline": 122,
-    "home_moneyline": -144,
+    "away_moneyline": 123,
+    "home_moneyline": -145,
     "spread_line": 3,
-    "total_line": 41.5,
+    "total_line": 40.5,
     "away_qb_name": "Shedeur Sanders",
     "home_qb_name": "Jacoby Brissett",
     "listed_qb": {
@@ -2666,20 +2765,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "BAL",
         "prob": 0.587,
-        "market_prob": 0.567,
-        "price": -144,
+        "market_prob": 0.569,
+        "price": -145,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "BAL",
             "prob": 0.587,
-            "price": -144,
+            "price": -145,
             "ref_alignment": "neutral",
             "pass": "BAL 59%, below call bar",
             "short": "below call bar"
@@ -2698,15 +2797,15 @@
             "call": null,
             "info": true,
             "proj": 42.2,
-            "line": 41.5,
-            "gap": 0.7,
+            "line": 40.5,
+            "gap": 1.7,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 1
         },
         "proj_total": 42.2,
-        "total_line": 41.5,
+        "total_line": 40.5,
         "total_side": null,
         "proj_spread": 3,
         "spread_line": 3,
@@ -2734,9 +2833,9 @@
         "cover_prob": 0.5,
         "cover_side": "home",
         "spread_diff": 0,
-        "over_prob": 0.521,
-        "under_prob": 0.479,
-        "market_p_home": 0.5671
+        "over_prob": 0.551,
+        "under_prob": 0.449,
+        "market_p_home": 0.5689
       },
       "props": [
         {
@@ -2751,24 +2850,24 @@
           "games_played": 7
         },
         {
-          "player": "Raheim Sanders",
+          "player": "Quinshon Judkins",
           "team": "CLE",
           "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 44,
+          "rate": 3.8,
+          "volume": 13.3,
+          "adj": 0.8859999999999999,
+          "games_played": 11
+        },
+        {
+          "player": "Raheim Sanders",
+          "team": "CLE",
+          "depth": "RB2",
           "market": "RB_RUSH_YARDS",
           "projection": 25,
           "rate": 4.2,
           "volume": 6.9,
-          "adj": 0.8859999999999999,
-          "games_played": 9
-        },
-        {
-          "player": "Dylan Sampson",
-          "team": "CLE",
-          "depth": "RB2",
-          "market": "RB_RUSH_YARDS",
-          "projection": 19,
-          "rate": 4.2,
-          "volume": 5.2,
           "adj": 0.8859999999999999,
           "games_played": 9
         },
@@ -2876,12 +2975,18 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
       "CLE": [
+        {
+          "player": "Quinshon Judkins",
+          "team": "CLE",
+          "depth": "RB1",
+          "prob": 0.366
+        },
         {
           "player": "KC Concepcion",
           "team": "CLE",
@@ -2893,12 +2998,6 @@
           "team": "CLE",
           "depth": "TE1",
           "prob": 0.258
-        },
-        {
-          "player": "Dylan Sampson",
-          "team": "CLE",
-          "depth": "RB1",
-          "prob": 0.206
         }
       ],
       "BAL": [
@@ -2924,7 +3023,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Shawn Smith",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 77,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 1.73,
+        "ou_z": 0.8,
+        "home_ats": "45-30-2",
+        "home_ats_w": 45,
+        "home_ats_l": 30,
+        "home_ats_p": 2,
+        "home_ats_pct": 0.6,
+        "home_ats_units": 10.91,
+        "home_ats_avg_diff": 1.95,
+        "home_ml": "44-33",
+        "home_ml_w": 44,
+        "home_ml_l": 33,
+        "home_ml_pct": 0.571,
+        "home_ml_exp_pct": 0.53,
+        "home_ml_units": 5.44,
+        "home_fav_ats": "21-19",
+        "home_dog_ats": "24-11",
+        "over_under": "42-35",
+        "over_pct": 0.545
+      },
+      "since_2023": {
+        "n": 61,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 1.69,
+        "ou_z": 1.41,
+        "home_ats": "36-23-2",
+        "home_ats_w": 36,
+        "home_ats_l": 23,
+        "home_ats_p": 2,
+        "home_ats_pct": 0.61,
+        "home_ats_units": 9.73,
+        "home_ats_avg_diff": 2.12,
+        "home_ml": "34-27",
+        "home_ml_w": 34,
+        "home_ml_l": 27,
+        "home_ml_pct": 0.557,
+        "home_ml_exp_pct": 0.534,
+        "home_ml_units": 1.17,
+        "home_fav_ats": "17-15",
+        "home_dog_ats": "19-8",
+        "over_under": "36-25",
+        "over_pct": 0.59
+      },
+      "by_season": {
+        "2023": {
+          "n": 16,
+          "home_ats": "3-11-2",
+          "home_ats_pct": 0.214,
+          "home_ats_units": -8.27,
+          "home_ml": "3-13",
+          "home_ml_pct": 0.188,
+          "home_ml_units": -10.5,
+          "home_fav_ats": "1-6",
+          "home_dog_ats": "2-5",
+          "over_under": "6-10",
+          "over_pct": 0.375
+        },
+        "2024": {
+          "n": 16,
+          "home_ats": "13-3",
+          "home_ats_pct": 0.813,
+          "home_ats_units": 8.82,
+          "home_ml": "10-6",
+          "home_ml_pct": 0.625,
+          "home_ml_units": 3.79,
+          "home_fav_ats": "5-2",
+          "home_dog_ats": "8-1",
+          "over_under": "9-7",
+          "over_pct": 0.563
+        },
+        "2025": {
+          "n": 15,
+          "home_ats": "12-3",
+          "home_ats_pct": 0.8,
+          "home_ats_units": 7.91,
+          "home_ml": "12-3",
+          "home_ml_pct": 0.8,
+          "home_ml_units": 8.27,
+          "home_fav_ats": "6-2",
+          "home_dog_ats": "6-1",
+          "over_under": "8-7",
+          "over_pct": 0.533
+        },
+        "2026": {
+          "n": 14,
+          "home_ats": "8-6",
+          "home_ats_pct": 0.571,
+          "home_ats_units": 1.27,
+          "home_ml": "9-5",
+          "home_ml_pct": 0.643,
+          "home_ml_units": -0.39,
+          "home_fav_ats": "5-5",
+          "home_dog_ats": "3-1",
+          "over_under": "13-1",
+          "over_pct": 0.929
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -3074,8 +3280,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -220,
-    "home_moneyline": 183,
+    "away_moneyline": -217,
+    "home_moneyline": 181,
     "spread_line": -4.5,
     "total_line": 41.5,
     "away_qb_name": "Justin Herbert",
@@ -4198,20 +4404,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "MIA",
         "prob": 0.571,
-        "market_prob": 0.339,
-        "price": 183,
+        "market_prob": 0.342,
+        "price": 181,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "MIA",
             "prob": 0.571,
-            "price": 183,
+            "price": 181,
             "ref_alignment": "neutral",
             "pass": "MIA 57%, below call bar",
             "short": "below call bar"
@@ -4264,7 +4470,7 @@
         "spread_diff": 6.7,
         "over_prob": 0.446,
         "under_prob": 0.554,
-        "market_p_home": 0.3395
+        "market_p_home": 0.342
       },
       "props": [
         {
@@ -4290,15 +4496,15 @@
           "games_played": 14
         },
         {
-          "player": "Keaton Mitchell",
+          "player": "Kimani Vidal",
           "team": "LAC",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 12,
-          "rate": 4.1,
-          "volume": 3.1,
+          "projection": 23,
+          "rate": 4.3,
+          "volume": 5.9,
           "adj": 0.922,
-          "games_played": 13
+          "games_played": 10
         },
         {
           "player": "Ladd McConkey",
@@ -4312,26 +4518,26 @@
           "games_played": 11
         },
         {
-          "player": "Quentin Johnston",
+          "player": "Tre Harris",
           "team": "LAC",
           "depth": "WR2",
+          "market": "WR_REC_YARDS",
+          "projection": 32,
+          "rate": 8,
+          "volume": 4.6,
+          "adj": 0.987,
+          "games_played": 11
+        },
+        {
+          "player": "Quentin Johnston",
+          "team": "LAC",
+          "depth": "WR3",
           "market": "WR_REC_YARDS",
           "projection": 35,
           "rate": 8.6,
           "volume": 4.7,
           "adj": 0.987,
           "games_played": 13
-        },
-        {
-          "player": "KeAndre Lambert-Smith",
-          "team": "LAC",
-          "depth": "WR3",
-          "market": "WR_REC_YARDS",
-          "projection": 13,
-          "rate": 7.4,
-          "volume": 2.1,
-          "adj": 0.987,
-          "games_played": 7
         },
         {
           "player": "Malik Willis",
@@ -4345,26 +4551,26 @@
           "games_played": 9
         },
         {
-          "player": "Jaylen Wright",
+          "player": "Ollie Gordon II",
           "team": "MIA",
           "depth": "RB1",
+          "market": "RB_RUSH_YARDS",
+          "projection": 51,
+          "rate": 4.3,
+          "volume": 12.5,
+          "adj": 0.9440000000000001,
+          "games_played": 11
+        },
+        {
+          "player": "Jaylen Wright",
+          "team": "MIA",
+          "depth": "RB2",
           "market": "RB_RUSH_YARDS",
           "projection": 20,
           "rate": 3.6,
           "volume": 5.9,
           "adj": 0.9440000000000001,
           "games_played": 12
-        },
-        {
-          "player": "Kaytron Allen",
-          "team": "MIA",
-          "depth": "RB2",
-          "market": "RB_RUSH_YARDS",
-          "projection": 20,
-          "rate": 4.2,
-          "volume": 5,
-          "adj": 0.9440000000000001,
-          "games_played": 11
         },
         {
           "player": "Caleb Douglas",
@@ -4404,8 +4610,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -4423,24 +4629,24 @@
           "prob": 0.294
         },
         {
-          "player": "Quentin Johnston",
+          "player": "Justin Herbert",
           "team": "LAC",
-          "depth": "WR2",
-          "prob": 0.196
+          "depth": "QB1",
+          "prob": 0.178
         }
       ],
       "MIA": [
+        {
+          "player": "Ollie Gordon II",
+          "team": "MIA",
+          "depth": "RB1",
+          "prob": 0.311
+        },
         {
           "player": "Caleb Douglas",
           "team": "MIA",
           "depth": "WR1",
           "prob": 0.28
-        },
-        {
-          "player": "Jaylen Wright",
-          "team": "MIA",
-          "depth": "RB1",
-          "prob": 0.194
         },
         {
           "player": "Greg Dulcich",
@@ -4452,7 +4658,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Brad Allen",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 75,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -1.39,
+        "ou_z": 0.23,
+        "home_ats": "31-43-1",
+        "home_ats_w": 31,
+        "home_ats_l": 43,
+        "home_ats_p": 1,
+        "home_ats_pct": 0.419,
+        "home_ats_units": -14.82,
+        "home_ats_avg_diff": 0.15,
+        "home_ml": "42-32-1",
+        "home_ml_w": 42,
+        "home_ml_l": 32,
+        "home_ml_pct": 0.568,
+        "home_ml_exp_pct": 0.538,
+        "home_ml_units": 1.08,
+        "home_fav_ats": "15-26",
+        "home_dog_ats": "16-17",
+        "over_under": "38-36-1",
+        "over_pct": 0.514
+      },
+      "since_2023": {
+        "n": 58,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -1.72,
+        "ou_z": -0.26,
+        "home_ats": "22-35-1",
+        "home_ats_w": 22,
+        "home_ats_l": 35,
+        "home_ats_p": 1,
+        "home_ats_pct": 0.386,
+        "home_ats_units": -15,
+        "home_ats_avg_diff": 0.36,
+        "home_ml": "33-25",
+        "home_ml_w": 33,
+        "home_ml_l": 25,
+        "home_ml_pct": 0.569,
+        "home_ml_exp_pct": 0.54,
+        "home_ml_units": 0.07,
+        "home_fav_ats": "10-21",
+        "home_dog_ats": "12-14",
+        "over_under": "28-30",
+        "over_pct": 0.483
+      },
+      "by_season": {
+        "2023": {
+          "n": 15,
+          "home_ats": "7-7-1",
+          "home_ats_pct": 0.5,
+          "home_ats_units": -0.64,
+          "home_ml": "8-7",
+          "home_ml_pct": 0.533,
+          "home_ml_units": 3.19,
+          "home_fav_ats": "1-3",
+          "home_dog_ats": "6-4",
+          "over_under": "5-10",
+          "over_pct": 0.333
+        },
+        "2024": {
+          "n": 16,
+          "home_ats": "6-10",
+          "home_ats_pct": 0.375,
+          "home_ats_units": -4.55,
+          "home_ml": "10-6",
+          "home_ml_pct": 0.625,
+          "home_ml_units": 1.42,
+          "home_fav_ats": "3-6",
+          "home_dog_ats": "3-4",
+          "over_under": "8-8",
+          "over_pct": 0.5
+        },
+        "2025": {
+          "n": 15,
+          "home_ats": "4-11",
+          "home_ats_pct": 0.267,
+          "home_ats_units": -7.36,
+          "home_ml": "9-6",
+          "home_ml_pct": 0.6,
+          "home_ml_units": -1.7,
+          "home_fav_ats": "3-7",
+          "home_dog_ats": "1-4",
+          "over_under": "6-9",
+          "over_pct": 0.4
+        },
+        "2026": {
+          "n": 12,
+          "home_ats": "5-7",
+          "home_ats_pct": 0.417,
+          "home_ats_units": -2.45,
+          "home_ml": "6-6",
+          "home_ml_pct": 0.5,
+          "home_ml_units": -2.84,
+          "home_fav_ats": "3-5",
+          "home_dog_ats": "2-2",
+          "over_under": "9-3",
+          "over_pct": 0.75
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -4602,8 +4915,8 @@
     "roof": "dome",
     "surface": "sportturf",
     "div_game": false,
-    "away_moneyline": 219,
-    "home_moneyline": -267,
+    "away_moneyline": 216,
+    "home_moneyline": -263,
     "spread_line": 6,
     "total_line": 44.5,
     "away_qb_name": "Carson Beck",
@@ -5735,22 +6048,22 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "NO",
         "prob": 0.666,
-        "market_prob": 0.699,
-        "price": -267,
+        "market_prob": 0.696,
+        "price": -263,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "NO",
             "prob": 0.666,
-            "price": -267,
+            "price": -263,
             "ref_alignment": "neutral",
-            "pass": "NO -267, below call bar",
+            "pass": "NO -263, below call bar",
             "short": "below call bar"
           },
           "spread": {
@@ -5805,7 +6118,7 @@
         "spread_diff": 0,
         "over_prob": 0.569,
         "under_prob": 0.431,
-        "market_p_home": 0.6989
+        "market_p_home": 0.696
       },
       "props": [
         {
@@ -5945,8 +6258,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -5993,7 +6306,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Brad Rogers",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 77,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 0.46,
+        "ou_z": -1.25,
+        "home_ats": "39-35-3",
+        "home_ats_w": 39,
+        "home_ats_l": 35,
+        "home_ats_p": 3,
+        "home_ats_pct": 0.527,
+        "home_ats_units": 0.45,
+        "home_ats_avg_diff": 0.64,
+        "home_ml": "45-32",
+        "home_ml_w": 45,
+        "home_ml_l": 32,
+        "home_ml_pct": 0.584,
+        "home_ml_exp_pct": 0.598,
+        "home_ml_units": -7.52,
+        "home_fav_ats": "29-27",
+        "home_dog_ats": "10-8",
+        "over_under": "33-44",
+        "over_pct": 0.429
+      },
+      "since_2023": {
+        "n": 61,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 0.65,
+        "ou_z": -0.9,
+        "home_ats": "32-27-2",
+        "home_ats_w": 32,
+        "home_ats_l": 27,
+        "home_ats_p": 2,
+        "home_ats_pct": 0.542,
+        "home_ats_units": 2.09,
+        "home_ats_avg_diff": 1.31,
+        "home_ml": "38-23",
+        "home_ml_w": 38,
+        "home_ml_l": 23,
+        "home_ml_pct": 0.623,
+        "home_ml_exp_pct": 0.606,
+        "home_ml_units": -3.97,
+        "home_fav_ats": "25-21",
+        "home_dog_ats": "7-6",
+        "over_under": "27-34",
+        "over_pct": 0.443
+      },
+      "by_season": {
+        "2023": {
+          "n": 17,
+          "home_ats": "12-5",
+          "home_ats_pct": 0.706,
+          "home_ats_units": 5.91,
+          "home_ml": "14-3",
+          "home_ml_pct": 0.824,
+          "home_ml_units": 3.96,
+          "home_fav_ats": "10-3",
+          "home_dog_ats": "2-2",
+          "over_under": "7-10",
+          "over_pct": 0.412
+        },
+        "2024": {
+          "n": 15,
+          "home_ats": "6-9",
+          "home_ats_pct": 0.4,
+          "home_ats_units": -3.55,
+          "home_ml": "7-8",
+          "home_ml_pct": 0.467,
+          "home_ml_units": -5.1,
+          "home_fav_ats": "6-6",
+          "home_dog_ats": "0-3",
+          "over_under": "6-9",
+          "over_pct": 0.4
+        },
+        "2025": {
+          "n": 16,
+          "home_ats": "9-7",
+          "home_ats_pct": 0.563,
+          "home_ats_units": 1.18,
+          "home_ml": "9-7",
+          "home_ml_pct": 0.563,
+          "home_ml_units": -1.31,
+          "home_fav_ats": "6-6",
+          "home_dog_ats": "3-1",
+          "over_under": "8-8",
+          "over_pct": 0.5
+        },
+        "2026": {
+          "n": 13,
+          "home_ats": "5-6-2",
+          "home_ats_pct": 0.455,
+          "home_ats_units": -1.45,
+          "home_ml": "8-5",
+          "home_ml_pct": 0.615,
+          "home_ml_units": -1.52,
+          "home_fav_ats": "3-6",
+          "home_dog_ats": "2-0",
+          "over_under": "6-7",
+          "over_pct": 0.462
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -6143,9 +6563,9 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": true,
-    "away_moneyline": 103,
-    "home_moneyline": -122,
-    "spread_line": 1.5,
+    "away_moneyline": 113,
+    "home_moneyline": -133,
+    "spread_line": 2.5,
     "total_line": 40.5,
     "away_qb_name": "Tommy DeVito",
     "home_qb_name": "Geno Smith",
@@ -7267,20 +7687,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "NYJ",
         "prob": 0.553,
-        "market_prob": 0.527,
-        "price": -122,
+        "market_prob": 0.549,
+        "price": -133,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "NYJ",
             "prob": 0.553,
-            "price": -122,
+            "price": -133,
             "ref_alignment": "neutral",
             "pass": "NYJ 55%, below call bar",
             "short": "below call bar"
@@ -7310,7 +7730,7 @@
         "total_line": 40.5,
         "total_side": null,
         "proj_spread": 0.8,
-        "spread_line": 1.5,
+        "spread_line": 2.5,
         "spread_side": "NE",
         "exp_margin": 0.8,
         "models": {
@@ -7332,12 +7752,12 @@
             "margin": 0.5
           }
         },
-        "cover_prob": 0.522,
+        "cover_prob": 0.552,
         "cover_side": "away",
-        "spread_diff": 0.7,
+        "spread_diff": 1.7,
         "over_prob": 0.578,
         "under_prob": 0.422,
-        "market_p_home": 0.5273
+        "market_p_home": 0.5487
       },
       "props": [
         {
@@ -7477,8 +7897,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -7525,7 +7945,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Shawn Hochuli",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 78,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -0.12,
+        "ou_z": -0.68,
+        "home_ats": "37-38-3",
+        "home_ats_w": 37,
+        "home_ats_l": 38,
+        "home_ats_p": 3,
+        "home_ats_pct": 0.493,
+        "home_ats_units": -4.36,
+        "home_ats_avg_diff": 1.63,
+        "home_ml": "46-32",
+        "home_ml_w": 46,
+        "home_ml_l": 32,
+        "home_ml_pct": 0.59,
+        "home_ml_exp_pct": 0.557,
+        "home_ml_units": -1.36,
+        "home_fav_ats": "23-26",
+        "home_dog_ats": "14-12",
+        "over_under": "36-42",
+        "over_pct": 0.462
+      },
+      "since_2023": {
+        "n": 61,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -0.26,
+        "ou_z": -0.38,
+        "home_ats": "29-31-1",
+        "home_ats_w": 29,
+        "home_ats_l": 31,
+        "home_ats_p": 1,
+        "home_ats_pct": 0.483,
+        "home_ats_units": -4.64,
+        "home_ats_avg_diff": 1.72,
+        "home_ml": "34-27",
+        "home_ml_w": 34,
+        "home_ml_l": 27,
+        "home_ml_pct": 0.557,
+        "home_ml_exp_pct": 0.553,
+        "home_ml_units": -3.24,
+        "home_fav_ats": "19-21",
+        "home_dog_ats": "10-10",
+        "over_under": "29-32",
+        "over_pct": 0.475
+      },
+      "by_season": {
+        "2023": {
+          "n": 17,
+          "home_ats": "9-7-1",
+          "home_ats_pct": 0.563,
+          "home_ats_units": 1.18,
+          "home_ml": "10-7",
+          "home_ml_pct": 0.588,
+          "home_ml_units": -1.19,
+          "home_fav_ats": "8-5",
+          "home_dog_ats": "1-2",
+          "over_under": "8-9",
+          "over_pct": 0.471
+        },
+        "2024": {
+          "n": 16,
+          "home_ats": "8-8",
+          "home_ats_pct": 0.5,
+          "home_ats_units": -0.73,
+          "home_ml": "10-6",
+          "home_ml_pct": 0.625,
+          "home_ml_units": -0.08,
+          "home_fav_ats": "5-5",
+          "home_dog_ats": "3-3",
+          "over_under": "6-10",
+          "over_pct": 0.375
+        },
+        "2025": {
+          "n": 17,
+          "home_ats": "7-10",
+          "home_ats_pct": 0.412,
+          "home_ats_units": -3.64,
+          "home_ml": "6-11",
+          "home_ml_pct": 0.353,
+          "home_ml_units": -5.25,
+          "home_fav_ats": "3-7",
+          "home_dog_ats": "4-3",
+          "over_under": "8-9",
+          "over_pct": 0.471
+        },
+        "2026": {
+          "n": 11,
+          "home_ats": "5-6",
+          "home_ats_pct": 0.455,
+          "home_ats_units": -1.45,
+          "home_ml": "8-3",
+          "home_ml_pct": 0.727,
+          "home_ml_units": 3.27,
+          "home_fav_ats": "3-4",
+          "home_dog_ats": "2-2",
+          "over_under": "7-4",
+          "over_pct": 0.636
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -7675,8 +8202,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -153,
-    "home_moneyline": 129,
+    "away_moneyline": -151,
+    "home_moneyline": 128,
     "spread_line": -3,
     "total_line": 42.5,
     "away_qb_name": "Bryce Young",
@@ -8799,20 +9326,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "CAR",
         "prob": 0.578,
-        "market_prob": 0.581,
-        "price": -153,
+        "market_prob": 0.578,
+        "price": -151,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "CAR",
             "prob": 0.578,
-            "price": -153,
+            "price": -151,
             "ref_alignment": "neutral",
             "pass": "CAR 58%, below call bar",
             "short": "below call bar"
@@ -8865,7 +9392,7 @@
         "spread_diff": 1.9,
         "over_prob": 0.602,
         "under_prob": 0.398,
-        "market_p_home": 0.4193
+        "market_p_home": 0.4217
       },
       "props": [
         {
@@ -9005,8 +9532,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -9053,7 +9580,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Bill Vinovich",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 79,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -1.48,
+        "ou_z": 0.11,
+        "home_ats": "32-45-2",
+        "home_ats_w": 32,
+        "home_ats_l": 45,
+        "home_ats_p": 2,
+        "home_ats_pct": 0.416,
+        "home_ats_units": -15.91,
+        "home_ats_avg_diff": -1.97,
+        "home_ml": "33-46",
+        "home_ml_w": 33,
+        "home_ml_l": 46,
+        "home_ml_pct": 0.418,
+        "home_ml_exp_pct": 0.547,
+        "home_ml_units": -22.78,
+        "home_fav_ats": "16-29",
+        "home_dog_ats": "16-16",
+        "over_under": "39-38-2",
+        "over_pct": 0.506
+      },
+      "since_2023": {
+        "n": 62,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -1.29,
+        "ou_z": 0.38,
+        "home_ats": "25-35-2",
+        "home_ats_w": 25,
+        "home_ats_l": 35,
+        "home_ats_p": 2,
+        "home_ats_pct": 0.417,
+        "home_ats_units": -12.27,
+        "home_ats_avg_diff": -1.99,
+        "home_ml": "24-38",
+        "home_ml_w": 24,
+        "home_ml_l": 38,
+        "home_ml_pct": 0.387,
+        "home_ml_exp_pct": 0.539,
+        "home_ml_units": -21.3,
+        "home_fav_ats": "12-21",
+        "home_dog_ats": "13-14",
+        "over_under": "32-29-1",
+        "over_pct": 0.525
+      },
+      "by_season": {
+        "2023": {
+          "n": 16,
+          "home_ats": "4-10-2",
+          "home_ats_pct": 0.286,
+          "home_ats_units": -6.36,
+          "home_ml": "7-9",
+          "home_ml_pct": 0.438,
+          "home_ml_units": -5.25,
+          "home_fav_ats": "3-5",
+          "home_dog_ats": "1-5",
+          "over_under": "7-9",
+          "over_pct": 0.438
+        },
+        "2024": {
+          "n": 17,
+          "home_ats": "8-9",
+          "home_ats_pct": 0.471,
+          "home_ats_units": -1.73,
+          "home_ml": "7-10",
+          "home_ml_pct": 0.412,
+          "home_ml_units": -4.39,
+          "home_fav_ats": "4-7",
+          "home_dog_ats": "4-2",
+          "over_under": "9-7-1",
+          "over_pct": 0.563
+        },
+        "2025": {
+          "n": 17,
+          "home_ats": "7-10",
+          "home_ats_pct": 0.412,
+          "home_ats_units": -3.64,
+          "home_ml": "6-11",
+          "home_ml_pct": 0.353,
+          "home_ml_units": -7.74,
+          "home_fav_ats": "2-6",
+          "home_dog_ats": "5-4",
+          "over_under": "11-6",
+          "over_pct": 0.647
+        },
+        "2026": {
+          "n": 12,
+          "home_ats": "6-6",
+          "home_ats_pct": 0.5,
+          "home_ats_units": -0.55,
+          "home_ml": "4-8",
+          "home_ml_pct": 0.333,
+          "home_ml_units": -3.93,
+          "home_fav_ats": "3-3",
+          "home_dog_ats": "3-3",
+          "over_under": "5-7",
+          "over_pct": 0.417
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -9203,8 +9837,8 @@
     "roof": "dome",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 130,
-    "home_moneyline": -154,
+    "away_moneyline": 124,
+    "home_moneyline": -147,
     "spread_line": 2.5,
     "total_line": 51.5,
     "away_qb_name": "Cam Ward",
@@ -10327,20 +10961,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "TEN",
         "prob": 0.566,
-        "market_prob": 0.418,
-        "price": 130,
+        "market_prob": 0.429,
+        "price": 124,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "TEN",
             "prob": 0.566,
-            "price": 130,
+            "price": 124,
             "ref_alignment": "neutral",
             "pass": "TEN 57%, below call bar",
             "short": "below call bar"
@@ -10393,7 +11027,7 @@
         "spread_diff": 2.8,
         "over_prob": 0.395,
         "under_prob": 0.605,
-        "market_p_home": 0.5824
+        "market_p_home": 0.5714
       },
       "props": [
         {
@@ -10518,23 +11152,23 @@
           "games_played": 10
         },
         {
-          "player": "Malik Benson",
+          "player": "Jack Bech",
           "team": "LV",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 10,
-          "rate": 6.9,
-          "volume": 1.5,
+          "projection": 26,
+          "rate": 7.7,
+          "volume": 3.6,
           "adj": 1.085,
-          "games_played": 8
+          "games_played": 7
         }
       ],
       "reliability": {
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -10581,7 +11215,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "John Hussey",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 78,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 1.86,
+        "ou_z": 0.58,
+        "home_ats": "45-29-4",
+        "home_ats_w": 45,
+        "home_ats_l": 29,
+        "home_ats_p": 4,
+        "home_ats_pct": 0.608,
+        "home_ats_units": 11.91,
+        "home_ats_avg_diff": 2.2,
+        "home_ml": "53-25",
+        "home_ml_w": 53,
+        "home_ml_l": 25,
+        "home_ml_pct": 0.679,
+        "home_ml_exp_pct": 0.555,
+        "home_ml_units": 13.25,
+        "home_fav_ats": "28-15",
+        "home_dog_ats": "17-14",
+        "over_under": "40-35-3",
+        "over_pct": 0.533
+      },
+      "since_2023": {
+        "n": 62,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 1.84,
+        "ou_z": 1.29,
+        "home_ats": "36-22-4",
+        "home_ats_w": 36,
+        "home_ats_l": 22,
+        "home_ats_p": 4,
+        "home_ats_pct": 0.621,
+        "home_ats_units": 10.73,
+        "home_ats_avg_diff": 2.23,
+        "home_ml": "42-20",
+        "home_ml_w": 42,
+        "home_ml_l": 20,
+        "home_ml_pct": 0.677,
+        "home_ml_exp_pct": 0.537,
+        "home_ml_units": 13.19,
+        "home_fav_ats": "21-10",
+        "home_dog_ats": "15-12",
+        "over_under": "35-25-2",
+        "over_pct": 0.583
+      },
+      "by_season": {
+        "2023": {
+          "n": 17,
+          "home_ats": "12-3-2",
+          "home_ats_pct": 0.8,
+          "home_ats_units": 7.91,
+          "home_ml": "14-3",
+          "home_ml_pct": 0.824,
+          "home_ml_units": 9.23,
+          "home_fav_ats": "8-2",
+          "home_dog_ats": "4-1",
+          "over_under": "6-9-2",
+          "over_pct": 0.4
+        },
+        "2024": {
+          "n": 16,
+          "home_ats": "10-5-1",
+          "home_ats_pct": 0.667,
+          "home_ats_units": 4.09,
+          "home_ml": "11-5",
+          "home_ml_pct": 0.688,
+          "home_ml_units": 0.48,
+          "home_fav_ats": "6-3",
+          "home_dog_ats": "4-2",
+          "over_under": "12-4",
+          "over_pct": 0.75
+        },
+        "2025": {
+          "n": 17,
+          "home_ats": "8-8-1",
+          "home_ats_pct": 0.5,
+          "home_ats_units": -0.73,
+          "home_ml": "11-6",
+          "home_ml_pct": 0.647,
+          "home_ml_units": 3.79,
+          "home_fav_ats": "3-4",
+          "home_dog_ats": "5-4",
+          "over_under": "10-7",
+          "over_pct": 0.588
+        },
+        "2026": {
+          "n": 12,
+          "home_ats": "6-6",
+          "home_ats_pct": 0.5,
+          "home_ats_units": -0.55,
+          "home_ml": "6-6",
+          "home_ml_pct": 0.5,
+          "home_ml_units": -0.31,
+          "home_fav_ats": "4-1",
+          "home_dog_ats": "2-5",
+          "over_under": "7-5",
+          "over_pct": 0.583
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -10734,7 +11475,7 @@
     "away_moneyline": -177,
     "home_moneyline": 148,
     "spread_line": -3,
-    "total_line": 47.5,
+    "total_line": 46.5,
     "away_qb_name": "Brock Purdy",
     "home_qb_name": "Patrick Mahomes",
     "listed_qb": {
@@ -11855,7 +12596,7 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "SF",
@@ -11887,15 +12628,15 @@
             "call": null,
             "info": true,
             "proj": 50.5,
-            "line": 47.5,
-            "gap": 3,
+            "line": 46.5,
+            "gap": 4,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 2
         },
         "proj_total": 50.5,
-        "total_line": 47.5,
+        "total_line": 46.5,
         "total_side": null,
         "proj_spread": -2.2,
         "spread_line": -3,
@@ -11923,8 +12664,8 @@
         "cover_prob": 0.525,
         "cover_side": "home",
         "spread_diff": 0.8,
-        "over_prob": 0.59,
-        "under_prob": 0.41,
+        "over_prob": 0.619,
+        "under_prob": 0.381,
         "market_p_home": 0.3869
       },
       "props": [
@@ -12065,8 +12806,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -12113,7 +12854,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Ron Torbert",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 79,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -0.23,
+        "ou_z": -0.56,
+        "home_ats": "38-40-1",
+        "home_ats_w": 38,
+        "home_ats_l": 40,
+        "home_ats_p": 1,
+        "home_ats_pct": 0.487,
+        "home_ats_units": -5.45,
+        "home_ats_avg_diff": 0.42,
+        "home_ml": "44-34-1",
+        "home_ml_w": 44,
+        "home_ml_l": 34,
+        "home_ml_pct": 0.564,
+        "home_ml_exp_pct": 0.549,
+        "home_ml_units": -4.05,
+        "home_fav_ats": "26-23",
+        "home_dog_ats": "12-17",
+        "over_under": "37-42",
+        "over_pct": 0.468
+      },
+      "since_2023": {
+        "n": 62,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": -0.76,
+        "ou_z": -0.25,
+        "home_ats": "28-34",
+        "home_ats_w": 28,
+        "home_ats_l": 34,
+        "home_ats_p": 0,
+        "home_ats_pct": 0.452,
+        "home_ats_units": -8.55,
+        "home_ats_avg_diff": -0.27,
+        "home_ml": "33-28-1",
+        "home_ml_w": 33,
+        "home_ml_l": 28,
+        "home_ml_pct": 0.541,
+        "home_ml_exp_pct": 0.552,
+        "home_ml_units": -6.38,
+        "home_fav_ats": "21-20",
+        "home_dog_ats": "7-14",
+        "over_under": "30-32",
+        "over_pct": 0.484
+      },
+      "by_season": {
+        "2023": {
+          "n": 17,
+          "home_ats": "7-10",
+          "home_ats_pct": 0.412,
+          "home_ats_units": -3.64,
+          "home_ml": "12-5",
+          "home_ml_pct": 0.706,
+          "home_ml_units": 0.94,
+          "home_fav_ats": "6-8",
+          "home_dog_ats": "1-2",
+          "over_under": "8-9",
+          "over_pct": 0.471
+        },
+        "2024": {
+          "n": 16,
+          "home_ats": "6-10",
+          "home_ats_pct": 0.375,
+          "home_ats_units": -4.55,
+          "home_ml": "6-10",
+          "home_ml_pct": 0.375,
+          "home_ml_units": -4.5,
+          "home_fav_ats": "5-3",
+          "home_dog_ats": "1-7",
+          "over_under": "9-7",
+          "over_pct": 0.563
+        },
+        "2025": {
+          "n": 17,
+          "home_ats": "8-9",
+          "home_ats_pct": 0.471,
+          "home_ats_units": -1.73,
+          "home_ml": "8-8-1",
+          "home_ml_pct": 0.5,
+          "home_ml_units": -1.07,
+          "home_fav_ats": "5-6",
+          "home_dog_ats": "3-3",
+          "over_under": "7-10",
+          "over_pct": 0.412
+        },
+        "2026": {
+          "n": 12,
+          "home_ats": "7-5",
+          "home_ats_pct": 0.583,
+          "home_ats_units": 1.36,
+          "home_ml": "7-5",
+          "home_ml_pct": 0.583,
+          "home_ml_units": -1.75,
+          "home_fav_ats": "5-3",
+          "home_dog_ats": "2-2",
+          "over_under": "6-6",
+          "over_pct": 0.5
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
@@ -12263,10 +13111,10 @@
     "roof": "",
     "surface": "matrixturf",
     "div_game": false,
-    "away_moneyline": -207,
-    "home_moneyline": 173,
+    "away_moneyline": -209,
+    "home_moneyline": 174,
     "spread_line": -3.5,
-    "total_line": 53.5,
+    "total_line": 54.5,
     "away_qb_name": "Trevor Lawrence",
     "home_qb_name": "Dak Prescott",
     "listed_qb": {
@@ -13396,20 +14244,20 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-22T13:53:59.146Z",
+      "captured_at": "2026-12-22T19:43:02.497Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "JAX",
         "prob": 0.534,
-        "market_prob": 0.648,
-        "price": -207,
+        "market_prob": 0.65,
+        "price": -209,
         "call": "too_close_to_call",
         "calls": {
           "ml": {
             "call": null,
             "team": "JAX",
             "prob": 0.534,
-            "price": -207,
+            "price": -209,
             "ref_alignment": "neutral",
             "pass": "JAX 53%, below call bar",
             "short": "below call bar"
@@ -13424,15 +14272,15 @@
             "call": null,
             "info": true,
             "proj": 52.2,
-            "line": 53.5,
-            "gap": -1.3,
+            "line": 54.5,
+            "gap": -2.3,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
           "count": 0
         },
         "proj_total": 52.2,
-        "total_line": 53.5,
+        "total_line": 54.5,
         "total_side": null,
         "proj_spread": -2.1,
         "spread_line": -3.5,
@@ -13460,9 +14308,9 @@
         "cover_prob": 0.543,
         "cover_side": "home",
         "spread_diff": 1.4,
-        "over_prob": 0.461,
-        "under_prob": 0.539,
-        "market_p_home": 0.352
+        "over_prob": 0.431,
+        "under_prob": 0.569,
+        "market_p_home": 0.3505
       },
       "props": [
         {
@@ -13554,15 +14402,15 @@
           "games_played": 14
         },
         {
-          "player": "Jashaun Corbin",
+          "player": "Hunter Luepke",
           "team": "DAL",
           "depth": "RB2",
           "market": "RB_RUSH_YARDS",
-          "projection": 14,
+          "projection": 2,
           "rate": 4.4,
-          "volume": 3.4,
+          "volume": 0.4,
           "adj": 0.9059999999999999,
-          "games_played": 3
+          "games_played": 12
         },
         {
           "player": "CeeDee Lamb",
@@ -13602,8 +14450,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-22T13:53:59.146Z",
-      "lines_at": "2026-12-22T13:53:59.146Z"
+      "model_at": "2026-12-22T19:43:02.497Z",
+      "lines_at": "2026-12-22T19:43:02.497Z"
     },
     "final_report": null,
     "td_props": {
@@ -13650,7 +14498,114 @@
     },
     "td_props_early": true,
     "injuries": null,
-    "referee": null,
+    "referee": {
+      "name": "Alan Eck",
+      "source": "footballzebras",
+      "location": "Home",
+      "lean": "neutral",
+      "rolling_4y": {
+        "n": 62,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 1.27,
+        "ou_z": -0.51,
+        "home_ats": "36-26",
+        "home_ats_w": 36,
+        "home_ats_l": 26,
+        "home_ats_p": 0,
+        "home_ats_pct": 0.581,
+        "home_ats_units": 6.73,
+        "home_ats_avg_diff": 2.11,
+        "home_ml": "42-20",
+        "home_ml_w": 42,
+        "home_ml_l": 20,
+        "home_ml_pct": 0.677,
+        "home_ml_exp_pct": 0.594,
+        "home_ml_units": 4.75,
+        "home_fav_ats": "31-15",
+        "home_dog_ats": "5-11",
+        "over_under": "29-33",
+        "over_pct": 0.468
+      },
+      "since_2023": {
+        "n": 62,
+        "lean": "neutral",
+        "ou_lean": "neutral",
+        "ats_z": 1.27,
+        "ou_z": -0.51,
+        "home_ats": "36-26",
+        "home_ats_w": 36,
+        "home_ats_l": 26,
+        "home_ats_p": 0,
+        "home_ats_pct": 0.581,
+        "home_ats_units": 6.73,
+        "home_ats_avg_diff": 2.11,
+        "home_ml": "42-20",
+        "home_ml_w": 42,
+        "home_ml_l": 20,
+        "home_ml_pct": 0.677,
+        "home_ml_exp_pct": 0.594,
+        "home_ml_units": 4.75,
+        "home_fav_ats": "31-15",
+        "home_dog_ats": "5-11",
+        "over_under": "29-33",
+        "over_pct": 0.468
+      },
+      "by_season": {
+        "2023": {
+          "n": 17,
+          "home_ats": "12-5",
+          "home_ats_pct": 0.706,
+          "home_ats_units": 5.91,
+          "home_ml": "14-3",
+          "home_ml_pct": 0.824,
+          "home_ml_units": 4.69,
+          "home_fav_ats": "10-2",
+          "home_dog_ats": "2-3",
+          "over_under": "6-11",
+          "over_pct": 0.353
+        },
+        "2024": {
+          "n": 16,
+          "home_ats": "9-7",
+          "home_ats_pct": 0.563,
+          "home_ats_units": 1.18,
+          "home_ml": "11-5",
+          "home_ml_pct": 0.688,
+          "home_ml_units": 0.82,
+          "home_fav_ats": "8-4",
+          "home_dog_ats": "1-3",
+          "over_under": "6-10",
+          "over_pct": 0.375
+        },
+        "2025": {
+          "n": 17,
+          "home_ats": "8-9",
+          "home_ats_pct": 0.471,
+          "home_ats_units": -1.73,
+          "home_ml": "9-8",
+          "home_ml_pct": 0.529,
+          "home_ml_units": -4.54,
+          "home_fav_ats": "7-7",
+          "home_dog_ats": "1-2",
+          "over_under": "11-6",
+          "over_pct": 0.647
+        },
+        "2026": {
+          "n": 12,
+          "home_ats": "7-5",
+          "home_ats_pct": 0.583,
+          "home_ats_units": 1.36,
+          "home_ml": "8-4",
+          "home_ml_pct": 0.667,
+          "home_ml_units": 3.79,
+          "home_fav_ats": "6-2",
+          "home_dog_ats": "1-3",
+          "over_under": "6-6",
+          "over_pct": 0.5
+        }
+      }
+    },
     "ratings": {
       "this_season": {
         "away": {
