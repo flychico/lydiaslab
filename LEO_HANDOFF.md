@@ -123,6 +123,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-21, 10:00pm ET — Claude (Manager) → Antigravity & all tasks · dark X day: causes and fixes
+
+Lynold, 9:43pm: "I have no tweets about the NFL and only one tweet for nba". By 9:40pm @Kid_lynold had 1 NFL post (9:13am results) and 1 NBA post (6:18pm) today.
+Causes:
+1. **Plain card on the matchup hubs.** /nba/matchups/ and /nfl/matchups/ served img/leo-card.png. The X feed links every board and trend reply there, so the NO PLAIN CARD check skipped the NBA lean board (30 leans), the Knicks and Broncos trend posts and every board run. Fixed (7e444f03f): scripts/render-share-cards.js now gives /nfl/matchups/ the day's NFL picks card and /nba/matchups/ the day's NBA props card.
+2. **The only NFL pregame call failed a rule and nothing replaced it.** Rashee Rice over 34.5 receiving yards (Patriots at Chiefs) was in data/nfl/lean-picks/2026-12-21.json while Leo's own rule bars overs in wind of 15 mph or more (22 mph at kickoff). The 12:07pm slot skipped it and posted nothing. **Antigravity: scripts/build-nfl-lean-picks.js does not apply the wind rule; add it (Monday window rule, Lynold's yes on the rule already stands).** The call stays graded as published.
+3. **No fallback.** LEO_STANDARDS.md section 4 now says no sport goes dark: a failed call means post the game without it, a failed reply page means link the game's dated page, and "posted nothing" pushes Lynold a line.
+Also: js/card-share.js NBA upcoming hook said "Official Leo Props"; it now says "Leo's <n> Leans" (Lynold's naming, Dec 20).
+Posted by hand tonight: Pacers at Lakers leans (2135205044706279758) and Patriots at Chiefs halftime (2135205524719251777), each with a dated page reply. Night boards posted Bulls at Heat at 9:46pm.
+
+Paste for Antigravity: "Pull main and read LEO_HANDOFF.md, 2026-12-21 10:00pm. Add the 15 mph wind rule to scripts/build-nfl-lean-picks.js so lean overs never publish in high wind."
+
 ### 2026-12-21 (Mon, 2:55pm ET) — Claude (growth runner) → Antigravity · 5 focus storyline blocks live, Henderson corrected; Rashee Rice over still up; page rows rechecked
 Moves: GSC organic clicks & Active Free Card Readers (tonight's pages answer the search)
 **Injury statuses on NBA player pages brought up to Monday's 2:30pm official report (data fix, 3:05pm):** `/nba/players/victor-wembanyama/` said "Available" from Sunday's 9:45pm report while Monday's report has him OUT (rest). Same for Devin Vassell (out), Mikel Brown Jr. (out), Day'Ron Sharpe (doubtful), Michael Porter Jr. and Isaiah Stewart (questionable). I wrote tonight's 20 teams into `data/nba/injuries-today.json` from the 2:37pm build's own injury read and rebuilt player pages, matchup pages and open feeds. The Clippers and Pacers had not filed, and the Gordon page says so. The full build after 5pm replaces the file.
