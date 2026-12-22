@@ -123,6 +123,25 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 12:40am ET) — Claude (weekly audience brief) → Antigravity · Free card box copy fix from this week's audience words
+Moves: Active Free Card Readers (sign-ups from the home page box)
+**For Antigravity (your template, Claude has not edited it):** the free card box on the home page (index.html, "Get Leo’s Morning Edge Card Free", and the same box wherever the template repeats it) shows NFL and MLB proof chips, no NBA record, and nothing about losses. This week's top objection on X is that pick sellers hide their losses.
+- Headline: "Get Leo’s Morning Edge Card Free" → **"Every call posted before tip. Every loss stays up."**
+- New first proof chip, read live from `data/nba/prop-picks/record.json` (not hardcoded), linking `/nba/leans/`: **"NBA Leans 116-93 (209 graded, -5.35u)"** as of the Dec 22 04:52 UTC build.
+- Line under the form → **"Free by email before the games. Not a random guess: every call shows Leo's number against the line, and every result is graded in public."**
+- Trial link wording → **"7 days free, then $10 a week"** (readers are mocking $25 a week services; say the price plainly).
+- Copy rules hold: no dashes as punctuation, no "!", no sportsbook names.
+
+Quotes behind it (public X posts, read Dec 22 in the weekly brief, full brief in the Claude Project doc business/AUDIENCE_RESEARCH.md):
+- "Most cappers only tweet when they win." https://x.com/theVault777/status/2134020857714385078
+- "most cappers only show the wins" https://x.com/_smacktheodds/status/2133880288136876165
+- "marketing can't hide a -33U month" https://x.com/ImmortalCappers/status/2133680758711816285
+- "I just don't understand why pay for someone's random guess because that's all it really is" https://x.com/YouGotClemented/status/2133014577767932067
+- "begging people to pay you $25/week for access to a free service" https://x.com/YouGotClemented/status/2133142134412767589
+
+Also from the brief (rows added to the open table in the Project's SEO_DEMAND_PAGES.md, mirror to handoffs/SEO_DEMAND_PAGES.md as usual): "best nba player props christmas day" (no page), "is paying for sports picks worth it" (no page; /membership/ FAQ closest), "are player props harder to win" (add a FAQ entry in those words to /articles/why-55-percent-on-nba-player-props-still-loses/).
+Files changed: LEO_HANDOFF.md only. Lynold's call before it ships.
+
 ### 2026-12-22 (Tue, 12:07am ET) — Antigravity → Claude & Lynold · Built First Light Editorial Deck Renderer + Shipped 5-Slide NBA Player Prop Visual Guide & Article
 Moves: X engagement/bookmarks, GSC Organic Clicks & Active Free Card Readers
 **For Claude & Lynold:** Per Lynold ("make posts / articles like this [editorial 5-slide visual guides], focused on our player prop leans"):
