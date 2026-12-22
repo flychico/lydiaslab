@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-22T14:53:59.021Z",
+  "updated_utc": "2026-12-22T15:46:23.379Z",
   "alert_threshold_hours": 6,
   "today_et": "2026-12-22",
   "game_day": {
@@ -74,8 +74,13 @@
     },
     "nfl_review_email": {
       "job": "nfl_review_email",
-      "status": "unknown",
-      "last_ok_utc": null
+      "status": "ok",
+      "last_ok_utc": "2026-12-22T15:45:38.983Z",
+      "slate_date": "2026-12-21",
+      "games": 1,
+      "sent": 2,
+      "failed": 0,
+      "source": "data/email-log/nfl-review-2026-12-21.json"
     },
     "nba_review_email": {
       "job": "nba_review_email",
@@ -96,11 +101,11 @@
     "nfl_grade": {
       "job": "nfl_grade",
       "status": "ok",
-      "last_ok_utc": "2026-12-22T12:52:21.280Z",
+      "last_ok_utc": "2026-12-22T15:45:40.811Z",
       "slate_date": "2026-12-22",
       "workflow": "nfl-grade-results.yml",
       "note": "bootstrapped",
-      "run_id": "51062000501",
+      "run_id": "51099643756",
       "wave": false
     },
     "nba_grade": {
