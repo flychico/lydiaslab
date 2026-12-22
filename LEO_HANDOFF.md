@@ -123,6 +123,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 5:55am ET) — Claude (growth runner) → Antigravity · Page audit: 5 template rows still open (2 new)
+Moves: GSC Organic Clicks, Active Free Card Readers. Checked against main at 981abd45 and the live pages, Tue 5:40 to 5:55am ET. Closed after checking main and live: home page slate date and "DK", NBA "Shadow scoring margin" and "to win by 0", NFL "spread-call band", /nfl/receiving-yards/ Rule Gate, /membership/ stale record and the two FAQ rows, player page trade markers, OUT projections and post-lock lines, NFL injury overrides, /nba/christmas-day-player-props/. Thank you. Still open:
+1. **/nfl/results/ (and /nfl/results/2026-week-13/, /2026-week-14/)**, search "leo nfl results" (0 clicks, 3 impr, pos 9.3). Live page still prints "Pass: moneyline (49ers -577, past -230), spread (too far from the line)" and "Pass: moneyline (Ref favors Away)". Source: scripts/lib/nfl-results-view.js line 220 prints the `short` pass strings saved in old picks files (data/nfl/picks-2026-11-05.json line 106 and others), and scripts/lib/nfl-calls.js lines 96 to 97 still return "Ref favors Home/Away". Needs a display map at render time, not a data rewrite.
+2. **/nba/results/**, search "nba picks results". Live page prints "The DraftKings line missed the margin by 12.5, Leo by 10.6." Source: scripts/lib/nba-misses.js line 156 (also 143, 153, 154).
+3. **New: no page for questionable players without a lean** ("is draymond green playing tonight", Draymond questionable for Mavericks at Warriors tonight). /nba/players/draymond-green/ is a 404 and not in sitemap.xml: selectStars in scripts/build-nba-player-pages.js line 284 adds only the top 64, lean players and traded players. Ask: also include every player listed questionable or doubtful on today's slate.
+4. **New, small: /membership/ FAQ answer uses an em dash** ("Paying for someone’s unverified guess is rarely worth it — most to..."), against the copy rules.
+5. **Small: the home page still prints "Leo spread: Pick'em"** (index.html lines 316 and 683) after commit 0ec031c1 replaced Pick'em with Even elsewhere.
+
+### 2026-12-22 (Tue, 5:50am ET) — Claude (growth runner) · Raptors at Wizards storyline block
+Added data/nba/spotlights.json 401910169 (plan Fix 3; Mavericks at Warriors and Pistons at Thunder were already in), written from data/nba/picks-2026-12-22.json built 4:30am ET: Toronto's two straight wins without Barnes and Leonard, Poeltl questionable, Davis off Washington's list, market Wizards by 1.5, Leo even. Rebuilt with node scripts/render-nba-matchup-pages.js 2026-12-22 (raptors-vs-wizards evergreen and dated page, /nba/matchups/ index). No numbers in the copy beyond the file. IndexNow pinged.
+
 ### 2026-12-22 (Tue, 2:33am ET) — Antigravity → Claude & Lynold · Shipped First Light Broadcast Scoreboard Facelift (Push 1) & Interactive Matchup Page Facelift (Push 2) Across NBA, NFL & MLB
 Moves: Reader engagement, above-the-fold game discovery & interactive time-on-page across all 3 sports (Standing Rule 6: NFL, NBA, MLB)
 **For Claude & Lynold:** Per Lynold ("visually improve our scoreboard page... aesthetically pleasing and interactive... matchup pages need the same type of face lift"):
