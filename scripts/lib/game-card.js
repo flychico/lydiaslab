@@ -125,11 +125,11 @@
     return (x > 0 ? "+" : "") + Math.round(x);
   }
 
-  // Convert home margin (>0 = home favored) into "Bills -4.4" or "Pick'em"
+  // Convert home margin (>0 = home favored) into "Bills -4.4" or "Even"
   function fmtFavFromHomeMargin(homeMargin, homeName, awayName) {
     if (homeMargin == null || !Number.isFinite(homeMargin)) return null;
     const r = round1(homeMargin);
-    if (Math.abs(r) < 0.05) return "Pick'em";
+    if (Math.abs(r) < 0.05) return "Even";
     if (r > 0) return homeName + " -" + r;
     return awayName + " -" + Math.abs(r);
   }
@@ -137,7 +137,7 @@
   // Convert market home spread (sportsbook convention: negative = home favored, e.g. -3.5)
   function fmtMarketSpread(homeSpread, homeName, awayName) {
     if (homeSpread == null || !Number.isFinite(homeSpread)) return null;
-    if (Math.abs(homeSpread) < 0.05) return "Pick'em";
+    if (Math.abs(homeSpread) < 0.05) return "Even";
     const abs = Math.abs(homeSpread);
     const txt = Math.abs(abs % 1) < 1e-6 ? String(Math.round(abs)) : String(round1(abs));
     return homeSpread < 0 ? homeName + " -" + txt : awayName + " -" + txt;

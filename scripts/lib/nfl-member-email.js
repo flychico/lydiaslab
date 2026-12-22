@@ -53,7 +53,7 @@ const by = (m, x) => x == null ? "n/a" : x === 0 ? "an even game" : `${nick(x > 
 // read as nicknames in sentences.
 const nickify = (m, t) => String(t == null ? "" : t).replace(new RegExp(`\\b(${m.away}|${m.home})\\b`, "g"), a => nick(a));
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
-const lineTxt = (m, l) => l == null ? "n/a" : +l === 0 ? "pick'em" : `${nick(+l > 0 ? m.home : m.away)} -${Math.abs(+l)}`;
+const lineTxt = (m, l) => l == null ? "n/a" : +l === 0 ? "even" : `${nick(+l > 0 ? m.home : m.away)} -${Math.abs(+l)}`;
 
 // Small building blocks in the email look.
 const h4 = t => `<div style="${F};font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${T.text};margin:0 0 6px">${t}</div>`;

@@ -41,8 +41,8 @@ const longD = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { week
 const final = g => g.as != null && g.hs != null;
 const TYPE = { WC: "Wild Card", DIV: "Divisional round", CON: "Conference title game", SB: "Super Bowl" };
 // Home-stated spread: positive = home favoured by that much.
-const fav = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : Math.abs(+s) < 0.5 ? "Pick'em" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} by ${Math.abs(+s)}`;
-const favMk = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : +s === 0 ? "Pick'em" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} -${Math.abs(+s)}`;
+const fav = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : Math.abs(+s) < 0.5 ? "Even" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} by ${Math.abs(+s)}`;
+const favMk = (m, s) => s == null || s === "" || !Number.isFinite(+s) ? null : +s === 0 ? "Even" : `${TEAMS.nick(+s > 0 ? m.home : m.away)} -${Math.abs(+s)}`;
 
 function meetings(m) {
   const pair = g => (fr(g.home) === m.home && fr(g.away) === m.away) || (fr(g.home) === m.away && fr(g.away) === m.home);

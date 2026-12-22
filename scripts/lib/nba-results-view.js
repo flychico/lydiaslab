@@ -39,7 +39,7 @@ function make(nick) {
   }
   function dkRead(g) {
     if (g.mkt_spread == null) return "No market line saved";
-    if (g.mkt_spread === 0) return "Market pick'em";
+    if (g.mkt_spread === 0) return "Market even";
     return "Line " + N(g.mkt_spread < 0 ? g.home : g.away) + " -" + Math.abs(g.mkt_spread);
   }
 

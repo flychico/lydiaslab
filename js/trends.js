@@ -50,7 +50,7 @@
     { k: "team", label: "Team", type: "team" },
     { k: "opp", label: "Opponent", type: "team" },
     { k: "venue", label: "Where", type: "sel", opts: IS_NBA ? [["", "Home or road"], ["home", "Home"], ["road", "Road"]] : [["", "Home or road"], ["home", "Home"], ["road", "Road"], ["neutral", "Neutral site"]] },
-    { k: "role", label: "Role", type: "sel", opts: [["", "Favorite or underdog"], ["fav", "Favorite"], ["dog", "Underdog"], ["pk", "Pick em"]] },
+    { k: "role", label: "Role", type: "sel", opts: [["", "Favorite or underdog"], ["fav", "Favorite"], ["dog", "Underdog"], ["pk", "Even"]] },
     { k: "smin", label: "Team spread from", type: "num", step: 0.5, hint: "-7 = favored by 7" },
     { k: "smax", label: "Team spread to", type: "num", step: 0.5 },
     { k: "tmin", label: "Total from", type: "num", step: 0.5 },
@@ -212,7 +212,7 @@
   function describe() {
     const f = state.f, bits = [];
     const vAdj = f.venue === "home" ? "home" : f.venue === "road" ? "road" : f.venue === "neutral" ? "neutral site" : "";
-    const rNoun = f.role === "fav" ? "favorites" : f.role === "dog" ? "underdogs" : f.role === "pk" ? "teams in pick em games" : "";
+    const rNoun = f.role === "fav" ? "favorites" : f.role === "dog" ? "underdogs" : f.role === "pk" ? "teams in even-line games" : "";
     let who;
     if (f.team) who = nick(f.team) + ((vAdj || rNoun) ? " as " + [vAdj, rNoun || "team"].filter(Boolean).join(" ") : "");
     else if (vAdj || rNoun) { const t = [vAdj, rNoun || "teams"].filter(Boolean).join(" "); who = t.charAt(0).toUpperCase() + t.slice(1); }
@@ -248,7 +248,7 @@
     if (f.venue === "neutral") out.push("The game is at a neutral site.");
     if (f.role === "fav") out.push("The team is favored to win.");
     if (f.role === "dog") out.push("The team is the underdog.");
-    if (f.role === "pk") out.push("The game is a pick em.");
+    if (f.role === "pk") out.push("The game is even.");
     if (f.smin !== undefined && f.smin !== "") out.push(`The team spread is >= ${f.smin}.`);
     if (f.smax !== undefined && f.smax !== "") out.push(`The team spread is <= ${f.smax}.`);
     if (f.tmin !== undefined && f.tmin !== "") out.push(`The closing total is >= ${f.tmin}.`);

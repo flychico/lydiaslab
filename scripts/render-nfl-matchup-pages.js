@@ -348,7 +348,7 @@ function ratingsSection(m){
   const sg1=x=>x==null?"—":(x>0?"+":"")+Number(x).toFixed(1);
   const epaF=x=>x==null?"—":(x>0?"+":"")+Number(x).toFixed(3);
   const poss=s=>/s$/i.test(String(s||""))?`${s}'`:`${s}'s`;
-  const spreadLabel=m.spread_line!=null&&m.spread_line!==""?(+m.spread_line===0?"Pick'em":`${TEAMS.nick(+m.spread_line>0?m.home:m.away)} -${Math.abs(+m.spread_line)}`):null;
+  const spreadLabel=m.spread_line!=null&&m.spread_line!==""?(+m.spread_line===0?"Even":`${TEAMS.nick(+m.spread_line>0?m.home:m.away)} -${Math.abs(+m.spread_line)}`):null;
 
   // ---------- 1. RATINGS DECISION CARD ----------
   const ovDiff=(H.overall!=null&&A.overall!=null)?(H.overall-A.overall):0;
@@ -734,8 +734,8 @@ const pct=x=>x==null?"\u2014":Math.round(x*100)+"%";
 const r1=x=>x==null?"\u2014":Math.round(x*10)/10;
 // spread is stated from the HOME side (positive = home favoured). Say it the
 // way a person reads it: "BAL by 9.2", "BAL -8.5".
-const fav=(m,x)=>x==null?"\u2014":(x===0?"Pick'em":(x>0?m.home:m.away)+" by "+Math.abs(Math.round(x*10)/10));
-const lineTxt=(m,x)=>x==null?"\u2014":(x===0?"Pick'em":(x>0?m.home:m.away)+" \u2212"+Math.abs(x));
+const fav=(m,x)=>x==null?"\u2014":(x===0?"Even":(x>0?m.home:m.away)+" by "+Math.abs(Math.round(x*10)/10));
+const lineTxt=(m,x)=>x==null?"\u2014":(x===0?"Even":(x>0?m.home:m.away)+" \u2212"+Math.abs(x));
 const verdict=r=>r==="W"?'<span class="vd w">RIGHT</span>':r==="L"?'<span class="vd l">WRONG</span>':r==="P"?'<span class="vd p">PUSH</span>':"";
 
 /*
@@ -837,7 +837,7 @@ const noLean='<span class="vd p">NO LEAN</span>';
 // A side's own number against a home-stated spread line.
 function sideLine(m, side, line){
   if(line==null) return "—";
-  if(line===0) return esc(side)+" pick'em";
+  if(line===0) return esc(side)+" even";
   const homeFav=line>0, x=Math.abs(line);
   if(side===m.home) return esc(m.home)+(homeFav?" −":" +")+x;
   return esc(m.away)+(homeFav?" +":" −")+x;
@@ -1719,7 +1719,7 @@ function hypeHero(m,SP,canonicalPath){
   const ra=recordBefore(m.away,m.date,season), rh=recordBefore(m.home,m.date,season);
   const pa=g&&g.prob!=null?(g.pick===m.away?g.prob:1-g.prob):null;
   const pctH=x=>x==null?"":(Math.abs(x*100-Math.round(x*100))>0.05&&Math.abs(x-0.6)<0.006?`${(x*100).toFixed(1)}%`:pctSafe(x));
-  const lineTxt=m.spread_line==null?"":(+m.spread_line===0?"a pick'em":(+m.spread_line>0?`${Hm} by ${Math.abs(+m.spread_line)}`:`${A} by ${Math.abs(+m.spread_line)}`));
+  const lineTxt=m.spread_line==null?"":(+m.spread_line===0?"even":(+m.spread_line>0?`${Hm} by ${Math.abs(+m.spread_line)}`:`${A} by ${Math.abs(+m.spread_line)}`));
   const mg=g&&g.exp_margin!=null?+g.exp_margin:null;
   const leoTxt=g?`${TEAMS.nick(g.pick)} ${pctSafe(g.prob)} to win${mg!=null?`, by ${Math.abs(mg).toFixed(1)}`:""}`:"";
   const C=g&&g.calls||{};

@@ -549,7 +549,7 @@ function nbaReasons(g, fav, P) {
   if (key !== "missing_players") { const inj = injury(g.home) || injury(g.away); if (inj && out.length < 3) out.push(cap(inj)); }
   const ms = g.market && g.market.home_spread, LSv = WHY.leoLine(g), leoHomeLine = LSv == null ? -L.home_margin : LSv;
   const lm = r1(Math.abs(leoHomeLine)), LT = nm(leoHomeLine <= 0 ? g.home : g.away);
-  const leoProjPhrase = Number(lm) === 0 ? "Leo projects this matchup as a pick'em" : `Leo expects the ${LT} to win by ${lm}`;
+  const leoProjPhrase = Number(lm) === 0 ? "Leo projects this matchup as even" : `Leo expects the ${LT} to win by ${lm}`;
   if (ms == null || ms === "") {
     out.push(`${leoProjPhrase}. Market lines have not posted yet.`);
   } else {
@@ -675,7 +675,7 @@ function focusMlVsSpreadSection(g, b) {
           <div class="km-subt">Spread Margin Check</div>
           <div class="km-stats km-s2">
             <div><small>Leo Margin</small><b>${esc(ms.leoSpreadNick)} by ${esc(ms.leoMarginFav)}</b></div>
-            <div><small>Market Spread</small><b>${ms.hasMarket && ms.mktSpreadHome != null ? (ms.mktSpreadHome === 0 ? "Pick em" : `${esc(ms.mktSpreadHome < 0 ? ms.homeNick : ms.awayNick)} by ${Math.abs(ms.mktSpreadHome)}`) : "Not posted"}</b></div>
+            <div><small>Market Spread</small><b>${ms.hasMarket && ms.mktSpreadHome != null ? (ms.mktSpreadHome === 0 ? "Even" : `${esc(ms.mktSpreadHome < 0 ? ms.homeNick : ms.awayNick)} by ${Math.abs(ms.mktSpreadHome)}`) : "Not posted"}</b></div>
           </div>
           <div class="km-foot">${ms.spreadLeanLine ? `Spread gap: ${ms.spreadGapPts} points leaning ${esc(ms.spreadLeanLine)}.` : "Spread gap updates automatically once opening spreads post."}</div>
         </div>

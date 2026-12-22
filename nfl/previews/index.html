@@ -131,7 +131,7 @@ function fmtAm(v){const n=Number(v);return !Number.isFinite(n)?"\u2014":(n>0?"+"
 
 const pct=p=>p==null?"—":Math.round(p*100)+"%";
 const sg=v=>v==null?"—":v===0?"PK":(v>0?"+":"")+v;
-const by=(m,h,a)=>m==null?"—":Math.abs(m)<0.05?"pick'em":(m>0?h:a)+" by "+Math.abs(Math.round(m*2)/2);
+const by=(m,h,a)=>m==null?"—":Math.abs(m)<0.05?"even":(m>0?h:a)+" by "+Math.abs(Math.round(m*2)/2);
 (async function(){
   const el=document.getElementById("picks"), st=document.getElementById("status"), kp=document.getElementById("kpis");
   const p=await loadUpcoming();

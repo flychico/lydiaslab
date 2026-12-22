@@ -36,7 +36,7 @@ const pageUrl = (g, date) => SITE + (g.url || URLS.gamePath({ ...g, date: g.date
 const NW = require("./nba-why");
 const SW = require("./nba-swing");   // "Depends on <player>" line (HO-0097)
 const PKS = require("./nba-picks");   // Leo Pick rule and words (DEC-20261102-30)   // leoLine / gapShown / compare: the same rounding and wording as the site
-const byTxt = (m, home, away) => m == null ? null : Math.abs(m) < 0.25 ? "a pick'em" : `${m > 0 ? home : away} by ${Math.abs(Math.round(m * 2) / 2)}`;
+const byTxt = (m, home, away) => m == null ? null : Math.abs(m) < 0.25 ? "even" : `${m > 0 ? home : away} by ${Math.abs(Math.round(m * 2) / 2)}`;
 
 function teamRow(g, side) {
   const p = side === "home" ? g.leo.p_home : g.leo.p_away, lean = g.leo.lean && g.leo.lean.side === side;

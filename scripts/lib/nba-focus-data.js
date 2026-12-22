@@ -393,10 +393,10 @@ function getMlVsSpread(g) {
       spreadLeanSide = leanHome ? NH : NA;
       const sideLine = leanHome ? mktSpreadHome : -mktSpreadHome;
       spreadLeanLine = sideLine === 0 ? `${spreadLeanSide} PK` : `${spreadLeanSide} ${sideLine > 0 ? "+" : ""}${sideLine}`;
-      const mktFavNick = mktSpreadHome < 0 ? NH : mktSpreadHome > 0 ? NA : "Pick em";
+      const mktFavNick = mktSpreadHome < 0 ? NH : mktSpreadHome > 0 ? NA : "Even";
       const mktAbs = Math.abs(mktSpreadHome);
       plainSpreadLine = mktSpreadHome === 0
-        ? `Leo has the ${leoSpreadNick} by ${leoMarginFav.toFixed(1)}; the line is a pick em.`
+        ? `Leo has the ${leoSpreadNick} by ${leoMarginFav.toFixed(1)}; the line is even.`
         : `Leo has the ${leoSpreadNick} by ${leoMarginFav.toFixed(1)}; the line says ${mktFavNick} by ${mktAbs}.`;
     }
     if (mlEdgePts != null && spreadGapPts != null) {

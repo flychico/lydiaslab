@@ -45,7 +45,7 @@ const LABEL = { injury_input: "Injury input", market_knew: "Market knew", overti
 const ORDER = ["injury_input", "market_knew", "overtime", "blowout", "variance", "model_error"];
 const num = v => v === "" || v == null || !Number.isFinite(+v) ? null : +v;
 const r1 = v => Math.round(v * 10) / 10;
-const sg = v => v === 0 ? "pick'em" : (v > 0 ? "+" : "") + v;
+const sg = v => v === 0 ? "even" : (v > 0 ? "+" : "") + v;
 
 /** Did the game go to overtime? A regulation game has 240 team minutes; overtime adds 25 each. */
 function wentToOvertime(box) {

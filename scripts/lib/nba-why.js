@@ -32,7 +32,7 @@ const half = x => Math.round(Math.abs(x) * 2) / 2;
 function by(g, homeMargin) {
   if (homeMargin == null || !Number.isFinite(+homeMargin)) return null;
   const m = +homeMargin;
-  if (half(m) === 0) return "a pick'em";
+  if (half(m) === 0) return "even";
   return `${m > 0 ? g.home : g.away} by ${half(m)}`;
 }
 
@@ -80,7 +80,7 @@ function compare(g, leanPts = 4) {
   const L = g.leo || {}, mk = g.market || {};
   const v = leoLine(g);
   if (v == null) return "";
-  const leoTxt = v === 0 ? "a pick'em" : `${v < 0 ? g.home : g.away} by ${Math.abs(v)}`;
+  const leoTxt = v === 0 ? "even" : `${v < 0 ? g.home : g.away} by ${Math.abs(v)}`;
   if (mk.home_spread == null) return `Leo has ${leoTxt}. No market line yet.`;
   const m = mk.home_spread, gap = Math.abs(v - m);
   const leoWin = v < 0 ? g.home : v > 0 ? g.away : null, mkWin = m < 0 ? g.home : m > 0 ? g.away : null;
@@ -89,9 +89,9 @@ function compare(g, leanPts = 4) {
   const side = null;   // leans ended (DEC-20261111-31); old cards' leo.lean is ignored
   let head;
   if (leoWin && leoWin === mkWin) head = `Both have ${leoWin} winning: Leo by ${Math.abs(v)}, the line by ${Math.abs(m)}.`;
-  else if (!leoWin && !mkWin) head = `Leo and the line both call it a pick'em.`;
+  else if (!leoWin && !mkWin) head = `Leo and the line both call it even.`;
   else if (!leoWin) head = `Leo calls it even; the line has ${mkWin} by ${Math.abs(m)}.`;
-  else if (!mkWin) head = `Leo has ${leoWin} by ${Math.abs(v)}; the line calls it a pick'em.`;
+  else if (!mkWin) head = `Leo has ${leoWin} by ${Math.abs(v)}; the line calls it even.`;
   else head = `Different winners: Leo has ${leoWin} by ${Math.abs(v)}; the line has ${mkWin} by ${Math.abs(m)}.`;
   return side
     ? `${head} They are ${pts(gap)} apart, so Leo's side of the spread is ${side}. A tracked test, not a bet.`
@@ -159,12 +159,12 @@ function why(g, opts = {}) {
  * A spread written from the favourite's side, so it never reads as a call on
  * the underdog: home spread +4.5 -> "ORL -4.5" (the away team gives 4.5), not
  * "UTAH +4.5" (Lynold, 2026-11-11: the Jazz card read like a lean on the Jazz).
- * Pass a label function to show nicknames. 0 -> "Pick'em". Display only.
+ * Pass a label function to show nicknames. 0 -> "Even". Display only.
  */
 function favLine(g, homeSpread, label) {
   if (homeSpread == null || !Number.isFinite(+homeSpread)) return null;
   const v = +homeSpread, name = label || (c => c);
-  return v === 0 ? "Pick'em" : `${name(v < 0 ? g.home : g.away)} -${Math.abs(v)}`;
+  return v === 0 ? "Even" : `${name(v < 0 ? g.home : g.away)} -${Math.abs(v)}`;
 }
 
 const api = { why, by, leoLine, gapShown, compare, projScore, favLine };

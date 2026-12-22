@@ -9,7 +9,7 @@
 
   function parseSpreadNum(text) {
     if (!text) return null;
-    if (/pick'?em/i.test(text)) return 0;
+    if (/^(even|pk)$/i.test(String(text).trim())) return 0;
     const m = String(text).match(/([+-]?\d+(?:\.\d+)?)/);
     return m ? Number(m[1]) : null;
   }
@@ -30,7 +30,7 @@
       const leoN = parseSpreadNum(leoVal);
       const lineN = parseSpreadNum(lineVal);
       if (leoN != null && lineN != null) {
-        const teamOf = s => String(s || "").replace(/[+-]?\d+(?:\.\d+)?/g, "").replace(/pick'?em/i, "").trim().toLowerCase();
+        const teamOf = s => String(s || "").replace(/[+-]?\d+(?:\.\d+)?/g, "").replace(/\b(even|pk)\b/gi, "").trim().toLowerCase();
         const tLeo = teamOf(leoVal), tLine = teamOf(lineVal);
         const opposite = tLeo && tLine && tLeo !== tLine;
         const diff = opposite ? (Math.abs(leoN) + Math.abs(lineN)) : Math.abs(Math.abs(leoN) - Math.abs(lineN));

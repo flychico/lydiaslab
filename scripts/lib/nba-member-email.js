@@ -436,7 +436,7 @@ function leoRead(g) {
   const f = g.p_home >= .5 ? g.home : g.away, p = Math.max(g.p_home, 1 - g.p_home), by = Math.abs(g.leo_spread);
   return `Leo had ${the(f)} (${pct1(p)})${by ? `, by ${by}` : ", close to even"}`;
 }
-const dkRead = g => g.mkt_spread == null ? "No market line was saved" : g.mkt_spread === 0 ? "The market had a pick'em" : `The market had ${the(g.mkt_spread < 0 ? g.home : g.away)} by ${Math.abs(g.mkt_spread)}`;
+const dkRead = g => g.mkt_spread == null ? "No market line was saved" : g.mkt_spread === 0 ? "The market had even" : `The market had ${the(g.mkt_spread < 0 ? g.home : g.away)} by ${Math.abs(g.mkt_spread)}`;
 // emailed: { team code: price in that night's card email } from data/email-log/nba-card-<date>.json (null when unknown).
 const pickWords = (p, emailed) => {
   const e = emailed ? emailed[p.team] : undefined;
