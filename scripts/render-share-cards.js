@@ -230,8 +230,13 @@ function reuse() {
     const isCurrent = wk => { try { return /<link rel="canonical" href="https:\/\/ndhorizon\.com\/nfl\/week\/">/.test(fs.readFileSync(path.join(ROOT, "nfl/week", wk, "index.html"), "utf8")); } catch (e) { return false; } };
     for (const wk of new Set([wks[wks.length - 1], ...wks.filter(isCurrent)].filter(Boolean))) out.push([`nfl/week/${wk}/index.html`, picks]);
   }
+  if (picks) out.push(["nfl/matchups/index.html", picks]);
   const nbaRes = ogOf("nba/results/index.html");
   if (nbaRes) out.push(["nba/leans/index.html", nbaRes]);
+  // The X feed's board and trend replies link the matchup hubs; they must never carry the plain card
+  // (Manager, 2026-12-21: every board and trend post that day was skipped for the plain card).
+  const nbaPropsCard = ogOf("nba/tools/player-props/index.html");
+  if (nbaPropsCard) out.push(["nba/matchups/index.html", nbaPropsCard]);
   for (const [f, img] of out) if (SC.patchHead(path.join(ROOT, f), img)) console.log(`share cards: /${path.dirname(f)}/ shares ${img.replace(SC.ORIGIN, "")}`);
 }
 

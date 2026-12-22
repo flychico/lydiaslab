@@ -362,11 +362,11 @@
         }
       } else {
         if (mode === "debate") {
-          hook = "\uD83D\uDC40 " + matchupWhen + ": #InLeoWeTrust or #FadeLeo on these " + n + " prop call" + (n === 1 ? "" : "s") + "?";
+          hook = "\uD83D\uDC40 " + matchupWhen + ": #InLeoWeTrust or #FadeLeo on these " + n + " " + (d.sport === "nba" ? "lean" : "prop call") + (n === 1 ? "" : "s") + "?";
           cta = "Drop #InLeoWeTrust or #FadeLeo below \uD83D\uDC47 Full projections in reply";
           ctaShort = "#InLeoWeTrust or #FadeLeo? Card in reply \uD83D\uDC47";
         } else {
-          hook = "\uD83D\uDD25 " + n + " Official Leo Prop" + (n === 1 ? "" : "s") + " set for " + matchupWhen + ":";
+          hook = "\uD83D\uDD25 " + (d.sport === "nba" ? "Leo\u2019s " + n + " Lean" + (n === 1 ? "" : "s") : n + " Official Leo Prop" + (n === 1 ? "" : "s")) + " for " + matchupWhen + ":";
           cta = "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47 Live tracker in reply";
           ctaShort = "#InLeoWeTrust or #FadeLeo? Tracker in reply \uD83D\uDC47";
         }
