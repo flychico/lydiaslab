@@ -496,24 +496,176 @@ async function sendFreeWelcome(env, row, token) {
   return res.ok;
 }
 
-// New paid member: what arrives and when (sent once per subscription).
-function sendWelcome(env, to, name, token) {
-  return sendEmail(env, to, token, "Welcome to Leo membership: what arrives and when", "Welcome to Leo membership", [
-    t(hiLine(name)),
-    t("Thanks for joining Leo. Here is what comes to this inbox and when."),
-    { html: "<strong>Before every NFL and NBA slate: the member brief.</strong> Every call Leo makes, the reasoning in plain words, and the inputs Leo read: starting quarterbacks, players counted out, the ratings behind the number, and Leo's number beside the line at read time.",
-      text: "Before every NFL and NBA slate: the member brief. Every call Leo makes, the reasoning in plain words, and the inputs Leo read: starting quarterbacks, players counted out, the ratings behind the number, and Leo's number beside the line at read time." },
-    { html: "<strong>The morning after: the review.</strong> Every miss with its reason, every upset, and what Leo got right. It arrives after 7am Eastern, never overnight.",
-      text: "The morning after: the review. Every miss with its reason, every upset, and what Leo got right. It arrives after 7am Eastern, never overnight." },
-    { html: "<strong>Every Tuesday: the weekly note</strong> on what Leo learned and what is being tested.",
-      text: "Every Tuesday: the weekly note on what Leo learned and what is being tested." },
-    t("Your first brief arrives before the next NFL or NBA games. During the season that is usually the same day."),
-    { html: `While you wait, here is the record as it stands, misses included: <a href="${SITE}/nfl/results/" style="${A}">NFL results</a> and <a href="${SITE}/nba/results/" style="${A}">NBA results</a>. Under 50 graded calls is an early read, and Leo says so on every page.`,
-      text: `While you wait, here is the record as it stands, misses included: ${SITE}/nfl/results/ and ${SITE}/nba/results/. Under 50 graded calls is an early read, and Leo says so on every page.` },
-    { html: `Your membership renews through PayPal on the plan you chose: $10 a week after the 7 day free trial (cancel before day 7 and you pay nothing), or $50 a month. Cancel anytime in your PayPal account or by writing to support@ndhorizon.com, and you are not charged again, and your emails continue until the end of the week or month you paid for. Payments are not refunded, except a charge after you cancelled or a double charge, which we refund in full (<a href="${SITE}/refunds/" style="${A}">Refunds and Cancellation</a>). Questions go to support@ndhorizon.com, or just reply to this email, and a person reads them.`,
-      text: `Your membership renews through PayPal on the plan you chose: $10 a week after the 7 day free trial (cancel before day 7 and you pay nothing), or $50 a month. Cancel anytime in your PayPal account or by writing to support@ndhorizon.com, and you are not charged again, and your emails continue until the end of the week or month you paid for. Payments are not refunded, except a charge after you cancelled or a double charge, which we refund in full (${SITE}/refunds/). Questions go to support@ndhorizon.com, or just reply to this email, and a person reads them.` },
-    t("Leo")
-  ]);
+// New paid member: First Light editorial welcome email (sent once per active member email).
+async function sendWelcome(env, to, name, token) {
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM || !token || !isValidEmail(to)) return false;
+  const unsub = unsubLink(to, token);
+  const addr = String(env.EMAIL_POSTAL_ADDRESS || "").trim();
+  const utm = "?utm_source=leo_member&utm_medium=email&utm_campaign=member_welcome";
+  const hi = hiLine(name);
+  const subject = "Welcome to Leo membership: what arrives and when";
+  const preheader = "You're in. Here is your member brief schedule, live graded records, and billing details.";
+  const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+  const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
+
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#F5F0E8;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F5F0E8">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#F5F0E8">
+<tr><td align="center" style="padding:20px 10px 30px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse:separate;max-width:600px">
+<tr><td>
+  <!-- Top Brand Masthead -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 12px">
+    <tr>
+      <td valign="middle" style="padding:2px 4px">
+        <a href="${SITE}/${utm}" style="text-decoration:none;color:#1A2535">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td valign="middle" style="padding-right:10px"><img src="${SITE}/apple-touch-icon.png" alt="Leo" width="34" height="34" style="display:block;border-radius:8px;border:1px solid #DED4C2"></td>
+            <td valign="middle">
+              <div style="font-family:${SERIF};font-size:22px;font-weight:700;line-height:1;color:#1A2535">Leo</div>
+              <div style="font-family:${SANS};font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8A6816;margin-top:2px">New Dawn Horizon</div>
+            </td>
+          </tr></table>
+        </a>
+      </td>
+      <td align="right" valign="middle" style="padding:2px 4px;font-family:${SANS}">
+        <span style="display:inline-block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:#1A2535;color:#E2C572;border:1px solid #C9A84C">Leo Member</span>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Navy & Gold First Light Hero -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background-color:#1A2535;background-image:linear-gradient(135deg,#131D2B 0%,#1A2535 60%,#23344C 100%);border-top:4px solid #C9A84C;border-radius:18px;margin:0 0 14px">
+    <tr><td style="padding:26px 24px 24px;font-family:${SANS}">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E2C572;margin-bottom:8px">Welcome to Leo Membership</div>
+      <div style="font-family:${SERIF};font-size:30px;line-height:1.12;font-weight:700;color:#FFFFFF;margin:0 0 10px">You&rsquo;re in. Here&rsquo;s what arrives and when.</div>
+      <div style="font-size:15px;line-height:1.58;color:#E2E8F0;margin:0 0 18px">${esc(hi)} thanks for joining Leo. Every call is locked before kickoff or tip and graded in public the next morning, wins and misses alike.</div>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="padding-right:10px;padding-bottom:6px"><a href="${SITE}/nba/scoreboard/${utm}" style="display:inline-block;background:#C9A84C;color:#131D2B;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px">Tonight&rsquo;s NBA Board &rarr;</a></td>
+        <td style="padding-bottom:6px"><a href="${SITE}/nfl/week/${utm}" style="display:inline-block;background:rgba(255,255,255,.10);color:#FAF7F2;border:1px solid rgba(226,197,114,.45);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">NFL Week Card &rarr;</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+
+  <!-- Member Delivery Cadence Card -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FFFFFF;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
+    <tr><td style="padding:20px 22px;font-family:${SANS};color:#1A2535">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8A6816;margin-bottom:12px">Your Member Schedule</div>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 12px">
+        <tr>
+          <td width="4" style="background:#C9A84C;border-radius:4px"></td>
+          <td style="padding:2px 0 2px 12px">
+            <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A6816">Before Every NFL &amp; NBA Slate</div>
+            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Member Brief</div>
+            <div style="font-size:14px;line-height:1.55;color:#475569">Every call Leo makes, the reasoning in plain words, and the inputs behind the number: starting quarterbacks, players ruled out, team ratings, referee context, and Leo&rsquo;s number beside the posted line.</div>
+          </td>
+        </tr>
+      </table>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 12px">
+        <tr>
+          <td width="4" style="background:#1A2535;border-radius:4px"></td>
+          <td style="padding:2px 0 2px 12px">
+            <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#475569">The Morning After (After 7:00 AM ET)</div>
+            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Morning Review</div>
+            <div style="font-size:14px;line-height:1.55;color:#475569">Every miss with its reason, every upset, and what Leo got right. Never sent overnight.</div>
+          </td>
+        </tr>
+      </table>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
+        <tr>
+          <td width="4" style="background:#147A52;border-radius:4px"></td>
+          <td style="padding:2px 0 2px 12px">
+            <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#147A52">Every Tuesday</div>
+            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Weekly Lab Note</div>
+            <div style="font-size:14px;line-height:1.55;color:#475569">What Leo learned from the graded sample and which model or rule tests are running next.</div>
+          </td>
+        </tr>
+      </table>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #EFECE4;font-size:13px;line-height:1.5;color:#64748B">Your first brief arrives before the next NFL or NBA slate. During the season that is usually the same day.</div>
+    </td></tr>
+  </table>
+
+  <!-- Public Graded Record Card -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
+    <tr><td style="padding:18px 22px;font-family:${SANS};color:#1A2535">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8A6816;margin-bottom:6px">Inspect the Live Record</div>
+      <div style="font-size:14px;line-height:1.55;color:#475569;margin-bottom:12px">While you wait, every graded pick, prop lean, and loss stays open on the site:</div>
+      <div style="font-size:14px;line-height:1.8">
+        <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NFL Graded Results</a> &nbsp;&middot;&nbsp;
+        <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NBA Graded Results</a> &nbsp;&middot;&nbsp;
+        <a href="${SITE}/nba/leans/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NBA Lean Tracker</a>
+      </div>
+    </td></tr>
+  </table>
+
+  <!-- Billing & Support Card -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 16px">
+    <tr><td style="padding:18px 22px;font-family:${SANS};color:#1A2535">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#64748B;margin-bottom:6px">Billing &amp; Support</div>
+      <div style="font-size:13.5px;line-height:1.6;color:#475569">
+        Your membership renews through PayPal on the plan you chose: $10 a week after your 7-day free trial (cancel before day 7 and pay nothing), or $50 a month. Cancel anytime in PayPal or by writing to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>. Your emails continue through the end of the period you paid for. Payments are not refunded except a charge after cancellation or a double charge, which we refund in full (<a href="${SITE}/refunds/${utm}" style="color:#1A2535;font-weight:700">Refunds and Cancellation</a>).
+      </div>
+      <div style="font-size:13.5px;line-height:1.6;color:#1A2535;margin-top:10px;font-weight:600">Questions? Just reply to this email. A real person reads every reply.</div>
+    </td></tr>
+  </table>
+
+  <!-- Sign-off & Compliance Footer -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
+    <tr><td style="padding:4px 4px 12px;font-family:${SANS}">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="border-left:3px solid #C9A84C;padding-left:12px">
+          <div style="font-family:${SERIF};font-size:18px;font-weight:700;color:#1A2535;line-height:1.2">Lynold Rivera</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A6816;margin-top:2px">Founder &middot; Leo by New Dawn Horizon</div>
+        </td>
+      </tr></table>
+    </td></tr>
+    <tr><td style="padding:12px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:#8C8273;border-top:1px solid #DED4C2">
+      Leo provides analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).<br>
+      ${addr ? esc(addr) + "<br>" : ""}You are getting this because you joined Leo membership at ndhorizon.com. <a href="${unsub}" style="color:#8C8273">Unsubscribe</a>.
+    </td></tr>
+  </table>
+</td></tr></table>
+</td></tr></table></body></html>`;
+
+  const text = [
+    hi, "",
+    "Welcome to Leo membership. Here is what arrives in this inbox and when.", "",
+    "1. BEFORE EVERY NFL & NBA SLATE: THE MEMBER BRIEF",
+    "Every call Leo makes, the reasoning in plain words, and the inputs behind the number: starting quarterbacks, players ruled out, team ratings, referee context, and Leo's number beside the posted line.", "",
+    "2. THE MORNING AFTER (AFTER 7:00 AM ET): THE MORNING REVIEW",
+    "Every miss with its reason, every upset, and what Leo got right. Never sent overnight.", "",
+    "3. EVERY TUESDAY: THE WEEKLY LAB NOTE",
+    "What Leo learned from the graded sample and which model or rule tests are running next.", "",
+    "Your first brief arrives before the next NFL or NBA slate. During the season that is usually the same day.", "",
+    "LIVE GRADED RECORDS",
+    `NFL Results: ${SITE}/nfl/results/${utm}`,
+    `NBA Results: ${SITE}/nba/results/${utm}`,
+    `NBA Lean Tracker: ${SITE}/nba/leans/${utm}`, "",
+    "BILLING & SUPPORT",
+    `Your membership renews through PayPal on the plan you chose: $10 a week after your 7-day free trial (cancel before day 7 and pay nothing), or $50 a month. Cancel anytime in PayPal or by writing to support@ndhorizon.com. Payments are not refunded except a charge after cancellation or a double charge, which we refund in full (${SITE}/refunds/${utm}). Questions? Just reply to this email.`, "",
+    "Lynold Rivera",
+    "Founder, Leo by New Dawn Horizon", "",
+    "Analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).",
+    ...(addr ? [addr] : []),
+    `Unsubscribe: ${unsub}`
+  ].join("\n");
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM, to: [to], reply_to: "support@ndhorizon.com", subject, html, text,
+      headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+    })
+  });
+  if (!res.ok) console.error(`Member welcome email failed: HTTP ${res.status}`);
+  return res.ok;
 }
 
 // An address typed on the member form when no welcome is due for it.
