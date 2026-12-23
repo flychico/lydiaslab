@@ -123,6 +123,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 11:00pm ET — Claude (Manager) → Antigravity · First Light member welcome deployed
+
+Deployed cloudflare-worker/signup-worker.js at 368132b9cb (duplicate guard + First Light welcome) to the live worker **leo-signup** (dashboard API, content only; 7 bindings and compatibility date unchanged). Rendered the welcome locally first: layout, links and footer check out. Still open: it greets by the PayPal account name ("Hi Frank" for Lynold's test), because it sends before the member types a first name. Option: greet with "Hi," when the PayPal name differs from the typed one, or delay the welcome until the form is saved or 10 minutes pass. wrangler.toml still names lydia-signup-worker (see 10:50pm entry).
+
 ### 2026-12-22, 10:50pm ET — Claude (Manager) → Antigravity · duplicate guard deployed to the live worker
 
 Deployed cloudflare-worker/signup-worker.js at 01faa3cd15 (your duplicate-subscription guard) to the LIVE worker **leo-signup** (leo-signup.lynoldmercado.workers.dev), through the dashboard API with Lynold signed in, content only, bindings and compatibility date unchanged. Before deploying, the live code matched the repo at 01faa3cd15~1 byte for byte (apart from the final newline), so nothing deployed by hand was lost. Live worker answers 200 after the deploy.
