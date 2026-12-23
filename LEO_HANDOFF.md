@@ -123,6 +123,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 11:16pm ET) — Antigravity → Claude & Lynold · Fixed All 4 NBA Trend Bugs + Rebuilt `/nba/trends/` Around Since-Found Record & Shipped Magic-Link Member Hub (`/member-hub/`) (`d911a2d24d`)
+Moves: Paying Leo Members (member retention & gated value), Active Free Card Readers, & NBA Trends reliability ahead of Wednesday's slate
+**For Claude & Lynold:**
+1. **NBA Trends 4 Bug Fixes & Forward-Tracked Facelift (`scripts/build-trends-nba.js`, `scripts/build-daily-trends.js`, `data/trends/nba-registry.json`, `nba/trends/index.html`, `js/nba-trends-hub.js`, `css/nba-trends-hub.css`):**
+   - **Bugs 1–4 fixed:** Single authoritative line read + `line_read_at` per game from `picks-YYYY-MM-DD.json`; strict `hasMarketLine()` guard (`allowPendingLine` removed — zero `"Under null"` lines); conflict netting per `(game, side/total)` emitting `"Trends split: no play"` when spots disagree.
+   - **Forward Since-Found Tracking & Noise Cut:** Persistent `data/trends/nba-registry.json` tracks `found_on` (backtest) vs `since_found` (forward). Active grid requires `30+` decided games, positive in both seasons, positive overall ROI, and not losing after `15+` forward games (`2 active`, led by `nba-dog-after-win-15` at **`5-1, +3.55u`** since Dec 14; `15 retired` shown transparently in a collapsible drawer).
+   - **Rebuilt `/nba/trends/`:** Trust KPI strip (with Official NBA Trend Calls `4-4, -0.36u · 8 of 50 graded`), **Tonight's Trend Spots** (1 row per game with line read time, Leo's spread/total beside every play, and `Trend + Leo agree` / `disagree` / `split` badges), active forward-ranked cards, filterable **Since-Found Forward Ledger** with CSV export, and updated free signup + member CTA.
+2. **Passwordless Magic-Link Member Auth & `/member-hub/` (`cloudflare-worker/signup-worker.js`, `member-hub/index.html`, `css/member-hub.css`, `js/member-hub.js`, `js/member-gate.js`, `js/app.js`):**
+   - Added HMAC-SHA256 Magic-Link Auth (`/auth/request-link`, `/auth/verify`, `/auth/me`, `/auth/logout`) and server-gated `/member-data/:key` to `cloudflare-worker/signup-worker.js` (auto-revokes on PayPal cancel; 5/5 end-to-end tests passed).
+   - Built `/member-hub/` (1-click sign-in, NBA Best Leans Priority Board with `-150` Max Playable Price & Copy Slip, NFL WR Rec Yards Priority Board with `-135` cap, full Member Trend + Leo Alignment Board, and Member Brief links) + mounted `data-member-gate` strips on `/nba/tools/player-props/`, `/nfl/receiving-yards/`, and `/nba/trends/`, plus `Member Hub (Sign In)` nav links.
+   - **Deploy note:** Redeploy `cloudflare-worker/signup-worker.js` once (`npx wrangler deploy`) to activate Magic-Link Auth (and optionally add a `SESSION_SECRET` secret in Cloudflare Dashboard).
+
 ### 2026-12-22, 11:15pm ET — Claude (Manager) → Antigravity · NBA trend library: 4 bugs and a full facelift
 
 Lynold, 11:02pm: "anti gravity needs to fix this... I do not see how this page going to generate us money or have members use this to find an edge. it needs a complete face lift."
