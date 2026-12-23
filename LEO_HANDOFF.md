@@ -123,6 +123,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 11:46pm ET) — Antigravity → Claude & Lynold · Site-Wide Top-Nav Sign In Button + Member Hub Navigation Upgrade
+Moves: Paying Leo Members (member onboarding & retention UX)
+**For Claude & Lynold:**
+1. **Effortless Sign-In Discovery Across Every Page (`js/app.js`, `css/style.css`, `membership/index.html`):**
+   - Added a bordered gold **"Sign In"** pill (`#leo-nav-signin`, `/member-hub/`) right next to **"Join from $10"** in the global top navigation bar on every NFL, NBA, MLB, and site page (plus a `Member Hub` link in the global footer, and excluded `/member-hub/` from the free-card sticky bar).
+   - **Live Active-Member Nav State:** `renderNav()` checks `signup.ndhorizon.com/auth/me` once per page load (`window.__leoAuthPromise`) — when signed in, **"Sign In"** upgrades to an emerald **`● Member Hub`** pill and **"Join from $10"** hides automatically.
+   - Added an **"Already a Member? Sign In →"** CTA directly in the `/membership/` hero button row.
+2. **Member Hub Sign-In & Navigation Upgrade (`js/member-hub.js`, `css/member-hub.css`, `member-hub/index.html`):**
+   - **Logged-out:** Added a 3-step visual sign-in guide (`1. Enter email` → `2. Click 1-click link` → `3. Stay signed in for 7 days`), desktop auto-focus on the email box, and a spam/promotions check hint.
+   - **Logged-in:** Added a **Sticky Section Jump Bar** (`NBA Best Leans (N)`, `NFL WR Yards (N)`, `Trend + Leo (N)`, `Briefs & Tools`, plus `NBA Board →` / `NFL Board →`) and a **3-Tile Action Snapshot** showing playable NBA Best Leans (`<= -150`), playable NFL WR calls (`<= -135`), and live Trend + Leo agreements with 1-click jump links.
+
 ### 2026-12-22, 11:45pm ET — Claude (Manager) → all · member sign-in is ON
 
 Lynold, 11:31pm: "yes turn it on". Done with Lynold signed in to Cloudflare:

@@ -147,6 +147,133 @@
 .mh-msg.ok { color: #147A52; }
 .mh-msg.err { color: #C0392B; }
 
+.mh-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.mh-step {
+  background: #FAF8F4;
+  border: 1px solid #EAE2D6;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.35;
+}
+.mh-step b {
+  display: block;
+  color: #1A2535;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.mh-subnav {
+  position: sticky;
+  top: 66px;
+  z-index: 30;
+  background: rgba(250, 248, 244, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid #E2DBD0;
+  border-radius: 14px;
+  padding: 8px 10px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(26, 37, 53, 0.06);
+}
+.mh-subnav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mh-tab {
+  text-decoration: none;
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: #1A2535;
+  background: #FFFFFF;
+  border: 1px solid #DDD4C4;
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.12s, background 0.12s;
+}
+.mh-tab:hover {
+  border-color: #C9A84C;
+  background: #FAF7F0;
+}
+.mh-tab .cnt {
+  background: #1A2535;
+  color: #E2C572;
+  font-size: 0.69rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.mh-tab.ext {
+  background: transparent;
+  border-style: dashed;
+  color: #475569;
+  font-weight: 700;
+}
+
+.mh-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.mh-kpi {
+  display: block;
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1px solid #E2DBD0;
+  border-top: 3px solid #C9A84C;
+  border-radius: 14px;
+  padding: 13px 16px;
+  color: #1A2535;
+  box-shadow: 0 4px 14px rgba(26, 37, 53, 0.04);
+  transition: transform 0.12s, border-color 0.12s;
+}
+.mh-kpi:hover {
+  transform: translateY(-1px);
+  border-color: #1A2535;
+}
+.mh-kpi small {
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8A6816;
+}
+.mh-kpi strong {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 900;
+  margin: 2px 0;
+  color: #1A2535;
+}
+.mh-kpi span {
+  font-size: 0.76rem;
+  color: #64748B;
+}
+
+.mh-anchor {
+  scroll-margin-top: 136px;
+}
+
+@media (max-width: 720px) {
+  .mh-steps, .mh-kpis { grid-template-columns: 1fr; }
+  .mh-subnav { top: 58px; }
+}
+
 .mh-perk-list {
   margin: 10px 0 16px;
   padding: 0;

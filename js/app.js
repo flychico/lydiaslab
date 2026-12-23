@@ -269,11 +269,31 @@ function renderNav(active) {
         }
         return '<a class="navlink' + (isActive(l[0]) ? ' active' : '') + '" href="' + l[0] + '">' + l[1] + '</a>';
       }).join("")
-    + '<a class="navlink navlink-cta' + (current === "/membership/" ? ' active' : '') + '" href="/membership/">Join from $10</a>'
+    + '<a class="navlink navlink-signin' + (current === "/member-hub/" ? ' active' : '') + '" id="leo-nav-signin" href="/member-hub/">Sign In</a>'
+    + '<a class="navlink navlink-cta' + (current === "/membership/" ? ' active' : '') + '" id="leo-nav-join" href="/membership/">Join from $10</a>'
     + '</div>'      // .nav-links
     + '</div>';     // .nav-inner
 
   el.innerHTML = navHtml;
+
+  // Upgrade "Sign In" -> "Member Hub" (and hide "Join from $10") when an active member is signed in.
+  try {
+    if (!window.__leoAuthPromise) {
+      window.__leoAuthPromise = fetch("https://signup.ndhorizon.com/auth/me", { credentials: "include", cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { active: false }; })
+        .catch(function () { return { active: false }; });
+    }
+    window.__leoAuthPromise.then(function (sess) {
+      if (!sess || !sess.active) return;
+      var signInEl = document.getElementById("leo-nav-signin");
+      var joinEl = document.getElementById("leo-nav-join");
+      if (signInEl) {
+        signInEl.textContent = "\u25CF Member Hub";
+        signInEl.classList.add("member-on");
+      }
+      if (joinEl) joinEl.style.display = "none";
+    });
+  } catch (_) {}
 
   // Wire sport selector buttons
   var sportBtns = el.querySelectorAll(".nav-sport");
@@ -671,7 +691,7 @@ function renderFooter() {
     // 1-800-GAMBLER moved to a New Jersey operator in Jan 2026; NCPG's national
     // helpline is now 1-800-MY-RESET (1-800-697-3738).
     + "21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738)."
-    + '<div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/methodology/">Methodology</a> &middot; <a href="/tools/">Calculators</a> &middot; <a href="/data-feed/">Open Data</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
+    + '<div style="margin-top:8px"><a href="/member-hub/">Member Hub</a> &middot; <a href="/about/">About New Dawn Horizon</a> &middot; <a href="/methodology/">Methodology</a> &middot; <a href="/tools/">Calculators</a> &middot; <a href="/data-feed/">Open Data</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div>';
   wireAllSignupForms(el);
   scheduleSignupPopup();
   scheduleSignupBar();
@@ -687,7 +707,7 @@ const SIGNUP_BAR = { KEY_CLOSED: "leo_bar_closed", AWAY_DAYS: 3, WAIT_MS: 4000 }
 function signupBarAllowed() {
   try {
     if (navigator.webdriver) return false;
-    if (/^\/(membership|terms|privacy|refunds|gym|research|x|x-live|desk|member-brief)(\/|$)/.test(location.pathname)) return false;
+    if (/^\/(membership|member-hub|terms|privacy|refunds|gym|research|x|x-live|desk|member-brief)(\/|$)/.test(location.pathname)) return false;
     if (localStorage.getItem(SIGNUP_POPUP.KEY_DONE)) return false;
     const closed = +localStorage.getItem(SIGNUP_BAR.KEY_CLOSED) || 0;
     if (closed && Date.now() - closed < SIGNUP_BAR.AWAY_DAYS * 864e5) return false;

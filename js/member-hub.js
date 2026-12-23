@@ -41,13 +41,18 @@
     const signInCard = MEMBER_AUTH_ENABLED ? `
         <section class="mh-card" aria-label="Member sign in">
           <h2>Member Sign In</h2>
-          <p class="mh-note">Enter the email tied to your active PayPal membership (or the delivery email you registered). We will email you a 1-click sign-in link that works for 7 days. No passwords needed.</p>
+          <p class="mh-note">No password needed. Enter the email tied to your PayPal membership (or the delivery email you registered).</p>
+          <div class="mh-steps" aria-label="How sign in works">
+            <div class="mh-step"><b>1. Enter email</b>Use your PayPal or registered email.</div>
+            <div class="mh-step"><b>2. Click 1-click link</b>Arrives in your inbox in seconds.</div>
+            <div class="mh-step"><b>3. Stay signed in</b>Works across the site for 7 days.</div>
+          </div>
           <form class="mh-form" id="mh-login-form">
-            <input type="email" id="mh-email" required placeholder="member@email.com" aria-label="Member email">
+            <input type="email" id="mh-email" required autocomplete="email" placeholder="member@email.com" aria-label="Member email">
             <button type="submit" class="mh-btn" id="mh-send-btn">Email Sign-In Link &rarr;</button>
           </form>
           <div class="mh-msg" id="mh-msg" role="status"></div>
-          <p style="font-size:.76rem;color:#64748B;margin:14px 0 0">Need help signing in? Write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
+          <p style="font-size:.76rem;color:#64748B;margin:12px 0 0">Don&rsquo;t see it? Check spam or promotions, or write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
         </section>
     ` : `
         <section class="mh-card" aria-label="Member sign in status">
@@ -89,6 +94,7 @@
     const emailEl = document.getElementById("mh-email");
     const btn = document.getElementById("mh-send-btn");
     const msg = document.getElementById("mh-msg");
+    if (emailEl && window.innerWidth >= 768) emailEl.focus();
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
@@ -133,9 +139,12 @@
 
     const nbaCalls = (nbaFeed && nbaFeed.official_calls) || [];
     const bestNba = nbaCalls.filter(c => isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase()));
+    const playableNba = bestNba.filter(c => Number(c.price || -120) >= -150).length;
     const latestNflDay = nflRec && Array.isArray(nflRec.days) && nflRec.days.length ? nflRec.days[0] : null;
     const nflCalls = (latestNflDay && latestNflDay.calls) || [];
+    const playableNfl = nflCalls.filter(c => Number(c.price || -112) >= -135).length;
     const trendSpots = (nbaTrends && nbaTrends.tonight_spots) || [];
+    const trendAgrees = trendSpots.reduce((acc, g) => acc + [g.side, g.total].filter(x => x && !x.split && x.agree === "agree").length, 0);
 
     const nbaRows = bestNba.length ? bestNba.map(c => {
       const price = Number(c.price || -120);
@@ -188,8 +197,39 @@
         </div>
       </header>
 
+      <nav class="mh-subnav" aria-label="Member Hub sections">
+        <div class="mh-subnav-links">
+          <a class="mh-tab" href="#mh-nba">NBA Best Leans <span class="cnt">${bestNba.length}</span></a>
+          <a class="mh-tab" href="#mh-nfl">NFL WR Yards <span class="cnt">${nflCalls.length}</span></a>
+          <a class="mh-tab" href="#mh-trends">Trend + Leo <span class="cnt">${trendSpots.length}</span></a>
+          <a class="mh-tab" href="#mh-briefs">Briefs &amp; Tools</a>
+        </div>
+        <div class="mh-subnav-links">
+          <a class="mh-tab ext" href="/nba/scoreboard/">NBA Board &rarr;</a>
+          <a class="mh-tab ext" href="/nfl/scoreboard/">NFL Board &rarr;</a>
+        </div>
+      </nav>
+
+      <div class="mh-kpis" aria-label="Today's member snapshot">
+        <a class="mh-kpi" href="#mh-nba">
+          <small>NBA Best Leans</small>
+          <strong>${playableNba} Playable</strong>
+          <span>${bestNba.length} total today &middot; max price -150</span>
+        </a>
+        <a class="mh-kpi" href="#mh-nfl">
+          <small>NFL WR Receiving Yards</small>
+          <strong>${playableNfl} Playable</strong>
+          <span>${nflCalls.length} latest calls &middot; max price -135</span>
+        </a>
+        <a class="mh-kpi" href="#mh-trends">
+          <small>Trend + Leo Alignment</small>
+          <strong>${trendAgrees} Agree</strong>
+          <span>${trendSpots.length} active NBA trend games tonight</span>
+        </a>
+      </div>
+
       <div class="mh-dash">
-        <section class="mh-card">
+        <section class="mh-card mh-anchor" id="mh-nba">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <div>
               <h2>Member Priority Card: NBA Best Leans + Max Playable Price</h2>
@@ -206,7 +246,7 @@
         </section>
 
         <div class="mh-grid2">
-          <section class="mh-card">
+          <section class="mh-card mh-anchor" id="mh-nfl">
             <h2>NFL WR1/WR2 Receiving Yards Priority</h2>
             <p class="mh-note">Latest WR receiving yards calls (play up to -135, skips 15+ mph outdoor wind Overs).</p>
             <div class="mh-tbl-wrap">
@@ -217,7 +257,7 @@
             </div>
           </section>
 
-          <section class="mh-card">
+          <section class="mh-card mh-anchor" id="mh-trends">
             <h2>Member Trend + Leo Alignment Board</h2>
             <p class="mh-note">Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread or total.</p>
             <div class="mh-tbl-wrap">
@@ -229,7 +269,7 @@
           </section>
         </div>
 
-        <section class="mh-card">
+        <section class="mh-card mh-anchor" id="mh-briefs">
           <h2>Daily Member Briefs &amp; Visual Edge Tools</h2>
           <p class="mh-note">Direct links to every member brief and interactive edge explorer.</p>
           <div class="mh-brief-links">
