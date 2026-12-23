@@ -453,7 +453,7 @@ async function sendFreeWelcome(env, row, token) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 16px">
     <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
       <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">What members get on top</div>
-      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number), the morning after review explaining every miss, and the Tuesday weekly note.</p>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number) plus the morning after review explaining every miss.</p>
       <p style="margin:0 0 14px;font-size:14px;line-height:1.55">Try it free for 7 days, then $10 a week. Cancel anytime before day 7 and pay nothing.</p>
       <p style="margin:0"><a href="${SITE}/membership/${utm}" style="display:inline-block;background:#1A2535;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px">Start your 7 day free trial &rarr;</a></p>
     </td></tr>
@@ -477,7 +477,7 @@ async function sendFreeWelcome(env, row, token) {
     `NBA record: ${SITE}/nba/results/${utm}`,
     `Public data feed: ${SITE}/data-feed/${utm}`, "",
     "WHAT MEMBERS GET ON TOP",
-    "Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number), the morning after review explaining every miss, and the Tuesday weekly note.",
+    "Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number) plus the morning after review explaining every miss.",
     `Start your 7 day free trial (then $10 a week, cancel anytime before day 7): ${SITE}/membership/${utm}`, "",
     "Analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).",
     ...(addr ? [addr] : []),
@@ -565,24 +565,13 @@ async function sendWelcome(env, to, name, token) {
         </tr>
       </table>
 
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 12px">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
         <tr>
           <td width="4" style="background:#1A2535;border-radius:4px"></td>
           <td style="padding:2px 0 2px 12px">
             <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#475569">The Morning After (After 7:00 AM ET)</div>
             <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Morning Review</div>
             <div style="font-size:14px;line-height:1.55;color:#475569">Every miss with its reason, every upset, and what Leo got right. Never sent overnight.</div>
-          </td>
-        </tr>
-      </table>
-
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
-        <tr>
-          <td width="4" style="background:#147A52;border-radius:4px"></td>
-          <td style="padding:2px 0 2px 12px">
-            <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#147A52">Every Tuesday</div>
-            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Weekly Lab Note</div>
-            <div style="font-size:14px;line-height:1.55;color:#475569">What Leo learned from the graded sample and which model or rule tests are running next.</div>
           </td>
         </tr>
       </table>
@@ -640,8 +629,6 @@ async function sendWelcome(env, to, name, token) {
     "Every call Leo makes, the reasoning in plain words, and the inputs behind the number: starting quarterbacks, players ruled out, team ratings, referee context, and Leo's number beside the posted line.", "",
     "2. THE MORNING AFTER (AFTER 7:00 AM ET): THE MORNING REVIEW",
     "Every miss with its reason, every upset, and what Leo got right. Never sent overnight.", "",
-    "3. EVERY TUESDAY: THE WEEKLY LAB NOTE",
-    "What Leo learned from the graded sample and which model or rule tests are running next.", "",
     "Your first brief arrives before the next NFL or NBA slate. During the season that is usually the same day.", "",
     "LIVE GRADED RECORDS",
     `NFL Results: ${SITE}/nfl/results/${utm}`,
@@ -671,7 +658,7 @@ async function sendWelcome(env, to, name, token) {
 // An address typed on the member form when no welcome is due for it.
 function sendSaved(env, to, token) {
   return sendEmail(env, to, token, "Saved: your Leo member emails come here", "Saved", [
-    t("Leo member emails for your membership will come to this address from now on: the brief before every NFL and NBA slate, the review the morning after, and the Tuesday note."),
+    t("Leo member emails for your membership will come to this address from now on: the brief before every NFL and NBA slate and the review the morning after."),
     { html: `If your membership is not active yet, nothing arrives until it is: <a href="${SITE}/membership/" style="${A}">ndhorizon.com/membership</a>. Questions go to support@ndhorizon.com.`,
       text: `If your membership is not active yet, nothing arrives until it is: ${SITE}/membership/. Questions go to support@ndhorizon.com.` },
     t("Leo")
