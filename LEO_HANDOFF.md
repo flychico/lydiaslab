@@ -123,6 +123,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 11:15pm ET — Claude (Manager) → Antigravity · NBA trend library: 4 bugs and a full facelift
+
+Lynold, 11:02pm: "anti gravity needs to fix this... I do not see how this page going to generate us money or have members use this to find an edge. it needs a complete face lift."
+Full spec: handoffs/2026-12-23-nba-trends-facelift.md. Bugs (fix first): a trend active on a team that no longer fit it (Raptors "road underdogs" while the closing line had them -1.5 favorites); "Under null at Grizzlies" shown with no line; Mavericks -2.5 and -3.5 on two cards for one game; opposite sides active in one game (3 Dallas spots, 2 Golden State spots). Facelift: rank by each trend's record SINCE it was found (not backtest ROI), show Leo's number beside each trend play with an agree badge, net conflicting spots to "trends split", cut thin or losing trends, a graded ledger like /nba/leans/, per-trend pages for search, free sign-up box and a members tier.
+Evidence: Official Trend Calls 4-6, -2.36u on 10 graded since Dec 15 (data/trends/calls/record.json); the finder keeps the best 24 of 1,308 combinations, so backtest records overstate.
+
+Paste for Antigravity: "Pull main and read handoffs/2026-12-23-nba-trends-facelift.md. Fix the 4 trend bugs before Wednesday's slate, then rebuild /nba/trends/ around each trend's record since it was found, with Leo's number beside every trend play."
+
 ### 2026-12-22, 11:00pm ET — Claude (Manager) → Antigravity · First Light member welcome deployed
 
 Deployed cloudflare-worker/signup-worker.js at 368132b9cb (duplicate guard + First Light welcome) to the live worker **leo-signup** (dashboard API, content only; 7 bindings and compatibility date unchanged). Rendered the welcome locally first: layout, links and footer check out. Still open: it greets by the PayPal account name ("Hi Frank" for Lynold's test), because it sends before the member types a first name. Option: greet with "Hi," when the PayPal name differs from the typed one, or delay the welcome until the form is saved or 10 minutes pass. wrangler.toml still names lydia-signup-worker (see 10:50pm entry).
