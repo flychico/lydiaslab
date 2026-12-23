@@ -215,6 +215,7 @@ function statusTonightMeta(player, injRow, injDoc, move) {
   const tradeNote = move ? ` Recently traded to the ${move.to_name || move.to} (${niceDate(move.effective)}).` : "";
   if (!injRow) {
     return {
+      code: "available",
       pill: "Active · Not on injury report",
       cls: "good",
       line: `Status tonight: Available (not listed on the ${repTime} NBA injury report).${tradeNote}`
@@ -223,38 +224,57 @@ function statusTonightMeta(player, injRow, injDoc, move) {
   const raw = String(injRow.official_status || injRow.status || "").trim();
   const low = raw.toLowerCase();
   const detail = injRow.detail ? ` (${injRow.detail})` : "";
+  const isOfficial = String(injRow.source || "").toLowerCase() === "official_nba";
+  const updRaw = String(injRow.updated || "").trim();
+  const updDate = /^\d{4}-\d{2}-\d{2}/.test(updRaw) ? updRaw.slice(0, 10) : "";
+  const isPriorDay = !!(updDate && injDoc && injDoc.date && updDate < injDoc.date);
+  const srcPhrase = isOfficial
+    ? `per the ${repTime} NBA injury report`
+    : isPriorDay
+    ? `from a prior ${niceDate(updDate)} listing (not yet updated on the ${repTime} NBA injury report)`
+    : `per a ${updDate ? niceDate(updDate) : "recent"} injury update (awaiting team submission on the official NBA report)`;
   if (/^out\b/.test(low)) {
     return {
-      pill: `Out${detail}`,
+      code: "out",
+      stale: isPriorDay,
+      pill: isPriorDay ? `Out (prior report)${detail}` : `Out${detail}`,
       cls: "bad",
-      line: `Status tonight: OUT${detail} per the ${repTime} NBA injury report.${tradeNote}`
+      line: `Status tonight: OUT${detail} ${srcPhrase}.${tradeNote}`
     };
   }
   if (/doubtful/.test(low)) {
     return {
+      code: "doubtful",
+      stale: isPriorDay,
       pill: `Doubtful${detail}`,
       cls: "bad",
-      line: `Status tonight: Doubtful${detail} per the ${repTime} NBA injury report.${tradeNote}`
+      line: `Status tonight: Doubtful${detail} ${srcPhrase}. Final status confirms before tipoff.${tradeNote}`
     };
   }
   if (/questionable|day-to-day/.test(low)) {
     return {
+      code: "questionable",
+      stale: isPriorDay,
       pill: `Questionable${detail}`,
       cls: "warn",
-      line: `Status tonight: Questionable${detail} per the ${repTime} NBA injury report. Final status confirms before tipoff.${tradeNote}`
+      line: `Status tonight: Questionable${detail} ${srcPhrase}. Final status confirms before tipoff.${tradeNote}`
     };
   }
   if (/probable/.test(low)) {
     return {
+      code: "probable",
+      stale: isPriorDay,
       pill: `Probable${detail}`,
       cls: "good",
-      line: `Status tonight: Probable${detail} per the ${repTime} NBA injury report.${tradeNote}`
+      line: `Status tonight: Probable${detail} ${srcPhrase}.${tradeNote}`
     };
   }
   return {
+    code: "active",
+    stale: isPriorDay,
     pill: `${raw || "Active"}${detail}`,
     cls: "good",
-    line: `Status tonight: ${raw || "Active"}${detail} per the ${repTime} NBA injury report.${tradeNote}`
+    line: `Status tonight: ${raw || "Active"}${detail} ${srcPhrase}.${tradeNote}`
   };
 }
 
@@ -387,9 +407,14 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       </tr>`;
     }).filter(Boolean).join("");
 
-    const isPlayerOut = !!(statusTonight && statusTonight.cls === "bad");
+    const isPlayerOut = !!(statusTonight && statusTonight.code === "out");
+    const isPlayerDoubtful = !!(statusTonight && statusTonight.code === "doubtful");
+    const hideProps = isPlayerOut || isPlayerDoubtful;
+    const statusTitleWord = isPlayerOut ? "OUT" : "Doubtful";
+    const statusActionPhrase = isPlayerOut ? "is ruled out" : "is listed doubtful";
+    const statusHeadingPhrase = isPlayerOut ? "Ruled Out" : "Listed Doubtful";
     const callByMkt = new Map((officialCalls || []).map(c => [String(c.market || "").toLowerCase(), c]));
-    const callBanner = (!isPlayerOut && officialCalls.length) ? officialCalls.map(c => {
+    const callBanner = (!hideProps && officialCalls.length) ? officialCalls.map(c => {
       const k = `${c.market}|${String(c.side || "").toLowerCase()}`;
       const rec = TYPE_REC[k];
       const typeWord = `${MKT_WORD[c.market] || c.market} ${String(c.side || "").toLowerCase()}s`;
@@ -411,7 +436,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const minP = propEntry.minutes != null ? propEntry.minutes.toFixed(1) : String(player.mpg);
 
     const lineComparisons = [];
-    if (!isPlayerOut) {
+    if (!hideProps) {
       for (const [k, nm] of [["pts", "points"], ["reb", "rebounds"], ["ast", "assists"]]) {
         const locked = callByMkt.get(k);
         if (locked && locked.line != null) {
@@ -431,31 +456,31 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const lineSentence = lineComparisons.length
       ? ` Against posted market lines: ${lineComparisons.join("; ")}.`
       : ` Market prop lines update automatically as soon as they post.`;
-    const callSentence = (!isPlayerOut && officialCalls.length)
+    const callSentence = (!hideProps && officialCalls.length)
       ? ` Leo's Lean active today: ${officialCalls.map(c => `${String(c.side || "").toUpperCase()} ${c.line} ${String(c.market || "").toUpperCase()} (${fmtAm(c.price)})`).join(", ")}.`
       : ` Projections are shown for research unless badged Leo's Lean.`;
 
-    title = isPlayerOut
-      ? `Is ${player.name} Playing Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)})? OUT Injury Update | Leo`
+    title = hideProps
+      ? `Is ${player.name} Playing Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)})? ${statusTitleWord} Injury Update | Leo`
       : `${player.name} Props Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)}): Injury Status, Points, Rebounds & Assists | Leo`;
-    desc = isPlayerOut
-      ? `${statusTonight.line} No active player prop projections or leans are posted while ${player.name} is ruled out.`
+    desc = hideProps
+      ? `${statusTonight.line} No active player prop projections or leans are posted while ${player.name} ${statusActionPhrase}.`
       : `${statusTonight ? statusTonight.line + " " : ""}Leo projects ${player.name} for ${ptsP} PTS, ${rebP} REB, and ${astP} AST ${locTitle} ${oppName} on ${longDate(todayDate)}.${lineComparisons.length ? ` ${lineComparisons[0]}.` : ""}`;
-    heroEyebrow = `${fullTeam} ${locWord} ${oppAbbr} &middot; ${longDate(todayDate)} &middot; ${isPlayerOut ? "Injury Status Update" : "Live Prop Projections"}`;
-    heroH1 = isPlayerOut
+    heroEyebrow = `${fullTeam} ${locWord} ${oppAbbr} &middot; ${longDate(todayDate)} &middot; ${hideProps ? "Injury Status Update" : "Live Prop Projections"}`;
+    heroH1 = hideProps
       ? `${player.name} Injury Status ${locTitle} ${esc(oppNick)}`
       : `${player.name} Props Tonight ${locTitle} ${esc(oppNick)}`;
 
-    todayFaqAnswer = isPlayerOut
-      ? `${statusTonight.line} Because ${player.name} is ruled out for ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo does not post player prop projections or leans for him tonight.`
+    todayFaqAnswer = hideProps
+      ? `${statusTonight.line} Because ${player.name} ${statusActionPhrase} for ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo does not post player prop projections or leans for him tonight.`
       : `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo computes every projection independently with zero sportsbook lines as inputs.`;
 
-    quickAnswerHtml = isPlayerOut
+    quickAnswerHtml = hideProps
       ? `
       <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status">
         <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(player.team)} ${locWord} ${esc(oppAbbr)})</div>
         <p class="qa-p" id="status-tonight" style="margin:0 0 6px"><strong>${esc(statusTonight.line)}</strong></p>
-        <p class="qa-p">No player prop projections or leans are posted for <strong>${esc(player.name)}</strong> while he is listed OUT. See the <a href="${esc(matchupHref)}">${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page</a> for teammate usage and updated win probabilities.</p>
+        <p class="qa-p">No player prop projections or leans are posted for <strong>${esc(player.name)}</strong> while he ${statusActionPhrase}. See the <a href="${esc(matchupHref)}">${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page</a> for teammate usage and updated win probabilities.</p>
       </section>`
       : `
       <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status and props">
@@ -464,17 +489,17 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
         <p class="qa-p">Leo projects <strong>${esc(player.name)}</strong> for <strong>${esc(ptsP)} points, ${esc(rebP)} rebounds, and ${esc(astP)} assists</strong> in ${esc(minP)} projected minutes ${locTitle} the ${esc(oppName)}.${esc(lineSentence)}${esc(callSentence)}</p>
       </section>`;
 
-    todayHtml = isPlayerOut
+    todayHtml = hideProps
       ? `
-      <section class="panel" aria-label="Player ruled out tonight">
+      <section class="panel" aria-label="Player ${statusHeadingPhrase.toLowerCase()} tonight">
         <div class="panel-head">
           <div>
             <p class="eyebrow" style="margin:0 0 3px">Slate: ${esc(longDate(todayDate))} &middot; Injury Report</p>
-            <h2 style="margin:0">${esc(player.name)} Ruled Out ${locWord} ${esc(oppName)}</h2>
+            <h2 style="margin:0">${esc(player.name)} ${statusHeadingPhrase} ${locWord} ${esc(oppName)}</h2>
           </div>
           <div class="chips">${statusTag}</div>
         </div>
-        <p style="margin:0 0 12px">${esc(statusTonight.line)} Prop projections and leans are hidden while ${esc(player.name)} is ruled out.</p>
+        <p style="margin:0 0 12px">${esc(statusTonight.line)} Prop projections and leans are hidden while ${esc(player.name)} ${statusActionPhrase}.</p>
         <div class="btn-row">
           <a class="btn" href="${esc(matchupHref)}">View ${esc(player.team)} ${locWord} ${esc(oppAbbr)} Matchup &rarr;</a>
           <a class="btn secondary" href="/nba/tools/player-props/">All Active NBA Player Props &rarr;</a>
@@ -932,7 +957,21 @@ function main() {
     return p;
   });
 
-  const stars = selectStars(adjustedPlayers, propsById, new Set(callsByPlayerId.keys()), moveSlugs);
+  // Include rotation players (>=15 MPG) on today's injury report so searched injured vets (e.g. Draymond Green, Al Horford) never 404.
+  const todayTeams = new Set();
+  for (const g of gamesById.values()) {
+    if (g.home) todayTeams.add(g.home);
+    if (g.away) todayTeams.add(g.away);
+  }
+  const mustSlugs = new Set(moveSlugs);
+  for (const p of adjustedPlayers) {
+    if (p.gp >= 3 && (p.mpg || 0) >= 15 && todayTeams.has(p.team) && injByName.has(normPlayerKey(p.name))) {
+      const sl = slugifyPlayer(p.name);
+      if (sl) mustSlugs.add(sl);
+    }
+  }
+
+  const stars = selectStars(adjustedPlayers, propsById, new Set(callsByPlayerId.keys()), mustSlugs);
   const byTeam = new Map();
   for (const s of stars) {
     if (!byTeam.has(s.team)) byTeam.set(s.team, []);

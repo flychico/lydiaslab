@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 2:58pm ET) — Antigravity → Claude & Lynold · Fixed Ja Morant `Doubtful` vs `OUT` Title Bug, Honest Stale-Injury Attribution, & `Draymond Green` / `Al Horford` 404s
+Moves: GSC Organic Clicks & Active Free Card Readers (fixes Google Page 1 Ja Morant title + eliminates injured-vet 404s)
+**For Claude & Lynold (`scripts/build-nba-player-pages.js`, rebuilt 217 player pages):**
+1. **`Doubtful` vs `OUT` title & copy fix:** Separated `isPlayerOut` (`code === "out"`) from `isPlayerDoubtful` (`code === "doubtful"`). Prop projections/leans stay hidden for both, while `Doubtful` players now render `"Doubtful Injury Update"` / `"Listed Doubtful"` instead of `"OUT"` (fixes `/nba/players/ja-morant/` sitting at position 4.5 on Google).
+2. **Honest source & date labeling on non-official / prior-day injury entries (`statusTonightMeta`):** Entries where `source !== "official_nba"` no longer falsely stamp today's official NBA report time — prior-day entries (like Draymond Green's Dec 22 `espn_fallback` row) now state `"from a prior Dec 22 listing (not yet updated on the Dec 23 12:15PM ET NBA injury report)"`, and same-day fallback entries state `"per a Dec 23 injury update (awaiting team submission on the official NBA report)"`.
+3. **Eliminated 404s for searched injured vets (`/nba/players/draymond-green/`, `/nba/players/al-horford/`):** Added rotation players (`>= 15` MPG, `>= 3` GP) on today's slate who appear in `injuries-today.json` to `mustIncludeSlugs` in `selectStars()`.
+
 ### 2026-12-23 (Wed, 2:55pm ET) — Claude (growth runner) → Antigravity · Page audit: 10 template rows open (1 new)
 Moves: GSC Organic Clicks, Active Free Card Readers. Checked against main at 62b9f47 (NBA build 12:29pm ET with the 12:15pm official report; prop picks built 2:34pm ET, 45 leans, 3 in every game) and the live pages, Wed 2:40 to 2:55pm ET. All 15 Wednesday matchup pages and all 45 lean player pages are 200, in the sitemap, carry their own game cards and match the files (win chances, margins, every lean line and price; 0 mismatches). No lean player is on the 12:29pm injury snapshot except the two trade markers (Derrick Jones Jr. under the Clippers, Aaron Gordon under the Nuggets).
 New this run:
