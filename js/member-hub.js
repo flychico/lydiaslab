@@ -1,0 +1,254 @@
+/* New Dawn Horizon - Leo Member Hub Controller (/member-hub/)
+ * Handles passwordless Magic-Link sign-in via signup.ndhorizon.com/auth/*
+ * and renders the unlocked Member Command Center:
+ *  1. Best Leans Priority Board with Max Playable Price & 1-click Copy Slip
+ *  2. NFL WR1/WR2 Receiving Yards Priority Board with Max Playable Price
+ *  3. Member-Only Full NBA Trend Spots + Leo Alignment Board
+ *  4. Direct NBA & NFL Member Briefs + Morning Review Hub
+ */
+(function () {
+  "use strict";
+
+  const AUTH_BASE = "https://signup.ndhorizon.com";
+  const ROOT = document.getElementById("mh-root");
+  if (!ROOT) return;
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtP = p => {
+    const n = Math.round(Number(p));
+    if (!Number.isFinite(n) || n === 0) return "-110";
+    return n > 0 ? "+" + n : String(n);
+  };
+  const isNbaBest = (m, s) =>
+    (m === "reb" && s === "under") ||
+    (m === "ast" && s === "under") ||
+    (m === "pra" && s === "over");
+
+  async function checkSession() {
+    try {
+      const r = await fetch(AUTH_BASE + "/auth/me", { credentials: "include", cache: "no-store" });
+      if (!r.ok) return { active: false };
+      return await r.json();
+    } catch {
+      return { active: false };
+    }
+  }
+
+  function renderLoggedOut() {
+    ROOT.innerHTML = `
+      <header class="mh-hero">
+        <div>
+          <p class="mh-eyebrow">New Dawn Horizon · Leo Members Only</p>
+          <h1 class="mh-title">Leo Member Hub</h1>
+          <p class="mh-sub">Passwordless 1-click sign-in for active Leo members. Access the Best Leans Priority Board with Max Playable Prices, full trend alignments, and daily NBA &amp; NFL Member Briefs.</p>
+        </div>
+      </header>
+
+      <div class="mh-gate-grid">
+        <section class="mh-card" aria-label="Member sign in">
+          <h2>Member Sign In</h2>
+          <p class="mh-note">Enter the email tied to your active PayPal membership (or the delivery email you registered). We will email you a 1-click sign-in link that works for 7 days. No passwords needed.</p>
+          <form class="mh-form" id="mh-login-form">
+            <input type="email" id="mh-email" required placeholder="member@email.com" aria-label="Member email">
+            <button type="submit" class="mh-btn" id="mh-send-btn">Email Sign-In Link &rarr;</button>
+          </form>
+          <div class="mh-msg" id="mh-msg" role="status"></div>
+          <p style="font-size:.76rem;color:#64748B;margin:14px 0 0">Need help signing in? Write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
+        </section>
+
+        <section class="mh-card" aria-label="What unlocks inside">
+          <h2>What Unlocks Inside Member Hub</h2>
+          <p class="mh-note">Built to give members an actionable edge over the public board before lines move.</p>
+          <ul class="mh-perk-list">
+            <li><b>1. Best Leans Priority Board + Max Playable Price</b>Tonight&rsquo;s top NBA REB Unders, AST Unders, PRA Overs, and NFL WR1/WR2 Receiving Yards calls with exact price ceilings (play up to -150, pass worse) and 1-click Copy Slip.</li>
+            <li><b>2. Full NBA &amp; NFL Member Briefs</b>Every call&rsquo;s plain-English reasoning, starting QBs, late injury step-ups, referee crews, and morning miss reviews in one place.</li>
+            <li><b>3. Full Trend + Leo Alignment Board</b>Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread and total projection, flagging where the trend and Leo agree.</li>
+          </ul>
+          <a href="/membership/#join" class="mh-btn gold">Start 7-Day Free Trial ($0 for 7 days, then $10/wk) &rarr;</a>
+        </section>
+      </div>
+    `;
+
+    const form = document.getElementById("mh-login-form");
+    const emailEl = document.getElementById("mh-email");
+    const btn = document.getElementById("mh-send-btn");
+    const msg = document.getElementById("mh-msg");
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = emailEl.value.trim();
+      if (!email) return;
+      btn.disabled = true;
+      btn.textContent = "Sending link...";
+      msg.className = "mh-msg";
+      msg.textContent = "";
+      try {
+        const res = await fetch(AUTH_BASE + "/auth/request-link", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ email, next: "/member-hub/" })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          msg.className = "mh-msg ok";
+          msg.textContent = data.message || "Sign-in link sent. Check your inbox.";
+        } else {
+          msg.className = "mh-msg err";
+          msg.textContent = data.error || "Could not send link. Confirm your membership is active.";
+        }
+      } catch {
+        msg.className = "mh-msg err";
+        msg.textContent = "Network error. Please try again in a moment.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Email Sign-In Link ->";
+      }
+    });
+  }
+
+  async function renderDashboard(user) {
+    const v = "?v=" + Date.now();
+    const [nbaFeed, nflRec, nbaTrends] = await Promise.all([
+      fetch("/data/nba/props-today.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("/data/nfl/rec-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("/data/trends/nba-library.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    const nbaCalls = (nbaFeed && nbaFeed.official_calls) || [];
+    const bestNba = nbaCalls.filter(c => isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase()));
+    const latestNflDay = nflRec && Array.isArray(nflRec.days) && nflRec.days.length ? nflRec.days[0] : null;
+    const nflCalls = (latestNflDay && latestNflDay.calls) || [];
+    const trendSpots = (nbaTrends && nbaTrends.tonight_spots) || [];
+
+    const nbaRows = bestNba.length ? bestNba.map(c => {
+      const price = Number(c.price || -120);
+      const okPrice = price >= -150;
+      const maxCap = "-150";
+      return `
+        <tr>
+          <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")}</span></td>
+          <td><b>${esc(String(c.side || "").toUpperCase())} ${esc(c.line)} ${esc(String(c.market || "").toUpperCase())}</b></td>
+          <td class="r">${esc(c.proj)}</td>
+          <td class="r"><b>${fmtP(price)}</b></td>
+          <td class="r"><span class="mh-pill ${okPrice ? "green" : "red"}">${okPrice ? "Play to " + maxCap : "Pass (past " + maxCap + ")"}</span></td>
+        </tr>
+      `;
+    }).join("") : `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NBA Best Leans locked yet for this slate. Check back after the 5:00 PM ET injury report.</td></tr>`;
+
+    const nflRows = nflCalls.slice(0, 8).map(c => {
+      const price = Number(c.price || -112);
+      const okPrice = price >= -135;
+      return `
+        <tr>
+          <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")} (${esc(c.depth || "WR")})</span></td>
+          <td><b>${esc(String(c.side || "").toUpperCase())} ${esc(c.line)} rec yds</b></td>
+          <td class="r">${esc(c.projection)} yds</td>
+          <td class="r"><b>${fmtP(price)}</b></td>
+          <td class="r"><span class="mh-pill ${okPrice ? "green" : "red"}">${okPrice ? "Play to -135" : "Pass (past -135)"}</span></td>
+        </tr>
+      `;
+    }).join("") || `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NFL WR Receiving Yards calls posted yet for this week.</td></tr>`;
+
+    const trendRows = trendSpots.length ? trendSpots.map(g => {
+      const parts = [g.side, g.total].filter(Boolean).map(grp => {
+        const cls = grp.split ? "" : grp.agree === "agree" ? "green" : "";
+        const tag = grp.split ? "Trends split" : grp.agree === "agree" ? "Trend + Leo agree" : "Disagree";
+        return `<tr><td><b>${esc(g.matchup)}</b><br><span style="color:#64748B;font-size:.73rem">${esc(g.date)}</span></td><td><b>${esc(grp.play)}</b><br><span style="color:#64748B;font-size:.73rem">${esc(grp.trend_title || "Conflicting spots")}</span></td><td class="r">${esc(grp.leo_number || "-")}</td><td class="r"><span class="mh-pill ${cls}">${esc(tag)}</span></td></tr>`;
+      });
+      return parts.join("");
+    }).join("") : `<tr><td colspan="4" style="color:#64748B;text-align:center;padding:14px">No active 2-season-proven trend spots with posted lines right now.</td></tr>`;
+
+    ROOT.innerHTML = `
+      <header class="mh-hero">
+        <div>
+          <p class="mh-eyebrow">New Dawn Horizon · Active Leo Member</p>
+          <h1 class="mh-title">Welcome back${user.name ? ", " + esc(user.name.split(" ")[0]) : ""}</h1>
+          <p class="mh-sub">Signed in as <b>${esc(user.email)}</b> &middot; PayPal ID ${esc(user.subscription_id || "Active")}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="mh-status-pill">&#9679; Active Membership</span>
+          <button type="button" class="mh-logout" id="mh-logout-btn">Sign Out</button>
+        </div>
+      </header>
+
+      <div class="mh-dash">
+        <section class="mh-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+            <div>
+              <h2>Member Priority Card: NBA Best Leans + Max Playable Price</h2>
+              <p class="mh-note" style="margin:0">Filtered to Leo&rsquo;s top-performing lanes (REB Under, AST Under, PRA Over) with the -150 juice cap enforced.</p>
+            </div>
+            <button type="button" class="mh-btn" id="mh-copy-slip">Copy Best Leans Slip</button>
+          </div>
+          <div class="mh-tbl-wrap">
+            <table class="mh-tbl">
+              <thead><tr><th>Player</th><th>Lean</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Member Guidance</th></tr></thead>
+              <tbody>${nbaRows}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="mh-grid2">
+          <section class="mh-card">
+            <h2>NFL WR1/WR2 Receiving Yards Priority</h2>
+            <p class="mh-note">Latest WR receiving yards calls (play up to -135, skips 15+ mph outdoor wind Overs).</p>
+            <div class="mh-tbl-wrap">
+              <table class="mh-tbl">
+                <thead><tr><th>Player</th><th>Call</th><th class="r">Leo</th><th class="r">Price</th><th class="r">Guidance</th></tr></thead>
+                <tbody>${nflRows}</tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="mh-card">
+            <h2>Member Trend + Leo Alignment Board</h2>
+            <p class="mh-note">Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread or total.</p>
+            <div class="mh-tbl-wrap">
+              <table class="mh-tbl">
+                <thead><tr><th>Game</th><th>Trend Play</th><th class="r">Leo Number</th><th class="r">Alignment</th></tr></thead>
+                <tbody>${trendRows}</tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="mh-card">
+          <h2>Daily Member Briefs &amp; Visual Edge Tools</h2>
+          <p class="mh-note">Direct links to every member brief and interactive edge explorer.</p>
+          <div class="mh-brief-links">
+            <a class="mh-brief-tile" href="/nba/member-brief/"><small>Daily NBA</small><strong>NBA Member Brief &rarr;</strong><span>Full slate reasoning, injury inputs &amp; referee crew splits</span></a>
+            <a class="mh-brief-tile" href="/nfl/member-brief/"><small>Weekly NFL</small><strong>NFL Member Brief &rarr;</strong><span>QB matchups, weather wind checks &amp; official calls</span></a>
+            <a class="mh-brief-tile" href="/nba/results/"><small>Edge Analytics</small><strong>NBA Results Edge Heatmap &rarr;</strong><span>Profit curve, Market x Price heatmap &amp; team/player leaks</span></a>
+            <a class="mh-brief-tile" href="/nfl/results/"><small>Edge Analytics</small><strong>NFL Results Edge Heatmap &rarr;</strong><span>WR rec yards, spread &amp; moneyline visual breakdown</span></a>
+          </div>
+        </section>
+      </div>
+    `;
+
+    document.getElementById("mh-logout-btn").addEventListener("click", async () => {
+      await fetch(AUTH_BASE + "/auth/logout", { method: "POST", credentials: "include" }).catch(() => {});
+      renderLoggedOut();
+    });
+
+    document.getElementById("mh-copy-slip").addEventListener("click", () => {
+      const text = bestNba.length
+        ? bestNba.map(c => `${c.player} (${c.team}) ${String(c.side).toUpperCase()} ${c.line} ${String(c.market).toUpperCase()} ${fmtP(c.price)} [Leo ${c.proj} | Max -150]`).join("\n")
+        : "No NBA Best Leans locked yet.";
+      navigator.clipboard && navigator.clipboard.writeText(text).then(() => {
+        const b = document.getElementById("mh-copy-slip");
+        if (b) { b.textContent = "Copied Slip"; setTimeout(() => { b.textContent = "Copy Best Leans Slip"; }, 1800); }
+      });
+    });
+  }
+
+  async function init() {
+    ROOT.innerHTML = `<div class="mh-card" style="text-align:center;color:#64748B">Checking your Leo membership session...</div>`;
+    const sess = await checkSession();
+    if (sess && sess.active) await renderDashboard(sess);
+    else renderLoggedOut();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

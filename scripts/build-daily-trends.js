@@ -148,8 +148,8 @@ function evaluateCandidate(sport, D, cand, todayInt) {
           const sp = C.sl[i] != null ? (C.sl[i] > 0 ? "+" + C.sl[i] : String(C.sl[i])) : "";
           label = `${nick(sport, C.tm[i])} ${sp} ${where} ${nick(sport, C.op[i])}${suf}`.trim();
         }
-        // Only count as active if the needed line exists (or ML/ATS without line is skipped when market requires it)
-        const hasNeededLine = (m === "ats" && C.sl[i] != null) || (m === "ml" && C.ml[i] != null) || ((m === "over" || m === "under") && C.tl[i] != null) || (cand.allowPendingLine);
+        // Bug 2 fix: no posted line, no active play.
+        const hasNeededLine = (m === "ats" && C.sl[i] != null) || (m === "ml" && C.ml[i] != null) || ((m === "over" || m === "under") && C.tl[i] != null);
         if (hasNeededLine) upcoming.push({ gid: C.gid[i], date: C.d[i], team: C.tm[i], opp: C.op[i], label });
       }
       seen.add(C.gid[i]);

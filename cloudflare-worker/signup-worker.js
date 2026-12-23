@@ -160,8 +160,11 @@ function fillTokens(lines, col) {
 }
 
 function corsHeaders(origin, allowedOrigin) {
-  const h = { "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept", "Vary": "Origin" };
-  if (origin === allowedOrigin) h["Access-Control-Allow-Origin"] = allowedOrigin;
+  const h = { "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept", "Vary": "Origin" };
+  if (origin === allowedOrigin) {
+    h["Access-Control-Allow-Origin"] = allowedOrigin;
+    h["Access-Control-Allow-Credentials"] = "true";
+  }
   return h;
 }
 
@@ -940,6 +943,204 @@ async function handlePaypal(request, env) {
   return new Response("ok", { status: 200 });
 }
 
+// ---------- Passwordless Magic-Link Member Auth & Gated Member Data ----------
+// Uses HMAC-SHA256 signed tokens (15m magic link, 7d HttpOnly cookie on .ndhorizon.com)
+// backed live by signups/members.csv (plus signups/member.csv typed emails).
+// Auto-revokes immediately when PayPal cancels or suspends a subscription.
+const SESSION_COOKIE = "leo_member";
+const MAGIC_TTL_MS = 15 * 60 * 1000;
+const SESSION_TTL_SEC = 7 * 24 * 60 * 60;
+
+function b64uEncode(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function b64uDecode(str) {
+  const pad = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+  const bin = atob(pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function hmacKey(env) {
+  const raw = String(env.SESSION_SECRET || env.GITHUB_TOKEN || "");
+  if (!raw) throw new Error("Missing SESSION_SECRET");
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(raw), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+async function signToken(env, payloadObj) {
+  const key = await hmacKey(env);
+  const body = b64uEncode(new TextEncoder().encode(JSON.stringify(payloadObj)));
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(body)));
+  return `${body}.${b64uEncode(sig)}`;
+}
+async function verifyToken(env, token) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 2) return null;
+  try {
+    const key = await hmacKey(env);
+    const ok = await crypto.subtle.verify("HMAC", key, b64uDecode(parts[1]), new TextEncoder().encode(parts[0]));
+    if (!ok) return null;
+    const obj = JSON.parse(new TextDecoder().decode(b64uDecode(parts[0])));
+    if (!obj || typeof obj !== "object" || !obj.exp || Date.now() > obj.exp) return null;
+    return obj;
+  } catch { return null; }
+}
+function readCookie(request, name) {
+  const hdr = request.headers.get("cookie") || "";
+  for (const part of hdr.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx < 0) continue;
+    if (part.slice(0, idx).trim() === name) return decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return "";
+}
+function sessionCookieHeader(val, maxAge) {
+  return `${SESSION_COOKIE}=${val}; Path=/; Domain=.ndhorizon.com; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+// Finds an active membership matching `email` either directly in members.csv OR via a typed email in member.csv.
+async function findActiveMembershipForEmail(env, email) {
+  const emailLower = String(email || "").trim().toLowerCase();
+  if (!emailLower) return null;
+  const mf = await getFile(env, MEMBERS_PATH);
+  if (!mf) return null;
+  const activeBySub = new Map();
+  for (const l of mf.content.split("\n").slice(1)) {
+    const r = parseCsvLine(l);
+    if (!r[0]) continue;
+    if ((r[1] || "").trim().toLowerCase() !== "active") continue;
+    const rec = { subscription_id: r[0], status: "active", email: (r[2] || "").trim(), name: (r[3] || "").trim(), plan_id: (r[4] || "").trim() };
+    activeBySub.set(r[0], rec);
+    if (rec.email.toLowerCase() === emailLower) return rec;
+  }
+  // Check typed member-email overrides (signups/member.csv) linked to an active subscription_id
+  const tf = await getFile(env, LISTS["member-email"]);
+  if (tf) {
+    for (const l of tf.content.split("\n").slice(1)) {
+      const r = parseCsvLine(l);
+      if ((r[3] || "").trim().toLowerCase() === emailLower && r[7] && activeBySub.has(r[7])) {
+        const base = activeBySub.get(r[7]);
+        return { ...base, email: r[3].trim(), name: r[2] || base.name };
+      }
+    }
+  }
+  return null;
+}
+
+async function sendMagicLinkEmail(env, to, name, linkUrl) {
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) return false;
+  const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+  const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
+  const subject = "Your 1-click sign-in link to Leo Member Hub";
+  const html = `<!DOCTYPE html><html lang="en"><body style="margin:0;padding:24px 12px;background:#F5F0E8;font-family:${SANS};color:#1A2535">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="max-width:540px;background:#FFFFFF;border:1px solid #DED4C2;border-top:4px solid #C9A84C;border-radius:16px">
+    <tr><td style="padding:26px 24px">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A6816;margin-bottom:6px">Leo Member Hub</div>
+      <div style="font-family:${SERIF};font-size:26px;font-weight:700;color:#1A2535;margin:0 0 10px">Sign in to your member dashboard</div>
+      <p style="font-size:15px;line-height:1.55;color:#475569;margin:0 0 18px">${esc(hiLine(name))} click the button below to unlock the Leo Member Hub on ndhorizon.com. This link expires in 15 minutes.</p>
+      <p style="margin:0 0 18px"><a href="${linkUrl}" style="display:inline-block;background:#1A2535;color:#E2C572;text-decoration:none;font-weight:800;font-size:15px;padding:12px 22px;border-radius:10px;border:1px solid #C9A84C">Open Leo Member Hub &rarr;</a></p>
+      <p style="font-size:12px;line-height:1.5;color:#8C8273;margin:0">If you did not request this sign-in link, you can safely ignore this email.</p>
+    </td></tr>
+  </table></body></html>`;
+  const text = `${hiLine(name)}\n\nOpen your Leo Member Hub (expires in 15 minutes):\n${linkUrl}\n\nIf you did not request this link, you can ignore this email.`;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], reply_to: "support@ndhorizon.com", subject, html, text })
+  });
+  if (!res.ok) console.error(`Magic link email failed: HTTP ${res.status}`);
+  return res.ok;
+}
+
+async function handleAuth(request, env, pathname, origin, allowedOrigin) {
+  const jsonResp = (status, data, extraHeaders = {}) => new Response(JSON.stringify(data), {
+    status,
+    headers: { ...corsHeaders(origin, allowedOrigin), "Content-Type": "application/json", "Cache-Control": "no-store", ...extraHeaders }
+  });
+
+  if (pathname === "/auth/request-link" && request.method === "POST") {
+    if (origin !== allowedOrigin) return jsonResp(403, { ok: false, error: "Sign in from ndhorizon.com." });
+    let body;
+    try { body = await parseBody(request); } catch { return jsonResp(400, { ok: false, error: "Invalid request." }); }
+    const email = clean(body.email, 254);
+    if (!isValidEmail(email)) return jsonResp(400, { ok: false, error: "Enter a valid email address." });
+    const nextPath = String(body.next || "/member-hub/").startsWith("/") ? String(body.next || "/member-hub/").slice(0, 120) : "/member-hub/";
+    try {
+      const mem = await findActiveMembershipForEmail(env, email);
+      if (!mem) {
+        return jsonResp(404, { ok: false, error: "No active Leo membership found for that email. Start your 7-day free trial at ndhorizon.com/membership/." });
+      }
+      const token = await signToken(env, { kind: "magic", email: mem.email, sub: mem.subscription_id, exp: Date.now() + MAGIC_TTL_MS });
+      const base = new URL(request.url).origin;
+      const linkUrl = `${base}/auth/verify?t=${encodeURIComponent(token)}&next=${encodeURIComponent(nextPath)}`;
+      const sent = await sendMagicLinkEmail(env, email, mem.name, linkUrl);
+      if (!sent) return jsonResp(502, { ok: false, error: "Could not send sign-in email right now. Try again in a minute." });
+      return jsonResp(200, { ok: true, message: "Sign-in link sent. Check your inbox (expires in 15 minutes)." });
+    } catch (e) {
+      console.error("Auth request error: " + String(e && e.message || e));
+      return jsonResp(500, { ok: false, error: "Could not verify membership right now." });
+    }
+  }
+
+  if (pathname === "/auth/verify" && request.method === "GET") {
+    const url = new URL(request.url);
+    const tok = url.searchParams.get("t") || "";
+    const nextRaw = url.searchParams.get("next") || "/member-hub/";
+    const nextPath = nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? nextRaw : "/member-hub/";
+    const payload = await verifyToken(env, tok);
+    if (!payload || payload.kind !== "magic" || !payload.email) {
+      return new Response(thanksPage("That sign-in link has expired. Request a fresh link at ndhorizon.com/member-hub/."), { status: 400, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+    const mem = await findActiveMembershipForEmail(env, payload.email);
+    if (!mem) {
+      return new Response(thanksPage("Your Leo membership is not currently active. Visit ndhorizon.com/membership/ to renew."), { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+    const sessTok = await signToken(env, { kind: "session", email: mem.email, sub: mem.subscription_id, exp: Date.now() + SESSION_TTL_SEC * 1000 });
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: `${SITE}${nextPath}${nextPath.includes("?") ? "&" : "?"}signed_in=1`,
+        "Set-Cookie": sessionCookieHeader(sessTok, SESSION_TTL_SEC),
+        "Cache-Control": "no-store"
+      }
+    });
+  }
+
+  if (pathname === "/auth/me" && request.method === "GET") {
+    const tok = readCookie(request, SESSION_COOKIE);
+    const payload = await verifyToken(env, tok);
+    if (!payload || payload.kind !== "session" || !payload.email) return jsonResp(200, { active: false });
+    try {
+      const mem = await findActiveMembershipForEmail(env, payload.email);
+      if (!mem) return jsonResp(200, { active: false }, { "Set-Cookie": sessionCookieHeader("", 0) });
+      return jsonResp(200, { active: true, email: mem.email, name: mem.name, subscription_id: mem.subscription_id, plan_id: mem.plan_id });
+    } catch { return jsonResp(200, { active: false }); }
+  }
+
+  if (pathname === "/auth/logout" && request.method === "POST") {
+    return jsonResp(200, { ok: true }, { "Set-Cookie": sessionCookieHeader("", 0) });
+  }
+
+  if (pathname.startsWith("/member-data/") && request.method === "GET") {
+    const tok = readCookie(request, SESSION_COOKIE);
+    const payload = await verifyToken(env, tok);
+    if (!payload || payload.kind !== "session" || !payload.email) return jsonResp(401, { ok: false, error: "Member sign-in required." });
+    const mem = await findActiveMembershipForEmail(env, payload.email);
+    if (!mem) return jsonResp(403, { ok: false, error: "Active membership required." }, { "Set-Cookie": sessionCookieHeader("", 0) });
+    const key = pathname.slice("/member-data/".length).replace(/[^a-zA-Z0-9._-]/g, "");
+    if (!key) return jsonResp(400, { ok: false, error: "Invalid key." });
+    const f = await getFile(env, `member-content/${key}`);
+    if (!f) return jsonResp(404, { ok: false, error: "Not found." });
+    return new Response(f.content, {
+      status: 200,
+      headers: { ...corsHeaders(origin, allowedOrigin), "Content-Type": "application/json", "Cache-Control": "no-store" }
+    });
+  }
+
+  return jsonResp(404, { ok: false, error: "Not found." });
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin") || "";
@@ -947,6 +1148,7 @@ export default {
 
     const pathname = new URL(request.url).pathname;
     if (request.method === "OPTIONS") return new Response(null, { headers: corsHeaders(origin, allowedOrigin) });
+    if (pathname.startsWith("/auth/") || pathname.startsWith("/member-data/")) return handleAuth(request, env, pathname, origin, allowedOrigin);
     if (pathname === "/unsubscribe" && (request.method === "GET" || request.method === "POST")) return handleUnsubscribe(request, env);
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
     if (pathname === "/paypal") return handlePaypal(request, env);

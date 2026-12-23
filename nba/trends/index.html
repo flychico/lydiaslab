@@ -26,6 +26,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/trends.css?v=20261215">
+<link rel="stylesheet" href="/css/nba-trends-hub.css?v=20261223">
 <link rel="preload" href="/data/trends/nba-games.json" as="fetch" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Leo NBA Trends Explorer","url":"https://ndhorizon.com/nba/trends/","applicationCategory":"SportsApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free NBA betting trends explorer: backtest spreads, moneylines, totals, rest days, back to backs, and blowout bounce-backs.","publisher":{"@id":"https://ndhorizon.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is an NBA betting trend?","acceptedAnswer":{"@type":"Answer","text":"A trend is how NBA teams in one situation have performed in the past, such as underdogs coming off a blowout loss or teams on 1 day rest. Leo Trends grades every game in our 2025-26 and 2026-27 database at its closing line."}},{"@type":"Question","name":"Do trends predict what happens next?","acceptedAnswer":{"@type":"Answer","text":"No. Trends are past results, not predictions. Always check the sample size, season split, and basketball context before acting on any spot."}},{"@type":"Question","name":"Does Leo use trends in its NBA picks?","acceptedAnswer":{"@type":"Answer","text":"No. Leo's official NBA picks come strictly from its statistical model, frozen before tip and graded in public. Trends are a separate research tool."}}]}]}</script>
 </head>
@@ -33,16 +34,19 @@
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon (ND Horizon), home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="New Dawn Horizon" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-links"><a class="navlink" href="/nba/scoreboard/">Scoreboard</a><a class="navlink" href="/nba/previews/">Picks</a><a class="navlink" href="/nba/tools/player-props/">Player Props</a><a class="navlink" href="/nba/trends/">Trends</a><a class="navlink" href="/nba/teams/">Teams</a><a class="navlink" href="/nba/stats/">Stats</a><a class="navlink" href="/nba/results/">Results</a><a class="navlink navlink-cta" href="/membership/">Join from $10</a></div></div></nav>
 <main class="tr-wrap">
   <header class="tr-hero">
-    <p class="eyebrow">NBA &middot; Trends &middot; 2025&ndash;26 &amp; 2026&ndash;27</p>
-    <h1>NBA betting trends, backtested on every game</h1>
+    <p class="eyebrow">NBA &middot; Forward-Tracked Trends &middot; 2025&ndash;26 &amp; 2026&ndash;27</p>
+    <h1>NBA betting trends, graded forward since found</h1>
     <div class="tr-sport-tabs" role="navigation" aria-label="Trends by sport">
       <a href="/nfl/trends/">NFL Trends</a>
       <a href="/nba/trends/" class="on">NBA Trends</a>
       <a href="/mlb/trends/">MLB Trends</a>
     </div>
-    <p class="subtitle">Pick a market, stack rest days, back to backs, blowout bounce-backs, or team splits, and download a shareable PNG card.</p>
+    <p class="subtitle">Every active trend is ranked by how it performed AFTER Leo found it, paired with Leo&rsquo;s own number on the same game.</p>
     <p class="tr-updated" id="tr-updated">Loading NBA games&hellip;</p>
   </header>
+
+  <div data-member-gate="nba"></div>
+<div id="nba-trends-hub"></div>
 
   <div class="tr-top">
     <section class="tr-panel tr-results" id="tr-results" aria-live="polite">
@@ -60,7 +64,7 @@
     <section class="tr-panel" id="tr-trend-calls" aria-label="Official NBA Trend Calls Ledger" style="display:none"></section>
 
     <section class="tr-signup" id="signup" data-leo-top-signup aria-label="Free Leo NBA card by email">
-      <p><strong>Trends tell you what happened.</strong> Leo&rsquo;s free NBA card tells you what its model projects tonight, before tipoff, graded in public.</p>
+      <p><strong>Get tonight&rsquo;s trend spots and Leo&rsquo;s numbers by email.</strong> Free before tipoff, graded in public. Members get every spot with full reasoning and morning reviews (7 days free, then $10 a week).</p>
       <form class="lydia-signup-form" data-list="free-preview" data-thanks="You are on the list.">
         <input type="email" name="email" required placeholder="you@email.com" aria-label="Email">
         <input type="hidden" name="bot-field">
@@ -118,5 +122,7 @@
 <script>renderNav("/nba/trends/"); renderFooter();</script>
 <script src="/js/trend-card.js?v=20261215h"></script>
 <script src="/js/trends.js?v=20261215h"></script>
+<script src="/js/nba-trends-hub.js?v=20261223" defer></script>
+<script src="/js/member-gate.js?v=20261223" defer></script>
 </body>
 </html>

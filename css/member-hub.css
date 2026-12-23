@@ -1,0 +1,287 @@
+/* New Dawn Horizon — First Light Leo Member Hub (/member-hub/) */
+.mh-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1A2535;
+}
+
+.mh-hero {
+  background: linear-gradient(135deg, #121C2A 0%, #1A2535 60%, #24364E 100%);
+  color: #FAF7F2;
+  border: 1px solid #283A54;
+  border-top: 4px solid #C9A84C;
+  border-radius: 18px;
+  padding: 26px 26px 24px;
+  box-shadow: 0 12px 32px rgba(18, 28, 42, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.mh-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E2C572;
+}
+
+.mh-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  color: #FFFFFF;
+  line-height: 1.12;
+}
+
+.mh-sub {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: rgba(250, 247, 242, 0.8);
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.mh-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 122, 82, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.mh-logout {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF7F2;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Sign-in / Paywall Card */
+.mh-gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 18px;
+}
+
+.mh-card {
+  background: #FFFFFF;
+  border: 1px solid #E2DBD0;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 22px rgba(26, 37, 53, 0.05);
+}
+
+.mh-card h2 {
+  margin: 0 0 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.24rem;
+  color: #1A2535;
+}
+
+.mh-card p.mh-note {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+  color: #64748B;
+  line-height: 1.5;
+}
+
+.mh-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mh-form input[type="email"] {
+  flex: 1 1 220px;
+  padding: 11px 14px;
+  border: 1px solid #D8D0C2;
+  border-radius: 10px;
+  background: #FAF8F4;
+  font-size: 0.92rem;
+  color: #1A2535;
+}
+
+.mh-btn {
+  appearance: none;
+  border: 0;
+  background: #1A2535;
+  color: #E2C572;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.mh-btn.gold {
+  background: #C9A84C;
+  color: #131D2B;
+}
+
+.mh-msg {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  min-height: 20px;
+}
+
+.mh-msg.ok { color: #147A52; }
+.mh-msg.err { color: #C0392B; }
+
+.mh-perk-list {
+  margin: 10px 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mh-perk-list li {
+  background: #FAF8F4;
+  border: 1px solid #EAE4D8;
+  border-left: 3px solid #C9A84C;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.mh-perk-list li b {
+  color: #1A2535;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Unlocked Member Dashboard */
+.mh-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mh-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mh-tbl-wrap {
+  overflow-x: auto;
+}
+
+.mh-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.mh-tbl th {
+  text-align: left;
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748B;
+  padding: 8px 8px;
+  border-bottom: 1px solid #E2DBD0;
+}
+
+.mh-tbl td {
+  padding: 9px 8px;
+  border-bottom: 1px solid #F0ECE3;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-tbl .r { text-align: right; }
+
+.mh-pill {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(201, 168, 76, 0.18);
+  color: #8A6816;
+  border: 1px solid rgba(201, 168, 76, 0.45);
+}
+
+.mh-pill.green {
+  background: rgba(20, 122, 82, 0.14);
+  color: #0F5C3D;
+  border-color: rgba(20, 122, 82, 0.35);
+}
+
+.mh-pill.red {
+  background: rgba(192, 57, 43, 0.12);
+  color: #991B1B;
+  border-color: rgba(192, 57, 43, 0.3);
+}
+
+.mh-brief-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.mh-brief-tile {
+  display: block;
+  text-decoration: none;
+  background: #FAF8F4;
+  border: 1px solid #E2DBD0;
+  border-top: 3px solid #1A2535;
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: #1A2535;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.mh-brief-tile:hover {
+  border-color: #C9A84C;
+  transform: translateY(-1px);
+}
+
+.mh-brief-tile small {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8A6816;
+  margin-bottom: 3px;
+}
+
+.mh-brief-tile strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.mh-brief-tile span {
+  display: block;
+  font-size: 0.77rem;
+  color: #64748B;
+  margin-top: 3px;
+}
+
+@media (max-width: 820px) {
+  .mh-gate-grid, .mh-grid2 { grid-template-columns: 1fr; }
+}

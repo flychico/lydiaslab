@@ -1,0 +1,337 @@
+/* New Dawn Horizon — First Light NBA Trends Facelift (Forward-Tracked Hub) */
+.nth-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nth-card {
+  background: #FFFFFF;
+  border: 1px solid #E2DBD0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 22px rgba(26, 37, 53, 0.05);
+}
+
+.nth-card.navy {
+  background: linear-gradient(135deg, #121C2A 0%, #1A2535 65%, #24364E 100%);
+  color: #FAF7F2;
+  border: 1px solid #283A54;
+  border-top: 4px solid #C9A84C;
+}
+
+.nth-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.nth-eyebrow {
+  margin: 0 0 3px;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #8A6816;
+}
+
+.nth-card.navy .nth-eyebrow {
+  color: #E2C572;
+}
+
+.nth-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1A2535;
+}
+
+.nth-card.navy .nth-title {
+  color: #FFFFFF;
+}
+
+.nth-sub {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: #64748B;
+}
+
+.nth-card.navy .nth-sub {
+  color: rgba(250, 247, 242, 0.78);
+}
+
+/* Trust KPI bar */
+.nth-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.nth-kpi {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.nth-kpi small {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #CBD5E1;
+}
+
+.nth-kpi b {
+  display: block;
+  font-size: 1.15rem;
+  margin-top: 3px;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.nth-kpi b.pos { color: #34D399; }
+.nth-kpi b.neg { color: #FB7185; }
+.nth-kpi b.gold { color: #F3D98B; }
+
+.nth-kpi span {
+  display: block;
+  font-size: 0.71rem;
+  color: rgba(250, 247, 242, 0.72);
+  margin-top: 2px;
+}
+
+/* Tonight's Trend Spots (one row per game) */
+.nth-spots {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nth-spot-row {
+  background: #FAF8F4;
+  border: 1px solid #E5DFD3;
+  border-left: 4px solid #1A2535;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: grid;
+  grid-template-columns: minmax(155px, 195px) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.nth-spot-row.agree { border-left-color: #147A52; background: #F5FBF8; }
+.nth-spot-row.split { border-left-color: #94A3B8; background: #F8FAFC; }
+
+.nth-game-name {
+  font-weight: 800;
+  font-size: 0.94rem;
+  color: #1A2535;
+}
+
+.nth-game-meta {
+  font-size: 0.73rem;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.nth-play-main {
+  font-size: 0.9rem;
+  color: #1A2535;
+  line-height: 1.45;
+}
+
+.nth-play-main b {
+  color: #1A2535;
+}
+
+.nth-leo-cmp {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 700;
+}
+
+.nth-trend-sub {
+  font-size: 0.75rem;
+  color: #64748B;
+  margin-top: 3px;
+}
+
+.nth-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.nth-badge.agree { background: rgba(20, 122, 82, 0.14); color: #0F5C3D; border: 1px solid rgba(20, 122, 82, 0.35); }
+.nth-badge.disagree { background: rgba(100, 116, 139, 0.12); color: #475569; border: 1px solid rgba(100, 116, 139, 0.3); }
+.nth-badge.split { background: rgba(217, 119, 6, 0.12); color: #92400E; border: 1px solid rgba(217, 119, 6, 0.3); }
+
+/* Active Forward-Tracked Trend Cards */
+.nth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.nth-tcard {
+  background: #FAF8F4;
+  border: 1px solid #E5DFD3;
+  border-top: 3px solid #C9A84C;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nth-tcard h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  color: #1A2535;
+}
+
+.nth-sf-box {
+  background: #FFFFFF;
+  border: 1px solid #E2DBD0;
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.nth-sf-lab {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #147A52;
+}
+
+.nth-sf-val {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #1A2535;
+  font-variant-numeric: tabular-nums;
+}
+
+.nth-bt-line {
+  font-size: 0.74rem;
+  color: #64748B;
+}
+
+.nth-cond {
+  font-size: 0.79rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* Forward Ledger Table & Retired Drawer */
+.nth-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.nth-filters select, .nth-filters button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #D8D0C2;
+  background: #FAF7F2;
+  color: #1A2535;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.nth-filters button {
+  background: #1A2535;
+  color: #FAF7F2;
+  border-color: #1A2535;
+  cursor: pointer;
+}
+
+.nth-tbl-wrap {
+  overflow-x: auto;
+}
+
+.nth-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.nth-tbl th {
+  text-align: left;
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748B;
+  padding: 7px 8px;
+  border-bottom: 1px solid #E2DBD0;
+}
+
+.nth-tbl td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #F0ECE3;
+  font-variant-numeric: tabular-nums;
+}
+
+.nth-tbl .r { text-align: right; }
+.nth-w { color: #147A52; font-weight: 800; }
+.nth-l { color: #C0392B; font-weight: 800; }
+
+.nth-retired summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #475569;
+  padding: 6px 0;
+}
+
+.nth-mem-bar {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(201, 168, 76, 0.14);
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  font-size: 0.81rem;
+  color: #1A2535;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.nth-mem-bar a {
+  background: #1A2535;
+  color: #F3D98B;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 7px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .nth-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nth-spot-row { grid-template-columns: 1fr; gap: 6px; }
+}

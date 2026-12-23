@@ -136,31 +136,56 @@ function loadAllGames() {
   }
 
   // 3) Upcoming / ungraded games from picks-YYYY-MM-DD.json (today through +2 days)
+  const upcomingMeta = new Map();
   for (let shift = 0; shift <= 2; shift++) {
     const d = etDate(shift);
     const pk = readJson(path.join(NBA_DIR, `picks-${d}.json`));
     if (!pk || !Array.isArray(pk.games)) continue;
+    const readAt = pk.generated_at || pk.updated_at || new Date().toISOString();
     for (const g of pk.games) {
       const gid = String(g.game_id || "");
       if (!gid || byId.has(gid) || g.completed) continue;
       const home = normTeam(g.home), away = normTeam(g.away);
       if (!TEAM_NAMES[home] || !TEAM_NAMES[away]) continue;
       const mk = g.market || {};
+      const leo = g.leo || {};
+      const proj = leo.projected || {};
+      const hs = mk.home_spread != null && Number.isFinite(+mk.home_spread) ? +mk.home_spread : null;
+      const tot = mk.total != null && Number.isFinite(+mk.total) ? +mk.total : null;
+      const hml = mk.home_ml != null && Number.isFinite(+mk.home_ml) ? +mk.home_ml : null;
+      const aml = mk.away_ml != null && Number.isFinite(+mk.away_ml) ? +mk.away_ml : null;
       byId.set(gid, {
         gid,
         date: g.date || d,
         season: seasonOf(g.date || d),
         away, home,
         as: null, hs: null,
-        home_spread: Number.isFinite(+mk.home_spread) ? +mk.home_spread : null,
-        total: Number.isFinite(+mk.total) ? +mk.total : null,
-        home_ml: Number.isFinite(+mk.home_ml) ? +mk.home_ml : null,
-        away_ml: Number.isFinite(+mk.away_ml) ? +mk.away_ml : null,
+        home_spread: hs,
+        total: tot,
+        home_ml: hml,
+        away_ml: aml,
+      });
+      upcomingMeta.set(gid, {
+        gid,
+        date: g.date || d,
+        away, home,
+        tip_utc: g.tip_utc || "",
+        line_read_at: readAt,
+        home_spread: hs,
+        total: tot,
+        home_ml: hml,
+        away_ml: aml,
+        leo_home_margin: leo.home_margin != null && Number.isFinite(+leo.home_margin) ? +leo.home_margin : null,
+        leo_p_home: leo.p_home != null && Number.isFinite(+leo.p_home) ? +leo.p_home : null,
+        leo_total: proj.total != null && Number.isFinite(+proj.total) ? +proj.total : null,
       });
     }
   }
 
-  return Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date) || a.gid.localeCompare(b.gid));
+  return {
+    games: Array.from(byId.values()).sort((a, b) => a.date.localeCompare(b.date) || a.gid.localeCompare(b.gid)),
+    upcomingMeta,
+  };
 }
 
 function buildColumns(games) {
@@ -263,43 +288,116 @@ function unitsRow(C, i, m, g) {
   return 100 / 110;
 }
 
-function buildLibrary(C) {
+function hasMarketLine(C, i, market) {
+  if (market === "over" || market === "under") return C.tl[i] != null && Number.isFinite(C.tl[i]);
+  if (market === "ats") return C.sl[i] != null && Number.isFinite(C.sl[i]);
+  if (market === "ml") return C.ml[i] != null && Number.isFinite(C.ml[i]);
+  return false;
+}
+
+function fmtDateInt(dInt) {
+  const s = String(dInt || "");
+  return s.length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s;
+}
+
+function loadRegistry(presets) {
+  const regFile = path.join(OUT_DIR, "nba-registry.json");
+  const reg = readJson(regFile, {});
+  let dirty = false;
+  const today = etDate(0);
+  for (const p of presets) {
+    if (!reg[p.id]) {
+      // Original 16 presets launched 2026-12-14; any new preset gets today's date.
+      reg[p.id] = { found_date: p.initial_found || today, title: p.title };
+      dirty = true;
+    }
+  }
+  if (dirty) {
+    fs.mkdirSync(OUT_DIR, { recursive: true });
+    fs.writeFileSync(regFile, JSON.stringify(reg, null, 2) + "\n");
+  }
+  return reg;
+}
+
+function calcSplit(arr) {
+  let w = 0, l = 0, p = 0, u = 0;
+  for (const x of arr) {
+    if (x.g === 1) w++;
+    else if (x.g === 0) l++;
+    else p++;
+    u += x.u;
+  }
+  const decided = w + l;
+  const n = decided + p;
+  return {
+    w, l, p, n, decided,
+    pct: decided ? +((100 * w) / decided).toFixed(1) : null,
+    units: +u.toFixed(2),
+    roi: n ? +((100 * u) / n).toFixed(1) : null,
+  };
+}
+
+function buildLibrary(C, upcomingMeta) {
   const presets = [
-    { id: "nba-dog-blowout-20", title: "Underdogs bounce back after a 20+ point loss", market: "ats", f: { role: "dog", prevmax: "-20" }, conds: ["The team is the underdog.", "The team's previous game margin <= -20."] },
-    { id: "nba-road-dog-after-loss", title: "Road underdogs after a loss", market: "ats", f: { venue: "road", role: "dog", prev: "l" }, conds: ["The team is on the road.", "The team is the underdog.", "The team lost its previous game."] },
-    { id: "nba-home-fav-b2b", title: "Home favorites playing on a back to back", market: "ats", f: { venue: "home", role: "fav", rest: "b2b" }, conds: ["The team is at home.", "The team is favored to win.", "The team is on 0 days rest (back to back)."] },
-    { id: "nba-road-fav-rest-edge", title: "Road favorites with a rest edge", market: "ats", f: { venue: "road", role: "fav", rest: "more" }, conds: ["The team is on the road.", "The team is favored to win.", "The team has more rest than the opponent."] },
-    { id: "nba-home-dog-rest-edge", title: "Home underdogs with a rest edge", market: "ats", f: { venue: "home", role: "dog", rest: "more" }, conds: ["The team is at home.", "The team is the underdog.", "The team has more rest than the opponent."] },
-    { id: "nba-home-dog-after-miss", title: "Home underdogs after failing to cover", market: "ats", f: { venue: "home", role: "dog", prevats: "n" }, conds: ["The team is at home.", "The team is the underdog.", "The team failed to cover its previous game."] },
-    { id: "nba-road-b2b-under", title: "Games with a road team on a back to back (Under)", market: "under", f: { venue: "road", rest: "b2b" }, conds: ["The road team is on 0 days rest (back to back)."] },
-    { id: "nba-high-total-under", title: "High totals (238+) going Under", market: "under", f: { tmin: "238" }, conds: ["The closing total is >= 238."] },
-    { id: "nba-low-total-over", title: "Low totals (215 or less) going Over", market: "over", f: { tmax: "215" }, conds: ["The closing total is <= 215."] },
-    { id: "nba-fav-opp-b2b-ml", title: "Favorites against an opponent on a back to back", market: "ml", f: { role: "fav", rest: "oppb2b" }, conds: ["The team is favored to win.", "The opponent is on 0 days rest (back to back)."] },
-    { id: "nba-dog-3-loss-streak", title: "Underdogs on a 3+ game losing streak", market: "ats", f: { role: "dog", lstk: "3" }, conds: ["The team is the underdog.", "The team is on a 3+ game losing streak."] },
-    { id: "nba-big-fav-home", title: "Home big favorites (8 or more)", market: "ats", f: { venue: "home", role: "fav", smax: "-8" }, conds: ["The team is at home.", "The team is favored by 8 or more."] },
-    { id: "nba-big-dog-road", title: "Road big underdogs (8 or more)", market: "ats", f: { venue: "road", role: "dog", smin: "8" }, conds: ["The team is on the road.", "The team is an underdog of 8 or more."] },
-    { id: "nba-after-over-under", title: "Teams coming off an Over game (Under)", market: "under", f: { prevou: "o" }, conds: ["The team's previous game went over the total."] },
-    { id: "nba-fav-1d-rest-after-over", title: "Favorites on 1 day rest after an Over", market: "ats", f: { role: "fav", rest: "1d", prevou: "o" }, conds: ["The team is favored to win.", "The team is on 1 day rest.", "The previous game went over the total."] },
-    { id: "nba-dog-after-win-15", title: "Underdogs after a 15+ point win", market: "ats", f: { role: "dog", prevmin: "15" }, conds: ["The team is the underdog.", "The team's previous game margin >= +15."] },
+    { id: "nba-dog-blowout-20", initial_found: "2026-12-14", title: "Underdogs bounce back after a 20+ point loss", market: "ats", f: { role: "dog", prevmax: "-20" }, conds: ["Underdogs coming off a loss by 20 or more points, this season and last."] },
+    { id: "nba-road-dog-after-loss", initial_found: "2026-12-14", title: "Road underdogs after a loss", market: "ats", f: { venue: "road", role: "dog", prev: "l" }, conds: ["Road underdogs coming off a straight-up loss, this season and last."] },
+    { id: "nba-home-fav-b2b", initial_found: "2026-12-14", title: "Home favorites playing on a back to back", market: "ats", f: { venue: "home", role: "fav", rest: "b2b" }, conds: ["Home favorites playing on zero days rest (back to back)."] },
+    { id: "nba-road-fav-rest-edge", initial_found: "2026-12-14", title: "Road favorites with a rest edge", market: "ats", f: { venue: "road", role: "fav", rest: "more" }, conds: ["Road favorites with more rest days than the home team."] },
+    { id: "nba-home-dog-rest-edge", initial_found: "2026-12-14", title: "Home underdogs with a rest edge", market: "ats", f: { venue: "home", role: "dog", rest: "more" }, conds: ["Home underdogs with more rest days than the visiting team."] },
+    { id: "nba-home-dog-after-miss", initial_found: "2026-12-14", title: "Home underdogs after failing to cover", market: "ats", f: { venue: "home", role: "dog", prevats: "n" }, conds: ["Home underdogs coming off an ATS loss in their previous game."] },
+    { id: "nba-road-b2b-under", initial_found: "2026-12-14", title: "Games with a road team on a back to back (Under)", market: "under", f: { venue: "road", rest: "b2b" }, conds: ["Games where the road team is playing on zero days rest (back to back)."] },
+    { id: "nba-high-total-under", initial_found: "2026-12-14", title: "High totals (238+) going Under", market: "under", f: { tmin: "238" }, conds: ["Games with a posted total of 238 or higher."] },
+    { id: "nba-low-total-over", initial_found: "2026-12-14", title: "Low totals (215 or less) going Over", market: "over", f: { tmax: "215" }, conds: ["Games with a posted total of 215 or lower."] },
+    { id: "nba-fav-opp-b2b-ml", initial_found: "2026-12-14", title: "Favorites against an opponent on a back to back", market: "ml", f: { role: "fav", rest: "oppb2b" }, conds: ["Favorites facing an opponent on zero days rest (back to back)."] },
+    { id: "nba-dog-3-loss-streak", initial_found: "2026-12-14", title: "Underdogs on a 3+ game losing streak", market: "ats", f: { role: "dog", lstk: "3" }, conds: ["Underdogs entering on a losing streak of 3 or more games."] },
+    { id: "nba-big-fav-home", initial_found: "2026-12-14", title: "Home big favorites (8 or more)", market: "ats", f: { venue: "home", role: "fav", smax: "-8" }, conds: ["Home teams favored by 8 or more points."] },
+    { id: "nba-big-dog-road", initial_found: "2026-12-14", title: "Road big underdogs (8 or more)", market: "ats", f: { venue: "road", role: "dog", smin: "8" }, conds: ["Road teams listed as underdogs of 8 or more points."] },
+    { id: "nba-after-over-under", initial_found: "2026-12-14", title: "Teams coming off an Over game (Under)", market: "under", f: { prevou: "o" }, conds: ["Games featuring a team whose previous game went over the closing total."] },
+    { id: "nba-fav-1d-rest-after-over", initial_found: "2026-12-14", title: "Favorites on 1 day rest after an Over", market: "ats", f: { role: "fav", rest: "1d", prevou: "o" }, conds: ["Favorites playing on 1 day of rest after their previous game went over."] },
+    { id: "nba-dog-after-win-15", initial_found: "2026-12-14", title: "Underdogs after a 15+ point win", market: "ats", f: { role: "dog", prevmin: "15" }, conds: ["Underdogs coming off a straight-up win by 15 or more points."] },
+    { id: "nba-dog-after-win-10", initial_found: "2026-12-23", title: "Underdogs after a 10+ point win", market: "ats", f: { role: "dog", prevmin: "10" }, conds: ["Underdogs coming off a straight-up win by 10 or more points, this season and last."] },
   ];
 
-  function matches(i, f) {
-    return matchesRow(C, i, f);
-  }
+  const registry = loadRegistry(presets);
+  const active = [];
+  const retired = [];
+  const forwardLedger = [];
 
-  const out = [];
   for (const p of presets) {
+    const foundDate = (registry[p.id] && registry[p.id].found_date) || "2026-12-14";
+    const foundInt = Number(foundDate.replace(/-/g, ""));
     const totals = p.market === "over" || p.market === "under";
     const seen = new Set();
     let w = 0, l = 0, push = 0, u = 0;
-    const byS = {}, curve = [0], upcoming = [], resList = [];
+    const byS = {}, curve = [0], upcoming = [], upcomingDetail = [], resList = [];
+    const backtestRows = [], forwardRows = [];
+
     for (let i = 0; i < C.s.length; i++) {
-      if (!matches(i, p.f)) continue;
+      if (!matchesRow(C, i, p.f)) continue;
       if (C.pf[i] == null) {
+        // Bug 2 fix: no line, no active play; hide it.
+        if (!hasMarketLine(C, i, p.market)) continue;
         if (!(totals && seen.has(C.gid[i]))) {
-          const line = p.market === "over" ? `Over ${C.tl[i]}` : p.market === "under" ? `Under ${C.tl[i]}` : p.market === "ml" ? `${nick(C.tm[i])} ML` : `${nick(C.tm[i])} ${C.sl[i] > 0 ? "+" : ""}${C.sl[i]}`;
+          const line = p.market === "over" ? `Over ${C.tl[i]}`
+            : p.market === "under" ? `Under ${C.tl[i]}`
+            : p.market === "ml" ? `${nick(C.tm[i])} ML (${C.ml[i] > 0 ? "+" : ""}${C.ml[i]})`
+            : `${nick(C.tm[i])} ${C.sl[i] > 0 ? "+" : ""}${C.sl[i]}`;
           const where = C.ha[i] === 1 ? "vs" : "at";
+          const meta = upcomingMeta.get(C.gid[i]) || {};
           upcoming.push(`${line} ${where} ${nick(C.op[i])}`);
+          upcomingDetail.push({
+            gid: C.gid[i],
+            date: fmtDateInt(C.d[i]),
+            team: C.tm[i],
+            opp: C.op[i],
+            is_home: C.ha[i] === 1,
+            market: p.market,
+            play: line,
+            spread: C.sl[i],
+            total: C.tl[i],
+            ml: C.ml[i],
+            line_read_at: meta.line_read_at || null,
+          });
         }
         seen.add(C.gid[i]);
         continue;
@@ -307,17 +405,41 @@ function buildLibrary(C) {
       if (totals) { if (seen.has(C.gid[i])) continue; seen.add(C.gid[i]); }
       const g = gradeRow(C, i, p.market);
       if (g == null) continue;
+      const uVal = unitsRow(C, i, p.market, g);
       if (g === 1) w++; else if (g === 0) l++; else push++;
-      u += unitsRow(C, i, p.market, g);
+      u += uVal;
       curve.push(+u.toFixed(2));
       resList.push(g);
       const s = C.s[i];
       byS[s] = byS[s] || { w: 0, l: 0, u: 0 };
       if (g === 1) byS[s].w++; else if (g === 0) byS[s].l++;
-      byS[s].u += unitsRow(C, i, p.market, g);
+      byS[s].u += uVal;
+
+      const dStr = fmtDateInt(C.d[i]);
+      const playTxt = p.market === "over" ? `Over ${C.tl[i]}`
+        : p.market === "under" ? `Under ${C.tl[i]}`
+        : p.market === "ml" ? `${nick(C.tm[i])} ML`
+        : `${nick(C.tm[i])} ${C.sl[i] > 0 ? "+" : ""}${C.sl[i]}`;
+      const rowRec = {
+        date: dStr,
+        gid: C.gid[i],
+        trend_id: p.id,
+        trend_title: p.title,
+        market: p.market,
+        matchup: C.ha[i] === 1 ? `${nick(C.op[i])} at ${nick(C.tm[i])}` : `${nick(C.tm[i])} at ${nick(C.op[i])}`,
+        play: playTxt,
+        score: `${C.pf[i]}-${C.pa[i]}`,
+        result: g === 1 ? "W" : g === 0 ? "L" : "P",
+        units: +uVal.toFixed(2),
+        g, u: uVal,
+      };
+      if (C.d[i] < foundInt) backtestRows.push(rowRec);
+      else forwardRows.push(rowRec);
     }
-    const n = w + l + push;
-    if (w + l < 20) continue;
+
+    const decided = w + l;
+    const n = decided + push;
+    if (decided < 20) continue;
     const last10 = resList.slice(-10);
     const l10w = last10.filter(x => x === 1).length, l10l = last10.filter(x => x === 0).length, l10p = last10.filter(x => x === 0.5).length;
     let stk = 0, sv = null;
@@ -329,15 +451,24 @@ function buildLibrary(C) {
     }
     const seasons = Object.keys(byS).length;
     const seasonsUp = Object.values(byS).filter(x => x.u > 0).length;
-    out.push({
+    const foundOn = calcSplit(backtestRows);
+    const sinceFound = calcSplit(forwardRows);
+
+    const item = {
       id: p.id,
       title: p.title,
       sport: "NBA",
       market: p.market,
       f: p.f,
       conditions: p.conds,
+      found_date: foundDate,
+      found_on: foundOn,
+      since_found: {
+        ...sinceFound,
+        games: forwardRows.slice(-20).reverse().map(({ g, u: _u, ...rest }) => rest),
+      },
       w, l, p: push, n,
-      pct: +((100 * w) / (w + l)).toFixed(1),
+      pct: +((100 * w) / decided).toFixed(1),
       units: +u.toFixed(1),
       roi: +((100 * u) / n).toFixed(1),
       seasons,
@@ -346,9 +477,173 @@ function buildLibrary(C) {
       streak: stk ? `${sv === 1 ? "W" : "L"}${stk}` : "None",
       curve: curve.length > 80 ? curve.filter((_, idx) => idx === 0 || idx === curve.length - 1 || idx % Math.ceil(curve.length / 80) === 0) : curve,
       upcoming,
+      upcoming_detail: upcomingDetail,
+    };
+
+    // Noise cut & retirement rules (handoff Section 3):
+    // Show in active grid only if >= 30 decided games, positive in both seasons, overall positive ROI,
+    // and since-found record is not losing after 15+ forward games.
+    let retireReason = "";
+    if (decided < 30) retireReason = `Sample under 30 games (${decided} decided)`;
+    else if (seasons < 2 || seasonsUp < 2) retireReason = `Did not hold positive in both seasons (${seasonsUp}/${seasons} seasons up)`;
+    else if (item.roi <= 0) retireReason = `Overall record is negative (${item.units}u, ${item.roi}% ROI)`;
+    else if (sinceFound.decided >= 15 && sinceFound.units < 0) retireReason = `Losing since found (${sinceFound.w}-${sinceFound.l}, ${sinceFound.units}u on ${sinceFound.decided} forward games)`;
+
+    if (retireReason) {
+      retired.push({ ...item, retire_reason: retireReason });
+    } else {
+      active.push(item);
+      for (const fr of forwardRows) {
+        const { g, u: _u, ...cleanRow } = fr;
+        forwardLedger.push(cleanRow);
+      }
+    }
+  }
+
+  // Rank active trends by forward (since_found) performance first, not backtest ROI.
+  const rankScore = (x) => {
+    const sf = x.since_found || {};
+    const sfScore = (sf.decided > 0 ? sf.units * 3 + (sf.pct - 50) * 0.25 : 0);
+    return sfScore + x.roi * 0.15;
+  };
+  active.sort((a, b) => rankScore(b) - rankScore(a));
+  retired.sort((a, b) => (b.since_found.units || 0) - (a.since_found.units || 0));
+  forwardLedger.sort((a, b) => b.date.localeCompare(a.date) || a.trend_title.localeCompare(b.trend_title));
+
+  return { active, retired, forwardLedger };
+}
+
+function buildTonightSpots(activeTrends, upcomingMeta) {
+  // Collect all active trend fits per upcoming game from the SINGLE line read in upcomingMeta.
+  const byGame = new Map();
+  for (const tr of activeTrends) {
+    for (const u of tr.upcoming_detail || []) {
+      const meta = upcomingMeta.get(u.gid);
+      if (!meta) continue;
+      if (!byGame.has(u.gid)) byGame.set(u.gid, { meta, side: [], total: [] });
+      const entry = byGame.get(u.gid);
+      const mGroup = (u.market === "over" || u.market === "under") ? "total" : "side";
+      entry[mGroup].push({
+        trend_id: tr.id,
+        trend_title: tr.title,
+        market: u.market,
+        team: u.team,
+        opp: u.opp,
+        is_home: u.is_home,
+        play: u.play,
+        spread: u.spread,
+        total: u.total,
+        ml: u.ml,
+        since_found: { w: tr.since_found.w, l: tr.since_found.l, units: tr.since_found.units, pct: tr.since_found.pct },
+        found_on: { w: tr.found_on.w, l: tr.found_on.l, units: tr.found_on.units, pct: tr.found_on.pct },
+        url: trendHashUrl(tr.market, tr.f),
+      });
+    }
+  }
+
+  const fmtLeoSpread = (meta) => {
+    if (meta.leo_home_margin == null) return null;
+    const m = Math.round(meta.leo_home_margin * 2) / 2;
+    if (m === 0) return "Even";
+    return m > 0 ? `${nick(meta.home)} -${m}` : `${nick(meta.away)} -${Math.abs(m)}`;
+  };
+
+  const evalSpotGroup = (meta, spots, group) => {
+    if (!spots.length) return null;
+    // Bug 4 fix: net opposing sides per game & market
+    if (group === "side") {
+      const teams = [...new Set(spots.map(s => s.team))];
+      if (teams.length > 1) {
+        return {
+          group: "side",
+          split: true,
+          play: "Trends split: no play",
+          leo_number: fmtLeoSpread(meta),
+          agree: "split",
+          spots,
+        };
+      }
+      const top = spots[0]; // already ordered by since_found rank
+      let agree = "neutral";
+      if (meta.leo_home_margin != null && top.market === "ats" && top.spread != null) {
+        const teamMargin = top.is_home ? meta.leo_home_margin : -meta.leo_home_margin;
+        const coverDiff = teamMargin + top.spread;
+        agree = coverDiff > 0.25 ? "agree" : coverDiff < -0.25 ? "disagree" : "neutral";
+      } else if (meta.leo_p_home != null && top.market === "ml") {
+        const leoFavHome = meta.leo_p_home >= 0.5;
+        agree = (leoFavHome === top.is_home) ? "agree" : "disagree";
+      }
+      return {
+        group: "side",
+        split: false,
+        play: top.play,
+        trend_id: top.trend_id,
+        trend_title: top.trend_title,
+        since_found: top.since_found,
+        found_on: top.found_on,
+        leo_number: fmtLeoSpread(meta),
+        agree,
+        spot_count: spots.length,
+        spots,
+      };
+    } else {
+      const sides = [...new Set(spots.map(s => s.market))];
+      if (sides.length > 1) {
+        return {
+          group: "total",
+          split: true,
+          play: "Trends split: no play",
+          leo_number: meta.leo_total != null ? `${meta.leo_total}` : null,
+          agree: "split",
+          spots,
+        };
+      }
+      const top = spots[0];
+      let agree = "neutral";
+      if (meta.leo_total != null && top.total != null) {
+        const diff = meta.leo_total - top.total;
+        if (top.market === "over") agree = diff > 0.5 ? "agree" : diff < -0.5 ? "disagree" : "neutral";
+        else agree = diff < -0.5 ? "agree" : diff > 0.5 ? "disagree" : "neutral";
+      }
+      return {
+        group: "total",
+        split: false,
+        play: top.play,
+        trend_id: top.trend_id,
+        trend_title: top.trend_title,
+        since_found: top.since_found,
+        found_on: top.found_on,
+        leo_number: meta.leo_total != null ? `${meta.leo_total}` : null,
+        agree,
+        spot_count: spots.length,
+        spots,
+      };
+    }
+  };
+
+  const out = [];
+  for (const { meta, side, total } of byGame.values()) {
+    const sideRes = evalSpotGroup(meta, side, "side");
+    const totalRes = evalSpotGroup(meta, total, "total");
+    if (!sideRes && !totalRes) continue;
+    out.push({
+      gid: meta.gid,
+      date: meta.date,
+      tip_utc: meta.tip_utc,
+      away: meta.away,
+      home: meta.home,
+      matchup: `${nick(meta.away)} at ${nick(meta.home)}`,
+      line_read_at: meta.line_read_at,
+      market_spread: meta.home_spread != null ? (meta.home_spread === 0 ? "Even" : meta.home_spread < 0 ? `${nick(meta.home)} ${meta.home_spread}` : `${nick(meta.away)} -${meta.home_spread}`) : null,
+      market_total: meta.total,
+      leo_spread: fmtLeoSpread(meta),
+      leo_total: meta.leo_total,
+      side: sideRes,
+      total: totalRes,
     });
   }
-  out.sort((a, b) => Math.abs(b.roi) - Math.abs(a.roi));
+  // Sort by date then tip_utc then agree_with_leo
+  out.sort((a, b) => a.date.localeCompare(b.date) || String(a.tip_utc || "").localeCompare(String(b.tip_utc || "")));
   return out;
 }
 
@@ -418,11 +713,10 @@ function buildGameTrends(C, library) {
 
   const spotTag = (C, i, market) => {
     const tm = nick(C.tm[i]);
-    if (market === "over") return C.tl[i] != null ? `Over ${C.tl[i]}` : `${tm} Overs`;
-    if (market === "under") return C.tl[i] != null ? `Under ${C.tl[i]}` : `${tm} Unders`;
+    if (market === "over") return `Over ${C.tl[i]}`;
+    if (market === "under") return `Under ${C.tl[i]}`;
     if (market === "ml") return `${tm} ML`;
-    if (C.sl[i] != null) return `${tm} ${C.sl[i] > 0 ? "+" : ""}${C.sl[i]}`;
-    return C.ha[i] === 1 ? `${tm} at home` : `${tm} on the road`;
+    return `${tm} ${C.sl[i] > 0 ? "+" : ""}${C.sl[i]}`;
   };
 
   for (let i = 0; i < C.s.length; i++) {
@@ -434,10 +728,11 @@ function buildGameTrends(C, library) {
     const venue = C.ha[i] === 1 ? "home" : "road";
     const venueTxt = venue === "home" ? "at home" : "on the road";
 
-    // 1) League-wide library presets fitting this game
+    // 1) Active library presets fitting this game (strictly requiring posted market line)
     for (const p of library) {
+      if (!hasMarketLine(C, i, p.market)) continue;
       if (!matchesRow(C, i, p.f)) continue;
-      if (p.w + p.l < 20 || p.pct < 51.5) continue;
+      if (p.w + p.l < 30 || p.pct < 51.5) continue;
       byGame[gid].push({
         team: tm,
         market: p.market,
@@ -450,12 +745,13 @@ function buildGameTrends(C, library) {
         p: p.p || 0,
         pct: p.pct,
         roi: p.roi,
+        since_found: p.since_found ? { w: p.since_found.w, l: p.since_found.l, units: p.since_found.units } : null,
         scope: "league",
         url: trendHashUrl(p.market, p.f),
       });
     }
 
-    // 2) Clean per-team venue & recent situational trends (strictly historical 2025-26 to 2026-27)
+    // 2) Clean per-team venue & recent situational trends (strictly requiring posted market line)
     const teamSpecs = [
       { f: { team: tm, venue }, label: `${tmNick} ${venueTxt}`, markets: ["ats", "over", "under"] },
       ...(C.pW[i] === 0 ? [{ f: { team: tm, prev: "l" }, label: `${tmNick} after a loss`, markets: ["ats", "over", "under"] }] : []),
@@ -467,6 +763,7 @@ function buildGameTrends(C, library) {
 
     for (const sp of teamSpecs) {
       for (const m of sp.markets) {
+        if (!hasMarketLine(C, i, m)) continue;
         const r = evalCached(sp.f, m);
         if (!r || r.decided < 15) continue;
         if (r.pct < 56.0 || (r.decided < 20 && r.pct < 58.0)) continue;
@@ -508,27 +805,27 @@ function buildGameTrends(C, library) {
       return edge * Math.min(1.25, Math.sqrt(dec / 35));
     };
     dedup.sort((a, b) => score(b) - score(a));
-    // Balance teams so one side doesn't crowd out the other when both have real trends
-    const picked = [];
-    const teamCounts = {};
-    for (const x of dedup) {
-      if (picked.length >= 6) break;
-      const tc = teamCounts[x.team] || 0;
-      if (tc >= 2 && dedup.some(y => !picked.includes(y) && (teamCounts[y.team] || 0) < 2)) continue;
-      picked.push(x);
-      teamCounts[x.team] = tc + 1;
-    }
+    // Bug 4 fix: drop conflicting opposing ATS sides or Over+Under on the same game
+    const atsTeams = new Set(dedup.filter(x => x.market === "ats").map(x => x.team));
+    const ouSides = new Set(dedup.filter(x => x.market === "over" || x.market === "under").map(x => x.market));
+    const clean = dedup.filter(x => {
+      if (x.market === "ats" && atsTeams.size > 1) return false;
+      if ((x.market === "over" || x.market === "under") && ouSides.size > 1) return false;
+      return true;
+    });
+    const picked = clean.slice(0, 6);
     if (picked.length) out[gid] = picked;
   }
   return out;
 }
 
 function main() {
-  const games = loadAllGames();
+  const { games, upcomingMeta } = loadAllGames();
   const cols = buildColumns(games);
   const seasons = [...new Set(games.map(g => g.season))].sort((a, b) => a - b);
-  const library = buildLibrary(cols);
-  const gameTrends = buildGameTrends(cols, library);
+  const { active, retired, forwardLedger } = buildLibrary(cols, upcomingMeta);
+  const tonightSpots = buildTonightSpots(active, upcomingMeta);
+  const gameTrends = buildGameTrends(cols, active);
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const nowIso = new Date().toISOString();
@@ -546,21 +843,24 @@ function main() {
     sport: "NBA",
     updated_at: nowIso,
     window: `${seasons[0] || 2026} to ${seasons[seasons.length - 1] || 2027}`,
-    min_games: 20,
-    note: "Past results, not predictions. Sorted by largest ROI across 2025-26 and 2026-27 NBA games.",
-    trends: library,
+    min_games: 30,
+    note: "Ranked by honest forward record since each trend was found. Only trends with 30+ games that held in both seasons stay active; misses and retired trends stay public.",
+    tonight_spots: tonightSpots,
+    trends: active,
+    retired,
+    forward_ledger: forwardLedger.slice(0, 250),
   };
   fs.writeFileSync(path.join(OUT_DIR, "nba-library.json"), JSON.stringify(libDoc, null, 2) + "\n");
 
   const gameTrendsDoc = {
     sport: "NBA",
     updated_at: nowIso,
-    note: "Historical NBA library and team situational trends (2025-26 to 2026-27) that fit each upcoming game, by ESPN game id. Past results, not predictions.",
+    note: "Historical NBA library and team situational trends (2025-26 to 2026-27) that fit each upcoming game with a posted line, conflict-netted per game and market.",
     games: gameTrends,
   };
   fs.writeFileSync(path.join(OUT_DIR, "nba-game-trends.json"), JSON.stringify(gameTrendsDoc, null, 2) + "\n");
 
-  console.log(`NBA Trends built: ${games.length} games (${cols.s.length} team rows), ${library.length} library trends, ${Object.keys(gameTrends).length} upcoming games with trends.`);
+  console.log(`NBA Trends built: ${games.length} games, ${active.length} active trends (${retired.length} retired), ${tonightSpots.length} tonight game spots, ${forwardLedger.length} forward-graded rows.`);
 }
 
 main();
