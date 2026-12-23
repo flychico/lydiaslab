@@ -152,7 +152,7 @@ function main() {
     for (const side of ["home", "away"]) {
       const tm = g[side];
       const list = Array.isArray(missing[side]) ? missing[side] : [];
-      let absMin = 0, outCreator = false, outScorer = false;
+      let absMin = 0, outCreator = false, outScorer = false, outRebounder = false;
       for (const m of list) {
         const isOut = String(m.status || "").toLowerCase() === "out" || Number(m.weight || 0) >= 1;
         if (!isOut) continue;
@@ -162,11 +162,13 @@ function main() {
         const played = pl ? pl.pre.filter(row => Number(row[2]) > 0 && row[3] != null) : [];
         const n = played.length;
         const ppg = n >= 3 ? played.reduce((s, r) => s + Number(r[3] || 0), 0) / n : 0;
+        const rpg = n >= 3 ? played.reduce((s, r) => s + Number(r[4] || 0), 0) / n : 0;
         const apg = n >= 3 ? played.reduce((s, r) => s + Number(r[5] || 0), 0) / n : 0;
         if (apg >= 3.5 || (mpg > 0 && apg / mpg >= 0.14)) outCreator = true;
         if (ppg >= 14.0 || Number(m.value || 0) >= 5.0) outScorer = true;
+        if (rpg >= 6.0 || (mpg > 0 && rpg / mpg >= 0.22)) outRebounder = true;
       }
-      teamAbsence.set(`${gid}|${tm}`, { team_absent_min: r1(absMin), out_creator: outCreator, out_scorer: outScorer });
+      teamAbsence.set(`${gid}|${tm}`, { team_absent_min: r1(absMin), out_creator: outCreator, out_scorer: outScorer, out_rebounder: outRebounder });
     }
   }
 
@@ -180,7 +182,7 @@ function main() {
       const pl = logById.get(pid);
       const log = pl ? pl.pre.slice(-20) : [];
       const b2b = g ? (home ? g.b2b_home : g.b2b_away) : false;
-      const ta = teamAbsence.get(`${r.game_id}|${r.team}`) || { team_absent_min: 0, out_creator: false, out_scorer: false };
+      const ta = teamAbsence.get(`${r.game_id}|${r.team}`) || { team_absent_min: 0, out_creator: false, out_scorer: false, out_rebounder: false };
       playersMap.set(pid, {
         id: pid,
         player: r.player || (pl && pl.name) || "",
@@ -196,6 +198,7 @@ function main() {
         team_absent_min: ta.team_absent_min,
         out_creator: ta.out_creator,
         out_scorer: ta.out_scorer,
+        out_rebounder: ta.out_rebounder,
         log,
         markets: {}
       });

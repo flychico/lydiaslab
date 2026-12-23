@@ -547,6 +547,7 @@ function getPropLeans(g, stepUps, limit) {
           if (isStepUp) continue;
           if (k === "ast" && p.out_creator && Number(m.season_avg || m.l10_avg || m.proj || 0) >= 2.5) continue;
           if (k === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;
+          if (k === "reb" && p.out_rebounder && Number(m.season_avg || m.l10_avg || m.proj || 0) >= 4.0) continue;
         }
         const sd = m.sd && m.sd > 0 ? +m.sd : meta.sd;
         const score = (absGap / sd) + (isStepUp ? 0.55 : 0);

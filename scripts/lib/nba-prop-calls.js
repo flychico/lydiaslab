@@ -149,6 +149,9 @@
       if (mk === "pts" && player.out_scorer && minutes >= 24) {
         return { ok: false, side, gap, why: "UNDER blocked: key scorer OUT (PTS usage step-up risk)" };
       }
+      if (evalDate && String(evalDate).slice(0, 10) >= "2026-12-23" && mk === "reb" && player.out_rebounder && Number(m.season_avg || m.l10_avg || proj || 0) >= 4.0) {
+        return { ok: false, side, gap, why: "UNDER blocked: key frontcourt rebounder OUT (REB step-up risk)" };
+      }
     }
     const odds = side === "over" ? (m.over_odds ?? m.price_1) : (m.under_odds ?? m.price_2);
     if (odds == null || !Number.isFinite(Number(odds))) {

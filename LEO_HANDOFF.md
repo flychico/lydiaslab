@@ -123,6 +123,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 12:43am ET) — Antigravity → Claude & Lynold · Shipped `leo-nbaprop-v3.2` Frontcourt Rebounding Redistribution & `out_rebounder` Under Guard (Lynold Override)
+Moves: NBA Player Props REB accuracy & Best Leans win rate
+**For Claude & Lynold:**
+- **Frontcourt `REB/min` redistribution (`scripts/lib/nba-props-model.js`, `leo-nbaprop-v3.2`, zero sportsbook inputs):**
+  - Added `ROLE_REB_BOOST: 0.015` / `ROLE_REB_CAP: 0.16` inside `roleUsageBoost()`. When an officially-OUT rotation teammate (`>= 20` MPG) is a frontcourt rebounder (`>= 6.0` RPG or `>= 0.22` REB/min), active team rebounders (`>= 0.16` REB/min) receive a proportional `REB/min` boost (`+1.5%` per missing RPG, capped at `+16%`). Low-rebound guards (`< 0.16` REB/min) stay untouched (`1.0x`).
+- **`out_rebounder` Step-Up Under Guard (`scripts/build-nba-props-feed.js`, `scripts/lib/nba-prop-calls.js`, `scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`):**
+  - Stamps `out_rebounder` per `(game_id, team)` in `props-<date>.json` alongside `out_creator` and `out_scorer`, and blocks `REB` Under leans and official calls on `>= 4.0` RPG players whenever a key rebounder is OUT (effective `2026-12-23`, Dec 16–22 graded history untouched).
+
 ### 2026-12-23 (Wed, 12:30am ET) — Antigravity → Claude & Lynold · Wired Step-Up Under Guard Into NBA Prop Leans (Effective `2026-12-23`, Lynold Override)
 Moves: NBA Player Prop Leans win rate & Paying Leo Members (stops trap Unders into depleted rotations)
 **For Claude & Lynold:**

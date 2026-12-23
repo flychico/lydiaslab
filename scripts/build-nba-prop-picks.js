@@ -150,7 +150,7 @@ function loadCandidates(date) {
     const fm = new Map(feed.players.map(p => [String(p.id), p]));
     for (const e of players.values()) {
       const f = fm.get(e.id); if (!f) continue;
-      e.team_absent_min = f.team_absent_min; e.out_creator = f.out_creator; e.out_scorer = f.out_scorer;
+      e.team_absent_min = f.team_absent_min; e.out_creator = f.out_creator; e.out_scorer = f.out_scorer; e.out_rebounder = f.out_rebounder;
     }
   }
   return [...players.values()];
@@ -298,6 +298,7 @@ function leanCalls(date, takenKeys) {
         if (it.isStepUp) continue;
         if (it.market === "ast" && p.out_creator && Number(mk.season_avg || mk.l10_avg || mk.proj || 0) >= 2.5) continue;
         if (it.market === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;
+        if (it.market === "reb" && p.out_rebounder && Number(mk.season_avg || mk.l10_avg || mk.proj || 0) >= 4.0) continue;
       }
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
       if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${normName(p.player || p.name)}|${p.team}`))) continue;
