@@ -127,6 +127,7 @@ function renderNav(active) {
   // Recaps tab there; MLB's daily recaps sit under its Results drop menu.
   const LAB = sport === "NBA"
     ? [
+        ["/member-hub/", "Member Hub (Sign In)"],
         [prefix + "referees/", "Referee ATS Trends"],
         [prefix + "tools/player-props/", "Player Props Workbench"],
         [prefix + "tools/model-tuner/", "Model Tuner"],
@@ -137,6 +138,7 @@ function renderNav(active) {
       ]
     : sport === "MLB"
     ? [
+        ["/member-hub/", "Member Hub (Sign In)"],
         ["/umpires/", "Umpire Trends"],
         [prefix + "member-brief/", "Daily Member Brief"],
         [prefix + "tools/offense-matchups/", "Offense Matchup"],
@@ -146,6 +148,7 @@ function renderNav(active) {
         [prefix + "tools/totals-projections/", "Totals Projections"]
       ]
     : [
+        ["/member-hub/", "Member Hub (Sign In)"],
         [prefix + "referees/", "Referee ATS Trends"],
         [prefix + "tools/injury-tracker/", "Injury Tracker"],
         [prefix + "tools/model-tuner/", "Model Tuner"],
@@ -205,6 +208,7 @@ function renderNav(active) {
   ];
   
   links.push(["/parlay/", "More", [
+    ["/member-hub/", "Member Hub (Sign In)"],
     ["/parlay/", "Leo Parlay"],
     ["/nfl/trends/", "NFL Trends Explorer"],
     ["/nba/trends/", "NBA Trends Explorer"],
