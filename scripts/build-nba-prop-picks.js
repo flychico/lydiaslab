@@ -281,6 +281,9 @@ function leanCalls(date, takenKeys) {
       if (CALLS.isInjuredStatus(p.status)) continue;
       const mk = (p.markets || {})[it.market] || {};
       const side = it.side.toLowerCase();
+      const projVal = num(mk.proj), lineVal = num(mk.line);
+      if (projVal == null || lineVal == null) continue;
+      if (side === "over" ? !(projVal > lineVal) : !(projVal < lineVal)) continue;
       const price = num(side === "over" ? mk.over_odds : mk.under_odds);
       if (price == null) continue;
       // No heavy juice: Dec 17-21 skipped -165 or worse; from 2026-12-22 (Lynold approval) cap at -150 (skip -151 or worse).

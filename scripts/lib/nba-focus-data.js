@@ -536,8 +536,9 @@ function getPropLeans(g, stepUps, limit) {
         if (!m || m.proj == null || m.line == null) continue;
         const gap = r1(+m.proj - +m.line);
         const absGap = Math.abs(gap);
-        const side = gap >= 0 ? "Over" : "Under";
-        const odds = gap >= 0 ? m.over_odds : m.under_odds;
+        if (absGap < 0.1) continue;
+        const side = gap > 0 ? "Over" : "Under";
+        const odds = gap > 0 ? m.over_odds : m.under_odds;
         // Match official lean cap (Lynold, 2026-12-22): skip props priced worse than -150 from Dec 22 onward.
         if (g.date >= "2026-12-22" && odds != null && Number.isFinite(+odds) && +odds < -150) continue;
         // Step-Up Under Guard (Lynold, 2026-12-22): never recommend UNDER leans into heavy step-up spikes from Dec 23 onward.

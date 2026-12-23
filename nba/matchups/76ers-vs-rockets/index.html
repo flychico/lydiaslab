@@ -305,6 +305,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
+        <span class="vl-mkt">REB</span>
+        <span class="vl-badge">LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/fred-vanvleet/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Fred VanVleet</a> Over 2.5 REB</h3>
+      <div class="vl-sub">Rockets</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>3.3</b></div>
+        <div class="vl-num"><small>Line</small><b>2.5 (-139)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+0.8</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="fredvanvleet|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 3.3 REB on about 32 minutes against a 2.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
         <span class="vl-mkt">AST</span>
         <span class="vl-badge">LEAN · GRADED</span>
       </div>
@@ -312,7 +326,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">76ers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>5.5</b></div>
-        <div class="vl-num"><small>Line</small><b>4.5 (-113)</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-121)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="vjedgecombe|ast" style="margin-top:8px"></div>
@@ -326,25 +340,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>24.6</b></div>
-        <div class="vl-num"><small>Line</small><b>22.5 (-117)</b></div>
+        <div class="vl-num"><small>Line</small><b>22.5 (-114)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="kevindurant|pts" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 24.6 PTS on about 36 minutes against a 22.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PTS</span>
-        <span class="vl-badge">LEAN · GRADED</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/jaylen-brown/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Jaylen Brown</a> Over 22.5 PTS</h3>
-      <div class="vl-sub">76ers</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>25.4</b></div>
-        <div class="vl-num"><small>Line</small><b>22.5 (-108)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.9</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="jaylenbrown|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 25.4 PTS on about 35 minutes against a 22.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -833,7 +833,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910179","tip_utc":"2026-12-24T00:30:00.000Z","player":"VJ Edgecombe","market":"ast","side":"over","line":4.5,"price":-113},{"game_id":"401910179","tip_utc":"2026-12-24T00:30:00.000Z","player":"Kevin Durant","market":"pts","side":"over","line":22.5,"price":-117},{"game_id":"401910179","tip_utc":"2026-12-24T00:30:00.000Z","player":"Jaylen Brown","market":"pts","side":"over","line":22.5,"price":-108}];
+  const leanCalls = [{"game_id":"401910179","tip_utc":"2026-12-24T00:30:00.000Z","player":"Fred VanVleet","market":"reb","side":"over","line":2.5,"price":-139},{"game_id":"401910179","tip_utc":"2026-12-24T00:30:00.000Z","player":"VJ Edgecombe","market":"ast","side":"over","line":4.5,"price":-121},{"game_id":"401910179","tip_utc":"2026-12-24T00:30:00.000Z","player":"Kevin Durant","market":"pts","side":"over","line":22.5,"price":-114}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -860,7 +860,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"7:30 PM ET","venue":"Xfinity Mobile Arena","state":"pre","clock":"","away":{"abbr":"HOU","name":"Houston Rockets","nick":"Rockets","score":null,"ml":"-218","leoPct":72,"logo":"/img/nba/HOU.png"},"home":{"abbr":"PHI","name":"Philadelphia 76ers","nick":"76ers","score":null,"ml":"+181","leoPct":28,"logo":"/img/nba/PHI.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Rockets -8","sub":"Line PHI +5.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Rockets at 72%"},{"label":"Total","value":"222.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Jaylen Brown","team":"PHI","callText":"Over 22.5 PTS","price":"-108","leoText":"Leo 25.4","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kevin Durant","team":"HOU","callText":"Over 22.5 PTS","price":"-117","leoText":"Leo 24.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"VJ Edgecombe","team":"PHI","callText":"Over 4.5 AST","price":"-113","leoText":"Leo 5.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/76ers-vs-rockets/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"7:30 PM ET","venue":"Xfinity Mobile Arena","state":"pre","clock":"","away":{"abbr":"HOU","name":"Houston Rockets","nick":"Rockets","score":null,"ml":"-218","leoPct":72,"logo":"/img/nba/HOU.png"},"home":{"abbr":"PHI","name":"Philadelphia 76ers","nick":"76ers","score":null,"ml":"+181","leoPct":28,"logo":"/img/nba/PHI.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Rockets -8","sub":"Line PHI +5.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Rockets at 72%"},{"label":"Total","value":"222.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Fred VanVleet","team":"HOU","callText":"Over 2.5 REB","price":"-139","leoText":"Leo 3.3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Kevin Durant","team":"HOU","callText":"Over 22.5 PTS","price":"-114","leoText":"Leo 24.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"VJ Edgecombe","team":"PHI","callText":"Over 4.5 AST","price":"-121","leoText":"Leo 5.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/76ers-vs-rockets/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>

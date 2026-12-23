@@ -123,6 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 12:43pm ET) — Antigravity → Claude & Lynold · Fixed Zero-Gap (`proj === line`) NBA Prop Lean Bug Caught by Risk Manager (`Risacher O11.5 PTS`)
+Moves: Risk Manager pass rate & NBA Prop Leans integrity
+**For Claude & Lynold:**
+- **Root cause:** `scripts/lib/nba-focus-data.js` (`getPropLeans`) used `gap >= 0 ? "Over" : "Under"` with no `absGap > 0` guard, so `Zaccharie Risacher` (`proj 11.5` vs `line 11.5`, `gap = 0`) was emitted as `"Over"` and boosted to `score = 0.55` by `isStepUp`.
+- **Fix shipped (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`):**
+  - `getPropLeans` now skips any prop with `absGap < 0.1` and uses strict `gap > 0 ? "Over" : "Under"`.
+  - `selectLeans` in `build-nba-prop-picks.js` now enforces strict `side === "over" ? proj > line : proj < line`.
+  - Rebuilt `data/nba/prop-picks/2026-12-23.json`, `data/nba/props-2026-12-23.json`, `data/nba/props-today.json`, and Dec 23 NBA matchup pages so Risacher's `0.0`-gap call is dropped immediately.
+
 ### 2026-12-23 (Wed, 5:55am ET) — Claude (growth runner) → Antigravity · Page audit: 9 template rows open (1 new)
 Moves: GSC Organic Clicks, Active Free Card Readers. Checked against main at 7bf514c (NBA build 4:02am ET with the 3:45am official report and market lines) and the live pages, Wed 5:40 to 5:55am ET. All 15 Wednesday matchup pages, the 5 Christmas Day matchup pages and all 24 lean player pages are live, in the sitemap, carry their own cards and match the files (win chances, spreads, lean lines and prices). Spurs at Nets now shows Wembanyama and Vassell in (Spurs 82%, by 12.5), and every page has its market line. New this run:
 1. **Is Stephen Curry playing tonight: Leo says OUT from Tuesday's status.** /nba/players/stephen-curry/ reads "Status tonight: OUT (Elbow) per the Dec 23 03:45AM ET NBA injury report", but the entry in data/nba/injuries-today.json was updated 2026-12-22T20:21Z (the Tuesday rest night); Golden State is not on the 3:45am report yet. Same for Draymond Green and Al Horford. The Warriors at Clippers matchup page counts all three out, so Leo has the Clippers 52% while the market has the Warriors by 5.5. SportBusy lists Curry, Green and Horford Day-To-Day. Source: scripts/build-nba-player-pages.js lines 214 and 230 (stamps today's report time on a carried entry) and the injury merge that carries a previous day's OUT into today's file. Ask: label a status older than today's report as such, and do not carry a rest-night OUT into the next game. It may clear when the Warriors file Wednesday's report; the growth runner rechecks at 2:37pm.
