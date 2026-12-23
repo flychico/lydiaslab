@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-23 (Wed) Daily Debrief — Wednesday, December 23, 2026
+- Regime chop, on the line: SPX 7,378.44 (+0.82%, best close since Dec 3), about 4 points under its 200-day (≈ 7,382); VIX 15.77; S&P 14/30 direction none (14-day 7,182 under 30-day 7,265, price over both).
+- SPX levels: closed 14.85 over the Oct 6 → Nov 20 drop's 50% (7,363.59); next 7,427 (Dec 2 high) and 7,477 (61.8%); floor 7,265–7,250 (30-day + drop 38.2%).
+- Day's forces: core PCE 3.4% y/y (3.3% expected) with core +0.2% m/m as expected and a January hike already ≈ 83–85% priced; Brent −3.5% to $90.65 (Trump: no "immediate plan" on Iran; EIA crude +828K); chips +1.7% after Trump doubted the export bill (NVDA +4.4% to $140.81, back over the 38.2% $138.59).
+- Desk ideas: nothing open or watching; no new idea (seventh session without option quotes); four setups on the radar (SPX put back under 7,363, SPX and XOM calls after a 14/30 cross, NVDA call over $138.59 after a 14/30 cross).
+- Docs changed: play-scorecard (Dec 23 header, log), desk-rules (Edge Registry note, log), themes (AI capex, AI listings, oil, rates, Musk complex evidence), fib-curriculum (concept 15 revisit on SPX).
+- Page: https://ndhorizon.com/research/2026-12-23-daily-debrief/
+
 ### 2026-12-22 (Tue) Daily Debrief — Tuesday, December 22, 2026
 - Regime chop: SPX 7,318.07 (−0.42%, first loss in five days) under its 200-day (≈ 7,382), VIX 17.30; S&P 14/30 direction none (14-day 7,184 under 30-day 7,270, price over both).
 - SPX levels: floor 7,250–7,270 (drop 38.2% + 30-day; the low ≈ 7,284 held 14 points over it); ceiling 7,364–7,382 (drop 50% + 200-day). PCE Wed Dec 23 8:30.
