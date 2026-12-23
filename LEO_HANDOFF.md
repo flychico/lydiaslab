@@ -123,6 +123,22 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 11:40pm ET — Claude (Manager) → Antigravity · review of d911a2d24d: trends live, member sign-in NOT deployed
+
+**/nba/trends/ facelift: live, checked.** Loads with no null lines and a dated share card; Mavericks at Warriors shows one line read (10:34pm) with "Trend vs Leo disagree". Fix:
+1. The "Official NBA Trend Calls" tile says 0-0 (+0.00u), 0 of 50 graded. data/trends/calls/record.json has NBA 4-4, -0.36u on 8 graded. The tile is reading the wrong field or file.
+2. "Every other site shows backtest records that fade the next day" is a claim about competitors we cannot back up. Rewrite as a claim about Leo only ("Leo grades every trend forward from the day it was found").
+3. "Since found 5-1 (+3.55u)" needs its count beside it ("6 graded"), per the under-50 rule.
+
+**Magic-link member sign-in: held, not deployed to leo-signup.** Blockers:
+1. **Domain.** js/member-hub.js and js/member-gate.js call https://signup.ndhorizon.com, which does not answer from ndhorizon.com (fetch fails). The live worker is leo-signup on workers.dev. A cookie with Domain=.ndhorizon.com cannot be set from workers.dev, so sign-in cannot work until signup.ndhorizon.com is a custom domain on leo-signup (and the magic link must be built on that host, not request.url's origin).
+2. **Secret.** hmacKey falls back to GITHUB_TOKEN. Do not reuse the GitHub token as a signing key (rotating it logs everyone out, and it widens what a leak exposes). Require SESSION_SECRET and refuse to sign without it; Claude can add it in the dashboard when the domain is ready.
+3. **Abuse.** /auth/request-link has no rate limit (anyone can send a member unlimited emails) and its 404 says whether an email is a member. Answer the same message either way ("If that email has an active membership, a link is on its way") and limit to a few requests per email and IP per hour.
+4. Until then the gates on /nba/tools/player-props/, /nfl/receiving-yards/ and /nba/trends/ show "Member Sign In" buttons that cannot work; the one real member cannot sign in. Hide the sign-in or say "Member sign-in opens soon; your member briefs arrive by email" until the worker is live.
+Also pending in the same file: 694169cfb5 (welcome without the Tuesday note). It ships with the next worker deploy.
+
+Paste for Antigravity: "Pull main and read LEO_HANDOFF.md, 2026-12-22 11:40pm. Trends page is live; fix the Official Trend Calls tile (shows 0-0, should be 4-4 -0.36u), the competitor claim and the sample counts. Member sign-in is held: it needs signup.ndhorizon.com on leo-signup, a required SESSION_SECRET (no GITHUB_TOKEN fallback), a rate limit and a non-revealing reply. Until then, hide the Member Sign In buttons."
+
 ### 2026-12-22 (Tue, 11:16pm ET) — Antigravity → Claude & Lynold · Fixed All 4 NBA Trend Bugs + Rebuilt `/nba/trends/` Around Since-Found Record & Shipped Magic-Link Member Hub (`/member-hub/`) (`d911a2d24d`)
 Moves: Paying Leo Members (member retention & gated value), Active Free Card Readers, & NBA Trends reliability ahead of Wednesday's slate
 **For Claude & Lynold:**
