@@ -1,8 +1,8 @@
 {
  "date": "2026-12-22",
- "generated_at": "2026-12-23T02:17:44.685Z",
+ "generated_at": "2026-12-23T02:51:55.600Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-23T02:17:35Z",
+ "injuries_as_of": "2026-12-23T02:51:53Z",
  "data_through": "2026-12-21",
  "games_rated": 435,
  "lean_edge_pts": 4,
@@ -11,15 +11,15 @@
    "game_id": "401910169",
    "date": "2026-12-22",
    "tip_utc": "2026-12-23T00:00:00.000Z",
-   "state": "in",
-   "completed": false,
-   "status": "8:02 - 4th",
+   "state": "post",
+   "completed": true,
+   "status": "Final",
    "home": "WSH",
    "away": "TOR",
    "home_name": "Washington Wizards",
    "away_name": "Toronto Raptors",
-   "hs": 87,
-   "as": 85,
+   "hs": 109,
+   "as": 102,
    "neutral": false,
    "venue": "Capital One Arena",
    "market": {
@@ -625,13 +625,13 @@
    "tip_utc": "2026-12-23T01:00:00.000Z",
    "state": "in",
    "completed": false,
-   "status": "Halftime",
+   "status": "3:32 - 3rd",
    "home": "OKC",
    "away": "DET",
    "home_name": "Oklahoma City Thunder",
    "away_name": "Detroit Pistons",
-   "hs": 60,
-   "as": 69,
+   "hs": 84,
+   "as": 98,
    "neutral": false,
    "venue": "Paycom Center",
    "market": {
@@ -1365,7 +1365,7 @@
    "neutral": false,
    "venue": "Chase Center",
    "market": {
-    "provider": "DraftKings",
+    "provider": "Draft Kings",
     "home_spread": 3.5,
     "home_ml": 129,
     "away_ml": -153,
@@ -1475,7 +1475,7 @@
        "ppg": 10,
        "rpg": 3.8,
        "apg": 3.2,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Gui Santos",
@@ -1536,8 +1536,8 @@
       },
       {
        "name": "De'Anthony Melton",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Left Knee Injury Management",
        "source": "official_nba"
       },
@@ -1668,7 +1668,7 @@
        "ppg": 10.5,
        "rpg": 2.5,
        "apg": 2.9,
-       "status": "questionable"
+       "status": ""
       },
       {
        "name": "Morez Johnson Jr.",
@@ -1689,13 +1689,6 @@
        "source": "official_nba"
       },
       {
-       "name": "Sergio Larrea",
-       "status": "day-to-day",
-       "official_status": "probable",
-       "detail": "Right Knee Sprain",
-       "source": "official_nba"
-      },
-      {
        "name": "Jett Howard",
        "status": "out",
        "official_status": "out",
@@ -1711,8 +1704,8 @@
       },
       {
        "name": "Tobi Lawal",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "G League - Two - Way",
        "source": "official_nba"
       },
@@ -1721,13 +1714,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Right Foot Surgery",
-       "source": "official_nba"
-      },
-      {
-       "name": "Naji Marshall",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Shoulder Stinger",
        "source": "official_nba"
       },
       {
@@ -1964,10 +1950,10 @@
     "pick": null
    },
    "latest": {
-    "captured_at": "2026-12-23T02:17:44.685Z",
-    "p_home": 0.393,
-    "home_margin": -3.7,
-    "home_spread": 3.5,
+    "captured_at": "2026-12-23T02:51:55.600Z",
+    "p_home": 0.371,
+    "home_margin": -4.5,
+    "home_spread": 4.5,
     "missing": {
      "home": [
       {
@@ -1981,6 +1967,16 @@
        "detail": "Right Elbow Injury Management"
       },
       {
+       "name": "De'Anthony Melton",
+       "id": "4066436",
+       "mpg": 25,
+       "value": 3.8,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management"
+      },
+      {
        "name": "Al Horford",
        "id": "3213",
        "mpg": 16.2,
@@ -1989,16 +1985,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Bilateral Low Back Injury Management"
-      },
-      {
-       "name": "De'Anthony Melton",
-       "id": "4066436",
-       "mpg": 25,
-       "value": 3.8,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Left Knee Injury Management"
       },
       {
        "name": "Draymond Green",
@@ -2031,41 +2017,31 @@
        "status": "out",
        "official_status": "out",
        "detail": "Left Fourth Finger Sprain"
-      },
-      {
-       "name": "Naji Marshall",
-       "id": "4278594",
-       "mpg": 21.2,
-       "value": 3.7,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Shoulder Stinger"
       }
      ]
     },
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -3.7,
-      "p_home": 0.393
+      "home_margin": -4.5,
+      "p_home": 0.371
      },
      "elo": {
-      "home_margin": -1.7,
-      "p_home": 0.45
+      "home_margin": -2.5,
+      "p_home": 0.429
      },
      "eff": {
-      "home_margin": -0.9,
-      "p_home": 0.474
+      "home_margin": -1.6,
+      "p_home": 0.452
      },
      "ensemble": {
-      "home_margin": -2.1,
-      "p_home": 0.439,
+      "home_margin": -2.9,
+      "p_home": 0.417,
       "pick": null
      },
      "scoring": {
-      "home_margin": -4.2,
-      "p_home": 0.381,
+      "home_margin": -4.8,
+      "p_home": 0.366,
       "shadow": true
      }
     }
