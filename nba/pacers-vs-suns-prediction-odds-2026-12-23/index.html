@@ -305,18 +305,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">AST · STEP UP</span>
-        <span class="vl-badge">LEAN · GRADED</span>
+        <span class="vl-mkt">PRA · STEP UP</span>
+        <span class="vl-badge" style="background:#1A2535;color:#C9A84C;border-color:#C9A84C">BEST LEAN · GRADED</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/andrew-nembhard/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Andrew Nembhard</a> Over 7.5 AST</h3>
+      <h3 class="vl-title"><a href="/nba/players/andrew-nembhard/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Andrew Nembhard</a> Over 25.5 PRA</h3>
       <div class="vl-sub">Pacers</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>8.7</b></div>
-        <div class="vl-num"><small>Line</small><b>7.5 (-137)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1.2</b></div>
+        <div class="vl-num"><small>Leo</small><b>26.8</b></div>
+        <div class="vl-num"><small>Line</small><b>25.5 (-117)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.3</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="andrewnembhard|ast" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 8.7 AST on about 34 minutes against a 7.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="andrewnembhard|pra" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 26.8 PRA on about 34 minutes against a 25.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">AST · STEP UP</span>
@@ -336,15 +336,15 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <span class="vl-mkt">PTS · STEP UP</span>
         <span class="vl-badge">LEAN · GRADED</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/aaron-nesmith/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Aaron Nesmith</a> Over 14.5 PTS</h3>
+      <h3 class="vl-title"><a href="/nba/players/aaron-nesmith/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Aaron Nesmith</a> Over 13.5 PTS</h3>
       <div class="vl-sub">Pacers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>15.5</b></div>
-        <div class="vl-num"><small>Line</small><b>14.5 (-111)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+1</b></div>
+        <div class="vl-num"><small>Line</small><b>13.5 (-116)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+2</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="aaronnesmith|pts" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 15.5 PTS on about 32 minutes against a 14.5 line.</p>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 15.5 PTS on about 32 minutes against a 13.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -809,7 +809,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910183","tip_utc":"2026-12-24T02:00:00.000Z","player":"Andrew Nembhard","market":"ast","side":"over","line":7.5,"price":-137},{"game_id":"401910183","tip_utc":"2026-12-24T02:00:00.000Z","player":"Devin Booker","market":"ast","side":"over","line":4.5,"price":-137},{"game_id":"401910183","tip_utc":"2026-12-24T02:00:00.000Z","player":"Aaron Nesmith","market":"pts","side":"over","line":14.5,"price":-111}];
+  const leanCalls = [{"game_id":"401910183","tip_utc":"2026-12-24T02:00:00.000Z","player":"Andrew Nembhard","market":"pra","side":"over","line":25.5,"price":-117},{"game_id":"401910183","tip_utc":"2026-12-24T02:00:00.000Z","player":"Devin Booker","market":"ast","side":"over","line":4.5,"price":-137},{"game_id":"401910183","tip_utc":"2026-12-24T02:00:00.000Z","player":"Aaron Nesmith","market":"pts","side":"over","line":13.5,"price":-116}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -836,7 +836,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"9:00 PM ET","venue":"Mortgage Matchup Center","state":"pre","clock":"","away":{"abbr":"IND","name":"Indiana Pacers","nick":"Pacers","score":null,"ml":"+114","leoPct":45,"logo":"/img/nba/IND.png"},"home":{"abbr":"PHX","name":"Phoenix Suns","nick":"Suns","score":null,"ml":"-135","leoPct":55,"logo":"/img/nba/PHX.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Suns -2","sub":"Line PHX -2.5"},{"label":"Leo Pick","value":"No call","sub":"No pick on this game"},{"label":"Total","value":"224.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Aaron Nesmith","team":"IND","callText":"Over 14.5 PTS","price":"-111","leoText":"Leo 15.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Andrew Nembhard","team":"IND","callText":"Over 7.5 AST","price":"-137","leoText":"Leo 8.7","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Devin Booker","team":"PHX","callText":"Over 4.5 AST","price":"-137","leoText":"Leo 5.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/pacers-vs-suns/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"9:00 PM ET","venue":"Mortgage Matchup Center","state":"pre","clock":"","away":{"abbr":"IND","name":"Indiana Pacers","nick":"Pacers","score":null,"ml":"+114","leoPct":45,"logo":"/img/nba/IND.png"},"home":{"abbr":"PHX","name":"Phoenix Suns","nick":"Suns","score":null,"ml":"-135","leoPct":55,"logo":"/img/nba/PHX.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Suns -2","sub":"Line PHX -2.5"},{"label":"Leo Pick","value":"No call","sub":"No pick on this game"},{"label":"Total","value":"224.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Aaron Nesmith","team":"IND","callText":"Over 13.5 PTS","price":"-116","leoText":"Leo 15.5","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Andrew Nembhard","team":"IND","callText":"Over 25.5 PRA","price":"-117","leoText":"Leo 26.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Devin Booker","team":"PHX","callText":"Over 4.5 AST","price":"-137","leoText":"Leo 5.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/pacers-vs-suns/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>

@@ -305,6 +305,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
+        <span class="vl-mkt">PTS · STEP UP</span>
+        <span class="vl-badge">LEAN · GRADED</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/toumani-camara/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Toumani Camara</a> Over 13.5 PTS</h3>
+      <div class="vl-sub">Trail Blazers</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>14.6</b></div>
+        <div class="vl-num"><small>Line</small><b>13.5 (-105)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.1</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="toumanicamara|pts" style="margin-top:8px"></div>
+      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 14.6 PTS on about 35 minutes against a 13.5 line.</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
         <span class="vl-mkt">REB · STEP UP</span>
         <span class="vl-badge">LEAN · GRADED</span>
       </div>
@@ -312,25 +326,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Trail Blazers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>2.8</b></div>
-        <div class="vl-num"><small>Line</small><b>2.5 (-135)</b></div>
+        <div class="vl-num"><small>Line</small><b>2.5 (-121)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="scoothenderson|reb" style="margin-top:8px"></div>
       <p class="vl-note">A key teammate is out and Leo projects a bigger role: 2.8 REB on about 28 minutes against a 2.5 line.</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">AST · STEP UP</span>
-        <span class="vl-badge">LEAN · GRADED</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/toumani-camara/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Toumani Camara</a> Over 1.5 AST</h3>
-      <div class="vl-sub">Trail Blazers</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>1.6</b></div>
-        <div class="vl-num"><small>Line</small><b>1.5 (+110)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+0.1</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="toumanicamara|ast" style="margin-top:8px"></div>
-      <p class="vl-note">A key teammate is out and Leo projects a bigger role: 1.6 AST on about 35 minutes against a 1.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
@@ -340,7 +340,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Celtics</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>8.1</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-135)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-134)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.6</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="samhauser|pts" style="margin-top:8px"></div>
@@ -823,7 +823,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910175","tip_utc":"2026-12-24T00:30:00.000Z","player":"Scoot Henderson","market":"reb","side":"over","line":2.5,"price":-135},{"game_id":"401910175","tip_utc":"2026-12-24T00:30:00.000Z","player":"Toumani Camara","market":"ast","side":"over","line":1.5,"price":110},{"game_id":"401910175","tip_utc":"2026-12-24T00:30:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5,"price":-135}];
+  const leanCalls = [{"game_id":"401910175","tip_utc":"2026-12-24T00:30:00.000Z","player":"Toumani Camara","market":"pts","side":"over","line":13.5,"price":-105},{"game_id":"401910175","tip_utc":"2026-12-24T00:30:00.000Z","player":"Scoot Henderson","market":"reb","side":"over","line":2.5,"price":-121},{"game_id":"401910175","tip_utc":"2026-12-24T00:30:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5,"price":-134}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -850,7 +850,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"7:30 PM ET","venue":"TD Garden","state":"pre","clock":"","away":{"abbr":"POR","name":"Portland Trail Blazers","nick":"Trail Blazers","score":null,"ml":"+339","leoPct":31,"logo":"/img/nba/POR.png"},"home":{"abbr":"BOS","name":"Boston Celtics","nick":"Celtics","score":null,"ml":"-434","leoPct":69,"logo":"/img/nba/BOS.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Celtics -7","sub":"Line BOS -10.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Celtics at 69%"},{"label":"Total","value":"215.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Sam Hauser","team":"BOS","callText":"Over 5.5 PTS","price":"-135","leoText":"Leo 8.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Scoot Henderson","team":"POR","callText":"Over 2.5 REB","price":"-135","leoText":"Leo 2.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Toumani Camara","team":"POR","callText":"Over 1.5 AST","price":"+110","leoText":"Leo 1.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/celtics-vs-trail-blazers/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"7:30 PM ET","venue":"TD Garden","state":"pre","clock":"","away":{"abbr":"POR","name":"Portland Trail Blazers","nick":"Trail Blazers","score":null,"ml":"+339","leoPct":31,"logo":"/img/nba/POR.png"},"home":{"abbr":"BOS","name":"Boston Celtics","nick":"Celtics","score":null,"ml":"-434","leoPct":69,"logo":"/img/nba/BOS.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Celtics -7","sub":"Line BOS -10.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Celtics at 69%"},{"label":"Total","value":"215.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Sam Hauser","team":"BOS","callText":"Over 5.5 PTS","price":"-134","leoText":"Leo 8.1","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Scoot Henderson","team":"POR","callText":"Over 2.5 REB","price":"-121","leoText":"Leo 2.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Toumani Camara","team":"POR","callText":"Over 13.5 PTS","price":"-105","leoText":"Leo 14.6","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/celtics-vs-trail-blazers/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>
