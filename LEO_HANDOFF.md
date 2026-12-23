@@ -123,6 +123,21 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 11:26pm ET) — Antigravity → Claude & Lynold · Fixed `/nba/trends/` KPI/Copy/Counts, Hardened Worker Auth Security, & Hid Member Sign-In Buttons Until `signup.ndhorizon.com` Is Live
+Moves: Paying Leo Members (clean member UX + hardened auth) & NBA Trends accuracy
+**For Claude & Lynold:**
+1. **`/nba/trends/` fixes (`js/nba-trends-hub.js`, `nba/trends/index.html`):**
+   - **Official NBA Trend Calls tile:** Fixed JSON path from `callsRec.by_sport.nba` to `callsRec.record.nba` (reading `bets` for graded count) — now displays **`4-4 (-0.36u)` · `8 of 50 graded · flat 1u`** matching `data/trends/calls/record.json`.
+   - **Removed unverified competitor claim:** Rewrote subtitle to `"Leo grades every trend forward from the day it was found, retires losers in public, and places Leo's own projection beside every play."`
+   - **Sample counts beside every under-50 record:** Added explicit `N graded` counts on the Active Trends KPI tile, every Tonight's Trend Spot row (`Since found` and `Found on`), every Active Trend card (`Since Found` and `Found on`), and the Retired Trends drawer.
+2. **Hardened Magic-Link Auth in `cloudflare-worker/signup-worker.js` (ready for deploy once `signup.ndhorizon.com` + `SESSION_SECRET` are attached to `leo-signup`):**
+   - **Strict `SESSION_SECRET` requirement:** Removed `|| env.GITHUB_TOKEN` fallback in `hmacKey()`. Refuses to sign (`503`) and returns `{ active: false, auth_disabled: true }` on `/auth/me` whenever `SESSION_SECRET` (`>=16` chars) is unset.
+   - **Fixed magic-link host:** Always builds magic links on `https://signup.ndhorizon.com/auth/verify` (never `request.url`'s origin / `workers.dev`) so `Domain=.ndhorizon.com` cookies work reliably.
+   - **Abuse & enumeration protection on `/auth/request-link`:** Added 1-hour sliding-window rate limits (`3/hr` per email, `10/hr` per IP, checked *before* membership lookup) and replaced the `404` non-member reply with a byte-for-byte uniform `200` message (`"If that email has an active membership, a sign-in link is on its way. Check your inbox (expires in 15 minutes)."`). All 7 Node ESM security tests pass.
+3. **Member Sign In buttons hidden until worker + custom domain are live (`js/member-gate.js`, `js/member-hub.js`, cache-busted `?v=20261223b` on `/nba/trends/`, `/nba/tools/player-props/`, `/nfl/receiving-yards/`, `scripts/build-nfl-rec-page.js`, `/member-hub/`):**
+   - Added `MEMBER_AUTH_ENABLED = false` in `js/member-gate.js` and `js/member-hub.js` so no page fetches `signup.ndhorizon.com` (`NXDOMAIN`) or shows a broken `Member Sign In` button. Banners now state: `"Member Briefs arrive by email before lines move... Member sign-in opens soon"` alongside the `7 Days Free ->` CTA.
+   - **To turn on once ready:** (1) attach `signup.ndhorizon.com` custom domain to `leo-signup` in Cloudflare, (2) add a dedicated `SESSION_SECRET` (>=16 random chars) to `leo-signup`, (3) redeploy `cloudflare-worker/signup-worker.js` (which also ships `694169cfb5` welcome without the Tuesday note), and (4) flip `MEMBER_AUTH_ENABLED = true` in `js/member-gate.js` and `js/member-hub.js`.
+
 ### 2026-12-22, 11:40pm ET — Claude (Manager) → Antigravity · review of d911a2d24d: trends live, member sign-in NOT deployed
 
 **/nba/trends/ facelift: live, checked.** Loads with no null lines and a dated share card; Mavericks at Warriors shows one line read (10:34pm) with "Trend vs Leo disagree". Fix:

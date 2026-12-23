@@ -947,9 +947,40 @@ async function handlePaypal(request, env) {
 // Uses HMAC-SHA256 signed tokens (15m magic link, 7d HttpOnly cookie on .ndhorizon.com)
 // backed live by signups/members.csv (plus signups/member.csv typed emails).
 // Auto-revokes immediately when PayPal cancels or suspends a subscription.
+// Requires:
+//   1. Custom domain signup.ndhorizon.com attached to leo-signup (cookie Domain=.ndhorizon.com)
+//   2. Dedicated SESSION_SECRET secret (>=16 chars) in Cloudflare Worker settings (never reuses GITHUB_TOKEN)
 const SESSION_COOKIE = "leo_member";
+const AUTH_HOST = "https://signup.ndhorizon.com";
 const MAGIC_TTL_MS = 15 * 60 * 1000;
 const SESSION_TTL_SEC = 7 * 24 * 60 * 60;
+const AUTH_WINDOW_MS = 60 * 60 * 1000; // 1 hour sliding window
+const AUTH_EMAIL_LIMIT = 3;            // max 3 link requests / email / hour
+const AUTH_IP_LIMIT = 10;              // max 10 link requests / IP / hour
+const AUTH_UNIFORM_MSG = "If that email has an active membership, a sign-in link is on its way. Check your inbox (expires in 15 minutes).";
+
+const authRateBuckets = new Map();
+function checkRateLimit(key, limit, now = Date.now()) {
+  if (authRateBuckets.size > 2000) {
+    for (const [k, arr] of authRateBuckets) {
+      const fresh = arr.filter(ts => now - ts < AUTH_WINDOW_MS);
+      if (fresh.length) authRateBuckets.set(k, fresh);
+      else authRateBuckets.delete(k);
+    }
+  }
+  const prev = (authRateBuckets.get(key) || []).filter(ts => now - ts < AUTH_WINDOW_MS);
+  if (prev.length >= limit) {
+    authRateBuckets.set(key, prev);
+    return false;
+  }
+  prev.push(now);
+  authRateBuckets.set(key, prev);
+  return true;
+}
+
+function hasSessionSecret(env) {
+  return String(env && env.SESSION_SECRET || "").trim().length >= 16;
+}
 
 function b64uEncode(bytes) {
   let bin = "";
@@ -964,8 +995,8 @@ function b64uDecode(str) {
   return out;
 }
 async function hmacKey(env) {
-  const raw = String(env.SESSION_SECRET || env.GITHUB_TOKEN || "");
-  if (!raw) throw new Error("Missing SESSION_SECRET");
+  const raw = String(env && env.SESSION_SECRET || "").trim();
+  if (raw.length < 16) throw new Error("Missing SESSION_SECRET");
   return crypto.subtle.importKey("raw", new TextEncoder().encode(raw), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 async function signToken(env, payloadObj) {
@@ -975,6 +1006,7 @@ async function signToken(env, payloadObj) {
   return `${body}.${b64uEncode(sig)}`;
 }
 async function verifyToken(env, token) {
+  if (!hasSessionSecret(env)) return null;
   const parts = String(token || "").split(".");
   if (parts.length !== 2) return null;
   try {
@@ -1059,27 +1091,48 @@ async function handleAuth(request, env, pathname, origin, allowedOrigin) {
     headers: { ...corsHeaders(origin, allowedOrigin), "Content-Type": "application/json", "Cache-Control": "no-store", ...extraHeaders }
   });
 
+  if (!hasSessionSecret(env)) {
+    if (pathname === "/auth/me" && request.method === "GET") {
+      return jsonResp(200, { active: false, auth_disabled: true });
+    }
+    if (pathname === "/auth/verify" && request.method === "GET") {
+      return new Response(thanksPage("Member sign-in opens soon. Your member briefs arrive by email."), {
+        status: 503,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+      });
+    }
+    return jsonResp(503, { ok: false, error: "Member sign-in opens soon; your member briefs arrive by email." });
+  }
+
   if (pathname === "/auth/request-link" && request.method === "POST") {
     if (origin !== allowedOrigin) return jsonResp(403, { ok: false, error: "Sign in from ndhorizon.com." });
     let body;
     try { body = await parseBody(request); } catch { return jsonResp(400, { ok: false, error: "Invalid request." }); }
     const email = clean(body.email, 254);
     if (!isValidEmail(email)) return jsonResp(400, { ok: false, error: "Enter a valid email address." });
-    const nextPath = String(body.next || "/member-hub/").startsWith("/") ? String(body.next || "/member-hub/").slice(0, 120) : "/member-hub/";
+
+    // Rate-limit BEFORE membership lookup so limits never reveal whether an email is a member.
+    const ip = (request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+    if (!checkRateLimit("ip:" + ip, AUTH_IP_LIMIT) || !checkRateLimit("em:" + email.toLowerCase(), AUTH_EMAIL_LIMIT)) {
+      return jsonResp(429, { ok: false, error: "Too many sign-in requests. Please wait an hour and try again." });
+    }
+
+    const nextRaw = String(body.next || "/member-hub/");
+    const nextPath = nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? nextRaw.slice(0, 120) : "/member-hub/";
     try {
       const mem = await findActiveMembershipForEmail(env, email);
       if (!mem) {
-        return jsonResp(404, { ok: false, error: "No active Leo membership found for that email. Start your 7-day free trial at ndhorizon.com/membership/." });
+        // Non-revealing reply: never confirm or deny whether an email has an active membership.
+        return jsonResp(200, { ok: true, message: AUTH_UNIFORM_MSG });
       }
       const token = await signToken(env, { kind: "magic", email: mem.email, sub: mem.subscription_id, exp: Date.now() + MAGIC_TTL_MS });
-      const base = new URL(request.url).origin;
-      const linkUrl = `${base}/auth/verify?t=${encodeURIComponent(token)}&next=${encodeURIComponent(nextPath)}`;
-      const sent = await sendMagicLinkEmail(env, email, mem.name, linkUrl);
-      if (!sent) return jsonResp(502, { ok: false, error: "Could not send sign-in email right now. Try again in a minute." });
-      return jsonResp(200, { ok: true, message: "Sign-in link sent. Check your inbox (expires in 15 minutes)." });
+      // Always build magic links on signup.ndhorizon.com (never workers.dev) so Domain=.ndhorizon.com cookies work.
+      const linkUrl = `${AUTH_HOST}/auth/verify?t=${encodeURIComponent(token)}&next=${encodeURIComponent(nextPath)}`;
+      await sendMagicLinkEmail(env, email, mem.name, linkUrl);
+      return jsonResp(200, { ok: true, message: AUTH_UNIFORM_MSG });
     } catch (e) {
       console.error("Auth request error: " + String(e && e.message || e));
-      return jsonResp(500, { ok: false, error: "Could not verify membership right now." });
+      return jsonResp(500, { ok: false, error: "Could not process sign-in request right now." });
     }
   }
 

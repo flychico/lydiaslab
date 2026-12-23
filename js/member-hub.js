@@ -9,6 +9,8 @@
 (function () {
   "use strict";
 
+  // Flip to true once signup.ndhorizon.com custom domain + SESSION_SECRET are live on leo-signup.
+  const MEMBER_AUTH_ENABLED = false;
   const AUTH_BASE = "https://signup.ndhorizon.com";
   const ROOT = document.getElementById("mh-root");
   if (!ROOT) return;
@@ -25,6 +27,7 @@
     (m === "pra" && s === "over");
 
   async function checkSession() {
+    if (!MEMBER_AUTH_ENABLED) return { active: false };
     try {
       const r = await fetch(AUTH_BASE + "/auth/me", { credentials: "include", cache: "no-store" });
       if (!r.ok) return { active: false };
@@ -35,16 +38,7 @@
   }
 
   function renderLoggedOut() {
-    ROOT.innerHTML = `
-      <header class="mh-hero">
-        <div>
-          <p class="mh-eyebrow">New Dawn Horizon · Leo Members Only</p>
-          <h1 class="mh-title">Leo Member Hub</h1>
-          <p class="mh-sub">Passwordless 1-click sign-in for active Leo members. Access the Best Leans Priority Board with Max Playable Prices, full trend alignments, and daily NBA &amp; NFL Member Briefs.</p>
-        </div>
-      </header>
-
-      <div class="mh-gate-grid">
+    const signInCard = MEMBER_AUTH_ENABLED ? `
         <section class="mh-card" aria-label="Member sign in">
           <h2>Member Sign In</h2>
           <p class="mh-note">Enter the email tied to your active PayPal membership (or the delivery email you registered). We will email you a 1-click sign-in link that works for 7 days. No passwords needed.</p>
@@ -55,6 +49,26 @@
           <div class="mh-msg" id="mh-msg" role="status"></div>
           <p style="font-size:.76rem;color:#64748B;margin:14px 0 0">Need help signing in? Write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
         </section>
+    ` : `
+        <section class="mh-card" aria-label="Member sign in status">
+          <h2>Member Sign In Opens Soon</h2>
+          <p class="mh-note">Web sign-in for the Leo Member Hub is being connected now. While it is being set up, active members receive every NBA and NFL Member Brief by email before lines move.</p>
+          <p style="font-size:.82rem;color:#475569;line-height:1.55;margin:0 0 14px">Already a member and want to update your delivery email? Write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
+          <a href="/nba/previews/" class="mh-btn">See Today&rsquo;s NBA Board &rarr;</a>
+        </section>
+    `;
+
+    ROOT.innerHTML = `
+      <header class="mh-hero">
+        <div>
+          <p class="mh-eyebrow">New Dawn Horizon · Leo Members Only</p>
+          <h1 class="mh-title">Leo Member Hub</h1>
+          <p class="mh-sub">Best Leans Priority Board with Max Playable Prices, full trend alignments, and daily NBA &amp; NFL Member Briefs.</p>
+        </div>
+      </header>
+
+      <div class="mh-gate-grid">
+        ${signInCard}
 
         <section class="mh-card" aria-label="What unlocks inside">
           <h2>What Unlocks Inside Member Hub</h2>
@@ -68,6 +82,8 @@
         </section>
       </div>
     `;
+
+    if (!MEMBER_AUTH_ENABLED) return;
 
     const form = document.getElementById("mh-login-form");
     const emailEl = document.getElementById("mh-email");
@@ -92,10 +108,10 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
           msg.className = "mh-msg ok";
-          msg.textContent = data.message || "Sign-in link sent. Check your inbox.";
+          msg.textContent = data.message || "If that email has an active membership, a sign-in link is on its way.";
         } else {
           msg.className = "mh-msg err";
-          msg.textContent = data.error || "Could not send link. Confirm your membership is active.";
+          msg.textContent = data.error || "Could not process sign-in request right now.";
         }
       } catch {
         msg.className = "mh-msg err";

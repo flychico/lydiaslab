@@ -34,15 +34,21 @@
     const ledger = lib.forward_ledger || [];
 
     // Official Trend Calls NBA record (always show count while under 50)
-    const nbaCalls = callsRec && callsRec.by_sport && callsRec.by_sport.nba ? callsRec.by_sport.nba : null;
+    const nbaCalls = callsRec && callsRec.record && callsRec.record.nba
+      ? callsRec.record.nba
+      : (callsRec && callsRec.by_sport && callsRec.by_sport.nba ? callsRec.by_sport.nba : null);
+    const callGraded = nbaCalls
+      ? (nbaCalls.bets != null ? nbaCalls.bets : (nbaCalls.graded != null ? nbaCalls.graded : (nbaCalls.won || 0) + (nbaCalls.lost || 0)))
+      : 0;
     const callRecTxt = nbaCalls ? `${nbaCalls.won}-${nbaCalls.lost}` : "0-0";
     const callUnitsTxt = nbaCalls ? fmtU(nbaCalls.units) : "+0.00u";
-    const callCountTxt = nbaCalls ? `${nbaCalls.graded} of 50 graded` : "0 of 50 graded";
+    const callCountTxt = callGraded < 50 ? `${callGraded} of 50 graded` : `${callGraded} graded`;
 
     // Combined forward since-found record across active trends
     const sfW = active.reduce((s, t) => s + (t.since_found ? t.since_found.w : 0), 0);
     const sfL = active.reduce((s, t) => s + (t.since_found ? t.since_found.l : 0), 0);
     const sfU = active.reduce((s, t) => s + (t.since_found ? t.since_found.units : 0), 0);
+    const sfTotal = sfW + sfL;
 
     // 1. Tonight's Trend Spots
     const spotRowsHtml = spots.length ? spots.map(g => {
@@ -53,8 +59,10 @@
         const leoTxt = grp.group === "total"
           ? (grp.leo_number ? `Leo's total: ${grp.leo_number}` : "")
           : (grp.leo_number ? `Leo's spread: ${grp.leo_number}` : "");
+        const sfN = grp.since_found ? (grp.since_found.decided != null ? grp.since_found.decided : (grp.since_found.w || 0) + (grp.since_found.l || 0)) : 0;
+        const foN = grp.found_on ? (grp.found_on.decided != null ? grp.found_on.decided : (grp.found_on.w || 0) + (grp.found_on.l || 0)) : 0;
         const sfTxt = grp.since_found
-          ? `Since found: ${grp.since_found.w}-${grp.since_found.l} (${fmtU(grp.since_found.units)}) · Found on: ${grp.found_on.w}-${grp.found_on.l}`
+          ? `Since found: ${grp.since_found.w}-${grp.since_found.l} (${fmtU(grp.since_found.units)}, ${sfN} graded) · Found on: ${grp.found_on.w}-${grp.found_on.l} (${foN} graded)`
           : "";
         blocks.push(`
           <div class="nth-spot-row ${agreeCls}">
@@ -80,7 +88,9 @@
     const activeCardsHtml = active.map(t => {
       const sf = t.since_found || { w: 0, l: 0, units: 0, pct: null, decided: 0 };
       const fo = t.found_on || { w: t.w, l: t.l, units: t.units, pct: t.pct };
-      const sfLabel = sf.decided ? `${sf.w}-${sf.l} (${sf.pct}%, ${fmtU(sf.units)})` : "Tracking forward (0 graded)";
+      const sfN = sf.decided != null ? sf.decided : (sf.w || 0) + (sf.l || 0);
+      const foN = fo.decided != null ? fo.decided : (fo.w || 0) + (fo.l || 0);
+      const sfLabel = sfN ? `${sf.w}-${sf.l} (${sf.pct}%, ${fmtU(sf.units)} · ${sfN} graded)` : "Tracking forward (0 graded)";
       return `
         <article class="nth-tcard">
           <h3>${esc(t.title)}</h3>
@@ -91,7 +101,7 @@
             </div>
             <span class="nth-badge agree">${esc(t.market.toUpperCase())}</span>
           </div>
-          <div class="nth-bt-line">Found on (backtest): ${fo.w}-${fo.l} (${fo.pct != null ? fo.pct + "%" : "-"}, ${fmtU(fo.units)}) &middot; Held positive in ${t.seasons_up}/${t.seasons} seasons</div>
+          <div class="nth-bt-line">Found on (backtest): ${fo.w}-${fo.l} (${fo.pct != null ? fo.pct + "%" : "-"}, ${fmtU(fo.units)}, ${foN} graded) &middot; Held positive in ${t.seasons_up}/${t.seasons} seasons</div>
           <div class="nth-cond">${esc((t.conditions || []).join(" "))}</div>
           ${t.upcoming && t.upcoming.length ? `<div style="font-size:.78rem;font-weight:700;color:#1A2535">Active now: ${esc(t.upcoming.join(" · "))}</div>` : `<div style="font-size:.75rem;color:#64748B">No active games on the posted board.</div>`}
         </article>
@@ -106,15 +116,18 @@
           <table class="nth-tbl">
             <thead><tr><th>Trend</th><th>Market</th><th class="r">Backtest</th><th class="r">Since Found</th><th>Why Retired</th></tr></thead>
             <tbody>
-              ${retired.map(r => `
+              ${retired.map(r => {
+                const rSfN = r.since_found.decided != null ? r.since_found.decided : (r.since_found.w || 0) + (r.since_found.l || 0);
+                return `
                 <tr>
                   <td><b>${esc(r.title)}</b></td>
                   <td>${esc(r.market.toUpperCase())}</td>
                   <td class="r">${r.found_on.w}-${r.found_on.l} (${fmtU(r.found_on.units)})</td>
-                  <td class="r">${r.since_found.w}-${r.since_found.l} (${fmtU(r.since_found.units)})</td>
+                  <td class="r">${r.since_found.w}-${r.since_found.l} (${fmtU(r.since_found.units)}, ${rSfN} graded)</td>
                   <td style="color:#64748B">${esc(r.retire_reason)}</td>
                 </tr>
-              `).join("")}
+              `;
+              }).join("")}
             </tbody>
           </table>
         </div>
@@ -128,14 +141,14 @@
           <div>
             <p class="nth-eyebrow">Honest Forward Tracking · Ranked by Record Since Found</p>
             <h2 class="nth-title">NBA Trends: Only What Holds Up After We Find It</h2>
-            <p class="nth-sub">Every other site shows backtest records that fade the next day. Leo tracks every active trend forward from the date it was found, retires losers in public, and places Leo&rsquo;s own projection beside every play.</p>
+            <p class="nth-sub">Leo grades every trend forward from the day it was found, retires losers in public, and places Leo&rsquo;s own projection beside every play.</p>
           </div>
         </div>
         <div class="nth-kpis">
           <div class="nth-kpi">
             <small>Active Trends (Since Found)</small>
             <b class="${sfU >= 0 ? "pos" : "neg"}">${sfW}-${sfL} (${fmtU(sfU)})</b>
-            <span>${active.length} active · ${retired.length} retired</span>
+            <span>${sfTotal} graded · ${active.length} active · ${retired.length} retired</span>
           </div>
           <div class="nth-kpi">
             <small>Official NBA Trend Calls</small>
