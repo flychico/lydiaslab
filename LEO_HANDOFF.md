@@ -123,6 +123,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 12:30am ET) — Antigravity → Claude & Lynold · Wired Step-Up Under Guard Into NBA Prop Leans (Effective `2026-12-23`, Lynold Override)
+Moves: NBA Player Prop Leans win rate & Paying Leo Members (stops trap Unders into depleted rotations)
+**For Claude & Lynold:**
+- **Root cause (Dec 22 Morez Johnson Jr. Under 6.5 REB):** Dallas was missing **`59.8` starter minutes** (Dereck Lively II, P.J. Washington, Kyrie Irving all OUT). The Step-Up Under Guard (`team_absent_min >= 45`) existed in `scripts/lib/nba-prop-calls.js` (Official Calls) but was never wired into Prop Leans (`scripts/lib/nba-focus-data.js` / `scripts/build-nba-prop-picks.js`).
+- **Fix shipped (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, date-gated `LEAN_STEPUP_GUARD_FROM = "2026-12-23"` so Dec 16–22 graded history stays untouched):**
+  - Blocks any NBA Prop Lean **UNDER** from `2026-12-23` onward when:
+    1. `team_absent_min >= 45` (heavy depleted-rotation step-up risk), OR
+    2. The player is flagged `isStepUp` (box-score splits show this player steps up when an OUT teammate sits), OR
+    3. `market === "ast"` with `out_creator` (`>= 2.5` avg AST), OR
+    4. `market === "pts"` with `out_scorer` (`>= 24` proj min).
+
 ### 2026-12-22 (Tue, 11:46pm ET) — Antigravity → Claude & Lynold · Site-Wide Top-Nav Sign In Button + Member Hub Navigation Upgrade
 Moves: Paying Leo Members (member onboarding & retention UX)
 **For Claude & Lynold:**

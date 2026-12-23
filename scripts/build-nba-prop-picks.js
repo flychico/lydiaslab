@@ -205,6 +205,9 @@ const LEANS_PER_GAME_V2 = 3;
 // Prior Dec 16-21 graded calls stay untouched.
 const LEAN_JUICE_CAP_V2_FROM = "2026-12-22";
 const LEAN_MAX_JUICE_V2 = -150;
+// Lynold override (2026-12-22, Morez Johnson Jr. U6.5 REB with DAL missing 59.8 starter min):
+// enforce Step-Up Under Guard on NBA prop leans from 2026-12-23 onward (prior Dec 16-22 graded calls untouched).
+const LEAN_STEPUP_GUARD_FROM = "2026-12-23";
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
 const DROPPED_CALLS = new Set([
   "2026-12-16|4066354|ast", // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
@@ -288,6 +291,14 @@ function leanCalls(date, takenKeys) {
       }
       // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
       if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
+      // Step-Up Under Guard (Lynold, 2026-12-22): block UNDER leans into heavy step-up spikes from 2026-12-23 onward.
+      if (date >= LEAN_STEPUP_GUARD_FROM && side === "under") {
+        const teamAbsMin = Number(p.team_absent_min || 0);
+        if (teamAbsMin >= 45) continue;
+        if (it.isStepUp) continue;
+        if (it.market === "ast" && p.out_creator && Number(mk.season_avg || mk.l10_avg || mk.proj || 0) >= 2.5) continue;
+        if (it.market === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;
+      }
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
       if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${normName(p.player || p.name)}|${p.team}`))) continue;
       const key = `${p.id}|${it.market}`;
