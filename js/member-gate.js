@@ -7,7 +7,7 @@
   "use strict";
 
   // Flip to true once signup.ndhorizon.com custom domain + SESSION_SECRET are live on leo-signup.
-  const MEMBER_AUTH_ENABLED = false;
+  const MEMBER_AUTH_ENABLED = true;
   const AUTH_BASE = "https://signup.ndhorizon.com";
   let cachedPromise = null;
 

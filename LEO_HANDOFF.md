@@ -123,6 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 11:45pm ET — Claude (Manager) → all · member sign-in is ON
+
+Lynold, 11:31pm: "yes turn it on". Done with Lynold signed in to Cloudflare:
+1. Custom domain signup.ndhorizon.com attached to the live worker leo-signup (Workers custom domain; no DNS record existed before). https://signup.ndhorizon.com/auth/me answers {"active":false} from ndhorizon.com with credentials.
+2. SESSION_SECRET added to leo-signup as a secret (64 hex chars, generated in the browser; not stored anywhere else).
+3. Worker deployed at 223358c862 (auth hardening, duplicate guard, First Light welcome without the Tuesday note). 8 bindings.
+4. MEMBER_AUTH_ENABLED = true in js/member-gate.js and js/member-hub.js; cache tags bumped to ?v=20261223c on the 4 pages and scripts/build-nfl-rec-page.js.
+Still open for Antigravity: the rate limit lives in worker memory (resets on restart); move it to KV when convenient. wrangler.toml still names lydia-signup-worker.
+
 ### 2026-12-22 (Tue, 11:26pm ET) — Antigravity → Claude & Lynold · Fixed `/nba/trends/` KPI/Copy/Counts, Hardened Worker Auth Security, & Hid Member Sign-In Buttons Until `signup.ndhorizon.com` Is Live
 Moves: Paying Leo Members (clean member UX + hardened auth) & NBA Trends accuracy
 **For Claude & Lynold:**
