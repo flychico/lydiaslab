@@ -526,6 +526,28 @@ function sendSaved(env, to, token) {
   ]);
 }
 
+// One-line ops alert to Lynold when an email already has an active PayPal subscription
+// and a second subscription activates (suppresses the duplicate welcome email).
+async function sendDuplicateAlert(env, info) {
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM) return false;
+  const to = clean(env.ALERT_EMAIL || "support@ndhorizon.com", 254);
+  if (!isValidEmail(to)) return false;
+  const line = `Duplicate active PayPal subscription for ${info.email}: existing ${info.existing_id}, new ${info.new_id}. Second welcome email was suppressed.`;
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM,
+      to: [to],
+      subject: `Duplicate Leo subscription: ${info.new_id}`,
+      text: line,
+      html: `<p style="font-family:system-ui,-apple-system,sans-serif;font-size:15px;color:#1A2535">${esc(line)}</p>`
+    })
+  });
+  if (!res.ok) console.error(`Duplicate alert email failed: HTTP ${res.status}`);
+  return res.ok;
+}
+
 function respond(wantsJson, origin, allowedOrigin, status, jsonBody, thanksMessage) {
   const headers = corsHeaders(origin, allowedOrigin);
   headers["Cache-Control"] = "no-store";
@@ -595,7 +617,10 @@ async function verifyPaypal(env, request, event) {
 
 // Creates or updates one subscription's row. With row.claimWelcome, an empty
 // welcomed_at is set to now in the same write and claimed is true: only that
-// event sends the welcome. Returns the merged row.
+// event sends the welcome. If the same email already has another active
+// subscription in members.csv, claimed stays false, welcomed_at is stamped
+// "dup:<existing_id>", and duplicate_of is returned so the caller alerts Lynold
+// instead of sending a second welcome email.
 async function upsertMember(env, row) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const existing = await getFile(env, MEMBERS_PATH);
@@ -604,17 +629,32 @@ async function upsertMember(env, row) {
     lines[0] = MEMBERS_HEADER;
     const at = lines.findIndex((l, i) => i > 0 && parseCsvLine(l)[0] === row.subscription_id);
     const old = at > 0 ? parseCsvLine(lines[at]) : [];
-    const claimed = !!row.claimWelcome && !old[8];
+    const mergedEmail = (row.email || old[2] || "").trim();
+    const emailLower = mergedEmail.toLowerCase();
+    let existingActiveId = "";
+    if (emailLower) {
+      for (let i = 1; i < lines.length; i++) {
+        if (i === at) continue;
+        const r = parseCsvLine(lines[i]);
+        if ((r[1] || "").trim().toLowerCase() === "active" && (r[2] || "").trim().toLowerCase() === emailLower) {
+          existingActiveId = r[0] || "";
+          break;
+        }
+      }
+    }
+    const wantsWelcome = !!row.claimWelcome && !old[8];
+    const duplicate_of = wantsWelcome && existingActiveId ? existingActiveId : "";
+    const claimed = wantsWelcome && !duplicate_of;
     const m = {
       subscription_id: row.subscription_id,
       status: row.status || old[1] || "",
-      email: row.email || old[2] || "",
+      email: mergedEmail,
       name: row.name || old[3] || "",
       plan_id: row.plan_id || old[4] || "",
       updated_at: new Date().toISOString(),
       last_event: row.event,
       unsub_token: old[7] || newToken(),
-      welcomed_at: old[8] || (claimed ? new Date().toISOString() : "")
+      welcomed_at: old[8] || (duplicate_of ? "dup:" + duplicate_of : claimed ? new Date().toISOString() : "")
     };
     const merged = [m.subscription_id, m.status, m.email, m.name, m.plan_id, m.updated_at, m.last_event, m.unsub_token, m.welcomed_at].map(csv).join(",");
     if (at > 0) lines[at] = merged; else lines.push(merged);
@@ -622,7 +662,7 @@ async function upsertMember(env, row) {
     const body = { message: "Member update (" + row.event + ")", content: toBase64(lines.join("\n") + "\n"), branch: BRANCH };
     if (existing) body.sha = existing.sha;
     const put = await gh(env, MEMBERS_PATH, { method: "PUT", body: JSON.stringify(body) });
-    if (put.ok) return { ...m, claimed };
+    if (put.ok) return { ...m, claimed, duplicate_of };
     if (put.status !== 409 && put.status !== 422) throw new Error("GitHub write failed: HTTP " + put.status);
   }
   throw new Error("GitHub write failed: file kept changing");
@@ -658,6 +698,22 @@ async function findMember(env, subscription_id) {
   for (const l of f.content.split("\n").slice(1)) {
     const r = parseCsvLine(l);
     if (r[0] === subscription_id) return { status: r[1] || "", email: r[2] || "", name: r[3] || "", unsub_token: r[7] || "", welcomed_at: r[8] || "" };
+  }
+  return null;
+}
+
+// Another active subscription in members.csv for the same email, or null.
+async function findActiveMemberByEmail(env, email, excludeSubId) {
+  const emailLower = String(email || "").trim().toLowerCase();
+  if (!emailLower) return null;
+  const f = await getFile(env, MEMBERS_PATH);
+  if (!f) return null;
+  for (const l of f.content.split("\n").slice(1)) {
+    const r = parseCsvLine(l);
+    if (!r[0] || r[0] === excludeSubId) continue;
+    if ((r[1] || "").trim().toLowerCase() === "active" && (r[2] || "").trim().toLowerCase() === emailLower) {
+      return { subscription_id: r[0], status: r[1] || "", email: r[2] || "", name: r[3] || "", welcomed_at: r[8] || "" };
+    }
   }
   return null;
 }
@@ -709,7 +765,13 @@ async function handlePaypal(request, env) {
     return new Response("save failed", { status: 500 });   // PayPal retries
   }
 
-  if (saved.claimed) {
+  if (saved.duplicate_of) {
+    // Email already has an active subscription: do not send a second welcome;
+    // email Lynold one line with both subscription IDs instead.
+    try {
+      await sendDuplicateAlert(env, { email: saved.email, existing_id: saved.duplicate_of, new_id: subscription_id });
+    } catch (e) { console.error("Duplicate alert error: " + String(e.message || e)); }
+  } else if (saved.claimed) {
     // First event of a new membership: send the welcome once. The address the
     // member typed after paying wins over PayPal's.
     let sent = false;
@@ -717,6 +779,14 @@ async function handlePaypal(request, env) {
       const typed = await findTyped(env, subscription_id);
       const to = typed ? typed.email : saved.email;
       const token = typed ? typed.token : saved.unsub_token;
+      const otherActive = isValidEmail(to) && to.toLowerCase() !== (saved.email || "").toLowerCase()
+        ? await findActiveMemberByEmail(env, to, subscription_id)
+        : null;
+      if (otherActive) {
+        await setWelcomed(env, subscription_id, "dup:" + otherActive.subscription_id);
+        await sendDuplicateAlert(env, { email: to, existing_id: otherActive.subscription_id, new_id: subscription_id });
+        return new Response("ok", { status: 200 });
+      }
       // A new payment means they want member emails, even if this address
       // unsubscribed from the free list before.
       if (isValidEmail(to)) await setUnsubscribed(env, to, false);
@@ -791,15 +861,21 @@ export default {
           // Member form (after paying, or the "register your address" box).
           const m = await findMember(env, row.subscription_id);
           if (m && m.status === "active" && !m.welcomed_at) {
-            // Paid, but PayPal's event has not sent the welcome yet: send it here.
-            emailed = await sendWelcome(env, email, row.name || m.name, saved.token);
-            if (emailed) await setWelcomed(env, row.subscription_id, new Date().toISOString());
+            const otherActive = await findActiveMemberByEmail(env, email, row.subscription_id);
+            if (otherActive) {
+              await setWelcomed(env, row.subscription_id, "dup:" + otherActive.subscription_id);
+              await sendDuplicateAlert(env, { email, existing_id: otherActive.subscription_id, new_id: row.subscription_id });
+            } else {
+              // Paid, but PayPal's event has not sent the welcome yet: send it here.
+              emailed = await sendWelcome(env, email, row.name || m.name, saved.token);
+              if (emailed) await setWelcomed(env, row.subscription_id, new Date().toISOString());
+            }
           } else if ((saved.added || saved.updated || wasOff)
             // With a subscription ID but no PayPal event yet, stay quiet: the
             // welcome is on its way and will go to this address.
             && (!row.subscription_id || (m && m.welcomed_at))
-            // The welcome already went to this same PayPal address.
-            && !(m && m.welcomed_at && m.email.toLowerCase() === email.toLowerCase())) {
+            // The welcome already went to this same PayPal address (or was suppressed as duplicate).
+            && !(m && m.welcomed_at && (m.welcomed_at.startsWith("dup:") || m.email.toLowerCase() === email.toLowerCase()))) {
             emailed = await sendSaved(env, email, saved.token);
           }
         } else if (saved.added || wasOff) {

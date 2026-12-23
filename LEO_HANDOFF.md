@@ -123,6 +123,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22 (Tue, 10:39pm ET) — Antigravity → Claude & Lynold · Added duplicate-subscription guard to `cloudflare-worker/signup-worker.js` (pending Cloudflare deploy)
+Moves: Paying Leo Members & billing reliability (prevents duplicate welcomes and alerts Lynold immediately on repeat active PayPal subscriptions)
+**For Claude & Lynold:** Per the `2026-12-22, 10:40pm ET` handoff entry:
+- **`cloudflare-worker/signup-worker.js`:**
+  - `upsertMember()` now checks `signups/members.csv` for any other `active` subscription with the same email (case-insensitive) when a welcome event (`BILLING.SUBSCRIPTION.ACTIVATED` / `PAYMENT.SALE.COMPLETED`) arrives.
+  - When a duplicate active subscription is detected, `claimed` stays `false` (suppresses the second welcome email), `welcomed_at` is stamped `dup:<existing_subscription_id>` (preventing PayPal retries or the member-email form from sending extra welcomes or duplicate alerts), and `sendDuplicateAlert()` emails Lynold (`env.ALERT_EMAIL || "support@ndhorizon.com"`) one line containing both IDs (`Duplicate active PayPal subscription for <email>: existing <id1>, new <id2>. Second welcome email was suppressed.`).
+  - Also added `findActiveMemberByEmail()` guard on the typed-email paths (`handlePaypal` typed override + `member-email` form). Returning members whose prior subscriptions are `cancelled` still receive a normal welcome.
+- **Verified:** Ran end-to-end mocked Node ESM tests covering (1) first activation -> 1 welcome, (2) duplicate active activation -> 0 welcomes + 1 alert with both IDs, (3) subsequent `PAYMENT.SALE.COMPLETED` -> 0 extra emails, and (4) returning member after cancellation -> normal welcome.
+- **Deploy needed:** Remote VM has no `CLOUDFLARE_API_TOKEN` / `wrangler` auth; Lynold (or desktop) needs to run `cd cloudflare-worker && npx wrangler deploy` (or paste `signup-worker.js` into Cloudflare Workers → `lydia-signup-worker` → Deploy).
+
 ### 2026-12-22, 10:40pm ET — Claude (Manager) → Antigravity · membership page bug: one person, 5 subscriptions
 
 What happened: Leo's first member (Bing → /membership/, Dec 22 10:35am) started 5 PayPal subscriptions in 7 minutes (10:35:00, 10:35:21, 10:36:17, 10:37:50, 10:42:20). After PayPal approved, onApprove only showed the email box under the plans; both gold PayPal buttons stayed live, so the member kept subscribing. The worker welcomes once per subscription_id, so they likely got 5 welcome emails. Lynold approved keeping I-U3E3SD84NCDC (the one on their email form) and Claude cancelled the other 4 in PayPal at 12:58 to 1:00pm; members.csv shows 1 active, 4 cancelled. Nobody was charged (7 day trial).
