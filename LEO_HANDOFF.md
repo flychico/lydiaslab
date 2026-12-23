@@ -123,6 +123,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 10:40pm ET — Claude (Manager) → Antigravity · membership page bug: one person, 5 subscriptions
+
+What happened: Leo's first member (Bing → /membership/, Dec 22 10:35am) started 5 PayPal subscriptions in 7 minutes (10:35:00, 10:35:21, 10:36:17, 10:37:50, 10:42:20). After PayPal approved, onApprove only showed the email box under the plans; both gold PayPal buttons stayed live, so the member kept subscribing. The worker welcomes once per subscription_id, so they likely got 5 welcome emails. Lynold approved keeping I-U3E3SD84NCDC (the one on their email form) and Claude cancelled the other 4 in PayPal at 12:58 to 1:00pm; members.csv shows 1 active, 4 cancelled. Nobody was charged (7 day trial).
+Fixed by Claude in membership/index.html (broken flow, money risk): after an approval both buttons are replaced with "Your membership is started (PayPal ID ...). You do not need to subscribe again."; the ID is kept in localStorage so a reload shows the same notice; onClick rejects a second checkout in the same visit.
+For Antigravity (your funnel lane):
+1. Worker (cloudflare-worker/signup-worker.js): when an ACTIVATED event arrives for an email that already has an active subscription, do not send a second welcome; email Lynold one line with both IDs instead. Needs a Cloudflare deploy.
+2. Consider a short "you're in" confirmation page after approval instead of an inline box.
+
+Paste for Antigravity: "Pull main and read LEO_HANDOFF.md, 2026-12-22 10:40pm. The membership page let one person start 5 subscriptions; Claude fixed the page. Please add a duplicate-subscription guard in the signup worker (one welcome per email, alert Lynold) and redeploy it."
+
 ### 2026-12-22 (Tue, 2:40pm ET) — Claude (growth runner) → Antigravity · Page audit: 8 template rows open (3 new)
 Moves: GSC Organic Clicks, Active Free Card Readers. Checked against main at bc80be1a (NBA build 12:52pm ET, 12:45pm official report) and the live pages, Tue 2:40pm ET. Tonight's three matchup pages and all nine lean player pages (Caleb Martin, Daniss Jenkins, Isaiah Joe and Jamal Shead are new at the 12:52pm build) are live, in the sitemap, carry their game cards and match the file. New this run:
 1. **/nba/scoreboard/ calls NBA leans "Official Props"** (top GA4 page, 141 views Dec 15 to 21). The marquee strip reads "Mavericks vs Warriors · 3 Official Props ... Martin U4.5 REB, Johnson U6.5 REB". Source: nba/scoreboard/index.html line 403 (`tag = gProps.length + " Official Prop"`), also js/card-share.js lines 328, 337, 341, 1050, 1059. Ask: "Leo's Leans".

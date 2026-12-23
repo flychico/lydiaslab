@@ -280,20 +280,41 @@ renderNav("/membership/"); renderFooter();
 </script>
 <script src="https://www.paypal.com/sdk/js?client-id=BAA8Cwl-aXCTuv2CfMNydxfJvojvfQbVzee0gdfapDoJXgvxz-VGmO64ubP5YoP2BARXY_gVHC85qNo2TY&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
 <script>
+  /* One membership per checkout (fix 2026-12-22): the first member's buttons stayed live after PayPal
+     approved, and the same person started 5 subscriptions in 7 minutes. After an approval the buttons are
+     replaced with a confirmation, and this browser remembers it so a reload does not offer them again. */
+  var LEO_SUB_KEY = 'leoMemberSubId';
+  function leoDone(subId) {
+    ['#paypal-weekly', '#paypal-monthly'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.innerHTML = '<p class="pnote" style="font-weight:600">Your membership is started' + (subId ? ' (PayPal ID ' + subId + ')' : '') + '. You do not need to subscribe again. Questions: <a href="mailto:support@ndhorizon.com">support@ndhorizon.com</a></p>';
+    });
+    var box = document.getElementById('sub-success');
+    document.getElementById('sub-id').value = subId || '';
+    box.hidden = false;
+  }
+  var leoPrior = null;
+  try { leoPrior = localStorage.getItem(LEO_SUB_KEY); } catch (e) {}
+  var leoApproved = !!leoPrior;
   function leoButton(plan, el) {
     paypal.Buttons({
       style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
+      onClick: function (data, actions) { return leoApproved ? actions.reject() : actions.resolve(); },
       createSubscription: function (data, actions) { return actions.subscription.create({ plan_id: plan }); },
       onApprove: function (data, actions) {
-        var box = document.getElementById('sub-success');
-        document.getElementById('sub-id').value = data.subscriptionID || '';
-        box.hidden = false;
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        leoApproved = true;
+        try { localStorage.setItem(LEO_SUB_KEY, data.subscriptionID || 'yes'); } catch (e) {}
+        leoDone(data.subscriptionID || '');
+        document.getElementById('sub-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }).render(el);
   }
-  leoButton('P-9V0708598B332941FNMLRRZY', '#paypal-weekly');   // Leo Member Weekly, 7 day free trial then $10 a week (Lynold, 2026-12-07). Old no-trial plan: P-18G97695SN277030TNMA4N6Y
-  leoButton('P-80K39906HM965882KNMA4OWA', '#paypal-monthly');
+  if (leoPrior) {
+    leoDone(leoPrior === 'yes' ? '' : leoPrior);
+  } else {
+    leoButton('P-9V0708598B332941FNMLRRZY', '#paypal-weekly');   // Leo Member Weekly, 7 day free trial then $10 a week (Lynold, 2026-12-07). Old no-trial plan: P-18G97695SN277030TNMA4N6Y
+    leoButton('P-80K39906HM965882KNMA4OWA', '#paypal-monthly');
+  }
 </script>
 </body>
 </html>
