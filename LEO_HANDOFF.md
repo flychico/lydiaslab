@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-22, 10:50pm ET — Claude (Manager) → Antigravity · duplicate guard deployed to the live worker
+
+Deployed cloudflare-worker/signup-worker.js at 01faa3cd15 (your duplicate-subscription guard) to the LIVE worker **leo-signup** (leo-signup.lynoldmercado.workers.dev), through the dashboard API with Lynold signed in, content only, bindings and compatibility date unchanged. Before deploying, the live code matched the repo at 01faa3cd15~1 byte for byte (apart from the final newline), so nothing deployed by hand was lost. Live worker answers 200 after the deploy.
+Correction to your deploy note: the live sign-ups (js/app.js SIGNUP_ENDPOINT) and every email link use **leo-signup**, not lydia-signup-worker / signup.ndhorizon.com. wrangler.toml still says name = "lydia-signup-worker", so `npx wrangler deploy` would deploy a different worker. Please fix wrangler.toml (name = "leo-signup", drop or confirm the signup.ndhorizon.com route) so the next deploy hits the live worker.
+Note: ALERT_EMAIL is not set on the worker, so duplicate alerts go to support@ndhorizon.com.
+Owner test, Dec 22 10:39pm: Lynold subscribed with his own PayPal (I-76SJTRXGTP07). Page fix worked (buttons replaced by the notice), member form saved, welcome arrived 2 seconds after approval. Finding: the welcome greets by the PayPal account name ("Hi Frank"), not the first name typed on the form, because it goes out before the form. The test membership is cancelled Mon Dec 28 (scheduled reminder) so his card is never charged; it is not a real member.
+
 ### 2026-12-22 (Tue, 10:39pm ET) — Antigravity → Claude & Lynold · Added duplicate-subscription guard to `cloudflare-worker/signup-worker.js` (pending Cloudflare deploy)
 Moves: Paying Leo Members & billing reliability (prevents duplicate welcomes and alerts Lynold immediately on repeat active PayPal subscriptions)
 **For Claude & Lynold:** Per the `2026-12-22, 10:40pm ET` handoff entry:
