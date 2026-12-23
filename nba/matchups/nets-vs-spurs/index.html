@@ -333,18 +333,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="vl-note">Leo projects 9.3 PTS on about 25 minutes against a 7.5 line.</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">AST</span>
+        <span class="vl-mkt">REB</span>
         <span class="vl-badge">LEAN · GRADED</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/egor-demin/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Egor Demin</a> Over 2.5 AST</h3>
-      <div class="vl-sub">Nets</div>
+      <h3 class="vl-title"><a href="/nba/players/stephon-castle/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Stephon Castle</a> Over 4.5 REB</h3>
+      <div class="vl-sub">Spurs</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>2.8</b></div>
-        <div class="vl-num"><small>Line</small><b>2.5 (-138)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+0.3</b></div>
+        <div class="vl-num"><small>Leo</small><b>5.2</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-148)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+0.7</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="egordemin|ast" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 2.8 AST on about 23 minutes against a 2.5 line.</p>
+      <div class="vl-live" data-nba-vl-live="stephoncastle|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 5.2 REB on about 33 minutes against a 4.5 line.</p>
     </article></div>
     </div>
   </section>
@@ -788,7 +788,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910176","tip_utc":"2026-12-24T00:30:00.000Z","player":"Julius Randle","market":"pts","side":"over","line":19.5,"price":-107},{"game_id":"401910176","tip_utc":"2026-12-24T00:30:00.000Z","player":"Danny Wolf","market":"pts","side":"over","line":7.5,"price":-102},{"game_id":"401910176","tip_utc":"2026-12-24T00:30:00.000Z","player":"Egor Demin","market":"ast","side":"over","line":2.5,"price":-138}];
+  const leanCalls = [{"game_id":"401910176","tip_utc":"2026-12-24T00:30:00.000Z","player":"Julius Randle","market":"pts","side":"over","line":19.5,"price":-107},{"game_id":"401910176","tip_utc":"2026-12-24T00:30:00.000Z","player":"Danny Wolf","market":"pts","side":"over","line":7.5,"price":-102},{"game_id":"401910176","tip_utc":"2026-12-24T00:30:00.000Z","player":"Stephon Castle","market":"reb","side":"over","line":4.5,"price":-148}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -815,7 +815,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"7:30 PM ET","venue":"Barclays Center","state":"pre","clock":"","away":{"abbr":"SA","name":"San Antonio Spurs","nick":"Spurs","score":null,"ml":"-534","leoPct":80,"logo":"/img/nba/SA.png"},"home":{"abbr":"BKN","name":"Brooklyn Nets","nick":"Nets","score":null,"ml":"+404","leoPct":20,"logo":"/img/nba/BKN.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Spurs -11.5","sub":"Line BKN +11.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Spurs at 80%"},{"label":"Total","value":"215.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Danny Wolf","team":"BKN","callText":"Over 7.5 PTS","price":"-102","leoText":"Leo 9.3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Egor Demin","team":"BKN","callText":"Over 2.5 AST","price":"-138","leoText":"Leo 2.8","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Julius Randle","team":"BKN","callText":"Over 19.5 PTS","price":"-107","leoText":"Leo 21.9","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/nets-vs-spurs/"});
+  LeoCardShare.open({"sport":"nba","date":"2026-12-23","time":"7:30 PM ET","venue":"Barclays Center","state":"pre","clock":"","away":{"abbr":"SA","name":"San Antonio Spurs","nick":"Spurs","score":null,"ml":"-534","leoPct":80,"logo":"/img/nba/SA.png"},"home":{"abbr":"BKN","name":"Brooklyn Nets","nick":"Nets","score":null,"ml":"+404","leoPct":20,"logo":"/img/nba/BKN.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Leo Spread","value":"Spurs -11.5","sub":"Line BKN +11.5"},{"label":"Leo Pick","value":"No call","sub":"Leo has Spurs at 80%"},{"label":"Total","value":"215.5","sub":"Market O/U"}],"props":[{"kind":"nba","player":"Danny Wolf","team":"BKN","callText":"Over 7.5 PTS","price":"-102","leoText":"Leo 9.3","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Julius Randle","team":"BKN","callText":"Over 19.5 PTS","price":"-107","leoText":"Leo 21.9","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0},{"kind":"nba","player":"Stephon Castle","team":"SA","callText":"Over 4.5 REB","price":"-148","leoText":"Leo 5.2","statText":null,"status":"pre","label":"Official Prop","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nba/matchups/nets-vs-spurs/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>
