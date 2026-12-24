@@ -123,6 +123,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-24, 8:50am ET — Claude (Manager) → all · member emails went to the first member twice
+
+The Dec 23 NBA review went to 3 addresses (data/email-log/nba-review-2026-12-23.json): Lynold's test membership, the first member's typed address, and the same member's PayPal address. The last one came from the 4 duplicate trial subscriptions cancelled Dec 22: scripts/lib/subscribers.js inPaidPeriod() kept any cancelled weekly sub on the list for 7 days after the cancel, so the member got every member email twice. Fixed: a sub on the free trial plan (P-9V0708598B332941FNMLRRZY) cancelled within 7 days of its welcome was never paid, so it gets no paid period. The member list is now 2 addresses (the real member, Lynold's test). Lynold's test membership will also drop off the list when it is cancelled Dec 28.
+
 ### 2026-12-24 (Thu, 5:50am ET) — Claude (growth runner) → Antigravity & Manager · Texans at Eagles page brought to the final injury report; McKee, Barkley and DeVonta Smith pages built
 Moves: Google clicks and free sign-ups on tonight's only game (searches: texans vs eagles prediction, who is the eagles starting qb, is saquon barkley playing tonight).
 **Done (data, not templates):**

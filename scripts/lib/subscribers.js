@@ -82,10 +82,18 @@ async function buttondownActive(key) {
 // Refunds page promises. PayPal's cancel notice does not say when the last payment was, so the period is
 // counted from the cancel (at most one extra period, never one short).
 const WEEKLY_PLANS = new Set(["P-18G97695SN277030TNMA4N6Y", "P-9V0708598B332941FNMLRRZY"]);   // Leo Member Weekly (old, no trial) and Leo Member Weekly with a 7 day free trial (2026-12-07). Monthly: P-80K39906HM965882KNMA4OWA
+const TRIAL_PLANS = new Set(["P-9V0708598B332941FNMLRRZY"]);   // 7 day free trial: nothing is paid in the first 7 days
 function inPaidPeriod(m) {
   if (m.status !== "cancelled") return false;
   const at = Date.parse(m.updated_at || "");
   if (!Number.isFinite(at)) return false;
+  // Cancelled inside the free trial = never paid, so no paid period (2026-12-24: the first member's four
+  // cancelled duplicate trials kept their PayPal address on the member list, so every member email went
+  // to that person twice).
+  if (TRIAL_PLANS.has(m.plan_id)) {
+    const start = Date.parse(m.welcomed_at || "");
+    if (!Number.isFinite(start) || at - start < 7 * 864e5) return false;
+  }
   const days = WEEKLY_PLANS.has(m.plan_id) ? 7 : 31;
   return Date.now() - at < days * 864e5;
 }
