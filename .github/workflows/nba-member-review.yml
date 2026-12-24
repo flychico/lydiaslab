@@ -39,6 +39,7 @@ jobs:
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           EMAIL_REPLY_TO: ${{ secrets.EMAIL_REPLY_TO }}
           EMAIL_POSTAL_ADDRESS: ${{ secrets.EMAIL_POSTAL_ADDRESS }}
+          AUDIT_EMAIL: ${{ secrets.AUDIT_EMAIL }}
         run: node scripts/send-nba-member-review.js ${{ github.event.inputs.date }}
       - name: Update pipeline health status
         continue-on-error: true

@@ -67,9 +67,12 @@ async function main() {
   const h = etNow().getHours();
   if (h < FROM_H || h >= UNTIL_H) { console.log(`NBA review: it is ${h}:00 ET; the review goes out between ${FROM_H}am and ${UNTIL_H - 12}pm ET only.`); return; }
   if (!RESEND_API_KEY || !EMAIL_FROM) { console.log("NBA review: RESEND_API_KEY or EMAIL_FROM not set, skipped."); return; }
-  const { getList } = require("./lib/subscribers");
-  const members = [...new Set(await getList("member-email"))];
-  if (!members.length) { console.log("NBA review: no members yet."); return; }
+  // Owner copy only (Lynold, 2026-12-24: "I do not want members getting this email"). Members no longer get
+  // the morning review; it goes to the owner address alone, marked as an owner copy.
+  const owner = (process.env.AUDIT_EMAIL || "").trim();
+  if (!owner) { console.log("NBA review: AUDIT_EMAIL not set, owner copy skipped."); return; }
+  const members = [owner];
+  email.subject = "Owner copy: " + email.subject;
   let sent = 0, failed = 0; const errors = [];
   for (let i = 0; i < members.length; i++) {
     const res = await send(members[i], email);
