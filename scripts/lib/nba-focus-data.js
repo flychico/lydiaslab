@@ -570,12 +570,9 @@ function getPropLeans(g, stepUps, limit) {
           if (k === "reb" && p.out_rebounder && Number(m.season_avg || m.l10_avg || m.proj || 0) >= 4.0) continue;
         }
         const sd = m.sd && m.sd > 0 ? +m.sd : meta.sd;
-        // Quality V3 (Lynold, 2026-12-23): from Dec 24 onward, restrict official leans to Leo's 4 profitable lanes
-        // (REB Under, AST Under, PRA Over, PTS Under: 72-34, 67.9%, +20.01u) and cut the 4 bleeding lanes
-        // (PTS Over, AST Over, PRA Under, REB Over: 65-85, 43.3%, -33.69u), plus enforce min gap floors and +2% EV.
+        // Quality V3 (Lynold, 2026-12-23): all 8 lanes stay open (no lane bans); require real minimum gap floors
+        // and >= +2% model probability edge over the posted price before recommending any lean.
         if (qualityV3) {
-          const laneKey = `${k}|${side}`;
-          if (laneKey !== "reb|Under" && laneKey !== "ast|Under" && laneKey !== "pra|Over" && laneKey !== "pts|Under") continue;
           if (absGap < meta.minGap) continue;
           const imp = impliedProb(odds);
           if (imp != null) {

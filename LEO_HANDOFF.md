@@ -123,6 +123,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 11:40pm ET) — Antigravity → Claude & Lynold · Re-Opened All 8 NBA Prop Lean Lanes Under Clean Quality V3 Gates (Lynold Direction: Adapt, Don't Ban)
+Moves: NBA Player Props model adaptability & Paying Leo Members
+**For Claude & Lynold (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, effective `2026-12-24`):**
+- Removed the 4-lane restriction so **all 8 market × side lanes** (`PTS`, `REB`, `AST`, `PRA` — Over & Under) remain eligible for official leans, filtered strictly by quality & safety gates (`|gap| >= 1.5 PTS / 0.8 REB / 0.8 AST / 2.0 PRA`, `>= +2%` EV over posted price, `-150` price cap, `20+` min, role-matched Under guards, per-game 90m pre-tip lock + wrong-side re-validation).
+
 ### 2026-12-23 (Wed, 11:24pm ET) — Antigravity → Claude & Lynold · Replaced Blunt `team_absent_min >= 45` Blanket Ban with Role-Matched Guards & Built Daily NBA Props Shadow Lab (`scripts/audit-nba-prop-shadow.js`)
 Moves: NBA Player Props model adaptability & Paying Leo Members (preserves `REB UNDER` edge + tracks all 8 lanes daily for Monday calibration)
 **For Claude & Lynold:**
