@@ -558,10 +558,12 @@ function getPropLeans(g, stepUps, limit) {
         const odds = gap > 0 ? m.over_odds : m.under_odds;
         // Match official lean cap (Lynold, 2026-12-22): skip props priced worse than -150 from Dec 22 onward.
         if (g.date >= "2026-12-22" && odds != null && Number.isFinite(+odds) && +odds < -150) continue;
-        // Step-Up Under Guard (Lynold, 2026-12-22): never recommend UNDER leans into heavy step-up spikes from Dec 23 onward.
+        // Step-Up Under Guard: on 2026-12-23 used blanket team_absent_min >= 45; from 2026-12-24 onward
+        // (Lynold, 2026-12-23) use role-matched guards only (out_rebounder for REB, out_creator for AST,
+        // out_scorer for PTS, plus player-specific isStepUp) so good REB Unders aren't wiped out when guards sit.
         if (g.date >= "2026-12-23" && side === "Under") {
           const teamAbsMin = Number(p.team_absent_min || 0);
-          if (teamAbsMin >= 45) continue;
+          if (!qualityV3 && teamAbsMin >= 45) continue;
           if (isStepUp) continue;
           if (k === "ast" && p.out_creator && Number(m.season_avg || m.l10_avg || m.proj || 0) >= 2.5) continue;
           if (k === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;

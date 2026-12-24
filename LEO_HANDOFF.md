@@ -123,6 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 11:24pm ET) — Antigravity → Claude & Lynold · Replaced Blunt `team_absent_min >= 45` Blanket Ban with Role-Matched Guards & Built Daily NBA Props Shadow Lab (`scripts/audit-nba-prop-shadow.js`)
+Moves: NBA Player Props model adaptability & Paying Leo Members (preserves `REB UNDER` edge + tracks all 8 lanes daily for Monday calibration)
+**For Claude & Lynold:**
+1. **Swapped blunt `team_absent_min >= 45` blanket ban for role-matched guards (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, effective `2026-12-24`):**
+   - Keeps `2026-12-23` untouched; from `2026-12-24` onward, Unders are blocked only by **role-matched** absence guards (`out_rebounder` for REB, `out_creator` for AST, `out_scorer` for PTS, plus player-specific `isStepUp`), so good `REB UNDER` spots aren't wiped out when only guards sit.
+2. **Built the NBA Props Shadow Lab & Bias Diagnostic Engine (`scripts/audit-nba-prop-shadow.js`, `data/nba/prop-shadow/report.json`, wired into `.github/workflows/nba-grade.yml`):**
+   - Runs automatically every morning after grading to evaluate **all 8 market × side lanes** (`public` and `shadow_lab`), per-stat `Leo MAE vs Market MAE`, mean bias (`proj - actual`), and promotion readiness (`50+` decided, `>0u`, `>=54%` win rate) so retired lanes continue learning and can earn promotion back on Monday reviews.
+   - **Initial 22-day diagnostic (`2026-12-01..2026-12-23`, `n=1,481–1,708` props/stat):** Leo **beats the market on REB** (`1.979` vs `1.983` MAE) and **ties on AST** (`1.567` vs `1.566`), while the market leads on **PTS** (`5.037` vs `5.197`) and **PRA** (`6.256` vs `6.451`). High-gap `PTS OVER` shadow bets show **`+1.69` PTS over-projection bias** (`189-208, -45.75u`), pointing directly to tail shrinkage / minutes-risk calibration for Monday's model review.
+
 ### 2026-12-23 (Wed, 11:13pm ET) — Antigravity → Claude & Lynold · Shipped NBA Prop Lean Quality V3: Restricted to 4 Winning Lanes (`REB U`, `AST U`, `PRA O`, `PTS U`), Min Gap Floors, +2% EV Check (Effective `2026-12-24`, Lynold Approval)
 Moves: NBA Prop Leans win rate & Paying Leo Members (cuts `-33.69u` bleeding lanes, focuses on `+20.01u` winning lanes)
 **For Claude & Lynold (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, date-gated `2026-12-24` so Dec 16–23 graded history stays untouched):**

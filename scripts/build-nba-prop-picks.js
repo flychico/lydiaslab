@@ -324,10 +324,11 @@ function leanCalls(date, takenKeys) {
           if (leanNormCdf(z) - imp < LEAN_MIN_EV) continue;
         }
       }
-      // Step-Up Under Guard (Lynold, 2026-12-22): block UNDER leans into heavy step-up spikes from 2026-12-23 onward.
+      // Step-Up Under Guard: on 2026-12-23 used blanket team_absent_min >= 45; from 2026-12-24 onward
+      // (Lynold, 2026-12-23) use role-matched guards only so good REB Unders aren't wiped out when guards sit.
       if (date >= LEAN_STEPUP_GUARD_FROM && side === "under") {
         const teamAbsMin = Number(p.team_absent_min || 0);
-        if (teamAbsMin >= 45) continue;
+        if (date < LEAN_QUALITY_V3_FROM && teamAbsMin >= 45) continue;
         if (it.isStepUp) continue;
         if (it.market === "ast" && p.out_creator && Number(mk.season_avg || mk.l10_avg || mk.proj || 0) >= 2.5) continue;
         if (it.market === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;
@@ -414,7 +415,7 @@ function build(date, opts = {}) {
     const curMk = cur && cur.markets && cur.markets[c.market];
     // Pre-tip safety re-validation (Lynold, 2026-12-23: Santos wrong-side flip, Kyshawn George late 54.1 absent-min spike):
     // Even if a call was previously locked, drop it before tip if Leo's newest projection flips to the opposite side
-    // of the locked line OR if late teammate scratches trigger the Step-Up Under Guard.
+    // of the locked line OR if late teammate scratches trigger the role-matched Step-Up Under Guard.
     if (cur && curMk && curMk.proj != null && c.line != null) {
       const latestProj = num(curMk.proj);
       const lockedLine = num(c.line);
@@ -424,7 +425,7 @@ function build(date, opts = {}) {
     }
     if (cur && date >= LEAN_STEPUP_GUARD_FROM && c.side === "under") {
       const teamAbsMin = Number(cur.team_absent_min || 0);
-      if (teamAbsMin >= 45) continue;
+      if (date < LEAN_QUALITY_V3_FROM && teamAbsMin >= 45) continue;
       if (c.market === "ast" && cur.out_creator && Number((curMk && (curMk.season_avg || curMk.l10_avg || curMk.proj)) || c.proj || 0) >= 2.5) continue;
       if (c.market === "pts" && cur.out_scorer && Number(cur.minutes || c.minutes || 0) >= 24) continue;
       if (c.market === "reb" && cur.out_rebounder && Number((curMk && (curMk.season_avg || curMk.l10_avg || curMk.proj)) || c.proj || 0) >= 4.0) continue;

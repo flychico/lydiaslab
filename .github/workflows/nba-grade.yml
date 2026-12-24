@@ -126,6 +126,7 @@ jobs:
         run: |
           node scripts/grade-nba-props.js || true
           node scripts/build-nba-prop-picks.js --grade-only || true
+          node scripts/audit-nba-prop-shadow.js || true
           node scripts/build-nba-props-feed.js || true
           node scripts/build-nba-results-page.js || true
 
