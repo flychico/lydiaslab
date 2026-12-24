@@ -137,12 +137,26 @@
       fetch("/data/trends/nba-library.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
 
+    const nowMs = Date.now();
+    const fmtTipEt = iso => {
+      if (!iso) return "";
+      try {
+        return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
+      } catch { return ""; }
+    };
+    const slateDate = (nbaFeed && nbaFeed.date) || "";
     const nbaCalls = (nbaFeed && nbaFeed.official_calls) || [];
     const bestNba = nbaCalls.filter(c => isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase()));
-    const playableNba = bestNba.filter(c => Number(c.price || -120) >= -150).length;
+    const isTipped = c => {
+      const t = Date.parse(c.tip_utc || "");
+      return Number.isFinite(t) && nowMs >= t;
+    };
+    const isPregamePlayable = c => !c.result && !isTipped(c) && Number(c.price || -120) >= -150;
+    const playableNba = bestNba.filter(isPregamePlayable).length;
+    const settledOrLiveNba = bestNba.filter(c => c.result || isTipped(c)).length;
     const latestNflDay = nflRec && Array.isArray(nflRec.days) && nflRec.days.length ? nflRec.days[0] : null;
     const nflCalls = (latestNflDay && latestNflDay.calls) || [];
-    const playableNfl = nflCalls.filter(c => Number(c.price || -112) >= -135).length;
+    const playableNfl = nflCalls.filter(c => !c.result && Number(c.price || -112) >= -135).length;
     const trendSpots = (nbaTrends && nbaTrends.tonight_spots) || [];
     const trendAgrees = trendSpots.reduce((acc, g) => acc + [g.side, g.total].filter(x => x && !x.split && x.agree === "agree").length, 0);
 
@@ -150,27 +164,48 @@
       const price = Number(c.price || -120);
       const okPrice = price >= -150;
       const maxCap = "-150";
+      const tipStr = fmtTipEt(c.tip_utc);
+      let badgeCls = okPrice ? "green" : "red";
+      let badgeTxt = okPrice ? "Play to " + maxCap : "Pass (past " + maxCap + ")";
+      if (c.result === "W") {
+        badgeCls = "green";
+        badgeTxt = "Won" + (c.actual != null ? " (" + c.actual + ")" : "");
+      } else if (c.result === "L") {
+        badgeCls = "red";
+        badgeTxt = "Lost" + (c.actual != null ? " (" + c.actual + ")" : "");
+      } else if (c.result === "P") {
+        badgeCls = "";
+        badgeTxt = "Push" + (c.actual != null ? " (" + c.actual + ")" : "");
+      } else if (isTipped(c)) {
+        badgeCls = "";
+        badgeTxt = "Live · Tipped";
+      }
       return `
         <tr>
-          <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")}</span></td>
+          <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")}</span>${tipStr ? `<br><span style="color:#64748B;font-size:.73rem">${esc(slateDate)} &middot; ${esc(tipStr)}</span>` : ""}</td>
           <td><b>${esc(String(c.side || "").toUpperCase())} ${esc(c.line)} ${esc(String(c.market || "").toUpperCase())}</b></td>
           <td class="r">${esc(c.proj)}</td>
           <td class="r"><b>${fmtP(price)}</b></td>
-          <td class="r"><span class="mh-pill ${okPrice ? "green" : "red"}">${okPrice ? "Play to " + maxCap : "Pass (past " + maxCap + ")"}</span></td>
+          <td class="r"><span class="mh-pill ${badgeCls}">${esc(badgeTxt)}</span></td>
         </tr>
       `;
-    }).join("") : `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NBA Best Leans locked yet for this slate. Check back after the 5:00 PM ET injury report.</td></tr>`;
+    }).join("") : `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NBA Best Leans locked yet for this slate. Check back 90 minutes before tip.</td></tr>`;
 
     const nflRows = nflCalls.slice(0, 8).map(c => {
       const price = Number(c.price || -112);
       const okPrice = price >= -135;
+      let badgeCls = okPrice ? "green" : "red";
+      let badgeTxt = okPrice ? "Play to -135" : "Pass (past -135)";
+      if (c.result === "W") { badgeCls = "green"; badgeTxt = "Won" + (c.actual != null ? " (" + c.actual + " yds)" : ""); }
+      else if (c.result === "L") { badgeCls = "red"; badgeTxt = "Lost" + (c.actual != null ? " (" + c.actual + " yds)" : ""); }
+      else if (c.result === "P") { badgeCls = ""; badgeTxt = "Push"; }
       return `
         <tr>
           <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")} (${esc(c.depth || "WR")})</span></td>
           <td><b>${esc(String(c.side || "").toUpperCase())} ${esc(c.line)} rec yds</b></td>
           <td class="r">${esc(c.projection)} yds</td>
           <td class="r"><b>${fmtP(price)}</b></td>
-          <td class="r"><span class="mh-pill ${okPrice ? "green" : "red"}">${okPrice ? "Play to -135" : "Pass (past -135)"}</span></td>
+          <td class="r"><span class="mh-pill ${badgeCls}">${esc(badgeTxt)}</span></td>
         </tr>
       `;
     }).join("") || `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NFL WR Receiving Yards calls posted yet for this week.</td></tr>`;
@@ -212,9 +247,9 @@
 
       <div class="mh-kpis" aria-label="Today's member snapshot">
         <a class="mh-kpi" href="#mh-nba">
-          <small>NBA Best Leans</small>
+          <small>NBA Best Leans${slateDate ? " · " + esc(slateDate) : ""}</small>
           <strong>${playableNba} Playable</strong>
-          <span>${bestNba.length} total today &middot; max price -150</span>
+          <span>${settledOrLiveNba ? `${settledOrLiveNba} live/final · ` : ""}${bestNba.length} total &middot; max price -150</span>
         </a>
         <a class="mh-kpi" href="#mh-nfl">
           <small>NFL WR Receiving Yards</small>
@@ -233,13 +268,13 @@
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
             <div>
               <h2>Member Priority Card: NBA Best Leans + Max Playable Price</h2>
-              <p class="mh-note" style="margin:0">Filtered to Leo&rsquo;s top-performing lanes (REB Under, AST Under, PRA Over) with the -150 juice cap enforced.</p>
+              <p class="mh-note" style="margin:0">${slateDate ? `Slate: <b>${esc(slateDate)}</b> &middot; ` : ""}Filtered to Leo&rsquo;s top-performing lanes (REB Under, AST Under, PRA Over) with the -150 cap. Games lock 90m before tip.</p>
             </div>
-            <button type="button" class="mh-btn" id="mh-copy-slip">Copy Best Leans Slip</button>
+            <button type="button" class="mh-btn" id="mh-copy-slip">Copy Playable Slip</button>
           </div>
           <div class="mh-tbl-wrap">
             <table class="mh-tbl">
-              <thead><tr><th>Player</th><th>Lean</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Member Guidance</th></tr></thead>
+              <thead><tr><th>Player &amp; Tip</th><th>Lean</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Status / Guidance</th></tr></thead>
               <tbody>${nbaRows}</tbody>
             </table>
           </div>
@@ -288,9 +323,13 @@
     });
 
     document.getElementById("mh-copy-slip").addEventListener("click", () => {
-      const text = bestNba.length
-        ? bestNba.map(c => `${c.player} (${c.team}) ${String(c.side).toUpperCase()} ${c.line} ${String(c.market).toUpperCase()} ${fmtP(c.price)} [Leo ${c.proj} | Max -150]`).join("\n")
-        : "No NBA Best Leans locked yet.";
+      const playableList = bestNba.filter(isPregamePlayable);
+      const text = playableList.length
+        ? playableList.map(c => {
+            const tip = fmtTipEt(c.tip_utc);
+            return `${c.player} (${c.team}) ${String(c.side).toUpperCase()} ${c.line} ${String(c.market).toUpperCase()} ${fmtP(c.price)} [Leo ${c.proj} | Max -150${tip ? " | " + tip : ""}]`;
+          }).join("\n")
+        : "No pregame playable NBA Best Leans left on this slate.";
       navigator.clipboard && navigator.clipboard.writeText(text).then(() => {
         const b = document.getElementById("mh-copy-slip");
         if (b) { b.textContent = "Copied Slip"; setTimeout(() => { b.textContent = "Copy Best Leans Slip"; }, 1800); }

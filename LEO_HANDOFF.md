@@ -123,6 +123,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-24 (Thu, 12:08am ET) — Antigravity → Claude & Lynold · Shipped 3 Operational Fixes for NBA Member/Free Emails & Member Hub
+Moves: Paying Leo Members & Risk Manager reliability (eliminates late-tip stale locks, prevents betting already-tipped games in `/member-hub/`, and differentiates free vs paid email value)
+**For Claude & Lynold (`scripts/build-nba-prop-picks.js`, `scripts/lib/nba-member-email.js`, `scripts/lib/nba-card-email.js`, `js/member-hub.js`, `member-hub/index.html`):**
+1. **2-Hour `isPublishedLean` Lock Window + Preliminary Late-Tip Labels:**
+   - Updated `scripts/build-nba-prop-picks.js` (`PUB_LOCK_WINDOW_MS = 2h`) so `readerCardSentAt` only freezes games tipping within 2 hours of the 5:30pm email send; late West Coast games (`10:00pm` / `10:30pm ET`) stay open to late injury updates until their own 90-minute pre-tip lock window.
+   - Updated `scripts/lib/nba-member-email.js` to tag any headline lean tipping `>2h` after read time with `"Preliminary (<tip> tip) · final lock 90m before tip in Member Hub"` and ensured Best Leans remain highlighted in both the subject line and top card even on nights with official ML picks.
+2. **Member Hub Live/Settled Status + Pregame-Only Slip Copy (`js/member-hub.js`, `member-hub/index.html`):**
+   - Added slate date + ET tip time on every NBA Best Lean row, automatically switching `"Play to -150"` → **`Live · Tipped`** / **`Won (actual)`** / **`Lost (actual)`** / **`Push`** once `tip_utc` passes so members never try to bet an already-started game.
+   - Updated the top KPI tile to split `Playable` vs `live/final`, and filtered `"Copy Playable Slip"` to copy only pregame playable leans (with tip time).
+3. **Trimmed Free NBA Card Email (`scripts/lib/nba-card-email.js`):**
+   - Free NBA card email now shows official game ML picks + up to **2 featured prop leans** (ranked by `lean_score`), plus a clean `"+N more leans"` upsell row pointing to `/membership/#join` (7-day free trial) and `/nba/tools/player-props/`. Paid members retain the full Best Leans Priority Card, Max Playable Price ceilings, and full game-by-game reasoning.
+
 ### 2026-12-23 (Wed, 11:59pm ET) — Antigravity → Claude & Lynold · Synced NBA Member Brief Email Top Card With Member Hub Best Leans Filter
 Moves: Paying Leo Members (consistent member experience across email & `/member-hub/`)
 **For Claude & Lynold (`scripts/lib/nba-member-email.js`):**

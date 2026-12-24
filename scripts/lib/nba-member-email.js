@@ -355,6 +355,12 @@ function brief(doc, { record } = {}) {
   const rest = games.length <= 3 ? [] : allBlocks.filter(b => b.totalGameCalls === 0);
   const RT = nbaRestTable(rest);
 
+  const readMs = doc.generated_at ? Date.parse(doc.generated_at) : Date.now();
+  const isLateTip = c => {
+    const t = Date.parse(c.tip_utc || "");
+    return Number.isFinite(t) && Number.isFinite(readMs) && (t - readMs) > 2 * 60 * 60 * 1000;
+  };
+  const hasLateBest = headlineProps.some(isLateTip);
   const summaryBits = [
     picks.length ? `${picks.length} ML` : "",
     nEdge ? `${nEdge} official prop${nEdge === 1 ? "" : "s"}` : "",
@@ -362,7 +368,7 @@ function brief(doc, { record } = {}) {
     nLeans ? `${nLeans} total lean${nLeans === 1 ? "" : "s"}` : ""
   ].filter(Boolean);
   const callSummary = totalOfficial
-    ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} (${[picks.length ? `${picks.length} ML` : "", nEdge ? `${nEdge} prop${nEdge === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ")})${nLeans ? ` + ${nLeans} leans` : ""}`
+    ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} (${[picks.length ? `${picks.length} ML` : "", nEdge ? `${nEdge} prop${nEdge === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ")})${usingBest ? ` + ${bestLeans.length} Best Leans` : nLeans ? ` + ${nLeans} leans` : ""}`
     : usingBest
       ? `${bestLeans.length} Best Lean${bestLeans.length === 1 ? "" : "s"} (${nLeans} total across ${games.length} games)`
       : nLeans
@@ -377,19 +383,28 @@ function brief(doc, { record } = {}) {
 
   const callRowsHtml = [
     ...picks.map(g => mlRowHtml(g, false)),
-    ...headlineProps.map(c => propRowHtml(c, true, c.source === "lean" ? (isBestLean(c) ? "BEST LEAN" : "LEAN") : "PROP")),
+    ...headlineProps.map(c => {
+      const baseRow = propRowHtml(c, true, c.source === "lean" ? (isBestLean(c) ? "BEST LEAN" : "LEAN") : "PROP");
+      if (!isLateTip(c)) return baseRow;
+      return baseRow.replace("</td>\n  </tr>", `<div style="font-family:${SANS};font-size:11px;color:#8A6816;margin-top:3px">Preliminary (${esc(tip(c.tip_utc))} tip) &middot; final lock 90m before tip in Member Hub</div></td>\n  </tr>`);
+    }),
     ...extras.fadeCalls.map(c => propRowHtml(c, true, "FADE"))
   ].join("");
-  const topPanelTitle = totalOfficial
-    ? "Tonight&rsquo;s official calls"
-    : usingBest
-      ? `Tonight&rsquo;s Best Leans (${bestLeans.length} &middot; REB Under, AST Under, PRA Over)`
-      : nLeans
-        ? `Top ${topLeans.length} matchup leans tonight (ranked by strength)`
-        : "Tonight&rsquo;s official calls";
-  const moreLeansNote = !nEdge && nLeans > topLeans.length
-    ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border};text-align:center">Showing ${usingBest ? `all ${bestLeans.length} Best Leans` : `the top ${topLeans.length}`} of ${nLeans} leans here (same Priority Card as your <a href="${SITE}/member-hub/" style="color:${T.navy};font-weight:700;text-decoration:none">Member Hub</a>). All ${nLeans} leans are grouped under their games below.</div>`
+  const topPanelTitle = totalOfficial && usingBest
+    ? `Tonight&rsquo;s ML Picks &amp; Best Leans (${picks.length} ML &middot; ${bestLeans.length} Best Leans)`
+    : totalOfficial
+      ? "Tonight&rsquo;s official calls"
+      : usingBest
+        ? `Tonight&rsquo;s Best Leans (${bestLeans.length} &middot; REB Under, AST Under, PRA Over)`
+        : nLeans
+          ? `Top ${topLeans.length} matchup leans tonight (ranked by strength)`
+          : "Tonight&rsquo;s official calls";
+  const lateTipNote = hasLateBest
+    ? ` Late games (&gt;2h to tip) stay preliminary for late injury updates and lock 90 minutes before tip in your Member Hub.`
     : "";
+  const moreLeansNote = !nEdge && nLeans > topLeans.length
+    ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border};text-align:center">Showing ${usingBest ? `all ${bestLeans.length} Best Leans` : `the top ${topLeans.length}`} of ${nLeans} leans here (same Priority Card as your <a href="${SITE}/member-hub/" style="color:${T.navy};font-weight:700;text-decoration:none">Member Hub</a>).${lateTipNote} All ${nLeans} leans are grouped under their games below.</div>`
+    : (hasLateBest ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border};text-align:center">${lateTipNote.trim()}</div>` : "");
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nba");
   const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim};text-align:center">Live boards: <a href="${SITE}/member-hub/" style="color:${T.navy};font-weight:800;text-decoration:none">Member Hub</a> &middot; <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Trends</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
   const footerRecBits = [

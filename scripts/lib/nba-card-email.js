@@ -137,6 +137,13 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const am = v => v == null ? "" : (v > 0 ? "+" : "") + v;
   const propCalls = (() => { try { return JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data/nba/prop-picks", `${date}.json`), "utf8")).calls || []; } catch (e) { return []; } })()
     .filter(c => !c.result || c.result === "pending");
+  // Free email shows game picks + up to 2 featured prop leans (Lynold, 2026-12-23);
+  // paid members get the full Best Leans Priority Card, Max Playable Price, and full game-by-game reasoning.
+  const featuredFreeProps = propCalls
+    .slice()
+    .sort((a, b) => Number(b.lean_score || Math.abs(b.gap || 0)) - Number(a.lean_score || Math.abs(a.gap || 0)))
+    .slice(0, 2);
+  const hiddenPropCount = Math.max(0, propCalls.length - featuredFreeProps.length);
   const callLine = (who, bet, leo) => `<tr><td style="padding:10px 14px;border-top:1px solid #E6D9B4">
       <div style="font-family:${SANS};font-size:16px;font-weight:800;color:${T.text}">${who}</div>
       <div style="font-family:${SANS};font-size:15px;color:${T.text};margin-top:2px">${bet}</div>
@@ -146,12 +153,15 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     ...picks.map(g => callLine(`${esc(PKS.pickText(g).badge.replace(/^Pick /, ""))} <span style="font-weight:600;color:${T.dim}">to win</span>`,
       `${esc(g.away_name || g.away)} at ${esc(g.home_name || g.home)} &middot; ${esc(tip(g.tip_utc))}`,
       `Leo gives them ${Math.round(g.leo.pick ? g.leo.pick.p * 100 : Math.max(g.leo.p_home, g.leo.p_away) * 100)}% to win`)),
-    ...propCalls.sort((a, b) => String(a.tip_utc).localeCompare(String(b.tip_utc))).map(c => { const g = gameOfProp(c);
+    ...featuredFreeProps.sort((a, b) => String(a.tip_utc).localeCompare(String(b.tip_utc))).map(c => { const g = gameOfProp(c);
       return callLine(`${esc(c.player)} <span style="font-weight:600;color:${T.dim}">(${esc(GC.nbaNick(c.team))}${g ? ` &middot; ${esc(GC.nbaNick(g.away, g.away_name))} at ${esc(GC.nbaNick(g.home, g.home_name))}` : ""})</span>`,
         `${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} ${esc(MKT[c.market] || c.market)} at ${esc(am(c.price))}`,
         `Leo projects ${esc(c.proj)}`); })
   ];
-  const officialPanel = officialRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF3DC;border:2px solid ${T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14">&#9733; Leo&rsquo;s official calls tonight (${officialRows.length})</td></tr>${officialRows.join("")}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Locked before tip at the price shown and graded in public the next morning, wins and losses.</td></tr></table>`
+  const freeUpsellRow = hiddenPropCount > 0
+    ? `<tr><td style="padding:10px 14px;border-top:1px solid #E6D9B4;background:#FAF4E1;font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}"><b>+${hiddenPropCount} more leans on tonight&rsquo;s slate.</b> Paid members get the full Best Leans Priority Card, Max Playable Price ceilings, and full game-by-game reasoning in the Member Brief &amp; Member Hub. <a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">Start 7-day free trial &rarr;</a></td></tr>`
+    : "";
+  const officialPanel = officialRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF3DC;border:2px solid ${T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14">&#9733; Tonight&rsquo;s featured picks &amp; leans (${officialRows.length})</td></tr>${officialRows.join("")}${freeUpsellRow}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Locked before tip at the price shown and graded in public the next morning, wins and losses. <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">See full public board &rarr;</a></td></tr></table>`
     : "";
   const tilesArr = [
     { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },

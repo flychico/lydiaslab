@@ -441,15 +441,18 @@ function build(date, opts = {}) {
     const lockMs = Date.parse(c.locked_at || "");
     return Number.isFinite(lockMs) && isAfter5pmEt(lockMs, date);
   };
-  // Published is final (Lynold, 2026-12-16 11:18pm): a call sent in the 5pm+ reader email or post-5pm X post
-  // keeps the line and price it went out with. Overnight draft emails before 5pm ET never lock leans.
+  // Published is final for near-tip games (Lynold, 2026-12-23): only freeze via readerCardSentAt when the game
+  // tips within 2 hours of the email send, so late 10:30pm ET West Coast games stay open until 90m before tip.
+  const PUB_LOCK_WINDOW_MS = 2 * 60 * 60 * 1000;
   const pubInfo = publishedInfo(date);
   const pubKey = c => `${c.player}|${c.market}|${c.side}|${c.line}`;
   const isPublishedLean = c => {
     if (pubInfo.keys.has(pubKey(c))) return true;
     if (pubInfo.readerCardSentAt != null) {
+      const tipMs = Date.parse(c.tip_utc || "");
+      const within2h = !Number.isFinite(tipMs) || (tipMs - pubInfo.readerCardSentAt) <= PUB_LOCK_WINDOW_MS;
       const stamp = Date.parse(c.locked_at || c.updated_at || "");
-      if (Number.isFinite(stamp) && stamp <= pubInfo.readerCardSentAt) return true;
+      if (within2h && Number.isFinite(stamp) && stamp <= pubInfo.readerCardSentAt) return true;
     }
     return false;
   };
