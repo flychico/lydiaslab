@@ -123,6 +123,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 11:59pm ET) — Antigravity → Claude & Lynold · Synced NBA Member Brief Email Top Card With Member Hub Best Leans Filter
+Moves: Paying Leo Members (consistent member experience across email & `/member-hub/`)
+**For Claude & Lynold (`scripts/lib/nba-member-email.js`):**
+- Updated `brief()` so the Member Brief email's top summary panel leads with the **exact same Best Leans** (`REB Under`, `AST Under`, `PRA Over`, badged gold/navy `BEST LEAN`) as `/member-hub/`, plus a direct `Member Hub` link in the quick boards bar (with all remaining leans still grouped game-by-game below).
+
 ### 2026-12-23 (Wed, 11:55pm ET) — Antigravity → Claude & Lynold · Upgraded NBA Player Props Model to `leo-nbaprop-v4` (Lynold Override, Effective `2026-12-24`)
 Moves: NBA Player Props accuracy & ROI (closes PTS/PRA MAE gap, eliminates triple-stacked Over bias; +21.5u swing on Dec 21–23, +22.5u across Dec 1–23)
 **For Claude & Lynold (`scripts/lib/nba-props-model.js`, `scripts/project-nba-props.js`, zero sportsbook inputs):**

@@ -211,9 +211,10 @@ function propRowHtml(c, showTeam = true, badge = "PROP") {
   const mkt = MKT_LABEL[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
   const gapStr = c.gap != null ? `${c.gap > 0 ? "+" : ""}${Number(c.gap).toFixed(1)}` : "";
   const isFade = badge === "FADE";
+  const isBest = badge === "BEST LEAN";
   const isLean = badge === "LEAN";
-  const bBg = isFade ? "#FBF2D6" : isLean ? "#EDF2F7" : "#E3F2E8";
-  const bCol = isFade ? "#7A5D14" : isLean ? "#334155" : "#1E5634";
+  const bBg = isBest ? "#1A2535" : isFade ? "#FBF2D6" : isLean ? "#EDF2F7" : "#E3F2E8";
+  const bCol = isBest ? "#E4C878" : isFade ? "#7A5D14" : isLean ? "#334155" : "#1E5634";
   return `<tr>
     <td align="center" style="padding:10px 4px;border-top:1px solid ${T.border};text-align:center">
       <div>
@@ -338,7 +339,13 @@ function brief(doc, { record } = {}) {
   const picks = games.filter(isPick), pickList = picks.map(g => `${N(g.leo.pick.team)} ${money(g.leo.pick.price)}`);
   const edgeProps = sortPropsByStrength(extras.propCalls.filter(c => c.source !== "lean"));
   const leanProps = sortPropsByStrength(extras.propCalls.filter(c => c.source === "lean"));
-  const topLeans = edgeProps.length ? [] : leanProps.slice(0, 5);
+  const isBestLean = c => {
+    const m = String(c.market || "").toLowerCase(), s = String(c.side || "").toLowerCase();
+    return (m === "reb" && s === "under") || (m === "ast" && s === "under") || (m === "pra" && s === "over");
+  };
+  const bestLeans = leanProps.filter(isBestLean);
+  const usingBest = !edgeProps.length && bestLeans.length > 0;
+  const topLeans = edgeProps.length ? [] : (usingBest ? bestLeans : leanProps.slice(0, 5));
   const headlineProps = edgeProps.length ? edgeProps : topLeans;
   const nEdge = edgeProps.length;
   const nLeans = leanProps.length;
@@ -351,13 +358,16 @@ function brief(doc, { record } = {}) {
   const summaryBits = [
     picks.length ? `${picks.length} ML` : "",
     nEdge ? `${nEdge} official prop${nEdge === 1 ? "" : "s"}` : "",
-    nLeans ? `${nLeans} matchup lean${nLeans === 1 ? "" : "s"}` : ""
+    usingBest ? `${bestLeans.length} Best Lean${bestLeans.length === 1 ? "" : "s"}` : "",
+    nLeans ? `${nLeans} total lean${nLeans === 1 ? "" : "s"}` : ""
   ].filter(Boolean);
   const callSummary = totalOfficial
     ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} (${[picks.length ? `${picks.length} ML` : "", nEdge ? `${nEdge} prop${nEdge === 1 ? "" : "s"}` : ""].filter(Boolean).join(", ")})${nLeans ? ` + ${nLeans} leans` : ""}`
-    : nLeans
-      ? `Top ${topLeans.length} matchup leans (${nLeans} across ${games.length} games)`
-      : "no official calls";
+    : usingBest
+      ? `${bestLeans.length} Best Lean${bestLeans.length === 1 ? "" : "s"} (${nLeans} total across ${games.length} games)`
+      : nLeans
+        ? `Top ${topLeans.length} matchup leans (${nLeans} across ${games.length} games)`
+        : "no official calls";
   const subject = `Leo NBA Member Brief, ${nice}: ${callSummary}`;
   const rec = recordLine(record);
   const propRecDoc = readJsonSafe("data/nba/prop-picks/record.json");
@@ -367,15 +377,21 @@ function brief(doc, { record } = {}) {
 
   const callRowsHtml = [
     ...picks.map(g => mlRowHtml(g, false)),
-    ...headlineProps.map(c => propRowHtml(c, true, c.source === "lean" ? "LEAN" : "PROP")),
+    ...headlineProps.map(c => propRowHtml(c, true, c.source === "lean" ? (isBestLean(c) ? "BEST LEAN" : "LEAN") : "PROP")),
     ...extras.fadeCalls.map(c => propRowHtml(c, true, "FADE"))
   ].join("");
-  const topPanelTitle = totalOfficial ? "Tonight&rsquo;s official calls" : nLeans ? `Top ${topLeans.length} matchup leans tonight (ranked by strength)` : "Tonight&rsquo;s official calls";
+  const topPanelTitle = totalOfficial
+    ? "Tonight&rsquo;s official calls"
+    : usingBest
+      ? `Tonight&rsquo;s Best Leans (${bestLeans.length} &middot; REB Under, AST Under, PRA Over)`
+      : nLeans
+        ? `Top ${topLeans.length} matchup leans tonight (ranked by strength)`
+        : "Tonight&rsquo;s official calls";
   const moreLeansNote = !nEdge && nLeans > topLeans.length
-    ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border};text-align:center">Showing the top ${topLeans.length} of ${nLeans} matchup leans here. All ${nLeans} leans are grouped under their games below.</div>`
+    ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border};text-align:center">Showing ${usingBest ? `all ${bestLeans.length} Best Leans` : `the top ${topLeans.length}`} of ${nLeans} leans here (same Priority Card as your <a href="${SITE}/member-hub/" style="color:${T.navy};font-weight:700;text-decoration:none">Member Hub</a>). All ${nLeans} leans are grouped under their games below.</div>`
     : "";
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nba");
-  const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim};text-align:center">Live boards: <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Trends</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
+  const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim};text-align:center">Live boards: <a href="${SITE}/member-hub/" style="color:${T.navy};font-weight:800;text-decoration:none">Member Hub</a> &middot; <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Trends</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
   const footerRecBits = [
     propRec ? `Props: ${propRec}` : "",
     `ML Picks: ${rec}`
@@ -387,7 +403,7 @@ function brief(doc, { record } = {}) {
     E.hero({ eyebrow: `Leo NBA Member Brief &middot; ${esc(nice)}`,
       title: totalOfficial
         ? `${totalOfficial} official call${totalOfficial === 1 ? "" : "s"} across ${games.length} game${games.length === 1 ? "" : "s"}`
-        : `${games.length} game${games.length === 1 ? "" : "s"} tonight: ${nLeans ? `top ${topLeans.length} matchup leans` : "full slate brief"}`,
+        : `${games.length} game${games.length === 1 ? "" : "s"} tonight: ${usingBest ? `${bestLeans.length} Best Leans` : nLeans ? `top ${topLeans.length} matchup leans` : "full slate brief"}`,
       subtitle: `${esc(summaryBits.join(" · ") || "No official calls")} &middot; Read at ${esc(readAt)}` }),
     yest.html,
     E.panel(topPanelTitle,
