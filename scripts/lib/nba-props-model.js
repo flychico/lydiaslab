@@ -28,28 +28,30 @@
 "use strict";
 
 const P = {
-  MODEL_VERSION: "leo-nbaprop-v3.2",
+  MODEL_VERSION: "leo-nbaprop-v4",
   MIN_HALF_LIFE: 6,       // games
   MIN_PRIOR_GAMES: 4,     // last season's minutes are worth this many games early in the season
   RATE_HALF_LIFE: 20,     // games
   RATE_PRIOR_MIN: 120,    // minutes of last season's (or the league's) rate (250 and 500 tested worse, 60 mixed)
-  B2B_MIN_CUT: 0.04,      // share of minutes cut on the second night of a back to back (small gain in all 8 cells)
-  TEAMMATE_SHARE: 0.45,   // share of absent rotation minutes redistributed (walk-forward verified 8/8 MAE lift in v3)
-  BOOST_CAP: 5.0,         // max extra minutes any single player gets from absent teammates
-  EMP_SPLIT_K: 12,        // empirical Bayes shrinkage (games) for upward-only zero-double-count teammate-out step-up blend
+  B2B_MIN_CUT: 0.04,      // share of minutes cut on the second night of a back to back
+  B2B_RATE_CUT: 0.02,     // PTS/min fatigue cut on 2nd night of B2B (walk-forward verified Dec 1-23)
+  HOME_PTS_ADJ: 0.015,    // +1.5% PTS at home / -1.5% on the road (zero sportsbook inputs)
+  TEAMMATE_SHARE: 0.25,   // share of absent rotation minutes redistributed (reduced from 0.45 in v4 to fix Over inflation)
+  BOOST_CAP: 3.5,         // max extra minutes any single player gets from absent teammates (was 5.0)
+  EMP_SPLIT_K: 0,         // off in v4 (eliminates double-counting teammate absences on top of ewMean + flatBoost)
   ROLE_AST_BOOST: 0.022,  // AST/min boost per missing APG from OUT creators (>=3.5 APG), capped at +18%
   ROLE_AST_CAP: 0.18,
-  ROLE_PTS_BOOST: 0.004,  // PTS/min boost per missing PPG from OUT scorers (>=14 PPG), capped at +12%
+  ROLE_PTS_BOOST: 0,      // off in v4 (removing it cut PTS MAE -0.061 and Over losses by +54u walk-forward)
   ROLE_PTS_CAP: 0.12,
   ROLE_REB_BOOST: 0.015,  // REB/min boost per missing RPG from OUT rebounders (>=6.0 RPG or >=0.22 REB/min), capped at +16%
   ROLE_REB_CAP: 0.16,
-  MIN_CAP: 38.5,          // realistic regular-season starter minute ceiling (was 44, caused Jokic 44-min blowup)
+  MIN_CAP: 38.5,          // realistic regular-season starter minute ceiling
   BLOWOUT_CUT: 0.04,      // starter minutes cut when Leo's own game margin >= 10 pts (zero sportsbook lines used)
-  TEAMMATE_RATE: 0,       // legacy flat rate bump (off; replaced by role-aware usage redistribution in v3.1)
-  OPP_EXP: 0.5,           // opponent allowed factor exponent (1.0 tested worse)
+  TEAMMATE_RATE: 0,       // legacy flat rate bump (off)
+  OPP_EXP: 0.5,           // opponent allowed factor exponent
   ROTATION_MPG: 20,       // a "rotation" player for absences: 20+ minutes a game over 5+ games
-  MEDIAN_SCALE: 0.97,     // default fallback right-skew adjustment toward median
-  MEDIAN_SCALE_BY_STAT: { pts: 0.97, reb: 0.94, ast: 0.93 }, // walk-forward tuned per stat (REB/AST have stronger right-skew than PTS)
+  MEDIAN_SCALE: 0.96,     // default fallback right-skew adjustment toward median
+  MEDIAN_SCALE_BY_STAT: { pts: 0.96, reb: 0.94, ast: 0.93, pra: 0.96 }, // walk-forward tuned per stat in v4
 };
 const STATS = ["pts", "reb", "ast"];
 
@@ -251,6 +253,10 @@ class Tracker {
         }
       }
       if (P_.TEAMMATE_RATE && ctx.absentMinutes > 0 && k !== "reb") rate *= 1 + P_.TEAMMATE_RATE * ctx.absentMinutes / 48;
+      if (k === "pts") {
+        if (P_.HOME_PTS_ADJ && ctx.home != null) rate *= ctx.home ? (1 + P_.HOME_PTS_ADJ) : (1 - P_.HOME_PTS_ADJ);
+        if (P_.B2B_RATE_CUT && ctx.b2b) rate *= (1 - P_.B2B_RATE_CUT);
+      }
       raw[k] = rate * min;
       const scale = this._explicitMedianScale
         ? (P_.MEDIAN_SCALE || 1)

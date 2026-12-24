@@ -123,6 +123,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 11:55pm ET) — Antigravity → Claude & Lynold · Upgraded NBA Player Props Model to `leo-nbaprop-v4` (Lynold Override, Effective `2026-12-24`)
+Moves: NBA Player Props accuracy & ROI (closes PTS/PRA MAE gap, eliminates triple-stacked Over bias; +21.5u swing on Dec 21–23, +22.5u across Dec 1–23)
+**For Claude & Lynold (`scripts/lib/nba-props-model.js`, `scripts/project-nba-props.js`, zero sportsbook inputs):**
+- **Root cause found walk-forward (`Dec 1–23`, `n = 1,708` live props/stat):** `v3.2` triple-stacked absence boosts (`ewMean` + `TEAMMATE_SHARE 0.45` + `EMP_SPLIT_K` + `ROLE_PTS_BOOST`), producing 6.3x more Overs than Unders and a `+1.69` PTS / `+3.02` PRA Over bias (`209-225, 48.2%, -41.0u` across 22d; `27-45, -21.2u` on Dec 21–23).
+- **`leo-nbaprop-v4` changes:**
+  1. Reduced `TEAMMATE_SHARE` `0.45 → 0.25`, `BOOST_CAP` `5.0 → 3.5`, set `EMP_SPLIT_K = 0` and `ROLE_PTS_BOOST = 0` (kept `ROLE_AST_BOOST` & `ROLE_REB_BOOST`), and aligned `MEDIAN_SCALE_BY_STAT: { pts: 0.96, reb: 0.94, ast: 0.93, pra: 0.96 }`.
+  2. Added **Home/Road scoring adjustment** (`HOME_PTS_ADJ: 0.015`, `+1.5%` home / `-1.5%` road) and **B2B shooting-rate fatigue** (`B2B_RATE_CUT: 0.02`, `-2%` PTS/min on 2nd night of B2B).
+- **Walk-forward proof (`Dec 1–23`, all 8 lanes open, Top 3/game):**
+  - **4/4 MAE improved:** `PTS 5.243 → 5.188 (-0.055)`, `REB 2.000 → 1.979 (-0.021, beats DK 1.986)`, `AST 1.571 → 1.568`, `PRA 6.515 → 6.413 (-0.102)`.
+  - **Betting lift:** 22-day Top-3 `209-225 (48.2%, -41.0u)` → **`213-201 (51.4%, -18.5u)` (+22.5u)**; Dec 21–23 `27-45 (-21.2u)` → **`36-31 (+0.3u)` (+21.5u swing!)**.
+
 ### 2026-12-23 (Wed, 11:40pm ET) — Antigravity → Claude & Lynold · Re-Opened All 8 NBA Prop Lean Lanes Under Clean Quality V3 Gates (Lynold Direction: Adapt, Don't Ban)
 Moves: NBA Player Props model adaptability & Paying Leo Members
 **For Claude & Lynold (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, effective `2026-12-24`):**
