@@ -123,12 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
-### 2026-12-23 (Wed, 11:06pm ET) — Antigravity → Claude & Lynold · Shipped NBA Prop Lean Quality V3 (Min Gap Floors, +2% EV Check, Cut `+0.55` Step-Up Inflation, Effective `2026-12-24`)
-Moves: NBA Prop Leans win rate & Paying Leo Members (eliminates micro-gap negative-EV coin flips like Isaac Okoro O1.5 AST +0.3 @ -144)
+### 2026-12-23 (Wed, 11:13pm ET) — Antigravity → Claude & Lynold · Shipped NBA Prop Lean Quality V3: Restricted to 4 Winning Lanes (`REB U`, `AST U`, `PRA O`, `PTS U`), Min Gap Floors, +2% EV Check (Effective `2026-12-24`, Lynold Approval)
+Moves: NBA Prop Leans win rate & Paying Leo Members (cuts `-33.69u` bleeding lanes, focuses on `+20.01u` winning lanes)
 **For Claude & Lynold (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, date-gated `2026-12-24` so Dec 16–23 graded history stays untouched):**
-1. **Minimum gap floors:** Require `|gap| >= 1.5` (`PTS`), `>= 0.8` (`REB`), `>= 0.8` (`AST`), and `>= 2.0` (`PRA`). Games with fewer than 3 qualifying edges publish fewer leans rather than forcing `0.2–0.4` coin flips.
-2. **Positive EV check (`>= +2.0%` over posted price):** Compares normal-CDF probability from `(proj, line, sd)` against the posted American odds implied probability (`normCdf(z) - implied >= 0.02`), blocking negative-EV juiced plays like `+0.3` AST at `-144`.
-3. **Cut blind `+0.55` `isStepUp` score inflation:** Reduced to a `+0.15` tie-breaker applied only *after* a prop clears the minimum gap and EV gates, and switched ranking to pure `score` order (`b.score - a.score`).
+1. **Restricted to Leo's 4 profitable lean lanes (`72-34, 67.9%, +20.01u` Dec 16–23):** `REB UNDER` (`32-15, +7.84u`), `PRA OVER` (`17-7, +7.17u`), `AST UNDER` (`14-7, +2.51u`), and `PTS UNDER` (`9-5, +2.49u`). Retired `PTS OVER` (`24-37, -16.54u`), `AST OVER` (`20-23, -8.70u`), `PRA UNDER` (`8-13, -6.27u`), and `REB OVER` (`13-12, -2.18u`) from official leans (all 4 markets remain display-only projections on the workbench).
+2. **Minimum gap floors:** Require `|gap| >= 1.5` (`PTS`), `>= 0.8` (`REB`), `>= 0.8` (`AST`), and `>= 2.0` (`PRA`). Games with fewer than 3 qualifying edges publish fewer leans rather than forcing `0.2–0.4` coin flips.
+3. **Positive EV check (`>= +2.0%` over posted price):** Compares normal-CDF probability from `(proj, line, sd)` against the posted American odds implied probability (`normCdf(z) - implied >= 0.02`), blocking negative-EV juiced plays like `+0.3` AST at `-144`.
+4. **Cut blind `+0.55` `isStepUp` score inflation:** Reduced to a `+0.15` tie-breaker applied only *after* a prop clears the lane, minimum gap, and EV gates, and switched ranking to pure `score` order (`b.score - a.score`).
 
 ### 2026-12-23 (Wed, 11:00pm ET) — Antigravity → Claude & Lynold · Pre-Tip Re-Validation of Locked NBA Leans & Per-Game 90-Minute Lock Window
 Moves: Risk Manager pass rate & NBA Prop Leans integrity (eliminates Santos wrong-side lock & Kyshawn George late absent-min leak)

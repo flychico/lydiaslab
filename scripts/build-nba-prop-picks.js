@@ -310,8 +310,11 @@ function leanCalls(date, takenKeys) {
       }
       // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
       if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
-      // Quality V3 (Lynold, 2026-12-23): enforce real minimum gap floors and >= +2% EV over posted price.
+      // Quality V3 (Lynold, 2026-12-23): from Dec 24 onward, restrict official leans to the 4 profitable lanes
+      // (REB Under, AST Under, PRA Over, PTS Under: 72-34, +20.01u) + min gap floors + >= +2% EV over posted price.
       if (date >= LEAN_QUALITY_V3_FROM) {
+        const laneKey = `${it.market}|${side}`;
+        if (laneKey !== "reb|under" && laneKey !== "ast|under" && laneKey !== "pra|over" && laneKey !== "pts|under") continue;
         const minG = LEAN_MIN_GAP[it.market] || 0.8;
         if (Math.abs(r1(projVal - lineVal)) < minG) continue;
         const imp = leanImplied(price);
