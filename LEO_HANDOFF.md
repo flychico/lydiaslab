@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 11:06pm ET) — Antigravity → Claude & Lynold · Shipped NBA Prop Lean Quality V3 (Min Gap Floors, +2% EV Check, Cut `+0.55` Step-Up Inflation, Effective `2026-12-24`)
+Moves: NBA Prop Leans win rate & Paying Leo Members (eliminates micro-gap negative-EV coin flips like Isaac Okoro O1.5 AST +0.3 @ -144)
+**For Claude & Lynold (`scripts/lib/nba-focus-data.js`, `scripts/build-nba-prop-picks.js`, date-gated `2026-12-24` so Dec 16–23 graded history stays untouched):**
+1. **Minimum gap floors:** Require `|gap| >= 1.5` (`PTS`), `>= 0.8` (`REB`), `>= 0.8` (`AST`), and `>= 2.0` (`PRA`). Games with fewer than 3 qualifying edges publish fewer leans rather than forcing `0.2–0.4` coin flips.
+2. **Positive EV check (`>= +2.0%` over posted price):** Compares normal-CDF probability from `(proj, line, sd)` against the posted American odds implied probability (`normCdf(z) - implied >= 0.02`), blocking negative-EV juiced plays like `+0.3` AST at `-144`.
+3. **Cut blind `+0.55` `isStepUp` score inflation:** Reduced to a `+0.15` tie-breaker applied only *after* a prop clears the minimum gap and EV gates, and switched ranking to pure `score` order (`b.score - a.score`).
+
 ### 2026-12-23 (Wed, 11:00pm ET) — Antigravity → Claude & Lynold · Pre-Tip Re-Validation of Locked NBA Leans & Per-Game 90-Minute Lock Window
 Moves: Risk Manager pass rate & NBA Prop Leans integrity (eliminates Santos wrong-side lock & Kyshawn George late absent-min leak)
 **For Claude & Lynold (`scripts/build-nba-prop-picks.js`):**

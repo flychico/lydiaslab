@@ -208,6 +208,22 @@ const LEAN_MAX_JUICE_V2 = -150;
 // Lynold override (2026-12-22, Morez Johnson Jr. U6.5 REB with DAL missing 59.8 starter min):
 // enforce Step-Up Under Guard on NBA prop leans from 2026-12-23 onward (prior Dec 16-22 graded calls untouched).
 const LEAN_STEPUP_GUARD_FROM = "2026-12-23";
+// Lynold override (2026-12-23, Isaac Okoro O1.5 AST +0.3 @ -144): enforce minimum gap floors and +2% EV over posted price.
+const LEAN_QUALITY_V3_FROM = "2026-12-24";
+const LEAN_MIN_GAP = { pts: 1.5, reb: 0.8, ast: 0.8, pra: 2.0 };
+const LEAN_DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
+const LEAN_MIN_EV = 0.02;
+function leanNormCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z >= 0 ? 1 - p : p;
+}
+function leanImplied(am) {
+  const o = Number(am);
+  if (!Number.isFinite(o) || o === 0) return null;
+  return o < 0 ? (-o) / (-o + 100) : 100 / (o + 100);
+}
 // Calls Lynold pulled by hand before they went final ("date|player_id|market"). Never re-picked, never published.
 const DROPPED_CALLS = new Set([
   "2026-12-16|4066354|ast", // Payton Pritchard under 5.5 ast, Wizards at Celtics (Lynold 5:23pm: "drop pritchard"; Derrick White out)
@@ -294,6 +310,17 @@ function leanCalls(date, takenKeys) {
       }
       // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
       if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
+      // Quality V3 (Lynold, 2026-12-23): enforce real minimum gap floors and >= +2% EV over posted price.
+      if (date >= LEAN_QUALITY_V3_FROM) {
+        const minG = LEAN_MIN_GAP[it.market] || 0.8;
+        if (Math.abs(r1(projVal - lineVal)) < minG) continue;
+        const imp = leanImplied(price);
+        if (imp != null) {
+          const sd = (mk.sd && Number(mk.sd) > 0) ? Number(mk.sd) : (LEAN_DEF_SD[it.market] || 4.0);
+          const z = (side === "over" ? (projVal - lineVal) : (lineVal - projVal)) / sd;
+          if (leanNormCdf(z) - imp < LEAN_MIN_EV) continue;
+        }
+      }
       // Step-Up Under Guard (Lynold, 2026-12-22): block UNDER leans into heavy step-up spikes from 2026-12-23 onward.
       if (date >= LEAN_STEPUP_GUARD_FROM && side === "under") {
         const teamAbsMin = Number(p.team_absent_min || 0);

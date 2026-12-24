@@ -523,9 +523,26 @@ function getPropLeans(g, stepUps, limit) {
     }
   }
   const propDoc = getPropsForDate(g.date);
-  const MK = { pts: { label: "PTS", sd: 6.2 }, reb: { label: "REB", sd: 2.4 }, ast: { label: "AST", sd: 2.2 }, pra: { label: "PRA", sd: 8.2 } };
+  const MK = {
+    pts: { label: "PTS", sd: 6.2, minGap: 1.5 },
+    reb: { label: "REB", sd: 2.4, minGap: 0.8 },
+    ast: { label: "AST", sd: 2.2, minGap: 0.8 },
+    pra: { label: "PRA", sd: 8.2, minGap: 2.0 }
+  };
+  const normCdf = z => {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const d = 0.3989423 * Math.exp(-z * z / 2);
+    const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z >= 0 ? 1 - p : p;
+  };
+  const impliedProb = am => {
+    const o = Number(am);
+    if (!Number.isFinite(o) || o === 0) return null;
+    return o < 0 ? (-o) / (-o + 100) : 100 / (o + 100);
+  };
   if (propDoc && Array.isArray(propDoc.players)) {
     const gamePlayers = propDoc.players.filter(p => String(p.game_id) === String(g.game_id) && String(p.status || "").toLowerCase() !== "out");
+    const qualityV3 = !!(g.date && g.date >= "2026-12-24");
     const cands = [];
     for (const p of gamePlayers) {
       const isStepUp = stepUpSet.has(normName(p.player));
@@ -551,7 +568,18 @@ function getPropLeans(g, stepUps, limit) {
           if (k === "reb" && p.out_rebounder && Number(m.season_avg || m.l10_avg || m.proj || 0) >= 4.0) continue;
         }
         const sd = m.sd && m.sd > 0 ? +m.sd : meta.sd;
-        const score = (absGap / sd) + (isStepUp ? 0.55 : 0);
+        // Quality V3 (Lynold, 2026-12-23: Isaac Okoro O1.5 AST +0.3 @ -144): enforce real minimum gap floors
+        // and require >= +2% model probability edge over the posted price before recommending any lean.
+        if (qualityV3) {
+          if (absGap < meta.minGap) continue;
+          const imp = impliedProb(odds);
+          if (imp != null) {
+            const z = (side === "Over" ? (+m.proj - +m.line) : (+m.line - +m.proj)) / sd;
+            if (normCdf(z) - imp < 0.02) continue;
+          }
+        }
+        const stepBonus = qualityV3 ? (isStepUp ? 0.15 : 0) : (isStepUp ? 0.55 : 0);
+        const score = (absGap / sd) + stepBonus;
         if (!best || score > best.score) {
           best = {
             player: p.player,
@@ -576,7 +604,8 @@ function getPropLeans(g, stepUps, limit) {
       }
       if (best) cands.push(best);
     }
-    cands.sort((a, b) => (b.isStepUp - a.isStepUp) || (b.score - a.score));
+    if (qualityV3) cands.sort((a, b) => (b.score - a.score) || (b.isStepUp - a.isStepUp));
+    else cands.sort((a, b) => (b.isStepUp - a.isStepUp) || (b.score - a.score));
     const top = cands.slice(0, limit || 5); // limit: build-nba-prop-picks asks for every candidate to fill the best 5 official calls
     if (top.length) {
       return { hasLines: true, items: top };
