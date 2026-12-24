@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": -359,
-    "home_moneyline": 287,
+    "away_moneyline": -338,
+    "home_moneyline": 272,
     "spread_line": -7,
     "total_line": 35.5,
     "away_qb_name": "C.J. Stroud",
@@ -1149,29 +1149,29 @@
     },
     "pregame_through_week": 15,
     "leo": {
-      "early": true,
-      "props_early": true,
-      "captured_at": "2026-12-23T19:22:31.747Z",
-      "minutes_before_kickoff": null,
+      "early": false,
+      "props_early": false,
+      "captured_at": "2026-12-24T10:41:20.027Z",
+      "minutes_before_kickoff": 874,
       "game": {
         "pick": "HOU",
-        "prob": 0.661,
-        "market_prob": 0.752,
-        "price": -359,
+        "prob": 0.645,
+        "market_prob": 0.742,
+        "price": -338,
         "call": "leo_pick",
         "calls": {
           "ml": {
             "call": null,
             "team": "HOU",
-            "prob": 0.661,
-            "price": -359,
+            "prob": 0.645,
+            "price": -338,
             "ref_alignment": "neutral",
-            "pass": "HOU -359, below call bar",
+            "pass": "HOU -338, below call bar",
             "short": "below call bar"
           },
           "spread": {
             "call": null,
-            "gap": 2.1,
+            "gap": 2.6,
             "pass": "No Tuesday spread call",
             "short": "no Tuesday call"
           },
@@ -1189,15 +1189,15 @@
         "proj_total": 40.9,
         "total_line": 35.5,
         "total_side": null,
-        "proj_spread": -4.9,
+        "proj_spread": -4.4,
         "spread_line": -7,
         "spread_side": null,
-        "exp_margin": -4.9,
+        "exp_margin": -4.4,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
           "single": {
-            "home_prob": 0.339,
-            "margin": -4.9
+            "home_prob": 0.355,
+            "margin": -4.4
           },
           "elo": {
             "home_prob": 0.345,
@@ -1208,16 +1208,16 @@
             "margin": -4.5
           },
           "ensemble": {
-            "home_prob": 0.35,
-            "margin": -4.7
+            "home_prob": 0.356,
+            "margin": -4.6
           }
         },
-        "cover_prob": 0.565,
+        "cover_prob": 0.58,
         "cover_side": "home",
-        "spread_diff": 2.1,
+        "spread_diff": 2.6,
         "over_prob": 0.659,
         "under_prob": 0.341,
-        "market_p_home": 0.2483
+        "market_p_home": 0.2584
       },
       "props": [
         {
@@ -1298,24 +1298,13 @@
           "games_played": 5
         },
         {
-          "player": "Saquon Barkley",
+          "player": "Tank Bigsby",
           "team": "PHI",
           "depth": "RB1",
           "market": "RB_RUSH_YARDS",
-          "projection": 42,
-          "rate": 4.2,
-          "volume": 10.3,
-          "adj": 0.966,
-          "games_played": 12
-        },
-        {
-          "player": "Tank Bigsby",
-          "team": "PHI",
-          "depth": "RB2",
-          "market": "RB_RUSH_YARDS",
-          "projection": 20,
+          "projection": 26,
           "rate": 4.5,
-          "volume": 4.6,
+          "volume": 6.1,
           "adj": 0.966,
           "games_played": 6
         },
@@ -1342,23 +1331,23 @@
           "games_played": 14
         },
         {
-          "player": "Darius Cooper",
+          "player": "Elijah Moore",
           "team": "PHI",
           "depth": "WR3",
           "market": "WR_REC_YARDS",
-          "projection": 20,
-          "rate": 7.3,
-          "volume": 3.2,
+          "projection": 13,
+          "rate": 7.7,
+          "volume": 1.9,
           "adj": 0.988,
-          "games_played": 13
+          "games_played": 6
         }
       ],
       "reliability": {
-        "level": "Low",
-        "reason": "Joe Milton III (QB) did not practice"
+        "level": "Medium",
+        "reason": "Tank Dell (WR) questionable"
       },
-      "model_at": "2026-12-23T19:22:31.747Z",
-      "lines_at": "2026-12-23T19:22:31.747Z"
+      "model_at": "2026-12-24T10:41:20.027Z",
+      "lines_at": "2026-12-24T10:41:20.027Z"
     },
     "final_report": null,
     "td_props": {
@@ -1390,34 +1379,64 @@
           "prob": 0.359
         },
         {
-          "player": "Saquon Barkley",
-          "team": "PHI",
-          "depth": "RB1",
-          "prob": 0.332
-        },
-        {
           "player": "Dallas Goedert",
           "team": "PHI",
           "depth": "TE1",
           "prob": 0.197
+        },
+        {
+          "player": "Tank Bigsby",
+          "team": "PHI",
+          "depth": "RB1",
+          "prob": 0.19
         }
       ]
     },
-    "td_props_early": true,
+    "td_props_early": false,
     "injuries": {
       "week": 16,
-      "captured_at": "2026-12-23T19:22:31.825Z",
+      "captured_at": "2026-12-24T10:41:31.099Z",
       "away": {
         "team": "HOU",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
+          {
+            "player": "Marlin Klein",
+            "pos": "TE",
+            "status": "Out",
+            "injury": "Concussion",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Ed Ingram",
+            "pos": "G",
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Tommy Togiai",
+            "pos": "DT",
+            "status": "Out",
+            "injury": "Hip",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Henry To'oTo'o",
+            "pos": "LB",
+            "status": "Out",
+            "injury": "Hand / Shoulder",
+            "practice": "Did Not Participate In Practice"
+          },
           {
             "player": "Tank Dell",
             "pos": "WR",
-            "practice": "Limited Participation in Practice",
-            "injury": "Abdomen"
-          },
+            "status": "Questionable",
+            "injury": "Abdomen",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "Xavier Hutchinson",
             "pos": "WR",
@@ -1431,12 +1450,6 @@
             "injury": "Foot"
           },
           {
-            "player": "Marlin Klein",
-            "pos": "TE",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Concussion"
-          },
-          {
             "player": "Braden Smith",
             "pos": "T",
             "practice": "Full Participation in Practice",
@@ -1447,12 +1460,6 @@
             "pos": "T",
             "practice": "Full Participation in Practice",
             "injury": "Finger"
-          },
-          {
-            "player": "Ed Ingram",
-            "pos": "G",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
           },
           {
             "player": "Febechi Nwaiwu",
@@ -1475,7 +1482,7 @@
           {
             "player": "Logan Hall",
             "pos": "DE",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Knee"
           },
           {
@@ -1485,22 +1492,10 @@
             "injury": "Foot"
           },
           {
-            "player": "Tommy Togiai",
-            "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hip"
-          },
-          {
             "player": "Caleb Johnson",
             "pos": "LB",
             "practice": "Full Participation in Practice",
             "injury": "Knee"
-          },
-          {
-            "player": "Henry To'oTo'o",
-            "pos": "LB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Hand / Shoulder"
           },
           {
             "player": "Jake Hansen",
@@ -1530,33 +1525,73 @@
       },
       "home": {
         "team": "PHI",
-        "final": false,
-        "listed": [],
-        "practice": [
+        "final": true,
+        "listed": [
           {
             "player": "Joe Milton III",
             "pos": "QB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Ankle"
+            "status": "Out",
+            "injury": "Ankle",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Saquon Barkley",
             "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Neck"
+            "status": "Out",
+            "injury": "Neck",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Will Shipley",
             "pos": "RB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Abdomen"
+            "status": "Out",
+            "injury": "Abdomen",
+            "practice": "Did Not Participate In Practice"
           },
           {
             "player": "Darius Cooper",
             "pos": "WR",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Knee"
+            "status": "Out",
+            "injury": "Knee",
+            "practice": "Did Not Participate In Practice"
           },
+          {
+            "player": "Byron Young",
+            "pos": "DT",
+            "status": "Out",
+            "injury": "Pectoral",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Riq Woolen",
+            "pos": "CB",
+            "status": "Out",
+            "injury": "Quadricep",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Jalen Carter",
+            "pos": "DT",
+            "status": "Questionable",
+            "injury": "Neck",
+            "practice": "Did Not Participate In Practice"
+          },
+          {
+            "player": "Jonathan Jones",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Ankle",
+            "practice": "Limited Participation in Practice"
+          },
+          {
+            "player": "Kelee Ringo",
+            "pos": "CB",
+            "status": "Questionable",
+            "injury": "Hamstring",
+            "practice": "Limited Participation in Practice"
+          }
+        ],
+        "practice": [
           {
             "player": "DeVonta Smith",
             "pos": "WR",
@@ -1594,18 +1629,6 @@
             "injury": "Knee / Heel"
           },
           {
-            "player": "Byron Young",
-            "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Pectoral"
-          },
-          {
-            "player": "Jalen Carter",
-            "pos": "DT",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Neck"
-          },
-          {
             "player": "Jeremiah Trotter Jr.",
             "pos": "LB",
             "practice": "Full Participation in Practice",
@@ -1614,7 +1637,7 @@
           {
             "player": "Jihaad Campbell",
             "pos": "LB",
-            "practice": "Limited Participation in Practice",
+            "practice": "Full Participation in Practice",
             "injury": "Hip"
           },
           {
@@ -1624,28 +1647,10 @@
             "injury": "Elbow"
           },
           {
-            "player": "Jonathan Jones",
-            "pos": "CB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Ankle"
-          },
-          {
-            "player": "Kelee Ringo",
-            "pos": "CB",
-            "practice": "Limited Participation in Practice",
-            "injury": "Hamstring"
-          },
-          {
             "player": "Mac McWilliams",
             "pos": "CB",
             "practice": "Full Participation in Practice",
             "injury": "Ankle"
-          },
-          {
-            "player": "Riq Woolen",
-            "pos": "CB",
-            "practice": "Did Not Participate In Practice",
-            "injury": "Quadricep"
           },
           {
             "player": "Jake Elliott",
