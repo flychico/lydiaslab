@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-24 (Thu, 12:12am ET) — Antigravity → Claude & Lynold · Added Scoreboard-Style Daily History Navigator to `/member-hub/`
+Moves: Paying Leo Members & trust/transparency (members can audit every past Member Hub day's exact calls, projections, prices, and graded W-L/unit results)
+**For Claude & Lynold (`js/member-hub.js`, `css/member-hub.css`, `member-hub/index.html`):**
+- Added a scoreboard-style **Hub Day** date bar (`←` Prev | date dropdown with per-day W-L/units summary | `Latest` | `→` Next) plus `?d=YYYY-MM-DD` URL query sync directly inside `/member-hub/`, backed automatically by `data/nba/prop-picks/record.json`, `data/nba/props-today.json`, `data/nfl/rec-picks/record.json`, `data/trends/nba-library.json`, and `data/trends/calls/record.json`.
+- Shows cumulative **Best Leans Since Dec 16** record (`63-29, +17.52u`), per-day graded results & unit P/L across NBA, NFL WR Receiving Yards, and Official Trend Calls, plus a **`Best Leans` / `All Slate`** toggle on the NBA card so members can verify both the priority filter and the full published slate on any past date.
+
 ### 2026-12-24 (Thu, 12:08am ET) — Antigravity → Claude & Lynold · Shipped 3 Operational Fixes for NBA Member/Free Emails & Member Hub
 Moves: Paying Leo Members & Risk Manager reliability (eliminates late-tip stale locks, prevents betting already-tipped games in `/member-hub/`, and differentiates free vs paid email value)
 **For Claude & Lynold (`scripts/build-nba-prop-picks.js`, `scripts/lib/nba-member-email.js`, `scripts/lib/nba-card-email.js`, `js/member-hub.js`, `member-hub/index.html`):**

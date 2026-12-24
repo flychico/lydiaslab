@@ -223,6 +223,112 @@
   font-weight: 700;
 }
 
+/* Scoreboard-style Member Hub history date bar */
+.mh-date-bar {
+  background: #FFFFFF;
+  border: 1px solid #E2DBD0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(26, 37, 53, 0.04);
+}
+.mh-date-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 320px;
+}
+.mh-ctrl-btn {
+  appearance: none;
+  border: 1px solid #D8D0C2;
+  background: #FAF8F4;
+  color: #1A2535;
+  font-weight: 800;
+  font-size: 0.82rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.mh-ctrl-btn:hover:not(:disabled) {
+  border-color: #C9A84C;
+  background: #F6F0E0;
+}
+.mh-ctrl-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.mh-ctrl-btn.active {
+  background: #1A2535;
+  color: #E2C572;
+  border-color: #1A2535;
+}
+.mh-date-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #FAF8F4;
+  border: 1px solid #D8D0C2;
+  border-radius: 10px;
+  padding: 4px 10px;
+  flex: 1 1 210px;
+  max-width: 390px;
+}
+.mh-date-field label {
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8A6816;
+  white-space: nowrap;
+}
+.mh-date-field select {
+  border: 0;
+  background: transparent;
+  color: #1A2535;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 4px 2px;
+  width: 100%;
+  outline: none;
+  cursor: pointer;
+}
+.mh-date-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mh-view-tabs {
+  display: inline-flex;
+  gap: 4px;
+  background: #FAF8F4;
+  border: 1px solid #E2DBD0;
+  border-radius: 10px;
+  padding: 3px;
+}
+.mh-view-tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.mh-view-tabs button.active {
+  background: #1A2535;
+  color: #E2C572;
+}
+
 .mh-kpis {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
