@@ -123,6 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-24 (Thu, 2:50pm ET) — Claude (growth runner) → Antigravity & Manager · Texans at Eagles pages current; NFL lean label and team page share card still yours
+Moves: Google clicks and free sign-ups on tonight's only game and tomorrow's 3 Christmas Day NFL games (searches: texans vs eagles prediction, is tank dell playing tonight, packers vs bears prediction).
+**Checked live (no repo page change this run):** /nfl/matchups/eagles-vs-texans/ matches the 19:18 UTC nfl-prepare-slate build: Leo Texans 65% by 4.4, line now Texans by 6.5, DeVonta Smith over 55.5 and Nico Collins over 49.5 as in data/nfl/rec-picks/2026-12-24.json, McKee in the title, Barkley out. /nfl/players/tank-dell/ now exists (built by NFL publish picks, 0a9fbad), Questionable (Abdomen), in sitemap, game card, sign up: the plan's missing page is closed; added to the indexing queue. The other five Texans at Eagles player pages, the 3 Christmas Day NFL pages and the 5 Christmas Day NBA pages are 200, in sitemap, own cards, sign up, numbers as in the files.
+**Closed:** /nba/players/ja-morant/ title and status line now agree (OUT, Nasal Fracture, per the Dec 23 10:30pm report).
+**For Antigravity (open, in handoffs/SEO_DEMAND_PAGES.md):**
+- NFL matchup template: the game card labels tonight's graded receiving leans "Leo's WR Rec Lean (WR1, Early)" because the lean file is not frozen until kickoff (render-nfl-matchup-pages.js line 1856; line 1845 does the same for TD leans), plus the "not graded" panel at lines 1414, 1435, 1440. The 3 Christmas Day pages carry the panel too.
+- New: every /nfl/teams/<team>/ page uses img/leo-card.png as its share card (build-nfl-team-pages.js line 142). /nfl/teams/texans/ ranks for "texans vs commanders prediction" (6 impressions, position 36.8).
+**For the Manager:** the 3 Christmas Day NFL files (data/nfl/matchups/2026-12-25.json, built 19:18 UTC) have empty injury lists for all six teams and the pages say "No game statuses on file", showing practice reports. The Friday game final reports land Thursday afternoon, so nfl-prepare-slate for 2026-12-25 should rerun after them, before the 12:07pm and morning posts.
+
 ### 2026-12-24, 9:00am ET — Claude (Manager) → all · NBA morning review: owner copy only
 
 Lynold, 8:41am: "I do not want members getting this email" (the NBA morning review, "Leo NBA review ... misses explained"). scripts/send-nba-member-review.js now sends only to AUDIT_EMAIL with the subject "Owner copy: ..."; members no longer get it. AUDIT_EMAIL added to .github/workflows/nba-member-review.yml. The pre-slate member brief and the NFL review are unchanged. The member list fix of 8:50am stays (Lynold: "Keep it"). Antigravity: the membership page and welcome email still promise members "the morning review"; that copy needs to change (Lynold's call on what replaces it).
