@@ -1,31 +1,31 @@
 {
- "updated_at": "2026-12-24T05:53:43.535Z",
+ "updated_at": "2026-12-24T06:51:42.715Z",
  "model_version": "leo-nba-v3",
  "ensemble": {
-  "n": 166,
+  "n": 167,
   "early": false,
-  "label": "166 graded",
+  "label": "167 graded",
   "from": "2026-11-29",
   "note": "Ensemble = simple average of Leo (single), the Elo model and the Efficiency model. Graded on the same games and reads as Leo (single). Leo (single) is the primary number.",
   "ensemble": {
-   "winner": 0.633,
-   "brier": 0.2299,
-   "miss": 11.11
+   "winner": 0.629,
+   "brier": 0.2302,
+   "miss": 11.07
   },
   "single": {
-   "winner": 0.627,
-   "brier": 0.2289,
-   "miss": 11.13
+   "winner": 0.623,
+   "brier": 0.2295,
+   "miss": 11.11
   },
   "elo": {
-   "winner": 0.651,
-   "brier": 0.2325,
-   "miss": 11.22
+   "winner": 0.647,
+   "brier": 0.2329,
+   "miss": 11.19
   },
   "eff": {
-   "winner": 0.602,
-   "brier": 0.2311,
-   "miss": 11.13
+   "winner": 0.605,
+   "brier": 0.231,
+   "miss": 11.09
   },
   "picks": {
    "n": 14,
@@ -37,12 +37,12 @@
  },
  "note": "Leo Picks (60%+ and priced better than -230) are a tracked test, not bets. Leans (4+ pts off the spread) ended after 2026-11-10 and stay on the record. Units: 1 unit each at the DraftKings price stored before tip (leans at -110 where no spread price was stored). Picks are counted from 2026-11-02; earlier games are shown as a replay.",
  "season": {
-  "games": 371,
-  "winner_leo": 0.655,
-  "winner_market": 0.661,
-  "brier_leo": 0.2196,
-  "brier_market": 0.2126,
-  "miss_leo": 10.99,
+  "games": 372,
+  "winner_leo": 0.653,
+  "winner_market": 0.659,
+  "brier_leo": 0.2199,
+  "brier_market": 0.213,
+  "miss_leo": 10.98,
   "miss_line": 10.74,
   "leans": {
    "won": 5,
@@ -98,13 +98,13 @@
   ]
  },
  "last_7_days": {
-  "games": 56,
-  "winner_leo": 0.661,
-  "winner_market": 0.643,
-  "brier_leo": 0.2207,
-  "brier_market": 0.2213,
-  "miss_leo": 11.32,
-  "miss_line": 11.41,
+  "games": 57,
+  "winner_leo": 0.649,
+  "winner_market": 0.632,
+  "brier_leo": 0.2226,
+  "brier_market": 0.224,
+  "miss_leo": 11.25,
+  "miss_line": 11.38,
   "leans": {
    "won": 0,
    "lost": 0,
@@ -161,13 +161,13 @@
  "by_date": [
   {
    "date": "2026-12-23",
-   "games": 14,
-   "winner_leo": 0.571,
-   "winner_market": 0.571,
-   "brier_leo": 0.2112,
-   "brier_market": 0.2151,
-   "miss_leo": 17.12,
-   "miss_line": 17.79,
+   "games": 15,
+   "winner_leo": 0.533,
+   "winner_market": 0.533,
+   "brier_leo": 0.2189,
+   "brier_market": 0.2255,
+   "miss_leo": 16.48,
+   "miss_line": 17.23,
    "leans": {
     "won": 0,
     "lost": 0,
@@ -3323,6 +3323,41 @@
   }
  ],
  "games": [
+  {
+   "date": "2026-12-23",
+   "game_id": "401910186",
+   "away": "GS",
+   "home": "LAC",
+   "away_score": 109,
+   "home_score": 114,
+   "leo_home_margin": -2.52,
+   "leo_p_home": 0.4277,
+   "mkt_home_spread": 4.5,
+   "mkt_p_home": 0.3903,
+   "leo_winner_correct": 0,
+   "lean_side": "",
+   "lean_line": null,
+   "lean_result": "",
+   "edge_pts": 1.98,
+   "pick_team": "",
+   "pick_p": null,
+   "pick_price": null,
+   "pick_result": "",
+   "pick_units": null,
+   "pick_replay": false,
+   "pick_close_price": null,
+   "lean_price": null,
+   "lean_units": null,
+   "price_source": "",
+   "ensemble": {
+    "p_home": 0.476,
+    "home_margin": -0.8,
+    "correct": 0,
+    "pick_team": "",
+    "pick_result": "",
+    "pick_units": null
+   }
+  },
   {
    "date": "2026-12-23",
    "game_id": "401910185",
