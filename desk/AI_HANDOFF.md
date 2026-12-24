@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-24 (Thu) Daily Debrief — Thursday, December 24, 2026
+- Regime risk-on (first since early December): SPX 7,430.93 (+0.71%, half day, highest close since Nov 13) over its 200-day (≈ 7,383) and 50-day (≈ 7,407); VIX ≈ 14.85; S&P 14/30 direction none (14-day ≈ 7,193 under 30-day ≈ 7,260; a cross in about four sessions at a flat close).
+- SPX levels: closed 3.57 over the Dec 2 high (7,427.36), inside the Oct 6 → Nov 20 drop's golden pocket; next 7,477 (61.8%); floors 7,427, then 7,383 (200-day) and 7,364 (50%).
+- Day's forces: US–China truce extended to Jul 10, 2027 and confirmed by Beijing (all 11 sectors up, 438/60 breadth); chips lagged (SOX −0.9%) on the unsigned export bill; oil flat despite tanker attacks off Oman (Brent $90.80, WTI $80.93).
+- Desk ideas: nothing open or watching; no new idea (eighth session without option quotes); on the radar: SPX call on a hold of 7,383–7,400 after the 14/30 cross, XOM call after its 14/30 cross (XOM $160.16, first close over its 30-day), PLTR trend-continuation call over the 2.0 $211.87 (unblocked by the regime), SPX put back under 7,383.
+- Docs changed: play-scorecard (Dec 24 header, log), fib-curriculum (concept 6 revisit on SPX).
+- Page: https://ndhorizon.com/research/2026-12-24-daily-debrief/
+
 ### 2026-12-23 (Wed) Daily Debrief — Wednesday, December 23, 2026
 - Regime chop, on the line: SPX 7,378.44 (+0.82%, best close since Dec 3), about 4 points under its 200-day (≈ 7,382); VIX 15.77; S&P 14/30 direction none (14-day 7,182 under 30-day 7,265, price over both).
 - SPX levels: closed 14.85 over the Oct 6 → Nov 20 drop's 50% (7,363.59); next 7,427 (Dec 2 high) and 7,477 (61.8%); floor 7,265–7,250 (30-day + drop 38.2%).
