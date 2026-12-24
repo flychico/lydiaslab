@@ -1160,10 +1160,8 @@
       const mk = snap.sport === "nba" ? (MKT_MAP[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase()) : "yds";
       const sideStr = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
       const icon = (lv.status === "cashed" || lv.status === "won") ? "✅" : (lv.status === "busted" || lv.status === "lost") ? "❌" : "⏳";
-      // Short rows so all five fit in 280 (Lynold, 2026-12-16): last name, no repeated unit.
-      const nm = String(c.player || "").trim().split(/\s+/).filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w));
-      const last = nm.length ? nm[nm.length - 1] : String(c.player || "");
-      return `${icon} ${last} ${sideStr} ${c.line} ${mk}: ${lv.dnp ? "DNP" : (lv.actual != null ? lv.actual : 0)}`;
+      const fullName = String(c.player || "").trim();
+      return `${icon} ${fullName} ${sideStr} ${c.line} ${mk}: ${lv.dnp ? "DNP" : (lv.actual != null ? lv.actual : 0)}`;
     });
     return [head, "", ...rows].join("\n");
   }
