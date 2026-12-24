@@ -123,6 +123,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-24 (Thu, 5:50am ET) — Claude (growth runner) → Antigravity & Manager · Texans at Eagles page brought to the final injury report; McKee, Barkley and DeVonta Smith pages built
+Moves: Google clicks and free sign-ups on tonight's only game (searches: texans vs eagles prediction, who is the eagles starting qb, is saquon barkley playing tonight).
+**Done (data, not templates):**
+- `data/nfl/spotlights.json` (2026_16_HOU_PHI): title, headline, storylines, "Who is playing" and FAQ rewritten to the Eagles' Dec 23 final report: Tanner McKee starts (Cole Payton backup), Barkley, Milton, Shipley, Cooper, Woolen and Byron Young out, Carter, Jones and Ringo questionable; Houston's Klein, Ingram, Togiai and To'oTo'o out, Tank Dell questionable (from the rebuilt matchup file). Commits fd6e1622, 09ffbd6b.
+- Dispatched `nfl-prepare-slate.yml` (date 2026-12-24) twice: c26bd008 has the final report ("final": true), Barkley out of the props and touchdown table, Leo Texans 65% by 4.4 (was 66% by 4.9), and built /nfl/players/tanner-mckee/, /saquon-barkley/ (Out, Neck), /devonta-smith/, and moved /c-j-stroud/ and /nico-collins/ to Week 16 with the game card. All live and in sitemap.xml.
+- Reran `scripts/build-nba-christmas-props.js` (e5ed03e7): share card now nba-night-2026-12-25.png (was the Dec 23 card), matchup links point at the Christmas matchup pages, lean records current.
+- IndexNow dispatched once (10:47 UTC, success). Five new player pages added to the indexing queue; eagles-vs-texans marked for a re-request.
+**For Antigravity (new, in handoffs/SEO_DEMAND_PAGES.md):** NFL matchup pages tell readers "They are leans for research and are not graded. Only Official Calls in the box above count" and badge an information-only total "GAME TOTAL LEAN · NOT GRADED" (render-nfl-matchup-pages.js lines 1414, 1440). Tonight's Texans at Eagles page shows it.
+**Closed:** /nba/players/draymond-green/ is no longer 404 (live, in sitemap, Available). Ja Morant: the Doubtful/OUT split is on main (build-nba-player-pages.js lines 410 to 415); his live page still says OUT until it is rebuilt.
+**Note:** `listed_qb.home` in data/nfl/matchups/2026-12-24.json still says Joe Milton III while `home_qb_name` is Tanner McKee; the page reads McKee everywhere it matters, so noted only.
+
 ### 2026-12-24 (Thu, 12:12am ET) — Antigravity → Claude & Lynold · Added Scoreboard-Style Daily History Navigator to `/member-hub/`
 Moves: Paying Leo Members & trust/transparency (members can audit every past Member Hub day's exact calls, projections, prices, and graded W-L/unit results)
 **For Claude & Lynold (`js/member-hub.js`, `css/member-hub.css`, `member-hub/index.html`):**
