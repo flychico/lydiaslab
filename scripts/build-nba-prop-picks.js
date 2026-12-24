@@ -310,9 +310,9 @@ function leanCalls(date, takenKeys) {
       if (DROPPED_CALLS.has(`${date}|${p.id}|${it.market}`)) continue;
 
       takenKeys.add(key);
-      // Do not stamp locked_at before the 5pm ET report (or final 90m pre-tip window); early builds stay open
-      // so the 5pm ET injury report always re-reads and updates lines/players cleanly.
-      const isFinalNow = isAfter5pmEt(NOW, date) || (Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS);
+      // Lock per-game inside each game's 90-minute pre-tip window (Lynold, 2026-12-23):
+      // avoids freezing 10:30pm ET West Coast games at 5:21pm ET while late-slate stars are still DTD.
+      const isFinalNow = Number.isFinite(t) ? (NOW >= t - LEAN_FINAL_MS) : isAfter5pmEt(NOW, date);
       out.push({
         source: "lean", game_id: String(g.game_id), tip_utc: p.tip_utc || g.tip_utc || "", player_id: String(p.id),
         player: p.player, team: p.team, opp: p.opp, home: !!p.home, market: it.market, side, line: num(mk.line),
@@ -382,19 +382,36 @@ function build(date, opts = {}) {
     // check the latest snapshot by normalized name and team (Lynold, 2026-12-18 7:28pm: Andrew Wiggins out, call still live).
     if (latestInjured.has(`${normName(c.player)}|${c.team}`)) continue;
     const curMk = cur && cur.markets && cur.markets[c.market];
+    // Pre-tip safety re-validation (Lynold, 2026-12-23: Santos wrong-side flip, Kyshawn George late 54.1 absent-min spike):
+    // Even if a call was previously locked, drop it before tip if Leo's newest projection flips to the opposite side
+    // of the locked line OR if late teammate scratches trigger the Step-Up Under Guard.
+    if (cur && curMk && curMk.proj != null && c.line != null) {
+      const latestProj = num(curMk.proj);
+      const lockedLine = num(c.line);
+      if (latestProj != null && lockedLine != null) {
+        if (c.side === "over" ? !(latestProj > lockedLine) : !(latestProj < lockedLine)) continue;
+      }
+    }
+    if (cur && date >= LEAN_STEPUP_GUARD_FROM && c.side === "under") {
+      const teamAbsMin = Number(cur.team_absent_min || 0);
+      if (teamAbsMin >= 45) continue;
+      if (c.market === "ast" && cur.out_creator && Number((curMk && (curMk.season_avg || curMk.l10_avg || curMk.proj)) || c.proj || 0) >= 2.5) continue;
+      if (c.market === "pts" && cur.out_scorer && Number(cur.minutes || c.minutes || 0) >= 24) continue;
+      if (c.market === "reb" && cur.out_rebounder && Number((curMk && (curMk.season_avg || curMk.l10_avg || curMk.proj)) || c.proj || 0) >= 4.0) continue;
+    }
     const closeLine = (curMk && curMk.line != null) ? curMk.line : (c.close_line ?? c.line);
     const clv = (closeLine != null && c.line != null)
       ? r1(c.side === "over" ? (closeLine - c.line) : (c.line - closeLine))
       : (c.clv ?? null);
     locked.push({ ...c, close_line: closeLine, clv });
   }
-  // Lean calls before their final window (90m before tip) AND not yet locked at/after the 5pm ET report
-  // are re-read on every run so the 5pm ET injury report always updates lines and players cleanly.
-  // Once locked at or after 5pm ET (or inside 90m pre-tip), locked_at stays permanent unless injured.
+  // Lean calls stay open until each game's 90-minute pre-tip lock window so West Coast games
+  // refresh cleanly on late injury reports instead of freezing 5 hours early at 5:21pm ET.
   const tippedOrFinal = c => {
     const t = Date.parse(c.tip_utc);
+    if (Number.isFinite(t)) return NOW >= t - LEAN_FINAL_MS;
     const lockMs = Date.parse(c.locked_at || "");
-    return (Number.isFinite(t) && NOW >= t - LEAN_FINAL_MS) || (Number.isFinite(lockMs) && isAfter5pmEt(lockMs, date));
+    return Number.isFinite(lockMs) && isAfter5pmEt(lockMs, date);
   };
   // Published is final (Lynold, 2026-12-16 11:18pm): a call sent in the 5pm+ reader email or post-5pm X post
   // keeps the line and price it went out with. Overnight draft emails before 5pm ET never lock leans.

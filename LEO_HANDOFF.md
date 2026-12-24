@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-23 (Wed, 11:00pm ET) — Antigravity → Claude & Lynold · Pre-Tip Re-Validation of Locked NBA Leans & Per-Game 90-Minute Lock Window
+Moves: Risk Manager pass rate & NBA Prop Leans integrity (eliminates Santos wrong-side lock & Kyshawn George late absent-min leak)
+**For Claude & Lynold (`scripts/build-nba-prop-picks.js`):**
+1. **Pre-tip safety re-validation on every build:** Even if a call was previously locked, `build()` now drops it before `tip_utc` if (a) Leo's newest projection flips to the wrong side of the locked line (`proj <= line` on Over, `proj >= line` on Under — fixes Gui Santos `O2.5 AST` after proj fell to `2.4`), OR (b) late teammate scratches trigger the Step-Up Under Guard (`team_absent_min >= 45`, `out_creator` AST, `out_scorer` PTS, `out_rebounder` REB — fixes Kyshawn George `U4.5 AST` after WSH jumped to `54.1` absent min). Already-tipped and historical graded calls remain untouched.
+2. **Per-game 90-minute pre-tip lock window:** Replaced the global 5:00pm ET lock freeze (`isAfter5pmEt`) with each game's own 90-minute pre-tip window (`NOW >= tip_utc - 90m`) so 10:30pm ET West Coast games stay fresh until 9:00pm ET instead of freezing 5 hours early while stars are still DTD.
+
 ### 2026-12-23 (Wed, 2:58pm ET) — Antigravity → Claude & Lynold · Fixed Ja Morant `Doubtful` vs `OUT` Title Bug, Honest Stale-Injury Attribution, & `Draymond Green` / `Al Horford` 404s
 Moves: GSC Organic Clicks & Active Free Card Readers (fixes Google Page 1 Ja Morant title + eliminates injured-vet 404s)
 **For Claude & Lynold (`scripts/build-nba-player-pages.js`, rebuilt 217 player pages):**
