@@ -1,41 +1,41 @@
 {
   "sport": "NFL",
-  "date": "2026-12-24",
-  "updated_at": "2026-12-24T21:37:41.867Z",
+  "date": "2026-12-25",
+  "updated_at": "2026-12-25T07:52:25.647Z",
   "searched": 1096,
-  "found": 163,
+  "found": 158,
   "note": "Auto-discovered after nightly grading. Rotates daily to highlight fresh active trends. Past results, not predictions.",
   "spotlight": {
-    "id": "nfl-tm-KC-after_loss-under",
-    "title": "Chiefs after a loss (Unders)",
+    "id": "nfl-tm-NE-home-over",
+    "title": "Patriots at home (Overs)",
     "sport": "NFL",
-    "market": "under",
+    "market": "over",
     "f": {
       "from": "2024",
       "type": "reg",
-      "team": "KC",
-      "prev": "l"
+      "team": "NE",
+      "venue": "home"
     },
     "conditions": [
       "The season is >= 2024.",
       "The game is in the regular season.",
-      "The team is the Chiefs.",
-      "The team lost its previous game."
+      "The team is the Patriots.",
+      "The team is at home."
     ],
-    "w": 12,
-    "l": 3,
+    "w": 17,
+    "l": 6,
     "p": 0,
-    "n": 15,
-    "pct": 80,
-    "units": 7.9,
-    "roi": 52.7,
+    "n": 23,
+    "pct": 73.9,
+    "units": 9.5,
+    "roi": 41.1,
     "seasons": 3,
-    "seasons_up": 1,
-    "last10": "8-2-0",
+    "seasons_up": 3,
+    "last10": "7-3-0",
     "streak": "L1",
     "curve": [
       0,
-      -1,
+      0.91,
       -0.09,
       0.82,
       1.73,
@@ -43,107 +43,38 @@
       3.55,
       4.45,
       5.36,
-      6.27,
-      7.18,
-      8.09,
-      7.09,
-      8,
-      8.91,
-      7.91
+      4.36,
+      3.36,
+      4.27,
+      5.18,
+      6.09,
+      5.09,
+      6,
+      6.91,
+      7.82,
+      6.82,
+      7.73,
+      8.64,
+      9.55,
+      10.45,
+      9.45
     ],
     "activeGames": [
-      "Under 47.5 Chiefs vs 49ers (Wk 16)",
-      "Under 45.5 Chiefs at Chargers (Wk 17)"
+      "Over 39.5 Patriots vs Broncos (Wk 17)"
     ],
     "upcoming": [
       {
-        "gid": "2026_16_SF_KC",
-        "date": 20261227,
-        "team": "KC",
-        "opp": "SF",
-        "label": "Under 47.5 Chiefs vs 49ers (Wk 16)"
-      },
-      {
-        "gid": "2026_17_KC_LAC",
+        "gid": "2026_17_DEN_NE",
         "date": 20270103,
-        "team": "KC",
-        "opp": "LAC",
-        "label": "Under 45.5 Chiefs at Chargers (Wk 17)"
+        "team": "NE",
+        "opp": "DEN",
+        "label": "Over 39.5 Patriots vs Broncos (Wk 17)"
       }
     ],
-    "rankScore": 47.26,
+    "rankScore": 46.08,
     "small_sample": true
   },
   "trends": [
-    {
-      "id": "nfl-tm-KC-after_loss-under",
-      "title": "Chiefs after a loss (Unders)",
-      "sport": "NFL",
-      "market": "under",
-      "f": {
-        "from": "2024",
-        "type": "reg",
-        "team": "KC",
-        "prev": "l"
-      },
-      "conditions": [
-        "The season is >= 2024.",
-        "The game is in the regular season.",
-        "The team is the Chiefs.",
-        "The team lost its previous game."
-      ],
-      "w": 12,
-      "l": 3,
-      "p": 0,
-      "n": 15,
-      "pct": 80,
-      "units": 7.9,
-      "roi": 52.7,
-      "seasons": 3,
-      "seasons_up": 1,
-      "last10": "8-2-0",
-      "streak": "L1",
-      "curve": [
-        0,
-        -1,
-        -0.09,
-        0.82,
-        1.73,
-        2.64,
-        3.55,
-        4.45,
-        5.36,
-        6.27,
-        7.18,
-        8.09,
-        7.09,
-        8,
-        8.91,
-        7.91
-      ],
-      "activeGames": [
-        "Under 47.5 Chiefs vs 49ers (Wk 16)",
-        "Under 45.5 Chiefs at Chargers (Wk 17)"
-      ],
-      "upcoming": [
-        {
-          "gid": "2026_16_SF_KC",
-          "date": 20261227,
-          "team": "KC",
-          "opp": "SF",
-          "label": "Under 47.5 Chiefs vs 49ers (Wk 16)"
-        },
-        {
-          "gid": "2026_17_KC_LAC",
-          "date": 20270103,
-          "team": "KC",
-          "opp": "LAC",
-          "label": "Under 45.5 Chiefs at Chargers (Wk 17)"
-        }
-      ],
-      "rankScore": 47.26,
-      "small_sample": true
-    },
     {
       "id": "nfl-tm-NE-home-over",
       "title": "Patriots at home (Overs)",
@@ -208,6 +139,75 @@
           "team": "NE",
           "opp": "DEN",
           "label": "Over 39.5 Patriots vs Broncos (Wk 17)"
+        }
+      ],
+      "rankScore": 46.08,
+      "small_sample": true
+    },
+    {
+      "id": "nfl-tm-PIT-home-ats",
+      "title": "Steelers at home (ATS)",
+      "sport": "NFL",
+      "market": "ats",
+      "f": {
+        "from": "2024",
+        "type": "reg",
+        "team": "PIT",
+        "venue": "home"
+      },
+      "conditions": [
+        "The season is >= 2024.",
+        "The game is in the regular season.",
+        "The team is the Steelers.",
+        "The team is at home."
+      ],
+      "w": 17,
+      "l": 6,
+      "p": 0,
+      "n": 23,
+      "pct": 73.9,
+      "units": 9.5,
+      "roi": 41.1,
+      "seasons": 3,
+      "seasons_up": 3,
+      "last10": "8-2-0",
+      "streak": "L1",
+      "curve": [
+        0,
+        0.91,
+        -0.09,
+        0.82,
+        1.73,
+        2.64,
+        3.55,
+        2.55,
+        3.45,
+        2.45,
+        3.36,
+        2.36,
+        3.27,
+        4.18,
+        3.18,
+        4.09,
+        5,
+        5.91,
+        6.82,
+        7.73,
+        8.64,
+        9.55,
+        10.45,
+        9.45
+      ],
+      "activeGames": [
+        "Steelers +3 vs Panthers (Wk 16)"
+      ],
+      "upcoming": [
+        {
+          "gid": "2026_16_CAR_PIT",
+          "date": 20261227,
+          "team": "PIT",
+          "opp": "CAR",
+          "label": "Steelers +3 vs Panthers (Wk 16)"
         }
       ],
       "rankScore": 46.08,
@@ -481,17 +481,9 @@
         7.73
       ],
       "activeGames": [
-        "Under 35.5 Texans at Eagles (Wk 16)",
         "Under 46.5 Texans at Packers (Wk 17)"
       ],
       "upcoming": [
-        {
-          "gid": "2026_16_HOU_PHI",
-          "date": 20261224,
-          "team": "HOU",
-          "opp": "PHI",
-          "label": "Under 35.5 Texans at Eagles (Wk 16)"
-        },
         {
           "gid": "2026_17_HOU_GB",
           "date": 20270104,
