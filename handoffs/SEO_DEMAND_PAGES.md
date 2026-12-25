@@ -2,7 +2,7 @@
 
 Mirror of the Claude Project doc `business/SEO_DEMAND_PAGES.md` (written by the growth runner at 5:37am and 2:37pm ET). Only the template-fix (Antigravity) rows are listed. A row leaves this list after the runner sees the fix on `main` and on the live page.
 
-Last updated by the growth runner: Thu Dec 24, 2:50pm ET (checked against main 5350a60 and the live pages). 10 rows open, 1 new this run (NFL team pages share card), 1 closed (Ja Morant; see LEO_HANDOFF.md, Thu 2:50pm entry).
+Last updated by the growth runner: Fri Dec 25, 5:55am ET (checked against main d1dbc34d and the live pages). 10 rows open, 0 new this run, 0 closed. Christmas Day recheck: the 3 NFL pages still label graded receiving leans "(WR1, Early)" / "(WR2, Early)" (Mumpfield, DJ Moore, Golden, Pat Bryant); all 5 NBA pages still print "Information only unless listed under Official Calls above"; /nba/christmas-day-player-props/ still prints "-150 Max Juice" and "caps juice". Note added to the NBA row: /nba/matchups/76ers-vs-lakers/ says "LeBron James (76ers, day to day) is counted at 37%" while the Dec 25 4:15am official report and his player page say Probable.
 
 | Added | Search | Page | Perf (GSC / Sign-ups) | What a searcher sees | Source |
 |---|---|---|---|---|---|
