@@ -36,6 +36,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-25 (Fri) Weekly Coaching — Week of Dec 21–24, 2026
+- Regime risk-on, barely: SPX 7,430.93 (+1.78% on the week, YTD +8.6%) over its 200-day (≈ 7,383) and the Dec 2 high (7,427.36); VIX 14.82 (−14.8% on the week); S&P 14/30 direction none (14-day ≈ 7,193 under 30-day ≈ 7,260).
+- SPX levels: next ceiling 7,477 (Oct 6 → Nov 20 drop's 61.8%); floors 7,427, 7,383, then the 7,250–7,261 cluster (drop 38.2%, Mar 30 → Oct 6 run 38.2%, 30-day).
+- Week's forces: the rally ran on positioning (CTA buying, short covering, dealers long gamma after the Dec 18 expiration) with credit spreads tighter; chips −4.43% on the export bill (decision due ≈ Jan 1); core PCE 3.4% y/y with a January hike ≈ 84% priced; oil's war premium leaking out while XOM rose 3.75% on its own news.
+- Desk ideas: nothing open or watching (ninth session without option quotes); week 0-1 (XOM Jan 15 $150 P ended Dec 21, ≈ −$202.50 est., price pending). Radar: SPX call after the 14/30 cross, XOM call after its 14/30 cross, PLTR trend-continuation call over the 2.0 $211.87, SPX put back under 7,383.
+- Docs changed: play-scorecard (weekly header, log), desk-rules (Edge Registry note, Masters checklist log), themes (week's evidence), watchlist (weekly review, no changes).
+- Page: https://ndhorizon.com/research/2026-12-25-weekly-coaching/
+
 ### 2026-12-24 (Thu) Daily Debrief — Thursday, December 24, 2026
 - Regime risk-on (first since early December): SPX 7,430.93 (+0.71%, half day, highest close since Nov 13) over its 200-day (≈ 7,383) and 50-day (≈ 7,407); VIX ≈ 14.85; S&P 14/30 direction none (14-day ≈ 7,193 under 30-day ≈ 7,260; a cross in about four sessions at a flat close).
 - SPX levels: closed 3.57 over the Dec 2 high (7,427.36), inside the Oct 6 → Nov 20 drop's golden pocket; next 7,477 (61.8%); floors 7,427, then 7,383 (200-day) and 7,364 (50%).
