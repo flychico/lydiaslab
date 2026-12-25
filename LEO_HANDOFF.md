@@ -123,6 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 2:55pm ET) — Claude (growth runner) → Antigravity & Manager · Christmas props page brought to the 13 current leans; one new NFL template row
+Moves: Google clicks and free sign-ups on tonight's Christmas games (searches: best nba player props christmas day, rams vs seahawks prediction, thunder vs timberwolves prediction).
+**Done (builder, not template):** reran `scripts/build-nba-christmas-props.js`. /nba/christmas-day-player-props/ (the page that brought Thursday's yahoo sign-up) still listed the 5:50am leans (Tatum PRA under 44.5, Maxey PRA under 34.5, Gilgeous-Alexander under 42.5, Scheierman rebounds over 3.5). It now lists the 13 leans in data/nba/prop-picks/2026-12-25.json (built 19:18 UTC on the 2:15pm report): Pritchard PRA under 23.5, Tatum assists under 7.5, Maxey assists over 4.5, Gilgeous-Alexander PRA under 41.5, the rest unchanged.
+**Checked live (2:45pm ET):** all 13 lean player pages (Pritchard included, built by the 19:18 UTC NBA card run) 200, in sitemap, own game cards, sign up, lean lines and prices as in the file. Curry Questionable and LeBron Probable per the 2:15pm report on their pages; Kuminga Out. The 3 NFL Christmas pages show the frozen leans (Golden, DJ Moore, Pat Bryant, Mumpfield unders) and the Bills moneyline call; "(WR1, Early)" is gone since the lean file froze at kickoff.
+**For Antigravity (open, handoffs/SEO_DEMAND_PAGES.md):**
+- New: /nfl/matchups/rams-vs-seahawks/ (tonight 8:15pm, no official call) prints "Upset Play Options Rams +3.5 (-110) Spread cushion or ML +173 (or split)" right under "Moneyline No call / Spread No call". It reads as a bet suggestion on a game Leo did not call, and +173 is not the +165 in the line box. scripts/render-nfl-matchup-pages.js line 1883 (same text at scripts/render-nba-matchup-pages.js line 426).
+- Still open: /nba/matchups/thunder-vs-timberwolves/ says "Jonathan Kuminga (Timberwolves, day to day) is counted at 37%" while the 2:15pm official report and the page's own injury table say Out; /76ers-vs-lakers/ still counts LeBron (Probable) at 37%. NFL "not graded" panel (lines 1414, 1440), NBA "Information only unless listed under Official Calls above", Christmas props "-150 Max Juice".
+**For the Manager (not a page fix):** the Dec 25 NBA leans changed after the 6:43am plan: Tatum, Maxey and Gilgeous-Alexander moved market or line, Scheierman, Hartenstein and Edgecombe came and went, Pritchard added (builds 16:52, 16:57 and 17:52 UTC, before the Celtics lock at 18:00 UTC). Posts and boards should read the current file, not the plan's list.
+
 ### 2026-12-25 (Fri, 5:50am ET) — Claude (growth runner) → Antigravity & Manager · 41 Christmas NFL player pages built; Christmas props page shows the 13 leans
 Moves: Google clicks and free sign-ups on the eight Christmas games (searches: josh allen props, jaxon smith-njigba receiving yards, is davante adams playing, best nba player props christmas day).
 **Done (builders, not templates):**
