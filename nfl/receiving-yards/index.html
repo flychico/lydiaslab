@@ -88,7 +88,7 @@
 
   <section class="rc-kpis" aria-label="Receiving yards summary">
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Leo&rsquo;s WR Leans (Week 16)</div><div class="val">4</div><div class="sub">Up to 5/day · WR1 priority</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Graded Record (since Dec 6)</div><div class="val">15-10</div><div class="sub">+3.32u · 25 of 50 graded</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Graded Record (since Dec 6)</div><div class="val">15-12</div><div class="sub">+1.32u · 27 of 50 graded</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">60</div><div class="sub">30 WR1 &middot; 30 WR2 projected</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Frozen before kickoff &middot; graded publicly</div></article>
   </section>
@@ -874,7 +874,7 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
     tr.addEventListener("click",e=>{ if(e.target.closest("a")) return; if(BOARD_ROWS[idx]) window.__leoShareNflRecWorkbench(BOARD_ROWS[idx]); });
   });
 
-  const CALLS=[{"date":"2026-12-25","game_id":"2026_16_LA_SEA","matchup":"LA @ SEA","kickoff_utc":"2026-12-26T01:15:00.000Z","player":"Konata Mumpfield","team":"LA","opponent":"SEA","depth":"WR1","side":"under","line":42.5,"projection":23,"gap":-19.5,"wind_mph":6,"price":-113,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-25","game_id":"2026_16_BUF_DEN","matchup":"BUF @ DEN","kickoff_utc":"2026-12-25T21:30:00.000Z","player":"DJ Moore","team":"BUF","opponent":"DEN","depth":"WR1","side":"under","line":56.5,"projection":44,"gap":-12.5,"wind_mph":7,"price":-114,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-25","game_id":"2026_16_GB_CHI","matchup":"GB @ CHI","kickoff_utc":"2026-12-25T18:00:00.000Z","player":"Matthew Golden","team":"GB","opponent":"CHI","depth":"WR1","side":"under","line":74.5,"projection":62,"gap":-12.5,"wind_mph":14,"price":-110,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-25","game_id":"2026_16_BUF_DEN","matchup":"BUF @ DEN","kickoff_utc":"2026-12-25T21:30:00.000Z","player":"Pat Bryant","team":"DEN","opponent":"BUF","depth":"WR2","side":"under","line":59.5,"projection":37,"gap":-22.5,"wind_mph":7,"price":-110,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false}];
+  const CALLS=[{"date":"2026-12-25","game_id":"2026_16_LA_SEA","matchup":"LA @ SEA","kickoff_utc":"2026-12-26T01:15:00.000Z","player":"Konata Mumpfield","team":"LA","opponent":"SEA","depth":"WR1","side":"under","line":42.5,"projection":23,"gap":-19.5,"wind_mph":6,"price":-113,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-25","game_id":"2026_16_BUF_DEN","matchup":"BUF @ DEN","kickoff_utc":"2026-12-25T21:30:00.000Z","player":"DJ Moore","team":"BUF","opponent":"DEN","depth":"WR1","side":"under","line":56.5,"projection":44,"gap":-12.5,"wind_mph":7,"price":-114,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-25","game_id":"2026_16_GB_CHI","matchup":"GB @ CHI","kickoff_utc":"2026-12-25T18:00:00.000Z","player":"Matthew Golden","team":"GB","opponent":"CHI","depth":"WR1","side":"under","line":74.5,"projection":62,"gap":-12.5,"wind_mph":15,"price":-110,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false},{"date":"2026-12-25","game_id":"2026_16_BUF_DEN","matchup":"BUF @ DEN","kickoff_utc":"2026-12-25T21:30:00.000Z","player":"Pat Bryant","team":"DEN","opponent":"BUF","depth":"WR2","side":"under","line":59.5,"projection":37,"gap":-22.5,"wind_mph":7,"price":-110,"books":6,"model_version":"leo-nflprop-v4.1","read_at":"2026-12-25T07:51:56.274Z","price_at":"2026-12-25T07:51:57.147Z","actual":null,"result":null,"units":null,"frozen":false}];
   let REC_LIVE={}, REC_SUM=null;
   const shareSlot=document.getElementById("rec-share-slot");
   if(shareSlot && CALLS.length && window.LeoCardShare){
@@ -909,8 +909,8 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
       whenLabel:"Week 16",
       eyebrow:"NFL WR RECEIVING YARDS LEANS · "+"WEEK 16",
       headline:"WR1 & WR2 Leans ("+CALLS.length+")",
-      recordShort:"15-10",
-      recordLine:"Graded record: 15-10",
+      recordShort:"15-12",
+      recordLine:"Graded record: 15-12",
       summary:REC_SUM, calls:cards, boardUrl:"/nfl/receiving-yards/"
     });
   };
