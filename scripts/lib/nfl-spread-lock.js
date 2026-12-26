@@ -6,8 +6,11 @@
  * after the Tuesday of its week that has a posted line, and graded at that read's line. Later reads never make
  * a new spread call. A locked call is removed before kickoff only for a big injury change:
  *   - a team's starting quarterback in Leo's read is not the one in the Tuesday read, or
- *   - the list of non-quarterback regulars Leo counts as out changed AND Leo's latest margin is no longer on
- *     the locked side of Tuesday's line.
+ *   - the list of non-quarterback regulars Leo counts as out changed AND Leo moved materially against the call:
+ *     1.5+ points from Tuesday's margin, or 1.0+ point past Tuesday's line (Lynold kept this rule 2026-12-26;
+ *     before that, any margin no longer on the locked side of the line), or
+ *   - the injury change flipped Leo's projected winner away from the locked side, or the assigned referee
+ *     favors the other team.
  * A removed call stays removed. Moneyline calls are unchanged (game-day, held once made).
  *
  * File: data/nfl/spread-locks/<season>-week-<N>.json
@@ -81,13 +84,15 @@ function apply(dir, picks, opts = {}) {
         const outMoved = outKey(p.away_out_beyond_qb) !== g.away_out || outKey(p.home_out_beyond_qb) !== g.home_out;
         const m = num(p.exp_margin);
         const origM = num(g.margin);
-        const agreeRule = CALLS.SPREAD_AGREE_FROM && p.date >= CALLS.SPREAD_AGREE_FROM;
+        const agreeRule = String(p.date) >= CALLS.RULES.SPREAD_AGREE_FROM;
         // Under agreement rule, Tuesday's margin starts within 0.1-0.9 pts of g.line: only drop on non-QB injury
         // changes if Leo moved materially against the locked side (>= 1.5 pts from Tuesday OR >= 1.0 pt past line).
         const movedAgainst = m != null && (g.side === p.home
           ? (agreeRule ? (m <= g.line - 1.0 || (origM != null && origM - m >= 1.5)) : !(m > g.line))
           : (agreeRule ? (m >= g.line + 1.0 || (origM != null && m - origM >= 1.5)) : !(m < g.line)));
-        const winnerFlipped = m != null && (g.side === p.home ? m < 0 : m > 0) && (p.pick && p.pick !== g.side);
+        // A flip needs Leo to have had the locked side winning on Tuesday. An underdog taken with the points never did.
+        const wonTuesday = origM == null || (g.side === p.home ? origM > 0 : origM < 0);
+        const winnerFlipped = wonTuesday && m != null && (g.side === p.home ? m < 0 : m > 0) && (p.pick && p.pick !== g.side);
         if (outMoved && movedAgainst) why = "injury report change moved Leo materially against Tuesday's line";
         else if (outMoved && winnerFlipped) why = "injury report change flipped Leo's projected winner against Tuesday's locked side";
       }
