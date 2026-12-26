@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T02:30:35.076Z",
+  "updated_at": "2026-12-26T03:52:14.526Z",
   "window": {
     "from": "2026-12-01",
     "to": "2026-12-25",
@@ -8,54 +8,40 @@
   "purpose": "Private Shadow Lab grading all 8 NBA prop lanes daily so retired lanes keep learning and can earn promotion back on Monday reviews.",
   "calibration": {
     "pts": {
-      "n": 1793,
-      "mean_bias_proj_minus_actual": 0.112,
-      "leo_mae": 5.258,
-      "market_mae": 5.097,
-      "mae_diff_vs_market": 0.161,
-      "actual_to_proj_ratio": 0.992,
-      "mean_min_bias": 0.264
+      "n": 1803,
+      "mean_bias_proj_minus_actual": 0.099,
+      "leo_mae": 5.252,
+      "market_mae": 5.088,
+      "mae_diff_vs_market": 0.164,
+      "actual_to_proj_ratio": 0.993,
+      "mean_min_bias": 0.255
     },
     "reb": {
-      "n": 1735,
-      "mean_bias_proj_minus_actual": -0.09,
-      "leo_mae": 1.979,
-      "market_mae": 1.988,
-      "mae_diff_vs_market": -0.009,
-      "actual_to_proj_ratio": 1.018
+      "n": 1745,
+      "mean_bias_proj_minus_actual": -0.094,
+      "leo_mae": 1.977,
+      "market_mae": 1.985,
+      "mae_diff_vs_market": -0.008,
+      "actual_to_proj_ratio": 1.019
     },
     "ast": {
-      "n": 1550,
-      "mean_bias_proj_minus_actual": -0.173,
+      "n": 1559,
+      "mean_bias_proj_minus_actual": -0.169,
       "leo_mae": 1.579,
-      "market_mae": 1.577,
-      "mae_diff_vs_market": 0.002,
-      "actual_to_proj_ratio": 1.048
+      "market_mae": 1.578,
+      "mae_diff_vs_market": 0.001,
+      "actual_to_proj_ratio": 1.047
     },
     "pra": {
-      "n": 1595,
-      "mean_bias_proj_minus_actual": 0.18,
-      "leo_mae": 6.547,
-      "market_mae": 6.348,
-      "mae_diff_vs_market": 0.199,
+      "n": 1604,
+      "mean_bias_proj_minus_actual": 0.166,
+      "leo_mae": 6.542,
+      "market_mae": 6.341,
+      "mae_diff_vs_market": 0.201,
       "actual_to_proj_ratio": 0.993
     }
   },
   "lanes": [
-    {
-      "lane": "REB OVER",
-      "status": "shadow_lab",
-      "decided": 71,
-      "won": 39,
-      "lost": 32,
-      "pushed": 0,
-      "win_pct": 54.93,
-      "units": -0.19,
-      "roi_pct": -0.27,
-      "mean_bias": 0.708,
-      "promotion_bar": "50+ decided, >0u, >=54% win rate",
-      "ready_for_promotion": false
-    },
     {
       "lane": "REB UNDER",
       "status": "public",
@@ -67,6 +53,20 @@
       "units": -0.9,
       "roi_pct": -0.91,
       "mean_bias": -0.861,
+      "promotion_bar": "50+ decided, >0u, >=54% win rate",
+      "ready_for_promotion": false
+    },
+    {
+      "lane": "REB OVER",
+      "status": "shadow_lab",
+      "decided": 72,
+      "won": 39,
+      "lost": 33,
+      "pushed": 0,
+      "win_pct": 54.17,
+      "units": -1.19,
+      "roi_pct": -1.66,
+      "mean_bias": 0.719,
       "promotion_bar": "50+ decided, >0u, >=54% win rate",
       "ready_for_promotion": false
     },
@@ -87,14 +87,14 @@
     {
       "lane": "PRA UNDER",
       "status": "shadow_lab",
-      "decided": 202,
+      "decided": 203,
       "won": 105,
-      "lost": 97,
+      "lost": 98,
       "pushed": 0,
-      "win_pct": 51.98,
-      "units": -7.33,
-      "roi_pct": -3.63,
-      "mean_bias": -2.569,
+      "win_pct": 51.72,
+      "units": -8.33,
+      "roi_pct": -4.1,
+      "mean_bias": -2.61,
       "promotion_bar": "50+ decided, >0u, >=54% win rate",
       "ready_for_promotion": false
     },
@@ -115,14 +115,14 @@
     {
       "lane": "PTS UNDER",
       "status": "public",
-      "decided": 166,
+      "decided": 167,
       "won": 83,
-      "lost": 83,
+      "lost": 84,
       "pushed": 0,
-      "win_pct": 50,
-      "units": -11.3,
-      "roi_pct": -6.81,
-      "mean_bias": -2.196,
+      "win_pct": 49.7,
+      "units": -12.3,
+      "roi_pct": -7.37,
+      "mean_bias": -2.24,
       "promotion_bar": "50+ decided, >0u, >=54% win rate",
       "ready_for_promotion": false
     },
