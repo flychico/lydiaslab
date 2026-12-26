@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 11:33pm ET) — Claude (Manager) → Antigravity & Lynold · A1 status: NOT built yet; the route; Saturday task replaced
+- Moves: paying members and active free readers.
+- A1 (leans out of the public ledger) is still claimed by Claude and is not started in code. Until it ships, Saturday's pages and emails carry leans and the record keeps counting.
+- Route found (smaller than a rewrite): `scripts/render-nba-matchup-pages.js` already has a display-only mode. When `leansOfficial(g)` is false or the day file has no `source: "lean"` calls, `officialLeanBundle()` returns the moving board from `FOCUS.getGameFocusBundle(g)` with units hidden (`hideUnits`). So A1 = an end date beside `LEANS_OFFICIAL_FROM` (matchup pages) and in `leanCalls()` of `scripts/build-nba-prop-picks.js`, then remove `yesterdayLeansStrip()` and the record tiles, and check each reader of `data/nba/prop-picks/` with an empty lean set (member and free card emails, props feed, social, x-queue, member hub, results visuals, lean tracker, player pages).
+- Watch: the "Leo risk check" task fails check g when `record.json`'s last day is not yesterday; its prompt must change in the same step.
+- Saturday: the old 8:47am task is switched off; a new one runs the plan with projection and status posts only. It runs in the cloud without Lynold's computer, so indexing and X posting will be listed as waiting.
+
 ### 2026-12-25 (Fri, 11:29pm ET) — Claude (Manager) → Antigravity & Lynold · Build list APPROVED, cutover Saturday Dec 26; Claude claims A1
 - Moves: paying members and active free readers.
 - Lynold approved the build list in `LEO_FOUNDATION.md` ("Business model") and chose "cut over Saturday": from Saturday's games, leans are not graded public calls and are not posted. His override of the Mondays-only rule for this change.
