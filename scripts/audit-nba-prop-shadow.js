@@ -8,9 +8,12 @@
  *     (data/nba/prop-lines/*.csv), and final box scores (data/nba/boxscores/*.json).
  *   - Measures per-stat Bias (mean(proj - actual)), Leo MAE vs Market MAE, and
  *     Quality-V3 Shadow Record (min gap + >=2% EV + price >= -150 + >=20 min).
- *   - Tracks promotion readiness (n >= 50, units > 0, win_rate >= 54%) so any
- *     retired lane (PTS Over, AST Over, PRA Under, REB Over) has an objective
- *     path back onto the public card once model calibration fixes it.
+ *   - Tracks promotion readiness using Leo's proof bar (200+ graded results,
+ *     positive units, line moving Leo's way by tip more often than against it,
+ *     plus Lynold's explicit yes) and latest-200 rolling demotion checks via
+ *     scripts/lib/proof-bar.js.
+ *   - Measures honest line movement from first pre-tip line with a projection
+ *     to the closing pre-tip line (no fabricated numbers).
  *
  * Output: data/nba/prop-shadow/report.json (private diagnostic ledger; never alters official graded calls).
  */
@@ -18,6 +21,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { PROOF_BAR, classifyLineMove, evaluateLane } = require("./lib/proof-bar");
 
 const ROOT = path.resolve(__dirname, "..");
 const NBA = path.join(ROOT, "data", "nba");
@@ -29,7 +33,9 @@ const OUT_DIR = path.join(NBA, "prop-shadow");
 const MARKETS = ["pts", "reb", "ast", "pra"];
 const MIN_GAP = { pts: 1.5, reb: 0.8, ast: 0.8, pra: 2.0 };
 const DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
-const PUBLIC_LANES = new Set(["reb|under", "ast|under", "pra|over", "pts|under"]);
+// Cutover 2026-12-26: all 8 NBA prop lanes track privately until passing the proof bar + Lynold's yes.
+const LIVE_LANES = new Set();
+const RULE_VERSION = "nba-prop-shadow-v3";
 
 function parseCsv(text) {
   const lines = String(text || "").split(/\r?\n/).filter(l => l.trim());
@@ -97,9 +103,12 @@ function run() {
   for (const m of MARKETS) {
     for (const s of ["over", "under"]) {
       laneAgg[`${m}|${s}`] = {
-        market: m, side: s, status: PUBLIC_LANES.has(`${m}|${s}`) ? "public" : "shadow_lab",
-        w: 0, l: 0, p: 0, units: 0, biasSum: 0, n: 0,
-        winProfitSum: 0, priceN: 0, clvN: 0, toward: 0, against: 0, flat: 0
+        market: m,
+        side: s,
+        status: LIVE_LANES.has(`${m}|${s}`) ? "live" : "shadow_lab",
+        biasSum: 0,
+        n: 0,
+        results: []
       };
     }
   }
@@ -121,35 +130,39 @@ function run() {
       }
     }
 
-    // Latest pre-tip projection per (game_id, player_id, market)
+    // Latest pre-tip projection + first pre-tip projection with a line per (game_id, player_id, market)
     const projRows = parseCsv(fs.readFileSync(path.join(PROJ_DIR, `${d}.csv`), "utf8"));
     const latestProj = new Map();
+    const firstProjWithLine = new Map();
     for (const r of projRows) {
       if (!MARKETS.includes(r.market)) continue;
       const tip = Date.parse(r.tip_utc || "");
       const ts = Date.parse(r.projected_at || "");
       if (Number.isFinite(tip) && Number.isFinite(ts) && ts > tip) continue;
-      latestProj.set(`${r.game_id}|${r.player_id}|${r.market}`, r);
+      const k = `${r.game_id}|${r.player_id}|${r.market}`;
+      latestProj.set(k, r);
+      if (!firstProjWithLine.has(k) && r.line !== "" && Number.isFinite(Number(r.line))) {
+        firstProjWithLine.set(k, r);
+      }
     }
 
-    // Earliest + Latest pre-tip line per (game_id, athlete_id, market) for closing-line CLV
+    // First and latest pre-tip line per (game_id, athlete_id, market)
     const lineRows = parseCsv(fs.readFileSync(path.join(LINE_DIR, `${d}.csv`), "utf8"));
-    const lineHist = new Map();
+    const firstLine = new Map();
+    const latestLine = new Map();
     for (const r of lineRows) {
       if (!MARKETS.includes(r.market)) continue;
       const tip = Date.parse(r.tip_utc || "");
       const ts = Date.parse(r.captured_at || "");
       if (Number.isFinite(tip) && Number.isFinite(ts) && ts > tip) continue;
       const k = `${r.game_id}|${r.athlete_id}|${r.market}`;
-      const cur = lineHist.get(k);
-      if (!cur) lineHist.set(k, { first: r, close: r });
-      else cur.close = r;
+      if (!firstLine.has(k)) firstLine.set(k, r);
+      latestLine.set(k, r);
     }
 
     for (const [k, pr] of latestProj) {
-      const lh = lineHist.get(k);
-      if (!lh) continue;
-      const ln = lh.close, openLn = lh.first;
+      const ln = latestLine.get(k);
+      if (!ln) continue;
       const act = actualByKey.get(`${pr.game_id}|${pr.player_id}`) || actualByKey.get(`${pr.game_id}|${String(pr.player || "").toLowerCase()}`);
       if (!act) continue;
       const proj = Number(pr.projection), line = Number(ln.line), min = Number(pr.minutes || 0);
@@ -177,32 +190,26 @@ function run() {
       const z = Math.abs(gap) / (DEF_SD[pr.market] || 4.0);
       if (normCdf(z) - imp < 0.02) continue;
 
+      // Honest line movement: first pre-tip projection line (fallback: first pre-tip capture or open_line) vs closing pre-tip line
+      const fp = firstProjWithLine.get(k);
+      const fl = firstLine.get(k);
+      const openLineRaw = fp && fp.line !== ""
+        ? fp.line
+        : (fl && fl.line !== "" ? fl.line : (ln.open_line !== "" ? ln.open_line : null));
+      const moved = classifyLineMove({ side, openLine: openLineRaw, closeLine: line });
+
       const la = laneAgg[`${pr.market}|${side}`];
       la.n++;
       la.biasSum += (proj - actual);
-      la.winProfitSum += profitForWin(price);
-      la.priceN++;
-
-      // Open -> Close CLV direction
-      const openLineNum = Number(ln.open_line || openLn.line);
-      const openPriceNum = Number(side === "over" ? (ln.open_1 || openLn.price_1) : (ln.open_2 || openLn.price_2));
-      if (Number.isFinite(openLineNum)) {
-        la.clvN++;
-        const lm = side === "over" ? (line - openLineNum) : (openLineNum - line);
-        if (Math.abs(lm) > 1e-6) { if (lm > 0) la.toward++; else la.against++; }
-        else {
-          const pO = impliedProb(openPriceNum), pC = impliedProb(price);
-          if (pO != null && pC != null && Math.abs(pC - pO) >= 0.005) {
-            if (pC > pO) la.toward++; else la.against++;
-          } else la.flat++;
-        }
-      }
-
-      if (actual === line) la.p++;
-      else {
+      if (actual === line) {
+        la.results.push({ date: d, result: "P", units: 0, moved, rule_version: RULE_VERSION });
+      } else {
         const won = side === "over" ? actual > line : actual < line;
-        if (won) { la.w++; la.units += profitForWin(price); }
-        else { la.l++; la.units -= 1; }
+        if (won) {
+          la.results.push({ date: d, result: "W", units: profitForWin(price), moved, rule_version: RULE_VERSION });
+        } else {
+          la.results.push({ date: d, result: "L", units: -1, moved, rule_version: RULE_VERSION });
+        }
       }
     }
   }
@@ -230,40 +237,66 @@ function run() {
   }
 
   const lanes = Object.values(laneAgg).map(la => {
-    const decided = la.w + la.l;
-    const winPct = decided ? r2((la.w / decided) * 100) : null;
-    const roi = decided ? r2((la.units / decided) * 100) : null;
-    const meanWp = la.priceN ? la.winProfitSum / la.priceN : 100 / 110;
-    const beProb = 1 / (1 + meanWp);
-    const avgPrice = beProb >= 0.5 ? -Math.round((beProb / (1 - beProb)) * 100) : Math.round(((1 - beProb) / beProb) * 100);
-    const towardPct = la.clvN ? r2((la.toward / la.clvN) * 100) : null;
-    const againstPct = la.clvN ? r2((la.against / la.clvN) * 100) : null;
-    const readyForPromotion = decided >= 200 && la.units > 0 && towardPct != null && againstPct != null && towardPct > againstPct;
+    const laneName = `${la.market.toUpperCase()} ${la.side.toUpperCase()}`;
+    const evalRes = evaluateLane({
+      sport: "nba",
+      lane: laneName,
+      currentStatus: la.status,
+      results: la.results,
+      ruleVersion: RULE_VERSION
+    });
+    const m = evalRes.metrics;
     return {
-      lane: `${la.market.toUpperCase()} ${la.side.toUpperCase()}`,
+      lane: laneName,
+      market: la.market,
+      side: la.side,
       status: la.status,
-      decided,
-      won: la.w,
-      lost: la.l,
-      pushed: la.p,
-      win_pct: winPct,
-      avg_price: avgPrice,
-      break_even_pct: r2(beProb * 100),
-      units: r2(la.units),
-      roi_pct: roi,
-      clv_n: la.clvN,
-      moved_toward_pct: towardPct,
-      moved_against_pct: againstPct,
+      proof_status: evalRes.proof_status,
+      status_label: evalRes.formatted.status_label,
+      rule_version: RULE_VERSION,
+      decided: m.decided,
+      won: m.won,
+      lost: m.lost,
+      pushed: m.pushed,
+      win_pct: m.win_pct,
+      units: m.units,
+      roi_pct: m.roi_pct,
       mean_bias: la.n ? r3(la.biasSum / la.n) : 0,
-      promotion_bar: "200+ decided, >0u, line moved toward Leo > against",
-      ready_for_promotion: readyForPromotion
+      moved_toward: m.moved_toward,
+      moved_against: m.moved_against,
+      moved_flat: m.moved_flat,
+      moved_unavailable: m.moved_unavailable,
+      tracked_moves: m.tracked_moves,
+      decided_moves: m.decided_moves,
+      moved_toward_pct: m.moved_toward_pct,
+      moved_against_pct: m.moved_against_pct,
+      move_share: m.move_share,
+      clv_rate: m.clv_rate,
+      progress: evalRes.progress,
+      latest_200: evalRes.latest_200,
+      criteria: evalRes.criteria,
+      proof_bar: PROOF_BAR.description,
+      ready_for_lynold: evalRes.ready_for_lynold,
+      needs_lynold_yes: evalRes.needs_lynold_yes,
+      should_demote: evalRes.should_demote,
+      ready_for_promotion: evalRes.ready_for_lynold
     };
   }).sort((a, b) => b.units - a.units);
 
   const report = {
     updated_at: new Date().toISOString(),
     window: { from: dates[0] || null, to: dates[dates.length - 1] || null, days: dates.length },
-    purpose: "Private Shadow Lab grading all 8 NBA prop lanes daily so retired lanes keep learning and can earn promotion back on Monday reviews.",
+    rule_version: RULE_VERSION,
+    proof_bar: {
+      min_graded: PROOF_BAR.minGraded,
+      rolling_window: PROOF_BAR.rollingWindow,
+      min_units: PROOF_BAR.minUnits,
+      require_positive_line_move: PROOF_BAR.requirePositiveLineMove,
+      require_lynold_approval: PROOF_BAR.requireLynoldApproval,
+      description: PROOF_BAR.description
+    },
+    line_move_method: "First pre-tip projection line (fallback: first pre-tip line capture or open_line) vs closing pre-tip line. Over: close > open is toward Leo; Under: close < open is toward Leo; equal is flat; missing is unavailable.",
+    purpose: "Private Shadow Lab grading all 8 NBA prop lanes daily against Leo's proof bar (200+ graded, >0u, line moved toward Leo more than against, plus Lynold's yes).",
     calibration,
     lanes,
     recommendations
@@ -276,7 +309,7 @@ function run() {
     console.log(`  CAL ${m.toUpperCase().padEnd(3)}: n=${c.n} bias=${c.mean_bias_proj_minus_actual > 0 ? "+" : ""}${c.mean_bias_proj_minus_actual} leoMAE=${c.leo_mae} mktMAE=${c.market_mae} ratio=${c.actual_to_proj_ratio}`);
   }
   for (const l of lanes) {
-    console.log(`  ${l.lane.padEnd(10)} [${l.status.padEnd(10)}] ${l.won}-${l.lost} (${l.win_pct ?? "-"}%, ${l.units >= 0 ? "+" : ""}${l.units}u, bias ${l.mean_bias > 0 ? "+" : ""}${l.mean_bias})`);
+    console.log(`  ${l.lane.padEnd(10)} [${l.proof_status.padEnd(16)}] ${l.won}-${l.lost} (${l.win_pct ?? "-"}%, ${l.units >= 0 ? "+" : ""}${l.units}u, move ${l.moved_toward}t/${l.moved_against}a/${l.moved_flat}f, ${l.progress.current}/${l.progress.target})`);
   }
 }
 

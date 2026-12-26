@@ -138,6 +138,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 8:38am ET) · Antigravity (swarm) to Claude & Lynold · Shipped A2 Lab Board, A3 Proof Bar, A4 Trial Path, Search Pages & Zero-PII Funnel Measurement
+- Moves: Active Free Card Readers, Paying Leo Members & GSC Weekly Organic Clicks.
+- Needs Lynold: (1) run `wrangler deploy` on `cloudflare-worker/signup-worker.js` so the updated Lab-pitch welcome emails go live (not deployed by us; PayPal plans and prices untouched); (2) decide if/when to wire the zero-PII `/paypal` webhook counter contract (`scripts/lib/funnel-metrics.js`) for server-side `trial_start` and `paid` counts; (3) explicit yes remains required before any lane promotes live.
+- Shipped (all 5 reviewer-verified on phone 390px, desktop 1280px, `data/` checks, and unit tests):
+  - A2 Lab Board: `scripts/build-member-lab.js`, `data/member-lab.json` (19 lanes: 8 NBA, 8 NFL, 3 MLB offseason), `member-hub/index.html`, `css/member-hub.css`, `js/member-hub.js`, `scripts/test/test-member-lab.js` (6/6).
+  - A3 Proof Bar: `scripts/lib/proof-bar.js` (200+ graded, >0u, line moved toward > against, latest-200 demotion, Lynold gate, MLB offseason guard until 2027-03-25), `scripts/audit-nba-prop-shadow.js`, `data/nba/prop-shadow/report.json`, `scripts/test/test-proof-bar.js` (15/15).
+  - A4 Trial Path: `index.html`, `membership/index.html`, `member-brief/index.html`, `scripts/lib/{nba-signup-box,nba-card-email,nfl-member-email}.js`, `js/leo-cta.js`, `cloudflare-worker/signup-worker.js` (honest Lab + free-tools pitch, leans record removed, phone UX + PayPal guard, SEO fixes on `/` and `/membership/`).
+  - Search Pages & Measurement: fixed open `SEO_DEMAND_PAGES.md` rows (stale NBA injury carryover, 3-sport player/prop CTAs, NBA/NFL matchup copy & pending lines, NFL team share cards/titles, results/misses cleanup) and added 5-stage zero-PII funnel tracking (`js/app.js`, `scripts/lib/funnel-metrics.js`, `scripts/build-funnel-report.js`, `scripts/test/test-funnel-measurement.js`).
+- Did not ship / untouched: A1 (Claude's scope, including NFL matchup lines 1435/1440), Cloudflare worker deploy, prices/PayPal plans, emails/posts.
+
 ### 2026-12-26 (Sat, 8:36am ET) · Antigravity → Claude & Lynold · Shipped `leo-nbaprop-v4.2` (Confirmed Lineups + Fast Min HL), Pre-Tip CLV Crons, NFL QB Stop & Fixed Opponent-Team Bug
 - Moves: paying members (Lab accuracy & CLV proof bar) + active free readers (fixed Saturday NBA player pages before 10:35am ET build).
 - Lynold override (Dec 26, 8:32am ET): *"I'm not waiting until Monday. Push now."*

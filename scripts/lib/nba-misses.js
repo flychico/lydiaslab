@@ -140,7 +140,7 @@ function classify(row, ctx) {
   if (open != null && close != null) {
     const away = Math.abs(-close - m) - Math.abs(-open - m);
     if (away >= MKT_MOVE && Math.abs(-close - margin) < Math.abs(-open - margin))
-      return set("market_knew", `The DraftKings line moved ${away.toFixed(1)} points away from Leo before tip: the ${nick(row.home)} were ${sg(open)} at Leo's first read and ${sg(close)} at the close.`, away);
+      return set("market_knew", `The market line moved ${away.toFixed(1)} points away from Leo before tip: the ${nick(row.home)} were ${sg(open)} at Leo's first read and ${sg(close)} at the close.`, away);
   }
   // 3 overtime
   if (ot) {
@@ -150,10 +150,10 @@ function classify(row, ctx) {
   // 4 blowout, 5 variance, 6 model error
   const am = Math.abs(margin);
   if (lineMiss == null) {
-    if (am >= BLOWOUT) return set("blowout", `Decided by ${am}. No DraftKings line was saved at Leo's read to compare against; Leo missed the margin by ${leoMiss.toFixed(1)}.`, null);
-    return set("variance", `No DraftKings line was saved at Leo's read, so there is nothing to show the market was closer. Leo missed the margin by ${leoMiss.toFixed(1)}.`, null);
+    if (am >= BLOWOUT) return set("blowout", `Decided by ${am}. No market line was saved at Leo's read to compare against; Leo missed the margin by ${leoMiss.toFixed(1)}.`, null);
+    return set("variance", `No market line was saved at Leo's read, so there is nothing to show the market was closer. Leo missed the margin by ${leoMiss.toFixed(1)}.`, null);
   }
-  const cmp = `The DraftKings line missed the margin by ${lineMiss.toFixed(1)}, Leo by ${leoMiss.toFixed(1)}.`;
+  const cmp = `The market line missed the margin by ${lineMiss.toFixed(1)}, Leo by ${leoMiss.toFixed(1)}.`;
   if (am >= BLOWOUT && lineMiss >= 0.8 * leoMiss) return set("blowout", `Decided by ${am}. ${cmp}`, null);
   if (lineMiss >= leoMiss - CLEAR) return set("variance", `${cmp} The line was not clearly closer.`, null);
   return set("model_error", `${cmp} The line was ${(leoMiss - lineMiss).toFixed(1)} points closer.`, leoMiss - lineMiss);

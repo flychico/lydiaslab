@@ -132,9 +132,11 @@ async function injuries() {
     });
   }
   const officialDoc = process.env.NBA_FIXTURES ? null : await OFF_INJ.fetchOfficialNbaInjuries(DATE);
-  const list = officialDoc ? OFF_INJ.reconcileInjuries(espnList, officialDoc) : espnList.map(r => {
+  const list = officialDoc ? OFF_INJ.reconcileInjuries(espnList, officialDoc, { targetDate: DATE }) : espnList.map(r => {
     const ref = OFF_INJ.refineFromEspnComment(r.status, r.short_comment);
-    return ref.official_status === "available" ? null : { ...r, status: ref.status, official_status: ref.official_status };
+    const repDate = OFF_INJ.etDateOf(r.updated);
+    const isStale = !!(repDate && repDate < DATE);
+    return ref.official_status === "available" ? null : { ...r, status: ref.status, official_status: ref.official_status, report_date: repDate, ...(isStale ? { stale: true } : {}), source: "espn_fallback" };
   }).filter(Boolean);
   // Roster moves (data/nba/roster-moves.json): a traded player is OUT for his old team, never "questionable"
   // (Lynold, 2026-12-19, Aaron Gordon). Overrides whatever ESPN still lists under the old team.
@@ -157,7 +159,13 @@ async function injuries() {
     byName.set(OFF_INJ.normName(row.name) + "|" + row.team, row);
   }
   if (officialDoc) console.log(`NBA ${DATE}: reconciled injuries with official NBA report (${officialDoc.report_time_et} ET, ${officialDoc.submittedTeams.size} teams submitted, ${list.length} active entries)`);
-  return { byId, byName, list, timestamp: j.timestamp || new Date().toISOString(), official_report_et: officialDoc ? officialDoc.report_time_et : null };
+  return {
+    byId, byName, list,
+    timestamp: j.timestamp || new Date().toISOString(),
+    official_report_et: officialDoc ? officialDoc.report_time_et : null,
+    submitted_teams: officialDoc ? [...officialDoc.submittedTeams].sort() : [],
+    not_submitted_teams: officialDoc ? [...officialDoc.notSubmittedTeams].sort() : []
+  };
 }
 
 function readHistory() {
@@ -560,12 +568,12 @@ function readHistory() {
       fs.writeFileSync(ef, JSON.stringify(prevE, null, 1) + "\n");
     } catch (e) { console.log(`NBA ${DATE}: early read log skipped (${e.message})`); }
     if (DATE === today()) {
-      fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ date: DATE, as_of: inj.timestamp, official_report_et: inj.official_report_et || null, players: inj.list }, null, 1) + "\n");
+      fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ date: DATE, as_of: inj.timestamp, official_report_et: inj.official_report_et || null, submitted_teams: inj.submitted_teams || [], not_submitted_teams: inj.not_submitted_teams || [], players: inj.list }, null, 1) + "\n");
     }
     console.log(`NBA ${DATE}: early read written (${out.length} games, not graded)`); return;
   }
   if (DATE === today()) fs.writeFileSync(path.join(DIR, "picks-today.json"), JSON.stringify(doc, null, 1) + "\n");
-  fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ date: DATE, as_of: inj.timestamp, official_report_et: inj.official_report_et || null, players: inj.list }, null, 1) + "\n");
+  fs.writeFileSync(path.join(DIR, "injuries-today.json"), JSON.stringify({ date: DATE, as_of: inj.timestamp, official_report_et: inj.official_report_et || null, submitted_teams: inj.submitted_teams || [], not_submitted_teams: inj.not_submitted_teams || [], players: inj.list }, null, 1) + "\n");
   if (hist.length) {
     const exists = fs.existsSync(HISTORY);
     if (exists) upgradeHistory();

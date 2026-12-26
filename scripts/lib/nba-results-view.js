@@ -68,7 +68,7 @@ function make(nick) {
       '<div class="gm-top"><div class="gm-teams">' + teamLine(g.away, g.as, g.as > g.hs) + teamLine(g.home, g.hs, g.hs > g.as) + '</div><div class="gm-calls">' + callHtml + '</div></div>' +
       '<div class="gm-notes">' +
         '<p>' + leoRead(g) + ' <span class="' + (g.leo_right ? "ok" : "no") + '">' + (g.leo_right ? "&#10004; Right" : "&#10008; Wrong") + '</span> <span class="dim">&middot; ' + dkRead(g) + '</span></p>' +
-        (g.miss ? '<p><span class="reason r-' + esc(g.miss.reason) + '">' + esc(g.miss.label) + '</span>' + esc(g.miss.evidence) + '</p>' : '') +
+        (g.miss ? '<p><span class="reason r-' + esc(g.miss.reason) + '">' + esc(g.miss.label) + '</span>' + esc(String(g.miss.evidence || "").replace(/\bDraftKings\b/gi, "market")) + '</p>' : '') +
       '</div>' +
       '<div class="gm-foot">' + tags.join("") + '<a href="' + esc(g.url) + '">Game analysis &rarr;</a></div></article>';
   }
@@ -117,7 +117,8 @@ function make(nick) {
     const L = doc.learning, T = L.tally;
     const rows = L.order.map(r => '<tr><td><span class="reason r-' + r + '">' + esc(L.labels[r]) + '</span><span class="small dim">' + esc(REASON_HELP[r] || "") + '</span></td><td class="n">' + (T.this_week[r] || 0) + '</td><td class="n">' + (T.last_week[r] || 0) + '</td><td class="n">' + (T.season[r] || 0) + '</td></tr>').join("");
     const st = { testing: "Testing", measuring: "Measuring", next: "Next test", proposed: "Proposed", adopted: "Adopted", rejected: "Rejected" };
-    const tests = (L.tests || []).map(t => '<li><span class="t-status t-' + esc(t.status) + '">' + esc(st[t.status] || t.status) + '</span> <b>' + esc(t.title) + '</b>' + (t.result ? " &mdash; " + esc(t.result) : "") + '</li>').join("");
+    const cleanBk = s => String(s || "").replace(/\bDraftKings\b/gi, "market");
+    const tests = (L.tests || []).map(t => '<li><span class="t-status t-' + esc(t.status) + '">' + esc(st[t.status] || t.status) + '</span> <b>' + esc(cleanBk(t.title)) + '</b>' + (t.result ? ": " + esc(cleanBk(t.result)) : "") + '</li>').join("");
     return '<details class="an-drawer"><summary>Why Leo Misses &amp; Active Model Tests</summary><div class="an-drawer-body">' +
       '<p class="small dim" style="margin:0 0 8px">Every miss receives one data-backed reason from the box score, injury report, and closing market line. ' + esc(L.trend) + '</p>' +
       '<div class="tbl-wrap"><table><thead><tr><th>Miss Reason</th><th class="n">This Wk</th><th class="n">Last Wk</th><th class="n">Season</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +

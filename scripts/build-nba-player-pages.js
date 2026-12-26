@@ -190,14 +190,39 @@ function normPlayerKey(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "").replace(/(jr|sr|ii|iii|iv|v)$/, "");
 }
 
+function etDateOf(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  if (/^\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2}\s*[AP]M\s*ET$/i.test(s)) return s.slice(0, 10);
+  const ms = Date.parse(s);
+  if (Number.isFinite(ms)) {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+  }
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : "";
+}
+
 function loadInjuriesAndMoves() {
   const injDoc = readJson(path.join(DATA_DIR, "injuries-today.json"), { date: "", official_report_et: "", players: [] });
   const movesDoc = readJson(path.join(DATA_DIR, "roster-moves.json"), { moves: [] });
+  const submittedTeams = new Set(Array.isArray(injDoc.submitted_teams) ? injDoc.submitted_teams : []);
+  if (!submittedTeams.size) {
+    for (const r of (injDoc.players || [])) {
+      if (String(r.source || "").toLowerCase() === "official_nba" && r.team) submittedTeams.add(r.team);
+    }
+  }
   const injByName = new Map();
   for (const r of (injDoc.players || [])) {
     if (r.traded || /\btraded to\b/i.test(String(r.detail || ""))) continue;
+    const isOfficial = String(r.source || "").toLowerCase() === "official_nba";
+    if (!isOfficial && r.team && submittedTeams.has(r.team)) continue;
     const k = normPlayerKey(r.name || r.player);
-    if (k) injByName.set(k, r);
+    if (!k) continue;
+    const prev = injByName.get(k);
+    if (!prev || (isOfficial && String(prev.source || "").toLowerCase() !== "official_nba")) {
+      injByName.set(k, r);
+    }
   }
   const moveByName = new Map();
   const moveSlugs = new Set();
@@ -207,13 +232,51 @@ function loadInjuriesAndMoves() {
     const sl = slugifyPlayer(mv.name);
     if (sl) moveSlugs.add(sl);
   }
-  return { injDoc, injByName, moveByName, moveSlugs };
+  return { injDoc, injByName, submittedTeams, moveByName, moveSlugs };
 }
 
-function statusTonightMeta(player, injRow, injDoc, move) {
+function resolveFreshInjuryRow(player, injRow, injDoc, submittedTeams) {
+  if (!injRow) return null;
+  const isOfficial = String(injRow.source || "").toLowerCase() === "official_nba";
+  if (isOfficial) return injRow;
+  if (submittedTeams && submittedTeams.has(player.team)) return null;
+  const updDate = injRow.report_date || etDateOf(injRow.updated);
+  if (updDate && Array.isArray(player.log) && player.log.length) {
+    let lastPlayed = "";
+    for (const row of player.log) {
+      if (row && row[0] && row[2] != null && Number(row[2]) > 0 && String(row[0]) > lastPlayed) {
+        lastPlayed = String(row[0]);
+      }
+    }
+    if (lastPlayed && lastPlayed > updDate) return null;
+  }
+  return injRow;
+}
+
+function statusTonightMeta(player, injRow, injDoc, move, opts = {}) {
+  const todayDate = opts.todayDate || (injDoc && injDoc.date) || "";
+  const isPlayingToday = opts.isPlayingToday !== undefined ? !!opts.isPlayingToday : true;
+  const teamSubmitted = !!opts.teamSubmitted;
+  const hasSubmittedList = !!opts.hasSubmittedList;
   const repTime = injDoc && injDoc.official_report_et ? `${injDoc.date ? niceDate(injDoc.date) + " " : ""}${injDoc.official_report_et} ET` : (injDoc && injDoc.date ? niceDate(injDoc.date) : "latest report");
   const tradeNote = move ? ` Recently traded to the ${move.to_name || move.to} (${niceDate(move.effective)}).` : "";
   if (!injRow) {
+    if (!isPlayingToday) {
+      return {
+        code: "available",
+        pill: "Active · Not on injury report",
+        cls: "good",
+        line: `Status: Active (no game scheduled tonight; not listed on the latest NBA injury report).${tradeNote}`
+      };
+    }
+    if (hasSubmittedList && !teamSubmitted && injDoc && injDoc.date === todayDate) {
+      return {
+        code: "available",
+        pill: "Expected active · Report pending",
+        cls: "good",
+        line: `Status tonight: Expected available (no injury listed; team has not yet submitted its ${niceDate(todayDate)} official NBA injury report).${tradeNote}`
+      };
+    }
     return {
       code: "available",
       pill: "Active · Not on injury report",
@@ -225,56 +288,59 @@ function statusTonightMeta(player, injRow, injDoc, move) {
   const low = raw.toLowerCase();
   const detail = injRow.detail ? ` (${injRow.detail})` : "";
   const isOfficial = String(injRow.source || "").toLowerCase() === "official_nba";
-  const updRaw = String(injRow.updated || "").trim();
-  const updDate = /^\d{4}-\d{2}-\d{2}/.test(updRaw) ? updRaw.slice(0, 10) : "";
-  const isPriorDay = !!(updDate && injDoc && injDoc.date && updDate < injDoc.date);
+  const updDate = injRow.report_date || etDateOf(injRow.updated);
+  const refDate = todayDate || (injDoc && injDoc.date) || "";
+  const isPriorDay = !!(updDate && refDate && updDate < refDate);
   const srcPhrase = isOfficial
-    ? `per the ${repTime} NBA injury report`
+    ? (isPriorDay
+      ? `per the prior ${repTime} NBA injury report (awaiting today's update)`
+      : `per the ${repTime} NBA injury report`)
     : isPriorDay
-    ? `from a prior ${niceDate(updDate)} listing (not yet updated on the ${repTime} NBA injury report)`
+    ? `from a prior ${niceDate(updDate)} injury listing (not confirmed on today's official NBA injury report)`
     : `per a ${updDate ? niceDate(updDate) : "recent"} injury update (awaiting team submission on the official NBA report)`;
+  const stPrefix = isPlayingToday ? "Status tonight" : "Status";
   if (/^out\b/.test(low)) {
     return {
       code: "out",
-      stale: isPriorDay,
-      pill: isPriorDay ? `Out (prior report)${detail}` : `Out${detail}`,
+      stale: isPriorDay && !isOfficial,
+      pill: isPriorDay && !isOfficial ? `Out (prior ${niceDate(updDate)} listing)${detail}` : `Out${detail}`,
       cls: "bad",
-      line: `Status tonight: OUT${detail} ${srcPhrase}.${tradeNote}`
+      line: `${stPrefix}: OUT${detail} ${srcPhrase}.${tradeNote}`
     };
   }
   if (/doubtful/.test(low)) {
     return {
       code: "doubtful",
-      stale: isPriorDay,
+      stale: isPriorDay && !isOfficial,
       pill: `Doubtful${detail}`,
       cls: "bad",
-      line: `Status tonight: Doubtful${detail} ${srcPhrase}. Final status confirms before tipoff.${tradeNote}`
+      line: `${stPrefix}: Doubtful${detail} ${srcPhrase}. Final status confirms before tipoff.${tradeNote}`
     };
   }
   if (/questionable|day-to-day/.test(low)) {
     return {
       code: "questionable",
-      stale: isPriorDay,
+      stale: isPriorDay && !isOfficial,
       pill: `Questionable${detail}`,
       cls: "warn",
-      line: `Status tonight: Questionable${detail} ${srcPhrase}. Final status confirms before tipoff.${tradeNote}`
+      line: `${stPrefix}: Questionable${detail} ${srcPhrase}. Final status confirms before tipoff.${tradeNote}`
     };
   }
   if (/probable/.test(low)) {
     return {
       code: "probable",
-      stale: isPriorDay,
+      stale: isPriorDay && !isOfficial,
       pill: `Probable${detail}`,
       cls: "good",
-      line: `Status tonight: Probable${detail} ${srcPhrase}.${tradeNote}`
+      line: `${stPrefix}: Probable${detail} ${srcPhrase}.${tradeNote}`
     };
   }
   return {
     code: "active",
-    stale: isPriorDay,
+    stale: isPriorDay && !isOfficial,
     pill: `${raw || "Active"}${detail}`,
     cls: "good",
-    line: `Status tonight: ${raw || "Active"}${detail} ${srcPhrase}.${tradeNote}`
+    line: `${stPrefix}: ${raw || "Active"}${detail} ${srcPhrase}.${tradeNote}`
   };
 }
 
@@ -804,8 +870,8 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
   <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free NBA Card">
     <div>
       <div class="ts-k">Free Daily NBA Card &middot; Before Tipoff</div>
-      <div class="ts-h">Get tonight&rsquo;s NBA leans by email</div>
-      <p class="ts-p">Frozen before tip, graded in public with every miss kept. Zero spam.</p>
+      <div class="ts-h">Get tonight&rsquo;s free NBA card by email</div>
+      <p class="ts-p">Projections, injury updates, and official calls before tip, graded in public. Or <a href="/membership/#join" style="color:#E4C878;font-weight:700;text-decoration:underline">start a 7-day free trial</a> for the Member Lab.</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. Tonight&#39;s NBA card arrives before tip." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
@@ -903,7 +969,7 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free 10 AM ET Delivery</div>
       <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Tonight&#39;s NBA Prop Cheat Sheet Free</div>
-      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Leo’s points, rebounds and assists leans, delivered before tip.</p>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Points, rebounds, assists, and PRA projections delivered before tip. <a href="/membership/#join" style="color:#E4C878;font-weight:700;text-decoration:underline">Start a 7-day free trial</a> ($0 for 7 days, then $10/wk).</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&#39;re on the list. Tonight&#39;s NBA Prop Cheat Sheet arrives before tip." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
@@ -948,7 +1014,7 @@ function main() {
     callsByPlayerId.get(k).push(c);
   }
 
-  const { injDoc, injByName, moveByName, moveSlugs } = loadInjuriesAndMoves();
+  const { injDoc, injByName, submittedTeams, moveByName, moveSlugs } = loadInjuriesAndMoves();
   const adjustedPlayers = pl.players.map(p => {
     const mv = moveByName.get(normPlayerKey(p.name));
     if (mv && mv.to && todayDate >= mv.effective && p.team === mv.from) {
@@ -987,9 +1053,15 @@ function main() {
     const todayGame = propEntry ? (gamesById.get(String(propEntry.game_id)) || null) : null;
     const officialCalls = callsByPlayerId.get(String(player.id)) || [];
     const pKey = normPlayerKey(player.name);
-    const injRow = injByName.get(pKey) || null;
+    const rawInjRow = injByName.get(pKey) || null;
+    const injRow = resolveFreshInjuryRow(player, rawInjRow, injDoc, submittedTeams);
     const move = moveByName.get(pKey) || null;
-    const statusTonight = statusTonightMeta(player, injRow, injDoc, move);
+    const statusTonight = statusTonightMeta(player, injRow, injDoc, move, {
+      todayDate,
+      isPlayingToday: !!propEntry || todayTeams.has(player.team),
+      teamSubmitted: submittedTeams.has(player.team),
+      hasSubmittedList: submittedTeams.size > 0
+    });
 
     const teammates = (byTeam.get(player.team) || []).filter(t => t.id !== player.id).slice(0, 3);
     const teammateIds = new Set([player.id, ...teammates.map(t => t.id)]);
@@ -1046,4 +1118,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { slugifyPlayer, selectStars, main };
+module.exports = { slugifyPlayer, selectStars, etDateOf, resolveFreshInjuryRow, statusTonightMeta, main };

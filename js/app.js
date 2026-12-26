@@ -442,7 +442,9 @@ const LEO_SRC_ALIAS = {
 };
 function sanitizeSourceTag(raw, allowDot) {
   const s = String(raw || "").trim();
-  if (!s || /@|%40|mailto:|https?:|www\./i.test(s)) return "";
+  if (!s || /@|%40|mailto:|tel:|https?:|www\./i.test(s)) return "";
+  if (/\b\d{1,3}(?:\.\d{1,3}){3}\b/.test(s)) return "";
+  if (/^i-[a-z0-9]{8,}$/i.test(s)) return "";
   if (s.replace(/\D/g, "").length >= 10) return "";
   const low = s.toLowerCase();
   if (LEO_SRC_ALIAS[low]) return LEO_SRC_ALIAS[low];
@@ -450,7 +452,7 @@ function sanitizeSourceTag(raw, allowDot) {
     .replace(/[\s/]+/g, "-")
     .replace(allowDot ? /[^a-z0-9:._-]/g : /[^a-z0-9:_-]/g, "")
     .replace(/^[-_.:]+|[-_.:]+$/g, "");
-  if (!clean) return "";
+  if (!clean || /^i-[a-z0-9]{8,}$/i.test(clean)) return "";
   return (LEO_SRC_ALIAS[clean] || clean).slice(0, 24);
 }
 function sourceFromReferrer(ref) {
@@ -631,17 +633,24 @@ function wireAllSignupForms(root) {
         try { localStorage.setItem("leo_signed_up", String(Date.now())); } catch (_) {}   // the sign-up pop up never shows again
         // GA4 key events (Lynold, Nov 27 & Dec 16): list, page, slot, form_id, and channel source. No email or name is sent.
         try {
+          const cleanSrc = (attrSnap && sanitizeSourceTag(attrSnap.src, true)) || "direct";
+          const cleanPath = (typeof window !== "undefined" && window.LeoFunnel && window.LeoFunnel.sanitizePath)
+            ? window.LeoFunnel.sanitizePath(location.pathname)
+            : String(location.pathname || "/").split(/[?#]/)[0].slice(0, 80);
           if (typeof gtag === "function") {
             const evParams = {
               method: list,
-              page_path: location.pathname,
-              signup_page: location.pathname,
+              page_path: cleanPath,
+              signup_page: cleanPath,
               form_id: form.id || signupSlot,
               signup_form: signupSlot,
-              signup_source: (attrSnap && attrSnap.src) || "direct"
+              signup_source: cleanSrc
             };
             gtag("event", "sign_up", evParams);
             gtag("event", "generate_lead", evParams);
+          }
+          if (list !== "member-email" && typeof window !== "undefined" && window.LeoFunnel && window.LeoFunnel.trackFreeSignup) {
+            window.LeoFunnel.trackFreeSignup(signupSlot, list);
           }
         } catch (_) {}
         const done = form.closest(".leo-pop");
@@ -1211,3 +1220,303 @@ wireAllSignupForms();
     hydrateProof(document);
   } catch (e) {}
 })();
+
+// ---------- Zero-PII 5-Stage Funnel Measurement (visit -> free_signup -> trial_click -> trial_start -> paid) ----------
+// Counts every funnel stage by sanitized source tag (?src=, ?utm_source=, ?ref=, or referrer host)
+// with zero personal details (no emails, names, phone numbers, PayPal subscription IDs, or IPs).
+(function initFunnelMeasurement() {
+  if (typeof window === "undefined") return;
+  try {
+    const STAGES = ["visit", "free_signup", "trial_click", "trial_start", "paid"];
+    const KEY_VISIT = "leo_funnel_visit_v1";
+    const KEY_LAST_PLAN = "leo_funnel_last_plan_v1";
+    const KEY_TRIAL_START = "leo_funnel_trial_start_v1";
+    const KEY_PAID = "leo_funnel_paid_v1";
+    const PII_KEY_RE = /(email|mail|name|phone|tel|sub_?id|subscription_?id|subscriber_?id|payer|user_?id|client_?id|ip_?addr|^ip$|address|token|secret)/i;
+    const PII_VAL_RE = /(@|%40|mailto:|tel:|https?:\/\/|www\.|\b\d{1,3}(?:\.\d{1,3}){3}\b|\bi-[a-z0-9]{8,}\b)/i;
+    const PLAN_WEEKLY_ID = "p-9v0708598b332941fnmlrrzy";
+    const PLAN_MONTHLY_ID = "p-80k39906hm965882knma4owa";
+    const lastClickAt = {};
+
+    function readSession(key) {
+      try { return sessionStorage.getItem(key) || ""; } catch (_) { return ""; }
+    }
+    function writeSession(key, val) {
+      try { sessionStorage.setItem(key, String(val)); } catch (_) {}
+    }
+
+    function sanitizePath(raw) {
+      const base = String(raw || "/").split(/[?#]/)[0].trim();
+      if (!base || PII_VAL_RE.test(base) || base.replace(/\D/g, "").length >= 10) return "/";
+      const clean = base.replace(/[^a-zA-Z0-9/._-]/g, "");
+      if (!clean) return "/";
+      return (clean.charAt(0) === "/" ? clean : "/" + clean).slice(0, 80);
+    }
+
+    function sanitizePlanType(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s) return "unknown";
+      if (s === "weekly_trial" || s === "trial" || s === "weekly" || s === PLAN_WEEKLY_ID || /week|trial/.test(s)) {
+        return s === "weekly" ? "weekly" : "weekly_trial";
+      }
+      if (s === "monthly" || s === PLAN_MONTHLY_ID || /month/.test(s)) return "monthly";
+      return "unknown";
+    }
+
+    function sanitizeSlot(raw) {
+      const s = String(raw || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+      return s || "page";
+    }
+
+    function sanitizeSport(raw) {
+      const s = String(raw || "").trim().toUpperCase();
+      if (s === "NFL" || s === "NBA" || s === "MLB") return s;
+      const fromUrl = typeof Sport !== "undefined" && Sport.fromPath ? Sport.fromPath() : null;
+      return fromUrl || "ALL";
+    }
+
+    function currentSource() {
+      const attr = typeof captureSignupSource === "function" ? captureSignupSource() : null;
+      const clean = sanitizeSourceTag(attr && attr.src, true);
+      return clean || "direct";
+    }
+
+    function stripPiiParams(params) {
+      const out = {};
+      if (!params || typeof params !== "object") return out;
+      const keys = Object.keys(params);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (!k || PII_KEY_RE.test(k)) continue;
+        const v = params[k];
+        if (v == null) continue;
+        if (typeof v === "number" || typeof v === "boolean") {
+          out[k] = v;
+          continue;
+        }
+        const s = String(v).trim();
+        if (!s || PII_VAL_RE.test(s) || s.replace(/\D/g, "").length >= 10) continue;
+        out[k] = s.slice(0, 80);
+      }
+      return out;
+    }
+
+    function emit(eventName, rawParams) {
+      const params = stripPiiParams(rawParams);
+      try {
+        if (typeof gtag === "function") gtag("event", eventName, params);
+      } catch (_) {}
+      try {
+        if (typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
+          window.dispatchEvent(new CustomEvent("leo:funnel", { detail: { event: eventName, params: params } }));
+        }
+      } catch (_) {}
+      return { event: eventName, params: params };
+    }
+
+    function trackVisit(opts) {
+      const o = opts || {};
+      if (!o.force && typeof navigator !== "undefined" && navigator.webdriver) return null;
+      const src = o.source ? (sanitizeSourceTag(o.source, true) || "direct") : currentSource();
+      const explicitUrlSrc = typeof detectAttributionFromUrl === "function" ? detectAttributionFromUrl() : "";
+      const prev = readSession(KEY_VISIT);
+      if (!o.force && prev && (!explicitUrlSrc || prev === src)) return null;
+      writeSession(KEY_VISIT, src);
+      return emit("funnel_visit", {
+        funnel_stage: "visit",
+        source: src,
+        landing_path: sanitizePath(o.landingPath || (typeof location !== "undefined" ? location.pathname : "/")),
+        sport: sanitizeSport(o.sport)
+      });
+    }
+
+    function trackFreeSignup(slot, list, opts) {
+      const o = opts || {};
+      const cleanList = String(list || "free-preview").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24) || "free-preview";
+      if (cleanList === "member-email" && !o.force) return null;
+      return emit("funnel_free_signup", {
+        funnel_stage: "free_signup",
+        source: o.source ? (sanitizeSourceTag(o.source, true) || "direct") : currentSource(),
+        page_path: sanitizePath(o.pagePath || (typeof location !== "undefined" ? location.pathname : "/")),
+        slot: sanitizeSlot(slot),
+        list: cleanList
+      });
+    }
+
+    function trackTrialClick(planType, slot, opts) {
+      const o = opts || {};
+      const plan = sanitizePlanType(planType);
+      const cleanSlot = sanitizeSlot(slot || "cta");
+      const now = Date.now();
+      const dedupeKey = plan + "|" + cleanSlot;
+      if (!o.force && lastClickAt[dedupeKey] && (now - lastClickAt[dedupeKey]) < 1500) return null;
+      lastClickAt[dedupeKey] = now;
+      if (plan !== "unknown") writeSession(KEY_LAST_PLAN, plan);
+      return emit("funnel_trial_click", {
+        funnel_stage: "trial_click",
+        source: o.source ? (sanitizeSourceTag(o.source, true) || "direct") : currentSource(),
+        plan_type: plan,
+        page_path: sanitizePath(o.pagePath || (typeof location !== "undefined" ? location.pathname : "/")),
+        slot: cleanSlot
+      });
+    }
+
+    function trackTrialStart(planType, opts) {
+      const o = opts || {};
+      if (!o.force && readSession(KEY_TRIAL_START)) return null;
+      const plan = sanitizePlanType(planType || readSession(KEY_LAST_PLAN) || "weekly_trial");
+      writeSession(KEY_TRIAL_START, plan);
+      return emit("funnel_trial_start", {
+        funnel_stage: "trial_start",
+        source: o.source ? (sanitizeSourceTag(o.source, true) || "direct") : currentSource(),
+        plan_type: plan === "unknown" ? "weekly_trial" : plan,
+        page_path: sanitizePath(o.pagePath || (typeof location !== "undefined" ? location.pathname : "/"))
+      });
+    }
+
+    function trackPaid(planType, opts) {
+      const o = opts || {};
+      if (!o.force && readSession(KEY_PAID)) return null;
+      const plan = sanitizePlanType(planType || readSession(KEY_LAST_PLAN) || "monthly");
+      writeSession(KEY_PAID, plan);
+      return emit("funnel_paid", {
+        funnel_stage: "paid",
+        source: o.source ? (sanitizeSourceTag(o.source, true) || "direct") : currentSource(),
+        plan_type: plan === "unknown" ? "monthly" : plan,
+        page_path: sanitizePath(o.pagePath || (typeof location !== "undefined" ? location.pathname : "/"))
+      });
+    }
+
+    function inferClickSlot(el) {
+      if (!el || !el.closest) return "cta";
+      const explicit = el.getAttribute && el.getAttribute("data-leo-slot");
+      if (explicit) return sanitizeSlot(explicit);
+      if (el.closest("#paypal-weekly")) return "paypal-weekly";
+      if (el.closest("#paypal-monthly")) return "paypal-monthly";
+      if (el.closest("#nav, nav")) return "nav";
+      if (el.closest(".leo-post-signup")) return "post-signup";
+      if (el.closest(".leo-pop")) return "popup";
+      if (el.closest(".leo-bar")) return "bar";
+      if (el.closest(".mem-hero, .hero")) return "hero";
+      if (el.closest("#footer, footer")) return "footer";
+      return "cta";
+    }
+
+    function isMembershipCtaHref(href) {
+      if (!href) return false;
+      const raw = String(href).trim();
+      const curPath = sanitizePath(typeof location !== "undefined" ? location.pathname : "/").toLowerCase();
+      if (curPath === "/membership/" && raw === "#join") return true;
+      let u;
+      try { u = new URL(raw, typeof location !== "undefined" ? location.origin : "https://ndhorizon.com"); } catch (_) { return false; }
+      const p = String(u.pathname || "").toLowerCase();
+      if (p !== "/membership/" && p !== "/membership") return false;
+      if (u.hash === "#samples" || u.hash === "#free") return false;
+      return true;
+    }
+
+    function handleDelegatedClick(e) {
+      const target = e && e.target;
+      if (!target || !target.closest) return;
+
+      const paypalWrap = target.closest("#paypal-weekly, #paypal-monthly, [data-paypal-plan]");
+      if (paypalWrap) {
+        const plan = paypalWrap.id === "paypal-monthly"
+          ? "monthly"
+          : (paypalWrap.getAttribute("data-paypal-plan") || "weekly_trial");
+        trackTrialClick(plan, paypalWrap.id || "paypal");
+        return;
+      }
+
+      const explicitCta = target.closest("[data-leo-trial-cta]");
+      if (explicitCta) {
+        const plan = explicitCta.getAttribute("data-plan-type") || explicitCta.getAttribute("data-leo-trial-cta") || "weekly_trial";
+        trackTrialClick(plan, inferClickSlot(explicitCta));
+        return;
+      }
+
+      const link = target.closest("a[href]");
+      if (link && isMembershipCtaHref(link.getAttribute("href"))) {
+        const plan = link.getAttribute("data-plan-type") || "weekly_trial";
+        trackTrialClick(plan, inferClickSlot(link));
+      }
+    }
+
+    function handlePaypalIframeBlur() {
+      try {
+        const ae = document.activeElement;
+        if (!ae || String(ae.tagName || "").toUpperCase() !== "IFRAME") return;
+        const wrap = ae.closest && ae.closest("#paypal-weekly, #paypal-monthly");
+        if (!wrap) return;
+        const plan = wrap.id === "paypal-monthly" ? "monthly" : "weekly_trial";
+        trackTrialClick(plan, wrap.id);
+      } catch (_) {}
+    }
+
+    function observePaypalApproval() {
+      const box = typeof document !== "undefined" ? document.getElementById("sub-success") : null;
+      if (!box || !box.hidden) return; // already visible from prior reload -> do not double-count
+      if (typeof MutationObserver !== "function") return;
+      const obs = new MutationObserver(function () {
+        if (!box.hidden) {
+          obs.disconnect();
+          const plan = sanitizePlanType(readSession(KEY_LAST_PLAN) || "weekly_trial");
+          if (plan === "monthly") {
+            trackPaid("monthly");
+          } else {
+            trackTrialStart(plan === "unknown" ? "weekly_trial" : plan);
+          }
+        }
+      });
+      obs.observe(box, { attributes: true, attributeFilter: ["hidden", "style", "class"] });
+    }
+
+    function detectReturnStateFromUrl() {
+      try {
+        const path = sanitizePath(location.pathname).toLowerCase();
+        if (path !== "/membership/" && path !== "/member-hub/") return;
+        const sp = new URLSearchParams(location.search || "");
+        const trialFlag = (sp.get("trial") || "").toLowerCase();
+        const checkoutFlag = (sp.get("checkout") || "").toLowerCase();
+        const paypalFlag = (sp.get("paypal") || "").toLowerCase();
+        const statusFlag = (sp.get("status") || "").toLowerCase();
+        const paidFlag = (sp.get("paid") || "").toLowerCase();
+        const plan = sanitizePlanType(sp.get("plan") || readSession(KEY_LAST_PLAN) || "weekly_trial");
+
+        if (paidFlag === "1" || paidFlag === "true" || checkoutFlag === "paid" || statusFlag === "paid") {
+          trackPaid(plan === "unknown" ? "monthly" : plan);
+        } else if (
+          trialFlag === "started" || trialFlag === "1" ||
+          checkoutFlag === "success" || paypalFlag === "approved" ||
+          statusFlag === "trial_started"
+        ) {
+          trackTrialStart(plan === "unknown" ? "weekly_trial" : plan);
+        }
+      } catch (_) {}
+    }
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("click", handleDelegatedClick, true);
+      window.addEventListener("blur", handlePaypalIframeBlur);
+      observePaypalApproval();
+    }
+
+    window.LeoFunnel = {
+      STAGES: STAGES,
+      sanitizeSourceTag: sanitizeSourceTag,
+      sanitizePath: sanitizePath,
+      sanitizePlanType: sanitizePlanType,
+      stripPiiParams: stripPiiParams,
+      getSource: currentSource,
+      trackVisit: trackVisit,
+      trackFreeSignup: trackFreeSignup,
+      trackTrialClick: trackTrialClick,
+      trackTrialStart: trackTrialStart,
+      trackPaid: trackPaid
+    };
+
+    trackVisit();
+    detectReturnStateFromUrl();
+  } catch (e) {}
+})();
+

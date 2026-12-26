@@ -104,10 +104,24 @@ function teamGames(all, abbr, reads, now) {
     const favored = chance === null ? null : chance > 0.5 ? abbr : chance < 0.5 ? opp : null;
     let right = null;
     if (F && favored && result !== "T") right = (favored === abbr) === (result === "W");
-    out.push({ date: g.date, week: g.week, opp, at: side === "away", chance, favored, frozen: !!reads.frozen.get(g.game_id),
+    out.push({ game_id: g.game_id, date: g.date, week: g.week, opp, at: side === "away", chance, favored, frozen: !!reads.frozen.get(g.game_id),
       played, teamPts, oppPts, result, right, url: g.pageUrl });
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function shareImageFor(games) {
+  const dir = path.join(ROOT, "img", "share");
+  const upcoming = (games || []).filter(g => !g.played);
+  const target = upcoming.length ? upcoming[upcoming.length - 1] : (games && games[0]);
+  if (target && target.game_id && fs.existsSync(path.join(dir, `game-nfl-${target.game_id}.jpg`))) {
+    return `/img/share/game-nfl-${target.game_id}.jpg`;
+  }
+  try {
+    const picks = fs.readdirSync(dir).filter(f => /^nfl-picks-\d{4}-\d{2}-\d{2}\.(png|jpg)$/.test(f)).sort();
+    if (picks.length) return `/img/share/${picks[picks.length - 1]}`;
+  } catch (e) {}
+  return "/img/leo-card.png";
 }
 
 function summary(games) {
@@ -124,7 +138,8 @@ function summary(games) {
 }
 const rec = (w, l, t) => `${w}-${l}${t ? `-${t}` : ""}`;
 
-function shell({ title, desc, url, jsonld, body }) {
+function shell({ title, desc, url, image, jsonld, body }) {
+  const imgUrl = ORIGIN + (image || "/img/leo-card.png");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -139,8 +154,11 @@ ${GA_HEAD}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${ORIGIN}${url}">
-<meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta property="og:image" content="${esc(imgUrl)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(imgUrl)}">
 <link rel="stylesheet" href="/css/style.css">
 <style>
 .team-table{width:100%;border-collapse:collapse;font-size:.9rem}
@@ -175,7 +193,10 @@ function teamPage(abbr, division, games) {
   const url = `/nfl/teams/${teamSlug(abbr)}/`;
   const rivals = DIVISIONS.find(d => d[0] === division)[1].filter(t => t !== abbr);
   const next = s.upcoming.length ? s.upcoming[s.upcoming.length - 1] : null;
-  const title = `${name} Prediction${next ? ` ${next.at ? "at" : "vs"} ${TEAMS.nick(next.opp)}` : ""} | ${SEASON} Odds & Model | Leo`;
+  const image = shareImageFor(games);
+  const title = next
+    ? `${name} ${next.at ? "at" : "vs"} ${TEAMS.nick(next.opp)} Prediction | ${SEASON} Odds & Model | Leo`
+    : `${name} Prediction & ${SEASON} Odds | Leo`;
   const desc = `${name} prediction and ${SEASON} game-by-game model record (${rec(s.w, s.l, s.t)}).${next ? ` Next: ${next.at ? "at" : "vs"} ${TEAMS.nick(next.opp)} on ${longDate(next.date)}${next.chance !== null ? ` (Leo ${pct(next.chance)})` : ""}.` : ""} Pre-kickoff win chances, spreads, and graded reads.`;
 
   const say = [];
@@ -232,7 +253,7 @@ function teamPage(abbr, division, games) {
       { "@type": "ListItem", position: 1, name: "Leo", item: `${ORIGIN}/` },
       { "@type": "ListItem", position: 2, name: "NFL teams", item: `${ORIGIN}/nfl/teams/` },
       { "@type": "ListItem", position: 3, name, item: ORIGIN + url } ] } ] };
-  return { html: shell({ title, desc, url, jsonld, body }), record: rec(s.w, s.l, s.t) };
+  return { html: shell({ title, desc, url, image, jsonld, body }), record: rec(s.w, s.l, s.t) };
 }
 
 // ---- Hub data & League Power + Edge Explorer (/nfl/teams/) ------------------

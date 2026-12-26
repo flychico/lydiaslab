@@ -1,10 +1,10 @@
 /* New Dawn Horizon - Leo Member Hub Controller (/member-hub/)
  * Handles passwordless Magic-Link sign-in via signup.ndhorizon.com/auth/*
- * and renders the unlocked Member Command Center:
- *  1. Best Leans Priority Board with Max Playable Price & 1-click Copy Slip
- *  2. NFL WR1/WR2 Receiving Yards Priority Board with Max Playable Price
+ * and renders the unlocked Member Hub:
+ *  1. Live Lab Board (NBA, NFL, and MLB offseason-guarded lanes vs the 200-result proof bar)
+ *  2. Nightly Ranked NBA Projection Sheet + NFL WR1/WR2 Receiving Yards Board
  *  3. Member-Only Full NBA Trend Spots + Leo Alignment Board
- *  4. Direct NBA & NFL Member Briefs + Morning Review Hub
+ *  4. Direct NBA & NFL Member Briefs + Edge Analytics
  */
 (function () {
   "use strict";
@@ -48,7 +48,12 @@
     }
   }
 
-  function renderLoggedOut() {
+  function renderLoggedOut(labData) {
+    const sum = (labData && labData.summary) || null;
+    const liveCountsNote = sum
+      ? `Currently tracking ${sum.private_test} active private test lanes (${sum.by_sport.nba} NBA, ${sum.by_sport.nfl} NFL) plus ${sum.by_sport.mlb} MLB lanes queued for Opening Day 2027.`
+      : "Tracking every NBA, NFL, and MLB betting lane privately against the 200-result proof bar.";
+
     const signInCard = MEMBER_AUTH_ENABLED ? `
         <section class="mh-card" aria-label="Member sign in">
           <h2>Member Sign In</h2>
@@ -77,9 +82,9 @@
     ROOT.innerHTML = `
       <header class="mh-hero">
         <div>
-          <p class="mh-eyebrow">New Dawn Horizon · Leo Members Only</p>
+          <p class="mh-eyebrow">New Dawn Horizon &middot; Leo Members Only</p>
           <h1 class="mh-title">Leo Member Hub</h1>
-          <p class="mh-sub">Best Leans Priority Board with Max Playable Prices, full trend alignments, and daily NBA &amp; NFL Member Briefs.</p>
+          <p class="mh-sub">Live Lab board tracking every NBA, NFL, and MLB lane to 200 graded results, nightly ranked projection sheets, and proven calls when a lane passes.</p>
         </div>
       </header>
 
@@ -88,13 +93,13 @@
 
         <section class="mh-card" aria-label="What unlocks inside">
           <h2>What Unlocks Inside Member Hub</h2>
-          <p class="mh-note">Built to give members an actionable edge over the public board before lines move.</p>
+          <p class="mh-note">${esc(liveCountsNote)}</p>
           <ul class="mh-perk-list">
-            <li><b>1. Best Leans Priority Board + Max Playable Price</b>Tonight&rsquo;s top 5 highest-edge NBA player prop leans across all markets plus NFL WR1/WR2 Receiving Yards calls with exact price ceilings (play up to -150, pass worse) and 1-click Copy Slip.</li>
-            <li><b>2. Full NBA &amp; NFL Member Briefs</b>Every call&rsquo;s plain-English reasoning, starting QBs, late injury step-ups, referee crews, and morning miss reviews in one place.</li>
-            <li><b>3. Full Trend + Leo Alignment Board</b>Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread and total projection, flagging where the trend and Leo agree.</li>
+            <li><b>1. Live Lab Board (NBA, NFL, and MLB)</b>Every betting lane&rsquo;s private test shown live: graded record, honest units, line movement toward vs against Leo, progress to 200 graded results, and proof bar status. MLB lanes stay in offseason until Opening Day 2027.</li>
+            <li><b>2. Nightly Ranked Projection Sheets &amp; Member Briefs</b>Full NBA and NFL projection boards, starting lineups, late injury step-ups, referee crew splits, and morning miss reviews in one place.</li>
+            <li><b>3. Proven Calls the Day a Lane Passes</b>No lane is sold as a live call until it clears 200 graded results, positive units, more line movement toward Leo than against, and Lynold&rsquo;s approval.</li>
           </ul>
-          <a href="/membership/#join" class="mh-btn gold">Start 7-Day Free Trial ($0 for 7 days, then $10/wk) &rarr;</a>
+          <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_gate">Start 7-Day Free Trial ($0 for 7 days, then $10/wk) &rarr;</a>
         </section>
       </div>
     `;
@@ -140,9 +145,167 @@
     });
   }
 
-  async function renderDashboard(user) {
+  function renderLabBoardSection(labData, sportFilter) {
+    const allLanes = (labData && Array.isArray(labData.lanes)) ? labData.lanes : [];
+    const sum = (labData && labData.summary) || {
+      total_lanes: allLanes.length,
+      private_test: 0,
+      ready_for_lynold: 0,
+      live: 0,
+      offseason: 0,
+      by_sport: { nba: 0, nfl: 0, mlb: 0 }
+    };
+    const activeFilter = ["all", "nba", "nfl", "mlb"].includes(sportFilter) ? sportFilter : "all";
+    const visibleLanes = activeFilter === "all"
+      ? allLanes
+      : allLanes.filter(l => l.sport === activeFilter);
+
+    const fmtUnits = l => {
+      if (l.offseason) return `<span class="mh-lab-units muted">Offseason</span>`;
+      const n = Number(l.units || 0);
+      const cls = n > 0 ? "pos" : n < 0 ? "neg" : "muted";
+      const txt = (n > 0 ? "+" : "") + n.toFixed(2) + "u";
+      return `<span class="mh-lab-units ${cls}">${esc(txt)}</span>`;
+    };
+
+    const fmtLineMove = l => {
+      if (l.offseason) return `<span class="mh-lab-move muted">Offseason</span>`;
+      const tracked = Number(l.tracked_moves || 0);
+      const decidedMoves = Number(l.decided_moves || 0);
+      const toward = Number(l.moved_toward || 0);
+      const against = Number(l.moved_against || 0);
+      if (tracked <= 0) {
+        return `<span class="mh-lab-move muted">Pending</span><span class="mh-lab-sub">Not yet logged</span>`;
+      }
+      if (decidedMoves <= 0) {
+        return `<span class="mh-lab-move muted">0 moved</span><span class="mh-lab-sub">${tracked} flat before start</span>`;
+      }
+      const cls = toward > against ? "pos" : "neg";
+      const share = l.move_share != null ? `${Number(l.move_share).toFixed(1)}% toward` : "";
+      return `<span class="mh-lab-move ${cls}">${toward} toward / ${against} against</span><span class="mh-lab-sub">${esc(share)}</span>`;
+    };
+
+    const fmtProgress = l => {
+      const prog = l.progress || { current: 0, target: 200, pct: 0 };
+      const target = Number(prog.target || 200);
+      const current = Number(prog.current || 0);
+      const pct = Math.max(0, Math.min(100, Number(prog.pct || 0)));
+      if (l.offseason) {
+        const until = l.offseason_until || "2027-03-25";
+        return `
+          <div class="mh-lab-prog">
+            <div class="mh-lab-prog-top"><span>0 / ${target}</span><span class="mh-lab-prog-pct">Opens ${esc(until)}</span></div>
+            <div class="mh-lab-track"><div class="mh-lab-fill offseason" style="width:0%"></div></div>
+          </div>
+        `;
+      }
+      const metCls = current >= target ? " met" : "";
+      return `
+        <div class="mh-lab-prog">
+          <div class="mh-lab-prog-top"><span>${current} / ${target}</span><span class="mh-lab-prog-pct">${pct.toFixed(0)}%</span></div>
+          <div class="mh-lab-track"><div class="mh-lab-fill${metCls}" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    };
+
+    const fmtStatus = l => {
+      const st = String(l.proof_status || "private_test");
+      const label = l.status_label || (st === "offseason" ? "Offseason" : st === "live" ? "Live" : st === "ready_for_lynold" ? "Ready for Lynold's yes" : "Private test");
+      let pillCls = "";
+      if (st === "live") pillCls = "green";
+      else if (st === "ready_for_lynold") pillCls = "navy";
+      else if (st === "send_back_to_private") pillCls = "red";
+      else if (st === "offseason") pillCls = "muted";
+
+      if (l.offseason) {
+        return `<span class="mh-pill ${pillCls}">${esc(label)}</span><span class="mh-lab-sub">Until Opening Day 2027</span>`;
+      }
+      const c = l.criteria || {};
+      return `
+        <div>
+          <span class="mh-pill ${pillCls}">${esc(label)}</span>
+          <div class="mh-lab-checks" aria-label="Proof bar checks">
+            <span class="mh-lab-chk${c.has_sample ? " pass" : ""}">200+</span>
+            <span class="mh-lab-chk${c.has_positive_units ? " pass" : ""}">+u</span>
+            <span class="mh-lab-chk${c.has_positive_line_move ? " pass" : ""}">Line</span>
+          </div>
+        </div>
+      `;
+    };
+
+    const rowsHtml = visibleLanes.length ? visibleLanes.map(l => {
+      const recSub = l.offseason
+        ? "2027 test starts Opening Day"
+        : (l.win_pct != null ? `${Number(l.win_pct).toFixed(1)}% win rate` : "");
+      const laneSub = l.offseason
+        ? `Offseason guard active until ${l.offseason_until || "2027-03-25"}`
+        : (l.rule_version ? `Rule ${l.rule_version}` : (l.sport === "nfl" ? "Season private tracking" : "Shadow lab"));
+      return `
+        <tr class="${l.offseason ? "mh-lab-row-offseason" : ""}" data-lab-lane="${esc(l.id)}">
+          <td>
+            <span class="mh-lab-sport ${esc(l.sport)}">${esc(l.sport_label)}</span>
+            <span class="mh-lab-lane-name">${esc(l.lane_name)}</span>
+            <span class="mh-lab-sub">${esc(laneSub)}</span>
+          </td>
+          <td class="r" data-label="Record">
+            <div><b>${esc(l.record)}</b>${recSub ? `<span class="mh-lab-sub">${esc(recSub)}</span>` : ""}</div>
+          </td>
+          <td class="r" data-label="Units">${fmtUnits(l)}</td>
+          <td class="r" data-label="Line Movement"><div>${fmtLineMove(l)}</div></td>
+          <td data-label="Progress to 200">${fmtProgress(l)}</td>
+          <td class="r" data-label="Proof Bar Status">${fmtStatus(l)}</td>
+        </tr>
+      `;
+    }).join("") : `<tr><td colspan="6" style="color:#64748B;text-align:center;padding:16px">Lab board data is loading or unavailable.</td></tr>`;
+
+    const nbaWin = labData && labData.sports && labData.sports.nba && labData.sports.nba.window;
+    const nflWin = labData && labData.sports && labData.sports.nfl && labData.sports.nfl.window;
+    const footParts = [];
+    if (nbaWin && nbaWin.from && nbaWin.to) footParts.push(`NBA shadow window: ${nbaWin.from} to ${nbaWin.to}`);
+    if (nflWin && nflWin.from && nflWin.to) footParts.push(`NFL tracking window: ${nflWin.from} to ${nflWin.to}`);
+    footParts.push(`MLB: offseason until Opening Day 2027 (${(labData && labData.proof_bar && labData.proof_bar.mlb_offseason_until) || "2027-03-25"})`);
+
+    return `
+      <section class="mh-card mh-lab-card mh-anchor" id="mh-lab" aria-label="Live Lab Board">
+        <div class="mh-lab-head">
+          <div>
+            <h2>Live Lab Board: Private Test Tracker</h2>
+            <p class="mh-note" style="margin:0">Every betting lane across NBA, NFL, and MLB tracked live in private. Honest numbers, including negative units.</p>
+          </div>
+          <div class="mh-view-tabs" role="group" aria-label="Filter Lab board by sport">
+            <button type="button" data-lab-sport="all" class="${activeFilter === "all" ? "active" : ""}">All (${sum.total_lanes})</button>
+            <button type="button" data-lab-sport="nba" class="${activeFilter === "nba" ? "active" : ""}">NBA (${sum.by_sport.nba})</button>
+            <button type="button" data-lab-sport="nfl" class="${activeFilter === "nfl" ? "active" : ""}">NFL (${sum.by_sport.nfl})</button>
+            <button type="button" data-lab-sport="mlb" class="${activeFilter === "mlb" ? "active" : ""}">MLB (${sum.by_sport.mlb})</button>
+          </div>
+        </div>
+        <div class="mh-lab-rule-bar">
+          <b>Proof bar:</b> 200+ graded results, positive units (&gt;0u), and the line moving Leo&rsquo;s way by tip or kickoff more often than against it, plus Lynold&rsquo;s approval before any lane goes live. Any live lane whose latest 200 graded results drop below the bar returns to private testing.
+        </div>
+        <div class="mh-tbl-wrap">
+          <table class="mh-tbl mh-lab-tbl">
+            <thead>
+              <tr>
+                <th>Lane &amp; Sport</th>
+                <th class="r">Record</th>
+                <th class="r">Units</th>
+                <th class="r">Line Movement</th>
+                <th>Progress to 200</th>
+                <th class="r">Proof Bar Status</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <p class="mh-lab-foot">${esc(footParts.join(" · "))}</p>
+      </section>
+    `;
+  }
+
+  async function renderDashboard(user, preloadedLab) {
     const v = "?v=" + Date.now();
-    const [nbaFeed, nbaRec, nflRec, nbaTrends, trendCallsRec] = await Promise.all([
+    const [labData, nbaFeed, nbaRec, nflRec, nbaTrends, trendCallsRec] = await Promise.all([
+      preloadedLab ? Promise.resolve(preloadedLab) : fetch("/data/member-lab.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/nba/props-today.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/nba/prop-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/nfl/rec-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -240,6 +403,7 @@
     const urlDate = new URLSearchParams(window.location.search).get("d") || "";
     let selectedDate = (urlDate && allDates.includes(urlDate)) ? urlDate : latestDate;
     let nbaFilterMode = "best"; // "best" | "all"
+    let labSportFilter = "all"; // "all" | "nba" | "nfl" | "mlb"
 
     function optionLabel(dt) {
       const nice = fmtDateNice(dt);
@@ -249,10 +413,10 @@
       const parts = [nice];
       if (nbaBest.length) {
         const r = calcRec(nbaBest);
-        parts.push(r.graded ? `${nbaBest.length} Best (${r.w}-${r.l}, ${fmtU(r.u)})` : `${nbaBest.length} Best Leans`);
+        parts.push(r.graded ? `${nbaBest.length} NBA (${r.w}-${r.l}, ${fmtU(r.u)})` : `${nbaBest.length} NBA Projections`);
       } else if (nbaAll.length) {
         const r = calcRec(nbaAll);
-        parts.push(r.graded ? `${nbaAll.length} NBA (${r.w}-${r.l})` : `${nbaAll.length} NBA leans`);
+        parts.push(r.graded ? `${nbaAll.length} NBA (${r.w}-${r.l})` : `${nbaAll.length} NBA projections`);
       }
       if (nfl.length) {
         const r = calcRec(nfl);
@@ -383,24 +547,39 @@
           const scoreStr = (c.team_score != null && c.opp_score != null) ? `${c.team_score}-${c.opp_score}` : "";
           const tag = c.result === "W" ? `Won${c.units != null ? " · " + fmtU(c.units) : ""}`
             : c.result === "L" ? `Lost${c.units != null ? " · " + fmtU(c.units) : ""}`
-            : c.result === "P" ? "Push" : "Locked";
+            : c.result === "P" ? "Push" : "Saved";
           return `<tr><td><b>${esc(String(c.sport || "").toUpperCase())} Trend Call</b><br><span style="color:#64748B;font-size:.73rem">${esc(dt)}</span></td><td><b>${esc(c.label || "")}</b><br><span style="color:#64748B;font-size:.73rem">${esc(c.trend_title || "")}${c.trend_record ? " (" + esc(c.trend_record) + ")" : ""}</span></td><td class="r">${esc(scoreStr || "-")}</td><td class="r"><span class="mh-pill ${cls}">${esc(tag)}</span></td></tr>`;
         }).join("");
       } else {
         trendRows = `<tr><td colspan="4" style="color:#64748B;text-align:center;padding:14px">No Official Trend Call logged on ${esc(fmtDateNice(dt))}.</td></tr>`;
       }
 
+      const labSum = (labData && labData.summary) || {
+        total_lanes: 0,
+        private_test: 0,
+        ready_for_lynold: 0,
+        live: 0,
+        offseason: 0,
+        by_sport: { nba: 0, nfl: 0, mlb: 0 }
+      };
+      const kpiLabBig = labSum.live > 0
+        ? `${labSum.live} Live · ${labSum.private_test} Testing`
+        : labSum.ready_for_lynold > 0
+          ? `${labSum.ready_for_lynold} Ready · ${labSum.private_test} Testing`
+          : `${labSum.private_test} Private Tests`;
+      const kpiLabSub = `${labSum.by_sport.nba} NBA · ${labSum.by_sport.nfl} NFL · ${labSum.by_sport.mlb} MLB offseason`;
+
       const kpiNbaBig = (!isLatest || (dayBestRec.graded > 0 && playableNba === 0))
-        ? (dayBestRec.graded ? `${dayBestRec.w}-${dayBestRec.l} (${fmtU(dayBestRec.u)})` : `${bestNba.length} Leans`)
+        ? (dayBestRec.graded ? `${dayBestRec.w}-${dayBestRec.l} (${fmtU(dayBestRec.u)})` : `${bestNba.length} Top Edges`)
         : `${playableNba} Playable`;
       const kpiNbaSub = dayBestRec.graded
-        ? `${bestNba.length} Best Leans · ${nbaCalls.length} total slate leans`
-        : `${settledOrLiveNba ? `${settledOrLiveNba} live/final · ` : ""}${bestNba.length} Best Leans · max -150`;
+        ? `${bestNba.length} top edges · ${nbaCalls.length} total slate rows`
+        : `${settledOrLiveNba ? `${settledOrLiveNba} live/final · ` : ""}${bestNba.length} top edges · max -150`;
 
       const kpiNflBig = nflDayRec.graded
         ? `${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})`
         : `${playableNfl} Playable`;
-      const kpiNflSub = `${nflDateUsed} · ${nflCalls.length} calls · max -135`;
+      const kpiNflSub = `${nflDateUsed} · ${nflCalls.length} rows · max -135`;
 
       const kpiTrendBig = showLiveTrends
         ? `${trendAgrees} Agree`
@@ -417,14 +596,14 @@
         ? `<span class="mh-pill green">Live Slate · ${esc(fmtDateNice(dt))}</span>`
         : `<span class="mh-pill">Archive · ${esc(fmtDateNice(dt))}</span>`;
 
-      const seasonBestBadge = seasonBestRec.graded
-        ? `<span class="mh-pill ${seasonBestRec.u >= 0 ? "green" : ""}">Best Leans Since Dec 16: ${seasonBestRec.w}-${seasonBestRec.l} (${fmtU(seasonBestRec.u)})</span>`
+      const labStatusBadge = labSum.total_lanes
+        ? `<span class="mh-pill">Lab: ${labSum.private_test} testing · ${labSum.ready_for_lynold} ready · ${labSum.offseason} MLB offseason</span>`
         : "";
 
       ROOT.innerHTML = `
         <header class="mh-hero">
           <div>
-            <p class="mh-eyebrow">New Dawn Horizon · Active Leo Member</p>
+            <p class="mh-eyebrow">New Dawn Horizon &middot; Active Leo Member</p>
             <h1 class="mh-title">Welcome back${user.name ? ", " + esc(user.name.split(" ")[0]) : ""}</h1>
             <p class="mh-sub">Signed in as <b>${esc(user.email)}</b> &middot; PayPal ID ${esc(user.subscription_id || "Active")}</p>
           </div>
@@ -446,13 +625,14 @@
           </div>
           <div class="mh-date-meta">
             ${archiveBadge}
-            ${seasonBestBadge}
+            ${labStatusBadge}
           </div>
         </section>
 
         <nav class="mh-subnav" aria-label="Member Hub sections">
           <div class="mh-subnav-links">
-            <a class="mh-tab" href="#mh-nba">NBA Best Leans <span class="cnt">${bestNba.length}</span></a>
+            <a class="mh-tab" href="#mh-lab">Lab Board <span class="cnt">${labSum.total_lanes}</span></a>
+            <a class="mh-tab" href="#mh-nba">NBA Projections <span class="cnt">${bestNba.length}</span></a>
             <a class="mh-tab" href="#mh-nfl">NFL WR Yards <span class="cnt">${nflCalls.length}</span></a>
             <a class="mh-tab" href="#mh-trends">Trends <span class="cnt">${showLiveTrends ? trendSpots.length : dayTrendCalls.length}</span></a>
             <a class="mh-tab" href="#mh-briefs">Briefs &amp; Tools</a>
@@ -464,8 +644,13 @@
         </nav>
 
         <div class="mh-kpis" aria-label="Member Hub day snapshot">
+          <a class="mh-kpi" href="#mh-lab">
+            <small>Lab Proof Bar &middot; 3 Sports</small>
+            <strong>${esc(kpiLabBig)}</strong>
+            <span>${esc(kpiLabSub)}</span>
+          </a>
           <a class="mh-kpi" href="#mh-nba">
-            <small>NBA Best Leans &middot; ${esc(fmtDateNice(dt))}</small>
+            <small>NBA Projection Sheet &middot; ${esc(fmtDateNice(dt))}</small>
             <strong>${esc(kpiNbaBig)}</strong>
             <span>${esc(kpiNbaSub)}</span>
           </a>
@@ -482,15 +667,17 @@
         </div>
 
         <div class="mh-dash">
+          ${renderLabBoardSection(labData, labSportFilter)}
+
           <section class="mh-card mh-anchor" id="mh-nba">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
               <div>
-                <h2>Member Priority Card: NBA ${nbaFilterMode === "best" ? "Best Leans" : "All Slate Leans"} &middot; ${esc(fmtDateNice(dt))}</h2>
-                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Top 5 highest-edge leans across all 8 markets (edge score &ge; 0.45, max price -150). Games lock 90m before tip.</p>
+                <h2>Nightly NBA Projection Sheet: ${nbaFilterMode === "best" ? "Top 5 Edges" : "All Slate Projections"} &middot; ${esc(fmtDateNice(dt))}</h2>
+                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Top 5 ranked projection gaps across all 8 NBA markets (edge score &ge; 0.45, max price -150). Games freeze 90m before tip.</p>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <div class="mh-view-tabs" role="group" aria-label="Filter NBA leans">
-                  <button type="button" data-nba-mode="best" class="${nbaFilterMode === "best" ? "active" : ""}">Best Leans (${bestNba.length})</button>
+                <div class="mh-view-tabs" role="group" aria-label="Filter NBA projections">
+                  <button type="button" data-nba-mode="best" class="${nbaFilterMode === "best" ? "active" : ""}">Top 5 (${bestNba.length})</button>
                   <button type="button" data-nba-mode="all" class="${nbaFilterMode === "all" ? "active" : ""}">All Slate (${nbaCalls.length})</button>
                 </div>
                 ${isLatest ? `<button type="button" class="mh-btn" id="mh-copy-slip">Copy Playable Slip</button>` : ""}
@@ -498,7 +685,7 @@
             </div>
             <div class="mh-tbl-wrap">
               <table class="mh-tbl">
-                <thead><tr><th>Player &amp; Tip</th><th>Lean</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Status / Result</th></tr></thead>
+                <thead><tr><th>Player &amp; Tip</th><th>Projection</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Status / Result</th></tr></thead>
                 <tbody>${nbaRows}</tbody>
               </table>
             </div>
@@ -506,11 +693,11 @@
 
           <div class="mh-grid2">
             <section class="mh-card mh-anchor" id="mh-nfl">
-              <h2>NFL WR1/WR2 Receiving Yards Priority</h2>
+              <h2>NFL WR1/WR2 Receiving Yards Sheet</h2>
               <p class="mh-note">${nflFallbackNote ? `<b>${esc(nflFallbackNote)}</b> &middot; ` : ""}${nflDayRec.graded ? `Graded: <b>${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})</b> &middot; ` : ""}Play up to -135, skips 15+ mph outdoor wind Overs.</p>
               <div class="mh-tbl-wrap">
                 <table class="mh-tbl">
-                  <thead><tr><th>Player</th><th>Call</th><th class="r">Leo</th><th class="r">Price</th><th class="r">Status / Result</th></tr></thead>
+                  <thead><tr><th>Player</th><th>Line</th><th class="r">Leo</th><th class="r">Price</th><th class="r">Status / Result</th></tr></thead>
                   <tbody>${nflRows}</tbody>
                 </table>
               </div>
@@ -518,7 +705,7 @@
 
             <section class="mh-card mh-anchor" id="mh-trends">
               <h2>${showLiveTrends ? "Member Trend + Leo Alignment Board" : `Official Trend Calls · ${esc(fmtDateNice(dt))}`}</h2>
-              <p class="mh-note">${showLiveTrends ? "Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread or total." : "Every Official Trend Call locked on this date with final score and graded result."}</p>
+              <p class="mh-note">${showLiveTrends ? "Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread or total." : "Every Official Trend Call saved on this date with final score and graded result."}</p>
               <div class="mh-tbl-wrap">
                 <table class="mh-tbl">
                   <thead><tr><th>${showLiveTrends ? "Game" : "Call"}</th><th>Trend Play</th><th class="r">${showLiveTrends ? "Leo Number" : "Final"}</th><th class="r">${showLiveTrends ? "Alignment" : "Result"}</th></tr></thead>
@@ -533,7 +720,7 @@
             <p class="mh-note">Direct links to every member brief and interactive edge explorer.</p>
             <div class="mh-brief-links">
               <a class="mh-brief-tile" href="/nba/member-brief/"><small>Daily NBA</small><strong>NBA Member Brief &rarr;</strong><span>Full slate reasoning, injury inputs &amp; referee crew splits</span></a>
-              <a class="mh-brief-tile" href="/nfl/member-brief/"><small>Weekly NFL</small><strong>NFL Member Brief &rarr;</strong><span>QB matchups, weather wind checks &amp; official calls</span></a>
+              <a class="mh-brief-tile" href="/nfl/member-brief/"><small>Weekly NFL</small><strong>NFL Member Brief &rarr;</strong><span>QB matchups, weather wind checks &amp; game reads</span></a>
               <a class="mh-brief-tile" href="/nba/results/"><small>Edge Analytics</small><strong>NBA Results Edge Heatmap &rarr;</strong><span>Profit curve, Market x Price heatmap &amp; team/player leaks</span></a>
               <a class="mh-brief-tile" href="/nfl/results/"><small>Edge Analytics</small><strong>NFL Results Edge Heatmap &rarr;</strong><span>WR rec yards, spread &amp; moneyline visual breakdown</span></a>
             </div>
@@ -545,7 +732,7 @@
       if (logoutBtn) {
         logoutBtn.addEventListener("click", async () => {
           await fetch(AUTH_BASE + "/auth/logout", { method: "POST", credentials: "include" }).catch(() => {});
-          renderLoggedOut();
+          renderLoggedOut(labData);
         });
       }
 
@@ -557,6 +744,16 @@
       if (nextBtn) nextBtn.addEventListener("click", () => { if (idx >= 0 && idx < allDates.length - 1) renderForDate(allDates[idx + 1]); });
       if (latestBtn) latestBtn.addEventListener("click", () => { if (latestDate) renderForDate(latestDate); });
       if (pickSel) pickSel.addEventListener("change", e => { if (e.target.value) renderForDate(e.target.value); });
+
+      ROOT.querySelectorAll("[data-lab-sport]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sp = btn.getAttribute("data-lab-sport");
+          if (sp && sp !== labSportFilter) {
+            labSportFilter = sp;
+            renderForDate(selectedDate);
+          }
+        });
+      });
 
       ROOT.querySelectorAll("[data-nba-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -577,7 +774,7 @@
                 const tip = fmtTipEt(c.tip_utc);
                 return `${c.player} (${c.team}) ${String(c.side).toUpperCase()} ${c.line} ${String(c.market).toUpperCase()} ${fmtP(c.price)} [Leo ${c.proj} | Max -150${tip ? " | " + tip : ""}]`;
               }).join("\n")
-            : "No pregame playable NBA Best Leans left on this slate.";
+            : "No pregame playable NBA projections left on this slate.";
           navigator.clipboard && navigator.clipboard.writeText(text).then(() => {
             copyBtn.textContent = "Copied Slip";
             setTimeout(() => { copyBtn.textContent = "Copy Playable Slip"; }, 1800);
@@ -591,9 +788,12 @@
 
   async function init() {
     ROOT.innerHTML = `<div class="mh-card" style="text-align:center;color:#64748B">Checking your Leo membership session...</div>`;
-    const sess = await checkSession();
-    if (sess && sess.active) await renderDashboard(sess);
-    else renderLoggedOut();
+    const [sess, labData] = await Promise.all([
+      checkSession(),
+      fetch("/data/member-lab.json?v=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
+    if (sess && sess.active) await renderDashboard(sess, labData);
+    else renderLoggedOut(labData);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

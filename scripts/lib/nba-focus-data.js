@@ -409,7 +409,7 @@ function getMlVsSpread(g) {
         favorsDetail = `Leo's margin differs from the spread by ${spreadGapPts.toFixed(1)} points (about ${spEqPct.toFixed(1)}% implied edge on ${spreadLeanLine}), larger than the ${absMl.toFixed(1)}% moneyline gap on ${mlSideNick} (${fmtAm(mlSidePrice)}).`;
       } else if (absMl > spEqPct + 1.0) {
         favorsWhich = `Moneyline (${mlSideNick} ${fmtAm(mlSidePrice)})`;
-        favorsDetail = `Leo's win probability differs from the moneyline by ${absMl.toFixed(1)} percentage points on ${mlSideNick} (${fmtAm(mlSidePrice)}), larger than the ${spreadGapPts.toFixed(1)} point spread gap (${spreadLeanLine}).`;
+        favorsDetail = `Leo's win chance is ${absMl.toFixed(1)}% off the moneyline on ${mlSideNick} (${fmtAm(mlSidePrice)}), larger than the ${spreadGapPts.toFixed(1)} point spread gap (${spreadLeanLine}).`;
       } else {
         favorsWhich = "Both roughly equal";
         favorsDetail = `Moneyline gap (${absMl.toFixed(1)}% on ${mlSideNick}) and spread gap (${spreadGapPts.toFixed(1)} points on ${spreadLeanLine}) point in the same direction with similar size.`;
@@ -787,7 +787,7 @@ function buildFocusFeedForDate(date, games) {
         tag: "MONEYLINE",
         title: `Leo: ${ms.favNick} ${ms.favPct}% (fair ${fmtAm(ms.leoFairFav)})`,
         metric: ms.hasMarket && ms.mktFavMl != null ? `Market: ${ms.favNick} ${fmtAm(ms.mktFavMl)} (${ms.mktFavPct ?? "N/A"}% implied)` : "Market moneyline not posted yet",
-        sub: ms.mlEdgePts != null ? `Model vs market win chance gap: ${ms.mlEdgePts >= 0 ? "+" : ""}${ms.mlEdgePts} pct pts` : "Updates automatically when lines post",
+        sub: ms.mlEdgePts != null ? `Leo is ${Math.abs(ms.mlEdgePts)}% ${ms.mlEdgePts >= 0 ? "higher" : "lower"} than market win chance` : "Updates automatically when lines post",
         badge: ms.mlEdgePts != null ? `${ms.mlEdgePts >= 0 ? "+" : ""}${ms.mlEdgePts}% gap` : "Early read",
         tone: ms.mlEdgePts != null && Math.abs(ms.mlEdgePts) >= 4 ? "good" : "navy",
         tweetLine: `Moneyline: Leo ${ms.favNick} ${ms.favPct}% (fair ${fmtAm(ms.leoFairFav)})${ms.mktFavMl != null ? ` vs market ${fmtAm(ms.mktFavMl)}` : ""}`,

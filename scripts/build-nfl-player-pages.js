@@ -305,7 +305,7 @@ ${GA_HEAD}
   <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free NFL Card" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:14px;padding:16px 18px;margin:0 0 16px">
     <div style="font-size:.7rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#E4C878">Free NFL Card by Email</div>
     <h2 style="margin:4px 0 6px;font-size:1.25rem;color:#fff">Get Leo&rsquo;s NFL Projections Before Kickoff</h2>
-    <p style="margin:0 0 10px;font-size:.86rem;color:rgba(245,240,232,.84)">Game reads, player leans, receiving yards and anytime touchdowns delivered before lines move. Graded in public.</p>
+    <p style="margin:0 0 10px;font-size:.86rem;color:rgba(245,240,232,.84)">Game reads, yardage projections and anytime touchdown probabilities delivered before kickoff, graded in public. Or <a href="/membership/#join" style="color:#E4C878;font-weight:700;text-decoration:underline">start a 7-day free trial</a> for the Member Lab.</p>
     <form class="lydia-signup-form" data-list="free-preview" style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" style="flex:1 1 200px;min-width:0;border:0;border-radius:8px;padding:10px 12px;background:#fff;color:#1A2535">
       <input type="hidden" name="bot-field">

@@ -93,8 +93,8 @@ function refTag(g) {
 
 function refFavorSide(g) {
   const lean = String((g && g.ref_lean) || "").toLowerCase();
-  if (lean === "home") return { full: "Ref favors Home team", short: "Ref favors Home" };
-  if (lean === "away") return { full: "Ref favors Away team", short: "Ref favors Away" };
+  if (lean === "home") return { full: "Ref favors Home team", short: "Ref favors Home team" };
+  if (lean === "away") return { full: "Ref favors Away team", short: "Ref favors Away team" };
   return { full: "Ref neutral", short: "ref neutral" };
 }
 

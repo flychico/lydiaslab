@@ -15,15 +15,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="Daily Member Brief | Leo">
-<meta property="og:description" content="Leo">
+<meta property="og:description" content="Leo MLB Daily Member Brief archive and offseason redirect to the live NFL and NBA Member Hub and Lab board.">
 <meta property="og:url" content="https://ndhorizon.com/member-brief/">
 <meta property="og:image" content="https://ndhorizon.com/img/leo-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Daily Member Brief | Leo">
-<meta name="twitter:description" content="Leo">
+<meta name="twitter:description" content="Leo MLB Daily Member Brief archive and offseason redirect to the live NFL and NBA Member Hub and Lab board.">
 <meta name="twitter:image" content="https://ndhorizon.com/img/leo-card.png">
 
-<meta name="description" content="Leo's Daily Member Brief organizes the MLB card by official picks, value watch setups, Lab Rating, pitcher edges, bullpen flags, and market movement notes.">
+<meta name="description" content="Leo's MLB Daily Member Brief archive (MLB returns Opening Day 2027), with direct links to the live NFL and NBA Member Hub and Lab board.">
 <link rel="canonical" href="https://ndhorizon.com/member-brief/">
 <link rel="manifest" href="/img/manifest-brief.json">
 <link rel="apple-touch-icon" href="/img/app-brief-192.png">
@@ -33,6 +33,7 @@
 <style>
 .controls { display:flex; gap:10px; align-items:end; flex-wrap:wrap; margin-bottom:16px; }
 .controls .field { margin-bottom:0; }
+.controls button, .controls input[type=date] { min-height:44px; }
 .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:16px 0 22px; }
 .kpi { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; }
 .kpi .label { font-size:.76rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; }
@@ -53,12 +54,12 @@
 <body>
 <nav id="nav"></nav>
 <main>
-  <p class="eyebrow">Leo's Lab</p>
-  <h1>Daily Member Brief</h1>
-  <p class="subtitle">One morning view of the card: official moneyline picks, value watch setups, Lab Rating, pitcher edges, bullpen flags, and market notes.</p>
+  <p class="eyebrow">Leo's Lab &middot; MLB Member Brief Archive</p>
+  <h1>MLB Daily Member Brief</h1>
+  <p class="subtitle">MLB daily briefs return Opening Day 2027. For live NFL and NBA slates, open the <a href="/member-hub/">Member Hub &amp; Live Lab Board</a> or inspect <a href="/membership/">Leo Membership (7-day free trial)</a>.</p>
 
   <div class="notice">
-    <strong>Lab Rating is not win probability.</strong> Win probability estimates how often Leo thinks a team wins. Lab Rating grades the full setup: model edge versus market, pitcher support, bullpen condition, market availability, and risk checks. A strong Lab Rating with a low win probability becomes a value watch, not an official pick.
+    <strong>Looking for today&rsquo;s NFL or NBA Lab board?</strong> MLB is in the offseason until Opening Day 2027. Active trial and paying members get the live Lab board (every NBA and NFL lane tracked to 200 graded results, units, and line movement), nightly ranked projection sheets, and proven calls the day a lane passes inside the <a href="/member-hub/">Member Hub</a>.
   </div>
 
   <div class="controls">
@@ -187,8 +188,8 @@ async function loadBrief(opts) {
   if (!data || !Array.isArray(data.games) || data.games.length === 0) {
     if (background) return; // keep showing the inline-rendered brief if the background refresh comes back empty
     statusEl.innerHTML = `<div class="notice warn">
-      <strong>No member brief is available for ${escapeHtml(date)}.</strong><br>
-          </div>`;
+      <strong>No MLB member brief is available for ${escapeHtml(date)}.</strong> MLB is in the offseason until Opening Day 2027. For today&rsquo;s live NFL and NBA Lab board, open the <a href="/member-hub/">Member Hub</a>, browse <a href="/nfl/week/">NFL Week Card</a> or <a href="/nba/previews/">NBA Tonight</a>, or start a <a href="/membership/#join">7-day free trial</a>.
+    </div>`;
     return;
   }
 
@@ -275,7 +276,7 @@ function officialPlayCard(p) {
     headline = `${escapeHtml(p.ml.pick)} Money Line`;
     boxes = box("Model probability", pct(p.ml.prob)) + box("Market probability", pct(p.ml.mkt_prob)) + box("Price", odds(p.ml.best_price));
     // 2027 onward: the ensemble's chance for the same team, beside Leo's. Absent on 2026 cards.
-    if (p.ml.ensemble && typeof p.ml.ensemble.prob === "number") boxes += box(`Ensemble (${p.ml.ensemble.label || "early read"})`, pct(p.ml.ensemble.prob));
+    if (p.ml.ensemble && typeof p.ml.ensemble.prob === "number") boxes += box(`Ensemble (${p.ml.ensemble.label || "ensemble"})`, pct(p.ml.ensemble.prob));
   } else if (p.total) {
     headline = `${escapeHtml(p.total.pick)} ${escapeHtml(String(p.total.line))}`;
     boxes = box("Leo projection", p.total.projection) + box("Edge", (p.total.edge > 0 ? "+" : "") + p.total.edge + " runs") + box("Price", odds(p.total.best_price));
@@ -297,7 +298,7 @@ function officialPlayCard(p) {
 }
 function sectionOfficial(plays) {
   const head = `<h2 class="section-note">Official Picks</h2>`;
-  if (!plays.length) return head + `<div class="notice">No official pick cleared its market gate on this slate — moneyline, game total or pitcher strikeouts.</div>`;
+  if (!plays.length) return head + `<div class="notice">No official pick cleared its market gate on this slate: moneyline, game total or pitcher strikeouts.</div>`;
   const byMarket = {};
   for (const p of plays) (byMarket[p.market] = byMarket[p.market] || []).push(p);
   return head + Object.entries(byMarket).map(([market, items]) =>

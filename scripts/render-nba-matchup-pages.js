@@ -660,7 +660,7 @@ function focusMlVsSpreadSection(g, b) {
             <div><small>Leo Fair (${esc(ms.favNick)})</small><b>${esc(fmtA(ms.leoFairFav))} (${ms.favPct}%)</b></div>
             <div><small>Market (${esc(ms.favNick)})</small><b>${ms.hasMarket && ms.mktFavMl != null ? `${esc(fmtA(ms.mktFavMl))} (${ms.mktFavPct ?? "N/A"}%)` : "Not posted"}</b></div>
           </div>
-          <div class="km-foot">${ms.mlEdgePts != null ? `Model vs market gap: ${ms.mlEdgePts >= 0 ? "+" : ""}${ms.mlEdgePts} percentage points (${esc(ms.dogNick)} fair ${esc(fmtA(ms.leoFairDog))}).` : `Fair underdog price for ${esc(ms.dogNick)}: ${esc(fmtA(ms.leoFairDog))} (${ms.dogPct}%).`}</div>
+          <div class="km-foot">${ms.mlEdgePts != null ? `Leo is ${Math.abs(ms.mlEdgePts)}% ${ms.mlEdgePts >= 0 ? "higher" : "lower"} than the market on the ${esc(ms.favNick)} (${esc(ms.dogNick)} fair ${esc(fmtA(ms.leoFairDog))}).` : `Fair underdog price for ${esc(ms.dogNick)}: ${esc(fmtA(ms.leoFairDog))} (${ms.dogPct}%).`}</div>
         </div>
         <div class="km-box">
           <div class="km-subt">Spread Margin Check</div>

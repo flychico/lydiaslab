@@ -50,8 +50,8 @@ function build() {
   const R = V.records(tracker, review);
   page = fill(page, "records", R.now);
   page = fill(page, "ensemble", V.ensemble(tryRead("data/nfl/ensemble-record.json")));
-  page = fill(page, "older", R.older);
-  page = fill(page, "extra", R.extra);
+  if (/<section[^>]*\bid="older"[^>]*>/.test(page)) page = fill(page, "older", R.older);
+  if (/<section[^>]*\bid="extra"[^>]*>/.test(page)) page = fill(page, "extra", R.extra);
   page = fill(page, "learning", V.learning(review, tests));
   page = fill(page, "weekList", V.weekList(review, season, null));
   page = fill(page, "body", V.main(review, tracker, season, { signup: V.signupBox() }));

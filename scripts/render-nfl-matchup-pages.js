@@ -1325,8 +1325,8 @@ function vsLineSection(m){
         title:`${p.player} · ${meta.label}`,
         sub:`${TEAMS.nick(p.team)} ${p.depth||""}`.trim(),
         leoVal:`${n1(proj)} ${meta.unit}`,
-        lineVal:"Opens Thu/Fri",
-        gapVal:"Line Pending",
+        lineVal:"Line pending",
+        gapVal:"Projection only",
         note:`${p.rate!=null?`${r1(p.rate)} yds/${p.market==="QB_PASS_YARDS"?"att":p.market==="RB_RUSH_YARDS"?"car":"tgt"}`:""}${p.volume!=null?` on ${r1(p.volume)} proj vol`:""}${p.games_played?` (${p.games_played} GP)`:""}.`
       });
     }
@@ -1365,7 +1365,7 @@ function vsLineSection(m){
         sub:`${TEAMS.nick(r.team)} ${r.position||""}`.trim(),
         leoVal:`${(prob*100).toFixed(1)}%`,
         lineVal:`Fair ${fairTdOdds(prob)}`,
-        gapVal:"Opens Thu/Fri",
+        gapVal:"Line pending",
         note:`Top projected touchdown chance on the ${TEAMS.nick(r.team)} side (${(prob*100).toFixed(1)}% Leo prob).`,
         live:{type:"td",date:m.date,game_id:m.game_id,team:r.team,player:r.player}
       });

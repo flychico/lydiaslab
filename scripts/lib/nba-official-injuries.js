@@ -282,6 +282,7 @@ async function fetchOfficialNbaInjuries(targetDate, opts = {}) {
     const timeMatch = latestUrl.match(/Injury-Report_\d{4}-\d{2}-\d{2}_(\d{2}_\d{2}[AP]M)\.pdf/i);
     return {
       source: "official_nba",
+      date: targetDate,
       url: latestUrl,
       report_time_et: timeMatch ? timeMatch[1].replace("_", ":") : "",
       ...parsed,
@@ -289,6 +290,24 @@ async function fetchOfficialNbaInjuries(targetDate, opts = {}) {
   } catch (e) {
     return null;
   }
+}
+
+/**
+ * Convert an ISO timestamp or YYYY-MM-DD string to its YYYY-MM-DD date in America/New_York (ET).
+ * Returns "" if unparseable.
+ */
+function etDateOf(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  // "YYYY-MM-DD 12:45AM ET" already carries an ET date prefix
+  if (/^\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2}\s*[AP]M\s*ET$/i.test(s)) return s.slice(0, 10);
+  const ms = Date.parse(s);
+  if (Number.isFinite(ms)) {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(ms));
+  }
+  const m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : "";
 }
 
 /**
@@ -327,13 +346,18 @@ function refineFromEspnComment(espnStatus, shortComment) {
  *   2. For teams NOT YET SUBMITTED (or non-slate teams):
  *      - Fall back to ESPN rows refined via refineFromEspnComment(), so "available" is dropped
  *        and "questionable"/"doubtful" comments are never marked "out".
+ *      - Stamp report_date (in ET) and stale flag when report_date < targetDate so downstream
+ *        pages never present a prior-day ESPN entry under a newer official report timestamp.
+ *      - If opts.playedAfterMap provides a played date strictly after report_date, drop the stale row.
  */
-function reconcileInjuries(espnList, officialDoc) {
+function reconcileInjuries(espnList, officialDoc, opts = {}) {
   const espnByKey = new Map();
   for (const r of espnList || []) {
     espnByKey.set(`${r.team}|${normName(r.name)}`, r);
   }
 
+  const targetDate = opts.targetDate || (officialDoc && officialDoc.date) || "";
+  const playedAfterMap = opts.playedAfterMap || null;
   const submitted = (officialDoc && officialDoc.submittedTeams) ? officialDoc.submittedTeams : new Set();
   const out = [];
   const seenKeys = new Set();
@@ -347,6 +371,7 @@ function reconcileInjuries(espnList, officialDoc) {
       if (o.official_status === "available") continue; // Cleared to play!
       const espnMatch = espnByKey.get(key);
       const modelStatus = o.official_status === "out" ? "out" : "day-to-day";
+      const repDate = o.date || targetDate || "";
       out.push({
         id: espnMatch ? espnMatch.id : "",
         name: espnMatch ? espnMatch.name : o.name,
@@ -354,7 +379,8 @@ function reconcileInjuries(espnList, officialDoc) {
         status: modelStatus,
         official_status: o.official_status, // out | doubtful | questionable | probable
         detail: o.detail || (espnMatch ? espnMatch.detail : ""),
-        updated: officialDoc.report_time_et ? `${o.date} ${officialDoc.report_time_et} ET` : (espnMatch ? espnMatch.updated : ""),
+        updated: officialDoc.report_time_et ? `${repDate} ${officialDoc.report_time_et} ET` : (espnMatch ? espnMatch.updated : ""),
+        report_date: repDate,
         source: "official_nba",
       });
     }
@@ -363,10 +389,17 @@ function reconcileInjuries(espnList, officialDoc) {
   // 2) Fallback ESPN rows ONLY for teams that have NOT submitted an official NBA report yet
   for (const r of espnList || []) {
     if (submitted.has(r.team)) continue; // Official NBA report is authoritative for this team
-    const key = `${r.team}|${normName(r.name)}`;
+    const nKey = normName(r.name);
+    const key = `${r.team}|${nKey}`;
     if (seenKeys.has(key)) continue;
     const refined = refineFromEspnComment(r.status, r.short_comment || "");
     if (refined.official_status === "available") continue;
+    const repDate = etDateOf(r.updated);
+    if (playedAfterMap && repDate) {
+      const lastPlayed = playedAfterMap.get(nKey) || "";
+      if (lastPlayed && lastPlayed > repDate) continue; // Player already played after this stale ESPN listing
+    }
+    const isStale = !!(targetDate && repDate && repDate < targetDate);
     out.push({
       id: r.id || "",
       name: r.name,
@@ -375,6 +408,8 @@ function reconcileInjuries(espnList, officialDoc) {
       official_status: refined.official_status,
       detail: r.detail || "",
       updated: r.updated || "",
+      report_date: repDate,
+      ...(isStale ? { stale: true } : {}),
       source: "espn_fallback",
     });
   }
@@ -387,5 +422,6 @@ module.exports = {
   parseOfficialPdf,
   reconcileInjuries,
   refineFromEspnComment,
+  etDateOf,
   normName,
 };

@@ -396,9 +396,9 @@ function hiLine(name) {
 function sendConfirmation(env, row, token) {
   return sendEmail(env, row.email, token, "You are on the Leo list", "You are on the list", [
     t(hiLine(row.name)),
-    t("You are on the Leo list. Leo's free card comes to this address before NFL and NBA games: Leo's calls and the reasons behind them."),
-    { html: `Every call Leo makes is graded in public, misses included: <a href="${SITE}/" style="${A}">ndhorizon.com</a>.`,
-      text: `Every call Leo makes is graded in public, misses included: ${SITE}/` }
+    t("You are on the Leo free card list. Before NFL and NBA games (MLB returns Opening Day 2027), you will get Leo's win chances, spreads, player projections beside the line, and injury updates."),
+    { html: `Projections and research tools stay free forever at <a href="${SITE}/" style="${A}">ndhorizon.com</a>. Every betting lane is tested in the Lab before it earns live call status.`,
+      text: `Projections and research tools stay free forever at ${SITE}/. Every betting lane is tested in the Lab before it earns live call status.` }
   ]);
 }
 
@@ -410,8 +410,8 @@ async function sendFreeWelcome(env, row, token) {
   const addr = String(env.EMAIL_POSTAL_ADDRESS || "").trim();
   const utm = "?utm_source=leo_card&utm_medium=email&utm_campaign=free_welcome";
   const hi = hiLine(row.name);
-  const subject = "Welcome to Leo: how the free card works and where the record lives";
-  const preheader = "When your free card arrives, where every call is graded in public, and what members get on top.";
+  const subject = "Welcome to Leo: what stays free forever and how the Lab works";
+  const preheader = "When your free card arrives, where the public record lives, and what members get inside the Lab.";
   const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
   const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -431,32 +431,34 @@ async function sendFreeWelcome(env, row, token) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background-color:#F3ECDE;background-image:linear-gradient(135deg,#FBF7EF 0%,#F3ECDE 52%,#EDE3CE 100%);border:1px solid rgba(26,37,53,.25);border-radius:22px;margin:0 0 14px">
     <tr><td style="padding:24px 22px 18px;font-family:${SANS}">
       <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A5D14">Welcome to Leo</div>
-      <div style="font-family:${SERIF};font-size:30px;line-height:1.08;font-weight:600;color:#2A2620;margin:8px 0 10px">What arrives in your inbox and when</div>
-      <div style="font-size:15px;line-height:1.55;color:#675D4F">${esc(hi)} thanks for joining Leo. Every call is set before the game and graded in public after it, wins and losses alike.</div>
+      <div style="font-family:${SERIF};font-size:30px;line-height:1.08;font-weight:600;color:#2A2620;margin:8px 0 10px">Free tools forever. Proven calls in the Lab.</div>
+      <div style="font-size:15px;line-height:1.55;color:#675D4F">${esc(hi)} thanks for joining Leo. Projections, player pages, and trend tools stay free forever, and every betting lane is tested in private to 200 graded results before it earns live call status.</div>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
     <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
       <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">Your free card</div>
-      <p style="margin:0 0 10px;font-size:14px;line-height:1.55"><strong>NBA:</strong> daily before tipoff, once the evening injury report is in.</p>
-      <p style="margin:0;font-size:14px;line-height:1.55"><strong>NFL:</strong> every game day before kickoff, with Leo's win chances, calls, and one matchup to watch.</p>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55"><strong>NBA:</strong> daily before tipoff, once the evening injury report is in, with win chances, spreads, and player projections beside the line.</p>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55"><strong>NFL:</strong> every game day before kickoff, with Leo's win chances, spreads, injury updates, and one matchup to watch.</p>
+      <p style="margin:0;font-size:14px;line-height:1.55"><strong>MLB:</strong> in the offseason now; projections and umpire tools return Opening Day 2027.</p>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
     <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">The public graded record</div>
-      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">You never have to take Leo's word for anything. Every call is logged before kickoff or tip and graded the next morning:</p>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">Free tools &amp; public records</div>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">You never have to take Leo's word for anything. Every read freezes before start time and stays on the public record:</p>
       <p style="margin:0;font-size:14px;line-height:1.7">
         <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:700">NFL graded record</a> &middot;
         <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:700">NBA graded record</a> &middot;
+        <a href="${SITE}/results/${utm}" style="color:#1A2535;font-weight:700">MLB 2026 record</a> &middot;
         <a href="${SITE}/data-feed/${utm}" style="color:#1A2535;font-weight:700">Public data feed</a>
       </p>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 16px">
     <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">What members get on top</div>
-      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number) plus the morning after review explaining every miss.</p>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">What members get in the Lab</div>
+      <p style="margin:0 0 10px;font-size:14px;line-height:1.55">Leo Members get the live Lab board tracking every NBA and NFL lane to 200 graded results, positive units, and favorable line movement (MLB ready for Opening Day 2027), plus nightly ranked projection sheets, pre-slate Member Briefs, next-morning Miss Reviews, and proven calls the day a lane passes.</p>
       <p style="margin:0 0 14px;font-size:14px;line-height:1.55">Try it free for 7 days, then $10 a week. Cancel anytime before day 7 and pay nothing.</p>
       <p style="margin:0"><a href="${SITE}/membership/${utm}" style="display:inline-block;background:#1A2535;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px">Start your 7 day free trial &rarr;</a></p>
     </td></tr>
@@ -471,16 +473,18 @@ async function sendFreeWelcome(env, row, token) {
 </td></tr></table></body></html>`;
   const text = [
     hi, "",
-    "Thanks for joining Leo. Here is what arrives in your inbox and when.", "",
+    "Thanks for joining Leo. Projections, player pages, and trend tools stay free forever, and every betting lane is tested in private to 200 graded results before it earns live call status.", "",
     "YOUR FREE CARD",
-    "NBA: daily before tipoff, once the evening injury report is in.",
-    "NFL: every game day before kickoff, with Leo's win chances, calls, and one matchup to watch.", "",
-    "THE PUBLIC GRADED RECORD",
+    "NBA: daily before tipoff, once the evening injury report is in, with win chances, spreads, and player projections beside the line.",
+    "NFL: every game day before kickoff, with Leo's win chances, spreads, injury updates, and one matchup to watch.",
+    "MLB: in the offseason now; projections and umpire tools return Opening Day 2027.", "",
+    "FREE TOOLS & PUBLIC RECORDS",
     `NFL record: ${SITE}/nfl/results/${utm}`,
     `NBA record: ${SITE}/nba/results/${utm}`,
+    `MLB 2026 record: ${SITE}/results/${utm}`,
     `Public data feed: ${SITE}/data-feed/${utm}`, "",
-    "WHAT MEMBERS GET ON TOP",
-    "Leo Members get the full member brief before every NFL and NBA slate (every call, the reasoning in plain words, and the injury, quarterback, and referee inputs behind the number) plus the morning after review explaining every miss.",
+    "WHAT MEMBERS GET IN THE LAB",
+    "Leo Members get the live Lab board tracking every NBA and NFL lane to 200 graded results, positive units, and favorable line movement (MLB ready for Opening Day 2027), plus nightly ranked projection sheets, pre-slate Member Briefs, next-morning Miss Reviews, and proven calls the day a lane passes.",
     `Start your 7 day free trial (then $10 a week, cancel anytime before day 7): ${SITE}/membership/${utm}`, "",
     "Analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).",
     ...(addr ? [addr] : []),
@@ -506,8 +510,8 @@ async function sendWelcome(env, to, name, token) {
   const addr = String(env.EMAIL_POSTAL_ADDRESS || "").trim();
   const utm = "?utm_source=leo_member&utm_medium=email&utm_campaign=member_welcome";
   const hi = hiLine(name);
-  const subject = "Welcome to Leo membership: what arrives and when";
-  const preheader = "You're in. Here is your member brief schedule, live graded records, and billing details.";
+  const subject = "Welcome to Leo membership: your live Lab board and member schedule";
+  const preheader = "You're in. Open the live Lab board in the Member Hub, plus your brief schedule and billing details.";
   const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
   const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
 
@@ -543,10 +547,10 @@ async function sendWelcome(env, to, name, token) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background-color:#1A2535;background-image:linear-gradient(135deg,#131D2B 0%,#1A2535 60%,#23344C 100%);border-top:4px solid #C9A84C;border-radius:18px;margin:0 0 14px">
     <tr><td style="padding:26px 24px 24px;font-family:${SANS}">
       <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E2C572;margin-bottom:8px">Welcome to Leo Membership</div>
-      <div style="font-family:${SERIF};font-size:30px;line-height:1.12;font-weight:700;color:#FFFFFF;margin:0 0 10px">You&rsquo;re in. Here&rsquo;s what arrives and when.</div>
-      <div style="font-size:15px;line-height:1.58;color:#E2E8F0;margin:0 0 18px">${esc(hi)} thanks for joining Leo. Every call is locked before kickoff or tip and graded in public the next morning, wins and misses alike.</div>
+      <div style="font-family:${SERIF};font-size:30px;line-height:1.12;font-weight:700;color:#FFFFFF;margin:0 0 10px">You&rsquo;re in. Welcome to the Lab.</div>
+      <div style="font-size:15px;line-height:1.58;color:#E2E8F0;margin:0 0 18px">${esc(hi)} thanks for joining Leo. You now have full access to the live Lab board tracking every NBA and NFL lane to 200 graded results (MLB ready for Opening Day 2027), nightly ranked projection sheets, Member Briefs, and proven calls the day a lane passes.</div>
       <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td style="padding-right:10px;padding-bottom:6px"><a href="${SITE}/nba/scoreboard/${utm}" style="display:inline-block;background:#C9A84C;color:#131D2B;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px">Tonight&rsquo;s NBA Board &rarr;</a></td>
+        <td style="padding-right:10px;padding-bottom:6px"><a href="${SITE}/member-hub/${utm}" style="display:inline-block;background:#C9A84C;color:#131D2B;text-decoration:none;font-weight:800;font-size:14px;padding:11px 18px;border-radius:10px">Open Live Lab Board &rarr;</a></td>
         <td style="padding-bottom:6px"><a href="${SITE}/nfl/week/${utm}" style="display:inline-block;background:rgba(255,255,255,.10);color:#FAF7F2;border:1px solid rgba(226,197,114,.45);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">NFL Week Card &rarr;</a></td>
       </tr></table>
     </td></tr>
@@ -555,15 +559,26 @@ async function sendWelcome(env, to, name, token) {
   <!-- Member Delivery Cadence Card -->
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FFFFFF;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
     <tr><td style="padding:20px 22px;font-family:${SANS};color:#1A2535">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8A6816;margin-bottom:12px">Your Member Schedule</div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8A6816;margin-bottom:12px">Your Member Access &amp; Schedule</div>
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 12px">
+        <tr>
+          <td width="4" style="background:#C9A84C;border-radius:4px"></td>
+          <td style="padding:2px 0 2px 12px">
+            <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A6816">Live Anytime in the Member Hub</div>
+            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Lab Board &amp; Nightly Ranked Projection Sheets</div>
+            <div style="font-size:14px;line-height:1.55;color:#475569">Sign in with your email (1-click link, no password) to inspect every NBA and NFL lane&rsquo;s live record, units, line movement toward or against Leo, and progress toward 200 graded results. MLB joins Opening Day 2027.</div>
+          </td>
+        </tr>
+      </table>
 
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 0 12px">
         <tr>
           <td width="4" style="background:#C9A84C;border-radius:4px"></td>
           <td style="padding:2px 0 2px 12px">
             <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A6816">Before Every NFL &amp; NBA Slate</div>
-            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Member Brief</div>
-            <div style="font-size:14px;line-height:1.55;color:#475569">Every call Leo makes, the reasoning in plain words, and the inputs behind the number: starting quarterbacks, players ruled out, team ratings, referee context, and Leo&rsquo;s number beside the posted line.</div>
+            <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Member Brief &amp; Proven Calls</div>
+            <div style="font-size:14px;line-height:1.55;color:#475569">The reasoning in plain words, starting quarterbacks, players ruled out, team ratings, referee context, Leo&rsquo;s number beside the posted line, and proven calls the day a lane clears the 200-graded proof bar.</div>
           </td>
         </tr>
       </table>
@@ -574,7 +589,7 @@ async function sendWelcome(env, to, name, token) {
           <td style="padding:2px 0 2px 12px">
             <div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#475569">The Morning After (After 7:00 AM ET)</div>
             <div style="font-size:15px;font-weight:800;color:#1A2535;margin:2px 0 4px">The Morning Review</div>
-            <div style="font-size:14px;line-height:1.55;color:#475569">Every miss with its reason, every upset, and what Leo got right. Never sent overnight.</div>
+            <div style="font-size:14px;line-height:1.55;color:#475569">Every miss explained against the box score and closing line, every upset, and what Leo got right. Never sent overnight.</div>
           </td>
         </tr>
       </table>
@@ -586,12 +601,13 @@ async function sendWelcome(env, to, name, token) {
   <!-- Public Graded Record Card -->
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:16px;margin:0 0 14px">
     <tr><td style="padding:18px 22px;font-family:${SANS};color:#1A2535">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8A6816;margin-bottom:6px">Inspect the Live Record</div>
-      <div style="font-size:14px;line-height:1.55;color:#475569;margin-bottom:12px">While you wait, every graded pick, prop lean, and loss stays open on the site:</div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#8A6816;margin-bottom:6px">Inspect the Lab &amp; Public Records</div>
+      <div style="font-size:14px;line-height:1.55;color:#475569;margin-bottom:12px">Open the live Lab board or inspect every graded result on the site:</div>
       <div style="font-size:14px;line-height:1.8">
-        <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NFL Graded Results</a> &nbsp;&middot;&nbsp;
-        <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NBA Graded Results</a> &nbsp;&middot;&nbsp;
-        <a href="${SITE}/nba/leans/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NBA Lean Tracker</a>
+        <a href="${SITE}/member-hub/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">Member Hub (Lab Board)</a> &nbsp;&middot;&nbsp;
+        <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NFL Results</a> &nbsp;&middot;&nbsp;
+        <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">NBA Results</a> &nbsp;&middot;&nbsp;
+        <a href="${SITE}/results/${utm}" style="color:#1A2535;font-weight:800;text-decoration:underline">MLB 2026 Results</a>
       </div>
     </td></tr>
   </table>
@@ -627,16 +643,19 @@ async function sendWelcome(env, to, name, token) {
 
   const text = [
     hi, "",
-    "Welcome to Leo membership. Here is what arrives in this inbox and when.", "",
-    "1. BEFORE EVERY NFL & NBA SLATE: THE MEMBER BRIEF",
-    "Every call Leo makes, the reasoning in plain words, and the inputs behind the number: starting quarterbacks, players ruled out, team ratings, referee context, and Leo's number beside the posted line.", "",
-    "2. THE MORNING AFTER (AFTER 7:00 AM ET): THE MORNING REVIEW",
-    "Every miss with its reason, every upset, and what Leo got right. Never sent overnight.", "",
+    "Welcome to Leo membership. You now have full access to the live Lab board tracking every NBA and NFL lane to 200 graded results (MLB ready for Opening Day 2027), nightly ranked projection sheets, Member Briefs, and proven calls the day a lane passes.", "",
+    "1. LIVE ANYTIME IN THE MEMBER HUB: THE LAB BOARD & NIGHTLY SHEETS",
+    `Sign in with your email (1-click link, no password) at ${SITE}/member-hub/${utm} to see every lane's record, units, line movement toward or against Leo, and progress toward 200 graded results.`, "",
+    "2. BEFORE EVERY NFL & NBA SLATE: THE MEMBER BRIEF & PROVEN CALLS",
+    "The reasoning in plain words, starting quarterbacks, players ruled out, team ratings, referee context, Leo's number beside the posted line, and proven calls the day a lane clears the proof bar.", "",
+    "3. THE MORNING AFTER (AFTER 7:00 AM ET): THE MORNING REVIEW",
+    "Every miss explained against the box score and closing line, every upset, and what Leo got right. Never sent overnight.", "",
     "Your first brief arrives before the next NFL or NBA slate. During the season that is usually the same day.", "",
-    "LIVE GRADED RECORDS",
+    "LAB & PUBLIC RECORDS",
+    `Member Hub (Lab Board): ${SITE}/member-hub/${utm}`,
     `NFL Results: ${SITE}/nfl/results/${utm}`,
     `NBA Results: ${SITE}/nba/results/${utm}`,
-    `NBA Lean Tracker: ${SITE}/nba/leans/${utm}`, "",
+    `MLB 2026 Results: ${SITE}/results/${utm}`, "",
     "BILLING & SUPPORT",
     `Your membership renews through PayPal on the plan you chose: $10 a week after your 7-day free trial (cancel before day 7 and pay nothing), or $50 a month. Cancel anytime in PayPal or by writing to support@ndhorizon.com. Payments are not refunded except a charge after cancellation or a double charge, which we refund in full (${SITE}/refunds/${utm}). Questions? Just reply to this email.`, "",
     "Lynold Rivera",
@@ -660,10 +679,10 @@ async function sendWelcome(env, to, name, token) {
 
 // An address typed on the member form when no welcome is due for it.
 function sendSaved(env, to, token) {
-  return sendEmail(env, to, token, "Saved: your Leo member emails come here", "Saved", [
-    t("Leo member emails for your membership will come to this address from now on: the brief before every NFL and NBA slate and the review the morning after."),
-    { html: `If your membership is not active yet, nothing arrives until it is: <a href="${SITE}/membership/" style="${A}">ndhorizon.com/membership</a>. Questions go to support@ndhorizon.com.`,
-      text: `If your membership is not active yet, nothing arrives until it is: ${SITE}/membership/. Questions go to support@ndhorizon.com.` },
+  return sendEmail(env, to, token, "Saved: your Leo member emails and Member Hub access", "Saved", [
+    t("Your Leo Member Briefs, Morning Reviews, and 1-click Member Hub sign-in links for the live Lab board will go to this address from now on."),
+    { html: `Open the <a href="${SITE}/member-hub/" style="${A}">Member Hub</a> anytime with your email. If your membership is not active yet, nothing arrives until it is: <a href="${SITE}/membership/" style="${A}">ndhorizon.com/membership</a>. Questions go to support@ndhorizon.com.`,
+      text: `Open the Member Hub anytime with your email: ${SITE}/member-hub/. If your membership is not active yet, nothing arrives until it is: ${SITE}/membership/. Questions go to support@ndhorizon.com.` },
     t("Leo")
   ]);
 }

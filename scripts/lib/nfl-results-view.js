@@ -205,7 +205,17 @@ function gameRow(g, tracker, nick) {
       }).join("")
     : '<div class="call-pill none"><span>No official call</span></div>';
 
-  const passes = (g.read || []).filter(x => !x.call).map(x => x.market.toLowerCase() + " (" + esc(String(x.pass || "").replace(/^([A-Z]{2,3}) /, (m, c) => nick(c) + " ")) + ")");
+  const cleanPass = raw => {
+    let s = String(raw || "").trim();
+    s = s.replace(/^([A-Z]{2,3}) /, (m, c) => nick(c) + " ");
+    s = s.replace(/,\s*past\s+-230\b/i, ", price heavier than -230");
+    s = s.replace(/\bRef favors Home\b(?!\s+team)/g, "Ref favors Home team");
+    s = s.replace(/\bRef favors Away\b(?!\s+team)/g, "Ref favors Away team");
+    s = s.replace(/^below call bar$/i, "did not meet call bar");
+    s = s.replace(/^models disagree$/i, "win chance and spread disagreed");
+    return s;
+  };
+  const passes = (g.read || []).filter(x => !x.call).map(x => x.market.toLowerCase() + " (" + esc(cleanPass(x.pass)) + ")");
   const read = g.leo && g.leo.pick && g.leo.prob != null
     ? 'Leo pre-kickoff: <b>' + N(g.leo.pick) + ' ' + Math.round(g.leo.prob) + '%</b> ' + (g.leo_right_winner == null ? '' : '<span class="' + (g.leo_right_winner ? 'ok">&#10004; Right' : 'no">&#10008; Wrong') + '</span>')
     : '';

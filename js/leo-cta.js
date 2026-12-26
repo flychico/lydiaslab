@@ -11,8 +11,8 @@
   var CSS = ".leo-cta{margin:14px 0;padding:12px 14px;border:1px solid var(--border,#e2d9c8);border-left:4px solid #C9A84C;border-radius:12px;background:var(--bg-elev,#fbf8f2);font-size:.95rem;line-height:1.5}"
     + ".leo-cta a{font-weight:700}";
   function html() {
-    return '<p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: every game with Leo\'s win chance. '
-      + 'Full brief for <a href="/membership/">members</a>.</p>';
+    return '<p class="leo-cta"><a href="/membership/#free">Free daily card</a> by email: pre-game win chances, player projections, and injury updates. '
+      + '<a href="/membership/#join">Members get the live Lab board and nightly sheets (7 days free)</a>.</p>';
   }
   function style() { return "<style>" + CSS + "</style>"; }
   var api = { html: html, style: style, CSS: CSS };

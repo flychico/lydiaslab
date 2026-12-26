@@ -373,7 +373,7 @@ function brief(games, opts = {}) {
     ? `<div style="${F};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${E.X.line};line-height:1.45">${notes.map(esc).join("<br>")}</div>`
     : "";
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nfl");
-  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Trends</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
+  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/member-hub/" style="color:${T.navy};font-weight:700;text-decoration:none">Live Lab Board</a> &middot; <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Trends</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
 
   const yest = E.yesterdayBanner("nfl", date);
   const body = [
@@ -390,14 +390,14 @@ function brief(games, opts = {}) {
     featured.length ? `<div style="${F};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; head referee" : "Games with official calls"}</div>` + featured.map(x => x.html).join("") : "",
     RT.html,
     R.text ? `<div style="${F};font-size:12px;color:${T.dim};padding:4px 4px 12px;line-height:1.5">${esc(R.text)} <a href="${E.SITE}/nfl/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>` : "",
-    E.footer({ links: [[`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/trends/`, "NFL Trends"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
+    E.footer({ links: [[`${E.SITE}/member-hub/`, "Live Lab Board"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
       note: "A call is Leo&rsquo;s graded read, not a wager. Every win and miss stays on the public record." })
   ].filter(Boolean).join("\n");
 
   const html = E.shell({ title: subject, preheader: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} (${callBreakdown}) plus head referee splits.`, body });
   const text = [
     sample,
-    `Leo NFL Member Brief — Week ${week}, ${nice}`.replace(" — ", ", "),
+    `Leo NFL Member Brief, Week ${week}, ${nice}`,
     `Official calls: ${totalCalls} (${callBreakdown}) · First kickoff ${clock(games[0].kickoff)}`,
     "",
     "OFFICIAL CALLS",
@@ -492,11 +492,11 @@ function review(rv, date) {
 // Free card call to action (Lynold, 2026-11-22, from the outside review): one clear ask, the $10 week, and after a
 // winning day one line on it.
 function upsell(winLine = "", memberToday = "") {
-  const line = memberToday || "Members get the reasoning behind every call and every miss explained the next morning.";
+  const line = memberToday || "Members get the live Lab board (every NFL and NBA lane tracked to 200 graded results, units, and line movement; MLB returns Opening Day 2027), nightly ranked projection sheets, full pre-slate briefs and morning reviews, and proven calls the day a lane passes.";
   const cta = "Start a 7 day free trial (then $10 a week)";
   return {
-    html: E.panel("Members got this today", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${winLine ? `<b>${esc(winLine)}</b><br>` : ""}${esc(line)}<br><a href="${MEMBERSHIP}#join" style="color:${T.navy};font-weight:800;text-decoration:none">${cta} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${MEMBERSHIP}#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a real Member Brief sample</a></div>`),
-    text: `${winLine ? winLine + "\n" : ""}${line}\n${cta}: ${MEMBERSHIP}#join\nRead a real Member Brief sample: ${MEMBERSHIP}#samples`
+    html: E.panel("Inside Leo Membership &middot; The Lab", `<div style="${F};font-size:14px;color:${T.text};line-height:1.5">${winLine ? `<b>${esc(winLine)}</b><br>` : ""}${esc(line)}<br><a href="${MEMBERSHIP}#join" style="color:${T.navy};font-weight:800;text-decoration:none">${cta} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${MEMBERSHIP}#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a sample Member Brief</a></div>`),
+    text: `${winLine ? winLine + "\n" : ""}${line}\n${cta}: ${MEMBERSHIP}#join\nRead a sample Member Brief: ${MEMBERSHIP}#samples`
   };
 }
 
