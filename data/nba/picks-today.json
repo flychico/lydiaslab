@@ -1,8 +1,8 @@
 {
  "date": "2026-12-25",
- "generated_at": "2026-12-26T00:29:35.908Z",
+ "generated_at": "2026-12-26T02:20:30.992Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-26T00:29:25Z",
+ "injuries_as_of": "2026-12-26T02:20:20Z",
  "data_through": "2026-12-23",
  "games_rated": 453,
  "lean_edge_pts": 4,
@@ -1120,15 +1120,15 @@
    "game_id": "401909099",
    "date": "2026-12-25",
    "tip_utc": "2026-12-25T22:00:00.000Z",
-   "state": "in",
-   "completed": false,
-   "status": "4:59 - 4th",
+   "state": "post",
+   "completed": true,
+   "status": "Final",
    "home": "LAL",
    "away": "PHI",
    "home_name": "Los Angeles Lakers",
    "away_name": "Philadelphia 76ers",
-   "hs": 91,
-   "as": 111,
+   "hs": 104,
+   "as": 126,
    "neutral": false,
    "venue": "crypto.com Arena",
    "market": {
@@ -1700,15 +1700,15 @@
    "game_id": "401909100",
    "date": "2026-12-25",
    "tip_utc": "2026-12-26T01:00:00.000Z",
-   "state": "pre",
+   "state": "in",
    "completed": false,
-   "status": "12/25 - 8:00 PM EST",
+   "status": "Halftime",
    "home": "MIN",
    "away": "OKC",
    "home_name": "Minnesota Timberwolves",
    "away_name": "Oklahoma City Thunder",
-   "hs": 0,
-   "as": 0,
+   "hs": 56,
+   "as": 52,
    "neutral": false,
    "venue": "Target Center",
    "market": {
@@ -2473,13 +2473,13 @@
    "venue": "Chase Center",
    "market": {
     "provider": "Draft Kings",
-    "home_spread": 4.5,
-    "home_ml": 155,
-    "away_ml": -185,
-    "total": 235.5,
+    "home_spread": 3.5,
+    "home_ml": 137,
+    "away_ml": -162,
+    "total": 236.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
-    "p_home": 0.37661050545094155,
+    "p_home": 0.40561042821314675,
     "open_market": {
      "home_spread": 1.5,
      "home_ml": -103,
@@ -2564,7 +2564,7 @@
        "ppg": 29.1,
        "rpg": 3.9,
        "apg": 4.1,
-       "status": "questionable"
+       "status": ""
       },
       {
        "name": "Draymond Green",
@@ -2573,7 +2573,7 @@
        "ppg": 4.1,
        "rpg": 4.6,
        "apg": 6,
-       "status": "probable"
+       "status": ""
       },
       {
        "name": "De'Anthony Melton",
@@ -2618,20 +2618,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Right ACL Repair / Surgery",
-       "source": "official_nba"
-      },
-      {
-       "name": "Stephen Curry",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Elbow Injury Management",
-       "source": "official_nba"
-      },
-      {
-       "name": "Draymond Green",
-       "status": "day-to-day",
-       "official_status": "probable",
-       "detail": "Left Abdominal Injury Management",
        "source": "official_nba"
       },
       {
@@ -3070,22 +3056,12 @@
     ]
    },
    "latest": {
-    "captured_at": "2026-12-26T00:29:35.908Z",
-    "p_home": 0.457,
-    "home_margin": -1.5,
-    "home_spread": 2,
+    "captured_at": "2026-12-26T02:20:30.992Z",
+    "p_home": 0.506,
+    "home_margin": 0.2,
+    "home_spread": 0,
     "missing": {
      "home": [
-      {
-       "name": "Stephen Curry",
-       "id": "3975",
-       "mpg": 28,
-       "value": 17.7,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Right Elbow Injury Management"
-      },
       {
        "name": "De'Anthony Melton",
        "id": "4066436",
@@ -3095,16 +3071,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Left Knee Injury Management"
-      },
-      {
-       "name": "Draymond Green",
-       "id": "6589",
-       "mpg": 26.7,
-       "value": 0,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "probable",
-       "detail": "Left Abdominal Injury Management"
       }
      ],
      "away": [
@@ -3153,25 +3119,25 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -1.5,
-      "p_home": 0.457
+      "home_margin": 0.2,
+      "p_home": 0.506
      },
      "elo": {
-      "home_margin": -2.2,
-      "p_home": 0.436
+      "home_margin": -0.9,
+      "p_home": 0.474
      },
      "eff": {
-      "home_margin": -1.4,
-      "p_home": 0.46
+      "home_margin": -0.1,
+      "p_home": 0.498
      },
      "ensemble": {
-      "home_margin": -1.7,
-      "p_home": 0.451,
+      "home_margin": -0.3,
+      "p_home": 0.493,
       "pick": null
      },
      "scoring": {
-      "home_margin": -1.8,
-      "p_home": 0.449,
+      "home_margin": -0.2,
+      "p_home": 0.495,
       "shadow": true
      }
     }
