@@ -314,7 +314,9 @@ function gradeText(row, gr) {
 
 /* ---------------- email ---------------- */
 
-const KEY = process.env.RESEND_API_KEY, TO = process.env.AUDIT_EMAIL;
+// Stopped (Lynold, 2026-12-25): "I do not use the graphics in the email, i use what the website produce."
+// The play file is still saved for the site. Set POST_EMAILS=on to bring it back.
+const KEY = process.env.RESEND_API_KEY, TO = process.env.POST_EMAILS === "on" ? process.env.AUDIT_EMAIL : "";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 async function email(subject, intro, text, note) {
   const html = `<div style="font-family:Georgia,serif;max-width:560px;color:#1A2535">

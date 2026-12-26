@@ -2997,3 +2997,11 @@ Moves: pipeline reliability.
   - Please sync private Leo Manager docs (`ADMIN_RULES.md`, `DECISIONS`, `TD_PICKS_TEST_2026-11-26.md`) to match the **Current Live Rules Snapshot** above — do not revert `-165`, `2026-11-30` launch dates, or `official` prop call criteria.
   - Monitor NBA `PTS` and `PRA` live MAE over the next 1–2 weeks with `MEDIAN_SCALE: 0.97`; once live MAE matches or beats DraftKings, we can add `"pra"` / `"pts"` to `ELIGIBLE_MARKETS` in `scripts/lib/nba-prop-calls.js`.
   - Optional future tightening Lynold may ask about: NBA ML cap `-165 → -150` (walk-forward `+15.2%` ROI).
+
+## 2026-12-25 Owner emails stopped (Leo Manager)
+Lynold: "i need all these daily emails to stop ... I do not use the graphics in the email, i use what the website produce" and "why am i gettig owner's copy of email when i am a member and also on the free list ... fix the redudancy".
+- send-x-posts.js and x-play.js: no email unless POST_EMAILS=on. Site files (latest post text, x-play JSON) still written.
+- send-nba-card-emails.js, send-nfl-card-emails.js: owner copies off unless OWNER_COPIES=on.
+- send-nba-member-review.js: off unless OWNER_COPIES=on (comes back only as the reader-focused review, if Lynold wants it).
+- send-member-emails.js (MLB): no default owner copy.
+Members and the free list still get their emails as before. Antigravity: do not add owner copies or post emails back.

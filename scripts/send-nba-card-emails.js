@@ -103,7 +103,8 @@ async function main() {
   }
   // Owner copies (Lynold, 2026-12-08: "We will need to receive the preview that our members are getting"):
   // the member brief and the free card, exactly as sent, to the AUDIT_EMAIL secret. Not counted in the log.
-  const owner = (process.env.AUDIT_EMAIL || "").trim();
+// Owner copies stopped (Lynold, 2026-12-25): he is on the member and free lists and already gets both.
+  const owner = process.env.OWNER_COPIES === "on" ? (process.env.AUDIT_EMAIL || "").trim() : "";
   if (owner) {
     for (const [label, e] of [["what members got", brief], ["what the free list got", email]]) {
       const r = await sendOne({ from: EMAIL_FROM, to: [owner], reply_to: EMAIL_REPLY_TO || undefined, subject: `Owner copy, ${label}: ${e.subject}`, html: e.html, text: e.text }, { key: RESEND_API_KEY });

@@ -35,7 +35,9 @@ const sport = String(sportArg || "").toLowerCase();
 const dates = rest.join(" ").split(/[\s,]+/).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d));
 if (!["nba", "nfl", "parlay"].includes(sport) || !dates.length) { console.log("usage: send-x-posts.js <nba|nfl|parlay> <date> [...]"); process.exit(0); }
 
-const KEY = process.env.RESEND_API_KEY, TO = process.env.AUDIT_EMAIL;
+// Stopped (Lynold, 2026-12-25): "I do not use the graphics in the email, i use what the website produce."
+// The site files above are still written; only the email is off. Set POST_EMAILS=on to bring it back.
+const KEY = process.env.RESEND_API_KEY, TO = process.env.POST_EMAILS === "on" ? process.env.AUDIT_EMAIL : "";
 const FROM = "Leo <cards@ndhorizon.com>";
 const PW_DIR = "/tmp/leo-pw";
 
@@ -261,7 +263,7 @@ function postBy(sport, date, post) {
       if (post._final) note = "";   // the one email of the day, not an update
       const subject = `Leo ${sport.toUpperCase()} post ${date} ${post.id}${post._final ? " (final)" : note ? " (updated)" : ""} · ${postBy(sport, date, post)}`;
       if (DRY) { console.log(`[dry] would send: ${subject}`); continue; }
-      if (!KEY || !TO) { console.log("::warning::RESEND_API_KEY or AUDIT_EMAIL missing; post not sent"); return; }
+      if (!KEY || !TO) { console.log("Post emails are off (POST_EMAILS not on)."); return; }
       if (!ensurePlaywright()) return;
       const out = `/tmp/${sport}-${date}-${post.id}.jpg`;
       let card;

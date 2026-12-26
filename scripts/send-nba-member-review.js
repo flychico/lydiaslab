@@ -69,8 +69,9 @@ async function main() {
   if (!RESEND_API_KEY || !EMAIL_FROM) { console.log("NBA review: RESEND_API_KEY or EMAIL_FROM not set, skipped."); return; }
   // Owner copy only (Lynold, 2026-12-24: "I do not want members getting this email"). Members no longer get
   // the morning review; it goes to the owner address alone, marked as an owner copy.
-  const owner = (process.env.AUDIT_EMAIL || "").trim();
-  if (!owner) { console.log("NBA review: AUDIT_EMAIL not set, owner copy skipped."); return; }
+  // Stopped (Lynold, 2026-12-25): daily emails he does not use. Comes back only when the review is rebuilt for readers.
+  const owner = process.env.OWNER_COPIES === "on" ? (process.env.AUDIT_EMAIL || "").trim() : "";
+  if (!owner) { console.log("NBA review email is off."); return; }
   const members = [owner];
   email.subject = "Owner copy: " + email.subject;
   let sent = 0, failed = 0; const errors = [];
