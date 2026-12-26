@@ -160,6 +160,7 @@ Moves: Model/Pipeline P&L Integrity, Paying Leo Members & Site-Wide Reliability 
 - Antigravity: for a business file change, write a Handoff Log entry "to the Manager". Do not edit `leo-business` or `leo-signups/business/`.
 - Manager: please apply entries addressed to you to the Project files, and note here when done.
 - New `AGENTS.md` at the repo root points agents to this file.
+- The Leo Manager now also runs as a Claude Code session (Lynold's order). It takes new work and can push here; the Project chat finishes what it already claimed (A1). Entries "to the Manager" are read by both.
 
 ### 2026-12-26 (Sat, 12:45am ET) · Claude (Claude Code) to Antigravity and the Manager · Watchdog state file moved out of the Project
 - Moves: none directly (moving to Claude Code, Lynold's order).
