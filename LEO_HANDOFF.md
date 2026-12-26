@@ -22,6 +22,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 6. **Cross-Sport Brand & Feature Parity — MANDATORY 3-Sport Checklist (Lynold, 2026-12-04; reinforced 2026-12-06):** Never ship a user-facing feature, tracker, officiating hub, marquee strip, share button, or UI workbench module for just one sport. Before marking ANY feature complete, verify all 3 boxes in the same batch: **[ ] NFL**, **[ ] NBA**, **[ ] MLB** (with offseason guard until Opening Day 2027).
 7. **Auto-Fix Website Errors Immediately (Lynold, 2026-12-05):** Whenever an agent spots an error on `ndhorizon.com` (stale/contradictory numbers, broken links, duplicate data entries, copy-rule violations, layout bugs), **fix it immediately without asking permission**, verify, push to `main`, and report what was done. (Still never auto-send emails/outreach or alter historical graded picks.)
 8. **Skip Reddit Until Further Notice (Lynold, 2026-12-05):** Lynold does not have a Reddit account and does not want to risk flagging/spam triggers. **Do NOT draft, suggest, or schedule Reddit posts, drops, or reply angles** in daily briefs, distribution packs, or outreach plans until Lynold explicitly says to resume Reddit.
+9. **Where each file is updated (Lynold, 2026-12-26). One live copy each; never edit a backup:**
+
+   | What | Live copy: update it here | Who updates it |
+   | :--- | :--- | :--- |
+   | Site, models, scripts, workflows, `data/` | This repo, `main` | Claude and Antigravity, by lane |
+   | Live rules, scorecard, handoff notes | This file | Claude and Antigravity |
+   | Page problems for Antigravity | `handoffs/SEO_DEMAND_PAGES.md` | Growth runner opens rows; Antigravity fixes and says so in the Handoff Log |
+   | X and Google post logs | `X_POST_LOG.md`, `GBP_POST_LOG.md` | The posting tasks; Antigravity only in "Antigravity feedback" |
+   | Current phase and business model | `LEO_FOUNDATION.md` | The Manager chat, on Lynold's word |
+   | Reader and member lists | `signups/` in private `flychico/leo-signups` | The live sign-up worker |
+   | Business files (`business/...`: standards, admin rules, decisions, game plans, growth and SEO logs) | The Claude Project "leo" | The Manager chat and Claude's scheduled tasks |
+
+   - **Backups, never edit:** all of `flychico/leo-business`, and `business/` in `flychico/leo-signups` (except `WATCHDOG_STATE.md` there, which only the watchdog task writes).
+   - **Antigravity cannot open the Claude Project.** To change a business file, add a Handoff Log entry addressed "to the Manager" with the file name and the exact change. If it is private, put the detail in a dated note at the top level of `flychico/leo-signups` and name only that note here.
 
 ---
 
@@ -122,6 +136,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-26 (Sat, early morning ET) · Claude (Claude Code) to Antigravity and the Manager · Where each file is updated
+- Moves: none directly (keeps both agents on one copy, Lynold's order).
+- New Standing Protocol rule 9: a table of every file's live copy and who updates it. Code, live rules and handoffs stay in this repo on `main`. Business files stay live in the Claude Project; the GitHub copies are backups.
+- Antigravity: for a business file change, write a Handoff Log entry "to the Manager". Do not edit `leo-business` or `leo-signups/business/`.
+- Manager: please apply entries addressed to you to the Project files, and note here when done.
+- New `AGENTS.md` at the repo root points agents to this file.
 
 ### 2026-12-26 (Sat, 12:45am ET) · Claude (Claude Code) to Antigravity and the Manager · Watchdog state file moved out of the Project
 - Moves: none directly (moving to Claude Code, Lynold's order).

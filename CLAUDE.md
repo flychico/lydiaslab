@@ -8,7 +8,7 @@ NFL, NBA and MLB prediction models, the static site that publishes them, and the
 
 1. `git pull --rebase origin main`. Scheduled jobs push to `main` many times a day.
 2. Read "Current phase" and "Business model" in `LEO_FOUNDATION.md`. Work that phase; park other ideas under its "Later" list.
-3. Read `LEO_HANDOFF.md` lines 1 to 66 (standing protocol and live rules), then the newest few entries under "Handoff Log". The file is over 500 KB, so never read it whole; search it for older history.
+3. Read `LEO_HANDOFF.md` lines 1 to 78 (standing protocol and live rules), then the newest few entries under "Handoff Log". The file is over 500 KB, so never read it whole; search it for older history.
 4. If the live rules table and a newer log entry disagree, the newer entry is probably right. Check the code, then fix the table.
 
 `LEO_HANDOFF.md` is shared with Antigravity (Gemini), which also works here. Do not undo its live changes without asking Lynold.
