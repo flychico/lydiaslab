@@ -8,7 +8,7 @@
  *   node scripts/project-nba-props.js              (today, Eastern; games that have not tipped)
  *   node scripts/project-nba-props.js 2026-11-27   (a past date: every game, rows marked source=backfill)
  *
- * Appends to data/nba/prop-proj/<date>.csv, a row only when the projection (0.1) or the saved line changed since the
+ * Appends to data/nba/prop-proj/<date>.csv, a row only when the projection (0.1), saved line, status or team changed since the
  * last row for that player and market, so the file holds the projection at each read and the last one before tip.
  * Players: everyone with a saved line, plus anyone with 5+ games this season and 20+ projected minutes.
  * Absences: Leo's injury list for the game (data/nba/picks-<date>.json, leo.missing): an out player is not projected;
@@ -19,6 +19,9 @@
 const fs = require("fs");
 const path = require("path");
 const PM = require("./lib/nba-props-model");
+const { teamInGame } = require("./lib/nba-player-team");
+const { loadMoves } = require("./lib/nba-roster-moves");
+const { normName } = require("./lib/nba-official-injuries");
 
 const ROOT = path.join(__dirname, "..");
 const TODAY = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
@@ -114,6 +117,7 @@ async function main() {
     }
   }
 
+  const moves = new Map(loadMoves(path.join(ROOT, "data/nba"), DATE).map(mv => [normName(mv.name), mv]));
   const at = now.toISOString(), out = [];
   for (const g of games) {
     const gid = String(g.game_id);
@@ -131,10 +135,10 @@ async function main() {
         const lg = lineGamesByPlayer.get(id);
         if (lg && !lg.has(gid)) return false;
         const hasLineHere = !!(lg && lg.has(gid));
-        const lineTeam = lineTeamByGamePlayer.get(`${gid}|${id}`) || "";
-        const onThisTeam = lineTeam ? (lineTeam === String(team).toUpperCase()) : (p.team === team);
-        if (!onThisTeam) return false;
-        return hasLineHere || recent.has(p.games[p.games.length - 1].date);
+        // One player, one team. The line file can still carry a traded player's old team (lib/nba-player-team.js).
+        const side = teamInGame({ home: g.home, away: g.away, lastTeam: p.team, lineTeam: lineTeamByGamePlayer.get(`${gid}|${id}`), move: moves.get(normName(names.get(id) || "")) });
+        if (side !== team) return false;
+        return hasLineHere || (p.team === team && recent.has(p.games[p.games.length - 1].date));
       });
       const outIds = new Set([...miss.values()].filter(m => +m.weight >= 1).map(m => String(m.id)));
       const selfAbsentById = new Map();
@@ -187,7 +191,7 @@ async function main() {
   const f = path.join(OUTDIR, `${DATE}.csv`);
   const old = fs.existsSync(f) ? parseCsv(fs.readFileSync(f, "utf8")) : [];
   const lastRow = new Map(); for (const r of old) lastRow.set(`${r.player_id}|${r.market}`, r);
-  const add = out.filter(r => { const o = lastRow.get(`${r.player_id}|${r.market}`); return !o || +o.projection !== r.projection || String(o.line) !== String(r.line) || o.status !== r.status; });
+  const add = out.filter(r => { const o = lastRow.get(`${r.player_id}|${r.market}`); return !o || +o.projection !== r.projection || String(o.line) !== String(r.line) || o.status !== r.status || o.team !== r.team || o.opp !== r.opp; });
   if (!old.length) fs.writeFileSync(f, COLS.join(",") + "\n");
   if (add.length) fs.appendFileSync(f, add.map(r => COLS.map(c => cell(r[c])).join(",")).join("\n") + "\n");
   const players = new Set(out.map(r => r.player_id)).size, lined = out.filter(r => r.line !== "").length;

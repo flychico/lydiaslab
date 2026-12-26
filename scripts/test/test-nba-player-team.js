@@ -1,0 +1,13 @@
+"use strict";
+const assert = require("assert");
+const { teamInGame } = require("../lib/nba-player-team");
+const G = { home: "DAL", away: "PHX" };
+assert.strictEqual(teamInGame({ ...G, lastTeam: "DAL", lineTeam: "DAL" }), "DAL", "home player stays home");
+assert.strictEqual(teamInGame({ ...G, lastTeam: "PHX", lineTeam: "PHX" }), "PHX", "away player stays away");
+assert.strictEqual(teamInGame({ ...G, lastTeam: "BKN", lineTeam: "PHX" }), "PHX", "traded in: the line's team places him");
+const move = { from: "DEN", to: "DAL" };
+assert.strictEqual(teamInGame({ ...G, lastTeam: "DEN", lineTeam: "DEN", move }), "DAL", "known trade, line file still on the old team");
+assert.strictEqual(teamInGame({ home: "DAL", away: "DEN", lastTeam: "DEN", lineTeam: "DEN", move }), "DAL", "first game against his old team");
+assert.strictEqual(teamInGame({ ...G, lastTeam: "PHX", lineTeam: "PHX", move }), "PHX", "an old trade never overrides a newer box score");
+assert.strictEqual(teamInGame({ ...G, lastTeam: "BKN", lineTeam: "BKN" }), null, "unknown side: not projected");
+console.log("nba-player-team: all passed");
