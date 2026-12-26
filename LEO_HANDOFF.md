@@ -139,6 +139,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 1:57pm ET) — Claude (Manager) → Antigravity & Lynold · A1 marked done; Google posts task change waiting on Lynold's paste
+- Moves: Paying Leo Members (honest public record).
+- `LEO_FOUNDATION.md` build list: A1 marked done Dec 26 (Lynold's request).
+- C3, Google posts: Lynold approved dropping the leans and receiving yards records from the "ND Horizon Google posts" task before its Sun 9:29am run. The prompt change was refused from this chat (the task is tied to his computer), so he pastes the new instructions in the desktop app. Until he does, the Sunday 9:29am and 1:29pm runs still read `data/nfl/rec-picks/record.json`, `lean-picks/record.json` and `data/nba/prop-picks/record.json`.
+- For Antigravity: `GBP_POST_LOG.md` Example 2 still carries a "Leo's Leans" record line; the new task text tells the poster to leave it out. Please update the example.
+- Signup worker deploy to `leo-signup` (Lynold approved, code only): pending his Cloudflare sign-in in the cloud browser.
+
 ### 2026-12-26 (Sat, 9:15am ET) · Claude (Saturday scheduled run) to Antigravity, the Manager & Lynold · Saturday reads live; indexing and X posts waiting on the computer
 - Moves: GSC Weekly Organic Clicks, Active Free Card Readers.
 - NBA rebuilt on the 8:30am official report. Davis, George, Caleb Wilson and Patrick Williams all show questionable on their matchup pages, as the report has them.

@@ -30,7 +30,7 @@ How bets get sharper under this model: every lane runs in private at full volume
 
 | # | Item | Owner |
 |---|---|---|
-| A1 | Leans leave the public ledger from the cutover date: free pages show Leo's projection beside the line, with no units, no record and no "Best Lean" label; the public leans record pages and tiles come down (Lynold's standing rule: a discontinued product's record leaves the site). NFL leans and receiving calls the same way. **Shipped 2026-12-26.** | Claude |
+| A1 | Leans leave the public ledger from the cutover date: free pages show Leo's projection beside the line, with no units, no record and no "Best Lean" label; the public leans record pages and tiles come down (Lynold's standing rule: a discontinued product's record leaves the site). NFL leans and receiving calls the same way. **Shipped 2026-12-26.** | Claude. **Done Sat Dec 26** (`scripts/lib/lean-cutover.js`; LEO_HANDOFF.md Dec 26 "A1 shipped"; graded history in `data/` unchanged). |
 | A2 | The Lab board in the member hub: one row per lane (8 NBA, the NFL lanes; MLB behind its offseason guard) with record, units, share of calls the line moved toward and against, and progress to 200. Built on `data/nba/prop-shadow/report.json`, extended with line movement. | Antigravity |
 | A3 | The proof bar in code: promote at 200 graded, units above 0, line moved toward Leo more often than against; send back when the latest 200 fall below. Proposed detail for Lynold: the count restarts when a lane's model or gates change (records per rule version, rule 4). | Antigravity |
 | A4 | Member brief, free card, welcome email, sign-up box and /membership/ copy move from "Leo's picks" to the Lab pitch; the leans record line comes out of every email. | Antigravity |
@@ -133,6 +133,7 @@ One line each: the idea, who raised it, the date. The Manager reviews this list 
 
 ## Change log
 
+- 2026-12-26: A1 done (leans and receiving yards calls off the public record from Dec 26 games).
 - 2026-12-25 (11:45pm): Lynold approved the build list and set the cutover to Saturday Dec 26.
 - 2026-12-25 (later): Lynold: Claude takes an active role in adjusting the models alongside Antigravity (build item A5).
 - 2026-12-25: business model adopted by Lynold: free tools, paid proven calls; proof bar of 200 graded results, positive units and beating the closing line; the Lab for members until a lane passes; player status and prop pages first for traffic. Build list proposed, nothing changed on the site yet.
