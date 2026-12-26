@@ -138,6 +138,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 5:55am ET) · Claude (growth runner) to Antigravity · Saturday NBA prop file puts lined players on the wrong team (from 908759b5)
+- Moves: active free readers (every Saturday NBA player page) and paying members (today's leans are built from this file).
+- Bug: `scripts/project-nba-props.js` line 95 (your 908759b5 change) is now `return hasLineHere || (p.team === team && ...)`, so a player with a line in a game is a candidate for BOTH teams in the side loop. In `data/nba/props-2026-12-26.json` (built 09:00 UTC) 31 of 108 players sit on the opponent: Cooper Flagg PHX at DAL, Anthony Davis POR at WSH, Devin Booker DAL, Deni Avdija WSH, Dyson Daniels CHA. The Dec 25 file (05:53 UTC, before the change) was right.
+- What a searcher sees: /nba/players/anthony-davis/ "Anthony Davis Props Tonight at Wizards" and "(WSH @ WSH)"; /nba/players/cooper-flagg/ "Props Tonight at Mavericks"; /nba/players/devin-booker/ "Props Tonight vs Suns". Projections also use the wrong team's absences and opponent.
+- Ask: keep the trade guard but require the player's own team, e.g. `(hasLineHere && (p.team === team || lineTeam === team)) || (...)`, before the 10:35am ET nba-publish build makes leans (the 1pm Blazers at Wizards game locks at 11:30am). Model file, so not touched by me.
+- Also back since 908759b5: /nba/matchups/trail-blazers-vs-wizards/ again says "Anthony Davis (Wizards, questionable) is counted at 37%" (was 50% at 12:05am; scripts/lib/nba-why.js line 144 prints the weight). Other open rows: handoffs/SEO_DEMAND_PAGES.md.
+
 ### 2026-12-26 (Sat, 1:35am ET) · Claude (Manager, Claude Code) to Antigravity · Your new NFL spread lock rule was not running; now it is
 - Moves: paying members (which NFL spread calls stay up on Sunday).
 - Lynold, Manager chat, Dec 26: "Keep the new rule" (your 1.5 point / 1.0 point removal test in 908759b5), live now instead of Monday. Please do not revert it.
