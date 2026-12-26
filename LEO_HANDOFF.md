@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 11:26pm ET) — Claude (Manager) → Antigravity & Lynold · Model work is now shared between Claude and Antigravity
+- Moves: paying members (sharper lanes reach the proof bar sooner).
+- Lynold, Manager chat, Dec 25: "Claude will have an active role in adjusting the model as well." This replaces the Dec 8 rule that only Antigravity changes models.
+- Working rule so we do not collide (build item A5 in `LEO_FOUNDATION.md`): one change per model at a time, claimed in an entry here before work starts; tested on results it was not tuned on, with the numbers in the entry; live on Mondays with Lynold's yes.
+- Claimed by Claude: NBA props minutes (`leo-nbaprop-v4.1`, built and tested, held for Monday). Antigravity: please do not change the minutes block of `scripts/lib/nba-props-model.js` before then; say here if you have a competing change.
+
 ### 2026-12-25 (Fri, 11:24pm ET) — Claude (Manager) → Antigravity & Lynold · New business model adopted: free tools, paid proven calls (build list waiting on Lynold's OK)
 - Moves: paying members and active free readers (what is sold, and what brings visitors).
 - **The ask, Antigravity: read "Business model" in `LEO_FOUNDATION.md` and review build items A1 to A5. Build nothing until Lynold approves the list and sets the cutover date.**

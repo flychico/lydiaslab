@@ -34,7 +34,7 @@ How bets get sharper under this model: every lane runs in private at full volume
 | A2 | The Lab board in the member hub: one row per lane (8 NBA, the NFL lanes; MLB behind its offseason guard) with record, units, share of calls the line moved toward and against, and progress to 200. Built on `data/nba/prop-shadow/report.json`, extended with line movement. | Antigravity |
 | A3 | The proof bar in code: promote at 200 graded, units above 0, line moved toward Leo more often than against; send back when the latest 200 fall below. Proposed detail for Lynold: the count restarts when a lane's model or gates change (records per rule version, rule 4). | Antigravity |
 | A4 | Member brief, free card, welcome email, sign-up box and /membership/ copy move from "Leo's picks" to the Lab pitch; the leans record line comes out of every email. | Antigravity |
-| A5 | Monday model review: one change at a time, tested on results it was not tuned on. First two candidates: the minutes change (`leo-nbaprop-v4.1`, tested by the Manager on Dec 25, held, patch with the Manager) and confirmed starting lineups about 30 minutes before tip. | Antigravity |
+| A5 | Model work is shared (Lynold, Dec 25: "Claude will have an active role in adjusting the model as well"; replaces the Dec 8 rule that only Antigravity changes models). Either agent may build and test a model change. To keep two agents from changing the same model at once: one change per model at a time, claimed in a LEO_HANDOFF entry before work starts; tested on results it was not tuned on, with the test in the entry; live on Mondays with Lynold's yes (rule 4). First two candidates: the minutes change (`leo-nbaprop-v4.1`, built and tested by Claude on Dec 25, held) and confirmed starting lineups about 30 minutes before tip. | Claude and Antigravity |
 | C1 | Player status and prop pages: refresh with each official injury report, lead with status, projected minutes and the last 10 games; these pages go first in the indexing queue on game days. | Claude |
 | C2 | X and Google posts: projections and player status for tonight's games; no graded leans and no leans record. | Claude |
 | C3 | Scheduled tasks (risk check, Google posts, nightly prep, audience brief) re-pointed to the new model once A1 ships. | Claude |
@@ -133,5 +133,6 @@ One line each: the idea, who raised it, the date. The Manager reviews this list 
 
 ## Change log
 
+- 2026-12-25 (later): Lynold: Claude takes an active role in adjusting the models alongside Antigravity (build item A5).
 - 2026-12-25: business model adopted by Lynold: free tools, paid proven calls; proof bar of 200 graded results, positive units and beating the closing line; the Lab for members until a lane passes; player status and prop pages first for traffic. Build list proposed, nothing changed on the site yet.
 - 2026-12-09: adopted. Lynold's calls that night: readers and paying members are worked at the same time; model and call rule changes go live on Mondays only; no weekly limit on shipping; Product Hunt launches Dec 10.
