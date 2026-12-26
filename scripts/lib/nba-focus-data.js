@@ -545,18 +545,49 @@ function getPropLeans(g, stepUps, limit) {
     const gamePlayers = propDoc.players.filter(p => String(p.game_id) === String(g.game_id) && !isInjSt(p.official_status || p.status));
     const qualityV3 = !!(g.date && g.date >= "2026-12-24");
     const cands = [];
+    const linedDisplay = [];
+    const projOnlyDisplay = [];
     for (const p of gamePlayers) {
       const isStepUp = stepUpSet.has(normName(p.player));
       const mkts = p.markets || {};
       let best = null;
+      let bestLined = null;
+      let bestProjOnly = null;
       for (const [k, meta] of Object.entries(MK)) {
         const m = mkts[k];
-        if (!m || m.proj == null || m.line == null) continue;
+        if (!m || m.proj == null) continue;
+        const sd = m.sd && m.sd > 0 ? +m.sd : meta.sd;
+        if (m.line == null) {
+          if (k === "pts") {
+            const sc = (+m.proj) + (isStepUp ? 12 : 0);
+            if (!bestProjOnly || sc > bestProjOnly.score) {
+              bestProjOnly = {
+                player: p.player, team: p.team, teamNick: URLS.nick(p.team),
+                market: k, marketLabel: meta.label, side: null,
+                leo: r1(m.proj), line: null, gap: null, odds: null,
+                isStepUp, score: sc,
+                note: `Leo projects ${r1(m.proj)} ${meta.label} (${r1(p.minutes || 0)} min). Prop lines post on game day.`
+              };
+            }
+          }
+          continue;
+        }
         const gap = r1(+m.proj - +m.line);
         const absGap = Math.abs(gap);
+        const side = gap >= 0 ? "Over" : "Under";
+        const odds = gap >= 0 ? m.over_odds : m.under_odds;
+        const dispScore = (absGap / sd) + (isStepUp ? 0.10 : 0);
+        if (!bestLined || dispScore > bestLined.score) {
+          bestLined = {
+            player: p.player, team: p.team, teamNick: URLS.nick(p.team),
+            market: k, marketLabel: meta.label, side,
+            leo: r1(m.proj), line: r1(m.line), gap,
+            odds: odds != null ? fmtAm(odds) : null,
+            isStepUp, score: dispScore,
+            note: `Leo projects ${r1(m.proj)} ${meta.label} against a ${r1(m.line)} line (${m.l5_avg != null ? `last 5 avg ${r1(m.l5_avg)}` : `${p.games || 0} GP`}).`
+          };
+        }
         if (absGap < 0.1) continue;
-        const side = gap > 0 ? "Over" : "Under";
-        const odds = gap > 0 ? m.over_odds : m.under_odds;
         // Match official lean cap (Lynold, 2026-12-22): skip props priced worse than -150 from Dec 22 onward.
         if (g.date >= "2026-12-22" && odds != null && Number.isFinite(+odds) && +odds < -150) continue;
         // Step-Up Under Guard: on 2026-12-23 used blanket team_absent_min >= 45; from 2026-12-24 onward
@@ -570,7 +601,6 @@ function getPropLeans(g, stepUps, limit) {
           if (k === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;
           if (k === "reb" && p.out_rebounder && Number(m.season_avg || m.l10_avg || m.proj || 0) >= 4.0) continue;
         }
-        const sd = m.sd && m.sd > 0 ? +m.sd : meta.sd;
         // Quality V3 (Lynold, 2026-12-23): all 8 lanes stay open (no lane bans); require real minimum gap floors
         // and >= +2% model probability edge over the posted price before recommending any lean.
         if (qualityV3) {
@@ -608,12 +638,26 @@ function getPropLeans(g, stepUps, limit) {
         }
       }
       if (best) cands.push(best);
+      if (bestLined) linedDisplay.push(bestLined);
+      if (bestProjOnly) projOnlyDisplay.push(bestProjOnly);
     }
     if (qualityV3) cands.sort((a, b) => (b.score - a.score) || (b.isStepUp - a.isStepUp));
     else cands.sort((a, b) => (b.isStepUp - a.isStepUp) || (b.score - a.score));
     const top = cands.slice(0, limit || 5); // limit: build-nba-prop-picks asks for every candidate to fill the best 5 official calls
     if (top.length) {
       return { hasLines: true, items: top };
+    }
+    // Never fall through to last-10 player-log averages ("Line not posted yet") when real lines or Leo projections exist.
+    // Strict callers (build-nba-prop-picks passing limit) get empty items so no below-bar calls are created.
+    if (linedDisplay.length) {
+      if (limit) return { hasLines: true, items: [] };
+      linedDisplay.sort((a, b) => (b.score - a.score) || (b.isStepUp - a.isStepUp));
+      return { hasLines: true, items: linedDisplay.slice(0, 5) };
+    }
+    if (projOnlyDisplay.length) {
+      if (limit) return { hasLines: false, items: [] };
+      projOnlyDisplay.sort((a, b) => b.score - a.score);
+      return { hasLines: false, items: projOnlyDisplay.slice(0, 5) };
     }
   }
 

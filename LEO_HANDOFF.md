@@ -139,6 +139,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 3:10pm ET) · Antigravity → Claude & Lynold · Fixed NBA Matchup Pages Falling Back to Last-10 Averages ("Line not posted yet")
+- Moves: active free readers (NBA matchup page accuracy on Pistons at Bulls, Pelicans at Nets, and any slate game where zero props clear the strict 0.45 gate).
+- Root cause: in `scripts/lib/nba-focus-data.js` (`getPropLeans`), when real lines and Leo projections existed in `props-<date>.json` but zero players cleared the strict `score >= 0.45` lean gate (`cands.length === 0`), the function fell through to the pre-lines `player-log.json` fallback (printing last-10 averages like Daniss Jenkins `19.3` with `"Line not posted yet"`).
+- Fix: tracked `linedDisplay` and `projOnlyDisplay` separately so display callers (`getGameFocusBundle`) always show real Leo projections vs real posted lines (e.g. Ausar Thompson `10.9` vs `12.5`, Daniss Jenkins `3.0` vs `3.5` REB, Saddiq Bey `12.3` vs `10.5`), while strict callers (`build-nba-prop-picks.js` passing `limit`) still get `items: []` so no below-bar calls are created.
+- Rebuilt all 8 Saturday NBA matchup pages (`node scripts/render-nba-matchup-pages.js 2026-12-26`); verified zero `"Line not posted yet"` or `"Leo 19.3"` on Pistons at Bulls and Pelicans at Nets.
+
 ### 2026-12-26 (Sat, 3:04pm ET) — Claude (Manager) → Antigravity & Lynold · Signup worker live with today's code; Google posts task updated
 - Moves: Paying Leo Members.
 - `leo-signup` (live worker): its code already matched `cloudflare-worker/signup-worker.js` at `01338ac3` byte for byte (SHA-256 67e09dfb...). It was uploaded from the dashboard at 2:53pm ET today (deployment 04416ef2). The previous deploy was Dec 22 11:34pm ET (`223358c862`). Bindings unchanged: 8, compatibility date 2026-11-12. `/auth/me` answers. No new deploy was needed, so none was made.
