@@ -674,7 +674,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 47; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 48; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -1643,7 +1643,7 @@ function renderWorkout(){
         ? (last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => s.r + " min" + (s.lv != null ? " @ " + s.lv : "") + (s.iv ? " · " + (IV_PRESETS[s.iv] ? IV_PRESETS[s.iv].name.split(" ·")[0] : s.iv) : "")).join(" · ")}${lastLevel(en.ex) != null ? `. Beat level ${lastLevel(en.ex)} on the hard parts if it felt doable.` : ""}</div>` : "")
         : last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => `${s.w || "bw"}×${s.r}`).join(" · ")}</div>` : `<div class="lastinfo">First time — pick a weight you could do ~${en.hi + 2} reps with, stop at ${en.hi}</div>`}
       ${sug ? `<div class="suggest" ${sug.deload ? 'style="color:var(--red)"' : ""}>▲ ${esc(sug.text)}</div>` : ""}
-      ${(() => { const w0 = Number(en.sets[0] && en.sets[0].w); const st = isKg() ? 2.5 : 5, bar = isKg() ? 20 : 45; if (!COMPOUND.has(ex.p) || !isFinite(w0) || w0 < (isKg() ? 42.5 : 95) || ex.u === "time") return ""; const ramp = [[Math.max(bar, Math.round(w0 * 0.4 / st) * st), 8], [Math.round(w0 * 0.6 / st) * st, 5], [Math.round(w0 * 0.8 / st) * st, 3]]; const wu = en.wu || []; return `<div class="small" style="background:var(--bg2);border-radius:8px;padding:8px 9px;margin-bottom:8px"><b>Warm-up</b> <span class="dim">· tap each one as you do it. It's logged and counts in your pounds lifted.</span><div class="qopt" style="margin-top:6px">${ramp.map(r => { const on = wu.some(x => x.w === r[0] && x.r === r[1]); return `<span class="pill ${on ? "on" : ""}" onclick="toggleWu(${ei},${r[0]},${r[1]})">${on ? "✓ " : ""}${r[0]}×${r[1]}</span>`; }).join("")}</div>${wu.filter(x => !ramp.some(r => r[0] === x.w && r[1] === x.r)).length ? `<div class="dim small" style="margin-top:4px">Also logged: ${wu.filter(x => !ramp.some(r => r[0] === x.w && r[1] === x.r)).map(x => x.w + "×" + x.r).join(", ")}</div>` : ""}</div>`; })()}
+      ${wuRowsHTML(en, ex, ei)}
       ${(() => { const w0 = Number(en.sets[0] && en.sets[0].w); const pl = BARBELL.has(en.ex) ? platesFor(w0) : null; return pl ? `<div class="small dim" style="margin-bottom:6px">🏋️ ${w0} lb = ${pl}</div>` : ""; })()}
       ${isTime ? `<div class="small dim" style="display:grid;grid-template-columns:34px 1fr 1fr 44px;gap:8px;margin-bottom:2px"><span></span><span>minutes</span><span>level / speed on hard parts</span><span></span></div>` : ""}
       ${en.sets.map((st, si) => isTime ? `<div class="setrow" style="grid-template-columns:34px 1fr 1fr 44px">
@@ -1691,7 +1691,7 @@ function renderWorkout(){
   ${queue.map(({ en, i }) => { const ex = EXBY[en.ex]; return `<div class="card daycard" onclick="jumpToExercise(${i})">
     <b>${esc(ex.n)}</b> <span class="dim small">· ${en.sets.length}×${en.lo}–${en.hi}${en.ss ? " · superset pair" : ""}</span>
     <span style="float:right;color:var(--blue);font-weight:700">do now →</span></div>`; }).join("")}
-  ${doneList.length ? `<h2 class="dim">Completed</h2>` + doneList.map(({ en }) => { const ex = EXBY[en.ex]; return `<div class="exline"><span>✓ ${esc(ex.n)}</span><span class="dim small">${en.sets.filter(s => s.done).map(s => (s.w || "bw") + "×" + s.r).join(" · ")}</span></div>`; }).join("") : ""}
+  ${doneList.length ? `<h2 class="dim">Completed</h2>` + doneList.map(({ en }) => { const ex = EXBY[en.ex]; return `<div class="exline"><span>✓ ${esc(ex.n)}</span><span class="dim small">${(en.wu || []).map(x => "W " + x.w + "×" + x.r).concat(en.sets.filter(s => s.done).map(s => (s.w || "bw") + "×" + s.r)).join(" · ")}</span></div>`; }).join("") : ""}
   ${missing.length ? `<div class="card" style="margin-top:14px"><b class="small">Not yet hit today</b><div class="dim small" style="margin-top:4px">${missing.join(" · ")}</div></div>` : `<div class="card" style="margin-top:14px"><b class="small">All muscle groups covered today 🗿</b></div>`}
   <button class="btn full ghost" style="margin-top:8px" onclick="activeAddOpen()">＋ Add exercise to this workout</button>
   <button class="btn full" style="margin-top:8px" onclick="finishWorkout()">Finish workout ✓</button>
@@ -1722,6 +1722,43 @@ function setRpe(ei, val){ const en = S.active.entries[ei]; en.rpe = en.rpe === v
 /* Warm-up sets: logged on the entry (en.wu), counted in pounds lifted, kept out of
    hard-set counts and progression so they never change your next target. */
 function toggleWu(ei, w, r){ const en = S.active && S.active.entries[ei]; if (!en) return; en.wu = en.wu || []; const i = en.wu.findIndex(x => x.w === w && x.r === r); if (i >= 0) en.wu.splice(i, 1); else en.wu.push({ w, r }); save(); render(); }
+/* Warm-ups are real rows in the workout (W1, W2, W3) above the working sets.
+   The weights start as a ramp from your first working set; edit them like any set.
+   Checked rows are saved as warm-ups (en.wu): they count in sets and pounds lifted,
+   and stay out of the next-weight suggestion so a light set never lowers your target. */
+function wuRamp(en, ex){
+  const w0 = Number(en.sets[0] && en.sets[0].w), st = isKg() ? 2.5 : 5, bar = isKg() ? 20 : 45;
+  if (!ex || ex.u === "time" || !COMPOUND.has(ex.p) || !isFinite(w0) || w0 < (isKg() ? 42.5 : 95)) return [];
+  return [[Math.max(bar, Math.round(w0 * 0.4 / st) * st), 8], [Math.round(w0 * 0.6 / st) * st, 5], [Math.round(w0 * 0.8 / st) * st, 3]];
+}
+function wuRows(en, ex){
+  if (!en.wr || !en.wrEdited) {
+    const done = en.wu || [];
+    const rows = wuRamp(en, ex).map(([w, r]) => ({ w, r, done: done.some(x => +x.w === w && +x.r === r) }));
+    done.forEach(x => { if (!rows.some(y => +y.w === +x.w && +y.r === +x.r)) rows.push({ w: x.w, r: x.r, done: true }); });
+    en.wr = rows;
+  }
+  return en.wr;
+}
+function wuSync(en){ en.wu = (en.wr || []).filter(x => x.done && (+x.w || 0) > 0 && (+x.r || 0) > 0).map(x => ({ w: +x.w, r: +x.r })); }
+function wuVal(ei, wi, k, v){ const en = S.active && S.active.entries[ei]; if (!en || !en.wr || !en.wr[wi]) return; en.wr[wi][k] = v; en.wrEdited = true; wuSync(en); save(); }
+function wuToggle(ei, wi){ const en = S.active && S.active.entries[ei]; if (!en) return; wuRows(en, EXBY[en.ex]); const r = en.wr[wi]; if (!r) return; r.done = !r.done; en.wrEdited = true; wuSync(en); save(); render(); }
+function wuAdd(ei){ const en = S.active && S.active.entries[ei]; if (!en) return; wuRows(en, EXBY[en.ex]); const last = en.wr[en.wr.length - 1]; en.wr.push({ w: last ? last.w : (isKg() ? 20 : 45), r: last ? last.r : 8, done: false }); en.wrEdited = true; save(); render(); }
+function wuDel(ei){ const en = S.active && S.active.entries[ei]; if (!en || !en.wr || !en.wr.length) return; en.wr.pop(); en.wrEdited = true; wuSync(en); save(); render(); }
+function wuRowsHTML(en, ex, ei){
+  if (!ex || ex.u === "time") return "";
+  const rows = wuRows(en, ex);
+  const body = rows.map((st, wi) => `<div class="setrow">
+        <div class="setnum" style="color:var(--gold)">W${wi + 1}</div>
+        <input type="number" inputmode="decimal" placeholder="lb" value="${st.w}" oninput="wuVal(${ei},${wi},'w',this.value)">
+        <div class="x">×</div>
+        <input type="number" inputmode="numeric" placeholder="reps" value="${st.r}" oninput="wuVal(${ei},${wi},'r',this.value)">
+        <button class="chk ${st.done ? "done" : ""}" onclick="wuToggle(${ei},${wi})">✓</button>
+      </div>`).join("");
+  return `<div class="small dim" style="margin:2px 0 4px"><b style="color:var(--ink)">Warm-up sets</b> · part of the workout: they count in your sets and pounds lifted</div>${body}
+      <div style="display:flex;gap:8px;margin:2px 0 10px"><button class="btn small-btn" onclick="wuAdd(${ei})">+ warm-up</button>${rows.length ? `<button class="btn small-btn" onclick="wuDel(${ei})">− warm-up</button>` : ""}</div>
+      <div class="small dim" style="margin-bottom:4px"><b style="color:var(--ink)">Working sets</b></div>`;
+}
 function wuVol(en){ return (en.wu || []).reduce((a, x) => a + (+x.w || 0) * (+x.r || 0), 0); }
 function toggleSet(ei, si){
   const a = S.active;
