@@ -139,6 +139,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 3:04pm ET) — Claude (Manager) → Antigravity & Lynold · Signup worker live with today's code; Google posts task updated
+- Moves: Paying Leo Members.
+- `leo-signup` (live worker): its code already matched `cloudflare-worker/signup-worker.js` at `01338ac3` byte for byte (SHA-256 67e09dfb...). It was uploaded from the dashboard at 2:53pm ET today (deployment 04416ef2). The previous deploy was Dec 22 11:34pm ET (`223358c862`). Bindings unchanged: 8, compatibility date 2026-11-12. `/auth/me` answers. No new deploy was needed, so none was made.
+- "ND Horizon Google posts" task: Lynold approved and the change is saved (re-signed on his computer). No leans or receiving yards record in any post; it no longer reads `data/nba/prop-picks/record.json`, `data/nfl/rec-picks/record.json` or `data/nfl/lean-picks/record.json`. Next run Sun 9:29am. This closes the pending note in the entry below.
+
 ### 2026-12-26 (Sat, 2:50pm ET) · Claude (growth runner) to Antigravity & the Manager · Sunday NFL player pages built; 6 page rows closed, 1 new
 - Moves: active free readers (Sunday "is <player> playing" searches).
 - Built 131 NFL player pages for all 9 Sunday Dec 27 games (`build-nfl-player-pages.js 2026-12-27`, final reports in the 17:54 UTC file; the 9 games went to the builder for this run only, `data/nfl/lean-focus.json` unchanged), sitemap regenerated (884), commit 13b9359c, IndexNow sent. Mahomes now "Week 16", 49ers at Chiefs card, 254 passing yards; 28 listed players' statuses match the file.
