@@ -98,7 +98,8 @@ function run() {
     for (const s of ["over", "under"]) {
       laneAgg[`${m}|${s}`] = {
         market: m, side: s, status: PUBLIC_LANES.has(`${m}|${s}`) ? "public" : "shadow_lab",
-        w: 0, l: 0, p: 0, units: 0, biasSum: 0, n: 0
+        w: 0, l: 0, p: 0, units: 0, biasSum: 0, n: 0,
+        winProfitSum: 0, priceN: 0, clvN: 0, toward: 0, against: 0, flat: 0
       };
     }
   }
@@ -131,20 +132,24 @@ function run() {
       latestProj.set(`${r.game_id}|${r.player_id}|${r.market}`, r);
     }
 
-    // Latest pre-tip line per (game_id, athlete_id, market)
+    // Earliest + Latest pre-tip line per (game_id, athlete_id, market) for closing-line CLV
     const lineRows = parseCsv(fs.readFileSync(path.join(LINE_DIR, `${d}.csv`), "utf8"));
-    const latestLine = new Map();
+    const lineHist = new Map();
     for (const r of lineRows) {
       if (!MARKETS.includes(r.market)) continue;
       const tip = Date.parse(r.tip_utc || "");
       const ts = Date.parse(r.captured_at || "");
       if (Number.isFinite(tip) && Number.isFinite(ts) && ts > tip) continue;
-      latestLine.set(`${r.game_id}|${r.athlete_id}|${r.market}`, r);
+      const k = `${r.game_id}|${r.athlete_id}|${r.market}`;
+      const cur = lineHist.get(k);
+      if (!cur) lineHist.set(k, { first: r, close: r });
+      else cur.close = r;
     }
 
     for (const [k, pr] of latestProj) {
-      const ln = latestLine.get(k);
-      if (!ln) continue;
+      const lh = lineHist.get(k);
+      if (!lh) continue;
+      const ln = lh.close, openLn = lh.first;
       const act = actualByKey.get(`${pr.game_id}|${pr.player_id}`) || actualByKey.get(`${pr.game_id}|${String(pr.player || "").toLowerCase()}`);
       if (!act) continue;
       const proj = Number(pr.projection), line = Number(ln.line), min = Number(pr.minutes || 0);
@@ -175,6 +180,24 @@ function run() {
       const la = laneAgg[`${pr.market}|${side}`];
       la.n++;
       la.biasSum += (proj - actual);
+      la.winProfitSum += profitForWin(price);
+      la.priceN++;
+
+      // Open -> Close CLV direction
+      const openLineNum = Number(ln.open_line || openLn.line);
+      const openPriceNum = Number(side === "over" ? (ln.open_1 || openLn.price_1) : (ln.open_2 || openLn.price_2));
+      if (Number.isFinite(openLineNum)) {
+        la.clvN++;
+        const lm = side === "over" ? (line - openLineNum) : (openLineNum - line);
+        if (Math.abs(lm) > 1e-6) { if (lm > 0) la.toward++; else la.against++; }
+        else {
+          const pO = impliedProb(openPriceNum), pC = impliedProb(price);
+          if (pO != null && pC != null && Math.abs(pC - pO) >= 0.005) {
+            if (pC > pO) la.toward++; else la.against++;
+          } else la.flat++;
+        }
+      }
+
       if (actual === line) la.p++;
       else {
         const won = side === "over" ? actual > line : actual < line;
@@ -210,7 +233,12 @@ function run() {
     const decided = la.w + la.l;
     const winPct = decided ? r2((la.w / decided) * 100) : null;
     const roi = decided ? r2((la.units / decided) * 100) : null;
-    const readyForPromotion = la.status === "shadow_lab" && decided >= 50 && la.units > 0 && winPct >= 54.0;
+    const meanWp = la.priceN ? la.winProfitSum / la.priceN : 100 / 110;
+    const beProb = 1 / (1 + meanWp);
+    const avgPrice = beProb >= 0.5 ? -Math.round((beProb / (1 - beProb)) * 100) : Math.round(((1 - beProb) / beProb) * 100);
+    const towardPct = la.clvN ? r2((la.toward / la.clvN) * 100) : null;
+    const againstPct = la.clvN ? r2((la.against / la.clvN) * 100) : null;
+    const readyForPromotion = decided >= 200 && la.units > 0 && towardPct != null && againstPct != null && towardPct > againstPct;
     return {
       lane: `${la.market.toUpperCase()} ${la.side.toUpperCase()}`,
       status: la.status,
@@ -219,10 +247,15 @@ function run() {
       lost: la.l,
       pushed: la.p,
       win_pct: winPct,
+      avg_price: avgPrice,
+      break_even_pct: r2(beProb * 100),
       units: r2(la.units),
       roi_pct: roi,
+      clv_n: la.clvN,
+      moved_toward_pct: towardPct,
+      moved_against_pct: againstPct,
       mean_bias: la.n ? r3(la.biasSum / la.n) : 0,
-      promotion_bar: "50+ decided, >0u, >=54% win rate",
+      promotion_bar: "200+ decided, >0u, line moved toward Leo > against",
       ready_for_promotion: readyForPromotion
     };
   }).sort((a, b) => b.units - a.units);

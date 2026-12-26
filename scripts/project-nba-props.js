@@ -68,31 +68,73 @@ async function main() {
 
   const lines = savedLines(DATE);
   const lineGamesByPlayer = new Map();
+  const lineTeamByGamePlayer = new Map();
   for (const r of lines.values()) {
     const aid = String(r.athlete_id);
+    const gid = String(r.game_id);
     names.set(aid, r.player);
     if (!lineGamesByPlayer.has(aid)) lineGamesByPlayer.set(aid, new Set());
-    lineGamesByPlayer.get(aid).add(String(r.game_id));
+    lineGamesByPlayer.get(aid).add(gid);
+    if (r.team) lineTeamByGamePlayer.set(`${gid}|${aid}`, String(r.team).toUpperCase());
   }
   const logF = read(path.join(ROOT, "data/nba/player-log.json"));
   if (logF && Array.isArray(logF.players)) for (const p of logF.players) if (p && p.id && p.name && !names.has(String(p.id))) names.set(String(p.id), p.name);
 
+  // Fetch confirmed starting lineups from ESPN public summary for games tipping within 75 min (v4.2, zero API credits).
+  async function fetchConfirmedStarters(gameId) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(gameId)}`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!res.ok) return null;
+      const j = await res.json();
+      const starters = new Set();
+      for (const teamBlock of ((j.boxscore && j.boxscore.players) || [])) {
+        for (const statGrp of (teamBlock.statistics || [])) {
+          for (const ath of (statGrp.athletes || [])) {
+            if (ath && ath.starter && ath.athlete && ath.athlete.id) starters.add(String(ath.athlete.id));
+          }
+        }
+      }
+      // Only trust confirmed lineups when at least 8 total starters (4+ per side) are posted
+      return starters.size >= 8 ? starters : null;
+    } catch (_) { return null; }
+  }
+
+  const startersByGame = new Map();
+  if (!BACKFILL) {
+    const nowMs = now.getTime();
+    for (const g of games) {
+      const tipMs = Date.parse(g.tip_utc || "");
+      if (Number.isFinite(tipMs) && tipMs - nowMs <= 75 * 60000 && tipMs - nowMs >= -15 * 60000) {
+        const st = await fetchConfirmedStarters(String(g.game_id));
+        if (st) startersByGame.set(String(g.game_id), st);
+      }
+    }
+  }
+
   const at = now.toISOString(), out = [];
   for (const g of games) {
     const gid = String(g.game_id);
+    const confirmedStarters = startersByGame.get(gid) || null;
     const missing = (g.latest && g.latest.missing) || (g.leo && g.leo.missing) || {};
     for (const side of ["home", "away"]) {
       const team = g[side], opp = side === "home" ? g.away : g.home;
       const miss = new Map((missing[side] || []).map(m => [String(m.id), m]));
       for (const m of miss.values()) if (m.name) names.set(String(m.id), names.get(String(m.id)) || m.name);
       const ds = T.teamDates.get(team) || [], recent = new Set(ds.slice(-3));
-      // Candidates: this team's players who played in one of its last three games, or have a line saved for THIS game.
-      // Mid-season trade guard: if live prop lines place a player in a DIFFERENT game_id today, never project him on his old team.
+      // Candidates: this team's players who played in one of its last three games, or have a line saved for THIS game ON THIS TEAM.
+      // Mid-season trade guard: never project a player on his old team if live prop lines place him in a DIFFERENT game_id today,
+      // and never project a lined player on the opponent team.
       const cands = [...T.pl.entries()].filter(([id, p]) => {
         const lg = lineGamesByPlayer.get(id);
         if (lg && !lg.has(gid)) return false;
         const hasLineHere = !!(lg && lg.has(gid));
-        return hasLineHere || (p.team === team && recent.has(p.games[p.games.length - 1].date));
+        const lineTeam = lineTeamByGamePlayer.get(`${gid}|${id}`) || "";
+        const onThisTeam = lineTeam ? (lineTeam === String(team).toUpperCase()) : (p.team === team);
+        if (!onThisTeam) return false;
+        return hasLineHere || recent.has(p.games[p.games.length - 1].date);
       });
       const outIds = new Set([...miss.values()].filter(m => +m.weight >= 1).map(m => String(m.id)));
       const selfAbsentById = new Map();
@@ -106,7 +148,13 @@ async function main() {
       const playing = cands.filter(([id]) => !outIds.has(id));
       const expMargin = (g.latest && g.latest.home_margin != null) ? g.latest.home_margin : (g.leo && g.leo.home_margin != null ? g.leo.home_margin : null);
       const isHome = side === "home";
-      const base = playing.map(([id]) => ({ id, p: T.project(id, team, opp, DATE, { b2b, expMargin, home: isHome }) })).filter(x => x.p);
+      const base = playing.map(([id]) => ({
+        id,
+        p: T.project(id, team, opp, DATE, {
+          b2b, expMargin, home: isHome,
+          confirmedStarter: confirmedStarters ? confirmedStarters.has(String(id)) : null
+        })
+      })).filter(x => x.p);
       const present = base.reduce((s, x) => s + x.p.min, 0);
       const outIdArr = [...outIds];
       for (const { id } of base) {
@@ -115,7 +163,8 @@ async function main() {
           b2b, expMargin, home: isHome,
           absentMinutes: Math.max(0, absent - selfAbsent),
           teamMinutesPresent: present,
-          absentIds: outIdArr.filter(x => x !== id)
+          absentIds: outIdArr.filter(x => x !== id),
+          confirmedStarter: confirmedStarters ? confirmedStarters.has(String(id)) : null
         });
         if (!p) continue;
         const lg = lineGamesByPlayer.get(id);

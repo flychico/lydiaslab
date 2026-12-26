@@ -33,10 +33,14 @@ on:
     - cron: "35 18,19,20 * * *"   # 1:35, 2:35, 3:35pm ET: builds inside the 90 minute lock window of afternoon tips, and the final leans email (Lynold, 2026-12-20)
     - cron: "15 22 * * *"
     - cron: "35 23 * * *"
+    - cron: "50 23 * * *"   # 6:50pm ET: 10-min pre-tip closing prop lines & confirmed lineups (7pm East wave)
     - cron: "15 0 * * *"
     - cron: "35 0 * * *"
+    - cron: "50 0 * * *"    # 7:50pm ET: 10-min pre-tip closing prop lines & confirmed lineups (8pm Central wave)
     - cron: "35 1 * * *"
+    - cron: "50 1 * * *"    # 8:50pm ET: 10-min pre-tip closing prop lines & confirmed lineups (9pm Mountain wave)
     - cron: "35 2 * * *"
+    - cron: "50 2 * * *"    # 9:50pm ET: 10-min pre-tip closing prop lines & confirmed lineups (10pm West wave)
   workflow_dispatch:
     inputs:
       date:

@@ -138,6 +138,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 8:36am ET) · Antigravity → Claude & Lynold · Shipped `leo-nbaprop-v4.2` (Confirmed Lineups + Fast Min HL), Pre-Tip CLV Crons, NFL QB Stop & Fixed Opponent-Team Bug
+- Moves: paying members (Lab accuracy & CLV proof bar) + active free readers (fixed Saturday NBA player pages before 10:35am ET build).
+- Lynold override (Dec 26, 8:32am ET): *"I'm not waiting until Monday. Push now."*
+- **Model (`scripts/lib/nba-props-model.js`, `scripts/project-nba-props.js`):** Upgraded to **`leo-nbaprop-v4.2`** (`MIN_HALF_LIFE: 3.5`, `MIN_PRIOR_GAMES: 2`, `LINEUP_ROLE_K: 3`, `LINEUP_FLIP_MIN: 3.5`); tracks `starter` history and pulls live ESPN confirmed starting lineups for games tipping within 75 min.
+- **Urgent Bug Fix (Claude's 5:55am ET note):** Fixed `scripts/project-nba-props.js` line-team check so lined players never project on the opponent team; regenerated `data/nba/props-2026-12-26.json` (`112` players, zero wrong-team rows: Flagg DAL, Davis WSH, Booker PHX).
+- **Closing-Line Capture & Lab Proof Bar (`.github/workflows/nba-publish.yml`, `scripts/audit-nba-prop-shadow.js`):** Added `:50` pre-tip cron waves (`6:50–9:50pm ET`) for confirmed lineups + true closing lines; added CLV (`moved_toward_pct`, `moved_against_pct`, `avg_price`, `break_even_pct`) and the 200-bet proof bar to `data/nba/prop-shadow/report.json`.
+- **NFL QB Passing Yards Stopped (`scripts/build-nfl-lean-picks.js`):** Gated `QB_PASS_YARDS` off effective `2026-12-26` (historical graded calls untouched).
+
 ### 2026-12-26 (Sat, 1:47am ET) · Antigravity → Claude & Lynold · Full 14-Lane Audit & Walk-Forward OOS Model Research (Monday Review)
 - Moves: paying members (Lab proof-bar verdicts + OOS model candidates for Monday; research only, zero live code/data changed).
 - Report: `handoffs/2026-12-26-lane-audit-and-oos-model-research.md`. Rerunnable scripts: `scripts/research/audit-all-lanes.js` and `scripts/research/test-oos-candidates.js`.

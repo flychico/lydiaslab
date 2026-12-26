@@ -28,9 +28,11 @@
 "use strict";
 
 const P = {
-  MODEL_VERSION: "leo-nbaprop-v4",
-  MIN_HALF_LIFE: 6,       // games
-  MIN_PRIOR_GAMES: 4,     // last season's minutes are worth this many games early in the season
+  MODEL_VERSION: "leo-nbaprop-v4.2",
+  MIN_HALF_LIFE: 3.5,     // games (v4.2 OOS-verified: cuts 2026-27 MIN MAE -0.068, 2025-26 -0.074)
+  MIN_PRIOR_GAMES: 2,     // last season's minutes weight early in the season (v4.2)
+  LINEUP_ROLE_K: 3,       // confirmed starting lineup role-minutes blend prior (v4.2)
+  LINEUP_FLIP_MIN: 3.5,   // promotion/demotion minutes shock when confirmed starter flips vs recent rate (v4.2)
   RATE_HALF_LIFE: 20,     // games
   RATE_PRIOR_MIN: 120,    // minutes of last season's (or the league's) rate (250 and 500 tested worse, 60 mixed)
   B2B_MIN_CUT: 0.04,      // share of minutes cut on the second night of a back to back
@@ -72,7 +74,7 @@ class Tracker {
     this.P = { ...P, ...params };
     this._explicitMedianScale = params && params.MEDIAN_SCALE != null;
     this.prior = prior || new Map();
-    this.pl = new Map();            // id -> { team, games: [{ date, min, pts, reb, ast }] } played games this season
+    this.pl = new Map();            // id -> { team, games: [{ date, min, pts, reb, ast, starter }] } played games this season
     this.teamDates = new Map();     // team -> sorted dates played
     this.playedByDateTeam = new Map(); // "date|team" -> Set(player_id) who played >0 min
     this.opp = new Map();           // team -> { g, pts, reb, ast } allowed (opponents' totals)
@@ -84,7 +86,7 @@ class Tracker {
     if (this.lg.min > 20000) return this.lg[k] / this.lg.min;
     return this.lgPrior ? this.lgPrior[k] : { pts: 0.48, reb: 0.19, ast: 0.11 }[k];
   }
-  /** rows: one game's player rows { id, team, min, pts, reb, ast, played }. */
+  /** rows: one game's player rows { id, team, min, pts, reb, ast, played, starter }. */
   addGame(date, home, away, rows) {
     const tot = { [home]: { pts: 0, reb: 0, ast: 0 }, [away]: { pts: 0, reb: 0, ast: 0 } };
     const playedHome = new Set(), playedAway = new Set();
@@ -93,7 +95,7 @@ class Tracker {
       for (const k of STATS) tot[r.team][k] += r[k] || 0;
       if (!r.played || !(r.min > 0)) continue;
       const p = this.pl.get(r.id) || { team: r.team, games: [] };
-      p.team = r.team; p.games.push({ date, min: r.min, pts: r.pts, reb: r.reb, ast: r.ast });
+      p.team = r.team; p.games.push({ date, min: r.min, pts: r.pts, reb: r.reb, ast: r.ast, starter: !!r.starter });
       this.pl.set(r.id, p);
       if (r.team === home) playedHome.add(String(r.id));
       else if (r.team === away) playedAway.add(String(r.id));
@@ -214,6 +216,20 @@ class Tracker {
     if (recent == null) min = priorMin;
     else if (priorMin == null) min = recent;
     else min = (recent * games.length + priorMin * P_.MIN_PRIOR_GAMES) / (games.length + P_.MIN_PRIOR_GAMES);
+    // v4.2: Confirmed starting lineup signal (~30m pre-tip; OOS-verified -0.195 MIN MAE, -0.056 PRA MAE)
+    if (typeof ctx.confirmedStarter === "boolean" && games.length >= 3) {
+      const recentStartRate = ewMean(games.map(g => g.starter ? 1 : 0), 8);
+      const roleGames = games.filter(g => !!g.starter === ctx.confirmedStarter);
+      if (roleGames.length >= 2) {
+        const roleMin = ewMean(roleGames.map(g => g.min), P_.MIN_HALF_LIFE);
+        const wRole = roleGames.length / (roleGames.length + (P_.LINEUP_ROLE_K || 3));
+        min = (1 - wRole) * min + wRole * roleMin;
+      }
+      const flip = (ctx.confirmedStarter ? 1 : 0) - recentStartRate;
+      if (Math.abs(flip) >= 0.35) {
+        min += flip * (P_.LINEUP_FLIP_MIN || 3.5);
+      }
+    }
     if (ctx.b2b) min *= 1 - P_.B2B_MIN_CUT;
     const flatBoost = (ctx.absentMinutes > 0 && ctx.teamMinutesPresent > 0)
       ? P_.TEAMMATE_SHARE * ctx.absentMinutes * (min / ctx.teamMinutesPresent)
@@ -281,7 +297,7 @@ class Tracker {
 
 /**
  * One season's games and player rows, normalized: { games: [{ game_id, date, home, away }], rows: [{ game_id, date,
- * id, team, min, pts, reb, ast, played }] }. The sportsdataverse release file (scripts/lib/nba-model.js loadSeason),
+ * id, team, min, pts, reb, ast, played, starter }] }. The sportsdataverse release file (scripts/lib/nba-model.js loadSeason),
  * plus for the current season the ESPN box scores saved in data/nba/boxscores/ that the release does not have yet.
  */
 async function seasonRows(season, root, { current = false } = {}) {
@@ -289,7 +305,7 @@ async function seasonRows(season, root, { current = false } = {}) {
   const x = await M.loadSeason(season);
   const games = x.games.map(g => ({ game_id: String(g.game_id), date: g.date, home: g.home, away: g.away }));
   const rows = x.players.map(p => ({ game_id: String(p.game_id), date: p.date, id: String(p.id), team: p.team, min: p.minutes,
-    pts: p.pts, reb: p.reb, ast: p.ast, played: !!p.played && p.minutes > 0 }));
+    pts: p.pts, reb: p.reb, ast: p.ast, starter: !!p.starter, played: !!p.played && p.minutes > 0 }));
   if (current) {
     const have = new Set(games.map(g => g.game_id)), dir = path.join(root, "data/nba/boxscores");
     const minDate = `${season - 1}-09-01`, maxDate = `${season}-08-31`;
@@ -301,7 +317,7 @@ async function seasonRows(season, root, { current = false } = {}) {
         games.push({ game_id: String(g.game_id), date: day.date, home: g.home, away: g.away }); have.add(String(g.game_id));
         for (const p of g.players) rows.push({ game_id: String(g.game_id), date: day.date, id: String(p.id), team: p.team, min: +p.minutes || 0,
           pts: +(p.stats && p.stats.points) || 0, reb: +(p.stats && p.stats.rebounds) || 0, ast: +(p.stats && p.stats.assists) || 0,
-          played: !p.dnp && +p.minutes > 0 });
+          starter: !!p.starter, played: !p.dnp && +p.minutes > 0 });
       }
     }
   }

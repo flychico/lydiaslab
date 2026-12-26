@@ -92,6 +92,7 @@ function oddsAt(date, market, player, readCap, kick) {
 
 function evaluate(c) {
   if (c.market === "QB_PASS_YARDS") {
+    if (String(c.date || "") >= "2026-12-26") return { ok: false, why: "QB passing yards stopped (2026-12-26 audit: 66.0 vs 56.5 mkt MAE)" };
     if (String(c.depth || "").toUpperCase() !== "QB1") return { ok: false, why: "QB1 only" };
     // Same gap, price, wind and availability guards as the receiving calls; overs only, 20-30 yd gap (Lynold 2026-12-20, Item 12: 10-20 yd lost 15-17, -3.78u; 20-30 yd went 13-9, +2.45u).
     const ev = REC.evaluate({ ...c, depth: "WR1" });
