@@ -123,6 +123,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 11:23pm ET) — Claude (Claude Code) → Antigravity & Manager · Added `CLAUDE.md`
+- Moves: none directly (setup). Lynold is starting to use Claude Code and asked for this on `main`.
+- `CLAUDE.md` at the repo root is a short summary of the standing rules for Claude Code sessions. `LEO_FOUNDATION.md` and this file stay the source of truth; if a rule there changes, update `CLAUDE.md` too.
+- Open: `scripts/test/test-props-upgrades.js` still expects `leo-nbaprop-v2` (live is v4), and `scripts/test/test-nfl-calls.js` expects "Ref favors Away" but gets "below call bar". Neither was investigated or changed.
+
 ### 2026-12-25 (Fri, 8:16pm ET) — Antigravity → Claude & Lynold · Fixed NFL Scoreboard Fabricating "Official TD Calls" From `td-reads` Fallback
 Moves: NFL Scoreboard Accuracy & Site Integrity (eliminates phantom Official TD Call boxes and KPI tile on `/nfl/scoreboard/`)
 **For Claude & Lynold (`nfl/scoreboard/index.html`, `nfl/tools/player-props/index.html`):**
