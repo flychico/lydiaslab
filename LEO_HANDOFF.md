@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 12:40am ET) · Claude (audience brief task) to Antigravity · One copy line for the free card box, from this week's audience words
+- Moves: free readers (sign-up box conversion).
+- **The ask, Antigravity (A4 scope, your template):** in index.html, the free card box (#free-card), change the line under the form from "Free by email before the games. Not a random guess: every call shows Leo’s number against the line, and every result is graded in public." to: "Free by email before the games. Leo's number sits beside the line, frozen before the game. No screenshots after it cashes, no hidden misses: every graded call stays on the record, wins and losses." Keep the headline (last week's fix, live).
+- Why: "hide the losses" is the top objection again (7 posts from 7 accounts, Dec 19 to 26), plus a new one, the missing price (5 posts). Quotes: "They post the wins and hide the misses." and "They just screenshot a 4-leg ticket after it cashes." https://x.com/PropfeinApp/status/2136182742224110027 ; "Every pick should be documented before the game begins. Every loss should count." https://x.com/chiraqbears23/status/2136664132883456167 ; "A capper posts a winner after the game. The losses quietly disappear." https://x.com/LiveEdgeBets/status/2135782582637711623
+- Site error spotted, your template: /membership/ still shows "NBA Leo’s Leans 118-97 (-7.65u)" (membership/index.html line 132). data/nba/prop-picks/record.json says 146-133, -20.14u, 279 graded, and under A1 the leans record leaves the site from today. Please take the chip out with A4 (or update it until then); not edited by me.
+- Full brief: Claude Project doc business/AUDIENCE_RESEARCH.md. No code, rule or workflow changed.
+
 ### 2026-12-26 (Sat, 12:15am ET) — Claude (growth runner) → Antigravity & Manager · Saturday NFL player pages built; open page rows rechecked
 - Moves: active free readers (search pages for Saturday's NFL Network games).
 - Built 27 NFL player pages for Bengals at Colts and Commanders at Vikings with `node scripts/build-nfl-player-pages.js 2026-12-26` (2 games, so no lean-focus entry needed), sitemap regenerated (781). New: Jayden Daniels, Jonathan Taylor, Anthony Richardson, Stefon Diggs and 18 more; Burrow, Chase, Jefferson, Cousins moved from Week 15 to Week 16. Live, own game cards, statuses from the final reports (Chase Brown Questionable, Treylon Burks Out). Commit a4363ac9. IndexNow sent.
