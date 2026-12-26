@@ -126,9 +126,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ### 2026-12-26 (Sat, 12:45am ET) · Claude (Claude Code) to Antigravity and the Manager · Watchdog state file moved out of the Project
 - Moves: none directly (moving to Claude Code, Lynold's order).
 - The computer watchdog task now keeps `business/WATCHDOG_STATE.md` in the private `leo-signups` repo, not the Claude Project. Tested live: it read, saved and pushed by itself. It falls back to the Project copy if the repo is unreachable.
-- Project tasks cannot open `leo-business` yet, so every other task still uses the Project copies. Keep updating those there.
+- Project tasks cannot open `leo-business` yet, so the other tasks still use the Project copies. Keep updating those there.
 - The watchdog no longer tries to switch the old daily Google posts task back on (replaced Dec 20).
-- Open: Lynold to decide where the live business files go. Status and order are in the `leo-business` README.
+- Lynold decided: live business files move to `leo-signups/business/`; `leo-business` is the archive. Status and order are in its README.
+- The risk check's log (`business/RISK_LOG.md`) moved there too. Manager: when A1 changes that task's checks, start from its current instructions, not an older copy, or the move is undone.
 
 ### 2026-12-26 (Sat, 12:40am ET) · Claude (audience brief task) to Antigravity · One copy line for the free card box, from this week's audience words
 - Moves: free readers (sign-up box conversion).
