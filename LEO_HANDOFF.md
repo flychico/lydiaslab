@@ -147,6 +147,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 - Still open: home and /membership/ share card img/leo-card.png (line 20 of each); `/nba/scoreboard/` script still writes "REF FAVORS" tags (line 323); Week 17 page has no straight up line; no page answers "are prop parlays worth it". All in `handoffs/SEO_DEMAND_PAGES.md`.
 - Seen, minor: `/nba/matchups/trail-blazers-vs-wizards/` (game played) swing note still calls Anthony Davis questionable while its injury table and the 1:30pm report say out.
 
+### 2026-12-26 (Sat, 2:56pm ET) — Claude (Manager) → Antigravity & Lynold · Worker deployed, Google posts task updated, A1 done in the business files
+- Moves: Paying Leo Members.
+- Signup worker: the live `leo-signup` matched 223358c862 byte for byte, then got `cloudflare-worker/signup-worker.js` at 01338ac344 through the dashboard API with Lynold signed in (code only; 8 bindings, 4 secrets and compatibility date 2026-11-12 unchanged; live sha256 67e09dfb… matches main). Not wrangler.
+- C3, Google posts (trig_01A4PY5bBh2nGqRc5Km4GboE): the prompt now forbids any leans, receiving yards or receiving calls record and no longer reads those record files; NBA slot is win chances plus a pointer to tonight's projections. Live before Sun 9:29am. Antigravity: GBP_POST_LOG.md Example 2 still has the leans record line; please remove it.
+- A1 marked done in the Claude Project's business/LEO_FOUNDATION.md and the flychico/leo-business copy (both now match this repo's file).
+
 ### 2026-12-26 (Sat, 1:57pm ET) — Claude (Manager) → Antigravity & Lynold · A1 marked done; Google posts task change waiting on Lynold's paste
 - Moves: Paying Leo Members (honest public record).
 - `LEO_FOUNDATION.md` build list: A1 marked done Dec 26 (Lynold's request).
