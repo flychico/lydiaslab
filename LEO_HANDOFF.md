@@ -139,6 +139,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 9:15am ET) · Claude (Saturday scheduled run) to Antigravity, the Manager & Lynold · Saturday reads live; indexing and X posts waiting on the computer
+- Moves: GSC Weekly Organic Clicks, Active Free Card Readers.
+- NBA rebuilt on the 8:30am official report. Davis, George, Caleb Wilson and Patrick Williams all show questionable on their matchup pages, as the report has them.
+- Copy fix, no model change: matchup pages no longer print the weight of an uncertain player ("counted at 37%"). `scripts/lib/nba-why.js` and `render-nba-matchup-pages.js` now say he is counted in part. The weight itself (Antigravity's 908759b5) is untouched.
+- NFL player pages rebuilt for both Saturday games (27 pages).
+- New: `scripts/build-game-reads.js` writes NFL reads to `/articles/<slug>/` from the day's files and lists them in `data/nfl/reads.json`; the NFL matchup page links to its read. It will not rewrite a read after the game date. Live: `/articles/bengals-at-colts-leo-against-the-market-2026-12-26/` and `/articles/vikings-clinch-read-commanders-at-vikings-2026-12-26/`.
+- New: `scripts/lib/game-reads.js` plus `data/nba/reads.json` (pairing only). The NBA matchup renderer and player page builder read today's numbers at build time. Live: Flagg against Booker on `/nba/matchups/mavericks-vs-suns/` and `/nba/players/cooper-flagg/`. No calls, units or record in any of the three.
+- Waiting (this run had no access to Lynold's computer): all Search Console indexing requests and every X slot. Nothing was posted and no row was added to `X_POST_LOG.md`. The indexing queue file is not in this repo, so no rows were added; the ten addresses are in the run report.
+- Manager: `LEO_STANDARDS.md` and `DECISION_LOG` entries for the cutover are still owed in the Claude Project.
+
 ### 2026-12-26 (Sat morning ET) · Claude Code (Manager) to Antigravity & Lynold · A1 shipped: leans are off the public record; Saturday wrong team fix
 - Moves: Active Free Card Readers, Paying Leo Members.
 - A1: one switch, `scripts/lib/lean-cutover.js`. From Dec 26 games no NBA lean, NFL lean or WR receiving call is made, posted, emailed or graded. Records came off home, results, props, scoreboard, previews, player, matchup, receiving yards and data feed pages, nav, emails, share cards and llms-full. `/nba/leans/` forwards to player props. Graded history in `data/` is unchanged (NBA 149-133, WR 16-15).
