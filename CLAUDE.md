@@ -42,7 +42,7 @@ NFL, NBA and MLB prediction models, the static site that publishes them, and the
 
 Many HTML pages are generated. Before editing one, find the script that writes it and change that too, or the next run will overwrite your edit. A page added to `scripts/prerender-hubs.js` must also be added to the `git add` line in `.github/workflows/prerender-hubs.yml`.
 
-Two private repos go with this one: `flychico/leo-business` (archive of rules, decisions, plans and logs) and `flychico/leo-signups` (reader and member lists, plus the live business files in `business/` as they move over). Add them to the session when the work needs them, and never copy their contents here.
+Two private repos go with this one: `flychico/leo-business` (backup copies of rules, decisions, plans and logs; the live ones are in the Claude Project) and `flychico/leo-signups` (reader and member lists). Add them to the session when the work needs them, and never copy their contents here.
 
 ## Finishing a change
 
