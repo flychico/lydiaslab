@@ -366,6 +366,7 @@ const EX = [
   {id:"tbar-row",n:"T-Bar Row",p:"pullH",e:"gym",m:"Back",inc:10},
   {id:"chest-supported-row",n:"Chest-Supported Row",p:"pullH",e:"db",m:"Back/Biceps",inc:5},
   {id:"dy-row",n:"Hammer Strength D.Y. Row",p:"pullH",e:"gym",m:"Back/Biceps",inc:10},
+  {id:"hs-wide-chest",n:"Hammer Strength Iso-Lateral Wide Chest",p:"pushH",e:"gym",m:"Chest/Front delts",inc:10},
   {id:"meadows-row",n:"Meadows Row",p:"pullH",e:"db",m:"Back/Lats",inc:5},
   {id:"chinup",n:"Chin-Up",p:"pullV",e:"bw",m:"Lats/Biceps",inc:0},
   {id:"neutral-pulldown",n:"Neutral-Grip Lat Pulldown",p:"pullV",e:"gym",m:"Lats/Biceps",inc:5},
@@ -483,6 +484,7 @@ function renderPickerList(keepFocus){
 function pickerPick(id){ pickerState.pickFn(id); }
 /* Short form cues — shown on every exercise card */
 const CUES = {
+  "hs-wide-chest": "Plate-loaded: log the total plates on both arms. Handles at mid-chest, press out and slightly together, slow on the way back.",
 "bb-squat":"Brace hard, sit between your hips, drive the floor away. Depth over weight.",
 "goblet-squat":"Elbows inside knees at the bottom, chest tall.",
 "leg-press":"Full foot pressure, don't let hips roll off the pad.",
@@ -674,7 +676,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 49; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 50; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
