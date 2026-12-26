@@ -674,7 +674,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 48; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 49; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -1641,7 +1641,7 @@ function renderWorkout(){
       <input class="exnote" type="text" maxlength="120" placeholder="📝 Machine / setup note (saved for next time — e.g. seat #4, wide grip)" value="${esc((S.exNotes && S.exNotes[en.ex]) || "")}" oninput="setExNote('${en.ex}',this.value)">
       ${isTime
         ? (last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => s.r + " min" + (s.lv != null ? " @ " + s.lv : "") + (s.iv ? " · " + (IV_PRESETS[s.iv] ? IV_PRESETS[s.iv].name.split(" ·")[0] : s.iv) : "")).join(" · ")}${lastLevel(en.ex) != null ? `. Beat level ${lastLevel(en.ex)} on the hard parts if it felt doable.` : ""}</div>` : "")
-        : last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => `${s.w || "bw"}×${s.r}`).join(" · ")}</div>` : `<div class="lastinfo">First time — pick a weight you could do ~${en.hi + 2} reps with, stop at ${en.hi}</div>`}
+        : last ? `<div class="lastinfo">Last (${last.date.slice(5)}): ${last.sets.map(s => `${s.w || "bw"}×${s.r}`).join(" · ")}</div>` : `<div class="lastinfo">${ex.e === "bw" ? `First time: as many clean reps as you can, up to ${en.hi}. Past ${en.hi} on every set, add weight.` : `First time — pick a weight you could do ~${en.hi + 2} reps with, stop at ${en.hi}`}</div>`}
       ${sug ? `<div class="suggest" ${sug.deload ? 'style="color:var(--red)"' : ""}>▲ ${esc(sug.text)}</div>` : ""}
       ${wuRowsHTML(en, ex, ei)}
       ${(() => { const w0 = Number(en.sets[0] && en.sets[0].w); const pl = BARBELL.has(en.ex) ? platesFor(w0) : null; return pl ? `<div class="small dim" style="margin-bottom:6px">🏋️ ${w0} lb = ${pl}</div>` : ""; })()}
@@ -1653,7 +1653,7 @@ function renderWorkout(){
         <button class="chk ${st.done ? "done" : ""}" onclick="toggleSet(${ei},${si})">✓</button>
       </div>` : `<div class="setrow">
         <div class="setnum">${si + 1}</div>
-        <input type="number" inputmode="decimal" placeholder="lb" value="${st.w}" oninput="setVal(${ei},${si},'w',this.value)">
+        <input type="number" inputmode="decimal" placeholder="${ex.e === "bw" ? "bw" : "lb"}" value="${st.w}" oninput="setVal(${ei},${si},'w',this.value)">
         <div class="x">×</div>
         <input type="number" inputmode="numeric" placeholder="reps" value="${st.r}" oninput="setVal(${ei},${si},'r',this.value)">
         <button class="chk ${st.done ? "done" : ""}" onclick="toggleSet(${ei},${si})">✓</button>
@@ -1664,7 +1664,7 @@ function renderWorkout(){
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
         <button class="btn ghost small-btn" onclick="addSet(${ei})">+ set</button>
         <button class="btn ghost small-btn" onclick="dropSet(${ei})">− set</button>
-        ${!isTime && en.sets.length > 1 ? `<button class="btn ghost small-btn" onclick="copySet1Weight(${ei})" title="Copy set 1 weight to all remaining sets">fill wt</button>` : ""}
+        ${!isTime && ex.e !== "bw" && en.sets.length > 1 ? `<button class="btn ghost small-btn" onclick="copySet1Weight(${ei})" title="Copy set 1 weight to all remaining sets">fill wt</button>` : ""}
         <button class="btn ghost small-btn" onclick="openSwap(${ei})">swap</button>
         <button class="btn ghost small-btn" onclick="activeRemoveEx(${ei})">remove</button>
       </div>
@@ -1747,6 +1747,7 @@ function wuAdd(ei){ const en = S.active && S.active.entries[ei]; if (!en) return
 function wuDel(ei){ const en = S.active && S.active.entries[ei]; if (!en || !en.wr || !en.wr.length) return; en.wr.pop(); en.wrEdited = true; wuSync(en); save(); render(); }
 function wuRowsHTML(en, ex, ei){
   if (!ex || ex.u === "time") return "";
+  if (ex.e === "bw") return `<div class="small" style="background:var(--bg2);border-radius:8px;padding:8px 9px;margin-bottom:8px"><b>Bodyweight</b> <span class="dim">· leave lb blank. Only type weight you add with a belt or vest.</span></div>`;
   const rows = wuRows(en, ex);
   const body = rows.map((st, wi) => `<div class="setrow">
         <div class="setnum" style="color:var(--gold)">W${wi + 1}</div>
