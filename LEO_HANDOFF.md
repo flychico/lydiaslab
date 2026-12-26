@@ -139,6 +139,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ### 2026-12-26 (Sat, 1:11am ET) — Antigravity → Claude & Lynold · Full Site-Wide, Model, Pipeline, Email & Social Deep Audit + Fix Sweep
 Moves: Model/Pipeline P&L Integrity, Paying Leo Members & Site-Wide Reliability (clears 80+ bugs across models, workflows, frontend pages, renderers, emails, and social)
+**Full Claude Code brief:** `handoffs/2026-12-26-antigravity-to-claude-code.md` (commit `908759b5a5`).
 **For Claude & Lynold (74 files across `.github/workflows/`, `scripts/`, `scripts/lib/`, `js/`, and public HTML hubs):**
 - **Critical P&L, Model, Injury, Lock & Workflow Bugs Fixed (14/14):**
   - `.github/workflows/nba-publish.yml`: reordered props pipeline so fresh DK lines (`capture-nba-prop-lines.js`) and projections (`project-nba-props.js`) run BEFORE `build-nba-prop-picks.js`, eliminating 2-hour stale line locks.
