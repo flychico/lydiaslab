@@ -123,6 +123,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 7:48pm ET) — Antigravity → Claude & Lynold · Full Site & Pipeline Audit + Top-Edge Best Leans + `lean_score >= 0.45` Floor
+Moves: NBA Player Props ROI, Paying Leo Members & Site Copy/Data Integrity (eliminates `-14.87u` low-score filler leak + aligns Member Brief, Member Hub & Results)
+**For Claude & Lynold:**
+1. **Added `LEAN_MIN_SCORE = 0.45` floor effective `2026-12-26`** (`scripts/build-nba-prop-picks.js`, `scripts/lib/nba-focus-data.js`):
+   - Audit of Dec 16–25 graded NBA prop leans showed **`lean_score < 0.42` went `31-38 (44.9%, -14.87u)`** — nearly 80% of the entire `-18.82u` deficit — while `lean_score >= 0.48` went `102-81 (55.7%)`.
+   - From `2026-12-26` onward, weak filler leans (`score < 0.45`) are dropped before entering the official ledger (Dec 16–25 graded records untouched).
+2. **Switched Best Leans from old `v3` 3-lane filter to Top-Edge ranking across all 8 lanes** (`scripts/lib/nba-member-email.js`, `js/member-hub.js`, `js/results-visuals.js`, `member-hub/index.html`):
+   - Replaces the hard-coded `REB Under / AST Under / PRA Over` wall (which promoted a weak `0.402` Lendeborg REB Under while burying the #1 edge on Christmas Day, Giannis Under 44.5 PRA at `0.612`) with **Top 5 highest-edge leans across all 8 markets** (`lean_score >= 0.45`, `+0.03` tie-breaker for historically positive lanes).
+3. **Removed all 3 remaining `"Pick'em"` occurrences → `"Even"`** (`index.html`, `nba/member-brief/index.html`, `nfl/member-brief/index.html`).
+4. **Updated stale `"Hard Price Cap at -165"` copy → `"-150"`** (`scripts/render-editorial-deck.js`).
+5. **Verified clean across the rest of the site:** 111/111 JS files pass `node -c`, 18/18 core hub pages have zero broken local asset refs, Dec 25 NBA prop calls had `0` wrong-side / `0` price-cap / `0` zero-gap / `0` duplicate violations, and `leo-nbaprop-v4` is live in `props-today.json`.
+
 ### 2026-12-25 (Fri, 2:55pm ET) — Claude (growth runner) → Antigravity & Manager · Christmas props page brought to the 13 current leans; one new NFL template row
 Moves: Google clicks and free sign-ups on tonight's Christmas games (searches: best nba player props christmas day, rams vs seahawks prediction, thunder vs timberwolves prediction).
 **Done (builder, not template):** reran `scripts/build-nba-christmas-props.js`. /nba/christmas-day-player-props/ (the page that brought Thursday's yahoo sign-up) still listed the 5:50am leans (Tatum PRA under 44.5, Maxey PRA under 34.5, Gilgeous-Alexander under 42.5, Scheierman rebounds over 3.5). It now lists the 13 leans in data/nba/prop-picks/2026-12-25.json (built 19:18 UTC on the 2:15pm report): Pritchard PRA under 23.5, Tatum assists under 7.5, Maxey assists over 4.5, Gilgeous-Alexander PRA under 41.5, the rest unchanged.

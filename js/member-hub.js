@@ -21,10 +21,21 @@
     if (!Number.isFinite(n) || n === 0) return "-110";
     return n > 0 ? "+" + n : String(n);
   };
-  const isNbaBest = (m, s) =>
-    (m === "reb" && s === "under") ||
-    (m === "ast" && s === "under") ||
-    (m === "pra" && s === "over");
+  const DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
+  const leanScoreOf = c => {
+    if (c.lean_score != null && Number.isFinite(Number(c.lean_score))) return Number(c.lean_score);
+    const sd = DEF_SD[String(c.market || "").toLowerCase()] || 4.0;
+    return Math.abs(Number(c.gap || 0)) / sd;
+  };
+  const laneBonus = c => {
+    const m = String(c.market || "").toLowerCase(), s = String(c.side || "").toLowerCase();
+    return ((m === "reb" && s === "under") || (m === "pra" && s === "over") || (m === "pts" && s === "under")) ? 0.03 : 0;
+  };
+  const selectBestNba = list => {
+    const ranked = (list || []).slice().sort((a, b) => (leanScoreOf(b) + laneBonus(b)) - (leanScoreOf(a) + laneBonus(a)));
+    const strong = ranked.filter(c => leanScoreOf(c) >= 0.45);
+    return (strong.length ? strong : ranked).slice(0, 5);
+  };
 
   async function checkSession() {
     if (!MEMBER_AUTH_ENABLED) return { active: false };
@@ -79,7 +90,7 @@
           <h2>What Unlocks Inside Member Hub</h2>
           <p class="mh-note">Built to give members an actionable edge over the public board before lines move.</p>
           <ul class="mh-perk-list">
-            <li><b>1. Best Leans Priority Board + Max Playable Price</b>Tonight&rsquo;s top NBA REB Unders, AST Unders, PRA Overs, and NFL WR1/WR2 Receiving Yards calls with exact price ceilings (play up to -150, pass worse) and 1-click Copy Slip.</li>
+            <li><b>1. Best Leans Priority Board + Max Playable Price</b>Tonight&rsquo;s top 5 highest-edge NBA player prop leans across all markets plus NFL WR1/WR2 Receiving Yards calls with exact price ceilings (play up to -150, pass worse) and 1-click Copy Slip.</li>
             <li><b>2. Full NBA &amp; NFL Member Briefs</b>Every call&rsquo;s plain-English reasoning, starting QBs, late injury step-ups, referee crews, and morning miss reviews in one place.</li>
             <li><b>3. Full Trend + Leo Alignment Board</b>Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread and total projection, flagging where the trend and Leo agree.</li>
           </ul>
@@ -216,13 +227,11 @@
     const allDates = Array.from(dateSet).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
     const latestDate = liveNbaDate || allDates[allDates.length - 1] || "";
 
-    // Cumulative Best Leans record across all historical NBA days
+    // Cumulative Best Leans record across all historical NBA days (top 5 highest-edge per slate)
     const allBestCalls = [];
     for (const dt of Object.keys(nbaByDate)) {
-      for (const c of nbaByDate[dt]) {
-        if (isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase())) {
-          allBestCalls.push(c);
-        }
+      for (const c of selectBestNba(nbaByDate[dt])) {
+        allBestCalls.push(c);
       }
     }
     const seasonBestRec = calcRec(allBestCalls);
@@ -235,7 +244,7 @@
     function optionLabel(dt) {
       const nice = fmtDateNice(dt);
       const nbaAll = nbaByDate[dt] || [];
-      const nbaBest = nbaAll.filter(c => isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase()));
+      const nbaBest = selectBestNba(nbaAll);
       const nfl = nflByDate[dt] || [];
       const parts = [nice];
       if (nbaBest.length) {
@@ -270,7 +279,8 @@
       const isLatest = dt === latestDate;
 
       const nbaCalls = nbaByDate[dt] || [];
-      const bestNba = nbaCalls.filter(c => isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase()));
+      const bestNba = selectBestNba(nbaCalls);
+      const bestKeys = new Set(bestNba.map(c => `${c.player}|${c.market}|${c.side}`));
       const shownNba = nbaFilterMode === "all" ? nbaCalls : bestNba;
 
       const isTipped = c => {
@@ -308,7 +318,7 @@
         const okPrice = price >= -150;
         const maxCap = "-150";
         const tipStr = fmtTipEt(c.tip_utc);
-        const isBest = isNbaBest(String(c.market || "").toLowerCase(), String(c.side || "").toLowerCase());
+        const isBest = bestKeys.has(`${c.player}|${c.market}|${c.side}`);
         let badgeCls = okPrice ? "green" : "red";
         let badgeTxt = okPrice ? "Play to " + maxCap : "Pass (past " + maxCap + ")";
         if (c.result === "W") {
@@ -476,7 +486,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
               <div>
                 <h2>Member Priority Card: NBA ${nbaFilterMode === "best" ? "Best Leans" : "All Slate Leans"} &middot; ${esc(fmtDateNice(dt))}</h2>
-                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Filtered to Leo&rsquo;s top-performing lanes (REB Under, AST Under, PRA Over) with the -150 cap. Games lock 90m before tip.</p>
+                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Top 5 highest-edge leans across all 8 markets (edge score &ge; 0.45, max price -150). Games lock 90m before tip.</p>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <div class="mh-view-tabs" role="group" aria-label="Filter NBA leans">

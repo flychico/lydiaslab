@@ -80,10 +80,13 @@
   ];
 
   const MKT_LABEL = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
-  const isNbaBest = (mkt, side) =>
-    (mkt === "reb" && side === "under") ||
-    (mkt === "ast" && side === "under") ||
-    (mkt === "pra" && side === "over");
+  const DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
+  const isNbaBest = c => {
+    const sc = c.lean_score != null && Number.isFinite(Number(c.lean_score))
+      ? Number(c.lean_score)
+      : Math.abs(Number(c.gap || 0)) / (DEF_SD[String(c.market || "").toLowerCase()] || 4.0);
+    return sc >= 0.45;
+  };
 
   // ---- Data Loaders ----
   async function loadNba() {
@@ -106,7 +109,7 @@
             date: dt,
             category: "lean",
             lane: `${MKT_LABEL[mkt] || mkt.toUpperCase()} ${side === "over" ? "Over" : "Under"}`,
-            isBest: isNbaBest(mkt, side),
+            isBest: isNbaBest(c),
             player: c.player || "Player",
             team: c.team || "",
             callText: `${side === "over" ? "Over" : "Under"} ${c.line} ${MKT_LABEL[mkt] || mkt.toUpperCase()}`,

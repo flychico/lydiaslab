@@ -690,7 +690,7 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
           <div class="fc-head"><span>${esc(dateLbl)}</span><span>${g.completed ? `Final ${g.as}-${g.hs}` : (mkSp!=null ? `Line ${g.home} ${mkSp>0?"+":""}${mkSp}` : "Upcoming")}</span></div>
           <div class="fc-teams"><img src="https://a.espncdn.com/i/teamlogos/nba/500/${g.away.toLowerCase()}.png" alt="" width="22" height="22" loading="lazy"><span>${esc(nk(g.away_name))} @ ${esc(nk(g.home_name))}</span><img src="https://a.espncdn.com/i/teamlogos/nba/500/${g.home.toLowerCase()}.png" alt="" width="22" height="22" loading="lazy"></div>
           <div class="fc-prob">Leo: ${esc(fav)} ${pct(p)}</div>
-          <div class="fc-meta">Leo spread: ${m===0 ? "Pick'em" : esc(spreadFav)+" -"+m} &middot; Injury &amp; props →</div>
+          <div class="fc-meta">Leo spread: ${m===0 ? "Even" : esc(spreadFav)+" -"+m} &middot; Injury &amp; props →</div>
         </a>`;
       }).join("");
       nbaEl.innerHTML = `<div class="feat-grid">${cards}</div>` + (nbaGames.length > 8 ? `<p class="small dim" style="margin-top:8px"><a href="/nba/previews/">+${nbaGames.length - 8} more games on the NBA slate &rarr;</a></p>` : "");

@@ -339,13 +339,25 @@ function brief(doc, { record } = {}) {
   const picks = games.filter(isPick), pickList = picks.map(g => `${N(g.leo.pick.team)} ${money(g.leo.pick.price)}`);
   const edgeProps = sortPropsByStrength(extras.propCalls.filter(c => c.source !== "lean"));
   const leanProps = sortPropsByStrength(extras.propCalls.filter(c => c.source === "lean"));
-  const isBestLean = c => {
-    const m = String(c.market || "").toLowerCase(), s = String(c.side || "").toLowerCase();
-    return (m === "reb" && s === "under") || (m === "ast" && s === "under") || (m === "pra" && s === "over");
+  // Rank Best Leans by real edge (lean_score) across ALL 8 lanes (Lynold, 2026-12-25):
+  // never bury a 0.612 Giannis PRA Under behind a 0.402 filler REB Under.
+  const DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
+  const leanScoreOf = c => {
+    if (c.lean_score != null && Number.isFinite(Number(c.lean_score))) return Number(c.lean_score);
+    const sd = DEF_SD[String(c.market || "").toLowerCase()] || 4.0;
+    return Math.abs(Number(c.gap || 0)) / sd;
   };
-  const bestLeans = leanProps.filter(isBestLean);
+  const laneBonus = c => {
+    const m = String(c.market || "").toLowerCase(), s = String(c.side || "").toLowerCase();
+    return ((m === "reb" && s === "under") || (m === "pra" && s === "over") || (m === "pts" && s === "under")) ? 0.03 : 0;
+  };
+  const rankedLeans = leanProps.slice().sort((a, b) => (leanScoreOf(b) + laneBonus(b)) - (leanScoreOf(a) + laneBonus(a)));
+  const strongLeans = rankedLeans.filter(c => leanScoreOf(c) >= 0.45);
+  const bestLeans = (strongLeans.length ? strongLeans : rankedLeans).slice(0, 5);
+  const bestKeys = new Set(bestLeans.map(c => `${c.player}|${c.market}|${c.side}`));
+  const isBestLean = c => bestKeys.has(`${c.player}|${c.market}|${c.side}`);
   const usingBest = !edgeProps.length && bestLeans.length > 0;
-  const topLeans = edgeProps.length ? [] : (usingBest ? bestLeans : leanProps.slice(0, 5));
+  const topLeans = edgeProps.length ? [] : bestLeans;
   const headlineProps = edgeProps.length ? edgeProps : topLeans;
   const nEdge = edgeProps.length;
   const nLeans = leanProps.length;
@@ -391,11 +403,11 @@ function brief(doc, { record } = {}) {
     ...extras.fadeCalls.map(c => propRowHtml(c, true, "FADE"))
   ].join("");
   const topPanelTitle = totalOfficial && usingBest
-    ? `Tonight&rsquo;s ML Picks &amp; Best Leans (${picks.length} ML &middot; ${bestLeans.length} Best Leans)`
+    ? `Tonight&rsquo;s ML Picks &amp; Best Leans (${picks.length} ML &middot; Top ${bestLeans.length} Edges)`
     : totalOfficial
       ? "Tonight&rsquo;s official calls"
       : usingBest
-        ? `Tonight&rsquo;s Best Leans (${bestLeans.length} &middot; REB Under, AST Under, PRA Over)`
+        ? `Tonight&rsquo;s Best Leans (Top ${bestLeans.length} Edges Across All Markets)`
         : nLeans
           ? `Top ${topLeans.length} matchup leans tonight (ranked by strength)`
           : "Tonight&rsquo;s official calls";

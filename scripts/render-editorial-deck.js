@@ -407,8 +407,8 @@ function buildSlides(S) {
     <div class="rule-grid">
       <div class="rule-card">
         <div class="rule-num">Rule 01</div>
-        <h3 class="rule-h">Hard Price Cap at -165</h3>
-        <p class="rule-p">Worse than -165 demands 62.3%+ just to break even. Leo skips heavy juice traps instead of forcing volume.</p>
+        <h3 class="rule-h">Hard Price Cap at -150</h3>
+        <p class="rule-p">Worse than -150 demands 60.0%+ just to break even. Leo skips heavy juice traps instead of forcing volume.</p>
       </div>
       <div class="rule-card">
         <div class="rule-num">Rule 02</div>

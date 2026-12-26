@@ -113,7 +113,7 @@ renderNav("/nba/member-brief/"); renderFooter();
   const L=g.leo, mk=g.market||{}, H=nick(g.home_name)||g.home, A=nick(g.away_name)||g.away;
   const ha=impl(mk.home_ml), aa=impl(mk.away_ml), mkHome=ha!=null&&aa!=null?ha/(ha+aa):null;
   const homeFav=L.p_home>=.5, fav=homeFav?H:A, favP=homeFav?L.p_home:1-L.p_home, mkFav=mkHome==null?null:(homeFav?mkHome:1-mkHome);
-  const by=m=>m==null?"n/a":Math.abs(m)<.25?"pick'em":(m>0?H:A)+" by "+(Math.round(Math.abs(m)*2)/2);
+  const by=m=>m==null?"n/a":Math.abs(m)<.25?"Even":(m>0?H:A)+" by "+(Math.round(Math.abs(m)*2)/2);
   const line=mk.home_spread==null?"no line yet":"the line: "+by(-mk.home_spread);
   const tot=L.projected&&L.projected.total!=null?Math.round(L.projected.total):null;
   const tipT=new Date(g.tip_utc).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})+" ET";

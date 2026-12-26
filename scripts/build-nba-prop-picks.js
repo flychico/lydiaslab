@@ -213,6 +213,10 @@ const LEAN_QUALITY_V3_FROM = "2026-12-24";
 const LEAN_MIN_GAP = { pts: 1.5, reb: 0.8, ast: 0.8, pra: 2.0 };
 const LEAN_DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
 const LEAN_MIN_EV = 0.02;
+// Audit fix (2026-12-25, Lynold): lean_score < 0.42 went 31-38 (44.9%, -14.87u) Dec 16-25.
+// Require lean_score >= 0.45 from 2026-12-26 onward so weak filler calls never dilute the official record.
+const LEAN_MIN_SCORE_FROM = "2026-12-26";
+const LEAN_MIN_SCORE = 0.45;
 function leanNormCdf(z) {
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
   const d = 0.3989423 * Math.exp(-z * z / 2);
@@ -321,6 +325,7 @@ function leanCalls(date, takenKeys) {
           if (leanNormCdf(z) - imp < LEAN_MIN_EV) continue;
         }
       }
+      if (date >= LEAN_MIN_SCORE_FROM && it.score != null && Number(it.score) < LEAN_MIN_SCORE) continue;
       // Step-Up Under Guard: on 2026-12-23 used blanket team_absent_min >= 45; from 2026-12-24 onward
       // (Lynold, 2026-12-23) use role-matched guards only so good REB Unders aren't wiped out when guards sit.
       if (date >= LEAN_STEPUP_GUARD_FROM && side === "under") {

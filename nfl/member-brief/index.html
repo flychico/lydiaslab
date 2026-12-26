@@ -115,7 +115,7 @@ renderNav("/articles/"); renderFooter();
   const ha=impl(g.home_ml), aa=impl(g.away_ml), mkHome=ha!=null&&aa!=null?ha/(ha+aa):null;
   const fav=homeP>=.5?g.home:g.away, favP=Math.max(homeP,1-homeP), mkFav=mkHome==null?null:(fav===g.home?mkHome:1-mkHome);
   const m=num(g.exp_margin!=null&&g.exp_margin!==""?g.exp_margin:g.proj_spread), line=num(g.spread_line);
-  const by=v=>v==null?"n/a":Math.abs(v)<.05?"pick'em":(v>0?g.home:g.away)+" by "+Math.abs(Math.round(v*2)/2);
+  const by=v=>v==null?"n/a":Math.abs(v)<.05?"Even":(v>0?g.home:g.away)+" by "+Math.abs(Math.round(v*2)/2);
   const lineTxt=line==null?"no line yet":"the line: "+by(line);
   // One key projection: the game's top anytime touchdown chance (free on the touchdown board).
   let td=null; for(const u of ["/data/nfl/td-early/"+g.date+".json","/data/nfl/props-today.json"]){ const d=await get(u); const rows=(d&&(d.props||d))||[];

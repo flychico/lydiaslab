@@ -582,6 +582,8 @@ function getPropLeans(g, stepUps, limit) {
         }
         const stepBonus = qualityV3 ? (isStepUp ? 0.15 : 0) : (isStepUp ? 0.55 : 0);
         const score = (absGap / sd) + stepBonus;
+        // Audit fix (2026-12-25, Lynold): skip weak filler leans (score < 0.45) from 2026-12-26 onward.
+        if (g.date && g.date >= "2026-12-26" && score < 0.45) continue;
         if (!best || score > best.score) {
           best = {
             player: p.player,
