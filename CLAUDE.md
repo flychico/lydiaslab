@@ -7,7 +7,7 @@ NFL, NBA and MLB prediction models, the static site that publishes them, and the
 ## Start of every session
 
 1. `git pull --rebase origin main`. Scheduled jobs push to `main` many times a day.
-2. Read "Current phase" in `LEO_FOUNDATION.md`. Work that phase; park other ideas under its "Later" list.
+2. Read "Current phase" and "Business model" in `LEO_FOUNDATION.md`. Work that phase; park other ideas under its "Later" list.
 3. Read `LEO_HANDOFF.md` lines 1 to 66 (standing protocol and live rules), then the newest few entries under "Handoff Log". The file is over 500 KB, so never read it whole; search it for older history.
 4. If the live rules table and a newer log entry disagree, the newer entry is probably right. Check the code, then fix the table.
 
@@ -41,6 +41,8 @@ NFL, NBA and MLB prediction models, the static site that publishes them, and the
 | `cloudflare-worker/` | Sign-up and member sign-in worker (deployed separately) |
 
 Many HTML pages are generated. Before editing one, find the script that writes it and change that too, or the next run will overwrite your edit. A page added to `scripts/prerender-hubs.js` must also be added to the `git add` line in `.github/workflows/prerender-hubs.yml`.
+
+Two private repos go with this one: `flychico/leo-business` (rules, decisions, plans and logs) and `flychico/leo-signups` (reader and member lists). Add them to the session when the work needs them, and never copy their contents here.
 
 ## Finishing a change
 
