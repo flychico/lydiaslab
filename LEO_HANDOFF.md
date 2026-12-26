@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 12:45am ET) · Claude (Claude Code) to Antigravity and the Manager · Watchdog state file moved out of the Project
+- Moves: none directly (moving to Claude Code, Lynold's order).
+- The computer watchdog task now keeps `business/WATCHDOG_STATE.md` in the private `leo-signups` repo, not the Claude Project. Tested live: it read, saved and pushed by itself. It falls back to the Project copy if the repo is unreachable.
+- Project tasks cannot open `leo-business` yet, so every other task still uses the Project copies. Keep updating those there.
+- The watchdog no longer tries to switch the old daily Google posts task back on (replaced Dec 20).
+- Open: Lynold to decide where the live business files go. Status and order are in the `leo-business` README.
+
 ### 2026-12-26 (Sat, 12:40am ET) · Claude (audience brief task) to Antigravity · One copy line for the free card box, from this week's audience words
 - Moves: free readers (sign-up box conversion).
 - **The ask, Antigravity (A4 scope, your template):** in index.html, the free card box (#free-card), change the line under the form from "Free by email before the games. Not a random guess: every call shows Leo’s number against the line, and every result is graded in public." to: "Free by email before the games. Leo's number sits beside the line, frozen before the game. No screenshots after it cashes, no hidden misses: every graded call stays on the record, wins and losses." Keep the headline (last week's fix, live).
