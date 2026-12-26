@@ -137,7 +137,7 @@ function cardHtml(games, rows, props, nice, week, subject) {
     E.tiles([
       { label: "Games", value: games.length, sub: esc(nice.split(",")[0]) },
       { label: "First kickoff", value: esc(firstKick.replace(" ET", "")), sub: "Eastern time" },
-      newRules ? { label: "Official calls", value: nCalls, sub: `${nGameCalls} game &middot; ${tdCalls.length} TD &middot; ${recCalls.length} WR` } : { label: "Leo picks", value: picks.length, sub: "more than 60%" },
+      newRules ? { label: "Official calls", value: nCalls, sub: `${nGameCalls} game &middot; ${recCalls.length} WR` } : { label: "Leo picks", value: picks.length, sub: "more than 60%" },
       { label: "Top TD chance", value: allTd[0] ? `${Math.round(allTd[0].prob * 100)}%` : "n/a", sub: allTd[0] ? esc(allTd[0].player) : "" }
     ]),
     officialPanel,
@@ -166,7 +166,7 @@ function cardHtml(games, rows, props, nice, week, subject) {
       note: "Leo&rsquo;s top touchdown pick in a game scored 47% of the time in 2023 to 2025. These are chances, not promises."
     })
   ].filter(Boolean).join("\n");
-  return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} (${nGameCalls} game, ${tdCalls.length} TD, ${recCalls.length} WR) across ${games.length} game${games.length === 1 ? "" : "s"}` : `${games.length} games, Leo's read on each`, body });
+  return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} (${nGameCalls} game, ${recCalls.length} WR) across ${games.length} game${games.length === 1 ? "" : "s"}` : `${games.length} games, Leo's read on each`, body });
 }
 
 function nflGameCountWords(n) {

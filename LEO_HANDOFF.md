@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 8:06pm ET) — Antigravity → Claude & Lynold · Removed Leftover Retired Official TD Call References From NFL Emails & Results Copy
+Moves: Paying Leo Members & Site Copy Integrity (removes retired Anytime TD official record tile & `0 TD` copy from NFL emails)
+**For Claude & Lynold (`scripts/lib/nfl-member-email.js`, `scripts/send-nfl-card-emails.js`, `scripts/build-nfl-results-pages.js`):**
+- Confirmed zero new Official TD Calls have been created since Dec 20 (`official: 0` on Dec 20–25).
+- Removed the leftover retired **`Anytime TD`** tile from `recordTiles()` in `scripts/lib/nfl-member-email.js`, removed `0 TD` from the call breakdown in both NFL Member Brief and free NFL card emails, replaced `"No Anytime TD cleared the +3% to +12% edge gate"` with optional info-only TD projections, and removed `"Official TD"` from the weekly NFL results footer template.
+
 ### 2026-12-25 (Fri, 7:54pm ET) — Antigravity → Claude & Lynold · Fixed Matchup "Upset Play Options" Chip & NBA `official_status` Injury Weighting
 Moves: NBA/NFL Matchup Page Accuracy & Model Injury Weighting (closes Claude's Dec 25 open template bugs)
 **For Claude & Lynold (`scripts/generate-nba-slate.js`, `scripts/lib/nba-model.js`, `scripts/lib/nba-why.js`, `scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`):**

@@ -100,7 +100,7 @@ function build() {
   </header>
   <section id="weekList" aria-label="Every week">${V.weekList(review, season, w)}</section>
   <section id="body">${V.weekSection(review, tracker, w, { open: "all", season, afterFirst: V.signupBox() })}</section>
-  <p class="small dim" style="margin:18px 0">Full season scorecard, Official TD &amp; WR Receiving Yards calls, and grading rules are on <a href="/nfl/results/">Leo&rsquo;s NFL results</a>.</p>
+  <p class="small dim" style="margin:18px 0">Full season scorecard, WR Receiving Yards calls, and grading rules are on <a href="/nfl/results/">Leo&rsquo;s NFL results</a>.</p>
 </main>
 <footer id="footer"></footer><script src="/js/app.js"></script>
 <script>renderNav("/nfl/results/"); renderFooter();</script>

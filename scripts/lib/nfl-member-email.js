@@ -82,11 +82,6 @@ function recordTiles(rv) {
   if (recRec && recRec.graded > 0) {
     items.push({ label: "WR Rec Yards", value: rec(recRec.won, recRec.lost, recRec.push), sub: `${u(recRec.units)} &middot; ${recRec.graded < 50 ? `${recRec.graded} of 50 graded` : `${recRec.graded} graded`}` });
   }
-  const tdRecDoc = readJsonSafe("data/nfl/td-picks/record.json");
-  const tdRec = (tdRecDoc && tdRecDoc.public) || tdRecDoc;
-  if (tdRec && tdRec.graded > 0) {
-    items.push({ label: "Anytime TD", value: rec(tdRec.won, tdRec.lost, tdRec.void ? 0 : 0), sub: `${u(tdRec.units)} &middot; ${tdRec.graded < 50 ? `${tdRec.graded} of 50 graded` : `${tdRec.graded} graded`}` });
-  }
   const all = CALLS.MARKETS.filter(k => T3[k]).reduce((a, k) => a + T3[k].units, 0);
   return {
     html: E.panel(`Leo&rsquo;s official records through ${esc(shortDate(rv.through))}`, E.tiles(items) +
@@ -323,10 +318,9 @@ function brief(games, opts = {}) {
   const slateProps = propsForDate(date);
   const allItems = games.map(m => compactGame(m, P[m.matchup] || {}, slateProps));
   const nGameCalls = allItems.reduce((a, x) => a + (x.C ? x.C.count : 0), 0);
-  const nTd = slateProps.tdOfficial.length;
   const nRec = slateProps.recCalls.length;
-  const totalCalls = nGameCalls + nTd + nRec;
-  const callBreakdown = `${nGameCalls} game, ${nTd} TD, ${nRec} WR`;
+  const totalCalls = nGameCalls + nRec;
+  const callBreakdown = `${nGameCalls} game, ${nRec} WR`;
 
   const topCallRows = [];
   const topCallText = [];
@@ -350,12 +344,6 @@ function brief(games, opts = {}) {
     topCallRows.push(nflCallRowHtml({ badge: c.depth || "WR", badgeTone: "good", title: `${c.player} (${nick(c.team)})`, sub: `<b>${side} ${esc(c.line)} Rec Yds</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${r1(c.projection)} yds`, rightSub: gapStr }));
     topCallText.push(`- ${s}`);
   }
-  for (const c of slateProps.tdOfficial) {
-    const s = `Anytime TD: ${fmtTdCall(c)}`;
-    const edgeStr = c.edge != null ? `+${Math.round(c.edge * 100)} pts edge` : "";
-    topCallRows.push(nflCallRowHtml({ badge: "TD", badgeTone: "good", title: `${c.player} (${nick(c.team)})`, sub: `<b>Anytime TD</b> <span style="color:${T.dim}">(${esc(am(c.price))})</span>`, rightTop: `Leo ${pct(c.chance || c.prob || 0)}`, rightSub: edgeStr }));
-    topCallText.push(`- ${s}`);
-  }
   for (const c of slateProps.fadeCalls) {
     const s = `Heavy-Juice Fade (separate): ${fmtFadeCall(c)}`;
     const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
@@ -367,9 +355,9 @@ function brief(games, opts = {}) {
     notes.push("No ML or spread calls on this slate.");
     topCallText.push("- No ML or spread calls on this slate.");
   }
-  if (!nTd) {
-    const topStr = (slateProps.tdTop3 || []).slice(0, 2).map(x => `${x.player} ${pct(x.chance || 0)}`).join(", ");
-    const msg = `No Anytime TD cleared the +3% to +12% edge gate.${topStr ? ` Top TD leans (info): ${topStr}.` : ""}`;
+  if (slateProps.tdTop3 && slateProps.tdTop3.length) {
+    const topStr = slateProps.tdTop3.slice(0, 2).map(x => `${x.player} ${pct(x.chance || 0)}`).join(", ");
+    const msg = `Top Anytime TD projections (info only, not an official call): ${topStr}.`;
     notes.push(msg);
     topCallText.push(`- ${msg}`);
   }
