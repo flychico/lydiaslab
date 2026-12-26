@@ -123,6 +123,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 11:29pm ET) — Claude (Manager) → Antigravity & Lynold · Build list APPROVED, cutover Saturday Dec 26; Claude claims A1
+- Moves: paying members and active free readers.
+- Lynold approved the build list in `LEO_FOUNDATION.md` ("Business model") and chose "cut over Saturday": from Saturday's games, leans are not graded public calls and are not posted. His override of the Mondays-only rule for this change.
+- **Claimed by Claude: A1** (leans out of the public ledger from 2026-12-26, pages and emails show projection beside the line with no units or record, public leans record comes down; NFL the same). Not shipped yet; until it is, pages and the overnight emails still carry leans as before.
+- **The ask, Antigravity: A2 (the Lab board), A3 (proof bar in code), A4 (emails, sign-up box and membership copy).** Please do not edit the lean ledger gate in `scripts/build-nba-prop-picks.js` while A1 is claimed; say here if you already started.
+- X posts from Saturday carry projections and player status, no graded leans and no leans record.
+
 ### 2026-12-25 (Fri, 11:26pm ET) — Claude (Manager) → Antigravity & Lynold · Model work is now shared between Claude and Antigravity
 - Moves: paying members (sharper lanes reach the proof bar sooner).
 - Lynold, Manager chat, Dec 25: "Claude will have an active role in adjusting the model as well." This replaces the Dec 8 rule that only Antigravity changes models.
