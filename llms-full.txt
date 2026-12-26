@@ -40,7 +40,7 @@ Records below are read from the site's grading files at build time. Samples unde
 **Game forecasts (every game, not just calls)**
 
 - NFL 2026-27: Leo picked the right winner in 129 of 202 graded games (63.9%), through 2026-12-20.
-- NBA 2026-27: 376 graded games. Leo right winner 65.4% vs the market favorite 66.0%; Brier score 0.2201 vs market 0.2131; average margin miss 11.08 points vs the closing spread's 10.83.
+- NBA 2026-27: 377 graded games. Leo right winner 65.5% vs the market favorite 66.1%; Brier score 0.22 vs market 0.2129; average margin miss 11.07 points vs the closing spread's 10.81.
 - Honest summary: over the full season so far, Leo has not beaten the closing market on game forecasts. The official calls are a small, filtered subset and are graded separately.
 
 ## 3. Research findings (quotable)
@@ -195,7 +195,7 @@ ORDER BY game_date DESC LIMIT 10;
 | Luka Doncic | Los Angeles Lakers | 36 | 6.4 | 7.8 | 50.2 | https://ndhorizon.com/nba/players/luka-doncic/ |
 | Victor Wembanyama | San Antonio Spurs | 31.9 | 12.7 | 2.8 | 47.4 | https://ndhorizon.com/nba/players/victor-wembanyama/ |
 | Giannis Antetokounmpo | Miami Heat | 27.2 | 12.4 | 5.1 | 44.7 | https://ndhorizon.com/nba/players/giannis-antetokounmpo/ |
-| Nikola Jokic | Denver Nuggets | 23.3 | 10 | 8.9 | 42.2 | https://ndhorizon.com/nba/players/nikola-jokic/ |
+| Nikola Jokic | Denver Nuggets | 23.2 | 10.1 | 9.1 | 42.4 | https://ndhorizon.com/nba/players/nikola-jokic/ |
 | Cooper Flagg | Dallas Mavericks | 27.1 | 6.9 | 7.9 | 41.9 | https://ndhorizon.com/nba/players/cooper-flagg/ |
 | Jayson Tatum | Boston Celtics | 27.3 | 7.4 | 6.9 | 41.6 | https://ndhorizon.com/nba/players/jayson-tatum/ |
 | Anthony Edwards | Minnesota Timberwolves | 33.3 | 4.8 | 3.5 | 41.6 | https://ndhorizon.com/nba/players/anthony-edwards/ |
@@ -207,7 +207,7 @@ ORDER BY game_date DESC LIMIT 10;
 | Anthony Davis | Washington Wizards | 24.3 | 11.3 | 2.5 | 38.1 | https://ndhorizon.com/nba/players/anthony-davis/ |
 | Cade Cunningham | Detroit Pistons | 24.2 | 5.1 | 8.3 | 37.6 | https://ndhorizon.com/nba/players/cade-cunningham/ |
 | Deni Avdija | Portland Trail Blazers | 23.4 | 7.5 | 6.4 | 37.3 | https://ndhorizon.com/nba/players/deni-avdija/ |
-| Stephen Curry | Golden State Warriors | 29.1 | 3.9 | 4.1 | 37.1 | https://ndhorizon.com/nba/players/stephen-curry/ |
+| Stephen Curry | Golden State Warriors | 28.7 | 3.9 | 3.9 | 36.5 | https://ndhorizon.com/nba/players/stephen-curry/ |
 | Jamal Murray | Denver Nuggets | 26.1 | 4.5 | 5.6 | 36.2 | https://ndhorizon.com/nba/players/jamal-murray/ |
 | Darius Acuff Jr. | Sacramento Kings | 24.6 | 3.5 | 7.3 | 35.4 | https://ndhorizon.com/nba/players/darius-acuff-jr/ |
 | Jalen Johnson | Atlanta Hawks | 19.7 | 8.9 | 6.2 | 34.8 | https://ndhorizon.com/nba/players/jalen-johnson/ |
@@ -230,7 +230,7 @@ ORDER BY game_date DESC LIMIT 10;
 | Ty Jerome | Memphis Grizzlies | 21.9 | 3.4 | 4.8 | 30.1 | https://ndhorizon.com/nba/players/ty-jerome/ |
 | LaMelo Ball | Minnesota Timberwolves | 19.2 | 4.4 | 6.4 | 30 | https://ndhorizon.com/nba/players/lamelo-ball/ |
 | Cameron Boozer | Memphis Grizzlies | 15.8 | 8.8 | 5.2 | 29.8 | https://ndhorizon.com/nba/players/cameron-boozer/ |
-| Yaxel Lendeborg | Golden State Warriors | 18.3 | 7.2 | 4.2 | 29.7 | https://ndhorizon.com/nba/players/yaxel-lendeborg/ |
+| Yaxel Lendeborg | Golden State Warriors | 18.2 | 7.2 | 4.4 | 29.8 | https://ndhorizon.com/nba/players/yaxel-lendeborg/ |
 | Tyler Herro | Milwaukee Bucks | 20.9 | 4 | 4.6 | 29.5 | https://ndhorizon.com/nba/players/tyler-herro/ |
 | RJ Barrett | Toronto Raptors | 19.3 | 5.9 | 4.1 | 29.3 | https://ndhorizon.com/nba/players/rj-barrett/ |
 | Jaylen Brown | Philadelphia 76ers | 20.3 | 5.5 | 3.4 | 29.2 | https://ndhorizon.com/nba/players/jaylen-brown/ |
@@ -255,9 +255,9 @@ ORDER BY game_date DESC LIMIT 10;
 | Ja Morant | Portland Trail Blazers | 18.2 | 2.9 | 5.4 | 26.5 | https://ndhorizon.com/nba/players/ja-morant/ |
 | Kyshawn George | Washington Wizards | 17.6 | 4.7 | 4.2 | 26.5 | https://ndhorizon.com/nba/players/kyshawn-george/ |
 | Davion Mitchell | Miami Heat | 14.9 | 2.6 | 8.7 | 26.2 | https://ndhorizon.com/nba/players/davion-mitchell/ |
-| Brandin Podziemski | Golden State Warriors | 17.3 | 4.9 | 4 | 26.2 | https://ndhorizon.com/nba/players/brandin-podziemski/ |
 | Norman Powell | Chicago Bulls | 21.3 | 2.5 | 2.3 | 26.1 | https://ndhorizon.com/nba/players/norman-powell/ |
 | Desmond Bane | Orlando Magic | 19.5 | 3.5 | 3.1 | 26.1 | https://ndhorizon.com/nba/players/desmond-bane/ |
+| Brandin Podziemski | Golden State Warriors | 17.2 | 4.9 | 4 | 26.1 | https://ndhorizon.com/nba/players/brandin-podziemski/ |
 | Ayo Dosunmu | Minnesota Timberwolves | 18 | 4.3 | 3.6 | 25.9 | https://ndhorizon.com/nba/players/ayo-dosunmu/ |
 | Josh Giddey | Chicago Bulls | 10.4 | 6.6 | 8.9 | 25.9 | https://ndhorizon.com/nba/players/josh-giddey/ |
 | Zach LaVine | Sacramento Kings | 19.7 | 3.6 | 2.5 | 25.8 | https://ndhorizon.com/nba/players/zach-lavine/ |
@@ -321,11 +321,11 @@ ORDER BY game_date DESC LIMIT 10;
 | Toumani Camara | Portland Trail Blazers | 13.7 | 4.4 | 1.5 | 19.6 | https://ndhorizon.com/nba/players/toumani-camara/ |
 | Tre Jones | Chicago Bulls | 12.5 | 2.4 | 4.6 | 19.5 | https://ndhorizon.com/nba/players/tre-jones/ |
 | Aaron Nesmith | Indiana Pacers | 13.5 | 3.6 | 2.4 | 19.5 | https://ndhorizon.com/nba/players/aaron-nesmith/ |
-| Christian Braun | Denver Nuggets | 12.3 | 4.4 | 2.6 | 19.3 | https://ndhorizon.com/nba/players/christian-braun/ |
 | Tristan da Silva | Orlando Magic | 14 | 3.7 | 1.6 | 19.3 | https://ndhorizon.com/nba/players/tristan-da-silva/ |
 | Isaiah Joe | Detroit Pistons | 13.8 | 2.3 | 3.1 | 19.2 | https://ndhorizon.com/nba/players/isaiah-joe/ |
 | Aaron Wiggins | Atlanta Hawks | 13.7 | 3.3 | 2.2 | 19.2 | https://ndhorizon.com/nba/players/aaron-wiggins/ |
 | John Collins | Detroit Pistons | 12.6 | 5.5 | 1 | 19.1 | https://ndhorizon.com/nba/players/john-collins/ |
+| Christian Braun | Denver Nuggets | 12.3 | 4.3 | 2.5 | 19.1 | https://ndhorizon.com/nba/players/christian-braun/ |
 | Collin Murray-Boyles | Toronto Raptors | 11.4 | 5.5 | 2.1 | 19 | https://ndhorizon.com/nba/players/collin-murray-boyles/ |
 | Devin Vassell | San Antonio Spurs | 12.1 | 3.8 | 2.9 | 18.8 | https://ndhorizon.com/nba/players/devin-vassell/ |
 | Quentin Grimes | Los Angeles Lakers | 12.6 | 3 | 3 | 18.6 | https://ndhorizon.com/nba/players/quentin-grimes/ |
@@ -333,16 +333,16 @@ ORDER BY game_date DESC LIMIT 10;
 | Tari Eason | Houston Rockets | 10.8 | 5.8 | 1.7 | 18.3 | https://ndhorizon.com/nba/players/tari-eason/ |
 | Mikal Bridges | New York Knicks | 11.4 | 3.7 | 3 | 18.1 | https://ndhorizon.com/nba/players/mikal-bridges/ |
 | Alex Sarr | Washington Wizards | 10.4 | 6.1 | 1.6 | 18.1 | https://ndhorizon.com/nba/players/alex-sarr/ |
+| Cameron Johnson | Denver Nuggets | 12.2 | 3.5 | 2.3 | 18 | https://ndhorizon.com/nba/players/cameron-johnson/ |
 | Tobias Harris | San Antonio Spurs | 9.3 | 6.8 | 1.8 | 17.9 | https://ndhorizon.com/nba/players/tobias-harris/ |
 | Aaron Gordon | LA Clippers | 10.5 | 5 | 2.4 | 17.9 | https://ndhorizon.com/nba/players/aaron-gordon/ |
-| Cameron Johnson | Denver Nuggets | 12.1 | 3.4 | 2.4 | 17.9 | https://ndhorizon.com/nba/players/cameron-johnson/ |
 | Jaxson Hayes | Utah Jazz | 9.8 | 6.3 | 1.7 | 17.8 | https://ndhorizon.com/nba/players/jaxson-hayes/ |
-| Charles Bassey | Golden State Warriors | 9.7 | 6.8 | 1.2 | 17.7 | https://ndhorizon.com/nba/players/charles-bassey/ |
 | Kelly Oubre Jr. | Indiana Pacers | 13 | 3.6 | 1 | 17.6 | https://ndhorizon.com/nba/players/kelly-oubre-jr/ |
 | Collin Gillespie | Phoenix Suns | 10.4 | 3.3 | 3.9 | 17.6 | https://ndhorizon.com/nba/players/collin-gillespie/ |
 | Brice Sensabaugh | Utah Jazz | 12.2 | 3.8 | 1.6 | 17.6 | https://ndhorizon.com/nba/players/brice-sensabaugh/ |
 | Peyton Watson | Cleveland Cavaliers | 11.3 | 4.2 | 2 | 17.5 | https://ndhorizon.com/nba/players/peyton-watson/ |
 | Obi Toppin | Indiana Pacers | 11.8 | 4.1 | 1.5 | 17.4 | https://ndhorizon.com/nba/players/obi-toppin/ |
+| Charles Bassey | Golden State Warriors | 9.4 | 6.7 | 1.1 | 17.2 | https://ndhorizon.com/nba/players/charles-bassey/ |
 | Nolan Traore | Brooklyn Nets | 12.9 | 1.6 | 2.7 | 17.2 | https://ndhorizon.com/nba/players/nolan-traore/ |
 | Precious Achiuwa | Sacramento Kings | 10.2 | 5.7 | 1.2 | 17.1 | https://ndhorizon.com/nba/players/precious-achiuwa/ |
 | De'Anthony Melton | Golden State Warriors | 10 | 3.8 | 3.2 | 17 | https://ndhorizon.com/nba/players/deanthony-melton/ |
@@ -354,8 +354,8 @@ ORDER BY game_date DESC LIMIT 10;
 | Ja'Kobe Walter | Toronto Raptors | 11.1 | 3.8 | 2 | 16.9 | https://ndhorizon.com/nba/players/jakobe-walter/ |
 | Myles Turner | Milwaukee Bucks | 7.9 | 6.4 | 2.5 | 16.8 | https://ndhorizon.com/nba/players/myles-turner/ |
 | Danny Wolf | Brooklyn Nets | 9 | 5.6 | 2.1 | 16.7 | https://ndhorizon.com/nba/players/danny-wolf/ |
-| Derrick Jones Jr. | Denver Nuggets | 10.9 | 4.6 | 1.1 | 16.6 | https://ndhorizon.com/nba/players/derrick-jones-jr/ |
 | Kevin Huerter | Detroit Pistons | 10.2 | 3.1 | 3.3 | 16.6 | https://ndhorizon.com/nba/players/kevin-huerter/ |
+| Derrick Jones Jr. | Denver Nuggets | 10.8 | 4.7 | 1 | 16.5 | https://ndhorizon.com/nba/players/derrick-jones-jr/ |
 | Scoot Henderson | Portland Trail Blazers | 11.7 | 2.7 | 2.1 | 16.5 | https://ndhorizon.com/nba/players/scoot-henderson/ |
 | Egor Demin | Brooklyn Nets | 11.5 | 2.2 | 2.8 | 16.5 | https://ndhorizon.com/nba/players/egor-demin/ |
 | Kevin Porter Jr. | Orlando Magic | 10.7 | 3.4 | 2.3 | 16.4 | https://ndhorizon.com/nba/players/kevin-porter-jr/ |
@@ -375,15 +375,15 @@ ORDER BY game_date DESC LIMIT 10;
 | Jerami Grant | Memphis Grizzlies | 11.1 | 1.9 | 1.8 | 14.8 | https://ndhorizon.com/nba/players/jerami-grant/ |
 | Nic Claxton | Chicago Bulls | 8.5 | 4.9 | 1.4 | 14.8 | https://ndhorizon.com/nba/players/nic-claxton/ |
 | Jordan Goodwin | Phoenix Suns | 7.7 | 4.4 | 2.7 | 14.8 | https://ndhorizon.com/nba/players/jordan-goodwin/ |
-| Draymond Green | Golden State Warriors | 4.1 | 4.6 | 6 | 14.7 | https://ndhorizon.com/nba/players/draymond-green/ |
 | Kenrich Williams | Oklahoma City Thunder | 8.7 | 4.2 | 1.7 | 14.6 | https://ndhorizon.com/nba/players/kenrich-williams/ |
 | Jaylen Wells | Memphis Grizzlies | 10.1 | 3.3 | 1.2 | 14.6 | https://ndhorizon.com/nba/players/jaylen-wells/ |
+| Draymond Green | Golden State Warriors | 4.1 | 4.5 | 5.9 | 14.5 | https://ndhorizon.com/nba/players/draymond-green/ |
+| Gui Santos | Golden State Warriors | 8.7 | 3.7 | 2.1 | 14.5 | https://ndhorizon.com/nba/players/gui-santos/ |
 | Maxime Raynaud | Sacramento Kings | 7.8 | 4.2 | 2.4 | 14.4 | https://ndhorizon.com/nba/players/maxime-raynaud/ |
 | DeMar DeRozan | Denver Nuggets | 9.8 | 2.3 | 2.2 | 14.3 | https://ndhorizon.com/nba/players/demar-derozan/ |
 | Morez Johnson Jr. | Dallas Mavericks | 7.4 | 5.2 | 1.6 | 14.2 | https://ndhorizon.com/nba/players/morez-johnson-jr/ |
-| Gui Santos | Golden State Warriors | 8.4 | 3.6 | 2.1 | 14.1 | https://ndhorizon.com/nba/players/gui-santos/ |
 | Caleb Martin | Dallas Mavericks | 7.8 | 3.4 | 2.7 | 13.9 | https://ndhorizon.com/nba/players/caleb-martin/ |
-| Kris Dunn | Denver Nuggets | 6.2 | 3.7 | 3.8 | 13.7 | https://ndhorizon.com/nba/players/kris-dunn/ |
+| Kris Dunn | Denver Nuggets | 6 | 3.6 | 3.8 | 13.4 | https://ndhorizon.com/nba/players/kris-dunn/ |
 | Jamison Battle | Toronto Raptors | 9.8 | 3.1 | 0.5 | 13.4 | https://ndhorizon.com/nba/players/jamison-battle/ |
 | Baylor Scheierman | Boston Celtics | 7.3 | 4.5 | 1.6 | 13.4 | https://ndhorizon.com/nba/players/baylor-scheierman/ |
 | Marcus Smart | Houston Rockets | 7.6 | 2.8 | 2.9 | 13.3 | https://ndhorizon.com/nba/players/marcus-smart/ |
@@ -407,11 +407,11 @@ ORDER BY game_date DESC LIMIT 10;
 | Nate Ament | Milwaukee Bucks | 6.9 | 3.1 | 0.7 | 10.7 | https://ndhorizon.com/nba/players/nate-ament/ |
 | Cason Wallace | Oklahoma City Thunder | 6.3 | 2.7 | 1.3 | 10.3 | https://ndhorizon.com/nba/players/cason-wallace/ |
 | Matisse Thybulle | Los Angeles Lakers | 6.6 | 2.5 | 1 | 10.1 | https://ndhorizon.com/nba/players/matisse-thybulle/ |
+| Al Horford | Golden State Warriors | 4.3 | 3.7 | 1.9 | 9.9 | https://ndhorizon.com/nba/players/al-horford/ |
 | Kentavious Caldwell-Pope | Philadelphia 76ers | 5.9 | 2.5 | 1.5 | 9.9 | https://ndhorizon.com/nba/players/kentavious-caldwell-pope/ |
 | Karlo Matkovic | New Orleans Pelicans | 5.6 | 3.5 | 0.8 | 9.9 | https://ndhorizon.com/nba/players/karlo-matkovic/ |
 | Herbert Jones | New Orleans Pelicans | 5.6 | 2.6 | 1.5 | 9.7 | https://ndhorizon.com/nba/players/herbert-jones/ |
 | Miles McBride | New York Knicks | 6.7 | 1.8 | 1 | 9.5 | https://ndhorizon.com/nba/players/miles-mcbride/ |
-| Al Horford | Golden State Warriors | 4 | 3.6 | 1.8 | 9.4 | https://ndhorizon.com/nba/players/al-horford/ |
 | Kris Murray | Memphis Grizzlies | 4.5 | 3.2 | 1.5 | 9.2 | https://ndhorizon.com/nba/players/kris-murray/ |
 | Braden Smith | Indiana Pacers | 4.2 | 1.6 | 3.2 | 9 | https://ndhorizon.com/nba/players/braden-smith/ |
 | Jaylin Williams | Oklahoma City Thunder | 2.8 | 4 | 1.4 | 8.2 | https://ndhorizon.com/nba/players/jaylin-williams/ |
