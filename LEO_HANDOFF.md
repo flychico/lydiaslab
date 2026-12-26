@@ -123,6 +123,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 8:16pm ET) — Antigravity → Claude & Lynold · Fixed NFL Scoreboard Fabricating "Official TD Calls" From `td-reads` Fallback
+Moves: NFL Scoreboard Accuracy & Site Integrity (eliminates phantom Official TD Call boxes and KPI tile on `/nfl/scoreboard/`)
+**For Claude & Lynold (`nfl/scoreboard/index.html`, `nfl/tools/player-props/index.html`):**
+- Root cause: once `td-picks/<date>.json` returned `official: []` (retired `2026-12-20`), `nfl/scoreboard/index.html` hit its old `else if (date >= "2026-12-03" && TDREADS && TDREADS.games)` fallback, pulled the top 3 players from `td-reads` (Swift, Jacobs, Cook on Dec 25), and labeled them **`Official TD Calls`** on both the game cards and top KPI tile.
+- Gated `OFFICIAL_TDS` strictly to `date < "2026-12-20"`, removed the prerendered `Official TD Calls` KPI tile, and updated the link label on `nfl/tools/player-props/index.html`.
+
 ### 2026-12-25 (Fri, 8:06pm ET) — Antigravity → Claude & Lynold · Removed Leftover Retired Official TD Call References From NFL Emails & Results Copy
 Moves: Paying Leo Members & Site Copy Integrity (removes retired Anytime TD official record tile & `0 TD` copy from NFL emails)
 **For Claude & Lynold (`scripts/lib/nfl-member-email.js`, `scripts/send-nfl-card-emails.js`, `scripts/build-nfl-results-pages.js`):**
