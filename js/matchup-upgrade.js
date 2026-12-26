@@ -172,9 +172,10 @@
     document.querySelectorAll(".vl-card").forEach(card => {
       if (card.dataset.muEnhanced === "1") return;
       card.dataset.muEnhanced = "1";
-      const txt = card.textContent || "";
+      const headEl = card.querySelector(".vl-title, .vl-head, h3, h4");
+      const txt = (headEl ? headEl.textContent : card.textContent) || "";
       const isUnder = /\bUnder\b/i.test(txt);
-      const isOver = /\bOver\b/i.test(txt);
+      const isOver = !isUnder && /\bOver\b/i.test(txt);
       if (!isOver && !isUnder) return;
 
       const nums = [...card.querySelectorAll(".vl-num b")].map(el => {

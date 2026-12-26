@@ -84,7 +84,7 @@ function spotlightPosts({ emoji, games, n = 3, tags, linkFor, now }) {
     const f = fav(g), id = `g${i + 1}`, link = linkFor(g, id);
     const title = `${g.away.toUpperCase()} AT ${g.home.toUpperCase()} 🍿`;
     const line = `${f.team} to win (${pct(f.p)})`;
-    const ask = `Who do you have — ${g.away} or ${g.home}? Full breakdown in reply 👇`;
+    const ask = `Who do you have: ${g.away} or ${g.home}? Full breakdown in reply 👇`;
     return { id, kind: "reads", hero: "Leo's read", created_at: now, tip_utc: g.tip, game_id: g.id,
       header: title, lines: [line], record: "", facts: [g.why], hashtags: tags([g.awayCode, g.homeCode]),
       text: fitAll([[title, "", `Leo gives the ${f.team} ${pct(f.p)} to win.`, g.short || null, "", ask],

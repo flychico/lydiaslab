@@ -86,6 +86,19 @@ function buildGameIndex(sport) {
       if (ea && ea.pf == null) { ea.pf = as; ea.pa = hs; }
     }
   }
+  // Enrich NFL finals from nfl-results-log.csv so Trend Calls grade immediately after NFL finals
+  if (sport === "nfl") {
+    for (const r of readCsv(path.join(ROOT, "data/nfl/nfl-results-log.csv"))) {
+      if (!r.game_id || r.home_score === "" || r.away_score === "") continue;
+      const hs = Number(r.home_score), as = Number(r.away_score);
+      if (!Number.isFinite(hs) || !Number.isFinite(as)) continue;
+      const kh = `${r.game_id}|${r.home}`, ka = `${r.game_id}|${r.away}`;
+      const eh = byGidTeam.get(kh);
+      if (eh && eh.pf == null) { eh.pf = hs; eh.pa = as; }
+      const ea = byGidTeam.get(ka);
+      if (ea && ea.pf == null) { ea.pf = as; ea.pa = hs; }
+    }
+  }
   return byGidTeam;
 }
 
@@ -107,17 +120,44 @@ function liveMarketLine(sport, gameDate, gid, team, ha, market) {
       const g = d.games.find(x => String(x.game_id) === gIdStr);
       if (!g || !g.market) continue;
       const m = g.market;
-      const isHome = ha === "H" || g.home === team || g.home_abbr === team;
+      const isHome = ha === "H" || ha === 1 || ha === "1" || g.home === team || g.home_abbr === team;
       const ml = isHome ? m.home_ml : m.away_ml;
+      const tipUtc = g.tip_utc || null;
       if ((market === "over" || market === "under") && Number.isFinite(Number(m.total))) {
-        return { line: Number(m.total), ml: Number.isFinite(Number(ml)) ? Number(ml) : null, source: path.basename(f) };
+        return { line: Number(m.total), ml: Number.isFinite(Number(ml)) ? Number(ml) : null, startUtc: tipUtc, source: path.basename(f) };
       }
       if (market === "ats" && Number.isFinite(Number(m.home_spread))) {
         const sp = isHome ? Number(m.home_spread) : -Number(m.home_spread);
-        return { line: sp, ml: Number.isFinite(Number(ml)) ? Number(ml) : null, source: path.basename(f) };
+        return { line: sp, ml: Number.isFinite(Number(ml)) ? Number(ml) : null, startUtc: tipUtc, source: path.basename(f) };
       }
       if (market === "ml" && Number.isFinite(Number(ml))) {
-        return { line: Number(ml), ml: Number(ml), source: path.basename(f) };
+        return { line: Number(ml), ml: Number(ml), startUtc: tipUtc, source: path.basename(f) };
+      }
+    }
+  }
+  if (sport === "nfl") {
+    const candidates = [
+      path.join(ROOT, `data/nfl/picks-${gameDate}.json`),
+      path.join(ROOT, "data/nfl/picks-today.json")
+    ];
+    for (const f of candidates) {
+      const d = readJson(f);
+      const arr = Array.isArray(d) ? d : (d && Array.isArray(d.games) ? d.games : []);
+      const g = arr.find(x => String(x.game_id) === gIdStr || (x.date === gameDate && (x.home === team || x.away === team)));
+      if (!g) continue;
+      const isHome = ha === "H" || ha === 1 || ha === "1" || g.home === team;
+      const ml = isHome ? (g.home_moneyline ?? g.home_ml) : (g.away_moneyline ?? g.away_ml);
+      const kickUtc = g.kickoff_utc || g.kickoff || null;
+      if ((market === "over" || market === "under") && Number.isFinite(Number(g.total_line))) {
+        return { line: Number(g.total_line), ml: Number.isFinite(Number(ml)) ? Number(ml) : null, startUtc: kickUtc, source: path.basename(f) };
+      }
+      if (market === "ats" && Number.isFinite(Number(g.spread_line))) {
+        // NFL picks spread_line is positive when home is favored -> home line is -spread_line, away line is +spread_line
+        const sp = isHome ? -Number(g.spread_line) : Number(g.spread_line);
+        return { line: sp, ml: Number.isFinite(Number(ml)) ? Number(ml) : null, startUtc: kickUtc, source: path.basename(f) };
+      }
+      if (market === "ml" && Number.isFinite(Number(ml))) {
+        return { line: Number(ml), ml: Number(ml), startUtc: kickUtc, source: path.basename(f) };
       }
     }
   }
@@ -285,13 +325,21 @@ function main() {
   const idx = { nba: buildGameIndex("nba"), nfl: buildGameIndex("nfl") };
 
   // 1) Lock today's #1 spotlight Official Trend Call per sport (if not already locked for that sport + game_date)
+  // Audit fix (2026-12-25): only lock games playing TODAY (ET) and strictly BEFORE tip/kickoff so NFL Trend Calls
+  // never lock 4-12 days ahead on stale lines or post-tip.
+  const todayEt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+  const nowMs = Date.now();
   for (const sport of ["nba", "nfl"]) {
     const spotDoc = readJson(path.join(TRENDS_DIR, `daily-spotlight-${sport}.json`));
     const sp = spotDoc && spotDoc.spotlight;
     if (!sp || !Array.isArray(sp.upcoming) || !sp.upcoming.length) continue;
 
-    // Pick the soonest upcoming game for this spotlight
-    const first = sp.upcoming.slice().sort((a, b) => Number(a.date) - Number(b.date))[0];
+    // Pick today's soonest upcoming game for this spotlight
+    const todayUpcoming = sp.upcoming
+      .filter(g => intToIso(g.date) === todayEt)
+      .sort((a, b) => Number(a.date) - Number(b.date));
+    const first = todayUpcoming[0];
+    if (!first) continue;
     const gameDate = intToIso(first.date);
     if (!gameDate || gameDate < FROM) continue;
 
@@ -301,8 +349,13 @@ function main() {
     if (alreadyLockedForDate) continue;
 
     const row = idx[sport].get(`${first.gid}|${first.team}`);
+    if (row && row.pf != null && row.pa != null) continue; // game already finished
     const m = sp.market || "ats";
     const live = liveMarketLine(sport, gameDate, first.gid, first.team, row ? row.ha : null, m);
+    if (live && live.startUtc) {
+      const startMs = Date.parse(live.startUtc);
+      if (Number.isFinite(startMs) && nowMs >= startMs) continue; // never lock after start
+    }
     const fallbackLine = m === "ats" ? (row ? row.sl : null) : (m === "over" || m === "under") ? (row ? row.tl : null) : (row ? row.ml : null);
     const line = live ? live.line : fallbackLine;
     const ml = live && live.ml != null ? live.ml : (row && row.ml != null ? Number(row.ml) : null);

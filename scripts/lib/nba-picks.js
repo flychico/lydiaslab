@@ -110,19 +110,17 @@ function checkSteamAgainst(x, side) {
   return null;
 }
 
-/** Find key starters (value >= DTD_STAR_VAL) listed day-to-day / questionable / doubtful on a side. */
+/** Find key starters (value >= DTD_STAR_VAL) listed day-to-day / questionable / doubtful (excluding probable) on a side. */
 function findDtdStars(missingList) {
   if (!Array.isArray(missingList)) return [];
   return missingList
-    .filter(p => p && p.weight > 0 && p.weight < 1 && Number(p.value) >= DTD_STAR_VAL)
-    .map(p => ({ name: p.name, value: +Number(p.value).toFixed(1), status: p.status || "day-to-day" }));
+    .filter(p => p && p.weight > 0.15 && p.weight < 1 && String(p.official_status || p.status || "").toLowerCase() !== "probable" && Number(p.value) >= DTD_STAR_VAL)
+    .map(p => ({ name: p.name, value: +Number(p.value).toFixed(1), status: p.official_status || p.status || "questionable" }));
 }
 
 /**
- * Separate Value Dog / Lotto tracker (effective 2026-12-04, Lynold):
- * Underdogs Leo rates <= 50% (including 50/50 toss-ups) that still beat
- * market vigged implied probability by >= +3.0% at +100 to +180. Tracked
- * separately like parlays and NEVER counted against Official Leo Picks.
+ * Separate Value Dog / Lotto tracker (effective 2026-12-04, retired after 2026-12-08):
+ * Kept strictly for historical replay on dates <= 2026-12-08.
  */
 function lottoPick(x) {
   if (!isLottoRule(x && x.date) || noPickDay(x && x.date)) return null;
@@ -136,11 +134,10 @@ function lottoPick(x) {
 }
 
 /**
- * Upset Play Options (Lynold, 2026-12-07):
- * Whenever Leo projects a market underdog to win outright (Leo p > 50% while
- * the market gives that team +points / +ML), show BOTH ways to play it:
- * taking the spread cushion (+pts) OR the outright upset ML (+price), or
- * splitting both. Never forces a naked ML-only Official Pick on an upset.
+ * Market Split (Info Only):
+ * Identifies games where Leo favors a clear market underdog (Leo p >= 55% and margin >= 1.5
+ * while the market prices them >= +2.5 spread or >= +115 ML). Informational context only,
+ * never an official call or bet directive.
  */
 function upsetPlay(g) {
   const L = (g && g.leo) || {}, mk = (g && g.market) || {};
@@ -150,7 +147,6 @@ function upsetPlay(g) {
   const team = g[side];
   const p = side === "home" ? ph : 1 - ph;
   const margin = num(L.home_margin);
-  // Never surface Upset Play Options on a Pick'em / coin flip (Lynold, 2026-12-21).
   if (p < 0.55) return null;
   if (margin != null && Math.abs(margin) < 1.5) return null;
   const hSp = numZero(mk.home_spread);
@@ -162,14 +158,10 @@ function upsetPlay(g) {
   const edge = ml != null ? +(p - imp(ml)).toFixed(4) : null;
   const spTxt = spread != null && spread > 0 ? `${team} +${spread} (${fmtPrice(spreadOdds)})` : "";
   const mlTxt = ml != null ? `${team} ML ${fmtPrice(ml)}` : "";
-  const badge = `Upset Options: ${team}${spread != null && spread > 0 ? " +" + spread : ""}${ml != null ? " / ML " + fmtPrice(ml) : ""}`;
-  const short = [spTxt, mlTxt].filter(Boolean).join(" or ");
+  const badge = `Market Split: ${team} (${Math.round(p * 100)}%)`;
+  const short = [spTxt, mlTxt].filter(Boolean).join(" / ");
   const pctTxt = Math.round(p * 100) + "%";
-  const line = spTxt && mlTxt
-    ? `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}). Take the points ${spTxt} for the cushion, ${mlTxt} for the outright upset, or split both.`
-    : spTxt
-      ? `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}). Take the points ${spTxt} for the spread cushion.`
-      : `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}) as a market underdog at ${mlTxt}.`;
+  const line = `Market split (info only): Leo favors underdog ${team} (${pctTxt}) vs market ${short || mlTxt || spTxt}. Not an official call.`;
   return {
     side, team, p: +p.toFixed(4), ml, spread, spread_odds: spreadOdds, edge,
     early: !!(L.pick && L.pick.early),
@@ -184,14 +176,6 @@ function upsetPlay(g) {
  *     Official Leo Pick requires a favorite Leo gives >= 65% to win, priced -230 to -115,
  *     with edge inside -5%..+7% (Max Disagreement Cap blocks > +7% traps), passing
  *     Anti-Trap Steam Guard, DTD Star Guard (value >= 6.0), and Ensemble Agreement Gate.
- *     Walk-forward 2025-26 live-like: 47-16 (74.6%, +8.09u, +12.8% ROI); 2026-27 live:
- *     14-7 (66.7%, +0.08u) vs -13.24u under the Dec 3-7 rule.
- *     Market underdogs Leo favors outright route to Upset Play Options (Spread + ML).
- *     <= 50% underdogs with +3% edge (+100..+180) still route to Value Dog / Lotto.
- *   - 2026-12-04..07 (v3 + Lotto split): historical graded picks untouched.
- *   - 2026-12-03 (v3 initial): historical graded picks untouched.
- *   - 2026-12-01..02 (v2): 65%+ win chance, price better than -230.
- *   - Prior to 2026-12-01 (v1): 60%+ win chance, price better than -230 (-165 on Nov 30).
  */
 function pick(x) {
   const ph = num(x.p_home);
@@ -201,37 +185,44 @@ function pick(x) {
     if (!sides) return null;
     const fav = sides.find(s => s.p > 0.5) || null;
     if (fav) {
-      // Market underdog that Leo favors outright -> Upset Play Options (never naked ML-only Official Pick)
+      // Evaluate V4 vetoes unconditionally so LOCK.apply() can NEVER bypass steam/DTD/ensemble/trap guards on price drift.
+      const stm = checkSteamAgainst(x, fav.side);
+      const dtd = Array.isArray(x.dtd_star) ? x.dtd_star : (x.dtd_star ? [x.dtd_star] : []);
+      const ensP = num(x.ens_p_home);
+      const v4Flags = {
+        v4: true,
+        ...(fav.edge > V4_MAX_EDGE ? { trap_edge: true } : {}),
+        ...(stm && stm.blocked ? { steam_guard: true } : {}),
+        ...(dtd.length ? { dtd_star: true } : {}),
+        ...(ensP != null && (ensP > 0.5) !== (fav.side === "home") ? { ens_disagree: true } : {})
+      };
       if (fav.price >= 100) {
-        return { ...fav, ok: false, upset: true, v4: true, why: "upset lean (see Spread + ML options)" };
+        return { ...fav, ...v4Flags, ok: false, upset: true, why: "market underdog (not an official call)" };
       }
       if (fav.p < V4_MIN_P) {
         const lp = lottoPick(x);
-        if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (Leo ≤50%, tracked separately)", v3: true };
+        if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (retired after Dec 8)", v3: true };
         return Math.round(fav.p * 100) >= Math.round(V4_MIN_P * 100)
-          ? { ...fav, ok: false, under: true, v4: true, why: `just under ${Math.round(V4_MIN_P * 100)}%` }
+          ? { ...fav, ...v4Flags, ok: false, under: true, why: `just under ${Math.round(V4_MIN_P * 100)}%` }
           : null;
       }
-      if (fav.price < V4_MIN_PRICE) return { ...fav, ok: false, v4: true, why: `priced ${fmtPrice(fav.price)}, steeper than ${V4_MIN_PRICE}` };
-      if (fav.price > V4_MAX_PRICE) return { ...fav, ok: false, v4: true, why: `priced ${fmtPrice(fav.price)}, outside ${V4_MIN_PRICE} to ${V4_MAX_PRICE}` };
-      if (fav.edge > V4_MAX_EDGE) return { ...fav, ok: false, trap_edge: true, v4: true, why: `edge +${(fav.edge * 100).toFixed(1)}% exceeds +${Math.round(V4_MAX_EDGE * 100)}% trap cap` };
-      if (fav.edge < V4_MIN_EDGE) return { ...fav, ok: false, v4: true, why: `price steeper than Leo (${(fav.edge * 100).toFixed(1)}% edge)` };
-      const stm = checkSteamAgainst(x, fav.side);
-      if (stm && stm.blocked) return { ...fav, ok: false, steam_guard: true, v4: true, why: stm.why };
-      const dtd = Array.isArray(x.dtd_star) ? x.dtd_star : (x.dtd_star ? [x.dtd_star] : []);
+      if (fav.price < V4_MIN_PRICE) return { ...fav, ...v4Flags, ok: false, why: `priced ${fmtPrice(fav.price)}, outside ${V4_MIN_PRICE} to ${V4_MAX_PRICE}` };
+      if (fav.price > V4_MAX_PRICE) return { ...fav, ...v4Flags, ok: false, why: `priced ${fmtPrice(fav.price)}, outside ${V4_MIN_PRICE} to ${V4_MAX_PRICE}` };
+      if (fav.edge > V4_MAX_EDGE) return { ...fav, ...v4Flags, ok: false, why: `disagreement exceeds +${Math.round(V4_MAX_EDGE * 100)}% cap` };
+      if (fav.edge < V4_MIN_EDGE) return { ...fav, ...v4Flags, ok: false, why: `price past Leo (${(fav.edge * 100).toFixed(1)}% vs market)` };
+      if (stm && stm.blocked) return { ...fav, ...v4Flags, ok: false, why: stm.why };
       if (dtd.length) {
-        const names = dtd.map(d => typeof d === "string" ? d : d.name).filter(Boolean).join(" and ");
-        return { ...fav, ok: false, dtd_star: true, v4: true, why: `key starter day to day (${names || "injury report"})` };
+        const labels = dtd.map(d => typeof d === "string" ? d : `${d.name}${d.status ? " (" + d.status + ")" : ""}`).filter(Boolean).join(" and ");
+        return { ...fav, ...v4Flags, ok: false, why: `key starter injury watch: ${labels || "injury report"}` };
       }
-      const ensP = num(x.ens_p_home);
-      if (ensP != null && (ensP > 0.5) !== (fav.side === "home")) {
-        return { ...fav, ok: false, ens_disagree: true, v4: true, why: "ensemble disagrees on winner" };
+      if (v4Flags.ens_disagree) {
+        return { ...fav, ...v4Flags, ok: false, why: "ensemble disagrees on winner" };
       }
-      if (noPickDay(x.date)) return { ...fav, ok: false, why: "no Leo Picks on Mondays", monday: true, v4: true };
+      if (noPickDay(x.date)) return { ...fav, ...v4Flags, ok: false, why: "no Leo Picks on Mondays", monday: true };
       return { ...fav, ok: true, why: "", v4: true };
     }
     const lp = lottoPick(x);
-    if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (Leo ≤50%, tracked separately)", v3: true };
+    if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (retired after Dec 8)", v3: true };
     return null;
   }
   if (isV3Rule(x.date)) {
@@ -244,14 +235,14 @@ function pick(x) {
         return { ...fav, ok: true, why: "", v3: true };
       }
       const lp = lottoPick(x);
-      if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (Leo ≤50%, tracked separately)", v3: true };
+      if (lp) return { ...lp, ok: false, lotto: true, why: "Value Dog / Lotto (retired after Dec 8)", v3: true };
       const best = fav || sides.slice().sort((a, b) => b.edge - a.edge)[0];
       if (best.edge < V3_MIN_EDGE) {
         return best.edge >= V3_MIN_EDGE - 0.01
-          ? { ...best, ok: false, why: `edge +${(best.edge * 100).toFixed(1)}%, under +${Math.round(V3_MIN_EDGE * 100)}%`, under: true, v3: true }
+          ? { ...best, ok: false, why: `gap +${(best.edge * 100).toFixed(1)}%, under +${Math.round(V3_MIN_EDGE * 100)}%`, under: true, v3: true }
           : null;
       }
-      if (best.price < V3_MIN_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, steeper than ${V3_MIN_PRICE}`, v3: true };
+      if (best.price < V3_MIN_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, outside ${V3_MIN_PRICE} limit`, v3: true };
       if (best.price > V3_MAX_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, longer than +${V3_MAX_PRICE}`, v3: true };
       return null;
     }
@@ -259,10 +250,10 @@ function pick(x) {
     const best = cands[0];
     if (best.edge < V3_MIN_EDGE) {
       return best.edge >= V3_MIN_EDGE - 0.01
-        ? { ...best, ok: false, why: `edge +${(best.edge * 100).toFixed(1)}%, under +${Math.round(V3_MIN_EDGE * 100)}%`, under: true, v3: true }
+        ? { ...best, ok: false, why: `gap +${(best.edge * 100).toFixed(1)}%, under +${Math.round(V3_MIN_EDGE * 100)}%`, under: true, v3: true }
         : null;
     }
-    if (best.price < V3_MIN_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, steeper than ${V3_MIN_PRICE}`, v3: true };
+    if (best.price < V3_MIN_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, outside ${V3_MIN_PRICE} limit`, v3: true };
     if (best.price > V3_MAX_PRICE) return { ...best, ok: false, why: `priced ${fmtPrice(best.price)}, longer than +${V3_MAX_PRICE}`, v3: true };
     if (noPickDay(x.date)) return { ...best, ok: false, why: "no Leo Picks on Mondays", monday: true, v3: true };
     return { ...best, ok: true, why: "", v3: true };
@@ -295,8 +286,9 @@ function pickForGame(g) {
   });
 }
 
-/** Value Dog / Lotto play from a card game, or null. */
+/** Value Dog / Lotto play from a card game (retired after 2026-12-08). */
 function lottoForGame(g) {
+  if (!isLottoRule(g && g.date)) return null;
   const L = g.leo || {}, mk = g.market || {};
   if (L.pick && L.pick.early) return null;
   if (L.pick && L.pick.lotto) return { ...L.pick, ok: true, lotto: true };
@@ -318,7 +310,7 @@ function pickText(g) {
   const pk = (g.leo && g.leo.pick !== undefined) ? g.leo.pick : pickForGame(g);
   const up = upsetPlay(g);
   if (!pk) {
-    if (up && !up.early) return { ok: false, upset: true, badge: up.badge, line: up.line };
+    if (up && !up.early) return { ok: false, upset: true, badge: "", line: up.line };
     return null;
   }
   if (pk.early) {
@@ -332,19 +324,10 @@ function pickText(g) {
     };
   }
   const pct = Math.round(pk.p * 100) + "%";
-  const v4 = pk.v4 || isV4Rule(g && g.date);
-  const v3 = pk.v3 || isV3Rule(g && g.date);
-  const edgeTxt = pk.edge != null ? `, ${pk.edge >= 0 ? "+" : ""}${(pk.edge * 100).toFixed(1)}% vs market` : "";
-  const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
-  const limit = priceLimitFor(g && g.date);
   if (pk.lotto) {
-    const pTxt = (pk.p * 100).toFixed(1) + "%";
-    const mkTxt = pk.price != null ? ` vs market ${(imp(pk.price) * 100).toFixed(1)}% implied` : "";
-    const eTxt = pk.edge != null ? ` (+${(pk.edge * 100).toFixed(1)}% edge)` : "";
-    return { ok: false, lotto: true, badge: `Lotto ${pk.team} ${fmtPrice(pk.price)}`,
-      line: `Upset watch: ${pk.team} ${fmtPrice(pk.price)} (Leo ${pTxt}). Not a Leo Pick.` };
+    return { ok: false, badge: "", line: "No pick on this game." };
   }
-  if (pk.upset && up) return { ok: false, upset: true, badge: up.badge, line: up.line };
+  if (pk.upset && up) return { ok: false, upset: true, badge: "", line: up.line };
   if (pk.ok) return { ok: true, badge: `Pick ${pk.team} ${fmtPrice(pk.price)}`,
     line: `Leo Pick: ${pk.team} to win at ${fmtPrice(pk.price)} (Leo ${pct}).` };
   return { ok: false, badge: "", line: `No pick on this game. Leo has ${pk.team} at ${pct}.` };
@@ -352,28 +335,21 @@ function pickText(g) {
 
 /**
  * The Call box on cards and pages (replaces the Gap box, DEC-20261102-31):
- * { value, sub, on, lotto?, upset? } - what Leo is tracking on this game, or why nothing.
+ * { value, sub, on } - what Leo is tracking on this game, or why nothing.
  */
 function callBox(g) {
   const L = g.leo || {}, pk = (L.pick !== undefined) ? L.pick : pickForGame(g);
   const up = upsetPlay(g);
-  const v4 = (pk && pk.v4) || isV4Rule(g && g.date);
-  const v3 = (pk && pk.v3) || isV3Rule(g && g.date);
-  const lottoRule = isLottoRule(g && g.date);
-  const minP = pickProbFor(g && g.date), barPct = Math.round(minP * 100);
-  const limit = priceLimitFor(g && g.date);
   if (pk && pk.ok) {
     const eSub = `Leo ${Math.round(pk.p * 100)}% to win`;
     return { on: true, value: `${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
   }
   if (pk && pk.early) return { on: false, value: "Early read", sub: isEarlyTip(g) ? "Picks before afternoon tip" : "Picks after the 5pm ET report" };
-  if (up && (!pk || pk.upset || !pk.lotto)) {
-    const val = up.spread != null && up.spread > 0 ? `${up.team} +${up.spread} / ML ${fmtPrice(up.ml)}` : `${up.team} ML ${fmtPrice(up.ml)}`;
-    return { on: false, upset: true, value: val, sub: `Upset options · Leo ${Math.round(up.p * 100)}%` };
+  if (up && (!pk || pk.upset)) {
+    return { on: false, value: "No call", sub: `Market split · Leo favors ${up.team} (${Math.round(up.p * 100)}%)` };
   }
   if (pk && pk.lotto) {
-    const eSub = `Upset watch · Leo ${Math.round(pk.p * 100)}%`;
-    return { on: false, lotto: true, value: `Lotto ${pk.team} ${fmtPrice(pk.price)}`, sub: eSub };
+    return { on: false, value: "No call", sub: "No pick on this game" };
   }
   let why = pk && pk.p != null ? `Leo has ${pk.team} at ${Math.round(pk.p * 100)}%` : "No pick on this game";
   if (pk && pk.price == null) why = "No moneyline yet";

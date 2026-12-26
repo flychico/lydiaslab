@@ -357,9 +357,9 @@
   </div>
   <section class="tools-grid" aria-label="Leo research tools">
     <a class="tool-card" href="/nfl/anytime-touchdowns/">
-      <span class="tc-k">NFL Official Calls</span>
+      <span class="tc-k">NFL Projections</span>
       <h3>Anytime Touchdown Projections</h3>
-      <p>Inside-10 usage, recency EWMA, and Leo’s top 3 official game-day TD scorers graded publicly.</p>
+      <p>Inside-10 usage, recency EWMA, and game-by-game touchdown probability projections for every slate.</p>
     </a>
     <a class="tool-card" href="/nfl/receiving-yards/">
       <span class="tc-k">NFL Official Calls</span>
@@ -367,9 +367,9 @@
       <p>Target-share &amp; air-yards projections targeting 10–30 yd edges vs. sportsbook lines.</p>
     </a>
     <a class="tool-card" href="/nba/tools/player-props/">
-      <span class="tc-k">NBA Official Calls</span>
+      <span class="tc-k">NBA Player Leans</span>
       <h3>NBA Player Props Workbench</h3>
-      <p>Daily PTS, REB, and AST baselines with morning line locks, steam guards, and hit-rate tracking.</p>
+      <p>Daily PTS, REB, AST, and PRA projections with line locks, injury adjustments, and graded tracking.</p>
     </a>
     <a class="tool-card" href="/nfl/teams/">
       <span class="tc-k">All 3 Sports</span>
@@ -394,10 +394,10 @@
         <p class="mb-k">Leo Member Brief</p>
         <h2>Full reasoning before lock. Full accounting every morning.</h2>
         <ul class="member-list">
-          <li>Pre-slate Member Brief: every NFL &amp; NBA official call with inputs, injuries, and market gaps</li>
+          <li>Pre-slate Member Brief: every NFL &amp; NBA call with inputs, injuries, and market gaps</li>
           <li>Next-morning Miss Review: every call graded with box-score &amp; closing-line diagnosis</li>
-          <li>Weekly Model Notes: what passed backtesting, what changed, and what got rejected</li>
-          <li>Delivered straight to your inbox — zero login required, cancel anytime</li>
+          <li>Member Hub: daily Best Leans priority card, max playable prices, and full slate archive</li>
+          <li>Delivered straight to your inbox — cancel anytime</li>
         </ul>
       </div>
       <div class="mb-price-box">
@@ -460,15 +460,16 @@ const uCls = x => Number(x)>0.004?"pos":Number(x)<-0.004?"neg":"flat";
 const early = n => n<50 ? n+" of 50 graded" : n+" graded";
 const pct = p => Math.round(p*100)+"%";
 const nk = n => String(n||"").split(" ").pop();
+const nbaNickSlug = (name, abbr) => /trail blazers$/i.test(String(name||"")) ? "trail-blazers" : slugify(nk(name || abbr));
 const slugify = s => String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? null : (v<0 ? (-v)/(-v+100) : 100/(v+100)); };
 
 /* 1. Executive 4-Card Live Track Record Strip */
 (async function glance(){
   const el = document.getElementById("record-glance"); if(!el) return;
-  const [nfl, tdRec, nbaDays, mlb] = await Promise.all([
+  const [nfl, recRec, nbaDays, mlb] = await Promise.all([
     loadJson("/data/nfl/results-review.json"),
-    loadJson("/data/nfl/td-picks/record.json"),
+    loadJson("/data/nfl/rec-picks/record.json"),
     loadJson("/data/nba/results-days.json"),
     loadJson("/data/review/mlb-2026/summary.json")
   ]);
@@ -489,12 +490,11 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
       <div class="kb-top"><span class="kb-v">${recTxt}</span><span class="kb-u ${uCls(pc.units||0)}">${fmtU(pc.units||0)}</span></div>
       <span class="kb-s">${early(pc.graded||0)} &middot; player props since Dec 16</span></a>`);
   }
-  const tdp = tdRec && tdRec.public;
-  if (tdp) {
-    cards.push(`<a class="kpi-box" href="/nfl/anytime-touchdowns/">
-      <span class="kb-l">NFL &middot; Official TD &amp; WR Props</span>
-      <div class="kb-top"><span class="kb-v">${tdp.won||0}-${tdp.lost||0}</span><span class="kb-u ${uCls(tdp.units||0)}">${fmtU(tdp.units||0)}</span></div>
-      <span class="kb-s">TD Calls (${early(tdp.graded||0)}) + WR Rec Yards starting Dec 6</span></a>`);
+  if (recRec && recRec.graded) {
+    cards.push(`<a class="kpi-box" href="/nfl/receiving-yards/">
+      <span class="kb-l">NFL &middot; WR Receiving Yards</span>
+      <div class="kb-top"><span class="kb-v">${recRec.won||0}-${recRec.lost||0}${recRec.push?"-"+recRec.push:""}</span><span class="kb-u ${uCls(recRec.units||0)}">${fmtU(recRec.units||0)}</span></div>
+      <span class="kb-s">${early(recRec.graded||0)} &middot; WR1 &amp; WR2 props since Dec 6</span></a>`);
   }
   const nbaPk = nbaDays && nbaDays.season && nbaDays.season.picks;
   const mlbMl = mlb && mlb.official_picks && mlb.official_picks.moneyline && mlb.official_picks.moneyline.frozen;
@@ -611,7 +611,7 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
       mkt = favHome ? (hImp/(hImp+aImp)) : (aImp/(hImp+aImp));
       edge = p - mkt;
     }
-    const url = g.url || `/nba/${g.away.toLowerCase()}-vs-${g.home.toLowerCase()}-prediction-odds-${nbaCard.date}/`;
+    const url = g.url || `/nba/${nbaNickSlug(g.away_name, g.away)}-vs-${nbaNickSlug(g.home_name, g.home)}-prediction-odds-${nbaCard.date}/`;
     if (pk) {
       edges.push({
         score: 95 + (edge || 0),
@@ -700,7 +700,7 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
         const sp = -(Number(g.leo.home_margin)||0), mkSp = g.market && g.market.home_spread != null ? g.market.home_spread : null;
         const ls = mkSp==null ? Math.round(sp*2)/2 : sp>mkSp ? Math.floor(sp*2)/2 : Math.ceil(sp*2)/2;
         const m = Math.abs(ls), spreadFav = ls<=0 ? nk(g.home_name) : nk(g.away_name);
-        const url = g.url || `/nba/${g.away.toLowerCase()}-vs-${g.home.toLowerCase()}-prediction-odds-${nbaCard.date}/`;
+        const url = g.url || `/nba/${nbaNickSlug(g.away_name, g.away)}-vs-${nbaNickSlug(g.home_name, g.home)}-prediction-odds-${nbaCard.date}/`;
         return `<a class="feat-card" href="${esc(url)}">
           <div class="fc-head"><span>${esc(dateLbl)}</span><span>${g.completed ? `Final ${g.as}-${g.hs}` : (mkSp!=null ? `Line ${g.home} ${mkSp>0?"+":""}${mkSp}` : "Upcoming")}</span></div>
           <div class="fc-teams"><img src="https://a.espncdn.com/i/teamlogos/nba/500/${g.away.toLowerCase()}.png" alt="" width="22" height="22" loading="lazy"><span>${esc(nk(g.away_name))} @ ${esc(nk(g.home_name))}</span><img src="https://a.espncdn.com/i/teamlogos/nba/500/${g.home.toLowerCase()}.png" alt="" width="22" height="22" loading="lazy"></div>

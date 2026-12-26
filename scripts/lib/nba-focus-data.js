@@ -17,7 +17,7 @@ const FOCUS_GAMES = {
   "2026-12-16": ["401910120", "401910121", "401910123", "401910125", "401910128", "401910129"]
 };
 
-const normName = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
+const normName = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
 const surnameOf = s => {
   const parts = String(s || "").trim().split(/\s+/).filter(Boolean);
   while (parts.length > 1 && /^(jr\.?|sr\.?|ii|iii|iv|v)$/i.test(parts[parts.length - 1])) parts.pop();
@@ -219,7 +219,7 @@ function getStepUps(g) {
   const result = { away: { team: g.away, nick: URLS.nick(g.away, g.away_name), outs: [], dtd: [] }, home: { team: g.home, nick: URLS.nick(g.home, g.home_name), outs: [], dtd: [] } };
   for (const side of ["away", "home"]) {
     const tm = g[side];
-    const missList = ((g.leo && g.leo.missing) || {})[side] || [];
+    const missList = ((g.latest && g.latest.missing) || (g.leo && g.leo.missing) || {})[side] || [];
     const annotated = missList.map(p => {
       const eff = effectiveStatus(p, tm);
       return { ...p, effective_status: eff };
@@ -392,7 +392,7 @@ function getMlVsSpread(g) {
       const leanHome = diffHome >= 0;
       spreadLeanSide = leanHome ? NH : NA;
       const sideLine = leanHome ? mktSpreadHome : -mktSpreadHome;
-      spreadLeanLine = sideLine === 0 ? `${spreadLeanSide} PK` : `${spreadLeanSide} ${sideLine > 0 ? "+" : ""}${sideLine}`;
+      spreadLeanLine = sideLine === 0 ? `${spreadLeanSide} Even` : `${spreadLeanSide} ${sideLine > 0 ? "+" : ""}${sideLine}`;
       const mktFavNick = mktSpreadHome < 0 ? NH : mktSpreadHome > 0 ? NA : "Even";
       const mktAbs = Math.abs(mktSpreadHome);
       plainSpreadLine = mktSpreadHome === 0
@@ -541,7 +541,8 @@ function getPropLeans(g, stepUps, limit) {
     return o < 0 ? (-o) / (-o + 100) : 100 / (o + 100);
   };
   if (propDoc && Array.isArray(propDoc.players)) {
-    const gamePlayers = propDoc.players.filter(p => String(p.game_id) === String(g.game_id) && String(p.status || "").toLowerCase() !== "out");
+    const isInjSt = s => /out|doubtful|questionable|day-to-day|dtd/i.test(String(s || ""));
+    const gamePlayers = propDoc.players.filter(p => String(p.game_id) === String(g.game_id) && !isInjSt(p.official_status || p.status));
     const qualityV3 = !!(g.date && g.date >= "2026-12-24");
     const cands = [];
     for (const p of gamePlayers) {
@@ -646,8 +647,8 @@ function getPropLeans(g, stepUps, limit) {
       isStepUp,
       score: avgPts + (isStepUp ? 12 : 0),
       note: isStepUp
-        ? `Step up candidate (${avgMin} min, ${avgPts} pts over last ${recent.length} games). Prop lines post Monday morning.`
-        : `Recent ${recent.length} game pace: ${avgPts} pts in ${avgMin} min. Prop lines post Monday morning.`
+        ? `Step up candidate (${avgMin} min, ${avgPts} pts over last ${recent.length} games). Prop lines post on game day.`
+        : `Recent ${recent.length} game pace: ${avgPts} pts in ${avgMin} min. Prop lines post on game day.`
     });
   }
   early.sort((a, b) => (b.isStepUp - a.isStepUp) || (b.score - a.score));
@@ -796,7 +797,7 @@ function buildFocusFeedForDate(date, games) {
         tag: "SPREAD",
         title: ms.plainSpreadLine,
         metric: ms.spreadLeanLine ? `Spread lean: ${ms.spreadLeanLine} (${ms.spreadGapPts} pt gap)` : "Market spread not posted yet",
-        sub: "Information only unless listed under Official Calls",
+        sub: "Spread lean for matchup context",
         badge: ms.spreadGapPts != null ? `${ms.spreadGapPts} pt gap` : "Early read",
         tone: ms.spreadGapPts != null && ms.spreadGapPts >= 2.5 ? "good" : "navy",
         tweetLine: `Spread: ${ms.plainSpreadLine}${ms.spreadLeanLine ? ` (${ms.spreadGapPts} pt gap on ${ms.spreadLeanLine})` : ""}`,
@@ -930,8 +931,8 @@ function buildFocusFeedForDate(date, games) {
         tag: p.marketLabel,
         title: `${p.player} ${p.side} ${p.line} ${p.marketLabel}`,
         metric: `Leo ${p.leo} vs Line ${p.line} (${p.gap >= 0 ? "+" : ""}${p.gap} gap)`,
-        sub: `${p.teamNick}${p.isStepUp ? " · Step up role" : ""} · Lean, not graded`,
-        badge: "Not graded",
+        sub: `${p.teamNick}${p.isStepUp ? " · Step up role" : ""} · Leo player lean`,
+        badge: "Lean",
         tone: p.isStepUp ? "good" : "navy",
         tweetLine: `${p.player} ${p.side} ${p.line} ${p.marketLabel} (Leo ${p.leo}, gap ${p.gap >= 0 ? "+" : ""}${p.gap})`,
         shortTweetLine: `${p.player} ${p.side[0]}${p.line} ${p.marketLabel} (Leo ${p.leo})`
@@ -945,20 +946,20 @@ function buildFocusFeedForDate(date, games) {
         startMs: tipMs,
         matchup: `${NA} at ${NH}`,
         matchupUrl,
-        badgeText: "PROP LEANS (NOT GRADED)",
+        badgeText: "PLAYER PROP LEANS",
         title: `${NA} at ${NH}: Leo's Numbers vs the Line`,
-        meta: `${tipEt} · ${pRows.length} player prop leans, not graded`,
+        meta: `${tipEt} · ${pRows.length} player prop leans`,
         filename: `leo-nba-focus-${g.game_id}-props-${date}.png`,
         srcTag: `x-nba-fprp-${String(g.away).toLowerCase()}${String(g.home).toLowerCase()}`,
         payload: {
-          eyebrow: `LEO'S NUMBERS VS THE LINE · LEANS, NOT GRADED · ${NA.toUpperCase()} AT ${NH.toUpperCase()}`,
+          eyebrow: `LEO'S NUMBERS VS THE LINE · ${NA.toUpperCase()} AT ${NH.toUpperCase()}`,
           headline: `${NA} at ${NH}: Top Prop Gaps`,
-          subtitle: "Research leans, not graded.",
-          headerPill: "LEANS · NOT GRADED",
+          subtitle: "Leo's player prop leans vs posted market lines.",
+          headerPill: "LEO LEANS",
           bulletEmoji: "\uD83D\uDCCA",
-          tweetHook: `${NA} at ${NH} (${tipEt}) player prop leans (not graded), leading with step up roles:`,
-          tweetDebate: `Biggest Leo vs line prop gaps in ${NA} at ${NH} (leans, not graded):`,
-          tweetClean: `${NA} at ${NH} Leo's numbers vs the line (leans, not graded):`,
+          tweetHook: `${NA} at ${NH} (${tipEt}) player prop leans, leading with step up roles:`,
+          tweetDebate: `Biggest Leo vs line prop gaps in ${NA} at ${NH}:`,
+          tweetClean: `${NA} at ${NH} Leo's numbers vs the line:`,
           tweetCta: `Official calls and full ${NA} vs ${NH} prop board in reply`,
           tweetDebateCta: `Which prop stands out? Full ${NA} vs ${NH} page in reply`,
           tweetCtaShort: `Full ${NA} vs ${NH} props in reply`,

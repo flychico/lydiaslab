@@ -1265,7 +1265,7 @@ function vsLineSection(m){
     const teamLine=leanHome?-spLine:spLine;
     const sideStr=teamLine===0?`${sideTeam} PK`:`${sideTeam} ${teamLine>0?"+":""}${n1(teamLine)}`;
     const leoStr=Math.abs(spProj)<0.05?"Even":(spProj>0?`${H} -${n1(spProj)}`:`${A} -${n1(-spProj)}`);
-    const lineStr=spLine===0?"PK":(spLine>0?`${H} -${n1(spLine)}`:`${A} -${n1(-spLine)}`);
+    const lineStr=spLine===0?"Even":(spLine>0?`${H} -${n1(spLine)}`:`${A} -${n1(-spLine)}`);
     const ensM=g.models&&g.models.ensemble&&g.models.ensemble.margin!=null?g.models.ensemble.margin:null;
     const ensTxt=ensM!=null?` · Ensemble: ${Math.abs(ensM)<0.05?"Even":(ensM>0?`${H} -${n1(ensM)}`:`${A} -${n1(-ensM)}`)}`:"";
     items.push({
@@ -1411,7 +1411,7 @@ function vsLineSection(m){
     <article class="vl-item${x.hasLine?"":" early"}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(x.tag)}</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">${esc(x.title)}</h3>
       ${x.sub?`<div class="vl-sub">${esc(x.sub)}</div>`:""}
@@ -1432,12 +1432,12 @@ function vsLineSection(m){
         <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <span class="vl-pill">MATCHUP LEANS</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(A)} vs ${esc(H)} card on X">${xSvg}<span>Share Card</span></button>
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Not official calls:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <p class="vl-disc"><b>Matchup leans:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.</p>
       ${hasTrackable?`<div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>`:""}
       <div class="vl-grid">${cardsHtml}</div>
     </div>
@@ -1868,7 +1868,7 @@ function pickBox(m){
     const hMl=m.home_moneyline!=null&&Number.isFinite(+m.home_moneyline)?+m.home_moneyline:null;
     if(sp==null&&aMl==null&&hMl==null) return null;
     const fAm=v=>(v>0?"+":"")+Math.round(v);
-    const spT=sp==null?"Market line":(sp===0?"PK":`${TEAMS.nick(sp>0?m.home:m.away)} -${Math.abs(sp)}`);
+    const spT=sp==null?"Market line":(sp===0?"Even":`${TEAMS.nick(sp>0?m.home:m.away)} -${Math.abs(sp)}`);
     let mlN="";
     if(aMl!=null&&hMl!=null){
       const hf=hMl<aMl;
@@ -2024,7 +2024,7 @@ function page(m, opts = {}){
   const ogImg=hasShare?`https://ndhorizon.com/${shareFile}?v=${String(m.date||"").replace(/-/g,"")}`:"https://ndhorizon.com/img/leo-card.png";
   const _faqSeen=new Set();
   const allFaq=[...(EX.faqItems(m,topScorers)||[]), ...((SP&&SP.extra_faq)||[])].filter(it=>{const k=String(it&&it.q||"").toLowerCase().trim();if(!k||_faqSeen.has(k))return false;_faqSeen.add(k);return true;});
-  const spread = m.spread_line==null?"—":(m.spread_line>0?`${m.home} -${m.spread_line}`:(m.spread_line<0?`${m.away} -${Math.abs(m.spread_line)}`:"PK"));
+  const spread = m.spread_line==null?"—":(m.spread_line>0?`${m.home} -${m.spread_line}`:(m.spread_line<0?`${m.away} -${Math.abs(m.spread_line)}`:"Even"));
   const cmp=(label,a,h,fmt=x=>v(x))=>{
     const lead = (a==null||h==null||a===h) ? "" : (Number(a)>Number(h) ? "a" : "h");
     return `<tr><td class="${lead==="a"?"lead":""}">${fmt(a)}</td><th>${esc(label)}</th><td class="${lead==="h"?"lead":""}">${fmt(h)}</td></tr>`;
@@ -2572,7 +2572,7 @@ ${staticFooter()}<script src="/js/app.js"></script>
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\\"') + '"]');
@@ -2584,7 +2584,7 @@ ${staticFooter()}<script src="/js/app.js"></script>
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
@@ -2598,12 +2598,12 @@ window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
   LeoCardShare.open(${JSON.stringify((() => {
     const g = m.leo && m.leo.game || {};
-    const F = m.final;
+    const F = m.final_report || m.final;
     const done = F && F.home_score != null && F.away_score != null;
     const hp = g.prob != null ? (g.pick === m.home ? g.prob : 1 - g.prob) : 0.5;
     const ap = 1 - hp;
     const C = g.calls;
-    const tdC = officialTdCallsForGame(m);
+    const tdC = (m.date && m.date < "2026-12-20") ? officialTdCallsForGame(m) : [];
     const recC = officialRecCallsForGame(m);
     const shareProps = [
       ...tdC.map(c => ({
@@ -2637,6 +2637,8 @@ window.__leoShareMatchup = function(){
       { label: "Leo Total", value: g.proj_total != null ? String(g.proj_total) : "n/a", sub: m.total_line != null ? ("Line " + m.total_line) : "" },
       { label: "Leo", value: g.pick ? (g.pick + " " + pctSafe(g.prob)) : "\u2014", sub: "" }
     ];
+    const awayMlVal = m.away_moneyline != null ? m.away_moneyline : (g.away_moneyline != null ? g.away_moneyline : m.away_ml);
+    const homeMlVal = m.home_moneyline != null ? m.home_moneyline : (g.home_moneyline != null ? g.home_moneyline : m.home_ml);
     return {
       sport: "nfl",
       date: m.date || "",
@@ -2644,8 +2646,8 @@ window.__leoShareMatchup = function(){
       venue: m.stadium || "",
       state: done ? "post" : "pre",
       clock: done ? "Final" : "",
-      away: { abbr: m.away, name: TEAMS.full(m.away), nick: TEAMS.nick(m.away), score: done ? F.away_score : null, ml: m.away_ml != null ? fmtAm(m.away_ml) : "", leoPct: Math.round(ap * 100), logo: "/img/nfl/" + encodeURIComponent(m.away) + ".png" },
-      home: { abbr: m.home, name: TEAMS.full(m.home), nick: TEAMS.nick(m.home), score: done ? F.home_score : null, ml: m.home_ml != null ? fmtAm(m.home_ml) : "", leoPct: Math.round(hp * 100), logo: "/img/nfl/" + encodeURIComponent(m.home) + ".png" },
+      away: { abbr: m.away, name: TEAMS.full(m.away), nick: TEAMS.nick(m.away), score: done ? F.away_score : null, ml: awayMlVal != null ? fmtAm(awayMlVal) : "", leoPct: Math.round(ap * 100), logo: "/img/nfl/" + encodeURIComponent(m.away) + ".png" },
+      home: { abbr: m.home, name: TEAMS.full(m.home), nick: TEAMS.nick(m.home), score: done ? F.home_score : null, ml: homeMlVal != null ? fmtAm(homeMlVal) : "", leoPct: Math.round(hp * 100), logo: "/img/nfl/" + encodeURIComponent(m.home) + ".png" },
       ensAwayPct: ensH != null ? Math.round((1 - ensH) * 100) : null,
       ensHomePct: ensH != null ? Math.round(ensH * 100) : null,
       boxes,

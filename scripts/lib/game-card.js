@@ -114,7 +114,7 @@
 
   function fmtSigned(v) {
     if (v == null || !Number.isFinite(v)) return "";
-    if (v === 0) return "PK";
+    if (v === 0) return "Even";
     const s = Math.abs(v % 1) < 1e-6 ? String(Math.round(v)) : String(round1(v));
     return v > 0 ? "+" + s : s;
   }
@@ -333,15 +333,15 @@
     const leoMargin = Number.isFinite(Number(g.exp_margin)) ? Number(g.exp_margin)
       : (Number.isFinite(Number(g.proj_spread)) ? Number(g.proj_spread) : null);
     // In NFL matchup JSON, spread_line is positive when home is favored (nflverse convention)
-    const mktHomeMargin = g.spread_line != null && Number.isFinite(Number(g.spread_line))
-      ? Number(g.spread_line)
-      : (m.spread_line != null && Number.isFinite(Number(m.spread_line)) ? Number(m.spread_line) : null);
+    const mktHomeMargin = m.spread_line != null && Number.isFinite(Number(m.spread_line))
+      ? Number(m.spread_line)
+      : (g.spread_line != null && Number.isFinite(Number(g.spread_line)) ? Number(g.spread_line) : null);
     const mktHomeSpread = mktHomeMargin != null ? -mktHomeMargin : null;
 
     const leoTotal = g.proj_total != null && Number.isFinite(Number(g.proj_total)) ? Number(g.proj_total) : null;
-    const mktTotal = g.total_line != null && Number.isFinite(Number(g.total_line))
-      ? Number(g.total_line)
-      : (m.total_line != null && Number.isFinite(Number(m.total_line)) ? Number(m.total_line) : null);
+    const mktTotal = m.total_line != null && Number.isFinite(Number(m.total_line))
+      ? Number(m.total_line)
+      : (g.total_line != null && Number.isFinite(Number(g.total_line)) ? Number(g.total_line) : null);
 
     const computed = computeProbs({
       sport: "nfl",
@@ -666,11 +666,10 @@
       h += '<div class="lgc-vs"><div><span class="lgc-vs-sub">Leo</span><strong>' + esc(c.leo_line || "Pending") + '</strong></div>' +
         '<div><span class="lgc-vs-sub">Market</span><strong>' + esc(c.mkt_line || "Pending") + '</strong></div></div>';
       if (c.side_line && c.diff != null) {
-        const ungradedTag = c.hasOfficialSpread ? "" : ' <span class="lgc-ungraded">(not graded)</span>';
         const coverSuffix = (showCoverPct && c.cover_prob != null)
           ? ' &middot; covers <span class="lgc-n">' + Math.round(c.cover_prob * 100) + '%</span>'
           : '';
-        h += '<div class="lgc-edge">Leo\'s side' + ungradedTag + ': <span class="lgc-n">' + esc(c.side_line) + '</span> &middot; ' +
+        h += '<div class="lgc-edge">Leo\'s side: <span class="lgc-n">' + esc(c.side_line) + '</span> &middot; ' +
           '<span class="lgc-n">' + esc(c.diff) + '</span> pts better than the line' + coverSuffix + '</div>';
         if (showCoverPct && c.cover_prob != null) {
           h += '<div class="lgc-meter"><i style="width:' + Math.round(c.cover_prob * 100) + '%"></i></div>';
@@ -689,7 +688,7 @@
       h += '<div class="lgc-vs"><div><span class="lgc-vs-sub">Leo</span><strong>' + esc(c.total.leo) + '</strong></div>' +
         '<div><span class="lgc-vs-sub">Market</span><strong>' + esc(c.total.mkt) + '</strong></div></div>';
       if (c.total.side && c.total.diff != null) {
-        h += '<div class="lgc-edge">Leo\'s side <span class="lgc-ungraded">(not graded)</span>: <span class="lgc-n">' +
+        h += '<div class="lgc-edge">Leo\'s side: <span class="lgc-n">' +
           esc(c.total.side + " " + c.total.mkt) + '</span> &middot; <span class="lgc-n">' + esc(c.total.diff) + '</span> pts ' + dirWord + totSuffix + '</div>';
         if (showTotalPct && c.total.hit_prob != null) {
           h += '<div class="lgc-meter"><i style="width:' + Math.round(c.total.hit_prob * 100) + '%"></i></div>';
@@ -795,9 +794,8 @@
 
     // Spread row
     if (c.leo_line || c.mkt_line) {
-      const ungraded = c.hasOfficialSpread ? "" : ' <span style="color:#5E6878;font-size:11.5px">(not graded)</span>';
       const edgeLine = (c.side_line && c.diff != null)
-        ? '<div style="margin-top:6px;font-family:' + SANS + ';font-size:13.5px;color:#1A2535">Leo\'s side' + ungraded + ': <strong>' + esc(c.side_line) + '</strong> &middot; <strong>' + esc(c.diff) + '</strong> pts better than the line</div>'
+        ? '<div style="margin-top:6px;font-family:' + SANS + ';font-size:13.5px;color:#1A2535">Leo\'s side: <strong>' + esc(c.side_line) + '</strong> &middot; <strong>' + esc(c.diff) + '</strong> pts better than the line</div>'
         : '';
       rows.push('<tr><td style="padding:9px 16px;border-top:1px solid #E4DCCB">' +
         '<div style="font-family:' + SANS + ';font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5E6878;margin-bottom:4px">Spread</div>' +
@@ -817,7 +815,7 @@
         '<td width="50%" style="font-family:' + SANS + '"><div style="font-size:11px;color:#5E6878">Market</div><div style="font-size:16px;font-weight:700;color:#1A2535">' + esc(c.total.mkt) + '</div></td>' +
         '</tr></table>' +
         (c.total.side && c.total.diff != null
-          ? '<div style="margin-top:6px;font-family:' + SANS + ';font-size:13.5px;color:#1A2535">Leo\'s side <span style="color:#5E6878;font-size:11.5px">(not graded)</span>: <strong>' + esc(c.total.side + " " + c.total.mkt) + '</strong> &middot; <strong>' + esc(c.total.diff) + '</strong> pts ' + dirWord + '</div>'
+          ? '<div style="margin-top:6px;font-family:' + SANS + ';font-size:13.5px;color:#1A2535">Leo\'s side: <strong>' + esc(c.total.side + " " + c.total.mkt) + '</strong> &middot; <strong>' + esc(c.total.diff) + '</strong> pts ' + dirWord + '</div>'
           : '') + '</td></tr>');
     } else if (c.total && c.total.mkt != null) {
       rows.push('<tr><td style="padding:9px 16px;border-top:1px solid #E4DCCB">' +

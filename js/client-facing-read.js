@@ -110,13 +110,13 @@
     if (g && g.status === "value_watch") {
       const gate = (g && g.official_pick_gate) || {};
       const failedGates = [];
-      if (gate.model_probability_passed === false) failedGates.push(`model win probability is ${modelProb}, below the ${pct(gate.minimum_model_probability)} official-pick gate`);
+      if (gate.model_probability_passed === false) failedGates.push(`Leo win chance is ${modelProb}, below the ${pct(gate.minimum_model_probability)} official-pick gate`);
       if (gate.lab_score_passed === false) failedGates.push(`Lab Rating is ${rating}, below the ${labRating(gate.minimum_lab_score)} official-pick gate`);
       if (g.pitcher_edge && g.pitcher_edge.conflict) failedGates.push("the starting pitcher edge conflicts with the model side");
       const gateLine = failedGates.length
         ? `It stayed a value watch because ${failedGates.join("; and ")}.`
         : "It stayed a value watch under the stricter official-pick review.";
-      return `${team} grades as a strong value setup with ${modelProb} model win probability against a ${marketProb} market number and a ${rating} Lab Rating. ${pitcher} ${bullpen}${bullpenProbNote} ${gateLine}`;
+      return `${team} grades as a strong value setup with ${modelProb} Leo win chance against a ${marketProb} market number and a ${rating} Lab Rating. ${pitcher} ${bullpen}${bullpenProbNote} ${gateLine}`;
     }
 
     if (g && g.status === "watchlist") {

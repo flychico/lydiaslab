@@ -95,8 +95,8 @@ if (nbaPropDay && (nbaPropDay.won || nbaPropDay.lost || nbaPropDay.push)) {
   }
 }
 
-// ---------- NFL Official TD Calls ----------
-const nflTdFile = rj("data/nfl/td-picks/record.json");
+// ---------- NFL Official TD Calls (retired 2026-12-20) ----------
+const nflTdFile = DATE < "2026-12-20" ? rj("data/nfl/td-picks/record.json") : null;
 const nflTdPub = nflTdFile && nflTdFile.public;
 const nflTdDay = nflTdPub && Array.isArray(nflTdPub.days) ? nflTdPub.days.find(d => d.date === DATE && d.graded) : null;
 if (nflTdDay && (nflTdDay.won || nflTdDay.lost)) {
@@ -135,7 +135,7 @@ const posts = sp => ((rj(`data/${sp}/social/${DATE}.json`) || {}).posts || []).f
 const nba = posts("nba"), nfl = posts("nfl");
 const find = (list, ids) => { for (const id of ids) { const p = list.find(x => x.id === id); if (p) return p; } return null; };
 const lastWave = list => list.filter(p => /^wave-\d+$/.test(p.id)).slice(-1)[0] || null;
-const A = (nflGames.length && (find(nfl, ["day", "tdres"]) || lastWave(nfl)))
+const A = (nflGames.length && (find(nfl, DATE < "2026-12-20" ? ["day", "tdres"] : ["day"]) || lastWave(nfl)))
   || (nflTdDay && find(nfl, ["tdres"]))
   || find(nba, ["day"])
   || (nbaPropDay && find(nba, ["propres"]))
@@ -144,7 +144,7 @@ const A = (nflGames.length && (find(nfl, ["day", "tdres"]) || lastWave(nfl)))
 if (A) out.posts.push({ option: "A", kind: "Results", sport: nfl.includes(A) ? "NFL" : "NBA", id: A.id, text: A.text, reply: EX && EX.replyText ? EX.replyText(A) : "", chars: xlen(A.text) });
 const propOpt = (A && A.id !== "propres" && nbaPropDay && find(nba, ["propres"])) || (A && A.id !== "tdres" && nflTdDay && find(nfl, ["tdres"])) || null;
 const B = propOpt || find(nba, ["stat"]) || find(nfl, ["stat"]) || (A && A.id !== "rday" ? (find(nba, ["rday"]) || find(nfl, ["rday"])) : null) || find(nfl, ["qbfacts", "reads"]);
-if (B) out.posts.push({ option: "B", kind: B === propOpt ? "Results (Props/TD)" : "Slate / Model", sport: nfl.includes(B) ? "NFL" : "NBA", id: B.id, text: B.text, reply: EX && EX.replyText ? EX.replyText(B) : "", chars: xlen(B.text) });
+if (B) out.posts.push({ option: "B", kind: B === propOpt ? "Results (Props)" : "Slate / Model", sport: nfl.includes(B) ? "NFL" : "NBA", id: B.id, text: B.text, reply: EX && EX.replyText ? EX.replyText(B) : "", chars: xlen(B.text) });
 
 // ---------- public feeds ----------
 for (const sp of ["nfl", "nba"]) {
@@ -160,9 +160,10 @@ for (const sp of ["nfl", "nba"]) {
 const graded = out.markets.map(m => `${m.sport === "Parlay" ? "Parlay" : m.sport + " " + m.market} ${m.day} ${u(m.units)}`);
 out.graded_summary = graded.length ? graded.join(" | ") : "no graded calls";
 fs.writeFileSync(path.join(ROOT, "data", "daily-recap-latest.json"), JSON.stringify(out, null, 1) + "\n");
+const sampleTxt = n => n < 50 ? `${n} of 50 graded` : `${n} graded`;
 const md = [
   `# Leo daily recap, ${DATE}`, "",
-  "## Graded", ...(out.markets.length ? out.markets.map(m => `- ${m.sport} ${m.market}: ${m.day}, ${u(m.units)} (season ${m.season}, ${u(m.season_units)}, ${m.sample} of 50 graded)`) : ["- No graded calls."]), "",
+  "## Graded", ...(out.markets.length ? out.markets.map(m => `- ${m.sport} ${m.market}: ${m.day}, ${u(m.units)} (season ${m.season}, ${u(m.season_units)}, ${sampleTxt(m.sample)})`) : ["- No graded calls."]), "",
   "## Misses and why", ...(out.misses.length ? out.misses.map(m => `- ${m.sport} ${m.call} [${m.tag}]: ${m.why}`) : ["- None."]), "",
   "## Post options", ...out.posts.map(p => `### Option ${p.option} (${p.kind}, ${p.sport}, ${p.chars} characters)\n\n${p.text}\n`), "",
   "## Feeds", ...out.feeds.map(f => `- ${f.feed}: ${f.note}${f.rows != null ? `, ${f.rows} rows` : ""}`), ""

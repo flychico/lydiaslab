@@ -403,12 +403,12 @@ ${staticFooter()}
     if(homeMargin == null) return "n/a";
     var favHome = homeMargin >= 0;
     var val = Math.abs(homeMargin).toFixed(1);
-    if(Math.abs(homeMargin) < 0.05) return "PK";
+    if(Math.abs(homeMargin) < 0.05) return "Even";
     return (favHome ? nickOf(homeName) : nickOf(awayName)) + " -" + val;
   }
   function fmtMktSpread(homeSpread, awayName, homeName){
     if(homeSpread == null) return "n/a";
-    if(Math.abs(homeSpread) < 0.05) return "PK";
+    if(Math.abs(homeSpread) < 0.05) return "Even";
     return (homeSpread < 0 ? nickOf(homeName) : nickOf(awayName)) + " -" + Math.abs(homeSpread).toFixed(1);
   }
   function spreadGap(g){
@@ -543,7 +543,7 @@ ${staticFooter()}
       if(rel) badges.push('<span class="tag rel-' + escH(rel.toLowerCase()) + '">' + escH(rel) + ' Rel</span>');
       if(sim.changedCount) badges.push('<span class="tag upset">Sim Active</span>');
       var finHtml = "";
-      if(g.as != null && g.hs != null){
+      if((g.completed || g.winner_ok != null) && g.as != null && g.hs != null){
         finHtml = '<div class="g-final">Final: ' + escH(nickOf(g.away_name)) + ' ' + g.as + ', ' + escH(nickOf(g.home_name)) + ' ' + g.hs + (g.winner_ok === 1 ? ' · <span class="ok">Leo Right</span>' : g.winner_ok === 0 ? ' · <span class="no">Leo Missed</span>' : '') + '</div>';
       }
       return '<article class="g-row' + (g.game_id === state.selectedId ? ' selected' : '') + '" data-gid="' + escH(g.game_id) + '">'
@@ -731,7 +731,7 @@ ${staticFooter()}
     var r = resMap[String(g.game_id)];
     var L = g.leo || {};
     var mk = g.market || {};
-    var pk = L.pick && L.pick.team ? L.pick : null;
+    var pk = L.pick && L.pick.ok ? L.pick : null;
     var slugify = function(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
     var pair = [slugify(nickOf(g.away_name || g.away)), slugify(nickOf(g.home_name || g.home))].sort().join("-vs-");
     return {

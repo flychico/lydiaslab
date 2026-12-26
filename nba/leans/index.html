@@ -79,16 +79,18 @@
 </main>
 <footer id="footer"></footer>
 <script src="/js/app.js"></script>
+<script>renderNav("/nba/leans/"); renderFooter();</script>
 <script>
 (function(){
   var NICK={"ATL":"Hawks","BOS":"Celtics","BKN":"Nets","CHA":"Hornets","CHI":"Bulls","CLE":"Cavaliers","DAL":"Mavericks","DEN":"Nuggets","DET":"Pistons","GS":"Warriors","HOU":"Rockets","IND":"Pacers","LAC":"Clippers","LAL":"Lakers","MEM":"Grizzlies","MIA":"Heat","MIL":"Bucks","MIN":"Timberwolves","NO":"Pelicans","NY":"Knicks","OKC":"Thunder","ORL":"Magic","PHI":"76ers","PHX":"Suns","POR":"Trail Blazers","SAC":"Kings","SA":"Spurs","TOR":"Raptors","UTAH":"Jazz","WSH":"Wizards"};
   var MK={pts:"points",reb:"rebounds",ast:"assists",pra:"points + rebounds + assists"};
+  var DEF_SD={pts:6.2,reb:2.4,ast:2.2,pra:8.2};
   var TYPES=[["reb","under"],["ast","under"],["pra","over"],["pts","under"],["pts","over"],["reb","over"],["ast","over"],["pra","under"]];
-  var PRICES=[["p1","Better than -120",function(p){return p>-120}],["p2","-120 to -139",function(p){return p<=-120&&p>-140}],["p3","-140 to -164",function(p){return p<=-140}]];
+  var PRICES=[["p1","Better than -120",function(p){return p>-120}],["p2","-120 to -135",function(p){return p<=-120&&p>=-135}],["p3","-136 to -150",function(p){return p<-135&&p>=-150}],["p4","-151 or worse (legacy)",function(p){return p<-150}]];
   var nick=function(t){return NICK[t]||t||""};
   var slug=function(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-  var isBest=function(c){return (c.market==="reb"&&c.side==="under")||(c.market==="ast"&&c.side==="under")||(c.market==="pra"&&c.side==="over")};
+  var isBest=function(c){var sc=c.lean_score!=null&&isFinite(Number(c.lean_score))?Number(c.lean_score):Math.abs(Number(c.gap||0))/(DEF_SD[c.market]||4.0);return sc>=0.45;};
   var typeKey=function(c){return c.market+"|"+c.side};
   var typeName=function(k){var a=k.split("|");return (a[1]==="over"?"Over ":"Under ")+MK[a[0]]};
   var u=function(v){return (v>0?"+":v<0?"-":"")+Math.abs(v).toFixed(2)+"u"};

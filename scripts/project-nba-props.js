@@ -92,7 +92,7 @@ async function main() {
         const lg = lineGamesByPlayer.get(id);
         if (lg && !lg.has(gid)) return false;
         const hasLineHere = !!(lg && lg.has(gid));
-        return p.team === team && (recent.has(p.games[p.games.length - 1].date) || hasLineHere);
+        return hasLineHere || (p.team === team && recent.has(p.games[p.games.length - 1].date));
       });
       const outIds = new Set([...miss.values()].filter(m => +m.weight >= 1).map(m => String(m.id)));
       const selfAbsentById = new Map();
@@ -126,7 +126,7 @@ async function main() {
         for (const k of ["pts", "reb", "ast", "pra"]) {
           const L = lines.get(`${gid}|${id}|${k}`);
           out.push({ projected_at: at, source: BACKFILL ? "backfill" : "live", date: DATE, game_id: g.game_id, tip_utc: g.tip_utc, player_id: id,
-            player: names.get(id) || "", team, opp, status: m ? m.status : "", market: k, projection: r1(p[k]), minutes: r1(p.min), games: p.games,
+            player: names.get(id) || "", team, opp, status: m ? (m.official_status || m.status || "") : "", market: k, projection: r1(p[k]), minutes: r1(p.min), games: p.games,
             line: L ? L.line : "", line_captured_at: L ? L.captured_at : "" });
         }
       }

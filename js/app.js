@@ -708,10 +708,17 @@ function renderFooter() {
 // first screen: it appears after 4 seconds or the first scroll, sits at the bottom, and goes away
 // for 3 days when closed and for good after a sign-up. It hides while the pop up is open.
 const SIGNUP_BAR = { KEY_CLOSED: "leo_bar_closed", AWAY_DAYS: 3, WAIT_MS: 4000 };
+function isSignupExcludedPath() {
+  const p = location.pathname || "";
+  if (/^\/(membership|member-hub|terms|privacy|refunds|gym|research|x|x-live|desk|member-brief)(\/|$)/.test(p)) return true;
+  if (/^\/(nba|nfl)\/member-brief(\/|$)/.test(p)) return true;
+  if (/[?&]embed=1(&|$)/.test(location.search || "")) return true;
+  return false;
+}
 function signupBarAllowed() {
   try {
     if (navigator.webdriver) return false;
-    if (/^\/(membership|member-hub|terms|privacy|refunds|gym|research|x|x-live|desk|member-brief)(\/|$)/.test(location.pathname)) return false;
+    if (isSignupExcludedPath()) return false;
     if (localStorage.getItem(SIGNUP_POPUP.KEY_DONE)) return false;
     const closed = +localStorage.getItem(SIGNUP_BAR.KEY_CLOSED) || 0;
     if (closed && Date.now() - closed < SIGNUP_BAR.AWAY_DAYS * 864e5) return false;
@@ -791,7 +798,7 @@ const SIGNUP_POPUP = { KEY_CLOSED: "leo_pop_closed", KEY_DONE: "leo_signed_up", 
 function signupPopupAllowed() {
   try {
     if (navigator.webdriver) return false;
-    if (/^\/(membership|terms|privacy|refunds|gym|research|x)(\/|$)/.test(location.pathname)) return false;
+    if (isSignupExcludedPath()) return false;
     if (localStorage.getItem(SIGNUP_POPUP.KEY_DONE)) return false;
     const closed = +localStorage.getItem(SIGNUP_POPUP.KEY_CLOSED) || 0;
     if (closed && Date.now() - closed < SIGNUP_POPUP.AWAY_DAYS * 864e5) return false;
@@ -1037,7 +1044,7 @@ wireAllSignupForms();
       const st = document.createElement("style");
       st.textContent = [
         "html.leo-embed,html.leo-embed body{background:#F5F0E8!important;margin:0;padding:0}",
-        "html.leo-embed #nav,html.leo-embed #footer,html.leo-embed .calc-hero,html.leo-embed .bc,html.leo-embed .crumbs,html.leo-embed .leo-popup-backdrop{display:none!important}",
+        "html.leo-embed #nav,html.leo-embed #footer,html.leo-embed .calc-hero,html.leo-embed .bc,html.leo-embed .crumbs,html.leo-embed .leo-pop-back,html.leo-embed .leo-pop,html.leo-embed .leo-bar{display:none!important}",
         "html.leo-embed main{max-width:860px!important;margin:0 auto!important;padding:10px!important}",
         "html.leo-embed main > *:not(.calc-shell):not(.nv-shell):not(.post):not(.leo-embed-credit){display:none!important}",
         "html.leo-embed article.post > *:not(.nv-shell):not(.leo-embed-credit){display:none!important}",

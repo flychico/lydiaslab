@@ -101,7 +101,7 @@
 <script>
 renderNav("/nba/scoreboard/"); renderFooter();
 const pick = document.getElementById("date-pick"), gamesEl = document.getElementById("games"), statusEl = document.getElementById("status"), kpisEl = document.getElementById("kpis");
-let PROP_REC = null, RES_DOC = null, LAST_DOC = null, DAYS = [], RESULTS = {}, MODEL = null, REFS_DOC = null, LIVE = {}, liveTimer = null, SCHED = {}, FIRST_CARD = null, PROP_CALLS = [], PROPS_BY_GAME = {}, JUICE_CALLS = [], JUICE_BY_GAME = {}, PROP_LIVE = {}, PROP_SUMMARY = null, propWatcher = null, SHARE_MAP = {}, activeFilter = "all", CURRENT_SCHED = [];
+let PROP_REC = null, RES_DOC = null, LAST_DOC = null, DAYS = [], RESULTS = {}, MODEL = null, REFS_DOC = null, LIVE = {}, liveTimer = null, SCHED = {}, FIRST_CARD = null, PROP_CALLS = [], PROPS_BY_GAME = {}, PROP_LIVE = {}, PROP_SUMMARY = null, propWatcher = null, SHARE_MAP = {}, activeFilter = "all", CURRENT_SCHED = [];
 window.__leoShareCard = function (key) { if (SHARE_MAP[key] && window.LeoCardShare) LeoCardShare.open(SHARE_MAP[key]); };
 document.querySelectorAll("[data-filter]").forEach(btn => btn.addEventListener("click", () => {
   activeFilter = btn.dataset.filter;
@@ -109,7 +109,7 @@ document.querySelectorAll("[data-filter]").forEach(btn => btn.addEventListener("
   renderGames();
 }));
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const sgn = v => v == null ? "—" : v === 0 ? "PK" : (v > 0 ? "+" : "") + v;
+const sgn = v => v == null ? "—" : v === 0 ? "Even" : (v > 0 ? "+" : "") + v;
 const pct = p => p == null ? "—" : Math.round(p * 100) + "%";
 const am = v => v == null ? "—" : (v > 0 ? "+" : "") + v;
 const logo = t => "https://a.espncdn.com/i/teamlogos/nba/500/" + String(t).toLowerCase() + ".png";
@@ -145,8 +145,9 @@ async function j(url) { const r = await fetch(url + "?v=" + Date.now(), { cache:
     try { RES_DOC = await j("/data/nba/results.json"); RES_DOC.games.forEach(g => RESULTS[g.game_id] = g); } catch (e) {}
     if (!DAYS.length) { statusEl.innerHTML = '<div class="score-empty">The first NBA card is on its way.</div>'; return; }
     pick.innerHTML = DAYS.map(d => '<option value="' + d.date + '">' + esc(new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + " · " + d.games + " games" + (d.card ? "" : d.date < nyToday() ? " · finals" : " · schedule") + "</option>").join("");
+    const urlDate = new URLSearchParams(location.search).get("d");
     const t = nyToday();
-    pick.value = (DAYS.find(d => d.date >= t) || DAYS[DAYS.length - 1]).date;
+    pick.value = (urlDate && DAYS.some(d => d.date === urlDate)) ? urlDate : (DAYS.find(d => d.date >= t) || DAYS[DAYS.length - 1]).date;
     pick.addEventListener("change", load);
     load();
   } catch (e) {
@@ -218,18 +219,12 @@ function card(g) {
     result = '<div class="result-line">' + parts.join(" · ") + "</div>";
   }
   const gProps = PROPS_BY_GAME[String(g.game_id)] || [];
-  const gFades = JUICE_BY_GAME[String(g.game_id)] || [];
   const sideLab = s => String(s || "").toLowerCase() === "under" ? "Under" : "Over";
   const mktLab = m => String(m || "").toUpperCase();
   const propBox = gProps.length ? '<div class="sb-props"><span class="sb-plab">Leo’s Lean' + (gProps.length === 1 ? "" : "s") + '</span>' + gProps.map(c => {
     const lv = window.LeoLiveProps ? PROP_LIVE[LeoLiveProps.nbaKey(c)] : null;
     const badge = lv ? LeoLiveProps.nbaInlineBadge(c, lv) : "";
     return '<div><b>' + esc(c.player) + '</b> (' + esc(NM(c.team)) + ') · <b>' + sideLab(c.side) + ' ' + esc(c.line) + ' ' + esc(mktLab(c.market)) + '</b> ' + esc(am(c.price)) + ' <span style="color:var(--text-dim)">(Leo ' + esc(c.proj) + ')</span>' + badge + '</div>';
-  }).join("") + '</div>' : "";
-  const fadeBox = gFades.length ? '<div class="sb-props" style="margin-top:6px"><span class="sb-plab">Heavy-Juice Fade' + (gFades.length === 1 ? "" : "s") + '</span>' + gFades.map(c => {
-    const lv = window.LeoLiveProps ? PROP_LIVE[LeoLiveProps.nbaKey(c)] : null;
-    const badge = lv ? LeoLiveProps.nbaInlineBadge(c, lv) : "";
-    return '<div><b>' + esc(c.player) + '</b> (' + esc(c.team) + ') · <b>' + sideLab(c.side) + ' ' + esc(c.line) + ' ' + esc(mktLab(c.market)) + '</b> ' + esc(am(c.price)) + ' <span style="color:var(--text-dim)">(Leo ' + esc(c.proj) + ')</span>' + badge + '</div>';
   }).join("") + '</div>' : "";
   const hp = Math.round(L.p_home * 100), ap = 100 - hp;
   const ehp = window.NBA_MODELS && NBA_MODELS.models(g) ? Math.round(L.models.ensemble.p_home * 100) : null;
@@ -251,7 +246,7 @@ function card(g) {
     boxes: [
       { label: "Leo spread", value: leoLine, sub: "Leo projected margin" },
       { label: "The Line", value: mkLine, sub: mk.p_home != null ? ("Market " + g.home + " " + pct(mk.p_home)) : "" },
-      CB ? { label: CB.upset ? "Upset Options" : CB.lotto ? "Value Dog" : "ML Call", value: CB.value, sub: CB.sub } : null
+      CB ? { label: "ML Call", value: CB.value, sub: CB.sub } : null
     ].filter(Boolean),
     props: gProps.map(c => {
       const plv = window.LeoLiveProps ? PROP_LIVE[LeoLiveProps.nbaKey(c)] : null;
@@ -276,7 +271,7 @@ function card(g) {
   const shareBtn = window.LeoCardShare ? LeoCardShare.buttonHtml(String(g.game_id), "Share on X") : "";
   return '<article class="score-card' + (LIVE[g.game_id] && LIVE[g.game_id].state === "in" ? " is-live" : "") + '" role="link" tabindex="0" data-matchup-url="' + pageUrl(g) + '" aria-label="' + esc(g.away_name || g.away) + " at " + esc(g.home_name || g.home) + ' preview" onclick="openMatchup(event,this)" onkeydown="openMatchup(event,this)"><div class="card-body">' +
     '<div class="card-top"><div class="game-meta"><span class="game-time">' + tip(g.tip_utc) + '</span><span class="game-venue">' + esc(g.venue || "") + '</span></div>' +
-    '<div class="card-top-badges">' + (PT && PT.ok ? '<span class="lean-badge">' + esc(PT.badge) + "</span> " : PT && PT.upset ? '<span class="lotto-badge">' + esc(PT.badge) + "</span> " : PT && PT.lotto ? '<span class="lotto-badge">' + esc(PT.badge) + "</span> " : "") + (gProps.length ? '<span class="prop-badge">' + gProps.length + ' Prop' + (gProps.length === 1 ? '' : 's') + '</span> ' : "") + (gFades.length ? '<span class="prop-badge">' + gFades.length + ' Fade' + (gFades.length === 1 ? '' : 's') + '</span> ' : "") + statusBadge(g, res) + "</div></div>" +
+    '<div class="card-top-badges">' + (PT && PT.ok ? '<span class="lean-badge">' + esc(PT.badge) + "</span> " : "") + (gProps.length ? '<span class="prop-badge">' + gProps.length + ' Lean' + (gProps.length === 1 ? '' : 's') + '</span> ' : "") + statusBadge(g, res) + "</div></div>" +
     '<div class="teams">' + teamRow(g, "away") + teamRow(g, "home") + "</div>" +
     '<div class="prob-compare"><div class="prob-line"><span>Leo win chance</span><span>' + esc(NM(g.away)) + " " + ap + "% · " + esc(NM(g.home)) + " " + hp + '%</span></div><div class="prob-track"><div class="prob-away" style="width:' + (L.p_away * 100).toFixed(1) + '%"></div><div class="prob-home" style="width:' + (L.p_home * 100).toFixed(1) + '%"></div></div>' +
       // Ensemble beside Leo's number (Lynold, 2026-11-28). Leo (single) stays the main number.
@@ -296,20 +291,10 @@ function card(g) {
     '<div class="market-grid">' +
       '<div class="market-box rating"><span class="market-label">Leo spread</span><span class="market-value">' + esc(leoLine) + '</span><span class="market-sub">Leo projected margin</span></div>' +
       '<div class="market-box"><span class="market-label">The Line</span><span class="market-value">' + esc(mkLine) + '</span><span class="market-sub">' + (mk.p_home != null ? "Market " + esc(NM(g.home)) + " " + pct(mk.p_home) : "") + "</span></div>" +
-      (CB ? '<div class="market-box total"><span class="market-label">' + (CB.upset ? "Upset Options" : CB.lotto ? "Value Dog / Lotto" : "ML Call") + '</span><span class="market-value">' + esc(CB.value) + '</span><span class="market-sub" style="white-space:normal">' + esc(CB.sub) + "</span></div>" : "") +
-    "</div>" +
-    (() => {
-      const up = window.NBA_PICKS && NBA_PICKS.upsetPlay ? NBA_PICKS.upsetPlay(g) : null;
-      if (!up) return "";
-      const spTxt = up.spread != null && up.spread > 0 ? esc(up.team + " +" + up.spread + " (" + NBA_PICKS.fmtPrice(up.spread_odds) + ")") : "";
-      const mlTxt = up.ml != null ? esc(up.team + " ML " + NBA_PICKS.fmtPrice(up.ml)) : "";
-      return '<div onclick="event.stopPropagation()" style="margin-top:8px;padding:8px 11px;border-radius:10px;background:#FBF5E4;border:1.5px solid #C9A84C;color:#1A2535;font-size:.8rem;line-height:1.45">'
-        + '<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#1A2535;color:#C9A84C;margin-right:6px">UPSET PLAY OPTIONS</span>'
-        + (spTxt && mlTxt ? '<b>' + spTxt + '</b> for the spread cushion, <b>' + mlTxt + '</b> for the outright upset, or split both' : '<b>' + (spTxt || mlTxt) + '</b>')
-        + ' <span style="color:#4A3E24">(Leo ' + Math.round(up.p * 100) + '% to win)</span></div>';
-    })() + propBox + fadeBox + result +
+      (CB ? '<div class="market-box total"><span class="market-label">ML Call</span><span class="market-value">' + esc(CB.value) + '</span><span class="market-sub" style="white-space:normal">' + esc(CB.sub) + "</span></div>" : "") +
+    "</div>" + propBox + result +
     pickLine + moveLine +
-    (PT && !PT.upset && !(ST && ST.result) ? '<div class="why-line pick">' + esc(PT.line) + "</div>" : "") +
+    (PT && !(ST && ST.result) ? '<div class="why-line pick">' + esc(PT.line) + "</div>" : "") +
     (W && W.compare ? '<div class="why-line compare">' + esc(nmText(W.compare)) + "</div>" : "") +
     // Reliability and update time (Lynold, 2026-12-18). The "Why ... Not a call" line is gone.
     (() => {
@@ -386,22 +371,17 @@ function renderMarquee(games, date) {
     const gap = (LS != null && mkS != null) ? Math.abs(LS - mkS) : 0;
     const PT = window.NBA_PICKS ? NBA_PICKS.pickText(g) : null;
     const gProps = PROPS_BY_GAME[String(g.game_id)] || [];
-    const gFades = JUICE_BY_GAME[String(g.game_id)] || [];
     const favP = L.p_home != null ? Math.max(L.p_home, 1 - L.p_home) : 0.5;
     let score = gap * 3.5 + (LS != null && Math.abs(LS) <= 3.5 ? 8 : 0) + (favP >= 0.72 ? 5 : 0);
     if (PT && PT.ok) score += 65;
-    else if (PT && PT.lotto) score += 35;
-    score += gProps.length * 25 + gFades.length * 18;
+    score += gProps.length * 25;
     if (flips) score += 22;
 
     const aNick = nbaNick(g.away_name, g.away), hNick = nbaNick(g.home_name, g.home);
     const favLine = v => v == null ? "" : (window.NBA_WHY && NBA_WHY.favLine) ? NBA_WHY.favLine(g, v) : (v === 0 ? "Even" : (v < 0 ? g.home : g.away) + " -" + Math.abs(v));
     let tag = "";
     if (PT && PT.ok) tag = "Official Call: " + PT.badge.replace(/^Leo Pick:\s*/i, "");
-    else if (PT && PT.lotto) tag = "Value Dog: " + PT.badge.replace(/^Lotto:\s*/i, "");
-    else if (gProps.length && gFades.length) tag = gProps.length + " Prop" + (gProps.length === 1 ? "" : "s") + " + " + gFades.length + " Juice Fade" + (gFades.length === 1 ? "" : "s");
-    else if (gProps.length) tag = gProps.length + " Official Prop" + (gProps.length === 1 ? "" : "s");
-    else if (gFades.length) tag = gFades.length + " Juice Fade" + (gFades.length === 1 ? "" : "s");
+    else if (gProps.length) tag = gProps.length + " Player Lean" + (gProps.length === 1 ? "" : "s");
     else if (flips) tag = "Leo Flips the Line";
     else if (LS != null && Math.abs(LS) <= 3) tag = "Tight Spread Clash";
     else tag = "Matchup Breakdown";
@@ -413,9 +393,6 @@ function renderMarquee(games, date) {
     if (gProps.length) {
       const pTxt = gProps.slice(0, 2).map(c => lastNm(c.player) + " " + (String(c.side || "").toLowerCase() === "under" ? "U" : "O") + c.line + " " + String(c.market || "").toUpperCase()).join(", ");
       bits.push(pTxt);
-    } else if (gFades.length) {
-      const fTxt = gFades.slice(0, 2).map(c => lastNm(c.player) + " " + (String(c.side || "").toLowerCase() === "under" ? "U" : "O") + c.line + " " + String(c.market || "").toUpperCase()).join(", ");
-      bits.push("Fade: " + fTxt);
     } else if (LS != null && !bits.some(b => b.includes(favLine(LS)))) {
       bits.push("Leo " + favLine(LS));
     }
@@ -529,68 +506,38 @@ function renderKpis(d) {
     if (ps.pre) propSubBits.push(ps.pre + " upcoming");
   }
   if (graded) { propSubBits.length = 0; propSubBits.push(u(gU) + "u" + (gOpen ? " · " + gOpen + " still open" : " · final")); }
-  const propSub = propSubBits.length ? '<a href="/nba/tools/player-props/">' + esc(propSubBits.join(" · ")) + "</a>" : '<a href="/nba/tools/player-props/">tonight\'s calls</a>';
+  const propSub = propSubBits.length ? '<a href="/nba/tools/player-props/">' + esc(propSubBits.join(" · ")) + "</a>" : '<a href="/nba/tools/player-props/">tonight\'s leans</a>';
   kpisEl.innerHTML =
     '<article class="kpi"><div class="label">Games</div><div class="value">' + games.length + '</div><div class="sub">' + (games[0] ? "first tip " + tip(games[0].tip_utc) : "") + (inj ? " · injuries " + inj : "") + "</div></article>" +
-    '<article class="kpi"><div class="label">' + dayWord + ' Prop Calls</div><div class="value">' + esc(propVal) + '</div><div class="sub">' + propSub + "</div></article>" +
+    '<article class="kpi"><div class="label">' + dayWord + ' Leans</div><div class="value">' + esc(propVal) + '</div><div class="sub">' + propSub + "</div></article>" +
     '<article class="kpi"><div class="label">' + dayWord + ' ML Picks</div><div class="value">' + (done.length ? w + "-" + (done.length - w) : P.length) + '</div><div class="sub">' + (done.length ? u(un) + " units" + (done.length < P.length ? ", " + (P.length - done.length) + " to go" : "") : (window.NBA_PICKS && NBA_PICKS.ruleSummaryFor ? NBA_PICKS.ruleSummaryFor(d.date) : "65%+ fav, -230 to -115, guarded")) + "</div></article>" +
     '<article class="kpi"><div class="label">ML Picks Season</div><div class="value">' + (S && S.n ? S.won + "-" + S.lost : "0-0") + '</div><div class="sub">' + (S && S.n ? u(S.units) + " units since " + new Date(S.from + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "first picks graded tomorrow") + "</div></article>" +
-    // Season record of every graded official prop call (Lynold, 2026-12-18 7:57pm).
-    (PROP_REC && PROP_REC.graded ? '<article class="kpi"><div class="label">Lean Record</div><div class="value">' + PROP_REC.won + "-" + PROP_REC.lost + (PROP_REC.push ? "-" + PROP_REC.push : "") + '</div><div class="sub"><a href="/nba/results/#prop-calls">' + u(PROP_REC.units) + " units since " + new Date(PROP_REC.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) + (PROP_REC.graded < 50 ? ", " + PROP_REC.graded + " graded" : "") + "</a></div></article>" : "");;
+    // Season record of every graded lean (Lynold, 2026-12-18 7:57pm).
+    (PROP_REC && PROP_REC.graded ? '<article class="kpi"><div class="label">Lean Record</div><div class="value">' + PROP_REC.won + "-" + PROP_REC.lost + (PROP_REC.push ? "-" + PROP_REC.push : "") + '</div><div class="sub"><a href="/nba/results/#prop-calls">' + u(PROP_REC.units) + " units since " + new Date(PROP_REC.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) + (PROP_REC.graded < 50 ? ", " + PROP_REC.graded + " graded" : "") + "</a></div></article>" : "");
 }
 async function load() {
   if (propWatcher) { propWatcher.stop(); propWatcher = null; }
   PROP_LIVE = {}; PROP_SUMMARY = null;
   const oldBar = document.getElementById("sb-prop-live"); if (oldBar) oldBar.innerHTML = "";
   statusEl.textContent = "Loading…"; gamesEl.innerHTML = "";
-  PROP_CALLS = []; PROPS_BY_GAME = {}; JUICE_CALLS = []; JUICE_BY_GAME = {};
-  const [d, propDoc, fadeDoc] = await Promise.all([
+  PROP_CALLS = []; PROPS_BY_GAME = {};
+  const [d, propDoc] = await Promise.all([
     j("/data/nba/picks-" + pick.value + ".json").catch(() => null),
-    j("/data/nba/prop-picks/" + pick.value + ".json").catch(() => null),
-    j("/data/nba/juice-fade/" + pick.value + ".json").catch(() => null)
+    j("/data/nba/prop-picks/" + pick.value + ".json").catch(() => null)
   ]);
   if (!d || !Array.isArray(d.games) || !d.games.some(g => g.leo)) return loadSchedule(pick.value);
   PROP_CALLS = (propDoc && Array.isArray(propDoc.calls)) ? propDoc.calls : [];
   PROP_CALLS.forEach(c => { const k = String(c.game_id || ""); if (!PROPS_BY_GAME[k]) PROPS_BY_GAME[k] = []; PROPS_BY_GAME[k].push(c); });
-  JUICE_CALLS = (fadeDoc && Array.isArray(fadeDoc.calls)) ? fadeDoc.calls : [];
-  JUICE_CALLS.forEach(c => { const k = String(c.game_id || ""); if (!JUICE_BY_GAME[k]) JUICE_BY_GAME[k] = []; JUICE_BY_GAME[k].push(c); });
   const games = d.games.filter(g => g.leo).map(g => ({ ...g, date: d.date }));
   CURRENT = games; CURRENT_SCHED = []; LAST_DOC = d;
   renderMarquee(games, d.date);
   renderKpis(d);
-  (function renderBestLeansBlock() { try {
-    const el = document.getElementById("sb-best-leans");
-    if (!el) return;
-    // Own helpers: sideLab/mktLab live inside the game card function, not here (crashed the scoreboard Dec 20 1:45am).
-    const sideLab = s => String(s || "").toLowerCase() === "under" ? "Under" : "Over";
-    const mktLab = m => ({ pts: "points", reb: "rebounds", ast: "assists", pra: "PRA" }[m] || String(m || "").toUpperCase());
-    const teamNm = t => { const g = (Array.isArray(CURRENT) ? CURRENT : []).find(x => x.home === t || x.away === t); return g ? nbaNick(t === g.home ? g.home_name : g.away_name, t) : t; };
-    const isB = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
-    const slugP = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const best = PROP_CALLS.filter(c => c.source === "lean" && isB(c)).sort((a, b) => (b.lean_score || 0) - (a.lean_score || 0)).slice(0, 10);
-    if (!best.length) { el.style.display = "none"; el.innerHTML = ""; return; }
-    const allB = ((PROP_REC && PROP_REC.days) || []).flatMap(x => x.calls || []).filter(c => isB(c) && (c.result === "W" || c.result === "L"));
-    const bw = allB.filter(c => c.result === "W").length, bl = allB.filter(c => c.result === "L").length;
-    const bu = allB.reduce((s, c) => s + (Number(c.units) || 0), 0);
-    const recBit = (bw + bl) ? " · Best Leans " + bw + "-" + bl + " (" + (bu >= 0 ? "+" : "") + bu.toFixed(2) + "u since Dec 16)" : "";
-    const cards = best.map((c, i) => '<a href="/nba/players/' + esc(slugP(c.player)) + '/" style="display:block;background:#fff;border:1px solid #DFD4BC;border-top:2px solid #C9A84C;border-radius:10px;padding:9px 11px;text-decoration:none;color:#1A2535">' +
-      '<div style="font-size:.69rem;font-weight:800;color:#8A6816;text-transform:uppercase;letter-spacing:.05em">#' + (i + 1) + ' Best Lean · ' + esc(teamNm(c.team)) + '</div>' +
-      '<div style="font-weight:800;font-size:.9rem;margin-top:2px">' + esc(c.player) + '</div>' +
-      '<div style="font-size:.8rem;font-weight:700;margin-top:2px">' + sideLab(c.side) + ' ' + esc(c.line) + ' ' + esc(mktLab(c.market)) + ' ' + esc(am(c.price)) + '</div>' +
-      '<div style="font-size:.73rem;color:#5A6475;margin-top:2px">Leo projects ' + esc(c.proj) + (c.result ? ' · <b>' + esc(c.result) + '</b>' : '') + '</div></a>').join("");
-    el.style.display = "";
-    el.innerHTML = '<div style="background:#FAF7F0;border:1px solid #DFD4BC;border-top:3px solid #C9A84C;border-radius:14px;padding:14px 16px">' +
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px">' +
-      '<div><div style="font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8A6816">Leo\'s Best Leans (' + best.length + ')' + esc(recBit) + '</div><h2 style="margin:2px 0 0;font-size:1.12rem;color:#1A2535">Top Graded Player Leans</h2></div>' +
-      '<a href="/nba/tools/player-props/" style="font-size:.82rem;font-weight:700;color:#8A6816;text-decoration:none">Full props board &rarr;</a></div>' +
-      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px">' + cards + '</div></div>';
-  } catch (e) { console.warn('Best Leans block skipped:', e); } })();
   statusEl.innerHTML = d.early
     ? '<div class="notice">' + (PROP_CALLS.length ? 'Morning card: win chances, spreads &amp; Leo’s ' + PROP_CALLS.length + ' leans are live. Moneyline Leo Picks lock after the 5pm ET injury report. <a href="/nba/previews/">See full Picks &amp; Props board &rarr;</a>' : 'Morning read: win chances &amp; spreads are live. Moneyline Leo Picks lock after the 5pm ET injury report.') + '</div>'
     : "";
   renderGames();
   pollLive();
-  const watchList = PROP_CALLS.concat(JUICE_CALLS);
+  const watchList = PROP_CALLS;
   if (watchList.length && window.LeoLiveProps) {
     propWatcher = LeoLiveProps.watchNba(watchList, ({ byKey }) => {
       PROP_LIVE = byKey;

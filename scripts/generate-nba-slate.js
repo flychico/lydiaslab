@@ -241,7 +241,7 @@ function readHistory() {
     const detail = `Traded to the ${mv.to_name || mv.to}`;
     return { id: p.id || "", name: p.name, team: p.team, status: "out", official_status: "out", detail, short_comment: detail, traded: true };
   };
-  const statusOf = p => tradedRow(p) || inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team);
+  const statusOf = p => tradedRow(p) || inj.byId.get(p.id) || inj.byName.get(p.name.toLowerCase() + "|" + p.team) || inj.byName.get(OFF_INJ.normName(p.name) + "|" + p.team);
   console.log(`NBA ${DATE}: roster moves loaded: ${MOVES.map(m => m.name + " " + m.from + "->" + m.to).join(", ") || "none"}`);
 
   // Matchup context for the game pages: form, key players, the full injury list.
@@ -468,7 +468,17 @@ function readHistory() {
     };
     game.leo.reliability = GC.nbaReliability(game);
     const PUB = EARLY ? null : PUBLIC.get(DATE, g.game_id);
-    if (EARLY) { game.early = true; game.leo.pick = { early: true }; }
+    // Per-game freeze gate (Audit fix 2026-12-25): on matinee/weekend/holiday slates or morning dispatches,
+    // never permanently freeze 7pm-10:30pm ET evening games at 5am-8am ET before the 5pm ET injury report.
+    // A game becomes official once within 3 hours of its tip OR after 5:00 PM ET on game day (or if already started).
+    const tipMs = Date.parse(g.tip_utc || "");
+    const nowMs = Date.now();
+    const etHourNow = Number(new Date(nowMs).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", hour12: false }));
+    const etDateNow = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(nowMs));
+    const isAfter5pmGameDay = (etDateNow > DATE) || (etDateNow === DATE && etHourNow >= 17);
+    const within3hOfTip = Number.isFinite(tipMs) && nowMs >= (tipMs - 3 * 60 * 60 * 1000);
+    const gameEarly = EARLY || (!PUB && !started && !within3hOfTip && !isAfter5pmGameDay);
+    if (gameEarly) { game.early = true; game.leo.pick = { early: true }; }
     else if (PUB) {
       // Published read (Lynold, 2026-11-24, lib/nba-public-read.js): the card keeps the winner, chance and pick
       // that went out in the posts and emails. This read is kept as information only.

@@ -127,23 +127,34 @@ function main() {
     noise and nobody reads it. With it, the list that matters is usually
     empty, so when it isn't, it means something.
   */
+  const normInjName = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   const injStatus = new Map();
+  const injStatusTeam = new Map();
   try {
-    const inj = readJson(path.join(DIR, "injuries-today.json"));
+    const inj = readJson(path.join(DIR, `injuries-${DATE}.json`)) || readJson(path.join(DIR, "injuries-today.json"));
     const rows = Array.isArray(inj) ? inj : (inj && inj.players) || [];
-    for (const r of rows) if (r && r.player) injStatus.set(String(r.player).toLowerCase(), r.status || "");
+    for (const r of rows) {
+      if (!r || !r.player) continue;
+      const nm = normInjName(r.player);
+      injStatus.set(nm, r.status || "");
+      if (r.team) injStatusTeam.set(`${r.team}|${nm}`, r.status || "");
+    }
   } catch (e) { /* injuries are optional; absence just means no split */ }
-  const isSidelined = name => /out|doubtful/i.test(injStatus.get(String(name).toLowerCase()) || "");
+  const statusOfPlayer = p => injStatusTeam.get(`${p.team || ""}|${normInjName(p.player)}`) || injStatus.get(normInjName(p.player)) || "";
+  const isSidelined = p => /out|doubtful/i.test(statusOfPlayer(p));
 
   let linked = 0, leaned = 0, noFloor = 0, noDevig = 0;
   const allUnmatched = [], allAmbiguous = [], noGroup = [];
 
   for (const [k, ours] of groups.entries()) {
+    // Always flag injury/sidelined status even if this group has no posted book lines yet.
+    for (const p of ours) {
+      const st = statusOfPlayer(p);
+      if (st) p.injury_status = st;
+      if (isSidelined(p)) p.sidelined = true;
+    }
     const theirs = bookIdx.get(k);
     if (!theirs) {
-      // WATCH LIST #23: skipping this group silently would make these props
-      // vanish from every count -- they would be neither linked NOR reported
-      // unmatched, and the totals would not add up. Record them explicitly.
       ours.forEach(p => noGroup.push(`${k} :: ${p.player}`));
       continue;
     }
@@ -152,12 +163,6 @@ function main() {
     ambiguous.forEach(a => allAmbiguous.push(`${k} :: ${a.player} -> ${a.candidates.join(" | ")}`));
 
     for (const p of ours) {
-      // Flag regardless of whether a line attached: a projection for a player
-      // who will not play is not a prediction, and must never be graded.
-      const st = injStatus.get(String(p.player).toLowerCase());
-      if (st) p.injury_status = st;
-      if (isSidelined(p.player)) p.sidelined = true;
-
       const b = matched.get(p.player);
       if (!b) continue;
       linked++;

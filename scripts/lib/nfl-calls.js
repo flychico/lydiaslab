@@ -71,7 +71,7 @@ const am = v => v == null ? "" : (v > 0 ? "+" : "") + v;
 const teamLine = (team, home, homeLine) => {
   // homeLine: home favoured by homeLine. The home team's number is -homeLine.
   const v = team === home ? -homeLine : homeLine;
-  return v === 0 ? "PK" : (v > 0 ? "+" : "") + r1(v);
+  return v === 0 ? "Even" : (v > 0 ? "+" : "") + r1(v);
 };
 
 function refAlignment(g, sideTeam) {
@@ -252,19 +252,17 @@ function upsetPlay(g) {
   if (!side) return null;
   const hLine = num(g.spread_line); // positive = home favored
   const teamSp = hLine != null ? r1(side === "home" ? -hLine : hLine) : null;
-  const ml = num(g.price);
+  const ml = num(side === "home"
+    ? (g.home_moneyline != null ? g.home_moneyline : (g.home_ml != null ? g.home_ml : g.price))
+    : (g.away_moneyline != null ? g.away_moneyline : (g.away_ml != null ? g.away_ml : g.price)));
   const isMarketDog = (teamSp != null && teamSp >= 2.5) || (ml != null && ml >= 115);
   if (!isMarketDog) return null;
-  const spTxt = teamSp != null && teamSp > 0 ? `${team} +${teamSp} (-110)` : "";
+  const spTxt = teamSp != null && teamSp > 0 ? `${team} +${teamSp}` : "";
   const mlTxt = ml != null ? `${team} ML ${am(ml)}` : "";
   const pctTxt = Math.round(prob * 100) + "%";
-  const badge = `Upset Options: ${team}${teamSp != null && teamSp > 0 ? " +" + teamSp : ""}${ml != null ? " / ML " + am(ml) : ""}`;
-  const short = [spTxt, mlTxt].filter(Boolean).join(" or ");
-  const line = spTxt && mlTxt
-    ? `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}). Take the points ${spTxt} for the cushion, ${mlTxt} for the outright upset, or split both.`
-    : spTxt
-      ? `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}). Take the points ${spTxt} for the spread cushion.`
-      : `Upset Play Options: Leo projects ${team} to win outright (${pctTxt}) as a market underdog at ${mlTxt}.`;
+  const badge = `Market Split: ${team}${teamSp != null && teamSp > 0 ? " +" + teamSp : ""}${ml != null ? " / ML " + am(ml) : ""}`;
+  const short = [spTxt, mlTxt].filter(Boolean).join(" / ");
+  const line = `Market Split (Info Only): Leo favors ${team} (${pctTxt}) while the market prices them as an underdog (${short}).`;
   return { side, team, prob: +prob.toFixed(4), ml, spread: teamSp, spread_odds: -110, badge, short, line };
 }
 

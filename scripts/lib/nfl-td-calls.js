@@ -119,6 +119,7 @@
    * Select up to MAX_PER_DAY Official Calls from a list of candidates for one game day.
    */
   function selectDay(candidates, maxCount, date) {
+    if (date && date >= "2026-12-20") return []; // Retired from public Official Calls effective 2026-12-20 (Lynold)
     const cap = maxCount == null ? MAX_PER_DAY : maxCount;
     if (date && date < TOP3_FROM) return selectGap(candidates, cap);
     const applyCap = !date || date >= TOP3_CAP_FROM;
@@ -139,6 +140,7 @@
     const seen = new Set(), out = [];
     const active = (candidates || []).filter(c => c && !c.sidelined && Number.isFinite(Number(c.chance)));
     const hasAnyPrice = active.some(c => c.price != null && Number.isFinite(Number(c.price)));
+    if (!hasAnyPrice && (applyCap || applyEdgeGate)) return [];
     const eligible = active.filter(c => {
       const chance = Number(c.chance);
       if (applyEdgeGate && chance < EDGE_GATE_MIN_CHANCE) return false;

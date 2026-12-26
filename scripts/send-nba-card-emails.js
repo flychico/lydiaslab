@@ -55,7 +55,12 @@ async function main() {
     const days = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nba/results-days.json"), "utf8")).days || [];
     const last = days.find(d => d.date < DATE);
     const c = last && last.calls;
-    return c && c.w > c.l ? `Last night Leo went ${c.w}-${c.l} on its picks, every one graded in public at ndhorizon.com/nba/results/.` : "";
+    if (!c || c.w <= c.l) return "";
+    const yestIso = new Date(new Date(`${DATE}T12:00:00Z`).getTime() - 86400000).toISOString().slice(0, 10);
+    const when = last.date === yestIso
+      ? "Last night"
+      : `On ${new Date(`${last.date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })}`;
+    return `${when} Leo went ${c.w}-${c.l} on its picks, every one graded in public at ndhorizon.com/nba/results/.`;
   } catch (e) { return ""; } })();
   const memberMeta = M.freePreviewSample(doc);
   const email = E.build(doc, { why: WHY, record, memberLine: true, winLine, memberMeta });

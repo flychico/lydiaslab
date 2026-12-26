@@ -20,7 +20,7 @@ const DATES = process.argv.slice(2).filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a));
 if (!DATES.length) DATES.push(today());
 
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const sgn = v => v == null ? "&mdash;" : v === 0 ? "PK" : (v > 0 ? "+" : "") + v;
+const sgn = v => v == null ? "&mdash;" : v === 0 ? "Even" : (v > 0 ? "+" : "") + v;
 const pct = p => p == null ? "&mdash;" : Math.round(p * 100) + "%";
 const am = v => v == null ? "&mdash;" : (v > 0 ? "+" : "") + v;
 const nick = name => String(name || "").split(" ").slice(-1)[0].replace("Blazers", "Trail Blazers");
@@ -380,7 +380,6 @@ function analysis(g, res) {
   const L = g.leo, NM = COPY.names(g), nm = ab => URLS.nick(ab, ab === g.home ? g.home_name : g.away_name);
   const fav = L.p_home >= 0.5 ? g.home : g.away, p = Math.max(L.p_home, 1 - L.p_home), P = Math.round(p * 100) + "%";
   const pk = (L.pick !== undefined) ? L.pick : PKS.pickForGame(g), cb = PKS.callBox(g), PT = PKS.pickText(g);
-  const lt = PKS.lottoPick ? PKS.lottoPick(g) : null;
   const up = PKS.upsetPlay ? PKS.upsetPlay(g) : null;
   const gProps = nbaPropsForGame(g);
   const gFades = nbaFadesForGame(g);
@@ -394,7 +393,7 @@ function analysis(g, res) {
     headline = `Leo Pick: ${nm(fav)} to win`;
     sub = `Leo gives them ${P}, at ${PKS.fmtPrice(pk.price)}. Tracked in units, not a bet.`;
   } else if (up && !(pk && pk.early)) {
-    headline = `Upset Watch: Leo favors ${nm(up.team)} (${Math.round(up.p * 100)}%)`;
+    headline = `Market Split: Leo favors ${nm(up.team)} (${Math.round(up.p * 100)}%)`;
     sub = NM(up.line);
   } else if (gProps.length || gFades.length) {
     const parts = [];
@@ -427,13 +426,6 @@ function analysis(g, res) {
     on: false,
     fade: true
   } : null;
-  const lottoChip = lt && lt.lotto ? {
-    label: "Value Dog / Lotto (Separate)",
-    value: `${nm(lt.team)} ${PKS.fmtPrice(lt.price)}`,
-    note: `Leo ${Math.round(lt.prob * 100)}% vs ${Math.round(lt.implied * 100)}% market (+${Math.round(lt.edge * 100)}% edge)`,
-    on: false,
-    fade: true
-  } : null;
   const lineChip = (() => {
     const mk = g.market || {};
     const sp = mk.home_spread != null && Number.isFinite(+mk.home_spread) ? +mk.home_spread : null;
@@ -452,9 +444,8 @@ function analysis(g, res) {
     { label: "Leo win chance", value: `${nm(fav)} ${P}`, on: false },
     { label: "Leo spread", value: WHY.favLine(g, LS, lbl), on: false },
     lineChip,
-    { label: cb.upset ? "Upset Options" : "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
+    { label: cb.upset ? "Market Split (Info Only)" : "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
     !cb.upset ? upsetChip : null,
-    lottoChip,
     ...propChips,
     ...fadeChips
   ].filter(Boolean);
@@ -613,7 +604,7 @@ function focusPropLeansSection(g, b) {
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
-        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "BEST LEAN · GRADED" : "LEAN · GRADED") : "LEAN · NOT GRADED"}</span>
+        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "TOP EDGE · GRADED" : "LEAN · GRADED") : "EARLY LEAN"}</span>
       </div>
       <h3 class="vl-title">${titleHtml}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>
@@ -627,14 +618,14 @@ function focusPropLeansSection(g, b) {
     </article>`;
   }).join("");
   return `
-  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "Leo's leans" : "early leans, not graded"}">
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "Leo's leans" : "early leans"}">
     <div class="vl-hdr">
       <div>
         <span class="vl-eye">LEO'S NUMBERS VS THE LINE · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</span>
-        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "Leo&rsquo;s leans" : "early leans, not graded"}</h2>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "Leo&rsquo;s leans" : "early leans"}</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">${OFF ? "LEO&rsquo;S LEANS &middot; GRADED" : "LEANS &middot; NOT GRADED"}</span>
+        <span class="vl-pill">${OFF ? "LEO&rsquo;S LEANS &middot; GRADED" : "EARLY LEANS"}</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(NA)} vs ${esc(NH)} card on X">${xSvg}<span>Share Card</span></button>
       </div>
     </div>
@@ -661,7 +652,7 @@ function focusMlVsSpreadSection(g, b) {
       <span class="an-pill ${ms.hasMarket ? "fav" : "even"}">${esc(ms.favorsWhich)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>${esc(ms.plainSpreadLine)}</b> Information only unless listed under Official Calls above.</p>
+      <p class="an-purpose"><b>${esc(ms.plainSpreadLine)}</b> Matchup context comparing moneyline price against the point spread.</p>
       <div class="two">
         <div class="km-box">
           <div class="km-subt">Moneyline Price Check</div>
@@ -1009,7 +1000,7 @@ function page(g, res, opts = {}) {
   const title = `${nick(g.away_name)} vs ${nick(g.home_name)} Prediction, Spread and Odds${OCC ? ": " + OCC + "," : ","} ${new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} | Leo by ND Horizon`;
   // Lead the search snippet with Leo's pick, not always the home team (growth runner audit, 2026-12-19).
   const _homeFav = Number(L.p_home) >= 0.5;
-  const desc = `Leo gives the ${_homeFav ? g.home_name : g.away_name} a ${pct(_homeFav ? L.p_home : 1 - L.p_home)} chance to beat the ${_homeFav ? g.away_name : g.home_name}. Leo's spread ${H} ${WHY.leoLine(g) === 0 ? "PK" : sgn(WHY.leoLine(g))}, injury report, form and key players.`;
+  const desc = `Leo gives the ${_homeFav ? g.home_name : g.away_name} a ${pct(_homeFav ? L.p_home : 1 - L.p_home)} chance to beat the ${_homeFav ? g.away_name : g.home_name}. Leo's spread ${H} ${WHY.leoLine(g) === 0 ? "Even" : sgn(WHY.leoLine(g))}, injury report, form and key players.`;
   // Same winner or not, by how much, and Leo's side (shared with the card and email).
   const LS = WHY.leoLine(g), GS = WHY.gapShown(g);
   const NM = COPY.names(g), NA = URLS.nick(A, g.away_name), NH = URLS.nick(H, g.home_name), lbl = c => URLS.nick(c, c === H ? g.home_name : g.away_name);
@@ -1337,7 +1328,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, label: ${JSON.stringify(leansOfficial(g) ? "LIVE LEANS TRACKER" : "LIVE LEANS TRACKER (NOT GRADED)")} });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, label: ${JSON.stringify(leansOfficial(g) ? "LIVE LEANS TRACKER" : "LIVE LEANS TRACKER")} });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\\"') + '"]');

@@ -27,6 +27,9 @@ on:
     - cron: "8 22 * * 0"    # 6:08pm EDT / 5:08pm EST  Sunday
     - cron: "8 17 * * 1"    # 1:08pm EDT / 12:08pm EST  Monday
     - cron: "22 18 * * 1"   # 2:22pm EDT / 1:22pm EST  Monday -- after the backup gather
+    - cron: "45 16 * * 6"   # 12:45pm EDT / 11:45am EST Saturday (Weeks 15-18) -- before 1pm kicks
+    - cron: "8 20 * * 6"    # 4:08pm EDT / 3:08pm EST   Saturday -- before 4:30pm kicks
+    - cron: "8 0 * * 0"     # 8:08pm EDT / 7:08pm EST   Saturday night (UTC Sun 00:08) -- before 8:15pm kicks
   workflow_dispatch:
     inputs:
       date:

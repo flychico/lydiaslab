@@ -362,13 +362,10 @@ renderNav("/"); renderFooter();
     const primeRecapOk = isPrimeRecapWindow(etNow);
 
     // Load season records + referee hubs + focus cards + trend spotlights + trend calls in parallel
-    const [nbaPropRec, nbaJfRec, nflTdRec, nflRecRec, nflLeanRec, nflJfRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib, trendCallsRec] = await Promise.all([
+    const [nbaPropRec, nflRecRec, nflLeanRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib, trendCallsRec] = await Promise.all([
       getJson("/data/nba/prop-picks/record.json"),
-      getJson("/data/nba/juice-fade/record.json"),
-      getJson("/data/nfl/td-picks/record.json"),
       getJson("/data/nfl/rec-picks/record.json"),
       getJson("/data/nfl/lean-picks/record.json"),
-      getJson("/data/nfl/juice-fade/record.json"),
       getJson("/data/nfl/referees.json"),
       getJson("/data/nba/referees.json"),
       getJson("/data/nba/focus-cards-today.json"),
@@ -382,25 +379,22 @@ renderNav("/"); renderFooter();
 
     const [nbaPack, nflPack] = await Promise.all([
       Promise.all(nbaDates.map(async dt => {
-        const [picks, props, jf, sb] = await Promise.all([
+        const [picks, props, sb] = await Promise.all([
           getJson("/data/nba/picks-" + dt + ".json"),
           getJson("/data/nba/prop-picks/" + dt + ".json"),
-          getJson("/data/nba/juice-fade/" + dt + ".json"),
           dt <= today ? fetchEspnBoard(NBA_SB, dt, NBA_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
         ]);
-        return { date: dt, picks, props, jf, sb };
+        return { date: dt, picks, props, sb };
       })),
       Promise.all(nflDates.map(async dt => {
-        const [picks, matchups, td, rec, leans, jf, sb] = await Promise.all([
+        const [picks, matchups, rec, leans, sb] = await Promise.all([
           getJson("/data/nfl/picks-" + dt + ".json"),
           getJson("/data/nfl/matchups/" + dt + ".json"),
-          getJson("/data/nfl/td-picks/" + dt + ".json"),
           getJson("/data/nfl/rec-picks/" + dt + ".json"),
           getJson("/data/nfl/lean-picks/" + dt + ".json"),
-          getJson("/data/nfl/juice-fade/" + dt + ".json"),
           dt <= today ? fetchEspnBoard(NFL_SB, dt, NFL_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
         ]);
-        return { date: dt, picks, matchups, td, rec, leans, jf, sb };
+        return { date: dt, picks, matchups, rec, leans, sb };
       }))
     ]);
 
@@ -412,14 +406,12 @@ renderNav("/"); renderFooter();
       const dtShort = new Date(dt + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
       const whenLbl = shortDateLabel(dt);
       const propCalls = (day.props && day.props.calls) || [];
-      const jfCalls = []; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
       const games = (day.picks && day.picks.games) || [];
 
       // Live ESPN prop evaluation for today/yesterday
       const propLive = propCalls.length ? await watchOnce(LeoLiveProps.watchNba, propCalls, LeoLiveProps.nbaKey) : { byKey: {}, summary: null };
-      const jfLive = jfCalls.length ? await watchOnce(LeoLiveProps.watchNba, jfCalls, LeoLiveProps.nbaKey) : { byKey: {}, summary: null };
 
-      // 1A. NBA Official Prop Board
+      // 1A. NBA Player Leans Board
       if (propCalls.length) {
         const sum = propLive.summary;
         const settled = sum ? (sum.won + sum.lost + sum.push) : 0;
@@ -430,8 +422,8 @@ renderNav("/"); renderFooter();
           const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
           const recShort = nbaPropRec && nbaPropRec.graded ? (nbaPropRec.won + "-" + nbaPropRec.lost + ", " + fmtU(nbaPropRec.units)) : "";
           const recLine = nbaPropRec && nbaPropRec.graded ? ("Season record: " + nbaPropRec.won + "-" + nbaPropRec.lost + " (" + fmtU(nbaPropRec.units) + ")") : "Set before tip · graded flat 1u";
-          // Best Leans first (Lynold, 2026-12-18/19): rebounds unders, assists unders, points + rebounds + assists overs.
-          const isBestNba = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
+          // Best Leans first (Lynold, 2026-12-25): highest edge across all 8 lanes (lean_score >= 0.45).
+          const isBestNba = c => (Number(c.lean_score) || 0) >= 0.45;
           const propSorted = propCalls.slice().sort((a, b) => (isBestNba(b) - isBestNba(a)) || ((b.lean_score || 0) - (a.lean_score || 0)));
           const bestN = propSorted.filter(isBestNba).length;
           const cards = propSorted.map(c => {
@@ -564,61 +556,11 @@ renderNav("/"); renderFooter();
       const matchupList = Array.isArray(day.matchups) ? day.matchups : ((day.matchups && day.matchups.games) || []);
       const matchupById = {};
       matchupList.forEach(m => { matchupById[m.game_id] = m; });
-      const tdCalls = ((day.td && day.td.picks && day.td.picks.official) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
       const recCalls = ((day.rec && day.rec.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
       const leanCalls = ((day.leans && day.leans.calls) || []).map(c => Object.assign({}, c, { date: c.date || dt }));
-      const jfCalls = []; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
 
-      const tdLive = tdCalls.length ? await watchOnce(LeoLiveProps.watchNflTds, tdCalls) : { byKey: {}, summary: null };
       const recLive = recCalls.length ? await watchOnce(LeoLiveProps.watchNflRec, recCalls) : { byKey: {}, summary: null };
       const leanLive = leanCalls.length ? await watchOnce(LeoLiveProps.watchNflYards, leanCalls) : { byKey: {}, summary: null };
-
-      // 2A. NFL Official TD Calls Board
-      if (tdCalls.length) {
-        const sum = tdLive.summary;
-        const settled = sum ? (sum.scored + sum.missed) : 0;
-        const anyLive = !!(sum && sum.anyLive);
-        const allDone = !anyLive && settled > 0 && sum.pre === 0;
-        if (anyLive || (allDone && dt >= yesterday) || (!allDone && dt >= today)) {
-          const lane = anyLive ? "live" : allDone ? "final" : "upcoming";
-          const pub = nflTdRec && nflTdRec.public;
-          const recShort = pub && pub.graded ? (pub.won + "-" + pub.lost + ", " + fmtU(pub.units)) : "";
-          const cards = tdCalls.map(c => {
-            const lv = tdLive.byKey[LeoLiveProps.nflKey(c)] || null;
-            return {
-              kind: "td", player: c.player, team: c.team, logo: nflLogo(c.team), marketBadge: "TD",
-              callText: "Anytime TD", price: fmtAm(c.price),
-              subText: c.team + " · Leo " + Math.round((c.chance || 0) * 100) + "% to score",
-              status: lv ? lv.status : "pre",
-              label: lv && lv.status !== "pre" ? lv.label : "",
-              badgeLabel: lv && lv.status !== "pre" ? lv.label : "SET",
-              meterStat: lv && lv.status !== "pre" ? lv.label : "Upcoming",
-              meterRight: lv ? (lv.clock || "") : "",
-              clock: lv ? lv.clock : "", pct: lv && lv.status === "scored" ? 100 : (lv && lv.status === "live" ? 35 : 0)
-            };
-          });
-          const payload = {
-            sport: "nfl", boardKind: "td", date: dt, whenLabel: whenLbl,
-            eyebrow: "OFFICIAL NFL TD CALLS · " + dtShort.toUpperCase(),
-            headline: "Official Anytime TD Calls (" + tdCalls.length + ")",
-            recordShort: recShort, recordLine: pub && pub.graded ? ("Season: " + pub.won + "-" + pub.lost + " (" + fmtU(pub.units) + ")") : "Top 3 TD chances · flat 1u",
-            summary: sum, calls: cards, boardUrl: "/nfl/anytime-touchdowns/"
-          };
-          const sig = anyLive ? (sum.scored + "-" + sum.missed + "-" + sum.active + "live") : allDone ? ("final-" + sum.scored + "-" + sum.missed) : "pre";
-          items.push({
-            id: "nfl-td-" + dt, dedupKey: "nfl|" + dt + "|td|" + sig,
-            lane, priority: anyLive ? 99 : allDone ? 81 : 77,
-            sport: "nfl", date: dt, kind: "board",
-            badgeText: anyLive ? "LIVE NFL TDs" : allDone ? "FINAL NFL TDs" : "NFL TD CALLS",
-            title: "NFL Official Anytime TD Calls (" + dtShort + ")",
-            meta: anyLive ? (sum.scored + " scored · " + sum.active + " live") : allDone ? ("Final " + sum.scored + "-" + sum.missed) : (tdCalls.length + " official TD calls"),
-            filename: "leo-nfl-td-" + dt + ".png",
-            payload,
-            replyUrl: LeoCardShare.buildReplyLink({ matchupUrl: "/nfl/anytime-touchdowns/", date: dt }),
-            reply: makeReply("Full NFL anytime TD odds and live tracker:", "/nfl/anytime-touchdowns/", dt)
-          });
-        }
-      }
 
       // 2B. NFL Official WR Receiving Yards Board
       if (recCalls.length) {
@@ -761,16 +703,14 @@ renderNav("/"); renderFooter();
         const aFull = NFL_NAMES[g.away] || g.away, hFull = NFL_NAMES[g.home] || g.home;
         const aNick = nickOnly(aFull, g.away), hNick = nickOnly(hFull, g.home);
         const mktHomeSpread = m.spread_line != null ? -Number(m.spread_line) : (g.spread_line != null ? -Number(g.spread_line) : null);
-        // Wait: in nflverse/matchups.json check sign: spread_line > 0 means home favored, OR negative?
-        // In DET @ ATL above: away_ml=-317, home_ml=+254, spread_line=-6.5 -> negative means AWAY favored (DET -6.5)!
         const favLineText = (() => {
           const sl = m.spread_line != null ? Number(m.spread_line) : (g.spread_line != null ? Number(g.spread_line) : NaN);
           if (!Number.isFinite(sl)) return "—";
-          if (Math.abs(sl) < 0.05) return "PK";
+          if (Math.abs(sl) < 0.05) return "Even";
           const homeFav = (m.home_moneyline != null && m.away_moneyline != null) ? (Number(m.home_moneyline) < Number(m.away_moneyline)) : (sl > 0);
           return (homeFav ? g.home : g.away) + " -" + Math.abs(sl).toFixed(1).replace(/\.0$/, "");
         })();
-        const leoMargin = Number(g.projected_margin);
+        const leoMargin = Number(g.exp_margin != null ? g.exp_margin : g.proj_spread);
         const leoLineText = Number.isFinite(leoMargin) ? spreadText(g.away, g.home, -leoMargin) : (ap >= hp ? (g.away + " " + ap + "%") : (g.home + " " + hp + "%"));
         const homeMl = m.home_moneyline != null ? m.home_moneyline : g.home_ml;
         const awayMl = m.away_moneyline != null ? m.away_moneyline : g.away_ml;
@@ -789,10 +729,6 @@ renderNav("/"); renderFooter();
         const spNum = m.spread_line != null ? Math.abs(Number(m.spread_line)) : (g.spread_line != null ? Math.abs(Number(g.spread_line)) : NaN);
         const totalLine = m.total_line != null ? m.total_line : g.total_line;
         const gProps = [];
-        tdCalls.filter(c => c.game_id === g.game_id).forEach(c => {
-          const lv = tdLive.byKey[LeoLiveProps.nflKey(c)] || null;
-          gProps.push({ kind: "td", player: c.player, team: c.team, callText: "Anytime TD", price: fmtAm(c.price), leoText: Math.round((c.chance || 0) * 100) + "% Leo", status: lv ? lv.status : "pre", label: lv && lv.status !== "pre" ? lv.label : "", clock: lv ? lv.clock : "" });
-        });
         recCalls.filter(c => c.game_id === g.game_id).forEach(c => {
           const lv = recLive.byKey[LeoLiveProps.nflKey(c)] || null;
           gProps.push({ kind: "rec", player: c.player, team: c.team, callText: sideLab(c.side) + " " + c.line + " Rec Yds", price: fmtAm(c.price), leoText: "Leo " + Number(c.projection || 0).toFixed(0) + " yds", status: lv ? lv.status : "pre", label: lv && lv.gameState !== "pre" ? lv.label : "", statText: lv && lv.gameState !== "pre" ? ((lv.actual != null ? lv.actual : 0) + " / " + c.line + " yds") : "", clock: lv ? lv.clock : "", pct: lv ? lv.pct : 0 });
@@ -1001,7 +937,7 @@ renderNav("/"); renderFooter();
           tag: "3PT",
           title: "55% 3-Point Luck Regression",
           metric: "Opponent 3PT% variance regresses fast over 12 games",
-          sub: "Leo v3 strips out shooting noise & blowout padding (+/-20 cap)",
+          sub: "Leo strips out shooting noise & blowout padding (+/-20 cap)",
           badge: "NOISE CUT",
           tone: "good",
           tweetLine: "3PT luck: stripping 55% shooting noise cuts margin error by 0.23 pts/game",
@@ -1010,11 +946,11 @@ renderNav("/"); renderFooter();
         {
           tag: "OOS",
           title: "Verified Live Walk-Forward Proof",
-          metric: "NBA v3: 10.844 MAE & 0.2072 Brier on 213 live games",
+          metric: "Leo NBA: 10.844 MAE & 0.2072 Brier on 213 live games",
           sub: "Zero sportsbook lines used inside the model. Every pick graded public.",
           badge: "ZERO LINES",
           tone: "gold",
-          tweetLine: "213 live 2026-27 games: Leo v3 cut MAE 11.07 -> 10.84 with zero odds input",
+          tweetLine: "213 live 2026-27 games: Leo cut MAE 11.07 -> 10.84 with zero odds input",
           shortTweetLine: "213 live games: MAE 11.07 -> 10.84"
         }
       ];
@@ -1065,7 +1001,7 @@ renderNav("/"); renderFooter();
           subtitle: "Instant browser math with zero login, zero ads, and 1-click embed.",
           headerPill: "7 FREE TOOLS",
           bulletEmoji: "\uD83E\uDDEE",
-          tweetHook: "\uD83E\uDDEE Before placing a bet, check the true math. 4 free tools we built at New Dawn Horizon:",
+          tweetHook: "\uD83E\uDDEE Before placing a bet, check the true math. 7 free tools we built at New Dawn Horizon:",
           tweetDebate: "\uD83D\uDC40 Do you calculate no-vig fair odds and hold before playing a prop, or eyeball the price?",
           tweetClean: "Free sports betting math calculators at ndhorizon.com/tools/:",
           tweetCta: "Which calculator do you use most? All 7 free tools in reply \uD83D\uDC47",

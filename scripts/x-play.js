@@ -128,8 +128,8 @@ function nflCandidates(date) {
         p, start, why: team === (m && m.leo && m.leo.game && m.leo.game.pick) ? why : null });
     }
   }
-  // Official TD Calls (scripts/lib/nfl-td-calls.js), frozen before kickoff, graded at the price at Leo's read.
-  const td = readJson(path.join(DIR, "td-picks", `${date}.json`));
+  // Official TD Calls retired 2026-12-20 (Lynold); keep historical slates only.
+  const td = date < "2026-12-20" ? readJson(path.join(DIR, "td-picks", `${date}.json`)) : null;
   for (const t of ((td && td.picks && td.picks.official) || [])) {
     const price = num(t.price), p = num(t.chance), start = Date.parse(t.kickoff_utc);
     if (price == null || p == null || !Number.isFinite(start)) continue;

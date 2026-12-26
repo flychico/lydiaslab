@@ -510,7 +510,6 @@ renderNav("/nfl/receiving-yards/"); renderFooter();
       }
     });
   }
-  }
 })();
 </script>
 <script src="/js/member-gate.js?v=20261223c" defer></script>

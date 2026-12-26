@@ -258,10 +258,11 @@
     const watches = cats.filter(x => x === "watch").length;
     const good = hits + onTrack;
 
+    const propWord = String(sport || "").toLowerCase() === "nba" ? "leans" : "official props";
     if (state === "post") {
-      if (hits === n) return (n === 2 ? "Both official props cashed." : hits + " of " + n + " official props cashed.") + " Graded in public.";
-      if (hits === 0 && misses === n) return "Finished 0-" + n + " on official props. Every miss stays on the public record.";
-      return "Final: " + hits + "-" + misses + " on official props. Graded in public.";
+      if (hits === n) return (n === 2 ? "Both " + propWord + " cashed." : hits + " of " + n + " " + propWord + " cashed.") + " Graded in public.";
+      if (hits === 0 && misses === n) return "Finished 0-" + n + " on " + propWord + ". Every miss stays on the public record.";
+      return "Final: " + hits + "-" + misses + " on " + propWord + ". Graded in public.";
     }
     if (state === "in") {
       if (hits === n) return (n === 2 ? "Both props already cashed." : "All " + n + " props cashed.") + " Set before " + startW + ".";
@@ -306,6 +307,8 @@
     const startW = sportStart(d.sport);
     const em = sportEmoji(d.sport);
     const spLbl = sportLabel(d.sport);
+    const isNba = String(d.sport || "").toLowerCase() === "nba";
+    const propTitle = isNba ? "Leo's Leans" : "Leo Official Props";
     const scoreLine = (away.score != null && home.score != null)
       ? (aName + " " + away.score + ", " + hName + " " + home.score)
       : (aName + " at " + hName);
@@ -325,7 +328,7 @@
       if (mode === "clean") {
         hook = state === "in" ? (scoreLine + (clk ? " (" + clk + ")" : " (Live)"))
           : state === "post" ? ("Final: " + scoreLine)
-          : matchupWhen + " \u00b7 Leo Official Props";
+          : matchupWhen + " \u00b7 " + propTitle;
         cta = buildVerdict(props, state, d.sport);
         ctaShort = "Graded in public.";
       } else if (state === "post") {
@@ -334,11 +337,11 @@
           cta = "Drop #InLeoWeTrust if you saw this coming. Full graded log in reply \uD83D\uDC47";
           ctaShort = "#InLeoWeTrust \u00b7 Log in reply \uD83D\uDC47";
         } else if (hits > misses) {
-          hook = "\uD83D\uDD25 " + hits + "-" + misses + " on Leo Official Props in " + scoreLine + ":";
+          hook = "\uD83D\uDD25 " + hits + "-" + misses + " on " + propTitle + " in " + scoreLine + ":";
           cta = "Every number set before " + startW + ". Which call did you like best? Full log in reply \uD83D\uDC47";
           ctaShort = "Which call hit best? Log in reply \uD83D\uDC47";
         } else {
-          hook = "\uD83D\uDCCA Final (" + scoreLine + "): " + hits + "-" + misses + " on Leo Official Props:";
+          hook = "\uD83D\uDCCA Final (" + scoreLine + "): " + hits + "-" + misses + " on " + propTitle + ":";
           cta = "Every win and miss stays on the public record. Full log in reply \uD83D\uDC47";
           ctaShort = "Every miss stays on the record \uD83D\uDC47";
         }
@@ -1039,24 +1042,24 @@
     const sportTag = sportLabel(d.sport);
     const startW = sportStart(d.sport);
     const em = sportEmoji(d.sport);
-    const isFade = /juice\s*fade/i.test(String(d.eyebrow || "") + " " + String(d.headline || "")) || d.boardKind === "juice-fade";
-    const kindTitle = isFade
-      ? ("Leo " + sportTag + " Heavy-Juice Fades")
-      : d.boardKind === "td"
-        ? "Leo NFL Official TD Calls"
-        : d.boardKind === "rec"
-          ? "Leo NFL WR Rec Yards Calls"
-          : d.boardKind === "leans"
-            ? (d.matchupTitle ? ("Leo NFL Leans: " + d.matchupTitle) : "Leo NFL Official Leans")
+    const isNba = String(d.sport || "").toLowerCase() === "nba";
+    const kindTitle = d.boardKind === "td"
+      ? "Leo NFL Anytime TD Projections"
+      : d.boardKind === "rec"
+        ? "Leo NFL WR Rec Yards Calls"
+        : d.boardKind === "leans"
+          ? (d.matchupTitle ? ("Leo NFL Leans: " + d.matchupTitle) : "Leo NFL Leans")
+          : isNba
+            ? "Leo NBA Player Leans"
             : ("Leo " + sportTag + " Official Props");
-    const kindShort = isFade
-      ? (sportTag + " Heavy-Juice Fades")
-      : d.boardKind === "td"
-        ? "NFL Official TD Calls"
-        : d.boardKind === "rec"
-          ? "NFL WR Rec Yards"
-          : d.boardKind === "leans"
-            ? (d.matchupTitle ? ("NFL Leans: " + d.matchupTitle) : "NFL Official Leans")
+    const kindShort = d.boardKind === "td"
+      ? "NFL Anytime TD Projections"
+      : d.boardKind === "rec"
+        ? "NFL WR Rec Yards"
+        : d.boardKind === "leans"
+          ? (d.matchupTitle ? ("NFL Leans: " + d.matchupTitle) : "NFL Leans")
+          : isNba
+            ? "NBA Player Leans"
             : (sportTag + " Official Props");
     const whenTag = d.whenLabel || "tonight";
     const fmtFullDate = (iso) => {
@@ -1087,6 +1090,7 @@
     const recStr = d.recordShort ? (" (Season " + d.recordShort + ")") : "";
     const uBit = s && s.units != null && d.boardKind !== "td" ? (", " + fmtUnits(s.units)) : "";
     const wlStr = wonN + "-" + lostN + (pushN ? "-" + pushN : "") + uBit;
+    const itemWord = isNba ? "lean" : (d.boardKind === "td" ? "projection" : "call");
 
     let head = "";
     let headShort = "";
@@ -1100,9 +1104,9 @@
         if (activeN > 0) bits.push(activeN + " live");
         head = kindTitle + forDate + ": " + bits.join(", ") + recStr;
       } else {
-        head = kindTitle + forDate + " (" + calls.length + " call" + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
+        head = kindTitle + forDate + " (" + calls.length + " " + itemWord + (calls.length === 1 ? "" : "s") + (d.recordShort ? ", Season " + d.recordShort : "") + "):";
       }
-      headShort = kindShort + forShortDate + ": " + (settled ? wlStr : (calls.length + " calls"));
+      headShort = kindShort + forShortDate + ": " + (settled ? wlStr : (calls.length + " " + itemWord + (calls.length === 1 ? "" : "s")));
       cta = "Set before " + startW + ", graded in public.";
       ctaShort = "Graded in public.";
     } else if (settled > 0 || anyLive) {
@@ -1132,13 +1136,6 @@
         cta = "Full transparent log in reply \uD83D\uDC47";
         ctaShort = "Full log in reply \uD83D\uDC47";
       }
-    } else if (isFade) {
-      head = mode === "debate"
-        ? ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, #InLeoWeTrust or #FadeLeo?")
-        : ("\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forDate + ": one side priced -135+, Leo favors the plus-money side:");
-      headShort = "\uD83D\uDCB0 " + sportTag + " Heavy-Juice Fades" + forShortDate + ":";
-      cta = "Tracked separately from Official Calls. Reply #InLeoWeTrust or #FadeLeo (board in reply \uD83D\uDC47)";
-      ctaShort = "#InLeoWeTrust or #FadeLeo? Board in reply \uD83D\uDC47";
     } else if (mode === "debate") {
       head = "\uD83D\uDC40 " + kindShort + forDate + (d.recordShort ? (" (Season " + d.recordShort + ")") : "") + ". #InLeoWeTrust or #FadeLeo?";
       headShort = "\uD83D\uDC40 #InLeoWeTrust or #FadeLeo: " + kindShort + forShortDate + "?";
@@ -1146,11 +1143,11 @@
       ctaShort = "#InLeoWeTrust or #FadeLeo? Board in reply \uD83D\uDC47";
     } else {
       head = d.recordShort
-        ? ("\uD83D\uDD25 " + kindShort + forDate + " (" + d.recordShort + "): " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
-        : (em + " " + kindShort + forDate + ": " + calls.length + " call" + (calls.length === 1 ? "" : "s") + " set before " + startW + ":");
+        ? ("\uD83D\uDD25 " + kindShort + forDate + " (" + d.recordShort + "): " + calls.length + " " + itemWord + (calls.length === 1 ? "" : "s") + " set before " + startW + ":")
+        : (em + " " + kindShort + forDate + ": " + calls.length + " " + itemWord + (calls.length === 1 ? "" : "s") + " set before " + startW + ":");
       headShort = d.recordShort
         ? ("\uD83D\uDD25 " + d.recordShort + " \u00b7 " + kindShort + forShortDate + ":")
-        : (em + " " + kindShort + forShortDate + " (" + calls.length + " calls):");
+        : (em + " " + kindShort + forShortDate + " (" + calls.length + " " + itemWord + (calls.length === 1 ? "" : "s") + "):");
       cta = "Reply #InLeoWeTrust or #FadeLeo \uD83D\uDC47 Live board in reply";
       ctaShort = "#InLeoWeTrust or #FadeLeo? Board in reply \uD83D\uDC47";
     }
@@ -1318,7 +1315,8 @@
         alignRight: true, fontSize: 21, height: 46, padX: 18
       });
     } else {
-      drawPill(ctx, calls.length + " OFFICIAL CALL" + (calls.length === 1 ? "" : "S"), innerX + innerW, y + 26, {
+      const pillWord = d.boardKind === "td" ? "PROJECTION" : (String(d.sport || "").toLowerCase() === "nba" || d.boardKind === "leans") ? "LEO LEAN" : "OFFICIAL CALL";
+      drawPill(ctx, calls.length + " " + pillWord + (calls.length === 1 ? "" : "S"), innerX + innerW, y + 26, {
         bg: C.propBg, color: C.goldDeep, border: C.gold,
         alignRight: true, fontSize: 20, height: 44, padX: 16
       });
@@ -1964,7 +1962,7 @@
       replyUrl: buildReplyLink(replyPayload),
       replyText: buildReplyText(replyPayload),
       renderBlob: () => renderPropBoardPng(payload),
-      title: "Share Official Prop Board to X",
+      title: payload.boardKind === "td" ? "Share TD Projections Board to X" : (String(payload.sport || "").toLowerCase() === "nba" || payload.boardKind === "leans") ? "Share Leo's Leans Board to X" : "Share Official Prop Board to X",
       subtitle: "Full live board PNG + timeline-ready post text (switch style in 1 tap)."
     });
   }

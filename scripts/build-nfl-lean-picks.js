@@ -154,7 +154,7 @@ async function build(date) {
   if (Array.isArray(injList)) for (const r of injList) if (r && r.player) injBy.set(`${r.team}|${norm(r.player)}`, r);
   const isOut = (team, player) => {
     const r = injBy.get(`${team}|${norm(player)}`);
-    return !!r && /^(out|ir|injured reserve|inactive|suspended|pup)/i.test(String(r.status || r.game_status || ""));
+    return !!r && /^(out|doubtful|ir|injured reserve|inactive|suspended|pup)/i.test(String(r.status || r.game_status || ""));
   };
 
   // Group the day's reads by game.
@@ -171,11 +171,17 @@ async function build(date) {
   const calls = [];
   const summary = [];
   for (const [gid, g] of games) {
+    const kicked = Number.isFinite(g.kick) && NOW >= g.kick;
     const locked = Number.isFinite(g.kick) && NOW >= g.kick - LOCK_BEFORE_MS;
     const prev = (old.calls || []).filter(c => c.game_id === gid);
     if (locked && prev.length) {
-      calls.push(...prev.map(c => c.locked_at ? c : { ...c, locked_at: new Date(g.kick - LOCK_BEFORE_MS).toISOString() }));
-      summary.push(`${g.matchup} ${prev.length} [locked]`);
+      // Before kickoff, drop any locked lean whose player was just ruled Out/Doubtful/Inactive (T-90m inactives).
+      const safePrev = kicked ? prev : prev.filter(c => {
+        const lp = liveByKey.get(`${c.game_id}|${c.market}|${norm(c.player)}`) || {};
+        return !lp.sidelined && !isOut(c.team, c.player);
+      });
+      calls.push(...safePrev.map(c => c.locked_at ? c : { ...c, locked_at: new Date(g.kick - LOCK_BEFORE_MS).toISOString() }));
+      summary.push(`${g.matchup} ${safePrev.length} [locked]`);
       continue;
     }
     if (locked && !prev.length && NOW >= g.kick) { summary.push(`${g.matchup} 0 [kicked off, none built]`); continue; }

@@ -183,13 +183,17 @@ jobs:
         run: node scripts/capture-nba-prop-lines.js || true
 
       # Leo's player projections for the same games, next to the line just saved (DEC-20261126-03 step 2,
-      # Lynold, 2026-11-28). Public research workbench feed built right after; the line is never an input.
+      # Lynold, 2026-11-28). Build props feed BEFORE build-nba-prop-picks.js so prop picks always read fresh
+      # projections, live lines, statuses, and teammate absence flags — then refresh feed with locked calls.
       - name: Prop projections and research feed
         continue-on-error: true
         run: |
-          node scripts/project-nba-props.js || true
-          node scripts/build-nba-prop-picks.js || true
-          node scripts/build-nba-props-feed.js || true
+          PROP_DATE="${{ steps.d.outputs.date }}"
+          node scripts/capture-nba-prop-lines.js "$PROP_DATE" || true
+          node scripts/project-nba-props.js "$PROP_DATE" || true
+          node scripts/build-nba-props-feed.js "$PROP_DATE" || true
+          node scripts/build-nba-prop-picks.js "$PROP_DATE" || true
+          node scripts/build-nba-props-feed.js "$PROP_DATE" || true
 
       # Early-night / morning props tweets (Lynold, 2026-11-29): sends the Points Cheat Sheet
       # and any locked Official Prop Calls right after midnight ET (~9:35pm PT) so Lynold can

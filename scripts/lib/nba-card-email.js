@@ -27,8 +27,8 @@ const COLOR = { ATL: "c8102e", BOS: "008348", BKN: "000000", CHA: "008ca8", CHI:
   MIN: "266092", NO: "0a2240", NY: "1d428a", OKC: "007ac1", ORL: "0150b5", PHI: "1d428a", PHX: "29127a", POR: "e03a3e", SAC: "5a2d81",
   SA: "000000", TOR: "d91244", UTAH: "4e008e", WSH: "e31837" };
 const col = t => "#" + (COLOR[t] || "1A2535");
-const pct = p => p == null ? "&mdash;" : Math.round(p * 100) + "%";
-const sgn = v => v == null ? "&mdash;" : v === 0 ? "PK" : (v > 0 ? "+" : "") + v;
+const pct = p => p == null ? "n/a" : Math.round(p * 100) + "%";
+const sgn = v => v == null ? "n/a" : v === 0 ? "Even" : (v > 0 ? "+" : "") + v;
 const tip = iso => new Date(iso).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" }) + " ET";
 const logo = t => `https://a.espncdn.com/i/teamlogos/nba/500/${String(t).toLowerCase()}.png`;
 const URLS = require("./nba-urls");   // same address as the game page (SEO-09)
@@ -70,8 +70,8 @@ function card(g, date, why) {
     </tr>`)}
     ${tbl(`${teamRow(g, "away")}${teamRow(g, "home")}`, "margin-top:6px")}
     ${tbl(`<tr><td width="${pa}%" style="height:8px;line-height:8px;font-size:0;background:${T.gold};border-radius:999px 0 0 999px">&nbsp;</td><td width="${100 - pa}%" style="height:8px;line-height:8px;font-size:0;background:${T.navy};border-radius:0 999px 999px 0">&nbsp;</td></tr>`, "margin:10px 0 12px")}
-    ${tbl(`<tr>${box("Leo spread", LS == null ? "&mdash;" : esc(NW.favLine(g, LS)), "Leo projected margin", true)}${box("The Line", mk.home_spread == null ? "&mdash;" : esc(NW.favLine(g, mk.home_spread)), mk.p_home != null ? `market ${esc(g.home)} ${pct(mk.p_home)}` : "&nbsp;")}${box(PKS.callBox(g).upset ? "Upset Options" : "Call", esc(PKS.callBox(g).value), esc(PKS.callBox(g).sub))}</tr>`)}
-    ${PT ? `<div style="font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text};${PT.ok ? `background:${T.leanBg};font-weight:700;` : PT.upset ? `background:#FBF5E4;border:1px solid #C9A84C;font-weight:600;` : `color:${T.dim};`}border-radius:10px;padding:${PT.ok || PT.upset ? "9px 12px" : "0"};margin-top:12px">${esc(PT.line)}</div>` : ""}
+    ${tbl(`<tr>${box("Leo spread", LS == null ? "n/a" : esc(NW.favLine(g, LS)), "Leo projected margin", true)}${box("The Line", mk.home_spread == null ? "n/a" : esc(NW.favLine(g, mk.home_spread)), mk.p_home != null ? `market ${esc(g.home)} ${pct(mk.p_home)}` : "&nbsp;")}${box("Call", esc(PKS.callBox(g).value), esc(PKS.callBox(g).sub))}</tr>`)}
+    ${PT ? `<div style="font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text};${PT.ok ? `background:${T.leanBg};font-weight:700;` : `color:${T.dim};`}border-radius:10px;padding:${PT.ok ? "9px 12px" : "0"};margin-top:12px">${esc(PT.line)}</div>` : ""}
     ${SW.line(g) ? `<div style="font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text};border-left:3px solid ${T.gold};padding:2px 0 2px 10px;margin-top:10px">${esc(SW.line(g))}</div>` : ""}
     ${L.lean ? leanLine : ""}
     <div style="font-family:${SANS};font-size:14px;font-weight:800;margin-top:11px"><a href="${pageUrl(g, date)}" style="color:${T.navy};text-decoration:none">Full preview: why Leo has this number &rarr;</a></div>
@@ -105,7 +105,7 @@ function memberTodayLine(games, picks, memberMeta = {}) {
   const totalCalls = pCount + propCount;
   const callBits = [
     pCount ? `${pCount} moneyline pick${pCount === 1 ? "" : "s"}` : "",
-    propCount ? `${propCount} official player prop call${propCount === 1 ? "" : "s"}` : ""
+    propCount ? `${propCount} player lean${propCount === 1 ? "" : "s"}` : ""
   ].filter(Boolean).join(" and ");
   const refPart = refCount ? ` and ${refCount} referee crew splits` : "";
   return `Members also get the full breakdown behind every call, active injury weights${refPart} on ${gCount === 1 ? "the game" : `all ${gCount} games`}, plus tomorrow morning's miss review.`;
@@ -124,19 +124,17 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const picks = games.filter(isPick), pickList = picks.map(g => PKS.pickText(g).badge.replace(/^Pick /, "") );
   const first = games.map(g => g.tip_utc).sort()[0];
   const meta = memberMeta || { propCount: 0, refCount: 0, sample: null };
-  const propCount = meta.propCount || 0;
-  const subject = picks.length
-    ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} pick${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})${propCount ? ` + ${propCount} prop calls` : ""}`
-    : propCount
-      ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"} (${propCount} lean${propCount === 1 ? "" : "s"})`
-      : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, full slate read`;
-  const WATCH = memberLine ? watchNote(games) : "";
-  // Every official call in one gold block at the top (Lynold, 2026-12-17: the email is "to provide the reader with
-  // some betting insight based on what leo projects"; official calls must not blend into the background).
   const MKT = { pts: "points", reb: "rebounds", ast: "assists", pra: "points, rebounds and assists", "3pm": "threes" };
   const am = v => v == null ? "" : (v > 0 ? "+" : "") + v;
   const propCalls = (() => { try { return JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "data/nba/prop-picks", `${date}.json`), "utf8")).calls || []; } catch (e) { return []; } })()
     .filter(c => !c.result || c.result === "pending");
+  const propCount = propCalls.length || meta.propCount || 0;
+  const subject = picks.length
+    ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} pick${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})${propCount ? ` + ${propCount} leans` : ""}`
+    : propCount
+      ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"} (${propCount} lean${propCount === 1 ? "" : "s"})`
+      : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, full slate read`;
+  const WATCH = memberLine ? watchNote(games) : "";
   // Free email shows game picks + up to 2 featured prop leans (Lynold, 2026-12-23);
   // paid members get the full Best Leans Priority Card, Max Playable Price, and full game-by-game reasoning.
   const featuredFreeProps = propCalls
@@ -166,7 +164,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const tilesArr = [
     { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
     propCount && !picks.length
-      ? { label: "Official prop calls", value: propCount, sub: "points, rebounds, assists" }
+      ? { label: "Player leans", value: propCount, sub: "points, rebounds, assists" }
       : { label: "Leo Picks", value: picks.length, sub: "moneyline, graded" }
   ];
   if (picks.length || (record && record.n && +record.units >= 0)) {
@@ -184,8 +182,10 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
         `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta))}<br>` +
         `<a href="${SITE}/membership/#join" style="display:inline-block;margin-top:8px;background:${T.navy};color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">${MEMBER_CTA} &rarr;</a></div>`)
     : "";
+  // Only include the featured free leans inside free email game cards so paid-only leans are not leaked below the paywall note.
+  const cardPropSource = memberLine ? featuredFreeProps : propCalls;
   const renderedCards = GC.sortCards(games.map(g => {
-    const gProps = propCalls
+    const gProps = cardPropSource
       .filter(c => String(c.game_id) === String(g.game_id) || [g.home, g.away].includes(c.team))
       .map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${MKT[c.market] || c.market} (${am(c.price)})`);
     return GC.fromNbaGame({ ...g, url: g.url || URLS.gamePath({ ...g, date: g.date || date }) }, doc, { extraCalls: gProps });

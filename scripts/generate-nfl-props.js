@@ -144,7 +144,26 @@ function oppAdjustment(defRecent, defSeason, leagueAvg, nGames) {
   const wk26Pre = wk26.filter(r => n(r.week) < slateWeek && (!r.season_type || r.season_type === "REG"));
   const sidelinedIds = new Set(injuries
     .filter(r => n(r.week) === slateWeek && (!r.game_type || r.game_type === "REG") && PROPS.SIDELINED.test(r.report_status || ""))
-    .map(r => r.gsis_id));
+    .map(r => r.gsis_id).filter(Boolean));
+  try {
+    const ovPath = path.join(ROOT, "data/nfl/injury-overrides.json");
+    if (fs.existsSync(ovPath)) {
+      const ovDoc = JSON.parse(fs.readFileSync(ovPath, "utf8"));
+      const normP = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      for (const ov of (ovDoc.overrides || [])) {
+        if (!ov || !ov.team || !ov.player) continue;
+        if (ov.until && targetDate > ov.until) continue;
+        if (ov.week && Number(ov.week) !== slateWeek) continue;
+        const rosHit = roster.find(r => r.team === ov.team && normP(r.full_name) === normP(ov.player));
+        const gid = ov.gsis_id || (rosHit && rosHit.gsis_id) || "";
+        if (PROPS.SIDELINED.test(ov.status || "")) {
+          if (gid) sidelinedIds.add(gid);
+        } else if (/active|healthy|available|cleared/i.test(ov.status || "")) {
+          if (gid) sidelinedIds.delete(gid);
+        }
+      }
+    }
+  } catch (e) { console.log(`  props injury overrides skipped (${e.message})`); }
   console.log(`  injury report week ${slateWeek}: ${sidelinedIds.size} players Out or Doubtful`);
 
   // ---- red-zone & inside-10 usage from nflverse play-by-play (leo-nfltd-v3) -

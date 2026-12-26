@@ -80,9 +80,15 @@ function apply(dir, picks, opts = {}) {
       if (!why) {
         const outMoved = outKey(p.away_out_beyond_qb) !== g.away_out || outKey(p.home_out_beyond_qb) !== g.home_out;
         const m = num(p.exp_margin);
-        const still = m == null ? true : (g.side === p.home ? m > g.line : m < g.line);
+        const origM = num(g.margin);
+        const agreeRule = CALLS.SPREAD_AGREE_FROM && p.date >= CALLS.SPREAD_AGREE_FROM;
+        // Under agreement rule, Tuesday's margin starts within 0.1-0.9 pts of g.line: only drop on non-QB injury
+        // changes if Leo moved materially against the locked side (>= 1.5 pts from Tuesday OR >= 1.0 pt past line).
+        const movedAgainst = m != null && (g.side === p.home
+          ? (agreeRule ? (m <= g.line - 1.0 || (origM != null && origM - m >= 1.5)) : !(m > g.line))
+          : (agreeRule ? (m >= g.line + 1.0 || (origM != null && m - origM >= 1.5)) : !(m < g.line)));
         const winnerFlipped = m != null && (g.side === p.home ? m < 0 : m > 0) && (p.pick && p.pick !== g.side);
-        if (outMoved && !still) why = "injury report change moved Leo to the other side of Tuesday's line";
+        if (outMoved && movedAgainst) why = "injury report change moved Leo materially against Tuesday's line";
         else if (outMoved && winnerFlipped) why = "injury report change flipped Leo's projected winner against Tuesday's locked side";
       }
       if (!why && CALLS.refAlignment && CALLS.refAlignment(p, g.side) === "headwind") {

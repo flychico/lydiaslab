@@ -138,10 +138,10 @@ function buildFromBrief(dateStr, brief, isPreview) {
   const passes = games.filter(g => g.status === "pass");
 
   const subjectBase = official.length
-    ? `Leo Daily Member Brief — ${nice} (${official.length} official pick${official.length > 1 ? "s" : ""})`
-    : `Leo Daily Member Brief — ${nice} (no official picks)`;
+    ? `Leo Daily Member Brief, ${nice} (${official.length} official pick${official.length > 1 ? "s" : ""})`
+    : `Leo Daily Member Brief, ${nice} (no official picks)`;
 
-  const subject = isPreview ? `[Preview — owner copy] ${subjectBase}` : subjectBase;
+  const subject = isPreview ? `[Preview: owner copy] ${subjectBase}` : subjectBase;
 
   const previewBanner = isPreview
     ? `<div style="background:#fff3cd;color:#664d03;font-size:12px;padding:8px 12px;border-radius:6px;margin-bottom:14px">
@@ -211,7 +211,7 @@ function buildFromBrief(dateStr, brief, isPreview) {
     ? `\n\nWatchlist: ${watchlist.map(g => `${g.game} (${g.pick_team || "—"}, Lab ${g.lab_score ?? "—"})`).join(" · ")}`
     : "";
 
-  const text = `${isPreview ? "PREVIEW SEND — owner copy.\n\n" : ""}Leo Daily Member Brief — ${nice}
+  const text = `${isPreview ? "PREVIEW SEND — owner copy.\n\n" : ""}Leo Daily Member Brief, ${nice}
 
 ${brief.summary || ""}
 
@@ -237,7 +237,7 @@ function buildFromLegacyPicks(dateStr, picksFile, isPreview) {
     ? `Leo Picks — ${nice} (${active.length} official pick${active.length > 1 ? "s" : ""})`
     : `Leo Picks — ${nice} (no official picks)`;
 
-  const subject = isPreview ? `[Preview — owner copy] ${subjectBase}` : subjectBase;
+  const subject = isPreview ? `[Preview: owner copy] ${subjectBase}` : subjectBase;
 
   const rowsHtml = active.map(p => {
     const ml = p.moneyline || {};

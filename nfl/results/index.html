@@ -12,16 +12,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo NFL Results: Every Call Graded, Week by Week | Leo</title>
-<meta name="description" content="Every Leo NFL moneyline, spread, Official Anytime TD, and WR Receiving Yards call graded week by week from reads frozen before kickoff. Wins and losses stay on the record.">
+<meta name="description" content="Every Leo NFL moneyline, spread, and WR Receiving Yards call graded week by week from reads frozen before kickoff. Wins and losses stay on the record.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="Leo NFL Results: Every Call Graded, Week by Week | Leo">
-<meta property="og:description" content="Every Leo NFL moneyline, spread, Official Anytime TD, and WR Receiving Yards call graded week by week from reads frozen before kickoff.">
+<meta property="og:description" content="Every Leo NFL moneyline, spread, and WR Receiving Yards call graded week by week from reads frozen before kickoff.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/results/">
 <meta property="og:image" content="https://ndhorizon.com/img/share/nfl-results-2026-12-24.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Leo NFL Results: Every Call Graded, Week by Week | Leo">
-<meta name="twitter:description" content="Every Leo NFL moneyline, spread, Official Anytime TD, and WR Receiving Yards call graded week by week from reads frozen before kickoff.">
+<meta name="twitter:description" content="Every Leo NFL moneyline, spread, and WR Receiving Yards call graded week by week from reads frozen before kickoff.">
 <link rel="canonical" href="https://ndhorizon.com/nfl/results/">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
@@ -42,7 +42,7 @@
   <header class="res-hero">
     <p class="eyebrow">Public Track Record · Frozen Before Kickoff</p>
     <h1>Leo’s NFL Results</h1>
-    <p class="subtitle">Every moneyline, spread, touchdown, and receiver prop call graded transparently against final scores. Reads lock before kickoff, and every miss stays on the record.</p>
+    <p class="subtitle">Every moneyline, spread, and WR receiving yards call graded transparently against final scores. Reads lock before kickoff, and every miss stays on the record.</p>
     <div class="res-meta-row">
       <a class="res-cta-link" href="/nfl/week/">This week’s calls</a>
       <a class="res-cta-link" href="/nfl/teams/">Team Edge Explorer</a>
@@ -87,9 +87,9 @@
       <ul class="small" style="margin:6px 0 2px;padding-left:18px;line-height:1.65;color:var(--text-dim)">
         <li>Every read is frozen before kickoff and never edited after. Only the frozen read is graded.</li>
         <li><b>Moneyline (since Nov 2):</b> A team Leo gives more than 60%, priced better than -230, 1 unit at the frozen price.</li>
-        <li><b>Spread (since Nov 2):</b> 1+ point off the line when Leo’s margin and win-chance models agree (and no referee crew headwind), 1 unit at -110.</li>
+        <li><b>Spread (since Nov 2):</b> 1+ point off the line when Leo’s margin and win-chance models agree (and referee crew does not oppose the side), 1 unit at -110.</li>
         <!--leo-td-how--><!--/leo-td-how-->
-        <li><b>Official WR Receiving Yards Calls (since Dec 6):</b> WR1/WR2 with a 10–30 yd gap vs. book line priced -135 to +150, up to 5/day, 1 unit each. Kept apart from moneyline, spread &amp; TDs.</li>
+        <li><b>Official WR Receiving Yards Calls (since Dec 6):</b> WR1/WR2 with a 10–30 yd gap vs. book line priced -135 to +150, up to 5/day, 1 unit each. Kept apart from moneyline and spread calls.</li>
         <li><b>Totals &amp; general player props</b> are shown for information only from November 19. Losses always stay on the record; ruled-out players are voided, never deleted.</li>
       </ul>
     </div>
@@ -161,8 +161,10 @@ wireNflFilters();
   const R=V.records(tracker,review);
   document.getElementById("records").innerHTML=R.now;
   if(V.ensemble) document.getElementById("ensemble").innerHTML=V.ensemble(ens);
-  document.getElementById("older").innerHTML=R.older;
-  document.getElementById("extra").innerHTML=R.extra;
+  const olderEl=document.getElementById("older");
+  if(olderEl) olderEl.innerHTML=R.older;
+  const extraEl=document.getElementById("extra");
+  if(extraEl) extraEl.innerHTML=R.extra;
   document.getElementById("learning").innerHTML=V.learning(review,tests);
   document.getElementById("weekList").innerHTML=V.weekList(review,season,null);
   const bodyEl=document.getElementById("body");

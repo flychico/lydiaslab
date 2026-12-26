@@ -76,7 +76,7 @@
 
 <footer id="footer"></footer><script src="/js/app.js"></script><script src="/js/card-share.js"></script>
 <script>
-renderNav("/articles/"); renderFooter();
+renderNav("/scoreboard/"); renderFooter();
 
 const TEAM_SHORT = {
   "Arizona Diamondbacks":"Diamondbacks","Athletics":"Athletics","Atlanta Braves":"Braves",
@@ -126,7 +126,7 @@ setInterval(() => {
 }, 120000);
 
 function localISODate(date) {
-  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(date);
 }
 
 function parseLocalDate(value) {
@@ -178,6 +178,8 @@ async function initGameDays() {
 }
 // Today if there are games today, else the next game day, else the most recent one.
 function defaultGameDay() {
+  const q = new URLSearchParams(location.search).get("d");
+  if (q && GAME_DAYS.some(d => d.date === q)) return q;
   const t = localISODate(new Date());
   if (GAME_DAYS.some(d => d.date === t)) return t;
   const next = GAME_DAYS.find(d => d.date > t);
@@ -562,17 +564,6 @@ function renderGameCard(item) {
           ${ratingBox}
         </div>
       </div>
-
-      ${(() => {
-        if (!model) return "";
-        const favAway = model.away > model.home;
-        const favP = favAway ? model.away : model.home;
-        const favMl = favAway ? awayPrice : homePrice;
-        if (!(favP > 0.5) || !Number.isFinite(favMl) || favMl < 100) return "";
-        const favNm = escapeHtml(modelFavoriteName || (favAway ? away.team.name : home.team.name));
-        const mlTxt = "+" + Math.round(favMl);
-        return `<div onclick="event.stopPropagation()" style="margin-top:8px;padding:8px 11px;border-radius:10px;background:#FBF5E4;border:1.5px solid #C9A84C;color:#1A2535;font-size:.8rem;line-height:1.45"><span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:#1A2535;color:#C9A84C;margin-right:6px">UPSET PLAY OPTIONS</span><b>${favNm} +1.5 Run Line</b> for the cushion, <b>${favNm} ML ${mlTxt}</b> for the outright upset, or split both <span style="color:#4A3E24">(Leo ${Math.round(favP * 100)}% to win)</span></div>`;
-      })()}
 
       <div class="pitcher-line">⚾ <span>${pitcherOfficialLink(pitcherAway, pitcherAwayId)}${awayBullpenGame ? " " + bullpenBadge("Bullpen") : ""} vs ${pitcherOfficialLink(pitcherHome, pitcherHomeId)}${homeBullpenGame ? " " + bullpenBadge("Bullpen") : ""}</span></div>
       ${(() => {

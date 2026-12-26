@@ -550,11 +550,11 @@ function build(date) {
 
   if (!has("reads")) for (const p of extraPosts(date)) if (!has(p.id)) { set(p); changed = true; }
   if (!has("qbfacts") && has("reads")) { const q = qbFactsPost(date); if (q) { set(q); changed = true; } }
-  if (date >= TD_PUBLIC_FROM) {   // Leo's touchdown picks (N6): follow the reads until the first kickoff, then frozen
+  if (date >= TD_PUBLIC_FROM && date < "2026-12-20") {   // Official TD calls retired 2026-12-20 (Lynold)
     const old = has("td"), t = tdPicksPost(date, old);
     if (t && t !== old && JSON.stringify(t.lines) !== JSON.stringify(old && old.lines)) { set(t); changed = true; }
     if (!has("tdres")) { const r = tdResultsPost(date); if (r) { set(r); changed = true; } }
-  } else if (!has("td") && has("reads")) { const t = tdPost(date); if (t) { set(t); changed = true; } }
+  } else if (!has("td") && has("reads") && date < "2026-12-20") { const t = tdPost(date); if (t) { set(t); changed = true; } }
   // Strongest moneyline call as its own nuke post when there are 2+ calls (label only, graded at 1 unit).
   const pkNow = has("picks");
   // No nuke when every call is on one team: the cheat sheet already says it (Nov 26, Lions ML and Lions +2.5).

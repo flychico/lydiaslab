@@ -48,8 +48,16 @@ function normCdf(z) {
   const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
   return z > 0 ? 1 - p : p;
 }
-const open = p => p && p.weight > 0 && p.weight < 1;
-const pickOf = (g, pHome) => PK.pick({ p_home: pHome, home_ml: (g.market || {}).home_ml, away_ml: (g.market || {}).away_ml, home: g.home, away: g.away, date: g.date });
+const open = p => p && p.weight > 0.15 && p.weight < 1 && String(p.official_status || p.status || "").toLowerCase() !== "probable";
+const pickOf = (g, pHome) => {
+  const mk = g.market || {}, om = mk.open_market || {}, L = g.leo || {};
+  const ensP = L.models && L.models.ensemble ? L.models.ensemble.p_home : null;
+  return PK.pick({
+    p_home: pHome, home_ml: mk.home_ml, away_ml: mk.away_ml, home: g.home, away: g.away, date: g.date,
+    home_spread: mk.home_spread, open_home_spread: om.home_spread, open_home_ml: om.home_ml, open_away_ml: om.away_ml,
+    ens_p_home: ensP
+  });
+};
 const key = pk => pk && pk.ok ? pk.side : "none";
 const pct = p => (Math.round(p * 100) === 60 && p < 0.6 ? (p * 100).toFixed(1) : Math.round(p * 100)) + "%";   // 59.7%, never a "60%" that is no pick
 const sideName = (g, side) => URLS.nick(g[side], g[side + "_name"]);

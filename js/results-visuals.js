@@ -269,14 +269,19 @@
       beSum += b.breakeven;
     }
     const n = w + l;
+    const avgBe = n ? beSum / n : 52.4;
+    const pBe = Math.min(0.99, Math.max(0.01, avgBe / 100));
+    const avgPrice = n
+      ? (pBe >= 0.5 ? -Math.round((pBe / (1 - pBe)) * 100) : Math.round(((1 - pBe) / pBe) * 100))
+      : -110;
     return {
       n, w, l,
       winPct: n ? (w / n) * 100 : 0,
       units: u,
       units110: u110,
       roi: n ? (u / n) * 100 : 0,
-      avgPrice: n ? Math.round(pSum / n) : -110,
-      avgBe: n ? beSum / n : 52.4
+      avgPrice,
+      avgBe
     };
   }
 
@@ -660,7 +665,7 @@
       const hasBest = bets.some(b => b.isBest) && bets.some(b => !b.isBest);
       if (hasBest) {
         series.unshift({
-          label: SPORT === "nfl" ? "WR Rec + Spread" : SPORT === "mlb" ? "Strikeout Unders + ML" : "Best Leans (REB U / AST U / PRA O)",
+          label: SPORT === "nfl" ? "WR Rec + Spread" : SPORT === "mlb" ? "Strikeout Unders + ML" : "Best Leans (Edge >= 0.45)",
           color: "#147A52",
           tipColor: "#34D399",
           width: 2.8,
@@ -678,7 +683,7 @@
           if (!m.has(b.lane)) m.set(b.lane, []);
           m.get(b.lane).push(b);
         }
-        rows = [...m.entries()].map(([k, list]) => ({ key: k, label: k, list, isBest: list.some(b => b.isBest), ...summarize(list) }))
+        rows = [...m.entries()].map(([k, list]) => ({ key: k, label: k, list, isBest: false, ...summarize(list) }))
           .sort((a, b) => b.units - a.units);
       } else {
         const m = new Map();
@@ -738,7 +743,7 @@
       for (const b of bets) {
         const bk = priceBucket(b.price);
         usedBuckets.add(bk);
-        if (!lanesMap.has(b.lane)) lanesMap.set(b.lane, { list: [], byBucket: new Map(), isBest: b.isBest });
+        if (!lanesMap.has(b.lane)) lanesMap.set(b.lane, { list: [], byBucket: new Map() });
         const entry = lanesMap.get(b.lane);
         entry.list.push(b);
         if (!entry.byBucket.has(bk)) entry.byBucket.set(bk, []);
@@ -765,7 +770,7 @@
         const tSel = state.hmSelected && state.hmSelected.key === tk ? " selected" : "";
         return `
           <tr>
-            <td class="rv-hm-row">${esc(row.lane)}${row.isBest && SPORT === "nba" ? `<span class="rv-hm-best">BEST</span>` : ""}</td>
+            <td class="rv-hm-row">${esc(row.lane)}</td>
             ${tds}
             <td class="rv-cell${tSel}" data-ck="${esc(tk)}" style="${cellColor(row.sum.units, row.sum.n)}font-weight:800"><span class="rv-cell-u">${fmtU(row.sum.units)}</span><span class="rv-cell-wl">${row.sum.w}-${row.sum.l} (${row.sum.winPct.toFixed(0)}%)</span></td>
           </tr>

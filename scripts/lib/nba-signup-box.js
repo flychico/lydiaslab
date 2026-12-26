@@ -14,8 +14,8 @@ const COPY = {
     "Pre-game win chances, top Leo Picks &amp; Leans, and referee alerts in your inbox before start, then graded right here with misses kept."],
   night: ["Get Leo&rsquo;s Free Card Before Every Slate",
     "Pre-game win probabilities, top Leo Picks &amp; Leans, and referee crew alerts in one morning email before kickoff or tip. Graded every morning, misses kept."],
-  td: ["Get Game-Day Anytime TD Calls Free Before Kickoff",
-    "Final Sunday morning TD probabilities, Official TD &amp; WR Yards calls, and updated injury adjustments in one free email before kickoff."],
+  td: ["Get Game-Day Anytime TD Projections Free Before Kickoff",
+    "Final Sunday morning TD probabilities, WR Receiving Yards calls, and updated injury adjustments in one free email before kickoff."],
   thanksgiving: ["Free on Thanksgiving: the full member brief",
     "Join the free list and on Thursday you get the brief Leo members receive: every call on the Thanksgiving games, the reasoning and the inputs behind it. After that, the free card before every slate.",
     "You are on the list. Thursday&rsquo;s brief arrives before the first kickoff."]

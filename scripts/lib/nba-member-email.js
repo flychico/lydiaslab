@@ -117,7 +117,11 @@ function reasons(g) {
 function playersLine(g, s) {
   const list = ((g.leo.missing || {})[s]) || [];
   if (!list.length) return `${N(g[s])}: nobody Leo counts is out.`;
-  return `${N(g[s])}: ` + list.map(p => `${p.name} (${p.weight >= 1 ? "out" : "day to day, 40% counted"}, ${p.mpg} min a game, worth ${p.value * p.weight < 0.05 ? "under 0.1" : f1(p.value * p.weight)})`).join("; ") + ".";
+  return `${N(g[s])}: ` + list.map(p => {
+    const wt = Math.round((Number(p.weight) || 0) * 100);
+    const stLbl = p.weight >= 1 ? "out" : `${String(p.official_status || p.status || "day to day").replace("day-to-day", "day to day")}, ${wt}% counted`;
+    return `${p.name} (${stLbl}, ${p.mpg} min a game, worth ${p.value * p.weight < 0.05 ? "under 0.1" : f1(p.value * p.weight)})`;
+  }).join("; ") + ".";
 }
 
 function inputs(g, readAt, refLine) {
@@ -143,10 +147,12 @@ function callText(g) {
   let why = `Neither team reaches ${barPct}% with Leo.`;
   if (pk && pk.held) why = `Leo has the ${t} at ${pct(pk.p)}, but it rests on ${pk.why.replace(/^(waiting on|too close to call: rested on) /, "")}. Too close to call, so no Leo Pick on this game.`;
   else if (pk && pk.monday) why = `Leo has the ${t} at ${pct(pk.p)}. Leo makes no picks on Mondays.`;
+  else if (pk && pk.why && !/price|under|below/i.test(pk.why)) why = `Leo has the ${t} at ${pct(pk.p)} (${pk.why}). No Leo Pick on this game.`;
   else if (pk && (pk.under || pk.p < minP)) why = `Leo has the ${t} at ${(pk.p * 100).toFixed(1)}%, under the ${barPct}% bar.`;
   else if (cb && cb.value === "Early read") why = "Early read: moneyline Leo Picks are set after the 5pm ET injury report.";
   else if (pk && pk.price == null) why = "There is no moneyline yet.";
-  else if (pk) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past ${lim}.`;
+  else if (pk && pk.price <= lim) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past ${lim}.`;
+  else if (pk) why = `Leo has the ${t} at ${pct(pk.p)} (${pk.why || "did not clear pick filter"}).`;
   return { on: false, head: "No ML call", why, sub: cb.sub };
 }
 
@@ -452,8 +458,11 @@ function brief(doc, { record } = {}) {
     "",
     totalOfficial ? "TONIGHT'S OFFICIAL CALLS" : nLeans ? `TOP ${topLeans.length} MATCHUP LEANS TONIGHT (RANKED BY STRENGTH)` : "TONIGHT'S OFFICIAL CALLS",
     ...picks.map(g => `- ML Pick: ${N(g.leo.pick.team)} ${money(g.leo.pick.price)} (${N(g.away)} at ${N(g.home)}, Leo ${pct(g.leo.pick.p)})`),
-    ...headlineProps.map(c => `- ${c.source === "lean" ? "Lean" : "Prop"}: ${fmtNbaProp(c)}`),
-    ...extras.fadeCalls.map(c => `- Heavy-Juice Fade (separate): ${fmtNbaProp(c)}`),
+    ...headlineProps.filter(c => c.source !== "lean").map(c => `- Prop: ${fmtNbaProp(c)}`),
+    ...(headlineProps.some(c => c.source === "lean")
+      ? [...(totalOfficial ? ["", `BEST PLAYER LEANS TONIGHT (TOP ${headlineProps.filter(c => c.source === "lean").length})`] : []),
+         ...headlineProps.filter(c => c.source === "lean").map(c => `- Lean: ${fmtNbaProp(c)}`)]
+      : []),
     ...(!nEdge && nLeans > topLeans.length ? [`(Showing top ${topLeans.length} of ${nLeans} leans; full game-by-game list below.)`] : []),
     "",
     ...trendBlock.text,
@@ -566,7 +575,7 @@ function freePreviewSample(doc) {
   const spreadTxt = `Leo: ${N(L.p_home >= 0.5 ? pickGame.home : pickGame.away)} ${pct1(Math.max(L.p_home, L.p_away))} (${LS == null ? "n/a" : fav(pickGame, LS)}), Line: ${mk.home_spread == null ? "none" : fav(pickGame, mk.home_spread)}`;
   const gProps = extras.propCalls.filter(c => String(c.game_id) === String(pickGame.game_id));
   const lockedNote = gProps.length
-    ? `${gProps.length} official player prop call${gProps.length === 1 ? "" : "s"} in this game, listed above`
+    ? `${gProps.length} player lean${gProps.length === 1 ? "" : "s"} in this game (full card in Member Brief & Hub)`
     : "";
   const html = `<div style="padding:2px 0">` +
     `<div style="font-family:${SANS};font-size:15px;font-weight:800;color:${T.text}"><a href="${href}" style="color:${T.navy};text-decoration:none">${esc(N(pickGame.away))} at ${esc(N(pickGame.home))}</a> <span style="font-weight:600;color:${T.dim};font-size:12px">&middot; ${esc(tip(pickGame.tip_utc))}</span></div>` +

@@ -65,7 +65,7 @@ function dtdWeight({ b2b = false, minYest = 0 } = {}) {
 function statusWeight(status, { b2b = false, minYest = 0, statusMap = STATUS_WEIGHT } = {}) {
   const s = String(status || "").toLowerCase().trim();
   if (!s || s === "available" || s === "active" || s === "healthy") return 0;
-  if (s === "day-to-day") return dtdWeight({ b2b, minYest });
+  if (s === "day-to-day" || s === "questionable") return dtdWeight({ b2b, minYest });
   const map = statusMap || STATUS_WEIGHT;
   if (map[s] != null) return map[s];
   return s.includes("out") ? 1 : DTD_WEIGHT_REST;

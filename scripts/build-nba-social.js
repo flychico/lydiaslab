@@ -149,7 +149,7 @@ function picksPost() {
     const w = items.map(i => i.why || "");
     note = PK.noPickDay && PK.noPickDay(DATE) ? "Leo makes no picks on Mondays"
       : w.every(x => /^priced /.test(x)) ? "Leo likes them, but the price is too high"
-      : w.every(x => x && !/^priced /.test(x) && !/Mondays/.test(x)) ? "None of them reached Leo's 60% bar"
+      : w.every(x => x && !/^priced /.test(x) && !/Mondays/.test(x)) ? "None of them reached Leo's 65% bar"
       : "Too close or too pricey to call";
   }
   return { id: "picks", kind: "picks", created_at: NOW.toISOString(), header, lines, record: "", facts, hashtags: tags, nopick: kind === "reads", note,

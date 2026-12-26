@@ -19,7 +19,7 @@
     card.dataset.sbUpgraded = "1";
 
     const body = card.querySelector(".card-body") || card;
-    const hasBadge = !!card.querySelector(".lean-badge, .prop-badge, .lotto-badge, .sb-props, .sb-td-calls");
+    const hasBadge = !!card.querySelector(".lean-badge, .prop-badge, .sb-props, .sb-td-calls");
     if (hasBadge) card.classList.add("sb-has-edge");
 
     // 1. Add visual Leo-vs-Line Edge Ruler if market-grid has Leo spread + The Line
@@ -81,22 +81,31 @@
     }
   }
 
+  function applyEdgeFilter() {
+    const btn = document.querySelector("[data-sb-edge-only]");
+    const on = !!(btn && btn.classList.contains("active"));
+    const grid = document.getElementById("games");
+    if (!grid) return;
+    grid.querySelectorAll(".score-card").forEach(card => {
+      if (!on) card.style.display = "";
+      else card.style.display = card.classList.contains("sb-has-edge") ? "" : "none";
+    });
+  }
+
   function enhanceAll() {
     const grid = document.getElementById("games");
     if (!grid) return;
     grid.querySelectorAll(".score-card").forEach(enhanceCard);
+    applyEdgeFilter();
   }
 
   function hoistGamesAboveFold() {
     const main = document.querySelector("main.scoreboard-shell");
     const games = document.getElementById("games");
     const signup = document.getElementById("signup");
-    const bestLeans = document.getElementById("sb-best-leans");
     if (!main || !games || !signup) return;
-    // Move games grid (and Best Leans strip if present) right before #signup so live games appear above the fold
     if (signup.compareDocumentPosition(games) & Node.DOCUMENT_POSITION_FOLLOWING) {
       main.insertBefore(games, signup);
-      if (bestLeans) main.insertBefore(bestLeans, signup);
     }
   }
 
@@ -109,13 +118,8 @@
     btn.dataset.sbEdgeOnly = "1";
     btn.textContent = "Calls & Leans";
     btn.addEventListener("click", () => {
-      const on = btn.classList.toggle("active");
-      const grid = document.getElementById("games");
-      if (!grid) return;
-      grid.querySelectorAll(".score-card").forEach(card => {
-        if (!on) card.style.display = "";
-        else card.style.display = card.classList.contains("sb-has-edge") ? "" : "none";
-      });
+      btn.classList.toggle("active");
+      applyEdgeFilter();
     });
     vc.appendChild(btn);
   }

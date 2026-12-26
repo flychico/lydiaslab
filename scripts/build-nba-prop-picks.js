@@ -126,7 +126,7 @@ function loadCandidates(date) {
     const proj = num(r.projection);
     const line = num(L ? L.line : null);
     const openLine = num(L && L.open_line);
-    const vals = entry.log.map(row => statOf(row, mk));
+    const vals = entry.log.filter(row => Number(row[2]) > 0 && row[3] != null).map(row => statOf(row, mk)).filter(v => v != null && Number.isFinite(v));
     let sd = null;
     if (vals.length >= 4) {
       const mean = vals.reduce((s, x) => s + x, 0) / vals.length;
@@ -394,17 +394,19 @@ function build(date, opts = {}) {
     const lines = fs.readFileSync(path.join(NBA, "injury-snapshots", `${date}.jsonl`), "utf8").split("\n").filter(l => l.trim());
     const last = lines.length ? JSON.parse(lines[lines.length - 1]) : null;
     for (const x of ((last && last.injuries) || [])) {
-      if (CALLS.isInjuredStatus(x.status)) latestInjured.add(`${normName(x.name)}|${x.team}`);
-      if (String(x.status).toLowerCase() === "out") latestOut.add(`${normName(x.name)}|${x.team}`);
+      const effSt = x.official_status || x.status || "";
+      if (CALLS.isInjuredStatus(effSt)) latestInjured.add(`${normName(x.name)}|${x.team}`);
+      if (String(effSt).toLowerCase() === "out") latestOut.add(`${normName(x.name)}|${x.team}`);
     }
   } catch (e) {}
   for (const c of (old.calls || [])) {
     const t = Date.parse(c.tip_utc);
     const tipped = Number.isFinite(t) && NOW >= t;
     if (tipped) {
-      // A player the injury report listed Out before tip never played: drop the call instead of carrying it
-      // (Lynold, 2026-12-18 8:07pm: Anthony Davis was out and still showed as a call).
-      if (latestOut.has(`${normName(c.player)}|${c.team}`) && !(c.actual_minutes > 0)) continue;
+      // Grade against boxscore BEFORE checking latestOut so an active player whose snapshot lagged is NEVER deleted,
+      // and a player ruled Out who actually DNP'd drops cleanly instead of staying open.
+      const gradedC = box ? gradeCall(c, box) : c;
+      if (latestOut.has(`${normName(c.player)}|${c.team}`) && !(gradedC.actual_minutes > 0)) continue;
       locked.push(c);
       continue;
     }

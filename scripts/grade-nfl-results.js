@@ -231,11 +231,16 @@ function main() {
       const mlCall = H ? H.ml : null;
       if (mlCall) res = mlCall.call ? (isTie ? "P" : (mlCall.call === winner ? "W" : "L")) : "";
       const mlRow = mlCall && mlCall.row ? mlCall.row : p;
+      const mlStatus = retired ? "win_probability"
+        : (mlCall && mlCall.call) ? (mlCall.held ? "held_earlier_read" : "frozen")
+        : tooClose ? "too_close_to_call"
+        : (mlCall && !mlCall.call) ? "pass_price" : p.status;
       rows.push({ ...base, market: "moneyline",
-        status: retired ? "win_probability" : tooClose ? "too_close_to_call" : (mlCall && !mlCall.call) ? "pass_price" : p.status,
-        leo_side: mlRow.pick, leo_value: r3(p.model_prob), market_value: r3(p.market_prob),
+        status: mlStatus,
+        leo_side: mlRow.pick, leo_value: r3(mlRow.model_prob != null ? mlRow.model_prob : p.model_prob),
+        market_value: r3(mlRow.market_prob != null ? mlRow.market_prob : p.market_prob),
         market_price: mlRow.price ?? "",
-        edge: r3(p.edge), actual_value: winner, result: res,
+        edge: r3(mlRow.edge != null ? mlRow.edge : p.edge), actual_value: winner, result: res,
         market_result: (isTie || mktHome == null) ? "" : (mktHome >= 0.5) === (homeOutcome === 1) ? "W" : "L",
         beat_market: (leoBrier == null || mktBrier == null) ? "" : (leoBrier < mktBrier ? "Y" : "N"),
         abs_error: "", brier: leoBrier == null ? "" : r3(leoBrier),

@@ -414,7 +414,9 @@ function main() {
 
   const leanDoc = readJson(path.join(ROOT, `data/nfl/lean-picks/${date}.json`), { calls: [] });
   const recDoc = readJson(path.join(ROOT, `data/nfl/rec-picks/${date}.json`), { calls: [] });
-  const tdDoc = readJson(path.join(ROOT, `data/nfl/td-picks/${date}.json`), { picks: { official: [] } });
+  const tdDoc = date < "2026-12-20"
+    ? readJson(path.join(ROOT, `data/nfl/td-picks/${date}.json`), { picks: { official: [] } })
+    : { picks: { official: [] } };
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const byGame = [];

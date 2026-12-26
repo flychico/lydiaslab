@@ -461,7 +461,7 @@
     }
     if (s.active) parts.push(`${s.active} live`);
     if (s.pre) parts.push(`${s.pre} upcoming`);
-    const tag = (opts && opts.label) || (s.anyLive ? "LIVE TD TRACKER" : (s.scored || s.missed) ? "OFFICIAL TD CALLS" : "LIVE TD TRACKER");
+    const tag = (opts && opts.label) || (s.anyLive ? "LIVE TD TRACKER" : (s.scored || s.missed) ? "TOP TD PROJECTIONS" : "LIVE TD TRACKER");
     const right = s.anyLive ? `Auto-updates 45s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.scored || s.missed) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
       : "Auto-updates every 45s at kickoff";

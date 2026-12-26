@@ -99,14 +99,13 @@ function callsOf(m) {
 }
 
 function propsForDate(date) {
-  const tdDoc = readJsonSafe(`data/nfl/td-picks/${date}.json`);
+  const tdDoc = date < "2026-12-20" ? readJsonSafe(`data/nfl/td-picks/${date}.json`) : null;
   const recDoc = readJsonSafe(`data/nfl/rec-picks/${date}.json`);
-  const fadeDoc = null; // Heavy-Juice Fades removed (Lynold, 2026-12-21)
   return {
-    tdOfficial: (tdDoc && tdDoc.picks && tdDoc.picks.official) || [],
+    tdOfficial: date < "2026-12-20" ? ((tdDoc && tdDoc.picks && tdDoc.picks.official) || []) : [],
     tdTop3: (tdDoc && tdDoc.picks && tdDoc.picks.top3_day) || [],
     recCalls: (recDoc && recDoc.calls) || [],
-    fadeCalls: (fadeDoc && fadeDoc.calls) || []
+    fadeCalls: []
   };
 }
 
@@ -466,7 +465,7 @@ function review(rv, date) {
       subtitle: "Every call graded, every miss with its reason and the evidence for it, and the upsets. The same reasons as Leo&rsquo;s public record, written for members first." }),
     E.tiles([
       { label: "Calls", value: D.w + D.l + D.p ? rec(D.w, D.l, D.p) : "none", sub: D.w + D.l + D.p ? u(D.units) : "no calls this day" },
-      { label: `Since ${esc(shortDate(rv.three ? rv.three.from : CALLS.RULES.FROM))}`, value: rec(run.w, run.l, run.p), sub: `${u(run.units)} &middot; ${run.w + run.l + run.p < 50 ? `${run.w + run.l + run.p} of 50 graded` : "all three calls"}` },
+      { label: `Since ${esc(shortDate(rv.three ? rv.three.from : CALLS.RULES.FROM))}`, value: rec(run.w, run.l, run.p), sub: `${u(run.units)} &middot; ${run.w + run.l + run.p < 50 ? `${run.w + run.l + run.p} of 50 graded` : "moneyline &amp; spread calls"}` },
       { label: "Misses", value: misses.length, sub: `of ${gs.length} game${gs.length === 1 ? "" : "s"}` },
       { label: "Upsets", value: ups.length, sub: ups.length ? `Leo saw ${ups.filter(g => g.upset.leo_saw_it).length}` : "favorites held" }
     ]),

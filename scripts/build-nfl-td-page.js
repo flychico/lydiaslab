@@ -455,7 +455,7 @@ function openCalc(p){
 }
 function buildPostText(p){
   var r=calcNumbers(p);
-  var lines=[p.player+" ("+p.team_nick+" "+p.pos+") — Anytime TD Watch ("+p.game_label+")"];
+  var lines=[p.player+" ("+p.team_nick+" "+p.pos+"): Anytime TD Watch ("+p.game_label+")"];
   var oddsLine="Leo chance: "+Math.round(p.chance*100)+"% (fair "+p.leo_odds+")";
   if(p.market!=null){var d=Math.round((p.chance-p.market_p)*100);oddsLine+=" vs market "+fmtAm(p.market)+(d>0?" (+"+d+" pts edge)":"");}
   lines.push(oddsLine);
@@ -955,7 +955,7 @@ function page(W, { hub, prev, next, current }) {
 <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${finishedBanner}
 ${leaderboard(all, W)}
-<div id="signup"><div id="free-card">${SIGNUP.box("td")}</div></div>
+<div id="free-card">${SIGNUP.box("td")}</div>
 ${jump}
 ${longshotSleepersSection(all, W)}
 ${top3Box}
@@ -1086,7 +1086,7 @@ ${CARD_LINE}
             const chips = box.querySelector(".lx-chips");
             if(chips){ bar = document.createElement("div"); bar.className = "td-live-bar"; chips.parentNode.insertBefore(bar, chips); }
           }
-          if(bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true, alwaysShow: true });
+          if(bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { dark: true, alwaysShow: true, label: "TOP TD PROJECTIONS" });
           const chipNodes = box.querySelectorAll(".lx-chip");
           day.calls.forEach((c, idx) => {
             const lv = byKey[LeoLiveProps.nflKey(c)];

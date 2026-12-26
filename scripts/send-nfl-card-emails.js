@@ -74,7 +74,7 @@ async function list(name) {
 // names can be stale. picks-<date>.json carries them.
 const PICKS = (() => { try { return Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl", `picks-${DATE}.json`), "utf8")).map(p => [p.matchup, p])); } catch (e) { return {}; } })();
 const fav = (m, x) => x == null ? "n/a" : x > 0 ? `${m.home} by ${Math.round(x * 10) / 10}` : x < 0 ? `${m.away} by ${Math.round(-x * 10) / 10}` : "level";
-const spreadTxt = (m, l) => l == null ? "n/a" : l > 0 ? `${m.home} -${l}` : l < 0 ? `${m.away} -${-l}` : "PK";
+const spreadTxt = (m, l) => l == null ? "n/a" : l > 0 ? `${m.home} -${l}` : l < 0 ? `${m.away} -${-l}` : "Even";
 const am = v => v == null || v === "" ? "" : (+v > 0 ? "+" : "") + v;
 
 // DEC-20261102-01: from the Nov 5 slate every game carries three calls
@@ -97,7 +97,8 @@ function cardHtml(games, rows, props, nice, week, subject) {
   const picks = newRules ? withCalls.filter(r => r.C && r.C.ml.call) : rows.filter(r => r.g && r.g.call === "leo_pick");
   const nGameCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
   const recCalls = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks", `${DATE}.json`), "utf8")).calls || []; } catch (e) { return []; } })();
-  const tdCalls = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })();
+  // Official TD calls retired 2026-12-20 (Lynold); keep historical slates intact only.
+  const tdCalls = DATE < "2026-12-20" ? (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })() : [];
   const nCalls = nGameCalls + recCalls.length + tdCalls.length;
   const firstKick = games[0] ? clock(games[0].kickoff) : "";
   const allTd = rows.flatMap(r => r.top).sort((a, b) => b.prob - a.prob);
@@ -115,7 +116,7 @@ function cardHtml(games, rows, props, nice, week, subject) {
       `Leo gives him a ${pct(c.chance || c.prob || 0)} chance to score`))
   ];
   const officialPanel = propSummaryRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:#FBF3DC;border:2px solid ${E.T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${E.SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${E.T.goldDeep}">&#9733; Leo&rsquo;s official calls today</td></tr>${propSummaryRows.join("")}<tr><td style="padding:4px 14px 12px;font-family:${E.SANS};font-size:12px;color:${E.T.dim}">Locked before kickoff and graded in public.</td></tr></table>` : "";
-  // Anytime touchdowns: Leo's top chances in every game, official or not (Lynold: "this section is missing the any time touch downs").
+  // Anytime touchdowns: Leo's top chances in every game, projection-only (not graded as official calls).
   // Anytime TD prices from the day's odds file (Lynold, 2026-12-17: "how come we do not have the odds").
   const tdPrice = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl", `prop-odds-${DATE}.json`), "utf8"));
     return new Map((j.entries || []).filter(e => e.market === "ANYTIME_TD" && e.yes_price != null).map(e => [String(e.name).toLowerCase(), e.yes_price])); } catch (e) { return new Map(); } })();
@@ -124,14 +125,14 @@ function cardHtml(games, rows, props, nice, week, subject) {
     const list = [...(T[r.m.away] || []), ...(T[r.m.home] || [])].filter(x => x.prob != null).sort((a, b) => b.prob - a.prob).slice(0, 4);
     return list.length ? [`<b>${esc(TEAMS.nick(r.m.away))} at ${esc(TEAMS.nick(r.m.home))}</b>`, list.map(x => { const pr = tdPrice.get(String(x.player).toLowerCase()); return `${esc(x.player)} <b>${Math.round(x.prob * 100)}%</b>${pr != null ? ` <span style="color:${E.T.dim}">(${esc(am(pr))})</span>` : ""}`; }).join("<br>")] : null;
   }).filter(Boolean);
-  const tdPanel = tdRows.length ? E.panel("Anytime touchdown: Leo&rsquo;s chances", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores, with the anytime touchdown price in brackets. Only players listed under official calls are graded.</div>`) : "";
+  const tdPanel = tdRows.length ? E.panel("Anytime touchdown projections", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores, with the anytime touchdown price in brackets. Projections only (not official calls).</div>`) : "";
 
   const yest = E.yesterdayBanner("nfl", DATE);
   const body = [
     E.header("NFL"),
     E.hero({ eyebrow: `Leo NFL &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
       title: `Week ${esc(week)} card: ${games.length} game${games.length === 1 ? "" : "s"}, ${nCalls} official call${nCalls === 1 ? "" : "s"}`,
-      subtitle: newRules ? "Moneyline, spread, WR receiving yards, and anytime TD calls plus head referee splits. Every call is frozen before kickoff and graded in public." : "Leo&rsquo;s pick where he gives a team more than a 60% chance, his spread and total beside the market, and the players most likely to score. Every number is frozen before kickoff and graded on the site.",
+      subtitle: newRules ? "Moneyline, spread, and WR receiving yards calls plus head referee splits and anytime TD projections. Every official call is frozen before kickoff and graded in public." : "Leo&rsquo;s pick where he gives a team more than a 60% chance, his spread and total beside the market, and the players most likely to score. Every number is frozen before kickoff and graded on the site.",
       chips: ["&#127944; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before kickoff", "&#128202; Graded every game"] }),
     yest.html,
     E.tiles([
@@ -202,7 +203,7 @@ function nflSamplePanel(games, withCalls, recCalls, tdCalls) {
     `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.text};margin-top:5px"><b>Leo:</b> ${esc(leoTxt)} &middot; <b>Line:</b> ${esc(mktTxt)}</div>` +
     (qbLine ? `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.dim};margin-top:4px"><b>QBs:</b> ${esc(qbLine)}</div>` : "") +
     (refLine ? `<div style="font-family:${E.SANS};font-size:13px;color:${E.T.dim};margin-top:4px"><b>Ref:</b> ${esc(refLine)}</div>` : "") +
-    (lockedParts ? `<div style="font-family:${E.SANS};font-size:12px;font-weight:700;color:${E.T.goldDeep};margin-top:6px">&#128274; ${esc(lockedParts)} in this game (members only)</div>` : "") +
+    (lockedParts ? `<div style="font-family:${E.SANS};font-size:12px;font-weight:700;color:${E.T.goldDeep};margin-top:6px">&#128274; ${esc(lockedParts)} in this game (full reasoning &amp; inputs in Member Brief)</div>` : "") +
     `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${E.T.border};text-align:center"><a href="${SITE}/membership/#join" style="display:inline-block;background:${E.T.navy};color:#ffffff;text-decoration:none;font-family:${E.SANS};font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Start a 7 day free trial (then $10 a week) &rarr;</a></div>` +
     `</div>`);
   const text = [
@@ -211,7 +212,7 @@ function nflSamplePanel(games, withCalls, recCalls, tdCalls) {
     `  Leo: ${leoTxt}, Line: ${mktTxt}`,
     ...(qbLine ? [`  QBs: ${qbLine}`] : []),
     ...(refLine ? [`  Ref: ${refLine}`] : []),
-    ...(lockedParts ? [`  Locked for members: ${lockedParts} in this game`] : [])
+    ...(lockedParts ? [`  Full reasoning & inputs in Member Brief: ${lockedParts} in this game`] : [])
   ];
   return { html, text };
 }
@@ -266,7 +267,7 @@ function build(games) {
   const withCalls = rows.map(r => ({ ...r, C: callsOf(r.m, r.g) }));
   const nGameCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
   const recCalls = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks", `${DATE}.json`), "utf8")).calls || []; } catch (e) { return []; } })();
-  const tdCalls = (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })();
+  const tdCalls = DATE < "2026-12-20" ? (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })() : [];
   const hookParts = [
     nGameCalls ? `${nGameCalls} pick${nGameCalls === 1 ? "" : "s"}` : "",
     recCalls.length ? `${recCalls.length} member WR props` : ""

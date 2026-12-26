@@ -244,14 +244,38 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
   const STARTERS = require("./lib/nfl-starters");
   const MV = require("./lib/nfl-margin-v2");
   const { kickoffUtc } = require("./lib/prediction-history");
-  let depthQb = [], qbSidelined = new Set(), INJ_ROWS = [];
+  let depthQb = [], qbSidelined = new Set(), INJ_ROWS = [], SLATE_WK = 0;
   try {
     depthQb = STARTERS.qbRowsOnly(get(`${REL}/depth_charts/depth_charts_${SEASON}.csv`));
-    const slateWk = Math.max(0, ...games.filter(g=>g.gameday===target).map(g=>n(g.week)||0));
+    SLATE_WK = Math.max(0, ...games.filter(g=>g.gameday===target).map(g=>n(g.week)||0));
     INJ_ROWS = get(`${REL}/injuries/injuries_${SEASON}.csv`);
+    // Apply manual injury overrides BEFORE qbSidelined & MV.injuryTotal so models actually use them (Audit fix 2026-12-25).
+    try {
+      const ovPath = path.join(ROOT, "data/nfl/injury-overrides.json");
+      if (fs.existsSync(ovPath)) {
+        const ovDoc = JSON.parse(fs.readFileSync(ovPath, "utf8"));
+        const ovList = Array.isArray(ovDoc.overrides) ? ovDoc.overrides : [];
+        const normP = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        let applied = 0;
+        for (const ov of ovList) {
+          if (!ov || !ov.team || !ov.player) continue;
+          if (ov.until && target > ov.until) continue;
+          const ovWk = ov.week ? Number(ov.week) : SLATE_WK;
+          if (SLATE_WK && ovWk !== SLATE_WK) continue;
+          const idx = INJ_ROWS.findIndex(r => (n(r.week)||0) === ovWk && r.team === ov.team && normP(r.full_name) === normP(ov.player));
+          if (idx >= 0) {
+            INJ_ROWS[idx] = { ...INJ_ROWS[idx], report_status: ov.status || INJ_ROWS[idx].report_status, practice_status: ov.practice || INJ_ROWS[idx].practice_status, report_primary_injury: ov.injury || INJ_ROWS[idx].report_primary_injury };
+          } else {
+            INJ_ROWS.push({ week: String(ovWk), team: ov.team, full_name: ov.player, position: ov.position || "", report_status: ov.status || "", practice_status: ov.practice || "", report_primary_injury: ov.injury || "", gsis_id: ov.gsis_id || "" });
+          }
+          applied++;
+        }
+        if (applied) console.log(`  model injury overrides: applied ${applied} override(s) to week ${SLATE_WK}`);
+      }
+    } catch (e) { console.log("  model injury overrides skipped (" + e.message + ")"); }
     qbSidelined = new Set(INJ_ROWS
-      .filter(r => (n(r.week)||0)===slateWk && r.position==="QB" && /^(Out|Doubtful)$/i.test(r.report_status||""))
-      .map(r => r.gsis_id));
+      .filter(r => (n(r.week)||0)===SLATE_WK && r.position==="QB" && /^(Out|Doubtful)$/i.test(r.report_status||""))
+      .map(r => r.gsis_id).filter(Boolean));
     console.log(`  depth chart: ${depthQb.length} QB rows; ${qbSidelined.size} QBs Out or Doubtful`);
   } catch(e) { console.log(`  depth chart unavailable (${e.message}); using games.csv starters`); }
   // gsis id -> the display name the QB ratings are keyed on
@@ -542,7 +566,8 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
   try{
     const inj = get(`${REL}/injuries/injuries_${SEASON}.csv`);
     const maxWk = Math.max(...inj.map(r=>n(r.week)||0));
-    injuries = inj.filter(r => (n(r.week)||0) === maxWk && (r.report_status||r.practice_status))
+    const injWk = SLATE_WK || maxWk;
+    injuries = inj.filter(r => (n(r.week)||0) === injWk && (r.report_status||r.practice_status))
       .map(r=>({
         week:n(r.week), team:r.team, player:r.full_name, position:r.position,
         status:r.report_status||"", practice:r.practice_status||"",
@@ -559,11 +584,11 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
         let applied = 0;
         for (const ov of ovList) {
           if (!ov || !ov.team || !ov.player) continue;
-          if (ov.until && TARGET > ov.until) continue;
-          if (ov.week && Number(ov.week) !== maxWk) continue;
+          if (ov.until && target > ov.until) continue;
+          if (ov.week && Number(ov.week) !== injWk) continue;
           const idx = injuries.findIndex(r => r.team === ov.team && normP(r.player) === normP(ov.player));
           const merged = {
-            week: maxWk, team: ov.team, player: ov.player, position: ov.position || (idx >= 0 ? injuries[idx].position : ""),
+            week: injWk, team: ov.team, player: ov.player, position: ov.position || (idx >= 0 ? injuries[idx].position : ""),
             status: ov.status || "", practice: ov.practice || (idx >= 0 ? injuries[idx].practice : ""),
             injury: ov.injury || (idx >= 0 ? injuries[idx].injury : "")
           };
@@ -576,7 +601,7 @@ function devig(a,b){ const x=impl(a),y=impl(b); if(x==null||y==null) return [nul
         }
       }
     } catch (e) { console.log("  injury overrides skipped (" + e.message + ")"); }
-    console.log(`  injuries: ${injuries.length} listed for week ${maxWk}`);
+    console.log(`  injuries: ${injuries.length} listed for week ${injWk}`);
   }catch(e){ console.log("  injuries: unavailable ("+e.message+")"); }
 
   // ---- completed results ---------------------------------------------------

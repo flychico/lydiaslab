@@ -157,7 +157,7 @@ async function build(date) {
   let calls = Array.isArray(old.calls) ? old.calls : [];
   const frozen = Number.isFinite(firstKick) && NOW >= firstKick;
 
-  if (!calls.length || !frozen) {
+  if (!frozen) {
     const pool = reads(date, () => Number.isFinite(firstKick) ? firstKick : Infinity).filter(isAvailable);
     const windByGame = new Map();
     const gids = [...new Set(pool.map(r => r.game_id).filter(Boolean))];

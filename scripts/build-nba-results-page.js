@@ -106,14 +106,6 @@ function buildDoc(rows) {
       if (r.pick_result && date >= PK.TRACK_FROM) {
         g.pick = { team: r.pick_team, price: +r.pick_price, p: +r.pick_p, result: r.pick_result, units: +r.pick_units };
         add(calls, g.pick.result, g.pick.units); add(run, g.pick.result, g.pick.units);
-      } else if (date >= PK.RULE_LOTTO_FROM) {
-        const lp = PK.lottoPick({ p_home: r.leo_p_home, home_ml: r.home_ml, away_ml: r.away_ml, home: r.home, away: r.away, date });
-        if (lp) {
-          const margin = +r.home_score - +r.away_score;
-          const res = lp.side === "home" ? (margin > 0 ? "win" : "loss") : (margin < 0 ? "win" : "loss");
-          const un = +PK.units(res, lp.price).toFixed(2);
-          g.lotto = { team: lp.team, side: lp.side, price: lp.price, p: +lp.p.toFixed(4), edge: +lp.edge.toFixed(4), result: res, units: un };
-        }
       }
       return g;
     });
@@ -123,18 +115,6 @@ function buildDoc(rows) {
   const days = dates.map(d => byDate[d]), all = days.flatMap(d => d.games.map(g => ({ ...g, date: d.date })));
   const recOf = list => { const c = { w: 0, l: 0, p: 0, units: 0, n: 0 }; for (const [res, units] of list) add(c, res, units); c.units = +c.units.toFixed(2); return c; };
   const picks = recOf(all.filter(g => g.pick).map(g => [g.pick.result, g.pick.units]));
-  const lottoItems = all.filter(g => g.lotto).map(g => ({
-    date: g.date, game_id: g.id, away: g.away, home: g.home, as: g.as, hs: g.hs, url: g.url,
-    team: g.lotto.team, side: g.lotto.side, p: g.lotto.p, price: g.lotto.price, edge: g.lotto.edge,
-    result: g.lotto.result, units: g.lotto.units
-  }));
-  const lottoRec = recOf(lottoItems.map(x => [x.result, x.units]));
-  const lotto = {
-    since: PK.RULE_LOTTO_FROM,
-    rule: "Underdogs Leo rates ≤50% with +3% edge vs DK (+100 to +180), tracked separately like parlays",
-    ...lottoRec,
-    items: lottoItems
-  };
   const lined = rows.filter(r => r.mkt_p_home !== ""), sp = rows.filter(r => r.line_miss !== "");
   const avg = a => a.length ? +(a.reduce((t, v) => t + v, 0) / a.length).toFixed(2) : null;
 
@@ -155,12 +135,7 @@ function buildDoc(rows) {
     : `${tot(tally.season)} misses so far this season, most often ${low(top[0])} (${top[1]}). ${me("model_error")} ${me("injury_input")}`;
 
   const propCalls = readJson(path.join(DIR, "prop-picks", "record.json"), {
-    since: "2026-11-30", rule: "Points, Rebounds & Assists (UNDERs only, +5% to +20% edge from 2026-12-14), up to 5/night",
-    picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
-  });
-  const juiceFade = readJson(path.join(DIR, "juice-fade", "record.json"), {
-    since: "2026-12-05",
-    rule: "Paused effective 2026-12-11 (Dec 5-10 archive untouched)",
+    since: "2026-12-16", rule: "Top player leans across Points, Rebounds, Assists, and PRA",
     picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
   });
 
@@ -172,8 +147,6 @@ function buildDoc(rows) {
       calls: days.length ? days[0].running : { w: 0, l: 0, p: 0, units: 0, n: 0 },
       picks: { ...picks, from: PK.TRACK_FROM } },
     prop_calls: propCalls,
-    juice_fade: juiceFade,
-    lotto,
     ensemble: ensembleDoc(),
     learning: { week_of: thisW, order: MISS.ORDER, labels: MISS.LABEL, tally, trend, rule: L.rule || "", tests: L.tests || [], tests_updated: L.updated || "" },
     teams: [...new Set(rows.flatMap(r => [r.away, r.home]))].sort((a, b) => nick(a).localeCompare(nick(b))),

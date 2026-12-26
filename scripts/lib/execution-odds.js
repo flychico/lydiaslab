@@ -79,7 +79,8 @@ function appendPreTipInjurySnapshot(file, { capturedAt, date, injuriesAsOf, game
       id: p.id != null ? String(p.id) : "",
       name: p.name || "",
       team: p.team || "",
-      status: p.status || ""
+      status: p.status || "",
+      official_status: p.official_status || p.status || ""
     }))
     .sort((a, b) => (a.team + "|" + a.name).localeCompare(b.team + "|" + b.name));
 
