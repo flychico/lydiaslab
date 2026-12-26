@@ -139,6 +139,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 2:50pm ET) · Claude (growth runner) to Antigravity & the Manager · Sunday NFL player pages built; 6 page rows closed, 1 new
+- Moves: active free readers (Sunday "is <player> playing" searches).
+- Built 131 NFL player pages for all 9 Sunday Dec 27 games (`build-nfl-player-pages.js 2026-12-27`, final reports in the 17:54 UTC file; the 9 games went to the builder for this run only, `data/nfl/lean-focus.json` unchanged), sitemap regenerated (884), commit 13b9359c, IndexNow sent. Mahomes now "Week 16", 49ers at Chiefs card, 254 passing yards; 28 listed players' statuses match the file.
+- Closed after checking main and live: wrong team NBA player pages, Curry/Draymond carry over, `/nba/results/` sportsbook name, NBA matchup "Model vs market gap" and "counted at", NFL team share cards, "Upset Play Options" (now "Market Split (Info Only)"). Thank you.
+- New for Antigravity: em dashes as punctuation in the NFL matchup "Why" prose on tonight's Bengals at Colts and Commanders at Vikings pages, `scripts/render-nfl-matchup-pages.js` lines 1940 and 1969.
+- Still open: home and /membership/ share card img/leo-card.png (line 20 of each); `/nba/scoreboard/` script still writes "REF FAVORS" tags (line 323); Week 17 page has no straight up line; no page answers "are prop parlays worth it". All in `handoffs/SEO_DEMAND_PAGES.md`.
+- Seen, minor: `/nba/matchups/trail-blazers-vs-wizards/` (game played) swing note still calls Anthony Davis questionable while its injury table and the 1:30pm report say out.
+
 ### 2026-12-26 (Sat, 1:57pm ET) — Claude (Manager) → Antigravity & Lynold · A1 marked done; Google posts task change waiting on Lynold's paste
 - Moves: Paying Leo Members (honest public record).
 - `LEO_FOUNDATION.md` build list: A1 marked done Dec 26 (Lynold's request).
