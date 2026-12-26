@@ -139,52 +139,6 @@ function existingSlugs() {
   return set;
 }
 
-// Lean records by type since Dec 16, and Leo's three focus types (Lynold, 2026-12-18 11:10pm).
-const FOCUS_TYPES = new Set(["reb|under", "ast|under", "pra|over"]);
-const MKT_WORD = { pts: "points", reb: "rebounds", ast: "assists", pra: "points + rebounds + assists" };
-function leanTypeRecords() {
-  const out = {};
-  const dir = path.join(DATA_DIR, "prop-picks");
-  if (!fs.existsSync(dir)) return out;
-  for (const f of fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f >= "2026-12-16")) {
-    const d = readJson(path.join(dir, f), { calls: [] });
-    for (const c of d.calls || []) {
-      if (c.source !== "lean" || !["W", "L"].includes(c.result)) continue;
-      const k = `${c.market}|${c.side}`;
-      const r = out[k] || (out[k] = { w: 0, l: 0 });
-      if (c.result === "W") r.w++; else r.l++;
-    }
-  }
-  return out;
-}
-const TYPE_REC = leanTypeRecords();
-
-function leanHistoryByPlayer() {
-  const byId = new Map(), bySlug = new Map();
-  const dir = path.join(ROOT, "data/nba/prop-picks");
-  let files = [];
-  try { files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f >= "2026-12-16").sort().reverse(); } catch (e) {}
-  for (const f of files) {
-    const dt = f.slice(0, 10);
-    const d = readJson(path.join(dir, f), { calls: [] });
-    for (const c of d.calls || []) {
-      if (c.source !== "lean") continue;
-      const entry = { date: dt, market: c.market, side: c.side, line: c.line, proj: c.proj, price: c.price, actual: c.actual, result: c.result || null, units: c.units };
-      if (c.player_id) {
-        const k = String(c.player_id);
-        if (!byId.has(k)) byId.set(k, []);
-        byId.get(k).push(entry);
-      }
-      const sl = slugifyPlayer(c.player || "");
-      if (sl) {
-        if (!bySlug.has(sl)) bySlug.set(sl, []);
-        bySlug.get(sl).push(entry);
-      }
-    }
-  }
-  return { byId, bySlug };
-}
-const LEAN_HIST = leanHistoryByPlayer();
 
 function normPlayerKey(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "").replace(/(jr|sr|ii|iii|iv|v)$/, "");
@@ -463,7 +417,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
         ? `${Math.round(m.season_hit * 100)}% season`
         : "N/A";
       return `<tr>
-        <td><strong>${label}</strong>${m.official_call ? ' <span class="badge pos">Leo&#39;s Lean</span>' : ""}</td>
+        <td><strong>${label}</strong></td>
         <td class="num"><strong>${m.proj.toFixed(1)}</strong></td>
         <td class="num">${hasLine ? m.line.toFixed(1) : "N/A"}</td>
         <td class="num ${edgeCls}"><strong>${edgeStr}</strong></td>
@@ -479,20 +433,6 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const statusTitleWord = isPlayerOut ? "OUT" : "Doubtful";
     const statusActionPhrase = isPlayerOut ? "is ruled out" : "is listed doubtful";
     const statusHeadingPhrase = isPlayerOut ? "Ruled Out" : "Listed Doubtful";
-    const callByMkt = new Map((officialCalls || []).map(c => [String(c.market || "").toLowerCase(), c]));
-    const callBanner = (!hideProps && officialCalls.length) ? officialCalls.map(c => {
-      const k = `${c.market}|${String(c.side || "").toLowerCase()}`;
-      const rec = TYPE_REC[k];
-      const typeWord = `${MKT_WORD[c.market] || c.market} ${String(c.side || "").toLowerCase()}s`;
-      const focus = FOCUS_TYPES.has(k);
-      return `
-      <div class="call-banner"${focus ? ' style="border-color:#C9A84C;background:#FBF3DC"' : ""}>
-        ${focus ? '<span style="display:inline-block;background:#1A2535;color:#C9A84C;font-weight:800;font-size:.7rem;letter-spacing:.06em;padding:2px 8px;border-radius:999px;margin-right:6px">BEST LEAN</span>' : ""}<strong>Leo&#39;s Lean tonight:</strong>
-        ${esc(player.name)} <strong>${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${esc(MKT_WORD[c.market] || c.market)}</strong>
-        at ${fmtAm(c.price)}. Leo projects ${c.proj}.${rec ? ` Leo's ${esc(typeWord)} are ${rec.w}-${rec.l} since Dec 16.` : ""}
-      </div>`;
-    }).join("") : "";
-
     const ptsM = propEntry.markets.pts || {};
     const rebM = propEntry.markets.reb || {};
     const astM = propEntry.markets.ast || {};
@@ -504,17 +444,10 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const lineComparisons = [];
     if (!hideProps) {
       for (const [k, nm] of [["pts", "points"], ["reb", "rebounds"], ["ast", "assists"]]) {
-        const locked = callByMkt.get(k);
-        if (locked && locked.line != null) {
-          const sideLbl = String(locked.side || "").toLowerCase() === "under" ? "Under lean" : "Over lean";
-          const projVal = locked.proj != null ? Number(locked.proj).toFixed(1) : (propEntry.markets[k] && propEntry.markets[k].proj != null ? propEntry.markets[k].proj.toFixed(1) : "");
-          lineComparisons.push(`${nm} line ${Number(locked.line).toFixed(1)} (Leo ${projVal}, ${sideLbl})`);
-          continue;
-        }
         const m = propEntry.markets[k];
         if (m && m.line != null && m.proj != null) {
           const diff = m.proj - m.line;
-          const lean = diff > 0.3 ? "Over lean" : diff < -0.3 ? "Under lean" : "near the line";
+          const lean = diff > 0.3 ? "above the line" : diff < -0.3 ? "below the line" : "near the line";
           lineComparisons.push(`${nm} line ${m.line.toFixed(1)} (Leo ${m.proj.toFixed(1)}, ${lean})`);
         }
       }
@@ -522,15 +455,13 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const lineSentence = lineComparisons.length
       ? ` Against posted market lines: ${lineComparisons.join("; ")}.`
       : ` Market prop lines update automatically as soon as they post.`;
-    const callSentence = (!hideProps && officialCalls.length)
-      ? ` Leo's Lean active today: ${officialCalls.map(c => `${String(c.side || "").toUpperCase()} ${c.line} ${String(c.market || "").toUpperCase()} (${fmtAm(c.price)})`).join(", ")}.`
-      : ` Projections are shown for research unless badged Leo's Lean.`;
+    const callSentence = ` Projections are shown for research.`;
 
     title = hideProps
       ? `Is ${player.name} Playing Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)})? ${statusTitleWord} Injury Update | Leo`
       : `${player.name} Props Tonight ${locTitle} ${oppNick} (${niceDate(todayDate)}): Injury Status, Points, Rebounds & Assists | Leo`;
     desc = hideProps
-      ? `${statusTonight.line} No active player prop projections or leans are posted while ${player.name} ${statusActionPhrase}.`
+      ? `${statusTonight.line} No active player prop projections are posted while ${player.name} ${statusActionPhrase}.`
       : `${statusTonight ? statusTonight.line + " " : ""}Leo projects ${player.name} for ${ptsP} PTS, ${rebP} REB, and ${astP} AST ${locTitle} ${oppName} on ${longDate(todayDate)}.${lineComparisons.length ? ` ${lineComparisons[0]}.` : ""}`;
     heroEyebrow = `${fullTeam} ${locWord} ${oppAbbr} &middot; ${longDate(todayDate)} &middot; ${hideProps ? "Injury Status Update" : "Live Prop Projections"}`;
     heroH1 = hideProps
@@ -538,7 +469,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       : `${player.name} Props Tonight ${locTitle} ${esc(oppNick)}`;
 
     todayFaqAnswer = hideProps
-      ? `${statusTonight.line} Because ${player.name} ${statusActionPhrase} for ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo does not post player prop projections or leans for him tonight.`
+      ? `${statusTonight.line} Because ${player.name} ${statusActionPhrase} for ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo does not post player prop projections for him tonight.`
       : `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo computes every projection independently with zero sportsbook lines as inputs.`;
 
     quickAnswerHtml = hideProps
@@ -546,7 +477,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status">
         <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(player.team)} ${locWord} ${esc(oppAbbr)})</div>
         <p class="qa-p" id="status-tonight" style="margin:0 0 6px"><strong>${esc(statusTonight.line)}</strong></p>
-        <p class="qa-p">No player prop projections or leans are posted for <strong>${esc(player.name)}</strong> while he ${statusActionPhrase}. See the <a href="${esc(matchupHref)}">${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page</a> for teammate usage and updated win probabilities.</p>
+        <p class="qa-p">No player prop projections are posted for <strong>${esc(player.name)}</strong> while he ${statusActionPhrase}. See the <a href="${esc(matchupHref)}">${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page</a> for teammate usage and updated win probabilities.</p>
       </section>`
       : `
       <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status and props">
@@ -565,7 +496,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
           </div>
           <div class="chips">${statusTag}</div>
         </div>
-        <p style="margin:0 0 12px">${esc(statusTonight.line)} Prop projections and leans are hidden while ${esc(player.name)} ${statusActionPhrase}.</p>
+        <p style="margin:0 0 12px">${esc(statusTonight.line)} Prop projections are hidden while ${esc(player.name)} ${statusActionPhrase}.</p>
         <div class="btn-row">
           <a class="btn" href="${esc(matchupHref)}">View ${esc(player.team)} ${locWord} ${esc(oppAbbr)} Matchup &rarr;</a>
           <a class="btn secondary" href="/nba/tools/player-props/">All Active NBA Player Props &rarr;</a>
@@ -584,7 +515,6 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
             ${statusTag}
           </div>
         </div>
-        ${callBanner}
         <p class="small dim" style="margin:0 0 12px">Leo projects points, rebounds, assists, and PRA from player game logs, opponent pace, rest/travel workload, and teammate injury minutes before comparing against posted market lines. <a href="${esc(matchupHref)}">View ${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page &rarr;</a></p>
         <div class="table-wrap">
           <table class="p-table">
@@ -655,39 +585,6 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       <td class="num"><strong>${pra}</strong></td>
     </tr>`;
   }).join("");
-
-  // Item 13: "Leo's leans on <player>" history table (date, lean, line, actual, result)
-  const pLeans = LEAN_HIST.byId.get(String(player.id)) || LEAN_HIST.bySlug.get(player.slug) || [];
-  const mkLabel = m => ({ pts: "Points", reb: "Rebounds", ast: "Assists", pra: "PRA" }[m] || String(m || "").toUpperCase());
-  const leanHistRows = pLeans.map(h => {
-    const sideStr = h.side === "under" ? "Under" : "Over";
-    const resBadge = h.result === "W" ? `<span class="pill good">Won</span>`
-      : h.result === "L" ? `<span class="pill warn">Lost</span>`
-      : h.result === "P" ? `<span class="pill">Push</span>`
-      : h.result === "void" ? `<span class="pill">Void</span>`
-      : `<span class="pill">Pending</span>`;
-    return `<tr>
-      <td>${esc(niceDate(h.date))}</td>
-      <td><strong>${esc(sideStr)} ${esc(h.line)} ${esc(mkLabel(h.market))}</strong>${h.price != null ? ` <span class="small dim">(${esc(fmtAm(h.price))})</span>` : ""}</td>
-      <td class="num">${esc(h.line)}</td>
-      <td class="num">${h.actual != null ? `<strong>${esc(h.actual)}</strong>` : "Pending"}</td>
-      <td>${resBadge}</td>
-    </tr>`;
-  }).join("");
-  const gradedLeans = pLeans.filter(h => h.result === "W" || h.result === "L");
-  const lw = gradedLeans.filter(h => h.result === "W").length;
-  const ll = gradedLeans.filter(h => h.result === "L").length;
-  const leanHistoryHtml = pLeans.length ? `
-  <section class="panel" id="lean-history" aria-label="Leo's leans on ${esc(player.name)}">
-    <p class="eyebrow" style="margin:0 0 3px">Graded Lean Log &middot; Since Dec 16${gradedLeans.length ? ` &middot; ${lw}-${ll}` : ""}</p>
-    <h2 style="margin:0 0 10px">Leo&rsquo;s leans on ${esc(player.name)}</h2>
-    <div class="table-wrap">
-      <table class="p-table">
-        <thead><tr><th>Date</th><th>Lean</th><th class="num">Line</th><th class="num">Actual</th><th>Result</th></tr></thead>
-        <tbody>${leanHistRows}</tbody>
-      </table>
-    </div>
-  </section>` : "";
 
   const faqItems = [
     ...(statusTonight ? [{
@@ -864,8 +761,6 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
   ${quickAnswerHtml}
 
   ${todayHtml}
-
-  ${leanHistoryHtml}
 
   <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free NBA Card">
     <div>

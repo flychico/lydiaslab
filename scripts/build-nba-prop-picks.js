@@ -188,6 +188,7 @@ function gradeCall(call, box) {
 // added here as calls with source "lean", frozen the first time they are seen before tip with a line and a price,
 // graded like every other call (flat 1u at the captured price) and counted in record.json.
 const LEANS_OFFICIAL_FROM = "2026-12-16";
+const { leansPublic } = require("./lib/lean-cutover");
 const LEANS_PER_GAME = 5;
 // Best 5, not first 5 (Lynold, 2026-12-16 9:14am: "I'm looking for the best 5 locks of each game"): until 90 minutes
 // before tip every run takes the game's current top 5 by Leo's lean score (gap in standard deviations, plus the step up
@@ -527,7 +528,8 @@ function build(date, opts = {}) {
       added++;
     }
   }
-  let calls = [...locked, ...fresh, ...leans]
+  // Leans left the public ledger (scripts/lib/lean-cutover.js): from Dec 26 a day file holds no calls.
+  let calls = (leansPublic(date) ? [...locked, ...fresh, ...leans] : [])
     .sort((a, b) => ((a.source === "lean") - (b.source === "lean")) || ((b.edge || 0) - (a.edge || 0)) || String(a.player).localeCompare(String(b.player)))
     .map(c => gradeCall(c, box));
 
@@ -535,7 +537,7 @@ function build(date, opts = {}) {
   const doc = {
     date,
     built_at: new Date(NOW).toISOString(),
-    rule: CALLS.RULE_SUMMARY + (date >= LEANS_OFFICIAL_FROM ? "; plus each game's top matchup page leans as official calls from 2026-12-16 (source lean)" : ""),
+    rule: !leansPublic(date) ? "No public prop calls from 2026-12-26: leans are tested in private until a lane passes" : CALLS.RULE_SUMMARY + (date >= LEANS_OFFICIAL_FROM ? "; plus each game's top matchup page leans as official calls from 2026-12-16 (source lean)" : ""),
     eligible_markets: allowedMarkets,
     calls
   };

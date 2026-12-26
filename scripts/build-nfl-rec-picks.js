@@ -25,6 +25,7 @@ const EX = require("./lib/nfl-page-extras");
 const ROOT = path.join(__dirname, "..");
 const DIR = path.join(ROOT, "data/nfl");
 const OUT = path.join(DIR, "rec-picks");
+const { leansPublic } = require("./lib/lean-cutover");
 const PUBLIC_FROM = REC_CALLS.OFFICIAL_FROM; // "2026-12-06"
 const RESULTS_PAGE = path.join(ROOT, "nfl/results/index.html");
 const ALLOW_MS = 15 * 60 * 1000;
@@ -228,6 +229,7 @@ async function build(date) {
     }));
   }
 
+  if (!leansPublic(date)) calls = []; // receiving calls left the public ledger on 2026-12-26
   calls = calls.map(c => gradePick(c, date));
   const doc = {
     date,
@@ -287,23 +289,10 @@ function patchResultsPage(rec) {
   let html = fs.readFileSync(RESULTS_PAGE, "utf8");
   const start = "<!--leo-rec-->", end = "<!--/leo-rec-->";
   if (!html.includes(start) || !html.includes(end)) return;
-  const u = (rec.units > 0 ? "+" : "") + rec.units.toFixed(2) + "u";
-  const uCls = rec.units > 0.004 ? "pos" : rec.units < -0.004 ? "neg" : "flat";
-  const recStr = rec.graded ? `${rec.won}-${rec.lost}${rec.push ? "-" + rec.push : ""}` : "0-0";
-  const countTxt = rec.graded < 50 ? `${rec.graded} of 50 graded` : `${rec.graded} graded`;
-  const allRows = rec.days.slice().reverse().flatMap(d => d.calls.map(c => ({ ...c, date: d.date })));
-  const rowsHtml = allRows.map(c => {
-    const resTxt = c.result === "W" ? '<span class="ok">Won</span>' : c.result === "L" ? '<span class="no">Lost</span>' : c.result === "P" ? "Push" : c.result === "void" ? "Void" : "Pend.";
-    const uTxt = c.units == null ? "—" : `${c.units > 0 ? "+" : ""}${c.units.toFixed(2)}u`;
-    return `<tr><td>${esc(c.date.slice(5))}</td><td><b>${esc(c.player)}</b> <span class="dim">${esc(c.team)}</span></td><td>${c.side === "over" ? "O" : "U"} ${esc(c.line)}</td><td class="n">${esc(REC_CALLS.fmtPrice(c.price))}</td><td class="n">${esc(c.projection)}</td><td class="n">${c.actual != null ? esc(c.actual) : "—"}</td><td class="n">${resTxt}</td><td class="n">${uTxt}</td></tr>`;
-  }).join("");
-  const logHtml = allRows.length
-    ? `<details class="sep-log"><summary>WR Receiving Yards log (${allRows.length})</summary><div class="sep-tbl-wrap"><table class="mini-tbl"><thead><tr><th>Date</th><th>Player</th><th>Call</th><th class="n">Odds</th><th class="n">Leo</th><th class="n">Act</th><th class="n">Res</th><th class="n">Units</th></tr></thead><tbody>${rowsHtml}</tbody></table></div></details>`
-    : "";
-  const block = `${start}<article class="sep-card" id="rec-picks" aria-label="Official WR Receiving Yards Calls"><div class="sep-head"><span class="sep-lab">Official WR Rec Yards &middot; since Dec 6</span><a class="sep-link" href="/nfl/receiving-yards/">Projections &rarr;</a></div><div class="sep-stat"><span class="sep-rec">${recStr}</span><span class="kpi-unit ${uCls}">${esc(u)}</span><span class="sep-sample">${countTxt}</span></div><p class="sep-desc">Leo's receiving yards calls for WR1s and WR2s, locked before kickoff. ${rec.picks ? "" : "First official slate: Week 13 Sunday (Dec 6)."}</p>${logHtml}</article>${end}`;
-  const re = new RegExp(`${start}[\\s\\S]*?${end}`);
-  html = html.replace(re, block);
-  fs.writeFileSync(RESULTS_PAGE, html);
+  // The receiving calls record came down at the 2026-12-26 cutover; the block stays empty.
+  const i = html.indexOf(start), j = html.indexOf(end);
+  const next = html.slice(0, i) + start + html.slice(j);
+  if (next !== html) fs.writeFileSync(RESULTS_PAGE, next);
 }
 
 async function main() {

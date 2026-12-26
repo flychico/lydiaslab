@@ -317,7 +317,7 @@ function nba() {
     const todayIso = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
     const dayDoc = readJson(path.join(ROOT, `data/nba/prop-picks/${todayIso}.json`));
     const best = ((dayDoc && dayDoc.calls) || []).filter(c => c.source === "lean" && isBest(c)).sort((a, b) => (b.lean_score || 0) - (a.lean_score || 0)).slice(0, 10);
-    if (!best.length) return "";
+    if (!best.length || !require("./lib/lean-cutover").leansPublic(todayIso)) return "";
     const allB = ((rec && rec.days) || []).flatMap(d => d.calls || []).filter(c => isBest(c) && (c.result === "W" || c.result === "L"));
     const bw = allB.filter(c => c.result === "W").length, bl = allB.filter(c => c.result === "L").length;
     const bu = allB.reduce((s, c) => s + (Number(c.units) || 0), 0);

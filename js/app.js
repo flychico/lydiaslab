@@ -162,16 +162,14 @@ function renderNav(active) {
       [prefix + "matchups/", "Matchups"]
     ]],
     [prefix + "tools/player-props/", "Props", [
-      [prefix + "tools/player-props/", "Tonight\u2019s leans"],
-      [prefix + "leans/", "Lean tracker"]
+      [prefix + "tools/player-props/", "Tonight\u2019s projections"]
     ]],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
     [prefix + "stats/", "Stats"],
     [prefix + "results/", "Results", [
-      [prefix + "results/", "Season results"],
-      [prefix + "leans/", "Lean tracker"]
+      [prefix + "results/", "Season results"]
     ]]
   ] : sport === "MLB" ? [
     ["/scoreboard/", "Scoreboard"],
@@ -1174,28 +1172,20 @@ wireAllSignupForms();
       const needMlb = kinds.has("mlb") || kinds.has("all");
       Promise.all([
         needNfl ? fetchJson("/data/nfl/results-review.json") : null,
-        needNfl ? fetchJson("/data/nfl/rec-picks/record.json") : null,
-        needNba ? fetchJson("/data/nba/prop-picks/record.json") : null,
         needMlb ? fetchJson("/data/review/mlb-2026/summary.json") : null
       ]).then(function (arr) {
-        const nflRev = arr[0], nflRec = arr[1], nbaProps = arr[2], mlbSum = arr[3];
+        const nflRev = arr[0], mlbSum = arr[1];
         const nflChips = [];
         if (nflRev && nflRev.three) {
           const sp = nflRev.three.spread, ml = nflRev.three.ml;
           if (sp && (sp.w + sp.l) > 0 && Number(sp.units) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL Spread ' + sp.w + "-" + sp.l + " (" + fmtU(sp.units) + ", " + fmtN(sp.w + sp.l + (sp.p || 0)) + ")</a>");
           if (ml && (ml.w + ml.l) > 0 && Number(ml.units) > 0) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">NFL ML ' + ml.w + "-" + ml.l + " (" + fmtU(ml.units) + ", " + fmtN(ml.w + ml.l + (ml.p || 0)) + ")</a>");
         }
-        if (nflRec && nflRec.graded > 0 && Number(nflRec.units) > 0) {
-          nflChips.push('<a class="leo-proof-chip" href="/nfl/receiving-yards/">WR Yards ' + nflRec.won + "-" + nflRec.lost + " (" + fmtU(nflRec.units) + ", " + fmtN(nflRec.graded) + ")</a>");
-        }
         if (!nflChips.length) nflChips.push('<a class="leo-proof-chip" href="/nfl/results/">All NFL reads frozen before kickoff &middot; Public ledger</a>');
 
         const nbaChips = [];
-        if (nbaProps && nbaProps.graded > 0) {
-          nbaChips.push('<a class="leo-proof-chip" href="/nba/leans/">NBA Leans ' + nbaProps.won + "-" + nbaProps.lost + " (" + nbaProps.graded + " graded, " + fmtU(nbaProps.units) + ")</a>");
-        }
         if (!nbaChips.length) {
-          nbaChips.push('<a class="leo-proof-chip" href="/nba/leans/">Every NBA read frozen pre-tip &middot; Graded public</a>');
+          nbaChips.push('<a class="leo-proof-chip" href="/nba/results/">Every NBA read frozen pre-tip &middot; Graded public</a>');
           nbaChips.push('<a class="leo-proof-chip" href="/methodology/">Zero market inputs inside the model</a>');
         }
 

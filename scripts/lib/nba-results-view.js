@@ -190,7 +190,7 @@ function make(nick) {
     const sepStrip = propCard ? '<section class="sep-strip" aria-label="Player leans record">' + propCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
-      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick and Leo’s Lean is locked before tip and graded at 1 unit each at the posted price, wins and losses.</div>';
+      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick is locked before tip and graded at 1 unit at the posted price, wins and losses. Leo stopped publishing player leans after December 25, 2026; they are now tested in private and are not part of this record.</div>';
 
     const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel ? " selected" : "") + ">" + t + "</option>";
     const filterBar = '<section class="res-bar" aria-label="Filter graded NBA games">' +

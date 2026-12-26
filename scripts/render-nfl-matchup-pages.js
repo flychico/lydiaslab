@@ -29,6 +29,7 @@ const COPY=require("./lib/nfl-page-copy");
 const CALLS=require("./lib/nfl-calls");
 const TD_CALLS=require("./lib/nfl-td-calls");
 const REC_CALLS=require("./lib/nfl-rec-calls");
+const { leansPublic }=require("./lib/lean-cutover");
 const EX=require("./lib/nfl-page-extras");   // head to head, rest, FAQ (Lynold, 2026-11-24)   // DEC-20261119-01: saved calls shown under today's rules
 const niceDate=d=>new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const normTdName=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"").replace(/(jr|sr|ii|iii|iv|v)$/,"");
@@ -1249,6 +1250,7 @@ function officialLeanSection(m){
 function vsLineSection(m){
   const g=m.leo&&m.leo.game;
   if(!g) return "";
+  const PUB=leansPublic(m.date);   // false: projection beside the line only, no side, no tally (lib/lean-cutover.js)
   const A=TEAMS.nick(m.away), H=TEAMS.nick(m.home);
   const propMap=propLinesForGame(m);
   const kickIso=SEO.easternToIso(m.date,m.kickoff);
@@ -1309,7 +1311,7 @@ function vsLineSection(m){
       const price=diff>=0?(mkt&&mkt.over_price):(mkt&&mkt.under_price);
       propCands.push({
         kind:p.market, tag:meta.tag, hasLine:true, score:gap/meta.norm,
-        title:`${p.player} ${side} ${n1(line)} ${meta.label}`,
+        title:PUB?`${p.player} ${side} ${n1(line)} ${meta.label}`:`${p.player} · ${meta.label}`,
         sub:`${TEAMS.nick(p.team)} ${p.depth||""}`.trim(),
         leoVal:`${n1(proj)} ${meta.unit}`,
         lineVal:`${n1(line)}${price!=null?` (${fmtAmS(price)})`:""}`,
@@ -1398,20 +1400,20 @@ function vsLineSection(m){
   }
   if(!selected.length) return "";
   const normN=s=>String(s||"").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,"").replace(/[^a-z]/g,"");
-  m._vlLive={
+  m._vlLive=!PUB?{yards:[],td:[]}:{
     yards:selected.filter(x=>x.live&&x.live.type==="yards").map(x=>x.live),
     td:selected.filter(x=>x.live&&x.live.type==="td").map(x=>x.live)
   };
   const hasTrackable=m._vlLive.yards.length>0||m._vlLive.td.length>0;
   const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const cardsHtml=selected.map(x=>{
-    const lk=x.live?`${x.live.game_id||x.live.date||""}|${normN(x.live.player)}`:"";
-    const liveAttr=x.live?(x.live.type==="td"?`data-nfl-vl-td="${esc(lk)}"`:`data-nfl-vl-yards="${esc(lk)}"`):"";
+    const lk=PUB&&x.live?`${x.live.game_id||x.live.date||""}|${normN(x.live.player)}`:"";
+    const liveAttr=PUB&&x.live?(x.live.type==="td"?`data-nfl-vl-td="${esc(lk)}"`:`data-nfl-vl-yards="${esc(lk)}"`):"";
     return `
     <article class="vl-item${x.hasLine?"":" early"}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(x.tag)}</span>
-        <span class="vl-badge">LEAN</span>
+        <span class="vl-badge">${PUB?"LEAN":"PROJECTION"}</span>
       </div>
       <h3 class="vl-title">${esc(x.title)}</h3>
       ${x.sub?`<div class="vl-sub">${esc(x.sub)}</div>`:""}
@@ -1432,12 +1434,12 @@ function vsLineSection(m){
         <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">MATCHUP LEANS</span>
+        <span class="vl-pill">${PUB?"MATCHUP LEANS":"PROJECTIONS"}</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(A)} vs ${esc(H)} card on X">${xSvg}<span>Share Card</span></button>
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Matchup leans:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.</p>
+      <p class="vl-disc">${PUB?`<b>Matchup leans:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.`:`<b>Projections beside the line:</b> These ${selected.length} spots show where Leo's projections sit furthest from the market across game lines and player props. They are projections, not calls, and are not graded.`}</p>
       ${hasTrackable?`<div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>`:""}
       <div class="vl-grid">${cardsHtml}</div>
     </div>

@@ -163,7 +163,7 @@
 <body>
 <nav id="nav"><div class="nav-inner"><a class="brand" href="/" aria-label="Leo by New Dawn Horizon, home"><img class="brand-mark" src="/brand/logos/ndh-icon-gold.svg" alt="" width="34" height="34"><span class="brand-words"><span class="brand-leo">Leo</span></span></a><div class="nav-sport-selector"><button class="nav-sport active" data-sport="NFL">NFL</button><button class="nav-sport" data-sport="NBA">NBA</button><button class="nav-sport" data-sport="MLB">MLB</button></div><button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button><div class="nav-links"><a class="navlink" href="/nfl/scoreboard/">Scoreboard</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/previews/">Picks ▾</a><span class="nav-drop-menu"><a href="/nfl/week/">This week’s card</a><a href="/nfl/previews/">Official picks &amp; reads</a><a href="/nfl/matchups/">Matchups</a></span></span><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/anytime-touchdowns/">Props ▾</a><span class="nav-drop-menu"><a href="/nfl/anytime-touchdowns/">Anytime Touchdowns</a><a href="/nfl/receiving-yards/">WR Receiving Yards</a></span></span><a class="navlink" href="/nfl/trends/">Trends</a><a class="navlink" href="/nfl/teams/">Teams</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/nfl/tools/">Lab ▾</a><span class="nav-drop-menu"><a href="/member-hub/">Member Hub (Sign In)</a><a href="/nfl/referees/">Referee ATS Trends</a><a href="/nfl/tools/injury-tracker/">Injury Tracker</a><a href="/nfl/tools/model-tuner/">Model Tuner</a><a href="/nfl/member-brief/">Daily Member Brief</a></span></span><a class="navlink" href="/nfl/stats/">Stats</a><a class="navlink" href="/nfl/results/">Results</a><span class="nav-drop"><a class="navlink nav-drop-toggle" href="/parlay/">More ▾</a><span class="nav-drop-menu"><a href="/member-hub/">Member Hub (Sign In)</a><a href="/parlay/">Leo Parlay</a><a href="/nfl/trends/">NFL Trends Explorer</a><a href="/nba/trends/">NBA Trends Explorer</a><a href="/no-vig-odds-calculator-guide/">No-Vig &amp; +EV Calculator</a><a href="/tools/hedge-bet-calculator/">Hedge Bet Calculator</a><a href="/tools/arbitrage-calculator/">Arbitrage Calculator</a><a href="/tools/hold-calculator/">Sportsbook Hold Calculator</a><a href="/tools/parlay-odds-calculator/">Parlay Odds &amp; Hold Calculator</a><a href="/tools/kelly-criterion-calculator/">Kelly Criterion Calculator</a><a href="/tools/implied-probability-converter/">Odds &amp; Probability Converter</a><a href="/nfl/referees/">NFL Referee Trends</a><a href="/nba/referees/">NBA Referee Trends</a><a href="/umpires/">MLB Umpire Trends</a><a href="/data-feed/">Data feed</a><a href="/articles/">Studies &amp; guides</a></span></span><a class="navlink navlink-signin" id="leo-nav-signin" href="/member-hub/">Sign In</a><a class="navlink navlink-cta" id="leo-nav-join" href="/membership/">Join from $10</a></div></div></nav>
 <main class="home-shell">
-<!-- prerendered 2026-12-26T13:35:52.035Z by scripts/prerender-hubs.js; replaced by the page script on load -->
+<!-- prerendered 2026-12-26T13:44:04.136Z by scripts/prerender-hubs.js; replaced by the page script on load -->
 <section class="home-hero">
     <div>
       <p class="eyebrow">Leo by New Dawn Horizon · Free Tools Forever · Paid Proven Calls</p>
@@ -195,10 +195,7 @@
   <section id="record-glance" aria-label="Live public track record and Lab proof bar"><div class="kpi-strip"><a class="kpi-box navy" href="/nfl/results/">
       <span class="kb-l">NFL · ML &amp; Spread Calls</span>
       <div class="kb-top"><span class="kb-v">28-20</span><span class="kb-u pos">+2.65u</span></div>
-      <span class="kb-s">48 of 50 graded · ML 12-7, Spread 16-13</span></a><a class="kpi-box" href="/nfl/receiving-yards/">
-      <span class="kb-l">NFL · WR Receiving Yards</span>
-      <div class="kb-top"><span class="kb-v">16-15</span><span class="kb-u neg">-0.77u</span></div>
-      <span class="kb-s">31 of 50 graded · WR1 &amp; WR2 props since Dec 6</span></a><a class="kpi-box" href="/nba/results/">
+      <span class="kb-s">48 of 50 graded · ML 12-7, Spread 16-13</span></a><a class="kpi-box" href="/nba/results/">
       <span class="kb-l">NBA Leo Picks &amp; MLB 2026</span>
       <div class="kb-top"><span class="kb-v">24-21</span><span class="kb-u neg">-8.18u</span></div>
       <span class="kb-s">45 of 50 graded · MLB 2026 ML 45-31 (+1.78u)</span></a><a class="kpi-box good" href="/membership/#join">
@@ -470,9 +467,8 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
 /* 1. Executive 4-Card Live Track Record Strip */
 (async function glance(){
   const el = document.getElementById("record-glance"); if(!el) return;
-  const [nfl, recRec, nbaDays, mlb] = await Promise.all([
+  const [nfl, nbaDays, mlb] = await Promise.all([
     loadJson("/data/nfl/results-review.json"),
-    loadJson("/data/nfl/rec-picks/record.json"),
     loadJson("/data/nba/results-days.json"),
     loadJson("/data/review/mlb-2026/summary.json")
   ]);
@@ -484,12 +480,6 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
       <span class="kb-l">NFL &middot; ML &amp; Spread Calls</span>
       <div class="kb-top"><span class="kb-v">${w}-${l}</span><span class="kb-u ${uCls(un)}">${fmtU(un)}</span></div>
       <span class="kb-s">${early(w+l)} &middot; ML ${ml.w}-${ml.l}, Spread ${sp.w}-${sp.l}</span></a>`);
-  }
-  if (recRec && recRec.graded) {
-    cards.push(`<a class="kpi-box" href="/nfl/receiving-yards/">
-      <span class="kb-l">NFL &middot; WR Receiving Yards</span>
-      <div class="kb-top"><span class="kb-v">${recRec.won||0}-${recRec.lost||0}${recRec.push?"-"+recRec.push:""}</span><span class="kb-u ${uCls(recRec.units||0)}">${fmtU(recRec.units||0)}</span></div>
-      <span class="kb-s">${early(recRec.graded||0)} &middot; WR1 &amp; WR2 props since Dec 6</span></a>`);
   }
   const nbaPk = nbaDays && nbaDays.season && nbaDays.season.picks;
   const mlbMl = mlb && mlb.official_picks && mlb.official_picks.moneyline && mlb.official_picks.moneyline.frozen;

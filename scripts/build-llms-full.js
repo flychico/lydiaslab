@@ -91,15 +91,11 @@ if (nflRev && nflRev.three) {
 }
 const td = readJson("data/nfl/td-picks/record.json");
 if (td && td.public) rows.push(["NFL official anytime touchdown calls", `since ${td.public.since}`, `${td.public.won}-${td.public.lost}`, u(td.public.units), td.public.graded, `${SITE}/nfl/anytime-touchdowns/`]);
-const rec = readJson("data/nfl/rec-picks/record.json");
-if (rec) rows.push(["NFL official WR receiving yards calls", `since ${rec.since}`, rec.graded ? `${rec.won}-${rec.lost}${rec.push ? "-" + rec.push : ""}` : "none graded yet", rec.graded ? u(rec.units) : "n/a", rec.graded || 0, `${SITE}/nfl/receiving-yards/`]);
 const nbaRes = readJson("data/nba/results.json");
 if (nbaRes && nbaRes.season && nbaRes.season.picks) {
   const p = nbaRes.season.picks;
   rows.push(["NBA Leo Picks (moneyline)", `since ${p.from}`, `${p.won}-${p.lost}`, u(p.units), p.n, `${SITE}/nba/results/`]);
 }
-const props = readJson("data/nba/prop-picks/record.json");
-if (props) rows.push(["NBA official player prop calls (points, rebounds, assists)", `since ${props.since}`, `${props.won}-${props.lost}${props.push ? "-" + props.push : ""}`, u(props.units), props.graded, `${SITE}/nba/tools/player-props/`]);
 if (rows.length) {
   push("| Market | Window | Record | Units | Graded | Ledger |", "|---|---|---|---|---|---|");
   rows.forEach(r => push(`| ${r[0]} | ${r[1]} | ${r[2]} | ${r[3]} | ${r[4] < 50 ? `${r[4]} of 50` : r[4]} | ${r[5]} |`));

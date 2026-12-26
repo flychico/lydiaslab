@@ -343,7 +343,9 @@ function nbaPropsForGame(g) {
 // Leans are Official Prop Calls from 2026-12-16 (Lynold, 2026-12-16 1:54am ET). They keep their own section on the page,
 // now showing the calls frozen in data/nba/prop-picks/<date>.json (source "lean") instead of the moving board.
 const LEANS_OFFICIAL_FROM = "2026-12-16";
-function leansOfficial(g) { return !!(g && g.date && g.date >= LEANS_OFFICIAL_FROM); }
+// They left the public ledger on 2026-12-26: from then the section shows projections beside the line, nothing graded.
+const { leansPublic } = require("./lib/lean-cutover");
+function leansOfficial(g) { return !!(g && g.date && g.date >= LEANS_OFFICIAL_FROM && leansPublic(g.date)); }
 function officialLeanBundle(g, b) {
   if (!leansOfficial(g) || !b) return b;
   nbaPropsForGame(g);
@@ -559,52 +561,27 @@ function nbaReasons(g, fav, P) {
   return out.filter(Boolean).slice(0, 4);
 }
 
-const NBA_PROP_REC = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/nba/prop-picks/record.json"), "utf8")); } catch (e) { return null; } })();
-const isBestNbaLean = c => (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
-function yesterdayLeansStrip(gameDate) {
-  const rec = NBA_PROP_REC;
-  if (!rec || !Array.isArray(rec.days) || !rec.days.length) return "";
-  const prev = rec.days.filter(d => d.date && d.date < gameDate && (d.won + d.lost) > 0).sort((a, b) => b.date.localeCompare(a.date))[0];
-  if (!prev) return "";
-  const fmtU = u => `${u >= 0 ? "+" : ""}${Number(u || 0).toFixed(2)}u`;
-  const shortDt = new Date(prev.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-  const prevBest = (prev.calls || []).filter(c => isBestNbaLean(c) && (c.result === "W" || c.result === "L"));
-  const pbW = prevBest.filter(c => c.result === "W").length;
-  const pbL = prevBest.filter(c => c.result === "L").length;
-  const pbU = prevBest.reduce((s, c) => s + (Number(c.units) || 0), 0);
-  const allBest = rec.days.flatMap(d => d.calls || []).filter(c => isBestNbaLean(c) && (c.result === "W" || c.result === "L"));
-  const abW = allBest.filter(c => c.result === "W").length;
-  const abL = allBest.filter(c => c.result === "L").length;
-  const abU = allBest.reduce((s, c) => s + (Number(c.units) || 0), 0);
-  const prevBestTxt = (pbW + pbL) > 0 ? ` &middot; Best Leans ${pbW}-${pbL} (${fmtU(pbU)})` : "";
-  const sinceTxt = rec.graded ? `Since Dec 16: <b>${rec.won}-${rec.lost}</b> (${fmtU(rec.units)})${(abW + abL) > 0 ? ` &middot; Best Leans <b>${abW}-${abL}</b> (${fmtU(abU)})` : ""}` : "";
-  return `<div class="vl-prev" style="display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:#F7F3EA;border:1px solid #DFD4BC;border-left:3px solid #C9A84C;border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:.82rem;color:#1A2535">
-    <div><span style="font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#8A6816;font-size:.72rem;margin-right:6px">Last night (${esc(shortDt)})</span><b>${prev.won}-${prev.lost}</b> (${fmtU(prev.units)})${prevBestTxt}</div>
-    <div style="color:#4A5568">${sinceTxt} &middot; <a href="/nba/tools/player-props/" style="color:#8A6816;font-weight:700;text-decoration:none">Full board &rarr;</a></div>
-  </div>`;
-}
-
 function focusPropLeansSection(g, b) {
   const pr = b && b.props;
   if (!pr || !pr.items || !pr.items.length) return "";
   const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
   const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const normN = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
-  const hasTrackable = pr.items.slice(0, 5).some(p => p.line != null && p.market);
-  const OFF = !!pr.official;
+  const hasTrackable = leansPublic(g.date) && pr.items.slice(0, 5).some(p => p.line != null && p.market);
+  const OFF = !!pr.official, PUB = leansPublic(g.date);   // PUB false: projection beside the line, no side, no badge, no tally
   const slugifyP = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const cards = pr.items.slice(0, 5).map(p => {
     const pSlug = slugifyP(p.player);
     const hasPage = pSlug && fs.existsSync(path.join(__dirname, "..", "nba", "players", pSlug, "index.html"));
     const playerHtml = hasPage ? `<a href="/nba/players/${esc(pSlug)}/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">${esc(p.player)}</a>` : esc(p.player);
-    const titleHtml = p.line != null ? `${playerHtml} ${esc(p.side)} ${esc(p.line)} ${esc(p.marketLabel)}` : `${playerHtml} (${esc(p.marketLabel)})`;
+    const titleHtml = p.line != null && PUB ? `${playerHtml} ${esc(p.side)} ${esc(p.line)} ${esc(p.marketLabel)}` : PUB ? `${playerHtml} (${esc(p.marketLabel)})` : `${playerHtml} &middot; ${esc(p.marketLabel)}`;
     const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Line not posted yet";
     const gapVal = p.gap != null ? `${p.gap >= 0 ? "+" : ""}${p.gap}` : "Line pending";
-    const liveKey = p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
+    const liveKey = PUB && p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
-        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "TOP EDGE · GRADED" : "LEAN · GRADED") : "EARLY LEAN"}</span>
+        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "TOP EDGE · GRADED" : "LEAN · GRADED") : PUB ? "EARLY LEAN" : "PROJECTION"}</span>
       </div>
       <h3 class="vl-title">${titleHtml}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>
@@ -618,20 +595,19 @@ function focusPropLeansSection(g, b) {
     </article>`;
   }).join("");
   return `
-  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "Leo's leans" : "early leans"}">
+  <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "Leo's leans" : PUB ? "early leans" : "player projections"}">
     <div class="vl-hdr">
       <div>
         <span class="vl-eye">LEO'S NUMBERS VS THE LINE · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</span>
-        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "Leo&rsquo;s leans" : "early leans"}</h2>
+        <h2 class="vl-h" style="border:0;padding:0;margin:4px 0 0">Leo&rsquo;s numbers vs the line, ${OFF ? "Leo&rsquo;s leans" : PUB ? "early leans" : "player projections"}</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">${OFF ? "LEO&rsquo;S LEANS &middot; GRADED" : "EARLY LEANS"}</span>
+        <span class="vl-pill">${OFF ? "LEO&rsquo;S LEANS &middot; GRADED" : PUB ? "EARLY LEANS" : "PLAYER PROJECTIONS"}</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share ${esc(NA)} vs ${esc(NH)} card on X">${xSvg}<span>Share Card</span></button>
       </div>
     </div>
     <div class="vl-body">
-      ${OFF ? `<p class="vl-disc"><b>Leo&rsquo;s Leans:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are graded as Leo&rsquo;s Leans. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA lean record.</p>` : `<p class="vl-disc"><b>Early player leans:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Lines and leans finalize after the afternoon injury report.</p>`}
-      ${OFF ? yesterdayLeansStrip(g.date) : ""}
+      ${OFF ? `<p class="vl-disc"><b>Leo&rsquo;s Leans:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are graded as Leo&rsquo;s Leans. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA lean record.</p>` : !PUB ? `<p class="vl-disc"><b>Player projections:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>` : `<p class="vl-disc"><b>Early player leans:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Lines and leans finalize after the afternoon injury report.</p>`}
       ${hasTrackable ? `<div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>` : ""}
       <div class="vl-grid">${cards}</div>
     </div>
@@ -700,7 +676,7 @@ function focusStepUpsSection(g, b) {
       ).join("");
       const nW = +(String(s.combinedStepUps.basis || "").match(/(\d+)g without/) || [])[1];
       const small = Number.isFinite(nW) && nW < 5 ? ` <b style="color:#a12a2a">Small sample: ${nW} game${nW === 1 ? "" : "s"}.</b>` : "";
-      blocks = `<div class="su-out">${outHeaders}<div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (${esc(s.combinedStepUps.basis)}). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the leans.${small}</div>${renderTbl(s.combinedStepUps.rows)}</div>`;
+      blocks = `<div class="su-out">${outHeaders}<div class="dim" style="font-size:.74rem;margin:6px 0">What teammates averaged in past games with and without them (${esc(s.combinedStepUps.basis)}). These are past averages, not Leo&rsquo;s projection; Leo&rsquo;s numbers are in the player projections.${small}</div>${renderTbl(s.combinedStepUps.rows)}</div>`;
     } else {
       blocks = s.outs.map(o => {
         const rows = o.stepUps.length
@@ -883,7 +859,7 @@ function nbaTopSignupBar(g) {
   return `<section class="top-su leo-conv" id="signup" aria-label="Free NBA card sign up">
     <div class="top-su-txt">
       <b>Get Leo&rsquo;s free NBA card before tipoff</b>
-      <span>${esc(NA)} vs ${esc(NH)} final read, leans &amp; live tracker by email. Free, graded in public.</span>
+      <span>${esc(NA)} vs ${esc(NH)} final read, injury status and player projections by email. Free.</span>
     </div>
     <form class="lydia-signup-form top-su-form" data-list="free-preview" data-slot="matchup-top" data-thanks="You&rsquo;re on the list. Leo&rsquo;s free NBA card arrives before tipoff.">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
@@ -1284,7 +1260,7 @@ ${staticNav("nba")}
     <div>
       <b>Get ${esc(NA)} at ${esc(NH)} Final Read &amp; Free NBA Card</b>
       <div class="leo-proof-strip" data-leo-proof-strip="nba"></div>
-      <p>Pre-tip win probabilities, Leo’s Leans, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
+      <p>Pre-tip win probabilities, player projections, injury adjustments, and referee context before tipoff. Free, zero spam.</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. Tonight&rsquo;s free NBA &amp; NFL card arrives before tip or kickoff.">
       <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address">
@@ -1312,7 +1288,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
 (function(){
   const propCalls = ${JSON.stringify(nbaPropsForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
   const fadeCalls = [];
-  const leanCalls = ${JSON.stringify(((FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line), price: p.odds != null && Number.isFinite(Number(p.odds)) ? Number(p.odds) : null }))).replace(/</g, "\\u003c")};
+  const leanCalls = ${JSON.stringify(((leansPublic(g.date) && FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line), price: p.odds != null && Number.isFinite(Number(p.odds)) ? Number(p.odds) : null }))).replace(/</g, "\\u003c")};
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

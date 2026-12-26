@@ -135,13 +135,11 @@ function loadUpcomingSlate() {
 
 function buildHtml() {
   const { weekNum, activeDates, rows, officialCalls } = loadUpcomingSlate();
-  const record = readJson(path.join(NFL_DIR, "rec-picks", "record.json")) || {
-    since: REC_CALLS.OFFICIAL_FROM, picks: 0, graded: 0, won: 0, lost: 0, push: 0, units: 0, days: []
-  };
+  const record = { graded: 0 };   // no public receiving record after the 2026-12-26 cutover
 
   const wkLabel = weekNum ? `Week ${weekNum}` : "This Week";
-  const title = `NFL WR1 & WR2 Receiving Yards Props & Leo's Leans (${wkLabel}) | Leo`;
-  const desc = `Free NFL WR1 and WR2 receiving yards projections and Leo's Leans for ${wkLabel}: 10-30 yard gap vs market lines, injury availability checks, projected floor-to-ceiling yardage ranges, and live Sunday tracking.`;
+  const title = `NFL WR1 & WR2 Receiving Yards Projections (${wkLabel}) | Leo`;
+  const desc = `Free NFL WR1 and WR2 receiving yards projections for ${wkLabel}, beside the market line, with injury status and projected floor to ceiling yardage ranges.`;
   const canonical = "https://ndhorizon.com/nfl/receiving-yards/";
 
   const offKeySet = new Set(officialCalls.map(c => `${c.game_id}|${norm(c.player)}`));
@@ -200,10 +198,7 @@ function buildHtml() {
           <div class="rc-live" data-rec-live="${esc(key)}"></div>
         </article>`;
       }).join("")}</div>`
-    : `<div class="rc-empty">
-        <h3>Leo&rsquo;s WR1 / WR2 Receiving Yards Leans lock on game day</h3>
-        <p>${activeDates.length ? `Upcoming slate: <b>${activeDates.map(niceDate).join(" &middot; ")}</b> (${sortedRows.length} WR1 &amp; WR2 projections ready below).` : "No active slate right now."} Market receiving yards lines post on game morning. Up to <b>5 WR Leans</b> lock automatically at first kickoff when Leo's projection sits <b>10 to 30 yards</b> off the line at <b>-135 to +150</b> (WR1 priority, skipping Questionable/Rest Overs and 15+ mph wind Overs).</p>
-      </div>`;
+    : "";
 
   const gamesList = [...new Set(sortedRows.map(r => r.matchup))].sort();
   const tableRows = sortedRows.map(r => {
@@ -234,18 +229,13 @@ function buildHtml() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "How does Leo pick WR Receiving Yards Leans?",
-        acceptedAnswer: { "@type": "Answer", text: "Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. Top WR Leans lock before kickoff when Leo's projection sits meaningfully off the posted market line, accounting for injury availability and weather, and are graded publicly." }
+        name: "How does Leo project WR receiving yards?",
+        acceptedAnswer: { "@type": "Answer", text: "Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. The projection blends expected targets, yards per target, the opponent's pass defense, injury status and weather, and is shown beside the posted market line." }
       },
       {
         "@type": "Question",
         name: "Why does Leo focus on WR1 and WR2 receivers?",
         acceptedAnswer: { "@type": "Answer", text: "In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR1 and WR2 wide receivers showed steadier target volume and stronger results than depth receivers." }
-      },
-      {
-        "@type": "Question",
-        name: "Can I track Leo's WR Receiving Yards Leans live during Sunday games?",
-        acceptedAnswer: { "@type": "Answer", text: "Yes. Every WR Lean card on this page and on the NFL Scoreboard polls ESPN live receiving box scores every 45 seconds during active games, updating live yards, catches, targets, and Over/Under progress automatically." }
       }
     ]
   };
@@ -340,30 +330,27 @@ ${staticNav("nfl")}
 <main class="rc-wrap">
   <section class="rc-hero">
     <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} </p>
-    <h1>WR1 &amp; WR2 Receiving Yards: Leo&rsquo;s Leans &amp; Projections</h1>
-    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. Leo&rsquo;s Leans lock before kickoff and are graded in public.</p>
+    <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
+    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. These are projections, not calls, and carry no betting record.</p>
   </section>
 
   ${activeDates.length && activeDates.every(d => d < etToday()) ? `<div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">${esc(wkLabel)} is complete.</b> ${weekNum ? `Week ${weekNum + 1}` : "Next week's"} WR receiving yards board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">${weekNum ? `Week ${weekNum + 1}` : "Next week"} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>` : ""}
 
   <section class="rc-kpis" aria-label="Receiving yards summary">
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Leo&rsquo;s WR Leans (${esc(wkLabel)})</div><div class="val">${officialCalls.length}</div><div class="sub">${officialCalls.length ? "Up to 5/day · WR1 priority" : "Locks on game morning"}</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Graded Record (since Dec 6)</div><div class="val">${esc(recStr)}</div><div class="sub">${esc(recSub)}</div></article>
     <article class="rc-kpi" style="text-align:center"><div class="lbl">WR1 &amp; WR2 Board</div><div class="val">${sortedRows.length}</div><div class="sub">${sortedRows.filter(r => r.depth === "WR1").length} WR1 &middot; ${sortedRows.filter(r => r.depth === "WR2").length} WR2 projected</div></article>
-    <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Frozen before kickoff &middot; graded publicly</div></article>
+    <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Updated through game morning</div></article>
   </section>
 
   <div id="rec-live-bar"></div>
 
-  <h2 class="rc-sec"><span>Leo&rsquo;s WR1 / WR2 Receiving Yards Leans</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/anytime-touchdowns/" style="font-size:.86rem">Anytime Touchdowns &rarr;</a>${officialCalls.length ? '<span id="rec-share-slot"></span>' : ""}</span></h2>
-  ${callsHtml}
+   ${callsHtml ? `<h2 class="rc-sec"><span>Leo&rsquo;s WR1 / WR2 Receiving Yards Calls</span><span id="rec-share-slot"></span></h2>${callsHtml}` : ""}
 
 
   <section id="signup" aria-label="Morning Edge Email" style="background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:16px;padding:18px 20px;margin:0 0 20px;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:center">
     <div>
       <div style="font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#E4C878">Free Game-Morning Delivery</div>
       <div style="font-family:'EB Garamond',Georgia,serif;font-size:1.38rem;font-weight:600;color:#fff;margin:2px 0 4px">Get Sunday&rsquo;s Free NFL Card Before Lines Move</div>
-      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and WR leans. Every result graded publicly in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>.</p>
+      <p style="margin:0;font-size:.82rem;color:rgba(245,240,232,.8)">Delivered free by email before kickoff with game reads and projections. Moneyline and spread calls are graded in <a href="/nfl/results/" style="color:#E4C878">NFL Results</a>.</p>
     </div>
     <form class="lydia-signup-form" data-list="free-preview" data-thanks="You&rsquo;re on the list. The next free card arrives before kickoff." style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="hidden" name="bot-field">
@@ -372,7 +359,7 @@ ${staticNav("nfl")}
     </form>
   </section>
 
-  <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/results/#rec-picks" style="font-size:.86rem">Graded NFL Results &rarr;</a><span id="rec-wb-share-slot"></span></span></h2>
+  <h2 class="rc-sec"><span>Full ${esc(wkLabel)} WR1 &amp; WR2 Receiving Yards Board</span><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><a class="wk-link" href="/nfl/results/" style="font-size:.86rem">Graded NFL Results &rarr;</a><span id="rec-wb-share-slot"></span></span></h2>
   <div class="rc-controls">
     <input id="rec-q" type="search" placeholder="Search player, team, or matchup..." aria-label="Search WR receiving yards">
     <select id="rec-depth" aria-label="Filter depth"><option value="">WR1 &amp; WR2</option><option value="WR1">WR1 only</option><option value="WR2">WR2 only</option></select>

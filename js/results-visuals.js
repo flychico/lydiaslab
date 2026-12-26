@@ -91,39 +91,10 @@
   // ---- Data Loaders ----
   async function loadNba() {
     const v = "?v=" + Date.now();
-    const [propRes, csvRes] = await Promise.all([
-      fetch("/data/nba/prop-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+    const [csvRes] = await Promise.all([   // player leans left the public record on 2026-12-26
       fetch("/data/nba/results-ledger.csv" + v, { cache: "no-store" }).then(r => r.ok ? r.text() : "").catch(() => "")
     ]);
     const bets = [];
-    if (propRes && Array.isArray(propRes.days)) {
-      for (const day of propRes.days) {
-        const dt = day.date;
-        for (const c of day.calls || []) {
-          if (c.result !== "W" && c.result !== "L") continue;
-          const mkt = String(c.market || "pts").toLowerCase();
-          const side = String(c.side || "over").toLowerCase();
-          const price = num(c.price) != null ? num(c.price) : -110;
-          const u = num(c.units) != null ? num(c.units) : (c.result === "W" ? payout(price) : -1);
-          bets.push({
-            date: dt,
-            category: "lean",
-            lane: `${MKT_LABEL[mkt] || mkt.toUpperCase()} ${side === "over" ? "Over" : "Under"}`,
-            isBest: isNbaBest(c),
-            player: c.player || "Player",
-            team: c.team || "",
-            callText: `${side === "over" ? "Over" : "Under"} ${c.line} ${MKT_LABEL[mkt] || mkt.toUpperCase()}`,
-            leoText: c.proj != null ? String(c.proj) : "-",
-            actualText: c.actual != null ? String(c.actual) : "-",
-            price,
-            breakeven: impliedPct(price),
-            result: c.result,
-            units: u,
-            units110: c.result === "W" ? 100 / 110 : -1
-          });
-        }
-      }
-    }
     if (csvRes) {
       for (const r of parseCsv(csvRes)) {
         const res = String(r.pick_result || "").toLowerCase();
@@ -156,37 +127,10 @@
 
   async function loadNfl() {
     const v = "?v=" + Date.now();
-    const [recRes, revRes] = await Promise.all([
-      fetch("/data/nfl/rec-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+    const [revRes] = await Promise.all([   // receiving calls left the public record on 2026-12-26
       fetch("/data/nfl/results-review.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
     const bets = [];
-    if (recRes && Array.isArray(recRes.days)) {
-      for (const day of recRes.days) {
-        for (const c of day.calls || []) {
-          if (c.result !== "W" && c.result !== "L") continue;
-          const side = String(c.side || "over").toLowerCase();
-          const price = num(c.price) != null ? num(c.price) : -112;
-          const u = num(c.units) != null ? num(c.units) : (c.result === "W" ? payout(price) : -1);
-          bets.push({
-            date: c.date || day.date,
-            category: "rec",
-            lane: `${c.depth || "WR"} ${side === "over" ? "Over" : "Under"}`,
-            isBest: true,
-            player: c.player || "WR",
-            team: c.team || "",
-            callText: `${side === "over" ? "Over" : "Under"} ${c.line} rec yds`,
-            leoText: c.projection != null ? `${c.projection} yds` : "-",
-            actualText: c.actual != null ? `${c.actual} yds` : "-",
-            price,
-            breakeven: impliedPct(price),
-            result: c.result,
-            units: u,
-            units110: c.result === "W" ? 100 / 110 : -1
-          });
-        }
-      }
-    }
     if (revRes && Array.isArray(revRes.games)) {
       for (const g of revRes.games) {
         if (!g.date || g.date < "2026-11-02" || !Array.isArray(g.calls)) continue;
@@ -494,7 +438,6 @@
     const scopeDefs = SPORT === "nfl"
       ? [
           { id: "all", label: "All Official Calls" },
-          { id: "rec", label: "WR Rec Yards" },
           { id: "spread", label: "Spread" },
           { id: "ml", label: "Moneyline" }
         ]
@@ -505,10 +448,7 @@
           { id: "ml", label: "Moneyline" }
         ]
       : [
-          { id: "lean", label: "Player Leans" },
-          { id: "best", label: "Best Leans Only" },
-          { id: "ml", label: "Moneyline Picks" },
-          { id: "all", label: "All NBA Bets" }
+          { id: "ml", label: "Moneyline Picks" }
         ];
 
     const state = {
@@ -618,7 +558,6 @@
 
     function getScoped() {
       if (state.scope === "all") return allBets;
-      if (state.scope === "best") return allBets.filter(b => b.category === "lean" && b.isBest);
       return allBets.filter(b => b.category === state.scope);
     }
 
@@ -665,7 +604,7 @@
       const hasBest = bets.some(b => b.isBest) && bets.some(b => !b.isBest);
       if (hasBest) {
         series.unshift({
-          label: SPORT === "nfl" ? "WR Rec + Spread" : SPORT === "mlb" ? "Strikeout Unders + ML" : "Best Leans (Edge >= 0.45)",
+          label: SPORT === "nfl" ? "Spread" : SPORT === "mlb" ? "Strikeout Unders + ML" : "Top edge",
           color: "#147A52",
           tipColor: "#34D399",
           width: 2.8,

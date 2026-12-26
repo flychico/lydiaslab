@@ -76,9 +76,10 @@ function nbaProps() {
 
 function nflReceiving() {
   const dir = path.join(ROOT, "data/nfl/rec-picks");
-  const rec = readJson("data/nfl/rec-picks/record.json");
+  const { leansPublic } = require("./lib/lean-cutover");
+  const rec = leansPublic(TODAY) ? readJson("data/nfl/rec-picks/record.json") : null;
   let date = TODAY, calls = [];
-  if (fs.existsSync(dir)) {
+  if (leansPublic(TODAY) && fs.existsSync(dir)) {
     const files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
     for (let i = files.length - 1; i >= 0; i--) {
       const d = readJson(`data/nfl/rec-picks/${files[i]}`);
@@ -231,8 +232,6 @@ function reuse() {
     for (const wk of new Set([wks[wks.length - 1], ...wks.filter(isCurrent)].filter(Boolean))) out.push([`nfl/week/${wk}/index.html`, picks]);
   }
   if (picks) out.push(["nfl/matchups/index.html", picks]);
-  const nbaRes = ogOf("nba/results/index.html");
-  if (nbaRes) out.push(["nba/leans/index.html", nbaRes]);
   // The X feed's board and trend replies link the matchup hubs; they must never carry the plain card
   // (Manager, 2026-12-21: every board and trend post that day was skipped for the plain card).
   const nbaPropsCard = ogOf("nba/tools/player-props/index.html");

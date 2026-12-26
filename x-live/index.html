@@ -363,9 +363,7 @@ renderNav("/"); renderFooter();
 
     // Load season records + referee hubs + focus cards + trend spotlights + trend calls in parallel
     const [nbaPropRec, nflRecRec, nflLeanRec, nflRefData, nbaRefData, nbaFocusData, nflTrendLib, nbaTrendLib, trendCallsRec] = await Promise.all([
-      getJson("/data/nba/prop-picks/record.json"),
-      getJson("/data/nfl/rec-picks/record.json"),
-      getJson("/data/nfl/lean-picks/record.json"),
+      null, null, null,   // player leans and receiving calls left the public record at the 2026-12-26 cutover
       getJson("/data/nfl/referees.json"),
       getJson("/data/nba/referees.json"),
       getJson("/data/nba/focus-cards-today.json"),
@@ -381,7 +379,7 @@ renderNav("/"); renderFooter();
       Promise.all(nbaDates.map(async dt => {
         const [picks, props, sb] = await Promise.all([
           getJson("/data/nba/picks-" + dt + ".json"),
-          getJson("/data/nba/prop-picks/" + dt + ".json"),
+          null,
           dt <= today ? fetchEspnBoard(NBA_SB, dt, NBA_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
         ]);
         return { date: dt, picks, props, sb };
@@ -390,8 +388,7 @@ renderNav("/"); renderFooter();
         const [picks, matchups, rec, leans, sb] = await Promise.all([
           getJson("/data/nfl/picks-" + dt + ".json"),
           getJson("/data/nfl/matchups/" + dt + ".json"),
-          getJson("/data/nfl/rec-picks/" + dt + ".json"),
-          getJson("/data/nfl/lean-picks/" + dt + ".json"),
+          null, null,
           dt <= today ? fetchEspnBoard(NFL_SB, dt, NFL_FROM_ESPN) : Promise.resolve({ byId: {}, byMatch: {} })
         ]);
         return { date: dt, picks, matchups, rec, leans, sb };

@@ -23,6 +23,7 @@
   "use strict";
 
   const OFFICIAL_FROM = "2026-12-06";
+  const PUBLIC_UNTIL = "2026-12-25"; // same date as LEANS_PUBLIC_UNTIL in scripts/lib/lean-cutover.js
   const AVAIL_GUARD_FROM = "2026-12-08"; // blocks Over calls on Questionable or Rest/NIR WRs (Option 1, Lynold 2026-12-07)
   const ELIGIBLE_DEPTHS = ["WR1", "WR2"];
   const MIN_GAP = 10;
@@ -115,6 +116,7 @@
     const cap = maxCount == null ? MAX_PER_DAY : maxCount;
     const passed = [];
     for (const c of candidates || []) {
+      if (c && c.date && String(c.date) > PUBLIC_UNTIL) continue; // no public receiving calls after the cutover
       const ev = evaluate(c);
       if (!ev.ok) continue;
       passed.push({
@@ -146,6 +148,7 @@
 
   const api = {
     OFFICIAL_FROM,
+    PUBLIC_UNTIL,
     AVAIL_GUARD_FROM,
     ELIGIBLE_DEPTHS,
     MIN_GAP,

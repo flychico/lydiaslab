@@ -117,8 +117,10 @@ function picksPost() {
   const items = [];
   for (const g of games) {   // every pick of the night, started or not (locked picks stay), so a later refresh never drops one
     const pk = g.leo.pick;
-    if (pk && pk.ok !== false) items.push({ game_id: String(g.game_id), type: "pick", side: pk.side, p: pk.p, price: pk.price, team: nick(g, pk.side), full: g[pk.side + "_name"] || nick(g, pk.side), code: code(g, pk.side) });
+    // The morning card saves { early: true } until picks are decided: never a pick (2026-12-26, "ML NaN" post).
+    if (pk && pk.side && pk.ok !== false) items.push({ game_id: String(g.game_id), type: "pick", side: pk.side, p: pk.p, price: pk.price, team: nick(g, pk.side), full: g[pk.side + "_name"] || nick(g, pk.side), code: code(g, pk.side) });
   }
+  if (!items.length && open.some(g => g.leo.pick && g.leo.pick.early)) return null;   // not decided yet, so not "no picks tonight" either
   let kind = "picks";
   if (!items.length) {
     kind = "reads";
@@ -303,6 +305,7 @@ function statOfNight() {
 
 /* ---------- Official NBA Player Prop Calls (id: "props" & "propres") ---------- */
 const PROP_CALLS = require("./lib/nba-prop-calls");
+const { leansPublic } = require("./lib/lean-cutover");
 const PROP_MK = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
 const PROP_MARK = { W: "✅", L: "❌", P: "➖" };
 const teamNickByCode = codeStr => {
@@ -312,6 +315,7 @@ const teamNickByCode = codeStr => {
 };
 
 function propsPicksPost(existing) {
+  if (!leansPublic(DATE)) return null; // leans are not posted from 2026-12-26 (an older saved post is dropped too)
   if (DATE < PROP_CALLS.OFFICIAL_FROM) return existing || null;
   const docP = readJson(path.join(DIR, "prop-picks", `${DATE}.json`), null);
   const calls = (docP && docP.calls) || [];
@@ -378,7 +382,7 @@ function propsText(title, hook, calls, recBit) {
 }
 
 function propsResultsPost() {
-  if (DATE < PROP_CALLS.OFFICIAL_FROM) return null;
+  if (!leansPublic(DATE) || DATE < PROP_CALLS.OFFICIAL_FROM) return null;
   const R = readJson(path.join(DIR, "prop-picks", "record.json"), null);
   const day = R && Array.isArray(R.days) ? R.days.find(d => d.date === DATE) : null;
   if (!day || !day.graded || !(day.calls && day.calls.length)) return null;
@@ -475,6 +479,11 @@ const isPropsOnly = ONLY === "props";
 // dropped and the Timberwolves added after the 1pm tip, and no updated post went out). Picks on games already
 // started cannot change (the price lock keeps them), so only later games can move it; send-x-posts.js emails
 // the change as "(updated)".
+{
+  const n = doc.posts.length;   // drop a post saved broken before the fix above
+  doc.posts = doc.posts.filter(x => !(["picks", "nuke"].includes(x.id) && /NaN|undefined/.test(JSON.stringify([x.lines, x.text, x.update_key]))));
+  if (doc.posts.length !== n) changed.push("broken picks removed");
+}
 const firstTip = games.length ? new Date(Math.max(...games.map(g => Date.parse(g.tip_utc)).filter(Number.isFinite))) : null;
 if (!isPropsOnly && ONLY !== "results" && (!has("picks") || (firstTip && NOW < firstTip))) {
   const p = picksPost();
@@ -485,6 +494,8 @@ if (ONLY !== "results" && !has("ptssheet")) {
   const ps = pointsCheatSheetPost(null);
   if (ps) { doc.posts.push(ps); changed.push("ptssheet"); }
 }
+// After the cutover a saved leans post is removed, never carried forward (scripts/lib/lean-cutover.js).
+if (!leansPublic(DATE) && doc.posts.some(x => x.id === "props")) { doc.posts = doc.posts.filter(x => x.id !== "props"); changed.push("props"); }
 // Official NBA Prop Calls post (id: "props"): updates pre-tip, freezes once calls lock, emailed by send-x-posts.js.
 if (ONLY !== "results" && DATE >= PROP_CALLS.OFFICIAL_FROM) {
   const oldP = doc.posts.find(x => x.id === "props");

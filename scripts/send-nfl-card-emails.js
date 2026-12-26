@@ -224,16 +224,7 @@ function nflMemberToday(games, nGameCalls = 0, tdN = 0, recN = 0) {
     tdN ? `${tdN} TD` : "",
     recN ? `${recN} WR receiving yards` : ""
   ].filter(Boolean).join(", ");
-  const recProof = (() => {
-    try {
-      const r = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks/record.json"), "utf8"));
-      if (r && r.graded > 0 && +r.units > 0) {
-        const cnt = r.graded < 50 ? `${r.graded} of 50 graded` : `${r.graded} graded`;
-        return ` Official WR receiving yards calls are ${r.won}-${r.lost} (+${Number(r.units).toFixed(2)} units, ${cnt}).`;
-      }
-    } catch (e) {}
-    return "";
-  })();
+  const recProof = "";   // no receiving record after the 2026-12-26 cutover
   const callLead = total ? `${total} official call${total === 1 ? "" : "s"} (${parts}), plus ` : "";
   return `Members got this today: ${callLead}the full breakdown, quarterback and injury inputs, and referee splits on ${nflGameCountWords(games.length)}, plus tomorrow morning's miss review.${recProof}`;
 }

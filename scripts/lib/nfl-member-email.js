@@ -78,7 +78,7 @@ function recordTiles(rv) {
   };
   const NAME = { ml: "Moneyline", spread: "Spread", total: "Total" };
   const items = CALLS.MARKETS.filter(k => T3[k]).map(k => one(NAME[k], T3[k]));   // totals are information only (DEC-20261119-01)
-  const recRec = readJsonSafe("data/nfl/rec-picks/record.json");
+  const recRec = null; // receiving calls left the public record on 2026-12-26
   if (recRec && recRec.graded > 0) {
     items.push({ label: "WR Rec Yards", value: rec(recRec.won, recRec.lost, recRec.push), sub: `${u(recRec.units)} &middot; ${recRec.graded < 50 ? `${recRec.graded} of 50 graded` : `${recRec.graded} graded`}` });
   }
@@ -319,7 +319,7 @@ function brief(games, opts = {}) {
   const nGameCalls = allItems.reduce((a, x) => a + (x.C ? x.C.count : 0), 0);
   const nRec = slateProps.recCalls.length;
   const totalCalls = nGameCalls + nRec;
-  const callBreakdown = `${nGameCalls} game, ${nRec} WR`;
+  const callBreakdown = nRec ? `${nGameCalls} game, ${nRec} WR` : `${nGameCalls} game`;
 
   const topCallRows = [];
   const topCallText = [];

@@ -132,10 +132,11 @@ function yesterdayBanner(sport, date) {
     return Number.isFinite(t1) && Number.isFinite(t0) && Math.round((t1 - t0) / 864e5) === 1;
   };
 
+  const LEANS = require("./lean-cutover").leansPublic(date);   // leans and receiving calls left the record at the cutover
   let lastDate = "", w = 0, l = 0, p = 0, u = 0, detail = "", resultsUrl = `${SITE}/${sp}/results/`;
 
   if (sp === "nba") {
-    const propDoc = readJ("data/nba/prop-picks/record.json");
+    const propDoc = LEANS ? readJ("data/nba/prop-picks/record.json") : null;
     const mlDoc = readJ("data/nba/results-days.json");
     const propDays = ((propDoc && propDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);
     const mlDays = ((mlDoc && mlDoc.days) || []).filter(d => d.date < date && d.calls && ((d.calls.w || 0) + (d.calls.l || 0)) > 0);
@@ -153,8 +154,8 @@ function yesterdayBanner(sport, date) {
     if (parts.length > 1) detail = parts.join(" · ");
   } else if (sp === "nfl") {
     const rv = readJ("data/nfl/results-review.json");
-    const recDoc = readJ("data/nfl/rec-picks/record.json");
-    const tdDoc = readJ("data/nfl/td-picks/record.json");
+    const recDoc = LEANS ? readJ("data/nfl/rec-picks/record.json") : null;
+    const tdDoc = LEANS ? readJ("data/nfl/td-picks/record.json") : null;
     const rvDates = [...new Set(((rv && rv.games) || []).filter(g => g.date < date && (g.calls || []).some(c => c.result)).map(g => g.date))];
     const recDays = ((recDoc && recDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);
     const tdDays = (((tdDoc && tdDoc.public && tdDoc.public.days) || [])).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);

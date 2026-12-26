@@ -71,7 +71,7 @@ if (nflGames.length) {
 }
 
 // ---------- NBA Official Prop Calls ----------
-const nbaPropRec = rj("data/nba/prop-picks/record.json");
+const nbaPropRec = require("./lib/lean-cutover").leansPublic(DATE) ? rj("data/nba/prop-picks/record.json") : null;
 const nbaPropDay = nbaPropRec && Array.isArray(nbaPropRec.days) ? nbaPropRec.days.find(d => d.date === DATE && d.graded) : null;
 if (nbaPropDay && (nbaPropDay.won || nbaPropDay.lost || nbaPropDay.push)) {
   out.markets.push({

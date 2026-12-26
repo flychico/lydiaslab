@@ -21,6 +21,7 @@
   "use strict";
 
   const OFFICIAL_FROM = "2026-11-30";
+  const PUBLIC_UNTIL = "2026-12-25"; // same date as LEANS_PUBLIC_UNTIL in scripts/lib/lean-cutover.js
   const MULTI_MARKET_FROM = "2026-12-01";
   const CANDIDATE_B_FROM = "2026-12-14"; // Monday rule window (Lynold 2026-12-11): UNDERs only + max edge +20% trap cap
   const STEPUP_GUARD_FROM = "2026-12-17"; // Lynold 2026-12-16 override: block UNDERs into heavy step-up usage spikes (45+ absent min or OUT creator/scorer)
@@ -210,6 +211,7 @@
     const cap = (opt && opt.maxCount != null) ? opt.maxCount : MAX_PER_DAY;
     const allowed = (opt && opt.eligibleMarkets) || ELIGIBLE_MARKETS;
     const date = (opt && opt.date) || null;
+    if (date && date > PUBLIC_UNTIL) return []; // no public prop calls after the cutover (scripts/lib/lean-cutover.js)
     const cands = [];
     for (const p of players || []) {
       for (const mk of allowed) {

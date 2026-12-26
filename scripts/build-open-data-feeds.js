@@ -106,56 +106,7 @@ function buildNbaPlayerProjections() {
   return { count, date: doc.date || "" };
 }
 
-// 2. NBA Graded Player Leans Ledger (Leo's Leans since Dec 16)
-function buildNbaLeans() {
-  const doc = readJson("data/nba/prop-picks/record.json", {});
-  const days = Array.isArray(doc.days) ? doc.days : [];
-  const cols = [
-    "date", "game_id", "player", "team", "opponent", "home", "market",
-    "side", "leo_proj", "line", "price", "actual", "actual_minutes", "result", "units"
-  ];
-  const rows = [];
-  for (const day of days) {
-    const d = day.date || "";
-    const list = Array.isArray(day.calls) ? day.calls : (Array.isArray(day.picks) ? day.picks : []);
-    for (const c of list) {
-      if (!c || !c.player) continue;
-      rows.push({
-        date: d,
-        game_id: c.game_id || "",
-        player: c.player,
-        team: c.team || "",
-        opponent: c.opp || "",
-        home: c.home ? 1 : 0,
-        market: String(c.market || "").toUpperCase(),
-        side: c.side || "",
-        leo_proj: r1(c.proj),
-        line: c.line ?? "",
-        price: c.price ?? "",
-        actual: c.actual ?? "",
-        actual_minutes: c.actual_minutes ?? "",
-        result: c.result || "PENDING",
-        units: c.units != null ? r2(c.units) : "",
-      });
-    }
-  }
-  rows.sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.player).localeCompare(String(b.player)));
-  const count = writeFeed("nba-leans", cols, rows, {
-    id: "nba-leans",
-    sport: "NBA",
-    since: doc.since || "2026-12-16",
-    summary: {
-      graded: doc.graded || 0,
-      won: doc.won || 0,
-      lost: doc.lost || 0,
-      push: doc.push || 0,
-      void: doc.void || 0,
-      units: doc.units != null ? r2(doc.units) : 0,
-    },
-    description: "Publicly graded ledger of Leo's NBA Player Leans since December 16, 2026, including frozen pre-tip projection, posted line, actual boxscore result, and flat 1-unit outcome.",
-  });
-  return { count, won: doc.won || 0, lost: doc.lost || 0, units: doc.units || 0 };
-}
+// 2 and 4. The NBA leans and NFL receiving call downloads came down at the 2026-12-26 cutover (lib/lean-cutover.js).
 
 // 3. NFL Weekly Player Yardage Projections (pure Leo projections, zero book lines)
 function buildNflPlayerProjections() {
@@ -190,72 +141,6 @@ function buildNflPlayerProjections() {
     description: "Leo independent pre-kickoff NFL player yardage projections (quarterback passing, running back rushing, wide receiver and tight end receiving yards). No sportsbook lines included.",
   });
   return { count, dates: wb.dates || [] };
-}
-
-// 4. NFL Graded Player Ledger (Receiving Yards Calls + Focus Leans; excludes retired Anytime TD calls)
-function buildNflPropsGraded() {
-  const rec = readJson("data/nfl/rec-picks/record.json", {});
-  const leans = readJson("data/nfl/lean-picks/record.json", {});
-  const cols = [
-    "date", "game_id", "category", "player", "team", "opponent",
-    "side", "leo_proj", "line", "price", "actual", "result", "units"
-  ];
-  const rows = [];
-
-  for (const day of (rec.days || [])) {
-    const list = Array.isArray(day.calls) ? day.calls : (Array.isArray(day.picks) ? day.picks : []);
-    for (const c of list) {
-      if (!c || !c.player) continue;
-      rows.push({
-        date: c.date || day.date || "",
-        game_id: c.game_id || "",
-        category: "WR Receiving Yards",
-        player: c.player,
-        team: c.team || "",
-        opponent: c.opponent || "",
-        side: c.side || "",
-        leo_proj: r1(c.projection),
-        line: c.line ?? "",
-        price: c.price ?? "",
-        actual: c.actual ?? "",
-        result: c.result || "PENDING",
-        units: c.units != null ? r2(c.units) : "",
-      });
-    }
-  }
-
-  for (const day of (leans.days || [])) {
-    const list = Array.isArray(day.calls) ? day.calls : (Array.isArray(day.picks) ? day.picks : []);
-    for (const c of list) {
-      if (!c || !c.player) continue;
-      rows.push({
-        date: c.date || day.date || "",
-        game_id: c.game_id || "",
-        category: "Focus Game Lean",
-        player: c.player,
-        team: c.team || "",
-        opponent: c.opponent || "",
-        side: c.side || "",
-        leo_proj: r1(c.projection),
-        line: c.line ?? "",
-        price: c.price ?? "",
-        actual: c.actual ?? "",
-        result: c.result || "PENDING",
-        units: c.units != null ? r2(c.units) : "",
-      });
-    }
-  }
-
-  rows.sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(a.category).localeCompare(String(b.category)) || String(a.player).localeCompare(String(b.player)));
-  const count = writeFeed("nfl-props-graded", cols, rows, {
-    id: "nfl-props-graded",
-    sport: "NFL",
-    summary: {
-      receiving_yards: { since: rec.since || "", graded: rec.graded || 0, won: rec.won || 0, lost: rec.lost || 0, units: rec.units != null ? r2(rec.units) : 0 },
-    },
-    description: "Publicly graded NFL player prop calls (wide receiver receiving yards and focus game leans) frozen before kickoff with actual outcomes and 1-unit grading.",
-  });
-  return { count };
 }
 
 // 5. Official NBA Injury Report & Roster Moves Feed
@@ -341,9 +226,7 @@ function buildCatalog(stats) {
     { id: "nfl-predictions", category: "predictions", sport: "NFL", name: "NFL Weekly Predictions (Current)", csv: "/data/predictions/nfl.csv", json: "/data/predictions/nfl.json", archive_index: "/data/predictions/nfl/index.json", rows: (nflPred.games || []).length, archives: nflArch.count || 0 },
     { id: "nba-predictions", category: "predictions", sport: "NBA", name: "NBA Daily Predictions (Today)", csv: "/data/predictions/nba.csv", json: "/data/predictions/nba.json", archive_index: "/data/predictions/nba/index.json", rows: (nbaPred.games || []).length, archives: nbaArch.count || 0 },
     { id: "nba-player-projections", category: "players", sport: "NBA", name: "NBA Player Projections (Today)", csv: "/data/feed/nba-player-projections.csv", json: "/data/feed/nba-player-projections.json", rows: stats.nbaProj.count, date: stats.nbaProj.date },
-    { id: "nba-leans", category: "graded", sport: "NBA", name: "NBA Leo's Leans Graded Ledger", csv: "/data/feed/nba-leans.csv", json: "/data/feed/nba-leans.json", rows: stats.nbaLeans.count },
     { id: "nfl-player-projections", category: "players", sport: "NFL", name: "NFL Weekly Player Yardage Projections", csv: "/data/feed/nfl-player-projections.csv", json: "/data/feed/nfl-player-projections.json", rows: stats.nflProj.count },
-    { id: "nfl-props-graded", category: "graded", sport: "NFL", name: "NFL Graded Player Props & TD Calls", csv: "/data/feed/nfl-props-graded.csv", json: "/data/feed/nfl-props-graded.json", rows: stats.nflPropsGraded.count },
     { id: "nba-injuries", category: "injuries", sport: "NBA", name: "Official NBA Injury Report & Trades", csv: "/data/feed/nba-injuries.csv", json: "/data/feed/nba-injuries.json", rows: stats.nbaInj.count, date: stats.nbaInj.date, report_et: stats.nbaInj.report_et },
     { id: "nfl-ratings", category: "ratings", sport: "NFL", name: "NFL Team Power Ratings (32 Teams)", csv: "/data/ratings/nfl.csv", json: "/data/ratings/nfl.json", rows: (nflRat.teams || []).length },
     { id: "nba-ratings", category: "ratings", sport: "NBA", name: "NBA Team Power Ratings (30 Teams)", csv: "/data/ratings/nba.csv", json: "/data/ratings/nba.json", rows: (nbaRat.teams || []).length },
@@ -374,16 +257,14 @@ function buildCatalog(stats) {
 
 function main() {
   const nbaProj = buildNbaPlayerProjections();
-  const nbaLeans = buildNbaLeans();
   const nflProj = buildNflPlayerProjections();
-  const nflPropsGraded = buildNflPropsGraded();
   const nbaInj = buildNbaInjuries();
   const trends = buildTrendsFeeds();
-  const catalog = buildCatalog({ nbaProj, nbaLeans, nflProj, nflPropsGraded, nbaInj, trends });
+  const catalog = buildCatalog({ nbaProj, nflProj, nbaInj, trends });
   console.log(
     `Open data feeds built (${catalog.dataset_count} datasets in catalog.json): ` +
-    `nba-proj=${nbaProj.count}, nba-leans=${nbaLeans.count}, nfl-proj=${nflProj.count}, ` +
-    `nfl-props-graded=${nflPropsGraded.count}, nba-inj=${nbaInj.count}, ` +
+    `nba-proj=${nbaProj.count}, nfl-proj=${nflProj.count}, ` +
+    `nba-inj=${nbaInj.count}, ` +
     `nfl-trends=${trends.nfl.count}, nba-trends=${trends.nba.count}, full-archives=${catalog.total_archive_rows} rows`
   );
 }

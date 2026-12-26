@@ -32,6 +32,11 @@
     return ((m === "reb" && s === "under") || (m === "pra" && s === "over") || (m === "pts" && s === "under")) ? 0.03 : 0;
   };
   const selectBestNba = list => {
+    // Sheet rows are already ranked by gap; one row per player.
+    if ((list || []).length && list[0].gap != null && list[0].result === undefined) {
+      const seen = new Set();
+      return list.filter(c => !seen.has(c.player) && seen.add(c.player)).slice(0, 5);
+    }
     const ranked = (list || []).slice().sort((a, b) => (leanScoreOf(b) + laneBonus(b)) - (leanScoreOf(a) + laneBonus(a)));
     const strong = ranked.filter(c => leanScoreOf(c) >= 0.45);
     return (strong.length ? strong : ranked).slice(0, 5);
@@ -304,11 +309,10 @@
 
   async function renderDashboard(user, preloadedLab) {
     const v = "?v=" + Date.now();
-    const [labData, nbaFeed, nbaRec, nflRec, nbaTrends, trendCallsRec] = await Promise.all([
+    const [labData, nbaFeed, nflBoard, nbaTrends, trendCallsRec] = await Promise.all([
       preloadedLab ? Promise.resolve(preloadedLab) : fetch("/data/member-lab.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/nba/props-today.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch("/data/nba/prop-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-      fetch("/data/nfl/rec-picks/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("/data/nfl/props-workbench.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/trends/nba-library.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       fetch("/data/trends/calls/record.json" + v, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
     ]);
@@ -343,32 +347,32 @@
       return { w, l, p, u, graded: w + l + p };
     };
 
-    // Index all NBA days (merge record.json history with live props-today.json)
-    const nbaByDate = {};
-    for (const d of (nbaRec && Array.isArray(nbaRec.days) ? nbaRec.days : [])) {
-      if (d && d.date) nbaByDate[d.date] = Array.isArray(d.calls) ? d.calls.slice() : [];
-    }
-    const liveNbaDate = (nbaFeed && nbaFeed.date) || "";
-    if (liveNbaDate && Array.isArray(nbaFeed.official_calls)) {
-      const existing = nbaByDate[liveNbaDate] || [];
-      const exMap = new Map(existing.map(c => [`${c.player}|${c.market}|${c.side}`, c]));
-      const merged = nbaFeed.official_calls.map(c => {
-        const prev = exMap.get(`${c.player}|${c.market}|${c.side}`);
-        return prev && prev.result ? { ...c, ...prev } : c;
-      });
-      const seen = new Set(merged.map(c => `${c.player}|${c.market}|${c.side}`));
-      for (const c of existing) {
-        const k = `${c.player}|${c.market}|${c.side}`;
-        if (!seen.has(k)) merged.push(c);
+    // Projection sheets (2026-12-26 cutover): every lined projection, ranked by its gap in standard deviations.
+    // Leans and receiving calls are no longer public calls, so there is no record here; the Lab board tracks the lanes.
+    const nbaSheet = [];
+    for (const pl of (nbaFeed && Array.isArray(nbaFeed.players) ? nbaFeed.players : [])) {
+      if (/^out|doubtful/i.test(pl.status || "")) continue;
+      for (const mk of ["pts", "reb", "ast", "pra"]) {
+        const m = pl.markets && pl.markets[mk];
+        if (!m || m.line == null || m.proj == null) continue;
+        const gap = Number(m.proj) - Number(m.line), side = gap >= 0 ? "over" : "under";
+        nbaSheet.push({ player: pl.player, team: pl.team, market: mk, line: m.line, proj: m.proj, gap, side, tip_utc: pl.tip_utc,
+          price: side === "over" ? m.over_odds : m.under_odds, lean_score: Math.abs(gap) / (Number(m.sd) || 6) });
       }
-      nbaByDate[liveNbaDate] = merged;
     }
-
-    // Index NFL WR days
+    nbaSheet.sort((a, b) => b.lean_score - a.lean_score);
     const nflByDate = {};
-    for (const d of (nflRec && Array.isArray(nflRec.days) ? nflRec.days : [])) {
-      if (d && d.date) nflByDate[d.date] = Array.isArray(d.calls) ? d.calls.slice() : [];
+    const nflToday = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    for (const x of (nflBoard && Array.isArray(nflBoard.props) ? nflBoard.props : [])) {
+      if (x.market !== "WR_REC_YARDS" || !/^WR[12]$/.test(x.depth || "") || x.date < nflToday) continue;
+      const gap = x.line != null ? x.projection - x.line : null;
+      (nflByDate[x.date] = nflByDate[x.date] || []).push({ ...x, gap, price: gap == null ? null : gap >= 0 ? x.over_price : x.under_price });
     }
+    for (const d of Object.keys(nflByDate)) nflByDate[d].sort((a, b) => Math.abs(b.gap || 0) - Math.abs(a.gap || 0) || b.projection - a.projection);
+
+    const nbaByDate = {};
+    const liveNbaDate = (nbaFeed && nbaFeed.date) || "";
+    if (liveNbaDate) nbaByDate[liveNbaDate] = nbaSheet;
     const nflDatesAsc = Object.keys(nflByDate).sort();
 
     // Index Official Trend Calls by game_date
@@ -383,21 +387,11 @@
     // Build unified chronological date list (like /nba/scoreboard/)
     const dateSet = new Set([
       ...Object.keys(nbaByDate),
-      ...Object.keys(nflByDate),
       ...Object.keys(trendCallsByDate)
     ]);
     if (liveNbaDate) dateSet.add(liveNbaDate);
     const allDates = Array.from(dateSet).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
     const latestDate = liveNbaDate || allDates[allDates.length - 1] || "";
-
-    // Cumulative Best Leans record across all historical NBA days (top 5 highest-edge per slate)
-    const allBestCalls = [];
-    for (const dt of Object.keys(nbaByDate)) {
-      for (const c of selectBestNba(nbaByDate[dt])) {
-        allBestCalls.push(c);
-      }
-    }
-    const seasonBestRec = calcRec(allBestCalls);
 
     // Read ?d=YYYY-MM-DD from URL if present
     const urlDate = new URLSearchParams(window.location.search).get("d") || "";
@@ -413,7 +407,7 @@
       const parts = [nice];
       if (nbaBest.length) {
         const r = calcRec(nbaBest);
-        parts.push(r.graded ? `${nbaBest.length} NBA (${r.w}-${r.l}, ${fmtU(r.u)})` : `${nbaBest.length} NBA Projections`);
+        parts.push(r.graded ? `${nbaBest.length} NBA (${r.w}-${r.l}, ${fmtU(r.u)})` : `${nbaAll.length} NBA projections`);
       } else if (nbaAll.length) {
         const r = calcRec(nbaAll);
         parts.push(r.graded ? `${nbaAll.length} NBA (${r.w}-${r.l})` : `${nbaAll.length} NBA projections`);
@@ -462,10 +456,10 @@
       let nflCalls = nflByDate[dt] || [];
       let nflFallbackNote = "";
       if (!nflCalls.length && nflDatesAsc.length) {
-        const prior = nflDatesAsc.filter(d => d <= dt);
-        nflDateUsed = prior.length ? prior[prior.length - 1] : nflDatesAsc[nflDatesAsc.length - 1];
+        const next = nflDatesAsc.filter(d => d >= dt);
+        nflDateUsed = next.length ? next[0] : nflDatesAsc[nflDatesAsc.length - 1];
         nflCalls = nflByDate[nflDateUsed] || [];
-        if (nflDateUsed !== dt) nflFallbackNote = `Latest NFL slate as of ${fmtDateNice(dt)}: ${fmtDateNice(nflDateUsed)}`;
+        if (nflDateUsed !== dt) nflFallbackNote = `Next NFL slate: ${fmtDateNice(nflDateUsed)}`;
       }
       const nflDayRec = calcRec(nflCalls);
       const playableNfl = nflCalls.filter(c => !c.result && Number(c.price || -112) >= -135).length;
@@ -483,8 +477,8 @@
         const maxCap = "-150";
         const tipStr = fmtTipEt(c.tip_utc);
         const isBest = bestKeys.has(`${c.player}|${c.market}|${c.side}`);
-        let badgeCls = okPrice ? "green" : "red";
-        let badgeTxt = okPrice ? "Play to " + maxCap : "Pass (past " + maxCap + ")";
+        let badgeCls = "";
+        let badgeTxt = (c.gap > 0 ? "+" : "") + Number(c.gap || 0).toFixed(1) + " vs line";
         if (c.result === "W") {
           badgeCls = "green";
           badgeTxt = "Won" + (c.actual != null ? " (" + c.actual + ")" : "") + (c.units != null ? " · " + fmtU(c.units) : "");
@@ -504,32 +498,32 @@
         return `
           <tr>
             <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")}</span>${nbaFilterMode === "all" && isBest ? ` <span class="mh-pill" style="font-size:.6rem;padding:1px 6px">Best</span>` : ""}${tipStr ? `<br><span style="color:#64748B;font-size:.73rem">${esc(dt)} &middot; ${esc(tipStr)}</span>` : ""}</td>
-            <td><b>${esc(String(c.side || "").toUpperCase())} ${esc(c.line)} ${esc(String(c.market || "").toUpperCase())}</b></td>
+            <td><b>${esc(c.line)} ${esc(String(c.market || "").toUpperCase())}</b></td>
             <td class="r">${esc(c.proj)}</td>
             <td class="r"><b>${fmtP(price)}</b></td>
             <td class="r"><span class="mh-pill ${badgeCls}">${esc(badgeTxt)}</span></td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NBA ${nbaFilterMode === "best" ? "Best " : ""}Leans logged for ${esc(fmtDateNice(dt))}.${nbaFilterMode === "best" && nbaCalls.length ? ` (${nbaCalls.length} other leans on this slate; switch to All Slate above.)` : ""}</td></tr>`;
+      }).join("") : `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">NBA projections post once lines are up for ${esc(fmtDateNice(dt))}.</td></tr>`;
 
       const nflRows = nflCalls.slice(0, 8).map(c => {
         const price = Number(c.price || -112);
         const okPrice = price >= -135;
-        let badgeCls = okPrice ? "green" : "red";
-        let badgeTxt = okPrice ? "Play to -135" : "Pass (past -135)";
+        let badgeCls = "";
+        let badgeTxt = c.gap == null ? "Line pending" : (c.gap > 0 ? "+" : "") + c.gap.toFixed(1) + " vs line";
         if (c.result === "W") { badgeCls = "green"; badgeTxt = "Won" + (c.actual != null ? " (" + c.actual + " yds)" : "") + (c.units != null ? " · " + fmtU(c.units) : ""); }
         else if (c.result === "L") { badgeCls = "red"; badgeTxt = "Lost" + (c.actual != null ? " (" + c.actual + " yds)" : "") + (c.units != null ? " · " + fmtU(c.units) : ""); }
         else if (c.result === "P") { badgeCls = ""; badgeTxt = "Push"; }
         return `
           <tr>
             <td><b>${esc(c.player)}</b> <span style="color:#64748B">${esc(c.team || "")} (${esc(c.depth || "WR")})</span>${c.matchup ? `<br><span style="color:#64748B;font-size:.73rem">${esc(nflDateUsed)} &middot; ${esc(c.matchup)}</span>` : ""}</td>
-            <td><b>${esc(String(c.side || "").toUpperCase())} ${esc(c.line)} rec yds</b></td>
+            <td><b>${c.line != null ? esc(c.line) + " rec yds" : "Pending"}</b></td>
             <td class="r">${esc(c.projection)} yds</td>
-            <td class="r"><b>${fmtP(price)}</b></td>
+            <td class="r"><b>${c.price != null ? fmtP(price) : "&mdash;"}</b></td>
             <td class="r"><span class="mh-pill ${badgeCls}">${esc(badgeTxt)}</span></td>
           </tr>
         `;
-      }).join("") || `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">No NFL WR Receiving Yards calls posted for this period.</td></tr>`;
+      }).join("") || `<tr><td colspan="5" style="color:#64748B;text-align:center;padding:14px">NFL receiving projections post during game week.</td></tr>`;
 
       let trendRows = "";
       if (showLiveTrends && trendSpots.length) {
@@ -571,15 +565,15 @@
 
       const kpiNbaBig = (!isLatest || (dayBestRec.graded > 0 && playableNba === 0))
         ? (dayBestRec.graded ? `${dayBestRec.w}-${dayBestRec.l} (${fmtU(dayBestRec.u)})` : `${bestNba.length} Top Edges`)
-        : `${playableNba} Playable`;
+        : `${nbaCalls.length} Projections`;
       const kpiNbaSub = dayBestRec.graded
         ? `${bestNba.length} top edges · ${nbaCalls.length} total slate rows`
-        : `${settledOrLiveNba ? `${settledOrLiveNba} live/final · ` : ""}${bestNba.length} top edges · max -150`;
+        : "Ranked by gap from the line";
 
       const kpiNflBig = nflDayRec.graded
         ? `${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})`
-        : `${playableNfl} Playable`;
-      const kpiNflSub = `${nflDateUsed} · ${nflCalls.length} rows · max -135`;
+        : `${nflCalls.length} Projections`;
+      const kpiNflSub = `${fmtDateNice(nflDateUsed)} · WR1 and WR2`;
 
       const kpiTrendBig = showLiveTrends
         ? `${trendAgrees} Agree`
@@ -672,20 +666,19 @@
           <section class="mh-card mh-anchor" id="mh-nba">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
               <div>
-                <h2>Nightly NBA Projection Sheet: ${nbaFilterMode === "best" ? "Top 5 Edges" : "All Slate Projections"} &middot; ${esc(fmtDateNice(dt))}</h2>
-                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Top 5 ranked projection gaps across all 8 NBA markets (edge score &ge; 0.45, max price -150). Games freeze 90m before tip.</p>
+                <h2>Nightly NBA Projection Sheet: ${nbaFilterMode === "best" ? "Top 5 Gaps" : "All Slate Projections"} &middot; ${esc(fmtDateNice(dt))}</h2>
+                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Leo&rsquo;s projection beside the line, ranked by gap across points, rebounds, assists and PRA. Not calls.</p>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
                 <div class="mh-view-tabs" role="group" aria-label="Filter NBA projections">
                   <button type="button" data-nba-mode="best" class="${nbaFilterMode === "best" ? "active" : ""}">Top 5 (${bestNba.length})</button>
                   <button type="button" data-nba-mode="all" class="${nbaFilterMode === "all" ? "active" : ""}">All Slate (${nbaCalls.length})</button>
                 </div>
-                ${isLatest ? `<button type="button" class="mh-btn" id="mh-copy-slip">Copy Playable Slip</button>` : ""}
               </div>
             </div>
             <div class="mh-tbl-wrap">
               <table class="mh-tbl">
-                <thead><tr><th>Player &amp; Tip</th><th>Projection</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Status / Result</th></tr></thead>
+                <thead><tr><th>Player &amp; Tip</th><th>Line</th><th class="r">Leo Proj</th><th class="r">Posted</th><th class="r">Status / Result</th></tr></thead>
                 <tbody>${nbaRows}</tbody>
               </table>
             </div>
@@ -694,7 +687,7 @@
           <div class="mh-grid2">
             <section class="mh-card mh-anchor" id="mh-nfl">
               <h2>NFL WR1/WR2 Receiving Yards Sheet</h2>
-              <p class="mh-note">${nflFallbackNote ? `<b>${esc(nflFallbackNote)}</b> &middot; ` : ""}${nflDayRec.graded ? `Graded: <b>${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})</b> &middot; ` : ""}Play up to -135, skips 15+ mph outdoor wind Overs.</p>
+              <p class="mh-note">${nflFallbackNote ? `<b>${esc(nflFallbackNote)}</b> &middot; ` : ""}${nflDayRec.graded ? `Graded: <b>${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})</b> &middot; ` : ""}Leo&rsquo;s projection beside the line, largest gaps first. Not calls.</p>
               <div class="mh-tbl-wrap">
                 <table class="mh-tbl">
                   <thead><tr><th>Player</th><th>Line</th><th class="r">Leo</th><th class="r">Price</th><th class="r">Status / Result</th></tr></thead>
@@ -722,7 +715,7 @@
               <a class="mh-brief-tile" href="/nba/member-brief/"><small>Daily NBA</small><strong>NBA Member Brief &rarr;</strong><span>Full slate reasoning, injury inputs &amp; referee crew splits</span></a>
               <a class="mh-brief-tile" href="/nfl/member-brief/"><small>Weekly NFL</small><strong>NFL Member Brief &rarr;</strong><span>QB matchups, weather wind checks &amp; game reads</span></a>
               <a class="mh-brief-tile" href="/nba/results/"><small>Edge Analytics</small><strong>NBA Results Edge Heatmap &rarr;</strong><span>Profit curve, Market x Price heatmap &amp; team/player leaks</span></a>
-              <a class="mh-brief-tile" href="/nfl/results/"><small>Edge Analytics</small><strong>NFL Results Edge Heatmap &rarr;</strong><span>WR rec yards, spread &amp; moneyline visual breakdown</span></a>
+              <a class="mh-brief-tile" href="/nfl/results/"><small>Edge Analytics</small><strong>NFL Results Edge Heatmap &rarr;</strong><span>Spread &amp; moneyline visual breakdown</span></a>
             </div>
           </section>
         </div>

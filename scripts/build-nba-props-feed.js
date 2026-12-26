@@ -249,6 +249,7 @@ function main() {
   }
 
   const CALLS = require("./lib/nba-prop-calls");
+  const { leansPublic } = require("./lib/lean-cutover");
   const playersOut = [...playersMap.values()]
     .filter(p => p.player && Object.keys(p.markets).length)
     .sort((a, b) => (b.minutes || 0) - (a.minutes || 0) || a.player.localeCompare(b.player));
@@ -264,7 +265,8 @@ function main() {
       p.markets[mk].official_call = offKeySet.has(`${p.id}|${mk}`);
     }
   }
-  const officialRecord = readJson(path.join(NBA, "prop-picks", "record.json")) || {
+  // The public leans record came down at the cutover, so the feed no longer carries it.
+  const officialRecord = !leansPublic(date) ? null : readJson(path.join(NBA, "prop-picks", "record.json")) || {
     since: CALLS.OFFICIAL_FROM,
     rule: CALLS.RULE_SUMMARY,
     eligible_markets: CALLS.ELIGIBLE_MARKETS,
@@ -279,8 +281,8 @@ function main() {
     date,
     built_at: new Date().toISOString(),
     model_version: (PM && PM.P && PM.P.MODEL_VERSION) || "leo-nbaprop-v3.1",
-    official_rule: CALLS.RULE_SUMMARY,
-    official_from: CALLS.OFFICIAL_FROM,
+    official_rule: leansPublic(date) ? CALLS.RULE_SUMMARY : null,
+    official_from: leansPublic(date) ? CALLS.OFFICIAL_FROM : null,
     official_calls: officialCalls,
     official_record: officialRecord,
     games: gamesOut,

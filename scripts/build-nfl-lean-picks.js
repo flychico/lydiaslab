@@ -24,6 +24,7 @@ const EX = require("./lib/nfl-page-extras");
 const ROOT = path.join(__dirname, "..");
 const DIR = path.join(ROOT, "data/nfl");
 const OUT = path.join(DIR, "lean-picks");
+const { leansPublic } = require("./lib/lean-cutover");
 const LEAN_FROM = process.env.LEAN_FROM || "2026-12-20";
 const LOCK_BEFORE_MS = 60 * 60 * 1000;
 const ALLOW_MS = 15 * 60 * 1000;
@@ -225,7 +226,7 @@ async function build(date) {
     summary.push(`${g.matchup} ${picks.length}${windMph != null ? ` (${Math.round(windMph)}mph)` : ""}${locked ? " [locked]" : ""}`);
   }
 
-  const graded = calls.map(c => gradeLean(c, date));
+  const graded = (leansPublic(date) ? calls : []).map(c => gradeLean(c, date)); // no public NFL leans from 2026-12-26
   const doc = { date, updated_at: new Date().toISOString(), rule: RULE, focus: [...focus], calls: graded };
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");

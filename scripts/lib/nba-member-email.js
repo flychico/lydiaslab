@@ -394,7 +394,7 @@ function brief(doc, { record } = {}) {
         : "no official calls";
   const subject = `Leo NBA Member Brief, ${nice}: ${callSummary}`;
   const rec = recordLine(record);
-  const propRecDoc = readJsonSafe("data/nba/prop-picks/record.json");
+  const propRecDoc = require("./lean-cutover").leansPublic(date) ? readJsonSafe("data/nba/prop-picks/record.json") : null;
   const propRec = propRecDoc && propRecDoc.graded
     ? `${propRecDoc.won}-${propRecDoc.lost}, ${units(+propRecDoc.units)} (${propRecDoc.graded < 50 ? `${propRecDoc.graded} of 50 graded` : `${propRecDoc.graded} graded`})`
     : "";

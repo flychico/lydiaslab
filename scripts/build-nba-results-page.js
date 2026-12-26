@@ -134,10 +134,8 @@ function buildDoc(rows) {
   const trend = !tot(tally.season) ? "No misses graded yet."
     : `${tot(tally.season)} misses so far this season, most often ${low(top[0])} (${top[1]}). ${me("model_error")} ${me("injury_input")}`;
 
-  const propCalls = readJson(path.join(DIR, "prop-picks", "record.json"), {
-    since: "2026-12-16", rule: "Top player leans across Points, Rebounds, Assists, and PRA",
-    picks: 0, graded: 0, won: 0, lost: 0, push: 0, void: 0, units: 0, roi: null, days: []
-  });
+  // The player leans record left the public pages at the 2026-12-26 cutover (scripts/lib/lean-cutover.js).
+  const propCalls = null;
 
   return {
     updated_at: new Date().toISOString(), through: latest, model_version: M.MODEL_VERSION,
@@ -194,7 +192,7 @@ function writePage(doc) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Leo NBA Results: Every Pick Graded, Day by Day | Leo</title>
-<meta name="description" content="The complete public record of every Leo NBA pick and official player lean graded day by day with frozen odds and units.">
+<meta name="description" content="The complete public record of every Leo NBA moneyline pick graded day by day with frozen odds and units.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Leo">
 <meta property="og:title" content="Leo NBA Results: Every Pick Graded, Day by Day | Leo">
@@ -219,7 +217,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
   <header class="res-hero">
     <p class="eyebrow">Public Track Record &middot; Frozen Before Tip</p>
     <h1>Leo&rsquo;s NBA Results</h1>
-    <p class="subtitle">Every moneyline Leo Pick and official player lean graded night by night. Reads lock before tip, and misses stay on the record.</p>
+    <p class="subtitle">Every moneyline Leo Pick graded night by night. Reads lock before tip, and misses stay on the record.</p>
     <div class="res-meta-row">
       <span class="res-updated" id="updated">${upd}</span>
       <a class="res-cta-link" href="/nba/previews/">Tonight&rsquo;s picks</a>
