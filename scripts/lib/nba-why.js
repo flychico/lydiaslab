@@ -141,7 +141,7 @@ function why(g, opts = {}) {
       if (sits < 0.3 && plays < 0.3) continue;
       const team = g[side], other = side === "home" ? A : H;
       const stTxt = rawSt === "day-to-day" ? "day to day" : (rawSt || "day to day");
-      out.swing.push(`${p.name} (${team}, ${stTxt}) is counted at ${Math.round(w * 100)}%. If he sits, Leo's number moves ${sits.toFixed(1)} toward ${other}; if he plays, ${plays.toFixed(1)} toward ${team}.`);
+      out.swing.push(`${p.name} (${team}, ${stTxt}) is uncertain, so Leo counts part of his absence. If he sits, Leo's number moves ${sits.toFixed(1)} toward ${other}; if he plays, ${plays.toFixed(1)} toward ${team}.`);
     }
   }
 

@@ -288,7 +288,7 @@ function injuries(g, side) {
   return `<ul class="inj">${list.map(p => {
     const k = counted.get(p.name);
     const st = p.official_status || p.status;
-    return `<li><b>${esc(p.name)}</b> <span class="tag">${esc(statusTxt(st))}</span>${p.detail ? ` <span class="dim">${esc(p.detail)}</span>` : ""}${k ? ` <span class="dim">&middot; counted${(k.weight ?? 1) < 1 ? ` ${Math.round(k.weight * 100)}%` : ""}, ${k.mpg} min</span>` : ""}</li>`;
+    return `<li><b>${esc(p.name)}</b> <span class="tag">${esc(statusTxt(st))}</span>${p.detail ? ` <span class="dim">${esc(p.detail)}</span>` : ""}${k ? ` <span class="dim">&middot; counted${(k.weight ?? 1) < 1 ? " in part" : ""}, ${k.mpg} min</span>` : ""}</li>`;
   }).join("")}</ul>`;
 }
 
@@ -844,7 +844,8 @@ function nbaDirectAnswerBox(g) {
    Copy lives in data/nba/spotlights.json by game id; Leo's numbers stay in the live sections. */
 const NBA_SPOTLIGHTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/nba/spotlights.json"), "utf8")); } catch (e) { return {}; } })();
 function nbaStorySection(g) {
-  const sp = NBA_SPOTLIGHTS[String(g.game_id)];
+  // A hand written storyline wins; otherwise a game day read built from today's files (scripts/lib/game-reads.js).
+  const sp = NBA_SPOTLIGHTS[String(g.game_id)] || require("./lib/game-reads").nbaStory(g.game_id, g.date);
   if (!sp || !Array.isArray(sp.sections) || !sp.sections.length) return "";
   const secs = sp.sections.map(x => `<div class="story-sec"><h3>${esc(x.heading)}</h3><p>${esc(x.body)}</p></div>`).join("");
   return `<section class="story" id="storyline" aria-label="Game storyline">

@@ -760,7 +760,7 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
 
   ${quickAnswerHtml}
 
-  ${todayHtml}
+  ${todayHtml}${todayGame ? require("./lib/game-reads").nbaPlayerReadHtml(player.slug, todayDate) : ""}
 
   <section class="top-signup" id="signup" data-leo-top-signup aria-label="Get Leo's Free NBA Card">
     <div>

@@ -2467,7 +2467,7 @@ ${staticNav("nfl")}
   ${SEO.jumpBar([m.leo&&m.leo.game?["pick","Pick"]:null,officialLeansForGame(m).length?["leans","Official Leans"]:(m.leo&&m.leo.game?["vs-line","Leo vs Line"]:null),SP?["spotlight","Breakdown"]:null,["key-matchup","Key Matchup & Form"],(GAME_TRENDS&&GAME_TRENDS[m.game_id]&&GAME_TRENDS[m.game_id].length)?["game-trends","Trends"]:null,m.leo&&m.leo.game?["why","Why Leo Picked"]:null,["h2h","Head to Head"],["touchdowns","Anytime TDs"],m.leo?["read","Models"]:null,m.leo&&m.leo.props&&m.leo.props.length?["props","Player Props"]:null,(m.injuries||!(m.final_report&&m.final_report.away_score!=null))?["injuries","Injuries"]:null,m.referee&&m.referee.name?["referee","Referee"]:null,m.weather?["weather","Weather"]:null,m.ratings?["ratings","Ratings"]:null,m.ratings?["efficiency","Efficiency"]:null,m.ratings?["turnovers","Turnovers"]:null,["stats","Stats"],opts.historyHtml?["archive","History"]:null,["faq","FAQ"]])}
   ${officialLeanSection(m)}
   ${officialLeansForGame(m).length?"":vsLineSection(m)}
-  ${spotlightSection(m)}
+  ${require("./lib/game-reads").nflReadLinkHtml(m.game_id)}${spotlightSection(m)}
   ${keyMatchupFormSection(m)}
   ${gameTrendsSection(m)}
   ${COPY.why(m)}
