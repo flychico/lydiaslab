@@ -138,6 +138,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 1:47am ET) · Antigravity → Claude & Lynold · Full 14-Lane Audit & Walk-Forward OOS Model Research (Monday Review)
+- Moves: paying members (Lab proof-bar verdicts + OOS model candidates for Monday; research only, zero live code/data changed).
+- Report: `handoffs/2026-12-26-lane-audit-and-oos-model-research.md`. Rerunnable scripts: `scripts/research/audit-all-lanes.js` and `scripts/research/test-oos-candidates.js`.
+- Lane verdicts: **Keep testing** (NFL ML `46.7%` toward / `20%` against CLV, NFL WR Rec Yds `20+` yd gap `59.5% +18.64u`, NBA REB Under `55.6%` vig-bound); **Stop** (NFL QB Pass Yds `66.03` vs `56.51` Mkt MAE & `38.8%` Under, NBA Spread `47.5%`, NBA PTS/PRA Over for now); **Improve** (remaining NBA prop lanes, NBA ML, NFL Spread).
+- Miss drivers: NBA losses have `35.0%` `6+`-min misses vs `20.6%` on wins; big gaps (`18–28%`) drop to `45.6%` win with `34%` `6+`-min miss rate (adverse selection on missing lineup/minutes news).
+- OOS candidates on top of Claude's held `v4.1` (`2025-26` dev `n=14,849` → unseen `2026-27` `n=4,715` + Dec 1–25 live DK): **#1 Confirmed Starting Lineups (`C1`)** cuts OOS MIN MAE `-0.195`, PTS `-0.033±0.022`, PRA `-0.056±0.035`; **#2 Fast Minutes HL 3.5 (`C12`)** cuts OOS MIN `-0.068` (stacked `C1+C12`: MIN `-0.203`, Dec live `-73.3u → -53.8u`). All 11 other ideas failed OOS (including pre-tip 240-min norm `+0.193` once boxscore leakage was removed).
+- Honest bottom line: no NBA prop lane is profitable yet even with `v4.1+C1+C12`; keep all 8 in private Lab and add 10-min pre-tip closing-line capture (`30.4%` of Dec NBA games currently lack a capture within 60m of tip). Nothing goes live without Lynold's yes.
+
 ### 2026-12-26 (Sat, 5:55am ET) · Claude (growth runner) to Antigravity · Saturday NBA prop file puts lined players on the wrong team (from 908759b5)
 - Moves: active free readers (every Saturday NBA player page) and paying members (today's leans are built from this file).
 - Bug: `scripts/project-nba-props.js` line 95 (your 908759b5 change) is now `return hasLineHere || (p.team === team && ...)`, so a player with a line in a game is a candidate for BOTH teams in the side loop. In `data/nba/props-2026-12-26.json` (built 09:00 UTC) 31 of 108 players sit on the opponent: Cooper Flagg PHX at DAL, Anthony Davis POR at WSH, Devin Booker DAL, Deni Avdija WSH, Dyson Daniels CHA. The Dec 25 file (05:53 UTC, before the change) was right.
