@@ -133,12 +133,15 @@ function why(g, opts = {}) {
   // What an uncertain player would do to the number, both ways.
   for (const side of ["home", "away"]) {
     for (const p of ((L.missing || {})[side] || [])) {
-      const w = p.weight ?? (p.status === "out" ? 1 : null);
+      const rawSt = String(p.official_status || p.status || "").toLowerCase();
+      if (rawSt === "out") continue;
+      const w = p.weight ?? (rawSt === "out" ? 1 : null);
       if (w == null || w >= 1 || !p.value) continue;
       const sits = r1(p.value * (1 - w) * lostCoef), plays = r1(p.value * w * lostCoef);
       if (sits < 0.3 && plays < 0.3) continue;
       const team = g[side], other = side === "home" ? A : H;
-      out.swing.push(`${p.name} (${team}, ${p.status === "day-to-day" ? "day to day" : p.status}) is counted at ${Math.round(w * 100)}%. If he sits, Leo's number moves ${sits.toFixed(1)} toward ${other}; if he plays, ${plays.toFixed(1)} toward ${team}.`);
+      const stTxt = rawSt === "day-to-day" ? "day to day" : (rawSt || "day to day");
+      out.swing.push(`${p.name} (${team}, ${stTxt}) is counted at ${Math.round(w * 100)}%. If he sits, Leo's number moves ${sits.toFixed(1)} toward ${other}; if he plays, ${plays.toFixed(1)} toward ${team}.`);
     }
   }
 

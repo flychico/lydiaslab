@@ -342,7 +342,7 @@ function readHistory() {
       const isB2b = !!rest[side].b2b;
       const sitFn = p => {
         const s = statusOf(p);
-        return s ? M.statusWeight(s.status, { b2b: isB2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
+        return s ? M.statusWeight(s.official_status || s.status, { b2b: isB2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
       };
       sitFns[side] = sitFn;
       miss[side] = M.lostValue(regs, g[side], sitFn);
@@ -367,7 +367,7 @@ function readHistory() {
       try {
         const newTeamSit = side => p => {
           const st = inj.byId.get(p.id) || inj.byName.get(String(p.name || "").toLowerCase() + "|" + p.team);
-          return st ? M.statusWeight(st.status, { b2b: !!rest[side].b2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
+          return st ? M.statusWeight(st.official_status || st.status, { b2b: !!rest[side].b2b, minYest: minYestById.get(p.id) || 0, statusMap: model.status_weight }) : 0;
         };
         const hc = RM_SHADOW.incomingCredit(g.home, DATE, MOVES, { regs, impacts, seasonPlayers, newTeamSitWeight: newTeamSit("home") });
         const ac = RM_SHADOW.incomingCredit(g.away, DATE, MOVES, { regs, impacts, seasonPlayers, newTeamSitWeight: newTeamSit("away") });

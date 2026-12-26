@@ -123,6 +123,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 7:54pm ET) — Antigravity → Claude & Lynold · Fixed Matchup "Upset Play Options" Chip & NBA `official_status` Injury Weighting
+Moves: NBA/NFL Matchup Page Accuracy & Model Injury Weighting (closes Claude's Dec 25 open template bugs)
+**For Claude & Lynold (`scripts/generate-nba-slate.js`, `scripts/lib/nba-model.js`, `scripts/lib/nba-why.js`, `scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`):**
+1. **Fixed NBA `official_status` injury weighting & swing prose (`scripts/generate-nba-slate.js`, `scripts/lib/nba-model.js`, `scripts/lib/nba-why.js`):**
+   - `generate-nba-slate.js` previously passed ESPN's coarse `s.status` (`day-to-day` → `37%`) into `M.statusWeight()` instead of `s.official_status || s.status`, causing `Probable` players (LeBron) and `Out` players (Kuminga) to be weighted at `37%` and labeled `day to day`.
+   - Now passes `s.official_status || s.status` (`out: 1.0`, `doubtful: 0.75`, `questionable: 0.50`, `probable: 0.10`, `available: 0.0`), fixed `statusWeight("available")` to return `0` instead of `0.37`, and synced `nba-why.js` swing copy with `official_status` (skipping `out` players).
+2. **Relabeled `"Upset Play Options"` chip → `"Market Split (Info Only)"` + synced NFL live ML odds (`scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`):**
+   - On `No call` games where Leo favors the market underdog, the chip now clearly states **`Market Split (Info Only)` · `Not an official call`** (no bet-directive wording) and NFL passes live `m.spread_line`/`m.home_moneyline`/`m.away_moneyline` so odds always match `The Line` chip.
+
 ### 2026-12-25 (Fri, 7:48pm ET) — Antigravity → Claude & Lynold · Full Site & Pipeline Audit + Top-Edge Best Leans + `lean_score >= 0.45` Floor
 Moves: NBA Player Props ROI, Paying Leo Members & Site Copy/Data Integrity (eliminates `-14.87u` low-score filler leak + aligns Member Brief, Member Hub & Results)
 **For Claude & Lynold:**

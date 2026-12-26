@@ -1876,11 +1876,17 @@ function pickBox(m){
     }
     return {label:"The Line",value:spT,note:mlN,on:false};
   })();
-  const upNfl=CALLS&&CALLS.upsetPlay?CALLS.upsetPlay({ ...g, home:m.home, away:m.away, model_prob:g.prob }):null;
+  const upNfl=CALLS&&CALLS.upsetPlay?CALLS.upsetPlay({
+    ...g,
+    home:m.home, away:m.away, model_prob:g.prob,
+    spread_line:m.spread_line!=null?m.spread_line:g.spread_line,
+    home_moneyline:m.home_moneyline!=null?m.home_moneyline:g.home_moneyline,
+    away_moneyline:m.away_moneyline!=null?m.away_moneyline:g.away_moneyline
+  }):null;
   const upsetChip=upNfl?{
-    label:"Upset Play Options",
-    value:upNfl.spread!=null&&upNfl.spread>0?`${TEAMS.nick(upNfl.team)} +${upNfl.spread} (-110)`:`${TEAMS.nick(upNfl.team)} ML ${upNfl.ml>0?"+":""}${upNfl.ml}`,
-    note:upNfl.spread!=null&&upNfl.spread>0&&upNfl.ml!=null?`Spread cushion or ML ${upNfl.ml>0?"+":""}${upNfl.ml} (or split)`:`Leo ${Math.round(upNfl.prob*100)}% outright`,
+    label:"Market Split (Info Only)",
+    value:`Leo favors underdog ${TEAMS.nick(upNfl.team)} (${Math.round(upNfl.prob*100)}%)`,
+    note:upNfl.spread!=null&&upNfl.spread>0?`Market +${upNfl.spread}${upNfl.ml!=null?` / ML ${upNfl.ml>0?"+":""}${upNfl.ml}`:""} · Not an official call`:`Not an official call`,
     on:false,
     fade:true
   }:null;

@@ -421,9 +421,9 @@ function analysis(g, res) {
   }));
   const fadeChips = [];
   const upsetChip = up ? {
-    label: "Upset Play Options",
-    value: up.spread != null && up.spread > 0 ? `${nm(up.team)} +${up.spread} (${PKS.fmtPrice(up.spread_odds)})` : `${nm(up.team)} ML ${PKS.fmtPrice(up.ml)}`,
-    note: up.spread != null && up.spread > 0 && up.ml != null ? `Spread cushion or ML ${PKS.fmtPrice(up.ml)} (or split)` : `Leo ${Math.round(up.p * 100)}% outright`,
+    label: "Market Split (Info Only)",
+    value: `Leo favors underdog ${nm(up.team)} (${Math.round(up.p * 100)}%)`,
+    note: up.spread != null && up.spread > 0 ? `Market +${up.spread}${up.ml != null ? ` / ML ${PKS.fmtPrice(up.ml)}` : ""} · Not an official call` : "Not an official call",
     on: false,
     fade: true
   } : null;
