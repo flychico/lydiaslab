@@ -1,11 +1,11 @@
 {
  "date": "2026-12-26",
  "early": true,
- "generated_at": "2026-12-26T02:54:30.343Z",
+ "generated_at": "2026-12-26T05:50:37.179Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-26T02:54:22Z",
+ "injuries_as_of": "2026-12-26T05:50:33Z",
  "data_through": "2026-12-25",
- "games_rated": 456,
+ "games_rated": 457,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -31,7 +31,13 @@
     "total": 223.5,
     "home_spread_odds": -108,
     "away_spread_odds": -112,
-    "p_home": 0.33587659645048934
+    "p_home": 0.33587659645048934,
+    "open_market": {
+     "home_spread": 5.5,
+     "home_ml": 186,
+     "away_ml": -224,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -160,39 +166,39 @@
      ],
      "injuries": [
       {
+       "name": "Justin Champagnie",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
+      },
+      {
        "name": "Anthony Davis",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Back Soreness",
-       "source": ""
+       "detail": "Mid back soreness",
+       "source": "official_nba"
       },
       {
        "name": "Kyshawn George",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Groin Soreness",
-       "source": ""
+       "detail": "Right Groin Soreness",
+       "source": "official_nba"
       },
       {
        "name": "Tristan Vukcevic",
        "status": "out",
        "official_status": "out",
-       "detail": "Hip Pinched Nerve",
-       "source": ""
-      },
-      {
-       "name": "Justin Champagnie",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Foot Not Specified",
-       "source": ""
+       "detail": "Left Hip Impingement",
+       "source": "official_nba"
       },
       {
        "name": "Jamir Watkins",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": ""
+       "detail": "Left ACL Repair / Surgery",
+       "source": "official_nba"
       }
      ]
     },
@@ -321,42 +327,49 @@
      ],
      "injuries": [
       {
-       "name": "Damian Lillard",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Calf Soreness",
-       "source": ""
-      },
-      {
        "name": "Vit Krejci",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle",
-       "source": ""
+       "detail": "Left Ankle Fracture",
+       "source": "official_nba"
+      },
+      {
+       "name": "Damian Lillard",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Calf Injury Management",
+       "source": "official_nba"
       },
       {
        "name": "Shaedon Sharpe",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": ""
+       "detail": "Right Meniscus Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Chris Youngblood",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       }
      ]
     }
    },
    "leo": {
     "home_margin": -7.5,
-    "home_spread": 7,
-    "p_home": 0.295,
-    "p_away": 0.705,
-    "cover_prob": 0.557,
+    "home_spread": 7.5,
+    "p_home": 0.293,
+    "p_away": 0.707,
+    "cover_prob": 0.558,
     "cover_side": "away",
     "spread_diff": 2,
     "over_prob": 0.511,
     "under_prob": 0.489,
     "market_p_home": 0.336,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": -4.2,
      "away": 2.8,
@@ -380,7 +393,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Back Soreness"
+       "detail": "Mid back soreness"
       },
       {
        "name": "Justin Champagnie",
@@ -390,7 +403,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Not Specified"
+       "detail": "Right Foot Surgery"
       },
       {
        "name": "Kyshawn George",
@@ -400,7 +413,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Groin Soreness"
+       "detail": "Right Groin Soreness"
       }
      ],
      "away": [
@@ -412,7 +425,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Calf Soreness"
+       "detail": "Right Calf Injury Management"
       },
       {
        "name": "Vit Krejci",
@@ -422,7 +435,17 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle"
+       "detail": "Left Ankle Fracture"
+      },
+      {
+       "name": "Chris Youngblood",
+       "id": "4706557",
+       "mpg": 10.7,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way"
       }
      ]
     },
@@ -438,7 +461,7 @@
      "back_to_back": 0,
      "rest": 0,
      "missing_players": -1.4,
-     "active_lineup": -1.9,
+     "active_lineup": -2,
      "workload": 0.1,
      "jet_lag": 0,
      "rebounding": -0.6,
@@ -449,7 +472,7 @@
      "version": "leo-nba-ens-v1",
      "single": {
       "home_margin": -7.5,
-      "p_home": 0.295
+      "p_home": 0.293
      },
      "elo": {
       "home_margin": -6,
@@ -461,11 +484,11 @@
      },
      "ensemble": {
       "home_margin": -6.8,
-      "p_home": 0.312
+      "p_home": 0.311
      },
      "scoring": {
-      "home_margin": -5.7,
-      "p_home": 0.34,
+      "home_margin": -5.9,
+      "p_home": 0.334,
       "shadow": true
      }
     },
@@ -476,11 +499,11 @@
      "away": 116,
      "pace": 101.5,
      "home_ortg": 107.6,
-     "away_ortg": 113.3,
-     "scoring_home": 109.3,
-     "scoring_away": 115,
-     "scoring_margin": -5.7,
-     "scoring_p_home": 0.34,
+     "away_ortg": 113.4,
+     "scoring_home": 109.2,
+     "scoring_away": 115.2,
+     "scoring_margin": -5.9,
+     "scoring_p_home": 0.334,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -492,7 +515,7 @@
        "active_lineup": 0.9,
        "fatigue_travel": 0,
        "ortg": 107.6,
-       "pts": 109.3,
+       "pts": 109.2,
        "off_rtg_raw": 111.6,
        "opp_def_raw": 111.7,
        "efg_pct": 53.9,
@@ -507,10 +530,10 @@
        "home_court": 0,
        "four_factors": -0.2,
        "injuries": 1.4,
-       "active_lineup": 2.1,
+       "active_lineup": 2.3,
        "fatigue_travel": 0,
-       "ortg": 113.3,
-       "pts": 115,
+       "ortg": 113.4,
+       "pts": 115.2,
        "off_rtg_raw": 113.4,
        "opp_def_raw": 115.4,
        "efg_pct": 52.2,
@@ -548,13 +571,19 @@
    "venue": "State Farm Arena",
    "market": {
     "provider": "DraftKings",
-    "home_spread": -4.5,
-    "home_ml": -178,
-    "away_ml": 149,
-    "total": 214.5,
-    "home_spread_odds": -108,
-    "away_spread_odds": -112,
-    "p_home": 0.6145420260114804
+    "home_spread": -5.5,
+    "home_ml": -204,
+    "away_ml": 170,
+    "total": 215.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -117,
+    "p_home": 0.6443612540945252,
+    "open_market": {
+     "home_spread": -4.5,
+     "home_ml": -178,
+     "away_ml": 149,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -683,46 +712,53 @@
      ],
      "injuries": [
       {
-       "name": "Aaron Wiggins",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Achilles Tendinitis",
-       "source": ""
+       "name": "Rafael Castro",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       },
       {
        "name": "Mouhamed Gueye",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Fracture",
-       "source": ""
-      },
-      {
-       "name": "CJ McCollum",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Calf Strain",
-       "source": ""
+       "detail": "Left Foot Fracture",
+       "source": "official_nba"
       },
       {
        "name": "Jalen Johnson",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "CJ McCollum",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Calf Strain",
+       "source": "official_nba"
       },
       {
        "name": "Asa Newell",
        "status": "out",
        "official_status": "out",
-       "detail": "Toe",
-       "source": ""
+       "detail": "Left Great Toe Surgery",
+       "source": "official_nba"
       },
       {
        "name": "Henri Veesaar",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": ""
+       "detail": "Right ACL Repair / Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Aaron Wiggins",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Achilles Tendinitis / Tendinopathy",
+       "source": "official_nba"
       }
      ]
     },
@@ -851,32 +887,32 @@
      ],
      "injuries": [
       {
-       "name": "Coby White",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Groin",
-       "source": ""
+       "name": "Grayson Allen",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Knee Inflammation",
+       "source": "official_nba"
       },
       {
        "name": "Moussa Diabate",
        "status": "out",
        "official_status": "out",
-       "detail": "Concussion",
-       "source": ""
-      },
-      {
-       "name": "Grayson Allen",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Knee Inflammation",
-       "source": ""
+       "detail": "Concussion - Like Symptoms",
+       "source": "official_nba"
       },
       {
        "name": "Kon Knueppel",
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": ""
+       "detail": "Left Hamstring Strain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Coby White",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Groin Strain",
+       "source": "official_nba"
       }
      ]
     }
@@ -884,18 +920,18 @@
    "leo": {
     "home_margin": 6.8,
     "home_spread": -6.5,
-    "p_home": 0.688,
-    "p_away": 0.312,
-    "cover_prob": 0.566,
+    "p_home": 0.689,
+    "p_away": 0.311,
+    "cover_prob": 0.537,
     "cover_side": "home",
-    "spread_diff": 2.3,
-    "over_prob": 0.489,
-    "under_prob": 0.511,
-    "market_p_home": 0.615,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "spread_diff": 1.3,
+    "over_prob": 0.468,
+    "under_prob": 0.532,
+    "market_p_home": 0.644,
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
-     "home": 1.9,
+     "home": 2,
      "away": -1.1,
      "home_court": 0.8
     },
@@ -917,7 +953,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Left Ankle Sprain"
       },
       {
        "name": "CJ McCollum",
@@ -927,7 +963,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Calf Strain"
+       "detail": "Left Calf Strain"
       },
       {
        "name": "Aaron Wiggins",
@@ -937,7 +973,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Achilles Tendinitis"
+       "detail": "Left Achilles Tendinitis / Tendinopathy"
       },
       {
        "name": "Asa Newell",
@@ -947,7 +983,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Toe"
+       "detail": "Left Great Toe Surgery"
       }
      ],
      "away": [
@@ -959,7 +995,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Groin"
+       "detail": "Left Groin Strain"
       },
       {
        "name": "Moussa Diabate",
@@ -969,7 +1005,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Concussion"
+       "detail": "Concussion - Like Symptoms"
       },
       {
        "name": "Grayson Allen",
@@ -979,7 +1015,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Knee Inflammation"
+       "detail": "Right Knee Inflammation"
       }
      ]
     },
@@ -987,7 +1023,7 @@
      "home": 17.5,
      "away": 17.2
     },
-    "edge_pts": 2.3,
+    "edge_pts": 1.3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -1006,7 +1042,7 @@
      "version": "leo-nba-ens-v1",
      "single": {
       "home_margin": 6.8,
-      "p_home": 0.688
+      "p_home": 0.689
      },
      "elo": {
       "home_margin": 5.1,
@@ -1105,13 +1141,19 @@
    "venue": "Delta Center",
    "market": {
     "provider": "DraftKings",
-    "home_spread": 2.5,
-    "home_ml": 125,
-    "away_ml": -148,
-    "total": 233.5,
-    "home_spread_odds": -103,
-    "away_spread_odds": -117,
-    "p_home": 0.4268502581755593
+    "home_spread": 3.5,
+    "home_ml": 129,
+    "away_ml": -153,
+    "total": 232.5,
+    "home_spread_odds": -117,
+    "away_spread_odds": -103,
+    "p_home": 0.4193115335532095,
+    "open_market": {
+     "home_spread": 2.5,
+     "home_ml": 125,
+     "away_ml": -148,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -1240,32 +1282,53 @@
      ],
      "injuries": [
       {
-       "name": "Lauri Markkanen",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Calf Bruise",
-       "source": ""
+       "name": "Jonas Aidoo",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       },
       {
-       "name": "Jusuf Nurkic",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Foot",
-       "source": ""
+       "name": "Kobe Bufkin",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       },
       {
        "name": "Josh Green",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
+       "detail": "Right Ankle Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Harrison Ingram",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Lauri Markkanen",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Left Calf Contusion",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jusuf Nurkic",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Foot injury management",
+       "source": "official_nba"
       },
       {
        "name": "Darryn Peterson",
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Strain",
-       "source": ""
+       "detail": "Right Adductor Strain",
+       "source": "official_nba"
       }
      ]
     },
@@ -1394,49 +1457,42 @@
      ],
      "injuries": [
       {
-       "name": "Braden Smith",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Illness",
-       "source": ""
-      },
-      {
        "name": "Tyrese Haliburton",
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": ""
+       "detail": "Left Hamstring Strain",
+       "source": "official_nba"
       },
       {
        "name": "Quenton Jackson",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Fracture",
-       "source": ""
+       "detail": "Left 5th Metatarsal Fracture (Jones Fracture)",
+       "source": "official_nba"
       },
       {
        "name": "Ben Sheppard",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": ""
+       "detail": "Left Meniscus Tear",
+       "source": "official_nba"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": -4.2,
+    "home_margin": -4.3,
     "home_spread": 4,
-    "p_home": 0.382,
-    "p_away": 0.618,
-    "cover_prob": 0.548,
+    "p_home": 0.378,
+    "p_away": 0.622,
+    "cover_prob": 0.522,
     "cover_side": "away",
-    "spread_diff": 1.7,
-    "over_prob": 0.468,
-    "under_prob": 0.532,
-    "market_p_home": 0.427,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "spread_diff": 0.8,
+    "over_prob": 0.489,
+    "under_prob": 0.511,
+    "market_p_home": 0.419,
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": -3,
      "away": 1.3,
@@ -1460,7 +1516,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Strain"
+       "detail": "Right Adductor Strain"
       },
       {
        "name": "Lauri Markkanen",
@@ -1470,7 +1526,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Calf Bruise"
+       "detail": "Left Calf Contusion"
       },
       {
        "name": "Jusuf Nurkic",
@@ -1480,7 +1536,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Foot"
+       "detail": "Right Foot injury management"
       },
       {
        "name": "Josh Green",
@@ -1490,7 +1546,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Right Ankle Sprain"
       }
      ],
      "away": [
@@ -1502,7 +1558,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain"
+       "detail": "Left Hamstring Strain"
       },
       {
        "name": "Quenton Jackson",
@@ -1512,7 +1568,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Fracture"
+       "detail": "Left 5th Metatarsal Fracture (Jones Fracture)"
       },
       {
        "name": "Ben Sheppard",
@@ -1522,32 +1578,22 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee"
-      },
-      {
-       "name": "Braden Smith",
-       "id": "5105854",
-       "mpg": 14.7,
-       "value": 1,
-       "weight": 0.5,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Illness"
+       "detail": "Left Meniscus Tear"
       }
      ]
     },
     "lost": {
      "home": 9.8,
-     "away": 18.3
+     "away": 17.8
     },
-    "edge_pts": -1.7,
+    "edge_pts": -0.8,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -3.5,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 1.7,
+     "missing_players": 1.6,
      "active_lineup": -1.6,
      "workload": 0,
      "jet_lag": -1.1,
@@ -1558,20 +1604,20 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -4.2,
-      "p_home": 0.382
+      "home_margin": -4.3,
+      "p_home": 0.378
      },
      "elo": {
-      "home_margin": -1.5,
-      "p_home": 0.456
-     },
-     "eff": {
       "home_margin": -1.6,
       "p_home": 0.453
      },
+     "eff": {
+      "home_margin": -1.7,
+      "p_home": 0.45
+     },
      "ensemble": {
-      "home_margin": -2.4,
-      "p_home": 0.43
+      "home_margin": -2.5,
+      "p_home": 0.427
      },
      "scoring": {
       "home_margin": -3.8,
@@ -1598,7 +1644,7 @@
        "opp_def": -0.4,
        "home_court": 1.5,
        "four_factors": -0.6,
-       "injuries": 0.9,
+       "injuries": 0.8,
        "active_lineup": 2.8,
        "fatigue_travel": -1,
        "ortg": 111,
@@ -1617,7 +1663,7 @@
        "home_court": 0,
        "four_factors": 0.7,
        "injuries": -0.1,
-       "active_lineup": 3.9,
+       "active_lineup": 3.8,
        "fatigue_travel": 0.2,
        "ortg": 114.7,
        "pts": 117.9,
@@ -1659,12 +1705,18 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -2.5,
-    "home_ml": -141,
-    "away_ml": 119,
+    "home_ml": -130,
+    "away_ml": 110,
     "total": 225.5,
-    "home_spread_odds": -113,
-    "away_spread_odds": -107,
-    "p_home": 0.5616508121282673
+    "home_spread_odds": -106,
+    "away_spread_odds": -115,
+    "p_home": 0.5427435387673957,
+    "open_market": {
+     "home_spread": -2.5,
+     "home_ml": -141,
+     "away_ml": 119,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -1793,11 +1845,32 @@
      ],
      "injuries": [
       {
+       "name": "Chaney Johnson",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Drake Powell",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
+       "name": "Ben Saraf",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
+      },
+      {
        "name": "Nolan Traore",
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": ""
+       "detail": "Right Hamstring Strain",
+       "source": "official_nba"
       }
      ]
     },
@@ -1926,35 +1999,63 @@
      ],
      "injuries": [
       {
-       "name": "Karlo Matkovic",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Achilles Soreness",
-       "source": ""
+       "name": "Malik Dia",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "AJ Johnson",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment",
+       "source": "official_nba"
       },
       {
        "name": "Bennedict Mathurin",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Foot Plantar Fasciitis",
-       "source": ""
+       "detail": "Left Plantar Fasciitis",
+       "source": "official_nba"
+      },
+      {
+       "name": "Karlo Matkovic",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Left Achilles Tendinitis",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jaron Pierre Jr.",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Julian Reese",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       }
      ]
     }
    },
    "leo": {
-    "home_margin": 1.2,
+    "home_margin": 1.3,
     "home_spread": -1.5,
-    "p_home": 0.533,
-    "p_away": 0.467,
-    "cover_prob": 0.539,
+    "p_home": 0.537,
+    "p_away": 0.463,
+    "cover_prob": 0.535,
     "cover_side": "away",
-    "spread_diff": 1.3,
+    "spread_diff": 1.2,
     "over_prob": 0.489,
     "under_prob": 0.511,
-    "market_p_home": 0.562,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "market_p_home": 0.543,
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": -4.4,
      "away": -4.2,
@@ -1978,7 +2079,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain"
+       "detail": "Right Hamstring Strain"
       }
      ],
      "away": [
@@ -1990,7 +2091,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Foot Plantar Fasciitis"
+       "detail": "Left Plantar Fasciitis"
       },
       {
        "name": "Karlo Matkovic",
@@ -2000,7 +2101,17 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Achilles Soreness"
+       "detail": "Left Achilles Tendinitis"
+      },
+      {
+       "name": "Jaron Pierre Jr.",
+       "id": "4703115",
+       "mpg": 14.1,
+       "value": 0,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way"
       }
      ]
     },
@@ -2008,7 +2119,7 @@
      "home": 5.8,
      "away": 0
     },
-    "edge_pts": -1.3,
+    "edge_pts": -1.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -2016,7 +2127,7 @@
      "back_to_back": 0,
      "rest": 0,
      "missing_players": -1.1,
-     "active_lineup": 0.4,
+     "active_lineup": 0.5,
      "workload": 0,
      "jet_lag": 0.6,
      "rebounding": 0.5,
@@ -2026,8 +2137,8 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 1.2,
-      "p_home": 0.533
+      "home_margin": 1.3,
+      "p_home": 0.537
      },
      "elo": {
       "home_margin": 3.1,
@@ -2039,11 +2150,11 @@
      },
      "ensemble": {
       "home_margin": 1.8,
-      "p_home": 0.551
+      "p_home": 0.552
      },
      "scoring": {
-      "home_margin": 1.2,
-      "p_home": 0.535,
+      "home_margin": 1.4,
+      "p_home": 0.539,
       "shadow": true
      }
     },
@@ -2053,12 +2164,12 @@
      "home": 113,
      "away": 112,
      "pace": 101.6,
-     "home_ortg": 111.3,
-     "away_ortg": 110.1,
-     "scoring_home": 113,
-     "scoring_away": 111.8,
-     "scoring_margin": 1.2,
-     "scoring_p_home": 0.535,
+     "home_ortg": 111.5,
+     "away_ortg": 110.2,
+     "scoring_home": 113.3,
+     "scoring_away": 112,
+     "scoring_margin": 1.4,
+     "scoring_p_home": 0.539,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -2067,10 +2178,10 @@
        "home_court": 1.5,
        "four_factors": -0.5,
        "injuries": -0.4,
-       "active_lineup": 1.1,
+       "active_lineup": 1.4,
        "fatigue_travel": 0.1,
-       "ortg": 111.3,
-       "pts": 113,
+       "ortg": 111.5,
+       "pts": 113.3,
        "off_rtg_raw": 110.7,
        "opp_def_raw": 116.3,
        "efg_pct": 54.4,
@@ -2085,10 +2196,10 @@
        "home_court": 0,
        "four_factors": 0,
        "injuries": 0.4,
-       "active_lineup": 0.8,
+       "active_lineup": 0.9,
        "fatigue_travel": -0.5,
-       "ortg": 110.1,
-       "pts": 111.8,
+       "ortg": 110.2,
+       "pts": 112,
        "off_rtg_raw": 111.9,
        "opp_def_raw": 115.5,
        "efg_pct": 51.3,
@@ -2127,12 +2238,18 @@
    "market": {
     "provider": "DraftKings",
     "home_spread": -3.5,
-    "home_ml": -148,
-    "away_ml": 125,
-    "total": 216.5,
-    "home_spread_odds": -103,
-    "away_spread_odds": -118,
-    "p_home": 0.5731497418244406
+    "home_ml": -162,
+    "away_ml": 136,
+    "total": 215.5,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
+    "p_home": 0.593369754159424,
+    "open_market": {
+     "home_spread": -3.5,
+     "home_ml": -148,
+     "away_ml": 125,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -2261,53 +2378,53 @@
      ],
      "injuries": [
       {
-       "name": "Jase Richardson",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Concussion",
-       "source": ""
-      },
-      {
-       "name": "Franz Wagner",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
-      },
-      {
        "name": "Paolo Banchero",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
+       "detail": "Right High Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Goga Bitadze",
        "status": "out",
        "official_status": "out",
-       "detail": "Pectoral Ruptured",
-       "source": ""
-      },
-      {
-       "name": "Noah Penda",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": ""
+       "detail": "Left Ruptured pectoral tendon",
+       "source": "official_nba"
       },
       {
        "name": "Jonathan Isaac",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Not Specified",
-       "source": ""
+       "detail": "Left Knee Injury Management",
+       "source": "official_nba"
       },
       {
        "name": "Izaiyah Nelson",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Surgery",
-       "source": ""
+       "detail": "Left Ankle injury recovery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Noah Penda",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Partially torn hamstring",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jase Richardson",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Concussion Protocol",
+       "source": "official_nba"
+      },
+      {
+       "name": "Franz Wagner",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       }
      ]
     },
@@ -2436,39 +2553,46 @@
      ],
      "injuries": [
       {
-       "name": "Jamison Battle",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ankle",
-       "source": ""
-      },
-      {
-       "name": "Jakob Poeltl",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Oblique Strain",
-       "source": ""
-      },
-      {
-       "name": "Trayce Jackson-Davis",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
-      },
-      {
        "name": "Scottie Barnes",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": ""
+       "detail": "Right Knee Strain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jamison Battle",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jaden Bradley",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - On Assignment Jackson -",
+       "source": "official_nba"
+      },
+      {
+       "name": "Trayce Davis",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Kawhi Leonard",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": ""
+       "detail": "Left Knee Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jakob Poeltl",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Oblique Strain",
+       "source": "official_nba"
       }
      ]
     }
@@ -2483,9 +2607,9 @@
     "spread_diff": 0.2,
     "over_prob": 0.511,
     "under_prob": 0.489,
-    "market_p_home": 0.573,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "market_p_home": 0.593,
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": -0.1,
      "away": 2.6,
@@ -2509,7 +2633,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Left Ankle Sprain"
       },
       {
        "name": "Paolo Banchero",
@@ -2519,7 +2643,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Right High Ankle Sprain"
       },
       {
        "name": "Goga Bitadze",
@@ -2529,7 +2653,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Pectoral Ruptured"
+       "detail": "Left Ruptured pectoral tendon"
       }
      ],
      "away": [
@@ -2541,7 +2665,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee"
+       "detail": "Right Knee Strain"
       },
       {
        "name": "Kawhi Leonard",
@@ -2551,7 +2675,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery"
+       "detail": "Left Knee Surgery"
       },
       {
        "name": "Jakob Poeltl",
@@ -2561,7 +2685,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Oblique Strain"
+       "detail": "Right Oblique Strain"
       },
       {
        "name": "Jamison Battle",
@@ -2571,7 +2695,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Ankle"
+       "detail": "Left Ankle Sprain"
       }
      ]
     },
@@ -2613,23 +2737,23 @@
       "p_home": 0.642
      },
      "scoring": {
-      "home_margin": 5.1,
-      "p_home": 0.645,
+      "home_margin": 5,
+      "p_home": 0.641,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 217,
+     "total": 216,
      "home": 110,
      "away": 107,
      "pace": 97.4,
-     "home_ortg": 113.8,
+     "home_ortg": 113.7,
      "away_ortg": 108.5,
-     "scoring_home": 110.8,
+     "scoring_home": 110.7,
      "scoring_away": 105.7,
-     "scoring_margin": 5.1,
-     "scoring_p_home": 0.645,
+     "scoring_margin": 5,
+     "scoring_p_home": 0.641,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -2638,10 +2762,10 @@
        "home_court": 1.5,
        "four_factors": 0.3,
        "injuries": 1.1,
-       "active_lineup": 2.4,
+       "active_lineup": 2.3,
        "fatigue_travel": 0.1,
-       "ortg": 113.8,
-       "pts": 110.8,
+       "ortg": 113.7,
+       "pts": 110.7,
        "off_rtg_raw": 112.8,
        "opp_def_raw": 113.9,
        "efg_pct": 54.5,
@@ -2695,7 +2819,16 @@
    "as": 0,
    "neutral": false,
    "venue": "United Center",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 3.5,
+    "home_ml": 135,
+    "away_ml": -160,
+    "total": 227.5,
+    "home_spread_odds": -106,
+    "away_spread_odds": -114,
+    "p_home": 0.4088050314465409
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -2823,32 +2956,32 @@
      ],
      "injuries": [
       {
-       "name": "Caleb Wilson",
+       "name": "Noa Essengue",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Hand",
-       "source": ""
-      },
-      {
-       "name": "Patrick Williams",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Hamstring Soreness",
-       "source": ""
+       "detail": "Left Hip Contusion",
+       "source": "official_nba"
       },
       {
        "name": "Jalen Smith",
        "status": "out",
        "official_status": "out",
-       "detail": "Calf Strain",
-       "source": ""
+       "detail": "Left Calf Strain",
+       "source": "official_nba"
       },
       {
-       "name": "Noa Essengue",
+       "name": "Patrick Williams",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Hip Bruise",
-       "source": ""
+       "detail": "Right Hamstring Tightness / Soreness",
+       "source": "official_nba"
+      },
+      {
+       "name": "Caleb Wilson",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Metacarpal Fracture",
+       "source": "official_nba"
       }
      ]
     },
@@ -2977,42 +3110,56 @@
      ],
      "injuries": [
       {
-       "name": "Jalen Duren",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hamstring",
-       "source": ""
-      },
-      {
        "name": "Cade Cunningham",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee",
-       "source": ""
+       "detail": "Right Knee Tendinopathy",
+       "source": "official_nba"
+      },
+      {
+       "name": "Jalen Duren",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Hamstring Injury Management",
+       "source": "official_nba"
+      },
+      {
+       "name": "Isaac Jones",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
+      },
+      {
+       "name": "Ugonna Onyenso",
+       "status": "out",
+       "official_status": "out",
+       "detail": "G League - Two - Way",
+       "source": "official_nba"
       },
       {
        "name": "Taurean Prince",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": ""
+       "detail": "Right Knee Arthroscopy",
+       "source": "official_nba"
       }
      ]
     }
    },
    "leo": {
     "home_margin": 1,
-    "home_spread": -1,
+    "home_spread": -0.5,
     "p_home": 0.528,
     "p_away": 0.472,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "cover_prob": 0.626,
+    "cover_side": "home",
+    "spread_diff": 4.5,
+    "over_prob": 0.532,
+    "under_prob": 0.468,
+    "market_p_home": 0.409,
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": -1.2,
      "away": 3.9,
@@ -3036,7 +3183,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Calf Strain"
+       "detail": "Left Calf Strain"
       },
       {
        "name": "Caleb Wilson",
@@ -3046,7 +3193,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Hand"
+       "detail": "Right Metacarpal Fracture"
       },
       {
        "name": "Noa Essengue",
@@ -3056,7 +3203,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Hip Bruise"
+       "detail": "Left Hip Contusion"
       },
       {
        "name": "Patrick Williams",
@@ -3066,7 +3213,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Hamstring Soreness"
+       "detail": "Right Hamstring Tightness / Soreness"
       }
      ],
      "away": [
@@ -3078,7 +3225,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee"
+       "detail": "Right Knee Tendinopathy"
       },
       {
        "name": "Jalen Duren",
@@ -3088,7 +3235,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring"
+       "detail": "Right Hamstring Injury Management"
       }
      ]
     },
@@ -3096,7 +3243,7 @@
      "home": 8.3,
      "away": 22.3
     },
-    "edge_pts": null,
+    "edge_pts": 4.5,
     "lean": null,
     "parts": {
      "home_court": 1.6,
@@ -3127,7 +3274,7 @@
      },
      "ensemble": {
       "home_margin": 0.7,
-      "p_home": 0.522
+      "p_home": 0.521
      },
      "scoring": {
       "home_margin": 0.5,
@@ -3218,9 +3365,15 @@
     "home_ml": -161,
     "away_ml": 135,
     "total": 222.5,
-    "home_spread_odds": -112,
-    "away_spread_odds": -108,
-    "p_home": 0.5917728943458199
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.5917728943458199,
+    "open_market": {
+     "home_spread": -3.5,
+     "home_ml": -161,
+     "away_ml": 135,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -3349,53 +3502,53 @@
      ],
      "injuries": [
       {
-       "name": "Tobi Lawal",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ankle",
-       "source": ""
-      },
-      {
        "name": "Tarik Biberovic",
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Heel Inflammation",
-       "source": ""
-      },
-      {
-       "name": "Naji Marshall",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Shoulder Stinger",
-       "source": ""
-      },
-      {
-       "name": "Kyrie Irving",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Not Specified",
-       "source": ""
+       "detail": "Right Heel Bursitis",
+       "source": "official_nba"
       },
       {
        "name": "Jett Howard",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Sprain",
-       "source": ""
+       "detail": "Right Knee Sprain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Kyrie Irving",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Knee Injury Management",
+       "source": "official_nba"
+      },
+      {
+       "name": "Tobi Lawal",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Ankle Impingement",
+       "source": "official_nba"
       },
       {
        "name": "Dereck Lively II",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Surgery",
-       "source": ""
+       "detail": "Right Foot Surgery",
+       "source": "official_nba"
+      },
+      {
+       "name": "Naji Marshall",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Shoulder Stinger",
+       "source": "official_nba"
       },
       {
        "name": "P.J. Washington",
        "status": "out",
        "official_status": "out",
-       "detail": "Finger Sprain",
-       "source": ""
+       "detail": "Left Fourth Finger Sprain",
+       "source": "official_nba"
       }
      ]
     },
@@ -3524,32 +3677,32 @@
      ],
      "injuries": [
       {
-       "name": "Collin Gillespie",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ankle Sprain",
-       "source": ""
-      },
-      {
        "name": "Dillon Brooks",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Strain",
-       "source": ""
+       "detail": "Left Knee Tendon Strain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Collin Gillespie",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Right Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Koa Peat",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle",
-       "source": ""
+       "detail": "Left Ankle Boney Edema",
+       "source": "official_nba"
       },
       {
        "name": "Mark Williams",
        "status": "out",
        "official_status": "out",
-       "detail": "Shoulder Surgery",
-       "source": ""
+       "detail": "Left Shoulder Surgery",
+       "source": "official_nba"
       }
      ]
     }
@@ -3565,8 +3718,8 @@
     "over_prob": 0.511,
     "under_prob": 0.489,
     "market_p_home": 0.592,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": 1.7,
      "away": -1.3,
@@ -3590,7 +3743,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Not Specified"
+       "detail": "Left Knee Injury Management"
       },
       {
        "name": "P.J. Washington",
@@ -3600,7 +3753,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Finger Sprain"
+       "detail": "Left Fourth Finger Sprain"
       },
       {
        "name": "Naji Marshall",
@@ -3610,7 +3763,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Shoulder Stinger"
+       "detail": "Right Shoulder Stinger"
       }
      ],
      "away": [
@@ -3622,7 +3775,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Strain"
+       "detail": "Left Knee Tendon Strain"
       },
       {
        "name": "Collin Gillespie",
@@ -3632,7 +3785,7 @@
        "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Ankle Sprain"
+       "detail": "Right Ankle Sprain"
       }
      ]
     },
@@ -3762,9 +3915,15 @@
     "home_ml": 276,
     "away_ml": -344,
     "total": 220.5,
-    "home_spread_odds": -104,
-    "away_spread_odds": -117,
-    "p_home": 0.255548393038033
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.255548393038033,
+    "open_market": {
+     "home_spread": 8.5,
+     "home_ml": 276,
+     "away_ml": -344,
+     "captured_at": "2026-12-26T02:54:30.343Z"
+    }
    },
    "model_version": "leo-nba-v3",
    "context": {
@@ -3893,32 +4052,32 @@
      ],
      "injuries": [
       {
+       "name": "Bradley Beal",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Knee Injury Management",
+       "source": "official_nba"
+      },
+      {
        "name": "Darius Garland",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Isaiah Jackson",
        "status": "out",
        "official_status": "out",
        "detail": "Illness",
-       "source": ""
-      },
-      {
-       "name": "Bradley Beal",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Inflammation",
-       "source": ""
+       "source": "official_nba"
       },
       {
        "name": "Jordan Miller",
        "status": "out",
        "official_status": "out",
-       "detail": "Shoulder Surgery",
-       "source": ""
+       "detail": "Left Rotator Cuff Surgery",
+       "source": "official_nba"
       },
       {
        "name": "Rui Hachimura",
@@ -4068,46 +4227,39 @@
      ],
      "injuries": [
       {
-       "name": "Quinten Post",
+       "name": "GG Jackson",
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
-      },
-      {
-       "name": "Karim Lopez",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": ""
-      },
-      {
-       "name": "Lawson Lovering",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Toe Sprain",
-       "source": ""
+       "detail": "Left 5th Metatarsal Fracture",
+       "source": "official_nba"
       },
       {
        "name": "Ty Jerome",
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain",
-       "source": ""
+       "detail": "Right Hamstring Strain",
+       "source": "official_nba"
       },
       {
-       "name": "GG Jackson",
+       "name": "Karim Lopez",
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Surgery",
-       "source": ""
+       "detail": "Right Hamstring Strain",
+       "source": "official_nba"
+      },
+      {
+       "name": "Quinten Post",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Left Ankle Sprain",
+       "source": "official_nba"
       },
       {
        "name": "Richie Saunders",
        "status": "out",
        "official_status": "out",
-       "detail": "Knee Surgery",
-       "source": ""
+       "detail": "Right Knee Surgery",
+       "source": "official_nba"
       }
      ]
     }
@@ -4115,16 +4267,16 @@
    "leo": {
     "home_margin": -10.3,
     "home_spread": 10,
-    "p_home": 0.227,
-    "p_away": 0.773,
-    "cover_prob": 0.553,
+    "p_home": 0.228,
+    "p_away": 0.772,
+    "cover_prob": 0.552,
     "cover_side": "away",
     "spread_diff": 1.8,
     "over_prob": 0.468,
     "under_prob": 0.532,
     "market_p_home": 0.256,
-    "model_at": "2026-12-26T02:54:30.343Z",
-    "lines_at": "2026-12-26T02:54:30.343Z",
+    "model_at": "2026-12-26T05:50:37.179Z",
+    "lines_at": "2026-12-26T05:50:37.179Z",
     "rating": {
      "home": -6.2,
      "away": 2.6,
@@ -4148,7 +4300,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Ankle Sprain"
+       "detail": "Left Ankle Sprain"
       },
       {
        "name": "Isaiah Jackson",
@@ -4170,7 +4322,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Hamstring Strain"
+       "detail": "Right Hamstring Strain"
       },
       {
        "name": "GG Jackson",
@@ -4180,17 +4332,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Foot Surgery"
-      },
-      {
-       "name": "Lawson Lovering",
-       "id": "4596528",
-       "mpg": 10.4,
-       "value": 0,
-       "weight": 0.5,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Toe Sprain"
+       "detail": "Left 5th Metatarsal Fracture"
       }
      ]
     },
@@ -4206,7 +4348,7 @@
      "back_to_back": 0,
      "rest": 0,
      "missing_players": -0.7,
-     "active_lineup": -3.7,
+     "active_lineup": -3.6,
      "workload": -0.1,
      "jet_lag": 1.1,
      "rebounding": -0.6,
@@ -4217,7 +4359,7 @@
      "version": "leo-nba-ens-v1",
      "single": {
       "home_margin": -10.3,
-      "p_home": 0.227
+      "p_home": 0.228
      },
      "elo": {
       "home_margin": -5.8,
@@ -4229,11 +4371,11 @@
      },
      "ensemble": {
       "home_margin": -7,
-      "p_home": 0.307
+      "p_home": 0.308
      },
      "scoring": {
-      "home_margin": -5.5,
-      "p_home": 0.345,
+      "home_margin": -5.4,
+      "p_home": 0.348,
       "shadow": true
      }
     },
@@ -4241,14 +4383,14 @@
      "model": "leo-nba-points-v2",
      "total": 219,
      "home": 104,
-     "away": 115,
+     "away": 114,
      "pace": 99.6,
      "home_ortg": 107,
-     "away_ortg": 112.5,
+     "away_ortg": 112.4,
      "scoring_home": 106.6,
-     "scoring_away": 112.1,
-     "scoring_margin": -5.5,
-     "scoring_p_home": 0.345,
+     "scoring_away": 112,
+     "scoring_margin": -5.4,
+     "scoring_p_home": 0.348,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -4275,10 +4417,10 @@
        "home_court": 0,
        "four_factors": 0,
        "injuries": 0.3,
-       "active_lineup": 3.9,
+       "active_lineup": 3.8,
        "fatigue_travel": -1.1,
-       "ortg": 112.5,
-       "pts": 112.1,
+       "ortg": 112.4,
+       "pts": 112,
        "off_rtg_raw": 114.2,
        "opp_def_raw": 114.4,
        "efg_pct": 54.2,
