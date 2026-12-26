@@ -1,11 +1,11 @@
 {
  "date": "2026-12-26",
  "early": true,
- "generated_at": "2026-12-25T02:54:23.131Z",
+ "generated_at": "2026-12-26T02:54:30.343Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-25T02:54:17Z",
- "data_through": "2026-12-23",
- "games_rated": 453,
+ "injuries_as_of": "2026-12-26T02:54:22Z",
+ "data_through": "2026-12-25",
+ "games_rated": 456,
  "lean_edge_pts": 4,
  "games": [
   {
@@ -23,7 +23,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Capital One Arena",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 5.5,
+    "home_ml": 186,
+    "away_ml": -224,
+    "total": 223.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.33587659645048934
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -83,7 +92,7 @@
        "ppg": 24.3,
        "rpg": 11.3,
        "apg": 2.5,
-       "status": "out"
+       "status": "questionable"
       },
       {
        "name": "AJ Dybantsa",
@@ -110,7 +119,7 @@
        "ppg": 17.6,
        "rpg": 4.7,
        "apg": 4.3,
-       "status": ""
+       "status": "questionable"
       },
       {
        "name": "Alex Sarr",
@@ -152,9 +161,16 @@
      "injuries": [
       {
        "name": "Anthony Davis",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Back Soreness",
+       "source": ""
+      },
+      {
+       "name": "Kyshawn George",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Groin Soreness",
        "source": ""
       },
       {
@@ -264,7 +280,7 @@
        "ppg": 18.2,
        "rpg": 2.9,
        "apg": 5.4,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Jrue Holiday",
@@ -305,13 +321,6 @@
      ],
      "injuries": [
       {
-       "name": "Ja Morant",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Nose Bruise",
-       "source": ""
-      },
-      {
        "name": "Damian Lillard",
        "status": "out",
        "official_status": "out",
@@ -336,20 +345,20 @@
     }
    },
    "leo": {
-    "home_margin": -7.4,
-    "home_spread": 7.5,
-    "p_home": 0.297,
-    "p_away": 0.703,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": -7.5,
+    "home_spread": 7,
+    "p_home": 0.295,
+    "p_away": 0.705,
+    "cover_prob": 0.557,
+    "cover_side": "away",
+    "spread_diff": 2,
+    "over_prob": 0.511,
+    "under_prob": 0.489,
+    "market_p_home": 0.336,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
-     "home": -4.3,
+     "home": -4.2,
      "away": 2.8,
      "home_court": 0.8
     },
@@ -368,9 +377,9 @@
        "id": "6583",
        "mpg": 35.6,
        "value": 15.8,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Back Soreness"
       },
       {
@@ -382,6 +391,16 @@
        "status": "out",
        "official_status": "out",
        "detail": "Foot Not Specified"
+      },
+      {
+       "name": "Kyshawn George",
+       "id": "5174563",
+       "mpg": 33.6,
+       "value": 5.9,
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Groin Soreness"
       }
      ],
      "away": [
@@ -396,16 +415,6 @@
        "detail": "Calf Soreness"
       },
       {
-       "name": "Ja Morant",
-       "id": "4279888",
-       "mpg": 31.3,
-       "value": 6.4,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
-       "detail": "Nose Bruise"
-      },
-      {
        "name": "Vit Krejci",
        "id": "4578893",
        "mpg": 10.3,
@@ -418,18 +427,18 @@
      ]
     },
     "lost": {
-     "home": 21,
-     "away": 15.2
+     "home": 16.1,
+     "away": 8.8
     },
-    "edge_pts": null,
+    "edge_pts": -2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -5.6,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -1.1,
-     "active_lineup": -2,
+     "missing_players": -1.4,
+     "active_lineup": -1.9,
      "workload": 0.1,
      "jet_lag": 0,
      "rebounding": -0.6,
@@ -439,39 +448,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -7.4,
-      "p_home": 0.297
+      "home_margin": -7.5,
+      "p_home": 0.295
      },
      "elo": {
-      "home_margin": -5.8,
-      "p_home": 0.338
+      "home_margin": -6,
+      "p_home": 0.33
      },
      "eff": {
-      "home_margin": -6.5,
-      "p_home": 0.318
+      "home_margin": -6.8,
+      "p_home": 0.311
      },
      "ensemble": {
-      "home_margin": -6.5,
-      "p_home": 0.318
+      "home_margin": -6.8,
+      "p_home": 0.312
      },
      "scoring": {
-      "home_margin": -6.1,
-      "p_home": 0.33,
+      "home_margin": -5.7,
+      "p_home": 0.34,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 223,
+     "total": 224,
      "home": 108,
-     "away": 115,
+     "away": 116,
      "pace": 101.5,
-     "home_ortg": 106.9,
-     "away_ortg": 112.9,
-     "scoring_home": 108.5,
-     "scoring_away": 114.6,
-     "scoring_margin": -6.1,
-     "scoring_p_home": 0.33,
+     "home_ortg": 107.6,
+     "away_ortg": 113.3,
+     "scoring_home": 109.3,
+     "scoring_away": 115,
+     "scoring_margin": -5.7,
+     "scoring_p_home": 0.34,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -480,10 +489,10 @@
        "home_court": 1.5,
        "four_factors": -0.5,
        "injuries": -0.4,
-       "active_lineup": 0.2,
+       "active_lineup": 0.9,
        "fatigue_travel": 0,
-       "ortg": 106.9,
-       "pts": 108.5,
+       "ortg": 107.6,
+       "pts": 109.3,
        "off_rtg_raw": 111.6,
        "opp_def_raw": 111.7,
        "efg_pct": 53.9,
@@ -497,11 +506,11 @@
        "opp_def": 1.6,
        "home_court": 0,
        "four_factors": -0.2,
-       "injuries": 1.5,
-       "active_lineup": 1.6,
+       "injuries": 1.4,
+       "active_lineup": 2.1,
        "fatigue_travel": 0,
-       "ortg": 112.9,
-       "pts": 114.6,
+       "ortg": 113.3,
+       "pts": 115,
        "off_rtg_raw": 113.4,
        "opp_def_raw": 115.4,
        "efg_pct": 52.2,
@@ -512,8 +521,8 @@
      }
     },
     "reliability": {
-     "level": "High",
-     "reason": "no key player questionable"
+     "level": "Low",
+     "reason": "Anthony Davis questionable"
     },
     "pick": {
      "early": true
@@ -537,7 +546,16 @@
    "as": 0,
    "neutral": false,
    "venue": "State Farm Arena",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -4.5,
+    "home_ml": -178,
+    "away_ml": 149,
+    "total": 214.5,
+    "home_spread_odds": -108,
+    "away_spread_odds": -112,
+    "p_home": 0.6145420260114804
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -801,7 +819,7 @@
        "ppg": 18.1,
        "rpg": 2.5,
        "apg": 4.2,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Dennis Schroder",
@@ -834,16 +852,9 @@
      "injuries": [
       {
        "name": "Coby White",
-       "status": "day-to-day",
-       "official_status": "questionable",
+       "status": "out",
+       "official_status": "out",
        "detail": "Groin",
-       "source": ""
-      },
-      {
-       "name": "Grayson Allen",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Knee",
        "source": ""
       },
       {
@@ -851,6 +862,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "Concussion",
+       "source": ""
+      },
+      {
+       "name": "Grayson Allen",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Knee Inflammation",
        "source": ""
       },
       {
@@ -864,21 +882,21 @@
     }
    },
    "leo": {
-    "home_margin": 5.5,
-    "home_spread": -5.5,
-    "p_home": 0.654,
-    "p_away": 0.346,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": 6.8,
+    "home_spread": -6.5,
+    "p_home": 0.688,
+    "p_away": 0.312,
+    "cover_prob": 0.566,
+    "cover_side": "home",
+    "spread_diff": 2.3,
+    "over_prob": 0.489,
+    "under_prob": 0.511,
+    "market_p_home": 0.615,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
      "home": 1.9,
-     "away": -1.2,
+     "away": -1.1,
      "home_court": 0.8
     },
     "rest": {
@@ -934,6 +952,16 @@
      ],
      "away": [
       {
+       "name": "Coby White",
+       "id": "4395651",
+       "mpg": 29,
+       "value": 8.1,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Groin"
+      },
+      {
        "name": "Moussa Diabate",
        "id": "4433249",
        "mpg": 28.2,
@@ -944,40 +972,30 @@
        "detail": "Concussion"
       },
       {
-       "name": "Coby White",
-       "id": "4395651",
-       "mpg": 29,
-       "value": 8.1,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Groin"
-      },
-      {
        "name": "Grayson Allen",
        "id": "3135045",
        "mpg": 29.9,
        "value": 4.7,
-       "weight": 0.37,
+       "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
-       "detail": "Knee"
+       "detail": "Knee Inflammation"
       }
      ]
     },
     "lost": {
      "home": 17.5,
-     "away": 11.5
+     "away": 17.2
     },
-    "edge_pts": null,
+    "edge_pts": 2.3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 2.5,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -1.2,
-     "active_lineup": 1.9,
+     "missing_players": -0.1,
+     "active_lineup": 2.1,
      "workload": 0,
      "jet_lag": 0,
      "rebounding": -0.3,
@@ -987,39 +1005,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 5.5,
-      "p_home": 0.654
+      "home_margin": 6.8,
+      "p_home": 0.688
      },
      "elo": {
-      "home_margin": 3.9,
-      "p_home": 0.613
+      "home_margin": 5.1,
+      "p_home": 0.644
      },
      "eff": {
-      "home_margin": 2.2,
-      "p_home": 0.564
+      "home_margin": 3.3,
+      "p_home": 0.597
      },
      "ensemble": {
-      "home_margin": 3.9,
-      "p_home": 0.61
+      "home_margin": 5.1,
+      "p_home": 0.643
      },
      "scoring": {
-      "home_margin": 6,
-      "p_home": 0.667,
+      "home_margin": 7.7,
+      "p_home": 0.71,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 215,
-     "home": 110,
-     "away": 105,
+     "total": 214,
+     "home": 111,
+     "away": 104,
      "pace": 98.3,
-     "home_ortg": 112.6,
-     "away_ortg": 106.5,
-     "scoring_home": 110.7,
-     "scoring_away": 104.7,
-     "scoring_margin": 6,
-     "scoring_p_home": 0.667,
+     "home_ortg": 112.9,
+     "away_ortg": 105.1,
+     "scoring_home": 111,
+     "scoring_away": 103.3,
+     "scoring_margin": 7.7,
+     "scoring_p_home": 0.71,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -1027,11 +1045,11 @@
        "opp_def": -0.2,
        "home_court": 1.5,
        "four_factors": 0,
-       "injuries": -0.3,
+       "injuries": 0,
        "active_lineup": 3.2,
        "fatigue_travel": -0.1,
-       "ortg": 112.6,
-       "pts": 110.7,
+       "ortg": 112.9,
+       "pts": 111,
        "off_rtg_raw": 113.6,
        "opp_def_raw": 113.3,
        "efg_pct": 53.5,
@@ -1045,11 +1063,11 @@
        "opp_def": -1.1,
        "home_court": 0,
        "four_factors": -0.3,
-       "injuries": 0.3,
-       "active_lineup": 0.2,
+       "injuries": -0.4,
+       "active_lineup": -0.6,
        "fatigue_travel": 0,
-       "ortg": 106.5,
-       "pts": 104.7,
+       "ortg": 105.1,
+       "pts": 103.3,
        "off_rtg_raw": 111.4,
        "opp_def_raw": 112.2,
        "efg_pct": 54,
@@ -1085,7 +1103,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Delta Center",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 2.5,
+    "home_ml": 125,
+    "away_ml": -148,
+    "total": 233.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -117,
+    "p_home": 0.4268502581755593
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -1154,7 +1181,7 @@
        "ppg": 18,
        "rpg": 6.1,
        "apg": 1.7,
-       "status": ""
+       "status": "questionable"
       },
       {
        "name": "Ace Bailey",
@@ -1199,7 +1226,7 @@
        "ppg": 7.1,
        "rpg": 8,
        "apg": 6.8,
-       "status": ""
+       "status": "questionable"
       },
       {
        "name": "Brice Sensabaugh",
@@ -1212,6 +1239,20 @@
       }
      ],
      "injuries": [
+      {
+       "name": "Lauri Markkanen",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Calf Bruise",
+       "source": ""
+      },
+      {
+       "name": "Jusuf Nurkic",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Foot",
+       "source": ""
+      },
       {
        "name": "Josh Green",
        "status": "out",
@@ -1384,20 +1425,20 @@
     }
    },
    "leo": {
-    "home_margin": -2.8,
-    "home_spread": 3,
-    "p_home": 0.42,
-    "p_away": 0.58,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": -4.2,
+    "home_spread": 4,
+    "p_home": 0.382,
+    "p_away": 0.618,
+    "cover_prob": 0.548,
+    "cover_side": "away",
+    "spread_diff": 1.7,
+    "over_prob": 0.468,
+    "under_prob": 0.532,
+    "market_p_home": 0.427,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
-     "home": -2.9,
+     "home": -3,
      "away": 1.3,
      "home_court": 0.8
     },
@@ -1420,6 +1461,26 @@
        "status": "out",
        "official_status": "out",
        "detail": "Groin Strain"
+      },
+      {
+       "name": "Lauri Markkanen",
+       "id": "4066336",
+       "mpg": 31.9,
+       "value": 7.5,
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Calf Bruise"
+      },
+      {
+       "name": "Jusuf Nurkic",
+       "id": "3102530",
+       "mpg": 21.4,
+       "value": 4,
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Foot"
       },
       {
        "name": "Josh Green",
@@ -1468,7 +1529,7 @@
        "id": "5105854",
        "mpg": 14.7,
        "value": 1,
-       "weight": 0.37,
+       "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
        "detail": "Illness"
@@ -1476,18 +1537,18 @@
      ]
     },
     "lost": {
-     "home": 4,
-     "away": 18.2
+     "home": 9.8,
+     "away": 18.3
     },
-    "edge_pts": null,
+    "edge_pts": -1.7,
     "lean": null,
     "parts": {
      "home_court": 1.6,
-     "ratings": -3.4,
+     "ratings": -3.5,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 2.8,
-     "active_lineup": -1.5,
+     "missing_players": 1.7,
+     "active_lineup": -1.6,
      "workload": 0,
      "jet_lag": -1.1,
      "rebounding": -0.2,
@@ -1497,39 +1558,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -2.8,
-      "p_home": 0.42
+      "home_margin": -4.2,
+      "p_home": 0.382
      },
      "elo": {
-      "home_margin": -0.4,
-      "p_home": 0.488
+      "home_margin": -1.5,
+      "p_home": 0.456
      },
      "eff": {
-      "home_margin": -0.5,
-      "p_home": 0.485
+      "home_margin": -1.6,
+      "p_home": 0.453
      },
      "ensemble": {
-      "home_margin": -1.2,
-      "p_home": 0.464
+      "home_margin": -2.4,
+      "p_home": 0.43
      },
      "scoring": {
-      "home_margin": -2.4,
-      "p_home": 0.432,
+      "home_margin": -3.8,
+      "p_home": 0.392,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
      "total": 232,
-     "home": 115,
-     "away": 117,
+     "home": 114,
+     "away": 118,
      "pace": 102.8,
-     "home_ortg": 111.6,
-     "away_ortg": 113.9,
-     "scoring_home": 114.7,
-     "scoring_away": 117.1,
-     "scoring_margin": -2.4,
-     "scoring_p_home": 0.432,
+     "home_ortg": 111,
+     "away_ortg": 114.7,
+     "scoring_home": 114.1,
+     "scoring_away": 117.9,
+     "scoring_margin": -3.8,
+     "scoring_p_home": 0.392,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -1537,11 +1598,11 @@
        "opp_def": -0.4,
        "home_court": 1.5,
        "four_factors": -0.6,
-       "injuries": 1.3,
-       "active_lineup": 3,
+       "injuries": 0.9,
+       "active_lineup": 2.8,
        "fatigue_travel": -1,
-       "ortg": 111.6,
-       "pts": 114.7,
+       "ortg": 111,
+       "pts": 114.1,
        "off_rtg_raw": 112.2,
        "opp_def_raw": 113.1,
        "efg_pct": 55.3,
@@ -1555,11 +1616,11 @@
        "opp_def": 1.5,
        "home_court": 0,
        "four_factors": 0.7,
-       "injuries": -0.8,
-       "active_lineup": 3.8,
+       "injuries": -0.1,
+       "active_lineup": 3.9,
        "fatigue_travel": 0.2,
-       "ortg": 113.9,
-       "pts": 117.1,
+       "ortg": 114.7,
+       "pts": 117.9,
        "off_rtg_raw": 113.9,
        "opp_def_raw": 115.3,
        "efg_pct": 54.9,
@@ -1570,8 +1631,8 @@
      }
     },
     "reliability": {
-     "level": "High",
-     "reason": "no key player questionable"
+     "level": "Low",
+     "reason": "Lauri Markkanen questionable"
     },
     "pick": {
      "early": true
@@ -1595,7 +1656,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Barclays Center",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -2.5,
+    "home_ml": -141,
+    "away_ml": 119,
+    "total": 225.5,
+    "home_spread_odds": -113,
+    "away_spread_odds": -107,
+    "p_home": 0.5616508121282673
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -1788,7 +1858,7 @@
        "ppg": 22.5,
        "rpg": 5.5,
        "apg": 3,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Jeremiah Fears",
@@ -1856,23 +1926,16 @@
      ],
      "injuries": [
       {
-       "name": "Zion Williamson",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Personal",
-       "source": ""
-      },
-      {
        "name": "Karlo Matkovic",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Achilles Soreness",
        "source": ""
       },
       {
        "name": "Bennedict Mathurin",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Foot Plantar Fasciitis",
        "source": ""
       }
@@ -1880,20 +1943,20 @@
     }
    },
    "leo": {
-    "home_margin": 3.7,
-    "home_spread": -3.5,
-    "p_home": 0.604,
-    "p_away": 0.396,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": 1.2,
+    "home_spread": -1.5,
+    "p_home": 0.533,
+    "p_away": 0.467,
+    "cover_prob": 0.539,
+    "cover_side": "away",
+    "spread_diff": 1.3,
+    "over_prob": 0.489,
+    "under_prob": 0.511,
+    "market_p_home": 0.562,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
-     "home": -4.5,
+     "home": -4.4,
      "away": -4.2,
      "home_court": 0.8
     },
@@ -1920,23 +1983,13 @@
      ],
      "away": [
       {
-       "name": "Zion Williamson",
-       "id": "4395628",
-       "mpg": 35.4,
-       "value": 11.2,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
-       "detail": "Personal"
-      },
-      {
        "name": "Bennedict Mathurin",
        "id": "4683634",
        "mpg": 13.6,
        "value": 0,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Foot Plantar Fasciitis"
       },
       {
@@ -1944,26 +1997,26 @@
        "id": "4997538",
        "mpg": 13.5,
        "value": 0,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Achilles Soreness"
       }
      ]
     },
     "lost": {
      "home": 5.8,
-     "away": 11.2
+     "away": 0
     },
-    "edge_pts": null,
+    "edge_pts": -1.3,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -0.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 1.1,
-     "active_lineup": 0.8,
+     "missing_players": -1.1,
+     "active_lineup": 0.4,
      "workload": 0,
      "jet_lag": 0.6,
      "rebounding": 0.5,
@@ -1973,39 +2026,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 3.7,
-      "p_home": 0.604
+      "home_margin": 1.2,
+      "p_home": 0.533
      },
      "elo": {
-      "home_margin": 5.3,
-      "p_home": 0.651
+      "home_margin": 3.1,
+      "p_home": 0.59
      },
      "eff": {
-      "home_margin": 3.2,
-      "p_home": 0.593
+      "home_margin": 1,
+      "p_home": 0.528
      },
      "ensemble": {
-      "home_margin": 4.1,
-      "p_home": 0.616
+      "home_margin": 1.8,
+      "p_home": 0.551
      },
      "scoring": {
-      "home_margin": 3.6,
-      "p_home": 0.602,
+      "home_margin": 1.2,
+      "p_home": 0.535,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 224,
-     "home": 114,
-     "away": 110,
+     "total": 225,
+     "home": 113,
+     "away": 112,
      "pace": 101.6,
-     "home_ortg": 111.9,
-     "away_ortg": 108.4,
-     "scoring_home": 113.7,
-     "scoring_away": 110.1,
-     "scoring_margin": 3.6,
-     "scoring_p_home": 0.602,
+     "home_ortg": 111.3,
+     "away_ortg": 110.1,
+     "scoring_home": 113,
+     "scoring_away": 111.8,
+     "scoring_margin": 1.2,
+     "scoring_p_home": 0.535,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -2013,11 +2066,11 @@
        "opp_def": 2.3,
        "home_court": 1.5,
        "four_factors": -0.5,
-       "injuries": 0.3,
+       "injuries": -0.4,
        "active_lineup": 1.1,
        "fatigue_travel": 0.1,
-       "ortg": 111.9,
-       "pts": 113.7,
+       "ortg": 111.3,
+       "pts": 113,
        "off_rtg_raw": 110.7,
        "opp_def_raw": 116.3,
        "efg_pct": 54.4,
@@ -2031,11 +2084,11 @@
        "opp_def": 1.6,
        "home_court": 0,
        "four_factors": 0,
-       "injuries": -0.5,
-       "active_lineup": 0,
+       "injuries": 0.4,
+       "active_lineup": 0.8,
        "fatigue_travel": -0.5,
-       "ortg": 108.4,
-       "pts": 110.1,
+       "ortg": 110.1,
+       "pts": 111.8,
        "off_rtg_raw": 111.9,
        "opp_def_raw": 115.5,
        "efg_pct": 51.3,
@@ -2071,7 +2124,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Kia Center",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -3.5,
+    "home_ml": -148,
+    "away_ml": 125,
+    "total": 216.5,
+    "home_spread_odds": -103,
+    "away_spread_odds": -118,
+    "p_home": 0.5731497418244406
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -2200,8 +2262,8 @@
      "injuries": [
       {
        "name": "Jase Richardson",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Concussion",
        "source": ""
       },
@@ -2351,7 +2413,7 @@
        "ppg": 10.6,
        "rpg": 7.2,
        "apg": 1.7,
-       "status": "out"
+       "status": "questionable"
       },
       {
        "name": "Collin Murray-Boyles",
@@ -2375,15 +2437,15 @@
      "injuries": [
       {
        "name": "Jamison Battle",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Ankle",
        "source": ""
       },
       {
        "name": "Jakob Poeltl",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Oblique Strain",
        "source": ""
       },
@@ -2412,20 +2474,20 @@
     }
    },
    "leo": {
-    "home_margin": 4.4,
-    "home_spread": -4.5,
-    "p_home": 0.626,
-    "p_away": 0.374,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": 3.3,
+    "home_spread": -3.5,
+    "p_home": 0.595,
+    "p_away": 0.405,
+    "cover_prob": 0.505,
+    "cover_side": "away",
+    "spread_diff": 0.2,
+    "over_prob": 0.511,
+    "under_prob": 0.489,
+    "market_p_home": 0.573,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
-     "home": -0.2,
+     "home": -0.1,
      "away": 2.6,
      "home_court": 0.8
     },
@@ -2496,9 +2558,9 @@
        "id": "3134908",
        "mpg": 28.4,
        "value": 6.3,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Oblique Strain"
       },
       {
@@ -2506,26 +2568,26 @@
        "id": "4431893",
        "mpg": 23.9,
        "value": 3.4,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Ankle"
       }
      ]
     },
     "lost": {
      "home": 22,
-     "away": 38
+     "away": 33.2
     },
-    "edge_pts": null,
+    "edge_pts": -0.2,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -2.2,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 3.2,
-     "active_lineup": 1,
+     "missing_players": 2.2,
+     "active_lineup": 0.8,
      "workload": -0.1,
      "jet_lag": 0.6,
      "rebounding": 0.4,
@@ -2535,39 +2597,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 4.4,
-      "p_home": 0.626
+      "home_margin": 3.3,
+      "p_home": 0.595
      },
      "elo": {
-      "home_margin": 6.9,
-      "p_home": 0.691
+      "home_margin": 5.9,
+      "p_home": 0.666
      },
      "eff": {
-      "home_margin": 6.8,
-      "p_home": 0.691
+      "home_margin": 5.9,
+      "p_home": 0.666
      },
      "ensemble": {
-      "home_margin": 6,
-      "p_home": 0.669
+      "home_margin": 5,
+      "p_home": 0.642
      },
      "scoring": {
-      "home_margin": 6.3,
-      "p_home": 0.674,
+      "home_margin": 5.1,
+      "p_home": 0.645,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
      "total": 217,
-     "home": 111,
-     "away": 106,
+     "home": 110,
+     "away": 107,
      "pace": 97.4,
-     "home_ortg": 114.5,
-     "away_ortg": 108,
-     "scoring_home": 111.5,
-     "scoring_away": 105.2,
-     "scoring_margin": 6.3,
-     "scoring_p_home": 0.674,
+     "home_ortg": 113.8,
+     "away_ortg": 108.5,
+     "scoring_home": 110.8,
+     "scoring_away": 105.7,
+     "scoring_margin": 5.1,
+     "scoring_p_home": 0.645,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -2575,11 +2637,11 @@
        "opp_def": 0.3,
        "home_court": 1.5,
        "four_factors": 0.3,
-       "injuries": 1.6,
-       "active_lineup": 2.6,
+       "injuries": 1.1,
+       "active_lineup": 2.4,
        "fatigue_travel": 0.1,
-       "ortg": 114.5,
-       "pts": 111.5,
+       "ortg": 113.8,
+       "pts": 110.8,
        "off_rtg_raw": 112.8,
        "opp_def_raw": 113.9,
        "efg_pct": 54.5,
@@ -2593,11 +2655,11 @@
        "opp_def": -0.9,
        "home_court": 0,
        "four_factors": 0.1,
-       "injuries": -1.3,
-       "active_lineup": 1.7,
+       "injuries": -1,
+       "active_lineup": 1.9,
        "fatigue_travel": -0.5,
-       "ortg": 108,
-       "pts": 105.2,
+       "ortg": 108.5,
+       "pts": 105.7,
        "off_rtg_raw": 114.5,
        "opp_def_raw": 112.5,
        "efg_pct": 52.9,
@@ -2608,8 +2670,8 @@
      }
     },
     "reliability": {
-     "level": "High",
-     "reason": "no key player questionable"
+     "level": "Low",
+     "reason": "Jakob Poeltl questionable"
     },
     "pick": {
      "early": true
@@ -2693,7 +2755,7 @@
        "ppg": 18.9,
        "rpg": 6.2,
        "apg": 1.9,
-       "status": "out"
+       "status": "questionable"
       },
       {
        "name": "Norman Powell",
@@ -2761,24 +2823,17 @@
      ],
      "injuries": [
       {
-       "name": "Patrick Williams",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hamstring Soreness",
-       "source": ""
-      },
-      {
-       "name": "Noa Essengue",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hip Bruise",
-       "source": ""
-      },
-      {
        "name": "Caleb Wilson",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Hand",
+       "source": ""
+      },
+      {
+       "name": "Patrick Williams",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Hamstring Soreness",
        "source": ""
       },
       {
@@ -2786,6 +2841,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "Calf Strain",
+       "source": ""
+      },
+      {
+       "name": "Noa Essengue",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Hip Bruise",
        "source": ""
       }
      ]
@@ -2939,21 +3001,21 @@
     }
    },
    "leo": {
-    "home_margin": 0.1,
-    "home_spread": 0,
-    "p_home": 0.501,
-    "p_away": 0.499,
+    "home_margin": 1,
+    "home_spread": -1,
+    "p_home": 0.528,
+    "p_away": 0.472,
     "cover_prob": null,
     "cover_side": null,
     "spread_diff": null,
     "over_prob": null,
     "under_prob": null,
     "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
      "home": -1.2,
-     "away": 3.8,
+     "away": 3.9,
      "home_court": 0.8
     },
     "rest": {
@@ -2967,16 +3029,6 @@
     "missing": {
      "home": [
       {
-       "name": "Caleb Wilson",
-       "id": "5095151",
-       "mpg": 30.7,
-       "value": 6.3,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
-       "detail": "Hand"
-      },
-      {
        "name": "Jalen Smith",
        "id": "4397189",
        "mpg": 25.9,
@@ -2987,13 +3039,23 @@
        "detail": "Calf Strain"
       },
       {
+       "name": "Caleb Wilson",
+       "id": "5095151",
+       "mpg": 30.7,
+       "value": 6.3,
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Hand"
+      },
+      {
        "name": "Noa Essengue",
        "id": "5242496",
        "mpg": 15.5,
        "value": 1.9,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Hip Bruise"
       },
       {
@@ -3001,9 +3063,9 @@
        "id": "4431687",
        "mpg": 19.6,
        "value": 1.3,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Hamstring Soreness"
       }
      ],
@@ -3031,7 +3093,7 @@
      ]
     },
     "lost": {
-     "home": 13,
+     "home": 8.3,
      "away": 22.3
     },
     "edge_pts": null,
@@ -3041,7 +3103,7 @@
      "ratings": -4,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 1.8,
+     "missing_players": 2.8,
      "active_lineup": -0.8,
      "workload": 0,
      "jet_lag": 0,
@@ -3052,39 +3114,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 0.1,
-      "p_home": 0.501
+      "home_margin": 1,
+      "p_home": 0.528
      },
      "elo": {
-      "home_margin": 0.3,
-      "p_home": 0.51
+      "home_margin": 1.3,
+      "p_home": 0.537
      },
      "eff": {
-      "home_margin": -0.9,
-      "p_home": 0.473
+      "home_margin": 0,
+      "p_home": 0.5
      },
      "ensemble": {
-      "home_margin": -0.2,
-      "p_home": 0.495
+      "home_margin": 0.7,
+      "p_home": 0.522
      },
      "scoring": {
-      "home_margin": -0.2,
-      "p_home": 0.494,
+      "home_margin": 0.5,
+      "p_home": 0.513,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 230,
+     "total": 229,
      "home": 115,
-     "away": 115,
+     "away": 114,
      "pace": 101.9,
-     "home_ortg": 112.5,
-     "away_ortg": 112.7,
-     "scoring_home": 114.7,
-     "scoring_away": 114.9,
-     "scoring_margin": -0.2,
-     "scoring_p_home": 0.494,
+     "home_ortg": 112.4,
+     "away_ortg": 111.9,
+     "scoring_home": 114.5,
+     "scoring_away": 114.1,
+     "scoring_margin": 0.5,
+     "scoring_p_home": 0.513,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -3092,11 +3154,11 @@
        "opp_def": -1.7,
        "home_court": 1.5,
        "four_factors": -0.2,
-       "injuries": 1,
-       "active_lineup": 3.8,
+       "injuries": 1.2,
+       "active_lineup": 3.5,
        "fatigue_travel": -0.5,
-       "ortg": 112.5,
-       "pts": 114.7,
+       "ortg": 112.4,
+       "pts": 114.5,
        "off_rtg_raw": 113.8,
        "opp_def_raw": 111.4,
        "efg_pct": 55.7,
@@ -3110,11 +3172,11 @@
        "opp_def": 1.1,
        "home_court": 0,
        "four_factors": -0.2,
-       "injuries": -0.3,
-       "active_lineup": 3.5,
+       "injuries": -0.9,
+       "active_lineup": 3.4,
        "fatigue_travel": -0.4,
-       "ortg": 112.7,
-       "pts": 114.9,
+       "ortg": 111.9,
+       "pts": 114.1,
        "off_rtg_raw": 114.7,
        "opp_def_raw": 114.8,
        "efg_pct": 54.4,
@@ -3125,8 +3187,8 @@
      }
     },
     "reliability": {
-     "level": "High",
-     "reason": "no key player questionable"
+     "level": "Low",
+     "reason": "Caleb Wilson questionable"
     },
     "pick": {
      "early": true
@@ -3150,7 +3212,16 @@
    "as": 0,
    "neutral": false,
    "venue": "American Airlines Center",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": -3.5,
+    "home_ml": -161,
+    "away_ml": 135,
+    "total": 222.5,
+    "home_spread_odds": -112,
+    "away_spread_odds": -108,
+    "p_home": 0.5917728943458199
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -3264,7 +3335,7 @@
        "ppg": 10.2,
        "rpg": 2.4,
        "apg": 2.8,
-       "status": "out"
+       "status": "questionable"
       },
       {
        "name": "Morez Johnson Jr.",
@@ -3278,31 +3349,24 @@
      ],
      "injuries": [
       {
+       "name": "Tobi Lawal",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Ankle",
+       "source": ""
+      },
+      {
        "name": "Tarik Biberovic",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Heel Inflammation",
        "source": ""
       },
       {
        "name": "Naji Marshall",
-       "status": "out",
-       "official_status": "out",
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Shoulder Stinger",
-       "source": ""
-      },
-      {
-       "name": "Tobi Lawal",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Ankle",
-       "source": ""
-      },
-      {
-       "name": "Jett Howard",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Knee Sprain",
        "source": ""
       },
       {
@@ -3310,6 +3374,13 @@
        "status": "out",
        "official_status": "out",
        "detail": "Knee Not Specified",
+       "source": ""
+      },
+      {
+       "name": "Jett Howard",
+       "status": "out",
+       "official_status": "out",
+       "detail": "Knee Sprain",
        "source": ""
       },
       {
@@ -3412,7 +3483,7 @@
        "ppg": 10.4,
        "rpg": 3.3,
        "apg": 3.9,
-       "status": "out"
+       "status": "questionable"
       },
       {
        "name": "Dejounte Murray",
@@ -3453,6 +3524,13 @@
      ],
      "injuries": [
       {
+       "name": "Collin Gillespie",
+       "status": "day-to-day",
+       "official_status": "questionable",
+       "detail": "Ankle Sprain",
+       "source": ""
+      },
+      {
        "name": "Dillon Brooks",
        "status": "out",
        "official_status": "out",
@@ -3467,13 +3545,6 @@
        "source": ""
       },
       {
-       "name": "Collin Gillespie",
-       "status": "out",
-       "official_status": "out",
-       "detail": "Ankle Sprain",
-       "source": ""
-      },
-      {
        "name": "Mark Williams",
        "status": "out",
        "official_status": "out",
@@ -3484,18 +3555,18 @@
     }
    },
    "leo": {
-    "home_margin": 5.5,
-    "home_spread": -5.5,
-    "p_home": 0.655,
-    "p_away": 0.345,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": 5.3,
+    "home_spread": -5,
+    "p_home": 0.649,
+    "p_away": 0.351,
+    "cover_prob": 0.551,
+    "cover_side": "home",
+    "spread_diff": 1.8,
+    "over_prob": 0.511,
+    "under_prob": 0.489,
+    "market_p_home": 0.592,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
      "home": 1.7,
      "away": -1.3,
@@ -3536,9 +3607,9 @@
        "id": "4278594",
        "mpg": 20.2,
        "value": 3.2,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Shoulder Stinger"
       }
      ],
@@ -3558,26 +3629,26 @@
        "id": "4278585",
        "mpg": 27.5,
        "value": 4.8,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
+       "weight": 0.5,
+       "status": "day-to-day",
+       "official_status": "questionable",
        "detail": "Ankle Sprain"
       }
      ]
     },
     "lost": {
-     "home": 15,
-     "away": 12.7
+     "home": 13.4,
+     "away": 10.3
     },
-    "edge_pts": null,
+    "edge_pts": 1.8,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 2.4,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.5,
-     "active_lineup": 2.2,
+     "missing_players": -0.6,
+     "active_lineup": 2.1,
      "workload": -0.1,
      "jet_lag": -0.6,
      "rebounding": 0.3,
@@ -3587,24 +3658,24 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 5.5,
-      "p_home": 0.655
+      "home_margin": 5.3,
+      "p_home": 0.649
      },
      "elo": {
-      "home_margin": 2.7,
-      "p_home": 0.579
+      "home_margin": 2.6,
+      "p_home": 0.574
      },
      "eff": {
-      "home_margin": 2.4,
-      "p_home": 0.569
+      "home_margin": 2.2,
+      "p_home": 0.564
      },
      "ensemble": {
-      "home_margin": 3.5,
-      "p_home": 0.601
+      "home_margin": 3.4,
+      "p_home": 0.596
      },
      "scoring": {
-      "home_margin": 7,
-      "p_home": 0.693,
+      "home_margin": 6.7,
+      "p_home": 0.685,
       "shadow": true
      }
     },
@@ -3614,12 +3685,12 @@
      "home": 114,
      "away": 109,
      "pace": 99.4,
-     "home_ortg": 115.8,
-     "away_ortg": 108.8,
-     "scoring_home": 115.1,
-     "scoring_away": 108.1,
-     "scoring_margin": 7,
-     "scoring_p_home": 0.693,
+     "home_ortg": 115.6,
+     "away_ortg": 108.9,
+     "scoring_home": 114.9,
+     "scoring_away": 108.2,
+     "scoring_margin": 6.7,
+     "scoring_p_home": 0.685,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -3630,8 +3701,8 @@
        "injuries": -0.2,
        "active_lineup": 5.1,
        "fatigue_travel": -0.9,
-       "ortg": 115.8,
-       "pts": 115.1,
+       "ortg": 115.6,
+       "pts": 114.9,
        "off_rtg_raw": 115.2,
        "opp_def_raw": 113.8,
        "efg_pct": 55.1,
@@ -3646,10 +3717,10 @@
        "home_court": 0,
        "four_factors": -0.4,
        "injuries": 0.3,
-       "active_lineup": 0.7,
+       "active_lineup": 0.9,
        "fatigue_travel": -0.2,
-       "ortg": 108.8,
-       "pts": 108.1,
+       "ortg": 108.9,
+       "pts": 108.2,
        "off_rtg_raw": 113.2,
        "opp_def_raw": 113.5,
        "efg_pct": 53.6,
@@ -3660,8 +3731,8 @@
      }
     },
     "reliability": {
-     "level": "High",
-     "reason": "no key player questionable"
+     "level": "Low",
+     "reason": "Collin Gillespie questionable"
     },
     "pick": {
      "early": true
@@ -3685,7 +3756,16 @@
    "as": 0,
    "neutral": false,
    "venue": "Intuit Dome",
-   "market": null,
+   "market": {
+    "provider": "DraftKings",
+    "home_spread": 8.5,
+    "home_ml": 276,
+    "away_ml": -344,
+    "total": 220.5,
+    "home_spread_odds": -104,
+    "away_spread_odds": -117,
+    "p_home": 0.255548393038033
+   },
    "model_version": "leo-nba-v3",
    "context": {
     "home": {
@@ -3745,7 +3825,7 @@
        "ppg": 18.9,
        "rpg": 2,
        "apg": 6.8,
-       "status": "questionable"
+       "status": "out"
       },
       {
        "name": "Brandon Ingram",
@@ -3790,7 +3870,7 @@
        "ppg": 11.2,
        "rpg": 3.4,
        "apg": 2.4,
-       "status": "out"
+       "status": ""
       },
       {
        "name": "Kobe Sanders",
@@ -3814,16 +3894,9 @@
      "injuries": [
       {
        "name": "Darius Garland",
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ankle Not Specified",
-       "source": ""
-      },
-      {
-       "name": "Keaton Wagler",
        "status": "out",
        "official_status": "out",
-       "detail": "Groin Soreness",
+       "detail": "Ankle Sprain",
        "source": ""
       },
       {
@@ -4040,20 +4113,20 @@
     }
    },
    "leo": {
-    "home_margin": -9.7,
-    "home_spread": 9.5,
-    "p_home": 0.241,
-    "p_away": 0.759,
-    "cover_prob": null,
-    "cover_side": null,
-    "spread_diff": null,
-    "over_prob": null,
-    "under_prob": null,
-    "market_p_home": null,
-    "model_at": "2026-12-25T02:54:23.131Z",
-    "lines_at": "2026-12-25T02:54:23.131Z",
+    "home_margin": -10.3,
+    "home_spread": 10,
+    "p_home": 0.227,
+    "p_away": 0.773,
+    "cover_prob": 0.553,
+    "cover_side": "away",
+    "spread_diff": 1.8,
+    "over_prob": 0.468,
+    "under_prob": 0.532,
+    "market_p_home": 0.256,
+    "model_at": "2026-12-26T02:54:30.343Z",
+    "lines_at": "2026-12-26T02:54:30.343Z",
     "rating": {
-     "home": -6.1,
+     "home": -6.2,
      "away": 2.6,
      "home_court": 0.8
     },
@@ -4068,6 +4141,16 @@
     "missing": {
      "home": [
       {
+       "name": "Darius Garland",
+       "id": "4396907",
+       "mpg": 28.6,
+       "value": 6.6,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Ankle Sprain"
+      },
+      {
        "name": "Isaiah Jackson",
        "id": "4432170",
        "mpg": 14.4,
@@ -4076,26 +4159,6 @@
        "status": "out",
        "official_status": "out",
        "detail": "Illness"
-      },
-      {
-       "name": "Keaton Wagler",
-       "id": "5254165",
-       "mpg": 22.2,
-       "value": 2.5,
-       "weight": 1,
-       "status": "out",
-       "official_status": "out",
-       "detail": "Groin Soreness"
-      },
-      {
-       "name": "Darius Garland",
-       "id": "4396907",
-       "mpg": 28.6,
-       "value": 6.6,
-       "weight": 0.37,
-       "status": "day-to-day",
-       "official_status": "questionable",
-       "detail": "Ankle Not Specified"
       }
      ],
      "away": [
@@ -4124,7 +4187,7 @@
        "id": "4596528",
        "mpg": 10.4,
        "value": 0,
-       "weight": 0.37,
+       "weight": 0.5,
        "status": "day-to-day",
        "official_status": "questionable",
        "detail": "Toe Sprain"
@@ -4132,18 +4195,18 @@
      ]
     },
     "lost": {
-     "home": 9.1,
+     "home": 10.8,
      "away": 7.4
     },
-    "edge_pts": null,
+    "edge_pts": -1.8,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": -7,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": -0.3,
-     "active_lineup": -3.4,
+     "missing_players": -0.7,
+     "active_lineup": -3.7,
      "workload": -0.1,
      "jet_lag": 1.1,
      "rebounding": -0.6,
@@ -4153,39 +4216,39 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": -9.7,
-      "p_home": 0.241
+      "home_margin": -10.3,
+      "p_home": 0.227
      },
      "elo": {
-      "home_margin": -5.5,
-      "p_home": 0.344
+      "home_margin": -5.8,
+      "p_home": 0.336
      },
      "eff": {
-      "home_margin": -4.6,
-      "p_home": 0.368
+      "home_margin": -4.9,
+      "p_home": 0.36
      },
      "ensemble": {
-      "home_margin": -6.6,
-      "p_home": 0.318
+      "home_margin": -7,
+      "p_home": 0.307
      },
      "scoring": {
-      "home_margin": -4.6,
-      "p_home": 0.371,
+      "home_margin": -5.5,
+      "p_home": 0.345,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
      "total": 219,
-     "home": 105,
+     "home": 104,
      "away": 115,
      "pace": 99.6,
-     "home_ortg": 107.8,
-     "away_ortg": 112.4,
-     "scoring_home": 107.4,
-     "scoring_away": 112,
-     "scoring_margin": -4.6,
-     "scoring_p_home": 0.371,
+     "home_ortg": 107,
+     "away_ortg": 112.5,
+     "scoring_home": 106.6,
+     "scoring_away": 112.1,
+     "scoring_margin": -5.5,
+     "scoring_p_home": 0.345,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -4193,11 +4256,11 @@
        "opp_def": -0.1,
        "home_court": 1.5,
        "four_factors": -1.1,
-       "injuries": -0.2,
-       "active_lineup": 0.5,
+       "injuries": -0.5,
+       "active_lineup": -0.1,
        "fatigue_travel": 0.3,
-       "ortg": 107.8,
-       "pts": 107.4,
+       "ortg": 107,
+       "pts": 106.6,
        "off_rtg_raw": 110.2,
        "opp_def_raw": 113.4,
        "efg_pct": 52.4,
@@ -4211,11 +4274,11 @@
        "opp_def": 0.7,
        "home_court": 0,
        "four_factors": 0,
-       "injuries": 0.2,
+       "injuries": 0.3,
        "active_lineup": 3.9,
        "fatigue_travel": -1.1,
-       "ortg": 112.4,
-       "pts": 112,
+       "ortg": 112.5,
+       "pts": 112.1,
        "off_rtg_raw": 114.2,
        "opp_def_raw": 114.4,
        "efg_pct": 54.2,
@@ -4226,8 +4289,8 @@
      }
     },
     "reliability": {
-     "level": "Low",
-     "reason": "Darius Garland questionable"
+     "level": "High",
+     "reason": "no key player questionable"
     },
     "pick": {
      "early": true
