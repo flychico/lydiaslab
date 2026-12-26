@@ -519,18 +519,18 @@ table.bx tr:last-child td{border-bottom:0}
         <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <span class="vl-pill">MATCHUP LEANS</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Chargers vs Rams card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <p class="vl-disc"><b>Matchup leans:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.</p>
       <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">RECEIVING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Quentin Johnston Over 33.5 Rec Yds</h3>
       <div class="vl-sub">Chargers WR3</div>
@@ -545,7 +545,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">RUSHING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Omarion Hampton Over 33.5 Rush Yds</h3>
       <div class="vl-sub">Chargers RB1</div>
@@ -560,7 +560,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">GAME SPREAD</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Rams -6.5</h3>
       
@@ -575,7 +575,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">RUSHING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Kyren Williams Over 60.5 Rush Yds</h3>
       <div class="vl-sub">Rams RB1</div>
@@ -590,7 +590,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">ANYTIME TD</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">KeAndre Lambert-Smith Anytime TD</h3>
       <div class="vl-sub">Chargers WR</div>
@@ -1452,7 +1452,7 @@ table.bx tr:last-child td{border-bottom:0}
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
@@ -1464,7 +1464,7 @@ table.bx tr:last-child td{border-bottom:0}
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
@@ -1476,7 +1476,7 @@ table.bx tr:last-child td{border-bottom:0}
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nfl","date":"2026-11-01","time":"4:05 PM ET","venue":"SoFi Stadium","state":"pre","clock":"","away":{"abbr":"LAC","name":"Los Angeles Chargers","nick":"Chargers","score":null,"ml":"","leoPct":18,"logo":"/img/nfl/LAC.png"},"home":{"abbr":"LA","name":"Los Angeles Rams","nick":"Rams","score":null,"ml":"","leoPct":82,"logo":"/img/nfl/LA.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Spread","value":"LA -6.5","sub":""},{"label":"Leo Total","value":"43.9","sub":"Line 46.5"},{"label":"Leo","value":"LA 82%","sub":""}],"props":[],"officialCallSummary":null,"matchupUrl":"/nfl/matchups/chargers-vs-rams/"});
+  LeoCardShare.open({"sport":"nfl","date":"2026-11-01","time":"4:05 PM ET","venue":"SoFi Stadium","state":"post","clock":"Final","away":{"abbr":"LAC","name":"Los Angeles Chargers","nick":"Chargers","score":9,"ml":"+230","leoPct":18,"logo":"/img/nfl/LAC.png"},"home":{"abbr":"LA","name":"Los Angeles Rams","nick":"Rams","score":24,"ml":"-285","leoPct":82,"logo":"/img/nfl/LA.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Spread","value":"LA -6.5","sub":""},{"label":"Leo Total","value":"43.9","sub":"Line 46.5"},{"label":"Leo","value":"LA 82%","sub":""}],"props":[],"officialCallSummary":null,"matchupUrl":"/nfl/matchups/chargers-vs-rams/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>

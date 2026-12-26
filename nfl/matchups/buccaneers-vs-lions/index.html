@@ -519,18 +519,18 @@ table.bx tr:last-child td{border-bottom:0}
         <h2 class="vl-h">Biggest Model Gaps on the Board</h2>
       </div>
       <div class="vl-hdr-r">
-        <span class="vl-pill">LEANS ONLY &middot; NOT GRADED</span>
+        <span class="vl-pill">MATCHUP LEANS</span>
         <button type="button" class="card-share-btn" onclick="window.__leoShareMatchup && window.__leoShareMatchup()" aria-label="Share Buccaneers vs Lions card on X"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Share Card</span></button>
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Not official calls:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. They are leans for research and are <b>not graded</b>. Only Official Calls in the box above count in Leo's public record.</p>
+      <p class="vl-disc"><b>Matchup leans:</b> These 5 spots show where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.</p>
       <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PASSING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Baker Mayfield Under 212.5 Pass Yds</h3>
       <div class="vl-sub">Buccaneers QB1</div>
@@ -545,7 +545,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">RECEIVING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Amon-Ra St. Brown Over 81.5 Rec Yds</h3>
       <div class="vl-sub">Lions WR1</div>
@@ -560,7 +560,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">RECEIVING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Jameson Williams Over 50.5 Rec Yds</h3>
       <div class="vl-sub">Lions WR2</div>
@@ -575,7 +575,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">RUSHING YARDS</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Kenny Gainwell Over 17.5 Rush Yds</h3>
       <div class="vl-sub">Buccaneers RB2</div>
@@ -590,7 +590,7 @@ table.bx tr:last-child td{border-bottom:0}
     <article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">GAME SPREAD</span>
-        <span class="vl-badge">LEAN &middot; NOT GRADED</span>
+        <span class="vl-badge">LEAN</span>
       </div>
       <h3 class="vl-title">Lions -3.5</h3>
       
@@ -1472,7 +1472,7 @@ table.bx tr:last-child td{border-bottom:0}
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
@@ -1484,7 +1484,7 @@ table.bx tr:last-child td{border-bottom:0}
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
@@ -1496,7 +1496,7 @@ table.bx tr:last-child td{border-bottom:0}
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nfl","date":"2026-11-22","time":"1:00 PM ET","venue":"Ford Field","state":"pre","clock":"","away":{"abbr":"TB","name":"Tampa Bay Buccaneers","nick":"Buccaneers","score":null,"ml":"","leoPct":30,"logo":"/img/nfl/TB.png"},"home":{"abbr":"DET","name":"Detroit Lions","nick":"Lions","score":null,"ml":"","leoPct":71,"logo":"/img/nfl/DET.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Moneyline","value":"Lions -221","sub":"71% to win"},{"label":"Spread","value":"Lions -3.5","sub":"Leo DET by 6.9"},{"label":"Leo Total","value":"47.1","sub":"Line 48.5"}],"props":[],"officialCallSummary":"Lions -221, Lions -3.5","matchupUrl":"/nfl/matchups/buccaneers-vs-lions/"});
+  LeoCardShare.open({"sport":"nfl","date":"2026-11-22","time":"1:00 PM ET","venue":"Ford Field","state":"post","clock":"Final","away":{"abbr":"TB","name":"Tampa Bay Buccaneers","nick":"Buccaneers","score":21,"ml":"+184","leoPct":30,"logo":"/img/nfl/TB.png"},"home":{"abbr":"DET","name":"Detroit Lions","nick":"Lions","score":31,"ml":"-221","leoPct":71,"logo":"/img/nfl/DET.png"},"ensAwayPct":null,"ensHomePct":null,"boxes":[{"label":"Moneyline","value":"Lions -221","sub":"71% to win"},{"label":"Spread","value":"Lions -3.5","sub":"Leo DET by 6.9"},{"label":"Leo Total","value":"47.1","sub":"Line 48.5"}],"props":[],"officialCallSummary":"Lions -221, Lions -3.5","matchupUrl":"/nfl/matchups/buccaneers-vs-lions/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>

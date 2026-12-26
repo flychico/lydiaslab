@@ -1451,7 +1451,7 @@ table.bx tr:last-child td{border-bottom:0}
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
@@ -1463,7 +1463,7 @@ table.bx tr:last-child td{border-bottom:0}
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
@@ -1475,7 +1475,7 @@ table.bx tr:last-child td{border-bottom:0}
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nfl","date":"2026-12-21","time":"8:15 PM ET","venue":"GEHA Field at Arrowhead Stadium","state":"pre","clock":"","away":{"abbr":"NE","name":"New England Patriots","nick":"Patriots","score":null,"ml":"","leoPct":24,"logo":"/img/nfl/NE.png"},"home":{"abbr":"KC","name":"Kansas City Chiefs","nick":"Chiefs","score":null,"ml":"","leoPct":76,"logo":"/img/nfl/KC.png"},"ensAwayPct":26,"ensHomePct":74,"boxes":[{"label":"Moneyline","value":"No call","sub":"Leo 76% to win"},{"label":"Spread","value":"No call","sub":"Leo KC by 8.8"},{"label":"Leo Total","value":"43","sub":"Line 36.5"}],"props":[{"kind":"rec","player":"Rashee Rice","team":"KC","callText":"Over 34.5 Rec Yds","price":"-110","leoText":"Leo 47 yds","statText":"7 yds","status":"miss","label":"Miss","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nfl/matchups/chiefs-vs-patriots/"});
+  LeoCardShare.open({"sport":"nfl","date":"2026-12-21","time":"8:15 PM ET","venue":"GEHA Field at Arrowhead Stadium","state":"post","clock":"Final","away":{"abbr":"NE","name":"New England Patriots","nick":"Patriots","score":23,"ml":"+468","leoPct":24,"logo":"/img/nfl/NE.png"},"home":{"abbr":"KC","name":"Kansas City Chiefs","nick":"Chiefs","score":20,"ml":"-640","leoPct":76,"logo":"/img/nfl/KC.png"},"ensAwayPct":26,"ensHomePct":74,"boxes":[{"label":"Moneyline","value":"No call","sub":"Leo 76% to win"},{"label":"Spread","value":"No call","sub":"Leo KC by 8.8"},{"label":"Leo Total","value":"43","sub":"Line 36.5"}],"props":[{"kind":"rec","player":"Rashee Rice","team":"KC","callText":"Over 34.5 Rec Yds","price":"-110","leoText":"Leo 47 yds","statText":"7 yds","status":"miss","label":"Miss","clock":"","pct":0}],"officialCallSummary":null,"matchupUrl":"/nfl/matchups/chiefs-vs-patriots/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>

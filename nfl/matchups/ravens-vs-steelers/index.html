@@ -1477,7 +1477,7 @@ table.bx tr:last-child td{border-bottom:0}
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
@@ -1489,7 +1489,7 @@ table.bx tr:last-child td{border-bottom:0}
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER (NOT GRADED)" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
@@ -1501,7 +1501,7 @@ table.bx tr:last-child td{border-bottom:0}
 })();
 window.__leoShareMatchup = function(){
   if (!window.LeoCardShare) return;
-  LeoCardShare.open({"sport":"nfl","date":"2026-12-20","time":"1:00 PM ET","venue":"Acrisure Stadium","state":"pre","clock":"","away":{"abbr":"BAL","name":"Baltimore Ravens","nick":"Ravens","score":null,"ml":"","leoPct":41,"logo":"/img/nfl/BAL.png"},"home":{"abbr":"PIT","name":"Pittsburgh Steelers","nick":"Steelers","score":null,"ml":"","leoPct":59,"logo":"/img/nfl/PIT.png"},"ensAwayPct":36,"ensHomePct":64,"boxes":[{"label":"Moneyline","value":"No call","sub":"Leo 59% to win"},{"label":"Spread","value":"Steelers -2.5","sub":"Leo PIT by 4.2"},{"label":"Leo Total","value":"43.9","sub":"Line 39.5"}],"props":[],"officialCallSummary":"Steelers -2.5","matchupUrl":"/nfl/matchups/ravens-vs-steelers/"});
+  LeoCardShare.open({"sport":"nfl","date":"2026-12-20","time":"1:00 PM ET","venue":"Acrisure Stadium","state":"post","clock":"Final","away":{"abbr":"BAL","name":"Baltimore Ravens","nick":"Ravens","score":13,"ml":"+120","leoPct":41,"logo":"/img/nfl/BAL.png"},"home":{"abbr":"PIT","name":"Pittsburgh Steelers","nick":"Steelers","score":13,"ml":"-142","leoPct":59,"logo":"/img/nfl/PIT.png"},"ensAwayPct":36,"ensHomePct":64,"boxes":[{"label":"Moneyline","value":"No call","sub":"Leo 59% to win"},{"label":"Spread","value":"Steelers -2.5","sub":"Leo PIT by 4.2"},{"label":"Leo Total","value":"43.9","sub":"Line 39.5"}],"props":[],"officialCallSummary":"Steelers -2.5","matchupUrl":"/nfl/matchups/ravens-vs-steelers/"});
 };
 </script>
 <script src="/js/matchup-upgrade.js?v=20261222" defer></script>
