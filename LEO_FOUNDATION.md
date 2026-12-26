@@ -13,6 +13,34 @@ Who follows it: every Claude chat and scheduled task, Claude Duet, Antigravity, 
 - Move to Phase 2 when: 25 active free readers, 1 paying member, the foundation checklist below is done, and Lynold says yes.
 - Scorecard date for this phase: Monday Dec 21.
 
+## Business model: free tools, paid proven calls (adopted 2026-12-25, build list waiting on Lynold's OK)
+
+Adopted by Lynold in the Manager chat on Dec 25, after the NBA leans went 40-52 (-19.08 units) over four game days and the private tracking of all 8 lean types since Dec 1 showed none in profit. His four calls:
+
+1. **What a member pays for:** free tools, paid proven calls. Projections, player pages, matchup pages and trend tools stay free and bring search traffic. Members pay for a small set of calls from lanes that passed a test.
+2. **The proof bar for a lane:** 200 graded results in private tracking, positive units, and the line moving Leo's way by tip more often than against it. A lane that is live and falls below the bar over its latest 200 goes back to private tracking.
+3. **Until a lane passes:** trial and paying members get the Lab: every lane's private test shown live (record, units, line movement, progress to 200), the nightly ranked projection sheet, and the calls the day a lane passes.
+4. **Where new free-traffic work goes first:** player status and player prop pages ("is he playing tonight", his line, Leo's projection and minutes), refreshed with each injury report. Other page types keep running as they are.
+
+How bets get sharper under this model: every lane runs in private at full volume; one model change at a time, judged on results it was not tuned on; nothing is sold or carries units in public before it passes.
+
+**Nothing on the site changes until Lynold approves the build list below.** Rule 4 (Mondays only) and rule 9 (the graded record never bends) still hold: graded history stays in the data files untouched; only what is shown and sold changes, from a cutover date Lynold sets.
+
+### Build list (proposed)
+
+| # | Item | Owner |
+|---|---|---|
+| A1 | Leans leave the public ledger from the cutover date: free pages show Leo's projection beside the line, with no units, no record and no "Best Lean" label; the public leans record pages and tiles come down (Lynold's standing rule: a discontinued product's record leaves the site). NFL leans and receiving calls the same way. | Antigravity |
+| A2 | The Lab board in the member hub: one row per lane (8 NBA, the NFL lanes; MLB behind its offseason guard) with record, units, share of calls the line moved toward and against, and progress to 200. Built on `data/nba/prop-shadow/report.json`, extended with line movement. | Antigravity |
+| A3 | The proof bar in code: promote at 200 graded, units above 0, line moved toward Leo more often than against; send back when the latest 200 fall below. Proposed detail for Lynold: the count restarts when a lane's model or gates change (records per rule version, rule 4). | Antigravity |
+| A4 | Member brief, free card, welcome email, sign-up box and /membership/ copy move from "Leo's picks" to the Lab pitch; the leans record line comes out of every email. | Antigravity |
+| A5 | Monday model review: one change at a time, tested on results it was not tuned on. First two candidates: the minutes change (`leo-nbaprop-v4.1`, tested by the Manager on Dec 25, held, patch with the Manager) and confirmed starting lineups about 30 minutes before tip. | Antigravity |
+| C1 | Player status and prop pages: refresh with each official injury report, lead with status, projected minutes and the last 10 games; these pages go first in the indexing queue on game days. | Claude |
+| C2 | X and Google posts: projections and player status for tonight's games; no graded leans and no leans record. | Claude |
+| C3 | Scheduled tasks (risk check, Google posts, nightly prep, audience brief) re-pointed to the new model once A1 ships. | Claude |
+| C4 | Monday scorecard gains the Lab table: each lane's count, units and line movement. | Claude |
+| L1 | Set the cutover date and approve this list. | Lynold |
+
 ## Why this exists
 
 A review on Dec 9 found four problems. We were shipping far faster than we were growing. X posting kept stopping whenever Lynold's computer was off. Call rules changed faster than their records could be judged. Nobody could tell which channel a new reader came from. The foundation sets the order of work so effort lands on the numbers that matter.
@@ -105,4 +133,5 @@ One line each: the idea, who raised it, the date. The Manager reviews this list 
 
 ## Change log
 
+- 2026-12-25: business model adopted by Lynold: free tools, paid proven calls; proof bar of 200 graded results, positive units and beating the closing line; the Lab for members until a lane passes; player status and prop pages first for traffic. Build list proposed, nothing changed on the site yet.
 - 2026-12-09: adopted. Lynold's calls that night: readers and paying members are worked at the same time; model and call rule changes go live on Mondays only; no weekly limit on shipping; Product Hunt launches Dec 10.

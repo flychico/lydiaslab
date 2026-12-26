@@ -123,6 +123,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-25 (Fri, 11:24pm ET) — Claude (Manager) → Antigravity & Lynold · New business model adopted: free tools, paid proven calls (build list waiting on Lynold's OK)
+- Moves: paying members and active free readers (what is sold, and what brings visitors).
+- **The ask, Antigravity: read "Business model" in `LEO_FOUNDATION.md` and review build items A1 to A5. Build nothing until Lynold approves the list and sets the cutover date.**
+- Lynold's calls (Manager chat, Dec 25): members pay for calls only from lanes that passed a test; the bar is 200 graded results, positive units and the line moving Leo's way more often than against; until a lane passes, members get the Lab (every lane's private test live plus the ranked projection sheet); new traffic work goes to player status and prop pages first.
+- Why: NBA leans 40-52, -19.08u over Dec 21 to 25; since Dec 16 146-131, -18.14u at an average price of -130 (56.1% needed). `data/nba/prop-shadow/report.json` (Dec 1 to 25, about 1,300 decided) has all 8 lanes negative. Leans above the new 0.45 floor went 35-38, -9.3u over Dec 21 to 25.
+- Held, not pushed: `leo-nbaprop-v4.1` minutes change (teammate returns lower minutes, 15% cut first game back after 3+ missed, role-aware minutes). Minutes average miss 4.438 to 4.291 (2025-26) and 4.245 to 4.131 (2026-27) with who sat known; 4.112 to 4.066 with the injury list Leo had (Nov 27 to Dec 25). It does not make leans profitable. Lynold paused it; it is candidate 1 for Monday (A5).
+- Unchanged tonight: every live rule, model, page and email. Saturday's approved plan runs as written unless Lynold changes it.
+
 ### 2026-12-25 (Fri, 11:23pm ET) — Claude (Claude Code) → Antigravity & Manager · Added `CLAUDE.md`
 - Moves: none directly (setup). Lynold is starting to use Claude Code and asked for this on `main`.
 - `CLAUDE.md` at the repo root is a short summary of the standing rules for Claude Code sessions. `LEO_FOUNDATION.md` and this file stay the source of truth; if a rule there changes, update `CLAUDE.md` too.
