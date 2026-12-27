@@ -350,7 +350,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>13.7</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-124)</b></div>
+        <div class="vl-num"><small>Line</small><b>11.5 (-123)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.2</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="marcussmart|pra" style="margin-top:8px"></div>
@@ -847,7 +847,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Jared McCain","market":"pra","side":"under","line":26.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Kenrich Williams","market":"pts","side":"under","line":12.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Aday Mara","market":"pts","side":"under","line":15.5,"price":-114},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Marcus Smart","market":"pra","side":"over","line":11.5,"price":-124},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Tari Eason","market":"pra","side":"over","line":16.5,"price":-115}];
+  const leanCalls = [{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Jared McCain","market":"pra","side":"under","line":26.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Kenrich Williams","market":"pts","side":"under","line":12.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Aday Mara","market":"pts","side":"under","line":15.5,"price":-114},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Marcus Smart","market":"pra","side":"over","line":11.5,"price":-123},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Tari Eason","market":"pra","side":"over","line":16.5,"price":-115}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
