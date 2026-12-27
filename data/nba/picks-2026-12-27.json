@@ -1,9 +1,8 @@
 {
  "date": "2026-12-27",
- "early": true,
- "generated_at": "2026-12-27T09:32:01.610Z",
+ "generated_at": "2026-12-27T10:42:07.082Z",
  "model_version": "leo-nba-v3",
- "injuries_as_of": "2026-12-27T09:31:51Z",
+ "injuries_as_of": "2026-12-27T10:42:05Z",
  "data_through": "2026-12-26",
  "games_rated": 466,
  "lean_edge_pts": 4,
@@ -24,7 +23,7 @@
    "neutral": false,
    "venue": "Toyota Center (Houston)",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -16.5,
     "home_ml": -1040,
     "away_ml": 670,
@@ -252,7 +251,7 @@
        "ppg": 30.7,
        "rpg": 4.1,
        "apg": 5.2,
-       "status": ""
+       "status": "out"
       },
       {
        "name": "Jalen Williams",
@@ -323,11 +322,11 @@
        "name": "Alex Caruso",
        "status": "out",
        "official_status": "out",
-       "detail": "Left Ankle Soreness Gilgeous -",
+       "detail": "Left Ankle Soreness",
        "source": "official_nba"
       },
       {
-       "name": "Shai Alexander",
+       "name": "Shai Gilgeous-Alexander",
        "status": "out",
        "official_status": "out",
        "detail": "Right Ankle Sprain",
@@ -386,18 +385,18 @@
     }
    },
    "leo": {
-    "home_margin": 10.8,
-    "home_spread": -11,
-    "p_home": 0.783,
-    "p_away": 0.217,
-    "cover_prob": 0.659,
+    "home_margin": 14.9,
+    "home_spread": -15,
+    "p_home": 0.859,
+    "p_away": 0.141,
+    "cover_prob": 0.547,
     "cover_side": "away",
-    "spread_diff": 5.7,
-    "over_prob": 0.696,
-    "under_prob": 0.304,
+    "spread_diff": 1.6,
+    "over_prob": 0.637,
+    "under_prob": 0.363,
     "market_p_home": 0.875,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 3.7,
      "away": 3.6,
@@ -425,6 +424,16 @@
       }
      ],
      "away": [
+      {
+       "name": "Shai Gilgeous-Alexander",
+       "id": "4278073",
+       "mpg": 35.5,
+       "value": 14.6,
+       "weight": 1,
+       "status": "out",
+       "official_status": "out",
+       "detail": "Right Ankle Sprain"
+      },
       {
        "name": "Chet Holmgren",
        "id": "4433255",
@@ -463,7 +472,7 @@
        "weight": 1,
        "status": "out",
        "official_status": "out",
-       "detail": "Left Ankle Soreness Gilgeous -"
+       "detail": "Left Ankle Soreness"
       },
       {
        "name": "Jalen Williams",
@@ -499,17 +508,17 @@
     },
     "lost": {
      "home": 0.6,
-     "away": 26.7
+     "away": 41.3
     },
-    "edge_pts": -5.7,
+    "edge_pts": -1.6,
     "lean": null,
     "parts": {
      "home_court": 1.6,
      "ratings": 0.1,
      "back_to_back": 0,
      "rest": 0,
-     "missing_players": 5.2,
-     "active_lineup": 3,
+     "missing_players": 8.1,
+     "active_lineup": 4.1,
      "workload": 0.4,
      "jet_lag": -0.6,
      "rebounding": 0.2,
@@ -519,39 +528,47 @@
     "models": {
      "version": "leo-nba-ens-v1",
      "single": {
-      "home_margin": 10.8,
-      "p_home": 0.783
+      "home_margin": 14.9,
+      "p_home": 0.859
      },
      "elo": {
-      "home_margin": 10.8,
-      "p_home": 0.784
+      "home_margin": 13.7,
+      "p_home": 0.841
      },
      "eff": {
-      "home_margin": 10.5,
-      "p_home": 0.779
+      "home_margin": 13.4,
+      "p_home": 0.837
      },
      "ensemble": {
-      "home_margin": 10.7,
-      "p_home": 0.782
+      "home_margin": 14,
+      "p_home": 0.845,
+      "pick": {
+       "side": "home",
+       "team": "HOU",
+       "p": 0.845,
+       "price": -1040,
+       "ok": false,
+       "why": "priced -1040, outside -230 to -115"
+      }
      },
      "scoring": {
-      "home_margin": 10.8,
-      "p_home": 0.782,
+      "home_margin": 15.5,
+      "p_home": 0.868,
       "shadow": true
      }
     },
     "projected": {
      "model": "leo-nba-points-v2",
-     "total": 228,
-     "home": 119,
-     "away": 108,
+     "total": 225,
+     "home": 120,
+     "away": 105,
      "pace": 98.8,
-     "home_ortg": 120.7,
-     "away_ortg": 109.8,
-     "scoring_home": 119.2,
-     "scoring_away": 108.4,
-     "scoring_margin": 10.8,
-     "scoring_p_home": 0.782,
+     "home_ortg": 121.6,
+     "away_ortg": 105.9,
+     "scoring_home": 120.1,
+     "scoring_away": 104.6,
+     "scoring_margin": 15.5,
+     "scoring_p_home": 0.868,
      "breakdown": {
       "home": {
        "base_lg": 108.5,
@@ -559,11 +576,11 @@
        "opp_def": -1.7,
        "home_court": 1.5,
        "four_factors": 0.8,
-       "injuries": 4.3,
+       "injuries": 5.3,
        "active_lineup": 6.4,
        "fatigue_travel": -0.7,
-       "ortg": 120.7,
-       "pts": 119.2,
+       "ortg": 121.6,
+       "pts": 120.1,
        "off_rtg_raw": 117.1,
        "opp_def_raw": 111.4,
        "efg_pct": 56.3,
@@ -577,11 +594,11 @@
        "opp_def": -0.5,
        "home_court": 0,
        "four_factors": 0,
-       "injuries": -2,
-       "active_lineup": 2.9,
+       "injuries": -3.5,
+       "active_lineup": 0.6,
        "fatigue_travel": 0.1,
-       "ortg": 109.8,
-       "pts": 108.4,
+       "ortg": 105.9,
+       "pts": 104.6,
        "off_rtg_raw": 115.2,
        "opp_def_raw": 112.9,
        "efg_pct": 54.2,
@@ -618,7 +635,7 @@
    "neutral": false,
    "venue": "Rocket Arena",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -11.5,
     "home_ml": -511,
     "away_ml": 389,
@@ -969,8 +986,8 @@
     "over_prob": 0.532,
     "under_prob": 0.468,
     "market_p_home": 0.804,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": -0.1,
      "away": -4,
@@ -1075,7 +1092,15 @@
      },
      "ensemble": {
       "home_margin": 10.8,
-      "p_home": 0.782
+      "p_home": 0.782,
+      "pick": {
+       "side": "home",
+       "team": "CLE",
+       "p": 0.782,
+       "price": -511,
+       "ok": false,
+       "why": "priced -511, outside -230 to -115"
+      }
      },
      "scoring": {
       "home_margin": 11.4,
@@ -1161,14 +1186,14 @@
    "neutral": false,
    "venue": "Kaseya Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -9.5,
-    "home_ml": -393,
-    "away_ml": 311,
+    "home_ml": -380,
+    "away_ml": 301,
     "total": 219.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
-    "p_home": 0.7661545467050559,
+    "p_home": 0.7604551352430383,
     "open_market": {
      "home_spread": -9.5,
      "home_ml": -393,
@@ -1468,9 +1493,9 @@
     "spread_diff": 0.2,
     "over_prob": 0.511,
     "under_prob": 0.489,
-    "market_p_home": 0.766,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "market_p_home": 0.76,
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 0.5,
      "away": -1.2,
@@ -1554,7 +1579,15 @@
      },
      "ensemble": {
       "home_margin": 6,
-      "p_home": 0.666
+      "p_home": 0.666,
+      "pick": {
+       "side": "home",
+       "team": "MIA",
+       "p": 0.666,
+       "price": -380,
+       "ok": false,
+       "why": "priced -380, outside -230 to -115"
+      }
      },
      "scoring": {
       "home_margin": 10.3,
@@ -1640,7 +1673,7 @@
    "neutral": false,
    "venue": "Madison Square Garden",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -11.5,
     "home_ml": -522,
     "away_ml": 396,
@@ -1949,8 +1982,8 @@
     "over_prob": 0.511,
     "under_prob": 0.489,
     "market_p_home": 0.806,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 0,
      "away": -4.4,
@@ -2045,7 +2078,15 @@
      },
      "ensemble": {
       "home_margin": 8.3,
-      "p_home": 0.726
+      "p_home": 0.726,
+      "pick": {
+       "side": "home",
+       "team": "NY",
+       "p": 0.726,
+       "price": -522,
+       "ok": false,
+       "why": "priced -522, outside -230 to -115"
+      }
      },
      "scoring": {
       "home_margin": 9.8,
@@ -2131,7 +2172,7 @@
    "neutral": false,
    "venue": "Kia Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -7.5,
     "home_ml": -298,
     "away_ml": 242,
@@ -2517,8 +2558,8 @@
     "over_prob": 0.511,
     "under_prob": 0.489,
     "market_p_home": 0.719,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 0,
      "away": -7.6,
@@ -2673,7 +2714,15 @@
      },
      "ensemble": {
       "home_margin": 7.4,
-      "p_home": 0.703
+      "p_home": 0.703,
+      "pick": {
+       "side": "home",
+       "team": "ORL",
+       "p": 0.703,
+       "price": -298,
+       "ok": false,
+       "why": "priced -298, outside -230 to -115"
+      }
      },
      "scoring": {
       "home_margin": 7,
@@ -2759,7 +2808,7 @@
    "neutral": false,
    "venue": "Golden 1 Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": 2.5,
     "home_ml": 114,
     "away_ml": -134,
@@ -3096,8 +3145,8 @@
     "over_prob": 0.446,
     "under_prob": 0.554,
     "market_p_home": 0.449,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": -9.2,
      "away": -2.9,
@@ -3212,7 +3261,8 @@
      },
      "ensemble": {
       "home_margin": -0.2,
-      "p_home": 0.494
+      "p_home": 0.494,
+      "pick": null
      },
      "scoring": {
       "home_margin": -1.3,
@@ -3298,7 +3348,7 @@
    "neutral": false,
    "venue": "Little Caesars Arena",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -3.5,
     "home_ml": -151,
     "away_ml": 127,
@@ -3628,8 +3678,8 @@
     "over_prob": 0.554,
     "under_prob": 0.446,
     "market_p_home": 0.577,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 3.8,
      "away": 2.6,
@@ -3734,7 +3784,8 @@
      },
      "ensemble": {
       "home_margin": 0.3,
-      "p_home": 0.51
+      "p_home": 0.51,
+      "pick": null
      },
      "scoring": {
       "home_margin": 0.7,
@@ -3820,13 +3871,13 @@
    "neutral": false,
    "venue": "Frost Bank Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -5.5,
     "home_ml": -227,
     "away_ml": 188,
     "total": 220.5,
-    "home_spread_odds": -116,
-    "away_spread_odds": -104,
+    "home_spread_odds": -110,
+    "away_spread_odds": -110,
     "p_home": 0.6665850972715037,
     "open_market": {
      "home_spread": -5.5,
@@ -4171,8 +4222,8 @@
     "over_prob": 0.554,
     "under_prob": 0.446,
     "market_p_home": 0.667,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 6.6,
      "away": 2.1,
@@ -4297,7 +4348,15 @@
      },
      "ensemble": {
       "home_margin": 7.2,
-      "p_home": 0.699
+      "p_home": 0.699,
+      "pick": {
+       "side": "home",
+       "team": "SA",
+       "p": 0.699,
+       "price": -227,
+       "ok": true,
+       "why": ""
+      }
      },
      "scoring": {
       "home_margin": 5.3,
@@ -4383,7 +4442,7 @@
    "neutral": false,
    "venue": "Ball Arena",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -9.5,
     "home_ml": -404,
     "away_ml": 318,
@@ -4720,8 +4779,8 @@
     "over_prob": 0.511,
     "under_prob": 0.489,
     "market_p_home": 0.77,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 0.5,
      "away": 1.2,
@@ -4846,7 +4905,15 @@
      },
      "ensemble": {
       "home_margin": 5.7,
-      "p_home": 0.66
+      "p_home": 0.66,
+      "pick": {
+       "side": "home",
+       "team": "DEN",
+       "p": 0.66,
+       "price": -404,
+       "ok": false,
+       "why": "priced -404, outside -230 to -115"
+      }
      },
      "scoring": {
       "home_margin": 5.6,
@@ -4958,7 +5025,7 @@
    "neutral": false,
    "venue": "Chase Center",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": 1.5,
     "home_ml": 104,
     "away_ml": -123,
@@ -5323,8 +5390,8 @@
     "over_prob": 0.532,
     "under_prob": 0.468,
     "market_p_home": 0.471,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": -0.5,
      "away": 3.7,
@@ -5469,7 +5536,15 @@
      },
      "ensemble": {
       "home_margin": 3.8,
-      "p_home": 0.608
+      "p_home": 0.608,
+      "pick": {
+       "side": "home",
+       "team": "GS",
+       "p": 0.608,
+       "price": 104,
+       "ok": false,
+       "why": "market underdog (not an official call)"
+      }
      },
      "scoring": {
       "home_margin": 4.1,
@@ -5555,11 +5630,11 @@
    "neutral": false,
    "venue": "Intuit Dome",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": 8.5,
     "home_ml": 279,
     "away_ml": -348,
-    "total": 221.5,
+    "total": 220.5,
     "home_spread_odds": -110,
     "away_spread_odds": -110,
     "p_home": 0.2535485477554162,
@@ -5896,11 +5971,11 @@
     "cover_prob": 0.52,
     "cover_side": "away",
     "spread_diff": 0.7,
-    "over_prob": 0.489,
-    "under_prob": 0.511,
+    "over_prob": 0.511,
+    "under_prob": 0.489,
     "market_p_home": 0.254,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": -6.5,
      "away": 1,
@@ -5985,7 +6060,8 @@
      },
      "ensemble": {
       "home_margin": -5,
-      "p_home": 0.363
+      "p_home": 0.363,
+      "pick": null
      },
      "scoring": {
       "home_margin": -6.3,
@@ -6071,7 +6147,7 @@
    "neutral": false,
    "venue": "crypto.com Arena",
    "market": {
-    "provider": "Draft Kings",
+    "provider": "DraftKings",
     "home_spread": -2.5,
     "home_ml": -131,
     "away_ml": 111,
@@ -6408,8 +6484,8 @@
     "over_prob": 0.511,
     "under_prob": 0.489,
     "market_p_home": 0.545,
-    "model_at": "2026-12-27T09:32:01.610Z",
-    "lines_at": "2026-12-27T09:32:01.610Z",
+    "model_at": "2026-12-27T10:42:07.082Z",
+    "lines_at": "2026-12-27T10:42:07.082Z",
     "rating": {
      "home": 2.5,
      "away": 2.9,
@@ -6504,7 +6580,8 @@
      },
      "ensemble": {
       "home_margin": 1.4,
-      "p_home": 0.541
+      "p_home": 0.541,
+      "pick": null
      },
      "scoring": {
       "home_margin": 3.5,
