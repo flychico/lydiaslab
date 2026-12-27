@@ -49,103 +49,117 @@
    the rest of the app restyles without touching its markup:
    --pink = primary (navy), --blue = secondary accent (steel), --gold = gold text tone. */
 :root{
-  --bg:#F5F0E8;--bg2:#EDE6D9;--card:#FDFBF7;--border:#DED4C2;
-  --text:#2A2620;--dim:#675D4F;
-  --pink:#1A2535;--on-pink:#FDFBF7;--blue:#4A6478;--on-blue:#FDFBF7;
+  --bg:#F5F0E8;--bg2:#EDE6D9;--card:#FDFBF7;--border:#E2D9C9;
+  --text:#1F1D19;--dim:#665D50;
+  --pink:#1A2535;--on-pink:#FDFBF7;--blue:#3D5A73;--on-blue:#FDFBF7;
   --fill:#C9A84C;--on-fill:#1A2535;
-  --green:#2F6E4A;--red:#A63A2E;--gold:#7A5D14;--radius:14px;
-  --shadow:0 8px 24px rgba(42,38,32,.07);
+  --green:#266843;--red:#A63A2E;--gold:#7A5D14;--radius:16px;
+  --shadow:0 4px 18px rgba(26,37,53,.055);
+  --tab-bg:rgba(253,251,247,.92);
   --serif:"EB Garamond",Georgia,"Times New Roman",serif;
 }
 [data-theme=dark]{
-  --bg:#141D29;--bg2:#232E3D;--card:#1B2532;--border:#34414F;
-  --text:#EDE6D9;--dim:#A6A192;
-  --pink:#E4DCCB;--on-pink:#141D29;--blue:#8FB0C7;--on-blue:#141D29;
-  --fill:#D8BC68;--on-fill:#141D29;
+  --bg:#131B26;--bg2:#1E2A38;--card:#1A2431;--border:#2D3B4B;
+  --text:#F0EAE0;--dim:#A49F92;
+  --pink:#E6DEC9;--on-pink:#131B26;--blue:#8FB0C7;--on-blue:#131B26;
+  --fill:#D8BC68;--on-fill:#131B26;
   --green:#79C69B;--red:#E58C7E;--gold:#D8BC68;
-  --shadow:none;
+  --shadow:0 4px 18px rgba(0,0,0,.22);
+  --tab-bg:rgba(26,36,49,.92);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45;padding-bottom:84px;min-height:100vh;transition:background .2s}
-.wrap{max-width:560px;margin:0 auto;padding:16px 14px}
-h1{font-family:var(--serif);font-weight:600;font-size:1.9rem;letter-spacing:-.01em;line-height:1.1;margin-bottom:4px}
+body{background:var(--bg);color:var(--text);font-family:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15.5px;line-height:1.5;padding-bottom:88px;min-height:100vh;transition:background .2s;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 24px}
+h1{font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:-.015em;line-height:1.1;margin-bottom:4px}
 h1 .mich{color:var(--pink)}h1 .angelo{color:var(--gold)}
-h2{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:20px 0 10px}
-h3{font-size:1rem}
-.dim{color:var(--dim)}.small{font-size:.83rem}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}.pink{color:var(--pink)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
-.btn{display:inline-block;background:var(--pink);color:var(--on-pink);border:none;border-radius:999px;font-family:inherit;padding:12px 18px;font-size:1rem;font-weight:700;cursor:pointer;text-align:center}
-.btn:active{filter:brightness(.92)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.35rem;letter-spacing:-.01em;margin:22px 0 10px}
+h3{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+.dim{color:var(--dim)}.small{font-size:.84rem}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.blue{color:var(--blue)}.pink{color:var(--pink)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pink);color:var(--on-pink);border:none;border-radius:999px;font-family:inherit;padding:12px 18px;font-size:.96rem;font-weight:700;cursor:pointer;text-align:center;transition:transform .08s,filter .15s,border-color .15s,background .15s}
+.btn:active{transform:scale(.985);filter:brightness(.94)}
 .btn.full{width:100%}
 .btn.blue-btn{background:var(--fill);color:var(--on-fill)}
 .btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text);font-weight:600}
-.btn.small-btn{padding:7px 14px;font-size:.85rem}
+.btn.ghost:hover{border-color:var(--fill)}
+.btn.small-btn{padding:8px 14px;font-size:.84rem}
 .btn.danger{background:transparent;border:1px solid var(--red);color:var(--red)}
-input,select{background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:1rem;padding:10px 12px;width:100%}
-input:focus{outline:none;border-color:var(--pink)}
-input[type=number]{text-align:center;font-weight:700;font-size:1.05rem}
-label{display:block;font-size:.85rem;color:var(--dim);margin:12px 0 5px;font-weight:600}
-.tabbar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-.tabbar div{flex:1;text-align:center;padding:11px 0 9px;font-size:.72rem;color:var(--dim);cursor:pointer;font-weight:600}
-.tabbar div.on{color:var(--pink);box-shadow:inset 0 3px 0 var(--fill)}
-.tabbar .ico{font-size:1.25rem;display:block;margin-bottom:1px}
-.pill{display:inline-block;background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0;color:var(--dim);cursor:pointer}
+input,select{background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.98rem;padding:10px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fill);box-shadow:0 0 0 3px rgba(201,168,76,.18)}
+input[type=number]{text-align:center;font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
+label{display:block;font-size:.82rem;color:var(--dim);margin:14px 0 6px;font-weight:700;letter-spacing:.01em}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:var(--tab-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--border);display:flex;z-index:50;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabbar div{flex:1;text-align:center;padding:8px 0 6px;font-size:.7rem;color:var(--dim);cursor:pointer;font-weight:700;border-radius:12px;transition:color .15s,background .15s}
+.tabbar div.on{color:var(--pink);background:rgba(201,168,76,.14);box-shadow:none}
+.tabbar .ico{display:flex;align-items:center;justify-content:center;height:22px;margin-bottom:2px}
+.tabbar .ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-block;background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.8rem;font-weight:700;margin:0 6px 6px 0;color:var(--dim);cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.pill:hover{border-color:var(--fill);color:var(--text)}
 .pill.on{background:var(--pink);border-color:var(--pink);color:var(--on-pink)}
 .setrow{display:grid;grid-template-columns:34px 1fr 16px 1fr 44px;gap:8px;align-items:center;margin-bottom:8px}
-.setrow .setnum{color:var(--dim);font-weight:700;font-size:.9rem;text-align:center}
+.setrow .setnum{color:var(--dim);font-weight:700;font-size:.88rem;text-align:center;font-variant-numeric:tabular-nums}
 .setrow .x{color:var(--dim);text-align:center}
-.chk{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg2);color:transparent;font-size:1.15rem;font-weight:900;cursor:pointer}
+.chk{width:44px;height:44px;border-radius:11px;border:1.5px solid var(--border);background:var(--bg2);color:transparent;font-size:1.15rem;font-weight:900;cursor:pointer;transition:background .12s,border-color .12s,transform .08s}
+.chk:active{transform:scale(.95)}
 .chk.done{background:var(--green);border-color:var(--green);color:var(--card)}
 .exhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
 .lastinfo{font-size:.8rem;color:var(--dim);margin-bottom:8px}
-.effort{font-size:.8rem;font-weight:700;color:var(--text);background:var(--bg2);border-radius:8px;padding:5px 9px;margin-bottom:8px;display:inline-block}
+.effort{font-size:.8rem;font-weight:700;color:var(--text);background:var(--bg2);border-radius:8px;padding:5px 10px;margin-bottom:8px;display:inline-block}
 .suggest{font-size:.83rem;color:var(--gold);font-weight:600;margin-bottom:8px}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .statgrid .card{margin:0;text-align:center;padding:12px 8px}
-.statgrid .big{font-size:1.45rem;font-weight:800}
+.statgrid .big{font-size:1.45rem;font-weight:800;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;font-size:.86rem}
-th{color:var(--dim);text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;padding:6px 6px}
-td{padding:7px 6px;border-top:1px solid var(--border)}
-.num{text-align:right}
+th{color:var(--dim);text-align:left;font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;padding:6px 6px}
+td{padding:8px 6px;border-top:1px solid var(--border)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
 .hidden{display:none!important}
-.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--pink);color:var(--on-pink);font-weight:700;padding:10px 20px;border-radius:24px;z-index:99;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--pink);color:var(--on-pink);font-weight:700;font-size:.88rem;padding:10px 20px;border-radius:999px;z-index:99;box-shadow:0 8px 24px rgba(15,23,42,.28)}
 .timer{position:fixed;bottom:64px;left:0;right:0;background:var(--pink);color:var(--on-pink);font-weight:800;text-align:center;padding:9px;z-index:49;font-size:1rem;cursor:pointer;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
 .swaplist{max-height:340px;overflow-y:auto}
-.swaplist .card{padding:10px 12px;cursor:pointer}
-.modal{position:fixed;inset:0;background:rgba(10,14,25,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.modal>.inner{background:var(--bg);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:82vh;overflow-y:auto}
+.swaplist .card{padding:11px 13px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(4px);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal>.inner{background:var(--bg);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:82vh;overflow-y:auto}
 canvas{width:100%;height:150px}
 .daycard{cursor:pointer}
-.exline{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border);font-size:.9rem}
+.daycard:hover{border-color:var(--fill)}
+.exline{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--border);font-size:.9rem}
 .exline:first-of-type{border-top:none}
 .qopt{margin-bottom:6px}
+.ob-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.ob-sec:first-of-type{margin-top:6px;padding-top:0;border-top:none}
+.ob-kicker{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.quote{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:1rem;border-left:3px solid var(--fill);padding-left:10px;margin:10px 0}
-textarea{background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:1rem;padding:10px 12px;width:100%;font-family:inherit}
+.quote{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:1.05rem;border-left:3px solid var(--fill);padding-left:12px;margin:8px 0 12px}
+textarea{background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:.96rem;padding:10px 12px;width:100%;font-family:inherit;transition:border-color .15s,box-shadow .15s}
 .dashgrid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
 .dashwide{grid-column:1/-1}
 .tabbar .deskonly{display:none}
 /* ---- Wide-screen dashboard layout (phone is untouched) ---- */
-.phonestrip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 12px}
+.phonestrip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.ps-tile{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:10px;min-width:0;box-shadow:var(--shadow)}
+.ps-lab{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ps-val{font-weight:800;font-size:1.06rem;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ps-sub{font-size:.7rem;line-height:1.3;margin-top:2px;color:var(--dim)}
 @media(min-width:900px){
   .phonestrip{display:none}
-  body{padding-bottom:0;padding-left:220px}
+  body{padding-bottom:0;padding-left:224px}
   .wrap{max-width:1060px;padding:30px 40px}
   body.dashmode .wrap{max-width:1280px}
-  .tabbar{top:0;bottom:0;right:auto;width:220px;flex-direction:column;border-top:none;border-right:1px solid var(--border);padding:22px 12px;align-items:stretch;gap:4px}
+  .tabbar{top:0;bottom:0;right:auto;width:224px;flex-direction:column;border-top:none;border-right:1px solid var(--border);padding:24px 12px;align-items:stretch;gap:4px}
   .tabbar .deskonly{display:flex}
-  .tabbar div{flex:0 0 auto;text-align:left;padding:12px 15px;font-size:.95rem;display:flex;align-items:center;gap:11px;border-radius:10px}
+  .tabbar div{flex:0 0 auto;text-align:left;padding:11px 14px;font-size:.93rem;display:flex;align-items:center;gap:11px;border-radius:11px}
   .tabbar div.on{background:var(--bg2);color:var(--pink);box-shadow:inset 3px 0 0 var(--fill)}
-  .tabbar .ico{display:inline;margin:0;font-size:1.15rem}
+  .tabbar .ico{display:inline-flex;margin:0;height:20px}
   .dashgrid{grid-template-columns:1fr 1fr;gap:20px}
-  .timer{left:220px}
-  .toast{left:calc(50% + 110px)}
+  .timer{left:224px}
+  .toast{left:calc(50% + 112px)}
   .modal{align-items:center}
-  .modal>.inner{border-radius:18px;max-width:660px}
+  .modal>.inner{border-radius:20px;max-width:660px}
   h2{margin-top:22px}
   #view .card{padding:18px 20px}
-  body:not(.dashmode):not(.workout):not(.flat) #view{column-count:2;column-gap:30px}
+  body:not(.dashmode):not(.workout):not(.flat) #view{column-count:2;column-gap:28px}
   body .pcols{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}body .pcol{display:block}
   body:not(.dashmode):not(.workout) #view h1,
   body:not(.dashmode):not(.workout) #view h2{column-span:all;margin-top:8px}
@@ -161,12 +175,12 @@ textarea{background:var(--card);border:1px solid var(--border);border-radius:9px
 .trainstrip .ico{font-size:1.4rem;line-height:1.2}
 .trainstrip.rest{border-style:dashed}
 .phero{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
-.pbig b{font-size:2.3rem;font-weight:800;color:var(--pink);line-height:1}
+.pbig b{font-size:2.3rem;font-weight:800;color:var(--pink);line-height:1;font-variant-numeric:tabular-nums}
 .pbig span{color:var(--dim);font-weight:600;margin-left:4px}
 .pleft{font-size:.9rem;text-align:right;padding-bottom:4px}
-.pbar,.cbar{height:12px;background:var(--bg2);border-radius:7px;overflow:hidden;margin-top:8px}
-.pbar>div{height:100%;background:var(--pink);border-radius:7px;transition:width .3s}
-.cbar{height:7px;margin-top:4px}.cbar>div{height:100%;background:var(--blue)}
+.pbar,.cbar{height:11px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-top:8px}
+.pbar>div{height:100%;background:var(--pink);border-radius:999px;transition:width .3s}
+.cbar{height:7px;margin-top:4px}.cbar>div{height:100%;background:var(--blue);border-radius:999px}
 .qrow{display:grid;grid-template-columns:1fr 62px 92px 22px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--border)}
 .qrow.miss{grid-template-columns:1fr auto 22px}
 .qrow .qname{min-width:0}.qrow .qname b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -200,10 +214,10 @@ tr.rmcur td{font-weight:700}
 .kpistrip-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .kpi{background:var(--bg2);border-radius:10px;padding:10px 12px;min-width:0}
-.kpi-l{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
-.kpi-v{font-size:1.45rem;font-weight:800;white-space:nowrap;line-height:1.25}.kpi-v small{font-size:.75rem;font-weight:600;color:var(--dim)}
+.kpi-l{font-size:.71rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.kpi-v{font-size:1.45rem;font-weight:800;white-space:nowrap;line-height:1.25;font-variant-numeric:tabular-nums}.kpi-v small{font-size:.75rem;font-weight:600;color:var(--dim)}
 .kpi-s{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font-size:.84rem;margin-bottom:7px}.mrow .dbar-t{margin:0}.mrow b{text-align:right}
+.mrow{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font-size:.84rem;margin-bottom:7px}.mrow .dbar-t{margin:0}.mrow b{text-align:right;font-variant-numeric:tabular-nums}
 @media(min-width:900px){
   .dgrid{grid-template-columns:repeat(12,1fr);gap:20px;margin-bottom:20px}
   .dspan12{grid-column:span 12}.dspan6{grid-column:span 6}.dspan5{grid-column:span 5}.dspan4{grid-column:span 4}.dspan3{grid-column:span 3}
@@ -214,7 +228,7 @@ tr.rmcur td{font-weight:700}
   .kpis{grid-template-columns:repeat(4,1fr)}
 }
 .ivfull{align-items:center}
-.ivfull>.inner{border-radius:18px;max-width:520px;padding:26px 20px}
+.ivfull>.inner{border-radius:20px;max-width:520px;padding:26px 20px}
 .ivphase{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1.1;margin-top:8px}
 .ivclock{font-size:4.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:6px 0 10px;font-variant-numeric:tabular-nums}
 .ivbar{height:8px;background:var(--bg2);border-radius:5px;overflow:hidden;margin:16px 0 8px}.ivbar>div{height:100%;background:var(--fill)}
@@ -230,7 +244,7 @@ details.more summary::-webkit-details-marker{display:none}
 @media(min-width:900px){ body:not(.dashmode):not(.workout) #view .jumps{column-span:all} body:not(.dashmode):not(.workout) #view > div[id^="pg-"]{break-inside:avoid} }
 .wstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .wstats>div{background:var(--bg2);border-radius:10px;padding:8px 6px;text-align:center}
-.wstats b{display:block;font-size:1.25rem;font-weight:800}.wstats span{font-size:.72rem;color:var(--dim);font-weight:600}
+.wstats b{display:block;font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}.wstats span{font-size:.72rem;color:var(--dim);font-weight:600}
 .hkc{margin-top:14px}
 .hkc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.9rem}
 .hkcv{width:100%;display:block;margin-top:4px;cursor:pointer;touch-action:pan-y}
@@ -256,12 +270,12 @@ details.more summary::-webkit-details-marker{display:none}
   <div id="view"></div>
 </div>
 <div class="tabbar" id="tabbar">
-  <div data-tab="dash" class="deskonly"><span class="ico">🗿</span>Dashboard</div>
-  <div data-tab="today" class="on"><span class="ico">🏋️</span>Today</div>
-  <div data-tab="plan"><span class="ico">📋</span>Plan</div>
-  <div data-tab="progress"><span class="ico">📈</span>Progress</div>
-  <div data-tab="food"><span class="ico">🍎</span>Food</div>
-  <div data-tab="settings"><span class="ico">⚙️</span>Settings</div>
+  <div data-tab="dash" class="deskonly"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>Dashboard</div>
+  <div data-tab="today" class="on"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></span>Today</div>
+  <div data-tab="plan"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>Plan</div>
+  <div data-tab="progress"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19h16M5 15l4-4 4 3 6-7"/></svg></span>Progress</div>
+  <div data-tab="food"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3v7a2 2 0 0 0 2 2h1V3M19 12v9"/></svg></span>Food</div>
+  <div data-tab="settings"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Settings</div>
 </div>
 <div id="timer" class="timer hidden"></div>
 <script>
@@ -1371,16 +1385,16 @@ function renderInAppPreview(){
   V.innerHTML = `
   <h1><span class="mich">Michel</span><span class="angelo">Angelo</span></h1>
   <div class="card igbanner">
-    <h3 style="margin-bottom:6px">Your plan is carved — open in Safari to save it</h3>
-    <p class="small" style="line-height:1.55;margin:0 0 10px">Instagram's built-in browser erases saved data when closed. Your choices are already encoded in this page's link—open it in Safari and your plan loads ready to track.</p>
+    <h3 style="margin-bottom:6px">Your plan is ready. Open in Safari to save it</h3>
+    <p class="small" style="line-height:1.55;margin:0 0 10px">Instagram's built-in browser clears saved data when closed. Your answers are already in this page's link, so opening it in Safari loads your plan ready to track.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-      <button class="btn blue-btn small-btn" onclick="copyText('${esc(url)}','Plan link copied — paste into Safari')">Copy my plan link</button>
+      <button class="btn blue-btn small-btn" onclick="copyText('${esc(url)}','Plan link copied. Paste it into Safari')">Copy plan link</button>
       <button class="btn ghost small-btn" onclick="document.getElementById('iab-how').classList.toggle('hidden')">How to open in Safari</button>
     </div>
     <ol id="iab-how" class="small" style="line-height:1.7;margin:8px 0 0;padding-left:20px">
       <li>Tap <b>•••</b> (top right) or <b>Share</b> at the bottom of Instagram.</li>
-      <li>Tap <b>Open in external browser</b> / <b>Open in Safari</b> — your plan will auto-load.</li>
-      <li>Tap Safari's <b>Share → Add to Home Screen</b> so it works like a native app.</li>
+      <li>Tap <b>Open in external browser</b> or <b>Open in Safari</b>. Your plan will load automatically.</li>
+      <li>Tap Safari's <b>Share → Add to Home Screen</b> so it opens like a native app.</li>
     </ol>
   </div>
   <div class="exhead"><h2>Plan preview</h2><span class="small blue" style="cursor:pointer;font-weight:700" onclick="iabPreview=null;renderOnboarding()">← Adjust answers</span></div>
@@ -1390,73 +1404,81 @@ function renderInAppPreview(){
   </div>`).join("")}
   <div class="card igbanner" style="text-align:center">
     <p class="small" style="margin-bottom:8px">Built free by <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a> · no account, no subscription.</p>
-    <button class="btn full" onclick="copyText('${esc(url)}','Plan link copied — paste into Safari')">Copy my plan link for Safari</button>
+    <button class="btn full" onclick="copyText('${esc(url)}','Plan link copied. Paste it into Safari')">Copy plan link for Safari</button>
   </div>`;
 }
 function renderOnboarding(){
   if (iabPreview && inAppBrowser()) return renderInAppPreview();
   const inIG = inAppBrowser();
   const GOAL_DESC = {
-    strong:"Strength first, muscle second. Heavy 3–5 rep main lifts plus 8–15 rep muscle work, every muscle twice a week, hard sets with an effort target. Lean, not bulky: food targets stay near maintenance. (Full gym.)",
-    strength:"Heavier weight, lower reps (3–6). Best for raw strength and PRs.",
-    muscle:"Classic hypertrophy: 6–12 reps near failure. Best for size.",
-    recomp:"Muscle-building lifts + a cardio finisher each day. The fat loss itself comes from eating in a small calorie deficit — training protects the muscle while you lose.",
-    general:"Moderate weights, 8–15 reps. Fitness, health, and conditioning."
+    strong:"Strength first, muscle second. Heavy 3–5 rep main lifts plus 8–15 rep accessory work, hitting every muscle twice a week with calories near maintenance. Full gym.",
+    strength:"Heavier weight and lower reps (3–6) for raw strength and PRs.",
+    muscle:"Classic 6–12 rep sets taken close to failure for size.",
+    recomp:"Muscle-building lifts with a cardio finisher each day. Eating in a small calorie deficit drives the fat loss while training keeps your muscle.",
+    general:"Moderate weights for 8–15 reps. Built for steady fitness and conditioning."
   };
   const FOCUS_DESC = {
-    balanced:"Even volume everywhere. At 4 days/week this is a classic upper/lower split; at 5–6 it becomes push/pull/legs.",
-    glutes:"Lower-body days outnumber upper 2:1, and every lower day starts with direct glute work (hip thrusts first). Built for growing glutes and legs.",
-    upper:"Upper-body days outnumber lower 2:1 — chest, back, shoulders, and arms get the extra volume."
+    balanced:"Even volume across the whole body. Four days a week gives you upper/lower; 5 or 6 days becomes push/pull/legs.",
+    glutes:"Twice as many lower-body days as upper, starting every lower day with direct glute work like hip thrusts.",
+    upper:"Twice as many upper-body days as lower, putting extra volume on chest, back, shoulders, and arms."
   };
   V.innerHTML = `
   <h1><span class="mich">Michel</span><span class="angelo">Angelo</span></h1>
   <div class="quote">"Every block of stone has a statue inside it, and it is the task of the sculptor to discover it."</div>
-  <p class="small" style="line-height:1.6;margin:0 0 12px">Free gym log from <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a>. Builds your plan, tracks every lift and meal. No account, no subscription—your data stays on this phone.</p>
+  <p class="small" style="line-height:1.6;margin:0 0 12px">Free workout planner and log from <a class="blue" href="${IG_URL}" target="_blank" rel="noopener"><b>@${IG_HANDLE}</b></a>. Builds your split, tracks every lift and meal, and keeps your data on this device with no account.</p>
   ${pendingShare ? sharedPlanBannerHTML() : ""}
-  ${inIG ? `<div class="card igbanner"><b class="small">Preview mode in Instagram</b><p class="dim small" style="margin:4px 0 0;line-height:1.5">Build and preview your plan below—then tap <b>••• → Open in Safari</b> to save it permanently on your phone.</p></div>` : ""}
+  ${inIG ? `<div class="card igbanner"><b class="small">Preview mode in Instagram</b><p class="dim small" style="margin:4px 0 0;line-height:1.5">Build and preview your plan below, then tap <b>••• → Open in Safari</b> to save it on your phone.</p></div>` : ""}
   <div class="card">
-    <h3>Build my plan</h3>
-    <label style="margin-top:0">What should we call you? <span class="dim small">(optional)</span></label>
-    <input type="text" maxlength="30" placeholder="First name or nickname" value="${esc(Q.name)}" oninput="Q.name=this.value.trim()" autocomplete="given-name">
-    <label>Units</label>
-    <div class="qopt">${pills("units",[["lb","Pounds"],["kg","Kilograms"]])}</div>
-    <label>Main goal</label>
-    <div class="qopt">${pills("goal",[["strong","Strong & lean"],["strength","Strength"],["muscle","Build muscle"],["recomp","Lose fat + build muscle"],["general","General fitness"]])}</div>
-    <p class="dim small" style="margin-bottom:4px">${GOAL_DESC[Q.goal]}</p>
-    <label>Training focus</label>
-    <div class="qopt">${pills("focus",[["balanced","Balanced"],["glutes","Lower body & glutes"],["upper","Upper body"]])}</div>
-    <p class="dim small" style="margin-bottom:4px">${FOCUS_DESC[Q.focus]}</p>
-    <label>Days per week</label>
-    <div class="qopt">${pills("days",[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]])}</div>
-    <label>Time per session</label>
-    <div class="qopt">${pills("duration",[[20,"~20m"],[30,"~30m"],[45,"~45m"],[60,"~60m"],[75,"~75m"],[90,"90m+"]])}</div>
-    <label>Equipment</label>
-    <div class="qopt">${pills("equip",[["gym","Full gym"],["db","Dumbbells only"],["bw","Bodyweight"]])}</div>
-    <label>Weekly cardio &amp; VO₂ max tracking <span class="dim small">(optional)</span></label>
-    <div class="qopt">
-      <span class="pill ${Q.cardio ? "" : "on"}" onclick="Q.cardio=false;renderOnboarding()">Lifting only</span>
-      <span class="pill ${Q.cardio ? "on" : ""}" onclick="Q.cardio=true;renderOnboarding()">+ 4×4 intervals &amp; walks</span>
+    <div class="ob-sec">
+      <div class="ob-kicker">1 · Basics</div>
+      <label style="margin-top:4px">First name or nickname <span class="dim small">(optional)</span></label>
+      <input type="text" maxlength="30" placeholder="What should we call you?" value="${esc(Q.name)}" oninput="Q.name=this.value.trim()" autocomplete="given-name">
+      <label>Units</label>
+      <div class="qopt">${pills("units",[["lb","Pounds"],["kg","Kilograms"]])}</div>
+      <label>Main goal</label>
+      <div class="qopt">${pills("goal",[["strong","Strong & lean"],["strength","Strength"],["muscle","Build muscle"],["recomp","Lose fat + build muscle"],["general","General fitness"]])}</div>
+      <p class="dim small" style="margin-bottom:4px">${GOAL_DESC[Q.goal]}</p>
+      <label>Training focus</label>
+      <div class="qopt">${pills("focus",[["balanced","Balanced"],["glutes","Lower body & glutes"],["upper","Upper body"]])}</div>
+      <p class="dim small" style="margin-bottom:4px">${FOCUS_DESC[Q.focus]}</p>
     </div>
-    <div class="row3">
-      <div><label>Height</label><div class="row2" style="gap:6px">
-        ${Q.units === "kg" ? `<input type="number" inputmode="numeric" placeholder="cm" value="${Q.heightCm || ""}" oninput="Q.heightCm=Number(this.value)" style="grid-column:1 / -1">`
-          : `<input type="number" inputmode="numeric" placeholder="ft" value="${Q.heightFt}" oninput="Q.heightFt=Number(this.value)">
-        <input type="number" inputmode="numeric" placeholder="in" value="${Q.heightInch}" oninput="Q.heightInch=Number(this.value)">`}</div></div>
-      <div><label>Weight (${Q.units})</label><input type="number" inputmode="decimal" placeholder="${Q.units}" value="${Q.weightLb}" oninput="Q.weightLb=Number(this.value)"></div>
-      <div><label>Age</label><input type="number" inputmode="numeric" placeholder="yrs" value="${Q.age}" oninput="Q.age=Number(this.value)"></div>
+    <div class="ob-sec">
+      <div class="ob-kicker">2 · Schedule &amp; gear</div>
+      <label style="margin-top:4px">Days per week</label>
+      <div class="qopt">${pills("days",[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]])}</div>
+      <label>Time per session</label>
+      <div class="qopt">${pills("duration",[[20,"~20m"],[30,"~30m"],[45,"~45m"],[60,"~60m"],[75,"~75m"],[90,"90m+"]])}</div>
+      <label>Equipment</label>
+      <div class="qopt">${pills("equip",[["gym","Full gym"],["db","Dumbbells only"],["bw","Bodyweight"]])}</div>
+      <label>Weekly cardio &amp; VO₂ max tracking <span class="dim small">(optional)</span></label>
+      <div class="qopt">
+        <span class="pill ${Q.cardio ? "" : "on"}" onclick="Q.cardio=false;renderOnboarding()">Lifting only</span>
+        <span class="pill ${Q.cardio ? "on" : ""}" onclick="Q.cardio=true;renderOnboarding()">+ 4×4 intervals &amp; walks</span>
+      </div>
     </div>
-    <label>Goal weight (${Q.units}) <span class="dim small">(optional)</span></label>
-    <input type="number" inputmode="decimal" placeholder="leave empty if you aren't chasing a number" value="${Q.goalW}" oninput="Q.goalW=Number(this.value)||''">
-    <p class="dim small" style="margin-top:6px">Height, weight and age are optional. They only set your starting calorie and protein targets, which you can change any time.</p>
-    <button class="btn full" style="margin-top:16px" onclick="finishOnboarding()">${inIG ? "Preview my plan →" : "Carve my plan →"}</button>
+    <div class="ob-sec">
+      <div class="ob-kicker">3 · Starting stats (optional)</div>
+      <div class="row3">
+        <div><label style="margin-top:4px">Height</label><div class="row2" style="gap:6px">
+          ${Q.units === "kg" ? `<input type="number" inputmode="numeric" placeholder="cm" value="${Q.heightCm || ""}" oninput="Q.heightCm=Number(this.value)" style="grid-column:1 / -1">`
+            : `<input type="number" inputmode="numeric" placeholder="ft" value="${Q.heightFt}" oninput="Q.heightFt=Number(this.value)">
+          <input type="number" inputmode="numeric" placeholder="in" value="${Q.heightInch}" oninput="Q.heightInch=Number(this.value)">`}</div></div>
+        <div><label style="margin-top:4px">Weight (${Q.units})</label><input type="number" inputmode="decimal" placeholder="${Q.units}" value="${Q.weightLb}" oninput="Q.weightLb=Number(this.value)"></div>
+        <div><label style="margin-top:4px">Age</label><input type="number" inputmode="numeric" placeholder="yrs" value="${Q.age}" oninput="Q.age=Number(this.value)"></div>
+      </div>
+      <label>Goal weight (${Q.units}) <span class="dim small">(optional)</span></label>
+      <input type="number" inputmode="decimal" placeholder="Leave blank if you aren't chasing a number" value="${Q.goalW}" oninput="Q.goalW=Number(this.value)||''">
+      <p class="dim small" style="margin-top:6px">Only used to set your starting calorie and protein targets. You can adjust them any time.</p>
+    </div>
+    <button class="btn full" style="margin-top:16px" onclick="finishOnboarding()">${inIG ? "Preview my plan →" : "Build my plan →"}</button>
   </div>
   <details class="card"><summary><b>Already have your data?</b> <span class="dim small">· restore a backup or sync</span></summary>
     <p class="dim small" style="margin:8px 0">Pick the backup file you saved from another device.</p>
     <input type="file" onchange="importData(this)">
     <p class="dim small" style="margin:10px 0 6px">Or, if you set up sync on another device:</p>
-    <button class="btn small-btn" onclick="openSyncSetup()">☁️ Sync my data</button></details>
-  <p class="dim small" style="line-height:1.6">Plans follow published training research: volume, frequency, rep ranges and rest are evidence-based (see Settings → The science). Everything stays on this device: no account, no upload, free.</p>
-  <p class="dim small" style="line-height:1.6"><b>Not medical advice.</b> General fitness and nutrition information only. Check with a doctor before starting a new program, especially with an injury or a health condition.</p>`;
+    <button class="btn small-btn" onclick="openSyncSetup()">Sync my data</button></details>
+  <p class="dim small" style="line-height:1.6">Volume, frequency, rep ranges, and rest follow published strength research (see Settings → The science). Free, no account, and everything stays on this device.</p>
+  <p class="dim small" style="line-height:1.6;margin-top:6px"><b>Not medical advice.</b> General fitness and nutrition information only. Check with a doctor before starting a new program if you have an injury or health condition.</p>`;
 }
 function pills(key, opts){
   return opts.map(([v, l]) =>
@@ -1482,7 +1504,7 @@ function finishOnboarding(){
   if (!S.fresh && !(S.logs || []).length) S.fresh = today(); // a new person is graded from their first day, not before it
   if (w && !S.weights.some(x => x.date === today())) S.weights.push({ date: today(), lbs: w });
   try { if (location.search) history.replaceState(null, "", location.pathname); } catch (e) {}
-  save(); toast("Plan carved 🗿"); render();
+  save(); toast("Plan ready"); render();
 }
 
 /* ---- Today ---- */
@@ -1495,12 +1517,12 @@ function phoneStrip(){
     const wk = ws.filter(w => w.date >= shiftDate(today(), -6)), avg = (wk.length ? wk : ws.slice(-1)).reduce((a, w) => a + w.lbs, 0) / (wk.length || 1);
     wv = (Math.round(avg * 10) / 10) + " lb";
     const t = recent.length >= 6 ? bwTrend() : null;
-    wsub = t ? `${t.perWeek <= 0 ? "▼" : "▲"} ${Math.abs(Math.round(t.perWeek * 10) / 10)} lb a week` : wk.length ? `7-day avg · ${recent.length} of 6 weigh-ins for a trend` : `last weigh-in ${ws[ws.length - 1].date.slice(5).replace("-", "/")}`;
+    wsub = t ? `${t.perWeek <= 0 ? "▼" : "▲"} ${Math.abs(Math.round(t.perWeek * 10) / 10)} lb/wk` : wk.length ? `7-day avg · ${recent.length}/6 for trend` : `last ${ws[ws.length - 1].date.slice(5).replace("-", "/")}`;
   }
   const n = dayNutrition(today()), tp = effTargets().protein, pHit = n.p >= tp;
   const ws0 = weekStartOf(today()), wst = S.fresh && S.fresh > ws0 ? S.fresh : ws0, done = sessionsBetween(wst, today()), goal = (S.profile && S.profile.days) || 4;
-  const tile = (lab, val, sub, cls) => `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:9px 10px;min-width:0"><div class="dim" style="font-size:.66rem;font-weight:700;letter-spacing:.06em">${lab}</div><div class="${cls || ""}" style="font-weight:800;font-size:1.05rem;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${val}</div><div class="dim" style="font-size:.7rem;line-height:1.3;margin-top:2px">${sub}</div></div>`;
-  return `<div class="phonestrip">${tile("WEIGHT", wv, wsub)}${tile("PROTEIN TODAY", `${Math.round(n.p)} / ${tp} g`, pHit ? "hit ✓" : `${Math.round(tp - n.p)} g to go`, pHit ? "green" : "")}${tile("THIS WEEK", `${done} / ${goal}`, done >= goal ? "sessions done ✓" : "sessions", done >= goal ? "green" : "")}</div>`;
+  const tile = (lab, val, sub, cls) => `<div class="ps-tile"><div class="ps-lab">${lab}</div><div class="ps-val ${cls || ""}">${val}</div><div class="ps-sub">${sub}</div></div>`;
+  return `<div class="phonestrip">${tile("Weight", wv, wsub)}${tile("Protein", `${Math.round(n.p)} / ${tp} g`, pHit ? "Target hit" : `${Math.round(tp - n.p)} g left`, pHit ? "green" : "")}${tile("This Week", `${done} / ${goal}`, done >= goal ? "Goal met" : "sessions", done >= goal ? "green" : "")}</div>`;
 }
 function renderToday(){
   if (S.active) return renderWorkout();
@@ -1513,7 +1535,7 @@ function renderToday(){
   V.innerHTML = `
   <h1>Today</h1>
   ${pendingShare ? sharedPlanBannerHTML() : ""}
-  ${offerStrong ? `<div class="card" style="border-color:var(--gold)"><b>New program: Strong &amp; Lean</b><div class="dim small" style="margin:5px 0 10px;line-height:1.55">Strength first, muscle second, built for getting strong without getting bulky. 5 days, about 60 minutes: Upper and Lower heavy days (3–5 reps), then Push, Pull and Legs muscle days. Every muscle twice a week, every set with an effort target. Your history and progress stay; the plan is rebuilt.</div><button class="btn small-btn" onclick="switchToStrong()">Switch my plan</button> <button class="btn ghost small-btn" onclick="S.strongDismissed=true;save();render()">Not now</button></div>` : ""}
+  ${offerStrong ? `<div class="card" style="border-color:var(--gold)"><b>Strong &amp; Lean program</b><div class="dim small" style="margin:5px 0 10px;line-height:1.55">Five 60-minute days: heavy Upper and Lower (3–5 reps), then Push, Pull, and Legs for muscle. Every muscle twice a week with effort targets. Your history stays intact.</div><button class="btn small-btn" onclick="switchToStrong()">Switch my plan</button> <button class="btn ghost small-btn" onclick="S.strongDismissed=true;save();render()">Not now</button></div>` : ""}
   <p class="dim small">${S.profile && S.profile.name ? "Hi " + esc(S.profile.name) + " · " : ""}${new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"})} · ${streakText()}</p>
   ${phoneStrip()}
   ${weighInCard()}
@@ -1521,23 +1543,23 @@ function renderToday(){
   ${coachCard()}
   ${doneToday ? "" : readinessCard()}
   ${anyToday.length ? workoutSummaryCard(anyToday) : ""}
-  ${S.tune && S.tune.msgs && S.tune.msgs.length ? `<div class="card" style="border-color:var(--blue)"><b class="blue">🗿 Plan auto-tuned after your last session</b><div class="dim small" style="margin-top:5px;line-height:1.6">${S.tune.msgs.map(esc).join("<br>")}</div><button class="btn ghost small-btn" style="margin-top:10px" onclick="S.tune=null;save();render()">Got it</button></div>` : ""}
-  ${(() => { const stalledNow = [...new Set(S.plan.days.flatMap(d => d.exercises.map(e => e.ex)))].filter(id => EXBY[id] && EXBY[id].inc > 0 && stalled(id)); return stalledNow.length >= 3 ? `<div class="card" style="border-color:var(--gold)"><b class="gold">Time to back off a week</b><div class="dim small">${stalledNow.length} lifts have stalled for 3 straight sessions (${stalledNow.slice(0, 3).map(id => EXBY[id].n).join(", ")}${stalledNow.length > 3 ? "…" : ""}). Run them 10% lighter this week so your body recovers — then build back up. Each shows its lighter target already.</div></div>` : ""; })()}
+  ${S.tune && S.tune.msgs && S.tune.msgs.length ? `<div class="card" style="border-color:var(--blue)"><b class="blue">Plan updated from your last session</b><div class="dim small" style="margin-top:5px;line-height:1.6">${S.tune.msgs.map(esc).join("<br>")}</div><button class="btn ghost small-btn" style="margin-top:10px" onclick="S.tune=null;save();render()">Got it</button></div>` : ""}
+  ${(() => { const stalledNow = [...new Set(S.plan.days.flatMap(d => d.exercises.map(e => e.ex)))].filter(id => EXBY[id] && EXBY[id].inc > 0 && stalled(id)); return stalledNow.length >= 3 ? `<div class="card" style="border-color:var(--gold)"><b class="gold">Deload week suggested</b><div class="dim small">${stalledNow.length} lifts have stalled for 3 straight sessions (${stalledNow.slice(0, 3).map(id => EXBY[id].n).join(", ")}${stalledNow.length > 3 ? "…" : ""}). Run them 10% lighter this week to recover, then build back up. Lighter targets are already filled in.</div></div>` : ""; })()}
   <div class="card">
     <div class="exhead"><h3>${esc(day.name)}</h3><span class="dim small">${day.exercises.length} exercises</span></div>
     ${(() => { const dm = dayMuscles(day); return dm.primary.length ? `<div class="dim small" style="margin-bottom:8px"><b>Targets:</b> ${dm.primary.join(", ")}${dm.secondary.length ? ` · also ${dm.secondary.join(", ")}` : ""}</div>` : ""; })()}
-    ${(() => { const acc = setsByMuscle7(), hi = [...new Set(day.exercises.map(s => loadFor(s.ex, acc)).filter(x => x && x.high).map(x => `${x.mus.toLowerCase()} (${x.n} sets)`))]; return hi.length ? `<div class="small gold" style="margin-bottom:8px;line-height:1.5"><b>Already well worked in the last 7 days:</b> ${hi.join(", ")}. Exercises marked optional can be skipped today with no penalty.</div>` : ""; })()}
+    ${(() => { const acc = setsByMuscle7(), hi = [...new Set(day.exercises.map(s => loadFor(s.ex, acc)).filter(x => x && x.high).map(x => `${x.mus.toLowerCase()} (${x.n} sets)`))]; return hi.length ? `<div class="small gold" style="margin-bottom:8px;line-height:1.5"><b>High 7-day volume:</b> ${hi.join(", ")}. You can skip exercises marked optional today.</div>` : ""; })()}
     ${day.exercises.map(s => { const ex = EXBY[s.ex] || { n: s.ex }; const ld = loadFor(s.ex); return `<div class="exline"><span>${esc(ex.n)}${ld && ld.high ? ' <span class="gold small" style="font-weight:700">· optional today</span>' : ex.m ? ` <span class="dim small">· ${esc(ex.m)}</span>` : ""}</span><span class="dim">${ex.u === "time" ? s.lo + "–" + s.hi + " min" : s.sets + "×" + s.lo + "–" + s.hi + (s.rpe ? " @" + s.rpe : "")}</span></div>`; }).join("")}
-    ${doneToday ? `<div class="dim small" style="margin-top:10px;line-height:1.5">Already trained today. A second session (say, cardio tonight) still counts as <b>one training day</b>${showCardio ? ", and its cardio counts toward your weekly cardio" : ""}.</div>` : ""}
+    ${doneToday ? `<div class="dim small" style="margin-top:10px;line-height:1.5">Already trained today. A second session still counts as <b>one training day</b>${showCardio ? ", and any cardio still counts toward your weekly goal" : ""}.</div>` : ""}
     <button class="btn full blue-btn" style="margin-top:12px" onclick="startWorkout(${dayIdx})">${doneToday ? "Start a second session" : "Start workout"}</button>
   </div>
   ${showCardio ? (() => { const ws0 = weekStartOf(today()), c = cardioWeek(ws0, shiftDate(ws0, 6)), done = c.iv.length >= COACH.ivWeek;
-    return `<div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer${done ? "" : ";border-color:var(--blue)"}" onclick="ivSoloOpen()"><span style="font-size:1.5rem">⚡</span><div style="flex:1"><b>${done ? "4×4 done this week ✓" : "Do your 4×4 · about 30 min"}</b><div class="dim small">${done ? "Tap to log another one." : "Its own short session, any day, even a rest day. The app talks you through it. This is what raises your VO₂ max."}</div></div><span class="blue" style="font-weight:700">▶</span></div>
-    <div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="quickWalkOpen()"><span style="font-size:1.5rem">🚶</span><div style="flex:1"><b>Log a quick walk</b><div class="dim small">Walked outside or on the treadmill? Log it in 2 taps. Counts toward your weekly cardio, not your training days.</div></div><span class="blue" style="font-weight:700">＋</span></div>`; })()
+    return `<div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer${done ? "" : ";border-color:var(--blue)"}" onclick="ivSoloOpen()"><div style="flex:1"><b>${done ? "4×4 intervals done this week" : "4×4 intervals · ~30 min"}</b><div class="dim small">${done ? "Tap to log another session." : "Guided interval timer for VO₂ max. Run it any day, including rest days."}</div></div><span class="blue" style="font-weight:700">Start →</span></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="quickWalkOpen()"><div style="flex:1"><b>Log a quick walk</b><div class="dim small">Outside or treadmill. Counts toward weekly cardio without using a lifting day.</div></div><span class="blue" style="font-weight:700">Log +</span></div>`; })()
     : `<details class="card"><summary><b>Cardio &amp; quick walk</b> <span class="dim small">· guided 4×4 timer or log a walk</span></summary>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-          <button class="btn ghost small-btn" onclick="ivSoloOpen()">⚡ Guided 4×4 intervals</button>
-          <button class="btn ghost small-btn" onclick="quickWalkOpen()">🚶 Log a quick walk</button>
+          <button class="btn ghost small-btn" onclick="ivSoloOpen()">Guided 4×4 intervals</button>
+          <button class="btn ghost small-btn" onclick="quickWalkOpen()">Log a quick walk</button>
         </div></details>`}
   <h2>Or jump to another day</h2>
   ${plan.days.map((d, i) => i === dayIdx ? "" : `<div class="card daycard" onclick="startWorkout(${i})"><b>${esc(d.name)}</b> <span class="dim small">· ${d.exercises.length} exercises · tap to start</span></div>`).join("")}`;
@@ -1547,8 +1569,8 @@ function weighInCard(){
   if ((S.weights || []).some(w => w.date === today())) return "";
   const ws = (S.weights || []).slice().sort((a, b) => a.date.localeCompare(b.date)), last = ws[ws.length - 1];
   const wk = ws.filter(w => w.date >= shiftDate(today(), -7)).length;
-  return `<div class="card" style="border-color:var(--blue)"><b>⚖️ Weigh in first</b>
-    <div class="dim small" style="margin:4px 0 8px;line-height:1.5">After the bathroom, before food. ${last ? `Last: <b>${last.lbs} lb</b> on ${new Date(last.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. ` : ""}<b>${wk} of the last 7 days</b> logged${wk < 4 ? ": too few for the coach to judge your pace" : ""}.</div>
+  return `<div class="card" style="border-color:var(--blue)"><b>Morning weigh-in</b>
+    <div class="dim small" style="margin:4px 0 8px;line-height:1.5">Before food, after the bathroom. ${last ? `Last: <b>${last.lbs} lb</b> on ${new Date(last.date + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. ` : ""}<b>${wk} of the last 7 days</b> logged${wk < 4 ? " (need 4+ for a reliable trend)" : ""}.</div>
     <div style="display:flex;gap:8px"><input type="number" inputmode="decimal" step="0.1" id="bw-today" placeholder="lbs this morning" onkeydown="if(event.key==='Enter')logBw('bw-today')"><button class="btn blue-btn small-btn" onclick="logBw('bw-today')">Log</button></div></div>`;
 }
 /* Bedtime that gives 7.5 h before your alarm (Settings → wake-up time). */
@@ -1961,12 +1983,12 @@ function renderPlan(){
         ${si > 0 ? `<span class="act dim" title="Move up" onclick="planMove(${di},${si},-1)">↑</span>` : ""}
         ${si < d.exercises.length - 1 ? `<span class="act dim" title="Move down" onclick="planMove(${di},${si},1)">↓</span>` : ""}
         <span class="act blue" onclick="planSwap(${di},${si})">swap</span>
-        <span class="act red" onclick="planRemove(${di},${si})">×</span></span></div>`; }).join("") : '<p class="dim small">No exercises yet — add some below.</p>'}
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost small-btn" onclick="planAdd(${di})">＋ add exercise</button>${d.exercises.length ? `<button class="btn ghost small-btn" onclick="tab='today';syncTabs();startWorkout(${di})">▶ Start this day</button>` : ""}</div>
+        <span class="act red" onclick="planRemove(${di},${si})">×</span></span></div>`; }).join("") : '<p class="dim small">No exercises yet. Add one below.</p>'}
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost small-btn" onclick="planAdd(${di})">+ Add exercise</button>${d.exercises.length ? `<button class="btn ghost small-btn" onclick="tab='today';syncTabs();startWorkout(${di})">Start this day</button>` : ""}</div>
   </div>`).join("")}
-  <button class="btn full ghost" style="margin-bottom:10px" onclick="planAddDay()">＋ Add a day</button>
-  <button class="btn full ghost" style="margin-bottom:10px" onclick="if(confirm('Auto-balance set volume toward 10–20 per muscle? Adjusts set counts on your existing exercises.')){rebalancePlan()}">⚖️ Auto-balance volume</button>
-  <button class="btn full ghost" onclick="if(confirm('Generate a fresh plan? Your history is kept.')){S.plan=generatePlan(S.profile);save();render();toast('New plan carved')}">Regenerate plan</button>
+  <button class="btn full ghost" style="margin-bottom:10px" onclick="planAddDay()">+ Add a day</button>
+  <button class="btn full ghost" style="margin-bottom:10px" onclick="if(confirm('Auto-balance set volume toward 10–20 per muscle? Adjusts set counts on your existing exercises.')){rebalancePlan()}">Auto-balance volume</button>
+  <button class="btn full ghost" onclick="if(confirm('Generate a fresh plan? Your history is kept.')){S.plan=generatePlan(S.profile);save();render();toast('New plan ready')}">Regenerate plan</button>
   <div id="swapmodal"></div>`;
 }
 function planMove(di, si, delta){
@@ -2156,7 +2178,7 @@ function renderProgress(){
     ${logs.length ? hweeks.slice(0, 2).map(hweek).join("") + (hweeks.length > 2 ? `<details class="more" style="margin-top:8px"><summary class="small blue">${hweeks.length - 2} older week${hweeks.length - 2 === 1 ? "" : "s"}</summary>${hweeks.slice(2, 26).map(hweek).join("")}</details>` : "") : '<p class="dim small">No workouts yet.</p>'}</div>`;
   V.innerHTML = `
   <h1>Progress</h1>
-  <div class="jumps">${[["pg-road", "🗺 Roadmap"], ["pg-weight", "⚖️ Weight"], ["pg-photos", "📸 Photos"], ["pg-health", "⌚ Watch"], ...(S.labs ? [["pg-labs", "🩸 Labs"]] : []), ["pg-lifts", "🏋️ Strength"], ["pg-history", "🗓 History"]].map(([id, l]) => `<span class="pill" onclick="const e=document.getElementById('${id}');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">${l}</span>`).join("")}</div>
+  <div class="jumps">${[["pg-road", "Roadmap"], ["pg-weight", "Weight"], ["pg-photos", "Photos"], ["pg-health", "Watch"], ...(S.labs ? [["pg-labs", "Labs"]] : []), ["pg-lifts", "Strength"], ["pg-history", "History"]].map(([id, l]) => `<span class="pill" onclick="const e=document.getElementById('${id}');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})">${l}</span>`).join("")}</div>
   <div class="pcols">
     <div class="pcol">
       <div style="order:1">${roadmapCard()}</div>
@@ -2369,9 +2391,9 @@ function renderSettings(){
     <p class="dim small" style="margin-top:6px">Days without the Watch on show as gaps in the charts; they're never counted against you.</p>
   </div>` : ""}
   <div class="card" id="set-data"><h3>Your data</h3>
-    <p class="small" style="line-height:1.6;margin-top:6px">Everything you log (workouts, food, weight, settings) is saved <b>only in this browser on this device</b>. Nothing is sent to Leo, and there is no account behind it. Two things reach outside, and only when you use them: looking up a food asks public food databases for the item you typed, and the optional sync or coach setup keeps a copy in a GitHub account that you own. The page also loads its fonts from Google Fonts, which sends none of your data.</p>
-    <p class="small" style="line-height:1.6;margin-top:6px">Clearing this browser's data erases it, so save a backup file now and then (Backup, further down). The site's <a href="/privacy/">privacy policy</a> covers the rest of ndhorizon.com.</p>
-    <p class="dim small" style="line-height:1.6;margin-top:8px"><b>Not medical advice.</b> This app gives general fitness and nutrition information. It doesn't know your health history. Check with a doctor before changing your training, diet or supplements, and stop if something hurts.</p>
+    <p class="small" style="line-height:1.6;margin-top:6px">Everything you log (workouts, food, weight, settings) stays <b>only in this browser on this device</b>. There is no account and nothing is sent to Leo. Two optional features reach outside only when you use them: food search queries public food databases, and optional sync or coach setup stores a copy in a GitHub account you own. Fonts load from Google Fonts without sending your data.</p>
+    <p class="small" style="line-height:1.6;margin-top:6px">Clearing browser data wipes this copy, so export a backup occasionally below. See the site <a href="/privacy/">privacy policy</a> for the rest of ndhorizon.com.</p>
+    <p class="dim small" style="line-height:1.6;margin-top:8px"><b>Not medical advice.</b> General fitness and nutrition information only. Check with a doctor before changing your training, diet, or supplements, and stop if something hurts.</p>
   </div>
 
   <div class="card"><h3>Appearance</h3>
@@ -2380,18 +2402,18 @@ function renderSettings(){
     </div></div>
   <div class="card"><h3>Coaching</h3>
     <label style="margin-top:0">Effort tracking (RPE)</label>
-    <div class="qopt"><span class="pill ${rpeOn()?"on":""}" onclick="S.rpe=${!rpeOn()};save();render()">${rpeOn()?"✓ On — logging reps in reserve":"Off"}</span></div>
-    <p class="dim small" style="margin-top:6px">When on, you rate how many reps you had left after each exercise. The app uses it to decide when to push weight harder — sessions that felt easy earn bigger jumps.</p>
+    <div class="qopt"><span class="pill ${rpeOn()?"on":""}" onclick="S.rpe=${!rpeOn()};save();render()">${rpeOn()?"On · logging reps in reserve":"Off"}</span></div>
+    <p class="dim small" style="margin-top:6px">Rate how many reps you had left after each lift. Sessions that feel easy earn bigger weight jumps next time.</p>
     <label>Coach tone</label>
     <div class="qopt">${[["strict","Strict"],["balanced","Balanced"],["chill","Chill"]].map(([k, l]) => `<span class="pill ${coachTone()===k?"on":""}" onclick="S.coachTone='${k}';save();render()">${l}</span>`).join("")}</div>
-    <p class="dim small" style="margin-top:4px">${coachTone()==="strict" ? "Direct accountability — calls out missed days bluntly." : coachTone()==="chill" ? "Encouraging check-ins focused on what's next." : "Firm, practical feedback without guilt trips."}</p>
+    <p class="dim small" style="margin-top:4px">${coachTone()==="strict" ? "Direct accountability. Calls out missed days bluntly." : coachTone()==="chill" ? "Encouraging check-ins focused on what is next." : "Firm, practical feedback without guilt trips."}</p>
     <label>Weekly cardio &amp; VO₂ max goals</label>
-    <div class="qopt"><span class="pill ${cardioGoalOn()?"on":""}" onclick="S.cardioGoal=${!cardioGoalOn()};save();render()">${cardioGoalOn()?"✓ On — 4×4 intervals + outdoor walks":"Off — lifting only"}</span></div>
-    <p class="dim small" style="margin-top:4px">Turn on if you want weekly 4×4 interval &amp; outdoor walk targets pinned to Today and Coach.</p>
+    <div class="qopt"><span class="pill ${cardioGoalOn()?"on":""}" onclick="S.cardioGoal=${!cardioGoalOn()};save();render()">${cardioGoalOn()?"On · 4×4 intervals + walks":"Off · lifting only"}</span></div>
+    <p class="dim small" style="margin-top:4px">Pins weekly 4×4 interval and outdoor walk targets to Today and Coach.</p>
   </div>
   <details class="card"><summary><b>Clean up exercises</b> <span class="dim small">· ${dups.length ? dups.length + " possible duplicate" + (dups.length === 1 ? "" : "s") : "all tidy"}</span></summary>
     <p class="dim small" style="margin-bottom:8px">Merge duplicates so progress isn't split, and tidy your custom exercises.</p>
-    ${dups.length ? `<b class="small">Possible duplicates</b>` + dups.map(g => `<div class="exline"><span class="small">${g.map(id => esc(EXBY[id] ? EXBY[id].n : id)).join(" · ")}</span><span class="blue small" style="cursor:pointer" onclick="mergeGroup('${g.join(",")}')">merge →</span></div>`).join("") : '<p class="dim small">No duplicates detected. 👍</p>'}
+    ${dups.length ? `<b class="small">Possible duplicates</b>` + dups.map(g => `<div class="exline"><span class="small">${g.map(id => esc(EXBY[id] ? EXBY[id].n : id)).join(" · ")}</span><span class="blue small" style="cursor:pointer" onclick="mergeGroup('${g.join(",")}')">merge →</span></div>`).join("") : '<p class="dim small">No duplicates found.</p>'}
     ${customs.length ? `<b class="small" style="display:block;margin-top:12px">Your custom exercises</b>` + customs.map(c => `<div class="exline"><span class="small">${esc(c.n)}${c.u !== "time" ? ` <span class="dim">· ${esc(c.m)}</span>` : ""}</span><span class="small"><span class="blue" style="cursor:pointer" onclick="renameCustom('${c.id}')">rename</span>${c.u !== "time" ? ` · <span class="blue" style="cursor:pointer" onclick="openMuscleSetter('${c.id}')">set muscle</span>` : ""} · <span class="red" style="cursor:pointer" onclick="deleteCustomExercise('${c.id}')">delete</span></span></div>`).join("") : ""}
   </details>
   <div id="swapmodal"></div>
@@ -2402,29 +2424,29 @@ function renderSettings(){
     <input type="time" value="${esc(S.wake || "07:00")}" onchange="S.wake=this.value;save();toast('Bedtime target: '+bedtimeText().bed)" style="margin-bottom:10px">
     <button class="btn ghost full" onclick="redoQuestionnaire()">Redo questionnaire (keeps history)</button></div>
   <details class="card"><summary><b>The science</b> <span class="dim small">· why the plan looks like this</span></summary>
-    <p class="dim small" style="margin-bottom:6px">Every plan MichelAngelo carves follows published resistance-training research:</p>
+    <p class="dim small" style="margin-bottom:6px">Every plan follows published resistance-training research:</p>
     <div class="exline"><span>Weekly sets per muscle</span><span class="dim">10–20 (dose-response, Schoenfeld 2017)</span></div>
     <div class="exline"><span>Muscle frequency</span><span class="dim">≥2×/week (Schoenfeld 2016 meta)</span></div>
     <div class="exline"><span>Rep ranges</span><span class="dim">3–6 strength · 6–12 muscle (near failure)</span></div>
     <div class="exline"><span>Rest between sets</span><span class="dim">2.5m compounds · 1.5m isolations</span></div>
     <div class="exline"><span>Order</span><span class="dim">Compounds first, while fresh</span></div>
     <div class="exline"><span>Progression</span><span class="dim">Add weight when all sets hit the rep-range top</span></div>
-    <p class="dim small" style="margin-top:8px">Glute-focus plans front-load hip thrusts and hinges — the highest glute-activation movements in EMG studies — and train lower body up to 2× more often than upper.</p>
+    <p class="dim small" style="margin-top:8px">Glute-focus plans front-load hip thrusts and hinges, the highest glute-activation movements in EMG studies, and train lower body up to twice as often as upper.</p>
   </details>
   <div class="card" id="set-health"><h3>Apple Health <span class="dim small">· iPhone + Watch</span></h3>
-    <p class="dim small" style="margin-bottom:8px">Apple blocks web apps from reading or writing Health directly. You can still bridge it two ways below.</p>
-    <div class="qopt"><span class="pill ${S.health ? "on" : ""}" onclick="S.health=!S.health;save();render()">${S.health ? "✓ Workout logging on" : "Enable workout logging"}</span></div>
-    <p class="dim small" style="margin-top:6px">When on, a “❤️ Log to Apple Health” button appears on finished workouts. It hands the session to a Shortcut you make once, which writes it to the Fitness app (counts toward your Move ring).</p>
+    <p class="dim small" style="margin-bottom:8px">Apple blocks web apps from reading or writing Health directly, so you can bridge it two ways below.</p>
+    <div class="qopt"><span class="pill ${S.health ? "on" : ""}" onclick="S.health=!S.health;save();render()">${S.health ? "Workout logging on" : "Enable workout logging"}</span></div>
+    <p class="dim small" style="margin-top:6px">When on, finished workouts show a “Log to Apple Health” button that hands the session to an iPhone Shortcut and writes it to Fitness (Move ring included).</p>
     <details style="margin-top:8px"><summary class="small blue" style="cursor:pointer;font-weight:600">Set up the Shortcut (one time, ~2 min)</summary>
       <ol class="dim small" style="margin:8px 0 0 18px;line-height:1.7">
-        <li>Open the <b>Shortcuts</b> app → tap <b>＋</b> (new shortcut).</li>
+        <li>Open the <b>Shortcuts</b> app and tap <b>+</b> to create a new shortcut.</li>
         <li>Rename it exactly: <b>Log Gym Workout</b>.</li>
-        <li>Add action <b>Log Workout</b> (search for it).</li>
+        <li>Add the <b>Log Workout</b> action.</li>
         <li>Set the type to <b>Traditional Strength Training</b>.</li>
-        <li>Tap the duration field → choose <b>Shortcut Input</b> (the minutes this app sends).</li>
-        <li>Save. Now tap ❤️ here after a workout and approve the first run.</li>
+        <li>Tap the duration field and choose <b>Shortcut Input</b>.</li>
+        <li>Save. Tap Log to Apple Health after a workout and approve the first run.</li>
       </ol>
-      <p class="dim small" style="margin-top:6px">Live heart rate & calories still come from starting a workout on the Apple Watch itself — this logs the summary.</p>
+      <p class="dim small" style="margin-top:6px">Live heart rate and calories still come from starting a workout on your Apple Watch. This logs the session summary.</p>
     </details>
     ${healthSetupHTML()}
     <label style="margin-top:14px">Import weigh-ins from Apple Health</label>
@@ -2432,25 +2454,25 @@ function renderSettings(){
     <input type="file" accept=".xml" onchange="importHealthWeights(this)">
   </div>
   ${syncCfg || hasCoach() ? syncCardHTML() + coachFactsHTML() + coachSettingsHTML()
-    : `<details class="card" id="set-adv"><summary><b>Advanced</b> <span class="dim small">· optional: sync between your devices, connect your own AI coach</span></summary>
-        <p class="dim small" style="margin:8px 0 10px;line-height:1.55">You don't need any of this. The app works fully on this device with no account. These two extras use a GitHub account that <b>you</b> own.</p>
+    : `<details class="card" id="set-adv"><summary><b>Advanced</b> <span class="dim small">· optional sync and AI coach</span></summary>
+        <p class="dim small" style="margin:8px 0 10px;line-height:1.55">Optional extras using a GitHub account you own. The app works fully on this device without them.</p>
         ${syncCardHTML()}${coachSettingsHTML()}</details>`}
-  <div class="card"><h3>Backup & move devices</h3>
-    <p class="dim small" style="margin-bottom:10px">${syncCfg ? "Sync keeps your devices up to date, so you only need this for an extra copy." : "Without sync, your data lives only on this device. Turn on sync above, or bring data across by hand here."} Clearing the browser wipes this device's copy.</p>
+  <div class="card"><h3>Backup &amp; move devices</h3>
+    <p class="dim small" style="margin-bottom:10px">${syncCfg ? "Sync keeps your devices up to date, so you only need this for an extra copy." : "Without sync, your data lives only on this device. Turn on sync above, or move data by hand here."} Clearing the browser wipes this device's copy.</p>
     <b class="small">1 · Send from this device</b>
     <div style="display:flex;gap:8px;margin:6px 0 4px;flex-wrap:wrap">
       <button class="btn small-btn blue-btn" onclick="shareBackup()">Send / save file</button>
       <button class="btn ghost small-btn" onclick="copyBackup()">Copy to clipboard</button>
     </div>
-    <p class="dim small" style="margin-bottom:14px">“Send / save” opens share (AirDrop, Messages, Mail) or downloads a file. “Copy” pairs with Apple Universal Clipboard — copy on iPhone, paste on your Mac.</p>
+    <p class="dim small" style="margin-bottom:14px">Send / save opens AirDrop, Messages, Mail, or downloads a file. Copy works with Apple Universal Clipboard (copy on iPhone, paste on Mac).</p>
     <b class="small">2 · Bring it in on the other device</b>
     <label style="margin-top:6px">Restore from a file</label>
     <input type="file" onchange="importData(this)">
-    <p class="dim small" style="margin-top:4px">Pick the <b>.json</b> backup. If it won't select on iPhone, use paste below instead — it's the most reliable.</p>
-    <label style="margin-top:12px">…or paste backup text</label>
-    <textarea id="paste-json" placeholder="Paste the copied backup here" style="width:100%;min-height:70px;background:var(--card);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:10px;font-size:.85rem;font-family:inherit"></textarea>
+    <p class="dim small" style="margin-top:4px">Pick the <b>.json</b> backup. If iOS won't select the file, paste the text below instead.</p>
+    <label style="margin-top:12px">Or paste backup text</label>
+    <textarea id="paste-json" placeholder="Paste the copied backup here" style="width:100%;min-height:70px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px;font-size:.85rem;font-family:inherit"></textarea>
     <button class="btn small-btn" style="margin-top:6px" onclick="pasteBackup()">Restore from pasted text</button>
-    <p class="dim small" style="margin-top:8px">If the device already has data, you'll be asked to <b>merge</b> (combine both) or <b>replace</b>. A fresh device just loads it.</p>
+    <p class="dim small" style="margin-top:8px">If the device already has data, you can choose to <b>merge</b> or <b>replace</b>. A fresh device loads it straight away.</p>
   </div>
   <div class="card"><h3>Danger zone</h3>
     <button class="btn danger full" onclick="if(confirm('Delete ALL workout data on this device? This cannot be undone.'+(syncCfg?'\\n\\nSync will be turned off here. Your cloud copy is kept.':''))){localStorage.removeItem(KEY);localStorage.removeItem('forge-v1');localStorage.removeItem(SYNC_KEY);location.reload()}">Erase everything</button></div>
@@ -3127,31 +3149,31 @@ function renderNutrition(){
     <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>Calories</span><span><b>${Math.round(d.cal)}</b> / ${dc.cal} <span class="dim">· ${calLeft >= 0 ? Math.round(calLeft) + " left" : Math.round(-calLeft) + " over"}</span></span></div>
     <div class="cbar"><div style="width:${pct(d.cal, dc.cal)}%"></div></div>
     ${dc.bonus ? `<div class="dim small" style="margin-top:4px">Target today is ${dc.base.toLocaleString()} ${dc.why}.</div>` : ""}
-    ${(() => { const fv = dayFV(date); return `<div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>🍎 Fruit &amp; veg</span><span><b class="${fv >= COACH.fv - 0.5 ? "green" : ""}">${fv.toFixed(1)}</b> / ${COACH.fv} servings</span></div><div class="cbar"><div style="width:${pct(fv, COACH.fv)}%;background:var(--green)"></div></div>`; })()}
-    <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>🌾 Fiber</span><span><b class="${d.fib >= 30 ? "green" : ""}">${Math.round(d.fib)}</b> / 30 g</span></div><div class="cbar"><div style="width:${pct(d.fib, 30)}%;background:var(--gold)"></div></div>
+    ${(() => { const fv = dayFV(date); return `<div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>Fruit &amp; veg</span><span><b class="${fv >= COACH.fv - 0.5 ? "green" : ""}">${fv.toFixed(1)}</b> / ${COACH.fv} servings</span></div><div class="cbar"><div style="width:${pct(fv, COACH.fv)}%;background:var(--green)"></div></div>`; })()}
+    <div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>Fiber</span><span><b class="${d.fib >= 30 ? "green" : ""}">${Math.round(d.fib)}</b> / 30 g</span></div><div class="cbar"><div style="width:${pct(d.fib, 30)}%;background:var(--gold)"></div></div>
     <div class="dim small" style="margin-top:8px">${Math.round(d.c)}g carbs · ${Math.round(d.f)}g fat${d.sat ? ` (${Math.round(d.sat)}g sat.)` : ""} · ${d.n} item${d.n === 1 ? "" : "s"}</div>
-    ${d.xn ? `<div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>🧂 Sodium</span><span><b class="${d.na > NA_MAX ? "red" : ""}">${Math.round(d.na).toLocaleString()}</b> / ${NA_MAX.toLocaleString()} <span class="dim">· ${d.na > NA_MAX ? Math.round(d.na - NA_MAX).toLocaleString() + " over" : Math.round(NA_MAX - d.na).toLocaleString() + " left"}</span></span></div><div class="cbar"><div style="width:${pct(d.na, NA_MAX)}%;background:${d.na > NA_MAX ? "var(--red)" : d.na > NA_MAX * 0.8 ? "var(--gold)" : "var(--blue)"}"></div></div>
+    ${d.xn ? `<div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:12px"><span>Sodium</span><span><b class="${d.na > NA_MAX ? "red" : ""}">${Math.round(d.na).toLocaleString()}</b> / ${NA_MAX.toLocaleString()} <span class="dim">· ${d.na > NA_MAX ? Math.round(d.na - NA_MAX).toLocaleString() + " over" : Math.round(NA_MAX - d.na).toLocaleString() + " left"}</span></span></div><div class="cbar"><div style="width:${pct(d.na, NA_MAX)}%;background:${d.na > NA_MAX ? "var(--red)" : d.na > NA_MAX * 0.8 ? "var(--gold)" : "var(--blue)"}"></div></div>
     <div class="small" style="margin-top:6px"><span class="${d.sug > 50 ? "gold" : "dim"}">Sugars <b>${Math.round(d.sug)}</b> g</span> <span class="dim">· sodium and sugars from ${d.xn} of ${d.n} item${d.n === 1 ? "" : "s"}</span></div>` : ""}
   </div>
 
   ${menuCard(date)}
   <div class="card"><h3>What did you eat?</h3>
-    <p class="dim small" style="margin:2px 0 8px">Type it like you'd say it: <i>3 eggs, 2 slices toast, black coffee</i> · <i>6oz chicken and a cup of rice</i></p>
+    <p class="dim small" style="margin:2px 0 8px">Type it naturally: <i>3 eggs, 2 slices toast, black coffee</i> · <i>6oz chicken and a cup of rice</i></p>
     <textarea id="qtext" rows="2" placeholder="e.g. protein shake, banana" oninput="quickInput(this.value)">${qs ? esc(qs.text || "") : ""}</textarea>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small-btn" onclick="pickLabelPhoto()">📸 Label photo</button><button class="btn ghost small-btn" onclick="openScanner()">▥ Scan barcode</button><button class="btn ghost small-btn" onclick="openFoodSearch(null)">🔎 Search</button></div>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost small-btn" onclick="pickLabelPhoto()">Label photo</button><button class="btn ghost small-btn" onclick="openScanner()">Scan barcode</button><button class="btn ghost small-btn" onclick="openFoodSearch(null)">Search foods</button></div>
     <input type="file" id="labelpick" accept="image/*" class="hidden" onchange="readLabel(this)">
     <div id="qpreview" style="margin-top:8px"></div>
   </div>
 
-  <div class="card"><div class="exhead" style="margin-bottom:6px"><h3>One-tap log</h3>${yItems ? `<span class="blue small" style="cursor:pointer;font-weight:700" onclick="copyDay()">⟲ Copy ${isToday ? "yesterday" : "previous day"} (${yItems})</span>` : ""}</div>
-    ${meals.length ? `<div class="dim small" style="font-weight:700;margin:6px 0 4px">SAVED MEALS</div>${meals.map(m => `<div class="exline"><span style="cursor:pointer" onclick="logSaved('${m.id}')"><b>${esc(m.n)}</b> <span class="dim small"><b class="pink">${Math.round(m.p)}g</b> · ${Math.round(m.cal)} kcal</span></span><span><span class="tapadd" onclick="logSaved('${m.id}')">＋</span><span class="red" style="cursor:pointer;margin-left:10px" onclick="deleteMeal('${m.id}')">×</span></span></div>`).join("")}` : ""}
-    ${recent.length ? `<div class="dim small" style="font-weight:700;margin:10px 0 6px">RECENT</div><div>${recent.map((x, k) => `<span class="pill fchip" onclick="relogRecent(${k})">＋ ${esc(x.n)} <span class="dim">· ${Math.round(x.p)}g</span></span>`).join("")}</div>` : ""}
-    ${!meals.length && !recent.length ? '<p class="dim small">Foods you log show up here so you can re-log them with one tap. Save your regulars as meals with ☆.</p>' : ""}
+  <div class="card"><div class="exhead" style="margin-bottom:6px"><h3>One-tap log</h3>${yItems ? `<span class="blue small" style="cursor:pointer;font-weight:700" onclick="copyDay()">Copy ${isToday ? "yesterday" : "previous day"} (${yItems})</span>` : ""}</div>
+    ${meals.length ? `<div class="dim small" style="font-weight:700;margin:6px 0 4px">SAVED MEALS</div>${meals.map(m => `<div class="exline"><span style="cursor:pointer" onclick="logSaved('${m.id}')"><b>${esc(m.n)}</b> <span class="dim small"><b class="pink">${Math.round(m.p)}g</b> · ${Math.round(m.cal)} kcal</span></span><span><span class="tapadd" onclick="logSaved('${m.id}')">+</span><span class="red" style="cursor:pointer;margin-left:10px" onclick="deleteMeal('${m.id}')">×</span></span></div>`).join("")}` : ""}
+    ${recent.length ? `<div class="dim small" style="font-weight:700;margin:10px 0 6px">RECENT</div><div>${recent.map((x, k) => `<span class="pill fchip" onclick="relogRecent(${k})">+ ${esc(x.n)} <span class="dim">· ${Math.round(x.p)}g</span></span>`).join("")}</div>` : ""}
+    ${!meals.length && !recent.length ? '<p class="dim small">Foods you log appear here for one-tap reuse. Star your regulars to save them as meals.</p>' : ""}
   </div>
 
   ${suppCard()}
 
-  ${items.length ? `<div class="card"><div class="exhead"><h3>${isToday ? "Logged today" : "Logged"}</h3>${items.length > 1 ? `<span class="blue small" style="cursor:pointer;font-weight:700" onclick="saveDayMeal()">★ Save all as one meal</span>` : ""}</div>${items.slice().reverse().map(o => `<div class="exline"><span>${esc(o.x.n)} <span class="dim small"><b class="pink">${Math.round(o.x.p)}g</b> · ${Math.round(o.x.cal)} kcal</span></span><span><span class="dim" style="cursor:pointer" title="Save as meal" onclick="starFood(${o.i})">${meals.some(m => m.n === o.x.n) ? "★" : "☆"}</span><span class="red" style="cursor:pointer;margin-left:12px" onclick="removeFood(${o.i})">×</span></span></div>`).join("")}</div>` : ""}
+  ${items.length ? `<div class="card"><div class="exhead"><h3>${isToday ? "Logged today" : "Logged"}</h3>${items.length > 1 ? `<span class="blue small" style="cursor:pointer;font-weight:700" onclick="saveDayMeal()">Save all as one meal</span>` : ""}</div>${items.slice().reverse().map(o => `<div class="exline"><span>${esc(o.x.n)} <span class="dim small"><b class="pink">${Math.round(o.x.p)}g</b> · ${Math.round(o.x.cal)} kcal</span></span><span><span class="dim" style="cursor:pointer" title="Save as meal" onclick="starFood(${o.i})">${meals.some(m => m.n === o.x.n) ? "★" : "☆"}</span><span class="red" style="cursor:pointer;margin-left:12px" onclick="removeFood(${o.i})">×</span></span></div>`).join("")}</div>` : ""}
 
   <details class="card"><summary><b>Enter numbers yourself</b> <span class="dim small">· from a label or menu</span></summary>
     <label>Name</label><input id="nf-name" placeholder="e.g. Chicken & rice bowl">
@@ -3166,7 +3188,7 @@ function renderNutrition(){
   <details class="card"><summary><b>Targets</b> <span class="dim small">· ${t.protein}g protein · ${t.cal} kcal</span></summary>
     <div class="row2" style="margin-top:10px"><div><label style="margin-top:0">Protein (g)</label><input id="tg-p" type="number" inputmode="numeric" value="${t.protein}"></div><div><label style="margin-top:0">Calories</label><input id="tg-cal" type="number" inputmode="numeric" value="${t.cal}"></div></div>
     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn small-btn" onclick="saveTargets()">Save targets</button><button class="btn ghost small-btn" onclick="S.targets=null;save();render();toast('Reset to auto')">Reset to auto</button></div>
-    <p class="dim small" style="margin-top:6px">Auto-estimated from your stats & goal. Adjust to what works for you — your weight trend is the real feedback loop.</p>
+    <p class="dim small" style="margin-top:6px">Estimated from your stats and goal. Adjust as needed; your weight trend will tell you if it is right.</p>
   </details>`;
   if (qs) renderPreview();
 }
