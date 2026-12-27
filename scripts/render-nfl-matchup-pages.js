@@ -1932,12 +1932,12 @@ function unitLine(m, off){
   const diff=Math.round((imp-so.pf)*10)/10;
   const band=Math.max(2.5, Math.min(5.0, (so.pf_sd||6)*0.45));
   if(diff <= -band){
-    return `${base} — so Leo expects the ${O} on the lower end of their scoring range, around ${n1(imp)} points (${n1(Math.abs(diff))} below their season pace)`;
+    return `${base}, so Leo expects the ${O} on the lower end of their scoring range, around ${n1(imp)} points (${n1(Math.abs(diff))} below their season pace)`;
   }
   if(diff >= band){
-    return `${base} — so Leo expects the ${O} above their usual scoring pace, around ${n1(imp)} points (+${n1(diff)} over their season average)`;
+    return `${base}, so Leo expects the ${O} above their usual scoring pace, around ${n1(imp)} points (+${n1(diff)} over their season average)`;
   }
-  return `${base} — putting Leo's projection for the ${O} right near their season pace at around ${n1(imp)} points`;
+  return `${base}, putting Leo's projection for the ${O} right near their season pace at around ${n1(imp)} points`;
 }
 function reasonLines(m){
   const g=m.leo.game, K=COPY.driverKind(m), fav=g.pick, other=fav===m.home?m.away:m.home, P=pctSafe(g.prob);
@@ -1966,13 +1966,13 @@ function lineVsLeo(m){
   const take = C&&C.call
     ? ` That puts Leo right on the market's number (${n1(gap)} pts apart), qualifying for an Official Spread Call on ${nickLabel(m,C.label)}.`
     : gap>=4.5
-      ? ` That ${n1(gap)}-point gap is wide enough that Leo passes on the spread — large disagreements often mean sportsbooks are pricing late injury or situational news outside season stats.`
+      ? ` That ${n1(gap)}-point gap is wide enough that Leo passes on the spread. Large disagreements often mean the market is pricing late injury or situational news outside season stats.`
       : gap<=1.5
-        ? ` Leo and sportsbooks see this matchup nearly the same way, leaving little spread value.`
+        ? ` Leo and the market see this matchup nearly the same way, leaving little spread value.`
         : ` That ${n1(gap)}-point difference is not wide enough for an NFL spread call.`;
   if(abs<0.5){
-    return sl===0?"Leo's spread model projects this game even, matching the betting line — leaving no spread edge."
-      :`Leo's spread model projects this game even, while the betting line favors the ${M} by ${x}.${take}`;
+    return sl===0?"Leo's spread model projects this game even, matching the market line and leaving no spread edge."
+      :`Leo's spread model projects this game even, while the market line favors the ${M} by ${x}.${take}`;
   }
   const Lcode=raw>0?m.home:m.away, L=TEAMS.nick(Lcode), lm=n1(abs);
   const split=g.pick&&Lcode!==g.pick;

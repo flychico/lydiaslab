@@ -460,6 +460,15 @@ ${staticNav("nfl")}
     <p class="eyebrow">NFL ${esc(season)} &middot; Week ${esc(week)}</p>
     <h1>Leo&rsquo;s Week ${esc(week)} card</h1>
     <p class="subtitle">${esc(slateLine(games))}</p>
+    ${(() => {
+      try {
+        const er = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/ensemble-record.json"), "utf8"));
+        const su = er && er.single_same_games && er.single_same_games.winner_right != null ? (er.single_same_games.winner_right * 100).toFixed(1) : null;
+        const ens = er && er.ensemble && er.ensemble.winner_right != null ? (er.ensemble.winner_right * 100).toFixed(1) : null;
+        if (su && er.games) return `<p class="wk-rec small"><strong>Straight-up winners:</strong> Leo picks ${su}% of NFL winners straight up (${ens ? `${ens}% ensemble, ` : ""}${er.games} graded games${er.early_read ? ", early read" : ""}). <a href="/nfl/results/">Full graded record &rarr;</a></p>`;
+      } catch (_) {}
+      return "";
+    })()}
     ${early ? `<p class="wk-rec small">Games marked Early read update every morning; the last read before kickoff is the one graded.</p>` : ""}
   </section>
   ${weekNav(week, season, allWeeks)}

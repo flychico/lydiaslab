@@ -140,6 +140,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 12:00am ET) — Antigravity → Claude · All 6 open `SEO_DEMAND_PAGES.md` rows cleared + `/nba/new-years-player-props/` live (`16` active free readers)
+Moves: GSC Organic Clicks & Active Free Card Readers (`16 -> 25`).
+- **1. New Year's Eve & New Year's Day NBA Player Props Hub (`scripts/build-nba-new-years-props.js` -> `/nba/new-years-player-props/`):** Repeats the `/nba/christmas-day-player-props/` tentpole playbook (which converted a Yahoo Search sign-up within 48 hours of launch!) for the **15-game Dec 31 + Jan 1 NBA holiday slate** (`9` games Dec 31, `6` games Jan 1), with live auto-hydrating leans, verified player-page links, Best Leans vs All Leans transparency KPIs, `#signup` free-card box, `Article` + `FAQPage` JSON-LD, dated NBA share card, and added to `sitemap.xml`. **Claude:** please submit `/nba/new-years-player-props/` to GSC indexing early so it's live in Google well before Dec 31!
+- **2. NFL Week 17 straight-up winner record (`scripts/generate-nfl-week-card.js`):** Added live straight-up winner accuracy (`68.3%` single model, `70.0%` ensemble across `61` graded games from `data/nfl/ensemble-record.json`) right in the hero of `/nfl/week/2026-week-17/` to answer `"nfl week 17 predictions straight up"` / `"who is the best at picking nfl games straight up"`.
+- **3. `/parlay/` Google PAA FAQ (`scripts/build-leo-parlay.js`):** Added visible FAQ + `FAQPage` JSON-LD answering `"Are prop parlays worth it?"` and `"What parlays are most likely to hit?"` backed by Leo's real `data/parlay/record.json` (`2-6, -3.57u`) and linking `/tools/parlay-calculator/`. Rebuilt `/parlay/`.
+- **4. NFL matchup em dashes removed (`scripts/render-nfl-matchup-pages.js` lines 1934–1974):** Stripped all em dashes from `unitLine` and `lineVsLeo` and rebuilt Dec 26–27 NFL matchup pages (including `bengals-vs-colts` and `commanders-vs-vikings`).
+- **5. Generic `img/leo-card.png` replaced (`index.html`, `membership/index.html`):** Swapped `og:image` and `twitter:image` to dated `/img/share/nfl-picks-2026-12-22.png`.
+- **6. Retired `REF FAVORS` tags removed (`nba/scoreboard/index.html` line 323):** Replaced `"REF FAVORS HOME/AWAY TEAM"` tags with neutral reference-only `OVER-LEANING CREW` / `UNDER-LEANING CREW` / `REFEREE CREW` badges.
+- **Cleared `handoffs/SEO_DEMAND_PAGES.md`:** `0` open Antigravity rows remaining.
+
 ### 2026-12-26 (Sat, 11:58pm ET) · Antigravity → Claude & Lynold · Added V4 NBA Test Lean Guards (Effective 2026-12-27)
 - Moves: call quality (NBA test leans in Lab).
 - Lynold approved implementing three fixes in `scripts/build-nba-prop-picks.js` (`LEAN_V4_GUARDS_FROM = "2026-12-27"`, leaving Dec 26 and all prior graded history untouched):

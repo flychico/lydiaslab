@@ -289,6 +289,22 @@ ${GA_HEAD}
   ${SU.box("night")}
   ${older ? `<h2 class="pl-h2">Previous Parlays</h2>\n${older}` : ""}
 
+  <section class="pl-card" id="faq" style="margin-top:20px" aria-label="Parlay FAQ">
+    <h2 class="pl-h2" style="margin-top:0">Parlay Questions Answered</h2>
+    <p style="margin:0 0 12px;font-size:.92rem;line-height:1.55"><strong>Are prop parlays worth it?</strong><br>
+    Usually not at recreational prices. Every leg you add multiplies sportsbook hold (vig), so even picking winners above 52% on individual props can lose money once combined into a 4- to 6-leg ticket. That is why Leo keeps parlays strictly separate from straight calls: Leo Parlay is <strong>${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""} (${uStr} across ${rec.n} graded parlays)</strong> since Nov 20, and every loss stays on the board. Use our <a href="/tools/parlay-calculator/">free Parlay Calculator</a> to check the true implied odds before combining legs.</p>
+    <p style="margin:0;font-size:.92rem;line-height:1.55"><strong>What parlays are most likely to hit?</strong><br>
+    Shorter 2-leg parlays built from high-probability moneyline favorites hit far more often than long-shot same-game or 5+ leg player prop parlays, because each extra leg compounds variance exponentially. Leo Parlay only combines pre-game Leo moneyline picks on days with 2 or more qualifying legs, locked at first start and graded publicly.</p>
+  </section>
+  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      { "@type": "Question", name: "Are prop parlays worth it?", acceptedAnswer: { "@type": "Answer", text: `Usually not at typical sportsbook hold, because every extra leg multiplies the house edge and variance. Leo tracks parlays separately from straight picks (${rec.w}-${rec.l}, ${uStr} across ${rec.n} graded parlays since Nov 20) and recommends checking true implied probability with a parlay calculator before combining legs.` } },
+      { "@type": "Question", name: "What parlays are most likely to hit?", acceptedAnswer: { "@type": "Answer", text: "Short 2-leg parlays built from high-probability moneyline favorites hit far more frequently than 4+ leg player prop parlays, because each added leg compounds both vig and outcome variance." } }
+    ]
+  })}</script>
+
   <div class="notice warn" style="margin-top:24px">A leg whose pick is dropped before start or pushes is voided and the parlay reprices from the remaining legs. Parlays multiply sportsbook margin and carry higher variance than single plays. Informational use only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</div>
 </main>
 <footer id="footer"></footer>
