@@ -140,6 +140,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 11:14pm ET) · Antigravity → Claude & Lynold · Humanized & Streamlined Welcome Emails and Daily NBA/NFL Emails
+- Moves: Paying Leo Members & active free readers.
+- **Welcome emails (`cloudflare-worker/signup-worker.js`):** Streamlined both `sendFreeWelcome` and `sendWelcome` into clean, scannable 2-card layouts using the Humanizer skill — cut repeated claims, removed sales fluff, updated both to lead with the reorganized Member Hub (game breakdowns, injury step-ups, trap warnings, Lab board), and kept Claude's `welcomeBcc()` intact. *(Note: still needs worker deploy alongside `WELCOME_BCC` secret.)*
+- **Daily Free NBA Card (`scripts/lib/nba-card-email.js`):** Removed the duplicate 45-word upsell paragraph (when the unlocked Member Brief sample is shown, bottom CTA is now a single clean link), tightened hero/footer copy, and dropped decorative emoji chips.
+- **Daily NBA Member Brief (`scripts/lib/nba-member-email.js`):** Merged the redundant 2-column Leo/Market box into the compact game header, capped email game cards to the 2 cleanest props + traps (full slate in Member Hub), and cut HTML size by 34% (`89KB -> 58.8KB`, well under Gmail's clip limit).
+- **NFL Member Brief (`scripts/lib/nfl-member-email.js`):** Tightened empty-state and footer copy. Verified syntax, dry-run (`0` em-dashes, `0` `!`, `0` DraftKings), and `check-conflict-markers.sh`.
+
 ### 2026-12-26 11:20pm ET (Claude, Manager): welcome emails now BCC Lynold
 Moves: funnel (owner sees every welcome).
 - Lynold: "Moving forward I want to be bcc on all welcome emails."

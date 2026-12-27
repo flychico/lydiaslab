@@ -384,14 +384,14 @@ function brief(games, opts = {}) {
       subtitle: `${esc(callBreakdown)} &middot; First kickoff ${esc(clock(games[0].kickoff))}` }),
     yest.html,
     E.panel("Official calls",
-      (topCallRows.length ? E.tbl(topCallRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;${F};font-size:13px;color:${T.dim}">No official calls cleared Leo&rsquo;s gates on this slate.</p>`) +
+      (topCallRows.length ? E.tbl(topCallRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;${F};font-size:13px;color:${T.dim}">No official calls on this slate.</p>`) +
       notesHtml + boardsHtml),
     trendBlock.html,
     featured.length ? `<div style="${F};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; head referee" : "Games with official calls"}</div>` + featured.map(x => x.html).join("") : "",
     RT.html,
     R.text ? `<div style="${F};font-size:12px;color:${T.dim};padding:4px 4px 12px;line-height:1.5">${esc(R.text)} <a href="${E.SITE}/nfl/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>` : "",
-    E.footer({ links: [[`${E.SITE}/member-hub/`, "Live Lab Board"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
-      note: "A call is Leo&rsquo;s graded read, not a wager. Every win and miss stays on the public record." })
+    E.footer({ links: [[`${E.SITE}/member-hub/`, "Member Hub"], [`${E.SITE}/nfl/results/`, "Graded record"], [`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
+      note: "Every call freezes before kickoff and stays on the public record." })
   ].filter(Boolean).join("\n");
 
   const html = E.shell({ title: subject, preheader: `${totalCalls} official call${totalCalls === 1 ? "" : "s"} (${callBreakdown}) plus head referee splits.`, body });

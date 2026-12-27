@@ -301,90 +301,75 @@ function compactGameBlock(g, extras) {
     inj.home && inj.home.summary ? `<div style="font-family:${SANS};font-size:12px;line-height:1.5;color:${T.text};margin:0">${esc(inj.home.summary)}</div>` : ""
   ].filter(Boolean).join("");
 
-  const topPropsHtml = topProps.length ? `<div style="margin-top:10px;text-align:left">
-    <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${T.dim};margin:0 0 6px">Top Player Props to Watch</div>
-    ${topProps.map(p => {
+  const emailProps = topProps.slice(0, 2);
+  const topPropsHtml = emailProps.length ? `<div style="margin-top:8px;text-align:left">
+    <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:${T.dim};margin:0 0 5px">Props to watch</div>
+    ${emailProps.map(p => {
       const sideLbl = String(p.side || "").toLowerCase() === "under" ? "Under" : "Over";
       const statBits = [
         `Leo ${Number(p.proj).toFixed(1)}`,
         p.l5_avg != null ? `L5 ${Number(p.l5_avg).toFixed(1)}` : "",
-        p.l10_avg != null ? `L10 ${Number(p.l10_avg).toFixed(1)}` : "",
         p.l10_hit_pct != null ? `${p.l10_hit_pct}% L10` : "",
         (p.open_line != null && p.line_move != null && p.line_move !== 0) ? `Open ${p.open_line} to ${p.line}` : ""
       ].filter(Boolean).join(" · ");
-      return `<div style="background:#FAF8F4;border:1px solid #E5DDD0;border-left:3px solid #147A52;border-radius:8px;padding:9px 11px;margin:0 0 7px">
+      return `<div style="background:#FAF8F4;border:1px solid #E5DDD0;border-left:3px solid #147A52;border-radius:8px;padding:8px 10px;margin:0 0 6px">
         <div style="font-family:${SANS};font-size:13px;font-weight:800;color:${T.navy}">${esc(p.player)} <span style="font-weight:600;color:${T.dim};font-size:12px">(${esc(p.team_nick || N(p.team))})</span> &middot; ${esc(sideLbl)} ${esc(p.line)} ${esc(p.market_label)} <span style="color:${T.dim};font-weight:700">(${esc(money(p.price))})</span></div>
-        <div style="font-family:${SANS};font-size:11px;font-weight:700;color:#14532D;margin-top:2px">${esc(p.tag || "Top prop")} &middot; ${esc(statBits)}</div>
-        <div style="font-family:${SANS};font-size:12px;line-height:1.48;color:${T.text};margin-top:4px">${esc(p.reason || "")}</div>
+        <div style="font-family:${SANS};font-size:11px;font-weight:700;color:#14532D;margin-top:2px">${esc(statBits)}</div>
+        <div style="font-family:${SANS};font-size:12px;line-height:1.45;color:${T.text};margin-top:3px">${esc(p.reason || "")}</div>
       </div>`;
     }).join("")}
   </div>` : "";
 
-  const trapsHtml = traps.length ? `<div style="margin-top:10px;text-align:left">
-    <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9B1C1C;margin:0 0 6px">Traps to Avoid (Do Not Chase)</div>
+  const trapsHtml = traps.length ? `<div style="margin-top:8px;text-align:left">
+    <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9B1C1C;margin:0 0 5px">Traps to skip</div>
     ${traps.map(t => {
       const sideLbl = String(t.side || "").toLowerCase() === "under" ? "Under" : "Over";
-      return `<div style="background:#FFF9F2;border:1px solid #F1D5B5;border-left:3px solid #C0392B;border-radius:8px;padding:8px 11px;margin:0 0 6px">
+      return `<div style="background:#FFF9F2;border:1px solid #F1D5B5;border-left:3px solid #C0392B;border-radius:8px;padding:7px 10px;margin:0 0 5px">
         <div style="font-family:${SANS};font-size:12px;font-weight:800;color:${T.navy}">${esc(t.player)} (${esc(t.team_nick || N(t.team))}): ${esc(sideLbl)} ${esc(t.line)} ${esc(t.market_label)} <span style="color:#9B1C1C;font-weight:700">&middot; ${esc(t.trap_type)}</span></div>
-        <div style="font-family:${SANS};font-size:12px;line-height:1.46;color:#4A2B20;margin-top:3px">${esc(t.reason || "")}</div>
+        <div style="font-family:${SANS};font-size:12px;line-height:1.44;color:#4A2B20;margin-top:2px">${esc(t.reason || "")}</div>
       </div>`;
     }).join("")}
   </div>` : "";
 
-  const metaBlock = (k, v) => v ? `<div style="font-family:${SANS};font-size:12px;line-height:1.5;color:${T.text};margin:4px 0;text-align:left"><span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:${T.dim}">${k}:</span> ${esc(v)}</div>` : "";
-  const html = `<div style="border:1px solid ${T.border};border-radius:12px;overflow:hidden;margin:0 0 14px;background:#FFFFFF">
-    <div style="background:#1A2535;border-top:3px solid #C9A84C;padding:10px 14px;text-align:center">
-      <div style="font-family:${SANS};font-size:15px;font-weight:800;color:#FFFFFF"><a href="${href}" style="color:#FFFFFF;text-decoration:none">${esc(N(g.away))} at ${esc(N(g.home))}</a></div>
-      <div style="font-family:${SANS};font-size:11px;font-weight:700;color:#E4C878;margin-top:2px">${esc(tip(g.tip_utc))}${sc.summary_line ? ` &middot; ${esc(sc.summary_line)}` : ""}</div>
+  const metaBlock = (k, v) => v ? `<div style="font-family:${SANS};font-size:12px;line-height:1.45;color:${T.dim};margin:3px 0;text-align:left"><b style="color:${T.text}">${k}:</b> ${esc(v)}</div>` : "";
+  const html = `<div style="border:1px solid ${T.border};border-radius:12px;overflow:hidden;margin:0 0 12px;background:#FFFFFF">
+    <div style="background:#1A2535;border-top:3px solid #C9A84C;padding:9px 14px;text-align:left">
+      <div style="font-family:${SANS};font-size:15px;font-weight:800;color:#FFFFFF"><a href="${href}" style="color:#FFFFFF;text-decoration:none">${esc(N(g.away))} at ${esc(N(g.home))}</a> <span style="font-size:11px;font-weight:700;color:#E4C878">&middot; ${esc(tip(g.tip_utc))}</span></div>
+      <div style="font-family:${SANS};font-size:11px;font-weight:600;color:#E2E8F0;margin-top:2px">Leo ${esc(leoFavTxt)} &middot; ${esc(sc.summary_line || spreadTxt)}</div>
     </div>
-    <div style="padding:10px 14px 14px">
-      <div style="background:#FBF7EE;border:1px solid #EAE0CA;border-radius:8px;padding:8px 10px;margin:0 0 8px">
-        ${tbl(`<tr>
-          <td width="50%" align="center" style="padding:0 6px;border-right:1px solid #EAE0CA;text-align:center">
-            <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim}">Leo Read</div>
-            <div style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.navy};margin-top:2px">${esc(leoFavTxt)}</div>
-            <div style="font-family:${SANS};font-size:11px;color:${T.dim}">${esc(leoSpTxt)}</div>
-          </td>
-          <td width="50%" align="center" style="padding:0 6px;text-align:center">
-            <div style="font-family:${SANS};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${T.dim}">Market Line</div>
-            <div style="font-family:${SANS};font-size:14px;font-weight:800;color:${T.text};margin-top:2px">${esc(mktSpTxt)}</div>
-            <div style="font-family:${SANS};font-size:11px;color:${T.dim}">${esc(mktMlTxt || "Line at read")}</div>
-          </td>
-        </tr>`)}
-      </div>
-      ${injLines ? `<div style="background:#FBF7EE;border:1px solid #EAE0CA;border-radius:8px;padding:9px 11px;margin:0 0 8px;text-align:left">${injLines}</div>` : ""}
+    <div style="padding:10px 14px 12px">
+      ${injLines ? `<div style="background:#FBF7EE;border:1px solid #EAE0CA;border-radius:8px;padding:8px 10px;margin:0 0 8px;text-align:left">${injLines}</div>` : ""}
       ${callRows ? tbl(callRows.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : ""}
       ${topPropsHtml}
       ${trapsHtml}
-      ${corrWarn ? `<div style="margin-top:8px;padding:7px 10px;border-radius:6px;background:#FEF9E7;border:1px solid #E7D8AC;font-family:${SANS};font-size:12px;color:#7A5D14;line-height:1.4;text-align:left"><b>Sizing note:</b> ${esc(corrWarn)}</div>` : ""}
-      ${(drivers || refLine) ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid ${T.border}">${metaBlock("Why", drivers)}${metaBlock("Ref crew", refLine)}</div>` : ""}
-      <div style="margin-top:10px;text-align:center"><a href="${href}" style="display:inline-block;font-family:${SANS};font-size:12px;font-weight:800;color:#1A2535;background:#F3EBDD;border:1px solid #DFD3BC;padding:6px 14px;border-radius:8px;text-decoration:none">Full matchup breakdown &rarr;</a></div>
+      ${corrWarn ? `<div style="margin-top:7px;padding:6px 10px;border-radius:6px;background:#FEF9E7;border:1px solid #E7D8AC;font-family:${SANS};font-size:12px;color:#7A5D14;line-height:1.4;text-align:left"><b>Sizing note:</b> ${esc(corrWarn)}</div>` : ""}
+      ${refLine ? `<div style="margin-top:8px;padding-top:7px;border-top:1px solid ${T.border}">${metaBlock("Ref", refLine)}</div>` : ""}
+      <div style="margin-top:8px;text-align:right"><a href="${href}" style="font-family:${SANS};font-size:12px;font-weight:700;color:#1A2535;text-decoration:none">Full matchup page &rarr;</a></div>
     </div>
   </div>`;
 
   const text = [
     `${N(g.away)} at ${N(g.home)} (${tip(g.tip_utc)})`,
-    `  ${sc.summary_line || spreadTxt}`,
+    `  Leo ${leoFavTxt} · ${sc.summary_line || spreadTxt}`,
     ...(sc.blowout_note ? [`  ${sc.blowout_note}`] : []),
     ...(inj.away && inj.away.summary ? [`  ${inj.away.summary}`] : []),
     ...(inj.home && inj.home.summary ? [`  ${inj.home.summary}`] : []),
     ...callBits.map(b => `  ${b}`),
-    ...(topProps.length ? [
-      "  Top Props to Watch:",
-      ...topProps.map(p => {
+    ...(emailProps.length ? [
+      "  Props to watch:",
+      ...emailProps.map(p => {
         const sideLbl = String(p.side || "").toLowerCase() === "under" ? "Under" : "Over";
         return `    - ${p.player} (${p.team_nick || N(p.team)}): ${sideLbl} ${p.line} ${p.market_label} (${money(p.price)}) [Leo ${Number(p.proj).toFixed(1)}] | ${p.reason}`;
       })
     ] : []),
     ...(traps.length ? [
-      "  Traps to Avoid:",
+      "  Traps to skip:",
       ...traps.map(t => {
         const sideLbl = String(t.side || "").toLowerCase() === "under" ? "Under" : "Over";
         return `    - ${t.player} (${t.team_nick || N(t.team)}): ${sideLbl} ${t.line} ${t.market_label} (${t.trap_type}) | ${t.reason}`;
       })
     ] : []),
     ...(corrWarn ? [`  Sizing note: ${corrWarn}`] : []),
-    ...(drivers ? [`  Why: ${drivers}.`] : []),
     ...(refLine ? [`  Ref: ${refLine}`] : []),
     `  ${href}`
   ].join("\n");

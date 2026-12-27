@@ -95,13 +95,13 @@ function watchNote(games) {
 // Free card call to action (Lynold, 2026-11-22, from the outside review): one clear ask, the $10 week.
 // Free card vs member split (Lynold, 2026-11-23): the free card is win chances, the calls, one watch note and this
 // two-line ask; the reasoning per game and the next-morning miss reviews are for members.
-const MEMBER_LINE = "Members get the live Lab board (every lane tracked to 200 graded results, units, and line movement), nightly ranked projection sheets, and proven calls the day a lane passes.";
-const MEMBER_CTA = "Start a 7 day free trial (then $10 a week)";
+const MEMBER_LINE = "Members get game-by-game prop breakdowns, injury step-ups, trap warnings, and the live Lab board.";
+const MEMBER_CTA = "Start 7-day free trial ($10/wk after)";
 function memberTodayLine(games, picks, memberMeta = {}) {
   const gCount = games.length;
   const refCount = memberMeta.refCount || 0;
-  const refPart = refCount ? ` and ${refCount} referee crew splits` : "";
-  return `Members get the live Lab board (every NBA and NFL lane tracked to 200 graded results, units, and line movement; MLB returns Opening Day 2027), nightly ranked projection sheets${refPart} across ${gCount === 1 ? "tonight's game" : `all ${gCount} games`}, and proven calls the day a lane passes.`;
+  const refPart = refCount ? ` and ${refCount} ref crew splits` : "";
+  return `Members get game-by-game prop breakdowns, trap warnings${refPart} across ${gCount === 1 ? "tonight's game" : `all ${gCount} games`}, and the live Lab board.`;
 }
 
 function build(doc, { why, record, memberLine = false, winLine = "", memberMeta = null } = {}) {
@@ -119,7 +119,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const meta = memberMeta || { propCount: 0, refCount: 0, sample: null };
   const subject = picks.length
     ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} moneyline call${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})`
-    : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, projections & injury status`;
+    : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, spreads & injuries`;
   const WATCH = memberLine ? watchNote(games) : "";
   const callLine = (who, bet, leo) => `<tr><td style="padding:10px 14px;border-top:1px solid #E6D9B4">
       <div style="font-family:${SANS};font-size:16px;font-weight:800;color:${T.text}">${who}</div>
@@ -130,24 +130,25 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       `${esc(g.away_name || g.away)} at ${esc(g.home_name || g.home)} &middot; ${esc(tip(g.tip_utc))}`,
       `Leo gives them ${Math.round(g.leo.pick ? g.leo.pick.p * 100 : Math.max(g.leo.p_home, g.leo.p_away) * 100)}% to win`))
   ];
-  const officialPanel = officialRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF3DC;border:2px solid ${T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14">&#9733; Tonight&rsquo;s moneyline calls (${officialRows.length})</td></tr>${officialRows.join("")}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Frozen before tip at the price shown and graded in public the next morning, wins and losses. <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Open free NBA player projections &rarr;</a></td></tr></table>`
+  const officialPanel = officialRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF3DC;border:2px solid ${T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14">Tonight&rsquo;s moneyline calls (${officialRows.length})</td></tr>${officialRows.join("")}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Frozen before tip and graded tomorrow morning. <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Free NBA player props &rarr;</a></td></tr></table>`
     : "";
   const tilesArr = [
     { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
-    { label: "Free tools", value: "Live", sub: "projections &amp; injury status" }
+    { label: "Free tools", value: "Live", sub: "projections &amp; injuries" }
   ];
   if (picks.length || (record && record.n && +record.units >= 0)) {
     tilesArr.push({
-      label: "Leo ML Picks so far",
+      label: "Leo ML Picks",
       value: record && record.n ? `${record.won}-${record.lost}` : "0-0",
-      sub: record && record.n ? `${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)} units (${record.n < 50 ? `${record.n} of 50 graded` : `${record.n} graded`})` : "first picks graded tomorrow"
+      sub: record && record.n ? `${record.units > 0 ? "+" : ""}${(+record.units).toFixed(2)}u (${record.n < 50 ? `${record.n} of 50` : `${record.n} graded`})` : "graded tomorrow"
     });
   } else if (meta.refCount) {
-    tilesArr.push({ label: "Referee crews", value: meta.refCount, sub: "ATS and O/U splits in brief" });
+    tilesArr.push({ label: "Ref crews", value: meta.refCount, sub: "splits in Member Brief" });
   } else {
-    tilesArr.push({ label: "Lab proof bar", value: "200", sub: "graded + units + line move" });
+    tilesArr.push({ label: "Lab bar", value: "200", sub: "graded results per lane" });
   }
-  const samplePanel = (memberLine && meta.sample)
+  const hasSample = Boolean(memberLine && meta.sample);
+  const samplePanel = hasSample
     ? E.panel("Inside tonight&rsquo;s Member Brief (1 unlocked game)",
         meta.sample.html +
         `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta))}<br>` +
@@ -157,41 +158,45 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     GC.fromNbaGame({ ...g, url: g.url || URLS.gamePath({ ...g, date: g.date || date }) }, doc)
   ), "edge").map(c => GC.renderEmailCard(c, { site: SITE })).join("");
   const yest = E.yesterdayBanner("nba", date);
+  const bottomCta = memberLine
+    ? (hasSample
+        ? tbl(`<tr><td align="center" style="padding:12px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b> &middot; ` : ""}<a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`)
+        : tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`))
+    : "";
   const body = [
     E.header("NBA"),
     E.hero({
       eyebrow: `Leo NBA &middot; ${esc(nice)}`,
       title: `Tonight&rsquo;s free card: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: "Free pre-tip win chances, spreads, and player projections beside the line. Every betting lane is tested to 200 graded results inside the Lab before it becomes a paid call.",
-      chips: ["&#127936; Full slate", "&#129657; Injury report built in", "&#128202; Free tools forever"]
+      subtitle: "Pre-tip win chances, spreads, and player projections beside the line."
     }),
     yest.html,
     E.tiles(tilesArr),
     officialPanel,
     samplePanel,
-    (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:15px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
+    (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
     renderedCards,
-    memberLine ? tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:15px;line-height:1.55;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Read a sample Member Brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:16px;margin:0 0 16px`) : "",
+    bottomCta,
     E.footer({
-      links: [[`${SITE}/nba/scoreboard/`, "Live scores &amp; projections"], [`${SITE}/nba/tools/player-props/`, "Free player props"], [`${SITE}/nba/results/`, "Leo&rsquo;s graded record"]],
-      note: "Projections stay free forever. Every number is frozen before tip and graded on the site, wins and losses alike."
+      links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/tools/player-props/`, "Free player props"], [`${SITE}/nba/results/`, "Graded record"]],
+      note: "Projections stay free. Every number freezes before tip and stays on the public record."
     })
   ].join("\n");
   const preheader = picks.length
     ? `Leo NBA card: ${picks.length} moneyline call${picks.length === 1 ? "" : "s"} (${pickList.join(", ")}) plus full slate projections.`
-    : "Free NBA win chances, spreads, and player projections beside the line, plus what is live in the Lab.";
+    : `Free NBA win chances, spreads, and injury reads for all ${games.length} games tonight.`;
   const html = E.shell({ title: subject, preheader, body });
   const text = [`Leo NBA free card, ${nice}`, "",
     picks.length
       ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price.`
-      : `Full slate projections and injury updates for all ${games.length} games tonight. Free player prop projections: ${SITE}/nba/tools/player-props/`,
-    ...(memberLine && meta.sample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : []),
+      : `Pre-tip projections and injury reads for all ${games.length} games tonight. Free player props: ${SITE}/nba/tools/player-props/`,
+    ...(hasSample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : []),
     ...(WATCH ? ["", WATCH] : []),
     "",
     ...games.map(g => { const L = g.leo;
       return `${tip(g.tip_utc)}  ${g.away} at ${g.home}  ${PKS.pickText(g) && PKS.pickText(g).ok ? PKS.pickText(g).badge.toUpperCase() : "Projection"}\n  Leo win chance: ${g.away} ${Math.round(L.p_away * 100)}%, ${g.home} ${Math.round(L.p_home * 100)}%\n  ${pageUrl(g, date)}\n`; }),
-    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks, meta), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Read a sample Member Brief: ${SITE}/membership/#samples`] : []),
-    "", `Every card: ${SITE}/nba/scoreboard/`, `Free player props: ${SITE}/nba/tools/player-props/`, `Full graded record: ${SITE}/nba/results/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
+    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks, meta), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Sample brief: ${SITE}/membership/#samples`] : []),
+    "", `Live scores: ${SITE}/nba/scoreboard/`, `Free player props: ${SITE}/nba/tools/player-props/`, `Graded record: ${SITE}/nba/results/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []), 'Reply "unsubscribe" to stop these.'].join("\n").replace(/&mdash;/g, "-").replace(/&rsquo;/g, "'");
   return { subject, html, text, leans: leanList };
 }
