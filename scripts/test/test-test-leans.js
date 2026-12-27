@@ -35,6 +35,16 @@ const snap = () => ["data/nba/prop-picks", "data/nfl/rec-picks", "data/nfl/lean-
   assert.strictEqual(REC.selectDay([wr]).length, 0);
   assert.strictEqual(REC.selectDay([wr], null, { test: true }).length, 1);
 
+  // 4b. Minutes check: a returning player whose projection needs more minutes than he has been getting is skipped.
+  const RM = require("../build-nba-prop-picks").returnMinutesFlag, D = "2026-12-26";
+  const boozer = [["2026-11-17", "X", 28], ["2026-11-19", "X", 27], ["2026-12-20", "X", 0], ["2026-12-21", "X", 20], ["2026-12-23", "X", 21]];
+  assert(RM(boozer, 26.3, D), "Boozer, Dec 26");
+  assert.strictEqual(RM(boozer, 23, D), null);                       // minutes in line with his return
+  assert(RM(boozer.slice(0, 3), 26.3, D), "first game back");
+  assert.strictEqual(RM([["2026-12-19", "X", 30], ["2026-12-21", "X", 20], ["2026-12-23", "X", 20]], 30, D), null); // never out
+  assert.strictEqual(RM([["2026-11-19", "X", 27], ...[11, 13, 15, 17, 19, 21].map(x => ["2026-12-" + x, "X", 20])], 27, D), null); // sixth game back
+  assert.strictEqual(RM([], 26, D), null);
+
   // 5. Line movement is counted from the lean's side.
   assert.strictEqual(T.clvOf({ side: "over", line: 6.5 }, 7.5), 1);
   assert.strictEqual(T.clvOf({ side: "under", line: 6.5 }, 7.5), -1);

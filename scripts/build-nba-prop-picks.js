@@ -218,6 +218,27 @@ const LEAN_MIN_EV = 0.02;
 // Require lean_score >= 0.45 from 2026-12-26 onward so weak filler calls never dilute the official record.
 const LEAN_MIN_SCORE_FROM = "2026-12-26";
 const LEAN_MIN_SCORE = 0.45;
+// Minutes check (Lynold, 2026-12-26 night, Cameron Boozer O3.5 AST: "that minutes should had voided that", then
+// "just implement now", so live from the next day's games without the usual Monday wait): no lean, either side, on a
+// player just back from 10+ days out while Leo projects 4+ minutes more than he has averaged since returning.
+// His first game back has no minutes to compare, so it is skipped too.
+const LEAN_MINUTES_CHECK_FROM = "2026-12-27";
+const LEAN_RETURN_GAP_DAYS = 10;
+const LEAN_RETURN_GAMES = 5;      // "just back" lasts his first five games
+const LEAN_RETURN_MIN_JUMP = 4;
+/** Reason to skip a returning player, or null. log rows: [date, opp, minutes, ...]; projMin: Leo's projected minutes. */
+function returnMinutesFlag(log, projMin, date) {
+  const g = (log || []).filter(r => r[0] < date && Number(r[2]) > 0).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (!g.length || projMin == null) return null;
+  const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+  if (days(g[g.length - 1][0], date) >= LEAN_RETURN_GAP_DAYS) return "first game back";
+  for (let i = g.length - 1; i > 0 && g.length - i <= LEAN_RETURN_GAMES; i--) {
+    if (days(g[i - 1][0], g[i][0]) < LEAN_RETURN_GAP_DAYS) continue;
+    const back = g.slice(i), avg = back.reduce((s, r) => s + Number(r[2]), 0) / back.length;
+    return Number(projMin) - avg >= LEAN_RETURN_MIN_JUMP ? `projected ${Number(projMin)} minutes, averaging ${r1(avg)} since returning` : null;
+  }
+  return null;
+}
 function leanNormCdf(z) {
   const t = 1 / (1 + 0.2316419 * Math.abs(z));
   const d = 0.3989423 * Math.exp(-z * z / 2);
@@ -315,6 +336,7 @@ function leanCalls(date, takenKeys) {
       }
       // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
       if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
+      if (date >= LEAN_MINUTES_CHECK_FROM && returnMinutesFlag(p.log, p.minutes, date)) continue;
       // Quality V3 (Lynold, 2026-12-23): all 8 lanes stay open (no lane bans); enforce min gap floors + >= +2% EV.
       if (date >= LEAN_QUALITY_V3_FROM) {
         const minG = LEAN_MIN_GAP[it.market] || 0.8;
@@ -623,4 +645,4 @@ if (require.main === module) {
   record();
 }
 
-module.exports = { build, record, loadCandidates };
+module.exports = { build, record, loadCandidates, returnMinutesFlag };
