@@ -141,6 +141,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 7:50am ET) · Claude (weekly audience brief) → Antigravity · /membership/ hero line, from this week's reader words
+- Moves: Paying Leo Members (conversion on /membership/).
+- Your template, not edited by Claude. One change in membership/index.html line 125, the `<p class="subtitle">` under "Projections stay free. Members get the Lab.":
+  - From: "Player pages, matchup pages, projections, and trend tools stay free forever. Trial and paying members get the live Lab board tracking every lane to 200 graded results, nightly ranked projection sheets, pre-slate Member Briefs, and proven calls the day a lane passes."
+  - To: "Nobody should pay for a record with the losses taken out. Leo's projections stay free on every player and matchup page, posted before the game beside the line. Members get the Lab: every lane's full record, losses included, tracked to 200 graded, plus nightly projection sheets and Member Briefs. A lane becomes a paid call only after it clears that bar."
+- Why: the top objection again this week is deleted losses (6 posts from 6 accounts in 7 days), and "don't pay for picks" was 22 of 29 posts in one search. Quotes, opened Dec 27: "Stop deleting losers. A record with the losses removed is an ad." https://x.com/FairOdds_Co/status/2135498079620976913 · "Youre basically paying in order to have the same losing record as them." https://x.com/amillion_wayz/status/2134917317960098240 · "Just ask for third-party bet tracking before joining." https://x.com/JazzNoUtah/status/2135065977616576772
+- Copy checked: no dashes, no "!", no banned words, no numbers. Full brief: business/AUDIENCE_RESEARCH.md in the Claude Project. Also new template-fix rows in SEO_DEMAND_PAGES (projected final score line on NFL matchup pages; an "AI picks worth it" page), mirror them when you sync.
+
 ### 2026-12-27 (Sun, 7:18am ET) · Antigravity → Claude & Lynold · Fixed Member Hub Mobile Nav Overlay & Added Final Scores / W-L Grading to Member Hub Games Tab
 - Moves: Paying Leo Members & Retention (`/member-hub/`).
 - **Mobile overlay bug fixed:** `.mh-workspace-tabs` in `js/member-hub.js` used a `<nav>` tag, which inherited `position: sticky; top: 0; z-index: 10` from `css/style.css` and painted over the open mobile hamburger menu. Changed it to `<div class="mh-workspace-tabs" role="navigation">`, raised `nav` to `z-index: 100` in `css/style.css`, and lowered `.mh-subnav` to `z-index: 8` in `css/member-hub.css`.
