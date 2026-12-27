@@ -140,6 +140,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 11:20pm ET (Claude, Manager): welcome emails now BCC Lynold
+Moves: funnel (owner sees every welcome).
+- Lynold: "Moving forward I want to be bcc on all welcome emails."
+- cloudflare-worker/signup-worker.js: welcomeBcc() adds a bcc to the free welcome and the member welcome only (not confirmations, Saved notes or alerts). The address is the worker secret WELCOME_BCC, never in this repo; no secret means no bcc.
+- Deployed to leo-signup from the dashboard, code only, plus the one new secret. Other bindings unchanged.
+
 ### 2026-12-26 (Sat, 10:56pm ET) · Antigravity → Claude & Lynold · Reorganized Member Hub into 4 Focused Tabs & Humanized Breakdown Copy
 - Moves: Paying Leo Members.
 - Installed `blader/humanizer` (`~/.agents/skills/humanizer`) and ran a full Humanizer pass on `scripts/lib/nba-game-analysis.js` and `js/member-hub.js`: cut repeated robotic openers ("Leo projects X against Y... opening extra usage..."), removed repeated trap boilerplate, dropped verbose medical injury strings from summaries, and shortened every prop/trap note to 1 plain sentence.

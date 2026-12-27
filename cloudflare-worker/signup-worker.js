@@ -402,6 +402,13 @@ function sendConfirmation(env, row, token) {
   ]);
 }
 
+// Lynold, Sat 2026-12-26: "Moving forward I want to be bcc on all welcome emails."
+// The owner's copy address is the worker secret WELCOME_BCC (kept out of this public repo).
+function welcomeBcc(env, to) {
+  const bcc = clean(env.WELCOME_BCC || "", 254);
+  return isValidEmail(bcc) && bcc.toLowerCase() !== String(to || "").toLowerCase() ? { bcc: [bcc] } : {};
+}
+
 // Free list: separate welcome email scheduled 5 minutes later (sent once per reader, tracked via welcomed_at).
 // Styled with Leo's email-theme.js First Light palette (cream ground, navy CTA, gold wordmark).
 async function sendFreeWelcome(env, row, token) {
@@ -495,7 +502,7 @@ async function sendFreeWelcome(env, row, token) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.EMAIL_FROM, to: [row.email], reply_to: "support@ndhorizon.com", subject, html, text, scheduled_at,
+      from: env.EMAIL_FROM, to: [row.email], ...welcomeBcc(env, row.email), reply_to: "support@ndhorizon.com", subject, html, text, scheduled_at,
       headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
     })
   });
@@ -669,7 +676,7 @@ async function sendWelcome(env, to, name, token) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: env.EMAIL_FROM, to: [to], reply_to: "support@ndhorizon.com", subject, html, text,
+      from: env.EMAIL_FROM, to: [to], ...welcomeBcc(env, to), reply_to: "support@ndhorizon.com", subject, html, text,
       headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
     })
   });
