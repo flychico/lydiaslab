@@ -329,6 +329,20 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="vl-note">Leo projects 10.4 PTS against a 12.5 line (last 5 avg 10.4).</p>
     </article><article class="vl-item">
       <div class="vl-top">
+        <span class="vl-mkt">AST</span>
+        <span class="vl-badge">PROJECTION</span>
+      </div>
+      <h3 class="vl-title"><a href="/nba/players/fred-vanvleet/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Fred VanVleet</a> &middot; AST</h3>
+      <div class="vl-sub">Rockets</div>
+      <div class="vl-nums">
+        <div class="vl-num"><small>Leo</small><b>4.5</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-156)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-1</b></div>
+      </div>
+      <div class="vl-live" data-nba-vl-live="fredvanvleet|ast" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 4.5 AST against a 5.5 line (last 5 avg 4.8).</p>
+    </article><article class="vl-item">
+      <div class="vl-top">
         <span class="vl-mkt">PTS · STEP UP</span>
         <span class="vl-badge">PROJECTION</span>
       </div>
@@ -350,25 +364,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>13.7</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-123)</b></div>
+        <div class="vl-num"><small>Line</small><b>11.5 (-126)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.2</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="marcussmart|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 13.7 PRA against a 11.5 line (last 5 avg 18.4).</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge">PROJECTION</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/tari-eason/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Tari Eason</a> &middot; PRA</h3>
-      <div class="vl-sub">Rockets</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>18.6</b></div>
-        <div class="vl-num"><small>Line</small><b>16.5 (-115)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.1</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="tarieason|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 18.6 PRA against a 16.5 line (last 5 avg 22.2).</p>
     </article></div>
     </div>
   </section>
@@ -854,7 +854,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Jared McCain","market":"pra","side":"under","line":26.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Kenrich Williams","market":"pts","side":"under","line":12.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Aday Mara","market":"pts","side":"under","line":15.5,"price":-114},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Marcus Smart","market":"pra","side":"over","line":11.5,"price":-123},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Tari Eason","market":"pra","side":"over","line":16.5,"price":-115}];
+  const leanCalls = [{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Jared McCain","market":"pra","side":"under","line":26.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Kenrich Williams","market":"pts","side":"under","line":12.5,"price":-113},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Fred VanVleet","market":"ast","side":"under","line":5.5,"price":-156},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Aday Mara","market":"pts","side":"under","line":15.5,"price":-114},{"game_id":"401910195","tip_utc":"2026-12-27T20:30:00.000Z","player":"Marcus Smart","market":"pra","side":"over","line":11.5,"price":-126}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
