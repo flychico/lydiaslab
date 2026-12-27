@@ -98,22 +98,16 @@ function buildTeamInjuries(game, side, teamPlayers) {
 
   let summary = "";
   if (outs.length) {
-    const outLabels = outs.slice(0, 3).map(o => {
-      const bits = [];
-      if (o.mpg != null) bits.push(`${o.mpg} mpg`);
-      if (o.detail) bits.push(o.detail);
-      return bits.length ? `${o.name} (${bits.join(", ")})` : o.name;
-    });
-    const verb = outLabels.length === 1 ? "is out" : "are out";
+    const outLabels = outs.slice(0, 3).map(o => o.mpg != null ? `${o.name} (${o.mpg} mpg)` : o.name);
     const stepText = stepUps.length
-      ? ` ${joinNames(stepUps.map(s => s.name))} absorb the open minutes.`
+      ? ` Next up: ${stepUps.map(s => s.name).join(", ")}.`
       : "";
-    summary = `${nick}: ${joinNames(outLabels)} ${verb}.${stepText}`;
+    summary = `${nick} out: ${outLabels.join(", ")}.${stepText}`;
   } else if (questionable.length) {
     const qLabels = questionable.slice(0, 2).map(q => q.mpg != null ? `${q.name} (${q.status}, ${q.mpg} mpg)` : `${q.name} (${q.status})`);
-    summary = `${nick}: ${joinNames(qLabels)} on the injury report. Check final status before tip.`;
+    summary = `${nick} questionable: ${qLabels.join(", ")}.`;
   } else {
-    summary = `${nick}: No rotation players listed out.`;
+    summary = `${nick}: full rotation expected.`;
   }
 
   return { team: code, nick, outs, questionable, step_ups: stepUps, summary, _outNameSet: outNameSet };
@@ -134,7 +128,6 @@ function checkTrap(player, mk, m, side, teamInj) {
   const played = (player.log || []).filter(row => Number(row[2]) > 0 && row[3] != null);
   const last5 = played.slice(-5);
   const last5Mins = last5.map(r => Number(r[2] || 0));
-  const last5Vals = last5.map(r => statOf(r, mk));
   const shortExit = last5Mins.some(mn => mn > 0 && mn <= 15);
   const latestRow = last5.length ? last5[last5.length - 1] : null;
   const latestMin = latestRow ? Number(latestRow[2] || 0) : 0;
@@ -143,15 +136,15 @@ function checkTrap(player, mk, m, side, teamInj) {
   const mainOut = teamInj && teamInj.outs && teamInj.outs.length ? teamInj.outs[0] : null;
   const teamNick = N(player.team);
   const mktWord = MKT_WORD[mk] || mk;
+  const lastName = String(player.player || "").split(" ").slice(-1)[0] || player.player;
 
   // 1. Skewed-sample Under trap: short-minute exit dragged L5 down, but latest full game cleared the line
   if (side === "under" && shortExit && latestMin >= 26 && latestVal != null && latestVal > line) {
     const shortMin = Math.min(...last5Mins.filter(x => x > 0));
-    const outBit = mainOut ? ` with ${mainOut.name} (${mainOut.mpg} mpg) out` : "";
     return {
-      trap_type: "Skewed-sample Under trap",
+      trap_type: "Skewed L5 sample",
       severity: Math.abs(gap) + 1.5,
-      reason: `Leo projects ${fmt1(proj)} against ${line}, but his last-5 average (${fmt1(l5)}) is skewed by a ${shortMin}-minute game. He logged ${latestMin} minutes and put up ${latestVal} ${mktWord} in his last game${outBit}.`
+      reason: `A ${shortMin}-minute exit dragged down his L5 (${fmt1(l5)}). He played ${latestMin} minutes and put up ${latestVal} ${mktWord} last game.`
     };
   }
 
@@ -164,38 +157,46 @@ function checkTrap(player, mk, m, side, teamInj) {
   const heavyOut = Number(player.team_absent_min || 0) >= 24 && Number(player.minutes || 0) >= 24;
 
   if (side === "under" && (roleOut || heavyOut) && mainOut) {
-    const steamBit = lineMove > 0 ? ` The line already moved up from ${openLine} to ${line}.` : "";
-    const formBit = (l5 != null && l5 >= line) ? ` He is averaging ${fmt1(l5)} over his last 5 games.` : "";
+    let reason;
+    if (lineMove > 0 && openLine != null && l5 != null && l5 >= line) {
+      reason = `Line moved from ${openLine} to ${line} and he is averaging ${fmt1(l5)} over his last 5 with ${mainOut.name} out.`;
+    } else if (lineMove > 0 && openLine != null) {
+      reason = `Line moved up from ${openLine} to ${line} with ${mainOut.name} (${mainOut.mpg} mpg) out. Skip fading ${lastName} into extra usage.`;
+    } else if (l5 != null && l5 >= line) {
+      reason = `Averaging ${fmt1(l5)} over his last 5 while ${mainOut.name} sits, well above Leo's ${fmt1(proj)}.`;
+    } else {
+      reason = `${teamNick} are missing ${mainOut.name} (${mainOut.mpg} mpg), leaving ${lastName} with more touches than his baseline.`;
+    }
     return {
       trap_type: "Step-up Under trap",
       severity: Math.abs(gap) + (lineMove > 0 ? 1.4 : 0.9) + (l5 != null && l5 >= line ? 0.6 : 0),
-      reason: `Leo sits at ${fmt1(proj)} under ${line}, but ${teamNick} are missing ${mainOut.name} (${mainOut.mpg} mpg). Fading an active starter into open usage is a high-risk trap.${formBit}${steamBit}`
+      reason
     };
   }
 
   // 3. Hot-form Under trap: L5, L10, and season averages all sit above the line
   if (side === "under" && l5 != null && l10 != null && l5 > line && l10 > line && (season == null || season >= line - 0.5)) {
-    const steamBit = lineMove > 0 ? ` The line moved up from ${openLine} to ${line}.` : "";
+    const moveNote = (lineMove > 0 && openLine != null) ? ` Line already moved from ${openLine} to ${line}.` : "";
     return {
       trap_type: "Hot-form Under trap",
       severity: Math.abs(gap) + 0.8 + (lineMove > 0 ? 0.6 : 0),
-      reason: `Leo projects ${fmt1(proj)} under ${line}, yet he is clearing this number across his last 5 (${fmt1(l5)}) and last 10 (${fmt1(l10)}) games.${steamBit}`
+      reason: `Cleared ${line} across both his last 5 (${fmt1(l5)}) and last 10 (${fmt1(l10)}), despite Leo's ${fmt1(proj)}.${moveNote}`
     };
   }
 
   // 4. Reverse line-steam trap: market moved sharply against Leo
-  if (side === "under" && lineMove >= 1.0) {
+  if (side === "under" && lineMove >= 1.0 && openLine != null) {
     return {
       trap_type: "Line-steam trap",
       severity: Math.abs(gap) + 0.7,
-      reason: `Leo projects ${fmt1(proj)} under ${line}, but the market steamed the line up from ${openLine} to ${line}. Do not step in front of a moving number.`
+      reason: `Market steamed this from ${openLine} to ${line} against Leo's ${fmt1(proj)}.`
     };
   }
-  if (side === "over" && lineMove <= -1.0 && l5 != null && l5 < line) {
+  if (side === "over" && lineMove <= -1.0 && openLine != null && l5 != null && l5 < line) {
     return {
       trap_type: "Line-steam trap",
       severity: Math.abs(gap) + 0.7,
-      reason: `Leo projects ${fmt1(proj)} over ${line}, but the line dropped from ${openLine} to ${line} and his last-5 average is ${fmt1(l5)}.`
+      reason: `Line dropped from ${openLine} to ${line} and his L5 sits at ${fmt1(l5)}.`
     };
   }
 
@@ -204,7 +205,7 @@ function checkTrap(player, mk, m, side, teamInj) {
     return {
       trap_type: "Cold-form Over trap",
       severity: Math.abs(gap) + 0.4,
-      reason: `Leo projects ${fmt1(proj)} over ${line}, but he has cleared this mark in only ${Math.round((l10Hit || 0) * 100)}% of his last 10 games (L5 ${fmt1(l5)}, L10 ${fmt1(l10)}) with no major rotation absence to boost usage.`
+      reason: `Cleared ${line} in only ${Math.round((l10Hit || 0) * 100)}% of his last 10 (L5 ${fmt1(l5)}) with no rotation absence to lift volume.`
     };
   }
 
@@ -213,7 +214,7 @@ function checkTrap(player, mk, m, side, teamInj) {
     return {
       trap_type: "Price-cap trap",
       severity: Math.abs(gap) + 0.2,
-      reason: `Leo likes the ${side} at ${fmt1(proj)} vs ${line}, but the ${fmtPrice(price)} price is steeper than the -150 cap and breaks the risk-reward math.`
+      reason: `At ${fmtPrice(price)}, the juice is past the -150 cap.`
     };
   }
 
@@ -222,7 +223,6 @@ function checkTrap(player, mk, m, side, teamInj) {
 
 function buildPropReason(player, mk, m, side, teamInj, blowoutWatch) {
   const line = Number(m.line);
-  const proj = Number(m.proj);
   const openLine = m.open_line != null ? Number(m.open_line) : null;
   const lineMove = m.line_move != null ? Number(m.line_move) : 0;
   const l5 = m.l5_avg != null ? Number(m.l5_avg) : null;
@@ -231,53 +231,46 @@ function buildPropReason(player, mk, m, side, teamInj, blowoutWatch) {
   const price = side === "over" ? m.over_odds : m.under_odds;
   const mainOut = teamInj && teamInj.outs && teamInj.outs.length ? teamInj.outs[0] : null;
   const mktWord = MKT_WORD[mk] || mk;
+  const minTxt = player.minutes != null ? `${Math.round(Number(player.minutes))} min` : "";
 
-  const sentences = [];
-  let tag = side === "over" ? "Model + form align" : "Clean under";
+  let tag = side === "over" ? "Form + model align" : "Clean under";
+  let reason = "";
 
   if (side === "over") {
-    const formAgree = l5 != null && l5 > line;
-    const hitPct = l10Hit != null ? Math.round(l10Hit * 100) : null;
-    if (mainOut && Number(player.team_absent_min || 0) >= 20) {
-      tag = "Injury vacuum";
-      sentences.push(`Leo projects ${fmt1(proj)} ${mktWord} against ${line} with ${mainOut.name} (${mainOut.mpg} mpg) out, opening extra usage across ${fmt1(player.minutes)} projected minutes.`);
-    } else {
-      sentences.push(`Leo projects ${fmt1(proj)} ${mktWord} against ${line} across ${fmt1(player.minutes)} projected minutes.`);
-    }
-
-    const detailBits = [];
-    if (formAgree && l10 != null) {
-      detailBits.push(`He averages ${fmt1(l5)} over his last 5 and ${fmt1(l10)} over his last 10${hitPct != null ? ` (${hitPct}% L10 hit rate)` : ""}`);
-    } else if (l5 != null && l10 != null) {
-      detailBits.push(`Recent form sits at ${fmt1(l5)} L5 and ${fmt1(l10)} L10`);
-    }
+    const hitN = l10Hit != null ? Math.round(l10Hit * 10) : null;
+    const hasOut = Boolean(mainOut && Number(player.team_absent_min || 0) >= 20);
     if (lineMove > 0 && openLine != null) {
       tag = "Line moving Leo's way";
-      detailBits.push(`the line moved up from ${openLine} to ${line}`);
-    } else if (price != null && Number(price) >= -115) {
-      detailBits.push(`the ${fmtPrice(price)} price stays playable`);
+      reason = hasOut
+        ? `Line moved from ${openLine} to ${line} with ${mainOut.name} out${l5 != null ? `, and he is at ${fmt1(l5)} ${mktWord} over his last 5` : ""}.`
+        : `Line moved from ${openLine} to ${line}${hitN != null ? ` after clearing this in ${hitN} of his last 10` : ""}.`;
+    } else if (hasOut && hitN != null && hitN >= 6) {
+      tag = "Injury vacuum";
+      reason = `Cleared this in ${hitN} of his last 10, and ${mainOut.name} sitting leaves ${minTxt || "heavy minutes"} open.`;
+    } else if (hasOut) {
+      tag = "Injury vacuum";
+      reason = `${mainOut.name} (${mainOut.mpg} mpg) is out${l5 != null ? `, and recent form sits at ${fmt1(l5)} L5` : ""} across ${minTxt || "projected minutes"}.`;
+    } else if (hitN != null && hitN >= 6 && l5 != null) {
+      reason = `Hit in ${hitN} of his last 10 (L5 ${fmt1(l5)})${price != null && Number(price) >= -115 ? ` at a playable ${fmtPrice(price)}` : ""}.`;
+    } else {
+      reason = `Projected for ${minTxt || "full minutes"}${l5 != null && l10 != null ? ` with ${fmt1(l5)} L5 and ${fmt1(l10)} L10` : ""}.`;
     }
-    if (detailBits.length) sentences.push(detailBits.join(", and ") + ".");
   } else {
-    const hitUnderPct = l10Hit != null ? Math.round((1 - l10Hit) * 100) : null;
-    sentences.push(`Leo projects ${fmt1(proj)} ${mktWord} under ${line} across ${fmt1(player.minutes)} projected minutes.`);
-    const detailBits = [];
-    if (l5 != null && l10 != null) {
-      detailBits.push(`He averages ${fmt1(l5)} over his last 5 and ${fmt1(l10)} over his last 10${hitUnderPct != null ? ` (under in ${hitUnderPct}% of his last 10)` : ""}`);
-    }
+    const underN = l10Hit != null ? Math.round((1 - l10Hit) * 10) : null;
     if (lineMove < 0 && openLine != null) {
       tag = "Line moving Leo's way";
-      detailBits.push(`the line moved down from ${openLine} to ${line}`);
+      reason = `Line dropped from ${openLine} to ${line}${underN != null ? `, and he stayed under in ${underN} of his last 10` : ""}.`;
     } else if (blowoutWatch && Number(player.minutes || 0) >= 28) {
-      tag = "Blowout risk helps under";
-      detailBits.push("blowout risk could trim late fourth-quarter minutes");
-    } else if (price != null && Number(price) >= -115) {
-      detailBits.push(`the ${fmtPrice(price)} price stays playable`);
+      tag = "Blowout risk";
+      reason = `Blowout risk could cost late minutes${l5 != null ? `, and his L5 is already at ${fmt1(l5)}` : ""}.`;
+    } else if (underN != null && underN >= 6) {
+      reason = `Stayed under in ${underN} of his last 10${l5 != null ? ` (L5 ${fmt1(l5)})` : ""} across ${minTxt || "projected minutes"}.`;
+    } else {
+      reason = `Recent pace (${l5 != null ? `${fmt1(l5)} L5` : "below line"}) sits under ${line}${price != null && Number(price) >= -115 ? ` at ${fmtPrice(price)}` : ""}.`;
     }
-    if (detailBits.length) sentences.push(detailBits.join(", and ") + ".");
   }
 
-  return { tag, reason: sentences.join(" ") };
+  return { tag, reason };
 }
 
 function analyzeGame(game, gamePlayers) {

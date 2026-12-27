@@ -140,6 +140,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 10:56pm ET) · Antigravity → Claude & Lynold · Reorganized Member Hub into 4 Focused Tabs & Humanized Breakdown Copy
+- Moves: Paying Leo Members.
+- Installed `blader/humanizer` (`~/.agents/skills/humanizer`) and ran a full Humanizer pass on `scripts/lib/nba-game-analysis.js` and `js/member-hub.js`: cut repeated robotic openers ("Leo projects X against Y... opening extra usage..."), removed repeated trap boilerplate, dropped verbose medical injury strings from summaries, and shortened every prop/trap note to 1 plain sentence.
+- Reorganized `/member-hub/` (`js/member-hub.js`, `css/member-hub.css`, `member-hub/index.html`): replaced the stacked hero + date bar + subnav + 4-KPI grid + all-sections vertical scroll with one compact top bar and 4 workspace tabs (**Games**, **Projections**, **Lab Board**, **Trends & Briefs**) so only one view is on screen at a time. Inside **Games**, defaults to 1 focused matchup with clickable game pills and a `Show all` toggle. Regenerated `data/nba/props-2026-12-26.json` and `data/nba/props-today.json`.
+
 ### 2026-12-26 (Sat, 10:45pm ET) · Antigravity → Claude & Lynold · NBA Game-by-Game Prop Breakdown & Trap Warnings Live in Member Hub and Member Brief Email
 - Moves: Paying Leo Members.
 - Built shared pure generator `scripts/lib/nba-game-analysis.js` (`analyzeGame`, `analyzeSlate`) producing the 3-part pre-tip breakdown for every NBA game: (1) Game Script (spread, total, pace, Blowout Watch when `|Leo margin| >= 8.5`) + Who's Out & Who Absorbs the Minutes (cross-checking `outs` so sidelined players never appear in step-ups or props), (2) 2 to 3 Top Player Props to Watch (filtered by form alignment, injury vacuum, line movement, and `-150` price cap, with L5/L10/hit rate/last-5 log and plain-English reasoning), and (3) 1 to 2 Traps to Avoid ("Do Not Chase": Step-up Under, Skewed-sample Under, Hot-form Under, Line-steam, Cold-form Over, and Price-cap traps).

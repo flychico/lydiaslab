@@ -87,22 +87,22 @@
     ROOT.innerHTML = `
       <header class="mh-hero">
         <div>
-          <p class="mh-eyebrow">New Dawn Horizon &middot; Leo Members Only</p>
-          <h1 class="mh-title">Leo Member Hub</h1>
-          <p class="mh-sub">Game-by-game NBA prop breakdowns, injury step-ups, trap warnings, and the live Lab board tracking every NBA, NFL, and MLB lane to 200 graded results.</p>
+          <p class="mh-eyebrow">Leo Members</p>
+          <h1 class="mh-title">Member Hub</h1>
+          <p class="mh-sub">Nightly NBA game breakdowns, injury step-ups, trap warnings, projection sheets, and the live Lab tracker.</p>
         </div>
       </header>
 
       <div class="mh-gate-grid">
         ${signInCard}
 
-        <section class="mh-card" aria-label="What unlocks inside">
-          <h2>What Unlocks Inside Member Hub</h2>
+        <section class="mh-card" aria-label="What is inside">
+          <h2>Inside the Hub</h2>
           <p class="mh-note">${esc(liveCountsNote)}</p>
           <ul class="mh-perk-list">
-            <li><b>1. Game-by-Game Prop Breakdown &amp; Trap Warnings</b>Every NBA game broken down before tip: spread, total, pace, blowout watch, who is out, who absorbs the minutes, the 2 to 3 cleanest player props with recent form and line moves, and the biggest trap lines to avoid.</li>
-            <li><b>2. Live Lab Board (NBA, NFL, and MLB)</b>Every betting lane&rsquo;s private test shown live: graded record, honest units, line movement toward vs against Leo, progress to 200 graded results, and proof bar status. MLB lanes stay in offseason until Opening Day 2027.</li>
-            <li><b>3. Nightly Member Briefs &amp; Proven Calls</b>Full NBA and NFL projection sheets, referee crew splits, and morning miss reviews in your inbox and hub. A lane moves to live calls only after clearing 200 graded results, positive units, more line movement toward Leo than against, and Lynold&rsquo;s approval.</li>
+            <li><b>Game Breakdowns</b>Every NBA matchup before tip: spread, pace, blowout watch, who is out, who gets the minutes, 2 to 3 clean props, and trap lines to skip.</li>
+            <li><b>Live Lab Board</b>Every NBA, NFL, and MLB lane tracked privately: record, units, line movement, and progress toward 200 graded results.</li>
+            <li><b>Sheets &amp; Briefs</b>Full NBA and NFL projection sheets, active trend spots, referee crew splits, and morning miss reviews.</li>
           </ul>
           <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_gate">Start 7-Day Free Trial ($0 for 7 days, then $10/wk) &rarr;</a>
         </section>
@@ -314,20 +314,28 @@
 
     if (!games.length) {
       return `
-        <section class="mh-card mh-anchor" id="mh-breakdown" aria-label="NBA Game-by-Game Prop Breakdown">
-          <h2>NBA Game-by-Game Prop Breakdown &amp; Traps &middot; ${esc(fmtDateNice(dt))}</h2>
-          <p class="mh-note" style="margin:0">Game-by-game prop breakdowns and trap warnings post once tonight&rsquo;s lines and injury reports are in.</p>
+        <section class="mh-card" id="mh-breakdown" aria-label="NBA Game Breakdowns">
+          <h2>NBA Games &middot; ${esc(fmtDateNice(dt))}</h2>
+          <p class="mh-note" style="margin:0">Breakdowns post once lines and injury reports are in.</p>
         </section>
       `;
     }
 
-    const activeId = (selectedGameId && games.some(g => g.game_id === selectedGameId)) ? selectedGameId : "all";
-    const visibleGames = activeId === "all" ? games : games.filter(g => g.game_id === activeId);
+    const nowMs = Date.now();
+    const defaultGame = games.find(g => {
+      const t = Date.parse(g.tip_utc || "");
+      return Number.isFinite(t) && t > nowMs;
+    }) || games[0];
+    const showAll = selectedGameId === "all";
+    const activeId = showAll
+      ? "all"
+      : (selectedGameId && games.some(g => g.game_id === selectedGameId) ? selectedGameId : defaultGame.game_id);
+    const visibleGames = showAll ? games : games.filter(g => g.game_id === activeId);
 
-    const chipsHtml = [
-      `<button type="button" class="mh-gb-chip${activeId === "all" ? " active" : ""}" data-gb-game="all">All Games (${games.length})</button>`,
-      ...games.map(g => `<button type="button" class="mh-gb-chip${activeId === g.game_id ? " active" : ""}" data-gb-game="${esc(g.game_id)}">${esc(g.away_nick)} @ ${esc(g.home_nick)}</button>`)
-    ].join("");
+    const chipsHtml = games.map(g => {
+      const tipShort = fmtTipEt(g.tip_utc).replace(" ET", "");
+      return `<button type="button" class="mh-gb-chip${activeId === g.game_id ? " active" : ""}" data-gb-game="${esc(g.game_id)}">${esc(g.away_nick)} @ ${esc(g.home_nick)}${tipShort ? ` · ${esc(tipShort)}` : ""}</button>`;
+    }).join("");
 
     const cardsHtml = visibleGames.map(g => {
       const sc = g.script || {};
@@ -343,17 +351,13 @@
         const moveTxt = (p.open_line != null && p.line_move != null && p.line_move !== 0)
           ? `Open ${p.open_line} -> ${p.line}`
           : "";
-        const last5Txt = Array.isArray(p.last5_vals) && p.last5_vals.length
-          ? `Last 5: ${p.last5_vals.join(", ")}`
-          : "";
-        const stats = [
+        const metaLine = [
           `Leo ${Number(p.proj).toFixed(1)}`,
           p.l5_avg != null ? `L5 ${Number(p.l5_avg).toFixed(1)}` : "",
           p.l10_avg != null ? `L10 ${Number(p.l10_avg).toFixed(1)}` : "",
           p.l10_hit_pct != null ? `${p.l10_hit_pct}% L10` : "",
-          moveTxt,
-          last5Txt
-        ].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("");
+          moveTxt
+        ].filter(Boolean).join(" · ");
 
         return `
           <div class="mh-gb-prop">
@@ -362,18 +366,18 @@
                 <span class="mh-gb-prop-player">${esc(p.player)}</span>
                 <span class="mh-gb-prop-team">${esc(p.team_nick || p.team)}</span>
               </div>
-              <span class="mh-gb-prop-tag">${esc(p.tag || "Top prop")}</span>
+              <span class="mh-gb-prop-tag">${esc(p.tag || "Prop")}</span>
             </div>
             <div class="mh-gb-prop-line">${esc(sideLbl)} ${esc(p.line)} ${esc(p.market_label || String(p.market || "").toUpperCase())} <span class="mh-gb-prop-price">(${esc(fmtP(p.price))})</span></div>
-            <div class="mh-gb-prop-stats">${stats}</div>
+            <div class="mh-gb-meta-line">${esc(metaLine)}</div>
             <p class="mh-gb-prop-reason">${esc(p.reason || "")}</p>
           </div>
         `;
-      }).join("") : `<p class="mh-note" style="margin:0">No clean player prop cleared the form, injury, and -150 price checks in this matchup.</p>`;
+      }).join("") : `<p class="mh-note" style="margin:0">No clean prop cleared the form, injury, and -150 checks in this matchup.</p>`;
 
       const trapsHtml = traps.length ? `
         <div>
-          <p class="mh-gb-subhead">Traps to Avoid (Do Not Chase)</p>
+          <p class="mh-gb-subhead">Traps to skip</p>
           <div class="mh-gb-traps">
             ${traps.map(t => {
               const sideLbl = String(t.side || "").toLowerCase() === "under" ? "Under" : "Over";
@@ -408,7 +412,7 @@
               ${homeInj.summary ? `<p>${esc(homeInj.summary)}</p>` : ""}
             </div>
             <div>
-              <p class="mh-gb-subhead">Top Player Props to Watch</p>
+              <p class="mh-gb-subhead">Props to watch</p>
               <div class="mh-gb-props-grid">${propsHtml}</div>
             </div>
             ${trapsHtml}
@@ -418,14 +422,15 @@
     }).join("");
 
     return `
-      <section class="mh-card mh-anchor" id="mh-breakdown" aria-label="NBA Game-by-Game Prop Breakdown">
-        <div class="mh-gb-head">
+      <section class="mh-card" id="mh-breakdown" aria-label="NBA Game Breakdowns">
+        <div class="mh-gb-toolbar">
           <div>
-            <h2>NBA Game-by-Game Prop Breakdown &amp; Traps &middot; ${esc(fmtDateNice(dt))}</h2>
-            <p class="mh-note" style="margin:0">Spread, pace, injury step-ups, the 2 to 3 cleanest props per game, and the trap lines to skip. Research sheet, not graded public calls.</p>
+            <h2 style="margin:0">Tonight&rsquo;s Games &middot; ${esc(fmtDateNice(dt))}</h2>
+            <p class="mh-note" style="margin:2px 0 0">Pick a matchup to see injuries, clean props, and traps to skip. Research sheet, not graded calls.</p>
           </div>
-          <div class="mh-gb-filter" role="group" aria-label="Filter game breakdowns">${chipsHtml}</div>
+          <button type="button" class="mh-gb-toggle" data-gb-game="${showAll ? esc(defaultGame.game_id) : "all"}">${showAll ? "Focus 1 game" : `Show all ${games.length} games`}</button>
         </div>
+        <div class="mh-gb-filter" role="group" aria-label="Select game" style="margin-bottom:14px">${chipsHtml}</div>
         <div class="mh-gb-list">${cardsHtml}</div>
       </section>
     `;
@@ -522,7 +527,8 @@
     let selectedDate = (urlDate && allDates.includes(urlDate)) ? urlDate : latestDate;
     let nbaFilterMode = "best"; // "best" | "all"
     let labSportFilter = "all"; // "all" | "nba" | "nfl" | "mlb"
-    let selectedGameId = "all";
+    let activeTab = "games"; // "games" | "sheets" | "lab" | "trends"
+    let selectedGameId = "";
     const analysisByDate = {};
     if (liveNbaDate && nbaFeed && nbaFeed.game_analysis) {
       analysisByDate[liveNbaDate] = nbaFeed.game_analysis;
@@ -573,7 +579,7 @@
     }
 
     function renderForDate(dt) {
-      if (selectedDate !== dt) selectedGameId = "all";
+      if (selectedDate !== dt) selectedGameId = "";
       selectedDate = dt;
       syncUrl(dt);
       ensureAnalysis(dt);
@@ -741,89 +747,17 @@
         ? `<span class="mh-pill">Lab: ${labSum.private_test} testing · ${labSum.ready_for_lynold} ready · ${labSum.offseason} MLB offseason</span>`
         : "";
 
-      ROOT.innerHTML = `
-        <header class="mh-hero">
-          <div>
-            <p class="mh-eyebrow">New Dawn Horizon &middot; Active Leo Member</p>
-            <h1 class="mh-title">Welcome back${user.name ? ", " + esc(user.name.split(" ")[0]) : ""}</h1>
-            <p class="mh-sub">Signed in as <b>${esc(user.email)}</b> &middot; PayPal ID ${esc(user.subscription_id || "Active")}</p>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span class="mh-status-pill">&#9679; Active Membership</span>
-            <button type="button" class="mh-logout" id="mh-logout-btn">Sign Out</button>
-          </div>
-        </header>
-
-        <section class="mh-date-bar" aria-label="Member Hub history date controls">
-          <div class="mh-date-controls">
-            <button type="button" class="mh-ctrl-btn" id="mh-prev-day" ${idx <= 0 ? "disabled" : ""} aria-label="Previous date">&larr;</button>
-            <div class="mh-date-field">
-              <label for="mh-date-pick">Hub Day</label>
-              <select id="mh-date-pick">${optionsHtml}</select>
-            </div>
-            <button type="button" class="mh-ctrl-btn${isLatest ? " active" : ""}" id="mh-latest-day">Latest</button>
-            <button type="button" class="mh-ctrl-btn" id="mh-next-day" ${idx < 0 || idx >= allDates.length - 1 ? "disabled" : ""} aria-label="Next date">&rarr;</button>
-          </div>
-          <div class="mh-date-meta">
-            ${archiveBadge}
-            ${labStatusBadge}
-          </div>
-        </section>
-
-        <nav class="mh-subnav" aria-label="Member Hub sections">
-          <div class="mh-subnav-links">
-            <a class="mh-tab" href="#mh-breakdown">Game Breakdowns <span class="cnt">${dayAnalysisCount}</span></a>
-            <a class="mh-tab" href="#mh-lab">Lab Board <span class="cnt">${labSum.total_lanes}</span></a>
-            <a class="mh-tab" href="#mh-nba">NBA Projections <span class="cnt">${bestNba.length}</span></a>
-            <a class="mh-tab" href="#mh-nfl">NFL WR Yards <span class="cnt">${nflCalls.length}</span></a>
-            <a class="mh-tab" href="#mh-trends">Trends <span class="cnt">${showLiveTrends ? trendSpots.length : dayTrendCalls.length}</span></a>
-            <a class="mh-tab" href="#mh-briefs">Briefs &amp; Tools</a>
-          </div>
-          <div class="mh-subnav-links">
-            <a class="mh-tab ext" href="/nba/scoreboard/?d=${encodeURIComponent(dt)}">NBA Scoreboard (${esc(dt.slice(5))}) &rarr;</a>
-            <a class="mh-tab ext" href="/nfl/scoreboard/">NFL Board &rarr;</a>
-          </div>
-        </nav>
-
-        <div class="mh-kpis" aria-label="Member Hub day snapshot">
-          <a class="mh-kpi" href="#mh-lab">
-            <small>Lab Proof Bar &middot; 3 Sports</small>
-            <strong>${esc(kpiLabBig)}</strong>
-            <span>${esc(kpiLabSub)}</span>
-          </a>
-          <a class="mh-kpi" href="#mh-breakdown">
-            <small>Game Breakdowns &middot; ${esc(fmtDateNice(dt))}</small>
-            <strong>${dayAnalysisCount} Game${dayAnalysisCount === 1 ? "" : "s"}</strong>
-            <span>Props to watch + traps to avoid</span>
-          </a>
-          <a class="mh-kpi" href="#mh-nfl">
-            <small>NFL WR Receiving Yards</small>
-            <strong>${esc(kpiNflBig)}</strong>
-            <span>${esc(kpiNflSub)}</span>
-          </a>
-          <a class="mh-kpi" href="#mh-trends">
-            <small>${showLiveTrends ? "Trend + Leo Alignment" : "Official Trend Calls"}</small>
-            <strong>${esc(kpiTrendBig)}</strong>
-            <span>${esc(kpiTrendSub)}</span>
-          </a>
-        </div>
-
+      const sheetsPanelHtml = `
         <div class="mh-dash">
-          ${renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice)}
-
-          ${renderLabBoardSection(labData, labSportFilter)}
-
-          <section class="mh-card mh-anchor" id="mh-nba">
+          <section class="mh-card" id="mh-nba">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
               <div>
-                <h2>Nightly NBA Projection Sheet: ${nbaFilterMode === "best" ? "Top 5 Gaps" : "All Slate Projections"} &middot; ${esc(fmtDateNice(dt))}</h2>
-                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded result: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Leo&rsquo;s projection beside the line, ranked by gap across points, rebounds, assists and PRA. Not calls.</p>
+                <h2>NBA Projections &middot; ${esc(fmtDateNice(dt))}</h2>
+                <p class="mh-note" style="margin:0">${dayShownRec.graded ? `Graded: <b>${dayShownRec.w}-${dayShownRec.l}${dayShownRec.p ? "-" + dayShownRec.p : ""} (${fmtU(dayShownRec.u)})</b> &middot; ` : ""}Leo&rsquo;s number beside the line, ranked by gap. Not graded calls.</p>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <div class="mh-view-tabs" role="group" aria-label="Filter NBA projections">
-                  <button type="button" data-nba-mode="best" class="${nbaFilterMode === "best" ? "active" : ""}">Top 5 (${bestNba.length})</button>
-                  <button type="button" data-nba-mode="all" class="${nbaFilterMode === "all" ? "active" : ""}">All Slate (${nbaCalls.length})</button>
-                </div>
+              <div class="mh-view-tabs" role="group" aria-label="Filter NBA projections">
+                <button type="button" data-nba-mode="best" class="${nbaFilterMode === "best" ? "active" : ""}">Top 5 (${bestNba.length})</button>
+                <button type="button" data-nba-mode="all" class="${nbaFilterMode === "all" ? "active" : ""}">All Slate (${nbaCalls.length})</button>
               </div>
             </div>
             <div class="mh-tbl-wrap">
@@ -834,41 +768,85 @@
             </div>
           </section>
 
-          <div class="mh-grid2">
-            <section class="mh-card mh-anchor" id="mh-nfl">
-              <h2>NFL WR1/WR2 Receiving Yards Sheet</h2>
-              <p class="mh-note">${nflFallbackNote ? `<b>${esc(nflFallbackNote)}</b> &middot; ` : ""}${nflDayRec.graded ? `Graded: <b>${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})</b> &middot; ` : ""}Leo&rsquo;s projection beside the line, largest gaps first. Not calls.</p>
-              <div class="mh-tbl-wrap">
-                <table class="mh-tbl">
-                  <thead><tr><th>Player</th><th>Line</th><th class="r">Leo</th><th class="r">Price</th><th class="r">Status / Result</th></tr></thead>
-                  <tbody>${nflRows}</tbody>
-                </table>
-              </div>
-            </section>
-
-            <section class="mh-card mh-anchor" id="mh-trends">
-              <h2>${showLiveTrends ? "Member Trend + Leo Alignment Board" : `Official Trend Calls · ${esc(fmtDateNice(dt))}`}</h2>
-              <p class="mh-note">${showLiveTrends ? "Every active 2-season-proven NBA trend spot paired with Leo&rsquo;s spread or total." : "Every Official Trend Call saved on this date with final score and graded result."}</p>
-              <div class="mh-tbl-wrap">
-                <table class="mh-tbl">
-                  <thead><tr><th>${showLiveTrends ? "Game" : "Call"}</th><th>Trend Play</th><th class="r">${showLiveTrends ? "Leo Number" : "Final"}</th><th class="r">${showLiveTrends ? "Alignment" : "Result"}</th></tr></thead>
-                  <tbody>${trendRows}</tbody>
-                </table>
-              </div>
-            </section>
-          </div>
-
-          <section class="mh-card mh-anchor" id="mh-briefs">
-            <h2>Daily Member Briefs &amp; Visual Edge Tools</h2>
-            <p class="mh-note">Direct links to every member brief and interactive edge explorer.</p>
-            <div class="mh-brief-links">
-              <a class="mh-brief-tile" href="/nba/member-brief/"><small>Daily NBA</small><strong>NBA Member Brief &rarr;</strong><span>Full slate reasoning, injury inputs &amp; referee crew splits</span></a>
-              <a class="mh-brief-tile" href="/nfl/member-brief/"><small>Weekly NFL</small><strong>NFL Member Brief &rarr;</strong><span>QB matchups, weather wind checks &amp; game reads</span></a>
-              <a class="mh-brief-tile" href="/nba/results/"><small>Edge Analytics</small><strong>NBA Results Edge Heatmap &rarr;</strong><span>Profit curve, Market x Price heatmap &amp; team/player leaks</span></a>
-              <a class="mh-brief-tile" href="/nfl/results/"><small>Edge Analytics</small><strong>NFL Results Edge Heatmap &rarr;</strong><span>Spread &amp; moneyline visual breakdown</span></a>
+          <section class="mh-card" id="mh-nfl">
+            <h2>NFL WR1/WR2 Receiving Yards</h2>
+            <p class="mh-note">${nflFallbackNote ? `<b>${esc(nflFallbackNote)}</b> &middot; ` : ""}${nflDayRec.graded ? `Graded: <b>${nflDayRec.w}-${nflDayRec.l} (${fmtU(nflDayRec.u)})</b> &middot; ` : ""}Largest gaps first. Not graded calls.</p>
+            <div class="mh-tbl-wrap">
+              <table class="mh-tbl">
+                <thead><tr><th>Player</th><th>Line</th><th class="r">Leo</th><th class="r">Price</th><th class="r">Status / Result</th></tr></thead>
+                <tbody>${nflRows}</tbody>
+              </table>
             </div>
           </section>
         </div>
+      `;
+
+      const trendsPanelHtml = `
+        <div class="mh-dash">
+          <section class="mh-card" id="mh-trends">
+            <h2>${showLiveTrends ? "NBA Trends + Leo Alignment" : `Official Trend Calls · ${esc(fmtDateNice(dt))}`}</h2>
+            <p class="mh-note">${showLiveTrends ? "Active 2-season NBA trend spots paired with Leo&rsquo;s spread or total." : "Official Trend Calls saved on this date with final score and result."}</p>
+            <div class="mh-tbl-wrap">
+              <table class="mh-tbl">
+                <thead><tr><th>${showLiveTrends ? "Game" : "Call"}</th><th>Trend Play</th><th class="r">${showLiveTrends ? "Leo Number" : "Final"}</th><th class="r">${showLiveTrends ? "Alignment" : "Result"}</th></tr></thead>
+                <tbody>${trendRows}</tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="mh-card" id="mh-briefs">
+            <h2>Briefs &amp; Results Tools</h2>
+            <div class="mh-brief-links">
+              <a class="mh-brief-tile" href="/nba/member-brief/"><small>Daily NBA</small><strong>NBA Member Brief &rarr;</strong><span>Slate reads, injuries &amp; ref crews</span></a>
+              <a class="mh-brief-tile" href="/nfl/member-brief/"><small>Weekly NFL</small><strong>NFL Member Brief &rarr;</strong><span>QB matchups, wind checks &amp; game reads</span></a>
+              <a class="mh-brief-tile" href="/nba/results/"><small>NBA Results</small><strong>NBA Edge Heatmap &rarr;</strong><span>Profit curve &amp; market breakdown</span></a>
+              <a class="mh-brief-tile" href="/nfl/results/"><small>NFL Results</small><strong>NFL Edge Heatmap &rarr;</strong><span>Spread &amp; moneyline results</span></a>
+            </div>
+          </section>
+        </div>
+      `;
+
+      const activePanelHtml = activeTab === "sheets"
+        ? sheetsPanelHtml
+        : activeTab === "lab"
+          ? renderLabBoardSection(labData, labSportFilter)
+          : activeTab === "trends"
+            ? trendsPanelHtml
+            : renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice);
+
+      ROOT.innerHTML = `
+        <header class="mh-topbar">
+          <div class="mh-topbar-left">
+            <h1 class="mh-topbar-title">Member Hub${user.name ? " · " + esc(user.name.split(" ")[0]) : ""}</h1>
+            <div class="mh-topbar-meta">
+              <span class="mh-dot-live">&#9679; Active</span>
+              <span>${esc(user.email)}</span>
+            </div>
+          </div>
+          <div class="mh-topbar-right">
+            <div class="mh-date-inline" aria-label="Change date">
+              <button type="button" id="mh-prev-day" ${idx <= 0 ? "disabled" : ""} aria-label="Previous date">&larr;</button>
+              <select id="mh-date-pick" aria-label="Select date">${optionsHtml}</select>
+              <button type="button" id="mh-next-day" ${idx < 0 || idx >= allDates.length - 1 ? "disabled" : ""} aria-label="Next date">&rarr;</button>
+            </div>
+            <button type="button" class="mh-logout" id="mh-logout-btn">Sign Out</button>
+          </div>
+        </header>
+
+        <nav class="mh-workspace-tabs" aria-label="Member Hub views">
+          <div class="mh-ws-group" role="tablist">
+            <button type="button" role="tab" aria-selected="${activeTab === "games"}" class="mh-ws-tab${activeTab === "games" ? " active" : ""}" data-ws-tab="games">Games <span class="cnt">${dayAnalysisCount}</span></button>
+            <button type="button" role="tab" aria-selected="${activeTab === "sheets"}" class="mh-ws-tab${activeTab === "sheets" ? " active" : ""}" data-ws-tab="sheets">Projections <span class="cnt">${nbaCalls.length}</span></button>
+            <button type="button" role="tab" aria-selected="${activeTab === "lab"}" class="mh-ws-tab${activeTab === "lab" ? " active" : ""}" data-ws-tab="lab">Lab Board <span class="cnt">${labSum.total_lanes}</span></button>
+            <button type="button" role="tab" aria-selected="${activeTab === "trends"}" class="mh-ws-tab${activeTab === "trends" ? " active" : ""}" data-ws-tab="trends">Trends &amp; Briefs</button>
+          </div>
+          <div class="mh-ws-ext">
+            <a href="/nba/scoreboard/?d=${encodeURIComponent(dt)}">NBA Board &rarr;</a>
+            <a href="/nfl/scoreboard/">NFL Board &rarr;</a>
+          </div>
+        </nav>
+
+        <div class="mh-dash">${activePanelHtml}</div>
       `;
 
       const logoutBtn = document.getElementById("mh-logout-btn");
@@ -881,12 +859,20 @@
 
       const prevBtn = document.getElementById("mh-prev-day");
       const nextBtn = document.getElementById("mh-next-day");
-      const latestBtn = document.getElementById("mh-latest-day");
       const pickSel = document.getElementById("mh-date-pick");
       if (prevBtn) prevBtn.addEventListener("click", () => { if (idx > 0) renderForDate(allDates[idx - 1]); });
       if (nextBtn) nextBtn.addEventListener("click", () => { if (idx >= 0 && idx < allDates.length - 1) renderForDate(allDates[idx + 1]); });
-      if (latestBtn) latestBtn.addEventListener("click", () => { if (latestDate) renderForDate(latestDate); });
       if (pickSel) pickSel.addEventListener("change", e => { if (e.target.value) renderForDate(e.target.value); });
+
+      ROOT.querySelectorAll("[data-ws-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-ws-tab");
+          if (tab && tab !== activeTab) {
+            activeTab = tab;
+            renderForDate(selectedDate);
+          }
+        });
+      });
 
       ROOT.querySelectorAll("[data-gb-game]").forEach(btn => {
         btn.addEventListener("click", () => {
