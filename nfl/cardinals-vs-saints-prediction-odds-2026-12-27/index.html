@@ -580,18 +580,18 @@ table.bx tr:last-child td{border-bottom:0}
     </article>
     <article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PASSING YARDS</span>
+        <span class="vl-mkt">RECEIVING YARDS</span>
         <span class="vl-badge">PROJECTION</span>
       </div>
-      <h3 class="vl-title">Spencer Rattler · Pass Yds</h3>
-      <div class="vl-sub">Saints QB1</div>
+      <h3 class="vl-title">Cardinals +7.5</h3>
+      
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>221 yds</b></div>
-        <div class="vl-num"><small>Line</small><b>239.5 (-113)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-18.5 yds</b></div>
+        <div class="vl-num"><small>Leo</small><b>Saints -4.8</b></div>
+        <div class="vl-num"><small>Line</small><b>Saints -7.5</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+2.7 pts</b></div>
       </div>
-      <div class="vl-live" data-nfl-vl-yards="2026_16_ARI_NO|spencerrattler" style="margin-top:8px"></div>
-      <p class="vl-note">6.6 yds/att on 33.8 proj vol (4 GP).</p>
+      <div class="vl-live" data-nfl-vl-yards="2026_16_ARI_NO|jordyntyson" style="margin-top:8px"></div>
+      <p class="vl-note">7.1 yds/tgt on 5 proj vol (7 GP).</p>
     </article></div>
     </div>
   </section>
@@ -1019,7 +1019,7 @@ table.bx tr:last-child td{border-bottom:0}
 
       
   <h2 class="sec" id="injuries">Cardinals vs Saints injury report</h2>
-  <p class="sub">Cardinals and Saints, Week 16, Sun, Dec 27, 11:52 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
+  <p class="sub">Cardinals and Saints, Week 16, Sun, Dec 27, 11:55 AM ET. <a href="/how-to-read-an-nfl-injury-report/">Reading the report</a></p>
   <div class="tdgrid"><div class="tdcard injcard"><div class="td-head"><img src="/img/nfl/ARI.png" alt=""><b>ARI</b>
       <span class="sc-season">Game status</span></div>
     <p class="injsum">2 out &middot; 3 questionable</p>
@@ -1396,7 +1396,7 @@ table.bx tr:last-child td{border-bottom:0}
   const recCalls = [];
   const leanCalls = [];
   const jfCalls = [];
-  const vlYardLeans = [{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"ARI","player":"Carson Beck","market":"QB_PASS_YARDS","side":"under","line":208.5},{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"ARI","player":"Jeremiyah Love","market":"RB_RUSH_YARDS","side":"over","line":29.5},{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"ARI","player":"Simi Fehoko","market":"WR_REC_YARDS","side":"under","line":18.5},{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"NO","player":"Spencer Rattler","market":"QB_PASS_YARDS","side":"under","line":239.5}];
+  const vlYardLeans = [{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"ARI","player":"Jeremiyah Love","market":"RB_RUSH_YARDS","side":"over","line":29.5},{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"ARI","player":"Carson Beck","market":"QB_PASS_YARDS","side":"under","line":206.5},{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"ARI","player":"Simi Fehoko","market":"WR_REC_YARDS","side":"under","line":18.5},{"type":"yards","date":"2026-12-27","game_id":"2026_16_ARI_NO","team":"NO","player":"Jordyn Tyson","market":"WR_REC_YARDS","side":"under","line":38.5}];
   const vlTdLeans = [];
   if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
