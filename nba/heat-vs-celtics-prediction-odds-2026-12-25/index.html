@@ -230,7 +230,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   <p class="lx-eye">Leo&#39;s analysis · Heat vs Celtics</p>
   <h2 class="lx-h">Final: Heat 85, Celtics 131</h2>
   <p class="lx-sub">Leo had the Celtics at 63%: right winner.</p>
-  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Josh Tiven (Crew Chief)</strong> &middot; Crew Home ATS 46.7% · Over 48.4% · 39.7 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Josh Tiven · Marat Kogut · Nate Green</div></div><a href="/nba/referees/josh-tiven/">Crew splits &rarr;</a></div>
+  <div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>Josh Tiven (Crew Chief)</strong> &middot; Crew Home ATS 46.9% · Over 48.1% · 39.8 fouls/g<div style="margin-top:3px;opacity:.9">Crew: Josh Tiven · Marat Kogut · Nate Green</div></div><a href="/nba/referees/josh-tiven/">Crew splits &rarr;</a></div>
   
   <div class="lx-chips"><div class="lx-chip"><span class="lx-l">Leo win chance</span><span class="lx-v">Celtics 63%</span></div><div class="lx-chip"><span class="lx-l">Leo spread</span><span class="lx-v">Celtics -5</span></div><div class="lx-chip"><span class="lx-l">The Line</span><span class="lx-v">Celtics -6.5</span><span class="lx-n">BOS -230 · MIA +191</span></div><div class="lx-chip"><span class="lx-l">Leo Pick</span><span class="lx-v">No call</span><span class="lx-n">No pick on this game</span></div></div>
   <p class="lx-why">Why</p><ul class="lx-list"><li>Biggest reason for Leo&#39;s 63%: the Celtics rate about 2.3 points a game stronger in Leo&#39;s model. The Celtics (23-8) average 113 points a game against a Heat defense allowing 116.8, putting their projected scoring right near their season pace at around 114.9 points.</li><li>The Heat (20-10) average 118.5 points a game against a Celtics defense allowing 103.8, so Leo expects the Heat on the lower end of their scoring range around 111.2 points (7.3 below their season pace).</li><li>Leo expects the Celtics to win by 5, compared to the market line at 6.5. Leo and the market line are closely aligned here, leaving minimal spread discrepancy.</li><li>The Celtics have won their last 5 games.</li></ul>
@@ -417,11 +417,11 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num">47.1 <span class="dim">(+0.3)</span></td>
   </tr><tr>
     <td><b>Marat Kogut</b></td>
-    <td class="num">67</td>
-    <td class="num"><b>47.8%</b> <span class="dim">(32-35)</span></td>
-    <td class="num"><b>59.1%</b> <span class="dim">(39-27)</span></td>
-    <td class="num">39.4 <span class="dim">(-0.4)</span></td>
-    <td class="num">45.9 <span class="dim">(-0.4)</span></td>
+    <td class="num">68</td>
+    <td class="num"><b>48.5%</b> <span class="dim">(33-35)</span></td>
+    <td class="num"><b>58.2%</b> <span class="dim">(39-28)</span></td>
+    <td class="num">39.7 <span class="dim">(-0.2)</span></td>
+    <td class="num">46.3 <span class="dim">(-0.2)</span></td>
   </tr><tr>
     <td><b>Nate Green</b></td>
     <td class="num">66</td>
@@ -786,7 +786,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: false, label: "LIVE LEANS TRACKER" });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: false, hideRecord: false, label: "LIVE LEANS TRACKER" });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');
