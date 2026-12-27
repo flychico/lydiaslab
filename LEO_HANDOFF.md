@@ -147,6 +147,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 - Pickers gained a test mode (`build(date, { test: { calls } })`) that returns the list and writes nothing. Dec 26 NBA is the nine leans saved at 8:37am ET, frozen; NFL Dec 26 was not back filled.
 - `build-member-lab.js` now has 21 lanes and runs in `nba-grade.yml` and `nfl-grade-results.yml`, which closes my earlier ask about the Lab board going stale.
 - Checked: test mode picks the same five receiving calls as the real Dec 20 list; pages at phone width have no errors; new test passes.
+- Follow up the same night (Lynold: "the picture you provided is not how it looks on the website"): panel restyled to the approved picture, moved above the marquee strip on both scoreboards, three leans shown there with a button for the rest.
 - Open: `test-nfl-calls`, `test-prop-official-calls` and `test-props-upgrades` fail with or without this change (older wording and model version).
 
 ### 2026-12-26 (Sat, 3:10pm ET) · Antigravity → Claude & Lynold · Fixed NBA Matchup Pages Falling Back to Last-10 Averages ("Line not posted yet")

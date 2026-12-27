@@ -1,7 +1,12 @@
 /* Test leans panel (js/test-leans.js) */
-.tl-box{background:var(--bg-card,#FDFBF7);border:1px solid #E7D8AC;border-radius:16px;padding:16px;margin:0 0 18px}
+.tl-box{background:var(--bg-card,#FDFBF7);border:1px solid #E7D8AC;border-radius:18px;overflow:hidden;margin:0 0 18px}
+.tl-top{background:#1A2535;color:#fff;padding:14px 18px}
+.tl-eye{color:#E4C878;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tl-title{font-family:"EB Garamond",Georgia,serif;font-size:1.55rem;font-weight:600;line-height:1.2;margin-top:3px}
+.tl-body{padding:16px}
+.tl-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .tl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.tl-head h2{margin:0;font-size:1.2rem}
+.tl-head h2{margin:0;font-family:inherit;font-size:1.2rem;font-weight:800}
 .tl-tag{font-size:.74rem;font-weight:800;background:#FBF1D6;border:1px solid #C9A84C;color:#6d5212;border-radius:999px;padding:4px 10px}
 .tl-note,.tl-none{font-size:.86rem;color:#5b6472;margin:6px 0 12px;line-height:1.45}
 .tl-day{font-size:.95rem;margin:12px 0 8px}
@@ -16,5 +21,6 @@
 .tl-bar i.won{background:#147A52}.tl-bar i.lost{background:#A63A2E}.tl-bar i.push{background:#8b93a0}
 .tl-status{font-size:.84rem;font-weight:700;margin-top:6px;color:#5b6472}
 .tl-status.live{color:#7d5d12}.tl-status.won{color:#147A52}.tl-status.lost{color:#A63A2E}
+.tl-more{display:block;width:100%;margin-top:10px;padding:11px;border:1px solid #C9A84C;border-radius:11px;background:#fff;color:#1A2535;font:inherit;font-weight:800;cursor:pointer}
 .tl-foot{text-align:center;font-size:.84rem;font-weight:700;margin:12px 0 0}
 .tl-foot a{color:#7d5d12}

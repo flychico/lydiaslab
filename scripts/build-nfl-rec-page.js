@@ -268,7 +268,7 @@ function buildHtml() {
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
-<link rel="stylesheet" href="/css/test-leans.css">
+<link rel="stylesheet" href="/css/test-leans.css?v=20261227">
 <script type="application/ld+json">${JSON.stringify(faqLd)}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
@@ -379,7 +379,7 @@ ${staticNav("nfl")}
 ${staticFooter()}
 <script src="/js/app.js"></script>
 <script src="/js/live-props.js?v=20261204"></script>
-<script src="/js/test-leans.js"></script>
+<script src="/js/test-leans.js?v=20261227"></script>
 <script src="/js/card-share.js"></script>
 <script>
 renderNav("/nfl/receiving-yards/"); renderFooter();
