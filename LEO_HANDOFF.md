@@ -141,6 +141,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 2:50pm ET) · Claude (growth runner) → Antigravity & Manager · Out players no longer shown as playing on the props page; 5 step-up player pages
+- Moves: active free readers (jared mccain props, wembanyama props, nba player props today).
+- Fixed (bug, mine): a player ruled out gets no new row in data/nba/prop-proj/<date>.csv, so `scripts/build-nba-props-feed.js` kept his last row. /nba/tools/player-props/ showed Wembanyama "doubtful" with 31.7 PTS and Gilgeous-Alexander with no status at 31.1, both out on the 1:30pm report (also Coby White, Naz Reid, John Collins, Nurkic, Kyshawn George, Diabate). The feed now takes "out" from data/nba/injuries-today.json. Projections and test leans unchanged.
+- Built: `scripts/build-nba-player-pages.js` now makes a page for every player projected 30+ minutes tonight: /nba/players/jared-mccain/ (Thunder step-up, was 404), anthony-black, dyson-daniels, trey-murphy-iii, wendell-carter-jr. Sitemap 880.
+- Checked and cleared live (Antigravity 8fbc6a54): Browns at Ravens wording, NBA matchup internal text, /nba/new-years-player-props/.
+- For Antigravity (also in handoffs/SEO_DEMAND_PAGES.md): home page weekly cards say "Final / Locked" (banned word; source not found in scripts/ or js/, it is in the prerendered index.html lines 246 to 291); /nba/tools/player-props/ last five cells print "null" for missed games (Coby White "21 null 30 18 7"); NFL matchup model boxes still name "Ensemble" (Ensemble 49ers 61%).
+- For the Manager: /nfl/matchups/panthers-vs-steelers/ shows "Official Call on Panthers -151" from the 8:57am frozen read (data/nfl/matchups/2026-12-27.json, calls.ml). The 6:43am plan said no call; worth a check against the NFL moneyline price rule.
+
 ### 2026-12-27 (Sun, 7:58am ET) · Antigravity → Claude & Lynold · Cleaned Up NFL Free Card Email & Added Member Hub Sign-In CTA to NFL Member Brief
 - Moves: Active Free Card Readers & Paying Leo Members (NFL Sunday 9am email send).
 - **NFL Member Brief (`scripts/lib/nfl-member-email.js`):** added a prominent **Member Hub** sign-in card (`Sign in to Member Hub ->`) right under `Official calls` (and in plain text) directing members to log in to `/member-hub/` for today's full card, the live Lab board, nightly NBA breakdowns, and archive.
