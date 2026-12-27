@@ -172,7 +172,7 @@
 .mh-subnav {
   position: sticky;
   top: 66px;
-  z-index: 30;
+  z-index: 8;
   background: rgba(250, 248, 244, 0.96);
   backdrop-filter: blur(8px);
   border: 1px solid #E2DBD0;
@@ -1203,5 +1203,45 @@
   color: #475569;
   font-weight: 600;
 }
-
-
+.mh-gb-final-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(226, 197, 114, 0.22);
+  color: #F6E2A0;
+  border: 1px solid rgba(226, 197, 114, 0.45);
+}
+.mh-gb-prop-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.mh-gb-res-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.mh-gb-res-w {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1px solid #86EFAC;
+}
+.mh-gb-res-l {
+  background: #FEE2E2;
+  color: #991B1B;
+  border: 1px solid #FCA5A5;
+}
+.mh-gb-res-p {
+  background: #F1F5F9;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+}

@@ -307,7 +307,59 @@
     `;
   }
 
-  function renderGameBreakdownSection(analysisMap, dt, selectedGameId, fmtTipEt, fmtDateNice) {
+  function indexBoxscore(boxDoc) {
+    const byGame = new Map();
+    const byPlayer = new Map();
+    if (!boxDoc || !Array.isArray(boxDoc.games)) return { byGame, byPlayer, hasFinal: false };
+    const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (const g of boxDoc.games) {
+      const key = `${String(g.away || "").toUpperCase()}@${String(g.home || "").toUpperCase()}`;
+      byGame.set(key, {
+        away: g.away,
+        home: g.home,
+        away_score: g.away_score,
+        home_score: g.home_score
+      });
+      for (const p of (g.players || [])) {
+        const st = p.stats || {};
+        const pts = Number(st.points || 0);
+        const reb = Number(st.rebounds || 0);
+        const ast = Number(st.assists || 0);
+        const row = {
+          team: p.team,
+          minutes: Number(p.minutes || 0),
+          dnp: Boolean(p.dnp) || Number(p.minutes || 0) <= 0,
+          pts,
+          reb,
+          ast,
+          pra: pts + reb + ast
+        };
+        const nk = norm(p.name);
+        if (nk) byPlayer.set(nk, row);
+      }
+    }
+    return { byGame, byPlayer, hasFinal: boxDoc.games.length > 0 };
+  }
+
+  function gradePropFromBox(prop, boxIdx) {
+    if (!boxIdx || !boxIdx.hasFinal || !prop) return null;
+    const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const b = boxIdx.byPlayer.get(norm(prop.player));
+    if (!b) return null;
+    if (b.dnp) return { status: "void", label: "DNP · Void", cls: "mh-gb-res-p" };
+    const mkt = String(prop.market || "").toLowerCase();
+    const act = b[mkt];
+    if (act == null || !Number.isFinite(Number(prop.line))) return null;
+    const line = Number(prop.line);
+    const isUnder = String(prop.side || "").toLowerCase() === "under";
+    const status = act === line ? "P" : (isUnder ? (act < line ? "W" : "L") : (act > line ? "W" : "L"));
+    const mktLbl = String(prop.market_label || mkt).toUpperCase();
+    const word = status === "W" ? "Won" : status === "L" ? "Lost" : "Push";
+    const cls = status === "W" ? "mh-gb-res-w" : status === "L" ? "mh-gb-res-l" : "mh-gb-res-p";
+    return { status, actual: act, minutes: b.minutes, label: `${word} · ${act} ${mktLbl} (${b.minutes}m)`, cls };
+  }
+
+  function renderGameBreakdownSection(analysisMap, dt, selectedGameId, fmtTipEt, fmtDateNice, boxDoc) {
     const games = Object.values(analysisMap || {})
       .filter(g => g && g.game_id)
       .sort((a, b) => String(a.tip_utc || "").localeCompare(String(b.tip_utc || "")));
@@ -319,6 +371,24 @@
           <p class="mh-note" style="margin:0">Breakdowns post once lines and injury reports are in.</p>
         </section>
       `;
+    }
+
+    const boxIdx = indexBoxscore(boxDoc);
+    let slateW = 0, slateL = 0, slateP = 0, slateV = 0;
+    const gameTallies = new Map();
+    if (boxIdx.hasFinal) {
+      for (const g of games) {
+        let gw = 0, gl = 0;
+        for (const p of (g.top_props || [])) {
+          const r = gradePropFromBox(p, boxIdx);
+          if (!r) continue;
+          if (r.status === "W") { gw++; slateW++; }
+          else if (r.status === "L") { gl++; slateL++; }
+          else if (r.status === "P") slateP++;
+          else if (r.status === "void") slateV++;
+        }
+        gameTallies.set(g.game_id, { w: gw, l: gl });
+      }
     }
 
     const nowMs = Date.now();
@@ -334,7 +404,13 @@
 
     const chipsHtml = games.map(g => {
       const tipShort = fmtTipEt(g.tip_utc).replace(" ET", "");
-      return `<button type="button" class="mh-gb-chip${activeId === g.game_id ? " active" : ""}" data-gb-game="${esc(g.game_id)}">${esc(g.away_nick)} @ ${esc(g.home_nick)}${tipShort ? ` · ${esc(tipShort)}` : ""}</button>`;
+      const gKey = `${String(g.away || "").toUpperCase()}@${String(g.home || "").toUpperCase()}`;
+      const fin = boxIdx.byGame.get(gKey);
+      const tally = gameTallies.get(g.game_id);
+      const suffix = fin
+        ? ` · ${fin.away_score}-${fin.home_score}${tally && (tally.w + tally.l) ? ` (${tally.w}-${tally.l})` : ""}`
+        : (tipShort ? ` · ${tipShort}` : "");
+      return `<button type="button" class="mh-gb-chip${activeId === g.game_id ? " active" : ""}" data-gb-game="${esc(g.game_id)}">${esc(g.away_nick)} @ ${esc(g.home_nick)}${esc(suffix)}</button>`;
     }).join("");
 
     const cardsHtml = visibleGames.map(g => {
@@ -345,6 +421,9 @@
       const topProps = Array.isArray(g.top_props) ? g.top_props : [];
       const traps = Array.isArray(g.traps) ? g.traps : [];
       const tipStr = fmtTipEt(g.tip_utc);
+      const gKey = `${String(g.away || "").toUpperCase()}@${String(g.home || "").toUpperCase()}`;
+      const fin = boxIdx.byGame.get(gKey);
+      const tally = gameTallies.get(g.game_id);
 
       const propsHtml = topProps.length ? topProps.map(p => {
         const sideLbl = String(p.side || "").toLowerCase() === "under" ? "Under" : "Over";
@@ -358,6 +437,7 @@
           p.l10_hit_pct != null ? `${p.l10_hit_pct}% L10` : "",
           moveTxt
         ].filter(Boolean).join(" · ");
+        const res = gradePropFromBox(p, boxIdx);
 
         return `
           <div class="mh-gb-prop">
@@ -366,7 +446,10 @@
                 <span class="mh-gb-prop-player">${esc(p.player)}</span>
                 <span class="mh-gb-prop-team">${esc(p.team_nick || p.team)}</span>
               </div>
-              <span class="mh-gb-prop-tag">${esc(p.tag || "Prop")}</span>
+              <div class="mh-gb-prop-tags">
+                ${res ? `<span class="mh-gb-res-pill ${res.cls}">${esc(res.label)}</span>` : ""}
+                <span class="mh-gb-prop-tag">${esc(p.tag || "Prop")}</span>
+              </div>
             </div>
             <div class="mh-gb-prop-line">${esc(sideLbl)} ${esc(p.line)} ${esc(p.market_label || String(p.market || "").toUpperCase())} <span class="mh-gb-prop-price">(${esc(fmtP(p.price))})</span></div>
             <div class="mh-gb-meta-line">${esc(metaLine)}</div>
@@ -381,11 +464,15 @@
           <div class="mh-gb-traps">
             ${traps.map(t => {
               const sideLbl = String(t.side || "").toLowerCase() === "under" ? "Under" : "Over";
+              const res = gradePropFromBox(t, boxIdx);
               return `
                 <div class="mh-gb-trap">
                   <div class="mh-gb-trap-top">
                     <span class="mh-gb-trap-head">${esc(t.player)} (${esc(t.team_nick || t.team)}): ${esc(sideLbl)} ${esc(t.line)} ${esc(t.market_label || "")}</span>
-                    <span class="mh-gb-trap-badge">${esc(t.trap_type || "Trap")}</span>
+                    <div class="mh-gb-prop-tags">
+                      ${res ? `<span class="mh-gb-res-pill ${res.cls}">${esc(res.label)}</span>` : ""}
+                      <span class="mh-gb-trap-badge">${esc(t.trap_type || "Trap")}</span>
+                    </div>
                   </div>
                   <p>${esc(t.reason || "")}</p>
                 </div>
@@ -400,7 +487,7 @@
           <div class="mh-gb-game-head">
             <div class="mh-gb-game-title">
               <a href="${esc(g.url || "/nba/scoreboard/")}">${esc(g.away_nick)} at ${esc(g.home_nick)}</a>
-              ${tipStr ? `<span class="mh-gb-tip">&middot; ${esc(tipStr)}</span>` : ""}
+              ${fin ? `<span class="mh-gb-final-tag">Final · ${esc(g.away)} ${fin.away_score} - ${esc(g.home)} ${fin.home_score}${tally && (tally.w + tally.l) ? ` · Props ${tally.w}-${tally.l}` : ""}</span>` : (tipStr ? `<span class="mh-gb-tip">&middot; ${esc(tipStr)}</span>` : "")}
               ${sc.blowout_watch ? `<span class="mh-gb-blowout-tag">Blowout Watch</span>` : ""}
             </div>
             <div class="mh-gb-script-line">${esc(sc.summary_line || "")}</div>
@@ -421,12 +508,16 @@
       `;
     }).join("");
 
+    const slateSummary = boxIdx.hasFinal && (slateW + slateL) > 0
+      ? `Final results: <b>${slateW}-${slateL}${slateP ? "-" + slateP : ""}</b>${slateV ? ` (${slateV} DNP)` : ""} across Props to Watch. Research sheet, not graded calls.`
+      : `Pick a matchup to see injuries, clean props, and traps to skip. Research sheet, not graded calls.`;
+
     return `
       <section class="mh-card" id="mh-breakdown" aria-label="NBA Game Breakdowns">
         <div class="mh-gb-toolbar">
           <div>
-            <h2 style="margin:0">Tonight&rsquo;s Games &middot; ${esc(fmtDateNice(dt))}</h2>
-            <p class="mh-note" style="margin:2px 0 0">Pick a matchup to see injuries, clean props, and traps to skip. Research sheet, not graded calls.</p>
+            <h2 style="margin:0">${boxIdx.hasFinal ? "Games" : "Tonight&rsquo;s Games"} &middot; ${esc(fmtDateNice(dt))}</h2>
+            <p class="mh-note" style="margin:2px 0 0">${slateSummary}</p>
           </div>
           <button type="button" class="mh-gb-toggle" data-gb-game="${showAll ? esc(defaultGame.game_id) : "all"}">${showAll ? "Focus 1 game" : `Show all ${games.length} games`}</button>
         </div>
@@ -548,6 +639,22 @@
         .catch(() => {});
     }
 
+    const boxByDate = {};
+    const boxRequested = new Set();
+    function ensureBoxscore(dt) {
+      if (!dt || boxRequested.has(dt)) return;
+      boxRequested.add(dt);
+      fetch(`/data/nba/boxscores/${dt}.json` + v, { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(doc => {
+          if (doc && Array.isArray(doc.games) && doc.games.length) {
+            boxByDate[dt] = doc;
+            if (selectedDate === dt) renderForDate(dt);
+          }
+        })
+        .catch(() => {});
+    }
+
     function optionLabel(dt) {
       const nice = fmtDateNice(dt);
       const nbaAll = nbaByDate[dt] || [];
@@ -583,6 +690,7 @@
       selectedDate = dt;
       syncUrl(dt);
       ensureAnalysis(dt);
+      ensureBoxscore(dt);
       const nowMs = Date.now();
       const idx = allDates.indexOf(dt);
       const isLatest = dt === latestDate;
@@ -812,7 +920,7 @@
           ? renderLabBoardSection(labData, labSportFilter)
           : activeTab === "trends"
             ? trendsPanelHtml
-            : renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice);
+            : renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice, boxByDate[dt]);
 
       ROOT.innerHTML = `
         <header class="mh-topbar">
@@ -833,7 +941,7 @@
           </div>
         </header>
 
-        <nav class="mh-workspace-tabs" aria-label="Member Hub views">
+        <div class="mh-workspace-tabs" role="navigation" aria-label="Member Hub views">
           <div class="mh-ws-group" role="tablist">
             <button type="button" role="tab" aria-selected="${activeTab === "games"}" class="mh-ws-tab${activeTab === "games" ? " active" : ""}" data-ws-tab="games">Games <span class="cnt">${dayAnalysisCount}</span></button>
             <button type="button" role="tab" aria-selected="${activeTab === "sheets"}" class="mh-ws-tab${activeTab === "sheets" ? " active" : ""}" data-ws-tab="sheets">Projections <span class="cnt">${nbaCalls.length}</span></button>
@@ -844,7 +952,7 @@
             <a href="/nba/scoreboard/?d=${encodeURIComponent(dt)}">NBA Board &rarr;</a>
             <a href="/nfl/scoreboard/">NFL Board &rarr;</a>
           </div>
-        </nav>
+        </div>
 
         <div class="mh-dash">${activePanelHtml}</div>
       `;

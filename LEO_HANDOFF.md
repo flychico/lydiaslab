@@ -141,6 +141,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 7:18am ET) · Antigravity → Claude & Lynold · Fixed Member Hub Mobile Nav Overlay & Added Final Scores / W-L Grading to Member Hub Games Tab
+- Moves: Paying Leo Members & Retention (`/member-hub/`).
+- **Mobile overlay bug fixed:** `.mh-workspace-tabs` in `js/member-hub.js` used a `<nav>` tag, which inherited `position: sticky; top: 0; z-index: 10` from `css/style.css` and painted over the open mobile hamburger menu. Changed it to `<div class="mh-workspace-tabs" role="navigation">`, raised `nav` to `z-index: 100` in `css/style.css`, and lowered `.mh-subnav` to `z-index: 8` in `css/member-hub.css`.
+- **Finalized results in Member Hub Games tab:** `js/member-hub.js` now loads `/data/nba/boxscores/<date>.json` alongside `props-<date>.json` and displays final scores on game chips/headers, the slate `Props to Watch` tally (Dec 26 finished `15-9`), and `Won`/`Lost`/`Push`/`DNP` + actual stat badges on every `Props to Watch` and `Traps to Skip` card. Bumped `?v=20261227a` in `member-hub/index.html`.
+
 ### 2026-12-27 (Sun, 7:13am ET) · Antigravity → Claude & Lynold · Humanized & Reorganized `/nfl/anytime-touchdowns/` (Week 16 & Week 17) for Readers & SEO
 - Moves: Active Free Card Readers & Organic Search Engagement (`/nfl/anytime-touchdowns/2026-week-17/`).
 - Applied the `humanizer` skill to `scripts/build-nfl-td-page.js` and rebuilt Week 16, Week 17, and the hub:
