@@ -402,13 +402,6 @@ function sendConfirmation(env, row, token) {
   ]);
 }
 
-// Lynold, Sat 2026-12-26: "Moving forward I want to be bcc on all welcome emails."
-// The owner's copy address is the worker secret WELCOME_BCC (kept out of this public repo).
-function welcomeBcc(env, to) {
-  const bcc = clean(env.WELCOME_BCC || "", 254);
-  return isValidEmail(bcc) && bcc.toLowerCase() !== String(to || "").toLowerCase() ? { bcc: [bcc] } : {};
-}
-
 // Free list: separate welcome email scheduled 5 minutes later (sent once per reader, tracked via welcomed_at).
 // Styled with Leo's email-theme.js First Light palette (cream ground, navy CTA, gold wordmark).
 async function sendFreeWelcome(env, row, token) {
@@ -1313,3 +1306,4 @@ export default {
     return respond(wantsJson, origin, allowedOrigin, 200, { ok: true, emailed }, "You are on the list.");
   }
 };
+function welcomeBcc(env, to) { const bcc = clean(env.WELCOME_BCC || "", 254); return isValidEmail(bcc) && bcc.toLowerCase() !== String(to || "").toLowerCase() ? { bcc: [bcc] } : {}; }
