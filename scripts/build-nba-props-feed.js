@@ -248,6 +248,18 @@ function main() {
     };
   }
 
+  // A player ruled out gets no new projection row (project-nba-props.js skips him), so his
+  // last row keeps an older status ("doubtful", or blank). Take "out" from the newest
+  // injury list for this date so the feed never shows an out player as playing.
+  const inj = readJson(path.join(NBA, "injuries-today.json"));
+  if (inj && inj.date === date) {
+    const list = inj.players || inj.injuries || [];
+    const outIds = new Set(list
+      .filter(x => /^out$/i.test(String(x.official_status || x.status || "")))
+      .map(x => String(x.id)).filter(Boolean));
+    for (const p of playersMap.values()) if (outIds.has(String(p.id))) p.status = "out";
+  }
+
   const CALLS = require("./lib/nba-prop-calls");
   const { leansPublic } = require("./lib/lean-cutover");
   const playersOut = [...playersMap.values()]

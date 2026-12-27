@@ -932,6 +932,15 @@ function main() {
     }
   }
 
+  // Players Leo projects for 30+ minutes tonight (step-ups when a star sits, e.g. Jared McCain
+  // with Gilgeous-Alexander out) get a page too, so "<player> props" searches never 404.
+  for (const [pid, pe] of propsById) {
+    if ((pe.minutes || 0) >= 30 && String(pe.status || "").toLowerCase() !== "out") {
+      const sl = slugifyPlayer(pe.player);
+      if (sl) mustSlugs.add(sl);
+    }
+  }
+
   const stars = selectStars(adjustedPlayers, propsById, new Set(callsByPlayerId.keys()), mustSlugs);
   const byTeam = new Map();
   for (const s of stars) {
