@@ -287,9 +287,9 @@ function researchExplorer(all, games) {
   return `<section class="td-lab" id="research">
 <div class="td-lab-head">
   <div>
-    <p class="td-lab-eye">Interactive Research Workbench</p>
-    <h2>Filter every player, check payouts &amp; share player cards</h2>
-    <p class="dim small" style="margin:4px 0 0">Search all ${payload.length} projected players this week, filter by position or red-zone usage, and click any player to see your exact win payout, profit, Leo fair odds, and a one-click social share card.</p>
+    <p class="td-lab-eye">Touchdown Finder &amp; Payout Calculator</p>
+    <h2>Find your Week ${esc(wkNum)} TD spots &amp; check your book&rsquo;s odds</h2>
+    <p class="dim small" style="margin:4px 0 0">Filter all ${payload.length} players by game, position, or red-zone touches. Click any row to plug in your odds and see payout, edge, and fair price.</p>
   </div>
 </div>
 <div class="td-calc" id="td-ev-calc" hidden>
@@ -700,9 +700,9 @@ function top20Table(all, W) {
   const wkLabel = W && W.week ? `Week ${W.week}` : "this week";
   const inlineCtaRow = `<tr class="td-inline-cta-row" data-no-sort="1"><td colspan="${colCount}"><div class="td-inline-cta">
 <div class="td-inline-copy">
-<div class="td-inline-eye">Free Game-Day Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div>
-<div class="td-inline-title">Get final ${esc(wkLabel)} TD probabilities by email before kickoff</div>
-<p class="td-inline-sub">Updated with late injury adjustments, red-zone touches, and WR yardage projections. Free forever.</p>
+<div class="td-inline-eye">Free Game-Day Card</div>
+<div class="td-inline-title">Get final ${esc(wkLabel)} TD numbers by email before kickoff</div>
+<p class="td-inline-sub">Updated after final injury reports with red-zone touches and WR yardage projections. Free.</p>
 </div>
 <div class="td-inline-right">
 <form class="lydia-signup-form td-inline-form" data-list="free-preview" data-slot="td-inline" data-thanks="You are on the list. Final ${esc(wkLabel)} game-day TD projections arrive before kickoff.">
@@ -710,7 +710,7 @@ function top20Table(all, W) {
 <input type="hidden" name="bot-field">
 <button type="submit">Send Free Card &rarr;</button>
 </form>
-<div class="td-inline-trial">Want the live Lab board (every lane tracked to 200 graded) and nightly sheets? <a href="/membership/#join" data-leo-trial-cta="td_table_inline">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
+<div class="td-inline-trial">Want full game breakdowns and the live Lab board? <a href="/membership/#join" data-leo-trial-cta="td_table_inline">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
 </div>
 </div></td></tr>`;
   const rowList = [];
@@ -814,11 +814,11 @@ function leaderboard(all, W) {
 </li>`;
   }).join("\n");
   return `<section class="ldr" id="leaders">
-<p class="ldr-eye">Week ${W.week} · Leo's Top Healthy Touchdown Scorers (Red-Zone Confirmed · Projections Only)</p>
+<p class="ldr-eye">Week ${W.week} · Top 6 Healthy Scorers (Red-Zone Confirmed)</p>
 <ol class="ldr-list">
 ${rows}
 </ol>
-<p class="ldr-foot"><a href="#sleepers">Longshot sleepers (+200+)</a> · <a href="#research">Research workbench &amp; EV calc</a> · <a href="#top20">Top 20</a> · <a href="#how">How Leo works this out</a></p>
+<p class="ldr-foot"><a href="#research">Filter all players &amp; check payouts</a> · <a href="#sleepers">Longshot sleepers</a> · <a href="#top20">Top 20</a> · <a href="#how">How it works</a></p>
 </section>`;
 }
 function dateRangeLabel(W) {
@@ -848,10 +848,10 @@ function directAnswerBox(all, W, { hub, next, nextWeek, early }) {
     return `${p.player} (${TEAMS.nick(p.team)} ${p.position || ""}, ${pct(p.projection)}${priceBit}${rzBit})`;
   };
   const top3Sentence = top3.length >= 3
-    ? `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo projects <strong>${esc(fmtScorer(top3[0]))}</strong>, <strong>${esc(fmtScorer(top3[1]))}</strong>, and <strong>${esc(fmtScorer(top3[2]))}</strong> as the highest-probability anytime touchdown scorers across ${W.games.length} games.`
+    ? `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo&rsquo;s top anytime touchdown spots are <strong>${esc(fmtScorer(top3[0]))}</strong>, <strong>${esc(fmtScorer(top3[1]))}</strong>, and <strong>${esc(fmtScorer(top3[2]))}</strong> across ${W.games.length} games.`
     : `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo leads with ${top3.map(p => `<strong>${esc(fmtScorer(p))}</strong>`).join(" and ")} across ${W.games.length} games.`;
   const sleeperSentence = sleeper
-    ? `Top longshot sleeper with red-zone volume: <strong>${esc(sleeper.player)}</strong> (${esc(TEAMS.nick(sleeper.team))} ${esc(sleeper.position || "")}, ${pct(sleeper.projection)}${sleeper.market != null ? `, market ${esc(fmtPrice(sleeper.market))}` : `, fair ${esc(sleeper.leo_odds)}`}). `
+    ? `Top sleeper with real red-zone volume: <strong>${esc(sleeper.player)}</strong> (${esc(TEAMS.nick(sleeper.team))} ${esc(sleeper.position || "")}, ${pct(sleeper.projection)}${sleeper.market != null ? `, market ${esc(fmtPrice(sleeper.market))}` : `, fair ${esc(sleeper.leo_odds)}`}). `
     : "";
   const nextRange = nextWeek ? dateRangeLabel(nextWeek) : "";
   const nextLink = (hub && next && nextWeek)
@@ -859,16 +859,16 @@ function directAnswerBox(all, W, { hub, next, nextWeek, early }) {
     : "";
   return `<section class="td-answer" id="direct-answer" aria-label="Direct answer for NFL Week ${W.week} anytime touchdown scorers">
 <div class="td-ans-head">
-<span class="td-ans-eye">Direct Answer &middot; NFL Week ${W.week}${range ? ` (${esc(range)})` : ""}${early ? " &middot; Early Read" : ""}</span>
+<span class="td-ans-eye">NFL Week ${W.week}${range ? ` (${esc(range)})` : ""}${early ? " &middot; Early Read" : ""}</span>
 ${nextLink}
 </div>
 <h2>Who are the best anytime touchdown scorers in NFL Week ${W.week}?</h2>
 <p class="td-ans-lead">${top3Sentence}</p>
-<p class="td-ans-sub">${sleeperSentence}Featured players exclude Out, Doubtful, and Questionable statuses and require at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game. Built with zero sportsbook odds as model inputs; projections only, not graded official calls.</p>
+<p class="td-ans-sub">${sleeperSentence}Healthy players only (at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game), built with zero sportsbook odds as model inputs. Research projections, not graded calls.</p>
 <div class="td-ans-facts">
-<span><strong>Top 3 chances:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.projection)}`).join(" &middot; ")}</span>
-<span><strong>Slate:</strong> ${W.games.length} games, ${all.length} projected players</span>
-<span><strong>Next step:</strong> <a href="#top20">See full Top 20 table</a> &middot; <a href="#free-card">Free game-day email</a></span>
+<span><strong>Top 3:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.projection)}`).join(" &middot; ")}</span>
+<span><strong>Slate:</strong> ${W.games.length} games, ${all.length} players</span>
+<span><strong>Jump to:</strong> <a href="#research">TD Finder &amp; Calculator</a> &middot; <a href="#top20">Top 20</a> &middot; <a href="#free-card">Free email</a></span>
 </div>
 </section>`;
 }
@@ -877,7 +877,7 @@ function longshotSleepersSection(all, W) {
   const sleepers = selectSleepers(all, 6);
   if (!sleepers.length) return "";
   const cards = sleepers.map(p => {
-    const hook = tdScoutHook(p) || `Projected ${pct(p.projection)} to find the end zone.`;
+    const hook = tdScoutHook(p) || `Projected ${pct(p.projection)} to score.`;
     return `<article style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid #C9A84C;border-radius:12px;padding:12px 14px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
         <div style="display:flex;align-items:center;gap:8px;min-width:0">${LOGO(p.team)}<div><div style="font-weight:800;font-size:.96rem">${playerLinkHtml(p.player)} <span class="dim" style="font-weight:600;font-size:.8rem">${esc(p.position || "")}</span></div><div class="dim small">${esc(TEAMS.nick(p.team))} ${esc(matchup(p))}</div></div></div>
@@ -887,14 +887,11 @@ function longshotSleepersSection(all, W) {
     </article>`;
   }).join("\n");
   return `<section id="sleepers" style="margin:18px 0 22px">
-<h2 style="margin:0 0 4px">Week ${W.week} Longshot Touchdown Sleepers${hasMarket ? " (+200 or higher)" : ""}</h2>
-<p class="dim small" style="margin:0 0 12px">Healthy players with real red-zone volume who sit outside the heavy favorites. Information only, not graded calls.</p>
+<h2 style="margin:0 0 4px">Week ${W.week} Longshot Sleepers${hasMarket ? " (+200 or higher)" : ""}</h2>
+<p class="dim small" style="margin:0 0 12px">Healthy players getting red-zone work outside the heavy favorites.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">${cards}</div>
 </section>`;
 }
-// Lynold, 2026-11-27, liking Covers' weekly anytime touchdown article: a "likeliest scorer in every game" table up
-// top and a short written read per game, built only from the numbers on the page (not graded picks: the graded
-// ones are Leo's top 3 of the day). No photos, no grades, no betting asks.
 const PLURAL = { RB: "running backs", WR: "receivers", TE: "tight ends", QB: "quarterbacks", FB: "fullbacks" };
 const r1 = x => (Math.round(x * 10) / 10).toString();
 function posAvg(W) {
@@ -906,26 +903,39 @@ function posAvg(W) {
 function whyText(g, avg) {
   const [a, b] = g.players, m = g.m;
   if (!a) return "";
-  const st = a.td_stats || {}, opp = TEAMS.nick(a.team === m.home ? m.away : m.home), team = TEAMS.nick(a.team);
-  const out = [`${esc(a.player)} is Leo's likeliest scorer in this game at ${pct(a.projection)}, fair odds ${esc(a.leo_odds)}.`];
-  if (st.games) {
-    let t = `He has ${st.tds} touchdown${st.tds === 1 ? "" : "s"} this season and has scored in ${st.td_games} of ${st.games} games`;
-    if (st.games < 6 && st.prior_games) t += `, after ${st.prior_tds} in ${st.prior_games} games last season`;
-    const l5 = (st.last5 || []), k = l5.filter(x => x.td > 0).length;
-    if (l5.length >= 3) t += `, including ${k} of his last ${l5.length}`;
-    out.push(t + ".");
-    const use = [st.car_pg >= 1 ? `${r1(st.car_pg)} carries` : null, st.tgt_pg >= 1 ? `${r1(st.tgt_pg)} targets` : null].filter(Boolean);
-    if (use.length) out.push(`He averages ${use.join(" and ")} a game${st.rz_pg >= 1 ? `, including ${r1(st.rz_pg)} red-zone touches (${r1(st.i10_pg || 0)} inside the 10)` : ""}.`);
+  const st = a.td_stats || {}, opp = TEAMS.nick(a.team === m.home ? m.away : m.home);
+  const l5 = Array.isArray(st.last5) ? st.last5 : [];
+  const l5Hits = l5.filter(x => x.td > 0).length;
+  const av = avg && PLURAL[a.position] ? avg[a.position] : null;
+  const softDef = st.opp_allowed_pg != null && av && st.opp_allowed_pg >= av * 1.15;
+
+  // Vary the lead angle based on what actually stands out for this player (no copy-pasted template)
+  let lead;
+  if (l5.length >= 4 && l5Hits >= 4) {
+    lead = `${esc(a.player)} leads this matchup at ${pct(a.projection)} (${esc(a.leo_odds)}) after scoring in ${l5Hits} of his last ${l5.length} games.`;
+  } else if (st.rz_pg != null && st.rz_pg >= 2.5) {
+    lead = `${esc(a.player)} tops the board at ${pct(a.projection)} (${esc(a.leo_odds)}), averaging ${r1(st.rz_pg)} red-zone touches per game${st.i10_pg >= 0.8 ? ` (${r1(st.i10_pg)} inside the 10)` : ""}.`;
+  } else if (softDef) {
+    lead = `${esc(a.player)} sits at ${pct(a.projection)} (${esc(a.leo_odds)}) against a ${esc(opp)} defense allowing ${st.opp_allowed_pg.toFixed(2)} TDs per game to ${PLURAL[a.position]}.`;
+  } else {
+    lead = `${esc(a.player)} is Leo&rsquo;s top scorer here at ${pct(a.projection)} (fair ${esc(a.leo_odds)})${st.games ? ` with ${st.tds} TDs across ${st.games} games` : ""}.`;
   }
-  if (st.opp_allowed_pg != null && PLURAL[a.position]) {
-    const av = avg[a.position], x = st.opp_allowed_pg;
-    const cmp = av ? (x >= av * 1.15 ? ", more than most defenses on this week's slate" : x <= av * 0.85 ? ", fewer than most defenses on this week's slate" : ", about the slate average") : "";
-    out.push(`The ${esc(opp)} allow ${x.toFixed(2)} touchdowns a game to ${PLURAL[a.position]}${cmp}.`);
+
+  const bits = [];
+  if (st.rz_pg != null && st.rz_pg >= 1 && !(st.rz_pg >= 2.5 && !(l5.length >= 4 && l5Hits >= 4))) {
+    bits.push(`${r1(st.rz_pg)} red-zone touches/g`);
   }
-  if (a.team_ppg && a.opp_allowed) out.push(`The ${esc(team)} score ${r1(a.team_ppg)} points a game and the ${esc(opp)} allow ${r1(a.opp_allowed)}.`);
-  if (a.market != null && a.market_p) out.push(`The market price is ${esc(fmtPrice(a.market))}, an implied ${pct(a.market_p)} with the bookmaker's margin.`);
-  if (b) { const sb = b.td_stats || {}; out.push(`Next in this game: ${esc(b.player)} at ${pct(b.projection)} (${esc(b.leo_odds)})${sb.games ? `, ${sb.tds} touchdown${sb.tds === 1 ? "" : "s"} in ${sb.games} games` : ""}.`); }
-  return `<p class="td-why">${out.join(" ")}</p>`;
+  if (softDef && !(l5.length >= 4 && l5Hits < 4 && st.rz_pg < 2.5)) {
+    bits.push(`${esc(opp)} allow ${st.opp_allowed_pg.toFixed(2)} ${esc(a.position)} TDs/g`);
+  }
+  if (a.market != null) {
+    bits.push(`market ${esc(fmtPrice(a.market))}`);
+  }
+  if (b) {
+    bits.push(`next up: ${esc(b.player)} at ${pct(b.projection)} (${esc(b.leo_odds)})`);
+  }
+  const second = bits.length ? ` ${bits[0].charAt(0).toUpperCase() + bits[0].slice(1)}${bits.length > 1 ? "; " + bits.slice(1).join("; ") : ""}.` : "";
+  return `<p class="td-why">${lead}${second}</p>`;
 }
 function everyGameTable(games) {
   if (!games.length) return "";
@@ -936,13 +946,12 @@ function everyGameTable(games) {
 <td class="num"><strong>${pct(a.projection)}</strong> <span class="dim small">${esc(a.leo_odds)}</span>${BAR(a.projection)}</td>
 </tr>`; }).join("\n");
   return `<section id="every-game">
-<h2>Leo's likeliest scorer in every game</h2>
+<h2>Top scorer in every game</h2>
 <div class="table-wrap"><table class="td-table">
 <thead><tr><th>Game</th><th>Player</th><th class="num">Leo</th></tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>
-<p class="dim small">Projections only, not part of Leo's official graded record.</p>
 </section>`;
 }
 const CARD_LINE = `<p class="td-next"><a class="td-cta" href="#free-card">Get the final game-day numbers free by email &rarr;</a></p>`;
@@ -1011,53 +1020,51 @@ function page(W, { hub, prev, next, nextWeek, current }) {
     });
   }).join("\n");
   const faq = [
-    { q: `Who are the best anytime touchdown scorers in NFL Week ${W.week}?`, a: `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo projects ${best.slice(0, 3).map(p => `${p.player} (${TEAMS.nick(p.team)}, ${pct(p.projection)}, fair ${p.leo_odds})`).join(", ")} as the highest-probability healthy, red-zone-confirmed anytime touchdown scorers across ${W.games.length} games.${topSleeper ? ` Top longshot sleeper: ${topSleeper.player} (${TEAMS.nick(topSleeper.team)}, ${pct(topSleeper.projection)}).` : ""} Projections only, not part of Leo's official graded record.` },
-    { q: "How does Leo pick the top scorers and longshot sleepers?", a: "Leo filters out players listed Out, Doubtful, or Questionable and requires real red-zone or inside-the-10 usage (at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game), then ranks by touchdown probability. Longshot sleepers apply the same health and red-zone filter to players priced +200 or higher. Anytime touchdown projections are information only and are not part of Leo's official graded record." },
-    { q: "What are Leo's odds?", a: "Leo's chance turned into a fair American price with no bookmaker margin. A 60% chance is -150; a 25% chance is +300. When the market's price is longer than Leo's odds, Leo rates the player above the market." },
-    { q: "How does Leo work out a touchdown chance?", a: "From each player's recency-weighted carries and targets, inside-the-10 red-zone usage, his touchdown rate this season and last, his team's scoring and game script, the opponent's points allowed, home field and his place on the depth chart. Players listed out, doubtful, or questionable are excluded from featured boards." },
-    { q: "When does this page update?", a: "It goes up days before the games from Leo's early read and updates on game day with the final read and the market prices. After the games, each player shows whether he scored." }
+    { q: `Who are the best anytime touchdown scorers in NFL Week ${W.week}?`, a: `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo projects ${best.slice(0, 3).map(p => `${p.player} (${TEAMS.nick(p.team)}, ${pct(p.projection)}, fair ${p.leo_odds})`).join(", ")} as the top healthy, red-zone-confirmed anytime touchdown scorers across ${W.games.length} games.${topSleeper ? ` Top longshot sleeper: ${topSleeper.player} (${TEAMS.nick(topSleeper.team)}, ${pct(topSleeper.projection)}).` : ""}` },
+    { q: "How does Leo pick the top scorers and sleepers?", a: "Players listed Out, Doubtful, or Questionable are excluded, and every featured player must average at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game. Top scorers rank by touchdown chance; sleepers use the same filter for longer prices (+200 or higher)." },
+    { q: "What are Leo's fair odds?", a: "Leo turns its touchdown percentage into a fair American price with no sportsbook hold. A 60% chance is -150 and a 25% chance is +300. If your sportsbook offers a longer price than Leo's fair odds, Leo rates the player higher than the market." },
+    { q: "What goes into the touchdown projection?", a: "Recency-weighted carries and targets, inside-the-10 red-zone touches, touchdown rate this season and last, team scoring, opponent touchdowns allowed to the position, home field, and depth chart role. Sportsbook odds are never model inputs." },
+    { q: "When does this page update?", a: "Early reads post several days before kickoff, then refresh on game day with final injury reports and market prices. After games finish, each row shows who scored." }
   ];
-  const jump = SEO.jumpBar([["direct-answer", "Direct Answer"], ["leaders", "Top Scorers"], ["sleepers", "Longshot Sleepers"], ["research", "Research & EV Calc"], ["every-game", "Every game"], ["top20", "Top 20"], ["market", "Leo and the market"], ...upcoming.map(g => [g.m.slug || g.m.game_id, `${TEAMS.nick(g.m.away)} vs ${TEAMS.nick(g.m.home)}`]), played.length ? ["played", "Already played"] : null, ["faq", "FAQ"]]);
+  const jump = SEO.jumpBar([["direct-answer", "Quick Answer"], ["leaders", "Top 6"], ["research", "TD Finder & Calc"], ["sleepers", "Sleepers"], ["top20", "Top 20"], ["every-game", "Every Game"], ["market", "Leo vs Market"], ...upcoming.map(g => [g.m.slug || g.m.game_id, `${TEAMS.nick(g.m.away)} vs ${TEAMS.nick(g.m.home)}`]), played.length ? ["played", "Already played"] : null, ["faq", "FAQ"]]);
   const finishedBanner = (hub && !upcoming.length)
-    ? `<div style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">Week ${W.week} is complete.</b> Week ${W.week + 1} anytime touchdown board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">Week ${W.week + 1} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>`
+    ? `<div style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">Week ${W.week} is complete.</b> Week ${W.week + 1} anytime touchdown board posts Tuesday. Last week&rsquo;s results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">Week ${W.week + 1} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>`
     : "";
   const body = `
 <p class="eyebrow"><a href="/nfl/">NFL</a> · Anytime touchdowns</p>
 <h1>NFL anytime touchdown predictions, Week ${W.week}</h1>
-<p class="td-dek">Leo's anytime touchdown probabilities, red-zone usage, and longshot sleepers for Week ${W.week}. Projections only, not part of Leo's official graded record.${early ? " Early read, final numbers on game day." : ""}</p>
-<p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
+<p class="td-dek">Touchdown probabilities, red-zone usage, longshot sleepers, and a payout calculator for Week ${W.week}.${early ? " Early read; updates on game day." : ""}</p>
+<p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${finishedBanner}
 ${directAnswerBox(all, W, { hub, next, nextWeek, early })}
 ${leaderboard(all, W)}
 <div id="free-card" data-leo-top-signup="1">${SIGNUP.box("td")}</div>
 ${jump}
-${longshotSleepersSection(all, W)}
-${top3Box}
-${laterLine}
 ${researchExplorer(all, focus)}
-${everyGameTable(upcoming.length ? upcoming : W.games)}
+${longshotSleepersSection(all, W)}
 ${top20Table(all, W)}
+${everyGameTable(upcoming.length ? upcoming : W.games)}
 ${gapsTable(all)}
 ${upcoming.map(g => gameTable(g, AVG)).join("\n")}
-${played.length ? `<h2 id="played">Already played in Week ${W.week}</h2>\n<p class="dim">Leo's read before kickoff and who scored.</p>\n${played.map(g => gameTable(g)).join("\n")}` : ""}
+${played.length ? `<h2 id="played">Already played in Week ${W.week}</h2>\n<p class="dim">Pre-kickoff reads and who scored.</p>\n${played.map(g => gameTable(g)).join("\n")}` : ""}
 <section id="how">
-<h2>How to read the table</h2>
-<p>Leo's most likely touchdown scorers for Week ${W.week}: ${best.map(p => `${esc(p.player)} ${pct(p.projection)} (${esc(p.leo_odds)})`).join(", ")}. Every player shows Leo's chance, Leo's odds, his red-zone and inside-the-10 touches, touchdowns this season and in his last five games, and what his opponent allows to his position.${early ? " This is an early read: it updates on game day with the final read and the market prices." : ""}</p>
+<h2>How to read the numbers</h2>
+<p>Every player shows Leo&rsquo;s touchdown probability, fair odds, red-zone and inside-the-10 touches, season and last-5 scoring, and what the defense allows to that position. Projections are for research only and are not part of Leo&rsquo;s official graded record.</p>
 <ul class="key">
-<li><strong>Leo chance</strong>: Leo's chance the player scores at least one rushing or receiving touchdown.</li>
-<li><strong>Leo odds</strong>: that chance as a fair price with no bookmaker margin. <strong>Market</strong>: the average market price at Leo's latest read, shown for comparison only. Leo never uses it.</li>
-<li><strong>RZ / g (i10)</strong>: carries plus targets inside the opponent&rsquo;s 20-yard line per game, with inside-the-10 touches underneath.</li>
-<li><strong>TDs this season</strong>: rushing plus receiving touchdowns, and in how many games he scored. <strong>Last 5</strong>: touchdowns in each of his last five games, newest first (gold = scored).</li>
-<li><strong>Per game</strong>: carries and targets a game this season. <strong>Opp. allows</strong>: touchdowns a game the opponent has allowed to his position this season.</li>
+<li><strong>Leo chance &amp; fair odds:</strong> Probability of scoring at least one rushing or receiving TD, converted to a no-vig American price.</li>
+<li><strong>Market:</strong> Average sportsbook price for comparison only (never fed into the model).</li>
+<li><strong>RZ / g (i10):</strong> Carries plus targets inside the 20-yard line per game, with inside-the-10 touches underneath.</li>
+<li><strong>Last 5:</strong> Touchdowns in each of the last five games, newest first (gold = scored).</li>
+<li><strong>Opp. allows:</strong> Touchdowns per game allowed to that position this season.</li>
 </ul>
 </section>
-${SEO.faqHtml(faq, `Questions about Week ${W.week} touchdowns`)}
-<section class="td-more"><h2>More Week ${W.week} NFL from Leo</h2><ul>
-<li><a href="/nfl/receiving-yards/">NFL WR1 &amp; WR2 Receiving Yards Projections</a></li>
-<li><a href="/nfl/week/">Every Week ${W.week} game: win chances, spreads and totals</a></li>
-<li><a href="/nfl/previews/">Leo's moneyline and spread calls this week</a></li>
-<li><a href="/nfl/scoreboard/">Live scores and Leo's read on each game</a></li>
-<li><a href="/nfl/results/">Leo's graded record, wins and losses</a></li>
+${SEO.faqHtml(faq, `Week ${W.week} touchdown FAQ`)}
+<section class="td-more"><h2>More Week ${W.week} NFL</h2><ul>
+<li><a href="/nfl/receiving-yards/">NFL WR1 &amp; WR2 Receiving Yards</a></li>
+<li><a href="/nfl/week/">Week ${W.week} win chances, spreads, and totals</a></li>
+<li><a href="/nfl/previews/">Moneyline and spread calls</a></li>
+<li><a href="/nfl/scoreboard/">Live scores</a></li>
+<li><a href="/nfl/results/">Graded NFL record</a></li>
 </ul></section>
 ${CARD_LINE}
 <p class="dim">${prev ? `<a href="${prev}">Previous week</a>` : ""}${prev && next ? " · " : ""}${next ? `<a href="${next}">Next week</a>` : ""}${prev || next ? " · " : ""}<a href="/nfl/previews/">This week's picks</a> · <a href="/nfl/results/">Leo's record</a></p>`;

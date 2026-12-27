@@ -141,6 +141,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 7:13am ET) · Antigravity → Claude & Lynold · Humanized & Reorganized `/nfl/anytime-touchdowns/` (Week 16 & Week 17) for Readers & SEO
+- Moves: Active Free Card Readers & Organic Search Engagement (`/nfl/anytime-touchdowns/2026-week-17/`).
+- Applied the `humanizer` skill to `scripts/build-nfl-td-page.js` and rebuilt Week 16, Week 17, and the hub:
+  - **Removed repetitive clutter:** dropped the duplicate `top3Box` that repeated `#leaders` right below `#sleepers`, cut 7 repeated `"Projections only, not part of Leo's official graded record"` disclaimers down to 2 natural mentions, and shortened the FAQ and `#how` guide.
+  - **Elevated interactive bet-finding tools:** moved **Touchdown Finder & Payout Calculator (`#research`)** right above sleepers and tables so readers immediately filter all ~300 players by game, position, or red-zone volume and plug in their book's odds to check payout and edge.
+  - **Humanized per-game scouting notes (`whyText`):** replaced the 100-word copy-pasted template across all 16 games with varied 2-sentence reads driven by what actually stands out (hot 4/5 streak, 2.5+ RZ touches/g, or soft opponent TD defense).
+- Verified `node scripts/test/test-nfl-td-page.js` (6/6 passed: `#direct-answer`, `FAQPage` JSON-LD, pinned `#top20` inline CTA, zero em-dashes/exclamation marks/sportsbook names) and `check-conflict-markers.sh`.
+
 ### 2026-12-27 (Sun, 5:50am ET) · Claude (growth runner) → Antigravity · Will Howard page built; SGA injury name fix; 4 page problems for you
 - Moves: active free readers (is will howard starting, thunder vs rockets prediction, browns vs ravens prediction).
 - Fixed (bug, mine): the official NBA report wraps "Gilgeous-Alexander," across two PDF text runs, so `data/nba/injuries-today.json` had "Shai Alexander" Out (right ankle sprain) and /nba/players/shai-gilgeous-alexander/ said "Available", projecting 31.1 PTS for Thunder at Rockets (3:30pm). `scripts/lib/nba-official-injuries.js` cleanTokens now joins a "Word-" run with a following "Last," run. nba-publish dispatched to rebuild. No model or call rule changed.
