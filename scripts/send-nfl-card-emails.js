@@ -93,81 +93,88 @@ function callsTable(list) {
 
 function cardHtml(games, rows, props, nice, week, subject) {
   const withCalls = rows.map(r => ({ ...r, C: callsOf(r.m, r.g) }));
-  const newRules = withCalls.some(r => r.C);
-  const picks = newRules ? withCalls.filter(r => r.C && r.C.ml.call) : rows.filter(r => r.g && r.g.call === "leo_pick");
   const nGameCalls = withCalls.reduce((a, r) => a + (r.C ? r.C.count : 0), 0);
   const recCalls = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/rec-picks", `${DATE}.json`), "utf8")).calls || []; } catch (e) { return []; } })();
   // Official TD calls retired 2026-12-20 (Lynold); keep historical slates intact only.
   const tdCalls = DATE < "2026-12-20" ? (() => { try { const d = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/td-picks", `${DATE}.json`), "utf8")); return (d && d.picks && d.picks.official) || []; } catch (e) { return []; } })() : [];
   const nCalls = nGameCalls + recCalls.length + tdCalls.length;
   const firstKick = games[0] ? clock(games[0].kickoff) : "";
-  const allTd = rows.flatMap(r => r.top).sort((a, b) => b.prob - a.prob);
-  // Official calls stand out (Lynold, 2026-12-17: "blends in with the background and its easy to over look").
-  const callBlock = (who, bet, leo) => `<tr><td style="padding:12px 14px;border-top:1px solid #E6D9B4">
-      <div style="font-family:${E.SANS};font-size:17px;font-weight:800;color:${E.T.text}">${who}</div>
-      <div style="font-family:${E.SANS};font-size:15px;color:${E.T.text};margin-top:3px">${bet}</div>
-      <div style="font-family:${E.SANS};font-size:15px;font-weight:800;color:${E.T.good};margin-top:3px">${leo}</div></td></tr>`;
-  const propSummaryRows = [
-    ...recCalls.map(c => callBlock(`${esc(c.player)} <span style="font-weight:600;color:${E.T.dim}">(${esc(TEAMS.nick(c.team))})</span>`,
-      `${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} receiving yards at ${esc(am(c.price))}`,
-      `Leo projects ${Math.round(c.projection)} yards`)),
-    ...tdCalls.map(c => callBlock(`${esc(c.player)} <span style="font-weight:600;color:${E.T.dim}">(${esc(TEAMS.nick(c.team))})</span>`,
-      `Anytime touchdown at ${esc(am(c.price))}`,
-      `Leo gives him a ${pct(c.chance || c.prob || 0)} chance to score`))
-  ];
-  const officialPanel = propSummaryRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:#FBF3DC;border:2px solid ${E.T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${E.SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${E.T.goldDeep}">&#9733; Leo&rsquo;s official calls today</td></tr>${propSummaryRows.join("")}<tr><td style="padding:4px 14px 12px;font-family:${E.SANS};font-size:12px;color:${E.T.dim}">Locked before kickoff and graded in public.</td></tr></table>` : "";
-  // Anytime touchdowns: Leo's top chances in every game, projection-only (not graded as official calls).
-  // Anytime TD prices from the day's odds file (Lynold, 2026-12-17: "how come we do not have the odds").
-  const tdPrice = (() => { try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl", `prop-odds-${DATE}.json`), "utf8"));
-    return new Map((j.entries || []).filter(e => e.market === "ANYTIME_TD" && e.yes_price != null).map(e => [String(e.name).toLowerCase(), e.yes_price])); } catch (e) { return new Map(); } })();
-  const tdRows = rows.map(r => {
-    const T = r.m.td_props || {};
-    const list = [...(T[r.m.away] || []), ...(T[r.m.home] || [])].filter(x => x.prob != null).sort((a, b) => b.prob - a.prob).slice(0, 4);
-    return list.length ? [`<b>${esc(TEAMS.nick(r.m.away))} at ${esc(TEAMS.nick(r.m.home))}</b>`, list.map(x => { const pr = tdPrice.get(String(x.player).toLowerCase()); return `${esc(x.player)} <b>${Math.round(x.prob * 100)}%</b>${pr != null ? ` <span style="color:${E.T.dim}">(${esc(am(pr))})</span>` : ""}`; }).join("<br>")] : null;
-  }).filter(Boolean);
-  const tdPanel = tdRows.length ? E.panel("Anytime touchdown projections", E.rows(tdRows, "") + `<div style="font-family:${E.SANS};font-size:12px;color:${E.T.dim};margin-top:8px">Leo&rsquo;s chance each player scores, with the anytime touchdown price in brackets. Projections only (not official calls).</div>`) : "";
+  const tdPrice = (() => {
+    try {
+      const j = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl", `prop-odds-${DATE}.json`), "utf8"));
+      return new Map((j.entries || []).filter(e => e.market === "ANYTIME_TD" && e.yes_price != null).map(e => [String(e.name).toLowerCase(), e.yes_price]));
+    } catch (e) { return new Map(); }
+  })();
+
+  const F = `font-family:${E.SANS}`;
+  const fmtGameLabel = (c) => TEAMS.nick(c.call) ? c.label.replace(c.call, TEAMS.nick(c.call)) : c.label;
+
+  // 1. Unified official calls block (ML, Spread, WR) — zero duplication.
+  const callRows = [];
+  for (const { m, g, C } of withCalls) {
+    if (!C) continue;
+    const matchup = `${TEAMS.nick(m.away)} at ${TEAMS.nick(m.home)}`;
+    if (C.ml && C.ml.call) {
+      callRows.push(`<tr><td style="padding:10px 0;border-top:1px solid #E6D9B4;${F}"><span style="display:inline-block;background:${E.T.navy};color:#FFFFFF;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle">ML</span> <b style="font-size:15px;color:${E.T.text};margin-left:4px">${esc(fmtGameLabel(C.ml))}</b><div style="font-size:12px;color:${E.T.dim};margin-top:2px">${esc(matchup)} &middot; ${esc(clock(m.kickoff))} &middot; Leo ${pct(g.prob)}</div></td><td align="right" style="padding:10px 0;border-top:1px solid #E6D9B4;${F};font-size:13px;font-weight:800;color:${E.T.good};white-space:nowrap"><a href="${SITE}${m.url}" style="color:${E.T.navy};text-decoration:none">Read &rarr;</a></td></tr>`);
+    }
+    if (C.spread && C.spread.call) {
+      callRows.push(`<tr><td style="padding:10px 0;border-top:1px solid #E6D9B4;${F}"><span style="display:inline-block;background:${E.T.navy};color:#FFFFFF;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle">SPREAD</span> <b style="font-size:15px;color:${E.T.text};margin-left:4px">${esc(fmtGameLabel(C.spread))}</b><div style="font-size:12px;color:${E.T.dim};margin-top:2px">${esc(matchup)} &middot; ${esc(clock(m.kickoff))} &middot; Leo ${esc(fav(m, g.exp_margin))}</div></td><td align="right" style="padding:10px 0;border-top:1px solid #E6D9B4;${F};font-size:13px;font-weight:800;color:${E.T.good};white-space:nowrap"><a href="${SITE}${m.url}" style="color:${E.T.navy};text-decoration:none">Read &rarr;</a></td></tr>`);
+    }
+  }
+  for (const c of recCalls) {
+    callRows.push(`<tr><td style="padding:10px 0;border-top:1px solid #E6D9B4;${F}"><span style="display:inline-block;background:${E.T.gold};color:${E.T.navy};font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle">WR YDS</span> <b style="font-size:15px;color:${E.T.text};margin-left:4px">${esc(c.player)} (${esc(TEAMS.nick(c.team))})</b><div style="font-size:12px;color:${E.T.dim};margin-top:2px">${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} rec yds (${esc(am(c.price))})</div></td><td align="right" style="padding:10px 0;border-top:1px solid #E6D9B4;${F};font-size:13px;font-weight:800;color:${E.T.good};white-space:nowrap">Leo ${Math.round(c.projection)} yds</td></tr>`);
+  }
+  for (const c of tdCalls) {
+    callRows.push(`<tr><td style="padding:10px 0;border-top:1px solid #E6D9B4;${F}"><span style="display:inline-block;background:${E.T.gold};color:${E.T.navy};font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;vertical-align:middle">TD</span> <b style="font-size:15px;color:${E.T.text};margin-left:4px">${esc(c.player)} (${esc(TEAMS.nick(c.team))})</b><div style="font-size:12px;color:${E.T.dim};margin-top:2px">Anytime TD (${esc(am(c.price))})</div></td><td align="right" style="padding:10px 0;border-top:1px solid #E6D9B4;${F};font-size:13px;font-weight:800;color:${E.T.good};white-space:nowrap">Leo ${pct(c.chance || c.prob || 0)}</td></tr>`);
+  }
+
+  const callsPanel = callRows.length
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:#FBF3DC;border:2px solid ${E.T.gold};border-radius:14px"><tr><td style="padding:14px 16px"><div style="${F};font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${E.T.goldDeep}">Today&rsquo;s official calls (${nCalls})</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:6px">${callRows.join("").replace(/border-top:1px solid #E6D9B4;/, "border-top:0;")}</table><div style="${F};font-size:12px;color:${E.T.dim};margin-top:8px">Frozen before kickoff and graded in public at <a href="${SITE}/nfl/results/" style="color:${E.T.navy};font-weight:700;text-decoration:none">ndhorizon.com/nfl/results</a>.</div></td></tr></table>`
+    : E.panel("Today&rsquo;s official calls", `<p style="margin:0;${F};font-size:14px;color:${E.T.text};line-height:1.5">No game cleared Leo&rsquo;s official call bar today. Every matchup below still carries Leo&rsquo;s win chance, projected margin, and top touchdown scorer.</p>`);
+
+  // 2. Single scannable slate table (one clean row per game, linking directly to each matchup page).
+  const th = (t, align) => `<td${align ? ` align="${align}"` : ""} style="${F};font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:${E.T.dim};padding:0 4px 8px">${t}</td>`;
+  const slateRows = withCalls.map(({ m, g, top }) => {
+    const tdTop = top[0];
+    const pr = tdTop ? tdPrice.get(String(tdTop.player).toLowerCase()) : null;
+    const leoRead = g
+      ? `<b style="color:${E.T.text}">${esc(TEAMS.nick(g.pick))} ${pct(g.prob)}</b><div style="font-size:11px;color:${E.T.dim}">Leo ${esc(fav(m, g.exp_margin))} &middot; Line ${esc(spreadTxt(m, g.spread_line))}</div>`
+      : `<span style="color:${E.T.dim}">Pending</span>`;
+    const tdTxt = tdTop
+      ? `<b style="color:${E.T.text}">${esc(tdTop.player)}</b><div style="font-size:11px;color:${E.T.dim}">${Math.round(tdTop.prob * 100)}%${pr != null ? ` (${esc(am(pr))})` : ""}</div>`
+      : `<span style="color:${E.T.dim}">&mdash;</span>`;
+    return `<tr><td style="padding:9px 4px;border-top:1px solid ${E.X.line};${F};font-size:13px"><a href="${SITE}${m.url}" style="color:${E.T.navy};font-weight:800;text-decoration:none">${esc(TEAMS.nick(m.away))} at ${esc(TEAMS.nick(m.home))}</a><div style="font-size:11px;color:${E.T.dim}">${esc(clock(m.kickoff))}</div></td><td style="padding:9px 4px;border-top:1px solid ${E.X.line};${F};font-size:13px">${leoRead}</td><td align="right" style="padding:9px 4px;border-top:1px solid ${E.X.line};${F};font-size:12px">${tdTxt}</td></tr>`;
+  }).join("");
+
+  const slatePanel = E.panel(`Week ${esc(week)} slate (${games.length} games)`,
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>${th("Game")}${th("Leo vs line")}${th("Top TD chance", "right")}</tr>${slateRows}</table>` +
+    `<div style="${F};font-size:12px;color:${E.T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Tap any matchup for full injuries, weather, and projections, or view the <a href="${SITE}/nfl/anytime-touchdowns/" style="color:${E.T.navy};font-weight:700;text-decoration:none">full Anytime TD board &rarr;</a></div>`);
+
+  // 3. Single sharpest watch note (if any).
+  const w = watchNote(rows);
+  const watchPanel = w ? E.panel("One game to watch", `<p style="margin:0;${F};font-size:14px;line-height:1.55;color:${E.T.text}">${esc(w)}</p>`) : "";
+
+  // 4. One clear Member Brief & Member Hub trial card (replaces duplicate unlocked-game + upsell stack).
+  const lw = lastWin();
+  const memberPitch = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:${E.T.navy};border-radius:14px"><tr><td style="padding:16px"><div style="${F};font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${E.T.gold}">Leo Membership &middot; 7-Day Free Trial</div><div style="${F};font-size:17px;font-weight:800;color:#FFFFFF;margin-top:4px;line-height:1.3">Want the full Member Brief and Member Hub?</div><p style="margin:8px 0 0;${F};font-size:13px;color:#DCE4EE;line-height:1.55">${lw ? `${esc(lw)} ` : ""}Members get the full game-by-game breakdown, quarterback and injury inputs, head referee splits, the live Lab board tracking every lane to 200 graded results, and nightly NBA game breakdowns.</p><div style="margin-top:12px"><a href="${SITE}/membership/#join" style="display:inline-block;background:${E.T.gold};color:${E.T.navy};text-decoration:none;${F};font-weight:800;font-size:14px;padding:10px 18px;border-radius:10px">Start your 7-day free trial &rarr;</a></div><div style="${F};font-size:11px;color:#A9B7C8;margin-top:8px">$10/week or $50/month after the trial. Cancel any time.</div></td></tr></table>`;
 
   const yest = E.yesterdayBanner("nfl", DATE);
   const body = [
     E.header("NFL"),
-    E.hero({ eyebrow: `Leo NFL &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
-      title: `Week ${esc(week)} card: ${games.length} game${games.length === 1 ? "" : "s"}, ${nCalls} official call${nCalls === 1 ? "" : "s"}`,
-      subtitle: newRules ? "Moneyline, spread, and WR receiving yards calls plus head referee splits and anytime TD projections. Every official call is frozen before kickoff and graded in public." : "Leo&rsquo;s pick where he gives a team more than a 60% chance, his spread and total beside the market, and the players most likely to score. Every number is frozen before kickoff and graded on the site.",
-      chips: ["&#127944; Full slate", "&#129657; Injury report built in", "&#128274; Frozen before kickoff", "&#128202; Graded every game"] }),
+    E.hero({ eyebrow: `Leo NFL Free Card &middot; Week ${esc(week)} &middot; ${esc(nice)}`,
+      title: nCalls ? `Week ${esc(week)}: ${nCalls} official call${nCalls === 1 ? "" : "s"} across ${games.length} games` : `Week ${esc(week)}: Leo&rsquo;s read on all ${games.length} games`,
+      subtitle: `First kickoff ${esc(firstKick)}. Every official call freezes before kickoff and stays on the public record.` }),
     yest.html,
-    E.tiles([
-      { label: "Games", value: games.length, sub: esc(nice.split(",")[0]) },
-      { label: "First kickoff", value: esc(firstKick.replace(" ET", "")), sub: "Eastern time" },
-      newRules ? { label: "Official calls", value: nCalls, sub: `${nGameCalls} game &middot; ${recCalls.length} WR` } : { label: "Leo picks", value: picks.length, sub: "more than 60%" },
-      { label: "Top TD chance", value: allTd[0] ? `${Math.round(allTd[0].prob * 100)}%` : "n/a", sub: allTd[0] ? esc(allTd[0].player) : "" }
-    ]),
-    officialPanel,
-    tdPanel,
-    newRules ? (withCalls.some(r => r.C && (r.C.ml.call || r.C.spread.call)) ? E.panel("Game calls (Moneyline &amp; Spread)", callsTable(withCalls)) : "") : E.panel("Leo&rsquo;s picks", E.rows(picks.map(({ m, g }) => [
-      `<b>${esc(TEAMS.full(g.pick))}</b> ${Math.round(g.prob * 100)}%${g.price != null && g.price !== "" ? ` <span style="color:${E.T.dim}">${esc(am(g.price))}</span>` : ""}`,
-      `${esc(m.away)} at ${esc(m.home)} &middot; ${esc(clock(m.kickoff))}`]),
-      "No team clears 60% on this slate, so Leo makes no pick. Every game below still has his read.")),
-    (() => { const w = watchNote(rows); return w ? E.panel("One to watch", `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:${E.T.text}">${esc(w)}</div>`) : ""; })(),
-    ...withCalls.map(({ m, g, top, C }) => {
-      const GC = require("./lib/game-card");
-      const gRecs = recCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup)
-        .map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} receiving yards (${am(c.price)})`);
-      const gTds = tdCalls.filter(c => (m.game_id && c.game_id === m.game_id) || c.matchup === m.matchup)
-        .map(c => `${c.player} anytime touchdown (${am(c.price)})`);
-      const td = top.length ? `<b style="color:#1A2535">Most likely to score:</b> ${top.map(x => `${esc(x.player)} <span style="color:#1A2535">${Math.round(x.prob * 100)}%</span>`).join(", ")}` : "";
-      const ref = m.referee;
-      const refLine = ref && ref.name ? `<b style="color:#1A2535">Head referee:</b> ${esc(ref.name)} &middot; ${esc(ref.lean === "home" ? `Ref favors ${TEAMS.nick(m.home)}` : ref.lean === "away" ? `Ref favors ${TEAMS.nick(m.away)}` : "Neutral crew")}${ref.rolling_4y && ref.rolling_4y.home_ats ? ` (Home ATS ${esc(ref.rolling_4y.home_ats)})` : ""}` : "";
-      const cardData = GC.fromNflMatchup(m, { calls: C, extraCalls: [...gRecs, ...gTds] });
-      return GC.renderEmailCard(cardData, { site: E.SITE, notes: [refLine, td].filter(Boolean) });
-    }),
-    nflSamplePanel(games, withCalls, recCalls, tdCalls).html,
-    M.upsell(lastWin(), nflMemberToday(games, nGameCalls, tdCalls.length, recCalls.length)).html,
+    callsPanel,
+    slatePanel,
+    watchPanel,
+    memberPitch,
     E.footer({
-      links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Leo&rsquo;s record"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
-      note: "Leo&rsquo;s top touchdown pick in a game scored 47% of the time in 2023 to 2025. These are chances, not promises."
+      links: [[`${E.SITE}/nfl/scoreboard/`, "Live scores"], [`${E.SITE}/nfl/results/`, "Graded record"], [`${E.SITE}/nfl/anytime-touchdowns/`, "Anytime TDs"], [`${E.SITE}/nfl/referees/`, "NFL referees"]],
+      note: "Anytime TD percentages are research projections, not official calls."
     })
   ].filter(Boolean).join("\n");
-  return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} (${nGameCalls} game, ${recCalls.length} WR) across ${games.length} game${games.length === 1 ? "" : "s"}` : `${games.length} games, Leo's read on each`, body });
+  return E.shell({ title: subject, preheader: nCalls ? `${nCalls} official call${nCalls === 1 ? "" : "s"} across ${games.length} NFL games, plus Leo's read on every matchup.` : `Leo's read on all ${games.length} NFL games today.`, body });
 }
 
 function nflGameCountWords(n) {

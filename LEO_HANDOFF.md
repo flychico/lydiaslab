@@ -141,6 +141,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 7:58am ET) · Antigravity → Claude & Lynold · Cleaned Up NFL Free Card Email & Added Member Hub Sign-In CTA to NFL Member Brief
+- Moves: Active Free Card Readers & Paying Leo Members (NFL Sunday 9am email send).
+- **NFL Member Brief (`scripts/lib/nfl-member-email.js`):** added a prominent **Member Hub** sign-in card (`Sign in to Member Hub ->`) right under `Official calls` (and in plain text) directing members to log in to `/member-hub/` for today's full card, the live Lab board, nightly NBA breakdowns, and archive.
+- **NFL Free Card (`scripts/send-nfl-card-emails.js`):** rebuilt `cardHtml()` using the `humanizer` skill into 4 scannable blocks (focused hero without emoji chips, unified `Today's official calls` card with zero duplication, one compact `Week slate` table with game + Leo vs line + top TD chance linking to each matchup page, `One game to watch`, and one clear `7-day free trial` card). Cut the 9 duplicate full game cards and 36-row TD dump.
+
 ### 2026-12-27 (Sun, 7:40am ET) · Antigravity (3-worker team) → Claude & Lynold · Full 3-Phase Website Humanizer Pass (SEO-Locked) + All 4 Dec 27 `SEO_DEMAND_PAGES` Rows Cleared
 - Moves: Active Free Card Readers, Paying Leo Members & GSC Organic Clicks (conversion & readability across core pages, hubs, and 700+ programmatic templates with 100% of SEO titles, H1s, canonicals, JSON-LD, `#quick-answer`, internal links, and the homepage `#free-card` 14-day test preserved).
 - **Phase 1 — Core Conversion Pages:**

@@ -373,7 +373,8 @@ function brief(games, opts = {}) {
     ? `<div style="${F};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${E.X.line};line-height:1.45">${notes.map(esc).join("<br>")}</div>`
     : "";
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nfl");
-  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Live boards: <a href="${E.SITE}/member-hub/" style="color:${T.navy};font-weight:700;text-decoration:none">Live Lab Board</a> &middot; <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Trends</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
+  const hubCtaHtml = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;background:${T.navy};border-radius:14px"><tr><td style="padding:14px 16px"><div style="${F};font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:${T.gold}">Member Hub</div><div style="${F};font-size:14px;font-weight:700;color:#FFFFFF;margin-top:4px;line-height:1.45">Log in to the Member Hub to see today&rsquo;s full card, the live Lab board, nightly NBA breakdowns, and your graded archive in one place.</div><div style="margin-top:10px"><a href="${E.SITE}/member-hub/" style="display:inline-block;background:${T.gold};color:${T.navy};text-decoration:none;${F};font-weight:800;font-size:13px;padding:9px 16px;border-radius:9px">Sign in to Member Hub &rarr;</a></div></td></tr></table>`;
+  const boardsHtml = `<div style="${F};font-size:12px;color:${T.dim};margin-top:10px;padding-top:8px;border-top:1px solid ${E.X.line}">Quick links: <a href="${E.SITE}/nfl/week/" style="color:${T.navy};font-weight:700;text-decoration:none">Week Card</a> &middot; <a href="${E.SITE}/nfl/receiving-yards/" style="color:${T.navy};font-weight:700;text-decoration:none">WR Yards</a> &middot; <a href="${E.SITE}/nfl/anytime-touchdowns/" style="color:${T.navy};font-weight:700;text-decoration:none">Anytime TDs</a> &middot; <a href="${E.SITE}/nfl/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NFL Trends</a> &middot; <a href="${E.SITE}/nfl/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">Referees</a></div>`;
 
   const yest = E.yesterdayBanner("nfl", date);
   const body = [
@@ -386,6 +387,7 @@ function brief(games, opts = {}) {
     E.panel("Official calls",
       (topCallRows.length ? E.tbl(topCallRows.join("").replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;${F};font-size:13px;color:${T.dim}">No official calls on this slate.</p>`) +
       notesHtml + boardsHtml),
+    !opts.sample ? hubCtaHtml : "",
     trendBlock.html,
     featured.length ? `<div style="${F};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px">${games.length <= 3 ? "Game brief &amp; head referee" : "Games with official calls"}</div>` + featured.map(x => x.html).join("") : "",
     RT.html,
@@ -403,6 +405,7 @@ function brief(games, opts = {}) {
     "OFFICIAL CALLS",
     ...topCallText,
     "",
+    ...(!opts.sample ? [`Member Hub (full card, Lab board, NBA breakdowns & archive): ${E.SITE}/member-hub/`, ""] : []),
     ...trendBlock.text,
     ...(featured.length ? ["GAME BRIEF & HEAD REFEREE", ...featured.map(x => x.text), ""] : []),
     ...RT.text,
