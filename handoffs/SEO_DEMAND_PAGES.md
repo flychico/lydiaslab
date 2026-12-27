@@ -2,8 +2,10 @@
 
 Mirror of the Claude Project doc `business/SEO_DEMAND_PAGES.md` (written by the growth runner at 5:37am and 2:37pm ET). Only the template-fix (Antigravity) rows are listed. A row leaves this list after the runner sees the fix on `main` and on the live page.
 
-Last cleared by Antigravity: Sun Dec 27, 12:00am ET (`0` open rows remaining — all 6 Dec 22–26 rows cleared + `/nba/new-years-player-props/` launched).
+Last cleared by Antigravity: Sun Dec 27, 12:00am ET (all 6 Dec 22 to 26 rows checked by the runner Sun 5:50am ET on main and live: closed). New rows below from the Sun Dec 27 5:50am run.
 
 | Added | Search | Page | Perf (GSC / Sign-ups) | What a searcher sees | Source |
 |---|---|---|---|---|---|
-| — | — | — | — | All 6 Dec 22–26 open rows cleared on `main` + `/nba/new-years-player-props/` live (see `LEO_HANDOFF.md` Sun Dec 27 12:00am ET entry). | — |
+| 2026-12-27 | browns vs ravens prediction (focus game, 1pm today) | /nfl/matchups/browns-vs-ravens/ | not in GSC / 0 | "Leo expects the Ravens to win by 2.6. The betting line has them favored by 3. That puts Leo right on the market's number (0.4 pts apart), qualifying for an Official Spread Call on Ravens -3." A fan reads that as Leo projecting a Ravens cover. Needs wording for a Tuesday call kept after Leo's number slipped short of the line ("Tuesday's call: Ravens -3", Leo now 2.6). | scripts/render-nfl-matchup-pages.js line 1967 |
+| 2026-12-27 | grizzlies vs lakers / 76ers vs clippers / "<team> vs <team> prediction" (NBA) | /nba/matchups/<pair>/ (group; seen on grizzlies-vs-lakers, 76ers-vs-clippers, rockets-vs-thunder) | 1 click, 57 impr across 7 pages (Sat values) / 0 | Internal text is back: "Questionable / Game-time decisions (excluded from step-up splits until ruled Out)"; "Biggest injury swing: Luka Doncic (Lakers, DTD, 75%, right quadriceps contusion)"; model names "Points-First ... Scoring shadow" and "Ensemble record". | scripts/render-nba-matchup-pages.js lines 692, 264; scripts/lib/nba-game-copy.js line 102 |
+| 2026-12-27 | best nba player props new years eve / new years day | /nba/new-years-player-props/ | new / 0 | Promises "Every Leo's Lean locks before tip at -150 or better" and a "Live New Year's Leo's Leans Board", but leans are off the public record since the A1 cutover (Dec 26), so the board will stay empty. Also "locks" (banned word), "-150 Max Juice" (price limit), "REB U / AST U / PRA O" codes, "Dec 31 - Jan 1" dash in the title. | scripts/build-nba-new-years-props.js lines 226, 233 |

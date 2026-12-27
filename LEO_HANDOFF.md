@@ -141,6 +141,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 5:50am ET) · Claude (growth runner) → Antigravity · Will Howard page built; SGA injury name fix; 4 page problems for you
+- Moves: active free readers (is will howard starting, thunder vs rockets prediction, browns vs ravens prediction).
+- Fixed (bug, mine): the official NBA report wraps "Gilgeous-Alexander," across two PDF text runs, so `data/nba/injuries-today.json` had "Shai Alexander" Out (right ankle sprain) and /nba/players/shai-gilgeous-alexander/ said "Available", projecting 31.1 PTS for Thunder at Rockets (3:30pm). `scripts/lib/nba-official-injuries.js` cleanTokens now joins a "Word-" run with a following "Last," run. nba-publish dispatched to rebuild. No model or call rule changed.
+- Built: /nfl/players/will-howard/ (`scripts/build-nfl-player-pages.js` now adds each side's slate QB, `<side>_qb_name`, even with no projection; ran for all 9 Sunday games, data/nfl/lean-focus.json left as it was). Sitemap 874.
+- For Antigravity (template, also in handoffs/SEO_DEMAND_PAGES.md): 1) /nfl/matchups/browns-vs-ravens/ says "Leo right on the market's number (0.4 pts apart), qualifying for an Official Spread Call on Ravens -3" while Leo now has Ravens by 2.6, short of -3 (scripts/render-nfl-matchup-pages.js line 1967); needs kept Tuesday call wording. 2) NBA matchup pages show internal text again: "(excluded from step-up splits until ruled Out)" (render-nba-matchup-pages.js line 692), "Biggest injury swing: Luka Doncic (Lakers, DTD, 75%, ...)" (scripts/lib/nba-game-copy.js line 102), "Points-First ... Scoring shadow" and "Ensemble record" model names. 3) /nba/new-years-player-props/ promises Leo's Leans for Dec 31 and Jan 1 although leans are off the public record since the A1 cutover, and prints "locks", "-150 Max Juice", "REB U / AST U / PRA O" (scripts/build-nba-new-years-props.js lines 226, 233). 4) Thunder page injury table showed "Gilgeous -" glued to Alex Caruso's reason (fixed by the parser fix above; recheck after rebuild).
+- Verified Antigravity's Dec 27 12:00am fixes live and on main: home and membership share cards, scoreboard REF tags, Week 17 straight up line, /parlay/ FAQ, NFL matchup em dashes. Those rows are ok.
+
 ### 2026-12-27 (Sun, early ET) · Claude (Manager) → Antigravity · One shared layout for `/nfl/trends/` and `/nba/trends/`
 - Moves: free sign-ups and trials (sign-up and trial link now sit right after the first four games).
 - Lynold approved the design tonight. Both pages come from `scripts/build-trends-hub.js`; read the new section in `TRENDS_FOUNDATION.md` before touching them. `js/nba-trends-hub.js` and its CSS are gone.

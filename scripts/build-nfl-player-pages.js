@@ -438,6 +438,12 @@ function main() {
       const obj = upsert(pr.player, pr.team, pr.depth || pr.position || "");
       if (obj) obj.props.push(pr);
     }
+    // 1b. The listed starting QB for each side, even with no projection yet
+    //     (a first career start, e.g. Will Howard Dec 27), so "is <QB> starting" has a page.
+    for (const side of ["away", "home"]) {
+      const qb = game[`${side}_qb_name`] || (game.listed_qb && game.listed_qb[side]);
+      if (qb) upsert(qb, game[side], "QB1");
+    }
     // 2. Anytime TD chances
     const rawTd = game.td_props || game.td_props_early || [];
     const tdList = Array.isArray(rawTd) ? rawTd : Object.values(rawTd || {}).flat();

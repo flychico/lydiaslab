@@ -127,6 +127,16 @@ function cleanTokens(tokens) {
       i = j - 1;
       continue;
     }
+    // A hyphenated last name can wrap inside the PDF's name cell and arrive as two
+    // text runs ("Gilgeous-" then "Alexander,"). Join them so the row parses as
+    // "Gilgeous-Alexander, Shai" instead of "Alexander, Shai" with "Gilgeous-"
+    // stuck on the previous player's reason.
+    const next = tokens[i + 1] || "";
+    if (/^[A-Za-z'.]+-$/.test(t) && /^[A-Z][A-Za-z'.]*(?:\s+(?:Jr\.?|Sr\.?|II|III|IV|V))?,$/.test(next)) {
+      out.push(t + next);
+      i++;
+      continue;
+    }
     out.push(t);
   }
   return out;
