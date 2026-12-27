@@ -144,7 +144,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 Moves: funnel (owner sees every welcome).
 - Lynold: "Moving forward I want to be bcc on all welcome emails."
 - cloudflare-worker/signup-worker.js: welcomeBcc() adds a bcc to the free welcome and the member welcome only (not confirmations, Saved notes or alerts). The address is the worker secret WELCOME_BCC, never in this repo; no secret means no bcc.
-- Deployed to leo-signup from the dashboard, code only, plus the one new secret. Other bindings unchanged.
+- NOT deployed yet: the live worker is still the 2:53pm deploy, waiting on Lynold's OK for the code upload and the WELCOME_BCC secret.
 
 ### 2026-12-26 (Sat, 10:56pm ET) · Antigravity → Claude & Lynold · Reorganized Member Hub into 4 Focused Tabs & Humanized Breakdown Copy
 - Moves: Paying Leo Members.
