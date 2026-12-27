@@ -691,29 +691,52 @@ function matchup(p) {
   const m = p.g.m, home = p.team === m.home;
   return `${home ? "vs" : "at"} ${TEAMS.nick(home ? m.away : m.home)}, ${DAY(p.g.date)}`;
 }
-function top20Table(all) {
+function top20Table(all, W) {
   const top = all.slice().sort((a, b) => b.projection - a.projection || a.player.localeCompare(b.player)).slice(0, 20);
   if (!top.length) return "";
   const hasStats = top.some(p => p.td_stats && p.td_stats.games);
   const hasRz = top.some(p => p.td_stats && p.td_stats.rz_pg != null);
-  const rows = top.map((p, i) => { const st = p.td_stats || {};
-    return `<tr data-chance="${p.projection.toFixed(4)}" data-tds="${st.games ? st.tds : -1}" data-rz="${st.rz_pg != null ? st.rz_pg : -1}" data-rank="${i}">
+  const colCount = 4 + (hasRz ? 1 : 0) + (hasStats ? 1 : 0);
+  const wkLabel = W && W.week ? `Week ${W.week}` : "this week";
+  const inlineCtaRow = `<tr class="td-inline-cta-row" data-no-sort="1"><td colspan="${colCount}"><div class="td-inline-cta">
+<div class="td-inline-copy">
+<div class="td-inline-eye">Free Game-Day Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div>
+<div class="td-inline-title">Get final ${esc(wkLabel)} TD probabilities by email before kickoff</div>
+<p class="td-inline-sub">Updated with late injury adjustments, red-zone touches, and WR yardage projections. Free forever.</p>
+</div>
+<div class="td-inline-right">
+<form class="lydia-signup-form td-inline-form" data-list="free-preview" data-slot="td-inline" data-thanks="You are on the list. Final ${esc(wkLabel)} game-day TD projections arrive before kickoff.">
+<input type="email" name="email" required placeholder="Enter your email" aria-label="Email address for free TD card">
+<input type="hidden" name="bot-field">
+<button type="submit">Send Free Card &rarr;</button>
+</form>
+<div class="td-inline-trial">Want the live Lab board (every lane tracked to 200 graded) and nightly sheets? <a href="/membership/#join" data-leo-trial-cta="td_table_inline">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
+</div>
+</div></td></tr>`;
+  const rowList = [];
+  top.forEach((p, i) => {
+    const st = p.td_stats || {};
+    rowList.push(`<tr data-chance="${p.projection.toFixed(4)}" data-tds="${st.games ? st.tds : -1}" data-rz="${st.rz_pg != null ? st.rz_pg : -1}" data-rank="${i}">
 <td class="num dim">${i + 1}</td>
-<td><span class="td-pl">${LOGO(p.team)}<span><strong>${esc(p.player)}</strong> <span class="dim">${esc(p.position || "")}</span><div class="dim small">${esc(TEAMS.nick(p.team))} ${esc(matchup(p))}</div></span></span></td>
+<td><span class="td-pl">${LOGO(p.team)}<span><strong>${playerLinkHtml(p.player)}</strong> <span class="dim">${esc(p.position || "")}</span><div class="dim small">${esc(TEAMS.nick(p.team))} ${esc(matchup(p))}</div></span></span></td>
 <td class="num"><strong>${pct(p.projection)}</strong> <span class="dim small">${esc(p.leo_odds)}</span>${BAR(p.projection)}</td>
 ${hasRz ? `<td class="num hide-sm">${st.rz_pg != null ? `<strong>${r1(st.rz_pg)}</strong><div class="dim small">${r1(st.i10_pg || 0)} i10</div>` : ""}</td>` : ""}
 ${hasStats ? `<td class="num">${st.games ? `${st.tds}<div class="dim small">in ${st.games} games</div>` : ""}</td>` : ""}
 <td class="num hide-sm">${p.market != null ? esc(fmtPrice(p.market)) : '<span class="dim">game day</span>'}</td>
-</tr>`; }).join("\n");
+</tr>`);
+    if (i === 4 && top.length > 5) rowList.push(inlineCtaRow);
+  });
+  if (top.length <= 5) rowList.push(inlineCtaRow);
+  const rows = rowList.join("\n");
   return `<section id="top20">
-<h2>Top 20 Leo chances this week</h2>
+<h2>Top 20 Leo chances ${W && W.week ? `for Week ${W.week}` : "this week"}</h2>
 <p class="dim small">Every game, highest chance first. Tap a heading to sort.</p>
 <div class="table-wrap"><table class="td-table td-sort">
 <thead><tr><th class="num"><button type="button" data-sort="rank">#</button></th><th>Player and game</th><th class="num"><button type="button" data-sort="chance">Leo chance</button></th>${hasRz ? '<th class="num hide-sm"><button type="button" data-sort="rz">RZ / g</button></th>' : ""}${hasStats ? '<th class="num"><button type="button" data-sort="tds">Season TDs</button></th>' : ""}<th class="num hide-sm">Market</th></tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>
-<script>(function(){var t=document.currentScript.previousElementSibling.querySelector("table");if(!t)return;var b=t.tBodies[0],dir={};t.querySelectorAll("button[data-sort]").forEach(function(btn){btn.addEventListener("click",function(){var k=btn.getAttribute("data-sort"),asc=k==="rank"?true:!!dir[k];dir[k]=!asc;var rows=[].slice.call(b.rows);rows.sort(function(x,y){var a=+x.getAttribute("data-"+k),c=+y.getAttribute("data-"+k);return asc?a-c:c-a});rows.forEach(function(r){b.appendChild(r)});});});})();</script>
+<script>(function(){var t=document.currentScript.previousElementSibling.querySelector("table");if(!t)return;var b=t.tBodies[0],dir={};t.querySelectorAll("button[data-sort]").forEach(function(btn){btn.addEventListener("click",function(){var k=btn.getAttribute("data-sort"),asc=k==="rank"?true:!!dir[k];dir[k]=!asc;var allRows=[].slice.call(b.rows);var cta=allRows.find(function(r){return r.getAttribute("data-no-sort")==="1";});var rows=allRows.filter(function(r){return r.getAttribute("data-no-sort")!=="1";});rows.sort(function(x,y){var a=+x.getAttribute("data-"+k),c=+y.getAttribute("data-"+k);return asc?a-c:c-a});rows.forEach(function(r,idx){b.appendChild(r);if(cta&&idx===4)b.appendChild(cta);});if(cta&&rows.length<=5)b.appendChild(cta);});});})();</script>
 </section>`;
 }
 function gapsTable(all) {
@@ -798,12 +821,60 @@ ${rows}
 <p class="ldr-foot"><a href="#sleepers">Longshot sleepers (+200+)</a> · <a href="#research">Research workbench &amp; EV calc</a> · <a href="#top20">Top 20</a> · <a href="#how">How Leo works this out</a></p>
 </section>`;
 }
+function dateRangeLabel(W) {
+  const ds = [...(W && W.dates ? W.dates : [])].sort();
+  if (!ds.length) return "";
+  const fmt = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return ds.length === 1 ? fmt(ds[0]) : `${fmt(ds[0])} to ${fmt(ds[ds.length - 1])}`;
+}
+function selectSleepers(all, n = 6) {
+  const hasMarket = all.some(p => p.market != null);
+  return all
+    .filter(p => isHealthyTd(p) && hasRzConfirm(p) && (hasMarket ? (p.market != null && p.market >= 200 && p.projection >= 0.22) : (p.projection >= 0.22 && p.projection <= 0.38)))
+    .sort((a, b) => b.projection - a.projection || String(a.player || "").localeCompare(String(b.player || "")))
+    .slice(0, n);
+}
+function directAnswerBox(all, W, { hub, next, nextWeek, early }) {
+  const best = selectTopScorers(all, 6);
+  if (!best.length) return "";
+  const top3 = best.slice(0, 3);
+  const sleepers = selectSleepers(all, 1);
+  const sleeper = sleepers[0] || null;
+  const range = dateRangeLabel(W);
+  const fmtScorer = p => {
+    const st = p.td_stats || {};
+    const priceBit = p.market != null ? `, market ${fmtPrice(p.market)}` : `, fair ${p.leo_odds}`;
+    const rzBit = st.rz_pg != null && Number(st.rz_pg) >= 1 ? `, ${r1(st.rz_pg)} RZ/g` : "";
+    return `${p.player} (${TEAMS.nick(p.team)} ${p.position || ""}, ${pct(p.projection)}${priceBit}${rzBit})`;
+  };
+  const top3Sentence = top3.length >= 3
+    ? `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo projects <strong>${esc(fmtScorer(top3[0]))}</strong>, <strong>${esc(fmtScorer(top3[1]))}</strong>, and <strong>${esc(fmtScorer(top3[2]))}</strong> as the highest-probability anytime touchdown scorers across ${W.games.length} games.`
+    : `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo leads with ${top3.map(p => `<strong>${esc(fmtScorer(p))}</strong>`).join(" and ")} across ${W.games.length} games.`;
+  const sleeperSentence = sleeper
+    ? `Top longshot sleeper with red-zone volume: <strong>${esc(sleeper.player)}</strong> (${esc(TEAMS.nick(sleeper.team))} ${esc(sleeper.position || "")}, ${pct(sleeper.projection)}${sleeper.market != null ? `, market ${esc(fmtPrice(sleeper.market))}` : `, fair ${esc(sleeper.leo_odds)}`}). `
+    : "";
+  const nextRange = nextWeek ? dateRangeLabel(nextWeek) : "";
+  const nextLink = (hub && next && nextWeek)
+    ? `<a class="td-ans-next" href="${esc(next)}">Preview Week ${nextWeek.week} Anytime TD Board${nextRange ? ` (${esc(nextRange)})` : ""} &rarr;</a>`
+    : "";
+  return `<section class="td-answer" id="direct-answer" aria-label="Direct answer for NFL Week ${W.week} anytime touchdown scorers">
+<div class="td-ans-head">
+<span class="td-ans-eye">Direct Answer &middot; NFL Week ${W.week}${range ? ` (${esc(range)})` : ""}${early ? " &middot; Early Read" : ""}</span>
+${nextLink}
+</div>
+<h2>Who are the best anytime touchdown scorers in NFL Week ${W.week}?</h2>
+<p class="td-ans-lead">${top3Sentence}</p>
+<p class="td-ans-sub">${sleeperSentence}Featured players exclude Out, Doubtful, and Questionable statuses and require at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game. Built with zero sportsbook odds as model inputs; projections only, not graded official calls.</p>
+<div class="td-ans-facts">
+<span><strong>Top 3 chances:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.projection)}`).join(" &middot; ")}</span>
+<span><strong>Slate:</strong> ${W.games.length} games, ${all.length} projected players</span>
+<span><strong>Next step:</strong> <a href="#top20">See full Top 20 table</a> &middot; <a href="#free-card">Free game-day email</a></span>
+</div>
+</section>`;
+}
 function longshotSleepersSection(all, W) {
   const hasMarket = all.some(p => p.market != null);
-  const sleepers = all
-    .filter(p => isHealthyTd(p) && hasRzConfirm(p) && (hasMarket ? (p.market != null && p.market >= 200 && p.projection >= 0.22) : (p.projection >= 0.22 && p.projection <= 0.38)))
-    .sort((a, b) => b.projection - a.projection)
-    .slice(0, 6);
+  const sleepers = selectSleepers(all, 6);
   if (!sleepers.length) return "";
   const cards = sleepers.map(p => {
     const hook = tdScoutHook(p) || `Projected ${pct(p.projection)} to find the end zone.`;
@@ -876,7 +947,7 @@ ${rows}
 }
 const CARD_LINE = `<p class="td-next"><a class="td-cta" href="#free-card">Get the final game-day numbers free by email &rarr;</a></p>`;
 
-function page(W, { hub, prev, next, current }) {
+function page(W, { hub, prev, next, nextWeek, current }) {
   const permanent = `/nfl/anytime-touchdowns/${W.season}-week-${W.week}/`;
   // The hub is the page to rank (Lynold, Nov 27: "make sure this page gets indexed asap"): it and the current week's
   // own page point their canonical at the hub; a week's own page points at itself once it is no longer current.
@@ -886,6 +957,8 @@ function page(W, { hub, prev, next, current }) {
   const focus = upcoming.length ? upcoming : W.games;
   const all = focus.flatMap(g => g.players.map(p => ({ ...p, g })));
   const best = selectTopScorers(all, 6);
+  const topSleeper = selectSleepers(all, 1)[0] || null;
+  const range = dateRangeLabel(W);
   const upDates = new Set(upcoming.map(g => g.date));
   const days = dayTop3(W).sort((a, b) => (upDates.has(b.date) - upDates.has(a.date)) || (upDates.has(a.date) ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
   const early = W.games.some(g => g.source === "early");
@@ -938,13 +1011,13 @@ function page(W, { hub, prev, next, current }) {
     });
   }).join("\n");
   const faq = [
-    { q: `Who is most likely to score a touchdown in Week ${W.week}?`, a: `In Leo's read, ${best.slice(0, 3).map(p => `${p.player} (${pct(p.projection)})`).join(", ")}.` },
+    { q: `Who are the best anytime touchdown scorers in NFL Week ${W.week}?`, a: `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo projects ${best.slice(0, 3).map(p => `${p.player} (${TEAMS.nick(p.team)}, ${pct(p.projection)}, fair ${p.leo_odds})`).join(", ")} as the highest-probability healthy, red-zone-confirmed anytime touchdown scorers across ${W.games.length} games.${topSleeper ? ` Top longshot sleeper: ${topSleeper.player} (${TEAMS.nick(topSleeper.team)}, ${pct(topSleeper.projection)}).` : ""} Projections only, not part of Leo's official graded record.` },
     { q: "How does Leo pick the top scorers and longshot sleepers?", a: "Leo filters out players listed Out, Doubtful, or Questionable and requires real red-zone or inside-the-10 usage (at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game), then ranks by touchdown probability. Longshot sleepers apply the same health and red-zone filter to players priced +200 or higher. Anytime touchdown projections are information only and are not part of Leo's official graded record." },
     { q: "What are Leo's odds?", a: "Leo's chance turned into a fair American price with no bookmaker margin. A 60% chance is -150; a 25% chance is +300. When the market's price is longer than Leo's odds, Leo rates the player above the market." },
     { q: "How does Leo work out a touchdown chance?", a: "From each player's recency-weighted carries and targets, inside-the-10 red-zone usage, his touchdown rate this season and last, his team's scoring and game script, the opponent's points allowed, home field and his place on the depth chart. Players listed out, doubtful, or questionable are excluded from featured boards." },
     { q: "When does this page update?", a: "It goes up days before the games from Leo's early read and updates on game day with the final read and the market prices. After the games, each player shows whether he scored." }
   ];
-  const jump = SEO.jumpBar([["leaders", "Top Scorers"], ["sleepers", "Longshot Sleepers"], ["research", "Research & EV Calc"], ["every-game", "Every game"], ["top20", "Top 20"], ["market", "Leo and the market"], ...upcoming.map(g => [g.m.slug || g.m.game_id, `${TEAMS.nick(g.m.away)} vs ${TEAMS.nick(g.m.home)}`]), played.length ? ["played", "Already played"] : null, ["faq", "FAQ"]]);
+  const jump = SEO.jumpBar([["direct-answer", "Direct Answer"], ["leaders", "Top Scorers"], ["sleepers", "Longshot Sleepers"], ["research", "Research & EV Calc"], ["every-game", "Every game"], ["top20", "Top 20"], ["market", "Leo and the market"], ...upcoming.map(g => [g.m.slug || g.m.game_id, `${TEAMS.nick(g.m.away)} vs ${TEAMS.nick(g.m.home)}`]), played.length ? ["played", "Already played"] : null, ["faq", "FAQ"]]);
   const finishedBanner = (hub && !upcoming.length)
     ? `<div style="margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">Week ${W.week} is complete.</b> Week ${W.week + 1} anytime touchdown board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">Week ${W.week + 1} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>`
     : "";
@@ -954,15 +1027,16 @@ function page(W, { hub, prev, next, current }) {
 <p class="td-dek">Leo's anytime touchdown probabilities, red-zone usage, and longshot sleepers for Week ${W.week}. Projections only, not part of Leo's official graded record.${early ? " Early read, final numbers on game day." : ""}</p>
 <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${finishedBanner}
+${directAnswerBox(all, W, { hub, next, nextWeek, early })}
 ${leaderboard(all, W)}
-<div id="free-card">${SIGNUP.box("td")}</div>
+<div id="free-card" data-leo-top-signup="1">${SIGNUP.box("td")}</div>
 ${jump}
 ${longshotSleepersSection(all, W)}
 ${top3Box}
 ${laterLine}
 ${researchExplorer(all, focus)}
 ${everyGameTable(upcoming.length ? upcoming : W.games)}
-${top20Table(all)}
+${top20Table(all, W)}
 ${gapsTable(all)}
 ${upcoming.map(g => gameTable(g, AVG)).join("\n")}
 ${played.length ? `<h2 id="played">Already played in Week ${W.week}</h2>\n<p class="dim">Leo's read before kickoff and who scored.</p>\n${played.map(g => gameTable(g)).join("\n")}` : ""}
@@ -1230,6 +1304,32 @@ ${GA_HEAD}
 .dim{color:var(--text-dim)}
 .key{padding-left:18px;line-height:1.6}
 @media (max-width:560px){.td-table .hide-sm{display:none}.td-table{font-size:.85rem}}
+.td-answer{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid #C9A84C;border-radius:14px;padding:15px 17px;margin:10px 0 14px;box-shadow:var(--shadow-sm)}
+.td-ans-head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:6px}
+.td-ans-eye{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816}
+.td-ans-next{display:inline-flex;align-items:center;font-size:.76rem;font-weight:800;color:#1A2535;background:rgba(201,168,76,.22);border:1px solid rgba(201,168,76,.65);padding:5px 10px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.td-ans-next:hover{background:#C9A84C;color:#141D29}
+.td-answer h2{margin:0 0 8px;font-size:1.22rem;line-height:1.25;color:#1A2535}
+.td-ans-lead{margin:0 0 8px;font-size:.95rem;line-height:1.55;color:var(--text)}
+.td-ans-sub{margin:0 0 10px;font-size:.83rem;line-height:1.5;color:var(--text-dim)}
+.td-ans-facts{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:9px;border-top:1px solid var(--border);font-size:.78rem;color:var(--text-dim)}
+.td-ans-facts strong{color:#1A2535}
+.td-ans-facts a{color:#1A2535;font-weight:700;text-decoration:underline;text-decoration-color:#C9A84C;text-underline-offset:2px}
+.td-inline-cta-row td{padding:10px 0!important;border-bottom:1px solid var(--border)!important;background:transparent!important}
+.td-inline-cta{background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;border-radius:12px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.td-inline-copy{flex:1 1 260px;min-width:0}
+.td-inline-eye{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#E4C878;margin-bottom:3px}
+.td-inline-title{font-family:'EB Garamond',Georgia,serif;font-size:1.22rem;font-weight:600;color:#fff;line-height:1.2;margin-bottom:4px}
+.td-inline-sub{margin:0;font-size:.8rem;line-height:1.45;color:rgba(245,240,232,.84)}
+.td-inline-right{flex:1 1 300px;min-width:0}
+.td-inline-form{display:flex;gap:8px;flex-wrap:wrap}
+.td-inline-form input[type="email"]{flex:1 1 180px;min-width:0;min-height:44px;border:0;border-radius:9px;padding:10px 12px;background:#fff;color:#1A2535;font-size:.9rem;box-sizing:border-box}
+.td-inline-form button[type="submit"]{background:#C9A84C;color:#141D29;border:0;border-radius:9px;padding:10px 16px;min-height:44px;font-weight:900;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.td-inline-form .signup-terms{color:rgba(245,240,232,.72)!important}
+.td-inline-form .signup-terms a{color:#E4C878!important}
+.td-inline-trial{margin-top:7px;font-size:.74rem;line-height:1.4;color:rgba(245,240,232,.82)}
+.td-inline-trial a{color:#E4C878;font-weight:800;text-decoration:none}
+@media (max-width:560px){.td-answer{padding:13px 14px}.td-answer h2{font-size:1.1rem}.td-ans-next{white-space:normal}.td-inline-cta{padding:13px 12px}.td-inline-form input[type="email"],.td-inline-form button[type="submit"]{width:100%;flex:1 1 100%}}
 </style>
 <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>
 </head>
@@ -1262,14 +1362,16 @@ function main() {
     // A finished week's page is kept once all its results are in (never rewritten later in the season).
     if (NOW > lastKick + 3 * 864e5) return;   // finished weeks keep the page they had (or never get one if they ended before the page existed)
     const prev = i > 0 ? linkable(weeks[i - 1]) : null, next = i < weeks.length - 1 ? linkable(weeks[i + 1]) : null;
-    const pg = page(W, { hub: false, prev, next, current: W === cur });
+    const nextWeek = i < weeks.length - 1 ? weeks[i + 1] : null;
+    const pg = page(W, { hub: false, prev, next, nextWeek, current: W === cur });
     shares.push(pg.share);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(file, pg.html);
     console.log(`  ${pg.url}: ${W.games.length} games, ${W.games.reduce((s, g) => s + g.players.length, 0)} players${W.games.some(g => g.source === "early") ? " (early read)" : ""}`);
   });
   const ci = weeks.indexOf(cur);
-  const hub = page(cur, { hub: true, prev: ci > 0 ? linkable(weeks[ci - 1]) : null, next: ci < weeks.length - 1 ? linkable(weeks[ci + 1]) : null });
+  const nextWeek = ci < weeks.length - 1 ? weeks[ci + 1] : null;
+  const hub = page(cur, { hub: true, prev: ci > 0 ? linkable(weeks[ci - 1]) : null, next: nextWeek ? linkable(nextWeek) : null, nextWeek });
   fs.mkdirSync(path.join(ROOT, HUB), { recursive: true });
   fs.writeFileSync(path.join(ROOT, HUB, "index.html"), hub.html);
   // Share card data for every week page built this run (the hub uses its week's card); render-td-share.js draws them.
@@ -1278,4 +1380,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { fairOdds, collect };
+module.exports = { fairOdds, collect, dateRangeLabel, selectTopScorers, selectSleepers };

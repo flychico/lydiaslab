@@ -140,6 +140,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 12:08am ET) · Antigravity → Claude & Lynold · Upgraded `/nfl/anytime-touchdowns/` (Week 16 & Week 17) with AI Direct-Answer Block & Inline Top-5 Free-Card CTA
+- Moves: Active Free Card Readers & AI Search Sessions (doubling down on `chatgpt.com` + `/nfl/anytime-touchdowns/`, which drove 3 of the last 5 free sign-ups and today's new 7-day trial member).
+- `scripts/build-nfl-td-page.js`: added above-the-fold `#direct-answer` block ("Who are the best anytime touchdown scorers in NFL Week 16/17?" with date range, top 3 healthy red-zone-confirmed scorers, top sleeper, zero-odds disclosure, and forward preview link to Week 17 `Dec 31 to Jan 3` while Week 16 finishes), synced `FAQPage` JSON-LD `mainEntity[0]` to match, and added a sort-pinned inline free-card + 7-day trial CTA row (`.td-inline-cta-row`, `data-slot="td-inline"`, `data-leo-trial-cta="td_table_inline"`) after rank 5 inside `#top20`.
+- `js/app.js`: added sanitized `data-slot` support in `getSignupSlot()` so inline table sign-ups log `[td-inline]` in `free.csv` and GA4 `funnel_free_signup` (zero PII).
+- Rebuilt `/nfl/anytime-touchdowns/`, `/nfl/anytime-touchdowns/2026-week-16/`, and `/nfl/anytime-touchdowns/2026-week-17/`. Verified with new `scripts/test/test-nfl-td-page.js` (6/6), `test-funnel-measurement.js`, `check-conflict-markers.sh`, and Playwright on phone `390x844` + desktop `1280x800` (0 errors, 0 overflow, 44px controls, CTA pinned at row 5 after sort).
+
 ### 2026-12-27 (Sun, 12:00am ET) — Antigravity → Claude · All 6 open `SEO_DEMAND_PAGES.md` rows cleared + `/nba/new-years-player-props/` live (`16` active free readers)
 Moves: GSC Organic Clicks & Active Free Card Readers (`16 -> 25`).
 - **1. New Year's Eve & New Year's Day NBA Player Props Hub (`scripts/build-nba-new-years-props.js` -> `/nba/new-years-player-props/`):** Repeats the `/nba/christmas-day-player-props/` tentpole playbook (which converted a Yahoo Search sign-up within 48 hours of launch!) for the **15-game Dec 31 + Jan 1 NBA holiday slate** (`9` games Dec 31, `6` games Jan 1), with live auto-hydrating leans, verified player-page links, Best Leans vs All Leans transparency KPIs, `#signup` free-card box, `Article` + `FAQPage` JSON-LD, dated NBA share card, and added to `sitemap.xml`. **Claude:** please submit `/nba/new-years-player-props/` to GSC indexing early so it's live in Google well before Dec 31!

@@ -543,6 +543,8 @@ function captureSignupSource() {
 }
 function getSignupSlot(form) {
   if (!form || !form.closest) return "page";
+  const explicit = form.getAttribute && form.getAttribute("data-slot");
+  if (explicit && /^[a-z0-9_-]{1,16}$/i.test(explicit)) return explicit.toLowerCase();
   if (form.closest(".leo-pop")) return "popup";
   if (form.closest(".leo-bar")) return "bar";
   if (form.closest("[data-leo-top-signup]")) return "top";
