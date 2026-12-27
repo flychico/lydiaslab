@@ -221,9 +221,9 @@ for (const d of fs.readdirSync(path.join(ROOT, "nfl/trends"), { withFileTypes: t
 // Hub: list of trend pages (between markers) so search engines and readers can reach them.
 const hubPath = path.join(ROOT, "nfl/trends/index.html");
 let hub = fs.readFileSync(hubPath, "utf8");
-const list = '<!--trend-pages-->\n    <section class="tr-panel" aria-label="Trend pages"><h2 class="tr-h">Trend pages</h2><ul class="tr-up">'
+const list = '<!--trend-pages-->\n    <ul class="tr-up">'
   + made.map((m) => '<li><a href="/nfl/trends/' + m.slug + '/"><span class="tr-upg">' + esc(m.title) + '</span></a><span class="tr-ups">' + m.rec + " ATS, " + m.pct + "%</span>" + (m.up ? '<span class="dim">' + m.up + " this week</span>" : "") + "</li>").join("")
-  + "</ul></section>\n    <!--/trend-pages-->";
+  + "</ul>\n    <!--/trend-pages-->";
 if (hub.includes("<!--trend-pages-->")) hub = hub.replace(/<!--trend-pages-->[\s\S]*?<!--\/trend-pages-->/, list);
 else hub = hub.replace('    <section class="tr-panel tr-faq"', list + '\n    <section class="tr-panel tr-faq"');
 fs.writeFileSync(hubPath, hub);

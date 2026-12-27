@@ -166,6 +166,7 @@ jobs:
           node scripts/build-test-leans.js nfl "${{ steps.slate_date.outputs.date }}" || true   # test leans, not official calls (Lynold, 2026-12-26)
           node scripts/build-nfl-lean-picks.js "${{ steps.slate_date.outputs.date }}" || true   # official NFL leans, focus games (Lynold 2026-12-19, HO-0176)
           node scripts/generate-nfl-matchups.js "${{ steps.slate_date.outputs.date }}"
+          node scripts/build-trends-hub.js nfl || echo "::warning::trends page not rebuilt"   # /nfl/trends/, one layout for both sports (Lynold, 2026-12-27)
           node scripts/render-nfl-matchup-pages.js "${{ steps.slate_date.outputs.date }}"
           node scripts/build-nfl-player-pages.js "${{ steps.slate_date.outputs.date }}" || true
           node scripts/build-game-archives.js nfl
@@ -239,6 +240,7 @@ jobs:
             node scripts/render-nfl-matchup-pages.js "$D" --early && built=$((built+1)) || echo "::warning::early read for $D failed"
           done
           if [ "$built" = "0" ]; then echo "No early reads built."; exit 0; fi
+          node scripts/build-trends-hub.js nfl || echo "::warning::trends page not rebuilt"   # /nfl/trends/, one layout for both sports (Lynold, 2026-12-27)
           node scripts/build-game-archives.js nfl || true
           node scripts/build-matchup-pages.js nfl || true   # permanent matchup pages (Lynold, 2026-11-25)
           node scripts/build-nfl-td-page.js || true   # /nfl/anytime-touchdowns/ (Lynold, 2026-11-27)

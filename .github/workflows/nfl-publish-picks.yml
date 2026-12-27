@@ -112,6 +112,7 @@ jobs:
           node scripts/build-test-leans.js nfl "${{ steps.slate_date.outputs.date }}" || true   # test leans, not official calls (Lynold, 2026-12-26)
           node scripts/build-nfl-lean-picks.js "${{ steps.slate_date.outputs.date }}" || true   # official NFL leans, focus games (Lynold 2026-12-19, HO-0176)
           node scripts/generate-nfl-matchups.js "${{ steps.slate_date.outputs.date }}"
+          node scripts/build-trends-hub.js nfl || echo "::warning::trends page not rebuilt"   # /nfl/trends/, one layout for both sports (Lynold, 2026-12-27)
           node scripts/render-nfl-matchup-pages.js "${{ steps.slate_date.outputs.date }}"
           node scripts/build-nfl-player-pages.js "${{ steps.slate_date.outputs.date }}" || true
           node scripts/build-game-archives.js nfl

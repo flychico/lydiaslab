@@ -401,12 +401,13 @@
     $("#tr-filters").innerHTML = F.filter((x) => CORE.includes(x.k)).map(html).join("");
     $("#tr-filters-more").innerHTML = F.filter((x) => !CORE.includes(x.k)).map(html).join("");
     $("#tr-markets").innerHTML = MARKETS.map((m) => '<button type="button" data-m="' + m[0] + '">' + m[1] + "</button>").join("");
-    $("#tr-markets").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; state.m = b.dataset.m; syncControls(); render(); track("trend_market", { market: state.m, sport: SPORT }); });
-    const onInput = (e) => { const el = e.target.closest("[data-k]"); if (!el) return; if (el.value === "") delete state.f[el.dataset.k]; else state.f[el.dataset.k] = el.value; renderSoon(); };
+    $("#tr-markets").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; used = true; state.m = b.dataset.m; syncControls(); render(); track("trend_market", { market: state.m, sport: SPORT }); });
+    const onInput = (e) => { const el = e.target.closest("[data-k]"); if (!el) return; used = true; if (el.value === "") delete state.f[el.dataset.k]; else state.f[el.dataset.k] = el.value; renderSoon(); };
     $("#tr-filters").addEventListener("input", onInput);
     $("#tr-filters-more").addEventListener("input", onInput);
-    $("#tr-reset").addEventListener("click", () => { state = { m: state.m, f: IS_NBA ? {} : { from: String(D.last_season - 9) } }; syncControls(); render(); });
+    $("#tr-reset").addEventListener("click", () => { used = true; state = { m: state.m, f: IS_NBA ? {} : { from: String(D.last_season - 9) } }; syncControls(); render(); });
     const doCopy = (btn) => {
+      used = true; writeHash();
       const url = location.href;
       const prev = btn.textContent;
       const done = () => { btn.textContent = "Link copied"; setTimeout(() => (btn.textContent = prev), 1800); };
@@ -495,13 +496,15 @@
     $$("#tr-markets [data-m]").forEach((b) => b.classList.toggle("on", b.dataset.m === state.m));
     $$(".tr-filters [data-k]").forEach((el) => { el.value = state.f[el.dataset.k] != null ? state.f[el.dataset.k] : ""; });
   }
+  let used = false;
   function writeHash() {
     const q = new URLSearchParams({ m: state.m, ...state.f }).toString();
+    if (!used) return;   // a plain visit keeps a plain address, so a refresh lands on tonight's games
     try { history.replaceState(null, "", location.pathname + "#" + q); } catch (_) {}
   }
   function readHash() {
     const h = location.hash.replace(/^#/, "");
-    if (!h) return false;
+    if (!/(^|&)m=/.test(h)) return false;
     const q = new URLSearchParams(h);
     state = { m: q.get("m") || "ats", f: {} };
     for (const [k, v] of q) if (k !== "m" && F.some((x) => x.k === k) && v !== "") state.f[k] = v;
@@ -522,55 +525,6 @@
   };
 
   let SPOTLIGHT = null;
-
-  function renderLibrary() {
-    const spotItems = (SPOTLIGHT && Array.isArray(SPOTLIGHT.trends) ? SPOTLIGHT.trends : []).map((t) => ({ ...t, _isNightly: true }));
-    const libRaw = (LIB && Array.isArray(LIB.trends) ? LIB.trends : [])
-      .filter((t) => IS_NBA || SITU_TO_F[t.q.situation] !== null);
-    libRaw.sort((a, b) => ((b.upcoming && b.upcoming.length ? 1 : 0) - (a.upcoming && a.upcoming.length ? 1 : 0)) || (Math.abs(b.roi || 0) - Math.abs(a.roi || 0)));
-
-    const seenId = new Set();
-    const items = [];
-    for (const t of [...spotItems, ...libRaw]) {
-      if (items.length >= 14) break;
-      const key = t.id || t.title;
-      if (seenId.has(key)) continue;
-      seenId.add(key);
-      items.push(t);
-    }
-    if (!items.length) return;
-
-    const fmtUp = (u, t) => {
-      if (typeof u === "string") return u;
-      if (u && u.label) return u.label;
-      const sp = u.spread != null ? (u.spread > 0 ? "+" + u.spread : String(u.spread)) : "";
-      const where = t.q && t.q.venue === "home" ? "vs" : "at";
-      return `${nick(u.team)} ${sp} ${where} ${nick(u.opp)}`.trim();
-    };
-    $("#tr-lib").innerHTML = items.map((t, k) => {
-      const up = (t.units || 0) >= 0;
-      const ups = Array.isArray(t.activeGames) && t.activeGames.length ? t.activeGames : (Array.isArray(t.upcoming) ? t.upcoming : []);
-      const mkTag = t.market ? String(t.market).toUpperCase() : "ATS";
-      const badge = t._isNightly ? '<div style="font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8a6b17;margin-bottom:3px">★ NIGHTLY FIND · ACTIVE NEXT SLATE</div>' : "";
-      const actHtml = ups.length
-        ? '<div class="tr-card-act">Active: ' + esc(ups.slice(0, 2).map((u) => fmtUp(u, t)).join(" · ")) + (ups.length > 2 ? ` (+${ups.length - 2})` : "") + "</div>"
-        : "";
-      return '<button type="button" class="tr-card" data-lib="' + k + '">' + badge + '<div class="tr-card-t">' + esc(t.title) + '</div><div class="tr-card-r ' + (up ? "up" : "down") + '">' + t.w + "-" + t.l + (t.p ? "-" + t.p : "") + " " + mkTag + " &middot; " + t.pct + '%</div><div class="tr-card-s">' + (t.units > 0 ? "+" : "") + t.units + " units &middot; up in " + t.seasons_up + " of " + t.seasons + " seasons</div>" + actHtml + "</button>";
-    }).join("");
-    $("#tr-lib-note").textContent = (SPOTLIGHT && SPOTLIGHT.trends && SPOTLIGHT.trends.length ? `Nightly Trend Hunter scanned ${SPOTLIGHT.searched.toLocaleString()} combinations after grading and found ${SPOTLIGHT.found} active positive spots. ` : "") + (LIB ? (LIB.window + ", at least " + LIB.min_games + " games. " + LIB.note) : "Past results, not predictions.");
-    $("#tr-lib").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-lib]"); if (!b) return;
-      const t = items[+b.dataset.lib];
-      if (t.f) {
-        state = { m: t.market || "ats", f: Object.assign({}, t.f || {}) };
-      } else {
-        state = { m: "ats", f: Object.assign({ from: String(D.last_season - 9), type: "reg", venue: t.q.venue }, ROLE_TO_F[t.q.role] || {}, SITU_TO_F[t.q.situation] || {}) };
-      }
-      syncControls(); render();
-      $("#tr-results").scrollIntoView({ behavior: "smooth", block: "start" });
-      track("trend_library_open", { trend: t.id, sport: SPORT });
-    });
-  }
 
   let TREND_CALLS = null;
   let REF_BY_GID = {};
@@ -629,7 +583,7 @@
     const rec = (TREND_CALLS.record && TREND_CALLS.record[sp]) || { bets: 0, pending: 0, won: 0, lost: 0, pushed: 0, units: 0, roi: null };
     const ov = (TREND_CALLS.record && TREND_CALLS.record.overall) || rec;
     const list = (TREND_CALLS.calls || []).filter((c) => c.sport === sp).slice(-10).reverse();
-    if (!list.length && !ov.bets && !ov.pending) return;
+    if (!list.length && !ov.bets && !ov.pending) { el.textContent = "No trend calls yet."; return; }
     el.style.display = "block";
     const fmtRec = (r) => r.bets ? `${r.won}-${r.lost}${r.pushed ? "-" + r.pushed : ""} (${r.units >= 0 ? "+" : ""}${r.units}u)` : `0-0 (${r.pending} active)`;
     const rows = list.map((c) => {
@@ -646,23 +600,27 @@
         `<h2 class="tr-h" style="margin:0">Official ${sp.toUpperCase()} Trend Calls <span style="font-size:.75rem;font-weight:700;color:var(--text-dim)">(Separate ledger from Leo model calls)</span></h2>` +
         `<span style="font-size:.82rem;font-weight:800;background:#1A2535;color:#E4C878;padding:4px 10px;border-radius:999px">${sp.toUpperCase()}: ${esc(fmtRec(rec))} &middot; All Sports: ${esc(fmtRec(ov))}</span>` +
       `</div>` +
-      `<div class="tr-tablewrap"><table class="tr-log"><thead><tr><th>Date</th><th>Official Trend Call</th><th>Historical Trend</th><th>Result</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="dim">No trend calls locked yet.</td></tr>'}</tbody></table></div>` +
-      `<p class="tr-warn" style="margin-top:8px">Locked pre-game from the Nightly Trend Hunter&rsquo;s #1 active spot, graded flat 1u at -110. Tracked strictly separate from Leo&rsquo;s statistical model record.</p>`;
+      `<div class="tr-tablewrap"><table class="tr-log"><thead><tr><th>Date</th><th>Official Trend Call</th><th>Historical Trend</th><th>Result</th></tr></thead><tbody>${rows || '<tr><td colspan="4" class="dim">No trend calls saved yet.</td></tr>'}</tbody></table></div>` +
+      `<p class="tr-warn" style="margin-top:8px">Saved before the game from the Nightly Trend Hunter&rsquo;s #1 active spot, graded flat 1u at -110. Tracked strictly separate from Leo&rsquo;s statistical model record.</p>`;
   }
 
+  async function initCalls() {
+    TREND_CALLS = await fetch(`/data/trends/calls/record.json`).then((r) => r.json()).catch(() => null);
+    renderTrendCallsLedger();
+  }
   async function init() {
     try {
-      const [g, l, sp, tc, rf] = await Promise.all([
+      const [g, l, sp, rf] = await Promise.all([
         fetch(`/data/trends/${SPORT}-games.json`).then((r) => r.json()),
         fetch(`/data/trends/${SPORT}-library.json`).then((r) => r.json()).catch(() => null),
         fetch(`/data/trends/daily-spotlight-${SPORT}.json`).then((r) => r.json()).catch(() => null),
-        fetch(`/data/trends/calls/record.json`).then((r) => r.json()).catch(() => null),
         IS_NBA ? fetch(`/data/nba/referees.json`).then((r) => r.json()).catch(() => null) : Promise.resolve(null)
       ]);
-      D = g; C = g.cols; LIB = l; SPOTLIGHT = sp; TREND_CALLS = tc;
+      D = g; C = g.cols; LIB = l; SPOTLIGHT = sp;
       if (rf) buildRefIndex(rf);
     } catch (e) {
       if ($("#tr-desc")) $("#tr-desc").textContent = "The trends data did not load. Refresh the page to try again.";
+      loading = null;
       return;
     }
     buildControls();
@@ -689,9 +647,30 @@
     }
     syncControls();
     render();
-    renderTrendCallsLedger();
-    renderLibrary();
-    $("#tr-updated").textContent = "Data through " + D.updated_at.slice(0, 10) + " · " + D.first_season + " to " + D.last_season + " · " + Math.round(C.s.length / 2).toLocaleString() + " games";
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  // The builder's data is large, so it loads when the builder is opened or a saved link asks for it (Lynold, 2026-12-27).
+  let loading = null;
+  const load = () => (loading = loading || init());
+  async function openLink() {
+    const box = $("#build");
+    if (!/(^#|&)m=/.test(location.hash) || !box) return;
+    used = true;
+    box.open = true;
+    const first = !C;
+    await load();
+    if (!C) return;
+    if (!first && readHash()) { syncControls(); render(); }
+    $("#tr-results").scrollIntoView({ block: "start" });
+  }
+  function start() {
+    initCalls();
+    const box = $("#build");
+    if (box) { box.addEventListener("toggle", () => { if (box.open) load(); }); if (box.open) load(); }
+    window.addEventListener("hashchange", openLink);
+    // The same link again changes no address, so it needs its own nudge.
+    document.addEventListener("click", (e) => { const a = e.target.closest("a[data-th-build]"); if (a && a.hash === location.hash) { e.preventDefault(); openLink(); } });
+    openLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

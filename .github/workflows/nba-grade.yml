@@ -200,6 +200,7 @@ jobs:
           node scripts/build-trends-nba.js || true
           if [ "${{ github.event.inputs.wave }}" != "true" ]; then node scripts/build-daily-trends.js || true; fi
           node scripts/build-trend-calls.js || true
+          node scripts/build-trends-hub.js nba || echo "::warning::trends page not rebuilt"   # /nba/trends/, one layout for both sports (Lynold, 2026-12-27)
 
       - name: Update pipeline health status
         continue-on-error: true

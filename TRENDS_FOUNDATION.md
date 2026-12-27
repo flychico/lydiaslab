@@ -24,6 +24,14 @@ What makes ours different from TrendsCenter: it is free, it shows every game beh
 - **Copy rules apply:** no dashes as punctuation, no "!", no sportsbook names, never "lock", "tail", "ride", "too easy", team names not codes.
 - **Sign-up first:** every trends page carries the free card sign-up in the first two phone screens, plus the site-wide bar.
 
+## The two pages are one layout (Lynold, Dec 27). Owner: Claude
+
+- `/nfl/trends/` and `/nba/trends/` are both written by `scripts/build-trends-hub.js`. Never edit their HTML by hand. Rules are in `scripts/lib/trend-hub.js`, filters and the graded list in `js/trends-hub.js`, styles in `css/trends-hub.css`. `scripts/test/test-trends-hub.js` fails if the two pages drift apart.
+- Order: games, free card sign-up, build your own, records since found, the agree test, daily trend call, questions. Every game card shows the line, Leo's number, one status and each team's record against the spread.
+- Similar trends on the same side count once. An NFL trend under 50% is shown for the other side. Team records are background and never set the status.
+- Files: `<sport>-hub.json` (games, trends, graded list), `nfl-registry.json` (when each NFL trend was found; tracking starts Dec 27, no back filling), `<sport>-agree.json` ("Leo and the trend agree", from zero on Dec 27, Leo at least 1 point from the line, saved before the start, 200 graded before it means anything). The agree test never goes in posts, emails, feeds, official records or the Lab without Lynold's yes.
+- Never delete the registry or agree files: they cannot be rebuilt.
+
 ## Phase 1 (live Dec 14): NFL explorer. Owner: Claude
 
 - `scripts/build-trends-nfl.js` reads nflverse `games.csv` (2000 to now) and writes:

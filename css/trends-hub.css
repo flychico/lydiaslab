@@ -1,0 +1,59 @@
+/* /nfl/trends/ and /nba/trends/, one layout (Lynold, 2026-12-27). Page source: scripts/build-trends-hub.js. */
+.th { max-width: 960px; }
+.th .tr-updated { margin-bottom: 8px; }
+.th-band { background: #1A2535; border-radius: 16px; padding: 14px 16px; margin: 0 0 10px; }
+.th-band small { color: #E4C878; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; }
+.th-band h2 { color: #fff; margin: 2px 0 0; font-size: 1.4rem; line-height: 1.2; }
+.th-chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 0 0 10px; }
+.th-chips button { min-height: 40px; padding: 7px 13px; border: 1px solid #DDD5C5; border-radius: 99px; background: #fff; color: var(--text); font-size: .84rem; font-weight: 700; box-shadow: none; }
+.th-chips button.on { background: #1A2535; color: #fff; border-color: #1A2535; }
+.th-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+.th-day { margin: 6px 0 0; font-size: .95rem; grid-column: 1 / -1; }
+.th-card { background: #fff; border: 1px solid #DDD5C5; border-radius: 14px; min-width: 0; }
+.th-card summary { display: block; list-style: none; cursor: pointer; padding: 13px 40px 13px 14px; position: relative; border-radius: 14px; }
+.th summary::-webkit-details-marker { display: none; }
+.th-card summary::after, .th-sec > summary::after { content: ""; position: absolute; right: 18px; top: 20px; width: 8px; height: 8px; border: solid #8A7E6B; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.th-card[open] summary::after, .th-sec[open] > summary::after { transform: rotate(225deg); top: 24px; }
+.th summary:focus-visible, .th-chips button:focus-visible { outline: 3px solid #C9A84C; outline-offset: 2px; }
+.th-top { display: flex; justify-content: space-between; gap: 10px; font-size: 1.02rem; }
+.th-top i { font-style: normal; color: #5a6472; font-size: .82rem; white-space: nowrap; padding-top: 2px; }
+.th-score { margin: 3px 0 0; font-size: .92rem; font-weight: 700; }
+.th-nums { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 5px; font-size: .92rem; color: #5a6472; }
+.th-nums b { color: #1A2535; }
+.th-tag { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 12px; font-size: .78rem; font-weight: 800; background: #FBF0D3; color: #74550F; }
+.th-tag.ok { background: #DDEFE4; color: #17633F; }
+.th-tag.quiet { background: #F1ECE2; color: #5F5648; }
+.th-body { padding: 0 14px 13px; }
+.th-row { border-top: 1px solid #EAE3D6; padding: 10px 0; font-size: .88rem; line-height: 1.45; }
+.th-row > b, .th-row > span, .th-row > a { display: block; }
+.th-row > span { color: #5a6472; }
+.th-row > span b { color: #1A2535; }
+.th-k { margin: 0 0 2px; font-size: .72rem; font-weight: 800; color: #74550F; }
+.th-row a, .th-link { font-weight: 800; font-size: .88rem; padding: 6px 0; }
+.th-small, .th-none, .th-off { font-size: .82rem; color: var(--text-dim); margin: 10px 0 14px; }
+.th-off { font-size: .95rem; }
+.th .tr-signup { margin: 0 0 14px; }
+.th-trial { margin: 10px 0 0 !important; font-size: .86rem !important; }
+.th-trial a { color: #E4C878; font-weight: 800; white-space: nowrap; }
+.th-more { margin: 0 0 14px; }
+.th-more > summary { list-style: none; cursor: pointer; text-align: center; background: #fff; border: 1px solid #C9A84C; border-radius: 12px; padding: 12px; font-weight: 800; }
+.th-more[open] > summary { margin-bottom: 10px; }
+.th-sec { background: rgba(253,251,247,.96); border: 1px solid var(--border); border-radius: 14px; margin: 0 0 10px; scroll-margin-top: 76px; }
+.th-sec > summary { position: relative; list-style: none; cursor: pointer; padding: 13px 44px 13px 14px; border-radius: 14px; }
+.th-sec > summary h2 { margin: 0; font-size: 1.05rem; line-height: 1.25; }
+.th-sec > summary span { display: block; color: var(--text-dim); font-size: .82rem; margin-top: 2px; }
+.th-in { padding: 0 14px 14px; }
+.th-in .tr-results { margin-top: 16px; }
+.th-trends, .th-recs { list-style: none; margin: 8px 0; padding: 0; }
+.th-trends li { padding: 10px 0; border-top: 1px solid #EAE3D6; font-size: .88rem; line-height: 1.45; }
+.th-trends li span { display: block; color: #5a6472; }
+.th-sub { border-top: 1px solid #EAE3D6; }
+.th-sub > summary { cursor: pointer; font-weight: 800; padding: 12px 0; font-size: .92rem; }
+.th-recs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.th-recs li { background: #fff; border: 1px solid #DDD5C5; border-radius: 12px; padding: 10px; font-size: .88rem; }
+.th-recs span { display: block; font-weight: 800; }
+.th-bar { font-weight: 800; font-size: .9rem; margin: 8px 0; }
+.th-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.th-filters select { min-width: 0; max-width: 100%; flex: 1 1 140px; font-size: 16px; }
+@media (max-width: 430px) { .th-chips { gap: 6px; } .th-chips button { padding: 7px 10px; font-size: .78rem; } }
+@media (min-width: 760px) { .th-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

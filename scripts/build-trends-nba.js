@@ -362,6 +362,7 @@ function buildLibrary(C, upcomingMeta) {
   const active = [];
   const retired = [];
   const forwardLedger = [];
+  const retiredLedger = [];   // graded games of retired trends, so the public list hides no losses
 
   for (const p of presets) {
     const foundDate = (registry[p.id] && registry[p.id].found_date) || "2026-12-14";
@@ -428,7 +429,7 @@ function buildLibrary(C, upcomingMeta) {
         market: p.market,
         matchup: C.ha[i] === 1 ? `${nick(C.op[i])} at ${nick(C.tm[i])}` : `${nick(C.tm[i])} at ${nick(C.op[i])}`,
         play: playTxt,
-        score: `${C.pf[i]}-${C.pa[i]}`,
+        score: C.ha[i] === 1 ? `${C.pa[i]}-${C.pf[i]}` : `${C.pf[i]}-${C.pa[i]}`,
         result: g === 1 ? "W" : g === 0 ? "L" : "P",
         units: +uVal.toFixed(2),
         g, u: uVal,
@@ -491,6 +492,7 @@ function buildLibrary(C, upcomingMeta) {
 
     if (retireReason) {
       retired.push({ ...item, retire_reason: retireReason });
+      for (const { g, u: _u, ...cleanRow } of forwardRows) retiredLedger.push(cleanRow);
     } else {
       active.push(item);
       for (const fr of forwardRows) {
@@ -510,7 +512,9 @@ function buildLibrary(C, upcomingMeta) {
   retired.sort((a, b) => (b.since_found.units || 0) - (a.since_found.units || 0));
   forwardLedger.sort((a, b) => b.date.localeCompare(a.date) || a.trend_title.localeCompare(b.trend_title));
 
-  return { active, retired, forwardLedger };
+  retiredLedger.sort((a, b) => b.date.localeCompare(a.date) || a.trend_title.localeCompare(b.trend_title));
+
+  return { active, retired, forwardLedger, retiredLedger };
 }
 
 function buildTonightSpots(activeTrends, upcomingMeta) {
@@ -823,7 +827,7 @@ function main() {
   const { games, upcomingMeta } = loadAllGames();
   const cols = buildColumns(games);
   const seasons = [...new Set(games.map(g => g.season))].sort((a, b) => a - b);
-  const { active, retired, forwardLedger } = buildLibrary(cols, upcomingMeta);
+  const { active, retired, forwardLedger, retiredLedger } = buildLibrary(cols, upcomingMeta);
   const tonightSpots = buildTonightSpots(active, upcomingMeta);
   const gameTrends = buildGameTrends(cols, active);
 
@@ -848,7 +852,8 @@ function main() {
     tonight_spots: tonightSpots,
     trends: active,
     retired,
-    forward_ledger: forwardLedger.slice(0, 250),
+    forward_ledger: forwardLedger,
+    retired_ledger: retiredLedger,
   };
   fs.writeFileSync(path.join(OUT_DIR, "nba-library.json"), JSON.stringify(libDoc, null, 2) + "\n");
 
@@ -863,4 +868,5 @@ function main() {
   console.log(`NBA Trends built: ${games.length} games, ${active.length} active trends (${retired.length} retired), ${tonightSpots.length} tonight game spots, ${forwardLedger.length} forward-graded rows.`);
 }
 
-main();
+if (require.main === module) main();
+module.exports = { matchesRow, TEAM_NAMES, nick, normTeam };   // the shared trends page uses the same rules (Lynold, 2026-12-27)

@@ -283,6 +283,7 @@ jobs:
         run: |
           node scripts/build-trends-nfl.js || true
           node scripts/build-trend-calls.js || true
+          node scripts/build-trends-hub.js nfl || echo "::warning::trends page not rebuilt"   # /nfl/trends/, one layout for both sports (Lynold, 2026-12-27)
 
       - name: Update pipeline health status
         continue-on-error: true
