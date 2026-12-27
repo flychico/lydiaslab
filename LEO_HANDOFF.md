@@ -140,6 +140,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 11:58pm ET) · Antigravity → Claude & Lynold · Added V4 NBA Test Lean Guards (Effective 2026-12-27)
+- Moves: call quality (NBA test leans in Lab).
+- Lynold approved implementing three fixes in `scripts/build-nba-prop-picks.js` (`LEAN_V4_GUARDS_FROM = "2026-12-27"`, leaving Dec 26 and all prior graded history untouched):
+  1. **Assist Over starter floor:** requires `minutes >= 26` and `games >= 12` on `ast` Overs (blocks bench/fringe-rotation blowups like Kevin Porter Jr. 5 min and Jamal Shead 17 min).
+  2. **PRA Step-Up Under Guard:** blocks `pra` Unders in both `leanCalls()` and the pre-tip safety re-validation loop whenever `(out_scorer || out_creator || team_absent_min >= 24)` and `minutes >= 22` (blocks Aaron Gordon / Keaton Wagler traps with Darius Garland out).
+  3. **Anti-Steam Guard:** skips leans where `line_move` moved `>= 1.0` against Leo since open (`under` when `line_move >= 1.0`, `over` when `line_move <= -1.0`).
+- Verified `node -c scripts/build-nba-prop-picks.js`, `node scripts/test/test-test-leans.js` (`ok`), and `check-conflict-markers.sh`.
+
 ### 2026-12-26 11:55pm ET (Claude, Manager): shorter welcome emails live on the sign-up worker
 Moves: funnel (welcome copy).
 - Lynold: "i need this to be pushed to cloudflare" (727f58a8, the 2-card free and member welcomes).

@@ -226,6 +226,14 @@ const LEAN_MINUTES_CHECK_FROM = "2026-12-27";
 const LEAN_RETURN_GAP_DAYS = 10;
 const LEAN_RETURN_GAMES = 5;      // "just back" lasts his first five games
 const LEAN_RETURN_MIN_JUMP = 4;
+// V4 guards (Lynold approval, 2026-12-26 night, effective 2026-12-27 — prior graded history untouched):
+// 1. Assist Overs require 26+ projected minutes and 12+ games (blocks bench/fringe-rotation blowups like KPJ 5m, Shead 17m).
+// 2. PRA Unders get the Step-Up Under Guard when a scorer/creator or 24+ mpg teammate is out (blocks Gordon/Wagler traps).
+// 3. Anti-Steam Guard skips leans where the line moved >= 1.0 against Leo since open.
+const LEAN_V4_GUARDS_FROM = "2026-12-27";
+const LEAN_AST_OVER_MIN_MINUTES = 26;
+const LEAN_AST_OVER_MIN_GAMES = 12;
+const LEAN_ANTI_STEAM_MOVE = 1.0;
 /** Reason to skip a returning player, or null. log rows: [date, opp, minutes, ...]; projMin: Leo's projected minutes. */
 function returnMinutesFlag(log, projMin, date) {
   const g = (log || []).filter(r => r[0] < date && Number(r[2]) > 0).sort((a, b) => (a[0] < b[0] ? -1 : 1));
@@ -337,6 +345,15 @@ function leanCalls(date, takenKeys) {
       // Item 9 (Lynold, 2026-12-20): enforce 20+ projected minutes on official leans.
       if (date >= LEAN_V2_FROM && p.minutes != null && Number(p.minutes) < LEAN_MIN_MINUTES) continue;
       if (date >= LEAN_MINUTES_CHECK_FROM && returnMinutesFlag(p.log, p.minutes, date)) continue;
+      if (date >= LEAN_V4_GUARDS_FROM && it.market === "ast" && side === "over") {
+        if (p.minutes != null && Number(p.minutes) < LEAN_AST_OVER_MIN_MINUTES) continue;
+        if (p.games != null && Number(p.games) < LEAN_AST_OVER_MIN_GAMES) continue;
+      }
+      if (date >= LEAN_V4_GUARDS_FROM && mk.line_move != null) {
+        const lm = Number(mk.line_move);
+        if (side === "under" && lm >= LEAN_ANTI_STEAM_MOVE) continue;
+        if (side === "over" && lm <= -LEAN_ANTI_STEAM_MOVE) continue;
+      }
       // Quality V3 (Lynold, 2026-12-23): all 8 lanes stay open (no lane bans); enforce min gap floors + >= +2% EV.
       if (date >= LEAN_QUALITY_V3_FROM) {
         const minG = LEAN_MIN_GAP[it.market] || 0.8;
@@ -350,7 +367,7 @@ function leanCalls(date, takenKeys) {
       }
       if (date >= LEAN_MIN_SCORE_FROM && it.score != null && Number(it.score) < LEAN_MIN_SCORE) continue;
       // Step-Up Under Guard: on 2026-12-23 used blanket team_absent_min >= 45; from 2026-12-24 onward
-      // (Lynold, 2026-12-23) use role-matched guards only so good REB Unders aren't wiped out when guards sit.
+      // (Lynold, 2026-12-23) use role-matched guards only; from 2026-12-27 also cover PRA Unders.
       if (date >= LEAN_STEPUP_GUARD_FROM && side === "under") {
         const teamAbsMin = Number(p.team_absent_min || 0);
         if (date < LEAN_QUALITY_V3_FROM && teamAbsMin >= 45) continue;
@@ -358,6 +375,7 @@ function leanCalls(date, takenKeys) {
         if (it.market === "ast" && p.out_creator && Number(mk.season_avg || mk.l10_avg || mk.proj || 0) >= 2.5) continue;
         if (it.market === "pts" && p.out_scorer && Number(p.minutes || 0) >= 24) continue;
         if (it.market === "reb" && p.out_rebounder && Number(mk.season_avg || mk.l10_avg || mk.proj || 0) >= 4.0) continue;
+        if (date >= LEAN_V4_GUARDS_FROM && it.market === "pra" && (p.out_scorer || p.out_creator || teamAbsMin >= 24) && Number(p.minutes || 0) >= 22) continue;
       }
       // No overs on a player listed injured today, even if later cleared (Lynold, 2026-12-16 11:18pm, Alex Sarr foot).
       if (date >= LEAN_RULES_FROM && side === "over" && (injuredToday.has(String(p.id)) || injuredToday.has(`${normName(p.player || p.name)}|${p.team}`))) continue;
@@ -459,6 +477,7 @@ function build(date, opts = {}) {
       if (c.market === "ast" && cur.out_creator && Number((curMk && (curMk.season_avg || curMk.l10_avg || curMk.proj)) || c.proj || 0) >= 2.5) continue;
       if (c.market === "pts" && cur.out_scorer && Number(cur.minutes || c.minutes || 0) >= 24) continue;
       if (c.market === "reb" && cur.out_rebounder && Number((curMk && (curMk.season_avg || curMk.l10_avg || curMk.proj)) || c.proj || 0) >= 4.0) continue;
+      if (date >= LEAN_V4_GUARDS_FROM && c.market === "pra" && (cur.out_scorer || cur.out_creator || teamAbsMin >= 24) && Number(cur.minutes || c.minutes || 0) >= 22) continue;
     }
     const closeLine = (curMk && curMk.line != null) ? curMk.line : (c.close_line ?? c.line);
     const clv = (closeLine != null && c.line != null)
