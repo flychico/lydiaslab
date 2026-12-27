@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-27T21:05:43.843Z",
+  "generated_at": "2026-12-27T21:54:31.014Z",
   "first_graded": "2026-09-20",
-  "through": "2026-12-26",
-  "slates": 49,
+  "through": "2026-12-27",
+  "slates": 50,
   "weeks": [
     "2",
     "3",
@@ -72,26 +72,26 @@
       }
     },
     "moneyline": {
-      "w": 42,
+      "w": 43,
       "l": 19,
       "p": 1,
-      "decided": 61,
-      "win_pct": 68.85,
-      "beat": 35,
-      "compared": 62,
-      "beat_pct": 56.45,
+      "decided": 62,
+      "win_pct": 69.35,
+      "beat": 36,
+      "compared": 63,
+      "beat_pct": 57.14,
       "mae": null,
       "line_mae": null
     },
     "moneyline_v2": {
-      "w": 35,
+      "w": 36,
       "l": 12,
       "p": 1,
-      "decided": 47,
-      "win_pct": 74.47,
-      "beat": 28,
-      "compared": 48,
-      "beat_pct": 58.33,
+      "decided": 48,
+      "win_pct": 75,
+      "beat": 29,
+      "compared": 49,
+      "beat_pct": 59.18,
       "mae": null,
       "line_mae": null
     },
@@ -109,15 +109,15 @@
     },
     "spread": {
       "w": 49,
-      "l": 57,
+      "l": 58,
       "p": 4,
-      "decided": 106,
-      "win_pct": 46.23,
+      "decided": 107,
+      "win_pct": 45.79,
       "beat": 101,
-      "compared": 212,
-      "beat_pct": 47.64,
-      "mae": 9.59,
-      "line_mae": 9.11
+      "compared": 218,
+      "beat_pct": 46.33,
+      "mae": 9.71,
+      "line_mae": 9.2
     },
     "total": {
       "w": 23,
@@ -125,11 +125,11 @@
       "p": 0,
       "decided": 59,
       "win_pct": 38.98,
-      "beat": 81,
-      "compared": 212,
-      "beat_pct": 38.21,
-      "mae": 11.16,
-      "line_mae": 10.29
+      "beat": 82,
+      "compared": 218,
+      "beat_pct": 37.61,
+      "mae": 11.09,
+      "line_mae": 10.22
     },
     "anytime_td": {
       "n": 3146,
@@ -171,12 +171,12 @@
   },
   "counts": {
     "prop_calls": 1806,
-    "games": 62,
+    "games": 63,
     "excluded": 549,
     "no_line": 149,
     "no_call": 3600,
-    "spread_games": 212,
-    "total_games": 212,
+    "spread_games": 218,
+    "total_games": 218,
     "td_players": 3146
   },
   "scores": {
@@ -1100,9 +1100,29 @@
       "away": 17,
       "home": 10
     },
+    "16|TB @ ATL": {
+      "away": 26,
+      "home": 9
+    },
+    "16|CLE @ BAL": {
+      "away": 20,
+      "home": 23
+    },
+    "16|LAC @ MIA": {
+      "away": 22,
+      "home": 20
+    },
+    "16|ARI @ NO": {
+      "away": 16,
+      "home": 41
+    },
     "16|NE @ NYJ": {
       "away": 0,
       "home": 34
+    },
+    "16|CAR @ PIT": {
+      "away": 16,
+      "home": 6
     }
   },
   "props": [
@@ -37229,6 +37249,28 @@
   ],
   "games": [
     {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "CAR @ PIT",
+      "away": "CAR",
+      "home": "PIT",
+      "model_version": "leo-nflml-v2.2",
+      "pick": "CAR",
+      "leo_prob": 0.611,
+      "market_prob": 0.577,
+      "price": -151,
+      "price_is_implied": false,
+      "edge": 0.034,
+      "winner": "CAR",
+      "result": "W",
+      "beat": "Y",
+      "brier": 0.151,
+      "score": {
+        "away": 16,
+        "home": 6
+      }
+    },
+    {
       "date": "2026-12-25",
       "week": "16",
       "matchup": "BUF @ DEN",
@@ -38594,6 +38636,132 @@
     }
   ],
   "spreads": [
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "ARI @ NO",
+      "away": "ARI",
+      "home": "NO",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 4.8,
+      "line": 7,
+      "actual": 25,
+      "result": "",
+      "err": 20.2,
+      "lerr": 18,
+      "beat": "N",
+      "score": {
+        "away": 16,
+        "home": 41
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "CAR @ PIT",
+      "away": "CAR",
+      "home": "PIT",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": -2,
+      "line": -2.5,
+      "actual": -10,
+      "result": "",
+      "err": 8,
+      "lerr": 7.5,
+      "beat": "N",
+      "score": {
+        "away": 16,
+        "home": 6
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "CLE @ BAL",
+      "away": "CLE",
+      "home": "BAL",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 2,
+      "line": 3,
+      "actual": 3,
+      "result": "",
+      "err": 1,
+      "lerr": 0,
+      "beat": "N",
+      "score": {
+        "away": 20,
+        "home": 23
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "LAC @ MIA",
+      "away": "LAC",
+      "home": "MIA",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 2.6,
+      "line": -4.5,
+      "actual": -2,
+      "result": "",
+      "err": 4.6,
+      "lerr": 2.5,
+      "beat": "N",
+      "score": {
+        "away": 22,
+        "home": 20
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "NE @ NYJ",
+      "away": "NE",
+      "home": "NYJ",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "NE",
+      "leo": 0.3,
+      "line": 1.5,
+      "actual": 34,
+      "result": "L",
+      "err": 33.7,
+      "lerr": 32.5,
+      "beat": "N",
+      "score": {
+        "away": 0,
+        "home": 34
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "TB @ ATL",
+      "away": "TB",
+      "home": "ATL",
+      "market": "spread",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": -0.6,
+      "line": -3.5,
+      "actual": -17,
+      "result": "",
+      "err": 16.4,
+      "lerr": 13.5,
+      "beat": "N",
+      "score": {
+        "away": 26,
+        "home": 9
+      }
+    },
     {
       "date": "2026-12-26",
       "week": "16",
@@ -43049,6 +43217,132 @@
     }
   ],
   "totals": [
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "ARI @ NO",
+      "away": "ARI",
+      "home": "NO",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 46.2,
+      "line": 44.5,
+      "actual": 57,
+      "result": "",
+      "err": 10.8,
+      "lerr": 12.5,
+      "beat": "Y",
+      "score": {
+        "away": 16,
+        "home": 41
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "CAR @ PIT",
+      "away": "CAR",
+      "home": "PIT",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 45.2,
+      "line": 42.5,
+      "actual": 22,
+      "result": "",
+      "err": 23.2,
+      "lerr": 20.5,
+      "beat": "N",
+      "score": {
+        "away": 16,
+        "home": 6
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "CLE @ BAL",
+      "away": "CLE",
+      "home": "BAL",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 42.2,
+      "line": 42.5,
+      "actual": 43,
+      "result": "",
+      "err": 0.8,
+      "lerr": 0.5,
+      "beat": "N",
+      "score": {
+        "away": 20,
+        "home": 23
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "LAC @ MIA",
+      "away": "LAC",
+      "home": "MIA",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 39.7,
+      "line": 42.5,
+      "actual": 42,
+      "result": "",
+      "err": 2.3,
+      "lerr": 0.5,
+      "beat": "N",
+      "score": {
+        "away": 22,
+        "home": 20
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "NE @ NYJ",
+      "away": "NE",
+      "home": "NYJ",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 43.1,
+      "line": 40.5,
+      "actual": 34,
+      "result": "",
+      "err": 9.1,
+      "lerr": 6.5,
+      "beat": "N",
+      "score": {
+        "away": 0,
+        "home": 34
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "week": "16",
+      "matchup": "TB @ ATL",
+      "away": "TB",
+      "home": "ATL",
+      "market": "total",
+      "model_version": "leo-nflml-v2.2",
+      "side": "",
+      "leo": 41.6,
+      "line": 40.5,
+      "actual": 35,
+      "result": "",
+      "err": 6.6,
+      "lerr": 5.5,
+      "beat": "N",
+      "score": {
+        "away": 26,
+        "home": 9
+      }
+    },
     {
       "date": "2026-12-26",
       "week": "16",
