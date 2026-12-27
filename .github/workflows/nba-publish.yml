@@ -197,6 +197,7 @@ jobs:
           node scripts/project-nba-props.js "$PROP_DATE" || true
           node scripts/build-nba-props-feed.js "$PROP_DATE" || true
           node scripts/build-nba-prop-picks.js "$PROP_DATE" || true
+          node scripts/build-test-leans.js nba "$PROP_DATE" || true   # test leans, not official calls (Lynold, 2026-12-26)
           node scripts/build-nba-props-feed.js "$PROP_DATE" || true
 
       # Early-night / morning props tweets (Lynold, 2026-11-29): sends the Points Cheat Sheet

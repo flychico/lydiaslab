@@ -112,11 +112,11 @@
    * Select up to MAX_PER_DAY Official Calls from a list of WR Receiving Yards candidates.
    * Ranked WR1 ahead of WR2, then largest |gap|, then player name. One call per player.
    */
-  function selectDay(candidates, maxCount) {
+  function selectDay(candidates, maxCount, opts) {
     const cap = maxCount == null ? MAX_PER_DAY : maxCount;
     const passed = [];
     for (const c of candidates || []) {
-      if (c && c.date && String(c.date) > PUBLIC_UNTIL) continue; // no public receiving calls after the cutover
+      if (!(opts && opts.test) && c && c.date && String(c.date) > PUBLIC_UNTIL) continue; // no public receiving calls after the cutover (test leans pass opts.test)
       const ev = evaluate(c);
       if (!ev.ok) continue;
       passed.push({

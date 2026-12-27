@@ -131,7 +131,8 @@ async function gameWindMph(date, pickGame, matchupGame, lp) {
   return w && num(w.wind) != null ? num(w.wind) : null;
 }
 
-async function build(date) {
+// opts.test = { calls } returns the list for the test ledger (scripts/build-test-leans.js) and writes nothing.
+async function build(date, opts = {}) {
   if (date < LEAN_FROM) return null;
   load();
   const focusDoc = readJson(path.join(DIR, "lean-focus.json")) || {};
@@ -139,7 +140,7 @@ async function build(date) {
   if (!focus.size) { console.log(`nfl leans ${date}: no focus games listed`); return null; }
 
   const file = path.join(OUT, `${date}.json`);
-  const old = readJson(file) || { calls: [] };
+  const old = opts.test || readJson(file) || { calls: [] };
   const liveProps = readJson(path.join(DIR, `props-${date}.json`));
   const liveByKey = new Map();
   if (Array.isArray(liveProps)) for (const x of liveProps) if (MARKETS.includes(x.market)) liveByKey.set(`${x.game_id}|${x.market}|${norm(x.player)}`, x);
@@ -226,8 +227,9 @@ async function build(date) {
     summary.push(`${g.matchup} ${picks.length}${windMph != null ? ` (${Math.round(windMph)}mph)` : ""}${locked ? " [locked]" : ""}`);
   }
 
-  const graded = (leansPublic(date) ? calls : []).map(c => gradeLean(c, date)); // no public NFL leans from 2026-12-26
+  const graded = (leansPublic(date) || opts.test ? calls : []).map(c => gradeLean(c, date)); // no public NFL leans from 2026-12-26
   const doc = { date, updated_at: new Date().toISOString(), rule: RULE, focus: [...focus], calls: graded };
+  if (opts.test) return doc;
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
   console.log(`nfl leans ${date}: ${graded.length} lean(s): ${summary.join(", ") || "no focus games with reads yet"}`);

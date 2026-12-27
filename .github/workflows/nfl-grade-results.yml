@@ -116,6 +116,7 @@ jobs:
           node scripts/build-nfl-td-page.js || true   # who scored, on /nfl/anytime-touchdowns/
           node scripts/build-nfl-rec-picks.js ${{ steps.dates.outputs.list }} || true
           node scripts/build-nfl-lean-picks.js ${{ steps.dates.outputs.list }} || true   # official NFL leans, focus games (Lynold 2026-12-19, HO-0176)
+          node scripts/build-test-leans.js nfl ${{ steps.dates.outputs.list }} || true   # test leans, not official calls (Lynold, 2026-12-26)
           node scripts/build-nfl-rec-page.js || true  # graded WR receiving yards on /nfl/receiving-yards/
 
       # Roll both ledgers into the feed /nfl/results/ reads. Cheap, local,
@@ -305,7 +306,8 @@ jobs:
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash -X theirs \
                && node scripts/update-health-status.js --rebuild \
-               && { git add data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
+               && node scripts/build-member-lab.js \
+               && { git add data/member-lab.json data/status/health.json; git diff --cached --quiet || git commit -q --amend --no-edit; } \
                && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep $((i * 6))

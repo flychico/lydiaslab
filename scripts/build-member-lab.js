@@ -7,6 +7,7 @@
  * Reads real data files across all 3 sports:
  *   - NBA (8 prop lanes): data/nba/prop-shadow/report.json
  *   - NFL (8 lanes: Moneyline, Spread, QB/RB/WR Over & Under): data/nfl/clv-log.csv
+ *   - Nightly test leans, one lane per sport: data/<sport>/test-leans/*.json (scripts/build-test-leans.js)
  *   - MLB (3 lanes: Moneyline, Game Totals, Pitcher Strikeouts): guarded by
  *     data/mlb-offseason.json and scripts/lib/proof-bar.js until Opening Day 2027.
  *
@@ -23,6 +24,7 @@ const {
   STATUS,
   STATUS_LABELS,
   isMlbOffseason,
+  classifyLineMove,
   evaluateLane,
   formatProofBarStatus
 } = require("./lib/proof-bar");
@@ -308,6 +310,37 @@ function buildNflLanes(rootDir) {
   };
 }
 
+const TEST_LEAN_LANES = {
+  nba: { id: "nba-nightly-leans", code: "NIGHTLY LEANS", name: "Nightly NBA leans", from: "2026-12-26" },
+  nfl: { id: "nfl-receiving-leans", code: "RECEIVING LEANS", name: "NFL receiving leans", from: "2026-12-27" }
+};
+
+/** The nightly test leans as one lane, counted from zero on the ledger's first day. */
+function buildTestLeanLane(rootDir, sport) {
+  const def = TEST_LEAN_LANES[sport];
+  const rel = `data/${sport}/test-leans`;
+  const dir = path.join(rootDir, rel);
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) >= def.from).sort() : [];
+  const results = [];
+  for (const f of files) {
+    const doc = readJsonSafe(path.join(dir, f));
+    for (const c of (doc && doc.calls) || []) {
+      if (!["W", "L", "P"].includes(c.result)) continue;
+      results.push({ date: f.slice(0, 10), result: c.result, units: c.units, moved: classifyLineMove({ side: c.side, openLine: c.line, closeLine: c.close_line }) });
+    }
+  }
+  const ev = evaluateLane({ sport, lane: def.code, currentStatus: "private", results });
+  const m = ev.metrics;
+  return {
+    id: def.id, sport, sport_label: sport.toUpperCase(), lane: def.code, lane_name: def.name, market: "mixed", side: null,
+    rule_version: null, since: def.from, offseason: false, offseason_until: null,
+    ...m, record: formatRecord(m.won, m.lost, m.pushed),
+    progress: ev.progress, latest_200: ev.latest_200, criteria: ev.criteria, proof_status: ev.proof_status,
+    status_label: ev.formatted.status_label, ready_for_lynold: ev.ready_for_lynold, needs_lynold_yes: ev.needs_lynold_yes,
+    should_demote: ev.should_demote, formatted: ev.formatted, source: rel
+  };
+}
+
 function buildMlbLanes(rootDir, { asOfDate, checkOffseasonFile = true, offseasonFilePath = null } = {}) {
   const offseasonRel = "data/mlb-offseason.json";
   const resolvedOffseasonPath = offseasonFilePath || path.join(rootDir, offseasonRel);
@@ -395,6 +428,7 @@ function buildMemberLab(opts = {}) {
 
   const nba = buildNbaLanes(rootDir);
   const nfl = buildNflLanes(rootDir);
+  for (const s of [nba, nfl]) { s.lanes.unshift(buildTestLeanLane(rootDir, s.meta.sport)); s.meta.lanes_count = s.lanes.length; }
   const mlb = buildMlbLanes(rootDir, { asOfDate, checkOffseasonFile, offseasonFilePath });
 
   const lanes = [...nba.lanes, ...nfl.lanes, ...mlb.lanes];
@@ -458,6 +492,7 @@ module.exports = {
   buildNbaLanes,
   buildNflLanes,
   buildMlbLanes,
+  buildTestLeanLane,
   NBA_LANE_NAMES,
   NFL_LANE_DEFS,
   MLB_LANE_DEFS

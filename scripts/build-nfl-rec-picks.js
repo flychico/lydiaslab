@@ -121,11 +121,12 @@ async function gameWindMph(date, pickGame, matchupGame) {
   return w && num(w.wind) != null ? num(w.wind) : null;
 }
 
-async function build(date) {
+// opts.test = { calls } returns the list for the test ledger (scripts/build-test-leans.js) and writes nothing.
+async function build(date, opts = {}) {
   if (date < PUBLIC_FROM) return null;
   load();
   const file = path.join(OUT, `${date}.json`);
-  const old = readJson(file) || { date, rule: REC_CALLS.RULE_SUMMARY, calls: [] };
+  const old = opts.test || readJson(file) || { date, rule: REC_CALLS.RULE_SUMMARY, calls: [] };
   const liveProps = readJson(path.join(DIR, `props-${date}.json`));
   const activeKeys = Array.isArray(liveProps) && liveProps.length
     ? new Set(liveProps.filter(x => x.market === "WR_REC_YARDS" && !x.sidelined).map(x => `${x.game_id}|${norm(x.player)}`))
@@ -206,7 +207,7 @@ async function build(date) {
         blocks_wr_over: !!avail.blocks_wr_over
       };
     });
-    const selected = REC_CALLS.selectDay(candidates);
+    const selected = REC_CALLS.selectDay(candidates, null, { test: !!opts.test });
     calls = selected.map(s => ({
       date,
       game_id: s.game_id,
@@ -229,7 +230,7 @@ async function build(date) {
     }));
   }
 
-  if (!leansPublic(date)) calls = []; // receiving calls left the public ledger on 2026-12-26
+  if (!leansPublic(date) && !opts.test) calls = []; // receiving calls left the public ledger on 2026-12-26
   calls = calls.map(c => gradePick(c, date));
   const doc = {
     date,
@@ -239,6 +240,7 @@ async function build(date) {
     rule: REC_CALLS.RULE_SUMMARY,
     calls
   };
+  if (opts.test) return doc;
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
   console.log(`rec picks ${date}: ${calls.length} official call(s)${frozen ? " [frozen]" : " [pre-kickoff]"}`);
@@ -304,4 +306,6 @@ async function main() {
 }
 
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { build, rebuildRecord, gameWindMph };
+/** Last line seen before kickoff, for line movement on test leans. */
+function closeLine(date, player, kick) { load(); return oddsAt(date, player, kick, kick).line; }
+module.exports = { build, rebuildRecord, gameWindMph, closeLine };

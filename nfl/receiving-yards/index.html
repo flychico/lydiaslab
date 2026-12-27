@@ -10,14 +10,15 @@
 <meta property="og:description" content="Free NFL WR1 and WR2 receiving yards projections for Week 16, beside the market line, with injury status and projected floor to ceiling yardage ranges.">
 <meta property="og:url" content="https://ndhorizon.com/nfl/receiving-yards/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ndhorizon.com/img/share/nfl-receiving-2026-12-26.jpg">
+<meta property="og:image" content="https://ndhorizon.com/img/share/nfl-picks-2026-12-26.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NFL WR1 &amp; WR2 Receiving Yards Projections (Week 16) | Leo">
 <meta name="twitter:description" content="Free NFL WR1 and WR2 receiving yards projections for Week 16, beside the market line, with injury status and projected floor to ceiling yardage ranges.">
-<meta name="twitter:image" content="https://ndhorizon.com/img/share/nfl-receiving-2026-12-26.jpg">
+<meta name="twitter:image" content="https://ndhorizon.com/img/share/nfl-picks-2026-12-26.png">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/scoreboard.css">
 <link rel="stylesheet" href="/css/live-props.css">
+<link rel="stylesheet" href="/css/test-leans.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Leo project WR receiving yards?","acceptedAnswer":{"@type":"Answer","text":"Leo evaluates WR1 and WR2 wide receivers using zero sportsbook line inputs. The projection blends expected targets, yards per target, the opponent's pass defense, injury status and weather, and is shown beside the posted market line."}},{"@type":"Question","name":"Why does Leo focus on WR1 and WR2 receivers?","acceptedAnswer":{"@type":"Answer","text":"In live 2026 tracking across 700 graded receiving yards props (Weeks 2-12), WR1 and WR2 wide receivers showed steadier target volume and stronger results than depth receivers."}}]}</script>
 <style>
   .rc-wrap{max-width:1120px;margin:0 auto;padding:18px 16px 48px}
@@ -81,7 +82,7 @@
   <section class="rc-hero">
     <p class="rc-eyebrow">NFL Player Props &middot; Week 16 </p>
     <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
-    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. These are projections, not calls, and carry no betting record.</p>
+    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. These are projections. The few that pass every one of Leo's rules are listed as test leans, which are graded but are not official calls.</p>
   </section>
 
   
@@ -91,6 +92,7 @@
     <article class="rc-kpi" style="text-align:center"><div class="lbl">Tracking Cadence</div><div class="val">Pre-Kickoff</div><div class="sub">Updated through game morning</div></article>
   </section>
 
+  <div id="test-leans"></div>
   <div id="rec-live-bar"></div>
 
    
@@ -607,9 +609,11 @@
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script>
 <script src="/js/live-props.js?v=20261204"></script>
+<script src="/js/test-leans.js"></script>
 <script src="/js/card-share.js"></script>
 <script>
 renderNav("/nfl/receiving-yards/"); renderFooter();
+if(window.LeoTestLeans) LeoTestLeans.mount(document.getElementById("test-leans"),"nfl",["2026-12-26","2026-12-27","2026-12-28","2026-12-31","2027-01-02","2027-01-03"]);
 (function(){
   const q=document.getElementById("rec-q"), dp=document.getElementById("rec-depth"), gm=document.getElementById("rec-game");
   const rows=[...document.querySelectorAll("#rec-tbl tbody tr[data-depth]")];

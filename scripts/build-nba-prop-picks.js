@@ -360,15 +360,18 @@ function leanCalls(date, takenKeys) {
   return out;
 }
 
+// opts.test = { calls } runs the same lean rules for the separate test ledger (scripts/build-test-leans.js):
+// the list is returned and nothing is written, so official files and records never change.
 function build(date, opts = {}) {
   if (date < CALLS.OFFICIAL_FROM) return null;
   const file = path.join(OUT, `${date}.json`);
-  const old = readJson(file) || { date, calls: [] };
+  const old = opts.test || readJson(file) || { date, calls: [] };
   const box = readJson(path.join(BOX_DIR, `${date}.json`));
   if (opts.gradeOnly) {
     if (!(old.calls && old.calls.length)) return null;
     const calls = old.calls.filter(c => !isDropped(date, c)).map(c => gradeCall(c, box));
     const doc = { ...old, date, graded_at: new Date(NOW).toISOString(), calls };
+    if (opts.test) return doc;
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
     console.log(`nba prop calls ${date} (grade-only): ${calls.filter(c => c.result).length}/${calls.length} graded`);
@@ -452,7 +455,7 @@ function build(date, opts = {}) {
   // Published is final for near-tip games (Lynold, 2026-12-23): only freeze via readerCardSentAt when the game
   // tips within 2 hours of the email send, so late 10:30pm ET West Coast games stay open until 90m before tip.
   const PUB_LOCK_WINDOW_MS = 2 * 60 * 60 * 1000;
-  const pubInfo = publishedInfo(date);
+  const pubInfo = opts.test ? { keys: new Set(), readerCardSentAt: null } : publishedInfo(date);
   const pubKey = c => `${c.player}|${c.market}|${c.side}|${c.line}`;
   const isPublishedLean = c => {
     if (pubInfo.keys.has(pubKey(c))) return true;
@@ -529,7 +532,7 @@ function build(date, opts = {}) {
     }
   }
   // Leans left the public ledger (scripts/lib/lean-cutover.js): from Dec 26 a day file holds no calls.
-  let calls = (leansPublic(date) ? [...locked, ...fresh, ...leans] : [])
+  let calls = (leansPublic(date) || opts.test ? [...locked, ...fresh, ...leans] : [])
     .sort((a, b) => ((a.source === "lean") - (b.source === "lean")) || ((b.edge || 0) - (a.edge || 0)) || String(a.player).localeCompare(String(b.player)))
     .map(c => gradeCall(c, box));
 
@@ -541,6 +544,7 @@ function build(date, opts = {}) {
     eligible_markets: allowedMarkets,
     calls
   };
+  if (opts.test) return doc;
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(file, JSON.stringify(doc, null, 1) + "\n");
   console.log(`nba prop calls ${date}: ${calls.length ? calls.map(c => `${c.player} ${c.side.toUpperCase()} ${c.line} ${c.market.toUpperCase()} (${CALLS.fmtPrice(c.price)})${c.result ? " " + c.result : ""}`).join(", ") : "none"}`);
@@ -619,4 +623,4 @@ if (require.main === module) {
   record();
 }
 
-module.exports = { build, record };
+module.exports = { build, record, loadCandidates };

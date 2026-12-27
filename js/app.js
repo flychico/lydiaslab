@@ -162,7 +162,7 @@ function renderNav(active) {
       [prefix + "matchups/", "Matchups"]
     ]],
     [prefix + "tools/player-props/", "Props", [
-      [prefix + "tools/player-props/", "Tonight\u2019s projections"]
+      [prefix + "tools/player-props/", "Tonight\u2019s leans"]
     ]],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],

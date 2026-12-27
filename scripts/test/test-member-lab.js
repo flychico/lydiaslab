@@ -25,10 +25,10 @@ const labData = JSON.parse(fs.readFileSync(labJsonPath, "utf8"));
 const nbaReport = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nba/prop-shadow/report.json"), "utf8"));
 const nflClv = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/clv.json"), "utf8"));
 
-test("covers all 3 sports with 8 NBA, 8 NFL, and 3 MLB lanes", () => {
-  assert.strictEqual(labData.summary.total_lanes, 19);
-  assert.strictEqual(labData.summary.by_sport.nba, 8);
-  assert.strictEqual(labData.summary.by_sport.nfl, 8);
+test("covers all 3 sports with 8 NBA, 8 NFL, 3 MLB and 2 nightly test lean lanes", () => {
+  assert.strictEqual(labData.summary.total_lanes, 21);
+  assert.strictEqual(labData.summary.by_sport.nba, 9);
+  assert.strictEqual(labData.summary.by_sport.nfl, 9);
   assert.strictEqual(labData.summary.by_sport.mlb, 3);
 
   const sports = new Set(labData.lanes.map(l => l.sport));
@@ -38,7 +38,7 @@ test("covers all 3 sports with 8 NBA, 8 NFL, and 3 MLB lanes", () => {
 });
 
 test("all 8 NBA lanes match data/nba/prop-shadow/report.json exactly", () => {
-  const nbaLanes = labData.lanes.filter(l => l.sport === "nba");
+  const nbaLanes = labData.lanes.filter(l => l.sport === "nba" && l.id !== "nba-nightly-leans");
   assert.strictEqual(nbaLanes.length, 8);
   assert.strictEqual(nbaReport.lanes.length, 8);
 
@@ -64,7 +64,7 @@ test("all 8 NBA lanes match data/nba/prop-shadow/report.json exactly", () => {
 });
 
 test("all 8 NFL lanes match data/nfl/clv.json records and units", () => {
-  const nflLanes = labData.lanes.filter(l => l.sport === "nfl");
+  const nflLanes = labData.lanes.filter(l => l.sport === "nfl" && l.id !== "nfl-receiving-leans");
   assert.strictEqual(nflLanes.length, 8);
 
   const byCode = new Map(nflLanes.map(l => [l.lane, l]));
