@@ -389,7 +389,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const matchupHref = todayGame && todayGame.url && fs.existsSync(path.join(ROOT, todayGame.url.replace(/^\/|\/$/g, ""), "index.html"))
       ? todayGame.url : "/nba/previews/";
     const b2bTag = propEntry.b2b
-      ? `<span class="pill warn">Back-to-back game</span>`
+      ? `<span class="pill warn">Second game in two nights</span>`
       : `<span class="pill good">Rested</span>`;
     const statusTag = propEntry.status
       ? `<span class="pill warn">Injury report: ${esc(propEntry.status)}</span>`
@@ -470,7 +470,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
 
     todayFaqAnswer = hideProps
       ? `${statusTonight.line} Because ${player.name} ${statusActionPhrase} for ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo does not post player prop projections for him tonight.`
-      : `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo computes every projection independently with zero sportsbook lines as inputs.`;
+      : `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo builds every projection without using sportsbook lines.`;
 
     quickAnswerHtml = hideProps
       ? `
@@ -856,7 +856,7 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
 
   <section class="panel" aria-label="More NBA Star Player Prop Profiles">
     <h2 style="margin:0 0 4px;font-size:1.15rem">More NBA Star Prop Profiles &amp; Research</h2>
-    <p class="small dim" style="margin:0">Browse all 490 players on the <a href="/nba/players/">NBA Player Scoring Leaderboard</a>, read the <a href="/articles/nba-back-to-back-travel-jet-lag-study/">NBA Back-to-Back &amp; Jet-Lag Study</a>, or check <a href="/nba/results/">Leo&#39;s graded NBA results</a>.</p>
+    <p class="small dim" style="margin:0">Browse all 490 players on the <a href="/nba/players/">NBA Player Scoring Leaderboard</a>, read the <a href="/articles/nba-back-to-back-travel-jet-lag-study/">NBA Rest &amp; Jet-Lag Study</a>, or check <a href="/nba/results/">Leo&#39;s graded NBA results</a>.</p>
     <div class="peer-grid">${peerLinksHtml}</div>
   </section>
 

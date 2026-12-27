@@ -159,7 +159,7 @@ function renderPlayerPage({ p, game, leans, recs, tds, teammates }) {
 
   const projSummary = (p.props || []).length
     ? p.props.map(pr => `${pr.projection} ${(MKT_LABEL[pr.market] || "yards").toLowerCase()}`).join(", ")
-    : `check back after final practice reports for updated Week ${game.week || ""} projections`;
+    : `check again after final practice reports for updated Week ${game.week || ""} projections`;
 
   const faqItems = [
     {

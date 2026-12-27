@@ -404,12 +404,12 @@ function ratingsSection(m){
     if(!top) return `Ratings are close across all three phases, making price and situational context more decisive than raw roster talent.`;
     const hi=top.a>top.h?AN:HN, gap=Math.round(Math.abs(top.a-top.h));
     if(ovLeadNick && ovLeadNick===favNick && Math.abs(ovDiff)>=5){
-      return `Ratings clearly back the ${favNick}${spreadLabel?` (market ${spreadLabel})`:""}: their +${gap}-point edge at ${top.k} drives a +${Math.abs(ovDiff).toFixed(1)} overall gap on Leo's 0-100 scale.`;
+      return `Ratings clearly favor the ${favNick}${spreadLabel?` (market ${spreadLabel})`:""}: their +${gap}-point edge at ${top.k} drives a +${Math.abs(ovDiff).toFixed(1)} overall gap on Leo's 0-100 scale.`;
     }
     if(ovLeadNick && ovLeadNick!==favNick){
-      return `Season ratings actually lean ${ovLeadNick} (+${Math.abs(ovDiff).toFixed(1)} overall, led by +${gap} at ${top.k}), signaling caution before laying a steep price on ${favNick}.`;
+      return `Season ratings actually lean ${ovLeadNick} (+${Math.abs(ovDiff).toFixed(1)} overall, led by +${gap} at ${top.k}), which is a reason for caution before laying a steep price on ${favNick}.`;
     }
-    return `Both rosters grade within ${Math.abs(ovDiff).toFixed(1)} points overall (widest gap: ${hi} +${gap} at ${top.k}). Tight talent profiles usually favor taking points rather than laying a big spread.`;
+    return `Both rosters grade within ${Math.abs(ovDiff).toFixed(1)} points overall (widest gap: ${hi} +${gap} at ${top.k}). Tight talent profiles usually favor taking points over laying a big spread.`;
   })();
 
   // ---------- 2. EFFICIENCY DECISION CARD ----------
@@ -467,7 +467,7 @@ function ratingsSection(m){
   }
   const effVerdictTxt=(()=>{
     const bits=[];
-    if(effLead) bits.push(`Snap-for-snap efficiency favors the ${effLead} on both sides of the ball, confirming their projected edge is built on sustainable play-by-play execution rather than empty yardage.`);
+    if(effLead) bits.push(`Snap-for-snap efficiency favors the ${effLead} on both sides of the ball, showing their edge comes from steady play-by-play execution.`);
     else if(passDiff!=null) bits.push(`Efficiency splits across units: ${passDiff>0?HN:AN} hold the passing efficiency edge (${epaF(passDiff>0?H.epa_per_dropback:A.epa_per_dropback)} EPA/db), while ${defDiff!=null&&defDiff>0?HN:AN} grade tougher defensively.`);
     if(A.def_epa_per_play!=null && H.def_epa_per_play!=null && m.total_line!=null && m.total_line!==""){
       if(A.def_epa_per_play<0 && H.def_epa_per_play<0) bits.push(`With both defenses posting negative Def EPA/play, sustained touchdown drives will have to be earned against the ${m.total_line} total.`);
@@ -512,9 +512,9 @@ function ratingsSection(m){
     });
   }
   const toVerdictTxt=(()=>{
-    if(!toLead) return `Ball security is closely matched (${AN} ${sgN(A.turnover_diff_pg)}/g vs ${HN} ${sgN(H.turnover_diff_pg)}/g), so turnovers are a live variance factor rather than a directional bet on either side.`;
+    if(!toLead) return `Ball security is closely matched (${AN} ${sgN(A.turnover_diff_pg)}/g vs ${HN} ${sgN(H.turnover_diff_pg)}/g), so turnovers are a swing factor for either side.`;
     if(toLead===dogNick) return `Underdog cover/upset alert: ${dogNick} own the cleaner turnover margin (${sgN(favCode===m.home?A.turnover_diff_pg:H.turnover_diff_pg)}/g vs ${sgN(favCode===m.home?H.turnover_diff_pg:A.turnover_diff_pg)}/g). Winning the giveaway battle is ${poss(dogNick)} sharpest path to keeping this inside the spread or pulling an upset.`;
-    return `Reinforces the favorite: ${favNick} not only rate higher, they also protect the ball and create extra possessions (+${toGap.toFixed(2)} TO/g edge), raising their floor for covering.`;
+    return `The ${favNick} rate higher and also protect the ball better (+${toGap.toFixed(2)} TO/g edge), which gives them a steadier floor.`;
   })();
 
   const lensGrid=items=>items.length?`<div class="an-lenses">${items.map(it=>`<div class="an-lens"><div class="an-lt"><b>${esc(it.title)}</b><span class="case-pill ${it.cls}">${esc(it.badge)}</span></div><p>${esc(it.text)}</p></div>`).join("")}</div>`:"";
@@ -591,7 +591,7 @@ function ratingsSection(m){
       <span class="an-pill ${toPillCls}">${esc(toVerdict)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (locking in a higher floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
+      <p class="an-purpose"><b>Why this section matters:</b> One NFL turnover swings expected margin by roughly 4 points. Check whether the favorite protects the ball (giving them a steadier floor) or whether a ball-hawking underdog can steal extra possessions and flip the spread.</p>
       ${lensGrid(tLenses)}
       <div class="an-tw"><table class="vs">
         ${vsHead(m, "Per game averages")}
@@ -815,9 +815,9 @@ function modelsSection(m){
     ${row("Leo (single)",M.single,"lead")}
     ${row("Elo model",M.elo)}
     ${row("Efficiency model",M.eff)}
-    ${row("Ensemble (average of the three)",M.ensemble,"ens")}
+    ${row("Combined (average of the three)",M.ensemble,"ens")}
   </tbody></table></div>
-  <p class="sub mnote"><a href="/nfl/results/#ensemble">Ensemble record</a> &middot; <a href="/nfl/how-leo-works/">Methodology</a></p>`;
+  <p class="sub mnote"><a href="/nfl/results/#ensemble">Combined model record</a> &middot; <a href="/nfl/how-leo-works/">Methodology</a></p>`;
 }
 
 /*
@@ -917,7 +917,7 @@ function injurySection(m){
         <span class="an-pill even">POSTS WEDNESDAY</span>
       </div>
       <div class="an-body">
-        <p class="an-purpose" style="margin-bottom:0"><b>Early-week status:</b> Official Week ${esc(v(m.week,""))} practice reports begin Wednesday afternoon and lock 90 minutes before kickoff. Leo automatically re-runs win chances, spreads, and player props as soon as starter designations and inactives post. <a href="/how-to-read-an-nfl-injury-report/">How to read the report &rarr;</a></p>
+        <p class="an-purpose" style="margin-bottom:0"><b>Early-week status:</b> Official Week ${esc(v(m.week,""))} practice reports begin Wednesday afternoon and finalize 90 minutes before kickoff. Leo automatically re-runs win chances, spreads, and player props as soon as starter designations and inactives post. <a href="/how-to-read-an-nfl-injury-report/">How to read the report &rarr;</a></p>
       </div>
     </section>`;
   }
@@ -1269,7 +1269,7 @@ function vsLineSection(m){
     const leoStr=Math.abs(spProj)<0.05?"Even":(spProj>0?`${H} -${n1(spProj)}`:`${A} -${n1(-spProj)}`);
     const lineStr=spLine===0?"Even":(spLine>0?`${H} -${n1(spLine)}`:`${A} -${n1(-spLine)}`);
     const ensM=g.models&&g.models.ensemble&&g.models.ensemble.margin!=null?g.models.ensemble.margin:null;
-    const ensTxt=ensM!=null?` · Ensemble: ${Math.abs(ensM)<0.05?"Even":(ensM>0?`${H} -${n1(ensM)}`:`${A} -${n1(-ensM)}`)}`:"";
+    const ensTxt=ensM!=null?` · Combined: ${Math.abs(ensM)<0.05?"Even":(ensM>0?`${H} -${n1(ensM)}`:`${A} -${n1(-ensM)}`)}`:"";
     items.push({
       kind:"spread", tag:"GAME SPREAD", hasLine:true, score:gap/2.5,
       title:sideStr,
@@ -1580,7 +1580,7 @@ function keyMatchupFormSection(m){
     </div>`;
   };
   const convBar = `<div class="km-conv">
-    <span><strong>Want the final pre-kickoff QB status &amp; locked card?</strong> Free before kickoff, every win and loss graded in public.</span>
+    <span><strong>Want the final pre-kickoff QB status &amp; final card?</strong> Free before kickoff, every win and loss graded in public.</span>
     <span class="km-conv-links"><a href="#signup" class="km-conv-btn">Get Free Card &rarr;</a><a href="/membership/#join" class="km-conv-trial">7 days free, then $10/wk &rarr;</a></span>
   </div>`;
   return `
@@ -1819,7 +1819,7 @@ function pickBox(m){
     if(tdCalls.length) parts.push(`TD: ${tdCalls.map(c=>c.player).join(", ")}`);
     if(recCalls.length) parts.push(`Rec Yds: ${recCalls.map(c=>`${c.player} ${c.side==="over"?"Over":"Under"} ${c.line}`).join(", ")}`);
     headline=`Leo's NFL Leans: ${parts.join(" · ")}`;
-    sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; leans lock at kickoff.":""}`;
+    sub=`Leo has the ${P} at ${pTxt} to win.${m.leo.early?" Early read; leans finalize at kickoff.":""}`;
   } else {
     headline=`No call: Leo has the ${P} at ${pTxt}`;
     sub=`Not far enough from the line for a call.${m.leo.early?" Early read; it updates until kickoff.":""}`;
@@ -1846,7 +1846,7 @@ function pickBox(m){
     return {
       label:c.frozen?"Leo's TD Lean":"Leo's TD Lean (Early)",
       value:c.player,
-      note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · locks at kickoff"),injTag||null].filter(Boolean).join(" · "),
+      note:[pct(c.chance),c.price!=null?TD_CALLS.fmtPrice(c.price):(c.frozen?null:"Leo's top 3 · final at kickoff"),injTag||null].filter(Boolean).join(" · "),
       on:true,
       result:c.result==="W"?"W":c.result==="L"?"L":"",
       liveAttr:`data-nfl-td-live="${esc(`${m.game_id}|${normTdName(c.player)}`)}"`
@@ -1963,8 +1963,15 @@ function lineVsLeo(m){
   const M=TEAMS.nick(sl>0?m.home:m.away);
   const gap=Math.abs(raw-sl);
   const C=g.calls&&g.calls.spread;
+  const callLine=C&&C.lineValue!=null?+C.lineValue:sl;
+  const coversNow=C&&C.call?(C.call===m.home?raw>=callLine:raw<=callLine):false;
+  const curRead=abs<0.5?"even":`${TEAMS.nick(raw>0?m.home:m.away)} by ${n1(abs)}`;
   const take = C&&C.call
-    ? ` That puts Leo right on the market's number (${n1(gap)} pts apart), qualifying for an Official Spread Call on ${nickLabel(m,C.label)}.`
+    ? (!coversNow
+        ? ` Leo's Tuesday spread call on ${nickLabel(m,C.label)} remains active, with the updated read at ${curRead}.`
+        : C.locked
+          ? ` Leo's Tuesday spread call on ${nickLabel(m,C.label)} remains active (${n1(gap)} pts from the current line).`
+          : ` Official Spread Call: ${nickLabel(m,C.label)} (${n1(gap)} pts from the market line).`)
     : gap>=4.5
       ? ` That ${n1(gap)}-point gap is wide enough that Leo passes on the spread. Large disagreements often mean the market is pricing late injury or situational news outside season stats.`
       : gap<=1.5

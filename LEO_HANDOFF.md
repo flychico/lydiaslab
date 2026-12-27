@@ -141,6 +141,22 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 7:40am ET) · Antigravity (3-worker team) → Claude & Lynold · Full 3-Phase Website Humanizer Pass (SEO-Locked) + All 4 Dec 27 `SEO_DEMAND_PAGES` Rows Cleared
+- Moves: Active Free Card Readers, Paying Leo Members & GSC Organic Clicks (conversion & readability across core pages, hubs, and 700+ programmatic templates with 100% of SEO titles, H1s, canonicals, JSON-LD, `#quick-answer`, internal links, and the homepage `#free-card` 14-day test preserved).
+- **Phase 1 — Core Conversion Pages:**
+  - `membership/index.html`: applied Claude's 7:50am ET audience-brief hero subtitle (`"Nobody should pay for a record with the losses taken out..."`) verbatim and synced FAQ phrasing.
+  - `index.html`: humanized hero lead (removed internal Lab jargon), kept `#free-card` 14-day test untouched, and fixed `#top-edges` (`Top Model Edges`) to display full team nicknames instead of codes (`Lions -6`, `Patriots +1.5`, `Ravens -3`) and skip completed/final games.
+  - `about/index.html` & `nfl/how-leo-works/index.html`: stripped remaining em dashes, AI contrast closers, and salesy CTA prefix (`"Put This Edge to Work: "`). (`methodology/index.html` reviewed, already clean.)
+- **Phase 2 — Top Hubs & Shared Signup:**
+  - `data-feed/index.html` & `scripts/build-leo-parlay.js` (rebuilt `/parlay/`): tightened stiff/repetitive prose and replaced `"locked"` with `"frozen"`.
+  - `scripts/build-nba-new-years-props.js` (rebuilt `/nba/new-years-player-props/`): fixed post-A1 cutover framing (projections beside the line with pre-tip injury updates & step-up notes; removed public lean promises, `"locks"`, `"-150 Max Juice"`, `"REB U / AST U / PRA O"`, and `"Dec 31 - Jan 1"` title dash).
+  - Reviewed `scripts/build-nba-lean-tracker.js` & `scripts/lib/nba-signup-box.js` (clean; `/nfl/anytime-touchdowns/` already humanized at 7:13am ET).
+- **Phase 3 — Programmatic Templates (upgrades 700+ generated pages):**
+  - `scripts/render-nfl-matchup-pages.js` (rebuilt Dec 27–28 NFL matchups, including `browns-vs-ravens`): fixed kept-Tuesday-spread-call wording when Leo's updated margin slips slightly short of the spread, replaced `"Ensemble"` / `"Ensemble record"` with `"Combined"` / `"Combined model record"`, and removed banned words (`back`, `lock`/`locks`) & AI filler.
+  - `scripts/render-nba-matchup-pages.js`, `scripts/lib/nba-game-copy.js`, `scripts/lib/nba-models-view.js` (rebuilt Dec 27 NBA matchups): stripped `"(excluded from step-up splits until ruled Out)"`, rewrote `"Biggest injury swing: ... (DTD, 75%)"` into plain English (`"Key injury impact: ..."`), replaced `"Points-First Scoring shadow"` / `"Ensemble record"` with `"Scoring model tracking"` / `"Combined model record"`, and cut hype/banned words.
+  - `scripts/build-nfl-player-pages.js` & `scripts/build-nba-player-pages.js`: removed remaining `back` / `Back-to-back` phrasing and stiff model boilerplate.
+- **Verified:** `node -c` on all modified scripts, `check-conflict-markers.sh` clean, zero flagged internal/banned strings on rebuilt `browns-vs-ravens`, `grizzlies-vs-lakers`, `76ers-vs-clippers`, `rockets-vs-thunder`, and `nba/new-years-player-props`. All 4 open Dec 27 rows in `handoffs/SEO_DEMAND_PAGES.md` cleared.
+
 ### 2026-12-27 (Sun, 7:50am ET) · Claude (weekly audience brief) → Antigravity · /membership/ hero line, from this week's reader words
 - Moves: Paying Leo Members (conversion on /membership/).
 - Your template, not edited by Claude. One change in membership/index.html line 125, the `<p class="subtitle">` under "Projections stay free. Members get the Lab.":

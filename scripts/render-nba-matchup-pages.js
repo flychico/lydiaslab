@@ -124,8 +124,8 @@ function whyBlock(g) {
     const agreeCnt = [M.single, M.elo, M.eff].filter(x => pickOf(x) === favCode).length;
     const fmtM = x => x && x.p_home != null ? `${URLS.nick(pickOf(x))} ${Math.round(Math.max(x.p_home, 1 - x.p_home) * 100)}%` : "";
     const cls = agreeCnt === 3 ? "agree" : "split";
-    const head = agreeCnt === 3 ? `All 3 Models Agree on ${favNick}` : `${agreeCnt} of 3 Models Back ${favNick}`;
-    consHtml = `<div class="case-cons ${cls}"><b>${esc(head)}</b><span>Leo ${favPct}% &middot; Efficiency ${esc(fmtM(M.eff))} &middot; Elo ${esc(fmtM(M.elo))}${M.ensemble ? ` &middot; Ensemble ${esc(fmtM(M.ensemble))}` : ""}</span></div>`;
+    const head = agreeCnt === 3 ? `All 3 Models Agree on ${favNick}` : `${agreeCnt} of 3 Models Favor ${favNick}`;
+    consHtml = `<div class="case-cons ${cls}"><b>${esc(head)}</b><span>Leo ${favPct}% &middot; Efficiency ${esc(fmtM(M.eff))} &middot; Elo ${esc(fmtM(M.elo))}${M.ensemble ? ` &middot; Combined ${esc(fmtM(M.ensemble))}` : ""}</span></div>`;
   }
 
   // Factor cards from Leo's margin drivers
@@ -133,7 +133,7 @@ function whyBlock(g) {
     const pts = Math.abs(Number(d.pts) || 0);
     const bCls = pts < 0.4 ? "even" : (d.team === favCode ? "fav" : "dog");
     const badge = pts < 0.4 ? "Even" : `+${pts.toFixed(1)} pts ${URLS.nick(d.team)}`;
-    const titles = { ratings: "Team Strength & Rating Edge", missing_players: "Injuries & Rotation Impact", home_court: "Home-Court Edge", back_to_back: "Back-to-Back Fatigue", rest: "Rest & Schedule Edge" };
+    const titles = { ratings: "Team Strength & Rating Edge", missing_players: "Injuries & Rotation Impact", home_court: "Home-Court Edge", back_to_back: "Second-Night Fatigue", rest: "Rest & Schedule Edge" };
     return `<div class="case-item"><div class="case-it-top"><b>${esc(titles[d.key] || "Key Model Driver")}</b><span class="case-pill ${bCls}">${esc(badge)}</span></div><p>${esc(nm(d.text))}.</p></div>`;
   });
 
@@ -151,7 +151,7 @@ function whyBlock(g) {
   const ra = EX.restOf(g.away, g.date), rh = EX.restOf(g.home, g.date);
   const favRest = favHome ? rh : ra, dogRest = favHome ? ra : rh;
   if (favRest && favRest.rest === 0 && dogRest && dogRest.rest > 0) {
-    risks.push(`<b>Fatigue risk:</b> ${esc(favNick)} are on the second night of a back-to-back while ${esc(dogNick)} had ${dogRest.rest} ${dogRest.rest === 1 ? "day" : "days"} off.`);
+    risks.push(`<b>Fatigue risk:</b> ${esc(favNick)} are playing their second game in two nights while ${esc(dogNick)} had ${dogRest.rest} ${dogRest.rest === 1 ? "day" : "days"} off.`);
   }
   const refDoc = getNbaRefDoc();
   const rg = refDoc && ((refDoc.games && g.game_id && refDoc.games[String(g.game_id)]) || (refDoc.today && Array.isArray(refDoc.today.games) && refDoc.today.games.find(x => x.date === g.date && x.away === g.away && x.home === g.home)));
@@ -166,7 +166,7 @@ function whyBlock(g) {
   return `
   <section class="case-card" id="why" aria-label="Why Leo made this decision">
     <div class="case-head">
-      <p class="case-eye">The Indisputable Case Behind Leo&rsquo;s Read</p>
+      <p class="case-eye">Behind Leo&rsquo;s Read</p>
       <h2 class="case-h" style="border:0;padding:0;margin:5px 0 6px">Why Leo has ${esc(nm(w.leo))} (${favPct}%)</h2>
       <p class="case-sub">Every factor driving Leo&rsquo;s projection for ${esc(NA)} at ${esc(NH)}, built from zero sportsbook inputs.</p>
       ${consHtml}
@@ -198,7 +198,7 @@ function partsTable(g) {
     ["Missing players", p.missing_players],
     ["Active lineup strength", p.active_lineup],
     ["Home court", p.home_court],
-    ["Back-to-back fatigue", p.back_to_back],
+    ["Second-night fatigue", p.back_to_back],
     ["Rest edge", p.rest],
     ["Offensive rebounding", p.rebounding],
     ["Free-throw pressure", p.free_throws],
@@ -222,12 +222,12 @@ function partsTable(g) {
         ${row("Home court", p.home_court, H)}
         ${row("Team ratings", p.ratings, `${H} ${sgn(L.rating && L.rating.home)}, ${AW} ${sgn(L.rating && L.rating.away)} (injury &amp; 3PT-luck adjusted)`)}
         ${row("Missing players", p.missing_players, `Injured value: ${H} ${L.lost.home}, ${AW} ${L.lost.away}`)}
-        ${row("Back to back", p.back_to_back, L.back_to_back ? [L.back_to_back.home ? H + " B2B" : "", L.back_to_back.away ? AW + " B2B" : ""].filter(Boolean).join(", ") || "None" : "")}
+        ${row("Second night", p.back_to_back, L.back_to_back ? [L.back_to_back.home ? H + " B2B" : "", L.back_to_back.away ? AW + " B2B" : ""].filter(Boolean).join(", ") || "None" : "")}
         ${row("Rest", p.rest, L.rest ? `${H} ${L.rest.home}d, ${AW} ${L.rest.away}d` : "")}
         ${v3Rows}
         <tr class="total"><td>Leo&rsquo;s margin</td><td class="num"><b>${(L.home_margin > 0 ? "+" : "") + L.home_margin}</b></td><td class="dim">${L.home_margin < 0 ? AW : H} by ${Math.abs(L.home_margin)}</td></tr>
       </table></div>
-      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single lever in Leo&rsquo;s spread is ${esc(topDriver)}, summing to a projected margin of ${esc(favNick)} by ${absM.toFixed(1)} points.</div>
+      <div class="an-verdict"><b>Decision Takeaway:</b> The largest single factor in Leo&rsquo;s spread is ${esc(topDriver)}, summing to a projected margin of ${esc(favNick)} by ${absM.toFixed(1)} points.</div>
     </div>
   </section>`;
 }
@@ -261,13 +261,13 @@ function scoringBlock(g) {
   const sm = Number(pr.scoring_margin || 0);
   const smFav = sm >= 0 ? Hraw : AWraw;
   const totNote = mkTot != null
-    ? `Points-First projects <b>${pr.total} total points</b> (${AWraw} ${Number(ba.pts).toFixed(1)}, ${Hraw} ${Number(bh.pts).toFixed(1)} at ${Number(pr.pace).toFixed(1)} possessions) vs the ${mkTot} market total (totals are information only).`
-    : `Points-First projects <b>${pr.total} total points</b> (${AWraw} ${Number(ba.pts).toFixed(1)}, ${Hraw} ${Number(bh.pts).toFixed(1)} at ${Number(pr.pace).toFixed(1)} possessions; totals are information only).`;
+    ? `Leo&rsquo;s scoring model projects <b>${pr.total} total points</b> (${AWraw} ${Number(ba.pts).toFixed(1)}, ${Hraw} ${Number(bh.pts).toFixed(1)} at ${Number(pr.pace).toFixed(1)} possessions) vs the ${mkTot} market total (totals are information only).`
+    : `Leo&rsquo;s scoring model projects <b>${pr.total} total points</b> (${AWraw} ${Number(ba.pts).toFixed(1)}, ${Hraw} ${Number(bh.pts).toFixed(1)} at ${Number(pr.pace).toFixed(1)} possessions; totals are information only).`;
   return `
   <section class="an-card" id="scoring-breakdown" aria-label="${AW} vs ${H} projected scoring math">
     <div class="an-hdr">
       <div>
-        <div class="an-eye">Decision Guide &middot; Points-First Scoring Math (Pace &times; Efficiency)</div>
+        <div class="an-eye">Scoring Breakdown &middot; Pace &times; Efficiency</div>
         <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">How Leo projects ${AW} vs ${H} points</h2>
       </div>
       <span class="an-pill fav">Total ${pr.total} &middot; Pace ${Number(pr.pace).toFixed(1)}</span>
@@ -401,11 +401,11 @@ function analysis(g, res) {
     const parts = [];
     if (gProps.length) parts.push(gProps.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", "));
     headline = `Leo’s Lean: ${parts.join(" · ")}`;
-    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read: ML picks lock before afternoon tip." : ". Early read: ML picks lock after the 5pm ET injury report.") : "."}`;
+    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read: ML picks post before afternoon tip." : ". Early read: ML picks post after the 5pm ET injury report.") : "."}`;
   } else if (pk && pk.early) {
     headline = `Leo has the ${nm(fav)} at ${P}`;
     sub = PKS.isEarlyTip && PKS.isEarlyTip(g)
-      ? "Early read. For afternoon tips, Leo Picks lock on the midday graded card before tipoff."
+      ? "Early read. For afternoon tips, Leo Picks post on the midday graded card before tipoff."
       : "Early read. Leo Picks come with the graded card, after the 5pm ET injury report on game day.";
   } else {
     headline = `No pick on this game. Leo has the ${nm(fav)} at ${P}`;
@@ -537,7 +537,7 @@ function nbaReasons(g, fav, P) {
   else if (key === "missing_players") { const hurt = top.team === g.home ? g.away : g.home; out.push(`${lead} injuries. ${cap(injury(hurt)) || `The ${nm(hurt)} are missing more rotation minutes.`}`, cap(scoreMatchup(fav))); }
   else if (key === "home_court") out.push(`The teams rate close, so home court ${helps ? `tips it to the ${nm(top.team)}` : `helps the ${nm(top.team)}`}.`, cap(scoreMatchup(fav)));
   else if (key === "back_to_back" || key === "rest") { const ra = EX.restOf(g.away, g.date).rest, rh = EX.restOf(g.home, g.date).rest;
-    out.push(`${lead} rest. The ${nm(g.away)} had ${ra} ${ra === 1 ? "day" : "days"} off and the ${nm(g.home)} ${rh}${ra === 0 || rh === 0 ? `, so fatigue weighs on the ${nm(ra === 0 ? g.away : g.home)} on the second night of a back-to-back` : ""}.`, cap(scoreMatchup(fav))); }
+    out.push(`${lead} rest. The ${nm(g.away)} had ${ra} ${ra === 1 ? "day" : "days"} off and the ${nm(g.home)} ${rh}${ra === 0 || rh === 0 ? `, so fatigue weighs on the ${nm(ra === 0 ? g.away : g.home)} playing a second game in two nights` : ""}.`, cap(scoreMatchup(fav))); }
   else out.push(cap(scoreMatchup(fav)), cap(scoreMatchup(other)));
   if (key !== "missing_players") { const inj = injury(g.home) || injury(g.away); if (inj && out.length < 3) out.push(cap(inj)); }
   const ms = g.market && g.market.home_spread, LSv = WHY.leoLine(g), leoHomeLine = LSv == null ? -L.home_margin : LSv;
@@ -549,10 +549,10 @@ function nbaReasons(g, fav, P) {
     const gap = Math.abs(leoHomeLine - (+ms));
     const MT = nm(+ms < 0 ? g.home : g.away);
     const take = gap >= 4
-      ? ` That ${r1(gap)}-point gap signals Leo sees real separation from the market number.`
+      ? ` That ${r1(gap)}-point gap puts Leo well off the market number.`
       : gap <= 1.5
-        ? ` Leo and the market line are closely aligned here, leaving minimal spread discrepancy.`
-        : ` That ${r1(gap)}-point gap is a modest lean rather than a major market mismatch.`;
+        ? ` Leo and the market line are close here.`
+        : ` That ${r1(gap)}-point gap is a modest difference from the market.`;
     out.push(+ms === 0 ? `${leoProjPhrase}, while the line calls it even.${take}`
       : (Number(lm) > 0 && MT === LT) ? `${leoProjPhrase}, compared to the market line at ${r1(Math.abs(+ms))}.${take}`
         : `${leoProjPhrase}, while the line makes the ${MT} ${r1(Math.abs(+ms))}-point favorites.${take}`);
@@ -689,7 +689,7 @@ function focusStepUpsSection(g, b) {
       }).join("");
     }
     const dtdHtml = s.dtd.length
-      ? `<div class="su-dtd" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:.82rem"><div class="dim" style="margin-bottom:4px"><b>Questionable / Game-time decisions</b> (excluded from step-up splits until ruled Out):</div>${s.dtd.map(d => {
+      ? `<div class="su-dtd" style="margin-top:10px;padding-top:8px;border-top:1px dashed var(--border);font-size:.82rem"><div class="dim" style="margin-bottom:4px"><b>Questionable / Game-time decisions:</b></div>${s.dtd.map(d => {
           const lbl = String(d.status || "questionable").toUpperCase();
           return `<div style="margin:3px 0"><b>${esc(d.name)}</b> <span class="tag" style="background:rgba(201,168,76,.18);color:#7A5D14;border:1px solid rgba(201,168,76,.45)">${esc(lbl)}</span> <span class="dim">${d.mpg} min${d.detail ? `, ${esc(d.detail)}` : ""}</span></div>`;
         }).join("")}</div>`
@@ -710,7 +710,7 @@ function focusStepUpsSection(g, b) {
       <span class="an-pill fav">${totalOuts} KEY OUT${totalDtd ? ` · ${totalDtd} Q` : ""}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players with an official NBA <b>Out</b> status appear in step-up splits (Questionable and Doubtful players are labeled separately and excluded). For each starter ruled out, the table shows active teammates whose minutes, points, shot attempts (FGA), and usage proxy (FGA + 0.44 &times; FTA) rose in games without that player this season (before &rarr; after).</p>
+      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players officially ruled <b>Out</b> have teammate splits below; questionable and doubtful players are listed separately. For each starter out, the table shows teammates whose minutes, points, shot attempts (FGA), and scoring share rose in games without that player this season (before &rarr; after).</p>
       <div class="two">${sideHtml(su.away)}${sideHtml(su.home)}</div>
     </div>
   </section>`;

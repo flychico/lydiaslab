@@ -168,7 +168,7 @@
     <div>
       <p class="eyebrow">Leo by New Dawn Horizon · Free Tools Forever · Paid Proven Calls</p>
       <h1>Free sports projections from a model that proves its edge first.</h1>
-      <p class="lead">Win probabilities, spreads, player status and prop projections, referee splits, and trend tools across NFL and NBA (MLB returns Opening Day 2027). Projections stay free forever; every betting lane is tested to 200 graded results in the Lab before it earns live call status.</p>
+      <p class="lead">Win probabilities, spreads, player status and prop projections, referee splits, and trend tools across NFL and NBA (MLB returns Opening Day 2027). Projections stay free. New picks only go public after proving themselves over a full graded sample.</p>
       <div class="hero-ctas">
         <a class="hero-pill primary" href="/nfl/week/">NFL Week Card →</a>
         <a class="hero-pill" href="/nba/tools/player-props/">NBA Props &amp; Status →</a>
@@ -522,7 +522,7 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
   const fallbacks = [];
   for (const g of games) {
     const pk = picksByGame[g.game_id];
-    if (!pk || g.status === "frozen" || (g.start_utc && Date.parse(g.start_utc) <= now)) continue;
+    if (!pk || g.status === "frozen" || g.status === "final" || pk.status === "final" || g.home_score != null || pk.home_score != null || (g.start_utc && Date.parse(g.start_utc) <= now)) continue;
     const hp = +g.leo_win_prob_home;
     const favHome = hp >= 0.5;
     const favP = favHome ? hp : 1 - hp;
@@ -535,7 +535,9 @@ const mlImp = p => { const v = Number(p); return (!Number.isFinite(v)||!v) ? nul
     const spCall = pk.calls && pk.calls.spread && pk.calls.spread.call;
     const mlCall = pk.calls && pk.calls.ml && pk.calls.ml.call;
     if (spCall || mlCall) {
-      const label = mlCall ? `${nk(mlCall===pk.home?g.home_team:g.away_team)} ML` : (pk.calls.spread.label || "Spread Call");
+      const spTeam = spCall ? nk(spCall === pk.home ? g.home_team : g.away_team) : "";
+      const spLabel = pk.calls.spread && pk.calls.spread.label ? String(pk.calls.spread.label).replace(/^[A-Z]{2,3}\b/, spTeam) : (spTeam ? `${spTeam} Spread` : "Spread Call");
+      const label = mlCall ? `${nk(mlCall===pk.home?g.home_team:g.away_team)} ML` : spLabel;
       edges.push({
         score: 100 + (favEdge || 0),
         tag: `NFL Week ${g.week} · Official Call`,

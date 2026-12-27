@@ -62,7 +62,7 @@ const DRIVER = {
   ratings: (g, d, fav, dog) => `${fav} rate ${f1(d.pts)} pts better than ${dog}`,
   home_court: (g, d) => `home court (${f1(d.pts)} pts to ${nk(g, "home")})`,
   missing_players: (g, d) => `injuries (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`,
-  back_to_back: (g, d) => `back to back fatigue (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`,
+  back_to_back: (g, d) => `second-night fatigue (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`,
   rest: (g, d) => `rest edge (${f1(d.pts)} pts toward ${d.pts > 0 ? nk(g, "home") : nk(g, "away")})`
 };
 
@@ -98,8 +98,8 @@ function opening(g, o = {}) {
     : `Counterweight: ${dTxt}, outweighed by other factors.`);
   const ti = topInjury(g, lostCoef);
   if (ti) {
-    const p = ti.p, st = p.status === "day-to-day" ? `DTD, ${Math.round((p.weight ?? 1) * 100)}%` : p.status || "out";
-    out.push(`Biggest injury swing: ${p.name} (${nk(g, ti.side)}, ${st}${p.detail ? ", " + String(p.detail).toLowerCase() : ""}), ~${f1(ti.pts)} pts.`);
+    const p = ti.p, st = p.status === "day-to-day" ? "day-to-day" : p.status || "out";
+    out.push(`Key injury impact: ${p.name} (${nk(g, ti.side)}, ${st}${p.detail ? ", " + String(p.detail).toLowerCase() : ""}) shifts the projection by about ${f1(ti.pts)} pts.`);
   } else out.push(`Clean injury report for ${nk(g, "away")} and ${nk(g, "home")} at read time.`);
   out.push(null);   // the render splits here: the read first, then form and the last meeting
   const finals = finalsBefore(o.sched, g.date);

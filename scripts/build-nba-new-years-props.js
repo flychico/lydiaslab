@@ -45,24 +45,9 @@ function build() {
   const sched = readJson(path.join(ROOT, "data/nba/schedule.json"), { days: [] });
   const slates = DATES.map(dt => {
     const dayDoc = (sched.days || []).find(d => d.date === dt) || { date: dt, games: [] };
-    const leansDoc = readJson(path.join(ROOT, `data/nba/prop-picks/${dt}.json`), { calls: [] });
-    return { date: dt, label: niceDay(dt), games: dayDoc.games || [], calls: leansDoc.calls || [] };
+    return { date: dt, label: niceDay(dt), games: dayDoc.games || [] };
   });
   const totalGames = slates.reduce((s, d) => s + d.games.length, 0);
-  const totalCalls = slates.reduce((s, d) => s + d.calls.length, 0);
-
-  const rec = readJson(path.join(ROOT, "data/nba/prop-picks/record.json"), { won: 0, lost: 0, graded: 0, units: 0, days: [] });
-  let bestW = 0, bestL = 0, bestU = 0;
-  for (const d of (rec.days || [])) {
-    for (const c of (d.calls || [])) {
-      const isBest = (c.market === "reb" && c.side === "under") || (c.market === "ast" && c.side === "under") || (c.market === "pra" && c.side === "over");
-      if (!isBest) continue;
-      if (c.result === "W") bestW++;
-      else if (c.result === "L") bestL++;
-      if (c.units != null) bestU += Number(c.units);
-    }
-  }
-  const bestGraded = bestW + bestL;
 
   const allTeams = new Set(slates.flatMap(s => s.games.flatMap(g => [g.away, g.home])));
   const playerIdx = readJson(path.join(ROOT, "data/nba/player-pages-index.json"), { players: [] });
@@ -79,8 +64,8 @@ function build() {
     starsByTeam.set(t, arr.slice(0, 3));
   }
 
-  const title = "Best NBA Player Props New Year's Eve & New Year's Day (Dec 31 - Jan 1) | Leo";
-  const desc = `Free NBA New Year's Eve (Dec 31) and New Year's Day (Jan 1) player props and Leo's Leans across all ${totalGames} games. Independent model projections, -150 max juice cap, and public next-morning grading.`;
+  const title = "Best NBA Player Props New Year's Eve & New Year's Day (Dec 31 and Jan 1) | Leo";
+  const desc = `Free NBA New Year's Eve (Dec 31) and New Year's Day (Jan 1) player props across all ${totalGames} games. Independent points, rebounds, assists, and PRA projections beside the posted line, updated with official pre-tip injury reports and step-up notes.`;
   const canonical = `${ORIGIN}/nba/new-years-player-props/`;
   const shareImg = latestNbaShareImg();
 
@@ -89,10 +74,7 @@ function build() {
       const mUrl = URLS.matchupUrl(g.away, g.home, g.away_name, g.home_name);
       const hasMatchup = fs.existsSync(path.join(ROOT, mUrl.replace(/^\//, ""), "index.html"));
       const allStars = [...(starsByTeam.get(g.away) || []).slice(0, 2), ...(starsByTeam.get(g.home) || []).slice(0, 2)];
-      const gCalls = sl.calls.filter(c => String(c.game_id) === String(g.game_id));
-      const callsLine = gCalls.length
-        ? `<div class="x-calls">${gCalls.map(c => `<div class="x-call"><strong>${esc(c.player)}</strong> (${esc(c.team)}): <b>${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} ${esc(String(c.market || "").toUpperCase())}</b> (${esc(fmtAm(c.price))}) &middot; Leo ${esc(c.proj)}</div>`).join("")}</div>`
-        : `<p class="x-wait">Leans lock automatically once official injury reports and market prop lines post on ${esc(sl.date === "2026-12-31" ? "Dec 31" : "Jan 1")}.</p>`;
+      const projLine = `<p class="x-wait">Free points, rebounds, assists, and PRA projections beside the posted line go live on ${esc(sl.date === "2026-12-31" ? "Dec 31" : "Jan 1")} and update after official NBA injury reports with step-up notes. Check the <a href="/nba/tools/player-props/">Player Props Workbench</a> before tip.</p>`;
       return `<article class="x-game">
         <div class="x-top">
           <span class="x-tip">${esc(fmtTip(g.tip_utc))} &middot; ${esc(g.venue || "")}</span>
@@ -103,7 +85,7 @@ function build() {
           <span>${esc(g.away_name)} at ${esc(g.home_name)}</span>
           <img src="https://a.espncdn.com/i/teamlogos/nba/500/${g.home.toLowerCase()}.png" alt="" width="26" height="26" loading="lazy">
         </h3>
-        ${callsLine}
+        ${projLine}
         ${allStars.length ? `<div class="x-stars"><span class="x-sk">Player pages:</span> ${allStars.map(s => `<a href="/nba/players/${esc(s.slug)}/">${esc(s.name)}</a>`).join(" &middot; ")}</div>` : ""}
       </article>`;
     }).join("\n");
@@ -117,12 +99,12 @@ function build() {
       a: `There are ${totalGames} NBA games across the New Year's holiday slate: ${slates[0].games.length} games on New Year's Eve (Thursday, December 31, 2026) and ${slates[1].games.length} games on New Year's Day (Friday, January 1, 2027).`
     },
     {
-      q: "When do Leo's New Year's Eve and New Year's Day NBA player props lock?",
-      a: "Early projections publish the morning of each slate and update automatically after the official NBA injury report and market prop lines post. Every lean freezes before tipoff and grades publicly on the NBA Lean Tracker."
+      q: "When do Leo's New Year's Eve and New Year's Day NBA player props update?",
+      a: "Early player projections publish the morning of each slate and update automatically after the official NBA injury report and posted lines come out, including step-up notes when a starter is ruled out."
     },
     {
-      q: "How does Leo filter NBA player props for price and injury risk?",
-      a: `Leo caps player prop leans at -150 or better (avoiding heavy-juice traps), skips players returning from 10+ day absences when projected minutes exceed recent playing time, and tracks every win and loss publicly (${bestW}-${bestL}, ${fmtU(bestU)} in Best Lean lanes; ${rec.won}-${rec.lost}, ${fmtU(rec.units)} overall across ${rec.graded} graded leans).`
+      q: "How does Leo build New Year's Eve and New Year's Day NBA player projections?",
+      a: "Leo projects points, rebounds, assists, and PRA from team pace, opponent defense, rest, travel, and official NBA injury reports, with no sportsbook lines in the model. Free pages show each projection beside the posted line along with pre-tip injury and step-up notes."
     }
   ];
 
@@ -219,23 +201,23 @@ function build() {
 <body>
 <nav id="nav"></nav>
 <main class="x-wrap" id="main">
-  <p class="small dim" style="margin:0 0 10px"><a href="/nba/tools/player-props/">NBA Player Props</a> &middot; <a href="/nba/leans/">NBA Lean Tracker</a> &middot; New Year&rsquo;s Slate</p>
+  <p class="small dim" style="margin:0 0 10px"><a href="/nba/tools/player-props/">NBA Player Props</a> &middot; <a href="/nba/tools/injury-tracker/">NBA Injury Tracker</a> &middot; New Year&rsquo;s Slate</p>
   <section class="x-hero">
     <p class="x-eye">NBA New Year&rsquo;s Slate &middot; Dec 31, 2026 &amp; Jan 1, 2027 &middot; ${totalGames} Games</p>
     <h1>Best NBA Player Props for New Year&rsquo;s Eve &amp; New Year&rsquo;s Day</h1>
-    <p>Independent points, rebounds, assists, and PRA projections for all ${totalGames} New Year&rsquo;s NBA games (${slates[0].games.length} on Dec 31, ${slates[1].games.length} on Jan 1). Every Leo&rsquo;s Lean locks before tip at -150 or better and stays on the public ledger win or lose.</p>
+    <p>Free points, rebounds, assists, and PRA projections beside the posted line for all ${totalGames} New Year&rsquo;s NBA games (${slates[0].games.length} on Dec 31, ${slates[1].games.length} on Jan 1). Updated through tipoff with official NBA injury reports and step-up notes.</p>
   </section>
 
-  <section class="x-kpis" aria-label="Leo public NBA prop lean record">
-    <article class="x-kpi"><small>Best Lean Lanes (REB U / AST U / PRA O)</small><b>${bestW}-${bestL} (${fmtU(bestU)})</b><span>${bestGraded} graded since Dec 16 &middot; 1u flat</span></article>
-    <article class="x-kpi"><small>All NBA Leans (Losses Kept)</small><b>${rec.won}-${rec.lost} (${fmtU(rec.units)})</b><span>${rec.graded} graded publicly &middot; <a href="/nba/leans/">full ledger</a></span></article>
-    <article class="x-kpi"><small>Holiday Slate</small><b>${totalGames} Games</b><span>9 on Dec 31 &middot; 6 on Jan 1</span></article>
-    <article class="x-kpi"><small>Price Discipline</small><b>-150 Max Juice</b><span>Skips heavy-juice traps &middot; <a href="/articles/why-55-percent-on-nba-player-props-still-loses/">why price matters</a></span></article>
+  <section class="x-kpis" aria-label="New Year's NBA player projections overview">
+    <article class="x-kpi"><small>Holiday Slate</small><b>${totalGames} Games</b><span>${slates[0].games.length} on Dec 31 &middot; ${slates[1].games.length} on Jan 1</span></article>
+    <article class="x-kpi"><small>Markets Covered</small><b>PTS, REB, AST, PRA</b><span>Free projections beside the posted line</span></article>
+    <article class="x-kpi"><small>Injury Updates</small><b>Pre-Tip Sync</b><span>Official NBA reports + step-up notes &middot; <a href="/nba/tools/injury-tracker/">tracker</a></span></article>
+    <article class="x-kpi"><small>Model Inputs</small><b>Independent</b><span>No sportsbook lines inside the model &middot; <a href="/nba/tools/player-props/">workbench</a></span></article>
   </section>
 
-  <section class="x-live" id="ny-live-leans" aria-label="Live New Year's Leo's Leans">
-    <h2 class="x-sec" style="margin-top:0">Live New Year&rsquo;s Leo&rsquo;s Leans Board</h2>
-    <p class="small dim" id="ny-live-status" style="margin:0 0 10px">${totalCalls ? `${totalCalls} New Year's leans live.` : "Waiting for Dec 31 and Jan 1 morning injury reports and posted market lines. Every lean populates here automatically as soon as lines open."}</p>
+  <section class="x-live" id="ny-live-leans" aria-label="New Year's NBA Player Projections">
+    <h2 class="x-sec" style="margin-top:0">New Year&rsquo;s NBA Player Projections Board</h2>
+    <p class="small dim" id="ny-live-status" style="margin:0 0 10px">Free points, rebounds, assists, and PRA projections beside the posted line publish on the morning of Dec 31 and Jan 1 and refresh after each official NBA injury report. Open the <a href="/nba/tools/player-props/">NBA Player Props Workbench</a> for live projections and step-up notes.</p>
     <div id="ny-live-list"></div>
   </section>
 
@@ -248,33 +230,12 @@ ${slatesHtml}
     ${faqItems.map((f, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n    ")}
   </section>
 
-  <p class="data-note">Projections use team pace, opponent defense, rest, travel, and official NBA injury reports with zero sportsbook lines as model inputs. Analysis and information only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
+  <p class="data-note">Projections use team pace, opponent defense, rest, travel, and official NBA injury reports with no sportsbook lines in the model. Analysis and information only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
 </main>
 <footer id="footer"></footer>
 <script src="/js/app.js"></script>
 <script>
 renderNav("/nba/tools/player-props/"); renderFooter();
-(function(){
-  Promise.all(["2026-12-31","2027-01-01"].map(function(d){
-    return fetch("/data/nba/prop-picks/" + d + ".json?t=" + Date.now(), { cache: "no-store" })
-      .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
-  })).then(function(docs){
-    var all = [];
-    docs.forEach(function(doc){
-      if (doc && Array.isArray(doc.calls)) doc.calls.forEach(function(c){ all.push(c); });
-    });
-    if (!all.length) return;
-    var st = document.getElementById("ny-live-status");
-    var list = document.getElementById("ny-live-list");
-    if (st) st.textContent = all.length + " New Year's Leo's Leans live.";
-    if (list) {
-      list.innerHTML = all.map(function(c){
-        var pr = c.price == null ? "" : (c.price > 0 ? "+" + c.price : String(c.price));
-        return '<div class="x-call"><strong>' + String(c.player || "") + '</strong> (' + String(c.team || "") + '): <b>' + (c.side === "under" ? "Under" : "Over") + ' ' + c.line + ' ' + String(c.market || "").toUpperCase() + '</b> (' + pr + ') &middot; Leo ' + c.proj + '</div>';
-      }).join("");
-    }
-  });
-})();
 </script>
 </body>
 </html>
@@ -282,7 +243,7 @@ renderNav("/nba/tools/player-props/"); renderFooter();
 
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, "index.html"), html);
-  console.log(`wrote nba/new-years-player-props/index.html (${totalGames} games, ${totalCalls} leans)`);
+  console.log(`wrote nba/new-years-player-props/index.html (${totalGames} games)`);
 }
 
 build();

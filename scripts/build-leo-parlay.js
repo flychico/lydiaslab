@@ -270,7 +270,7 @@ ${GA_HEAD}
   <section class="score-hero">
     <p class="eyebrow">Leo &middot; NFL and NBA</p>
     <h1>Leo Parlay</h1>
-    <p class="subtitle">On any day with two or more Leo moneyline picks across the NFL and NBA, Leo combines them into one parlay, locked at first start and graded transparently at 1 unit.</p>
+    <p class="subtitle">On any day with two or more Leo moneyline picks across the NFL and NBA, Leo combines them into one parlay, frozen at first start and graded publicly at 1 unit.</p>
     <div class="score-hero-chips">
       <span class="hero-chip">&#127919; ${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""} record</span>
       <span class="hero-chip">&#128200; ${uStr} since Nov 20</span>
@@ -294,7 +294,7 @@ ${GA_HEAD}
     <p style="margin:0 0 12px;font-size:.92rem;line-height:1.55"><strong>Are prop parlays worth it?</strong><br>
     Usually not at recreational prices. Every leg you add multiplies sportsbook hold (vig), so even picking winners above 52% on individual props can lose money once combined into a 4- to 6-leg ticket. That is why Leo keeps parlays strictly separate from straight calls: Leo Parlay is <strong>${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""} (${uStr} across ${rec.n} graded parlays)</strong> since Nov 20, and every loss stays on the board. Use our <a href="/tools/parlay-calculator/">free Parlay Calculator</a> to check the true implied odds before combining legs.</p>
     <p style="margin:0;font-size:.92rem;line-height:1.55"><strong>What parlays are most likely to hit?</strong><br>
-    Shorter 2-leg parlays built from high-probability moneyline favorites hit far more often than long-shot same-game or 5+ leg player prop parlays, because each extra leg compounds variance exponentially. Leo Parlay only combines pre-game Leo moneyline picks on days with 2 or more qualifying legs, locked at first start and graded publicly.</p>
+    Shorter 2-leg parlays built from moneyline favorites hit much more often than long-shot same-game or 5+ leg player prop parlays, because every added leg cuts the combined hit rate. Leo Parlay only combines pre-game Leo moneyline picks on days with 2 or more qualifying legs, frozen at first start and graded publicly.</p>
   </section>
   <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
