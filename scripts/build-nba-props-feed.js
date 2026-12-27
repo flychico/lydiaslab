@@ -276,6 +276,8 @@ function main() {
   // Heavy-Juice Fades removed from the site (Lynold, 2026-12-21); no longer in the public feed.
 
   const PM = require("./lib/nba-props-model");
+  const GA = require("./lib/nba-game-analysis");
+  const gameAnalysis = GA.analyzeSlate(picks, playersOut);
   const summary = readJson(path.join(PROJ_DIR, "summary.json"));
   const feed = {
     date,
@@ -286,6 +288,7 @@ function main() {
     official_calls: officialCalls,
     official_record: officialRecord,
     games: gamesOut,
+    game_analysis: gameAnalysis,
     teams: teamsOut,
     players: playersOut,
     summary: summary ? { dates: summary.dates, markets: summary.markets } : null

@@ -89,7 +89,7 @@
         <div>
           <p class="mh-eyebrow">New Dawn Horizon &middot; Leo Members Only</p>
           <h1 class="mh-title">Leo Member Hub</h1>
-          <p class="mh-sub">Live Lab board tracking every NBA, NFL, and MLB lane to 200 graded results, nightly ranked projection sheets, and proven calls when a lane passes.</p>
+          <p class="mh-sub">Game-by-game NBA prop breakdowns, injury step-ups, trap warnings, and the live Lab board tracking every NBA, NFL, and MLB lane to 200 graded results.</p>
         </div>
       </header>
 
@@ -100,9 +100,9 @@
           <h2>What Unlocks Inside Member Hub</h2>
           <p class="mh-note">${esc(liveCountsNote)}</p>
           <ul class="mh-perk-list">
-            <li><b>1. Live Lab Board (NBA, NFL, and MLB)</b>Every betting lane&rsquo;s private test shown live: graded record, honest units, line movement toward vs against Leo, progress to 200 graded results, and proof bar status. MLB lanes stay in offseason until Opening Day 2027.</li>
-            <li><b>2. Nightly Ranked Projection Sheets &amp; Member Briefs</b>Full NBA and NFL projection boards, starting lineups, late injury step-ups, referee crew splits, and morning miss reviews in one place.</li>
-            <li><b>3. Proven Calls the Day a Lane Passes</b>No lane is sold as a live call until it clears 200 graded results, positive units, more line movement toward Leo than against, and Lynold&rsquo;s approval.</li>
+            <li><b>1. Game-by-Game Prop Breakdown &amp; Trap Warnings</b>Every NBA game broken down before tip: spread, total, pace, blowout watch, who is out, who absorbs the minutes, the 2 to 3 cleanest player props with recent form and line moves, and the biggest trap lines to avoid.</li>
+            <li><b>2. Live Lab Board (NBA, NFL, and MLB)</b>Every betting lane&rsquo;s private test shown live: graded record, honest units, line movement toward vs against Leo, progress to 200 graded results, and proof bar status. MLB lanes stay in offseason until Opening Day 2027.</li>
+            <li><b>3. Nightly Member Briefs &amp; Proven Calls</b>Full NBA and NFL projection sheets, referee crew splits, and morning miss reviews in your inbox and hub. A lane moves to live calls only after clearing 200 graded results, positive units, more line movement toward Leo than against, and Lynold&rsquo;s approval.</li>
           </ul>
           <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_gate">Start 7-Day Free Trial ($0 for 7 days, then $10/wk) &rarr;</a>
         </section>
@@ -307,6 +307,130 @@
     `;
   }
 
+  function renderGameBreakdownSection(analysisMap, dt, selectedGameId, fmtTipEt, fmtDateNice) {
+    const games = Object.values(analysisMap || {})
+      .filter(g => g && g.game_id)
+      .sort((a, b) => String(a.tip_utc || "").localeCompare(String(b.tip_utc || "")));
+
+    if (!games.length) {
+      return `
+        <section class="mh-card mh-anchor" id="mh-breakdown" aria-label="NBA Game-by-Game Prop Breakdown">
+          <h2>NBA Game-by-Game Prop Breakdown &amp; Traps &middot; ${esc(fmtDateNice(dt))}</h2>
+          <p class="mh-note" style="margin:0">Game-by-game prop breakdowns and trap warnings post once tonight&rsquo;s lines and injury reports are in.</p>
+        </section>
+      `;
+    }
+
+    const activeId = (selectedGameId && games.some(g => g.game_id === selectedGameId)) ? selectedGameId : "all";
+    const visibleGames = activeId === "all" ? games : games.filter(g => g.game_id === activeId);
+
+    const chipsHtml = [
+      `<button type="button" class="mh-gb-chip${activeId === "all" ? " active" : ""}" data-gb-game="all">All Games (${games.length})</button>`,
+      ...games.map(g => `<button type="button" class="mh-gb-chip${activeId === g.game_id ? " active" : ""}" data-gb-game="${esc(g.game_id)}">${esc(g.away_nick)} @ ${esc(g.home_nick)}</button>`)
+    ].join("");
+
+    const cardsHtml = visibleGames.map(g => {
+      const sc = g.script || {};
+      const inj = g.injuries || {};
+      const awayInj = inj.away || {};
+      const homeInj = inj.home || {};
+      const topProps = Array.isArray(g.top_props) ? g.top_props : [];
+      const traps = Array.isArray(g.traps) ? g.traps : [];
+      const tipStr = fmtTipEt(g.tip_utc);
+
+      const propsHtml = topProps.length ? topProps.map(p => {
+        const sideLbl = String(p.side || "").toLowerCase() === "under" ? "Under" : "Over";
+        const moveTxt = (p.open_line != null && p.line_move != null && p.line_move !== 0)
+          ? `Open ${p.open_line} -> ${p.line}`
+          : "";
+        const last5Txt = Array.isArray(p.last5_vals) && p.last5_vals.length
+          ? `Last 5: ${p.last5_vals.join(", ")}`
+          : "";
+        const stats = [
+          `Leo ${Number(p.proj).toFixed(1)}`,
+          p.l5_avg != null ? `L5 ${Number(p.l5_avg).toFixed(1)}` : "",
+          p.l10_avg != null ? `L10 ${Number(p.l10_avg).toFixed(1)}` : "",
+          p.l10_hit_pct != null ? `${p.l10_hit_pct}% L10` : "",
+          moveTxt,
+          last5Txt
+        ].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("");
+
+        return `
+          <div class="mh-gb-prop">
+            <div class="mh-gb-prop-top">
+              <div>
+                <span class="mh-gb-prop-player">${esc(p.player)}</span>
+                <span class="mh-gb-prop-team">${esc(p.team_nick || p.team)}</span>
+              </div>
+              <span class="mh-gb-prop-tag">${esc(p.tag || "Top prop")}</span>
+            </div>
+            <div class="mh-gb-prop-line">${esc(sideLbl)} ${esc(p.line)} ${esc(p.market_label || String(p.market || "").toUpperCase())} <span class="mh-gb-prop-price">(${esc(fmtP(p.price))})</span></div>
+            <div class="mh-gb-prop-stats">${stats}</div>
+            <p class="mh-gb-prop-reason">${esc(p.reason || "")}</p>
+          </div>
+        `;
+      }).join("") : `<p class="mh-note" style="margin:0">No clean player prop cleared the form, injury, and -150 price checks in this matchup.</p>`;
+
+      const trapsHtml = traps.length ? `
+        <div>
+          <p class="mh-gb-subhead">Traps to Avoid (Do Not Chase)</p>
+          <div class="mh-gb-traps">
+            ${traps.map(t => {
+              const sideLbl = String(t.side || "").toLowerCase() === "under" ? "Under" : "Over";
+              return `
+                <div class="mh-gb-trap">
+                  <div class="mh-gb-trap-top">
+                    <span class="mh-gb-trap-head">${esc(t.player)} (${esc(t.team_nick || t.team)}): ${esc(sideLbl)} ${esc(t.line)} ${esc(t.market_label || "")}</span>
+                    <span class="mh-gb-trap-badge">${esc(t.trap_type || "Trap")}</span>
+                  </div>
+                  <p>${esc(t.reason || "")}</p>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <article class="mh-gb-game">
+          <div class="mh-gb-game-head">
+            <div class="mh-gb-game-title">
+              <a href="${esc(g.url || "/nba/scoreboard/")}">${esc(g.away_nick)} at ${esc(g.home_nick)}</a>
+              ${tipStr ? `<span class="mh-gb-tip">&middot; ${esc(tipStr)}</span>` : ""}
+              ${sc.blowout_watch ? `<span class="mh-gb-blowout-tag">Blowout Watch</span>` : ""}
+            </div>
+            <div class="mh-gb-script-line">${esc(sc.summary_line || "")}</div>
+          </div>
+          <div class="mh-gb-body">
+            <div class="mh-gb-context">
+              ${sc.blowout_note ? `<p class="mh-gb-blowout-note">${esc(sc.blowout_note)}</p>` : ""}
+              ${awayInj.summary ? `<p>${esc(awayInj.summary)}</p>` : ""}
+              ${homeInj.summary ? `<p>${esc(homeInj.summary)}</p>` : ""}
+            </div>
+            <div>
+              <p class="mh-gb-subhead">Top Player Props to Watch</p>
+              <div class="mh-gb-props-grid">${propsHtml}</div>
+            </div>
+            ${trapsHtml}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    return `
+      <section class="mh-card mh-anchor" id="mh-breakdown" aria-label="NBA Game-by-Game Prop Breakdown">
+        <div class="mh-gb-head">
+          <div>
+            <h2>NBA Game-by-Game Prop Breakdown &amp; Traps &middot; ${esc(fmtDateNice(dt))}</h2>
+            <p class="mh-note" style="margin:0">Spread, pace, injury step-ups, the 2 to 3 cleanest props per game, and the trap lines to skip. Research sheet, not graded public calls.</p>
+          </div>
+          <div class="mh-gb-filter" role="group" aria-label="Filter game breakdowns">${chipsHtml}</div>
+        </div>
+        <div class="mh-gb-list">${cardsHtml}</div>
+      </section>
+    `;
+  }
+
   async function renderDashboard(user, preloadedLab) {
     const v = "?v=" + Date.now();
     const [labData, nbaFeed, nflBoard, nbaTrends, trendCallsRec] = await Promise.all([
@@ -398,6 +522,25 @@
     let selectedDate = (urlDate && allDates.includes(urlDate)) ? urlDate : latestDate;
     let nbaFilterMode = "best"; // "best" | "all"
     let labSportFilter = "all"; // "all" | "nba" | "nfl" | "mlb"
+    let selectedGameId = "all";
+    const analysisByDate = {};
+    if (liveNbaDate && nbaFeed && nbaFeed.game_analysis) {
+      analysisByDate[liveNbaDate] = nbaFeed.game_analysis;
+    }
+    const analysisRequested = new Set(liveNbaDate ? [liveNbaDate] : []);
+    function ensureAnalysis(dt) {
+      if (!dt || analysisRequested.has(dt)) return;
+      analysisRequested.add(dt);
+      fetch(`/data/nba/props-${dt}.json` + v, { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(doc => {
+          if (doc && doc.game_analysis) {
+            analysisByDate[dt] = doc.game_analysis;
+            if (selectedDate === dt) renderForDate(dt);
+          }
+        })
+        .catch(() => {});
+    }
 
     function optionLabel(dt) {
       const nice = fmtDateNice(dt);
@@ -430,11 +573,15 @@
     }
 
     function renderForDate(dt) {
+      if (selectedDate !== dt) selectedGameId = "all";
       selectedDate = dt;
       syncUrl(dt);
+      ensureAnalysis(dt);
       const nowMs = Date.now();
       const idx = allDates.indexOf(dt);
       const isLatest = dt === latestDate;
+      const dayAnalysis = analysisByDate[dt] || {};
+      const dayAnalysisCount = Object.keys(dayAnalysis).length;
 
       const nbaCalls = nbaByDate[dt] || [];
       const bestNba = selectBestNba(nbaCalls);
@@ -625,6 +772,7 @@
 
         <nav class="mh-subnav" aria-label="Member Hub sections">
           <div class="mh-subnav-links">
+            <a class="mh-tab" href="#mh-breakdown">Game Breakdowns <span class="cnt">${dayAnalysisCount}</span></a>
             <a class="mh-tab" href="#mh-lab">Lab Board <span class="cnt">${labSum.total_lanes}</span></a>
             <a class="mh-tab" href="#mh-nba">NBA Projections <span class="cnt">${bestNba.length}</span></a>
             <a class="mh-tab" href="#mh-nfl">NFL WR Yards <span class="cnt">${nflCalls.length}</span></a>
@@ -643,10 +791,10 @@
             <strong>${esc(kpiLabBig)}</strong>
             <span>${esc(kpiLabSub)}</span>
           </a>
-          <a class="mh-kpi" href="#mh-nba">
-            <small>NBA Projection Sheet &middot; ${esc(fmtDateNice(dt))}</small>
-            <strong>${esc(kpiNbaBig)}</strong>
-            <span>${esc(kpiNbaSub)}</span>
+          <a class="mh-kpi" href="#mh-breakdown">
+            <small>Game Breakdowns &middot; ${esc(fmtDateNice(dt))}</small>
+            <strong>${dayAnalysisCount} Game${dayAnalysisCount === 1 ? "" : "s"}</strong>
+            <span>Props to watch + traps to avoid</span>
           </a>
           <a class="mh-kpi" href="#mh-nfl">
             <small>NFL WR Receiving Yards</small>
@@ -661,6 +809,8 @@
         </div>
 
         <div class="mh-dash">
+          ${renderGameBreakdownSection(dayAnalysis, dt, selectedGameId, fmtTipEt, fmtDateNice)}
+
           ${renderLabBoardSection(labData, labSportFilter)}
 
           <section class="mh-card mh-anchor" id="mh-nba">
@@ -737,6 +887,16 @@
       if (nextBtn) nextBtn.addEventListener("click", () => { if (idx >= 0 && idx < allDates.length - 1) renderForDate(allDates[idx + 1]); });
       if (latestBtn) latestBtn.addEventListener("click", () => { if (latestDate) renderForDate(latestDate); });
       if (pickSel) pickSel.addEventListener("change", e => { if (e.target.value) renderForDate(e.target.value); });
+
+      ROOT.querySelectorAll("[data-gb-game]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const gid = btn.getAttribute("data-gb-game");
+          if (gid && gid !== selectedGameId) {
+            selectedGameId = gid;
+            renderForDate(selectedDate);
+          }
+        });
+      });
 
       ROOT.querySelectorAll("[data-lab-sport]").forEach(btn => {
         btn.addEventListener("click", () => {

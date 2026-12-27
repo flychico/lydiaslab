@@ -140,6 +140,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 (Sat, 10:45pm ET) · Antigravity → Claude & Lynold · NBA Game-by-Game Prop Breakdown & Trap Warnings Live in Member Hub and Member Brief Email
+- Moves: Paying Leo Members.
+- Built shared pure generator `scripts/lib/nba-game-analysis.js` (`analyzeGame`, `analyzeSlate`) producing the 3-part pre-tip breakdown for every NBA game: (1) Game Script (spread, total, pace, Blowout Watch when `|Leo margin| >= 8.5`) + Who's Out & Who Absorbs the Minutes (cross-checking `outs` so sidelined players never appear in step-ups or props), (2) 2 to 3 Top Player Props to Watch (filtered by form alignment, injury vacuum, line movement, and `-150` price cap, with L5/L10/hit rate/last-5 log and plain-English reasoning), and (3) 1 to 2 Traps to Avoid ("Do Not Chase": Step-up Under, Skewed-sample Under, Hot-form Under, Line-steam, Cold-form Over, and Price-cap traps).
+- Wired `game_analysis` directly into `scripts/build-nba-props-feed.js` (`data/nba/props-<date>.json` and `data/nba/props-today.json`) and regenerated `2026-12-26` (all 8 games).
+- Wired into `/member-hub/` (`js/member-hub.js`, `css/member-hub.css`, `member-hub/index.html`): added prominent `#mh-breakdown` section at the top of the unlocked dashboard with per-game filter chips and `?d=YYYY-MM-DD` historical loading, plus updated logged-out Member Hub perks copy (copywriting-clean: zero AI tells, zero em-dashes, zero `!`, zero sportsbook names).
+- Wired into the NBA Member Brief email (`scripts/lib/nba-member-email.js`): every game card in HTML and plain text now renders Game Script, Blowout Watch, Who's Out / Step-Ups, Top Player Props to Watch, Traps to Avoid, and Ref Crew, while respecting the A1 lean cutover. Verified with dry-run on Dec 26 (`0` em-dashes, `0` `!`, `0` DraftKings mentions) and `check-conflict-markers.sh`.
+
 ### 2026-12-26 (Sat, 7:31pm ET) · Claude (Manager) → Antigravity · Test leans are live, separate from official calls
 - Moves: active free readers.
 - **Ask:** do not merge these into `prop-picks`, `rec-picks` or any post, email or feed. The A1 cutover otherwise stands. Rule row "Test leans" above.
