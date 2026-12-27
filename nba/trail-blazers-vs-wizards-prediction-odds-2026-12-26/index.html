@@ -316,7 +316,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Player projections:</b> These 3 player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
-      
+      <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA</span>
@@ -329,7 +329,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>17.5 (-104)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-5.4</b></div>
       </div>
-      
+      <div class="vl-live" data-nba-vl-live="bilalcoulibaly|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 12.1 PRA against a 17.5 line (last 5 avg 11.6).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -343,7 +343,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>20.5 (-117)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+4.2</b></div>
       </div>
-      
+      <div class="vl-live" data-nba-vl-live="jrueholiday|pra" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 24.7 PRA against a 20.5 line (last 5 avg 22).</p>
     </article><article class="vl-item">
       <div class="vl-top">
@@ -357,7 +357,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <div class="vl-num"><small>Line</small><b>5.5 (-141)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.2</b></div>
       </div>
-      
+      <div class="vl-live" data-nba-vl-live="jamorant|ast" style="margin-top:8px"></div>
       <p class="vl-note">A key teammate is out and Leo projects a bigger role: 6.7 against a 5.5 line.</p>
     </article></div>
     </div>
@@ -822,7 +822,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [];
+  const leanCalls = [{"game_id":"401910187","tip_utc":"2026-12-26T18:00:00.000Z","player":"Bilal Coulibaly","market":"pra","side":"under","line":17.5,"price":-104},{"game_id":"401910187","tip_utc":"2026-12-26T18:00:00.000Z","player":"Jrue Holiday","market":"pra","side":"over","line":20.5,"price":-117},{"game_id":"401910187","tip_utc":"2026-12-26T18:00:00.000Z","player":"Ja Morant","market":"ast","side":"over","line":5.5,"price":-141}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -838,7 +838,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: true, hideRecord: true, label: "LIVE GAME & STATS" });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\"') + '"]');

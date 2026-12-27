@@ -1400,15 +1400,15 @@ function vsLineSection(m){
   }
   if(!selected.length) return "";
   const normN=s=>String(s||"").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g,"").replace(/[^a-z]/g,"");
-  m._vlLive=!PUB?{yards:[],td:[]}:{
+  m._vlLive={
     yards:selected.filter(x=>x.live&&x.live.type==="yards").map(x=>x.live),
     td:selected.filter(x=>x.live&&x.live.type==="td").map(x=>x.live)
   };
   const hasTrackable=m._vlLive.yards.length>0||m._vlLive.td.length>0;
   const xSvg='<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const cardsHtml=selected.map(x=>{
-    const lk=PUB&&x.live?`${x.live.game_id||x.live.date||""}|${normN(x.live.player)}`:"";
-    const liveAttr=PUB&&x.live?(x.live.type==="td"?`data-nfl-vl-td="${esc(lk)}"`:`data-nfl-vl-yards="${esc(lk)}"`):"";
+    const lk=x.live?`${x.live.game_id||x.live.date||""}|${normN(x.live.player)}`:"";
+    const liveAttr=x.live?(x.live.type==="td"?`data-nfl-vl-td="${esc(lk)}"`:`data-nfl-vl-yards="${esc(lk)}"`):"";
     return `
     <article class="vl-item${x.hasLine?"":" early"}">
       <div class="vl-top">
@@ -2574,7 +2574,7 @@ ${staticFooter()}<script src="/js/app.js"></script>
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: ${JSON.stringify(leansPublic(m.date) ? "LIVE LEANS TRACKER" : "LIVE GAME & STATS")} });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\\"') + '"]');
@@ -2586,7 +2586,7 @@ ${staticFooter()}<script src="/js/app.js"></script>
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: ${JSON.stringify(leansPublic(m.date) ? "LIVE LEANS TRACKER" : "LIVE GAME & STATS")} });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);

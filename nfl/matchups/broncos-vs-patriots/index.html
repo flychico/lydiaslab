@@ -516,7 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Projections beside the line:</b> These 5 spots show where Leo's projections sit furthest from the market across game lines and player props. They are projections, not calls, and are not graded.</p>
-      
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -560,7 +560,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Fair +125</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
-      
+      <div class="vl-live" data-nfl-vl-td="2026_17_DEN_NE|rhamondrestevenson" style="margin-top:8px"></div>
       <p class="vl-note">Top projected touchdown chance on the Patriots side (44.6% Leo prob).</p>
     </article>
     <article class="vl-item early">
@@ -1329,7 +1329,7 @@ table.bx tr:last-child td{border-bottom:0}
   const leanCalls = [];
   const jfCalls = [];
   const vlYardLeans = [];
-  const vlTdLeans = [];
+  const vlTdLeans = [{"type":"td","date":"2027-01-03","game_id":"2026_17_DEN_NE","team":"NE","player":"Rhamondre Stevenson"}];
   if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
@@ -1367,7 +1367,7 @@ table.bx tr:last-child td{border-bottom:0}
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE GAME & STATS" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
@@ -1379,7 +1379,7 @@ table.bx tr:last-child td{border-bottom:0}
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE GAME & STATS" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);

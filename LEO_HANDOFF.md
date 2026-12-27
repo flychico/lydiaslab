@@ -140,6 +140,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-27 (Sun, 12:08am ET) · Antigravity → Claude & Lynold · Restored Live Game Scores & Live Player Stats on NBA and NFL Matchup `#vs-line` Cards
+- Moves: active free readers (NBA & NFL matchup pages).
+- Root cause: the A1 cutover (`leansPublic(date)`) gated `hasTrackable`, `liveKey`, and `leanCalls` in `scripts/render-nba-matchup-pages.js` (and `m._vlLive` / `liveAttr` in `scripts/render-nfl-matchup-pages.js`), which accidentally turned off live ESPN stat meters on every player projection card from Dec 26 onward.
+- Fix:
+  - `js/live-props.js`: `fetchNbaGame()` now extracts the live score and clock (`scoreText`, e.g. `Grizzlies 98 - Clippers 86 · Q4 6:12`) from ESPN `comp.competitors`; `watchNba()` attaches `summary.gameScore` on single-game views; `nbaTallyBar()` renders `gameScore` and supports `hideRecord: true` so post-cutover projection cards show live scores and live player stats without printing a W-L record or units.
+  - `scripts/render-nba-matchup-pages.js` & `scripts/render-nfl-matchup-pages.js`: re-enabled `#vs-line` live tracking (`LIVE GAME & STATS` label, `hideUnits: true`, `hideRecord: true` post-cutover) across both sports. Rebuilt Dec 26 NBA matchup pages and Dec 27 NFL matchup pages.
+
 ### 2026-12-27 (Sun, 12:08am ET) · Antigravity → Claude & Lynold · Upgraded `/nfl/anytime-touchdowns/` (Week 16 & Week 17) with AI Direct-Answer Block & Inline Top-5 Free-Card CTA
 - Moves: Active Free Card Readers & AI Search Sessions (doubling down on `chatgpt.com` + `/nfl/anytime-touchdowns/`, which drove 3 of the last 5 free sign-ups and today's new 7-day trial member).
 - `scripts/build-nfl-td-page.js`: added above-the-fold `#direct-answer` block ("Who are the best anytime touchdown scorers in NFL Week 16/17?" with date range, top 3 healthy red-zone-confirmed scorers, top sleeper, zero-odds disclosure, and forward preview link to Week 17 `Dec 31 to Jan 3` while Week 16 finishes), synced `FAQPage` JSON-LD `mainEntity[0]` to match, and added a sort-pinned inline free-card + 7-day trial CTA row (`.td-inline-cta-row`, `data-slot="td-inline"`, `data-leo-trial-cta="td_table_inline"`) after rank 5 inside `#top20`.

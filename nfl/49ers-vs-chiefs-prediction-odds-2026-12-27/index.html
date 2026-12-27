@@ -516,7 +516,7 @@ table.bx tr:last-child td{border-bottom:0}
     </div>
     <div class="vl-body">
       <p class="vl-disc"><b>Projections beside the line:</b> These 5 spots show where Leo's projections sit furthest from the market across game lines and player props. They are projections, not calls, and are not graded.</p>
-      
+      <div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid">
     <article class="vl-item">
       <div class="vl-top">
@@ -560,7 +560,7 @@ table.bx tr:last-child td{border-bottom:0}
         <div class="vl-num"><small>Line</small><b>Fair -170</b></div>
         <div class="vl-num gap"><small>Gap</small><b>Line pending</b></div>
       </div>
-      
+      <div class="vl-live" data-nfl-vl-td="2026_16_SF_KC|christianmccaffrey" style="margin-top:8px"></div>
       <p class="vl-note">Top projected touchdown chance on the 49ers side (62.9% Leo prob).</p>
     </article>
     <article class="vl-item early">
@@ -1030,7 +1030,7 @@ table.bx tr:last-child td{border-bottom:0}
 
       
   <h2 class="sec" id="weather">49ers vs Chiefs weather</h2>
-  <p class="sub">Forecast for kickoff at GEHA Field at Arrowhead Stadium, open air. Source: Open-Meteo, Dec 26, 11:59 PM ET. Leo's number does not use the weather.</p>
+  <p class="sub">Forecast for kickoff at GEHA Field at Arrowhead Stadium, open air. Source: Open-Meteo, Dec 27, 12:09 AM ET. Leo's number does not use the weather.</p>
   <div class="mkt" style="margin:8px 0 0"><div class="box"><span class="lbl">Temperature</span><span class="val">47&deg;F</span></div>
   <div class="box"><span class="lbl">Wind</span><span class="val">1 mph</span></div>
   <div class="box"><span class="lbl">Chance of rain</span><span class="val">0%</span></div>
@@ -1373,7 +1373,7 @@ table.bx tr:last-child td{border-bottom:0}
   const leanCalls = [];
   const jfCalls = [];
   const vlYardLeans = [];
-  const vlTdLeans = [];
+  const vlTdLeans = [{"type":"td","date":"2026-12-27","game_id":"2026_16_SF_KC","team":"SF","player":"Christian McCaffrey"}];
   if (!window.LeoLiveProps || (!tdCalls.length && !recCalls.length && !leanCalls.length && !jfCalls.length && !vlYardLeans.length && !vlTdLeans.length)) return;
   if (tdCalls.length && LeoLiveProps.watchNflTds) {
     LeoLiveProps.watchNflTds(tdCalls, ({ byKey, summary }) => {
@@ -1411,7 +1411,7 @@ table.bx tr:last-child td{border-bottom:0}
   if (vlYardLeans.length && LeoLiveProps.watchNflYards) {
     LeoLiveProps.watchNflYards(vlYardLeans, ({ byKey, summary }) => {
       const bar = document.getElementById("nfl-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+      if (bar) bar.innerHTML = LeoLiveProps.nflRecTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE GAME & STATS" });
       vlYardLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);
         const slot = document.querySelector('[data-nfl-vl-yards="' + k.replace(/"/g, '\"') + '"]');
@@ -1423,7 +1423,7 @@ table.bx tr:last-child td{border-bottom:0}
     LeoLiveProps.watchNflTds(vlTdLeans, ({ byKey, summary }) => {
       if (!vlYardLeans.length) {
         const bar = document.getElementById("nfl-vs-line-live-bar");
-        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE LEANS TRACKER" });
+        if (bar) bar.innerHTML = LeoLiveProps.nflTallyBar(summary, { alwaysShow: true, hideUnits: true, label: "LIVE GAME & STATS" });
       }
       vlTdLeans.forEach(c => {
         const k = LeoLiveProps.nflKey(c);

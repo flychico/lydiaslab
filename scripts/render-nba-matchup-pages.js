@@ -567,7 +567,7 @@ function focusPropLeansSection(g, b) {
   const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
   const xSvg = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
   const normN = s => String(s || "").toLowerCase().replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/g, "").replace(/[^a-z]/g, "");
-  const hasTrackable = leansPublic(g.date) && pr.items.slice(0, 5).some(p => p.line != null && p.market);
+  const hasTrackable = pr.items.slice(0, 5).some(p => p.line != null && p.market);
   const OFF = !!pr.official, PUB = leansPublic(g.date);   // PUB false: projection beside the line, no side, no badge, no tally
   const slugifyP = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const cards = pr.items.slice(0, 5).map(p => {
@@ -577,7 +577,7 @@ function focusPropLeansSection(g, b) {
     const titleHtml = p.line != null && PUB ? `${playerHtml} ${esc(p.side)} ${esc(p.line)} ${esc(p.marketLabel)}` : PUB ? `${playerHtml} (${esc(p.marketLabel)})` : `${playerHtml} &middot; ${esc(p.marketLabel)}`;
     const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Line not posted yet";
     const gapVal = p.gap != null ? `${p.gap >= 0 ? "+" : ""}${p.gap}` : "Line pending";
-    const liveKey = PUB && p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
+    const liveKey = p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
@@ -1289,7 +1289,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
 (function(){
   const propCalls = ${JSON.stringify(nbaPropsForGame(g).map(c => ({ ...c, tip_utc: c.tip_utc || g.tip_utc }))).replace(/</g, "\\u003c")};
   const fadeCalls = [];
-  const leanCalls = ${JSON.stringify(((leansPublic(g.date) && FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line), price: p.odds != null && Number.isFinite(Number(p.odds)) ? Number(p.odds) : null }))).replace(/</g, "\\u003c")};
+  const leanCalls = ${JSON.stringify(((FB && FB.props && FB.props.items) || []).slice(0, 5).filter(p => p.line != null && p.market).map(p => ({ game_id: g.game_id, tip_utc: g.tip_utc, player: p.player, market: String(p.market).toLowerCase(), side: String(p.side || "over").toLowerCase(), line: Number(p.line), price: p.odds != null && Number.isFinite(Number(p.odds)) ? Number(p.odds) : null }))).replace(/</g, "\\u003c")};
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
@@ -1305,7 +1305,7 @@ ${staticFooter()}<script src="/js/app.js"></script><script src="/js/live-props.j
   if (leanCalls.length) {
     LeoLiveProps.watchNba(leanCalls, ({ byKey, summary }) => {
       const bar = document.getElementById("nba-vs-line-live-bar");
-      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, label: ${JSON.stringify(leansOfficial(g) ? "LIVE LEANS TRACKER" : "LIVE LEANS TRACKER")} });
+      if (bar) bar.innerHTML = LeoLiveProps.nbaTallyBar(summary, { alwaysShow: true, hideUnits: ${leansOfficial(g) ? "false" : "true"}, hideRecord: ${leansPublic(g.date) ? "false" : "true"}, label: ${JSON.stringify(leansPublic(g.date) ? "LIVE LEANS TRACKER" : "LIVE GAME & STATS")} });
       leanCalls.forEach(c => {
         const k = LeoLiveProps.nbaKey(c);
         const slot = document.querySelector('[data-nba-vl-live="' + k.replace(/"/g, '\\"') + '"]');

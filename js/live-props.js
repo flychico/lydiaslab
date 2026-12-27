@@ -71,6 +71,18 @@
     const d = await r.json();
     const comp = (d.header && d.header.competitions && d.header.competitions[0]) || {};
     const st = (comp.status && comp.status.type) || {};
+    const comps = Array.isArray(comp.competitors) ? comp.competitors : [];
+    const awayC = comps.find(x => x.homeAway === "away");
+    const homeC = comps.find(x => x.homeAway === "home");
+    let scoreText = "";
+    if (awayC && homeC && (st.state === "in" || st.state === "post")) {
+      const aName = (awayC.team && (awayC.team.shortDisplayName || awayC.team.abbreviation)) || "";
+      const hName = (homeC.team && (homeC.team.shortDisplayName || homeC.team.abbreviation)) || "";
+      const aSc = awayC.score != null ? awayC.score : "0";
+      const hSc = homeC.score != null ? homeC.score : "0";
+      const det = st.shortDetail || st.description || "";
+      scoreText = `${aName} ${aSc} - ${hName} ${hSc}${det ? ` · ${det}` : ""}`;
+    }
     const players = [];
     for (const tm of (d.boxscore && d.boxscore.players) || []) {
       const grp = (tm.statistics && tm.statistics[0]) || {};
@@ -91,6 +103,7 @@
     return {
       state: st.state || "pre",
       detail: st.shortDetail || st.description || "",
+      scoreText,
       players
     };
   }
@@ -214,6 +227,9 @@
       const byKey = {};
       for (const c of list) byKey[nbaKey(c)] = evalNbaCall(c, gameCache[String(c.game_id)]);
       const summary = summarizeNba(list, byKey);
+      if (gids.length === 1 && gameCache[gids[0]] && gameCache[gids[0]].scoreText) {
+        summary.gameScore = gameCache[gids[0]].scoreText;
+      }
       summary._snapId = snapId;
       _snaps[snapId] = _lastSnap = { sport: "nba", calls: list, byKey, summary };
       try { onUpdate({ byKey, summary }); } catch (e) {}
@@ -280,15 +296,19 @@
     if (!always && !s.anyLive && s.won === 0 && s.lost === 0 && s.push === 0 && s.void === 0) return "";
     const dark = opts && opts.dark ? " dark" : "";
     const hideUnits = !!(opts && opts.hideUnits);
+    const hideRecord = !!(opts && opts.hideRecord);
     const parts = [];
-    if (s.won || s.lost || s.push) {
+    if (s.gameScore) {
+      parts.push(`<strong style="color:inherit">${esc(s.gameScore)}</strong>`);
+    }
+    if (!hideRecord && (s.won || s.lost || s.push)) {
       const uCls = hideUnits ? "" : (s.units > 0 ? "lp-tally-pos" : s.units < 0 ? "lp-tally-neg" : "");
       const uPart = hideUnits ? "" : ` (${fmtUnits(s.units)})`;
       parts.push(`<span class="${uCls}">${s.won}-${s.lost}${s.push ? "-" + s.push : ""}${uPart}</span>`);
     }
     if (s.active) parts.push(`${s.active} live`);
     if (s.pre) parts.push(`${s.pre} upcoming`);
-    if (s.void) parts.push(`${s.void} void`);
+    if (s.void && !hideRecord) parts.push(`${s.void} void`);
     const tag = (opts && opts.label) || (s.anyLive ? "LIVE PROP TRACKER" : (s.won || s.lost || s.push) ? "TONIGHT’S LEANS" : "LIVE PROP TRACKER");
     const right = s.anyLive ? `Auto-updates 30s · Updated ${esc(fmtClockTime(s.updatedAt))}`
       : (s.won || s.lost || s.push) ? `Updated ${esc(fmtClockTime(s.updatedAt))}`
