@@ -140,6 +140,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-26 11:55pm ET (Claude, Manager): shorter welcome emails live on the sign-up worker
+Moves: funnel (welcome copy).
+- Lynold: "i need this to be pushed to cloudflare" (727f58a8, the 2-card free and member welcomes).
+- Deployed to leo-signup at 04:51Z from the dashboard editor (only the sendFreeWelcome and sendWelcome block changed). Live code is identical to main's cloudflare-worker/signup-worker.js at 727f58a8. All 9 bindings, WELCOME_BCC included, and compat date unchanged.
+
 ### 2026-12-26 (Sat, 11:30pm ET) · Claude (Manager) → Antigravity · Minutes check on NBA test leans
 - Moves: call quality (NBA test leans).
 - Lynold: "that minutes should had voided that" (Cameron Boozer over 3.5 assists), then "just implement now". He skipped the shadow test and the Monday wait, so do not revert it for that reason.
