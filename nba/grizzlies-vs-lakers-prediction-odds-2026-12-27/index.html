@@ -322,7 +322,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Lakers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>12.7</b></div>
-        <div class="vl-num"><small>Line</small><b>18.5 (-112)</b></div>
+        <div class="vl-num"><small>Line</small><b>18.5 (-108)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-5.8</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="quentingrimes|pts" style="margin-top:8px"></div>
@@ -781,7 +781,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910206","tip_utc":"2026-12-28T02:00:00.000Z","player":"Austin Reaves","market":"ast","side":"under","line":6.5,"price":-125},{"game_id":"401910206","tip_utc":"2026-12-28T02:00:00.000Z","player":"Quentin Grimes","market":"pts","side":"under","line":18.5,"price":-112}];
+  const leanCalls = [{"game_id":"401910206","tip_utc":"2026-12-28T02:00:00.000Z","player":"Austin Reaves","market":"ast","side":"under","line":6.5,"price":-125},{"game_id":"401910206","tip_utc":"2026-12-28T02:00:00.000Z","player":"Quentin Grimes","market":"pts","side":"under","line":18.5,"price":-108}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

@@ -301,18 +301,18 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PRA · STEP UP</span>
+        <span class="vl-mkt">REB · STEP UP</span>
         <span class="vl-badge">PROJECTION</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/desmond-bane/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Desmond Bane</a> &middot; PRA</h3>
+      <h3 class="vl-title"><a href="/nba/players/desmond-bane/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Desmond Bane</a> &middot; REB</h3>
       <div class="vl-sub">Magic</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>26.8</b></div>
-        <div class="vl-num"><small>Line</small><b>31.5 (-125)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-4.7</b></div>
+        <div class="vl-num"><small>Leo</small><b>3.2</b></div>
+        <div class="vl-num"><small>Line</small><b>4.5 (-149)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-1.3</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="desmondbane|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 26.8 PRA against a 31.5 line (last 5 avg 31).</p>
+      <div class="vl-live" data-nba-vl-live="desmondbane|reb" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 3.2 REB against a 4.5 line (last 5 avg 2.8).</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
@@ -861,7 +861,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Desmond Bane","market":"pra","side":"under","line":31.5,"price":-125},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Wendell Carter Jr.","market":"pts","side":"under","line":13.5,"price":-120},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Tristan da Silva","market":"reb","side":"under","line":4.5,"price":-136},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Jalen Suggs","market":"pts","side":"under","line":16.5,"price":-120},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Anthony Black","market":"ast","side":"over","line":4.5,"price":-136}];
+  const leanCalls = [{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Desmond Bane","market":"reb","side":"under","line":4.5,"price":-149},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Wendell Carter Jr.","market":"pts","side":"under","line":13.5,"price":-120},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Tristan da Silva","market":"reb","side":"under","line":4.5,"price":-136},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Jalen Suggs","market":"pts","side":"under","line":16.5,"price":-120},{"game_id":"401910199","tip_utc":"2026-12-27T23:00:00.000Z","player":"Anthony Black","market":"ast","side":"over","line":4.5,"price":-136}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
