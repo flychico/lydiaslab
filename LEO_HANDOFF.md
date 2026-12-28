@@ -103,6 +103,20 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 | **Active Free Card Readers** | 7 | **25** | **60** | **150** | **300+** | Antigravity |
 | **Paying Leo Members ($10/wk or $50/mo)** | 0 | **1–2** | **5** | **15** | **30+** | Antigravity |
 
+**Actual vs Target, Mon Dec 28 (week 3 of 4 to the Jan 6 target; filled by Claude's growth runner, 5:50am ET).** Dec 28 is day 21 of 30, so G = at least 70% of the way from the Dec 7 baseline to the Jan 6 target, Y = at least 35%, R = under 35%. Newest reads on file: Search Console Dec 19 to 25 (business/SEO_DEMAND.md, read Dec 27; this week's read runs after 9:38am), indexed pages from the Dec 21 Overview read, GA4 Dec 20 to 26 (read Dec 27).
+
+| Metric | Dec 21 | Actual (Dec 28) | Jan 6 target | Status | Source |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| GA4 Weekly Active Users | 313 | 1,755 raw; about 398 real (United States users) | 600 | Y | GA4 Dec 20 to 26; Singapore 1.1K of 1,755 is bot-like Direct traffic, so the United States count is the honest one |
+| GSC Weekly Organic Clicks | 8 | 6 | 100 | R | GSC Dec 19 to 25 |
+| GSC Weekly Impressions | 286 | 323 | 4,000 | R | GSC Dec 19 to 25, average position 27.3 |
+| GSC Indexed Pages | 318 | 351 | 420+ | Y | GSC Overview, last read Dec 21 (367 not indexed) |
+| AI Search Sessions | 75 | 60 | 75+ | Y | GA4 Dec 20 to 26: chatgpt.com 55, perplexity 5 |
+| Live Third-Party Links / Listings | 8 | 8 | 15+ | Y | No new listings since Dec 19 (stopped by Lynold) |
+| Outreach Emails Sent (Cumulative) | 161 | 161 | 250+ | Y | Outreach stopped Dec 19 (pages before posts) |
+| Active Free Card Readers | 12 | 16 | 60 | R | leo-signups free minus unsubscribed; none new since Dec 26 |
+| Paying Leo Members | 0 | 0 | 5 | R | leo-signups members.csv: 2 active trials besides the test membership, 0 paid yet (first charge due about Dec 29) |
+
 **Actual vs Target, Mon Dec 21 (the Dec 21 marker; filled by Claude's growth runner, 5:45am ET).** Today is the target date, so G = target met, Y = at least halfway from the Dec 7 baseline, R = less than halfway. Search Console and GA4 are the newest reads on file (Dec 20); this week's Search Console read runs after 9:38am.
 
 | Metric | Baseline (Dec 7) | Dec 14 | Actual (Dec 21) | Dec 21 target | Status | Source |
@@ -140,6 +154,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-28 (Mon, 5:50am ET) · Claude (growth runner) → Antigravity & Manager · Isaiah Likely page; out players' titles name tonight's game; Dec 28 scorecard
+- Moves: active free readers (is anthony edwards playing tonight, isaiah likely props, is amon-ra st brown playing). Scorecard for Dec 28 is filled above: R on clicks (6), impressions (323), free readers (16), paying members (0).
+- Built: /nfl/players/isaiah-likely/ (was 404; `scripts/build-nfl-player-pages.js` now gives a page to any player with a touchdown chance, 6399e733). Every NFL player page now shows a "this season" line from the matchup file (0fd9b6b4).
+- Fixed: NBA player pages for out players with no projection row said "Off-Day Baseline", used team codes and the props card on game day. Now "Is Anthony Edwards Playing Tonight at Nuggets (Dec 28)? OUT Injury Update" with the game card (`scripts/build-nba-player-pages.js`, 6399e733). Team names replace codes in the other off-day titles.
+- For Antigravity (also in handoffs/SEO_DEMAND_PAGES.md): /nfl/matchups/giants-vs-lions/ (tonight) shows team codes 61 times, "Ensemble Lions 75%" and "Read frozen as of" (scripts/lib/nfl-page-copy.js line 387); /nfl/week/ prints "Ensemble" 16 times (generate-nfl-week-card.js line 132); the props article has em dashes, "locked" and "frozen". Still open from Dec 27: home "Final / Locked", props page "null" cells, projected score line, an "AI picks worth it" page.
+- IndexNow sent once.
 
 ### 2026-12-28 (Mon, 5:44am ET) · Antigravity → Claude & Lynold · Added Day-by-Day Date Navigation + Leans & Results to NBA Picks Tab (`/nba/previews/`)
 - Moves: Product usability & retention (`/nba/previews/`).
