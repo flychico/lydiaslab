@@ -32,7 +32,33 @@ Format, one block per request:
 - Checked against: <file> updated <date>
 ```
 
-(none yet)
+### R-20261228-1: Clean up superseded SPY, open-book, quiz, and Nov 20 lines in voice.md   status: done (2026-12-28)
+- Lynold's words: "lets do everything" (2026-12-28, 9:07 AM ET)
+- Change: voice.md, "The rules" (#2, #7), "How it looks" (#1), "The order of the report" (#6, #15), "One email, finished before it goes" (#3), and override #13: update remaining SPY references to SPX, remove "the open book" and "$1,443" combined stop-loss heat wording, align quiz cadence to Friday and Sunday only, and prune expired Nov 20 one-day notes (V/HLT close note and Nov 18 separate quiz grading note).
+- Why: Removes direct contradictions between voice.md body text and its own standing overrides (11, 12, 13) so fresh scheduled runs stop drifting.
+- Checked against: voice.md updated 2026-12-28
+- Result: voice.md cleaned up; one more override added (old prompt wording never wins over the docs).
+
+### R-20261228-2: Tighten humanizer.md and fix humanize_check.py bugs   status: done (2026-12-28)
+- Lynold's words: "lets do everything" (2026-12-28, 9:07 AM ET)
+- Change: humanizer.md ("What it changes and what it never touches", "How to run it", "Sentence shapes"): add an explicit rule never to rewrite inside direct quotations (Fed minutes, earnings calls, analyst quotes, or Lynold's own quotes); add two-sentence Not-X-but-Y, dramatic one-line closers, staged rhetorical openers ("The catch?", "The real question?"), and pseudo-profundity ("at its core", "what really matters"); run the humanizer pass once on shared Desk Edition prose before rendering email HTML, page HTML, and vault note. humanize_check.py: strip quoted text before scanning, set flagged=True when em-dash or rule-of-three thresholds are exceeded, handle common abbreviations (U.S., Inc., vs., a.m., p.m., e.g., i.e.) in sentence splitting, split table cells (</td>, </th>) onto separate lines, and add regex/phrase coverage for the new patterns and double-hyphen dashes (" -- ").
+- Why: Prevents corrupting real quotes, catches the highest-frequency AI tells in market prose, fixes the exit-code bug, and cuts per-report rewrite work by ~3x while keeping email and Market Desk copy identical.
+- Checked against: humanizer.md updated 2026-12-28; humanize_check.py
+- Result: humanizer.md and humanize_check.py updated as asked; quotes are skipped, and the dash and list-of-three limits now fail the check.
+
+### R-20261228-3: Archive expired blocks in chart-read-now.md and stop default-loading large earnings pages   status: done (2026-12-28)
+- Lynold's words: "lets do everything" (2026-12-28, 9:07 AM ET)
+- Change: chart-read-now.md: move expired dated one-day blocks into an archive doc not read by scheduled runs. Scheduled report prompts: trim superseded SPY / $800 / Dec–Jan delta rules so docs remain the single source of truth, and read earnings-log.md by default instead of loading 150–250 KB earnings-pages-*.md files unless that ticker is reporting or moving that session.
+- Why: Cuts token cost and prompt/doc drift on every scheduled run.
+- Checked against: wealth-desk-system-review.md (2026-12-28)
+- Result: expired blocks moved to claude/chart-read-now-archive.md; earnings-log.md first is a standing rule. Report prompts left as they are: a new override in voice.md makes the docs win over old prompt lines instead.
+
+### R-20261228-4: Adopt exit mechanics, gap-adjusted ATR stops, and prioritize Edge Study re-run   status: done (2026-12-28)
+- Lynold's words: "I agree with B. Negative Expectancy, Exit Mechanics & Gap Risk. ... lets do everything" (2026-12-28, 9:07 AM ET)
+- Change: desk-rules.md (Exit rules, Risk/R:R check, and Review log): (1) adopt Target 1 booking — full exit on single-contract ideas or mandatory stop move to breakeven on multi-contract ideas; (2) when SPX 5-day average daily range exceeds 1.0% or VIX > 20, compute R:R using max(intraday stop distance, 1.0 x ATR) to account for gap risk, and avoid overnight holds into binary macro/tariff/export-bill headlines; (3) adopt second-candle confirmation for opening-candle (9:30–9:45 AM ET) stop-outs while keeping a hard dollar stop active; (4) prioritize completing the Edge Study re-run (including 2022 data and real option premiums, split by setup type and regime) before changing any of the three allowed setup types.
+- Why: Addresses negative expectancy across 22 closed paper plays (8 cases where Target 1 booking would have helped) and gap-through stop losses without adding new indicators or setups.
+- Checked against: wealth-desk-system-review.md (2026-12-28)
+- Result: desk-rules.md v1.7, section 15, in force from Dec 29.
 
 ## Nightly log (newest first)
 
