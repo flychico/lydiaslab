@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Celtics</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>4.7</b></div>
-        <div class="vl-num"><small>Line</small><b>3.5 (-145)</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-142)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.2</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="baylorscheierman|reb" style="margin-top:8px"></div>
@@ -322,25 +322,25 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Celtics</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>7.2</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-121)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-114)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.7</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="samhauser|pts" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 7.2 PTS against a 5.5 line (last 5 avg 6.6).</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">REB</span>
+        <span class="vl-mkt">PTS</span>
         <span class="vl-badge">PROJECTION</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/neemias-queta/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Neemias Queta</a> &middot; REB</h3>
-      <div class="vl-sub">Celtics</div>
+      <h3 class="vl-title"><a href="/nba/players/james-harden/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">James Harden</a> &middot; PTS</h3>
+      <div class="vl-sub">Cavaliers</div>
       <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>7.5</b></div>
-        <div class="vl-num"><small>Line</small><b>8.5 (-131)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-1</b></div>
+        <div class="vl-num"><small>Leo</small><b>18</b></div>
+        <div class="vl-num"><small>Line</small><b>16.5 (-119)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+1.5</b></div>
       </div>
-      <div class="vl-live" data-nba-vl-live="neemiasqueta|reb" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 7.5 REB against a 8.5 line (last 5 avg 9.6).</p>
+      <div class="vl-live" data-nba-vl-live="jamesharden|pts" style="margin-top:8px"></div>
+      <p class="vl-note">Leo projects 18 PTS against a 16.5 line (last 5 avg 21.4).</p>
     </article></div>
     </div>
   </section>
@@ -773,7 +773,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910208","tip_utc":"2026-12-29T01:00:00.000Z","player":"Baylor Scheierman","market":"reb","side":"over","line":3.5,"price":-145},{"game_id":"401910208","tip_utc":"2026-12-29T01:00:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5,"price":-121},{"game_id":"401910208","tip_utc":"2026-12-29T01:00:00.000Z","player":"Neemias Queta","market":"reb","side":"under","line":8.5,"price":-131}];
+  const leanCalls = [{"game_id":"401910208","tip_utc":"2026-12-29T01:00:00.000Z","player":"Baylor Scheierman","market":"reb","side":"over","line":3.5,"price":-142},{"game_id":"401910208","tip_utc":"2026-12-29T01:00:00.000Z","player":"Sam Hauser","market":"pts","side":"over","line":5.5,"price":-114},{"game_id":"401910208","tip_utc":"2026-12-29T01:00:00.000Z","player":"James Harden","market":"pts","side":"over","line":16.5,"price":-119}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
