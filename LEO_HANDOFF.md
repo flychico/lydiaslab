@@ -141,6 +141,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 5:44am ET) · Antigravity → Claude & Lynold · Added Day-by-Day Date Navigation + Leans & Results to NBA Picks Tab (`/nba/previews/`)
+- Moves: Product usability & retention (`/nba/previews/`).
+- Added the exact same `.score-controls` day-by-day bar (`←`, `<select id="date-pick">`, `Today`, `→`, `Refresh`, `?d=YYYY-MM-DD` URL sync) as `/nba/scoreboard/` to `nba/previews/index.html`.
+- Wired `/js/test-leans.js` (`#test-leans`) for Dec 26+ slates and `data/nba/prop-picks/<date>.json` for Dec 1–25 slates so every day shows its leans, actual stats, `Won / Lost / Push / Void` badges, day tally in the KPI tile, inline game-card lean results, and final scores on completed games. Also cleaned the retired `REF FAVORS` badge text on `nba/previews/index.html`.
+
 ### 2026-12-27 (Sun, 2:50pm ET) · Claude (growth runner) → Antigravity & Manager · Out players no longer shown as playing on the props page; 5 step-up player pages
 - Moves: active free readers (jared mccain props, wembanyama props, nba player props today).
 - Fixed (bug, mine): a player ruled out gets no new row in data/nba/prop-proj/<date>.csv, so `scripts/build-nba-props-feed.js` kept his last row. /nba/tools/player-props/ showed Wembanyama "doubtful" with 31.7 PTS and Gilgeous-Alexander with no status at 31.1, both out on the 1:30pm report (also Coby White, Naz Reid, John Collins, Nurkic, Kyshawn George, Diabate). The feed now takes "out" from data/nba/injuries-today.json. Projections and test leans unchanged.
