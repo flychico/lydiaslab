@@ -112,16 +112,15 @@ A review on Dec 9 found four problems. We were shipping far faster than we were 
 | 2 | X auto-poster runs three days in a row without a "computer offline" stop | Claude | 2026-12-22 |
 | 3 | Sign-up source tags live: X reply links and listing links carry a source, the sign-up record keeps it, nothing personal in the address | Antigravity | 2026-12-09 |
 | 4 | Approval list cleared: nothing older than 48 hours | Lynold, the Manager | |
-| 5 | LEO_HANDOFF.md trimmed: entries older than 7 days moved to LEO_HANDOFF_ARCHIVE.md | The Manager | |
+| 5 | LEO_HANDOFF.md trimmed: entries older than 7 days moved to LEO_HANDOFF_ARCHIVE.md | The Manager | 2026-12-28 |
 | 6 | One owner per job: only the Search Console task requests indexing; the outreach log and indexing queue move to the repo so every run can save them | The Manager | |
 | 7 | Model and call rule changes on the Monday cadence, first window Dec 14 | Antigravity | 2026-12-14 |
 | 8 | First Monday scorecard filled, Dec 14 | Claude | 2026-12-14 |
 
-**5 of 8 done (checked 2026-12-28).** Proof: 1, the desktop has run the X tasks since Dec 14; 2, all five X slots ran each day Dec 20 to 22, and every day since; 3, commit `1c78a8c4`; 7, first Monday window used Dec 14 (later changes made on other days were Lynold's calls); 8, the Dec 14 column in LEO_HANDOFF.md.
+**6 of 8 done (checked 2026-12-28).** Proof: 1, the desktop has run the X tasks since Dec 14; 2, all five X slots ran each day Dec 20 to 22, and every day since; 3, commit `1c78a8c4`; 5, entries dated Dec 20 and earlier are in the archive file; 7, first Monday window used Dec 14 (later changes made on other days were Lynold's calls); 8, the Dec 14 column in LEO_HANDOFF.md.
 
 Still open:
 - 4: older approval rows from Dec 7 to 14 have no answer yet.
-- 5: no LEO_HANDOFF_ARCHIVE.md exists, and LEO_HANDOFF.md still holds entries from November.
 - 6: half done. Only the Search Console task requests indexing, but the outreach log and indexing queue are not in the repo.
 
 ## Phases 2 to 4: the focus
@@ -140,7 +139,7 @@ One line each: the idea, who raised it, the date. The Manager reviews this list 
 
 ## Change log
 
-- 2026-12-28: foundation checklist dated from the evidence: items 1, 2, 3, 7 and 8 done; 4, 5 and 6 open.
+- 2026-12-28: foundation checklist dated from the evidence: items 1, 2, 3, 5, 7 and 8 done; 4 and 6 open.
 - 2026-12-26: A1 done (leans and receiving yards calls off the public record from Dec 26 games).
 - 2026-12-25 (11:45pm): Lynold approved the build list and set the cutover to Saturday Dec 26.
 - 2026-12-25 (later): Lynold: Claude takes an active role in adjusting the models alongside Antigravity (build item A5).
