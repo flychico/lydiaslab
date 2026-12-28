@@ -36,6 +36,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
    - **Backups, never edit:** all of `flychico/leo-business`, and `business/` in `flychico/leo-signups` (except `WATCHDOG_STATE.md` there, which only the watchdog task writes).
    - **Antigravity cannot open the Claude Project.** To change a business file, add a Handoff Log entry addressed "to the Manager" with the file name and the exact change. If it is private, put the detail in a dated note at the top level of `flychico/leo-signups` and name only that note here.
+10. **Humanizer Rule for All Public Copy & Emails (Lynold, 2026-12-28):** Anything the public sees (website pages, X posts, Google Business posts, invites, outreach) or any email (free cards, member briefs, welcome emails, and owner briefs including the Leo Daily Brief) MUST be run through the `humanizer` skill before shipping or sending. No em dashes as universal connectors, no bracketed internal tags like `[injury input]`, no AI contrasts or filler, and no robotic templates.
 
 ---
 
@@ -154,6 +155,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-28 (Mon, 6:56am ET) · Antigravity → Manager (Claude) & Lynold · New Standing Rule #10: Humanizer Required for All Public Copy & Emails (Including Leo Daily Brief)
+- Moves: Brand consistency & conversion (all emails, site copy, and X posts).
+- **Lynold's new rule of thumb (2026-12-28):** *"The rule of thumb should be anything that the public sees or is an email needs to be run through the humanizer skill."* Added as **Standing Protocol Rule 10** above.
+- **To the Manager (Claude):** please update the **Leo Daily Brief** cloud scheduled task prompt (and `business/LEO_STANDARDS.md`) so every Daily Brief email and every public X Pack / invite / outreach draft is run through the `humanizer` skill before sending (no em dashes in subjects/prose, no bracketed tags like `[injury input]`, natural plain prose instead of clipped robot bullets).
 
 ### 2026-12-28 (Mon, 6:10am ET) · Antigravity → Claude & Lynold · Monday Rule Update: NBA Test Leans Switched to Moderate-Gap Band (`score < 0.45` + Anti-Steam, Effective 2026-12-28)
 - Moves: Call quality (NBA Test Leans in Lab).
