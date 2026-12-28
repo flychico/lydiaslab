@@ -384,7 +384,8 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     const oppAbbr = propEntry.opp || "";
     const oppName = teamNames[oppAbbr] || URLS.nick(oppAbbr) || oppAbbr;
     const oppNick = URLS.nick(oppAbbr) || oppAbbr;
-    const locWord = propEntry.home ? "vs" : "@";
+    const teamNick = URLS.nick(player.team) || fullTeam;
+    const locWord = propEntry.home ? "vs" : "at";
     const locTitle = propEntry.home ? "vs" : "at";
     const matchupHref = todayGame && todayGame.url && fs.existsSync(path.join(ROOT, todayGame.url.replace(/^\/|\/$/g, ""), "index.html"))
       ? todayGame.url : "/nba/previews/";
@@ -463,25 +464,25 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
     desc = hideProps
       ? `${statusTonight.line} No active player prop projections are posted while ${player.name} ${statusActionPhrase}.`
       : `${statusTonight ? statusTonight.line + " " : ""}Leo projects ${player.name} for ${ptsP} PTS, ${rebP} REB, and ${astP} AST ${locTitle} ${oppName} on ${longDate(todayDate)}.${lineComparisons.length ? ` ${lineComparisons[0]}.` : ""}`;
-    heroEyebrow = `${fullTeam} ${locWord} ${oppAbbr} &middot; ${longDate(todayDate)} &middot; ${hideProps ? "Injury Status Update" : "Live Prop Projections"}`;
+    heroEyebrow = `${fullTeam} ${locWord} ${oppName} &middot; ${longDate(todayDate)} &middot; ${hideProps ? "Injury Status Update" : "Live Prop Projections"}`;
     heroH1 = hideProps
       ? `${player.name} Injury Status ${locTitle} ${esc(oppNick)}`
       : `${player.name} Props Tonight ${locTitle} ${esc(oppNick)}`;
 
     todayFaqAnswer = hideProps
-      ? `${statusTonight.line} Because ${player.name} ${statusActionPhrase} for ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo does not post player prop projections for him tonight.`
-      : `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${player.team} ${locWord} ${oppAbbr}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo builds every projection without using sportsbook lines.`;
+      ? `${statusTonight.line} Because ${player.name} ${statusActionPhrase} for ${longDate(todayDate)} (${teamNick} ${locWord} ${oppNick}), Leo does not post player prop projections for him tonight.`
+      : `${statusTonight ? statusTonight.line + " " : ""}For ${longDate(todayDate)} (${teamNick} ${locWord} ${oppNick}), Leo projects ${player.name} for ${ptsP} points, ${rebP} rebounds, and ${astP} assists in ${minP} projected minutes.${lineSentence}${callSentence} Leo builds every projection without using sportsbook lines.`;
 
     quickAnswerHtml = hideProps
       ? `
       <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status">
-        <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(player.team)} ${locWord} ${esc(oppAbbr)})</div>
+        <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(teamNick)} ${locWord} ${esc(oppNick)})</div>
         <p class="qa-p" id="status-tonight" style="margin:0 0 6px"><strong>${esc(statusTonight.line)}</strong></p>
-        <p class="qa-p">No player prop projections are posted for <strong>${esc(player.name)}</strong> while he ${statusActionPhrase}. See the <a href="${esc(matchupHref)}">${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page</a> for teammate usage and updated win probabilities.</p>
+        <p class="qa-p">No player prop projections are posted for <strong>${esc(player.name)}</strong> while he ${statusActionPhrase}. See the <a href="${esc(matchupHref)}">${esc(teamNick)} ${locWord} ${esc(oppNick)} matchup page</a> for teammate usage and updated win probabilities.</p>
       </section>`
       : `
       <section class="qa-box" id="quick-answer" aria-label="Quick answer for tonight's status and props">
-        <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(player.team)} ${locWord} ${esc(oppAbbr)})</div>
+        <div class="qa-k">Quick Answer &middot; ${esc(longDate(todayDate))} (${esc(teamNick)} ${locWord} ${esc(oppNick)})</div>
         ${statusTonight ? `<p class="qa-p" id="status-tonight" style="margin:0 0 6px"><strong>${esc(statusTonight.line)}</strong></p>` : ""}
         <p class="qa-p">Leo projects <strong>${esc(player.name)}</strong> for <strong>${esc(ptsP)} points, ${esc(rebP)} rebounds, and ${esc(astP)} assists</strong> in ${esc(minP)} projected minutes ${locTitle} the ${esc(oppName)}.${esc(lineSentence)}${esc(callSentence)}</p>
       </section>`;
@@ -498,7 +499,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
         </div>
         <p style="margin:0 0 12px">${esc(statusTonight.line)} Prop projections are hidden while ${esc(player.name)} ${statusActionPhrase}.</p>
         <div class="btn-row">
-          <a class="btn" href="${esc(matchupHref)}">View ${esc(player.team)} ${locWord} ${esc(oppAbbr)} Matchup &rarr;</a>
+          <a class="btn" href="${esc(matchupHref)}">View ${esc(teamNick)} ${locWord} ${esc(oppNick)} Matchup &rarr;</a>
           <a class="btn secondary" href="/nba/tools/player-props/">All Active NBA Player Props &rarr;</a>
         </div>
       </section>`
@@ -515,7 +516,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
             ${statusTag}
           </div>
         </div>
-        <p class="small dim" style="margin:0 0 12px">Leo projects points, rebounds, assists, and PRA from player game logs, opponent pace, rest/travel workload, and teammate injury minutes before comparing against posted market lines. <a href="${esc(matchupHref)}">View ${esc(player.team)} ${locWord} ${esc(oppAbbr)} matchup page &rarr;</a></p>
+        <p class="small dim" style="margin:0 0 12px">Leo projects points, rebounds, assists, and PRA from player game logs, opponent pace, rest/travel workload, and teammate injury minutes before comparing against posted market lines. <a href="${esc(matchupHref)}">View ${esc(teamNick)} ${locWord} ${esc(oppNick)} matchup page &rarr;</a></p>
         <div class="table-wrap">
           <table class="p-table">
             <thead>
@@ -655,8 +656,8 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
   };
 
   const peerLinksHtml = [
-    ...teammates.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(t.team)} &middot; ${t.ppg} PPG</span></a>`),
-    ...topPeers.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(t.team)} &middot; ${t.ppg} PPG</span></a>`)
+    ...teammates.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(URLS.nick(t.team) || t.team)} &middot; ${t.ppg} PPG</span></a>`),
+    ...topPeers.map(t => `<a class="peer-chip" href="/nba/players/${esc(t.slug)}/"><strong>${esc(t.name)}</strong><span>${esc(URLS.nick(t.team) || t.team)} &middot; ${t.ppg} PPG</span></a>`)
   ].join("");
 
   return `<!DOCTYPE html>
@@ -763,7 +764,7 @@ table.p-table .num{text-align:right;font-variant-numeric:tabular-nums}
     </div>
     <div class="btn-row">
       <a class="btn" href="/nba/tools/player-props/">All NBA Props &rarr;</a>
-      <a class="btn secondary" href="${esc(tUrl)}">${esc(player.team)} Team Page</a>
+      <a class="btn secondary" href="${esc(tUrl)}">${esc(fullTeam)} Team Page</a>
     </div>
   </section>
 
