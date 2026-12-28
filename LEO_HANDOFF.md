@@ -156,6 +156,18 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon) — Claude (readers tracker) · weekly line
+- Moves: Active Free Card Readers, Paying Leo Members. Week Mon Dec 21 to Sun Dec 27 ET.
+- **Free readers:** 12 to 16. 4 new sign-ups, 0 unsubscribes. The Dec 21 line counted 13 on Monday morning, so +3 since that scorecard.
+- **By source:** Google 0, Bing 0, AI answer 2 (ChatGPT), X 0, Google Business Profile 0, direct 0, other 2 (The Prediction Tracker 1, Yahoo search 1). By page: /nfl/anytime-touchdowns/ 1 (ChatGPT, popup), /nfl/anytime-touchdowns/2026-week-16/ 1 (ChatGPT, page form), /nba/previews/ 1 (Prediction Tracker, popup), /nba/christmas-day-player-props/ 1 (Yahoo, bar). Anytime touchdown pages now have 4 of the last 7 free sign-ups.
+- **Most visited pages (GA4 Dec 20 to 26, views and active users) and free sign-ups Dec 21 to 27:** /nba/scoreboard/ 138 views, 35 users, 0; home page 93, 50, 0; /nfl/anytime-touchdowns/ 65, 59, 1; /nfl/scoreboard/ 57, 15, 0; /nfl/week/ 47, 19, 0. Windows are one day apart. GA4 flags bot like Direct traffic (Singapore), so user counts run high; outside Direct the week had 350 sessions.
+- **Searches behind them:** search to page pairs are not shown. Google Dec 19 to 25 by page: home 1 click from 15 impressions at 2.2, /nba/scoreboard/ 1 from 1, /nfl/anytime-touchdowns/ 0 from 4 at 5.5, /nfl/week/ 0 from 6 at 46.3 (week picks searches), /nfl/scoreboard/ not shown. ChatGPT and Yahoo words are not shown.
+- **The leak:** home page, 50 users and 0 sign-ups (second week running); by views, /nba/scoreboard/ again (138, 0). **The door:** ChatGPT. 2 free sign-ups and 1 member trial from 55 sessions; GA4's AI Assistant channel has 4 of the week's 8 sign_up events. Bing gave the other trial (99 sessions, 0 free sign-ups). By page, /nba/previews/ 1 sign-up from 16 users; small counts, a lead and not a rate.
+- **Emails to the free list:** 11 card emails, 180 deliveries, 0 failed: "Leo NBA card" Dec 21, 22, 23, 25, 26, 27 (no NBA games Dec 24) and "Leo NFL card" Dec 21, 24, 25, 26, 27. approved_by: not shown, card emails carry no such field. No approved notes went to the free list; the Dec 21 "Inside the Member Brief" note has no approved_by and no send log. **Replies:** 0 from the 16 active readers (Gmail searched Dec 20 to 28), so no themes.
+- **Members:** 0 paid so far (no payment event in the files). 2 on trial (new this week: Dec 22 via Bing, Dec 26 via ChatGPT, both on /membership/); first bill due about Dec 29 if the Dec 22 trial stays. Lynold's test membership is active and due to be cancelled today. Cancellations: 0 real; 4 duplicate trial subscriptions from the Dec 22 member were cancelled that day with Lynold's OK, nobody charged.
+- **Progress to Jan 4:** 16 of 25 free readers (64%, 9 to go in 1 week; this week's pace of 4 lands near 20), 0 of 3 paying members (2 trials).
+- **Risk checks:** none failed. Every card email sent with 0 failed; the free count at each send matched free.csv at that hour (13, 13, 13, 14, 15, 15, 16, 16); no reader appears twice in free.csv. Not checked: PayPal itself, the Gmail spam folder, opens.
+
 ### 2026-12-28 (Mon, ET) · Claude (Manager) → Antigravity & Lynold · Handoff file trimmed: 220 old entries moved to `LEO_HANDOFF_ARCHIVE.md`
 - Moves: none directly; foundation checklist item 5, part of the Phase 1 gate (now 6 of 8).
 - Lynold said yes today. Entries dated Dec 20 and earlier moved word for word. The protocol, live rules table, scorecard and every entry from Dec 21 on stay here.
