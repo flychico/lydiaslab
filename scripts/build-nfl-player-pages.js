@@ -450,6 +450,9 @@ function main() {
     for (const td of tdList) {
       if (!td || typeof td !== "object") continue;
       const sl = slugify(td.player || td.name);
+      // A player with a touchdown chance but no yardage projection (e.g. TE Isaiah Likely, Dec 28)
+      // still gets a page, so "<player> props" searches never 404.
+      if (sl && !pMap.has(sl) && (td.player || td.name)) upsert(td.player || td.name, td.team || "", td.depth || td.position || "");
       if (sl && pMap.has(sl)) {
         const obj = pMap.get(sl);
         if (td.prob != null || td.chance != null) obj.tdProb = td.prob ?? td.chance;

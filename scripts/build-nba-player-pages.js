@@ -539,12 +539,21 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       </section>`;
   } else {
     const ng = nextGame[player.team];
+    const playsToday = !!(ng && ng.date === todayDate);
+    const ngOppNick = ng ? (URLS.nick(ng.opp) || teamNames[ng.opp] || ng.opp) : "";
+    const ngLoc = ng ? (ng.home ? "vs" : "at") : "";
     const nextLine = ng
-      ? `Next scheduled game: <strong>${esc(player.team)} ${ng.home ? "vs" : "@"} ${esc(teamNames[ng.opp] || ng.opp)}</strong> on <strong>${esc(longDate(ng.date))}</strong>. Live prop projections publish automatically each morning on game day.`
+      ? (playsToday
+        ? `Tonight: <strong>${esc(fullTeam)} ${ngLoc} ${esc(teamNames[ng.opp] || ng.opp)}</strong> on <strong>${esc(longDate(ng.date))}</strong>. Leo posts no prop projection for ${esc(player.name)} tonight.`
+        : `Next scheduled game: <strong>${esc(fullTeam)} ${ngLoc} ${esc(teamNames[ng.opp] || ng.opp)}</strong> on <strong>${esc(longDate(ng.date))}</strong>. Live prop projections publish automatically each morning on game day.`)
       : `Live prop projections publish automatically each morning when the ${esc(fullTeam)} are on the NBA slate.`;
-    title = `Is ${player.name} Playing Tonight? Injury Status & NBA Props (${player.team}) | Leo`;
+    const stCode = statusTonight && statusTonight.code;
+    const stWord = stCode === "out" ? "OUT" : stCode === "doubtful" ? "Doubtful" : stCode === "questionable" ? "Questionable" : "";
+    title = playsToday
+      ? `Is ${player.name} Playing Tonight ${ngLoc} ${ngOppNick} (${niceDate(todayDate)})? ${stWord ? stWord + " Injury Update" : "Injury Status & NBA Props"} | Leo`
+      : `Is ${player.name} Playing Tonight? Injury Status & NBA Props (${fullTeam}) | Leo`;
     desc = `${statusTonight ? statusTonight.line + " " : ""}${player.name} (${fullTeam}) averages ${player.ppg} PPG, ${player.rpg} RPG, and ${player.apg} APG with 10-game logs and hit rates on Leo.`;
-    todayFaqAnswer = `${statusTonight ? statusTonight.line + " " : ""}When the ${fullTeam} are on the slate, Leo publishes pre-tip projections for ${player.name} across points, rebounds, assists, and PRA. Season baseline: ${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG (${player.pra} PRA) in ${player.mpg} MPG.${ng ? ` Next scheduled game is ${longDate(ng.date)} ${ng.home ? "vs" : "@"} ${teamNames[ng.opp] || ng.opp}.` : ""}`;
+    todayFaqAnswer = `${statusTonight ? statusTonight.line + " " : ""}When the ${fullTeam} are on the slate, Leo publishes pre-tip projections for ${player.name} across points, rebounds, assists, and PRA. Season baseline: ${player.ppg} PPG, ${player.rpg} RPG, ${player.apg} APG (${player.pra} PRA) in ${player.mpg} MPG.${ng ? ` ${playsToday ? "Tonight's game is" : "Next scheduled game is"} ${longDate(ng.date)} ${ngLoc} ${teamNames[ng.opp] || ng.opp}.` : ""}`;
     quickAnswerHtml = `
       <section class="qa-box" id="quick-answer" aria-label="Status tonight and season prop baseline">
         <div class="qa-k">Quick Answer &middot; Status Tonight &amp; 2026-27 Baseline</div>
@@ -553,7 +562,7 @@ function renderPlayerPage({ player, propEntry, todayDate, todayGame, officialCal
       </section>`;
     todayHtml = `
       <section class="panel" aria-label="Next Game and Season Baseline">
-        <p class="eyebrow" style="margin:0 0 3px">Off-Day Baseline &middot; Auto-Updates Daily</p>
+        <p class="eyebrow" style="margin:0 0 3px">${playsToday ? "Tonight &middot; Injury Status" : "Off-Day Baseline &middot; Auto-Updates Daily"}</p>
         <h2 style="margin:0 0 8px">Next Matchup &amp; Prop Baseline</h2>
         <p style="margin:0 0 12px">${nextLine}</p>
         <div class="btn-row">
@@ -954,7 +963,11 @@ function main() {
   for (let i = 0; i < stars.length; i++) {
     const player = stars[i];
     const propEntry = propsById.get(String(player.id)) || null;
-    const todayGame = propEntry ? (gamesById.get(String(propEntry.game_id)) || null) : null;
+    // A player with no projection row (long injury, e.g. Anthony Edwards) still gets tonight's game
+    // for his share card and title when his team plays today.
+    const todayGame = propEntry
+      ? (gamesById.get(String(propEntry.game_id)) || null)
+      : ([...gamesById.values()].find(g => g.home === player.team || g.away === player.team) || null);
     const officialCalls = callsByPlayerId.get(String(player.id)) || [];
     const pKey = normPlayerKey(player.name);
     const rawInjRow = injByName.get(pKey) || null;
