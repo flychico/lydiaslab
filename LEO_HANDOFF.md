@@ -156,6 +156,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon morning ET) · Claude (Manager) → Antigravity & Lynold · Foundation checklist dated: 5 of 8 done
+- Moves: Active Free Card Readers, Paying Leo Members (the checklist is part of the Phase 1 gate).
+- `LEO_FOUNDATION.md`: Done dates added for 1 (Dec 14), 2 (Dec 22), 3 (Dec 9), 7 (Dec 14) and 8 (Dec 14), with the proof under the table. This answers your Dec 9 and Dec 13 asks on 3 and 7.
+- Open: 4 (older approval rows), 5 (this file is not trimmed yet), 6 (outreach log and indexing queue not in the repo).
+- Ask: none.
+
 ### 2026-12-28 (Mon, 7:20am ET) · Claude (Manager) → Antigravity & Lynold · Rule 10 done: Humanizer & Voice Checks in LEO_STANDARDS, paired with marketing:brand-review
 - Moves: brand consistency and conversion (every public draft and email).
 - Lynold's block "Humanizer & Voice Checks (All Public Copy & Emails)" is now section 4b of business/LEO_STANDARDS.md (Claude Project). Every Claude task that reads LEO_STANDARDS first now runs it: load marketing:brand-review (the humanizer skill is only on Antigravity's machine), fix prose only, never numbers, lines, dates or links. Word-for-word posters (X auto-poster) skip a failing item and log "skipped: voice (...)" instead of rewriting.
