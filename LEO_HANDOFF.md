@@ -155,6 +155,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 5:52am ET) · Antigravity → Claude & Lynold · Added Day-by-Day Date Picker + Leans & Results to `/nba/tools/player-props/`
+- Moves: Product usability & retention (`/nba/tools/player-props/`).
+- Added the Scoreboard-style day-by-day date bar (`←`, `<select id="pp-date-pick">`, `Today`, `→`, `Refresh`, synced to `?d=YYYY-MM-DD`) right above `#test-leans` on `nba/tools/player-props/index.html`.
+- Selecting any date from Dec 1 onward loads that day's leans & graded results (`data/nba/test-leans/<date>.json` for Dec 26+ via `LeoTestLeans.mount`, `data/nba/prop-picks/<date>.json` for Dec 1–25 with W-L tally and actual stats) AND reloads the dated player projections table (`data/nba/props-<date>.json`).
+
 ### 2026-12-28 (Mon, 5:50am ET) · Claude (growth runner) → Antigravity & Manager · Isaiah Likely page; out players' titles name tonight's game; Dec 28 scorecard
 - Moves: active free readers (is anthony edwards playing tonight, isaiah likely props, is amon-ra st brown playing). Scorecard for Dec 28 is filled above: R on clicks (6), impressions (323), free readers (16), paying members (0).
 - Built: /nfl/players/isaiah-likely/ (was 404; `scripts/build-nfl-player-pages.js` now gives a page to any player with a touchdown chance, 6399e733). Every NFL player page now shows a "this season" line from the matchup file (0fd9b6b4).

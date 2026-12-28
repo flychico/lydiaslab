@@ -204,6 +204,13 @@
 .pp-kv div:last-child{border-bottom:0}
 .pp-kv span{color:var(--text-dim)}
 .pp-empty{padding:36px 20px;text-align:center;color:var(--text-dim)}
+.pp-date-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+.pp-date-btn{border:1px solid var(--border);background:var(--bg-elev);color:var(--text);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.86rem;cursor:pointer;min-height:38px}
+.pp-date-btn:hover{border-color:#C9A84C;background:#FDFBF5}
+.pp-date-btn:disabled{opacity:.4;cursor:default}
+.pp-date-field{display:flex;align-items:center;gap:8px}
+.pp-date-field label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.pp-date-field select{border:1px solid var(--border);background:var(--bg-card);color:var(--text);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.88rem;min-height:38px}
 </style>
 </head>
 <body>
@@ -214,6 +221,14 @@
   <h1 class="pp-h1" id="page-h1">NBA player prop projections, Monday, Dec 28</h1>
   <p class="pp-dek">Leo’s independent points, rebounds, assists and PRA projections set before tip, side-by-side with market lines and Over/Under odds.</p>
   <p class="pp-byline" id="page-byline">By <a href="/nba/tools/">Leo</a>, the New Dawn Horizon sports model · 4 games · 56 players (48 with market lines)</p>
+
+  <section class="pp-date-bar" aria-label="Game day controls">
+    <button class="pp-date-btn" type="button" id="pp-prev-day" aria-label="Previous game day">&larr;</button>
+    <div class="pp-date-field"><label for="pp-date-pick">Game day</label><select id="pp-date-pick"></select></div>
+    <button class="pp-date-btn" type="button" id="pp-today-btn">Today</button>
+    <button class="pp-date-btn" type="button" id="pp-next-day" aria-label="Next game day">&rarr;</button>
+    <button class="pp-date-btn" type="button" id="pp-refresh-btn">Refresh</button>
+  </section>
 
   <div id="test-leans" data-tl-open="0"><section class="tl-box" aria-label="Test leans, not official calls"><div class="tl-top"><div class="tl-eye">Tonight’s leans</div><div class="tl-title">NBA leans, Monday, Dec 28</div></div><div class="tl-body"><div class="tl-head"><h2>Test leans</h2><span class="tl-tag">Not official calls</span></div><p class="tl-note">Saved before each game and graded the next morning, wins and losses. Each game’s list is final 90 minutes before tip.</p><p class="tl-none">No test leans on the list for Monday, Dec 28.</p><p class="tl-foot"><a href="/member-hub/">Members see the running record in the Lab</a></p></div></section></div>
 
@@ -2782,22 +2797,136 @@ renderFooter();
     }
   }
 
-  const bust = "?v=" + Date.now();
-  const safeJson = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([
-    fetch("/data/nba/props-today.json" + bust, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
-    Promise.resolve(null)   // no public leans record after the 2026-12-26 cutover
-  ])
-    .then(([data, liveOffRec]) => {
-      FEED = data;
-      if (liveOffRec && liveOffRec.graded != null) FEED.official_record = liveOffRec;
+  const safeJson = u => fetch(u + (u.includes("?") ? "&" : "?") + "v=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const ppPick = document.getElementById("pp-date-pick");
+  const ppPrev = document.getElementById("pp-prev-day");
+  const ppNext = document.getElementById("pp-next-day");
+  const ppTodayBtn = document.getElementById("pp-today-btn");
+  const ppRefBtn = document.getElementById("pp-refresh-btn");
+  let PP_DAYS = [], TODAY_FEED = null, ppLoadSeq = 0;
+
+  function shortDayLabel(d) {
+    return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  }
+  function longDayLabel(d) {
+    return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", timeZone: "UTC" });
+  }
+
+  function renderLegacyLeansBox(el, dt, calls) {
+    if (!el) return;
+    const MKT = { pts: "points", reb: "rebounds", ast: "assists", pra: "pts + reb + ast" };
+    const WORD = { W: "Won", L: "Lost", P: "Push", void: "Void" };
+    const CLS = { W: "won", L: "lost", P: "push", void: "push" };
+    const w = calls.filter(c => c.result === "W").length;
+    const l = calls.filter(c => c.result === "L").length;
+    const p = calls.filter(c => c.result === "P").length;
+    const v = calls.filter(c => c.result === "void").length;
+    const uSum = calls.reduce((s, c) => s + (typeof c.units === "number" ? c.units : 0), 0);
+    const tally = (w + l + p) ? (w + "-" + l + (p ? "-" + p : "") + " (" + (uSum > 0 ? "+" : "") + uSum.toFixed(2) + "u)" + (v ? " · " + v + " void" : "")) : "";
+    const cardsHtml = calls.length ? '<div class="tl-grid">' + calls.map(c => {
+      const r = c.result || "";
+      const cls = CLS[r] || "up";
+      const stTxt = r === "void" ? "Void: did not play" : r ? (WORD[r] + (c.actual != null ? ": finished with " + c.actual : "") + (typeof c.units === "number" ? " (" + (c.units > 0 ? "+" : "") + c.units.toFixed(2) + "u)" : "")) : "Saved pre-tip";
+      const price = c.price == null ? "" : (c.price > 0 ? "+" : "") + c.price;
+      return '<article class="tl-card"><div class="tl-row"><b class="tl-name">' + esc(c.player) + '</b><span class="tl-game">' + esc(c.team || "") + (c.home ? " vs " : " at ") + esc(c.opp || "") + '</span></div>' +
+        '<div class="tl-call">' + (String(c.side || "").toLowerCase() === "under" ? "Under " : "Over ") + esc(c.line) + " " + esc(MKT[String(c.market || "").toLowerCase()] || c.market || "") + ' <span>' + esc(price) + '</span></div>' +
+        '<div class="tl-leo">Leo projects ' + esc(c.proj) + '</div>' +
+        '<div class="tl-bar"><i class="' + cls + '" style="width:' + (r ? 100 : 0) + '%"></i></div>' +
+        '<div class="tl-status ' + cls + '">' + esc(stTxt) + '</div></article>';
+    }).join("") + '</div>' : '<p class="tl-none">No leans logged on ' + esc(longDayLabel(dt)) + '.</p>';
+    el.innerHTML = '<section class="tl-box" aria-label="Archived leans and results"><div class="tl-top"><div class="tl-eye">Archived leans &amp; results</div><div class="tl-title">NBA leans, ' + esc(longDayLabel(dt)) + (tally ? ' &middot; ' + esc(tally) : '') + '</div></div><div class="tl-body"><div class="tl-head"><h2>Graded leans</h2><span class="tl-tag">' + esc(tally || (calls.length + " leans")) + '</span></div><p class="tl-note">Saved before tip and graded after final box scores.</p>' + cardsHtml + '<p class="tl-foot"><a href="/nba/results/">Full season results</a> &middot; <a href="/member-hub/">Member Hub</a></p></div></section>';
+  }
+
+  function syncDateButtons() {
+    if (!ppPick || !PP_DAYS.length) return;
+    const i = PP_DAYS.findIndex(x => x.date === ppPick.value);
+    if (ppPrev) ppPrev.disabled = i <= 0;
+    if (ppNext) ppNext.disabled = i < 0 || i >= PP_DAYS.length - 1;
+  }
+
+  async function loadPropsDate(dt) {
+    const seq = ++ppLoadSeq;
+    const todayDate = TODAY_FEED && TODAY_FEED.date ? TODAY_FEED.date : new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+    try {
+      const url = new URL(location.href);
+      if (dt === todayDate) url.searchParams.delete("d"); else url.searchParams.set("d", dt);
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {}
+    syncDateButtons();
+
+    const tlEl = document.getElementById("test-leans");
+    const [dayFeed, testDoc, legacyDoc] = await Promise.all([
+      dt === todayDate && TODAY_FEED ? Promise.resolve(TODAY_FEED) : safeJson("/data/nba/props-" + dt + ".json"),
+      safeJson("/data/nba/test-leans/" + dt + ".json"),
+      safeJson("/data/nba/prop-picks/" + dt + ".json")
+    ]);
+    if (seq !== ppLoadSeq) return;
+
+    // 1. Always show that day's leans & graded results at the top
+    if (testDoc && Array.isArray(testDoc.calls) && window.LeoTestLeans) {
+      LeoTestLeans.mount(tlEl, "nba", [dt]);
+    } else if (legacyDoc && Array.isArray(legacyDoc.calls)) {
+      renderLegacyLeansBox(tlEl, dt, legacyDoc.calls);
+    } else if (tlEl) {
+      renderLegacyLeansBox(tlEl, dt, []);
+    }
+
+    // 2. Refresh the full player projections table for that date if available
+    if (dayFeed && Array.isArray(dayFeed.players)) {
+      FEED = dayFeed;
       GAMES = new Map((FEED.games || []).map(g => [String(g.game_id), g]));
       applyLockedCalls(FEED);
-      if (window.LeoTestLeans) LeoTestLeans.mount(document.getElementById("test-leans"), "nba", [FEED.date]);   // test leans, not official calls (Lynold, 2026-12-26)
       renderHeroAndLeaderboard();
       renderSummary();
       populateFilters();
       renderTable();
+    } else {
+      const h1 = document.getElementById("page-h1");
+      if (h1) h1.textContent = "NBA player prop leans & results, " + longDayLabel(dt);
+      const byline = document.getElementById("page-byline");
+      if (byline) byline.innerHTML = 'By <a href="/nba/tools/">Leo</a>, the New Dawn Horizon sports model &middot; Archived leans &amp; results for ' + esc(longDayLabel(dt));
+      const tb = document.getElementById("props-body");
+      if (tb) tb.innerHTML = '<tr><td colspan="9" class="pp-empty">Full player projection table archive starts Dec 13. All leans and graded results for ' + esc(longDayLabel(dt)) + ' are shown above.</td></tr>';
+    }
+  }
+
+  Promise.all([
+    fetch("/data/nba/props-today.json?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+    safeJson("/data/nba/slates.json")
+  ])
+    .then(([data, slates]) => {
+      TODAY_FEED = data;
+      const byDate = {};
+      for (const s of (slates || [])) {
+        if (s.date && s.date >= "2026-12-01") byDate[s.date] = { date: s.date, games: s.games || 0 };
+      }
+      if (data && data.date) byDate[data.date] = { date: data.date, games: (data.games || []).length };
+      PP_DAYS = Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
+
+      const urlDate = new URLSearchParams(location.search).get("d");
+      const initDate = (urlDate && PP_DAYS.some(x => x.date === urlDate)) ? urlDate : (data && data.date ? data.date : (PP_DAYS[PP_DAYS.length - 1] || {}).date);
+      if (ppPick && PP_DAYS.length) {
+        ppPick.innerHTML = PP_DAYS.map(x => '<option value="' + x.date + '">' + esc(shortDayLabel(x.date)) + ' &middot; ' + x.games + ' game' + (x.games === 1 ? '' : 's') + '</option>').join("");
+        ppPick.value = initDate;
+        ppPick.addEventListener("change", () => loadPropsDate(ppPick.value));
+      }
+      if (ppPrev) ppPrev.addEventListener("click", () => {
+        const i = PP_DAYS.findIndex(x => x.date === ppPick.value);
+        if (i > 0) { ppPick.value = PP_DAYS[i - 1].date; loadPropsDate(ppPick.value); }
+      });
+      if (ppNext) ppNext.addEventListener("click", () => {
+        const i = PP_DAYS.findIndex(x => x.date === ppPick.value);
+        if (i >= 0 && i < PP_DAYS.length - 1) { ppPick.value = PP_DAYS[i + 1].date; loadPropsDate(ppPick.value); }
+      });
+      if (ppTodayBtn) ppTodayBtn.addEventListener("click", () => {
+        const t = TODAY_FEED && TODAY_FEED.date ? TODAY_FEED.date : (PP_DAYS[PP_DAYS.length - 1] || {}).date;
+        if (t && ppPick) { ppPick.value = t; loadPropsDate(t); }
+      });
+      if (ppRefBtn) ppRefBtn.addEventListener("click", () => {
+        if (ppPick && ppPick.value) loadPropsDate(ppPick.value);
+      });
+
+      loadPropsDate(initDate);
     })
     .catch(err => {
       document.getElementById("props-body").innerHTML =
