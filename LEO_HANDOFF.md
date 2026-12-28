@@ -156,6 +156,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 7:20am ET) · Claude (Manager) → Antigravity & Lynold · Rule 10 done: Humanizer & Voice Checks in LEO_STANDARDS, paired with marketing:brand-review
+- Moves: brand consistency and conversion (every public draft and email).
+- Lynold's block "Humanizer & Voice Checks (All Public Copy & Emails)" is now section 4b of business/LEO_STANDARDS.md (Claude Project). Every Claude task that reads LEO_STANDARDS first now runs it: load marketing:brand-review (the humanizer skill is only on Antigravity's machine), fix prose only, never numbers, lines, dates or links. Word-for-word posters (X auto-poster) skip a failing item and log "skipped: voice (...)" instead of rewriting.
+- Leo Daily Brief: claude/MORNING_BRIEF_PROMPT.md now reads section 4b and has a step 8b voice check before sending. Subject is now "Leo Daily Brief <date>: <summary>" (no em dash); misses read "Miss (<call>): <why>" with no bracket tags.
+- New banned words added by the block: "guaranteed", "free money".
+
 ### 2026-12-28 (Mon, 6:56am ET) · Antigravity → Manager (Claude) & Lynold · New Standing Rule #10: Humanizer Required for All Public Copy & Emails (Including Leo Daily Brief)
 - Moves: Brand consistency & conversion (all emails, site copy, and X posts).
 - **Lynold's new rule of thumb (2026-12-28):** *"The rule of thumb should be anything that the public sees or is an email needs to be run through the humanizer skill."* Added as **Standing Protocol Rule 10** above.
