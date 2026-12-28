@@ -106,7 +106,27 @@ function statusMeta(injRow) {
   };
 }
 
+// This season's numbers from the matchup file (sides.<side>.this_season), so "<player> stats this
+// season" and "passing yards per game" searches get an answer (audience brief, Dec 27).
+function seasonLineFor(p, game) {
+  const side = p.team === game.home ? "home" : p.team === game.away ? "away" : null;
+  const ts = side && game.sides && game.sides[side] && game.sides[side].this_season;
+  if (!ts) return null;
+  const key = normName(p.name);
+  const row = ["qb", "rb1", "rb2", "wr1", "wr2", "te"].map(k => ts[k]).find(r => r && normName(r.name) === key);
+  if (!row || !row.games) return null;
+  const pos = String(row.pos || "").toUpperCase();
+  const g = row.games;
+  if (pos === "QB") return `${row.pass_ypg} passing yards a game over ${g} games (${row.pass_yds} in all), ${row.pass_td} touchdown passes and ${row.ints} interceptions, ${row.comp_pct}% completions.`;
+  if (pos === "RB") return `${row.rush_ypg} rushing yards a game over ${g} games (${row.rush_yds} in all, ${row.ypc} a carry), ${row.rush_td} rushing touchdowns, plus ${row.rec} catches for ${row.rec_yds} yards.`;
+  return `${row.rec_ypg} receiving yards a game over ${g} games (${row.rec} catches for ${row.rec_yds} yards on ${row.tgt} targets), ${row.rec_td} receiving touchdowns.`;
+}
+
 function renderPlayerPage({ p, game, leans, recs, tds, teammates }) {
+  const seasonLine = seasonLineFor(p, game);
+  const seasonHtml = seasonLine
+    ? `<section class="panel" aria-label="This season"><h2 style="margin:0 0 8px;font-size:1.15rem">${esc(p.name)} this season</h2><p style="margin:0">${esc(p.name)}: ${esc(seasonLine)}</p></section>`
+    : "";
   const fullTeam = TEAMS.full(p.team);
   const nickTeam = TEAMS.nick(p.team);
   const oppCode = p.team === game.home ? game.away : game.home;
@@ -288,6 +308,8 @@ ${GA_HEAD}
   </section>
 
   ${callsHtml}
+
+  ${seasonHtml}
 
   <section class="panel" aria-label="Leo projections">
     <h2 style="margin:0 0 8px;font-size:1.15rem">Leo&rsquo;s Week ${esc(game.week || "")} Projections for ${esc(p.name)}</h2>
