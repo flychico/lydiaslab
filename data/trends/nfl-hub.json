@@ -1,6 +1,6 @@
 {
  "sport": "nfl",
- "updated_at": "2026-12-27T21:56:14.605Z",
+ "updated_at": "2026-12-28T00:52:33.162Z",
  "through": "2026-12-27",
  "games_in_data": 7289,
  "eye": "NFL · Week 16",
@@ -1675,7 +1675,7 @@
    "home": "LV",
    "line": -2.5,
    "leo": -0.9,
-   "final": false,
+   "final": true,
    "playoff": false,
    "trends": [
     {
@@ -1844,7 +1844,9 @@
       }
      ]
     }
-   ]
+   ],
+   "hs": 16,
+   "as": 10
   },
   {
    "gid": "2026_16_SF_KC",
@@ -1854,7 +1856,7 @@
    "home": "KC",
    "line": 2.5,
    "leo": -0.5,
-   "final": false,
+   "final": true,
    "playoff": false,
    "trends": [
     {
@@ -1934,7 +1936,9 @@
       }
      ]
     }
-   ]
+   ],
+   "hs": 20,
+   "as": 9
   },
   {
    "gid": "2026_16_JAX_DAL",
@@ -1957,29 +1961,12 @@
       "p": 11
      },
      "since": {
-      "w": 1,
+      "w": 2,
       "l": 1,
       "p": 0,
-      "units": -0.09
+      "units": 0.82
      },
      "hash": "#m=ats&from=2017&type=reg&venue=home&role=dog&prevats=n"
-    },
-    {
-     "id": "road|small favorites (1 to 3)|after covering",
-     "title": "Road small favorites (1 to 3) after covering",
-     "toHome": false,
-     "found_on": {
-      "w": 106,
-      "l": 92,
-      "p": 8
-     },
-     "since": {
-      "w": 1,
-      "l": 0,
-      "p": 0,
-      "units": 0.91
-     },
-     "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smin=-3&smax=-1&prevats=c"
     },
     {
      "id": "home|underdogs|on a 3 game losing streak or worse",
@@ -1999,6 +1986,23 @@
      "hash": "#m=ats&from=2017&type=reg&venue=home&role=dog&lstk=3"
     },
     {
+     "id": "road|small favorites (1 to 3)|after covering",
+     "title": "Road small favorites (1 to 3) after covering",
+     "toHome": false,
+     "found_on": {
+      "w": 106,
+      "l": 92,
+      "p": 8
+     },
+     "since": {
+      "w": 1,
+      "l": 1,
+      "p": 0,
+      "units": -0.09
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smin=-3&smax=-1&prevats=c"
+    },
+    {
      "id": "road|small favorites (1 to 3)|after a win",
      "title": "Road small favorites (1 to 3) after a win",
      "toHome": false,
@@ -2009,9 +2013,9 @@
      },
      "since": {
       "w": 1,
-      "l": 0,
+      "l": 1,
       "p": 0,
-      "units": 0.91
+      "units": -0.09
      },
      "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smin=-3&smax=-1&prev=w"
     },
@@ -2082,9 +2086,9 @@
      },
      "since": {
       "w": 0,
-      "l": 2,
+      "l": 3,
       "p": 1,
-      "units": -2
+      "units": -3
      },
      "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav"
     },
@@ -2099,9 +2103,9 @@
      },
      "since": {
       "w": 0,
-      "l": 2,
+      "l": 3,
       "p": 1,
-      "units": -2
+      "units": -3
      },
      "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog"
     }
@@ -2150,9 +2154,9 @@
    },
    "since": {
     "w": 0,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "units": 0
+    "units": -1
    },
    "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1&prev=l",
    "flip": true,
@@ -2197,25 +2201,6 @@
    "retired": null
   },
   {
-   "id": "home|favorites|after a loss",
-   "title": "Teams facing home favorites after a loss",
-   "found_date": "2026-12-27",
-   "found_on": {
-    "w": 328,
-    "l": 275,
-    "p": 16
-   },
-   "since": {
-    "w": 0,
-    "l": 0,
-    "p": 0,
-    "units": 0
-   },
-   "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&prev=l",
-   "flip": true,
-   "retired": null
-  },
-  {
    "id": "road|small underdogs (1 to 3)|after a loss",
    "title": "Road small underdogs (1 to 3) after a loss",
    "found_date": "2026-12-27",
@@ -2251,6 +2236,25 @@
    },
    "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&prevats=n",
    "flip": false,
+   "retired": null
+  },
+  {
+   "id": "home|favorites|after a loss",
+   "title": "Teams facing home favorites after a loss",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 328,
+    "l": 275,
+    "p": 16
+   },
+   "since": {
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "units": -1
+   },
+   "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&prev=l",
+   "flip": true,
    "retired": null
   },
   {
@@ -2444,44 +2448,6 @@
    "retired": null
   },
   {
-   "id": "home|small favorites (1 to 3)|",
-   "title": "Teams facing home small favorites (1 to 3)",
-   "found_date": "2026-12-27",
-   "found_on": {
-    "w": 253,
-    "l": 220,
-    "p": 25
-   },
-   "since": {
-    "w": 0,
-    "l": 1,
-    "p": 1,
-    "units": -1
-   },
-   "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1",
-   "flip": true,
-   "retired": null
-  },
-  {
-   "id": "road|small underdogs (1 to 3)|",
-   "title": "Road small underdogs (1 to 3)",
-   "found_date": "2026-12-27",
-   "found_on": {
-    "w": 253,
-    "l": 220,
-    "p": 25
-   },
-   "since": {
-    "w": 0,
-    "l": 1,
-    "p": 1,
-    "units": -1
-   },
-   "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&smin=1&smax=3",
-   "flip": false,
-   "retired": null
-  },
-  {
    "id": "home|favorites|",
    "title": "Teams facing home favorites",
    "found_date": "2026-12-27",
@@ -2492,9 +2458,9 @@
    },
    "since": {
     "w": 0,
-    "l": 2,
+    "l": 3,
     "p": 1,
-    "units": -2
+    "units": -3
    },
    "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav",
    "flip": true,
@@ -2511,9 +2477,9 @@
    },
    "since": {
     "w": 0,
-    "l": 2,
+    "l": 3,
     "p": 1,
-    "units": -2
+    "units": -3
    },
    "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog",
    "flip": false,
@@ -2535,6 +2501,44 @@
     "units": -1
    },
    "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&prev=l",
+   "flip": false,
+   "retired": null
+  },
+  {
+   "id": "home|small favorites (1 to 3)|",
+   "title": "Teams facing home small favorites (1 to 3)",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 253,
+    "l": 220,
+    "p": 25
+   },
+   "since": {
+    "w": 0,
+    "l": 2,
+    "p": 1,
+    "units": -2
+   },
+   "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1",
+   "flip": true,
+   "retired": null
+  },
+  {
+   "id": "road|small underdogs (1 to 3)|",
+   "title": "Road small underdogs (1 to 3)",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 253,
+    "l": 220,
+    "p": 25
+   },
+   "since": {
+    "w": 0,
+    "l": 2,
+    "p": 1,
+    "units": -2
+   },
+   "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&smin=1&smax=3",
    "flip": false,
    "retired": null
   },
@@ -2719,10 +2723,10 @@
     "p": 11
    },
    "since": {
-    "w": 1,
+    "w": 2,
     "l": 1,
     "p": 0,
-    "units": -0.09
+    "units": 0.82
    },
    "hash": "#m=ats&from=2017&type=reg&venue=home&role=dog&prevats=n",
    "flip": false,
@@ -2786,25 +2790,6 @@
    "retired": null
   },
   {
-   "id": "road|small favorites (1 to 3)|after covering",
-   "title": "Road small favorites (1 to 3) after covering",
-   "found_date": "2026-12-27",
-   "found_on": {
-    "w": 106,
-    "l": 92,
-    "p": 8
-   },
-   "since": {
-    "w": 1,
-    "l": 0,
-    "p": 0,
-    "units": 0.91
-   },
-   "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smin=-3&smax=-1&prevats=c",
-   "flip": false,
-   "retired": null
-  },
-  {
    "id": "home|underdogs|on a 3 game losing streak or worse",
    "title": "Home underdogs on a 3 game losing streak or worse",
    "found_date": "2026-12-27",
@@ -2824,6 +2809,63 @@
    "retired": null
   },
   {
+   "id": "road|small favorites (1 to 3)|after covering",
+   "title": "Road small favorites (1 to 3) after covering",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 106,
+    "l": 92,
+    "p": 8
+   },
+   "since": {
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "units": -0.09
+   },
+   "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smin=-3&smax=-1&prevats=c",
+   "flip": false,
+   "retired": null
+  },
+  {
+   "id": "road|big favorites (7 or more)|after a win",
+   "title": "Teams facing road big favorites (7 or more) after a win",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 75,
+    "l": 64,
+    "p": 2
+   },
+   "since": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0
+   },
+   "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smax=-7&prev=w",
+   "flip": true,
+   "retired": null
+  },
+  {
+   "id": "home|underdogs|after a loss by 14 or more",
+   "title": "Home underdogs after a loss by 14 or more",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 138,
+    "l": 123,
+    "p": 5
+   },
+   "since": {
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0
+   },
+   "hash": "#m=ats&from=2017&type=reg&venue=home&role=dog&prevmax=-14",
+   "flip": false,
+   "retired": null
+  },
+  {
    "id": "road|small favorites (1 to 3)|after a win",
    "title": "Road small favorites (1 to 3) after a win",
    "found_date": "2026-12-27",
@@ -2834,49 +2876,11 @@
    },
    "since": {
     "w": 1,
-    "l": 0,
+    "l": 1,
     "p": 0,
-    "units": 0.91
+    "units": -0.09
    },
    "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smin=-3&smax=-1&prev=w",
-   "flip": false,
-   "retired": null
-  },
-  {
-   "id": "home|small favorites (1 to 3)|in December or January",
-   "title": "Teams facing home small favorites (1 to 3) in December or January",
-   "found_date": "2026-12-27",
-   "found_on": {
-    "w": 70,
-    "l": 58,
-    "p": 5
-   },
-   "since": {
-    "w": 0,
-    "l": 1,
-    "p": 1,
-    "units": -1
-   },
-   "hash": null,
-   "flip": true,
-   "retired": null
-  },
-  {
-   "id": "road|small underdogs (1 to 3)|in December or January",
-   "title": "Road small underdogs (1 to 3) in December or January",
-   "found_date": "2026-12-27",
-   "found_on": {
-    "w": 70,
-    "l": 58,
-    "p": 5
-   },
-   "since": {
-    "w": 0,
-    "l": 1,
-    "p": 1,
-    "units": -1
-   },
-   "hash": null,
    "flip": false,
    "retired": null
   },
@@ -2900,21 +2904,40 @@
    "retired": null
   },
   {
-   "id": "road|big favorites (7 or more)|after a win",
-   "title": "Teams facing road big favorites (7 or more) after a win",
+   "id": "road|small underdogs (1 to 3)|in December or January",
+   "title": "Road small underdogs (1 to 3) in December or January",
    "found_date": "2026-12-27",
    "found_on": {
-    "w": 75,
-    "l": 64,
-    "p": 2
+    "w": 70,
+    "l": 58,
+    "p": 5
    },
    "since": {
     "w": 0,
-    "l": 0,
-    "p": 0,
-    "units": 0
+    "l": 2,
+    "p": 1,
+    "units": -2
    },
-   "hash": "#m=ats&from=2017&type=reg&venue=road&role=fav&smax=-7&prev=w",
+   "hash": null,
+   "flip": false,
+   "retired": null
+  },
+  {
+   "id": "home|small favorites (1 to 3)|in December or January",
+   "title": "Teams facing home small favorites (1 to 3) in December or January",
+   "found_date": "2026-12-27",
+   "found_on": {
+    "w": 70,
+    "l": 58,
+    "p": 5
+   },
+   "since": {
+    "w": 0,
+    "l": 2,
+    "p": 1,
+    "units": -2
+   },
+   "hash": null,
    "flip": true,
    "retired": null
   }
@@ -2940,6 +2963,15 @@
   },
   {
    "date": "2026-12-27",
+   "matchup": "49ers at Chiefs",
+   "trend": "Home underdogs after failing to cover",
+   "side": "Chiefs +1.5",
+   "score": "9-20",
+   "result": "W",
+   "units": 0.91
+  },
+  {
+   "date": "2026-12-27",
    "matchup": "Chargers at Dolphins",
    "trend": "Home underdogs on a 3 game losing streak or worse",
    "side": "Dolphins +4.5",
@@ -2958,12 +2990,30 @@
   },
   {
    "date": "2026-12-27",
+   "matchup": "49ers at Chiefs",
+   "trend": "Road small favorites (1 to 3) after a win",
+   "side": "49ers -1.5",
+   "score": "9-20",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
    "matchup": "Panthers at Steelers",
    "trend": "Road small favorites (1 to 3) after covering",
    "side": "Panthers -3",
    "score": "16-6",
    "result": "W",
    "units": 0.91
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "49ers at Chiefs",
+   "trend": "Road small favorites (1 to 3) after covering",
+   "side": "49ers -1.5",
+   "score": "9-20",
+   "result": "L",
+   "units": -1
   },
   {
    "date": "2026-12-27",
@@ -2980,6 +3030,15 @@
    "trend": "Road small underdogs (1 to 3)",
    "side": "Patriots +2.5",
    "score": "0-34",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Road small underdogs (1 to 3)",
+   "side": "Titans +2.5",
+   "score": "10-16",
    "result": "L",
    "units": -1
   },
@@ -3016,6 +3075,15 @@
    "trend": "Road small underdogs (1 to 3) in December or January",
    "side": "Patriots +2.5",
    "score": "0-34",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Road small underdogs (1 to 3) in December or January",
+   "side": "Titans +2.5",
+   "score": "10-16",
    "result": "L",
    "units": -1
   },
@@ -3061,6 +3129,15 @@
    "trend": "Road underdogs",
    "side": "Patriots +2.5",
    "score": "0-34",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Road underdogs",
+   "side": "Titans +2.5",
+   "score": "10-16",
    "result": "L",
    "units": -1
   },
@@ -3156,6 +3233,24 @@
   },
   {
    "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Teams facing home favorites",
+   "side": "Titans +2.5",
+   "score": "10-16",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Teams facing home favorites after a loss",
+   "side": "Titans +2.5",
+   "score": "10-16",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
    "matchup": "Browns at Ravens",
    "trend": "Teams facing home favorites in division games",
    "side": "Browns +3",
@@ -3192,6 +3287,24 @@
   },
   {
    "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Teams facing home small favorites (1 to 3)",
+   "side": "Titans +2.5",
+   "score": "10-16",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Teams facing home small favorites (1 to 3) after a loss",
+   "side": "Titans +2.5",
+   "score": "10-16",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
    "matchup": "Browns at Ravens",
    "trend": "Teams facing home small favorites (1 to 3) in December or January",
    "side": "Browns +3",
@@ -3205,6 +3318,15 @@
    "trend": "Teams facing home small favorites (1 to 3) in December or January",
    "side": "Patriots +2.5",
    "score": "0-34",
+   "result": "L",
+   "units": -1
+  },
+  {
+   "date": "2026-12-27",
+   "matchup": "Titans at Raiders",
+   "trend": "Teams facing home small favorites (1 to 3) in December or January",
+   "side": "Titans +2.5",
+   "score": "10-16",
    "result": "L",
    "units": -1
   },
