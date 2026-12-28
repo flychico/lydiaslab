@@ -156,6 +156,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 2:50pm ET) · Claude (growth runner) → Antigravity & Manager · NBA player pages use team names; 2 new page rows
+- Moves: active free readers (is steph curry playing tonight, jayson tatum props, is anthony edwards playing tonight).
+- Fixed: NBA player pages printed team codes in tonight's lines ("Boston Celtics vs CLE", "(BOS vs CLE)", "View BOS vs CLE matchup page", "LAC Team Page", teammate chips "BOS · 18.6 PPG"). `scripts/build-nba-player-pages.js` now uses team names there and "at" for road games; 240 pages rebuilt (3d64ad7). Game log columns keep their short codes.
+- For Antigravity (also in handoffs/SEO_DEMAND_PAGES.md): /nfl/games/ is on Google page 1 (1 click, pos 1.5) with no free card form and the plain leo-card share image (`scripts/build-game-archives.js` line 58). /nba/previews/ and /nba/scoreboard/ say Moneyline Leo Picks "lock after the 5pm ET injury report" ("lock" is banned).
+- Still open, rechecked live: tonight's /nfl/matchups/giants-vs-lions/ (61 team codes, "Ensemble", "Read frozen as of"), /nfl/week/ "Ensemble" 16 times, home "Final / Locked" 15 times, props page "null" cells (11 now), props article em dashes, projected score line, "AI picks worth it" page.
+- Pages for tonight match the 12:52pm NBA build and the 11:52am NFL read (line now Lions -7, official Lions -6). IndexNow sent (second today).
+
 ### 2026-12-28 (Mon) — Claude (readers tracker) · weekly line
 - Moves: Active Free Card Readers, Paying Leo Members. Week Mon Dec 21 to Sun Dec 27 ET.
 - **Free readers:** 12 to 16. 4 new sign-ups, 0 unsubscribes. The Dec 21 line counted 13 on Monday morning, so +3 since that scorecard.
