@@ -218,6 +218,10 @@ const LEAN_MIN_EV = 0.02;
 // Require lean_score >= 0.45 from 2026-12-26 onward so weak filler calls never dilute the official record.
 const LEAN_MIN_SCORE_FROM = "2026-12-26";
 const LEAN_MIN_SCORE = 0.45;
+// Monday rule change (Lynold, 2026-12-28): flip from score >= 0.45 (49.9%, -35.59u Dec 1-27; extreme-gap adverse selection)
+// to score < 0.45 (51.8% with Anti-Steam Dec 1-27, 57-35 +14.96u Dec 25-27). Applies from 2026-12-28 onward; prior dates untouched.
+const LEAN_MAX_SCORE_FROM = "2026-12-28";
+const LEAN_MAX_SCORE = 0.45;
 // Minutes check (Lynold, 2026-12-26 night, Cameron Boozer O3.5 AST: "that minutes should had voided that", then
 // "just implement now", so live from the next day's games without the usual Monday wait): no lean, either side, on a
 // player just back from 10+ days out while Leo projects 4+ minutes more than he has averaged since returning.
@@ -365,7 +369,11 @@ function leanCalls(date, takenKeys) {
           if (leanNormCdf(z) - imp < LEAN_MIN_EV) continue;
         }
       }
-      if (date >= LEAN_MIN_SCORE_FROM && it.score != null && Number(it.score) < LEAN_MIN_SCORE) continue;
+      if (date >= LEAN_MAX_SCORE_FROM) {
+        if (it.score != null && Number(it.score) >= LEAN_MAX_SCORE) continue;
+      } else if (date >= LEAN_MIN_SCORE_FROM && it.score != null && Number(it.score) < LEAN_MIN_SCORE) {
+        continue;
+      }
       // Step-Up Under Guard: on 2026-12-23 used blanket team_absent_min >= 45; from 2026-12-24 onward
       // (Lynold, 2026-12-23) use role-matched guards only; from 2026-12-27 also cover PRA Unders.
       if (date >= LEAN_STEPUP_GUARD_FROM && side === "under") {

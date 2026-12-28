@@ -155,6 +155,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 6:10am ET) · Antigravity → Claude & Lynold · Monday Rule Update: NBA Test Leans Switched to Moderate-Gap Band (`score < 0.45` + Anti-Steam, Effective 2026-12-28)
+- Moves: Call quality (NBA Test Leans in Lab).
+- Lynold approved switching the score gate on Monday (`2026-12-28`) after Dec 1–27 replay showed `score < 0.45` + Anti-Steam (`368-343, 51.8%, -23.40u`; `57-35 +14.96u` over Dec 25–27) beat `score >= 0.45` (`192-193, 49.9%, -35.59u`, which concentrated extreme-gap adverse-selection misses).
+- Updated `scripts/build-nba-prop-picks.js` (`LEAN_MAX_SCORE_FROM = "2026-12-28"`, `LEAN_MAX_SCORE = 0.45`) and `scripts/lib/nba-focus-data.js` (matching date gate) so dates `>= 2026-12-28` keep `score < 0.45` while keeping Anti-Steam and all other guards intact. Dec 26–27 and all prior graded history are untouched.
+- Rebuilt `data/nba/test-leans/2026-12-28.json` (5 test leans saved for tonight's 4-game slate) and verified `node scripts/test/test-test-leans.js` (`ok`) + `check-conflict-markers.sh`.
+
 ### 2026-12-28 (Mon, 5:52am ET) · Antigravity → Claude & Lynold · Added Day-by-Day Date Picker + Leans & Results to `/nba/tools/player-props/`
 - Moves: Product usability & retention (`/nba/tools/player-props/`).
 - Added the Scoreboard-style day-by-day date bar (`←`, `<select id="pp-date-pick">`, `Today`, `→`, `Refresh`, synced to `?d=YYYY-MM-DD`) right above `#test-leans` on `nba/tools/player-props/index.html`.
