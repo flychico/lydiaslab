@@ -36,6 +36,7 @@ const DEF_SD = { pts: 6.2, reb: 2.4, ast: 2.2, pra: 8.2 };
 // Cutover 2026-12-26: all 8 NBA prop lanes track privately until passing the proof bar + Lynold's yes.
 const LIVE_LANES = new Set();
 const RULE_VERSION = "nba-prop-shadow-v3";
+const { laneSince } = require("./lib/lane-rules");   // the 200 count restarts when the model or rules change
 
 function parseCsv(text) {
   const lines = String(text || "").split(/\r?\n/).filter(l => l.trim());
@@ -238,7 +239,10 @@ function run() {
 
   const lanes = Object.values(laneAgg).map(la => {
     const laneName = `${la.market.toUpperCase()} ${la.side.toUpperCase()}`;
+    const since = laneSince(`nba-${la.market}-${la.side}`);
+    const before = la.results.filter(r => r.date < since);
     const evalRes = evaluateLane({
+      sinceDate: since,
       sport: "nba",
       lane: laneName,
       currentStatus: la.status,
@@ -254,6 +258,13 @@ function run() {
       proof_status: evalRes.proof_status,
       status_label: evalRes.formatted.status_label,
       rule_version: RULE_VERSION,
+      since,
+      before: {
+        won: before.filter(r => r.result === "W").length,
+        lost: before.filter(r => r.result === "L").length,
+        pushed: before.filter(r => r.result === "P").length,
+        units: r2(before.reduce((s, r) => s + r.units, 0))
+      },
       decided: m.decided,
       won: m.won,
       lost: m.lost,
@@ -261,7 +272,7 @@ function run() {
       win_pct: m.win_pct,
       units: m.units,
       roi_pct: m.roi_pct,
-      mean_bias: la.n ? r3(la.biasSum / la.n) : 0,
+      mean_bias: la.n ? r3(la.biasSum / la.n) : 0,   // all graded results, before and since
       moved_toward: m.moved_toward,
       moved_against: m.moved_against,
       moved_flat: m.moved_flat,

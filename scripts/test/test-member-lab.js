@@ -82,10 +82,11 @@ test("all 8 NFL lanes match data/nfl/clv.json records and units", () => {
   for (const [code, src] of expectedMap) {
     const got = byCode.get(code);
     assert.ok(got, `Missing NFL lane ${code}`);
-    assert.strictEqual(got.record, src.record, `${code} record mismatch`);
-    assert.strictEqual(got.units, src.units, `${code} units mismatch`);
-    assert.strictEqual(got.win_pct, src.win_pct, `${code} win_pct mismatch`);
-    assert.ok(got.tracked_moves > 0, `${code} should have tracked line moves`);
+    // The count restarts with a lane's rules: earlier results plus counted results must still equal the full record.
+    const b = got.before || { record: "0-0", units: 0 };
+    const sum = (x, y) => { const p = x.split("-").map(Number), q = y.split("-").map(Number); return [0, 1, 2].map(i => (p[i] || 0) + (q[i] || 0)); };
+    assert.deepStrictEqual(sum(b.record, got.record), sum(src.record, "0-0"), `${code} record mismatch`);
+    assert.ok(Math.abs(b.units + got.units - src.units) < 0.02, `${code} units mismatch`);
     assert.strictEqual(got.progress.target, 200);
     assert.strictEqual(got.offseason, false);
   }

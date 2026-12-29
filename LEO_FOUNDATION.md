@@ -32,7 +32,7 @@ How bets get sharper under this model: every lane runs in private at full volume
 |---|---|---|
 | A1 | Leans leave the public ledger from the cutover date: free pages show Leo's projection beside the line, with no units, no record and no "Best Lean" label; the public leans record pages and tiles come down (Lynold's standing rule: a discontinued product's record leaves the site). NFL leans and receiving calls the same way. **Shipped 2026-12-26.** | Claude. **Done Sat Dec 26** (`scripts/lib/lean-cutover.js`; LEO_HANDOFF.md Dec 26 "A1 shipped"; graded history in `data/` unchanged). |
 | A2 | The Lab board in the member hub: one row per lane (8 NBA, the NFL lanes; MLB behind its offseason guard) with record, units, share of calls the line moved toward and against, and progress to 200. Built on `data/nba/prop-shadow/report.json`, extended with line movement. | Antigravity |
-| A3 | The proof bar in code: promote at 200 graded, units above 0, line moved toward Leo more often than against; send back when the latest 200 fall below. Proposed detail for Lynold: the count restarts when a lane's model or gates change (records per rule version, rule 4). | Antigravity |
+| A3 | The proof bar in code: promote at 200 graded, units above 0, line moved toward Leo more often than against; send back when the latest 200 fall below. The count restarts when a lane's model or rules change (Lynold, Dec 28; start dates in `scripts/lib/lane-rules.js`). | Antigravity |
 | A4 | Member brief, free card, welcome email, sign-up box and /membership/ copy move from "Leo's picks" to the Lab pitch; the leans record line comes out of every email. | Antigravity |
 | A5 | Model work is shared (Lynold, Dec 25: "Claude will have an active role in adjusting the model as well"; replaces the Dec 8 rule that only Antigravity changes models). Either agent may build and test a model change. To keep two agents from changing the same model at once: one change per model at a time, claimed in a LEO_HANDOFF entry before work starts; tested on results it was not tuned on, with the test in the entry; live on Mondays with Lynold's yes (rule 4). First two candidates: the minutes change (`leo-nbaprop-v4.1`, built and tested by Claude on Dec 25, held) and confirmed starting lineups about 30 minutes before tip. | Claude and Antigravity |
 | C1 | Player status and prop pages: refresh with each official injury report, lead with status, projected minutes and the last 10 games; these pages go first in the indexing queue on game days. | Claude |
@@ -120,7 +120,7 @@ A review on Dec 9 found four problems. We were shipping far faster than we were 
 **6 of 8 done (checked 2026-12-28).** Proof: 1, the desktop has run the X tasks since Dec 14; 2, all five X slots ran each day Dec 20 to 22, and every day since; 3, commit `1c78a8c4`; 5, entries dated Dec 20 and earlier are in the archive file; 7, first Monday window used Dec 14 (later changes made on other days were Lynold's calls); 8, the Dec 14 column in LEO_HANDOFF.md.
 
 Still open:
-- 4: the older rows from Dec 7 to 14 were closed Dec 28. Two newer questions still wait on Lynold: the proof bar restart (A3) and the NBA minutes change (A5).
+- 4: the older rows from Dec 7 to 14 were closed Dec 28. The proof bar restart (A3) was answered Dec 28: yes. Still waiting on Lynold: the NBA minutes change (A5) and whether NFL spread calls move to the private Lab.
 - 6: half done. Only the Search Console task requests indexing, but the outreach log and indexing queue are not in the repo.
 
 ## Phases 2 to 4: the focus

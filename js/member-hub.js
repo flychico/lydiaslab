@@ -241,10 +241,10 @@
     const rowsHtml = visibleLanes.length ? visibleLanes.map(l => {
       const recSub = l.offseason
         ? "2027 test starts Opening Day"
-        : (l.win_pct != null ? `${Number(l.win_pct).toFixed(1)}% win rate` : "");
+        : [l.win_pct != null ? `${Number(l.win_pct).toFixed(1)}% win rate` : "", l.before ? `Before that: ${l.before.record}, ${l.before.units > 0 ? "+" : ""}${Number(l.before.units).toFixed(2)}u` : ""].filter(Boolean).join(". ");
       const laneSub = l.offseason
         ? `Offseason guard active until ${l.offseason_until || "2027-03-25"}`
-        : (l.rule_version ? `Rule ${l.rule_version}` : (l.sport === "nfl" ? "Season private tracking" : "Shadow lab"));
+        : (l.since ? `Counting since ${new Date(l.since + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}: ${l.since_what}` : "Private test");
       return `
         <tr class="${l.offseason ? "mh-lab-row-offseason" : ""}" data-lab-lane="${esc(l.id)}">
           <td>
@@ -275,7 +275,7 @@
         <div class="mh-lab-head">
           <div>
             <h2>Live Lab Board: Private Test Tracker</h2>
-            <p class="mh-note" style="margin:0">Every betting lane across NBA, NFL, and MLB tracked live in private. Honest numbers, including negative units.</p>
+            <p class="mh-note" style="margin:0">Every betting lane across NBA, NFL, and MLB tracked live in private. Honest numbers, including negative units. A count starts over when that lane&rsquo;s model or rules change, and the earlier record stays listed.</p>
           </div>
           <div class="mh-view-tabs" role="group" aria-label="Filter Lab board by sport">
             <button type="button" data-lab-sport="all" class="${activeFilter === "all" ? "active" : ""}">All (${sum.total_lanes})</button>

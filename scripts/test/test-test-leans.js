@@ -64,9 +64,9 @@ const snap = () => ["data/nba/prop-picks", "data/nfl/rec-picks", "data/nfl/lean-
   // 7. Free pages carry no running record of the test leans.
   assert(!/units|record\.json/.test(read("js/test-leans.js").replace(/\/\*[\s\S]*?\*\//, "")));
 
-  // 8. The Lab counts them from the ledger, starting at its first day.
+  // 8. The Lab counts them from the ledger, starting when the current picking rules did; earlier ones stay listed.
   const lane = LAB.buildTestLeanLane(root, "nba");
-  const all = fs.readdirSync(path.join(root, "data/nba/test-leans")).flatMap(f => JSON.parse(read("data/nba/test-leans/" + f)).calls);
+  const all = fs.readdirSync(path.join(root, "data/nba/test-leans")).filter(f => f.slice(0, 10) >= lane.since).flatMap(f => JSON.parse(read("data/nba/test-leans/" + f)).calls);
   assert.strictEqual(lane.won, all.filter(c => c.result === "W").length);
   assert.strictEqual(lane.lost, all.filter(c => c.result === "L").length);
   console.log("test leans: ok");

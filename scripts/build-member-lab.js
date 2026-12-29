@@ -26,8 +26,10 @@ const {
   isMlbOffseason,
   classifyLineMove,
   evaluateLane,
-  formatProofBarStatus
+  formatProofBarStatus,
+  summarizeResults
 } = require("./lib/proof-bar");
+const { laneSince, laneWhat, heldReason } = require("./lib/lane-rules");
 
 const ROOT = path.resolve(__dirname, "..");
 
@@ -99,6 +101,25 @@ function slugId(sport, lane) {
   return `${sport}-${String(lane || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
 }
 
+/** Lynold, 2026-12-28: a lane's count restarts when its model or rules change; the earlier record stays visible. */
+function countFields(id, before) {
+  const decided = before ? before.won + before.lost : 0;
+  return {
+    since: laneSince(id),
+    since_what: laneWhat(id),
+    before: decided ? { decided, record: formatRecord(before.won, before.lost, before.pushed), units: r2(before.units) } : null
+  };
+}
+/** A lane whose model changed without a new start date is never offered for approval. */
+function holdIfModelChanged(lane) {
+  const why = heldReason(lane.id);
+  if (!why) return lane;
+  console.warn(`member-lab: ${lane.id} held. ${why}`);
+  const ready = lane.proof_status === "ready_for_lynold";
+  return { ...lane, held: why, ready_for_lynold: false, needs_lynold_yes: false,
+    ...(ready ? { proof_status: "private_test", status_label: "Private test", formatted: { ...lane.formatted, status_label: "Private test" } } : {}) };
+}
+
 function formatRecord(won, lost, pushed) {
   return pushed > 0 ? `${won}-${lost}-${pushed}` : `${won}-${lost}`;
 }
@@ -118,6 +139,7 @@ function buildNbaLanes(rootDir) {
       lane: code,
       currentStatus: row.status === "live" ? "live" : "private",
       ruleVersion: row.rule_version || report.rule_version || null,
+      sinceDate: row.since || null,
       decided: row.decided,
       won: row.won,
       lost: row.lost,
@@ -132,6 +154,8 @@ function buildNbaLanes(rootDir) {
     const m = evaluation.metrics;
     return {
       id: slugId("nba", code),
+      ...countFields(slugId("nba", code), row.before),
+      ...(row.since ? { since: row.since } : {}),
       sport: "nba",
       sport_label: "NBA",
       lane: code,
@@ -247,7 +271,9 @@ function buildNflLanes(rootDir) {
 
   const lanes = NFL_LANE_DEFS.map(def => {
     const rows = buckets.get(def.id) || [];
+    const since = laneSince(def.id);
     const evaluation = evaluateLane({
+      sinceDate: since,
       sport: "nfl",
       lane: def.code,
       currentStatus: "private",
@@ -256,6 +282,7 @@ function buildNflLanes(rootDir) {
     const m = evaluation.metrics;
     return {
       id: def.id,
+      ...countFields(def.id, summarizeResults(rows.filter(r => r.date < since))),
       sport: "nfl",
       sport_label: "NFL",
       lane: def.code,
@@ -329,11 +356,12 @@ function buildTestLeanLane(rootDir, sport) {
       results.push({ date: f.slice(0, 10), result: c.result, units: c.units, moved: classifyLineMove({ side: c.side, openLine: c.line, closeLine: c.close_line }) });
     }
   }
-  const ev = evaluateLane({ sport, lane: def.code, currentStatus: "private", results });
+  const ev = evaluateLane({ sport, lane: def.code, currentStatus: "private", results, sinceDate: laneSince(def.id) });
   const m = ev.metrics;
   return {
     id: def.id, sport, sport_label: sport.toUpperCase(), lane: def.code, lane_name: def.name, market: "mixed", side: null,
-    rule_version: null, since: def.from, offseason: false, offseason_until: null,
+    ...countFields(def.id, summarizeResults(results.filter(r => r.date < laneSince(def.id)))),
+    rule_version: null, offseason: false, offseason_until: null,
     ...m, record: formatRecord(m.won, m.lost, m.pushed),
     progress: ev.progress, latest_200: ev.latest_200, criteria: ev.criteria, proof_status: ev.proof_status,
     status_label: ev.formatted.status_label, ready_for_lynold: ev.ready_for_lynold, needs_lynold_yes: ev.needs_lynold_yes,
@@ -431,7 +459,7 @@ function buildMemberLab(opts = {}) {
   for (const s of [nba, nfl]) { s.lanes.unshift(buildTestLeanLane(rootDir, s.meta.sport)); s.meta.lanes_count = s.lanes.length; }
   const mlb = buildMlbLanes(rootDir, { asOfDate, checkOffseasonFile, offseasonFilePath });
 
-  const lanes = [...nba.lanes, ...nfl.lanes, ...mlb.lanes];
+  const lanes = [...nba.lanes, ...nfl.lanes, ...mlb.lanes].map(holdIfModelChanged);
 
   const countByStatus = status => lanes.filter(l => l.proof_status === status).length;
   const summary = {
