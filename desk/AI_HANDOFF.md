@@ -62,6 +62,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-28 (Mon) Daily Debrief — Monday, December 28, 2026
+- Regime risk-on: SPX 7,418.97 (−0.16%), under the Dec 2 high 7,427.36, over the 50-day 7,399 and 200-day 7,395 (low 7,379.10 dipped under both and closed back over); VIX 15.43. S&P 14/30 direction none (14-day 7,205 under 30-day 7,253).
+- Live Webull quotes and bars are back (first session since Dec 15).
+- New desk ideas (WATCHING): PLTR Jan 22 $220 C on a 15-minute close over $212.94 (stop $203, target $238.54); AMZN Jan 22 $280 C on a pullback into $266.59–269 that holds (stop $264.40, target $284.07); ORCL Feb 19 $130 C on a 15-minute close over $121.99 (stop the 30-day, target the 200-day $147.11). Nothing opened or closed.
+- Rules in force from Dec 29: desk rules v1.7 (target 1 booked on a 15-minute close; gap-adjusted R:R in fast markets; second-candle rule for opening stop-outs).
+- Watchlist: NVDA and ANT are now focus names; reports follow their company news, events and releases as well as price.
+- Market Desk page: Daily Reports, Dec 28.
+
 ### 2026-12-25 (Fri) Weekly Coaching — Week of Dec 21–24, 2026
 - Regime risk-on, barely: SPX 7,430.93 (+1.78% on the week, YTD +8.6%) over its 200-day (≈ 7,383) and the Dec 2 high (7,427.36); VIX 14.82 (−14.8% on the week); S&P 14/30 direction none (14-day ≈ 7,193 under 30-day ≈ 7,260).
 - SPX levels: next ceiling 7,477 (Oct 6 → Nov 20 drop's 61.8%); floors 7,427, 7,383, then the 7,250–7,261 cluster (drop 38.2%, Mar 30 → Oct 6 run 38.2%, 30-day).
