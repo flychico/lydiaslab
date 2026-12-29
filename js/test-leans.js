@@ -44,15 +44,15 @@
     var frozen = docs.length === 1 && docs[0].frozen_list;
     var one = docs.length === 1, SP = sport.toUpperCase(), open = el.getAttribute("data-tl-open") === "1";
     var lvOf = function (c) { return byKey && key ? byKey[key(c)] : null; };
-    el.innerHTML = '<section class="tl-box" aria-label="Test leans, not official calls"><div class="tl-top"><div class="tl-eye">' + (one && docs[0].date === today() ? "Tonight&rsquo;s leans" : "Leo&rsquo;s leans") +
-      '</div><div class="tl-title">' + SP + ' leans' + (one ? ", " + esc(dayName(docs[0].date)) : "") + '</div></div><div class="tl-body"><div class="tl-head"><h2>Test leans</h2><span class="tl-tag">Not official calls</span></div>' +
+    el.innerHTML = '<section class="tl-box" aria-label="Leo Leans"><div class="tl-top"><div class="tl-eye">' + (one && docs[0].date === today() ? "Tonight&rsquo;s Leo Leans" : "Leo Leans") +
+      '</div><div class="tl-title">' + SP + ' Leo Leans' + (one ? ", " + esc(dayName(docs[0].date)) : "") + '</div></div><div class="tl-body"><div class="tl-head"><h2>Leo Leans</h2><span class="tl-tag">Tracked daily</span></div>' +
       '<p class="tl-note">Saved before each game and graded the next morning, wins and losses. ' + (frozen ? "This list is shown " + esc(docs[0].frozen_list.charAt(0).toLowerCase() + docs[0].frozen_list.slice(1)) + "." : note) + '</p>' +
       docs.map(function (d) {
         var cs = d.calls.slice(), n = limit && !open ? limit : cs.length;
         if (limit) { var rk = function (c) { var s = status(c, lvOf(c)); return s.live ? 0 : s.done ? 2 : 1; }; cs = cs.map(function (c, i) { return [rk(c), i, c]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); }
         return (!one ? '<h3 class="tl-day">' + esc(dayName(d.date)) + '</h3>' : "") + (d.calls.length
           ? '<div class="tl-grid">' + cs.slice(0, n).map(function (c) { return card(c, lvOf(c)); }).join("") + '</div>' + (limit && cs.length > limit ? '<button type="button" class="tl-more" aria-expanded="' + open + '">' + (open ? "Show fewer" : "Show all " + cs.length + " leans") + '</button>' : "")
-          : '<p class="tl-none">No test leans on the list for ' + esc(dayName(d.date)) + '.</p>');
+          : '<p class="tl-none">No Leo Leans on the list for ' + esc(dayName(d.date)) + '.</p>');
       }).join("") +
       '<p class="tl-foot"><a href="/member-hub/">Members see the running record in the Lab</a></p></div></section>';
     Array.prototype.forEach.call(el.querySelectorAll(".tl-more"), function (b) { b.addEventListener("click", function () { el.setAttribute("data-tl-open", open ? "0" : "1"); draw(el, sport, docs, byKey, limit); }); });

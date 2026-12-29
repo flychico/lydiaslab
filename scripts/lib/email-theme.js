@@ -119,6 +119,40 @@ function footer({ links = [], note = "" } = {}) {
     </div></td></tr>`);
 }
 
+/** Load NBA Leo Leans (data/nba/test-leans/) for a slate date plus running graded record. */
+function loadNbaLeoLeans(date) {
+  const fs = require("fs"), path = require("path");
+  const dir = path.join(__dirname, "..", "..", "data", "nba", "test-leans");
+  const out = { calls: [], days: [], record: { won: 0, lost: 0, push: 0, graded: 0, units: 0, from: "" } };
+  if (!fs.existsSync(dir)) return out;
+  const files = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+  for (const f of files) {
+    const d = f.slice(0, 10);
+    let doc = null;
+    try { doc = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (_) { continue; }
+    const calls = Array.isArray(doc && doc.calls) ? doc.calls : [];
+    if (d === date) out.calls = calls;
+    if (date && d >= date) continue;
+    let won = 0, lost = 0, push = 0, units = 0;
+    for (const c of calls) {
+      if (c.result === "W") { won++; units += Number(c.units || 0); }
+      else if (c.result === "L") { lost++; units += Number(c.units || 0); }
+      else if (c.result === "P") { push++; }
+    }
+    const graded = won + lost;
+    if (graded > 0) {
+      if (!out.record.from) out.record.from = d;
+      out.days.push({ date: d, won, lost, push, graded, units: Math.round(units * 100) / 100 });
+      out.record.won += won;
+      out.record.lost += lost;
+      out.record.push += push;
+      out.record.graded += graded;
+      out.record.units = Math.round((out.record.units + units) * 100) / 100;
+    }
+  }
+  return out;
+}
+
 /** Centered top banner showing yesterday's / last slate's graded record + units strictly from data files. */
 function yesterdayBanner(sport, date) {
   const fs = require("fs"), path = require("path");
@@ -132,13 +166,16 @@ function yesterdayBanner(sport, date) {
     return Number.isFinite(t1) && Number.isFinite(t0) && Math.round((t1 - t0) / 864e5) === 1;
   };
 
-  const LEANS = require("./lean-cutover").leansPublic(date);   // leans and receiving calls left the record at the cutover
+  const LEANS = require("./lean-cutover").leansPublic(date);   // old prop-picks ledger froze on 2026-12-25; NBA Leo Leans started 2026-12-26
   let lastDate = "", w = 0, l = 0, p = 0, u = 0, detail = "", resultsUrl = `${SITE}/${sp}/results/`;
 
   if (sp === "nba") {
     const propDoc = LEANS ? readJ("data/nba/prop-picks/record.json") : null;
+    const leoLeans = !LEANS ? loadNbaLeoLeans(date) : null;
     const mlDoc = readJ("data/nba/results-days.json");
-    const propDays = ((propDoc && propDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0);
+    const propDays = LEANS
+      ? ((propDoc && propDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0)
+      : (leoLeans ? leoLeans.days : []);
     const mlDays = ((mlDoc && mlDoc.days) || []).filter(d => d.date < date && d.calls && ((d.calls.w || 0) + (d.calls.l || 0)) > 0);
     const dates = [...new Set([...propDays.map(d => d.date), ...mlDays.map(d => d.date)])].sort();
     lastDate = dates[dates.length - 1] || "";
@@ -150,8 +187,9 @@ function yesterdayBanner(sport, date) {
     w = pw + mw; l = pl + ml; p = pp + mp; u = Math.round((pu + mu) * 100) / 100;
     const parts = [];
     if (mw + ml) parts.push(`ML ${mw}-${ml} (${fmtU(mu)})`);
-    if (pw + pl) parts.push(`Props ${pw}-${pl} (${fmtU(pu)})`);
-    if (parts.length > 1) detail = parts.join(" · ");
+    if (pw + pl) parts.push(`${LEANS ? "Props" : "Leo Leans"} ${pw}-${pl} (${fmtU(pu)})`);
+    if (parts.length > 1 || (!LEANS && pw + pl)) detail = parts.join(" · ");
+    if (!LEANS && pw + pl && !(mw + ml)) resultsUrl = `${SITE}/nba/scoreboard/?d=${lastDate}`;
   } else if (sp === "nfl") {
     const rv = readJ("data/nfl/results-review.json");
     const recDoc = LEANS ? readJ("data/nfl/rec-picks/record.json") : null;
@@ -196,4 +234,4 @@ function yesterdayBanner(sport, date) {
   return { html, text };
 }
 
-module.exports = { T, SANS, SERIF, SITE, esc, tbl, emailCampaign, tagEmailLinks, shell, header, hero, tiles, panel, footer, yesterdayBanner };
+module.exports = { T, SANS, SERIF, SITE, esc, tbl, emailCampaign, tagEmailLinks, shell, header, hero, tiles, panel, footer, yesterdayBanner, loadNbaLeoLeans };

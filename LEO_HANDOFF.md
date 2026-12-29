@@ -156,6 +156,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:12pm ET) · Antigravity → Claude & Lynold · Add NBA Leo Leans to Free Card, Member Brief, Yesterday Banner, and Site Widget
+- Moves: Free-to-paid conversion & member retention (active free readers & paying Leo members).
+- Per Lynold's explicit go-ahead ("Yes; add the new test leans, call them Leo Leans"), added `loadNbaLeoLeans(date)` in `scripts/lib/email-theme.js` reading `data/nba/test-leans/` for tonight's slate and the fresh Dec 26+ running record (currently `9-7, -0.11u`, `3-0 +2.32u` on Dec 28).
+- Updated `yesterdayBanner("nba", date)` in `scripts/lib/email-theme.js`, `scripts/lib/nba-member-email.js`, and `scripts/lib/nba-card-email.js` so both NBA emails show **Tonight's Leo Leans**, the running **Leo Leans** record, and yesterday's graded Leo Leans result (with banned `"lock"` wording removed).
+- Renamed the site widget heading in `js/test-leans.js` from `Test leans` to `Leo Leans` so the site matches the emails; updated `ALLOWED` in `scripts/test/test-test-leans.js` (`lib/email-theme.js` approved by Lynold 2026-12-28).
+- Verified: `node scripts/test/test-test-leans.js` (`ok`), `bash scripts/check-conflict-markers.sh`, and `--dry` / `--member --dry` previews on `2026-12-28` + `yesterdayBanner("nba", "2026-12-29")`.
+
 ### 2026-12-28 (Mon, 10:58pm ET) · Antigravity → Claude & Lynold · Show All Player Leans Front-and-Center on `/nba/scoreboard/` (Top Card + Every Game Card)
 - Moves: Product usability & retention (`/nba/scoreboard/`).
 - Removed the `{ limit: 3 }` cutoff on `#test-leans` in `nba/scoreboard/index.html` so every lean for the selected day shows right at the top of `/nba/scoreboard/`.

@@ -117,8 +117,17 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const picks = games.filter(isPick), pickList = picks.map(g => PKS.pickText(g).badge.replace(/^Pick /, "") );
   const first = games.map(g => g.tip_utc).sort()[0];
   const meta = memberMeta || { propCount: 0, refCount: 0, sample: null };
-  const subject = picks.length
-    ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${picks.length} moneyline call${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})`
+  const leoLeansData = E.loadNbaLeoLeans(date);
+  const leoLeans = leoLeansData.calls || [];
+  const llRec = leoLeansData.record || {};
+  const MKT_TXT = { pts: "points", reb: "rebounds", ast: "assists", pra: "pts + reb + ast" };
+  const fmtMoney = p => p == null ? "" : (p > 0 ? "+" : "") + p;
+  const subParts = [
+    picks.length ? `${picks.length} moneyline call${picks.length === 1 ? "" : "s"} (${pickList.join(", ")})` : "",
+    leoLeans.length ? `${leoLeans.length} Leo Lean${leoLeans.length === 1 ? "" : "s"}` : ""
+  ].filter(Boolean);
+  const subject = subParts.length
+    ? `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, ${subParts.join(" + ")}`
     : `Leo NBA card, ${nice}: ${games.length} game${games.length === 1 ? "" : "s"}, spreads & injuries`;
   const WATCH = memberLine ? watchNote(games) : "";
   const callLine = (who, bet, leo) => `<tr><td style="padding:10px 14px;border-top:1px solid #E6D9B4">
@@ -132,9 +141,24 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   ];
   const officialPanel = officialRows.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF3DC;border:2px solid ${T.gold};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7A5D14">Tonight&rsquo;s moneyline calls (${officialRows.length})</td></tr>${officialRows.join("")}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Frozen before tip and graded tomorrow morning. <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Free NBA player props &rarr;</a></td></tr></table>`
     : "";
+  const leoLeanRows = leoLeans.map(c => {
+    const side = String(c.side || "").toLowerCase() === "under" ? "Under" : "Over";
+    const mkt = MKT_TXT[String(c.market || "").toLowerCase()] || String(c.market || "").toUpperCase();
+    const matchTxt = c.team_name && c.opp_name ? `${c.team_name} ${c.home ? "vs" : "at"} ${c.opp_name}` : `${c.team || ""} ${c.home ? "vs" : "at"} ${c.opp || ""}`;
+    return callLine(
+      `${esc(c.player)} <span style="font-weight:600;color:${T.dim}">&middot; ${side} ${esc(c.line)} ${esc(mkt)} (${esc(fmtMoney(c.price))})</span>`,
+      `${esc(matchTxt)} &middot; ${esc(tip(c.tip_utc))}`,
+      `Leo projects ${Number(c.proj).toFixed(1)}`
+    );
+  });
+  const leoLeansPanel = leoLeanRows.length
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px;background:#FBF7EE;border:1px solid ${T.border};border-radius:14px"><tr><td style="padding:14px 14px 4px;font-family:${SANS};font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${T.navy}">Tonight&rsquo;s Leo Leans (${leoLeanRows.length})</td></tr>${leoLeanRows.join("")}<tr><td style="padding:6px 14px 12px;font-family:${SANS};font-size:12px;color:${T.dim}">Each game&rsquo;s leans settle 90 minutes before tip and grade tomorrow morning. <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Track live on Scoreboard &rarr;</a></td></tr></table>`
+    : "";
   const tilesArr = [
     { label: "Games", value: games.length, sub: first ? `first tip ${esc(tip(first))}` : esc(nice.split(",")[0]) },
-    { label: "Free tools", value: "Live", sub: "projections &amp; injuries" }
+    llRec.graded
+      ? { label: "Leo Leans", value: `${llRec.won}-${llRec.lost}`, sub: `${llRec.units > 0 ? "+" : ""}${Number(llRec.units).toFixed(2)}u (${llRec.graded} graded)` }
+      : { label: "Free tools", value: "Live", sub: "projections &amp; injuries" }
   ];
   if (picks.length || (record && record.n && +record.units >= 0)) {
     tilesArr.push({
@@ -145,7 +169,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   } else if (meta.refCount) {
     tilesArr.push({ label: "Ref crews", value: meta.refCount, sub: "splits in Member Brief" });
   } else {
-    tilesArr.push({ label: "Lab bar", value: "200", sub: "graded results per lane" });
+    tilesArr.push({ label: "Free tools", value: "Live", sub: "projections &amp; injuries" });
   }
   const hasSample = Boolean(memberLine && meta.sample);
   const samplePanel = hasSample
@@ -168,11 +192,12 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     E.hero({
       eyebrow: `Leo NBA &middot; ${esc(nice)}`,
       title: `Tonight&rsquo;s free card: ${games.length} game${games.length === 1 ? "" : "s"}`,
-      subtitle: "Pre-tip win chances, spreads, and player projections beside the line."
+      subtitle: "Pre-tip win chances, spreads, and Leo Leans beside the line."
     }),
     yest.html,
     E.tiles(tilesArr),
     officialPanel,
+    leoLeansPanel,
     samplePanel,
     (WATCH ? E.panel("One to watch", `<div style="font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${esc(WATCH.replace(/^Watch: /, ""))}</div>`) : ""),
     renderedCards,
@@ -182,14 +207,19 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       note: "Projections stay free. Every number freezes before tip and stays on the public record."
     })
   ].join("\n");
-  const preheader = picks.length
-    ? `Leo NBA card: ${picks.length} moneyline call${picks.length === 1 ? "" : "s"} (${pickList.join(", ")}) plus full slate projections.`
+  const preheader = subParts.length
+    ? `Leo NBA card: ${subParts.join(" + ")} plus full slate projections.`
     : `Free NBA win chances, spreads, and injury reads for all ${games.length} games tonight.`;
   const html = E.shell({ title: subject, preheader, body });
   const text = [`Leo NBA free card, ${nice}`, "",
     picks.length
       ? `Leo Picks (moneyline): ${pickList.join(", ")}. Graded at this price.`
       : `Pre-tip projections and injury reads for all ${games.length} games tonight. Free player props: ${SITE}/nba/tools/player-props/`,
+    ...(leoLeans.length ? [
+      "",
+      `TONIGHT'S LEO LEANS (${leoLeans.length})${llRec.graded ? ` · Record: ${llRec.won}-${llRec.lost} (${llRec.units > 0 ? "+" : ""}${Number(llRec.units).toFixed(2)}u)` : ""}`,
+      ...leoLeans.map(c => `- ${c.player}: ${String(c.side || "").toLowerCase() === "under" ? "Under" : "Over"} ${c.line} ${MKT_TXT[String(c.market || "").toLowerCase()] || c.market} (${fmtMoney(c.price)}), Leo ${Number(c.proj).toFixed(1)}`)
+    ] : []),
     ...(hasSample ? ["", "INSIDE TONIGHT'S MEMBER BRIEF (1 UNLOCKED GAME)", meta.sample.text] : []),
     ...(WATCH ? ["", WATCH] : []),
     "",
