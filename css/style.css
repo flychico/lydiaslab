@@ -360,3 +360,10 @@ section[aria-label*="Morning Edge"] .signup-terms a {
 }
 /* Defensive logo sizing fallback if secondary page CSS lags on cellular */
 .team-logo, img.logo { max-width: 44px; max-height: 44px; object-fit: contain; }
+/* Keep all NBA top-level tabs + Sign In + Join from $10 inside 1280px without clipping */
+@media (min-width: 961px) and (max-width: 1420px) {
+  .nav-inner { padding: 0 14px; gap: 4px; }
+  .nav-links { gap: 2px; }
+  .brand { margin-right: 8px; }
+  nav a.navlink { padding: 7px 8px; font-size: .85rem; }
+}
