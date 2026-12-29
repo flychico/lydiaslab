@@ -574,14 +574,18 @@ function focusPropLeansSection(g, b) {
     const pSlug = slugifyP(p.player);
     const hasPage = pSlug && fs.existsSync(path.join(__dirname, "..", "nba", "players", pSlug, "index.html"));
     const playerHtml = hasPage ? `<a href="/nba/players/${esc(pSlug)}/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">${esc(p.player)}</a>` : esc(p.player);
-    const titleHtml = p.line != null && PUB ? `${playerHtml} ${esc(p.side)} ${esc(p.line)} ${esc(p.marketLabel)}` : PUB ? `${playerHtml} (${esc(p.marketLabel)})` : `${playerHtml} &middot; ${esc(p.marketLabel)}`;
+    const dir = p.side ? String(p.side) : (p.gap != null ? (Number(p.gap) >= 0 ? "Over" : "Under") : "");
+    const titleHtml = p.line != null && dir ? `${playerHtml} ${esc(dir)} ${esc(p.line)} ${esc(p.marketLabel)}` : PUB ? `${playerHtml} (${esc(p.marketLabel)})` : `${playerHtml} &middot; ${esc(p.marketLabel)}`;
     const lineVal = p.line != null ? `${p.line}${p.odds ? ` (${p.odds})` : ""}` : "Line not posted yet";
     const gapVal = p.gap != null ? `${p.gap >= 0 ? "+" : ""}${p.gap}` : "Line pending";
     const liveKey = p.line != null && p.market ? `${normN(p.player)}|${String(p.market).toLowerCase()}` : "";
+    const badgeLabel = OFF ? (p.best ? "TOP EDGE · GRADED" : "LEAN · GRADED") : PUB ? "EARLY LEAN" : (p.line != null && dir ? `PROJECTS ${dir.toUpperCase()}` : "PROJECTION");
+    const badgeStyle = p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"'
+      : (!PUB && p.line != null && dir ? (dir.toLowerCase() === "over" ? ' style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)"' : ' style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)"') : "");
     return `<article class="vl-item${p.line == null ? " early" : ""}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(p.marketLabel)}${p.isStepUp ? " · STEP UP" : ""}</span>
-        <span class="vl-badge"${p.best ? ' style="background:#1A2535;color:#C9A84C;border-color:#C9A84C"' : ""}>${OFF ? (p.best ? "TOP EDGE · GRADED" : "LEAN · GRADED") : PUB ? "EARLY LEAN" : "PROJECTION"}</span>
+        <span class="vl-badge"${badgeStyle}>${badgeLabel}</span>
       </div>
       <h3 class="vl-title">${titleHtml}</h3>
       <div class="vl-sub">${esc(p.teamNick)}</div>
@@ -594,6 +598,7 @@ function focusPropLeansSection(g, b) {
       <p class="vl-note">${esc(p.note)}</p>
     </article>`;
   }).join("");
+  const propCountLead = pr.items.length === 1 ? "This 1 player prop shows" : `These ${pr.items.length} player props show`;
   return `
   <section class="vl-card" id="vs-line" aria-label="Leo's numbers vs the line, ${OFF ? "Leo's leans" : PUB ? "early leans" : "player projections"}">
     <div class="vl-hdr">
@@ -607,7 +612,7 @@ function focusPropLeansSection(g, b) {
       </div>
     </div>
     <div class="vl-body">
-      ${OFF ? `<p class="vl-disc"><b>Leo&rsquo;s Leans:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are graded as Leo&rsquo;s Leans. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA lean record.</p>` : !PUB ? `<p class="vl-disc"><b>Player projections:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>` : `<p class="vl-disc"><b>Early player leans:</b> These ${pr.items.length} player props show where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Lines and leans finalize after the afternoon injury report.</p>`}
+      ${OFF ? `<p class="vl-disc"><b>Leo&rsquo;s Leans:</b> From December 16, the ${pr.items.length} player props where Leo&rsquo;s projection differs most from the line are graded as Leo&rsquo;s Leans. Each is frozen before tip at the price shown and graded in public at 1 unit, wins and losses, in Leo&rsquo;s NBA lean record.</p>` : !PUB ? `<p class="vl-disc"><b>Player projections:</b> ${propCountLead} where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>` : `<p class="vl-disc"><b>Early player leans:</b> ${propCountLead} where Leo&rsquo;s projection differs most from the line, leading with teammates stepping up for injured starters. Lines and leans finalize after the afternoon injury report.</p>`}
       ${hasTrackable ? `<div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>` : ""}
       <div class="vl-grid">${cards}</div>
     </div>

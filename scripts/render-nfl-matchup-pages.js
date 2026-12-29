@@ -1310,8 +1310,8 @@ function vsLineSection(m){
       const side=diff>=0?"Over":"Under";
       const price=diff>=0?(mkt&&mkt.over_price):(mkt&&mkt.under_price);
       propCands.push({
-        kind:p.market, tag:meta.tag, hasLine:true, score:gap/meta.norm,
-        title:PUB?`${p.player} ${side} ${n1(line)} ${meta.label}`:`${p.player} · ${meta.label}`,
+        kind:p.market, tag:meta.tag, hasLine:true, side, score:gap/meta.norm,
+        title:`${p.player} ${side} ${n1(line)} ${meta.label}`,
         sub:`${TEAMS.nick(p.team)} ${p.depth||""}`.trim(),
         leoVal:`${n1(proj)} ${meta.unit}`,
         lineVal:`${n1(line)}${price!=null?` (${fmtAmS(price)})`:""}`,
@@ -1409,11 +1409,13 @@ function vsLineSection(m){
   const cardsHtml=selected.map(x=>{
     const lk=x.live?`${x.live.game_id||x.live.date||""}|${normN(x.live.player)}`:"";
     const liveAttr=x.live?(x.live.type==="td"?`data-nfl-vl-td="${esc(lk)}"`:`data-nfl-vl-yards="${esc(lk)}"`):"";
+    const badgeLabel=PUB?"LEAN":(x.side?`PROJECTS ${String(x.side).toUpperCase()}`:"PROJECTION");
+    const badgeStyle=(!PUB&&x.side)?(String(x.side).toLowerCase()==="over"?' style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)"':' style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)"'):"";
     return `
     <article class="vl-item${x.hasLine?"":" early"}">
       <div class="vl-top">
         <span class="vl-mkt">${esc(x.tag)}</span>
-        <span class="vl-badge">${PUB?"LEAN":"PROJECTION"}</span>
+        <span class="vl-badge"${badgeStyle}>${badgeLabel}</span>
       </div>
       <h3 class="vl-title">${esc(x.title)}</h3>
       ${x.sub?`<div class="vl-sub">${esc(x.sub)}</div>`:""}
@@ -1426,6 +1428,7 @@ function vsLineSection(m){
       <p class="vl-note">${esc(x.note)}</p>
     </article>`;
   }).join("");
+  const spotLead=selected.length===1?"This 1 spot shows":`These ${selected.length} spots show`;
   return `
   <section class="vl-card" id="vs-line">
     <div class="vl-hdr">
@@ -1439,7 +1442,7 @@ function vsLineSection(m){
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc">${PUB?`<b>Matchup leans:</b> These ${selected.length} spots show where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.`:`<b>Projections beside the line:</b> These ${selected.length} spots show where Leo's projections sit furthest from the market across game lines and player props. They are projections, not calls, and are not graded.`}</p>
+      <p class="vl-disc">${PUB?`<b>Matchup leans:</b> ${spotLead} where Leo's projections differ most from the market across game lines and player props. Only Official Calls in the box above count in Leo's public record.`:`<b>Projections beside the line:</b> ${spotLead} where Leo's projections sit furthest from the market across game lines and player props. They are projections, not calls, and are not graded.`}</p>
       ${hasTrackable?`<div id="nfl-vs-line-live-bar" style="margin-bottom:12px"></div>`:""}
       <div class="vl-grid">${cardsHtml}</div>
     </div>

@@ -156,6 +156,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:48pm ET) · Antigravity → Claude & Lynold · Clear Over/Under Direction on NBA & NFL Matchup `#vs-line` Projection Cards
+- Moves: Active Free Card Readers & UX clarity (NBA & NFL matchup pages).
+- **Root cause:** Post-A1 cutover (`PUB = false`), `#vs-line` player prop cards hid `Over`/`Under` from the card title (`Jamal Murray · PRA`) and showed only `PROJECTION` in the top-right badge, making it unclear whether Leo projected Over or Under the line.
+- **Fix (NBA & NFL parity):**
+  - `scripts/render-nba-matchup-pages.js` & `scripts/render-nfl-matchup-pages.js`: restored explicit Over/Under direction in the card title (`Jamal Murray Under 36.5 PRA`), replaced the generic `PROJECTION` badge with color-coded `PROJECTS OVER` / `PROJECTS UNDER` (keeping honest projection framing, not official calls), and fixed singular/plural wording (`This 1 player prop shows` / `This 1 spot shows`).
+  - Rebuilt Dec 28–29 NBA matchup pages (including `nuggets-vs-timberwolves`) and current NFL matchup pages.
+
 ### 2026-12-28 (Mon, 11:45pm ET) · Antigravity → Claude & Lynold · Fixed Graded Leans Not Showing on `/nba/scoreboard/` Game Cards
 - Moves: Active Free Card Readers & Trust (live & graded proof on `/nba/scoreboard/`).
 - **Root cause:** In `nba/scoreboard/index.html`, the `LeoLiveProps.watchNba()` callback built `PROP_SUMMARY` without `updatedAt`, causing `LeoLiveProps.nbaTallyBar(PROP_SUMMARY)` -> `fmtClockTime(undefined)` to throw a `TypeError` (silently caught inside `watchNba`), which aborted the callback right before `renderGames()` could redraw the inline `Won`/`Lost` badges on the game cards. Additionally, `card()` didn't fall back to saved `c.result`/`c.actual` from `data/nba/test-leans/<date>.json` on initial render/prerender.
