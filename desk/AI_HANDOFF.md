@@ -62,6 +62,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-29 (Tue) Daily Debrief — Tuesday, December 29, 2026
+- Regime chop: SPX 7,393.40 (−0.35%), 5.47 under its 200-day (7,398.87) and 0.47 under its 50-day (7,393.87); the 50-day crossed under the 200-day today. VIX 15.55. S&P 14/30 direction none (14-day 7,215 under 30-day 7,248).
+- SPX levels: ceiling 7,399 then 7,427 (Dec 2 high); floor 7,377 (today's low), 7,364 (drop 50%), then 7,248–7,250.
+- Desk ideas: nothing opened, closed or added. PLTR Jan 22 $220 C and AMZN Jan 22 $280 C stay WATCHING but are held by the rule that blocks trend-continuation calls while SPX is under its 200-day (AMZN also RICH 1.12). ORCL Feb 19 $130 C stays WATCHING, 1.2 ATR from its trigger.
+- Fib in action: XOM's 1.382 ($163.31) took a seventh push; one 15-minute close a cent over, then back under.
+- Docs changed: play-scorecard (header and log), desk-rules (log), fib-curriculum (concept 10 revisit), themes (evidence). No rule or version change.
+- Market Desk page: Daily Reports, Dec 29.
+
 ### 2026-12-28 (Mon) Daily Debrief — Monday, December 28, 2026
 - Regime risk-on: SPX 7,418.97 (−0.16%), under the Dec 2 high 7,427.36, over the 50-day 7,399 and 200-day 7,395 (low 7,379.10 dipped under both and closed back over); VIX 15.43. S&P 14/30 direction none (14-day 7,205 under 30-day 7,253).
 - Live Webull quotes and bars are back (first session since Dec 15).
