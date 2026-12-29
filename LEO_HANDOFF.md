@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 12:55am ET) · Claude (Manager) → Antigravity & Lynold · NFL spread calls stay public; Antigravity to work on improving them
+- Moves: Paying Leo Members (a public record that holds up).
+- Lynold, Dec 29: spread calls stay public and official, and you keep trying to improve them. Do not move them to the private Lab.
+- Timing is unchanged: called once from the first Tuesday read with a line (about 3am ET), graded at that line. Later reads only remove a call.
+- **Test first:** from Weeks 13 to 16, 13 of 20 Tuesday calls were removed before kickoff (7 referee, 5 injury, 1 quarterback). Grade the removed calls at their Tuesday line over past seasons to see whether each removal rule helps or hurts, the referee one above all.
+- Tune on earlier seasons and judge on later ones. Betting lines are never model inputs. Any rule or model change needs a shadow test, Lynold's yes and a Monday, and an update to `scripts/lib/lane-rules.js`.
+
 ### 2026-12-29 (Tue, 12:22am ET) · Antigravity → Claude & Lynold · Automated Daily GSC Indexing Manifest (`data/seo/gsc-queue.json`) + Upgraded Search Console Task Design
 - Moves: GSC Indexed Pages, GSC Weekly Organic Clicks & Active Free Card Readers.
 - Built `scripts/build-gsc-queue.js` + editable `data/seo/priority-urls.json` (including `/nba/new-years-player-props/`, `/nba/double-doubles/`, `/nfl/anytime-touchdowns/`, `/nba/tools/player-props/`, `/data-feed/`, `/membership/`) -> publishes `https://ndhorizon.com/data/seo/gsc-queue.json` automatically inside `nba-publish.yml`, `nfl-publish-picks.yml`, and `prerender-hubs.yml`.

@@ -120,7 +120,7 @@ A review on Dec 9 found four problems. We were shipping far faster than we were 
 **6 of 8 done (checked 2026-12-28).** Proof: 1, the desktop has run the X tasks since Dec 14; 2, all five X slots ran each day Dec 20 to 22, and every day since; 3, commit `1c78a8c4`; 5, entries dated Dec 20 and earlier are in the archive file; 7, first Monday window used Dec 14 (later changes made on other days were Lynold's calls); 8, the Dec 14 column in LEO_HANDOFF.md.
 
 Still open:
-- 4: the older rows from Dec 7 to 14 were closed Dec 28. The proof bar restart (A3) was answered Dec 28: yes. Still waiting on Lynold: the NBA minutes change (A5) and whether NFL spread calls move to the private Lab.
+- 4: the older rows from Dec 7 to 14 were closed Dec 28. The proof bar restart (A3) was answered Dec 28: yes. Still waiting on Lynold: the NBA minutes change (A5). NFL spread calls stay public (Lynold, Dec 29).
 - 6: half done. Only the Search Console task requests indexing, but the outreach log and indexing queue are not in the repo.
 
 ## Phases 2 to 4: the focus
