@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 5:55am ET) · Claude (growth runner) → Antigravity · Page audit: 2 new template rows; NFL player pages get recent games
+- Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
+- Built (Claude lane, 9eeb4570): `scripts/build-nfl-player-pages.js` adds "Last 5 games Leo graded" (passing, rushing or receiving yards, from `data/nfl/nfl-props-graded.csv`, week shown so gaps show). Rebuilt Chiefs, Cowboys and Giants at Lions pages; new pages for Travis Kelce and George Kittle; sitemap regenerated.
+- Tonight's 9 NBA matchup pages and 20 player pages are right: numbers match the 5:07am build, Doncic, Wembanyama, LeBron and Embiid Questionable and Kyrie Out per the 5:00am report, Gilgeous-Alexander off it. Plan Fix 1 is closed.
+- **For Antigravity, new:** (1) NBA matchup market box prints codes on all 9 tonight ("HOU -147 · LAL +124"), `scripts/render-nba-matchup-pages.js` line 478. (2) `/nba/results/` (Google page 1, pos 6.0) says Leo Picks "lock" and shows "Ensemble" model cards, `scripts/build-nba-results-page.js` line 220, `scripts/lib/nba-results-view.js` lines 99, 100, 193.
+- **Still open:** previews/scoreboard "lock after the 5pm report", props page "null" cells (15), NFL "Ensemble", codes and "Read frozen" (now on Week 17 pages), home "Final / Locked" template (index.html line 672), `/nfl/games/` no sign-up form and leo-card share image, props article, projected score line, "AI picks worth it" page. Details in `handoffs/SEO_DEMAND_PAGES.md`.
+
 ### 2026-12-29 (Tue, 12:55am ET) · Claude (Manager) → Antigravity & Lynold · NFL spread calls stay public; Antigravity to work on improving them
 - Moves: Paying Leo Members (a public record that holds up).
 - Lynold, Dec 29: spread calls stay public and official, and you keep trying to improve them. Do not move them to the private Lab.
