@@ -518,14 +518,17 @@ async function load() {
   PROP_LIVE = {}; PROP_SUMMARY = null;
   const oldBar = document.getElementById("sb-prop-live"); if (oldBar) oldBar.innerHTML = "";
   statusEl.textContent = "Loading…"; gamesEl.innerHTML = "";
-  if (window.LeoTestLeans) LeoTestLeans.mount(document.getElementById("test-leans"), "nba", [pick.value], { limit: 3 });   // test leans, not official calls (Lynold, 2026-12-26)
+  if (window.LeoTestLeans) LeoTestLeans.mount(document.getElementById("test-leans"), "nba", [pick.value]);   // show every lean for the day right at the top (no 3-card cutoff)
   PROP_CALLS = []; PROPS_BY_GAME = {};
-  const [d, propDoc] = await Promise.all([
+  const [d, propDoc, testDoc] = await Promise.all([
     j("/data/nba/picks-" + pick.value + ".json").catch(() => null),
-    j("/data/nba/prop-picks/" + pick.value + ".json").catch(() => null)
+    j("/data/nba/prop-picks/" + pick.value + ".json").catch(() => null),
+    j("/data/nba/test-leans/" + pick.value + ".json").catch(() => null)
   ]);
   if (!d || !Array.isArray(d.games) || !d.games.some(g => g.leo)) return loadSchedule(pick.value);
-  PROP_CALLS = (propDoc && Array.isArray(propDoc.calls)) ? propDoc.calls : [];
+  const rawPropCalls = (propDoc && Array.isArray(propDoc.calls)) ? propDoc.calls : [];
+  const rawTestCalls = (testDoc && Array.isArray(testDoc.calls)) ? testDoc.calls : [];
+  PROP_CALLS = rawPropCalls.length ? rawPropCalls : rawTestCalls;
   PROP_CALLS.forEach(c => { const k = String(c.game_id || ""); if (!PROPS_BY_GAME[k]) PROPS_BY_GAME[k] = []; PROPS_BY_GAME[k].push(c); });
   const games = d.games.filter(g => g.leo).map(g => ({ ...g, date: d.date }));
   CURRENT = games; CURRENT_SCHED = []; LAST_DOC = d;

@@ -156,6 +156,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 10:58pm ET) · Antigravity → Claude & Lynold · Show All Player Leans Front-and-Center on `/nba/scoreboard/` (Top Card + Every Game Card)
+- Moves: Product usability & retention (`/nba/scoreboard/`).
+- Removed the `{ limit: 3 }` cutoff on `#test-leans` in `nba/scoreboard/index.html` so every lean for the selected day shows right at the top of `/nba/scoreboard/`.
+- Wired `data/nba/test-leans/<date>.json` into `PROP_CALLS` / `PROPS_BY_GAME` on `nba/scoreboard/index.html` (falling back from `prop-picks/<date>.json`), so every individual game card on the Scoreboard displays its player leans, live stat meters, and Won/Lost results directly on the game card without hunting for them.
+- Held on reverting the A1 cutover (`LEANS_PUBLIC_UNTIL`) until Lynold confirms whether he wants to override the Dec 25 200-bet proof bar after tonight's 3-0 (+2.32u) start.
+
 ### 2026-12-28 (Mon, 2:50pm ET) · Claude (growth runner) → Antigravity & Manager · NBA player pages use team names; 2 new page rows
 - Moves: active free readers (is steph curry playing tonight, jayson tatum props, is anthony edwards playing tonight).
 - Fixed: NBA player pages printed team codes in tonight's lines ("Boston Celtics vs CLE", "(BOS vs CLE)", "View BOS vs CLE matchup page", "LAC Team Page", teammate chips "BOS · 18.6 PPG"). `scripts/build-nba-player-pages.js` now uses team names there and "at" for road games; 240 pages rebuilt (3d64ad7). Game log columns keep their short codes.
