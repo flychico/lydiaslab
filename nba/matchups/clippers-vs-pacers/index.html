@@ -304,15 +304,15 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <span class="vl-mkt">PRA</span>
         <span class="vl-badge" style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)">PROJECTS UNDER</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/brandon-ingram/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Brandon Ingram</a> Under 27.5 PRA</h3>
+      <h3 class="vl-title"><a href="/nba/players/brandon-ingram/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Brandon Ingram</a> Under 26.5 PRA</h3>
       <div class="vl-sub">Clippers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>24.1</b></div>
-        <div class="vl-num"><small>Line</small><b>27.5 (-116)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-3.4</b></div>
+        <div class="vl-num"><small>Line</small><b>26.5 (-107)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-2.4</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="brandoningram|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 24.1 PRA against a 27.5 line (last 5 avg 17.6).</p>
+      <p class="vl-note">Leo projects 24.1 PRA against a 26.5 line (last 5 avg 17.6).</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
@@ -828,7 +828,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910213","tip_utc":"2026-12-30T00:00:00.000Z","player":"Brandon Ingram","market":"pra","side":"under","line":27.5,"price":-116},{"game_id":"401910213","tip_utc":"2026-12-30T00:00:00.000Z","player":"Brook Lopez","market":"pts","side":"over","line":10.5,"price":-128}];
+  const leanCalls = [{"game_id":"401910213","tip_utc":"2026-12-30T00:00:00.000Z","player":"Brandon Ingram","market":"pra","side":"under","line":26.5,"price":-107},{"game_id":"401910213","tip_utc":"2026-12-30T00:00:00.000Z","player":"Brook Lopez","market":"pts","side":"over","line":10.5,"price":-128}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
