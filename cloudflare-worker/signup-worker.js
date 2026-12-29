@@ -617,6 +617,57 @@ function sendSaved(env, to, token) {
   ]);
 }
 
+// Automated heads-up email when PayPal reports BILLING.SUBSCRIPTION.PAYMENT.FAILED.
+// Humanized, low-pressure, BCCs Lynold via WELCOME_BCC / ALERT_EMAIL.
+async function sendPaymentFailed(env, to, name, token) {
+  if (!env.RESEND_API_KEY || !env.EMAIL_FROM || !isValidEmail(to)) return false;
+  const first = clean(String(name || "").split(/\s+/)[0] || "", 40);
+  const hi = first ? `Hi ${first},` : "Hi there,";
+  const unsub = `${SITE}/unsubscribe?t=${encodeURIComponent(token || "")}`;
+  const addr = clean(env.EMAIL_POSTAL_ADDRESS || "", 180);
+  const subject = "Quick heads-up on your Leo membership";
+  const bccAddr = clean(env.WELCOME_BCC || env.ALERT_EMAIL || "", 254);
+  const bccOpt = isValidEmail(bccAddr) && bccAddr.toLowerCase() !== String(to).toLowerCase() ? { bcc: [bccAddr] } : {};
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#F5F0E8;-webkit-text-size-adjust:100%">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#F5F0E8">
+<tr><td align="center" style="padding:20px 10px 28px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse:separate;max-width:600px">
+<tr><td style="background:#FFFFFF;border:1px solid #DED4C2;border-radius:14px;padding:24px 22px;font-family:${SANS};color:#1A2535">
+  <div style="font-family:${SERIF};font-size:21px;font-weight:700;color:#1A2535;margin:0 0 14px">Leo by New Dawn Horizon</div>
+  <p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#1A2535">${esc(hi)}</p>
+  <p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#334155">PayPal let us know your recurring Leo membership payment did not go through, so your Member Brief and Member Hub access are paused for now. PayPal will automatically retry your payment in five days.</p>
+  <p style="margin:0 0 12px;font-size:15px;line-height:1.55;color:#334155">If you would like to keep getting the daily briefs, you can update your payment method in your PayPal account under Automatic Payments. Once the payment clears, your access turns back on automatically.</p>
+  <p style="margin:0 0 16px;font-size:15px;line-height:1.55;color:#334155">If you meant to wrap up after your trial, no worries at all. You can cancel in PayPal anytime and you are still welcome on the free daily card at <a href="${SITE}/" style="color:#1A2535;font-weight:700">ndhorizon.com</a>.</p>
+  <p style="margin:0;font-size:15px;line-height:1.55;color:#1A2535">Best,<br><strong>Lynold Rivera</strong><br><span style="font-size:12px;color:#8A6816">Founder &middot; Leo by New Dawn Horizon</span></p>
+</td></tr>
+<tr><td style="padding:12px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:#8C8273">
+  ${addr ? esc(addr) + "<br>" : ""}Reply to this email anytime if you need help, or <a href="${unsub}" style="color:#8C8273">unsubscribe</a>.
+</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [
+    hi, "",
+    "PayPal let us know your recurring Leo membership payment did not go through, so your Member Brief and Member Hub access are paused for now. PayPal will automatically retry your payment in five days.", "",
+    "If you would like to keep getting the daily briefs, you can update your payment method in your PayPal account under Automatic Payments. Once the payment clears, your access turns back on automatically.", "",
+    `If you meant to wrap up after your trial, no worries at all. You can cancel in PayPal anytime and you are still welcome on the free daily card at ${SITE}/.`, "",
+    "Best,",
+    "Lynold Rivera",
+    "Founder, Leo by New Dawn Horizon", "",
+    ...(addr ? [addr] : []),
+    `Unsubscribe: ${unsub}`
+  ].join("\n");
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: env.EMAIL_FROM, to: [to], ...bccOpt, reply_to: "support@ndhorizon.com", subject, html, text,
+      headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
+    })
+  });
+  if (!res.ok) console.error(`Payment-failed email failed: HTTP ${res.status}`);
+  return res.ok;
+}
+
 // One-line ops alert to Lynold when an email already has an active PayPal subscription
 // and a second subscription activates (suppresses the duplicate welcome email).
 async function sendDuplicateAlert(env, info) {
@@ -888,6 +939,16 @@ async function handlePaypal(request, env) {
       try { await setWelcomed(env, subscription_id, ""); } catch (e) { console.error(String(e.message || e)); }
       return new Response("saved, welcome not sent", { status: 500 });
     }
+  } else if (type === "BILLING.SUBSCRIPTION.PAYMENT.FAILED" && saved.prev_status !== "payment_failed") {
+    // First payment failure for this renewal cycle: send one low-pressure heads-up email (BCC Lynold).
+    try {
+      const typed = await findTyped(env, subscription_id);
+      const to = typed ? typed.email : saved.email;
+      const token = typed ? typed.token : saved.unsub_token;
+      if (isValidEmail(to)) {
+        await sendPaymentFailed(env, to, saved.name || (typed && typed.name), token);
+      }
+    } catch (e) { console.error("Payment-failed email error: " + String(e.message || e)); }
   }
   return new Response("ok", { status: 200 });
 }

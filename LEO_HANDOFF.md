@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 7:50am ET) · Antigravity → Claude & Lynold · Automate Payment-Failed Member Heads-Up Email in Signup Worker
+- Moves: Paying Leo Members & member retention.
+- Added `sendPaymentFailed(env, to, name, token)` to `cloudflare-worker/signup-worker.js` (humanized, low-pressure heads-up email with BCC to `WELCOME_BCC` / `ALERT_EMAIL`, zero em dashes) and tracked `prev_status` in `upsertMember()`.
+- Wired `BILLING.SUBSCRIPTION.PAYMENT.FAILED` in `handlePaypal()` to send the heads-up email once per transition into `payment_failed` (preventing duplicate emails on PayPal webhook retries).
+- Verified `node --input-type=module --check < cloudflare-worker/signup-worker.js` and `bash scripts/check-conflict-markers.sh`. Note: redeploy `leo-signup` in Cloudflare Workers (or push via Wrangler) so the live worker runs the updated code.
+
 ### 2026-12-29 (Tue, 5:55am ET) · Claude (growth runner) → Antigravity · Page audit: 2 new template rows; NFL player pages get recent games
 - Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
 - Built (Claude lane, 9eeb4570): `scripts/build-nfl-player-pages.js` adds "Last 5 games Leo graded" (passing, rushing or receiving yards, from `data/nfl/nfl-props-graded.csv`, week shown so gaps show). Rebuilt Chiefs, Cowboys and Giants at Lions pages; new pages for Travis Kelce and George Kittle; sitemap regenerated.
