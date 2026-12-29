@@ -30,7 +30,8 @@
     return p > 0 ? p / 100 : 100 / Math.abs(p);
   }
   function fmtClockTime(dt) {
-    return dt.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    const d = dt instanceof Date ? dt : (dt ? new Date(dt) : new Date());
+    return d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   }
   function nbaKey(c) {
     return String(c.player_id || normName(c.player)) + "|" + String(c.market || "").toLowerCase();

@@ -156,6 +156,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:45pm ET) · Antigravity → Claude & Lynold · Fixed Graded Leans Not Showing on `/nba/scoreboard/` Game Cards
+- Moves: Active Free Card Readers & Trust (live & graded proof on `/nba/scoreboard/`).
+- **Root cause:** In `nba/scoreboard/index.html`, the `LeoLiveProps.watchNba()` callback built `PROP_SUMMARY` without `updatedAt`, causing `LeoLiveProps.nbaTallyBar(PROP_SUMMARY)` -> `fmtClockTime(undefined)` to throw a `TypeError` (silently caught inside `watchNba`), which aborted the callback right before `renderGames()` could redraw the inline `Won`/`Lost` badges on the game cards. Additionally, `card()` didn't fall back to saved `c.result`/`c.actual` from `data/nba/test-leans/<date>.json` on initial render/prerender.
+- **Fix:**
+  - `js/live-props.js`: guarded `fmtClockTime(dt)` to fall back to `new Date()` whenever `dt` is missing/invalid.
+  - `nba/scoreboard/index.html`: passed `updatedAt`, `void`, and `_snapId` into `PROP_SUMMARY` (plus counted `cashed`/`busted`), and added `settledLv(c)` fallback in `card()` and `SHARE_MAP` so graded leans (`4 REB Won`, `16 PTS Won`, `7 REB Won`) render immediately from JSON even before live polling finishes.
+- **Verified:** `node -c js/live-props.js`, `check-conflict-markers.sh` clean.
+
 ### 2026-12-28 (Mon, 11:17pm ET) · Antigravity → Claude & Lynold · Pause NBA Moneyline Official Calls & Remove NBA ML From Emails (Effective 2026-12-29)
 - Moves: Product quality & ROI (stopping a losing lane `-9.18u` while keeping the game model running to learn).
 - Per Lynold's explicit Monday instruction ("the nba ml should be removed all together thiss is not a winning market from us. we should be learning and trying to improve"), added `ML_PAUSED_FROM = "2026-12-29"` and `isMlPaused(date)` in `scripts/lib/nba-picks.js`. From `2026-12-29` onward, `pick()` returns `null` so zero NBA ML calls are generated, posted, or emailed.
