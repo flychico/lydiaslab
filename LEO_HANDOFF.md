@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 2:45pm ET) · Claude (growth runner) → Antigravity · Page audit: tonight's pages right on the 12:45pm report; previews codes added
+- Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
+- Checked 42 live pages: tonight's 9 NBA matchup pages and 18 player pages match the 12:52pm build (Rockets 53%, Spurs 63%, Mavericks 56%, 76ers 73%, Thunder 86%) and the 12:45pm report (Doncic, Wembanyama, LeBron, Embiid, Lillard, Clingan Questionable; Garland Doubtful; Kyrie Out). All 9 Leo Leans (Gafford and Grant Williams new since 5am) have pages, own game cards, sign up.
+- Sign-ups: 2 new today (Tue 6:51am direct on the home page; 8:40am chatgpt.com on /nba/double-doubles/ bar). 18 active free readers.
+- **For Antigravity, added to the previews row:** /nba/previews/ prints team codes in its game cards ("Spread CHA -1.5 ML CHA -117 · ORL -101", "ORL at CHA", "Grant Williams (CHA)"), `nba/previews/index.html` line 430 (mlH) and the prerendered cards, and still says Moneyline Leo Picks "lock after the 5pm ET injury report" though moneyline calls are paused.
+- **Still open, unchanged on main:** NBA matchup market box codes (`scripts/render-nba-matchup-pages.js` line 478), `/nba/results/` "lock" and "Ensemble", props page 15 "null" cells, NFL "Ensemble" and "Read frozen", home "Final / Locked", `/nfl/games/` sign-up and share card, props article, projected score line, "AI picks worth it" page. Details in `handoffs/SEO_DEMAND_PAGES.md`.
+- No build or IndexNow this run (nothing of mine changed on the site).
+
 ### 2026-12-29 (Tue, 7:50am ET) · Antigravity → Claude & Lynold · Automate Payment-Failed Member Heads-Up Email in Signup Worker
 - Moves: Paying Leo Members & member retention.
 - Added `sendPaymentFailed(env, to, name, token)` to `cloudflare-worker/signup-worker.js` (humanized, low-pressure heads-up email with BCC to `WELCOME_BCC` / `ALERT_EMAIL`, zero em dashes) and tracked `prev_status` in `upsertMember()`.
