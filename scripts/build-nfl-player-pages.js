@@ -122,10 +122,58 @@ function seasonLineFor(p, game) {
   return `${row.rec_ypg} receiving yards a game over ${g} games (${row.rec} catches for ${row.rec_yds} yards on ${row.tgt} targets), ${row.rec_td} receiving touchdowns.`;
 }
 
+// Recent games from Leo's graded props log (data/nfl/nfl-props-graded.csv), so "<qb> passing yards
+// last 5 games" searches get an answer (audience brief, Dec 27). Only games Leo graded are listed, and
+// each carries its week, so a skipped game shows as a gap instead of being hidden.
+let GRADED_ROWS = null;
+function gradedRows() {
+  if (GRADED_ROWS) return GRADED_ROWS;
+  GRADED_ROWS = [];
+  let txt = "";
+  try { txt = fs.readFileSync(path.join(ROOT, "data/nfl/nfl-props-graded.csv"), "utf8"); } catch (e) { return GRADED_ROWS; }
+  const lines = txt.split(/\r?\n/).filter(Boolean);
+  const head = (lines.shift() || "").split(",");
+  const ix = k => head.indexOf(k);
+  const I = { date: ix("date"), week: ix("week"), gid: ix("game_id"), mu: ix("matchup"), team: ix("team"), opp: ix("opponent"),
+    player: ix("player"), market: ix("market"), actual: ix("actual"), excluded: ix("excluded") };
+  if (Object.values(I).some(v => v < 0)) return GRADED_ROWS;
+  for (const ln of lines) {
+    const c = ln.split(",");
+    if (c.length !== head.length) continue;
+    const actual = c[I.actual];
+    if (c[I.excluded] || actual === "" || !Number.isFinite(+actual)) continue;
+    GRADED_ROWS.push({ date: c[I.date], week: c[I.week], gid: c[I.gid], away: (c[I.mu].split("@")[0] || "").trim(),
+      team: c[I.team], opp: c[I.opp], key: normName(c[I.player]), market: c[I.market], actual: +actual });
+  }
+  return GRADED_ROWS;
+}
+const RECENT_MKT = { QB_PASS_YARDS: "passing yards", RB_RUSH_YARDS: "rushing yards", WR_REC_YARDS: "receiving yards" };
+function recentLineFor(p) {
+  const key = normName(p.name);
+  const mine = gradedRows().filter(r => r.key === key && RECENT_MKT[r.market]);
+  if (!mine.length) return null;
+  const pos = String(p.pos || "").toUpperCase();
+  const pref = pos.startsWith("QB") ? "QB_PASS_YARDS" : pos.startsWith("RB") ? "RB_RUSH_YARDS" : (pos.startsWith("WR") || pos.startsWith("TE")) ? "WR_REC_YARDS" : null;
+  const counts = {};
+  mine.forEach(r => { counts[r.market] = (counts[r.market] || 0) + 1; });
+  const market = (pref && counts[pref]) ? pref : Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+  const seen = new Set();
+  const games = mine.filter(r => r.market === market).sort((a, b) => (a.date < b.date ? 1 : -1))
+    .filter(r => (seen.has(r.gid) ? false : (seen.add(r.gid), true))).slice(0, 5);
+  if (games.length < 3) return null;
+  const avg = Math.round(games.reduce((s, r) => s + r.actual, 0) / games.length);
+  const list = games.map(r => `${r.actual} ${r.team === r.away ? "at" : "vs"} the ${TEAMS.nick(r.opp)} (Week ${r.week})`).join(", ");
+  return { label: RECENT_MKT[market], n: games.length, avg, list };
+}
+
 function renderPlayerPage({ p, game, leans, recs, tds, teammates }) {
   const seasonLine = seasonLineFor(p, game);
-  const seasonHtml = seasonLine
-    ? `<section class="panel" aria-label="This season"><h2 style="margin:0 0 8px;font-size:1.15rem">${esc(p.name)} this season</h2><p style="margin:0">${esc(p.name)}: ${esc(seasonLine)}</p></section>`
+  const recent = recentLineFor(p);
+  const recentP = recent
+    ? `<p style="margin:${seasonLine ? "8px" : "0"} 0 0">Last ${recent.n} games Leo graded, ${esc(recent.label)}: ${esc(recent.list)}. That is ${recent.avg} a game.</p>`
+    : "";
+  const seasonHtml = (seasonLine || recentP)
+    ? `<section class="panel" aria-label="This season"><h2 style="margin:0 0 8px;font-size:1.15rem">${esc(p.name)} this season</h2>${seasonLine ? `<p style="margin:0">${esc(p.name)}: ${esc(seasonLine)}</p>` : ""}${recentP}</section>`
     : "";
   const fullTeam = TEAMS.full(p.team);
   const nickTeam = TEAMS.nick(p.team);
