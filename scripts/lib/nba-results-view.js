@@ -143,7 +143,7 @@ function make(nick) {
     const kpiHtml = '<section class="kpi-grid" aria-label="NBA running record">' +
       kpiCard("Leo Picks (ML) &middot; since " + esc(dayShort(P.from).replace(/^\w+, /, "")), P.n ? rec(P) : "0-0",
         '<span class="kpi-unit ' + uCls(P.units || 0) + '">' + u(P.units || 0) + '</span>',
-        (P.n < 50 ? P.n + " of 50 graded calls" : P.n + " graded calls") + " &middot; 65%+ fav (-230 to -115, guarded)", "navy") +
+        (P.n < 50 ? P.n + " of 50 graded calls" : P.n + " graded calls") + " &middot; 65%+ fav (-150 to -115, guarded)", "navy") +
       (PC ? kpiCard("Player Leans &middot; since Dec 16", pcRec,
         '<span class="kpi-unit ' + uCls(PC.units || 0) + '">' + u(PC.units || 0) + '</span>',
         pcSample + ' &middot; <a href="#prop-calls">every lean, day by day</a>', PC.units > 0.004 ? "good" : PC.units < -0.004 ? "bad" : "accent") : "") +

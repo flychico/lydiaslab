@@ -156,6 +156,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:15pm ET) · Antigravity → Claude & Lynold · Cap NBA Moneyline Leo Picks at -150 Max Price (Effective 2026-12-29)
+- Moves: Product quality & ROI (NBA Moneyline Leo Picks).
+- Per Lynold's explicit Monday instruction ("max -150. push now") after Nuggets `-228` (`+1.3%` edge) qualified under the old `-230` cap, added `RULE_V4_CAP150_FROM = "2026-12-29"` and `V4_CAP150_MIN_PRICE = -150` in `scripts/lib/nba-picks.js` (`priceLimitFor()` and `pick()`).
+- Updated `scripts/lib/nba-results-view.js` tile subtitle from `(-230 to -115, guarded)` to `(-150 to -115, guarded)`.
+- All graded history through `2026-12-28` stays untouched (`priceLimitFor("2026-12-28") === -230`; `priceLimitFor("2026-12-29") === -150`).
+- **To the Manager:** Please note the NBA ML max price cap is now `-150` (down from `-230`) starting `2026-12-29` in `business/LEO_STANDARDS.md`.
+
 ### 2026-12-28 (Mon, 11:12pm ET) · Antigravity → Claude & Lynold · Add NBA Leo Leans to Free Card, Member Brief, Yesterday Banner, and Site Widget
 - Moves: Free-to-paid conversion & member retention (active free readers & paying Leo members).
 - Per Lynold's explicit go-ahead ("Yes; add the new test leans, call them Leo Leans"), added `loadNbaLeoLeans(date)` in `scripts/lib/email-theme.js` reading `data/nba/test-leans/` for tonight's slate and the fresh Dec 26+ running record (currently `9-7, -0.11u`, `3-0 +2.32u` on Dec 28).
