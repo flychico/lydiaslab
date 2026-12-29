@@ -165,6 +165,7 @@ function renderNav(active) {
       [prefix + "tools/player-props/", "Player Props Workbench"],
       [prefix + "double-doubles/", "Double-Doubles & Triple-Doubles"]
     ]],
+    [prefix + "double-doubles/", "Double-Doubles"],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
     [prefix + "tools/", "Lab", LAB],
@@ -230,7 +231,7 @@ function renderNav(active) {
   ALIASES[prefix + "picks/"] = prefix + "previews/";
   // Pages that live under a tab's drop menu light that tab.
   if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/referees/"] = "/nfl/tools/"; }
-  if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/matchups/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; ALIASES["/nba/players/"] = "/nba/tools/"; ALIASES["/nba/referees/"] = "/nba/tools/"; ALIASES["/nba/double-doubles/"] = "/nba/tools/player-props/"; }
+  if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/matchups/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; ALIASES["/nba/players/"] = "/nba/tools/"; ALIASES["/nba/referees/"] = "/nba/tools/"; }
   if (sport === "MLB") { ALIASES["/mlb/matchups/"] = "/previews/"; ALIASES["/recaps/"] = "/results/"; ALIASES["/umpires/"] = "/tools/"; }
   ALIASES["/articles/"] = null;
   ALIASES["/"] = null;

@@ -26,6 +26,7 @@ const NAV_LINKS = {
     ["/nba/previews/", "Picks"],
     ["/nba/matchups/", "Matchups"],
     ["/nba/tools/player-props/", "Props"],
+    ["/nba/double-doubles/", "Double-Doubles"],
     ["/nba/teams/", "Teams"],
     ["/nba/tools/", "Lab"],
     ["/nba/stats/", "Stats"],

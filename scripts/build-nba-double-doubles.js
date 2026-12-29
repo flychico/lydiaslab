@@ -251,13 +251,13 @@ function directAnswerBox(players, games, dateStr) {
   const dShort = fmtDateShort(dateStr);
   const fmtLeader = p => `${p.player} (${NBA.nick(p.team)}, ${pct(p.dd_prob)}, fair ${p.dd_odds}, proj ${r1(p.pts)}p/${r1(p.reb)}r/${r1(p.ast)}a)`;
   const leadSentence = top3.length >= 3
-    ? `For tonight's NBA slate (${dShort}, ${games.length} games), Leo projects <strong>${esc(fmtLeader(top3[0]))}</strong>, <strong>${esc(fmtLeader(top3[1]))}</strong>, and <strong>${esc(fmtLeader(top3[2]))}</strong> as the highest-probability double-double candidates.`
-    : `For tonight's NBA slate (${dShort}), Leo leads with ${top3.map(p => `<strong>${esc(fmtLeader(p))}</strong>`).join(" and ")}.`;
+    ? `On tonight's ${dShort} slate (${games.length} games), <strong>${esc(fmtLeader(top3[0]))}</strong>, <strong>${esc(fmtLeader(top3[1]))}</strong>, and <strong>${esc(fmtLeader(top3[2]))}</strong> have the best chance at a double-double.`
+    : `On tonight's ${dShort} slate, ${top3.map(p => `<strong>${esc(fmtLeader(p))}</strong>`).join(" and ")} lead the board.`;
   const tdBit = topTd && topTd.td_prob >= 0.05
-    ? `Top triple-double watch: <strong>${esc(topTd.player)}</strong> (${esc(NBA.nick(topTd.team))}, ${pct(topTd.td_prob)}, fair ${esc(topTd.td_odds)}). `
+    ? `Best triple-double shot: <strong>${esc(topTd.player)}</strong> (${esc(NBA.nick(topTd.team))}, ${pct(topTd.td_prob)}, fair ${esc(topTd.td_odds)}). `
     : "";
   const sleepBit = topSleeper
-    ? `Top double-double sleeper: <strong>${esc(topSleeper.player)}</strong> (${esc(NBA.nick(topSleeper.team))}, ${pct(topSleeper.dd_prob)}, fair ${esc(topSleeper.dd_odds)}). `
+    ? `Sleeper to watch: <strong>${esc(topSleeper.player)}</strong> (${esc(NBA.nick(topSleeper.team))}, ${pct(topSleeper.dd_prob)}, fair ${esc(topSleeper.dd_odds)}). `
     : "";
   return `<section class="dd-answer" id="direct-answer" aria-label="Direct answer for NBA double-double predictions tonight">
 <div class="dd-ans-head">
@@ -266,11 +266,11 @@ function directAnswerBox(players, games, dateStr) {
 </div>
 <h2>Who is most likely to get a double-double in the NBA tonight?</h2>
 <p class="dd-ans-lead">${leadSentence}</p>
-<p class="dd-ans-sub">${tdBit}${sleepBit}Featured boards exclude Out, Doubtful, and Questionable players and require at least 20 projected minutes. Probabilities come purely from Leo's pre-tip points, rebounds, and assists distributions with zero sportsbook odds as model inputs; projections only, not graded official calls.</p>
+<p class="dd-ans-sub">${tdBit}${sleepBit}Players listed Out, Doubtful, or Questionable are left off, and everyone shown is projected for at least 20 minutes. Numbers come from Leo's points, rebounds, and assists model with no sportsbook odds used. These are projections, not graded calls.</p>
 <div class="dd-ans-facts">
-<span><strong>Top 3 DD chances:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.dd_prob)}`).join(" &middot; ")}</span>
-<span><strong>Slate:</strong> ${games.length} games, ${players.length} projected players</span>
-<span><strong>Next step:</strong> <a href="#top20">See full Top 20 table</a> &middot; <a href="#free-card">Free pre-tip email</a></span>
+<span><strong>Top 3:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.dd_prob)}`).join(" &middot; ")}</span>
+<span><strong>Slate:</strong> ${games.length} games, ${players.length} players</span>
+<span><a href="#top20">Full Top 20 table</a> &middot; <a href="#free-card">Free pre-tip email</a></span>
 </div>
 </section>`;
 }
@@ -284,7 +284,7 @@ function leaderboard(players, dateStr) {
 <span class="ldr-bar"><span style="width:${Math.round(p.dd_prob * 100)}%"></span></span>
 </li>`).join("\n");
   return `<section class="ldr" id="leaders">
-<p class="ldr-eye">${esc(fmtDateShort(dateStr))} · Leo's Top Healthy Double-Double Candidates (Projections Only)</p>
+<p class="ldr-eye">${esc(fmtDateShort(dateStr))} · Leo's top double-double chances</p>
 <ol class="ldr-list">
 ${rows}
 </ol>
@@ -305,7 +305,7 @@ function tripleDoubleSection(players, dateStr) {
 </article>`).join("\n");
   return `<section id="triple-doubles" style="margin:18px 0 22px">
 <h2 style="margin:0 0 4px">NBA Triple-Double Watch (${esc(fmtDateShort(dateStr))})</h2>
-<p class="dim small" style="margin:0 0 12px">Healthy players with the highest combined probability of reaching 10+ in points, rebounds, and assists tonight. Projections only, not graded calls.</p>
+<p class="dim small" style="margin:0 0 12px">Players with the best shot at 10+ in points, rebounds, and assists tonight.</p>
 <div class="dd-grid">${cards}</div>
 </section>`;
 }
@@ -323,7 +323,7 @@ function sleepersSection(players, dateStr) {
 </article>`).join("\n");
   return `<section id="sleepers" style="margin:18px 0 22px">
 <h2 style="margin:0 0 4px">Double-Double Sleepers (${esc(fmtDateShort(dateStr))})</h2>
-<p class="dim small" style="margin:0 0 12px">Healthy players in the 16% to 44% range (fair +130 to +525), highlighting rotation step-ups when teammates are out. Information only, not graded calls.</p>
+<p class="dim small" style="margin:0 0 12px">Healthy players in the 16% to 44% range (fair +130 to +525), with rotation step-ups listed first when teammates are out.</p>
 <div class="dd-grid">${cards}</div>
 </section>`;
 }
@@ -345,13 +345,12 @@ function everyGameTable(players, games) {
   }).filter(Boolean).join("\n");
   if (!rows) return "";
   return `<section id="every-game">
-<h2>Leo's likeliest double-double in every game</h2>
+<h2>Most likely double-double in every game</h2>
 <div class="table-wrap"><table class="dd-table">
-<thead><tr><th>Game</th><th>Top candidate</th><th class="num">DD chance</th></tr></thead>
+<thead><tr><th>Game</th><th>Top player</th><th class="num">DD chance</th></tr></thead>
 <tbody>
 ${rows}
 </tbody></table></div>
-<p class="dim small">Projections only, not part of Leo's official graded record.</p>
 </section>`;
 }
 
@@ -366,8 +365,8 @@ function top20Table(players, dateStr) {
   const inlineCtaRow = `<tr class="dd-inline-cta-row" data-no-sort="1"><td colspan="${colCount}"><div class="dd-inline-cta">
 <div class="dd-inline-copy">
 <div class="dd-inline-eye">Free Pre-Tip Card &middot; Zero Spam &middot; 1-Click Unsubscribe</div>
-<div class="dd-inline-title">Get tonight's NBA projections &amp; lineup updates free before tip</div>
-<p class="dd-inline-sub">Points, rebounds, assists, injury step-ups, and referee splits in one email before tipoff. Free forever.</p>
+<div class="dd-inline-title">Get tonight's NBA projections before tip</div>
+<p class="dd-inline-sub">Points, rebounds, assists, injury step-ups, and referee splits in one free email.</p>
 </div>
 <div class="dd-inline-right">
 <form class="lydia-signup-form dd-inline-form" data-list="free-preview" data-slot="dd-inline" data-thanks="You are on the list. Tonight's free NBA card arrives before tip.">
@@ -375,7 +374,7 @@ function top20Table(players, dateStr) {
 <input type="hidden" name="bot-field">
 <button type="submit">Send Free Card &rarr;</button>
 </form>
-<div class="dd-inline-trial">Want the live Lab board (every lane tracked to 200 graded) and nightly sheets? <a href="/membership/#join" data-leo-trial-cta="nba_dd_inline">Start 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
+<div class="dd-inline-trial">Want the live Lab board and nightly sheets? <a href="/membership/#join" data-leo-trial-cta="nba_dd_inline">Start a 7-day free trial ($0 for 7 days, then $10/wk) &rarr;</a></div>
 </div>
 </div></td></tr>`;
   const rowList = [];
@@ -393,7 +392,7 @@ function top20Table(players, dateStr) {
   if (top.length <= 5) rowList.push(inlineCtaRow);
   return `<section id="top20">
 <h2>Top 20 NBA double-double chances (${esc(dShort)})</h2>
-<p class="dim small">Healthy players across tonight's slate, highest probability first. Tap a heading to sort.</p>
+<p class="dim small">Healthy players on tonight's slate, highest chance first. Tap a column heading to sort.</p>
 <div class="table-wrap"><table class="dd-table dd-sort">
 <thead><tr><th class="num"><button type="button" data-sort="rank">#</button></th><th>Player and game</th><th class="num"><button type="button" data-sort="dd">DD chance</button></th><th class="num hide-sm"><button type="button" data-sort="td">Proj PTS/REB/AST</button></th><th class="num"><button type="button" data-sort="dds">Season DD</button></th><th class="hide-sm">Last 5</th></tr></thead>
 <tbody>
@@ -416,26 +415,26 @@ function buildHtml(slate) {
   const updated = new Date(NOW).toISOString();
 
   const title = `NBA Double-Double & Triple-Double Predictions Tonight (${dShort}): Leo's Odds | Leo by ND Horizon`;
-  const desc = `NBA double-double and triple-double probabilities for ${dShort}: ${best.slice(0, 3).map(p => `${p.player} ${pct(p.dd_prob)}`).join(", ")}. Projections, Last 5 hit logs, and sleepers with zero book odds as model inputs.`;
+  const desc = `NBA double-double and triple-double chances for ${dShort}: ${best.slice(0, 3).map(p => `${p.player} ${pct(p.dd_prob)}`).join(", ")}. Stat projections, last-five logs, and sleepers with no book odds used.`;
 
   const faq = [
     {
       q: "Who is most likely to get a double-double in the NBA tonight?",
-      a: `For ${dShort} (${games.length} games), Leo projects ${best.slice(0, 3).map(p => `${p.player} (${NBA.nick(p.team)}, ${pct(p.dd_prob)}, fair ${p.dd_odds})`).join(", ")} as the highest-probability healthy double-double candidates.${topSleeper ? ` Top sleeper: ${topSleeper.player} (${NBA.nick(topSleeper.team)}, ${pct(topSleeper.dd_prob)}).` : ""} Projections only, not graded official calls.`
+      a: `On ${dShort} (${games.length} games), ${best.slice(0, 3).map(p => `${p.player} (${NBA.nick(p.team)}, ${pct(p.dd_prob)}, fair ${p.dd_odds})`).join(", ")} have the best chance at a double-double.${topSleeper ? ` Sleeper to watch: ${topSleeper.player} (${NBA.nick(topSleeper.team)}, ${pct(topSleeper.dd_prob)}).` : ""} These are projections, not graded calls.`
     },
     {
       q: "Who has the best chance for a triple-double in the NBA tonight?",
       a: topTd
-        ? `Leo's top triple-double candidate on ${dShort} is ${topTd.player} (${NBA.nick(topTd.team)}) at ${pct(topTd.td_prob)} (fair ${topTd.td_odds}), projected for ${r1(topTd.pts)} points, ${r1(topTd.reb)} rebounds, and ${r1(topTd.ast)} assists.`
-        : `Leo updates triple-double probabilities daily as soon as the NBA slate and injury reports are posted.`
+        ? `On ${dShort}, ${topTd.player} (${NBA.nick(topTd.team)}) leads at ${pct(topTd.td_prob)} (fair ${topTd.td_odds}), projected for ${r1(topTd.pts)} points, ${r1(topTd.reb)} rebounds, and ${r1(topTd.ast)} assists.`
+        : `Triple-double numbers post daily once the NBA slate and injury reports are out.`
     },
     {
       q: "How does Leo calculate double-double and triple-double probabilities?",
-      a: "From each player's pre-tip projected points, rebounds, and assists and their individual game-to-game standard deviations, adjusted for confirmed starting lineups, minutes trends, rest, and injured teammates. Sportsbook lines and odds are never used as model inputs."
+      a: "Each player's chance comes from his projected points, rebounds, and assists and his game-to-game spread in those stats, adjusted for confirmed starters, minutes trends, rest, and injured teammates. Sportsbook odds are never used in the model."
     },
     {
       q: "When does this page update?",
-      a: "It builds automatically ahead of every NBA slate and refreshes throughout the day as official injury reports and starting lineups come in."
+      a: "It rebuilds before every NBA slate and updates through the day as injury reports and starting lineups come in."
     }
   ];
 
@@ -453,7 +452,7 @@ function buildHtml(slate) {
   const body = `
 <p class="eyebrow"><a href="/nba/scoreboard/">NBA</a> · Double-Doubles &amp; Triple-Doubles</p>
 <h1>NBA double-double predictions tonight, ${esc(dLong)}</h1>
-<p class="dd-dek">Leo's double-double and triple-double probabilities, projected stat lines, and Last 5 hit logs for ${esc(dShort)}. Projections only, not part of Leo's official graded record.</p>
+<p class="dd-dek">Tonight's double-double and triple-double chances, projected stat lines, and last-five logs for ${esc(dShort)}.</p>
 <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/methodology/">Leo</a>, the New Dawn Horizon sports model · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${directAnswerBox(players, games, dateStr)}
 ${leaderboard(players, dateStr)}
@@ -465,12 +464,11 @@ ${everyGameTable(players, games)}
 ${top20Table(players, dateStr)}
 <section id="how">
 <h2>How to read the double-double board</h2>
-<p>Every player's probability comes from Leo's pre-tip projections for points, rebounds, and assists and each player's empirical variance. Players listed Out, Doubtful, or Questionable are excluded from featured lists.</p>
+<p>Each chance comes from Leo's pre-tip points, rebounds, and assists projections and that player's own game-to-game variance. Players listed Out, Doubtful, or Questionable are left off the featured boards, and Leo never uses sportsbook lines as model inputs.</p>
 <ul class="key">
-<li><strong>DD chance &amp; Fair odds</strong>: Leo's probability the player reaches 10+ in at least two of points, rebounds, and assists, converted to fair American odds with no bookmaker margin.</li>
-<li><strong>Triple-Double Watch</strong>: probability the player reaches 10+ in all three categories (PTS, REB, and AST).</li>
-<li><strong>Last 5</strong>: each player's five most recent played games, newest first (gold DD = double-double, navy-gold TD = triple-double).</li>
-<li><strong>Zero market inputs</strong>: Leo never feeds sportsbook odds or lines into its player models.</li>
+<li><strong>DD chance &amp; Fair odds</strong>: chance a player hits 10+ in at least two of points, rebounds, and assists, shown as fair American odds with no bookmaker margin.</li>
+<li><strong>Triple-Double Watch</strong>: chance a player hits 10+ in all three categories.</li>
+<li><strong>Last 5</strong>: the player's five most recent played games, newest first (gold DD = double-double, navy-gold TD = triple-double).</li>
 </ul>
 </section>
 ${SEO.faqHtml(faq, `Questions about NBA double-doubles (${dShort})`)}
