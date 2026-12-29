@@ -80,6 +80,10 @@ jobs:
         continue-on-error: true
         run: node scripts/clean-internal-copy.js
 
+      - name: Build GSC indexing queue
+        continue-on-error: true
+        run: node scripts/build-gsc-queue.js || true
+
       - name: Commit and push if changed
         run: |
           set -euo pipefail
@@ -90,7 +94,7 @@ jobs:
                   nba/scoreboard nba/previews nba/results nba/recaps nba/stats nba/players nba/tools/injury-tracker \
                   nba/predictions nba/matchups nba/leans nba/teams nba/referees img/share \
                   nba/tools/player-props \
-                  parlay nfl/week nfl/trends nba/trends data/share-cards.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
+                  parlay nfl/week nfl/trends nba/trends data/share-cards.json data/seo/gsc-queue.json 'nba/*-prediction-odds-*' 'nfl/*-prediction-odds-*'
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "Prerender hub pages"
           # Another workflow (NFL or NBA publish, grade) often pushes the same pages

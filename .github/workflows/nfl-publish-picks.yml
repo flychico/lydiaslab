@@ -228,6 +228,10 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      - name: Build GSC indexing queue
+        continue-on-error: true
+        run: node scripts/build-gsc-queue.js || true
+
       - name: Update pipeline health status
         if: ${{ steps.slate.outputs.games != '0' && steps.gate.outcome == 'success' }}
         continue-on-error: true

@@ -311,6 +311,10 @@ jobs:
         continue-on-error: true
         run: node scripts/render-share-cards.js || true
 
+      - name: Build GSC indexing queue
+        continue-on-error: true
+        run: node scripts/build-gsc-queue.js || true
+
       - name: Update pipeline health status
         continue-on-error: true
         run: node scripts/update-health-status.js --job nba_publish --date "${{ steps.d.outputs.date }}" --early "${{ needs.check.outputs.early == 'true' }}" --workflow "nba-publish.yml" || true
@@ -320,7 +324,7 @@ jobs:
           set -euo pipefail
           git config user.name "lydia-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/nba data/predictions data/ratings data/officiating data/status data/feed data/trends/nba-game-trends.json data/trends/nba-games.json data/trends/nba-library.json data/trends/nba-hub.json data/trends/nba-agree.json nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html $(ls -d x 2>/dev/null)
+          git add data/nba data/predictions data/ratings data/officiating data/status data/feed data/seo data/trends/nba-game-trends.json data/trends/nba-games.json data/trends/nba-library.json data/trends/nba-hub.json data/trends/nba-agree.json nba/results nfl/results/index.html $(ls -d data/parlay parlay 2>/dev/null) data/x-queue nba sitemap.xml llms-full.txt data/email-log img/share data/share-cards.json nfl/results/index.html $(ls -d x 2>/dev/null)
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -m "NBA card ${{ steps.d.outputs.date }}"
           # Discard unstaged edits outside the NBA commit (e.g. render-share-cards.js touching nfl/matchups/)

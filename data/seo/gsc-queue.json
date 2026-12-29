@@ -1,0 +1,838 @@
+{
+  "generated_at": "2026-12-29T05:23:03.920Z",
+  "today_ny": "2026-12-29",
+  "tomorrow_ny": "2026-12-30",
+  "request_budget": {
+    "max_daily_requests": 10,
+    "order": "2 priority_hubs -> 4 games -> 2 players_tomorrow -> 2 remaining games (unused slots spill over)",
+    "stale_crawl_days": 3,
+    "request_cooldown_days": 7,
+    "score_cap": 10
+  },
+  "priority_hubs": [
+    {
+      "url": "https://ndhorizon.com/nba/new-years-player-props/",
+      "label": "NBA New Year's Eve & New Year's Day Player Props (Dec 31 & Jan 1)",
+      "source": "priority-urls.json"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/double-doubles/",
+      "label": "NBA Double-Double & Triple-Double Projections Hub (newly launched)",
+      "source": "priority-urls.json"
+    },
+    {
+      "url": "https://ndhorizon.com/nfl/anytime-touchdowns/",
+      "label": "NFL Anytime Touchdown Scorers Hub (top ChatGPT sign-up page)",
+      "source": "priority-urls.json"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/tools/player-props/",
+      "label": "NBA Player Props Workbench",
+      "source": "priority-urls.json"
+    },
+    {
+      "url": "https://ndhorizon.com/data-feed/",
+      "label": "Leo Open Sports Data Feed",
+      "source": "priority-urls.json"
+    },
+    {
+      "url": "https://ndhorizon.com/membership/",
+      "label": "Leo Membership & Lab",
+      "source": "priority-urls.json"
+    },
+    {
+      "url": "https://ndhorizon.com/nfl/week/2026-week-17/",
+      "label": "NFL Week 17 Predictions Card",
+      "source": "auto-nfl-week"
+    },
+    {
+      "url": "https://ndhorizon.com/articles/why-55-percent-on-nba-player-props-still-loses/",
+      "label": "New tentpole or article in sitemap",
+      "source": "auto-sitemap-new"
+    }
+  ],
+  "games_tomorrow": [
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "days_ahead": 1,
+      "start_utc": "2026-12-31T00:00:00.000Z",
+      "away": "NO",
+      "home": "DET",
+      "away_name": "New Orleans Pelicans",
+      "home_name": "Detroit Pistons",
+      "matchup": "Pelicans at Pistons",
+      "url": "https://ndhorizon.com/nba/matchups/pelicans-vs-pistons/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "days_ahead": 1,
+      "start_utc": "2026-12-31T00:30:00.000Z",
+      "away": "WSH",
+      "home": "TOR",
+      "away_name": "Washington Wizards",
+      "home_name": "Toronto Raptors",
+      "matchup": "Wizards at Raptors",
+      "url": "https://ndhorizon.com/nba/matchups/raptors-vs-wizards/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "days_ahead": 1,
+      "start_utc": "2026-12-31T01:00:00.000Z",
+      "away": "BOS",
+      "home": "CHI",
+      "away_name": "Boston Celtics",
+      "home_name": "Chicago Bulls",
+      "matchup": "Celtics at Bulls",
+      "url": "https://ndhorizon.com/nba/matchups/bulls-vs-celtics/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "days_ahead": 1,
+      "start_utc": "2026-12-31T02:00:00.000Z",
+      "away": "PHI",
+      "home": "PHX",
+      "away_name": "Philadelphia 76ers",
+      "home_name": "Phoenix Suns",
+      "matchup": "76ers at Suns",
+      "url": "https://ndhorizon.com/nba/matchups/76ers-vs-suns/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "days_ahead": 1,
+      "start_utc": "2026-12-31T02:00:00.000Z",
+      "away": "NY",
+      "home": "UTAH",
+      "away_name": "New York Knicks",
+      "home_name": "Utah Jazz",
+      "matchup": "Knicks at Jazz",
+      "url": "https://ndhorizon.com/nba/matchups/jazz-vs-knicks/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "days_ahead": 1,
+      "start_utc": "2026-12-31T03:00:00.000Z",
+      "away": "HOU",
+      "home": "GS",
+      "away_name": "Houston Rockets",
+      "home_name": "Golden State Warriors",
+      "matchup": "Rockets at Warriors",
+      "url": "https://ndhorizon.com/nba/matchups/rockets-vs-warriors/"
+    }
+  ],
+  "nfl_next_7d": [
+    {
+      "sport": "nfl",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2027-01-01T01:15:00Z",
+      "away": "Baltimore Ravens",
+      "home": "Cincinnati Bengals",
+      "away_name": "Baltimore Ravens",
+      "home_name": "Cincinnati Bengals",
+      "matchup": "Ravens at Bengals",
+      "url": "https://ndhorizon.com/nfl/matchups/bengals-vs-ravens/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-02",
+      "days_ahead": 4,
+      "start_utc": "2027-01-02T21:30:00Z",
+      "away": "Washington Commanders",
+      "home": "Jacksonville Jaguars",
+      "away_name": "Washington Commanders",
+      "home_name": "Jacksonville Jaguars",
+      "matchup": "Commanders at Jaguars",
+      "url": "https://ndhorizon.com/nfl/matchups/commanders-vs-jaguars/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-02",
+      "days_ahead": 4,
+      "start_utc": "2027-01-03T01:00:00Z",
+      "away": "Kansas City Chiefs",
+      "home": "Los Angeles Chargers",
+      "away_name": "Kansas City Chiefs",
+      "home_name": "Los Angeles Chargers",
+      "matchup": "Chiefs at Chargers",
+      "url": "https://ndhorizon.com/nfl/matchups/chargers-vs-chiefs/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "Buffalo Bills",
+      "home": "Miami Dolphins",
+      "away_name": "Buffalo Bills",
+      "home_name": "Miami Dolphins",
+      "matchup": "Bills at Dolphins",
+      "url": "https://ndhorizon.com/nfl/matchups/bills-vs-dolphins/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "Indianapolis Colts",
+      "home": "Cleveland Browns",
+      "away_name": "Indianapolis Colts",
+      "home_name": "Cleveland Browns",
+      "matchup": "Colts at Browns",
+      "url": "https://ndhorizon.com/nfl/matchups/browns-vs-colts/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "Los Angeles Rams",
+      "home": "Tampa Bay Buccaneers",
+      "away_name": "Los Angeles Rams",
+      "home_name": "Tampa Bay Buccaneers",
+      "matchup": "Rams at Buccaneers",
+      "url": "https://ndhorizon.com/nfl/matchups/buccaneers-vs-rams/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "Minnesota Vikings",
+      "home": "New York Jets",
+      "away_name": "Minnesota Vikings",
+      "home_name": "New York Jets",
+      "matchup": "Vikings at Jets",
+      "url": "https://ndhorizon.com/nfl/matchups/jets-vs-vikings/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "New Orleans Saints",
+      "home": "Atlanta Falcons",
+      "away_name": "New Orleans Saints",
+      "home_name": "Atlanta Falcons",
+      "matchup": "Saints at Falcons",
+      "url": "https://ndhorizon.com/nfl/matchups/falcons-vs-saints/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "New York Giants",
+      "home": "Dallas Cowboys",
+      "away_name": "New York Giants",
+      "home_name": "Dallas Cowboys",
+      "matchup": "Giants at Cowboys",
+      "url": "https://ndhorizon.com/nfl/matchups/cowboys-vs-giants/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "Pittsburgh Steelers",
+      "home": "Tennessee Titans",
+      "away_name": "Pittsburgh Steelers",
+      "home_name": "Tennessee Titans",
+      "matchup": "Steelers at Titans",
+      "url": "https://ndhorizon.com/nfl/matchups/steelers-vs-titans/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T18:00:00Z",
+      "away": "Seattle Seahawks",
+      "home": "Carolina Panthers",
+      "away_name": "Seattle Seahawks",
+      "home_name": "Carolina Panthers",
+      "matchup": "Seahawks at Panthers",
+      "url": "https://ndhorizon.com/nfl/matchups/panthers-vs-seahawks/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T21:05:00Z",
+      "away": "Las Vegas Raiders",
+      "home": "Arizona Cardinals",
+      "away_name": "Las Vegas Raiders",
+      "home_name": "Arizona Cardinals",
+      "matchup": "Raiders at Cardinals",
+      "url": "https://ndhorizon.com/nfl/matchups/cardinals-vs-raiders/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T21:25:00Z",
+      "away": "Detroit Lions",
+      "home": "Chicago Bears",
+      "away_name": "Detroit Lions",
+      "home_name": "Chicago Bears",
+      "matchup": "Lions at Bears",
+      "url": "https://ndhorizon.com/nfl/matchups/bears-vs-lions/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-03T21:25:00Z",
+      "away": "Philadelphia Eagles",
+      "home": "San Francisco 49ers",
+      "away_name": "Philadelphia Eagles",
+      "home_name": "San Francisco 49ers",
+      "matchup": "Eagles at 49ers",
+      "url": "https://ndhorizon.com/nfl/matchups/49ers-vs-eagles/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-03",
+      "days_ahead": 5,
+      "start_utc": "2027-01-04T01:20:00Z",
+      "away": "Denver Broncos",
+      "home": "New England Patriots",
+      "away_name": "Denver Broncos",
+      "home_name": "New England Patriots",
+      "matchup": "Broncos at Patriots",
+      "url": "https://ndhorizon.com/nfl/matchups/broncos-vs-patriots/"
+    },
+    {
+      "sport": "nfl",
+      "date": "2027-01-04",
+      "days_ahead": 6,
+      "start_utc": "2027-01-05T01:15:00Z",
+      "away": "Houston Texans",
+      "home": "Green Bay Packers",
+      "away_name": "Houston Texans",
+      "home_name": "Green Bay Packers",
+      "matchup": "Texans at Packers",
+      "url": "https://ndhorizon.com/nfl/matchups/packers-vs-texans/"
+    }
+  ],
+  "nba_2_to_3d": [
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2026-12-31T18:00:00.000Z",
+      "away": "SA",
+      "home": "CHA",
+      "away_name": "San Antonio Spurs",
+      "home_name": "Charlotte Hornets",
+      "matchup": "Spurs at Hornets",
+      "url": "https://ndhorizon.com/nba/matchups/hornets-vs-spurs/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2026-12-31T20:00:00.000Z",
+      "away": "MIL",
+      "home": "ATL",
+      "away_name": "Milwaukee Bucks",
+      "home_name": "Atlanta Hawks",
+      "matchup": "Bucks at Hawks",
+      "url": "https://ndhorizon.com/nba/matchups/bucks-vs-hawks/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2026-12-31T20:00:00.000Z",
+      "away": "LAC",
+      "home": "CLE",
+      "away_name": "LA Clippers",
+      "home_name": "Cleveland Cavaliers",
+      "matchup": "Clippers at Cavaliers",
+      "url": "https://ndhorizon.com/nba/matchups/cavaliers-vs-clippers/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2026-12-31T20:00:00.000Z",
+      "away": "ORL",
+      "home": "IND",
+      "away_name": "Orlando Magic",
+      "home_name": "Indiana Pacers",
+      "matchup": "Magic at Pacers",
+      "url": "https://ndhorizon.com/nba/matchups/magic-vs-pacers/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2026-12-31T21:00:00.000Z",
+      "away": "DEN",
+      "home": "MIN",
+      "away_name": "Denver Nuggets",
+      "home_name": "Minnesota Timberwolves",
+      "matchup": "Nuggets at Timberwolves",
+      "url": "https://ndhorizon.com/nba/matchups/nuggets-vs-timberwolves/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2026-12-31T23:00:00.000Z",
+      "away": "BKN",
+      "home": "SAC",
+      "away_name": "Brooklyn Nets",
+      "home_name": "Sacramento Kings",
+      "matchup": "Nets at Kings",
+      "url": "https://ndhorizon.com/nba/matchups/kings-vs-nets/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2027-01-01T01:00:00.000Z",
+      "away": "LAL",
+      "home": "NO",
+      "away_name": "Los Angeles Lakers",
+      "home_name": "New Orleans Pelicans",
+      "matchup": "Lakers at Pelicans",
+      "url": "https://ndhorizon.com/nba/matchups/lakers-vs-pelicans/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2027-01-01T01:00:00.000Z",
+      "away": "MIA",
+      "home": "OKC",
+      "away_name": "Miami Heat",
+      "home_name": "Oklahoma City Thunder",
+      "matchup": "Heat at Thunder",
+      "url": "https://ndhorizon.com/nba/matchups/heat-vs-thunder/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-31",
+      "days_ahead": 2,
+      "start_utc": "2027-01-01T02:00:00.000Z",
+      "away": "NY",
+      "home": "PHX",
+      "away_name": "New York Knicks",
+      "home_name": "Phoenix Suns",
+      "matchup": "Knicks at Suns",
+      "url": "https://ndhorizon.com/nba/matchups/knicks-vs-suns/"
+    }
+  ],
+  "players_tomorrow": [
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Jayson Tatum",
+      "team": "BOS",
+      "game": "Celtics at Bulls",
+      "game_url": "https://ndhorizon.com/nba/matchups/bulls-vs-celtics/",
+      "ppg": 27.1,
+      "pra": 41.3,
+      "url": "https://ndhorizon.com/nba/players/jayson-tatum/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Alperen Sengun",
+      "team": "HOU",
+      "game": "Rockets at Warriors",
+      "game_url": "https://ndhorizon.com/nba/matchups/rockets-vs-warriors/",
+      "ppg": 23,
+      "pra": 39.6,
+      "url": "https://ndhorizon.com/nba/players/alperen-sengun/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Karl-Anthony Towns",
+      "team": "NY",
+      "game": "Knicks at Jazz",
+      "game_url": "https://ndhorizon.com/nba/matchups/jazz-vs-knicks/",
+      "ppg": 21.2,
+      "pra": 38.6,
+      "url": "https://ndhorizon.com/nba/players/karl-anthony-towns/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Anthony Davis",
+      "team": "WSH",
+      "game": "Wizards at Raptors",
+      "game_url": "https://ndhorizon.com/nba/matchups/raptors-vs-wizards/",
+      "ppg": 24.2,
+      "pra": 38,
+      "url": "https://ndhorizon.com/nba/players/anthony-davis/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Jalen Brunson",
+      "team": "NY",
+      "game": "Knicks at Jazz",
+      "game_url": "https://ndhorizon.com/nba/matchups/jazz-vs-knicks/",
+      "ppg": 25.7,
+      "pra": 34.8,
+      "url": "https://ndhorizon.com/nba/players/jalen-brunson/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Devin Booker",
+      "team": "PHX",
+      "game": "76ers at Suns",
+      "game_url": "https://ndhorizon.com/nba/matchups/76ers-vs-suns/",
+      "ppg": 26.8,
+      "pra": 34.7,
+      "url": "https://ndhorizon.com/nba/players/devin-booker/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Tyrese Maxey",
+      "team": "PHI",
+      "game": "76ers at Suns",
+      "game_url": "https://ndhorizon.com/nba/matchups/76ers-vs-suns/",
+      "ppg": 24.7,
+      "pra": 33.2,
+      "url": "https://ndhorizon.com/nba/players/tyrese-maxey/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Joel Embiid",
+      "team": "PHI",
+      "game": "76ers at Suns",
+      "game_url": "https://ndhorizon.com/nba/matchups/76ers-vs-suns/",
+      "ppg": 19.9,
+      "pra": 33.1,
+      "url": "https://ndhorizon.com/nba/players/joel-embiid/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Keyonte George",
+      "team": "UTAH",
+      "game": "Knicks at Jazz",
+      "game_url": "https://ndhorizon.com/nba/matchups/jazz-vs-knicks/",
+      "ppg": 20.3,
+      "pra": 31.3,
+      "url": "https://ndhorizon.com/nba/players/keyonte-george/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Zion Williamson",
+      "team": "NO",
+      "game": "Pelicans at Pistons",
+      "game_url": "https://ndhorizon.com/nba/matchups/pelicans-vs-pistons/",
+      "ppg": 22.3,
+      "pra": 30.7,
+      "url": "https://ndhorizon.com/nba/players/zion-williamson/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "RJ Barrett",
+      "team": "TOR",
+      "game": "Wizards at Raptors",
+      "game_url": "https://ndhorizon.com/nba/matchups/raptors-vs-wizards/",
+      "ppg": 20,
+      "pra": 30.2,
+      "url": "https://ndhorizon.com/nba/players/rj-barrett/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Kevin Durant",
+      "team": "HOU",
+      "game": "Rockets at Warriors",
+      "game_url": "https://ndhorizon.com/nba/matchups/rockets-vs-warriors/",
+      "ppg": 21.5,
+      "pra": 30.1,
+      "url": "https://ndhorizon.com/nba/players/kevin-durant/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Yaxel Lendeborg",
+      "team": "GS",
+      "game": "Rockets at Warriors",
+      "game_url": "https://ndhorizon.com/nba/matchups/rockets-vs-warriors/",
+      "ppg": 18.4,
+      "pra": 29.9,
+      "url": "https://ndhorizon.com/nba/players/yaxel-lendeborg/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Trae Young",
+      "team": "WSH",
+      "game": "Wizards at Raptors",
+      "game_url": "https://ndhorizon.com/nba/matchups/raptors-vs-wizards/",
+      "ppg": 17.4,
+      "pra": 29.3,
+      "url": "https://ndhorizon.com/nba/players/trae-young/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Immanuel Quickley",
+      "team": "TOR",
+      "game": "Wizards at Raptors",
+      "game_url": "https://ndhorizon.com/nba/matchups/raptors-vs-wizards/",
+      "ppg": 18,
+      "pra": 28.9,
+      "url": "https://ndhorizon.com/nba/players/immanuel-quickley/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Michael Porter Jr.",
+      "team": "NO",
+      "game": "Pelicans at Pistons",
+      "game_url": "https://ndhorizon.com/nba/matchups/pelicans-vs-pistons/",
+      "ppg": 19,
+      "pra": 27.8,
+      "url": "https://ndhorizon.com/nba/players/michael-porter-jr/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Paul George",
+      "team": "BOS",
+      "game": "Celtics at Bulls",
+      "game_url": "https://ndhorizon.com/nba/matchups/bulls-vs-celtics/",
+      "ppg": 18.7,
+      "pra": 27.3,
+      "url": "https://ndhorizon.com/nba/players/paul-george/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Lauri Markkanen",
+      "team": "UTAH",
+      "game": "Knicks at Jazz",
+      "game_url": "https://ndhorizon.com/nba/matchups/jazz-vs-knicks/",
+      "ppg": 18.5,
+      "pra": 26.4,
+      "url": "https://ndhorizon.com/nba/players/lauri-markkanen/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Josh Giddey",
+      "team": "CHI",
+      "game": "Celtics at Bulls",
+      "game_url": "https://ndhorizon.com/nba/matchups/bulls-vs-celtics/",
+      "ppg": 10.4,
+      "pra": 26,
+      "url": "https://ndhorizon.com/nba/players/josh-giddey/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Caleb Wilson",
+      "team": "CHI",
+      "game": "Celtics at Bulls",
+      "game_url": "https://ndhorizon.com/nba/matchups/bulls-vs-celtics/",
+      "ppg": 17.9,
+      "pra": 25.8,
+      "url": "https://ndhorizon.com/nba/players/caleb-wilson/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Brandin Podziemski",
+      "team": "GS",
+      "game": "Rockets at Warriors",
+      "game_url": "https://ndhorizon.com/nba/matchups/rockets-vs-warriors/",
+      "ppg": 17,
+      "pra": 25.6,
+      "url": "https://ndhorizon.com/nba/players/brandin-podziemski/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Ausar Thompson",
+      "team": "DET",
+      "game": "Pelicans at Pistons",
+      "game_url": "https://ndhorizon.com/nba/matchups/pelicans-vs-pistons/",
+      "ppg": 11.3,
+      "pra": 25.6,
+      "url": "https://ndhorizon.com/nba/players/ausar-thompson/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Miles Bridges",
+      "team": "PHX",
+      "game": "76ers at Suns",
+      "game_url": "https://ndhorizon.com/nba/matchups/76ers-vs-suns/",
+      "ppg": 15.3,
+      "pra": 24.5,
+      "url": "https://ndhorizon.com/nba/players/miles-bridges/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-30",
+      "player": "Daniss Jenkins",
+      "team": "DET",
+      "game": "Pelicans at Pistons",
+      "game_url": "https://ndhorizon.com/nba/matchups/pelicans-vs-pistons/",
+      "ppg": 14.9,
+      "pra": 22.9,
+      "url": "https://ndhorizon.com/nba/players/daniss-jenkins/"
+    }
+  ],
+  "today_games_for_score": [
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T00:00:00.000Z",
+      "away": "CHI",
+      "home": "ATL",
+      "away_name": "Chicago Bulls",
+      "home_name": "Atlanta Hawks",
+      "matchup": "Bulls at Hawks",
+      "url": "https://ndhorizon.com/nba/matchups/bulls-vs-hawks/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T00:00:00.000Z",
+      "away": "ORL",
+      "home": "CHA",
+      "away_name": "Orlando Magic",
+      "home_name": "Charlotte Hornets",
+      "matchup": "Magic at Hornets",
+      "url": "https://ndhorizon.com/nba/matchups/hornets-vs-magic/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T00:00:00.000Z",
+      "away": "LAC",
+      "home": "IND",
+      "away_name": "LA Clippers",
+      "home_name": "Indiana Pacers",
+      "matchup": "Clippers at Pacers",
+      "url": "https://ndhorizon.com/nba/matchups/clippers-vs-pacers/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T01:00:00.000Z",
+      "away": "MIA",
+      "home": "DAL",
+      "away_name": "Miami Heat",
+      "home_name": "Dallas Mavericks",
+      "matchup": "Heat at Mavericks",
+      "url": "https://ndhorizon.com/nba/matchups/heat-vs-mavericks/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T01:00:00.000Z",
+      "away": "SA",
+      "home": "MEM",
+      "away_name": "San Antonio Spurs",
+      "home_name": "Memphis Grizzlies",
+      "matchup": "Spurs at Grizzlies",
+      "url": "https://ndhorizon.com/nba/matchups/grizzlies-vs-spurs/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T01:00:00.000Z",
+      "away": "MIL",
+      "home": "OKC",
+      "away_name": "Milwaukee Bucks",
+      "home_name": "Oklahoma City Thunder",
+      "matchup": "Bucks at Thunder",
+      "url": "https://ndhorizon.com/nba/matchups/bucks-vs-thunder/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T03:00:00.000Z",
+      "away": "BKN",
+      "home": "POR",
+      "away_name": "Brooklyn Nets",
+      "home_name": "Portland Trail Blazers",
+      "matchup": "Nets at Trail Blazers",
+      "url": "https://ndhorizon.com/nba/matchups/nets-vs-trail-blazers/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T03:00:00.000Z",
+      "away": "PHI",
+      "home": "SAC",
+      "away_name": "Philadelphia 76ers",
+      "home_name": "Sacramento Kings",
+      "matchup": "76ers at Kings",
+      "url": "https://ndhorizon.com/nba/matchups/76ers-vs-kings/"
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-29",
+      "days_ahead": 0,
+      "start_utc": "2026-12-30T03:30:00.000Z",
+      "away": "HOU",
+      "home": "LAL",
+      "away_name": "Houston Rockets",
+      "home_name": "Los Angeles Lakers",
+      "matchup": "Rockets at Lakers",
+      "url": "https://ndhorizon.com/nba/matchups/lakers-vs-rockets/"
+    }
+  ],
+  "skipped_not_in_sitemap": [
+    {
+      "url": "https://ndhorizon.com/nfl/anytime-touchdowns/2026-week-17/",
+      "reason": "priority:auto-nfl-week"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/matchups/spurs-vs-wizards/",
+      "reason": "game:nba:2027-01-01"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/matchups/magic-vs-pistons/",
+      "reason": "game:nba:2027-01-01"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/matchups/clippers-vs-raptors/",
+      "reason": "game:nba:2027-01-01"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/matchups/76ers-vs-bucks/",
+      "reason": "game:nba:2027-01-01"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/matchups/mavericks-vs-rockets/",
+      "reason": "game:nba:2027-01-01"
+    },
+    {
+      "url": "https://ndhorizon.com/nba/matchups/celtics-vs-jazz/",
+      "reason": "game:nba:2027-01-01"
+    }
+  ]
+}

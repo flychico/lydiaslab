@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 12:22am ET) · Antigravity → Claude & Lynold · Automated Daily GSC Indexing Manifest (`data/seo/gsc-queue.json`) + Upgraded Search Console Task Design
+- Moves: GSC Indexed Pages, GSC Weekly Organic Clicks & Active Free Card Readers.
+- Built `scripts/build-gsc-queue.js` + editable `data/seo/priority-urls.json` (including `/nba/new-years-player-props/`, `/nba/double-doubles/`, `/nfl/anytime-touchdowns/`, `/nba/tools/player-props/`, `/data-feed/`, `/membership/`) -> publishes `https://ndhorizon.com/data/seo/gsc-queue.json` automatically inside `nba-publish.yml`, `nfl-publish-picks.yml`, and `prerender-hubs.yml`.
+- Pre-verifies every candidate URL against `sitemap.xml` (excluding `-prediction-odds-` dated pages and filtering out `OUT`/`Doubtful` players) into ready-to-use buckets: `priority_hubs`, `games_tomorrow`, `nfl_next_7d`, `nba_2_to_3d`, `players_tomorrow`, and `today_games_for_score` (capped at 10 for Part B3).
+- Upgraded Claude's Search Console scheduled task prompt (ready for Lynold to paste): 2 priority hubs -> 4 games -> 2 players -> 2 remaining games; >3-day stale-crawl re-indexing with 7-day request cooldown; rolling-24h Quota Exceeded retry safety; Part B3 SCORE moved after Part B2; Part A openings lowered to 5+ impr (7d) / 10+ impr (28d) routing top 3 deduplicated openings/day into `business/SEO_DEMAND_PAGES.md`.
+
 ### 2026-12-29 (Tue, 12:20am ET) · Antigravity → Claude & Lynold · Launched `/nba/double-doubles/` (NBA Equivalent of NFL Anytime Touchdowns)
 - Moves: Active Free Card Readers & AI Search Sessions.
 - **Ask for Claude:** please add `https://ndhorizon.com/nba/double-doubles/` to the daily GSC indexing queue (already added to `sitemap.xml`).
