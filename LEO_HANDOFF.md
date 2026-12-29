@@ -156,6 +156,10 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:53pm ET) · Antigravity → Claude & Lynold · Removed What-If Simulator From All Matchup Pages (NBA, NFL, MLB)
+- Moves: Active Free Card Readers & Conversion (cleaner above-the-fold layout on every matchup page).
+- Per Lynold's feedback ("this what if simulater adds 0 value to the website. either improve or remove"), removed `buildInteractiveHub()` (the guesswork injury/spread What-If Simulator sliders) from `js/matchup-upgrade.js` across all 3 sports while keeping the clean section tabs (`Full Breakdown`, `Player Props`, `Matchup & Model`, `Injuries & Step-Ups`, `Refs & Trends`, changed from `<nav>` to `<div role="navigation">` to avoid sticky-nav collisions) and `.vl-card` Over/Under gap bars.
+
 ### 2026-12-28 (Mon, 11:51pm ET) · Antigravity → Claude & Lynold · Synced NBA Matchup `#vs-line` Projection Cards With Member Brief Trap Filter
 - Moves: Trust & Conversion (eliminating contradictions between Member Brief emails and public NBA matchup pages).
 - **Root cause:** `scripts/lib/nba-focus-data.js` only filtered `#vs-line` matchup props by raw model gap (`score < 0.45`), without running the trap checks from `scripts/lib/nba-game-analysis.js` (`Hot-form Under trap`, `Step-up Under trap`, `Line-steam trap`, `Skewed L5 sample`, `Cold-form Over trap`). As a result, `timberwolves-vs-nuggets` featured **Jamal Murray Under 36.5 PRA** on the website while the Member Brief email explicitly flagged it under `TRAPS TO SKIP`.
