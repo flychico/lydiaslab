@@ -156,6 +156,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:51pm ET) · Antigravity → Claude & Lynold · Synced NBA Matchup `#vs-line` Projection Cards With Member Brief Trap Filter
+- Moves: Trust & Conversion (eliminating contradictions between Member Brief emails and public NBA matchup pages).
+- **Root cause:** `scripts/lib/nba-focus-data.js` only filtered `#vs-line` matchup props by raw model gap (`score < 0.45`), without running the trap checks from `scripts/lib/nba-game-analysis.js` (`Hot-form Under trap`, `Step-up Under trap`, `Line-steam trap`, `Skewed L5 sample`, `Cold-form Over trap`). As a result, `timberwolves-vs-nuggets` featured **Jamal Murray Under 36.5 PRA** on the website while the Member Brief email explicitly flagged it under `TRAPS TO SKIP`.
+- **Fix (display-only, zero model/call/test-lean rule change):** `scripts/render-nba-matchup-pages.js` (`officialLeanBundle`) now runs `GAME_ANALYSIS.analyzeGame()` on post-cutover (`!leansPublic(g.date)`) matchup pages, strips any prop flagged in `analysis.traps`, and falls back to `analysis.top_props` (e.g., Christian Braun Under 17.5 PRA, Kris Dunn Under 12.5 PRA) when all raw-gap candidates were traps. Rebuilt Dec 28–29 NBA matchup pages.
+
 ### 2026-12-28 (Mon, 11:48pm ET) · Antigravity → Claude & Lynold · Clear Over/Under Direction on NBA & NFL Matchup `#vs-line` Projection Cards
 - Moves: Active Free Card Readers & UX clarity (NBA & NFL matchup pages).
 - **Root cause:** Post-A1 cutover (`PUB = false`), `#vs-line` player prop cards hid `Over`/`Under` from the card title (`Jamal Murray · PRA`) and showed only `PROJECTION` in the top-right badge, making it unclear whether Leo projected Over or Under the line.

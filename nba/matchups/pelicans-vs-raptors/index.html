@@ -315,7 +315,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
     </div>
     <div class="vl-body">
-      <p class="vl-disc"><b>Player projections:</b> These 5 player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
+      <p class="vl-disc"><b>Player projections:</b> These 3 player props show where Leo&rsquo;s projection sits furthest from the line. They are projections, not calls. Lines and projections update after each injury report.</p>
       <div id="nba-vs-line-live-bar" style="margin-bottom:12px"></div>
       <div class="vl-grid"><article class="vl-item">
       <div class="vl-top">
@@ -333,20 +333,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <p class="vl-note">Leo projects 9.4 PTS against a 7.5 line (last 5 avg 5.8).</p>
     </article><article class="vl-item">
       <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge" style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)">PROJECTS UNDER</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/collin-murray-boyles/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Collin Murray-Boyles</a> Under 24.5 PRA</h3>
-      <div class="vl-sub">Raptors</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>21.2</b></div>
-        <div class="vl-num"><small>Line</small><b>24.5 (-106)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-3.3</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="collinmurrayboyles|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 21.2 PRA against a 24.5 line (last 5 avg 29.6).</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
         <span class="vl-mkt">REB</span>
         <span class="vl-badge" style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)">PROJECTS OVER</span>
       </div>
@@ -359,20 +345,6 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       </div>
       <div class="vl-live" data-nba-vl-live="jeremiahfears|reb" style="margin-top:8px"></div>
       <p class="vl-note">Leo projects 4.3 REB against a 3.5 line (last 5 avg 4.6).</p>
-    </article><article class="vl-item">
-      <div class="vl-top">
-        <span class="vl-mkt">PRA</span>
-        <span class="vl-badge" style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)">PROJECTS UNDER</span>
-      </div>
-      <h3 class="vl-title"><a href="/nba/players/immanuel-quickley/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Immanuel Quickley</a> Under 31.5 PRA</h3>
-      <div class="vl-sub">Raptors</div>
-      <div class="vl-nums">
-        <div class="vl-num"><small>Leo</small><b>28.6</b></div>
-        <div class="vl-num"><small>Line</small><b>31.5 (-114)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-2.9</b></div>
-      </div>
-      <div class="vl-live" data-nba-vl-live="immanuelquickley|pra" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 28.6 PRA against a 31.5 line (last 5 avg 32).</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PTS</span>
@@ -839,7 +811,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Derik Queen","market":"pts","side":"over","line":7.5,"price":-134},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Collin Murray-Boyles","market":"pra","side":"under","line":24.5,"price":-106},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Jeremiah Fears","market":"reb","side":"over","line":3.5,"price":-131},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Immanuel Quickley","market":"pra","side":"under","line":31.5,"price":-114},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Saddiq Bey","market":"pts","side":"over","line":10.5,"price":-116}];
+  const leanCalls = [{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Derik Queen","market":"pts","side":"over","line":7.5,"price":-134},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Jeremiah Fears","market":"reb","side":"over","line":3.5,"price":-131},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Saddiq Bey","market":"pts","side":"over","line":10.5,"price":-116}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

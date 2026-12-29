@@ -345,9 +345,46 @@ function nbaPropsForGame(g) {
 const LEANS_OFFICIAL_FROM = "2026-12-16";
 // They left the public ledger on 2026-12-26: from then the section shows projections beside the line, nothing graded.
 const { leansPublic } = require("./lib/lean-cutover");
+const GAME_ANALYSIS = require("./lib/nba-game-analysis");
+const _nbaPropsPlayersCache = new Map();
+function nbaPlayersForGame(g) {
+  if (!g || !g.date) return [];
+  if (!_nbaPropsPlayersCache.has(g.date)) {
+    let list = [];
+    try { list = JSON.parse(fs.readFileSync(path.join(DIR, `props-${g.date}.json`), "utf8")).players || []; } catch (_) {}
+    _nbaPropsPlayersCache.set(g.date, list);
+  }
+  return _nbaPropsPlayersCache.get(g.date).filter(p => String(p.game_id) === String(g.game_id));
+}
 function leansOfficial(g) { return !!(g && g.date && g.date >= LEANS_OFFICIAL_FROM && leansPublic(g.date)); }
 function officialLeanBundle(g, b) {
-  if (!leansOfficial(g) || !b) return b;
+  if (!b) return b;
+  if (!leansPublic(g.date)) {
+    // Sync post-cutover #vs-line projection cards with Member Brief trap analysis so the site never features a flagged trap.
+    try {
+      const gp = nbaPlayersForGame(g);
+      if (gp.length && b.props && Array.isArray(b.props.items)) {
+        const an = GAME_ANALYSIS.analyzeGame(g, gp);
+        const trapSet = new Set((an.traps || []).map(t => `${nbaNormName(t.player)}|${String(t.market || "").toLowerCase()}|${String(t.side || "").toLowerCase()}`));
+        if (trapSet.size) {
+          const clean = b.props.items.filter(p => !trapSet.has(`${nbaNormName(p.player)}|${String(p.market || "").toLowerCase()}|${String(p.side || "").toLowerCase()}`));
+          if (clean.length) return { ...b, props: { ...b.props, items: clean } };
+          const LBL = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
+          const fmt = v => v == null ? null : (v > 0 ? "+" + v : String(v));
+          const fallback = (an.top_props || []).slice(0, 5).map(t => ({
+            player: t.player, team: t.team, teamNick: URLS.nick(t.team), market: t.market,
+            marketLabel: LBL[t.market] || String(t.market || "").toUpperCase(),
+            side: String(t.side || "").toLowerCase() === "under" ? "Under" : "Over",
+            leo: t.proj, line: t.line, gap: t.gap, odds: fmt(t.price), isStepUp: false,
+            note: t.reason || `Leo projects ${t.proj} ${LBL[t.market] || ""} against a ${t.line} line.`
+          }));
+          return { ...b, props: { ...b.props, hasLines: fallback.length > 0, items: fallback } };
+        }
+      }
+    } catch (_) {}
+    return b;
+  }
+  if (!leansOfficial(g)) return b;
   nbaPropsForGame(g);
   const frozen = (_nbaPropCache.get(g.date) || []).filter(c => String(c.game_id) === String(g.game_id) && c.source === "lean");
   if (!frozen.length) return b;
