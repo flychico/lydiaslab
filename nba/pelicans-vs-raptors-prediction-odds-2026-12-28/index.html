@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Pelicans</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>9.4</b></div>
-        <div class="vl-num"><small>Line</small><b>7.5 (-135)</b></div>
+        <div class="vl-num"><small>Line</small><b>7.5 (-134)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="derikqueen|pts" style="margin-top:8px"></div>
@@ -829,7 +829,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Derik Queen","market":"pts","side":"over","line":7.5,"price":-135},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Collin Murray-Boyles","market":"pra","side":"under","line":24.5,"price":-106},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Jeremiah Fears","market":"reb","side":"over","line":3.5,"price":-131},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Immanuel Quickley","market":"pra","side":"under","line":31.5,"price":-114},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Saddiq Bey","market":"pts","side":"over","line":10.5,"price":-116}];
+  const leanCalls = [{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Derik Queen","market":"pts","side":"over","line":7.5,"price":-134},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Collin Murray-Boyles","market":"pra","side":"under","line":24.5,"price":-106},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Jeremiah Fears","market":"reb","side":"over","line":3.5,"price":-131},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Immanuel Quickley","market":"pra","side":"under","line":31.5,"price":-114},{"game_id":"401910207","tip_utc":"2026-12-29T00:30:00.000Z","player":"Saddiq Bey","market":"pts","side":"over","line":10.5,"price":-116}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
