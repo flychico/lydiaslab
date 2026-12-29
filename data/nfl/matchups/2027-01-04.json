@@ -14,10 +14,10 @@
     "roof": "outdoors",
     "surface": "grass",
     "div_game": false,
-    "away_moneyline": 151,
+    "away_moneyline": 150,
     "home_moneyline": -179,
     "spread_line": 3.5,
-    "total_line": 42.5,
+    "total_line": 43.5,
     "away_qb_name": "C.J. Stroud",
     "home_qb_name": "Jordan Love",
     "listed_qb": {
@@ -612,7 +612,7 @@
             "total_td": 35,
             "scrim_td": 4,
             "epa": 85.6,
-            "leo_rating": 72.3
+            "leo_rating": 72.4
           },
           "rb1": {
             "name": "Josh Jacobs",
@@ -1138,12 +1138,12 @@
     "leo": {
       "early": true,
       "props_early": true,
-      "captured_at": "2026-12-28T23:07:16.038Z",
+      "captured_at": "2026-12-29T07:53:47.140Z",
       "minutes_before_kickoff": null,
       "game": {
         "pick": "GB",
         "prob": 0.619,
-        "market_prob": 0.617,
+        "market_prob": 0.616,
         "price": -179,
         "call": "leo_pick",
         "calls": {
@@ -1157,28 +1157,32 @@
             "label": "GB -179"
           },
           "spread": {
-            "call": null,
+            "call": "GB",
             "gap": 0.5,
-            "pass": "The spread call is made from Tuesday's read",
-            "short": "call comes Tuesday"
+            "line": "-3.5",
+            "lineValue": 3.5,
+            "locked": true,
+            "lockedAt": "2026-12-29T07:53:37.146Z",
+            "ref_alignment": "neutral",
+            "label": "GB -3.5"
           },
           "total": {
             "call": null,
             "info": true,
             "proj": 45.1,
-            "line": 42.5,
-            "gap": 2.6,
+            "line": 43.5,
+            "gap": 1.6,
             "pass": "Leo's total is shown for information, not called",
             "short": "information only"
           },
-          "count": 1
+          "count": 2
         },
         "proj_total": 45.1,
-        "total_line": 42.5,
+        "total_line": 43.5,
         "total_side": null,
         "proj_spread": 4,
         "spread_line": 3.5,
-        "spread_side": null,
+        "spread_side": "GB",
         "exp_margin": 4,
         "models": {
           "ens_model": "leo-nfl-ens-v1",
@@ -1191,7 +1195,7 @@
             "margin": 3.7
           },
           "eff": {
-            "home_prob": 0.641,
+            "home_prob": 0.642,
             "margin": 4.8
           },
           "ensemble": {
@@ -1202,9 +1206,9 @@
         "cover_prob": 0.515,
         "cover_side": "home",
         "spread_diff": 0.5,
-        "over_prob": 0.578,
-        "under_prob": 0.422,
-        "market_p_home": 0.6169
+        "over_prob": 0.548,
+        "under_prob": 0.452,
+        "market_p_home": 0.616
       },
       "props": [
         {
@@ -1245,7 +1249,7 @@
           "team": "HOU",
           "depth": "WR1",
           "market": "WR_REC_YARDS",
-          "projection": 53,
+          "projection": 52,
           "rate": 8.5,
           "volume": 7.6,
           "adj": 0.9279999999999999,
@@ -1292,7 +1296,7 @@
           "projection": 52,
           "rate": 3.9,
           "volume": 14,
-          "adj": 0.968,
+          "adj": 0.9690000000000001,
           "games_played": 7
         },
         {
@@ -1303,7 +1307,7 @@
           "projection": 21,
           "rate": 3.8,
           "volume": 5.6,
-          "adj": 0.968,
+          "adj": 0.9690000000000001,
           "games_played": 10
         },
         {
@@ -1344,8 +1348,8 @@
         "level": "Medium",
         "reason": "final injury report not out yet"
       },
-      "model_at": "2026-12-28T23:07:16.038Z",
-      "lines_at": "2026-12-28T23:07:16.038Z"
+      "model_at": "2026-12-29T07:53:47.140Z",
+      "lines_at": "2026-12-29T07:53:47.140Z"
     },
     "final_report": null,
     "td_props": {
@@ -1398,10 +1402,10 @@
         "away": {
           "team": "HOU",
           "games": 15,
-          "qb_rating": 54.9,
-          "off_rating": 48.4,
+          "qb_rating": 55,
+          "off_rating": 48.5,
           "def_rating": 61.3,
-          "overall": 54.8,
+          "overall": 54.9,
           "ints_thrown_pg": 0.53,
           "ints_caught_pg": 0.53,
           "fum_lost_pg": 0.2,
@@ -1420,16 +1424,16 @@
           "def_int_rate": 0.011,
           "def_yards_per_play": 5.32,
           "_z": {
-            "qb": 0.32921506793646416,
-            "off": -0.1094403924890543,
-            "def": 0.7531911430778085
+            "qb": 0.33216058657738157,
+            "off": -0.10070940840678216,
+            "def": 0.7511150756075873
           }
         },
         "home": {
           "team": "GB",
           "games": 15,
-          "qb_rating": 64.9,
-          "off_rating": 60.2,
+          "qb_rating": 65,
+          "off_rating": 60.3,
           "def_rating": 55.5,
           "overall": 57.9,
           "ints_thrown_pg": 0.8,
@@ -1450,9 +1454,9 @@
           "def_int_rate": 0.016,
           "def_yards_per_play": 5.15,
           "_z": {
-            "qb": 0.9945605214100618,
-            "off": 0.6792942028173313,
-            "def": 0.3691976418532655
+            "qb": 0.9988156136443672,
+            "off": 0.6868843044784027,
+            "def": 0.36445623068628064
           }
         }
       },
@@ -1519,11 +1523,11 @@
         }
       },
       "h2h": {
-        "home_attack": -0.037,
-        "away_attack": -0.239,
-        "qb_edge_home": 0.665,
+        "home_attack": -0.032,
+        "away_attack": -0.233,
+        "qb_edge_home": 0.667,
         "turnover_edge_home": 0.2,
-        "net_home": 0.313
+        "net_home": 0.312
       }
     }
   }
