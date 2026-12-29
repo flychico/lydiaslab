@@ -162,7 +162,8 @@ function renderNav(active) {
       [prefix + "matchups/", "Matchups"]
     ]],
     [prefix + "tools/player-props/", "Props", [
-      [prefix + "tools/player-props/", "Tonight\u2019s leans"]
+      [prefix + "tools/player-props/", "Player Props Workbench"],
+      [prefix + "double-doubles/", "Double-Doubles & Triple-Doubles"]
     ]],
     [prefix + "trends/", "Trends"],
     [prefix + "teams/", "Teams"],
@@ -229,7 +230,7 @@ function renderNav(active) {
   ALIASES[prefix + "picks/"] = prefix + "previews/";
   // Pages that live under a tab's drop menu light that tab.
   if (sport === "NFL") { ALIASES["/nfl/week/"] = "/nfl/previews/"; ALIASES["/nfl/matchups/"] = "/nfl/previews/"; ALIASES["/nfl/games/"] = "/nfl/previews/"; ALIASES["/nfl/recaps/"] = "/nfl/results/"; ALIASES["/nfl/receiving-yards/"] = "/nfl/anytime-touchdowns/"; ALIASES["/nfl/referees/"] = "/nfl/tools/"; }
-  if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/matchups/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; ALIASES["/nba/players/"] = "/nba/tools/"; ALIASES["/nba/referees/"] = "/nba/tools/"; }
+  if (sport === "NBA") { ALIASES["/nba/predictions/"] = "/nba/previews/"; ALIASES["/nba/games/"] = "/nba/previews/"; ALIASES["/nba/matchups/"] = "/nba/previews/"; ALIASES["/nba/recaps/"] = "/nba/results/"; ALIASES["/nba/players/"] = "/nba/tools/"; ALIASES["/nba/referees/"] = "/nba/tools/"; ALIASES["/nba/double-doubles/"] = "/nba/tools/player-props/"; }
   if (sport === "MLB") { ALIASES["/mlb/matchups/"] = "/previews/"; ALIASES["/recaps/"] = "/results/"; ALIASES["/umpires/"] = "/tools/"; }
   ALIASES["/articles/"] = null;
   ALIASES["/"] = null;
@@ -316,9 +317,11 @@ function renderNav(active) {
       // Pages whose route genuinely differs between the two sports.
       var XWALK = {
         "MLB>NFL": { "tools/strikeout-projections/": "receiving-yards/" },
-        "NBA>NFL": { "tools/player-props/": "receiving-yards/" },
+        "MLB>NBA": { "tools/strikeout-projections/": "double-doubles/" },
+        "NBA>NFL": { "tools/player-props/": "receiving-yards/", "double-doubles/": "anytime-touchdowns/" },
+        "NBA>MLB": { "tools/player-props/": "tools/strikeout-projections/", "double-doubles/": "tools/strikeout-projections/" },
         "NFL>MLB": { "receiving-yards/": "tools/strikeout-projections/", "anytime-touchdowns/": "tools/strikeout-projections/" },
-        "NFL>NBA": { "receiving-yards/": "tools/player-props/", "anytime-touchdowns/": "tools/player-props/" }
+        "NFL>NBA": { "receiving-yards/": "tools/player-props/", "anytime-touchdowns/": "double-doubles/" }
       };
       var map = XWALK[sport + ">" + newSport] || {};
       if (map[slug]) slug = map[slug];
