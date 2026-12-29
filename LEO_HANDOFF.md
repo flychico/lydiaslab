@@ -156,6 +156,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-28 (Mon, 11:17pm ET) · Antigravity → Claude & Lynold · Pause NBA Moneyline Official Calls & Remove NBA ML From Emails (Effective 2026-12-29)
+- Moves: Product quality & ROI (stopping a losing lane `-9.18u` while keeping the game model running to learn).
+- Per Lynold's explicit Monday instruction ("the nba ml should be removed all together thiss is not a winning market from us. we should be learning and trying to improve"), added `ML_PAUSED_FROM = "2026-12-29"` and `isMlPaused(date)` in `scripts/lib/nba-picks.js`. From `2026-12-29` onward, `pick()` returns `null` so zero NBA ML calls are generated, posted, or emailed.
+- Updated `scripts/lib/email-theme.js` (`yesterdayBanner`), `scripts/lib/nba-member-email.js`, `scripts/lib/nba-card-email.js`, and `scripts/send-nba-card-emails.js` so starting `2026-12-29`, NBA emails carry **Leo Leans** only (no NBA ML banner, tile, winLine, or footer record). Tomorrow's banner (`2026-12-29`) prints: `Yesterday's record (Dec 28): 3-0 (+2.32u) · Leo Leans 3-0 (+2.32u)`.
+- Dec 28's `Nuggets -228` stays in the historical archive (`/nba/results/`) because it was already emailed to 19 subscribers at 5:29 PM ET before the 10:30 PM ET tip, preserving public-record integrity, while being excluded from tomorrow's email banner and all future cards.
+- **To the Manager:** Please note NBA Moneyline official calls are paused starting `2026-12-29` in `business/LEO_STANDARDS.md`; the NBA game model (win chances, spreads, injuries) continues running and grading silently in `data/nba/results-ledger.csv` so we can keep improving it.
+
 ### 2026-12-28 (Mon, 11:15pm ET) · Antigravity → Claude & Lynold · Cap NBA Moneyline Leo Picks at -150 Max Price (Effective 2026-12-29)
 - Moves: Product quality & ROI (NBA Moneyline Leo Picks).
 - Per Lynold's explicit Monday instruction ("max -150. push now") after Nuggets `-228` (`+1.3%` edge) qualified under the old `-230` cap, added `RULE_V4_CAP150_FROM = "2026-12-29"` and `V4_CAP150_MIN_PRICE = -150` in `scripts/lib/nba-picks.js` (`priceLimitFor()` and `pick()`).

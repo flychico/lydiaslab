@@ -170,9 +170,10 @@ function yesterdayBanner(sport, date) {
   let lastDate = "", w = 0, l = 0, p = 0, u = 0, detail = "", resultsUrl = `${SITE}/${sp}/results/`;
 
   if (sp === "nba") {
+    const mlPaused = require("./nba-picks").isMlPaused(date);
     const propDoc = LEANS ? readJ("data/nba/prop-picks/record.json") : null;
     const leoLeans = !LEANS ? loadNbaLeoLeans(date) : null;
-    const mlDoc = readJ("data/nba/results-days.json");
+    const mlDoc = mlPaused ? null : readJ("data/nba/results-days.json");
     const propDays = LEANS
       ? ((propDoc && propDoc.days) || []).filter(d => d.date < date && d.graded && ((d.won || 0) + (d.lost || 0)) > 0)
       : (leoLeans ? leoLeans.days : []);

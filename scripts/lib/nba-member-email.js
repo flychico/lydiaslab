@@ -504,9 +504,10 @@ function brief(doc, { record } = {}) {
     : (hasLateBest ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};margin-top:8px;padding-top:8px;border-top:1px solid ${T.border};text-align:center">${lateTipNote.trim()}</div>` : "");
   const trendBlock = require("./trend-call-email").loadTrendCallBlock("nba");
   const quickBoards = `<div style="margin-top:10px;padding-top:8px;border-top:1px solid ${T.border};font-family:${SANS};font-size:12px;color:${T.dim};text-align:center">Live boards: <a href="${SITE}/member-hub/" style="color:${T.navy};font-weight:800;text-decoration:none">Member Hub</a> &middot; <a href="${SITE}/nba/scoreboard/" style="color:${T.navy};font-weight:700;text-decoration:none">Scoreboard</a> &middot; <a href="${SITE}/nba/tools/player-props/" style="color:${T.navy};font-weight:700;text-decoration:none">Player Props</a> &middot; <a href="${SITE}/nba/trends/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Trends</a> &middot; <a href="${SITE}/nba/referees/" style="color:${T.navy};font-weight:700;text-decoration:none">NBA Referees</a></div>`;
+  const mlPaused = PK.isMlPaused(date);
   const footerRecBits = [
     propRec ? `${leansLive ? "Props" : "Leo Leans"}: ${propRec}` : "",
-    `ML Picks: ${rec}`
+    !mlPaused ? `ML Picks: ${rec}` : ""
   ].filter(Boolean).join(" · ");
 
   const yest = E.yesterdayBanner("nba", date);
@@ -521,12 +522,12 @@ function brief(doc, { record } = {}) {
       subtitle: `${esc(summaryBits.join(" · ") || "Full slate breakdown")} &middot; Read at ${esc(readAt)}` }),
     yest.html,
     E.panel(topPanelTitle,
-      (callRowsHtml ? tbl(callRowsHtml.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;font-family:${SANS};font-size:13px;color:${T.dim};text-align:center">No moneyline Leo Pick or Leo Lean cleared the gates tonight. Game-by-game injury step-ups, top props to watch, and trap warnings are below and live in your Member Hub.</p>`) +
+      (callRowsHtml ? tbl(callRowsHtml.replace(/border-top:1px solid [^;]+;/, "border-top:0;")) : `<p style="margin:0;font-family:${SANS};font-size:13px;color:${T.dim};text-align:center">${mlPaused ? "No Leo Lean cleared the gates tonight." : "No moneyline Leo Pick or Leo Lean cleared the gates tonight."} Game-by-game injury step-ups, top props to watch, and trap warnings are below and live in your Member Hub.</p>`) +
       moreLeansNote + quickBoards),
     trendBlock.html,
     featured.length ? `<div style="font-family:${SANS};font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:${T.dim};margin:14px 4px 8px;text-align:center">Game-by-game prop breakdowns, traps &amp; referee crews</div>` + featured.map(b => b.html).join("") : "",
     RT.html,
-    `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px;text-align:center">${esc(footerRecBits)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>`,
+    footerRecBits ? `<div style="font-family:${SANS};font-size:12px;color:${T.dim};padding:4px 4px 12px;text-align:center">${esc(footerRecBits)} &middot; <a href="${SITE}/nba/results/" style="color:${T.navy};font-weight:700;text-decoration:none">Full record &rarr;</a></div>` : "",
     E.footer({ links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/results/`, "Leo&rsquo;s record"], [`${SITE}/nba/trends/`, "NBA Trends"], [`${SITE}/nba/referees/`, "NBA referees"]],
       note: "Numbers are frozen at tip and graded on the site, wins and losses alike." })
   ].filter(Boolean).join("\n");
@@ -544,7 +545,7 @@ function brief(doc, { record } = {}) {
       ? [...(totalOfficial ? ["", `${usingLeoLeans ? "LEO LEANS TONIGHT" : `BEST PLAYER LEANS TONIGHT (TOP ${headlineProps.filter(c => c.source === "lean").length})`}`] : []),
          ...headlineProps.filter(c => c.source === "lean").map(c => `- ${usingLeoLeans ? "Leo Lean" : "Lean"}: ${fmtNbaProp(c)}`)]
       : []),
-    ...(!totalOfficial && !headlineProps.length ? ["No moneyline Leo Pick or Leo Lean cleared the gates tonight. Full game-by-game breakdowns and trap warnings below."] : []),
+    ...(!totalOfficial && !headlineProps.length ? [`${mlPaused ? "No Leo Lean cleared the gates tonight." : "No moneyline Leo Pick or Leo Lean cleared the gates tonight."} Full game-by-game breakdowns and trap warnings below.`] : []),
     ...(!nEdge && nLeans > topLeans.length ? [`(Showing top ${topLeans.length} of ${nLeans} leans; full game-by-game list below.)`] : []),
     "",
     ...trendBlock.text,

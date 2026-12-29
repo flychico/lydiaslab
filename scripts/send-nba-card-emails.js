@@ -50,8 +50,9 @@ async function main() {
   const games = (doc.games || []).filter(g => g.leo);
   if (!games.length) { console.log(`NBA card email: no games on ${DATE}.`); return; }
   const record = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "data/nba/results.json"), "utf8")).season.picks || null; } catch (e) { return null; } })();
+  const mlPaused = require("./lib/nba-picks").isMlPaused(DATE);
   // After a winning night, one line on it above the membership ask (Lynold, Nov 22, from the outside review).
-  const winLine = (() => { try {
+  const winLine = mlPaused ? "" : (() => { try {
     const days = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nba/results-days.json"), "utf8")).days || [];
     const last = days.find(d => d.date < DATE);
     const c = last && last.calls;

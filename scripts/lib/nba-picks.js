@@ -26,11 +26,15 @@
 (function () {
 'use strict';
 
-const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03", RULE_LOTTO_FROM = "2026-12-04", RULE_LOTTO_UNTIL = "2026-12-08", RULE_V4_FROM = "2026-12-08", RULE_V4_CAP150_FROM = "2026-12-29";
+const PICK_P = 0.65, LEGACY_PICK_P = 0.60, RULE_V2_FROM = "2026-12-01", RULE_V3_FROM = "2026-12-03", RULE_LOTTO_FROM = "2026-12-04", RULE_LOTTO_UNTIL = "2026-12-08", RULE_V4_FROM = "2026-12-08", RULE_V4_CAP150_FROM = "2026-12-29", ML_PAUSED_FROM = "2026-12-29";
 const V3_MIN_EDGE = 0.03, V3_MIN_PRICE = -180, V3_MAX_PRICE = 180;
 const V4_MIN_P = 0.65, V4_MIN_PRICE = -230, V4_CAP150_MIN_PRICE = -150, V4_MAX_PRICE = -115, V4_MIN_EDGE = -0.05, V4_MAX_EDGE = 0.07;
 const STEAM_SPREAD_MAX = 1.5, STEAM_ML_MAX = 0.03, DTD_STAR_VAL = 6.0;
 const PRICE_LIMIT = -230, LEGACY_PRICE_LIMIT = -230, NOV30_PRICE_LIMIT = -165, PRICE_LIMIT_FROM = "2026-11-30", TRACK_FROM = "2026-11-02", LEANS_UNTIL = "2026-11-10";
+const isMlPaused = date => {
+  const d = date ? String(date).slice(0, 10) : "";
+  return !!d && d >= ML_PAUSED_FROM;
+};
 const isV4Rule = date => !date || String(date).slice(0, 10) >= RULE_V4_FROM;
 const isV3Rule = date => {
   const d = date ? String(date).slice(0, 10) : "";
@@ -181,6 +185,7 @@ function upsetPlay(g) {
 function pick(x) {
   const ph = num(x.p_home);
   if (ph == null) return null;
+  if (isMlPaused(x.date)) return null;
   if (isV4Rule(x.date)) {
     const sides = v3Sides(x);
     if (!sides) return null;
@@ -403,11 +408,11 @@ function priceMove(g, nowMl) {
 }
 
 const api = {
-  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, RULE_LOTTO_UNTIL, RULE_V4_FROM, RULE_V4_CAP150_FROM,
+  PICK_P, LEGACY_PICK_P, RULE_V2_FROM, RULE_V3_FROM, RULE_LOTTO_FROM, RULE_LOTTO_UNTIL, RULE_V4_FROM, RULE_V4_CAP150_FROM, ML_PAUSED_FROM,
   V3_MIN_EDGE, V3_MIN_PRICE, V3_MAX_PRICE,
   V4_MIN_P, V4_MIN_PRICE, V4_CAP150_MIN_PRICE, V4_MAX_PRICE, V4_MIN_EDGE, V4_MAX_EDGE,
   STEAM_SPREAD_MAX, STEAM_ML_MAX, DTD_STAR_VAL,
-  isV4Rule, isV3Rule, isLottoRule, pickProbFor, PRICE_LIMIT, LEGACY_PRICE_LIMIT, NOV30_PRICE_LIMIT, PRICE_LIMIT_FROM,
+  isMlPaused, isV4Rule, isV3Rule, isLottoRule, pickProbFor, PRICE_LIMIT, LEGACY_PRICE_LIMIT, NOV30_PRICE_LIMIT, PRICE_LIMIT_FROM,
   priceLimitFor, ruleSummaryFor, TRACK_FROM, LEANS_UNTIL, NO_MONDAY_FROM, NO_MONDAY_UNTIL,
   noPickDay, leansOn, payout, units, pick, pickForGame, lottoPick, lottoForGame, upsetPlay,
   checkSteamAgainst, findDtdStars, fmtPrice, fmtSpread, isEarlyTip, pickText, callBox, settle, espnMoneyline, priceMove, imp

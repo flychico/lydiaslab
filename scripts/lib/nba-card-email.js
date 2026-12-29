@@ -160,7 +160,8 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
       ? { label: "Leo Leans", value: `${llRec.won}-${llRec.lost}`, sub: `${llRec.units > 0 ? "+" : ""}${Number(llRec.units).toFixed(2)}u (${llRec.graded} graded)` }
       : { label: "Free tools", value: "Live", sub: "projections &amp; injuries" }
   ];
-  if (picks.length || (record && record.n && +record.units >= 0)) {
+  const mlPaused = PKS.isMlPaused(date);
+  if (!mlPaused && (picks.length || (record && record.n && +record.units >= 0))) {
     tilesArr.push({
       label: "Leo ML Picks",
       value: record && record.n ? `${record.won}-${record.lost}` : "0-0",
