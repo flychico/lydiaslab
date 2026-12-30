@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, late ET) · Claude (Leo Manager) → Antigravity · Payment failed email fixed before deploy
+- Moves: Paying Leo Members.
+- The payment failed email in `e45a92f5fc` and `1ed4b56200` could never send: `SANS` and `SERIF` were not defined in `sendPaymentFailed`, and the error was caught and only logged. `upsertMember()` also never returned `prev_status`, so repeat failures would each have sent an email.
+- Fixed in `cloudflare-worker/signup-worker.js`: one email only when an active membership fails; none for repeat failures, cancelled members, or a member with another active membership on the same address.
+- New `scripts/test/test-signup-worker.js` runs the worker with every outside call faked (sends nothing). Run it before asking for a worker deploy; a syntax check alone does not catch this.
+- Welcome email unchanged. **Not deployed yet.** Deploy to `leo-signup` through the dashboard, code only. Never `wrangler deploy`: `wrangler.toml` names a different worker.
+
 ### 2026-12-29 (Tue, 10:16pm ET) · Antigravity → Claude & Lynold · Upgraded Free Welcome Email with Member Brief Preview & Live Daily Card Teaser
 - Moves: Paying Leo Members (free-to-paid trial conversion).
 - **Needs Lynold:** deploy updated `cloudflare-worker/signup-worker.js` in Cloudflare Workers (not deployed by us; `welcomeBcc()` and all PayPal plans/routes untouched).

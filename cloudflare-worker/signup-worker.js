@@ -650,6 +650,8 @@ async function sendPaymentFailed(env, to, name, token) {
   const unsub = `${SITE}/unsubscribe?t=${encodeURIComponent(token || "")}`;
   const addr = clean(env.EMAIL_POSTAL_ADDRESS || "", 180);
   const subject = "Quick heads-up on your Leo membership";
+  const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
+  const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
   const bccAddr = clean(env.WELCOME_BCC || env.ALERT_EMAIL || "", 254);
   const bccOpt = isValidEmail(bccAddr) && bccAddr.toLowerCase() !== String(to).toLowerCase() ? { bcc: [bccAddr] } : {};
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(subject)}</title></head>
@@ -828,7 +830,7 @@ async function upsertMember(env, row) {
     const body = { message: "Member update (" + row.event + ")", content: toBase64(lines.join("\n") + "\n"), branch: BRANCH };
     if (existing) body.sha = existing.sha;
     const put = await gh(env, MEMBERS_PATH, { method: "PUT", body: JSON.stringify(body) });
-    if (put.ok) return { ...m, claimed, duplicate_of };
+    if (put.ok) return { ...m, claimed, duplicate_of, prev_status: old[1] || "" };
     if (put.status !== 409 && put.status !== 422) throw new Error("GitHub write failed: HTTP " + put.status);
   }
   throw new Error("GitHub write failed: file kept changing");
@@ -963,13 +965,15 @@ async function handlePaypal(request, env) {
       try { await setWelcomed(env, subscription_id, ""); } catch (e) { console.error(String(e.message || e)); }
       return new Response("saved, welcome not sent", { status: 500 });
     }
-  } else if (type === "BILLING.SUBSCRIPTION.PAYMENT.FAILED" && saved.prev_status !== "payment_failed") {
-    // First payment failure for this renewal cycle: send one low-pressure heads-up email (BCC Lynold).
+  } else if (type === "BILLING.SUBSCRIPTION.PAYMENT.FAILED" && saved.prev_status === "active") {
+    // First payment failure of an active membership: send one low-pressure heads-up email (BCC Lynold). Repeat
+    // failures, and failures after a cancel, send nothing.
     try {
       const typed = await findTyped(env, subscription_id);
       const to = typed ? typed.email : saved.email;
       const token = typed ? typed.token : saved.unsub_token;
-      if (isValidEmail(to)) {
+      // Another active membership on the same address keeps their access on, so the email would be wrong.
+      if (isValidEmail(to) && !(await findActiveMemberByEmail(env, to, subscription_id))) {
         await sendPaymentFailed(env, to, saved.name || (typed && typed.name), token);
       }
     } catch (e) { console.error("Payment-failed email error: " + String(e.message || e)); }
