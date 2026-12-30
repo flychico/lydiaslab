@@ -304,15 +304,15 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <span class="vl-mkt">PTS</span>
         <span class="vl-badge" style="background:rgba(31,122,77,.12);color:#1F7A4D;border-color:rgba(31,122,77,.38)">PROJECTS OVER</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/quentin-grimes/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Quentin Grimes</a> Over 10.5 PTS</h3>
+      <h3 class="vl-title"><a href="/nba/players/quentin-grimes/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Quentin Grimes</a> Over 9.5 PTS</h3>
       <div class="vl-sub">Lakers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>13.3</b></div>
-        <div class="vl-num"><small>Line</small><b>10.5 (+100)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>+2.8</b></div>
+        <div class="vl-num"><small>Line</small><b>9.5 (+101)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>+3.8</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="quentingrimes|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 13.3 PTS against a 10.5 line (last 5 avg 14.6).</p>
+      <p class="vl-note">Leo projects 13.3 PTS against a 9.5 line (last 5 avg 14.6).</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA</span>
@@ -794,7 +794,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910219","tip_utc":"2026-12-30T03:30:00.000Z","player":"Quentin Grimes","market":"pts","side":"over","line":10.5,"price":100},{"game_id":"401910219","tip_utc":"2026-12-30T03:30:00.000Z","player":"Alperen Sengun","market":"pra","side":"over","line":37.5,"price":-123}];
+  const leanCalls = [{"game_id":"401910219","tip_utc":"2026-12-30T03:30:00.000Z","player":"Quentin Grimes","market":"pts","side":"over","line":9.5,"price":101},{"game_id":"401910219","tip_utc":"2026-12-30T03:30:00.000Z","player":"Alperen Sengun","market":"pra","side":"over","line":37.5,"price":-123}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
