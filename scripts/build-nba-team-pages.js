@@ -115,7 +115,19 @@ function summary(games, abbr) {
 }
 const rec = (w, l) => `${w}-${l}`;
 
+function latestNbaOgImage() {
+  try {
+    const files = fs.readdirSync(path.join(ROOT, "img", "share"))
+      .filter(f => f.startsWith("nba-") && /\.(png|jpg)$/.test(f))
+      .sort()
+      .reverse();
+    if (files.length) return `${ORIGIN}/img/share/${files[0]}`;
+  } catch (_) {}
+  return `${ORIGIN}/img/leo-card.png`;
+}
+
 function shell({ title, desc, url, jsonld, body }) {
+  const ogImg = latestNbaOgImage();
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -130,7 +142,7 @@ ${GA_HEAD}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${ORIGIN}${url}">
-<meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta property="og:image" content="${ogImg}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/style.css">
 <style>
@@ -341,25 +353,47 @@ function loadNext(today) {
     const d = iso(k), c = readJson(path.join(DIR, `picks-${d}.json`), null);
     for (const g of (c && c.games) || []) {
       const L = g.leo || {}; if (L.p_home == null || g.completed) continue;
-      const day = k === 0 ? "Tonight" : new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
+      const day = k === 0 ? "Tonight" : k === 1 ? "Tomorrow" : new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
       const M = g.market || {};
+      const parts = L.parts || {};
+      const miss = L.missing || {};
       const hImp = mlImplied(M.home_ml), aImp = mlImplied(M.away_ml);
       let homeMkt = null, awayMkt = null;
       if (hImp != null && aImp != null) { homeMkt = hImp / (hImp + aImp); awayMkt = aImp / (hImp + aImp); }
-      const pk = L.pick && L.pick.ok ? L.pick : null;
       const url = pageUrl({ away: g.away, home: g.home, date: d, url: g.url });
-      const mkSide = (abbr, opp, at, chance, mktP, dkSp) => {
-        const edge = mktP != null ? (chance - mktP) : null;
-        const validEdge = chance >= 0.50 && edge != null && edge >= 0.02 && edge <= 0.07;
-        const hasCall = !!(pk && pk.team === abbr);
-        let badge = null;
-        if (hasCall) badge = { cls: "call", text: `Leo Pick ${sgn(pk.price)}` };
-        else if (validEdge) badge = { cls: "val", text: `+${Math.round(edge * 100)}% vs mkt` };
-        return { opp, at, chance, mktP, edge, validEdge, dkSp, day, tonight: k === 0, url, badge, hasCall, callLabel: hasCall ? `Leo Pick ${sgn(pk.price)}` : null, hasEdge: hasCall || validEdge };
-      };
       const hSp = num(M.home_spread);
-      if (!by[g.home]) by[g.home] = mkSide(g.home, g.away, false, L.p_home, homeMkt, hSp);
-      if (!by[g.away]) by[g.away] = mkSide(g.away, g.home, true, 1 - L.p_home, awayMkt, hSp == null ? null : (hSp === 0 ? 0 : -hSp));
+      const leoHSp = L.home_margin != null ? leoHomeSpread(+L.home_margin, hSp) : null;
+      const mkSide = (abbr, opp, at, chance, mktP, dkSp, leoSp) => {
+        const sign = at ? -1 : 1; // parts are signed toward home (+ = helps home, - = helps away)
+        const b2bDelta = Number(parts.back_to_back || 0) * sign; // negative = this team is on a B2B
+        const restDelta = Number(parts.rest || 0) * sign;
+        const workDelta = Number(parts.workload || 0) * sign;
+        const jetDelta = Number(parts.jet_lag || 0) * sign;
+        const missList = (at ? miss.away : miss.home) || [];
+        const outList = missList.filter(p => p && String(p.status || "").toLowerCase() === "out");
+        const outVal = outList.reduce((s, p) => s + Number(p.value || 0), 0);
+        const outNames = outList.sort((a, b) => Number(b.value || 0) - Number(a.value || 0)).slice(0, 2).map(p => p.name);
+        const spreadGap = (leoSp != null && dkSp != null) ? Math.round((dkSp - leoSp) * 10) / 10 : null; // positive = Leo likes this team more than market
+        const edge = mktP != null ? (chance - mktP) : null;
+        const validEdge = spreadGap != null ? Math.abs(spreadGap) >= 2.5 : (chance >= 0.50 && edge != null && edge >= 0.03);
+        let badge = null;
+        if (spreadGap != null && spreadGap >= 2.5) badge = { cls: "val", text: `Leo +${spreadGap.toFixed(1)} pts` };
+        else if (b2bDelta <= -0.8) badge = { cls: "bye", text: "Back-to-Back" };
+        else if (outVal >= 4.0) badge = { cls: "bye", text: `${outList.length} key out` };
+        return {
+          opp, at, chance, mktP, edge, validEdge, dkSp, leoSp, spreadGap, day,
+          tonight: k === 0, tomorrow: k === 1, url, badge,
+          isB2b: b2bDelta <= -0.8,
+          isRestAdv: restDelta >= 0.6 || b2bDelta >= 0.8,
+          fatiguePts: Math.round((b2bDelta + workDelta + jetDelta) * 10) / 10,
+          outVal: Math.round(outVal * 10) / 10,
+          outCount: outList.length,
+          outNames,
+          hasEdge: validEdge
+        };
+      };
+      if (!by[g.home]) by[g.home] = mkSide(g.home, g.away, false, L.p_home, homeMkt, hSp, leoHSp);
+      if (!by[g.away]) by[g.away] = mkSide(g.away, g.home, true, 1 - L.p_home, awayMkt, hSp == null ? null : (hSp === 0 ? 0 : -hSp), leoHSp == null ? null : (leoHSp === 0 ? 0 : -leoHSp));
     }
   }
   return by;
@@ -367,11 +401,12 @@ function loadNext(today) {
 
 const rpts = v => (v > 0 ? "+" : "") + v.toFixed(1);
 const nbaLogo = t => `https://a.espncdn.com/i/teamlogos/nba/500/${t.toLowerCase()}.png`;
+const fmtAts = a => a && (a.w + a.l) ? `${a.w}-${a.l}${a.p ? `-${a.p}` : ""}` : "-";
 
 function hubPage(teamMeta, sched) {
   const url = "/nba/teams/";
-  const title = "NBA Teams & Power Ratings: Edges, Form, Off/Def Splits & Matchups | Leo";
-  const desc = "All 30 NBA teams ranked by Leo Power Rating with real W-L records, Last 10 form, Off/Def rating, pace, Leo read accuracy, and tonight's model-vs-market edges.";
+  const title = "NBA Teams: ATS Records, Back-to-Back Rest, Injuries & Tonight's Edges | Leo";
+  const desc = "All 30 NBA teams ranked with against-the-spread records, Last 10 ATS, average cover margins, back-to-back fatigue alerts, injury deltas, and tonight's model-vs-market gaps.";
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
   const R = loadRatings(), S = loadTeamStats(), N = loadNext(today);
 
@@ -394,10 +429,18 @@ function hubPage(teamMeta, sched) {
     const l10 = st.last10 ? `${st.last10.w}-${st.last10.l}` : "";
     const l10w = st.last10 ? st.last10.w : -1;
     const streak = st.streak || "";
-    const leoAcc = m.judged ? (m.right / m.judged) : null;
-    const edgeVal = nx
-      ? (nx.hasCall ? (10 + (nx.edge || 0)) : (nx.validEdge ? nx.edge : (nx.chance >= 0.50 ? (nx.chance - 1) : -99)))
-      : -99;
+    const ats = st.ats || { w: 0, l: 0, p: 0 };
+    const atsL10 = st.ats_l10 || { w: 0, l: 0, p: 0 };
+    const atsGp = ats.w + ats.l;
+    const atsPct = atsGp ? ats.w / atsGp : 0;
+    const atsL10Pct = (atsL10.w + atsL10.l) ? atsL10.w / (atsL10.w + atsL10.l) : 0;
+    const coverMargin = st.avg_cover_margin != null ? Number(st.avg_cover_margin) : null;
+    const homeRec = st.home ? `${st.home.w}-${st.home.l}` : "-";
+    const awayRec = st.away ? `${st.away.w}-${st.away.l}` : "-";
+    const edgeVal = nx && nx.spreadGap != null ? nx.spreadGap : (nx && nx.edge != null ? nx.edge * 10 : -99);
+    const isB2b = !!(nx && nx.isB2b);
+    const isInj = !!(nx && nx.outVal >= 4.0);
+    const isHotAts = atsL10.w >= 6;
     return {
       abbr,
       full: sched.names[abbr] || nick(abbr),
@@ -409,156 +452,196 @@ function hubPage(teamMeta, sched) {
       rating: r.v,
       realRec: `${realW}-${realL}`,
       winPct,
-      margin: st.margin != null ? Number(st.margin) : null,
       l10,
       l10w,
       streak,
-      off: st.off_rtg != null ? Number(st.off_rtg) : null,
-      def: st.def_rtg != null ? Number(st.def_rtg) : null,
-      pace: st.pace != null ? Number(st.pace) : null,
-      leoRight: m.right,
-      leoJudged: m.judged,
-      leoAcc,
+      ats,
+      atsL10,
+      atsPct,
+      atsL10Pct,
+      coverMargin,
+      homeRec,
+      awayRec,
       nx,
       edgeVal,
+      isB2b,
+      isInj,
+      isHotAts,
       hasEdge: !!(nx && nx.hasEdge),
     };
-  }).sort((a, b) => a.rank - b.rank || b.rating - a.rating);
+  }).sort((a, b) => b.atsPct - a.atsPct || (b.coverMargin ?? -99) - (a.coverMargin ?? -99) || a.rank - b.rank);
 
-  const minR = Math.min(...rowsData.map(x => x.rating));
-  const maxR = Math.max(...rowsData.map(x => x.rating));
-  const barPct = v => Math.max(8, Math.min(100, Math.round(((v - minR) / Math.max(1, maxR - minR)) * 100)));
+  // Tonight & Tomorrow Situational Edge Radar (4 cards)
+  const b2bTeams = rowsData.filter(x => x.nx && (x.nx.tonight || x.nx.tomorrow) && x.isB2b)
+    .sort((a, b) => (a.nx.tonight ? 0 : 1) - (b.nx.tonight ? 0 : 1) || a.nx.fatiguePts - b.nx.fatiguePts);
+  const topB2b = b2bTeams[0] || rowsData.filter(x => x.nx && x.nx.fatiguePts < 0).sort((a, b) => a.nx.fatiguePts - b.nx.fatiguePts)[0] || rowsData[0];
 
-  const top1 = rowsData[0];
-  const bestEdge = rowsData.filter(x => x.nx && x.nx.validEdge)
-    .sort((a, b) => b.nx.edge - a.nx.edge || b.nx.chance - a.nx.chance)[0]
-    || rowsData.filter(x => x.nx && x.nx.hasCall)
-      .sort((a, b) => b.nx.chance - a.nx.chance)[0]
-    || rowsData.filter(x => x.nx && x.nx.chance >= 0.50)
-      .sort((a, b) => b.nx.chance - a.nx.chance)[0];
-  const edgeSpotLabel = bestEdge && bestEdge.nx.validEdge
-    ? "Biggest Market Edge"
-    : (bestEdge && bestEdge.nx.hasCall ? "Official Leo Pick" : "Strongest Read");
-  const edgeSpotVal = bestEdge
-    ? (bestEdge.nx.validEdge ? `+${Math.round(bestEdge.nx.edge * 100)}%` : (bestEdge.nx.callLabel || pct(bestEdge.nx.chance)))
-    : "—";
-  const edgeSpotSub = bestEdge
-    ? `Leo <b>${pct(bestEdge.nx.chance)}</b>${bestEdge.nx.mktP != null ? ` vs mkt ${pct(bestEdge.nx.mktP)}` : ""} · ${esc(bestEdge.nx.day)} ${bestEdge.nx.at ? "@" : "vs"} <b>${esc(nick(bestEdge.nx.opp))}</b>`
-    : "Check back once tonight's lines post";
-  const hottest = rowsData.filter(x => x.l10w >= 0).sort((a, b) => b.l10w - a.l10w || (b.margin || 0) - (a.margin || 0))[0];
-  const topAcc = rowsData.filter(x => x.leoJudged >= 8).sort((a, b) => b.leoAcc - a.leoAcc || b.leoJudged - a.leoJudged)[0];
+  const topInj = rowsData.filter(x => x.nx && (x.nx.tonight || x.nx.tomorrow) && x.nx.outVal > 0)
+    .sort((a, b) => b.nx.outVal - a.nx.outVal)[0]
+    || rowsData.filter(x => x.nx && x.nx.outVal > 0).sort((a, b) => b.nx.outVal - a.nx.outVal)[0]
+    || rowsData[0];
+
+  const bestGap = rowsData.filter(x => x.nx && x.nx.spreadGap != null)
+    .sort((a, b) => b.nx.spreadGap - a.nx.spreadGap)[0]
+    || rowsData.filter(x => x.nx).sort((a, b) => b.nx.chance - a.nx.chance)[0];
+
+  const hotAts = rowsData.slice().sort((a, b) => b.atsL10.w - a.atsL10.w || (b.coverMargin ?? -99) - (a.coverMargin ?? -99))[0];
+  const bestAtsSeason = rowsData[0];
 
   const spotCard = (k, t, val, sub, href, dark) => t ? `<a class="edge-card${dark ? " navy" : ""}" href="${esc(href)}">
     <span class="ec-k">${esc(k)}</span>
     <div class="ec-row"><img src="${nbaLogo(t.abbr)}" alt="${esc(t.nick)}" width="32" height="32" loading="lazy"><span class="ec-name">${esc(t.nick)}</span><span class="ec-val">${esc(val)}</span></div>
     <span class="ec-sub">${sub}</span></a>` : "";
 
-  const spotlights = `<section class="edge-strip" aria-label="NBA edge highlights">
-    ${spotCard("#1 Leo Power", top1, top1 ? rpts(top1.rating) : "—", top1 ? `<b>${esc(top1.realRec)}</b> · Off ${top1.off != null ? top1.off.toFixed(1) : "—"} · Def ${top1.def != null ? top1.def.toFixed(1) : "—"}${top1.nx ? ` · ${esc(top1.nx.day)} ${top1.nx.at ? "@" : "vs"} ${esc(nick(top1.nx.opp))}` : ""}` : "", top1 ? top1.url : "/nba/teams/", true)}
-    ${spotCard(edgeSpotLabel, bestEdge, edgeSpotVal, edgeSpotSub, bestEdge && bestEdge.nx.url ? bestEdge.nx.url : (bestEdge ? bestEdge.url : "/nba/previews/"), false)}
-    ${spotCard("Hottest Form (Last 10)", hottest, hottest ? esc(hottest.l10) : "—", hottest ? `<b>${esc(hottest.realRec)}</b> overall${hottest.streak ? ` · Streak <b>${esc(hottest.streak)}</b>` : ""}${hottest.margin != null ? ` · ${rpts(hottest.margin)} net` : ""}` : "", hottest ? hottest.url : "/nba/teams/", false)}
-    ${spotCard("Best Leo Read Team", topAcc, topAcc ? `${Math.round(topAcc.leoAcc * 100)}%` : "—", topAcc ? `Leo <b>${topAcc.leoRight}-${topAcc.leoJudged - topAcc.leoRight}</b> picking winners in ${esc(topAcc.nick)} games` : "", topAcc ? topAcc.url : "/nba/teams/", false)}
+  const b2bCount = b2bTeams.length;
+  const b2bSub = topB2b && topB2b.nx
+    ? `${esc(topB2b.nx.day)} ${topB2b.nx.at ? "at" : "vs"} <b>${esc(nick(topB2b.nx.opp))}</b> · ATS ${esc(fmtAts(topB2b.ats))}${b2bCount > 1 ? ` · ${b2bCount} teams on B2B` : ""}`
+    : "No heavy back-to-back fatigue flags on the current slate";
+  const injSub = topInj && topInj.nx && topInj.nx.outNames.length
+    ? `Out: <b>${esc(topInj.nx.outNames.join(", "))}</b> · ${esc(topInj.nx.day)} ${topInj.nx.at ? "at" : "vs"} ${esc(nick(topInj.nx.opp))}`
+    : "No major rotation outs flagged yet";
+  const gapSub = bestGap && bestGap.nx
+    ? `Leo ${esc(sgn(bestGap.nx.leoSp))} vs Line ${esc(sgn(bestGap.nx.dkSp))} · ${esc(bestGap.nx.day)} ${bestGap.nx.at ? "at" : "vs"} <b>${esc(nick(bestGap.nx.opp))}</b>`
+    : "Check back once tonight's spreads post";
+  const hotSub = hotAts
+    ? `Season ATS <b>${esc(fmtAts(hotAts.ats))}</b>${hotAts.coverMargin != null ? ` · Avg cover <b>${rpts(hotAts.coverMargin)} pts</b>` : ""}`
+    : "";
+
+  const spotlights = `<section class="edge-strip" aria-label="Tonight and tomorrow situational edge radar">
+    ${spotCard("Back-to-Back & Fatigue", topB2b, topB2b && topB2b.isB2b ? "B2B" : (topB2b && topB2b.nx ? `${topB2b.nx.fatiguePts} pts` : "-"), b2bSub, topB2b && topB2b.nx && topB2b.nx.url ? topB2b.nx.url : "/nba/previews/", true)}
+    ${spotCard("Biggest Injury Impact", topInj, topInj && topInj.nx && topInj.nx.outCount ? `${topInj.nx.outCount} Out` : "Clean", injSub, topInj && topInj.nx && topInj.nx.url ? topInj.nx.url : "/nba/tools/injury-tracker/", false)}
+    ${spotCard("Model vs Market Gap", bestGap, bestGap && bestGap.nx && bestGap.nx.spreadGap != null ? `${bestGap.nx.spreadGap > 0 ? "+" : ""}${bestGap.nx.spreadGap.toFixed(1)} pts` : "-", gapSub, bestGap && bestGap.nx && bestGap.nx.url ? bestGap.nx.url : "/nba/previews/", false)}
+    ${spotCard("Hottest ATS (Last 10)", hotAts, hotAts ? fmtAts(hotAts.atsL10) : "-", hotSub, hotAts ? hotAts.url : "/nba/teams/", false)}
   </section>`;
 
-  const tableRows = rowsData.map(x => {
+  const tableRows = rowsData.map((x, idx) => {
     const nx = x.nx;
     const streakCls = x.streak.startsWith("W") ? "pos" : x.streak.startsWith("L") ? "neg" : "";
     const subBits = [];
     if (x.l10) subBits.push(`L10 ${esc(x.l10)}`);
     if (x.streak) subBits.push(`<span class="${streakCls}">${esc(x.streak)}</span>`);
-    const offCls = x.off == null ? "" : x.off >= 115 ? " hi" : x.off <= 108 ? " lo" : "";
-    const defCls = x.def == null ? "" : x.def <= 109 ? " hi" : x.def >= 116 ? " lo" : "";
-    const accCls = x.leoAcc == null ? "" : x.leoAcc >= 0.72 ? " hi" : x.leoAcc < 0.5 ? " lo" : "";
-    const accTxt = x.leoJudged ? `${x.leoRight}-${x.leoJudged - x.leoRight} (${Math.round(x.leoAcc * 100)}%)` : "—";
+    const atsCls = x.atsPct >= 0.56 ? " hi" : x.atsPct > 0 && x.atsPct <= 0.44 ? " lo" : "";
+    const cmCls = x.coverMargin == null ? "" : x.coverMargin >= 1.0 ? " pos" : x.coverMargin <= -1.0 ? " neg" : "";
+    const sitTags = [];
+    if (x.isB2b) sitTags.push(`<span class="sp-chip lo"><small>REST</small>B2B</span>`);
+    else if (nx && nx.isRestAdv) sitTags.push(`<span class="sp-chip hi"><small>REST</small>Rest adv</span>`);
+    if (nx && nx.outVal >= 4.0) sitTags.push(`<span class="sp-chip lo"><small>INJ</small>${nx.outCount} key out</span>`);
+    else if (nx && nx.outCount > 0) sitTags.push(`<span class="sp-chip"><small>INJ</small>${nx.outCount} out</span>`);
+    if (!sitTags.length) sitTags.push(`<span class="sp-chip"><small>STATUS</small>Healthy</span>`);
+
     let nextHtml;
     if (nx) {
       const spTxt = nx.dkSp != null ? `Line ${sgn(nx.dkSp)}` : "";
-      const inner = `<span class="next-top"><span>${esc(nx.day)} ${nx.at ? "@" : "vs"} ${esc(nick(nx.opp))}</span><span>Leo ${pct(nx.chance)}</span></span>` +
-        `<span class="next-bot">${nx.badge ? `<span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : (nx.mktP != null ? `<span>Mkt ${pct(nx.mktP)}</span>` : "")}${spTxt ? `<span>${esc(spTxt)}</span>` : ""}</span>`;
+      const inner = `<span class="next-top"><span>${esc(nx.day)} ${nx.at ? "at" : "vs"} ${esc(nick(nx.opp))}</span><span>Leo ${pct(nx.chance)}</span></span>` +
+        `<span class="next-bot">${nx.badge ? `<span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : (nx.leoSp != null ? `<span>Leo ${esc(sgn(nx.leoSp))}</span>` : "")}${spTxt ? `<span>${esc(spTxt)}</span>` : ""}</span>`;
       nextHtml = nx.url ? `<a class="next-link" href="${esc(nx.url)}">${inner}</a>` : `<div class="next-link">${inner}</div>`;
     } else {
       nextHtml = `<span class="edge-badge bye">Off next 3 days</span>`;
     }
-    return `<tr data-conf="${esc(x.conf)}" data-next="${nx && nx.tonight ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}" data-rank="${x.rank}" data-name="${esc(x.full)}" data-winpct="${x.winPct.toFixed(4)}" data-power="${x.rating.toFixed(2)}" data-off="${x.off != null ? x.off.toFixed(2) : 0}" data-acc="${x.leoAcc != null ? x.leoAcc.toFixed(4) : -1}" data-edgeval="${x.edgeVal.toFixed(4)}">
-      <td class="rk-cell">${x.rank}</td>
-      <td><div class="tm-cell"><img class="tm-logo" src="${nbaLogo(x.abbr)}" alt="" width="28" height="28" loading="lazy"><div><a class="tm-name" href="${x.url}">${esc(x.full)}</a><span class="tm-div">${esc(x.div)}</span></div></div></td>
+    return `<tr data-conf="${esc(x.conf)}" data-next="${nx && nx.tonight ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-b2b="${x.isB2b ? "1" : "0"}" data-inj="${x.isInj ? "1" : "0"}" data-hotats="${x.isHotAts ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}" data-rank="${idx + 1}" data-name="${esc(x.full)}" data-winpct="${x.winPct.toFixed(4)}" data-atspct="${x.atsPct.toFixed(4)}" data-cover="${x.coverMargin != null ? x.coverMargin.toFixed(2) : -99}" data-power="${x.rating.toFixed(2)}" data-edgeval="${x.edgeVal.toFixed(4)}">
+      <td class="rk-cell">${idx + 1}</td>
+      <td><div class="tm-cell"><img class="tm-logo" src="${nbaLogo(x.abbr)}" alt="" width="28" height="28" loading="lazy"><div><a class="tm-name" href="${x.url}">${esc(x.full)}</a><span class="tm-div">${esc(x.div)} &middot; #${x.rank} Power</span></div></div></td>
       <td class="num"><span class="rec-main">${esc(x.realRec)}</span><span class="rec-sub">${subBits.join(" &middot; ")}</span></td>
-      <td class="num"><div class="pwr-box"><div class="pwr-bar"><div class="pwr-fill" style="width:${barPct(x.rating)}%"></div></div><span class="pwr-num">${rpts(x.rating)}</span></div></td>
-      <td class="num hide-md"><div class="splits"><span class="sp-chip${offCls}"><small>OFF</small>${x.off != null ? x.off.toFixed(1) : "—"}</span><span class="sp-chip${defCls}"><small>DEF</small>${x.def != null ? x.def.toFixed(1) : "—"}</span><span class="sp-chip"><small>PACE</small>${x.pace != null ? x.pace.toFixed(0) : "—"}</span></div></td>
-      <td class="num hide-sm"><span class="acc-pill${accCls}">${esc(accTxt)}</span></td>
+      <td class="num"><span class="acc-pill${atsCls}">${esc(fmtAts(x.ats))}</span><span class="rec-sub">L10 ${esc(fmtAts(x.atsL10))}</span></td>
+      <td class="num hide-sm"><span class="rec-main${cmCls}">${x.coverMargin != null ? rpts(x.coverMargin) : "-"}</span><span class="rec-sub">H ${esc(x.homeRec)} &middot; A ${esc(x.awayRec)}</span></td>
+      <td class="num hide-md"><div class="splits">${sitTags.join("")}</div></td>
       <td class="next-cell">${nextHtml}</td>
     </tr>`;
   }).join("");
 
   const byAbbr = Object.fromEntries(rowsData.map(x => [x.abbr, x]));
   const divCards = DIVISIONS.map(([div, teams]) => {
-    const items = teams.map(t => byAbbr[t]).filter(Boolean).sort((a, b) => a.rank - b.rank).map(x => {
+    const items = teams.map(t => byAbbr[t]).filter(Boolean).sort((a, b) => b.atsPct - a.atsPct || a.rank - b.rank).map(x => {
       const nx = x.nx;
-      const nxTxt = nx ? `${nx.day} ${nx.at ? "@" : "vs"} ${nick(nx.opp)} · Leo ${pct(nx.chance)}` : "No game next 3 days";
-      return `<li class="div-item" data-conf="${esc(x.conf)}" data-next="${nx && nx.tonight ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}">
+      const nxTxt = nx ? `${nx.day} ${nx.at ? "at" : "vs"} ${nick(nx.opp)} · Leo ${pct(nx.chance)}` : "No game next 3 days";
+      return `<li class="div-item" data-conf="${esc(x.conf)}" data-next="${nx && nx.tonight ? "1" : "0"}" data-edge="${x.hasEdge ? "1" : "0"}" data-b2b="${x.isB2b ? "1" : "0"}" data-inj="${x.isInj ? "1" : "0"}" data-hotats="${x.isHotAts ? "1" : "0"}" data-search="${esc(`${x.full} ${x.abbr} ${x.div}`)}">
         <img src="${nbaLogo(x.abbr)}" alt="" width="26" height="26" loading="lazy">
         <div class="di-mid">
-          <div class="di-top"><a class="di-name" href="${x.url}">${esc(x.full)}</a><span class="di-rec">${esc(x.realRec)}</span></div>
+          <div class="di-top"><a class="di-name" href="${x.url}">${esc(x.full)}</a><span class="di-rec">${esc(x.realRec)} &middot; ATS ${esc(fmtAts(x.ats))}</span></div>
           <div class="di-sub">${nx && nx.url ? `<a href="${esc(nx.url)}">${esc(nxTxt)}</a>` : esc(nxTxt)}${nx && nx.badge ? ` <span class="edge-badge ${nx.badge.cls}">${esc(nx.badge.text)}</span>` : ""}</div>
         </div>
-        <div class="di-rk"><b>${rpts(x.rating)}</b><small>#${x.rank}</small></div>
+        <div class="di-rk"><b>${x.coverMargin != null ? rpts(x.coverMargin) : rpts(x.rating)}</b><small>ATS</small></div>
       </li>`;
     }).join("");
-    return `<section class="div-card"><h2>${esc(div.replace("Eastern Conference: ", "East · ").replace("Western Conference: ", "West · "))}<span>Rating</span></h2><ul class="div-list">${items}</ul></section>`;
+    return `<section class="div-card"><h2>${esc(div.replace("Eastern Conference: ", "East · ").replace("Western Conference: ", "West · "))}<span>Cover</span></h2><ul class="div-list">${items}</ul></section>`;
   }).join("");
+
+  const b2bNames = b2bTeams.map(x => x.nick).join(", ");
+  const faqItems = [
+    {
+      q: "Which NBA teams have the best ATS record this season?",
+      a: bestAtsSeason
+        ? `Right now the ${bestAtsSeason.full} lead the board at ${fmtAts(bestAtsSeason.ats)} against the spread${bestAtsSeason.coverMargin != null ? ` (average cover margin ${rpts(bestAtsSeason.coverMargin)} points)` : ""}. Over the last 10 games, the ${hotAts.full} sit at ${fmtAts(hotAts.atsL10)} ATS.`
+        : "ATS records update automatically every morning after games go final."
+    },
+    {
+      q: "Which NBA teams are on a back-to-back tonight?",
+      a: b2bNames
+        ? `Teams flagged on a back-to-back on the current slate: ${b2bNames}. Use the Back-to-Back filter pill above to compare their ATS records and tonight's opponent.`
+        : "No teams are flagged on a back-to-back on the current slate. Use the Playing Tonight filter above to check rest and injury deltas."
+    },
+    {
+      q: "How do rest, travel, and missing starters affect NBA spreads?",
+      a: "Back-to-back games, heavy 4-day workloads, and missing rotation starters shift a team's expected margin before tip. Leo scores each factor separately from market spreads so you can spot where a situational spot is already priced in or still open."
+    }
+  ];
+  const faqHtml = `<section class="hub-guide" id="faq" style="padding:16px 18px" aria-label="NBA Teams FAQ">
+    <h2 style="margin:0 0 10px;font-size:1.1rem">Frequently Asked Questions</h2>
+    ${faqItems.map(f => `<p style="margin:0 0 10px;font-size:.92rem;line-height:1.55"><b>${esc(f.q)}</b><br>${esc(f.a)}</p>`).join("")}
+  </section>`;
+
+  const crossLink = `<div style="margin:14px 0;padding:12px 16px;border-radius:12px;background:#FBF7EE;border:1px solid #DED4C2;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem">
+    <span>Looking for Off/Def efficiency ratings, pace rankings, and defense allowed for player props?</span>
+    <a href="/nba/stats/" style="font-weight:800;color:#1A2535;text-decoration:none;white-space:nowrap">Open NBA Stats Lab &rarr;</a>
+  </div>`;
 
   const asOf = (Object.values(R)[0] || {}).asOf || "today";
   const body = `<style>${HUB_UI.HUB_CSS}${CTA.CSS}</style>
 <div class="hub-shell">
   ${HUB_UI.sportTabs("nba")}
   <header class="hub-hero">
-    <p class="eyebrow">NBA Team Edge Explorer &middot; 2026&ndash;27 Season</p>
-    <h1>NBA Teams, Power Ratings &amp; Tonight&rsquo;s Edges</h1>
-    <p class="subtitle">Compare every team&rsquo;s real record, Last 10 form, offensive/defensive efficiency, and pace against Leo&rsquo;s power rating. Click any team for shooting profiles, with/without injury splits, and full game logs.</p>
+    <p class="eyebrow">NBA Team Edge Hub &middot; 2026-27 Season</p>
+    <h1>NBA Teams: ATS Records, Rest &amp; Tonight&rsquo;s Edges</h1>
+    <p class="subtitle">Check every team&rsquo;s against-the-spread record, Last 10 ATS form, back-to-back fatigue, and injury impact before tip. Click any team for shooting splits, with-and-without starter swings, and full game logs.</p>
   </header>
   ${spotlights}
   <section class="hub-controls" aria-label="Filter and sort NBA teams">
     <div class="hub-pills">
       <button type="button" class="hub-pill active" data-filter="all">All 30</button>
+      <button type="button" class="hub-pill" data-filter="next">Playing Tonight</button>
+      <button type="button" class="hub-pill" data-filter="b2b">Back-to-Back</button>
+      <button type="button" class="hub-pill" data-filter="inj">Missing Starters</button>
+      <button type="button" class="hub-pill" data-filter="hotats">Hot ATS (L10)</button>
       <button type="button" class="hub-pill" data-filter="East">East</button>
       <button type="button" class="hub-pill" data-filter="West">West</button>
-      <button type="button" class="hub-pill" data-filter="next">Playing Tonight</button>
-      <button type="button" class="hub-pill" data-filter="edges">Model Edges</button>
     </div>
     <div class="hub-right">
-      <input id="hub-search" class="hub-search" type="search" placeholder="Search team or division…" aria-label="Search NBA teams">
+      <input id="hub-search" class="hub-search" type="search" placeholder="Search team or division..." aria-label="Search NBA teams">
       <div class="view-seg" role="group" aria-label="Switch layout">
-        <button type="button" class="active" data-view="table">Power Table</button>
+        <button type="button" class="active" data-view="table">Situational Board</button>
         <button type="button" data-view="divisions">Divisions</button>
       </div>
     </div>
   </section>
-  <div class="hub-count"><span id="hub-showing">Showing 30 of 30 teams</span><span>Click any column header to sort &middot; Click any team for with/without splits &amp; game log</span></div>
+  <div class="hub-count"><span id="hub-showing">Showing 30 of 30 teams</span><span>Sorted by season ATS &middot; Click any header to re-sort &middot; Click a team for deep injury splits</span></div>
   <div id="view-table" class="power-wrap"><div class="power-scroll">
     <table class="power-tbl" id="power-table">
       <thead><tr>
         <th class="sortable sorted asc" data-sort="rank" data-dir="asc">Rk</th>
         <th class="sortable" data-sort="name" data-dir="asc">Team</th>
-        <th class="num sortable" data-sort="winpct" data-dir="desc">Record &amp; Form</th>
-        <th class="num sortable" data-sort="power" data-dir="desc">Leo Rating</th>
-        <th class="num sortable hide-md" data-sort="off" data-dir="desc">Off / Def / Pace</th>
-        <th class="num sortable hide-sm" data-sort="acc" data-dir="desc">Leo Read</th>
-        <th class="sortable" data-sort="edgeval" data-dir="desc">Next Game &amp; Edge</th>
+        <th class="num sortable" data-sort="winpct" data-dir="desc">Record &amp; L10</th>
+        <th class="num sortable" data-sort="atspct" data-dir="desc">ATS (Season / L10)</th>
+        <th class="num sortable hide-sm" data-sort="cover" data-dir="desc">Cover Margin &amp; Splits</th>
+        <th class="num hide-md">Rest &amp; Injuries</th>
+        <th class="sortable" data-sort="edgeval" data-dir="desc">Next Game &amp; Gap</th>
       </tr></thead>
       <tbody>${tableRows}</tbody>
     </table>
   </div></div>
   <div id="view-divisions" class="div-cards hidden">${divCards}</div>
-  <details class="hub-guide">
-    <summary>How to use this page to find betting edges</summary>
-    <ul>
-      <li><b>Leo Rating:</b> Points better or worse than an average NBA team on a neutral floor. Compare it against W-L record and Last 10 form to spot teams trending ahead of market perception.</li>
-      <li><b>Off / Def / Pace:</b> Points scored and allowed per 100 possessions plus game pace. High-pace matchups drive player prop ceilings; low-def-rating teams signal elite stoppers.</li>
-      <li><b>Leo Read:</b> How often Leo&rsquo;s pre-tip favorite won in that team&rsquo;s games (kept separate from the team&rsquo;s actual W-L standings).</li>
-      <li><b>Deep Team Pages:</b> Click any team to inspect shooting efficiency ranks, star <b>With vs. Without</b> margin swings, and duo records.</li>
-    </ul>
-  </details>
-  <p class="dim small" style="margin-top:14px">Leo ratings updated ${esc(asOf)}. Explore <a href="/nba/previews/">tonight&rsquo;s picks</a> &middot; <a href="/nba/tools/player-props/">Player Props Workbench</a> &middot; <a href="/nba/results/">Leo&rsquo;s graded NBA results</a>.</p>
+  ${crossLink}
+  ${faqHtml}
+  <p class="dim small" style="margin-top:14px">Updated ${esc(asOf)}. Explore <a href="/nba/stats/">NBA Stats Lab (Off/Def &amp; Pace)</a> &middot; <a href="/nba/previews/">Tonight&rsquo;s Picks</a> &middot; <a href="/nba/tools/player-props/">Player Props</a> &middot; <a href="/member-hub/">Member Hub</a>.</p>
   ${CTA.html()}
 </div>
 ${HUB_UI.HUB_JS}`;
@@ -567,7 +650,9 @@ ${HUB_UI.HUB_JS}`;
     { "@type": "CollectionPage", "@id": `${ORIGIN}${url}#page`, name: title.replace(/ \| Leo$/, ""), description: desc, url: ORIGIN + url },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Leo", item: `${ORIGIN}/` },
-      { "@type": "ListItem", position: 2, name: "NBA teams", item: ORIGIN + url } ] } ] };
+      { "@type": "ListItem", position: 2, name: "NBA teams", item: ORIGIN + url } ] },
+    { "@type": "FAQPage", mainEntity: faqItems.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
+  ] };
   return shell({ title, desc, url, jsonld, body });
 }
 

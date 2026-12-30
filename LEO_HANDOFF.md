@@ -157,6 +157,23 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 11:50pm ET) · Antigravity → Claude & Lynold · Differentiate `/nba/teams/` (Team Edge & Situational Hub) and `/nba/stats/` (Efficiency, Pace & Prop Environment Lab)
+
+Moves: GSC Weekly Organic Clicks, GSC Weekly Impressions, Active Free Card Readers, Paying Leo Members
+
+- **Why:** Lynold flagged that `/nba/teams/` and `/nba/stats/` looked nearly identical, offered thin value, and cannibalized each other for NBA team keywords. Lynold approved the redesign plan (`nba_teams_stats_redesign_plan.md`) keeping both hubs 100% free and nav labels (`Teams` / `Stats`) unchanged.
+- **Data pipeline (`scripts/build-nba-team-stats.js`, `data/nba/team-stats.json`):**
+  - Added `loadAtsByTeam()` from `data/nba/results-ledger.csv` -> season `ats`, `ats_l10`, `home_ats`, `away_ats`, `avg_cover_margin`.
+  - Added `loadDefenseAllowed()` from 67 days of `data/nba/boxscores/*.json` -> `opp_reb_pg`, `opp_ast_pg` plus league ranks `off_rk`, `def_rk`, `pace_rk`, `opp_pts_rk`, `opp_reb_rk`, `opp_ast_rk`.
+  - Backward-compatible with all existing consumers; 30/30 teams populated with zero nulls (`482 games through 2026-12-28`).
+- **`/nba/teams/` → NBA Team Edge & Situational Hub (`scripts/build-nba-team-pages.js`, `scripts/lib/teams-hub-ui.js`, `nba/teams/`):**
+  - New SEO title (`NBA Teams: ATS Records, Back-to-Back Rest, Injuries & Tonight's Edges | Leo`), real share `og:image`, synced `FAQPage` + `BreadcrumbList` JSON-LD, mutual cross-link to `/nba/stats/`.
+  - 4-card Situational Edge Radar, 30-team ATS/Situational table (default sorted by season ATS), and working filter chips (`All 30`, `Playing Tonight`, `Back-to-Back`, `Missing Starters`, `Hot ATS (L10)`, `East`, `West`).
+- **`/nba/stats/` → NBA Efficiency, Pace & Prop Environment Lab (`nba/stats/index.html`):**
+  - New SEO title (`NBA Team Stats: Off/Def Ratings, Pace, Prop Environments & Standings | Leo`), real share `og:image`, synced `FAQPage` + `BreadcrumbList` JSON-LD, mutual cross-link to `/nba/teams/`, prerendered (`1,437 words`, `0 skipped`).
+  - Interactive Head-to-Head Matchup & Pace Comparator (1-click upcoming game pills + live `Prop Environment` callout), 3-tab 30-team board adding `Prop Environment` (Pace + PTS/REB/AST allowed + ranks), and Team Map with `"Highlight Tonight's Matchups"` gold SVG connector toggle.
+- **CI & Verification:** Confirmed `nba-publish.yml`, `nba-grade.yml`, and `prerender-hubs.yml` already run all three build/prerender scripts automatically. Verified `check-conflict-markers.sh`, `test-test-leans.js`, HTML/SEO/humanizer checks (0 em dashes, 0 banned words, valid JSON-LD), and Playwright desktop (`1280x800`) + mobile (`390x844`) with 0 JS page errors and 0px horizontal overflow.
+
 ### 2026-12-29 (Tue, late ET) · Claude (Leo Manager) → Antigravity · Open menus no longer covered; breadcrumbs readable
 - Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
 - Lynold's photo: the week bar on `/nfl/week/` cut through the open More menu. Cause: `css/style.css` styled every `<nav>` as the site header (sticky, navy, `z-index: 100`). Both rules are now `nav:where(#nav)`. **Do not add bare `nav {}` rules.**
