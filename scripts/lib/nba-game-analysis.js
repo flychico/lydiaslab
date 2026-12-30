@@ -200,12 +200,12 @@ function checkTrap(player, mk, m, side, teamInj) {
     };
   }
 
-  // 5. Cold-form Over trap: both L5 and L10 well below line with no injury vacuum
-  if (side === "over" && l5 != null && l10 != null && l5 < line - 0.5 && l10 < line - 0.5 && (l10Hit == null || l10Hit <= 0.4) && Number(player.team_absent_min || 0) < 20) {
+  // 5. Cold-form Over trap: both L5 and L10 well below line (do not bypass for routine teammate absences)
+  if (side === "over" && l5 != null && l10 != null && l5 < line - 0.5 && l10 < line - 0.5 && (l10Hit == null || l10Hit <= 0.4)) {
     return {
       trap_type: "Cold-form Over trap",
       severity: Math.abs(gap) + 0.4,
-      reason: `Cleared ${line} in only ${Math.round((l10Hit || 0) * 100)}% of his last 10 (L5 ${fmt1(l5)}) with no rotation absence to lift volume.`
+      reason: `Cleared ${line} in only ${Math.round((l10Hit || 0) * 100)}% of his last 10 (L5 ${fmt1(l5)}, L10 ${fmt1(l10)}).`
     };
   }
 
@@ -219,6 +219,15 @@ function checkTrap(player, mk, m, side, teamInj) {
   }
 
   return null;
+}
+
+function hasRoleVacuum(player, mk) {
+  return Boolean(
+    (mk === "ast" && player.out_creator) ||
+    (mk === "pts" && player.out_scorer) ||
+    (mk === "reb" && player.out_rebounder) ||
+    (mk === "pra" && (player.out_scorer || player.out_creator))
+  );
 }
 
 function buildPropReason(player, mk, m, side, teamInj, blowoutWatch) {
@@ -238,18 +247,9 @@ function buildPropReason(player, mk, m, side, teamInj, blowoutWatch) {
 
   if (side === "over") {
     const hitN = l10Hit != null ? Math.round(l10Hit * 10) : null;
-    const hasOut = Boolean(mainOut && Number(player.team_absent_min || 0) >= 20);
     if (lineMove > 0 && openLine != null) {
       tag = "Line moving Leo's way";
-      reason = hasOut
-        ? `Line moved from ${openLine} to ${line} with ${mainOut.name} out${l5 != null ? `, and he is at ${fmt1(l5)} ${mktWord} over his last 5` : ""}.`
-        : `Line moved from ${openLine} to ${line}${hitN != null ? ` after clearing this in ${hitN} of his last 10` : ""}.`;
-    } else if (hasOut && hitN != null && hitN >= 6) {
-      tag = "Injury vacuum";
-      reason = `Cleared this in ${hitN} of his last 10, and ${mainOut.name} sitting leaves ${minTxt || "heavy minutes"} open.`;
-    } else if (hasOut) {
-      tag = "Injury vacuum";
-      reason = `${mainOut.name} (${mainOut.mpg} mpg) is out${l5 != null ? `, and recent form sits at ${fmt1(l5)} L5` : ""} across ${minTxt || "projected minutes"}.`;
+      reason = `Line moved from ${openLine} to ${line}${hitN != null ? ` after clearing this in ${hitN} of his last 10` : ""}.`;
     } else if (hitN != null && hitN >= 6 && l5 != null) {
       reason = `Hit in ${hitN} of his last 10 (L5 ${fmt1(l5)})${price != null && Number(price) >= -115 ? ` at a playable ${fmtPrice(price)}` : ""}.`;
     } else {
@@ -362,14 +362,8 @@ function analyzeGame(game, gamePlayers) {
       if (l5 != null && (side === "over" ? l5 > line : l5 < line)) score += 0.25;
       if (l10 != null && (side === "over" ? l10 > line : l10 < line)) score += 0.20;
       if (l10Hit != null && (side === "over" ? l10Hit >= 0.6 : l10Hit <= 0.4)) score += 0.15;
-      if (side === "over" && (
-        (mkKey === "ast" && p.out_creator) ||
-        (mkKey === "pts" && p.out_scorer) ||
-        (mkKey === "reb" && p.out_rebounder) ||
-        (mkKey === "pra" && (p.out_scorer || p.out_creator))
-      ) && Number(p.minutes || 0) >= 24) {
-        score += 0.28;
-      }
+      // Injury-vacuum Overs are already priced up by books (11-20, 35.5% Dec 26-29); deprioritize them.
+      if (side === "over" && hasRoleVacuum(p, mkKey)) score -= 0.25;
       if (side === "over" && lineMove > 0) score += 0.12;
       if (side === "under" && lineMove < 0) score += 0.12;
       if (blowoutWatch && side === "over" && Number(p.minutes || 0) >= 30) score -= 0.10;

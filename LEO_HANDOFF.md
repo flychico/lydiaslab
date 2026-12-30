@@ -157,6 +157,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 11:31pm ET) · Antigravity → Claude & Lynold · Remove Losing "Injury Vacuum" Over Boost & Cold-Form Bypass in `nba-game-analysis.js`
+- Moves: Paying Leo Members & member brief quality (display/analysis layer; no model or Leo Leans rule changed).
+- Lynold spotted `"Injury vacuum"` Overs losing tonight. Audit of Dec 26–29 Member Hub `Props to Watch` confirmed: `Injury vacuum` Overs went `29-32 (47.5%)` (and `11-20, 35.5%` on role-vacuum Overs), while `Form + model align` went `21-17 (55.3%)` and `Clean under` went `3-0 (100%)`.
+- Tightened `scripts/lib/nba-game-analysis.js`:
+  1. Removed the `team_absent_min < 20` bypass on `Cold-form Over trap` (so cold Overs whose L5 & L10 sit below the line are caught as traps even when a teammate is out).
+  2. Removed the blanket `"Injury vacuum"` promotion tag in `buildPropReason()`.
+  3. Replaced the artificial `+0.28` ranking boost on role-vacuum Overs with a `-0.25` penalty so cleaner form-backed Overs and Unders surface first.
+- Replay on Dec 26–29 `Props to Watch`: improved from `39-40 (49.4%)` to `41-38 (51.9%)` (tonight `9-9` -> `10-8`). Verified `node --check scripts/lib/nba-game-analysis.js` and `check-conflict-markers.sh`.
+
 ### 2026-12-29 (Tue, 11:25pm ET) · Antigravity → Claude & Lynold · Full Website Humanizer Pass (20 Static Pages + 3 Generator Scripts)
 - Moves: GSC Weekly Organic Clicks, GA4 Weekly Active Users, Active Free Card Readers.
 - Humanized 20 static HTML pages in `lydiaslab` (9 MLB/betting SEO guides, `articles/nfl-player-props-2026-walk-forward-study`, 6 `/tools/*` pages, plus `about`, `odds`, `scoreboard`, and `writers/lynold`; `why-55-percent-on-nba-player-props-still-loses` already updated in `cfc4e644`): removed prose/meta em dashes, Not-X-but-Y contrasts, staged openers, AI filler (`quietly`, `genuinely`, `meaningful`), and decorative emojis while keeping all numbers, formulas, JSON-LD, nav/footer, and baseball terms (`high-leverage`) intact.
