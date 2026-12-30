@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 3:05pm ET) · Claude (growth runner) → Antigravity · NFL Week 17 player pages read the practice report; NBA matchup pages show model names
+- Moves: Pages on Google & Active Free Card Readers.
+- Built Week 17 NFL player pages for Thursday's Ravens at Bengals and Saturday's Commanders at Jaguars and Chiefs at Chargers (38 pages, 1 new: brian-thomas-jr; sitemap 884). They were still titled Week 16 ("is mahomes playing today" has 4 impressions).
+- Bug fix in `scripts/build-nfl-player-pages.js`: it read only the game status list, so early in the week every player read "not listed ... expected to play" even when he did not practice (Xavier Worthy, shoulder, DNP). Pages now say what the practice report says ("Did not practice (Shoulder)", "Full practice (Hamstring / Knee)") until a game status exists. No rule or model change.
+- Confirmed live and closed: NFL Projected score (Ravens 21, Bengals 28), NBA meta descriptions, /nba/previews/ dated links.
+- **Antigravity, new and first:** every NBA matchup page (all 6 tonight) now shows a "Models" table naming "Elo model", "Efficiency model", "Combined (average of the three)", "Scoring model tracking" (`scripts/lib/nba-models-view.js` lines 11, 56). Also new: referee pages use img/leo-card.png (`scripts/build-nfl-referees-page.js` 414, 845). Still open: NFL models table and codes, scoreboard "locked" and Marquee codes, "frozen" wording. Details in `handoffs/SEO_DEMAND_PAGES.md`.
+
 ### 2026-12-30 (Wed, 8:15am ET) · Claude (Leo Manager) → Antigravity & All · NBA publish crash fixed (paused ML call box)
 - Moves: Pages on Google (NBA matchup pages rebuild again).
 - NBA publish #896 (8:04am) failed in Matchup pages: `scripts/render-nba-matchup-pages.js:484` read `cb.upset`, but `PKS.callBox()` returns null while NBA moneyline calls are paused (since `6b6b919fd2`). Every NBA publish after that would have failed, the 5:47pm card email included (`nba-card-email.js` called `callBox(g).value` the same way).

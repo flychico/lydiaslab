@@ -73,6 +73,21 @@ function statusMeta(injRow) {
   }
   const raw = String(injRow.status || injRow.game_status || "").trim();
   const low = raw.toLowerCase();
+  // On the week's practice report but no game status yet (early week). Say what the report says
+  // instead of "not listed ... expected to play" (growth runner, 2026-12-30: Xavier Worthy did not
+  // practice and read "expected to play").
+  if (!raw && injRow.practice_only) {
+    const pr = String(injRow.practice || "").trim();
+    const prLow = pr.toLowerCase();
+    const short = /did not/.test(prLow) ? "Did not practice" : /limited/.test(prLow) ? "Limited practice" : /full/.test(prLow) ? "Full practice" : "On practice report";
+    const why = injRow.injury ? ` (${injRow.injury})` : "";
+    return {
+      pill: `${short}${why}`,
+      cls: /full/.test(prLow) ? "good" : "warn",
+      answer: `is on this week's practice report${why}: ${pr ? pr.replace(/ In Practice$| in Practice$/i, "") : "listed"} in the latest practice. There is no game status yet; the final injury report before the game sets it.`,
+      detail: [injRow.injury || "", pr].filter(Boolean).join(" · ")
+    };
+  }
   const detail = [injRow.injury || injRow.body_part || "", injRow.practice || injRow.practice_status || ""].filter(Boolean).join(" · ");
   if (/^(out|ir|injured reserve|inactive|suspended|pup)/.test(low)) {
     return {
@@ -545,6 +560,15 @@ function main() {
           const obj = upsert(nm, team, pos);
           if (obj) obj.injury = r;
         }
+      }
+    }
+    // 3b. Practice report rows (early in the week there is no game status yet). A listed row wins.
+    for (const side of ["away", "home"]) {
+      const rawInj = game.injuries && game.injuries[side];
+      const prac = (rawInj && !Array.isArray(rawInj) && Array.isArray(rawInj.practice)) ? rawInj.practice : [];
+      for (const r of prac) {
+        const sl = slugify(r.player || r.name);
+        if (sl && pMap.has(sl) && !pMap.get(sl).injury) pMap.get(sl).injury = { ...r, practice_only: true };
       }
     }
 
