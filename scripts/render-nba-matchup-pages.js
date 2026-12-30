@@ -529,7 +529,7 @@ function nbaRefBanner(g, fav) {
   if (cs.avg_over_pct != null) stats.push(`Over ${(cs.avg_over_pct * 100).toFixed(1)}%`);
   if (cs.avg_fouls != null) stats.push(`${cs.avg_fouls} fouls/g`);
   const crewLine = (rg.crew || []).length > 1 ? `Crew: ${rg.crew.join(" · ")}` : "";
-  return `<div class="lx-ref ${cls}"><div><span class="lx-ref-tag">&#x1F993; ${esc(tag)}</span><strong>${esc(rg.crew_chief)} (Crew Chief)</strong>${stats.length ? ` &middot; ${esc(stats.join(" · "))}` : ""}${crewLine ? `<div style="margin-top:3px;opacity:.9">${esc(crewLine)}</div>` : ""}</div><a href="/nba/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
+  return `<div class="lx-ref ${cls}"><div><span class="lx-ref-tag">${esc(tag)}</span><strong>${esc(rg.crew_chief)} (Crew Chief)</strong>${stats.length ? ` &middot; ${esc(stats.join(" · "))}` : ""}${crewLine ? `<div style="margin-top:3px;opacity:.9">${esc(crewLine)}</div>` : ""}</div><a href="/nba/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
 }
 
 /* The panel's reasons in numbers people know, paired with Leo's actual takeaway

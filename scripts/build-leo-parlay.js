@@ -272,9 +272,9 @@ ${GA_HEAD}
     <h1>Leo Parlay</h1>
     <p class="subtitle">On any day with two or more Leo moneyline picks across the NFL and NBA, Leo combines them into one parlay, frozen at first start and graded publicly at 1 unit.</p>
     <div class="score-hero-chips">
-      <span class="hero-chip">&#127919; ${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""} record</span>
-      <span class="hero-chip">&#128200; ${uStr} since Nov 20</span>
-      <span class="hero-chip">&#128203; ${rec.parlays.length} parlays tracked</span>
+      <span class="hero-chip">${rec.w}-${rec.l}${rec.p ? "-" + rec.p : ""} record</span>
+      <span class="hero-chip">${uStr} since Nov 20</span>
+      <span class="hero-chip">${rec.parlays.length} parlays tracked</span>
     </div>
   </section>
 

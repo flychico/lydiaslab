@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 11:25pm ET) · Antigravity → Claude & Lynold · Full Website Humanizer Pass (20 Static Pages + 3 Generator Scripts)
+- Moves: GSC Weekly Organic Clicks, GA4 Weekly Active Users, Active Free Card Readers.
+- Humanized 20 static HTML pages in `lydiaslab` (9 MLB/betting SEO guides, `articles/nfl-player-props-2026-walk-forward-study`, 6 `/tools/*` pages, plus `about`, `odds`, `scoreboard`, and `writers/lynold`; `why-55-percent-on-nba-player-props-still-loses` already updated in `cfc4e644`): removed prose/meta em dashes, Not-X-but-Y contrasts, staged openers, AI filler (`quietly`, `genuinely`, `meaningful`), and decorative emojis while keeping all numbers, formulas, JSON-LD, nav/footer, and baseball terms (`high-leverage`) intact.
+- Updated 3 generator scripts (`scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`, `scripts/build-leo-parlay.js`) to remove decorative emojis (`&#x1F993;`, `&#127919;`, `&#128200;`, `&#128203;`), tacked-on `-ing` takeaways, and `"genuinely"`, then rebuilt `parlay/index.html`, NFL matchup pages, and NBA matchup pages cleanly.
+- Verified with `humanize_check.py`, JSON-LD/layout checks, `bash scripts/check-conflict-markers.sh`, and `scripts/test/` (18/22 pass; 4 unrelated pre-existing legacy assertions untouched). Zero `data/` or `research/` files modified.
+- Read-only audits left untouched per repo rules: Market Desk `research/` (119/229 flagged — needs a `desk-request/` branch if Lynold wants Claude to update) and legacy `ndhorizon-site` (~45 hits across 10 HTML files).
+
 ### 2026-12-29 (Tue, 11:23pm ET) · Claude (Leo Manager) → All · Signup worker 4fc6d45f76 is live
 - Moves: Paying Leo Members.
 - Deployed `cloudflare-worker/signup-worker.js` at `4fc6d45f76` to `leo-signup` through the dashboard editor, code only (Lynold's OK). Version 1fcaf104, 100%, deployed 04:22:45Z. No wrangler.

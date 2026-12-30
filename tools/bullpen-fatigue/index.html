@@ -61,7 +61,7 @@
 <main>
   <p class="eyebrow">Leo's Lab</p>
   <h1>Bullpen Fatigue Index</h1>
-  <p class="subtitle">Two separate reads: Fatigue is pure workload — recent innings and back-to-back arms, nothing about outcomes. Efficiency is pure performance — ERA and WHIP over that same window, nothing about volume. A pen can be tired and dominant at once. Always cross-check injuries and roster moves before leaning on it.</p>
+  <p class="subtitle">Two separate reads: Fatigue is pure workload (recent innings and back-to-back arms, nothing about outcomes). Efficiency is pure performance (ERA and WHIP over that same window, nothing about volume). A pen can be tired and dominant at once. Always cross-check injuries and roster moves before leaning on it.</p>
 
   <div class="controls">
     <div class="field">
@@ -288,9 +288,9 @@ function renderTeams() {
       const xr = x.risk_index ?? x.score, yr = y.risk_index ?? y.score;
       const gap = Math.abs(xr - yr);
       const lowerRisk = xr < yr ? x.team : y.team;
-      const verdict = gap >= 20 ? `<b>${esc(lowerRisk)}</b> has the meaningfully lower-risk pen — a real late-inning lean (gap ${(gap/10).toFixed(1)}).`
+      const verdict = gap >= 20 ? `<b>${esc(lowerRisk)}</b> has the lower-risk pen, a real late-inning lean (gap ${(gap/10).toFixed(1)}).`
         : gap >= 10 ? `${esc(lowerRisk)}'s pen carries somewhat less risk (gap ${(gap/10).toFixed(1)}).`
-        : `No meaningful bullpen edge either way (gap ${(gap/10).toFixed(1)}).`;
+        : `No clear bullpen edge either way (gap ${(gap/10).toFixed(1)}).`;
       cards.push(`<div class="card team-card">
         <div class="team-head matchup-title-center"><a class="matchup" href="${permanentMatchupUrl({game_pk:pk,away:x.team,home:y.team,game_time_iso:x.game_time_iso},matchupGames,datePick.value)}">${esc(x.game || x.team + " vs " + y.team)}</a></div>
         <div class="pen-grid">${penBox(x)}${penBox(y)}</div>
@@ -303,17 +303,17 @@ function renderTeams() {
   solo.forEach(t => cards.push(`<div class="card team-card"><div class="pen-grid" style="grid-template-columns:1fr">${penBox(t)}</div></div>`));
   document.getElementById("teams").innerHTML = cards.join("");
 }
-/* Plain-English read composed from fields — never shows internal formula text,
+/* Plain-English read composed from fields: never shows internal formula text,
    works with both old and new generated files. */
 function teamRead(t) {
-  if (!t.recent_games_tracked) return `${t.risk_label || t.label} (${((t.risk_index ?? t.score)/10).toFixed(1)}/10 risk). No completed games in the last three days — the pen comes in rested.`;
+  if (!t.recent_games_tracked) return `${t.risk_label || t.label} (${((t.risk_index ?? t.score)/10).toFixed(1)}/10 risk). No completed games in the last three days, so the pen comes in rested.`;
   const bits = [];
-  bits.push(`${fmt(t.last7_bp_ip)} relief innings over the last 7 days` + (t.last_game_bp_ip >= 4 ? ` — ${fmt(t.last_game_bp_ip)} in the last game` : ""));
+  bits.push(`${fmt(t.last7_bp_ip)} relief innings over the last 7 days` + (t.last_game_bp_ip >= 4 ? ` (${fmt(t.last_game_bp_ip)} in the last game)` : ""));
   if (t.back_to_back_arms > 0) bits.push(`${t.back_to_back_arms} arm${t.back_to_back_arms === 1 ? "" : "s"} worked back-to-back days`);
   let out = Number.isFinite(t.risk_index) ? `${t.risk_label} (${(t.risk_index/10).toFixed(1)}/10 risk). ` : "";
-  out += `Fatigue ${t.label} (${(t.score/10).toFixed(1)}/10): ` + bits.join(", ") + " — workload only.";
+  out += `Fatigue ${t.label} (${(t.score/10).toFixed(1)}/10): ` + bits.join(", ") + " (workload only).";
   if (Number.isFinite(t.efficiency_score)) {
-    out += ` Efficiency: ${t.efficiency_label} (${(t.efficiency_score/10).toFixed(1)}/10) — ${fmt(t.era_7d, 2)} ERA, ${fmt(t.whip_7d, 2)} WHIP.`;
+    out += ` Efficiency: ${t.efficiency_label} (${(t.efficiency_score/10).toFixed(1)}/10), ${fmt(t.era_7d, 2)} ERA, ${fmt(t.whip_7d, 2)} WHIP.`;
   }
   return out;
 }

@@ -76,7 +76,7 @@
   </div>
 
   <div class="notice">
-    <strong>How to read it:</strong> the big number is the <b>Leo Pitcher Score</b> (out of 10) — run prevention, WHIP, K/BB profile, and sample size in one grade. Tier labels translate the decimals: every ~0.50 of ERA and ~0.10 of WHIP is roughly one class of pitcher. <b>K-BB%</b> is the most skill-driven stat on the card; <b>BABIP</b> far from ~.300 flags luck that usually corrects; <b>IP/start</b> is how much of the game the bullpen inherits.
+    <strong>How to read it:</strong> the big number is the <b>Leo Pitcher Score</b> (out of 10): run prevention, WHIP, K/BB profile, and sample size in one grade. Tier labels translate the decimals: every ~0.50 of ERA and ~0.10 of WHIP is roughly one class of pitcher. <b>K-BB%</b> is the most skill-driven stat on the card; <b>BABIP</b> far from ~.300 flags luck that usually corrects; <b>IP/start</b> is how much of the game the bullpen inherits.
   </div>
 
   <div id="kpis" class="kpis"></div>
@@ -502,7 +502,7 @@ function bullpenStrip(awayTeam, homeTeam) {
   };
   const gap = Math.abs(a.score - h.score);
   const fresher = a.score < h.score ? awayTeam : homeTeam;
-  const edgeLine = gap >= 20 ? `<div class="small" style="margin-top:4px;color:var(--accent)">${escapeHtml(fresher)} has the meaningfully fresher pen (gap ${(gap/10).toFixed(1)}) — late innings lean their way.</div>`
+  const edgeLine = gap >= 20 ? `<div class="small" style="margin-top:4px;color:var(--accent)">${escapeHtml(fresher)} has the fresher pen (gap ${(gap/10).toFixed(1)}); late innings lean their way.</div>`
     : gap >= 10 ? `<div class="small dim" style="margin-top:4px">${escapeHtml(fresher)}'s pen is somewhat fresher (gap ${(gap/10).toFixed(1)}).</div>` : "";
   return `<div style="margin-top:10px;background:var(--bg-elev);border:1px solid var(--border);border-radius:8px;padding:9px 12px">
     <div class="dim small" style="text-transform:uppercase;letter-spacing:.04em;font-size:.7rem;margin-bottom:4px">Bullpen condition (last 3 days · <a href="/tools/bullpen-fatigue/">full index</a>)</div>

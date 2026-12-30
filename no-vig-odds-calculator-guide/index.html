@@ -65,7 +65,7 @@
     {
       "@type": "Question",
       "name": "Why don't both sides of a moneyline or spread add up to 100%?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sportsbooks build margin into both sides of a two-way market. Adding the raw implied probabilities of both sides almost always totals more than 100% — typically 104.5% on a standard -110/-110 NFL spread or 106%–109% on player props. The excess above 100% is the sportsbook's hold (vig)." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Sportsbooks build margin into both sides of a two-way market. Adding the raw implied probabilities of both sides almost always totals more than 100%, typically 104.5% on a standard -110/-110 NFL spread or 106%–109% on player props. The excess above 100% is the sportsbook's hold (vig)." }
     },
     {
       "@type": "Question",
@@ -128,7 +128,7 @@
 <article class="post">
   <p class="eyebrow">Free Tool &middot; NFL &middot; NBA &middot; MLB</p>
   <h1>No-Vig Fair Odds &amp; EV Calculator</h1>
-  <p class="subtitle">Every sportsbook line has margin baked in. Strip the vig from any NFL spread, NBA moneyline, MLB run line, or player prop in seconds — and check whether your model probability is genuinely +EV.</p>
+  <p class="subtitle">Every sportsbook line has margin baked in. Strip the vig from any NFL spread, NBA moneyline, MLB run line, or player prop in seconds and check whether your model probability is +EV.</p>
 
 <section class="nv-shell" aria-label="Interactive No-Vig and Expected Value Calculator">
   <div class="nv-top">
@@ -302,7 +302,7 @@ nvCalc();
 </script>
 
   <h2>What &ldquo;the vig&rdquo; actually is</h2>
-  <p>Sportsbooks don&rsquo;t set prices to reflect true 50/50 probability on an even game — they set prices so that both sides of the bet, added together, total more than 100%. That extra percentage is the vig (also called juice or overround), and it&rsquo;s how the book makes money regardless of who wins. A standard NFL or NBA spread priced at -110 / -110 implies 52.38% on each side, summing to 104.76% — a 4.55% sportsbook hold.</p>
+  <p>Sportsbooks don&rsquo;t set prices to reflect true 50/50 probability on an even game. They set prices so that both sides of the bet, added together, total more than 100%. That extra percentage is the vig (also called juice or overround), and it&rsquo;s how the book makes money regardless of who wins. A standard NFL or NBA spread priced at -110 / -110 implies 52.38% on each side, summing to 104.76% (a 4.55% sportsbook hold).</p>
 
   <h2>The implied probability formula</h2>
   <p>Before you can remove the vig, convert American odds into raw implied probability:</p>
@@ -316,10 +316,10 @@ nvCalc();
 
   <h2>A full worked example</h2>
   <p>Take a typical NFL or NBA moneyline: Team A -140, Team B +120.</p>
-  <p>Step 1 — raw implied probability: Team A = 140 &divide; 240 = 58.33%. Team B = 100 &divide; 220 = 45.45%.</p>
-  <p>Step 2 — sum: 58.33% + 45.45% = 103.79%. That&rsquo;s 3.79% overround (3.65% book hold).</p>
-  <p>Step 3 — de-vig: Team A fair = 58.33 &divide; 103.79 = 56.20% (fair odds -128). Team B fair = 45.45 &divide; 103.79 = 43.80% (fair odds +128). Notice these sum to exactly 100.0%.</p>
-  <p>That 56.2% is the market&rsquo;s real consensus opinion on Team A — not the 58.3% the listed price suggested. Comparing your projection to the de-vigged line shows true model edge, while comparing your projection to the listed odds gives your actual Expected Value (+EV%).</p>
+  <p>Step 1 (raw implied probability): Team A = 140 &divide; 240 = 58.33%. Team B = 100 &divide; 220 = 45.45%.</p>
+  <p>Step 2 (sum): 58.33% + 45.45% = 103.79%. That&rsquo;s 3.79% overround (3.65% book hold).</p>
+  <p>Step 3 (de-vig): Team A fair = 58.33 &divide; 103.79 = 56.20% (fair odds -128). Team B fair = 45.45 &divide; 103.79 = 43.80% (fair odds +128). Notice these sum to exactly 100.0%.</p>
+  <p>That 56.2% is the market&rsquo;s real consensus opinion on Team A, not the 58.3% the listed price suggested. Comparing your projection to the de-vigged line shows true model edge, while comparing your projection to the listed odds gives your actual Expected Value (+EV%).</p>
 
   <h2>No-vig across spreads, totals, and player props</h2>
   <p>The same math applies to every two-way market: NFL point spreads (-3.5 vs. +3.5), Over/Under totals, NBA player prop Overs/Unders, and MLB run lines. Player props in particular often carry 6% to 9% hold (for example -120 / -115), which is why Leo strips the vig before publishing official calls on <a href="/nfl/receiving-yards/">NFL WR Receiving Yards</a>, <a href="/nfl/anytime-touchdowns/">NFL Anytime TD</a>, and <a href="/nba/tools/player-props/">NBA Player Props</a>.</p>
@@ -337,7 +337,7 @@ nvCalc();
   <h3>What does &ldquo;no-vig&rdquo; mean in sports betting?</h3>
   <p>No-vig (also called &ldquo;fair odds&rdquo; or &ldquo;de-vigged odds&rdquo;) means the sportsbook&rsquo;s built-in profit margin has been mathematically removed from a price, leaving the market&rsquo;s true implied probability for each outcome.</p>
   <h3>Why don&rsquo;t both sides of a moneyline or spread add up to 100%?</h3>
-  <p>Because the book builds margin (the vig, or juice) into both sides of the bet. Adding the implied probabilities of both outcomes on a two-way market will almost always total more than 100% — 104.8% on a standard -110 / -110 spread, and often 106%–109% on player props.</p>
+  <p>Because the book builds margin (the vig, or juice) into both sides of the bet. Adding the implied probabilities of both outcomes on a two-way market will almost always total more than 100%, such as 104.8% on a standard -110 / -110 spread and often 106%–109% on player props.</p>
   <h3>How much vig is normal on NFL, NBA, and MLB lines?</h3>
   <p>Mainline NFL and NBA spreads and totals at -110 / -110 carry 4.55% hold. Sharp MLB moneylines often sit between 2% and 4.5% hold, while player props and alternate markets regularly carry 6% to 10%+ hold.</p>
   <h3>How do I calculate Expected Value (+EV) from no-vig fair probability?</h3>

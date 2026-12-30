@@ -37,7 +37,7 @@
 
   <div class="card" id="key-card">
     <h3>API key</h3>
-    <p>This page uses <a href="https://the-odds-api.com" target="_blank" rel="noopener">The Odds API</a> (free tier: 500 requests/month). Paste your key once — it's saved in your browser only.</p>
+    <p>This page uses <a href="https://the-odds-api.com" target="_blank" rel="noopener">The Odds API</a> (free tier: 500 requests/month). Paste your key once; it's saved in your browser only.</p>
     <div class="field" style="max-width:420px; margin-top:10px">
       <label for="api-key">The Odds API key</label>
       <input type="password" id="api-key" placeholder="Your API key">
@@ -109,7 +109,7 @@ async function loadOdds() {
     ${remaining !== null ? `API requests remaining this month: <strong>${escapeHtml(remaining)}</strong>.` : ""}
     <button class="secondary" style="margin-left:10px;padding:4px 12px" onclick="loadOdds()">Refresh</button></div>`;
   if (!games.length) {
-    boardEl.innerHTML = `<div class="notice">No upcoming MLB games returned — try again closer to game day.</div>`;
+    boardEl.innerHTML = `<div class="notice">No upcoming MLB games returned. Try again closer to game day.</div>`;
     return;
   }
   boardEl.innerHTML = games.map(renderGame).join("");

@@ -459,15 +459,15 @@ function ratingsSection(m){
       badge:dGap<0.015?"Defenses even":`${dLead} Def ${epaF(Math.min(A.def_epa_per_play,H.def_epa_per_play))}`,
       cls:dGap<0.015?"even":(dLead===favNick?"fav":"dog"),
       text:bothTough
-        ? `Both defenses prevent expected points (${AN} ${epaF(A.def_epa_per_play)}, ${HN} ${epaF(H.def_epa_per_play)} Def EPA/play), pointing toward tighter drives where explosive plays (${AN} ${pc(A.explosive_rate)} vs ${HN} ${pc(H.explosive_rate)}) swing the scoreboard.`
+        ? `Both defenses prevent expected points (${AN} ${epaF(A.def_epa_per_play)}, ${HN} ${epaF(H.def_epa_per_play)} Def EPA/play), so drives tend to tighten and explosive plays (${AN} ${pc(A.explosive_rate)} vs ${HN} ${pc(H.explosive_rate)}) decide the scoreboard.`
         : bothSoft
-          ? `Both defenses surrender positive EPA (${AN} ${epaF(A.def_epa_per_play)}, ${HN} ${epaF(H.def_epa_per_play)}), creating cleaner scoring efficiency and Over upside.`
+          ? `Both defenses surrender positive EPA (${AN} ${epaF(A.def_epa_per_play)}, ${HN} ${epaF(H.def_epa_per_play)}), which gives both offenses cleaner scoring paths and Over upside.`
           : `${dLead} hold the tougher per-play defense (${epaF(Math.min(A.def_epa_per_play,H.def_epa_per_play))} vs ${epaF(Math.max(A.def_epa_per_play,H.def_epa_per_play))} Def EPA/play). Explosive play rate: ${AN} ${pc(A.explosive_rate)} vs ${HN} ${pc(H.explosive_rate)}.`
     });
   }
   const effVerdictTxt=(()=>{
     const bits=[];
-    if(effLead) bits.push(`Snap-for-snap efficiency favors the ${effLead} on both sides of the ball, showing their edge comes from steady play-by-play execution.`);
+    if(effLead) bits.push(`Snap-for-snap efficiency favors the ${effLead} on both sides of the ball. Their edge comes from steady play-by-play execution.`);
     else if(passDiff!=null) bits.push(`Efficiency splits across units: ${passDiff>0?HN:AN} hold the passing efficiency edge (${epaF(passDiff>0?H.epa_per_dropback:A.epa_per_dropback)} EPA/db), while ${defDiff!=null&&defDiff>0?HN:AN} grade tougher defensively.`);
     if(A.def_epa_per_play!=null && H.def_epa_per_play!=null && m.total_line!=null && m.total_line!==""){
       if(A.def_epa_per_play<0 && H.def_epa_per_play<0) bits.push(`With both defenses posting negative Def EPA/play, sustained touchdown drives will have to be earned against the ${m.total_line} total.`);
@@ -562,7 +562,7 @@ function ratingsSection(m){
       <span class="an-pill ${effPillCls}">${esc(effVerdict)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team genuinely wins snap-to-snap.</p>
+      <p class="an-purpose"><b>Why this section matters:</b> Raw yardage can lie when trailing teams pad stats in garbage time. Expected Points Added (EPA), accuracy above expectation (CPOE), pass rush, and explosive play rates show which team wins snap-to-snap.</p>
       ${lensGrid(eLenses)}
       <div class="an-tw"><table class="vs">
         ${vsHead(m, "Offense (higher = better except INT% & Sack%)")}
@@ -1783,7 +1783,7 @@ function refBannerHtml(m, C){
   const slug = String(r.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const rec = s && s.n ? `${s.home_ats} home ATS (${(s.home_ats_pct*100).toFixed(1)}% across ${s.n} games since 2023)` : "";
   const detail = "Reference split only (not used as a call filter).";
-  return `<div class="lx-ref neutral"><div><span class="lx-ref-tag">&#x1F993; REFEREE CREW</span><strong>${esc(r.name)}</strong>${rec ? ` &middot; ${esc(rec)}` : ""}<div style="margin-top:3px;opacity:.92">${esc(detail)}</div></div><a href="/nfl/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
+  return `<div class="lx-ref neutral"><div><span class="lx-ref-tag">REFEREE CREW</span><strong>${esc(r.name)}</strong>${rec ? ` &middot; ${esc(rec)}` : ""}<div style="margin-top:3px;opacity:.92">${esc(detail)}</div></div><a href="/nfl/referees/${esc(slug)}/">Crew splits &rarr;</a></div>`;
 }
 function pickBox(m){
   const g=m.leo&&m.leo.game; if(!g) return "";

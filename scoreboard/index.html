@@ -37,10 +37,10 @@
     <h1>MLB Scoreboard, Predictions and Odds</h1>
     <p class="subtitle">Follow the full slate from pregame to final. Compare moneyline prices, market probabilities, Leo win probabilities, projected totals, and open the complete matchup analysis from every card.</p>
     <div class="score-hero-chips">
-      <span class="hero-chip">⚾ Full daily slate</span>
-      <span class="hero-chip">📈 Moneyline and totals</span>
-      <span class="hero-chip">🧪 Leo model reads</span>
-      <span class="hero-chip">🔗 Permanent matchup pages</span>
+      <span class="hero-chip">Full daily slate</span>
+      <span class="hero-chip">Moneyline and totals</span>
+      <span class="hero-chip">Leo model reads</span>
+      <span class="hero-chip">Permanent matchup pages</span>
     </div>
   </section>
 
@@ -565,7 +565,7 @@ function renderGameCard(item) {
         </div>
       </div>
 
-      <div class="pitcher-line">⚾ <span>${pitcherOfficialLink(pitcherAway, pitcherAwayId)}${awayBullpenGame ? " " + bullpenBadge("Bullpen") : ""} vs ${pitcherOfficialLink(pitcherHome, pitcherHomeId)}${homeBullpenGame ? " " + bullpenBadge("Bullpen") : ""}</span></div>
+      <div class="pitcher-line"><span>${pitcherOfficialLink(pitcherAway, pitcherAwayId)}${awayBullpenGame ? " " + bullpenBadge("Bullpen") : ""} vs ${pitcherOfficialLink(pitcherHome, pitcherHomeId)}${homeBullpenGame ? " " + bullpenBadge("Bullpen") : ""}</span></div>
       ${(() => {
         const hp = (game.officials || []).find(o => String(o.officialType || "").toLowerCase() === "home plate");
         const uName = hp && hp.official && hp.official.fullName ? hp.official.fullName.trim() : "";
@@ -580,7 +580,7 @@ function renderGameCard(item) {
         const tag = z === "over" ? "HITTER ZONE · OVER LEAN" : z === "under" ? "PITCHER ZONE · UNDER LEAN" : (st && st.lean === "home" ? "HOME-LEANING UMP" : st && st.lean === "away" ? "ROAD-LEANING UMP" : "HOME PLATE UMP");
         const slug = slugify(uName);
         const meta = st ? [`Avg ${st.avg_runs.toFixed(2)} runs/g (${st.runs_vs_lg > 0 ? "+" : ""}${st.runs_vs_lg.toFixed(2)} vs lg)`, `Home ML ${(st.home_win_pct * 100).toFixed(1)}%`] : [];
-        return `<div onclick="event.stopPropagation()" style="margin-top:8px;padding:7px 10px;border-radius:10px;background:${bg};border:1.5px solid ${bd};color:${fg};font-size:.78rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><span style="display:inline-block;padding:2px 6px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:${pillBg};color:#fff;margin-right:6px">&#x1F993; ${escapeHtml(tag)}</span><b>${escapeHtml(uName)}</b>${meta.length ? ` &middot; ${escapeHtml(meta.join(" · "))}` : ""}</div><a href="/umpires/${escapeHtml(slug)}/" style="font-weight:800;color:${fg};text-decoration:none;white-space:nowrap">Splits &rarr;</a></div>`;
+        return `<div onclick="event.stopPropagation()" style="margin-top:8px;padding:7px 10px;border-radius:10px;background:${bg};border:1.5px solid ${bd};color:${fg};font-size:.78rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><span style="display:inline-block;padding:2px 6px;border-radius:999px;font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:${pillBg};color:#fff;margin-right:6px">${escapeHtml(tag)}</span><b>${escapeHtml(uName)}</b>${meta.length ? ` &middot; ${escapeHtml(meta.join(" · "))}` : ""}</div><a href="/umpires/${escapeHtml(slug)}/" style="font-weight:800;color:${fg};text-decoration:none;white-space:nowrap">Splits &rarr;</a></div>`;
       })()}
       ${(() => {
         const shareKey = "mlb-" + String(game.gamePk || (away.team.id + "-" + home.team.id));

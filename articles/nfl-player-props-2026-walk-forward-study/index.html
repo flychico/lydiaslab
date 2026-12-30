@@ -123,7 +123,7 @@
   </div>
 
   <h2>1. Study Design: Strict Walk-Forward, Zero Leakage</h2>
-  <p>Every projection in this study was generated strictly before kickoff using only games completed <em>prior</em> to that week—matching the exact code that powers Leo&rsquo;s live <a href="/nfl/receiving-yards/">NFL WR Receiving Yards</a> board and public <a href="/nfl/tools/model-tuner/">Model Tuner</a>. No sportsbook lines, no closing prop numbers, and no future stats entered any projection.</p>
+  <p>Every projection in this study was generated strictly before kickoff using only games completed <em>prior</em> to that week, matching the exact code that powers Leo&rsquo;s live <a href="/nfl/receiving-yards/">NFL WR Receiving Yards</a> board and public <a href="/nfl/tools/model-tuner/">Model Tuner</a>. No sportsbook lines, no closing prop numbers, and no future stats entered any projection.</p>
   <ul>
     <li><strong>2025 full regular season (development &amp; ablation):</strong> 445 QB starts, 857 RB games, and 1,310 WR games (2,612 player-games total).</li>
     <li><strong>2026 Weeks 1&ndash;12 (out-of-sample holdout):</strong> 293 QB starts, 535 RB games, and 834 WR games (1,662 player-games total).</li>
@@ -246,7 +246,7 @@
   <p>Raw rushing yards allowed per game confounds run-defense skill with team win-loss script: a bad offense that falls behind 24&ndash;3 faces 38 clock-killing carries even if its defensive line is average. Replacing L3 rush yards allowed with <strong>season opponent YPC allowed</strong> shrunk toward league YPC (<code>k = 100</code> carries, clamped to <code>[0.88, 1.12]</code>) improved RB rushing MAE by <strong>&minus;0.09 yds in 2025</strong> and <strong>&minus;0.43 yds in 2026 OOS</strong>.</p>
 
   <h3>Finding 4: Air-yards aDOT + volume-weighted Empirical-Bayes YPT was the single biggest breakthrough</h3>
-  <p>Receiver yards-per-target (YPT) is notoriously noisy early in the season—a wide receiver with 11 targets and one 65-yard broken-coverage touchdown looks like a 14 YPT superstar. In <code>NFL player props model</code>, we replaced the unweighted 60% L3 / 40% season per-game YPT blend with:</p>
+  <p>Receiver yards-per-target (YPT) is notoriously noisy early in the season: a wide receiver with 11 targets and one 65-yard broken-coverage touchdown looks like a 14 YPT superstar. In <code>NFL player props model</code>, we replaced the unweighted 60% L3 / 40% season per-game YPT blend with:</p>
   <ul>
     <li><strong>Volume-weighted Empirical-Bayes YPT</strong> shrunk toward a player-specific prior (<code>k = 45</code> targets, prior-season weight <code>0.5</code>).</li>
     <li><strong>An air-yards-informed aDOT prior</strong> (shrunk <code>receiving_air_yards / targets</code> with <code>k = 25</code> targets and <code>slope = 0.15</code>), because average depth of target stabilizes far faster than realized yards per target and cleanly separates deep threats from slot/checkdown roles.</li>
@@ -255,7 +255,7 @@
   <p>Together, those changes slashed WR MAE from <strong>27.39 &rarr; 25.18 yds (&minus;2.21 yds)</strong> in 2025 and from <strong>27.41 &rarr; 26.12 yds (&minus;1.29 yds)</strong> out of sample in 2026.</p>
 
   <h3>Finding 5: Heavier early-season priors beat tiny-sample &ldquo;calibration tweaks&rdquo;</h3>
-  <p>Raising QB prior-season weight from <code>2 &rarr; 4</code> games, raising RB YPC shrinkage from <code>80 &rarr; 120</code> carries, and adding rookie carry-share shrinkage (<code>k = 1</code>) cut early-season misses across both years. Conversely, an earlier calibration bump (<code>+3.6 yds</code> on WRs fit on just 78 early-season rows) overfit and hurt out-of-sample error—removing it and zeroing the RB offset immediately improved 2026 OOS accuracy, leaving only the stable <code>&minus;5.0 yd</code> QB adjustment (which pulled 2026 OOS QB bias to <code>&minus;0.71 yds</code>).</p>
+  <p>Raising QB prior-season weight from <code>2 &rarr; 4</code> games, raising RB YPC shrinkage from <code>80 &rarr; 120</code> carries, and adding rookie carry-share shrinkage (<code>k = 1</code>) cut early-season misses across both years. Conversely, an earlier calibration bump (<code>+3.6 yds</code> on WRs fit on just 78 early-season rows) overfit and hurt out-of-sample error. Removing it and zeroing the RB offset immediately improved 2026 OOS accuracy, leaving only the stable <code>&minus;5.0 yd</code> QB adjustment (which pulled 2026 OOS QB bias to <code>&minus;0.71 yds</code>).</p>
 
   <div class="callout">
     <p><strong>Honest disclosure on market efficiency:</strong> Beating naive stat averages by 2 to 11 yards does <em>not</em> automatically mean beating closing sportsbook prop lines, which already price Vegas team totals, late injury news, and sharp money. That is why New Dawn Horizon (ND Horizon) limits Official Calls to the proven <a href="/nfl/receiving-yards/"><strong>WR1 &amp; WR2 Receiving Yards (10&ndash;30 yd band)</strong></a> and <a href="/nfl/anytime-touchdowns/"><strong>Anytime Touchdowns</strong></a> boards and grades every call publicly in our open ledger.</p>
@@ -264,14 +264,14 @@
   <h2>4. Explore the Live Projections &amp; Open Data</h2>
   <div class="card">
     <ul style="margin:0;line-height:1.9">
-      <li><a href="/nfl/receiving-yards/"><strong>NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls</strong></a> &mdash; live <code>NFL player props model</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with Official Calls.</li>
-      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdowns &amp; Official TD Calls</strong></a> &mdash; powered by <code>NFL touchdown model</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
-      <li><a href="/data-feed/"><strong>Leo Open Sports Data Feed</strong></a> &mdash; free CSV &amp; JSON NFL/NBA weekly predictions and team power ratings for aggregators and researchers.</li>
-      <li><a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><strong>Inspect the Model Code on GitHub</strong></a> &mdash; read every constant and run <code>scripts/backtest-nfl-props.js</code> yourself.</li>
+      <li><a href="/nfl/receiving-yards/"><strong>NFL WR1 &amp; WR2 Receiving Yards Props &amp; Official Calls</strong></a>: live <code>NFL player props model</code> projections published early Tuesday/Wednesday for every upcoming NFL slate, with Official Calls.</li>
+      <li><a href="/nfl/anytime-touchdowns/"><strong>NFL Anytime Touchdowns &amp; Official TD Calls</strong></a>: powered by <code>NFL touchdown model</code> (EWMA red-zone &amp; inside-the-10 usage + game script).</li>
+      <li><a href="/data-feed/"><strong>Leo Open Sports Data Feed</strong></a>: free CSV &amp; JSON NFL/NBA weekly predictions and team power ratings for aggregators and researchers.</li>
+      <li><a href="https://github.com/flychico/lydiaslab/blob/main/scripts/lib/nfl-props-model.js" rel="noopener" target="_blank"><strong>Inspect the Model Code on GitHub</strong></a>: read every constant and run <code>scripts/backtest-nfl-props.js</code> yourself.</li>
     </ul>
   </div>
 
-  <p class="small dim" style="margin-top:24px">Published by New Dawn Horizon Holding, LLC (ND Horizon) for research, education, and entertainment only—not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
+  <p class="small dim" style="margin-top:24px">Published by New Dawn Horizon Holding, LLC (ND Horizon) for research, education, and entertainment only, not betting advice. 21+. If gambling stops being fun, call 1-800-MY-RESET.</p>
 </main>
 <footer id="footer"><div><strong>New Dawn Horizon (ND Horizon)</strong> &middot; Leo Sports Predictions &amp; Analytics</div><div>Leo provides analysis and education only, not betting advice. Odds and stats can change quickly; always verify with your sportsbook. 21+. Please bet responsibly. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</div><div style="margin-top:8px"><a href="/about/">About New Dawn Horizon</a> &middot; <a href="/writers/lynold/">Lynold Rivera</a> &middot; <a href="/nfl/how-leo-works/">How Leo Works</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/refunds/">Refunds</a> &middot; <a href="mailto:support@ndhorizon.com">Contact</a></div></footer>
 <script src="/js/app.js"></script><script>renderNav("/nfl/receiving-yards/"); renderFooter();</script>

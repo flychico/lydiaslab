@@ -54,12 +54,12 @@
     {
       "@type": "Question",
       "name": "Why is CLV considered more reliable than win rate?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Win rate over a small sample is dominated by variance — a real edge can lose money over weeks, and no edge at all can win money over the same span. CLV compares your price directly to the market's most-informed price on every single bet, so its signal shows up immediately rather than needing hundreds of graded results to separate skill from luck." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Win rate over a small sample is dominated by variance. A real edge can lose money over weeks, and no edge at all can win money over the same span. CLV compares your price directly to the market's most-informed price on every single bet, so its signal shows up immediately rather than needing hundreds of graded results to separate skill from luck." }
     },
     {
       "@type": "Question",
       "name": "Can you have positive CLV and still lose money?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, over any given stretch — CLV measures whether your process is finding real value, not whether any specific bet wins. Over a large enough sample, consistent positive CLV should correlate with profitability, but individual results will still vary game to game." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, over any given stretch. CLV measures whether your process is finding real value, not whether any specific bet wins. Over a large enough sample, consistent positive CLV should correlate with profitability, but individual results will still vary game to game." }
     }
   ]
 }
@@ -71,26 +71,26 @@
 <article class="post">
   <p class="eyebrow">Guide · Fundamentals</p>
   <h1>Closing Line Value in MLB Betting</h1>
-  <p class="subtitle">If you only track one number about your MLB betting, professional bettors would tell you to make it this one — not win rate.</p>
+  <p class="subtitle">If you only track one number about your MLB betting, make it closing line value instead of win rate.</p>
 
   <h2>What CLV is, precisely</h2>
-  <p>Closing line value (CLV) compares the price you got when you placed a bet to the market's final, no-vig price right before first pitch — the "closing line." If you bet a team at -110 and the market closes at -125 (meaning the market moved toward your side after you bet), you beat the close: positive CLV. If the market instead drifts the other way to -100, you have negative CLV even if your team goes on to win the game.</p>
+  <p>Closing line value (CLV) compares the price you got when you placed a bet to the market's final, no-vig price right before first pitch (the "closing line"). If you bet a team at -110 and the market closes at -125 (meaning the market moved toward your side after you bet), you beat the close: positive CLV. If the market instead drifts the other way to -100, you have negative CLV even if your team goes on to win the game.</p>
 
-  <h2>Why professional bettors obsess over this number</h2>
-  <p>The closing line in a liquid, heavily-bet market like MLB moneylines reflects the aggregate information and money of the entire betting market at the moment of maximum information — injury news is out, lineups are set, weather is known, sharp money has moved the number. Beating that number consistently means you had genuinely better information or a genuinely better model at the time you bet, not that you got lucky on a coin flip. It's the industry's best available proxy for "was this decision actually good," independent of whether the specific game happened to go your way.</p>
+  <h2>Why sharp bettors track this number</h2>
+  <p>The closing line in a liquid, heavily-bet market like MLB moneylines reflects the aggregate information and money of the entire betting market right before first pitch: injury news is out, lineups are set, weather is known, and sharp money has moved the number. Beating that number consistently means you had better information or a better model at the time you bet, rather than getting lucky on a coin flip. It is the best available proxy for whether a decision was good, independent of whether the specific game happened to go your way.</p>
 
   <h2>Why win rate lies to you in the short run</h2>
-  <p>Variance in baseball is large — even a true 55% probability play loses 45% of the time, and a small sample of 20-30 bets can easily produce a losing record purely by chance even with a real edge behind every pick. The reverse is also true: a lucky stretch can make a bad process look brilliant for a month. CLV sidesteps this entirely because it's measured against the market's own final assessment on every single bet, not against a single random outcome. See <a href="/mlb-betting-edge-explained/">what edge actually means</a> for the deeper reasoning on why edge and results diverge in the short run.</p>
+  <p>Variance in baseball is large. Even a true 55% probability play loses 45% of the time, and a small sample of 20-30 bets can easily produce a losing record purely by chance even with a real edge behind every pick. The reverse is also true: a lucky stretch can make a bad process look brilliant for a month. CLV sidesteps this because it is measured against the market's own final assessment on every single bet, not against a single random outcome. See <a href="/mlb-betting-edge-explained/">what edge actually means</a> for why edge and results diverge in the short run.</p>
 
   <h2>How to track it yourself</h2>
-  <p>For every bet: record the price and no-vig probability at the time you bet, then record the market's no-vig probability at closing (right before first pitch). The difference, in probability terms, is your CLV for that bet. Average it across a real sample — several dozen bets at minimum — before drawing conclusions. A single game tells you almost nothing; a season's worth of CLV data tells you whether your process has a real edge.</p>
+  <p>For every bet, record the price and no-vig probability when you place it, then record the market's no-vig probability at closing (right before first pitch). The difference, in probability terms, is your CLV for that bet. Average it across a real sample (several dozen bets at minimum) before drawing conclusions. A single game tells you almost nothing; a season's worth of CLV data tells you whether your process has a real edge.</p>
 
   <h2>How Leo uses this internally</h2>
-  <p>Every graded pick — moneyline, total, and run line — gets logged with its closing-line comparison as part of the daily automated grading process, the same discipline described above applied systematically rather than by hand. The goal is a track record that reflects real process quality, not a lucky stretch, which is also why every pick — win or lose — stays visible on the public <a href="/results/">Results page</a> rather than being quietly removed.</p>
+  <p>Every graded pick (moneyline, total, and run line) gets logged with its closing-line comparison as part of the daily automated grading process, applying the same discipline systematically rather than by hand. The goal is a track record that reflects real process quality instead of a lucky stretch, which is also why every pick, win or lose, stays visible on the public <a href="/results/">Results page</a> and is never removed.</p>
 
   <div class="lead-box" style="border-color:var(--accent2)">
     <h3 style="margin:0 0 4px">See the full graded track record</h3>
-    <p class="dim small" style="margin:0">Every pick, every day, wins and losses alike — nothing deleted.</p>
+    <p class="dim small" style="margin:0">Every pick, every day, wins and losses alike. Nothing deleted.</p>
     <p style="margin-top:10px"><a class="btn" href="/results/">See Results →</a> <a class="btn blue" href="/membership/">Join Leo from $10 →</a></p>
   </div>
 
@@ -98,9 +98,9 @@
   <h3>What is closing line value (CLV)?</h3>
   <p>Closing line value is the difference between the price you got on a bet and the market's final (closing) no-vig price right before the game starts. Positive CLV means you bet a better price than the market settled on; negative CLV means the market moved in the direction you bet after you placed it.</p>
   <h3>Why is CLV considered more reliable than win rate?</h3>
-  <p>Win rate over a small sample is dominated by variance — a real edge can lose money over weeks, and no edge at all can win money over the same span. CLV compares your price directly to the market's most-informed price on every single bet, so its signal shows up immediately rather than needing hundreds of graded results to separate skill from luck.</p>
+  <p>Win rate over a small sample is dominated by variance. A real edge can lose money over weeks, and no edge at all can win money over the same span. CLV compares your price directly to the market's most-informed price on every single bet, so its signal shows up immediately rather than needing hundreds of graded results to separate skill from luck.</p>
   <h3>Can you have positive CLV and still lose money?</h3>
-  <p>Yes, over any given stretch — CLV measures whether your process is finding real value, not whether any specific bet wins. Over a large enough sample, consistent positive CLV should correlate with profitability, but individual results will still vary game to game.</p>
+  <p>Yes, over any given stretch. CLV measures whether your process is finding real value, not whether any specific bet wins. Over a large enough sample, consistent positive CLV should correlate with profitability, but individual results will still vary game to game.</p>
 
   <p class="dim small" style="margin-top:24px">Related reading: <a href="/mlb-betting-edge-explained/">What is edge in MLB betting?</a> · <a href="/how-to-find-value-in-mlb-moneylines/">How to find value in MLB moneylines</a> · <a href="/no-vig-odds-calculator-guide/">No-vig odds calculator guide</a></p>
 </article>
