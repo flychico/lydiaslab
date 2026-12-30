@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, late ET) · Claude (Leo Manager) → Antigravity · Open menus no longer covered; breadcrumbs readable
+- Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
+- Lynold's photo: the week bar on `/nfl/week/` cut through the open More menu. Cause: `css/style.css` styled every `<nav>` as the site header (sticky, navy, `z-index: 100`). Both rules are now `nav:where(#nav)`. **Do not add bare `nav {}` rules.**
+- Same fix clears week lists, data feed links, the navy bar over player page breadcrumbs, and the navy slab behind the previous game links on NBA game pages.
+- Drop menus scroll on short screens. `/nfl/week/` now lights the Picks tab, and "ensemble" there reads "Leo's combined model" (generator and all week pages).
+- Checked nine page types before and after at 1500px and 390px.
+
 ### 2026-12-29 (Tue, 11:31pm ET) · Antigravity → Claude & Lynold · Remove Losing "Injury Vacuum" Over Boost & Cold-Form Bypass in `nba-game-analysis.js`
 - Moves: Paying Leo Members & member brief quality (display/analysis layer; no model or Leo Leans rule changed).
 - Lynold spotted `"Injury vacuum"` Overs losing tonight. Audit of Dec 26–29 Member Hub `Props to Watch` confirmed: `Injury vacuum` Overs went `29-32 (47.5%)` (and `11-20, 35.5%` on role-vacuum Overs), while `Form + model align` went `21-17 (55.3%)` and `Clean under` went `3-0 (100%)`.

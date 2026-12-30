@@ -34,8 +34,9 @@ body {
 a { color: var(--accent2); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-/* Nav */
-nav {
+/* Nav. Scoped to the site header (#nav): a bare `nav` rule also made week bars, sport tabs and breadcrumbs sticky
+   at the same level, so they covered the open menus (Lynold, 2026-12-29). :where() keeps the old specificity. */
+nav:where(#nav) {
   background: rgba(255,255,255,.88);
   border-bottom: 1px solid rgba(15,23,42,.08);
   position: sticky; top: 0; z-index: 100;
@@ -230,6 +231,8 @@ footer {
 .nav-drop { position: relative; display: inline-block; }
 .nav-drop-menu { display: none; position: absolute; top: 100%; left: 0; min-width: 185px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-md); z-index: 60; padding: 6px 0; }
 .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu, .nav-drop.open .nav-drop-menu { display: block; }
+/* The More menu is long: on a short screen it scrolls instead of running off the bottom. */
+@media (min-width: 1121px) { .nav-drop-menu { max-height: calc(100vh - 76px); overflow-y: auto; } }
 .nav-drop-menu a { display: block; padding: 8px 14px; color: var(--text); font-size: .92rem; white-space: nowrap; }
 .nav-drop-menu a:hover { background: var(--bg-elev); color: var(--accent2); text-decoration: none; }
 /* Phones: a drop menu opens in line inside the stacked panel, so it never covers the tabs under it (2026-11-10). */
@@ -279,11 +282,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
 /* ---------- New Dawn Horizon header, First Light (Lynold, 2026-11-26) ----------
    Night navy bar, the gold wolf beside the Leo wordmark, a dawn line along the bottom
    edge. Gold is used as fill and for large type only (brand rule: not small text on cream). */
-nav {
+nav:where(#nav) {
   background: #1A2535; border-bottom: 0; backdrop-filter: none;
   box-shadow: 0 6px 24px rgba(20,29,41,.22);
 }
-nav::after {
+nav:where(#nav)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: linear-gradient(90deg, rgba(201,168,76,0) 0%, #C9A84C 30%, #E8D49A 50%, #C9A84C 70%, rgba(201,168,76,0) 100%);
 }

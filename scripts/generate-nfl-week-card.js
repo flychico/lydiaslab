@@ -465,7 +465,7 @@ ${staticNav("nfl")}
         const er = JSON.parse(fs.readFileSync(path.join(ROOT, "data/nfl/ensemble-record.json"), "utf8"));
         const su = er && er.single_same_games && er.single_same_games.winner_right != null ? (er.single_same_games.winner_right * 100).toFixed(1) : null;
         const ens = er && er.ensemble && er.ensemble.winner_right != null ? (er.ensemble.winner_right * 100).toFixed(1) : null;
-        if (su && er.games) return `<p class="wk-rec small"><strong>Straight-up winners:</strong> Leo picks ${su}% of NFL winners straight up (${ens ? `${ens}% ensemble, ` : ""}${er.games} graded games${er.early_read ? ", early read" : ""}). <a href="/nfl/results/">Full graded record &rarr;</a></p>`;
+        if (su && er.games) return `<p class="wk-rec small"><strong>Straight-up winners:</strong> Leo picks ${su}% of NFL winners straight up (${ens ? `${ens}% for Leo\u2019s combined model, ` : ""}${er.games} graded games${er.early_read ? ", early read" : ""}). <a href="/nfl/results/">Full graded record &rarr;</a></p>`;
       } catch (_) {}
       return "";
     })()}
@@ -502,7 +502,7 @@ ${tdTable({ week, games })}
   <p class="data-note">Player and team statistics from the open nflverse dataset. For entertainment and information only. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET.</p>
 </main>
 ${staticFooter()}<script src="/js/app.js"></script>
-<script>renderNav("/nfl/scoreboard/"); renderFooter();
+<script>renderNav("/nfl/week/"); renderFooter();
 (function(){
   const nav=document.getElementById("wk-nav"); if(!nav) return;
   const sel=nav.querySelector(".wk-select");
