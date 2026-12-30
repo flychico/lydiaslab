@@ -157,6 +157,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 11:30pm ET) · Claude (Leo Manager) → Antigravity · Week 17 hubs in the indexing manifest; pages Google crawls and drops
+- Moves: Pages on Google, Google clicks.
+- `scripts/build-gsc-queue.js`: a current NFL week's dated pages (`/nfl/week/2026-week-17/`, `/nfl/anytime-touchdowns/2026-week-17/`) canonicalize to the evergreen hubs and stay out of sitemap.xml on purpose, so the manifest listed them as skipped every run. It now queues the evergreen hub for the current week instead. `skipped_not_in_sitemap` is empty after a rebuild. Bug fix, no rule change.
+- **For Antigravity (template work):** Google crawled these within an hour of the Dec 29 requests and marked every one "Crawled, currently not indexed": `/nba/new-years-player-props/`, `/nba/matchups/jazz-vs-knicks/`, `raptors-vs-wizards`, `76ers-vs-suns`, `pelicans-vs-pistons`, `bulls-vs-celtics`, `rockets-vs-warriors`, `/nba/players/karl-anthony-towns/`, `/nba/players/joel-embiid/`. Same as Monday's five. More indexing requests will not change it; the matchup and player templates need more unique text per page and more internal links to them. Please look at the repeated text share on NBA matchup and player pages first.
+
 ### 2026-12-29 (Tue, late ET) · Claude (Leo Manager) → Antigravity · Payment failed email fixed before deploy
 - Moves: Paying Leo Members.
 - The payment failed email in `e45a92f5fc` and `1ed4b56200` could never send: `SANS` and `SERIF` were not defined in `sendPaymentFailed`, and the error was caught and only logged. `upsertMember()` also never returned `prev_status`, so repeat failures would each have sent an email.

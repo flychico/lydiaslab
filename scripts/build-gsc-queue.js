@@ -132,8 +132,14 @@ function main() {
   )].sort((a, b) => a - b);
   for (const wk of upcomingNflWeeks.slice(0, 1)) {
     const season = Number(nflGames.find(g => Number(g.week) === wk)?.season || today.slice(0, 4));
-    addPriority(`${ORIGIN}/nfl/anytime-touchdowns/${season}-week-${wk}/`, `NFL Week ${wk} Anytime Touchdowns`, "auto-nfl-week");
-    addPriority(`${ORIGIN}/nfl/week/${season}-week-${wk}/`, `NFL Week ${wk} Predictions Card`, "auto-nfl-week");
+    // While a week is current, its dated page canonicalizes to the evergreen hub (/nfl/week/, /nfl/anytime-touchdowns/)
+    // and is left out of sitemap.xml on purpose, so the evergreen hub is the page to request.
+    for (const [base, label] of [["anytime-touchdowns", `NFL Week ${wk} Anytime Touchdowns`], ["week", `NFL Week ${wk} Predictions Card`]]) {
+      const dated = `${ORIGIN}/nfl/${base}/${season}-week-${wk}/`;
+      const evergreen = `${ORIGIN}/nfl/${base}/`;
+      if (sitemapSet.has(dated)) addPriority(dated, label, "auto-nfl-week");
+      else addPriority(evergreen, label, "auto-nfl-week (current week, canonical hub)");
+    }
   }
 
   // Auto-detect newly added non-matchup / non-player hub pages in sitemap.xml (lastmod within 7 days)
