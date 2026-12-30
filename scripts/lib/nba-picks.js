@@ -314,8 +314,12 @@ function isEarlyTip(g) {
 
 /** Card words: { badge, line } or null. Uses the pick frozen on the card, else works it out. */
 function pickText(g) {
-  const pk = (g.leo && g.leo.pick !== undefined) ? g.leo.pick : pickForGame(g);
   const up = upsetPlay(g);
+  if (isMlPaused(g && g.date)) {
+    if (up && !up.early) return { ok: false, upset: true, badge: "", line: up.line };
+    return null;
+  }
+  const pk = (g.leo && g.leo.pick !== undefined) ? g.leo.pick : pickForGame(g);
   if (!pk) {
     if (up && !up.early) return { ok: false, upset: true, badge: "", line: up.line };
     return null;
@@ -326,7 +330,7 @@ function pickText(g) {
       ok: false,
       badge: "",
       line: earlyTip
-        ? "Early read: Leo's numbers can still move with the injury report. For afternoon tips, Leo Picks lock on the midday graded card before tipoff."
+        ? "Early read: Leo's numbers can still move with the injury report. For afternoon tips, Leo Picks freeze on the midday graded card before tipoff."
         : "Early read: Leo's numbers can still move with the injury report. Leo Picks come with the graded card, after the 5pm ET injury report on game day."
     };
   }
@@ -345,6 +349,7 @@ function pickText(g) {
  * { value, sub, on } - what Leo is tracking on this game, or why nothing.
  */
 function callBox(g) {
+  if (isMlPaused(g && g.date)) return null;
   const L = g.leo || {}, pk = (L.pick !== undefined) ? L.pick : pickForGame(g);
   const up = upsetPlay(g);
   if (pk && pk.ok) {

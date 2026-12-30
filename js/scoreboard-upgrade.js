@@ -1,18 +1,11 @@
 /* New Dawn Horizon - Interactive Scoreboard Upgrade (NBA, NFL, MLB)
  * 1. Moves live games grid immediately above the fold (above the email signup card)
- * 2. Adds a visual Leo-vs-Line Edge Ruler onto every game card
+ * 2. Auto-sizes 2-box market grids cleanly when ML calls are paused
  * 3. Collapses verbose injuries & why-lines into a 1-click "Quick Peek" drawer per card
  * 4. Adds a "Calls & Leans Only" filter button to the control bar
  */
 (function () {
   "use strict";
-
-  function parseSpreadNum(text) {
-    if (!text) return null;
-    if (/^(even|pk)$/i.test(String(text).trim())) return 0;
-    const m = String(text).match(/([+-]?\d+(?:\.\d+)?)/);
-    return m ? Number(m[1]) : null;
-  }
 
   function enhanceCard(card) {
     if (!card || card.dataset.sbUpgraded === "1") return;
@@ -22,30 +15,14 @@
     const hasBadge = !!card.querySelector(".lean-badge, .prop-badge, .sb-props, .sb-td-calls");
     if (hasBadge) card.classList.add("sb-has-edge");
 
-    // 1. Add visual Leo-vs-Line Edge Ruler if market-grid has Leo spread + The Line
-    const boxes = card.querySelectorAll(".market-grid .market-box");
-    if (boxes.length >= 2 && !card.querySelector(".sb-edge-ruler")) {
-      const leoVal = (boxes[0].querySelector(".market-value") || {}).textContent || "";
-      const lineVal = (boxes[1].querySelector(".market-value") || {}).textContent || "";
-      const leoN = parseSpreadNum(leoVal);
-      const lineN = parseSpreadNum(lineVal);
-      if (leoN != null && lineN != null) {
-        const teamOf = s => String(s || "").replace(/[+-]?\d+(?:\.\d+)?/g, "").replace(/\b(even|pk)\b/gi, "").trim().toLowerCase();
-        const tLeo = teamOf(leoVal), tLine = teamOf(lineVal);
-        const opposite = tLeo && tLine && tLeo !== tLine;
-        const diff = opposite ? (Math.abs(leoN) + Math.abs(lineN)) : Math.abs(Math.abs(leoN) - Math.abs(lineN));
-        const pct = Math.min(100, Math.max(12, (diff / 6) * 100));
-        const ruler = document.createElement("div");
-        ruler.className = "sb-edge-ruler";
-        ruler.innerHTML =
-          `<div class="sb-edge-head">` +
-            `<span class="sb-edge-tag">Leo vs. Market Spread</span>` +
-            `<span class="sb-edge-gap${diff < 1.5 ? " tight" : ""}">${diff < 0.2 ? "Aligned" : diff.toFixed(1) + " pt gap" + (opposite ? " · Opposite sides" : "")}</span>` +
-          `</div>` +
-          `<div class="sb-ruler-track"><div class="sb-ruler-bar" style="left:0;width:${pct.toFixed(0)}%"></div></div>` +
-          `<div class="sb-ruler-labels"><span>Leo: <b>${leoVal.trim()}</b></span><span>Market: <b>${lineVal.trim()}</b></span></div>`;
-        const mGrid = card.querySelector(".market-grid");
-        if (mGrid && mGrid.parentNode) mGrid.parentNode.insertBefore(ruler, mGrid);
+    // 1. Remove any legacy prerendered edge ruler and size 2-box market grids cleanly
+    const oldRuler = card.querySelector(".sb-edge-ruler");
+    if (oldRuler) oldRuler.remove();
+    const mGrid = card.querySelector(".market-grid");
+    if (mGrid) {
+      const boxCount = mGrid.querySelectorAll(".market-box").length;
+      if (boxCount > 0 && boxCount <= 2) {
+        mGrid.style.gridTemplateColumns = `repeat(${boxCount}, 1fr)`;
       }
     }
 

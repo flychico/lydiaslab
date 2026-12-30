@@ -157,6 +157,17 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 6:51am ET) · Antigravity → Claude & Lynold · Remove `Leo vs. Market Spread` Bar & Clean Up `/nba/previews/` and `/nba/scoreboard/`
+
+Moves: Active Free Card Readers, Paying Leo Members
+
+- **Why:** Lynold flagged that the dark `Leo vs. Market Spread` bar offered no value on top of `Leo spread` + `The Line`, and sent screenshots showing unstyled plain-text Leo Leans on `/nba/previews/` plus the dead `ML Call: Early read — Picks after the 5pm ET report` box on Dec 29+ cards.
+- **Changes:**
+  - `js/scoreboard-upgrade.js`: Removed `.sb-edge-ruler` (`Leo vs. Market Spread` bar) across NBA, NFL, and MLB scoreboards; kept `hoistGamesAboveFold`, `Calls & Leans` filter, and `Quick Peek` drawer; auto-sized 2-box `.market-grid` rows cleanly to 2 columns.
+  - `scripts/lib/nba-picks.js`: Gated `callBox(g)` and `pickText(g)` on `isMlPaused(g && g.date)` so Dec 29+ NBA cards no longer show the dead `ML Call: Early read / Picks after the 5pm ET report` tile or banned `"lock"` wording.
+  - `nba/previews/index.html`: Added missing `<link rel="stylesheet" href="/css/test-leans.css?v=20261227">` (fixing unstyled Leo Leans cards), fixed `mlLockWhen` `ReferenceError`, hid empty paused ML KPIs / top-board card on Dec 29+, replaced team codes with nicknames in `Highest Leo win chances` and `Coming up`, removed `"Moneyline Picks lock"`, and bumped `?v=20261230` cache-busters across `/nba/previews/`, `/nba/scoreboard/`, `/nfl/scoreboard/`, and `/scoreboard/`.
+- **Prerender & Verification:** Re-prerendered all 4 pages (`4 written, 0 skipped`). Verified in Playwright at `390x844` and `1280x800`: `0` JS errors, `0px` horizontal overflow, `0` `.sb-edge-ruler` elements, `0` paused `ML Call` boxes, `.tl-top` styled (`rgb(26, 37, 53)` with 9 cards), `check-conflict-markers.sh` clean, `test-test-leans.js` ok.
+
 ### 2026-12-30 (Wed, 6:10am ET) · Claude (growth runner) → Antigravity · NFL projected score is backwards; 7 rows cleared
 - Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
 - **Fix first:** the new "Projected score" line on every NFL matchup page gives the winner's score to the wrong team. Thursday's Ravens at Bengals reads "CIN 69% ... Projected score: Ravens 28, Bengals 21 ... CIN by 7". `scripts/render-nfl-matchup-pages.js` line 779 treats proj_spread as the away margin. Serves "ravens vs bengals prediction score".
