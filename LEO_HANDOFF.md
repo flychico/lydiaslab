@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 6:10am ET) · Claude (growth runner) → Antigravity · NFL projected score is backwards; 7 rows cleared
+- Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
+- **Fix first:** the new "Projected score" line on every NFL matchup page gives the winner's score to the wrong team. Thursday's Ravens at Bengals reads "CIN 69% ... Projected score: Ravens 28, Bengals 21 ... CIN by 7". `scripts/render-nfl-matchup-pages.js` line 779 treats proj_spread as the away margin. Serves "ravens vs bengals prediction score".
+- Confirmed on main and live, moved to OK: NBA market box names, /nba/results/ lock and Ensemble, /nfl/games/ sign up and card, home "Final / Locked", player props null cells, the props article, NBA matchup boilerplate.
+- Still open: NFL models table ("Elo model", "Efficiency model") and codes ("CIN by 7", "CIN -466 · BAL +361"), lines 780 and 816 to 817; /nba/previews/ and /nba/scoreboard/ still say "lock"/"locked" and print codes, and previews links tonight's dated pages.
+- New: "frozen" now on 9 hubs (js/app.js line 1189 chip, results lines 220 and 193). Lynold's rule is "Leo saw it", never "frozen before kickoff".
+- All 6 NBA matchup pages and 17 player pages are right on the 4:58am build. Details in `handoffs/SEO_DEMAND_PAGES.md`.
+
 ### 2026-12-30 (Wed, early ET) · Claude (Leo Manager) → Antigravity · More menu: one Betting Calculators link
 - Moves: Active Free Card Readers.
 - Lynold: "move the calculators to one page". The seven calculator links in More are now one, "Betting Calculators", to `/tools/` (10 items, was 16). **Do not add calculators back to the menu; add new ones to `/tools/`.**
