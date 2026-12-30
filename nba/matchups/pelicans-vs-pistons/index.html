@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Pelicans</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>7.3</b></div>
-        <div class="vl-num"><small>Line</small><b>6.5 (+108)</b></div>
+        <div class="vl-num"><small>Line</small><b>6.5 (+111)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.8</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="derikqueen|reb" style="margin-top:8px"></div>
@@ -322,7 +322,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Pelicans</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>6.3</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-140)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-135)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.8</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="zionwilliamson|reb" style="margin-top:8px"></div>
@@ -336,7 +336,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Pistons</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>6.3</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-120)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-125)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.8</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="ausarthompson|ast" style="margin-top:8px"></div>
@@ -846,7 +846,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910220","tip_utc":"2026-12-31T00:00:00.000Z","player":"Derik Queen","market":"reb","side":"over","line":6.5,"price":108},{"game_id":"401910220","tip_utc":"2026-12-31T00:00:00.000Z","player":"Zion Williamson","market":"reb","side":"over","line":5.5,"price":-140},{"game_id":"401910220","tip_utc":"2026-12-31T00:00:00.000Z","player":"Ausar Thompson","market":"ast","side":"over","line":5.5,"price":-120}];
+  const leanCalls = [{"game_id":"401910220","tip_utc":"2026-12-31T00:00:00.000Z","player":"Derik Queen","market":"reb","side":"over","line":6.5,"price":111},{"game_id":"401910220","tip_utc":"2026-12-31T00:00:00.000Z","player":"Zion Williamson","market":"reb","side":"over","line":5.5,"price":-135},{"game_id":"401910220","tip_utc":"2026-12-31T00:00:00.000Z","player":"Ausar Thompson","market":"ast","side":"over","line":5.5,"price":-125}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
