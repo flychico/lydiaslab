@@ -62,6 +62,13 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-30 (Wed) Daily Debrief
+- Regime chop: SPX 7,331.44 (−0.84%), under the Oct 6 → Nov 20 drop's 50% (7,363.59) and the 200-day (7,402.03); floor 7,245–7,250 (30-day + drop 38.2%); VIX 16.82.
+- FOMC minutes (Dec 8–9): almost all see further firming; a couple saw merit in a 50bp hike.
+- Ideas: IWM Jan 22 $260 P added (trend continuation put; trigger a 15-minute close under $261.49, stop $264.57, target $255.45). PLTR Jan 22 $220 C and AMZN Jan 22 $280 C still waiting (SPX under its 200-day; RICH). ORCL Feb 19 $130 C cancelled (R:R fell under 2 to 1 as the 30-day rose).
+- Desk docs: chart-read-now.md got two standing blocks today (no paper-trade context in reports; "No new idea" wording and a chart for every 2% pre-market mover).
+- Page: https://ndhorizon.com/research/
+
 ### 2026-12-29 (Tue) Daily Debrief — Tuesday, December 29, 2026
 - Regime chop: SPX 7,393.40 (−0.35%), 5.47 under its 200-day (7,398.87) and 0.47 under its 50-day (7,393.87); the 50-day crossed under the 200-day today. VIX 15.55. S&P 14/30 direction none (14-day 7,215 under 30-day 7,248).
 - SPX levels: ceiling 7,399 then 7,427 (Dec 2 high); floor 7,377 (today's low), 7,364 (drop 50%), then 7,248–7,250.
