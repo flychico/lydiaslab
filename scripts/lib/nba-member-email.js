@@ -169,7 +169,7 @@ function callText(g) {
   else if (pk && pk.price == null) why = "There is no moneyline yet.";
   else if (pk && pk.price <= lim) why = `Leo has the ${t} at ${pct(pk.p)}, but the price is ${money(pk.price)}, past ${lim}.`;
   else if (pk) why = `Leo has the ${t} at ${pct(pk.p)} (${pk.why || "did not clear pick filter"}).`;
-  return { on: false, head: "No ML call", why, sub: cb.sub };
+  return { on: false, head: "No ML call", why, sub: cb ? cb.sub : "" };
 }
 
 function shortDrivers(g) {

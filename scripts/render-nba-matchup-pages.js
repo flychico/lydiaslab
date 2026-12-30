@@ -444,7 +444,7 @@ function analysis(g, res) {
     sub = `${nm(g.away)} at ${nm(g.home)} early projection. Updates after official injury reports.`;
   } else {
     headline = `No pick on this game. Leo has the ${nm(fav)} at ${P}`;
-    sub = PT ? NM(PT.line).replace(/^No pick: [^,]*, (but )?/, "").replace(/^./, c => c.toUpperCase()) : cb.sub;
+    sub = PT ? NM(PT.line).replace(/^No pick: [^,]*, (but )?/, "").replace(/^./, c => c.toUpperCase()) : (cb ? cb.sub : "");
   }
   const pr = res && res.pick_result && !res.pick_replay ? (res.pick_result === "win" ? "W" : res.pick_result === "loss" || res.pick_result === "lose" ? "L" : res.pick_result === "push" ? "P" : "L") : "";
   const propChips = gProps.map(c => ({
@@ -481,8 +481,9 @@ function analysis(g, res) {
     { label: "Leo win chance", value: `${nm(fav)} ${P}`, on: false },
     { label: "Leo spread", value: WHY.favLine(g, LS, lbl), on: false },
     lineChip,
-    { label: cb.upset ? "Market Split (Info Only)" : "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr },
-    !cb.upset ? upsetChip : null,
+    // callBox() is null while NBA moneyline calls are paused (from 2026-12-29): no Leo Pick chip then.
+    cb ? { label: cb.upset ? "Market Split (Info Only)" : "Leo Pick", value: NM(cb.value), note: NM(cb.sub), on: !!cb.on, result: pr } : null,
+    cb && !cb.upset ? upsetChip : null,
     ...propChips,
     ...fadeChips
   ].filter(Boolean);
@@ -1367,7 +1368,7 @@ window.__leoShareMatchup = function(){
     const ensH = L.ensemble && L.ensemble.p_home != null ? L.ensemble.p_home : null;
     const boxes = [
       { label: "Leo Spread", value: WHY.favLine(g, LS, lbl), sub: mk.home_spread != null ? ("Line " + H + " " + sgn(mk.home_spread)) : "" },
-      { label: "Leo Pick", value: NM(cb.value), sub: NM(cb.sub) },
+      cb ? { label: "Leo Pick", value: NM(cb.value), sub: NM(cb.sub) } : null,
       { label: "Total", value: mk.total != null ? String(mk.total) : "\u2014", sub: "Market O/U" }
     ];
     return {
@@ -1381,7 +1382,7 @@ window.__leoShareMatchup = function(){
       home: { abbr: H, name: g.home_name || H, nick: NH, score: done ? res.home_score : null, ml: mk.home_ml != null ? PKS.fmtPrice(mk.home_ml) : "", leoPct: Math.round(hp * 100), logo: "/img/nba/" + encodeURIComponent(H) + ".png" },
       ensAwayPct: ensH != null ? Math.round((1 - ensH) * 100) : null,
       ensHomePct: ensH != null ? Math.round(ensH * 100) : null,
-      boxes,
+      boxes: boxes.filter(Boolean),
       props: gProps,
       officialCallSummary: pk && pk.ok ? (URLS.nick(pk.team, pk.team === H ? g.home_name : g.away_name) + " ML " + PKS.fmtPrice(pk.price)) : null,
       matchupUrl: canonicalPath

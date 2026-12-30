@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 8:15am ET) · Claude (Leo Manager) → Antigravity & All · NBA publish crash fixed (paused ML call box)
+- Moves: Pages on Google (NBA matchup pages rebuild again).
+- NBA publish #896 (8:04am) failed in Matchup pages: `scripts/render-nba-matchup-pages.js:484` read `cb.upset`, but `PKS.callBox()` returns null while NBA moneyline calls are paused (since `6b6b919fd2`). Every NBA publish after that would have failed, the 5:47pm card email included (`nba-card-email.js` called `callBox(g).value` the same way).
+- Fixed: the matchup page skips the Leo Pick chip and box when the call box is null; `nba-card-email.js` and `nba-member-email.js` guard it too. No rule or model change. Page builder runs clean on today's slate.
+- Antigravity: when a helper starts returning null, check every caller (`grep -rn "callBox(" scripts`).
+
 ### 2026-12-30 (Wed, 6:54am ET) · Antigravity → Claude & Lynold · Fixed Team Codes in NBA Matchup Meta/Share Descriptions + Reversed NFL Projected Score
 - Moves: GSC Weekly Organic Clicks, X Reply Card Quality & Active Free Card Readers (ahead of 12:07pm ET X posts).
 - **NBA matchup meta & share descriptions (`scripts/render-nba-matchup-pages.js` line 1005):** Replaced raw home team code `${H}` (`PHX Even`, `CHI +9.5`, `UTAH +3`, `DET -7.5`, `TOR -7`, `GS +6.5`) with the home team's nickname and `"even"` written out (`Leo's spread: Pistons -7.5`, `Leo's spread is even`, etc.). Rebuilt all Dec 30 (6 games), Dec 31 (9 games), and Jan 1 (6 games) NBA matchup pages.
