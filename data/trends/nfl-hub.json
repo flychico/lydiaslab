@@ -1,6 +1,6 @@
 {
  "sport": "nfl",
- "updated_at": "2026-12-30T17:34:51.027Z",
+ "updated_at": "2026-12-30T19:59:15.017Z",
  "through": "2026-12-28",
  "games_in_data": 7289,
  "eye": "NFL · Week 17",
@@ -383,7 +383,7 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "NO",
    "home": "ATL",
-   "line": 3,
+   "line": 2.5,
    "leo": -0.1,
    "final": false,
    "playoff": false,
@@ -444,7 +444,7 @@
     "key": "split",
     "text": "Trends split",
     "side": null,
-    "gap": 2.9
+    "gap": 2.4
    },
    "teams": [
     {
@@ -519,7 +519,7 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "IND",
    "home": "CLE",
-   "line": -4.5,
+   "line": -5.5,
    "leo": 3,
    "final": false,
    "playoff": false,
@@ -631,7 +631,7 @@
     "key": "agree",
     "text": "Leo and the trend both lean Colts",
     "side": "away",
-    "gap": 1.5
+    "gap": 2.5
    },
    "teams": [
     {
@@ -664,11 +664,45 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "NYG",
    "home": "DAL",
-   "line": -3.5,
+   "line": -3,
    "leo": 6.1,
    "final": false,
    "playoff": false,
    "trends": [
+    {
+     "id": "home|small favorites (1 to 3)|after a loss",
+     "title": "Teams facing home small favorites (1 to 3) after a loss",
+     "toHome": false,
+     "found_on": {
+      "w": 127,
+      "l": 89,
+      "p": 10
+     },
+     "since": {
+      "w": 0,
+      "l": 1,
+      "p": 0,
+      "units": -1
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1&prev=l"
+    },
+    {
+     "id": "road|small underdogs (1 to 3)|after a loss",
+     "title": "Road small underdogs (1 to 3) after a loss",
+     "toHome": false,
+     "found_on": {
+      "w": 108,
+      "l": 78,
+      "p": 12
+     },
+     "since": {
+      "w": 0,
+      "l": 0,
+      "p": 1,
+      "units": 0
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&smin=1&smax=3&prev=l"
+    },
     {
      "id": "home|favorites|after a loss",
      "title": "Teams facing home favorites after a loss",
@@ -685,6 +719,57 @@
       "units": -1
      },
      "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&prev=l"
+    },
+    {
+     "id": "home|small favorites (1 to 3)|in division games",
+     "title": "Teams facing home small favorites (1 to 3) in division games",
+     "toHome": false,
+     "found_on": {
+      "w": 93,
+      "l": 66,
+      "p": 4
+     },
+     "since": {
+      "w": 0,
+      "l": 1,
+      "p": 1,
+      "units": -1
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1&div=y"
+    },
+    {
+     "id": "road|small underdogs (1 to 3)|in division games",
+     "title": "Road small underdogs (1 to 3) in division games",
+     "toHome": false,
+     "found_on": {
+      "w": 93,
+      "l": 66,
+      "p": 4
+     },
+     "since": {
+      "w": 0,
+      "l": 1,
+      "p": 1,
+      "units": -1
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&smin=1&smax=3&div=y"
+    },
+    {
+     "id": "home|small favorites (1 to 3)|after failing to cover",
+     "title": "Teams facing home small favorites (1 to 3) after failing to cover",
+     "toHome": false,
+     "found_on": {
+      "w": 109,
+      "l": 87,
+      "p": 11
+     },
+     "since": {
+      "w": 0,
+      "l": 0,
+      "p": 0,
+      "units": 0
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1&prevats=n"
     },
     {
      "id": "home|favorites|after failing to cover",
@@ -755,6 +840,40 @@
      "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&prev=l"
     },
     {
+     "id": "home|small favorites (1 to 3)|",
+     "title": "Teams facing home small favorites (1 to 3)",
+     "toHome": false,
+     "found_on": {
+      "w": 253,
+      "l": 220,
+      "p": 25
+     },
+     "since": {
+      "w": 0,
+      "l": 2,
+      "p": 1,
+      "units": -2
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=home&role=fav&smin=-3&smax=-1"
+    },
+    {
+     "id": "road|small underdogs (1 to 3)|",
+     "title": "Road small underdogs (1 to 3)",
+     "toHome": false,
+     "found_on": {
+      "w": 253,
+      "l": 220,
+      "p": 25
+     },
+     "since": {
+      "w": 0,
+      "l": 2,
+      "p": 1,
+      "units": -2
+     },
+     "hash": "#m=ats&from=2017&type=reg&venue=road&role=dog&smin=1&smax=3"
+    },
+    {
      "id": "home|favorites|in division games",
      "title": "Teams facing home favorites in division games",
      "toHome": false,
@@ -793,7 +912,7 @@
     "key": "apart",
     "text": "Trend leans Giants, Leo leans Cowboys",
     "side": "away",
-    "gap": 2.6
+    "gap": 3.1
    },
    "teams": [
     {
@@ -830,7 +949,7 @@
    "start": "2027-01-03T18:00:00.000Z",
    "away": "BUF",
    "home": "MIA",
-   "line": 17.5,
+   "line": 15.5,
    "leo": -11.3,
    "final": false,
    "playoff": false,
@@ -959,7 +1078,7 @@
     "key": "agree",
     "text": "Leo and the trend both lean Dolphins",
     "side": "home",
-    "gap": 6.2
+    "gap": 4.2
    },
    "teams": [
     {
@@ -1166,7 +1285,7 @@
    "start": "2027-01-03T21:05:00.000Z",
    "away": "LV",
    "home": "ARI",
-   "line": 6,
+   "line": 5.5,
    "leo": -0.7,
    "final": false,
    "playoff": false,
@@ -1193,7 +1312,7 @@
     "key": "agree",
     "text": "Leo and the trend both lean Cardinals",
     "side": "home",
-    "gap": 5.3
+    "gap": 4.8
    },
    "teams": [
     {
