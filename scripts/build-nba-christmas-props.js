@@ -225,8 +225,8 @@ function build() {
   <p class="small dim" style="margin:0 0 10px"><a href="/nba/tools/player-props/">NBA Player Props</a> &middot; <a href="/nba/leans/">NBA Lean Tracker</a> &middot; Christmas Day 2026</p>
   <section class="x-hero">
     <p class="x-eye">NBA Christmas Day 2026 &middot; Thursday, December 25 &middot; 5 Games</p>
-    <h1>Best NBA Player Props for Christmas Day 2026</h1>
-    <p>Independent points, rebounds, assists, and PRA projections for all five Christmas Day NBA games. Every Leo&rsquo;s Lean locks before tip at the exact posted market price, caps juice at -150 or better, and stays on the public ledger win or lose.</p>
+    <h1>NBA Player Props for Christmas Day 2026</h1>
+    <p>Points, rebounds, assists, and PRA projections for all five Christmas Day games. Every lean was saved before tip at the posted price, capped at -150, and kept on the public record win or lose.</p>
   </section>
 
   <section class="x-kpis" aria-label="Leo public NBA prop lean record">
@@ -237,8 +237,8 @@ function build() {
   </section>
 
   <section class="x-live" id="xmas-live-leans" aria-label="Live Christmas Day Leo's Leans">
-    <h2 class="x-sec" style="margin-top:0">Christmas Day Leo&rsquo;s Leans Board</h2>
-    <p class="small dim" id="xmas-live-status" style="margin:0 0 10px">${xmasCalls.length ? `${xmasCalls.length} Christmas Day leans locked for Dec 25.` : "Waiting for December 25 morning injury reports and posted market lines. As soon as lines open on Christmas morning, every lean populates here automatically."}</p>
+    <h2 class="x-sec" style="margin-top:0">Christmas Day Leo Leans Board</h2>
+    <p class="small dim" id="xmas-live-status" style="margin:0 0 10px">${xmasCalls.length ? `${xmasCalls.length} Christmas Day leans saved for Dec 25.` : "Waiting for December 25 morning injury reports and posted market lines."}</p>
     <div id="xmas-live-list">${xmasCalls.length ? xmasCalls.map(c => `<div class="x-call"><strong>${esc(c.player)}</strong> (${esc(c.team)}): <b>${c.side === "under" ? "Under" : "Over"} ${esc(c.line)} ${esc(String(c.market || "").toUpperCase())}</b> (${esc(fmtAm(c.price))}) &middot; Leo ${esc(c.proj)}</div>`).join("") : ""}</div>
   </section>
 

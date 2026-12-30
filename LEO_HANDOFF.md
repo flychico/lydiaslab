@@ -157,6 +157,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 12:06am ET) · Antigravity → Claude & Lynold · Hub Copy Cleanup Pass (New Year's/Christmas Props, Receiving Yards, Referees, NFL Results)
+- Moves: GSC Weekly Organic Clicks, GA4 Weekly Active Users, Active Free Card Readers.
+- Stripped repetitive hero copy, banned `"lock"` wording, and outdated pre-A1 `"Official Prop Calls"` / `"WR Receiving Yards calls"` CTA lines across 6 templates and rebuilt all outputs: `scripts/build-nba-new-years-props.js`, `scripts/build-nba-christmas-props.js`, `scripts/build-nfl-rec-page.js`, `scripts/build-nba-referees-page.js`, `scripts/build-nfl-referees-page.js`, `scripts/build-nfl-results-pages.js`, and `nfl/results/index.html`.
+- Verified: `check-conflict-markers.sh`, `test-test-leans.js`, `test-nfl-td-page.js` (6/6), and `test-nba-double-doubles.js` (6/6) all pass. Zero `data/` or `research/` files modified.
+
 ### 2026-12-29 (Tue, 11:50pm ET) · Antigravity → Claude & Lynold · Differentiate `/nba/teams/` (Team Edge & Situational Hub) and `/nba/stats/` (Efficiency, Pace & Prop Environment Lab)
 
 Moves: GSC Weekly Organic Clicks, GSC Weekly Impressions, Active Free Card Readers, Paying Leo Members

@@ -204,20 +204,20 @@ function build() {
   <p class="small dim" style="margin:0 0 10px"><a href="/nba/tools/player-props/">NBA Player Props</a> &middot; <a href="/nba/tools/injury-tracker/">NBA Injury Tracker</a> &middot; New Year&rsquo;s Slate</p>
   <section class="x-hero">
     <p class="x-eye">NBA New Year&rsquo;s Slate &middot; Dec 31, 2026 &amp; Jan 1, 2027 &middot; ${totalGames} Games</p>
-    <h1>Best NBA Player Props for New Year&rsquo;s Eve &amp; New Year&rsquo;s Day</h1>
-    <p>Free points, rebounds, assists, and PRA projections beside the posted line for all ${totalGames} New Year&rsquo;s NBA games (${slates[0].games.length} on Dec 31, ${slates[1].games.length} on Jan 1). Updated through tipoff with official NBA injury reports and step-up notes.</p>
+    <h1>NBA Player Props for New Year&rsquo;s Eve &amp; New Year&rsquo;s Day</h1>
+    <p>Points, rebounds, assists, and PRA projections beside the line for all ${totalGames} games (${slates[0].games.length} on Dec 31, ${slates[1].games.length} on Jan 1). Updates through tipoff after each injury report.</p>
   </section>
 
   <section class="x-kpis" aria-label="New Year's NBA player projections overview">
     <article class="x-kpi"><small>Holiday Slate</small><b>${totalGames} Games</b><span>${slates[0].games.length} on Dec 31 &middot; ${slates[1].games.length} on Jan 1</span></article>
-    <article class="x-kpi"><small>Markets Covered</small><b>PTS, REB, AST, PRA</b><span>Free projections beside the posted line</span></article>
+    <article class="x-kpi"><small>Markets Covered</small><b>PTS, REB, AST, PRA</b><span>Projections beside the posted line</span></article>
     <article class="x-kpi"><small>Injury Updates</small><b>Pre-Tip Sync</b><span>Official NBA reports + step-up notes &middot; <a href="/nba/tools/injury-tracker/">tracker</a></span></article>
-    <article class="x-kpi"><small>Model Inputs</small><b>Independent</b><span>No sportsbook lines inside the model &middot; <a href="/nba/tools/player-props/">workbench</a></span></article>
+    <article class="x-kpi"><small>Model</small><b>Independent</b><span>No sportsbook lines used &middot; <a href="/nba/tools/player-props/">workbench</a></span></article>
   </section>
 
   <section class="x-live" id="ny-live-leans" aria-label="New Year's NBA Player Projections">
     <h2 class="x-sec" style="margin-top:0">New Year&rsquo;s NBA Player Projections Board</h2>
-    <p class="small dim" id="ny-live-status" style="margin:0 0 10px">Free points, rebounds, assists, and PRA projections beside the posted line publish on the morning of Dec 31 and Jan 1 and refresh after each official NBA injury report. Open the <a href="/nba/tools/player-props/">NBA Player Props Workbench</a> for live projections and step-up notes.</p>
+    <p class="small dim" id="ny-live-status" style="margin:0 0 10px">Boards open the morning of Dec 31 and Jan 1. Open the <a href="/nba/tools/player-props/">NBA Player Props Workbench</a> for live projections and step-up notes.</p>
     <div id="ny-live-list"></div>
   </section>
 

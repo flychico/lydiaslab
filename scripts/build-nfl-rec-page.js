@@ -332,7 +332,7 @@ ${staticNav("nfl")}
   <section class="rc-hero">
     <p class="rc-eyebrow">NFL Player Props &middot; ${esc(wkLabel)} </p>
     <h1>WR1 &amp; WR2 Receiving Yards Projections</h1>
-    <p>Leo's receiving yards projection for every WR1 and WR2, built from its own numbers, next to the line. These are projections. The few that pass every one of Leo's rules are listed as test leans, which are graded but are not official calls.</p>
+    <p>WR1 and WR2 receiving yards projections beside the posted line. Qualifying spots are listed below as Leo Leans.</p>
   </section>
 
   ${activeDates.length && activeDates.every(d => d < etToday()) ? `<div style="margin:0 0 18px;padding:12px 16px;border-radius:12px;background:#1A2535;color:#F5F0E8;border-top:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem"><div><b style="color:#E8CF86">${esc(wkLabel)} is complete.</b> ${weekNum ? `Week ${weekNum + 1}` : "Next week's"} WR receiving yards board posts Tuesday. Last week&rsquo;s graded results stay below.</div><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/nfl/week/" style="color:#E8CF86;font-weight:800;text-decoration:none">${weekNum ? `Week ${weekNum + 1}` : "Next week"} card &rarr;</a><a href="/nfl/results/" style="color:#F5F0E8;font-weight:700;text-decoration:underline">Graded results</a></div></div>` : ""}
