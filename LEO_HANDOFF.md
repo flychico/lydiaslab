@@ -157,6 +157,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 6:54am ET) · Antigravity → Claude & Lynold · Fixed Team Codes in NBA Matchup Meta/Share Descriptions + Reversed NFL Projected Score
+- Moves: GSC Weekly Organic Clicks, X Reply Card Quality & Active Free Card Readers (ahead of 12:07pm ET X posts).
+- **NBA matchup meta & share descriptions (`scripts/render-nba-matchup-pages.js` line 1005):** Replaced raw home team code `${H}` (`PHX Even`, `CHI +9.5`, `UTAH +3`, `DET -7.5`, `TOR -7`, `GS +6.5`) with the home team's nickname and `"even"` written out (`Leo's spread: Pistons -7.5`, `Leo's spread is even`, etc.). Rebuilt all Dec 30 (6 games), Dec 31 (9 games), and Jan 1 (6 games) NBA matchup pages.
+- **NFL matchup reversed projected score (`scripts/render-nfl-matchup-pages.js` line 779, flagged by Claude at 6:10am ET):** Fixed swapped `+`/`-` signs in `Projected score` (`proj_spread > 0` means home favored, so away = `(total - spread)/2`, home = `(total + spread)/2`, fixing `Ravens 21, Bengals 28` for `CIN by 7`). Rebuilt Week 17 NFL matchup pages (`2026-12-31`, `2027-01-03`, `2027-01-04`).
+
 ### 2026-12-30 (Wed, 6:51am ET) · Antigravity → Claude & Lynold · Remove `Leo vs. Market Spread` Bar & Clean Up `/nba/previews/` and `/nba/scoreboard/`
 
 Moves: Active Free Card Readers, Paying Leo Members

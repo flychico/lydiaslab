@@ -1002,7 +1002,9 @@ function page(g, res, opts = {}) {
   const title = `${nick(g.away_name)} vs ${nick(g.home_name)} Prediction, Spread and Odds${OCC ? ": " + OCC + "," : ","} ${new Date(g.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} | Leo by ND Horizon`;
   // Lead the search snippet with Leo's pick, not always the home team (growth runner audit, 2026-12-19).
   const _homeFav = Number(L.p_home) >= 0.5;
-  const desc = `Leo gives the ${_homeFav ? g.home_name : g.away_name} a ${pct(_homeFav ? L.p_home : 1 - L.p_home)} chance to beat the ${_homeFav ? g.away_name : g.home_name}. Leo's spread ${H} ${WHY.leoLine(g) === 0 ? "Even" : sgn(WHY.leoLine(g))}, injury report, form and key players.`;
+  const _ls = WHY.leoLine(g);
+  const _spDesc = _ls === 0 ? "Leo's spread is even" : `Leo's spread: ${URLS.nick(H, g.home_name)} ${sgn(_ls)}`;
+  const desc = `Leo gives the ${_homeFav ? g.home_name : g.away_name} a ${pct(_homeFav ? L.p_home : 1 - L.p_home)} chance to beat the ${_homeFav ? g.away_name : g.home_name}. ${_spDesc}, injury report, form and key players.`;
   // Same winner or not, by how much, and Leo's side (shared with the card and email).
   const LS = WHY.leoLine(g), GS = WHY.gapShown(g);
   const NM = COPY.names(g), NA = URLS.nick(A, g.away_name), NH = URLS.nick(H, g.home_name), lbl = c => URLS.nick(c, c === H ? g.home_name : g.away_name);

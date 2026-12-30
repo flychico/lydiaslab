@@ -776,7 +776,7 @@ function leoSection(m){
   const game=g?`
   <div class="leo-grid">
     <div class="box"><span class="lbl">${pickPaused(m.date)||g.calls?"Leo win chance":g.call==="leo_pick"?"Leo pick":"Too close to call"}</span><span class="val">${esc(g.pick)} ${pct(g.prob)}</span><span class="lbl2">${pickPaused(m.date)?"chance to win; picks were paused this week":g.calls?"chance to win":g.call==="leo_pick"?"Leo gives this team more than 60%"+(g.price!=null&&g.price!==""?"; price "+esc((+g.price>0?"+":"")+g.price)+" at the read":""):"under 60%, so no pick; win chance only"}</span></div>
-    <div class="box"><span class="lbl">Leo total</span><span class="val">${v(g.proj_total)}</span><span class="lbl2">${g.proj_total!=null&&g.proj_spread!=null&&Number.isFinite(+g.proj_total)&&Number.isFinite(+g.proj_spread)?`Projected score: ${esc(TEAMS.nick(m.away))} ${Math.round((+g.proj_total + +g.proj_spread)/2)}, ${esc(TEAMS.nick(m.home))} ${Math.round((+g.proj_total - +g.proj_spread)/2)}`:"points, both teams"}</span></div>
+    <div class="box"><span class="lbl">Leo total</span><span class="val">${v(g.proj_total)}</span><span class="lbl2">${g.proj_total!=null&&g.proj_spread!=null&&Number.isFinite(+g.proj_total)&&Number.isFinite(+g.proj_spread)?`Projected score: ${esc(TEAMS.nick(m.away))} ${Math.round((+g.proj_total - +g.proj_spread)/2)}, ${esc(TEAMS.nick(m.home))} ${Math.round((+g.proj_total + +g.proj_spread)/2)}`:"points, both teams"}</span></div>
     <div class="box"><span class="lbl">Leo margin</span><span class="val">${esc(fav(m,g.proj_spread))}</span><span class="lbl2">expected winning margin</span></div>
   </div>`:"";
   const byMk={};
