@@ -184,7 +184,7 @@ const shortDay=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"s
 const pct=p=>p==null?"—":Math.round(p*100)+"%";
 const sgn=v=>v==null?"—":v===0?"Even":(v>0?"+":"")+v;
 function logo(t){return '<img src="https://a.espncdn.com/i/teamlogos/nba/500/'+String(t).toLowerCase()+'.png" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';}
-const pageUrl=g=>g.url||(window.NBA_URLS?NBA_URLS.gamePath(g):"/nba/"+g.away.toLowerCase()+"-vs-"+g.home.toLowerCase()+"-prediction-odds-"+g.date+"/");
+const pageUrl=g=>{const nyToday=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});if(window.NBA_URLS&&(!g.date||g.date>=nyToday))return NBA_URLS.matchupUrl(g.away,g.home,g.away_name,g.home_name);return g.url||(window.NBA_URLS?NBA_URLS.gamePath(g):"/nba/"+g.away.toLowerCase()+"-vs-"+g.home.toLowerCase()+"-prediction-odds-"+g.date+"/");};
 const isoPlus=k=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date(Date.now()+k*864e5));
 async function aheadCards(after){
   const out=[]; for(const k of [0,1,2,3]){ const dt=isoPlus(k); if(dt<=after) continue; const c=await tryJson("/data/nba/picks-"+dt+".json"); if(c&&c.games&&c.games.length) out.push(c); }

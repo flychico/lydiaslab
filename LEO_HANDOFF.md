@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 12:08am ET) · Antigravity → Claude & Lynold · Fix NBA Matchup "Crawled, Currently Not Indexed" (Canonical Hub Links + Boilerplate Cut + Open Breakdown)
+- Moves: GSC Indexed Pages & GSC Weekly Organic Clicks (all 6 Dec 30 NBA matchup pages + Dec 31 & Jan 1 slates).
+- **Root causes fixed:**
+  1. **Internal link split (NBA vs NFL):** `index.html` (`#top-edges`, `#nba-tonight`), `nba/scoreboard/index.html`, and `nba/previews/index.html` previously linked active/upcoming NBA games to non-canonical dated URLs (`/nba/...-prediction-odds-YYYY-MM-DD/`) instead of the evergreen canonical `/nba/matchups/<pair>/` (unlike NFL, which already linked to `/nfl/matchups/<pair>/`). Switched active/upcoming NBA links on all 3 hubs to evergreen `/nba/matchups/<pair>/` while keeping dated archives for past completed dates.
+  2. **Empty day-before placeholders & repeated boilerplate (`scripts/render-nba-matchup-pages.js`):** Removed the empty 50-word `"Crew posts about 9am ET..."` referee placeholder when officials aren't assigned yet, removed stale repeated `"Early read. Leo Picks come after the 5pm ET report"` copy, tightened repeated `scoringBlock`, `focusStepUpsSection`, and `nbaGameTrendsSection` explainers into concise game-specific lines (dropping identical shared lines between `pelicans-vs-pistons` and `bulls-vs-celtics` from `46` to `36`).
+  3. **Unhid unique game prose:** Opened `<details class="full-bd" id="full-breakdown" open>` by default so Google immediately indexes the unique game-specific `whyBlock`, `h2hRest`, `lede`, `scoringBlock`, `statTable`, and key players instead of seeing boilerplate above a collapsed accordion.
+- Rebuilt Dec 30 (6 games), Dec 31 (9 games), and Jan 1 (6 games) NBA matchup pages (`289` evergreen pages, `883` sitemap URLs).
+
 ### 2026-12-30 (Wed, 12:06am ET) · Antigravity → Claude & Lynold · Hub Copy Cleanup Pass (New Year's/Christmas Props, Receiving Yards, Referees, NFL Results)
 - Moves: GSC Weekly Organic Clicks, GA4 Weekly Active Users, Active Free Card Readers.
 - Stripped repetitive hero copy, banned `"lock"` wording, and outdated pre-A1 `"Official Prop Calls"` / `"WR Receiving Yards calls"` CTA lines across 6 templates and rebuilt all outputs: `scripts/build-nba-new-years-props.js`, `scripts/build-nba-christmas-props.js`, `scripts/build-nfl-rec-page.js`, `scripts/build-nba-referees-page.js`, `scripts/build-nfl-referees-page.js`, `scripts/build-nfl-results-pages.js`, and `nfl/results/index.html`.

@@ -273,7 +273,7 @@ function scoringBlock(g) {
       <span class="an-pill fav">Total ${pr.total} &middot; Pace ${Number(pr.pace).toFixed(1)}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Why this section matters:</b> Shows the exact basketball mechanics behind each team&rsquo;s projected score: expected possessions (pace) multiplied by opponent-adjusted scoring efficiency (Pts/100), Four Factors matchups (eFG%, TOV%, ORB% vs DRB%, FTR), role-split scorer/defender injuries, and B2B/travel fatigue.</p>
+      <p class="an-purpose">Projected possessions (${Number(pr.pace).toFixed(1)}) and opponent-adjusted scoring efficiency for ${AW} at ${H}.</p>
       <div class="two">${sideCard(g.away, AWraw, ba, Hraw)}${sideCard(g.home, Hraw, bh, AWraw)}</div>
       <div class="an-verdict"><b>Scoring Takeaway:</b> ${totNote} Scoring model margin: <b>${esc(smFav)} by ${Math.abs(sm).toFixed(1)}</b> (${Math.round(Math.max(pr.scoring_p_home, 1 - pr.scoring_p_home) * 100)}%).</div>
     </div>
@@ -438,12 +438,10 @@ function analysis(g, res) {
     const parts = [];
     if (gProps.length) parts.push(gProps.map(c => `${c.player} ${c.side === "under" ? "Under" : "Over"} ${c.line} ${nbaMktShort(c.market)}`).join(", "));
     headline = `Leo’s Lean: ${parts.join(" · ")}`;
-    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? (PKS.isEarlyTip && PKS.isEarlyTip(g) ? ". Early read: ML picks post before afternoon tip." : ". Early read: ML picks post after the 5pm ET injury report.") : "."}`;
+    sub = `Leo has the ${nm(fav)} at ${P} to win${g.early ? ". Updates with official injury reports." : "."}`;
   } else if (pk && pk.early) {
     headline = `Leo has the ${nm(fav)} at ${P}`;
-    sub = PKS.isEarlyTip && PKS.isEarlyTip(g)
-      ? "Early read. For afternoon tips, Leo Picks post on the midday graded card before tipoff."
-      : "Early read. Leo Picks come with the graded card, after the 5pm ET injury report on game day.";
+    sub = `${nm(g.away)} at ${nm(g.home)} early projection. Updates after official injury reports.`;
   } else {
     headline = `No pick on this game. Leo has the ${nm(fav)} at ${P}`;
     sub = PT ? NM(PT.line).replace(/^No pick: [^,]*, (but )?/, "").replace(/^./, c => c.toUpperCase()) : cb.sub;
@@ -752,7 +750,7 @@ function focusStepUpsSection(g, b) {
       <span class="an-pill fav">${totalOuts} KEY OUT${totalDtd ? ` · ${totalDtd} Q` : ""}</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>From Leo&rsquo;s 2026-27 box scores:</b> Only players officially ruled <b>Out</b> have teammate splits below; questionable and doubtful players are listed separately. For each starter out, the table shows teammates whose minutes, points, shot attempts (FGA), and scoring share rose in games without that player this season (before &rarr; after).</p>
+      <p class="an-purpose">2026-27 teammate splits (before &rarr; after) in games without each ruled-out starter.</p>
       <div class="two">${sideHtml(su.away)}${sideHtml(su.home)}</div>
     </div>
   </section>`;
@@ -760,23 +758,8 @@ function focusStepUpsSection(g, b) {
 
 function focusRefereesSection(g, b) {
   const rf = b && b.refs;
-  if (!rf) return "";
+  if (!rf || !rf.assigned) return "";
   const NA = URLS.nick(g.away, g.away_name), NH = URLS.nick(g.home, g.home_name);
-  if (!rf.assigned) {
-    return `
-    <section class="an-card" id="referees" aria-label="NBA referee crew">
-      <div class="an-hdr">
-        <div>
-          <div class="an-eye">OFFICIATING CREW · ${esc(NA.toUpperCase())} AT ${esc(NH.toUpperCase())}</div>
-          <h2 class="an-h" style="border:0;padding:0;margin:4px 0 0">Referee crew &amp; whistle numbers</h2>
-        </div>
-        <span class="an-pill even">POSTS ~9AM ET</span>
-      </div>
-      <div class="an-body">
-        <p class="an-purpose" style="margin-bottom:0"><b>Crew posts about 9am ET.</b> Once the league posts tonight&rsquo;s three officials, this section automatically fills each referee&rsquo;s home win rate, over rate, fouls and free throws per game versus league average (${rf.leagueAvg.avg_fouls} fouls, ${rf.leagueAvg.avg_fta} FTA), and sample size. <a href="/nba/referees/">Browse all NBA referees &rarr;</a></p>
-      </div>
-    </section>`;
-  }
   const rows = rf.officials.map(o => `<tr>
     <td><b>${esc(o.name)}</b>${o.isChief ? ' <span class="vl-mkt">CHIEF</span>' : ""}${o.smallSample ? ' <span class="vl-badge">SMALL SAMPLE</span>' : ""}</td>
     <td class="num">${o.n}</td>
@@ -949,7 +932,7 @@ function nbaGameTrendsSection(g) {
       <span class="an-pill even">PAST RESULTS &middot; NOT PREDICTIONS</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>Past results, not predictions:</b> These are the strongest historical NBA trends (2025-26 to 2026-27) that fit this matchup. Leo never uses trends in its model or official calls. <a href="/nba/trends/">Build your own trend &rarr;</a></p>
+      <p class="an-purpose">Historical ${esc(NA)} vs ${esc(NH)} trends (2025-26 to 2026-27; context only, not model inputs). <a href="/nba/trends/">Build your own trend &rarr;</a></p>
       <div class="tr-grid">${rows}</div>
     </div>
   </section>`;
@@ -1258,8 +1241,8 @@ ${staticNav("nba")}
   ${focusRefereesSection(g, FB)}
   ${focusH2hProfileSection(g, FB)}
   ${nbaGameTrendsSection(g)}
-  <details class="full-bd" id="full-breakdown">
-    <summary>Read the full breakdown (Why Leo Picked, Scoring Math, Margin Drivers, Models, Injuries, Form &amp; Key Players)</summary>
+  <details class="full-bd" id="full-breakdown" open>
+    <summary>${esc(NA)} vs ${esc(NH)} full breakdown (Why Leo Picked, Scoring Math, Margin Drivers, Injuries &amp; Key Players)</summary>
     <div class="full-bd-in">
       ${whyBlock(g)}
       ${EX.h2hRest(g)}
