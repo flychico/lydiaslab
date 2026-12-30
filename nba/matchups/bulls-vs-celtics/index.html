@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Celtics</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>4.5</b></div>
-        <div class="vl-num"><small>Line</small><b>3.5 (-122)</b></div>
+        <div class="vl-num"><small>Line</small><b>3.5 (-123)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="baylorscheierman|reb" style="margin-top:8px"></div>
@@ -819,7 +819,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910222","tip_utc":"2026-12-31T01:00:00.000Z","player":"Baylor Scheierman","market":"reb","side":"over","line":3.5,"price":-122}];
+  const leanCalls = [{"game_id":"401910222","tip_utc":"2026-12-31T01:00:00.000Z","player":"Baylor Scheierman","market":"reb","side":"over","line":3.5,"price":-123}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
