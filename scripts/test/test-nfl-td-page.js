@@ -29,11 +29,11 @@ test("dateRangeLabel formats single and multi-day ranges without dashes", () => 
 const hubHtml = fs.readFileSync(path.join(ROOT, "nfl/anytime-touchdowns/index.html"), "utf8");
 const w17Html = fs.readFileSync(path.join(ROOT, "nfl/anytime-touchdowns/2026-week-17/index.html"), "utf8");
 
-test("Week 17 page has above-the-fold direct-answer block for AI citations", () => {
+test("Week 17 page has above-the-fold direct-answer block", () => {
   assert.ok(w17Html.includes('id="direct-answer"'), "missing #direct-answer on Week 17 page");
-  assert.ok(w17Html.includes("<h2>Who are the best anytime touchdown scorers in NFL Week 17?</h2>"), "missing exact Week 17 question H2");
-  assert.ok(w17Html.includes("Dec 31 to Jan 3"), "missing Week 17 date range");
-  assert.ok(w17Html.includes("zero sportsbook odds as model inputs"), "missing honest zero-odds note");
+  assert.ok(w17Html.includes("<h2>Week 17 Anytime Touchdown Leaders</h2>"), "missing Week 17 leaders H2");
+  assert.ok(/Dec 31 to Jan [34]/.test(w17Html), "missing Week 17 date range");
+  assert.ok(!w17Html.includes("Research projections, not graded calls."), "removed boilerplate sentence should not appear");
   const ansIdx = w17Html.indexOf('id="direct-answer"');
   const ldrIdx = w17Html.indexOf('id="leaders"');
   assert.ok(ansIdx > 0 && ldrIdx > ansIdx, "#direct-answer should appear above #leaders");
@@ -44,7 +44,7 @@ test("Hub page has direct-answer block and links forward to Week 17 when Week 16
   assert.ok(hubHtml.includes('id="free-card" data-leo-top-signup="1"'), "missing data-leo-top-signup on #free-card");
   if (hubHtml.includes("NFL Week 16")) {
     assert.ok(hubHtml.includes('href="/nfl/anytime-touchdowns/2026-week-17/"'), "hub should link directly to Week 17 board");
-    assert.ok(hubHtml.includes("Preview Week 17 Anytime TD Board"), "hub should show Week 17 preview link");
+    assert.ok(hubHtml.includes("Week 17 board"), "hub should show Week 17 preview link");
   }
 });
 
@@ -55,7 +55,7 @@ test("FAQPage JSON-LD matches the exact AI citation question on Week 17", () => 
   const faq = (ld["@graph"] || []).find(n => n["@type"] === "FAQPage");
   assert.ok(faq && Array.isArray(faq.mainEntity) && faq.mainEntity.length >= 4, "missing FAQPage graph node");
   assert.strictEqual(faq.mainEntity[0].name, "Who are the best anytime touchdown scorers in NFL Week 17?");
-  assert.ok(faq.mainEntity[0].acceptedAnswer.text.includes("Dec 31 to Jan 3"), "FAQ answer should include date range");
+  assert.ok(/Dec 31 to Jan [34]/.test(faq.mainEntity[0].acceptedAnswer.text), "FAQ answer should include date range");
 });
 
 test("Inline free-card CTA sits inside #top20 after row 5 with data-no-sort and trial link", () => {

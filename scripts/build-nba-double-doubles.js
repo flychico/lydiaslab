@@ -249,27 +249,24 @@ function directAnswerBox(players, games, dateStr) {
   const topTd = selectTripleDoubles(players, 1)[0] || null;
   const topSleeper = selectSleepers(players, 1)[0] || null;
   const dShort = fmtDateShort(dateStr);
-  const fmtLeader = p => `${p.player} (${NBA.nick(p.team)}, ${pct(p.dd_prob)}, fair ${p.dd_odds}, proj ${r1(p.pts)}p/${r1(p.reb)}r/${r1(p.ast)}a)`;
-  const leadSentence = top3.length >= 3
-    ? `On tonight's ${dShort} slate (${games.length} games), <strong>${esc(fmtLeader(top3[0]))}</strong>, <strong>${esc(fmtLeader(top3[1]))}</strong>, and <strong>${esc(fmtLeader(top3[2]))}</strong> have the best chance at a double-double.`
-    : `On tonight's ${dShort} slate, ${top3.map(p => `<strong>${esc(fmtLeader(p))}</strong>`).join(" and ")} lead the board.`;
   const tdBit = topTd && topTd.td_prob >= 0.05
-    ? `Best triple-double shot: <strong>${esc(topTd.player)}</strong> (${esc(NBA.nick(topTd.team))}, ${pct(topTd.td_prob)}, fair ${esc(topTd.td_odds)}). `
+    ? ` Top triple-double shot: ${esc(topTd.player)} (${pct(topTd.td_prob)}, fair ${esc(topTd.td_odds)}).`
     : "";
   const sleepBit = topSleeper
-    ? `Sleeper to watch: <strong>${esc(topSleeper.player)}</strong> (${esc(NBA.nick(topSleeper.team))}, ${pct(topSleeper.dd_prob)}, fair ${esc(topSleeper.dd_odds)}). `
+    ? ` Sleeper: ${esc(topSleeper.player)} (${pct(topSleeper.dd_prob)}, fair ${esc(topSleeper.dd_odds)}).`
     : "";
-  return `<section class="dd-answer" id="direct-answer" aria-label="Direct answer for NBA double-double predictions tonight">
+  const leadSentence = top3.length >= 3
+    ? `${esc(top3[0].player)} (${pct(top3[0].dd_prob)}), ${esc(top3[1].player)} (${pct(top3[1].dd_prob)}), and ${esc(top3[2].player)} (${pct(top3[2].dd_prob)}) lead tonight's ${games.length}-game slate.${tdBit}${sleepBit}`
+    : `${top3.map(p => `${esc(p.player)} (${pct(p.dd_prob)})`).join(" and ")} lead tonight's ${games.length}-game slate.${tdBit}${sleepBit}`;
+  return `<section class="dd-answer" id="direct-answer" aria-label="NBA double-double leaders for ${esc(dShort)}">
 <div class="dd-ans-head">
-<span class="dd-ans-eye">Direct Answer &middot; NBA Slate (${esc(dShort)})</span>
+<span class="dd-ans-eye">NBA Slate &middot; ${esc(dShort)}</span>
 <a class="dd-ans-next" href="/nba/tools/player-props/">Full PTS / REB / AST Props &rarr;</a>
 </div>
-<h2>Who is most likely to get a double-double in the NBA tonight?</h2>
+<h2>NBA Double-Double Leaders (${esc(dShort)})</h2>
 <p class="dd-ans-lead">${leadSentence}</p>
-<p class="dd-ans-sub">${tdBit}${sleepBit}Players listed Out, Doubtful, or Questionable are left off, and everyone shown is projected for at least 20 minutes. Numbers come from Leo's points, rebounds, and assists model with no sportsbook odds used. These are projections, not graded calls.</p>
 <div class="dd-ans-facts">
-<span><strong>Top 3:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.dd_prob)}`).join(" &middot; ")}</span>
-<span><strong>Slate:</strong> ${games.length} games, ${players.length} players</span>
+<span>${games.length} games, ${players.length} players</span>
 <span><a href="#top20">Full Top 20 table</a> &middot; <a href="#free-card">Free pre-tip email</a></span>
 </div>
 </section>`;
@@ -420,7 +417,7 @@ function buildHtml(slate) {
   const faq = [
     {
       q: "Who is most likely to get a double-double in the NBA tonight?",
-      a: `On ${dShort} (${games.length} games), ${best.slice(0, 3).map(p => `${p.player} (${NBA.nick(p.team)}, ${pct(p.dd_prob)}, fair ${p.dd_odds})`).join(", ")} have the best chance at a double-double.${topSleeper ? ` Sleeper to watch: ${topSleeper.player} (${NBA.nick(topSleeper.team)}, ${pct(topSleeper.dd_prob)}).` : ""} These are projections, not graded calls.`
+      a: `On ${dShort} (${games.length} games), ${best.slice(0, 3).map(p => `${p.player} (${NBA.nick(p.team)}, ${pct(p.dd_prob)}, fair ${p.dd_odds})`).join(", ")} have the best chance at a double-double.${topSleeper ? ` Sleeper to watch: ${topSleeper.player} (${NBA.nick(topSleeper.team)}, ${pct(topSleeper.dd_prob)}).` : ""}`
     },
     {
       q: "Who has the best chance for a triple-double in the NBA tonight?",

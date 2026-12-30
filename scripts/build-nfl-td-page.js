@@ -841,34 +841,26 @@ function directAnswerBox(all, W, { hub, next, nextWeek, early }) {
   const sleepers = selectSleepers(all, 1);
   const sleeper = sleepers[0] || null;
   const range = dateRangeLabel(W);
-  const fmtScorer = p => {
-    const st = p.td_stats || {};
-    const priceBit = p.market != null ? `, market ${fmtPrice(p.market)}` : `, fair ${p.leo_odds}`;
-    const rzBit = st.rz_pg != null && Number(st.rz_pg) >= 1 ? `, ${r1(st.rz_pg)} RZ/g` : "";
-    return `${p.player} (${TEAMS.nick(p.team)} ${p.position || ""}, ${pct(p.projection)}${priceBit}${rzBit})`;
-  };
-  const top3Sentence = top3.length >= 3
-    ? `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo&rsquo;s top anytime touchdown spots are <strong>${esc(fmtScorer(top3[0]))}</strong>, <strong>${esc(fmtScorer(top3[1]))}</strong>, and <strong>${esc(fmtScorer(top3[2]))}</strong> across ${W.games.length} games.`
-    : `For NFL Week ${W.week}${range ? ` (${range})` : ""}, Leo leads with ${top3.map(p => `<strong>${esc(fmtScorer(p))}</strong>`).join(" and ")} across ${W.games.length} games.`;
-  const sleeperSentence = sleeper
-    ? `Top sleeper with real red-zone volume: <strong>${esc(sleeper.player)}</strong> (${esc(TEAMS.nick(sleeper.team))} ${esc(sleeper.position || "")}, ${pct(sleeper.projection)}${sleeper.market != null ? `, market ${esc(fmtPrice(sleeper.market))}` : `, fair ${esc(sleeper.leo_odds)}`}). `
+  const sleeperBit = sleeper
+    ? ` Top sleeper: ${esc(sleeper.player)} (${pct(sleeper.projection)}${sleeper.market != null ? `, ${esc(fmtPrice(sleeper.market))}` : `, fair ${esc(sleeper.leo_odds)}`}).`
     : "";
+  const leadSentence = top3.length >= 3
+    ? `${esc(top3[0].player)} (${pct(top3[0].projection)}), ${esc(top3[1].player)} (${pct(top3[1].projection)}), and ${esc(top3[2].player)} (${pct(top3[2].projection)}) lead the ${W.games.length}-game slate.${sleeperBit}`
+    : `${top3.map(p => `${esc(p.player)} (${pct(p.projection)})`).join(" and ")} lead the ${W.games.length}-game slate.${sleeperBit}`;
   const nextRange = nextWeek ? dateRangeLabel(nextWeek) : "";
   const nextLink = (hub && next && nextWeek)
-    ? `<a class="td-ans-next" href="${esc(next)}">Preview Week ${nextWeek.week} Anytime TD Board${nextRange ? ` (${esc(nextRange)})` : ""} &rarr;</a>`
+    ? `<a class="td-ans-next" href="${esc(next)}">Week ${nextWeek.week} board${nextRange ? ` (${esc(nextRange)})` : ""} &rarr;</a>`
     : "";
-  return `<section class="td-answer" id="direct-answer" aria-label="Direct answer for NFL Week ${W.week} anytime touchdown scorers">
+  return `<section class="td-answer" id="direct-answer" aria-label="NFL Week ${W.week} anytime touchdown leaders">
 <div class="td-ans-head">
-<span class="td-ans-eye">NFL Week ${W.week}${range ? ` (${esc(range)})` : ""}${early ? " &middot; Early Read" : ""}</span>
+<span class="td-ans-eye">NFL Week ${W.week}${range ? ` (${esc(range)})` : ""}</span>
 ${nextLink}
 </div>
-<h2>Who are the best anytime touchdown scorers in NFL Week ${W.week}?</h2>
-<p class="td-ans-lead">${top3Sentence}</p>
-<p class="td-ans-sub">${sleeperSentence}Healthy players only (at least 1.0 red-zone touch or 0.4 inside-the-10 touches per game), built with zero sportsbook odds as model inputs. Research projections, not graded calls.</p>
+<h2>Week ${W.week} Anytime Touchdown Leaders</h2>
+<p class="td-ans-lead">${leadSentence}</p>
 <div class="td-ans-facts">
-<span><strong>Top 3:</strong> ${top3.map(p => `${esc(p.player)} ${pct(p.projection)}`).join(" &middot; ")}</span>
-<span><strong>Slate:</strong> ${W.games.length} games, ${all.length} players</span>
-<span><strong>Jump to:</strong> <a href="#research">TD Finder &amp; Calculator</a> &middot; <a href="#top20">Top 20</a> &middot; <a href="#free-card">Free email</a></span>
+<span>${W.games.length} games, ${all.length} players</span>
+<span><a href="#research">TD Finder &amp; Calculator</a> &middot; <a href="#top20">Top 20</a> &middot; <a href="#free-card">Free email</a></span>
 </div>
 </section>`;
 }
@@ -1033,7 +1025,7 @@ function page(W, { hub, prev, next, nextWeek, current }) {
   const body = `
 <p class="eyebrow"><a href="/nfl/">NFL</a> · Anytime touchdowns</p>
 <h1>NFL anytime touchdown predictions, Week ${W.week}</h1>
-<p class="td-dek">Touchdown probabilities, red-zone usage, longshot sleepers, and a payout calculator for Week ${W.week}.${early ? " Early read; updates on game day." : ""}</p>
+<p class="td-dek">Week ${W.week} touchdown projections, red-zone usage, and payout calculator.${early ? " Updates on game day." : ""}</p>
 <p class="byline" style="text-align:center;color:var(--text-dim);font-size:.84rem;margin:4px 0 14px">By <a href="/nfl/how-leo-works/">Leo</a>, New Dawn Horizon · Updated ${esc(new Date(NOW).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} ET</p>
 ${finishedBanner}
 ${directAnswerBox(all, W, { hub, next, nextWeek, early })}

@@ -74,7 +74,8 @@ const html = fs.readFileSync(path.join(ROOT, "nba/double-doubles/index.html"), "
 test("Generated /nba/double-doubles/ has above-the-fold direct answer, leaderboard, TD watch, and sleepers", () => {
   assert.ok(html.includes('rel="canonical" href="https://ndhorizon.com/nba/double-doubles/"'), "missing self canonical");
   assert.ok(html.includes('id="direct-answer"'), "missing #direct-answer");
-  assert.ok(html.includes("<h2>Who is most likely to get a double-double in the NBA tonight?</h2>"), "missing AI direct-answer H2");
+  assert.ok(html.includes("<h2>NBA Double-Double Leaders ("), "missing Double-Double Leaders H2");
+  assert.ok(!html.includes("These are projections, not graded calls."), "removed boilerplate should not appear");
   assert.ok(html.includes('id="leaders"'), "missing #leaders");
   assert.ok(html.includes('id="triple-doubles"'), "missing #triple-doubles");
   assert.ok(html.includes('id="sleepers"'), "missing #sleepers");

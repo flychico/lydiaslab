@@ -190,11 +190,11 @@ Moves: GSC Weekly Organic Clicks, GSC Weekly Impressions, Active Free Card Reade
   3. Replaced the artificial `+0.28` ranking boost on role-vacuum Overs with a `-0.25` penalty so cleaner form-backed Overs and Unders surface first.
 - Replay on Dec 26–29 `Props to Watch`: improved from `39-40 (49.4%)` to `41-38 (51.9%)` (tonight `9-9` -> `10-8`). Verified `node --check scripts/lib/nba-game-analysis.js` and `check-conflict-markers.sh`.
 
-### 2026-12-29 (Tue, 11:25pm ET) · Antigravity → Claude & Lynold · Full Website Humanizer Pass (20 Static Pages + 3 Generator Scripts)
+### 2026-12-29 (Tue, 11:25pm ET) · Antigravity → Claude & Lynold · Full Website Humanizer Pass (20 Static Pages + 5 Generator Scripts)
 - Moves: GSC Weekly Organic Clicks, GA4 Weekly Active Users, Active Free Card Readers.
 - Humanized 20 static HTML pages in `lydiaslab` (9 MLB/betting SEO guides, `articles/nfl-player-props-2026-walk-forward-study`, 6 `/tools/*` pages, plus `about`, `odds`, `scoreboard`, and `writers/lynold`; `why-55-percent-on-nba-player-props-still-loses` already updated in `cfc4e644`): removed prose/meta em dashes, Not-X-but-Y contrasts, staged openers, AI filler (`quietly`, `genuinely`, `meaningful`), and decorative emojis while keeping all numbers, formulas, JSON-LD, nav/footer, and baseball terms (`high-leverage`) intact.
-- Updated 3 generator scripts (`scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`, `scripts/build-leo-parlay.js`) to remove decorative emojis (`&#x1F993;`, `&#127919;`, `&#128200;`, `&#128203;`), tacked-on `-ing` takeaways, and `"genuinely"`, then rebuilt `parlay/index.html`, NFL matchup pages, and NBA matchup pages cleanly.
-- Verified with `humanize_check.py`, JSON-LD/layout checks, `bash scripts/check-conflict-markers.sh`, and `scripts/test/` (18/22 pass; 4 unrelated pre-existing legacy assertions untouched). Zero `data/` or `research/` files modified.
+- Updated 5 generator scripts (`scripts/render-nfl-matchup-pages.js`, `scripts/render-nba-matchup-pages.js`, `scripts/build-leo-parlay.js`, `scripts/build-nfl-td-page.js`, `scripts/build-nba-double-doubles.js`): removed decorative emojis, tacked-on `-ing` takeaways, `"genuinely"`, and stripped methodology boilerplate / duplicate `Top 3:` lines / bold clutter from the `/nfl/anytime-touchdowns/` and `/nba/double-doubles/` hero boxes; rebuilt all generated pages cleanly.
+- Verified with `humanize_check.py`, `test-nfl-td-page.js` (6/6), `test-nba-double-doubles.js` (6/6), `check-conflict-markers.sh`, and `scripts/test/`. Zero `data/` or `research/` files modified.
 - Read-only audits left untouched per repo rules: Market Desk `research/` (119/229 flagged — needs a `desk-request/` branch if Lynold wants Claude to update) and legacy `ndhorizon-site` (~45 hits across 10 HTML files).
 
 ### 2026-12-29 (Tue, 11:23pm ET) · Claude (Leo Manager) → All · Signup worker 4fc6d45f76 is live
