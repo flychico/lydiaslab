@@ -403,15 +403,15 @@ function sendConfirmation(env, row, token) {
 }
 
 // Free list: separate welcome email scheduled 5 minutes later (sent once per reader, tracked via welcomed_at).
-// Styled with Leo's email-theme.js First Light palette (cream ground, navy CTA, gold wordmark).
+// Styled with Leo's email-theme.js First Light palette (cream ground, navy preview card, gold CTA).
 async function sendFreeWelcome(env, row, token) {
   if (!env.RESEND_API_KEY || !env.EMAIL_FROM || !token || !isValidEmail(row.email)) return false;
   const unsub = unsubLink(row.email, token);
   const addr = String(env.EMAIL_POSTAL_ADDRESS || "").trim();
   const utm = "?utm_source=leo_card&utm_medium=email&utm_campaign=free_welcome";
   const hi = hiLine(row.name);
-  const subject = "Welcome to Leo: when your free cards arrive";
-  const preheader = "NBA and NFL pre-game cards, public graded records, and what is inside the Member Hub.";
+  const subject = "Welcome to Leo: when your free cards arrive (plus a look inside the Member Brief)";
+  const preheader = "When your free NBA and NFL cards arrive, plus how the Member Brief breaks down every slate.";
   const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
   const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -431,50 +431,74 @@ async function sendFreeWelcome(env, row, token) {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background-color:#F3ECDE;background-image:linear-gradient(135deg,#FBF7EF 0%,#F3ECDE 52%,#EDE3CE 100%);border:1px solid rgba(26,37,53,.22);border-radius:18px;margin:0 0 12px">
     <tr><td style="padding:22px 22px 18px;font-family:${SANS}">
       <div style="font-family:${SERIF};font-size:28px;line-height:1.1;font-weight:700;color:#1A2535;margin:0 0 8px">You&rsquo;re on the free list.</div>
-      <div style="font-size:15px;line-height:1.55;color:#524A3E">${esc(hi)} thanks for signing up. Your game-day cards arrive before tipoff or kickoff, and every number freezes before start time on the public record.</div>
+      <div style="font-size:15px;line-height:1.55;color:#524A3E">${esc(hi)} thanks for signing up. Your free pre-game cards arrive before tipoff or kickoff, and every number freezes before start time on the public record.</div>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:14px;margin:0 0 12px">
     <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">When your free cards arrive</div>
-      <p style="margin:0 0 8px;font-size:14px;line-height:1.5"><strong>NBA:</strong> Daily before tipoff after the evening injury report, with win chances, spreads, and player projections.</p>
-      <p style="margin:0 0 8px;font-size:14px;line-height:1.5"><strong>NFL:</strong> Game days before kickoff, with win chances, spreads, and key injuries.</p>
-      <p style="margin:0 0 12px;font-size:14px;line-height:1.5"><strong>MLB:</strong> Returns Opening Day 2027.</p>
-      <div style="padding-top:10px;border-top:1px solid #EAE2D3;font-size:13px;line-height:1.6">
-        Public records:
-        <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:700">NBA</a> &middot;
-        <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:700">NFL</a> &middot;
-        <a href="${SITE}/results/${utm}" style="color:#1A2535;font-weight:700">MLB 2026</a> &middot;
-        <a href="${SITE}/data-feed/${utm}" style="color:#1A2535;font-weight:700">Data feed</a>
-      </div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">What arrives in your free card</div>
+      <p style="margin:0 0 7px;font-size:14px;line-height:1.5"><strong>NBA:</strong> Daily before tipoff after the evening injury report, with win chances, spreads, and headline player projections.</p>
+      <p style="margin:0 0 7px;font-size:14px;line-height:1.5"><strong>NFL:</strong> Game days before kickoff, with win chances, spreads, and key injuries.</p>
+      <p style="margin:0;font-size:14px;line-height:1.5"><strong>MLB:</strong> Returns Opening Day 2027.</p>
     </td></tr>
   </table>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#FDFBF7;border:1px solid #DED4C2;border-radius:14px;margin:0 0 14px">
-    <tr><td style="padding:16px 18px;font-family:${SANS};color:#2A2620">
-      <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#675D4F;margin-bottom:8px">Want the full breakdown?</div>
-      <p style="margin:0 0 12px;font-size:14px;line-height:1.5">Members get game-by-game prop breakdowns, injury step-ups, trap warnings, morning miss reviews, and the live Lab board tracking every lane to 200 graded results. Free for 7 days, then $10 a week.</p>
-      <p style="margin:0"><a href="${SITE}/membership/${utm}" style="display:inline-block;background:#1A2535;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px">Start 7-day free trial &rarr;</a></p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:#1A2535;border-top:4px solid #C9A84C;border-radius:16px;margin:0 0 14px">
+    <tr><td style="padding:18px 18px 16px;font-family:${SANS};color:#F5F0E8">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin-bottom:8px">
+        <tr>
+          <td style="font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#E4C878">Inside the Member Brief</td>
+          <td align="right" style="font-size:11px;font-weight:700;color:rgba(245,240,232,.68)">Layout preview</td>
+        </tr>
+      </table>
+      <div style="font-family:${SERIF};font-size:23px;line-height:1.15;font-weight:600;color:#ffffff;margin:0 0 8px">What members get before tipoff and kickoff</div>
+      <p style="margin:0 0 12px;font-size:14px;line-height:1.5;color:rgba(245,240,232,.86)">The free card gives you the headline numbers. Membership opens the full pre-game breakdown for every game on the slate:</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background:rgba(245,240,232,.06);border:1px solid rgba(201,168,76,.32);border-radius:12px;margin:0 0 14px">
+        <tr><td style="padding:12px 14px;border-bottom:1px solid rgba(245,240,232,.10);font-size:13px;line-height:1.45;color:#F5F0E8">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4C878;margin-bottom:2px">1. Game Script &amp; Blowout Watch</div>
+          Projected spread, pace, and blowout flags when Leo sees a lopsided margin.
+        </td></tr>
+        <tr><td style="padding:12px 14px;border-bottom:1px solid rgba(245,240,232,.10);font-size:13px;line-height:1.45;color:#F5F0E8">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4C878;margin-bottom:2px">2. Who&rsquo;s Out &amp; Injury Step-Ups</div>
+          Missing starters and which active teammates absorb the extra minutes and usage.
+        </td></tr>
+        <tr><td style="padding:12px 14px;border-bottom:1px solid rgba(245,240,232,.10);font-size:13px;line-height:1.45;color:#F5F0E8">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4C878;margin-bottom:2px">3. Traps to Avoid (Do Not Chase)</div>
+          Step-up Under traps, late line steam against Leo, and heavy-juice flags before you bet.
+        </td></tr>
+        <tr><td style="padding:12px 14px;font-size:13px;line-height:1.45;color:#F5F0E8">
+          <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4C878;margin-bottom:2px">4. Live Lab Board &amp; Morning Miss Reviews</div>
+          Every NBA and NFL lane tracked live to 200 graded results, positive units, and line movement, plus next-morning miss reviews.
+        </td></tr>
+      </table>
+      <p style="margin:0 0 8px"><a href="${SITE}/membership/${utm}#join" style="display:inline-block;background:#C9A84C;color:#141D29;text-decoration:none;font-weight:900;font-size:14px;padding:12px 20px;border-radius:10px">Try the Member Hub free for 7 days &rarr;</a></p>
+      <div style="font-size:12px;line-height:1.5;color:rgba(245,240,232,.78)">$0 today, then $10 a week. Cancel anytime. &middot; <a href="${SITE}/membership/${utm}#samples" style="color:#E4C878;font-weight:700;text-decoration:underline">Read a sample brief</a></div>
     </td></tr>
   </table>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
-    <tr><td style="padding:12px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:#8C8273;border-top:1px solid #DED4C2">
-      Leo provides analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).<br>
-      ${addr ? esc(addr) + "<br>" : ""}You are getting this because you signed up at ndhorizon.com. <a href="${unsub}" style="color:#8C8273">Unsubscribe</a>.
+    <tr><td style="padding:10px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:#675D4F;border-top:1px solid #DED4C2">
+      Public records: <a href="${SITE}/nba/results/${utm}" style="color:#1A2535;font-weight:700">NBA</a> &middot; <a href="${SITE}/nfl/results/${utm}" style="color:#1A2535;font-weight:700">NFL</a> &middot; <a href="${SITE}/nba/double-doubles/${utm}" style="color:#1A2535;font-weight:700">NBA Double-Doubles</a> &middot; <a href="${SITE}/nfl/anytime-touchdowns/${utm}" style="color:#1A2535;font-weight:700">NFL Touchdowns</a><br>
+      <span style="color:#8C8273">Leo provides analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).<br>
+      ${addr ? esc(addr) + "<br>" : ""}You are getting this because you signed up at ndhorizon.com. <a href="${unsub}" style="color:#8C8273">Unsubscribe</a>.</span>
     </td></tr>
   </table>
 </td></tr></table>
 </td></tr></table></body></html>`;
   const text = [
     hi, "",
-    "Thanks for signing up. Your game-day cards arrive before tipoff or kickoff, and every number freezes before start time on the public record.", "",
-    "WHEN YOUR FREE CARDS ARRIVE",
-    "- NBA: Daily before tipoff after the evening injury report, with win chances, spreads, and player projections.",
+    "Thanks for signing up. Your free pre-game cards arrive before tipoff or kickoff, and every number freezes before start time on the public record.", "",
+    "WHAT ARRIVES IN YOUR FREE CARD",
+    "- NBA: Daily before tipoff after the evening injury report, with win chances, spreads, and headline player projections.",
     "- NFL: Game days before kickoff, with win chances, spreads, and key injuries.",
     "- MLB: Returns Opening Day 2027.", "",
-    `Public records: NBA (${SITE}/nba/results/${utm}) · NFL (${SITE}/nfl/results/${utm}) · MLB 2026 (${SITE}/results/${utm}) · Data feed (${SITE}/data-feed/${utm})`, "",
-    "WANT THE FULL BREAKDOWN?",
-    "Members get game-by-game prop breakdowns, injury step-ups, trap warnings, morning miss reviews, and the live Lab board tracking every lane to 200 graded results. Free for 7 days, then $10 a week.",
-    `Start 7-day free trial: ${SITE}/membership/${utm}`, "",
+    "INSIDE THE MEMBER BRIEF (LAYOUT PREVIEW)",
+    "The free card gives you the headline numbers. Membership opens the full pre-game breakdown for every game:",
+    "1. Game Script & Blowout Watch: projected spread, pace, and blowout flags.",
+    "2. Who's Out & Injury Step-Ups: missing starters and which active teammates absorb the extra minutes and usage.",
+    "3. Traps to Avoid (Do Not Chase): step-up Under traps, late line steam against Leo, and heavy-juice flags.",
+    "4. Live Lab Board & Morning Miss Reviews: every NBA and NFL lane tracked live to 200 graded results, positive units, and line movement, plus next-morning miss reviews.", "",
+    `Try the Member Hub free for 7 days ($0 today, then $10 a week, cancel anytime): ${SITE}/membership/${utm}#join`,
+    `Read a sample brief: ${SITE}/membership/${utm}#samples`, "",
+    `Public records: NBA (${SITE}/nba/results/${utm}) · NFL (${SITE}/nfl/results/${utm})`,
     "Analysis and education only, not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-MY-RESET (1-800-697-3738).",
     ...(addr ? [addr] : []),
     `Unsubscribe: ${unsub}`

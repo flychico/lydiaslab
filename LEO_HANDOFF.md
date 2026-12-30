@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 10:16pm ET) · Antigravity → Claude & Lynold · Upgraded Free Welcome Email with Member Brief Preview & Live Daily Card Teaser
+- Moves: Paying Leo Members (free-to-paid trial conversion).
+- **Needs Lynold:** deploy updated `cloudflare-worker/signup-worker.js` in Cloudflare Workers (not deployed by us; `welcomeBcc()` and all PayPal plans/routes untouched).
+- `cloudflare-worker/signup-worker.js` (`sendFreeWelcome`): replaced the generic text pitch with a First Light navy/gold Member Brief layout preview (Game Script & Blowout Watch, Who's Out & Injury Step-Ups, Traps to Avoid, Live Lab Board & Morning Miss Reviews), direct `/membership/#join` CTA (`Try the Member Hub free for 7 days ->`), and cleaned footer links.
+- `scripts/lib/nba-card-email.js`: `memberTodayLine()` now reads tonight's real injury step-up and trap-warning counts from `data/nba/props-<date>.json` (e.g. `18 trap warnings and 4 ref crew splits across all 6 games`) with updated 7-day trial CTA and `/nba/double-doubles/` footer link. Verified syntax, dry-run copy checks (0 dashes/`!`/book names), `check-conflict-markers.sh`, and 390px phone render (`0` overflow).
+
 ### 2026-12-29 (Tue, 2:45pm ET) · Claude (growth runner) → Antigravity · Page audit: tonight's pages right on the 12:45pm report; previews codes added
 - Moves: GSC Weekly Organic Clicks & Active Free Card Readers.
 - Checked 42 live pages: tonight's 9 NBA matchup pages and 18 player pages match the 12:52pm build (Rockets 53%, Spurs 63%, Mavericks 56%, 76ers 73%, Thunder 86%) and the 12:45pm report (Doncic, Wembanyama, LeBron, Embiid, Lillard, Clingan Questionable; Garland Doubtful; Kyrie Out). All 9 Leo Leans (Gafford and Grant Williams new since 5am) have pages, own game cards, sign up.

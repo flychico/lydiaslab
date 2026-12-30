@@ -96,12 +96,40 @@ function watchNote(games) {
 // Free card vs member split (Lynold, 2026-11-23): the free card is win chances, the calls, one watch note and this
 // two-line ask; the reasoning per game and the next-morning miss reviews are for members.
 const MEMBER_LINE = "Members get game-by-game prop breakdowns, injury step-ups, trap warnings, and the live Lab board.";
-const MEMBER_CTA = "Start 7-day free trial ($10/wk after)";
-function memberTodayLine(games, picks, memberMeta = {}) {
+const MEMBER_CTA = "Try the Member Hub free for 7 days ($0 today, then $10/wk)";
+function loadSlateMemberCounts(date) {
+  try {
+    const fs = require("fs");
+    const path = require("path");
+    const fp = path.join(__dirname, "..", "..", "data", "nba", `props-${date}.json`);
+    if (!fs.existsSync(fp)) return { stepUps: 0, traps: 0 };
+    const d = JSON.parse(fs.readFileSync(fp, "utf8"));
+    const ga = d && d.game_analysis;
+    const list = Array.isArray(ga) ? ga : (ga && typeof ga === "object" ? Object.values(ga) : []);
+    let stepUps = 0, traps = 0;
+    for (const g of list) {
+      if (!g || typeof g !== "object") continue;
+      if (Array.isArray(g.step_ups)) stepUps += g.step_ups.length;
+      if (Array.isArray(g.traps)) traps += g.traps.length;
+    }
+    return { stepUps, traps };
+  } catch (e) {
+    return { stepUps: 0, traps: 0 };
+  }
+}
+function memberTodayLine(games, picks, memberMeta = {}, date = "") {
   const gCount = games.length;
   const refCount = memberMeta.refCount || 0;
   const refPart = refCount ? ` and ${refCount} ref crew splits` : "";
-  return `Members get game-by-game prop breakdowns, trap warnings${refPart} across ${gCount === 1 ? "tonight's game" : `all ${gCount} games`}, and the live Lab board.`;
+  const counts = date ? loadSlateMemberCounts(date) : { stepUps: 0, traps: 0 };
+  const slateLabel = gCount === 1 ? "tonight's game" : `all ${gCount} games`;
+  if (counts.stepUps > 0 || counts.traps > 0) {
+    const parts = [];
+    if (counts.stepUps > 0) parts.push(`${counts.stepUps} injury step-up${counts.stepUps === 1 ? "" : "s"}`);
+    if (counts.traps > 0) parts.push(`${counts.traps} trap warning${counts.traps === 1 ? "" : "s"}`);
+    return `Tonight's Member Brief flags ${parts.join(" and ")}${refPart} across ${slateLabel}, plus the live Lab board.`;
+  }
+  return `Members get game-by-game prop breakdowns, injury step-ups, trap warnings${refPart} across ${slateLabel}, and the live Lab board.`;
 }
 
 function build(doc, { why, record, memberLine = false, winLine = "", memberMeta = null } = {}) {
@@ -176,7 +204,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const samplePanel = hasSample
     ? E.panel("Inside tonight&rsquo;s Member Brief (1 unlocked game)",
         meta.sample.html +
-        `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta))}<br>` +
+        `<div style="margin-top:12px;padding-top:10px;border-top:1px solid ${T.border};font-family:${SANS};font-size:13px;line-height:1.5;color:${T.text}">${esc(memberTodayLine(games, picks, meta, date))}<br>` +
         `<a href="${SITE}/membership/#join" style="display:inline-block;margin-top:8px;background:${T.navy};color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">${MEMBER_CTA} &rarr;</a></div>`)
     : "";
   const renderedCards = GC.sortCards(games.map(g =>
@@ -186,7 +214,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
   const bottomCta = memberLine
     ? (hasSample
         ? tbl(`<tr><td align="center" style="padding:12px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b> &middot; ` : ""}<a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`)
-        : tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`))
+        : tbl(`<tr><td style="padding:14px 16px;font-family:${SANS};font-size:14px;line-height:1.5;color:${T.text}">${winLine ? `<b>${winLine}</b><br>` : ""}${esc(memberTodayLine(games, picks, meta, date))}<br><a href="${SITE}/membership/#join" style="color:${T.navy};font-weight:800;text-decoration:none">${MEMBER_CTA} &rarr;</a> &nbsp;&middot;&nbsp; <a href="${SITE}/membership/#samples" style="color:${T.dim};font-weight:700;text-decoration:underline">Sample brief</a></td></tr>`, `background:${T.heroBg};border:1px solid ${T.border};border-radius:14px;margin:0 0 16px`))
     : "";
   const body = [
     E.header("NBA"),
@@ -204,7 +232,7 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     renderedCards,
     bottomCta,
     E.footer({
-      links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/tools/player-props/`, "Free player props"], [`${SITE}/nba/results/`, "Graded record"]],
+      links: [[`${SITE}/nba/scoreboard/`, "Live scores"], [`${SITE}/nba/double-doubles/`, "Double-Doubles"], [`${SITE}/nba/tools/player-props/`, "Free player props"], [`${SITE}/nba/results/`, "Graded record"]],
       note: "Projections stay free. Every number freezes before tip and stays on the public record."
     })
   ].join("\n");
@@ -226,8 +254,8 @@ function build(doc, { why, record, memberLine = false, winLine = "", memberMeta 
     "",
     ...games.map(g => { const L = g.leo;
       return `${tip(g.tip_utc)}  ${g.away} at ${g.home}  ${PKS.pickText(g) && PKS.pickText(g).ok ? PKS.pickText(g).badge.toUpperCase() : "Projection"}\n  Leo win chance: ${g.away} ${Math.round(L.p_away * 100)}%, ${g.home} ${Math.round(L.p_home * 100)}%\n  ${pageUrl(g, date)}\n`; }),
-    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks, meta), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Sample brief: ${SITE}/membership/#samples`] : []),
-    "", `Live scores: ${SITE}/nba/scoreboard/`, `Free player props: ${SITE}/nba/tools/player-props/`, `Graded record: ${SITE}/nba/results/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
+    ...(memberLine ? ["", ...(winLine ? [winLine] : []), memberTodayLine(games, picks, meta, date), `${MEMBER_CTA}: ${SITE}/membership/#join`, `Sample brief: ${SITE}/membership/#samples`] : []),
+    "", `Live scores: ${SITE}/nba/scoreboard/`, `Double-Doubles: ${SITE}/nba/double-doubles/`, `Free player props: ${SITE}/nba/tools/player-props/`, `Graded record: ${SITE}/nba/results/`, "Analysis only, not betting advice. 21+. 1-800-MY-RESET.",
     ...((process.env.EMAIL_POSTAL_ADDRESS || "").trim() ? [(process.env.EMAIL_POSTAL_ADDRESS || "").trim()] : []), 'Reply "unsubscribe" to stop these.'].join("\n").replace(/&mdash;/g, "-").replace(/&rsquo;/g, "'");
   return { subject, html, text, leans: leanList };
 }
