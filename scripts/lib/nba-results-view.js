@@ -93,24 +93,24 @@ function make(nick) {
     if (!E) return "";
     const early = E.n < 50 ? E.n + " of 50 graded" : E.n + " graded";
     const inner = !E.n
-      ? '<p class="small dim" style="margin:0">No graded calls yet. First ensemble reads grade the morning after they go out.</p>'
-      : '<p class="small dim" style="margin:0 0 10px">Simple average of Leo (single), Elo, and Efficiency models using the exact same injury report and tip lock. Tracked separately from Leo Picks.</p>' +
+      ? '<p class="small dim" style="margin:0">No graded calls yet. First combined-model reads grade the morning after they go out.</p>'
+      : '<p class="small dim" style="margin:0 0 10px">Average of Leo and two supporting models using the exact same pre-tip injury report. Tracked separately from Leo Picks.</p>' +
         '<div class="kpi-grid">' +
-          kpiCard("Ensemble Winners", E.right + " of " + E.n, '<span class="kpi-unit flat">' + Math.round((E.right / E.n) * 100) + '%</span>', "Leo (single) " + E.single_right + " of " + E.n + " &middot; " + early, "accent") +
-          kpiCard("Ensemble Picks", E.picks.n ? rec(E.picks) : "0-0", '<span class="kpi-unit ' + uCls(E.picks.units || 0) + '">' + u(E.picks.units || 0) + '</span>', "Same rule as Leo Picks", "") +
-          kpiCard("Average Margin Miss", E.miss != null ? E.miss + " pts" : "n/a", "", "Leo (single) <b>" + (E.single_miss != null ? E.single_miss + " pts" : "n/a") + "</b>", "") +
+          kpiCard("Combined Model Winners", E.right + " of " + E.n, '<span class="kpi-unit flat">' + Math.round((E.right / E.n) * 100) + '%</span>', "Leo primary " + E.single_right + " of " + E.n + " &middot; " + early, "accent") +
+          kpiCard("Combined Model Picks", E.picks.n ? rec(E.picks) : "0-0", '<span class="kpi-unit ' + uCls(E.picks.units || 0) + '">' + u(E.picks.units || 0) + '</span>', "Same rule as Leo Picks", "") +
+          kpiCard("Average Margin Miss", E.miss != null ? E.miss + " pts" : "n/a", "", "Leo primary <b>" + (E.single_miss != null ? E.single_miss + " pts" : "n/a") + "</b>", "") +
         '</div>' +
         '<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Method (' + E.n + ' games)</th><th class="n">Straight-Up</th><th class="n">Avg Margin Miss</th><th class="n">Brier</th></tr></thead><tbody>' +
           [
-            ["Leo (single)", E.single_right, E.single_miss, E.single_brier],
-            ["Elo model", E.elo_right, E.elo_miss, E.elo_brier],
+            ["Leo (primary)", E.single_right, E.single_miss, E.single_brier],
+            ["Power-rating model", E.elo_right, E.elo_miss, E.elo_brier],
             ["Efficiency model", E.eff_right, E.eff_miss, E.eff_brier],
-            ["Ensemble (average of all 3)", E.right, E.miss, E.brier]
+            ["Combined model (average of all 3)", E.right, E.miss, E.brier]
           ].filter(r => r[1] != null).map(([nm, w, ms, br]) =>
             '<tr><td><b>' + nm + '</b></td><td class="n">' + w + '-' + (E.n - w) + ' (' + Math.round(w / E.n * 100) + '%)</td><td class="n">' + (ms != null ? ms.toFixed(2) + ' pts' : 'n/a') + '</td><td class="n">' + (br != null ? br.toFixed(4) : 'n/a') + '</td></tr>'
           ).join("") +
         '</tbody></table></div>';
-    return '<details class="an-drawer" id="ensemble"><summary>Ensemble Model Comparison (Leo + Elo + Efficiency)</summary><div class="an-drawer-body">' + inner + '</div></details>';
+    return '<details class="an-drawer" id="ensemble"><summary>Model Comparison (Leo + Supporting Models)</summary><div class="an-drawer-body">' + inner + '</div></details>';
   }
 
   function learningDrawer(doc) {
@@ -190,7 +190,7 @@ function make(nick) {
     const sepStrip = propCard ? '<section class="sep-strip" aria-label="Player leans record">' + propCard + '</section>' : "";
 
     const ruleStrip = (team || date) ? "" :
-      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick is locked before tip and graded at 1 unit at the posted price, wins and losses. Leo stopped publishing player leans after December 25, 2026; they are now tested in private and are not part of this record.</div>';
+      '<div class="rule-strip"><b>How the record works:</b> every Leo Pick is frozen before tip and graded at 1 unit at the posted price, wins and losses. Leo stopped publishing player leans after December 25, 2026; they are now tested in private and are not part of this record.</div>';
 
     const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel ? " selected" : "") + ">" + t + "</option>";
     const filterBar = '<section class="res-bar" aria-label="Filter graded NBA games">' +

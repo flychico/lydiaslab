@@ -34,6 +34,30 @@ function readGame(sportDir, g) {
 const longDay = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function shell({ sport, url, title, description, h1, intro, body, links }) {
+  const shareDir = path.join(ROOT, "img", "share");
+  const spLow = sport.toLowerCase();
+  let ogImg = `${ORIGIN}/img/leo-card.png`;
+  try {
+    const shareFiles = fs.readdirSync(shareDir)
+      .filter(f => f.startsWith(`${spLow}-`) && /\.(png|jpg)$/.test(f))
+      .sort()
+      .reverse();
+    if (shareFiles.length) ogImg = `${ORIGIN}/img/share/${shareFiles[0]}`;
+  } catch (_) {}
+  const signupSport = spLow === "nfl" ? "nfl" : "nba";
+  const signupBox = `
+  <section class="arch-signup" id="free-card" aria-label="Get the free daily card">
+    <div class="arch-signup-copy">
+      <div class="arch-signup-k">Free ${esc(sport)} card</div>
+      <h2>Get Leo&rsquo;s pre-game ${esc(sport)} card by email</h2>
+      <p>Win chances, spreads, injury reads, and player projections sent before kickoff. Free, no credit card, unsubscribe anytime.</p>
+    </div>
+    <form class="signup-form" data-signup-list="free-preview" data-signup-sport="${signupSport}" data-slot="${signupSport}_games_archive">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+      <button type="submit" class="btn">Get the free card</button>
+      <p class="signup-msg" aria-live="polite"></p>
+    </form>
+  </section>`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -55,7 +79,7 @@ function shell({ sport, url, title, description, h1, intro, body, links }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${url}">
-<meta property="og:image" content="${ORIGIN}/img/leo-card.png">
+<meta property="og:image" content="${ogImg}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/css/style.css">
 <style>
@@ -65,6 +89,14 @@ main { padding: 20px 16px; max-width: 900px; margin: 0 auto; }
 .arch-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .arch-list a { display: block; padding: 9px 12px; border: 1px solid var(--border, #e5ded3); border-radius: 10px; text-decoration: none; }
 .arch-hubs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.arch-signup { margin: 20px 0 6px; padding: 18px 20px; border-radius: 14px; background: #1A2535; color: #FAF7F2; border-top: 3px solid #C9A84C; }
+.arch-signup-k { font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #E2C572; margin-bottom: 4px; }
+.arch-signup h2 { margin: 0 0 6px; font-size: 1.15rem; color: #FFFFFF; }
+.arch-signup p { margin: 0 0 12px; font-size: .9rem; color: #CBD5E1; line-height: 1.45; }
+.arch-signup form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.arch-signup input[type="email"] { flex: 1 1 220px; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid #334155; background: #FFFFFF; color: #1A2535; font-size: .95rem; }
+.arch-signup button.btn { min-height: 44px; padding: 10px 16px; border-radius: 10px; background: #C9A84C; color: #131D2B; font-weight: 800; border: 0; cursor: pointer; }
+.arch-signup .signup-msg { width: 100%; margin: 4px 0 0; font-size: .85rem; color: #E2C572; }
 </style>
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "CollectionPage", name: h1, url: ORIGIN + url, description,
@@ -80,9 +112,10 @@ main { padding: 20px 16px; max-width: 900px; margin: 0 auto; }
   <h1>${esc(h1)}</h1>
   <p class="lead">${intro}</p>
   <div class="arch-hubs">${links.map(([h, t]) => `<a class="btn secondary" href="${h}">${esc(t)}</a>`).join("")}</div>
+  ${signupBox}
 ${body}
 </main>
-<footer id="footer"></footer><script src="/js/app.js"></script>
+<footer id="footer"></footer><script src="/js/app.js"></script><script src="/js/signup.js"></script>
 <script>renderNav(location.pathname); renderFooter();</script>
 </body>
 </html>

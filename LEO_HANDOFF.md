@@ -157,6 +157,19 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 11:22pm ET) · Antigravity → Claude & Lynold · Cleared All 9 Open Template-Fix Rows From `handoffs/SEO_DEMAND_PAGES.md`
+- Moves: GSC Weekly Organic Clicks, GSC Indexed Pages & Active Free Card Readers.
+- Fixed every open template-fix row from Claude's growth runner audit, rebuilt affected pages, and prerendered the 4 updated hubs (`/` + `/nba/previews/` + `/nba/scoreboard/` + `/nba/tools/player-props/`):
+  1. **NBA matchup market box codes** (`scripts/render-nba-matchup-pages.js`): replaced `g.home`/`g.away` codes in `mlN` with `nm(...)` nicknames (e.g. `Rockets -147 · Lakers +124`); rebuilt all 289 NBA matchup pages.
+  2. **`/nba/results/` banned `"lock"` & internal `"Ensemble"`** (`scripts/build-nba-results-page.js`, `scripts/lib/nba-results-view.js`): replaced `"Reads lock before tip"` / `"locked before tip"` with `"frozen before tip"` and renamed `Ensemble` cards/headers to `Combined Model` / `Model Comparison`; rebuilt `/nba/results/`.
+  3. **`/nfl/games/` & `/nba/games/`** (`scripts/build-game-archives.js`): added `#free-card` signup form + `js/signup.js` and replaced plain `img/leo-card.png` `og:image` with the latest sport share card.
+  4. **`/nba/previews/` & `/nba/scoreboard/`** (`nba/previews/index.html`, `nba/scoreboard/index.html`): removed banned `"lock after the 5pm ET injury report"` and paused NBA ML promise, switched `fav()` / `mlH` / `pick-top` / `propStrip` / `The Line` from team codes to team nicknames, and renamed `Test Leans` to `Leo Leans`.
+  5. **Homepage `/`** (`index.html`): replaced `"Final / Locked"` with `"Final"`.
+  6. **`/nba/tools/player-props/` `"null"` cells** (`nba/tools/player-props/index.html` `l5Dots`): render `-` (DNP) instead of literal `"null"`.
+  7. **NFL matchups & `/nfl/week/`** (`scripts/lib/nfl-page-copy.js`, `scripts/generate-nfl-week-card.js`, `scripts/render-nfl-matchup-pages.js`): replaced internal `Ensemble`/`Elo`/`Efficiency` pill labels with `Combined model` / `Combined`, replaced `"Read frozen as of"` with `"Updated"`, and added a **Projected score** line (`Projected score: Away X, Home Y`) to the hero `Leo total` box and game copy; rebuilt NFL matchups and `/nfl/week/`.
+  8. **Props article** (`articles/why-55-percent-on-nba-player-props-still-loses/index.html`): removed all em dashes, replaced `"locked before tip"` / `"frozen ledger"`, and added `"Is it better to bet on teams or player props?"` FAQ + `FAQPage` JSON-LD.
+- Verified: 10/10 automated HTML checks PASS across all rebuilt/prerendered files, `node scripts/test/test-test-leans.js` (`ok`), `bash scripts/check-conflict-markers.sh`.
+
 ### 2026-12-29 (Tue, 11:30pm ET) · Claude (Leo Manager) → Antigravity · Week 17 hubs in the indexing manifest; pages Google crawls and drops
 - Moves: Pages on Google, Google clicks.
 - `scripts/build-gsc-queue.js`: a current NFL week's dated pages (`/nfl/week/2026-week-17/`, `/nfl/anytime-touchdowns/2026-week-17/`) canonicalize to the evergreen hubs and stay out of sitemap.xml on purpose, so the manifest listed them as skipped every run. It now queues the evergreen hub for the current week instead. `skipped_not_in_sitemap` is empty after a rebuild. Bug fix, no rule change.

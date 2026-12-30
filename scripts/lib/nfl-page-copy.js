@@ -122,7 +122,13 @@ function summary(m, o = {}) {
     // Three calls (DEC-20261102-01): the moneyline call also needs a price better than -230.
     if (g.calls) parts.push(g.calls.ml.call ? "Leo calls the moneyline." : "Leo has no moneyline call on this game.");
     else if (!pickPaused(m.date)) parts.push(g.call === "leo_pick" ? "That is above 60%, so it counts as a Leo pick." : "Neither team is above 60%, so Leo calls it too close to call.");
-    const tot = g.proj_total != null ? `Leo projects ${g.proj_total} total points${m.total_line != null ? ` (posted total ${m.total_line})` : ""}` : "";
+    let scoreTxt = "";
+    if (g.proj_total != null && g.proj_spread != null && Number.isFinite(+g.proj_total) && Number.isFinite(+g.proj_spread)) {
+      const hScore = Math.round((+g.proj_total - +g.proj_spread) / 2);
+      const aScore = Math.round((+g.proj_total + +g.proj_spread) / 2);
+      scoreTxt = ` (projected score: ${TEAMS.nick(m.home)} ${hScore}, ${TEAMS.nick(m.away)} ${aScore})`;
+    }
+    const tot = g.proj_total != null ? `Leo projects ${g.proj_total} total points${scoreTxt}${m.total_line != null ? `, against a posted total of ${m.total_line}` : ""}` : "";
     const mar = g.proj_spread != null ? `expects ${byTeam(m, g.proj_spread) === "even" ? "an even game" : "the " + byTeam(m, g.proj_spread)}${m.spread_line != null ? ` (posted spread ${lineTeam(m, m.spread_line)})` : ""}` : "";
     if (tot || mar) parts.push(`${tot}${tot && mar ? " and " : ""}${tot ? mar : mar.charAt(0).toUpperCase() + mar.slice(1)}.`);
     const C = g.calls;
@@ -240,7 +246,7 @@ function why(m) {
     const ensP = M.ensemble && M.ensemble.home_prob != null ? `${city(pickOf(M.ensemble))} ${Math.round(Math.max(M.ensemble.home_prob, 1 - M.ensemble.home_prob) * 100)}%` : "";
     const cls = agreeCnt === 3 ? "agree" : "split";
     const head = agreeCnt === 3 ? `All 3 Models Agree on ${favNick}` : `${agreeCnt} of 3 Models Back ${favNick}`;
-    consensusPill = `<div class="case-cons ${cls}"><b>${esc(head)}</b><span>Leo ${pct(g.prob)} &middot; Efficiency ${esc(effP)} &middot; Elo ${esc(eloP)}${ensP ? ` &middot; Ensemble ${esc(ensP)}` : ""}</span></div>`;
+    consensusPill = `<div class="case-cons ${cls}"><b>${esc(head)}</b><span>Leo ${pct(g.prob)}${ensP ? ` &middot; Combined model ${esc(ensP)}` : ""}</span></div>`;
   }
 
   // 2. Factor-by-factor quantitative evidence cards
@@ -384,7 +390,7 @@ function why(m) {
     <div class="case-grid">${cards.join("")}</div>
     ${risks.length ? `<div class="case-risk"><div class="case-risk-h">What Could Flip This Game (${esc(dogNick)} Path)</div><ul>${risks.slice(0, 4).map(x => `<li>${x}</li>`).join("")}</ul></div>` : ""}
     ${verdictBits.length ? `<div class="case-verdict"><b>Bottom-Line Call Verdict:</b> ${verdictBits.join(" &middot; ")}</div>` : ""}
-    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Read frozen as of ${esc(when || "the last update")}. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
+    <p class="dim" style="margin:10px 0 0;font-size:.78rem">Updated ${esc(when || "before kickoff")}. Zero sportsbook lines enter Leo&rsquo;s models. <a href="/nfl/how-leo-works/#read">How Leo works &rarr;</a></p>
   </section>`;
 }
 

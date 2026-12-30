@@ -475,7 +475,7 @@ function analysis(g, res) {
     let mlN = "";
     if (aMl != null && hMl != null) {
       const hf = hMl < aMl;
-      mlN = `${hf ? g.home : g.away} ${PKS.fmtPrice(hf ? hMl : aMl)} · ${hf ? g.away : g.home} ${PKS.fmtPrice(hf ? aMl : hMl)}`;
+      mlN = `${hf ? nm(g.home) : nm(g.away)} ${PKS.fmtPrice(hf ? hMl : aMl)} · ${hf ? nm(g.away) : nm(g.home)} ${PKS.fmtPrice(hf ? aMl : hMl)}`;
     }
     return { label: "The Line", value: spT, note: mlN, on: false };
   })();

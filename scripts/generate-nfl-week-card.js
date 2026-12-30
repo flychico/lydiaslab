@@ -129,7 +129,7 @@ function ensLine(m) {
   if (!E || E.home_prob == null || E.margin == null) return "";
   const side = E.home_prob >= 0.5 ? m.home : m.away, mg = E.margin;
   const margin = mg === 0 ? "level" : `${TEAMS.nick(mg > 0 ? m.home : m.away)} by ${Math.abs(mg)}`;
-  return `<p class="wc-ens"><span class="wc-k">Ensemble</span> <b>${esc(TEAMS.nick(side))} ${pct(Math.max(E.home_prob, 1 - E.home_prob))}</b> &middot; ${esc(margin)}</p>`;
+  return `<p class="wc-ens"><span class="wc-k">Combined</span> <b>${esc(TEAMS.nick(side))} ${pct(Math.max(E.home_prob, 1 - E.home_prob))}</b> &middot; ${esc(margin)}</p>`;
 }
 function gameCard(m) {
   const g = m.leo && m.leo.game, F = m.final_report;

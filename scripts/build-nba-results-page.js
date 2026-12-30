@@ -217,7 +217,7 @@ ${navM ? navM[0] : '<nav id="nav"></nav>'}
   <header class="res-hero">
     <p class="eyebrow">Public Track Record &middot; Frozen Before Tip</p>
     <h1>Leo&rsquo;s NBA Results</h1>
-    <p class="subtitle">Every moneyline Leo Pick graded night by night. Reads lock before tip, and misses stay on the record.</p>
+    <p class="subtitle">Every moneyline Leo Pick graded night by night. Reads are frozen before tip, and misses stay on the record.</p>
     <div class="res-meta-row">
       <span class="res-updated" id="updated">${upd}</span>
       <a class="res-cta-link" href="/nba/previews/">Tonight&rsquo;s picks</a>
