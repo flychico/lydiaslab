@@ -1,31 +1,31 @@
 {
- "updated_at": "2026-12-29T20:15:55.357Z",
+ "updated_at": "2026-12-30T02:31:26.472Z",
  "model_version": "leo-nba-v3",
  "ensemble": {
-  "n": 196,
+  "n": 197,
   "early": false,
-  "label": "196 graded",
+  "label": "197 graded",
   "from": "2026-11-29",
   "note": "Ensemble = simple average of Leo (single), the Elo model and the Efficiency model. Graded on the same games and reads as Leo (single). Leo (single) is the primary number.",
   "ensemble": {
-   "winner": 0.648,
-   "brier": 0.2297,
-   "miss": 11.09
+   "winner": 0.65,
+   "brier": 0.2295,
+   "miss": 11.14
   },
   "single": {
-   "winner": 0.638,
+   "winner": 0.64,
    "brier": 0.2294,
-   "miss": 11.17
+   "miss": 11.23
   },
   "elo": {
-   "winner": 0.658,
-   "brier": 0.2322,
-   "miss": 11.19
+   "winner": 0.66,
+   "brier": 0.2318,
+   "miss": 11.23
   },
   "eff": {
-   "winner": 0.617,
-   "brier": 0.2305,
-   "miss": 11.07
+   "winner": 0.619,
+   "brier": 0.2301,
+   "miss": 11.12
   },
   "picks": {
    "n": 17,
@@ -37,13 +37,13 @@
  },
  "note": "Leo Picks (60%+ and priced better than -230) are a tracked test, not bets. Leans (4+ pts off the spread) ended after 2026-11-10 and stay on the record. Units: 1 unit each at the DraftKings price stored before tip (leans at -110 where no spread price was stored). Picks are counted from 2026-11-02; earlier games are shown as a replay.",
  "season": {
-  "games": 401,
-  "winner_leo": 0.658,
+  "games": 402,
+  "winner_leo": 0.659,
   "winner_market": 0.667,
   "brier_leo": 0.2206,
   "brier_market": 0.2132,
-  "miss_leo": 11.02,
-  "miss_line": 10.76,
+  "miss_leo": 11.05,
+  "miss_line": 10.78,
   "leans": {
    "won": 5,
    "lost": 7,
@@ -98,13 +98,13 @@
   ]
  },
  "last_7_days": {
-  "games": 57,
-  "winner_leo": 0.667,
-  "winner_market": 0.684,
-  "brier_leo": 0.2218,
-  "brier_market": 0.2164,
-  "miss_leo": 13.01,
-  "miss_line": 12.78,
+  "games": 48,
+  "winner_leo": 0.646,
+  "winner_market": 0.688,
+  "brier_leo": 0.226,
+  "brier_market": 0.22,
+  "miss_leo": 13.09,
+  "miss_line": 12.96,
   "leans": {
    "won": 0,
    "lost": 0,
@@ -159,6 +159,68 @@
   ]
  },
  "by_date": [
+  {
+   "date": "2026-12-29",
+   "games": 1,
+   "winner_leo": 1,
+   "winner_market": 1,
+   "brier_leo": 0.2338,
+   "brier_market": 0.2327,
+   "miss_leo": 22.43,
+   "miss_line": 21.5,
+   "leans": {
+    "won": 0,
+    "lost": 0,
+    "push": 0,
+    "pct": null,
+    "units_at_110": 0,
+    "units": 0,
+    "priced": 0
+   },
+   "picks": {
+    "from": "2026-11-02",
+    "n": 0,
+    "won": 0,
+    "lost": 0,
+    "pct": null,
+    "units": 0,
+    "roi": null,
+    "avg_price": null,
+    "stated": null,
+    "price_moves": {
+     "n": 0,
+     "toward_leo": 0,
+     "against": 0
+    }
+   },
+   "lean_line_moves": {
+    "n": 0,
+    "toward_leo": 0,
+    "against": 0,
+    "unchanged": 0,
+    "avg_pts": null
+   },
+   "leans_by_edge": [
+    {
+     "edge": "4-6",
+     "won": 0,
+     "lost": 0,
+     "push": 0
+    },
+    {
+     "edge": "6-8",
+     "won": 0,
+     "lost": 0,
+     "push": 0
+    },
+    {
+     "edge": "8+",
+     "won": 0,
+     "lost": 0,
+     "push": 0
+    }
+   ]
+  },
   {
    "date": "2026-12-28",
    "games": 4,
@@ -3571,6 +3633,41 @@
   }
  ],
  "games": [
+  {
+   "date": "2026-12-29",
+   "game_id": "401910212",
+   "away": "ORL",
+   "home": "CHA",
+   "away_score": 79,
+   "home_score": 102,
+   "leo_home_margin": 0.57,
+   "leo_p_home": 0.5165,
+   "mkt_home_spread": -1.5,
+   "mkt_p_home": 0.5176,
+   "leo_winner_correct": 1,
+   "lean_side": "",
+   "lean_line": null,
+   "lean_result": "",
+   "edge_pts": -0.93,
+   "pick_team": "",
+   "pick_p": null,
+   "pick_price": null,
+   "pick_result": "",
+   "pick_units": null,
+   "pick_replay": false,
+   "pick_close_price": null,
+   "lean_price": null,
+   "lean_units": null,
+   "price_source": "",
+   "ensemble": {
+    "p_home": 0.571,
+    "home_margin": 2.5,
+    "correct": 1,
+    "pick_team": "",
+    "pick_result": "",
+    "pick_units": null
+   }
+  },
   {
    "date": "2026-12-28",
    "game_id": "401910210",
