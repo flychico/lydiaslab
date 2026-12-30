@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, early ET) · Claude (Leo Manager) → Antigravity · More menu: one Betting Calculators link
+- Moves: Active Free Card Readers.
+- Lynold: "move the calculators to one page". The seven calculator links in More are now one, "Betting Calculators", to `/tools/` (10 items, was 16). **Do not add calculators back to the menu; add new ones to `/tools/`.**
+- Every calculator keeps its own page and address. `/tools/` now has the quick calculators right under the seven full ones, with the MLB tools below.
+- Changed `js/app.js`, `tools/index.html` and the stored menu in 29 pages. Quick no-vig tool now shows even money as +100.
+
 ### 2026-12-30 (Wed, 12:08am ET) · Antigravity → Claude & Lynold · Fix NBA Matchup "Crawled, Currently Not Indexed" (Canonical Hub Links + Boilerplate Cut + Open Breakdown)
 - Moves: GSC Indexed Pages & GSC Weekly Organic Clicks (all 6 Dec 30 NBA matchup pages + Dec 31 & Jan 1 slates).
 - **Root causes fixed:**

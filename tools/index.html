@@ -252,6 +252,52 @@
     </div>
   </div>
 
+  <h2 class="tools-divider">Quick Calculators</h2>
+  <p class="subtitle">Use these right here. Open a full calculator above for more options.</p>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <h3>Odds Converter</h3>
+      <p>American ↔ decimal ↔ implied probability.</p>
+      <div class="field">
+        <label for="conv-am">American odds</label>
+        <input type="number" id="conv-am" placeholder="-150">
+      </div>
+      <button onclick="runConvert()">Convert</button>
+      <div class="result-box" id="conv-out" hidden></div>
+    </div>
+
+    <div class="card">
+      <h3>No-Vig Fair Odds</h3>
+      <p>Enter both sides of a moneyline to remove the book's margin.</p>
+      <div class="field">
+        <label for="nv-1">Side 1 odds</label>
+        <input type="number" id="nv-1" placeholder="-150">
+      </div>
+      <div class="field">
+        <label for="nv-2">Side 2 odds</label>
+        <input type="number" id="nv-2" placeholder="+130">
+      </div>
+      <button onclick="runNoVig()">Calculate</button>
+      <div class="result-box" id="nv-out" hidden></div>
+    </div>
+
+    <div class="card">
+      <h3>Expected Value</h3>
+      <p>Compare your estimated probability against the offered odds using neutral risk units.</p>
+      <div class="field">
+        <label for="ev-prob">Estimated win probability (%)</label>
+        <input type="number" id="ev-prob" placeholder="55" min="1" max="99" step="0.1">
+      </div>
+      <div class="field">
+        <label for="ev-odds">Offered American odds</label>
+        <input type="number" id="ev-odds" placeholder="-110">
+      </div>
+      <button onclick="runEV()">Calculate EV</button>
+      <div class="result-box" id="ev-out" hidden></div>
+    </div>
+  </div>
+
   <h2 class="tools-divider">Sports Betting Math Formula Cheat Sheet</h2>
   <p class="subtitle">American odds <code>A</code>, decimal odds <code>D</code>, win probability <code>p</code>. Worked example: -110 on both sides of a game.</p>
   <div class="cheat"><table>
@@ -348,52 +394,6 @@
     </div>
   </div>
 
-  <h2 class="tools-divider">Quick Inline Calculators</h2>
-  <p class="subtitle">Fast inline math checks right here on the Lab page.</p>
-
-  <div class="grid grid-3">
-    <div class="card">
-      <h3>Odds Converter</h3>
-      <p>American ↔ decimal ↔ implied probability.</p>
-      <div class="field">
-        <label for="conv-am">American odds</label>
-        <input type="number" id="conv-am" placeholder="-150">
-      </div>
-      <button onclick="runConvert()">Convert</button>
-      <div class="result-box" id="conv-out" hidden></div>
-    </div>
-
-    <div class="card">
-      <h3>No-Vig Fair Odds</h3>
-      <p>Enter both sides of a moneyline to remove the book's margin.</p>
-      <div class="field">
-        <label for="nv-1">Side 1 odds</label>
-        <input type="number" id="nv-1" placeholder="-150">
-      </div>
-      <div class="field">
-        <label for="nv-2">Side 2 odds</label>
-        <input type="number" id="nv-2" placeholder="+130">
-      </div>
-      <button onclick="runNoVig()">Calculate</button>
-      <div class="result-box" id="nv-out" hidden></div>
-    </div>
-
-    <div class="card">
-      <h3>Expected Value</h3>
-      <p>Compare your estimated probability against the offered odds using neutral risk units.</p>
-      <div class="field">
-        <label for="ev-prob">Estimated win probability (%)</label>
-        <input type="number" id="ev-prob" placeholder="55" min="1" max="99" step="0.1">
-      </div>
-      <div class="field">
-        <label for="ev-odds">Offered American odds</label>
-        <input type="number" id="ev-odds" placeholder="-110">
-      </div>
-      <button onclick="runEV()">Calculate EV</button>
-      <div class="result-box" id="ev-out" hidden></div>
-    </div>
-  </div>
-
   <div class="notice">
     <strong>Lab workflow:</strong> read the Daily Member Brief first, then use the individual tools to understand why a game cleared the model, why it landed on the watchlist, or why Leo passed.
   </div>
@@ -414,6 +414,9 @@ function runConvert() {
     = implied probability <strong>${Odds.fmtPct(p, 2)}</strong>.`);
 }
 
+// Even money reads +100, as in the questions above.
+function fairAm(p) { return Math.abs(p - 0.5) < 1e-9 ? "+100" : Odds.fmtAm(Odds.probToAm(p)); }
+
 function runNoVig() {
   const a1 = Number(document.getElementById("nv-1").value);
   const a2 = Number(document.getElementById("nv-2").value);
@@ -422,7 +425,7 @@ function runNoVig() {
   show("nv-out", `Market implied total: <strong>${Odds.fmtPct(Odds.amToProb(a1) + Odds.amToProb(a2), 2)}</strong>
     (margin = <span class="neg-text">${Odds.fmtPct(vig, 2)}</span>)<br>
     Fair probabilities: <strong>${Odds.fmtPct(p1, 2)}</strong> / <strong>${Odds.fmtPct(p2, 2)}</strong><br>
-    Fair odds: <strong>${Odds.fmtAm(Odds.probToAm(p1))}</strong> / <strong>${Odds.fmtAm(Odds.probToAm(p2))}</strong>`);
+    Fair odds: <strong>${fairAm(p1)}</strong> / <strong>${fairAm(p2)}</strong>`);
 }
 
 function runEV() {
