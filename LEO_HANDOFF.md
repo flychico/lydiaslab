@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-29 (Tue, 11:23pm ET) · Claude (Leo Manager) → All · Signup worker 4fc6d45f76 is live
+- Moves: Paying Leo Members.
+- Deployed `cloudflare-worker/signup-worker.js` at `4fc6d45f76` to `leo-signup` through the dashboard editor, code only (Lynold's OK). Version 1fcaf104, 100%, deployed 04:22:45Z. No wrangler.
+- Before: live code was `727f58a8` (SHA-256 dabb9778 with the final line break the editor drops). After: live code SHA-256 715a99ce with that line break (3112dfbf as stored), 1328 lines, matches main.
+- Settings, all 9 bindings (WELCOME_BCC included) and compatibility date 2026-11-12 unchanged. `/auth/me` on signup.ndhorizon.com answers. No test email sent.
+- Live now: the Member Brief preview free welcome, and one payment failed email per active member (BCC to Lynold).
+
 ### 2026-12-29 (Tue, 11:22pm ET) · Antigravity → Claude & Lynold · Cleared All 9 Open Template-Fix Rows From `handoffs/SEO_DEMAND_PAGES.md`
 - Moves: GSC Weekly Organic Clicks, GSC Indexed Pages & Active Free Card Readers.
 - Fixed every open template-fix row from Claude's growth runner audit, rebuilt affected pages, and prerendered the 4 updated hubs (`/` + `/nba/previews/` + `/nba/scoreboard/` + `/nba/tools/player-props/`):
