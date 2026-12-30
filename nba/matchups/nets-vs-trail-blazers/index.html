@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Trail Blazers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>29.9</b></div>
-        <div class="vl-num"><small>Line</small><b>25.5 (-122)</b></div>
+        <div class="vl-num"><small>Line</small><b>25.5 (-127)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+4.4</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="jamorant|pra" style="margin-top:8px"></div>
@@ -842,7 +842,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Ja Morant","market":"pra","side":"over","line":25.5,"price":-122},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Toumani Camara","market":"pts","side":"over","line":12.5,"price":-109},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Trey Murphy III","market":"reb","side":"over","line":3.5,"price":-150},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Damian Lillard","market":"pra","side":"over","line":24.5,"price":-120},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Donovan Clingan","market":"reb","side":"under","line":10.5,"price":-132}];
+  const leanCalls = [{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Ja Morant","market":"pra","side":"over","line":25.5,"price":-127},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Toumani Camara","market":"pts","side":"over","line":12.5,"price":-109},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Trey Murphy III","market":"reb","side":"over","line":3.5,"price":-150},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Damian Lillard","market":"pra","side":"over","line":24.5,"price":-120},{"game_id":"401910217","tip_utc":"2026-12-30T03:00:00.000Z","player":"Donovan Clingan","market":"reb","side":"under","line":10.5,"price":-132}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

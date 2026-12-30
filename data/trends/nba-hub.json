@@ -1,6 +1,6 @@
 {
  "sport": "nba",
- "updated_at": "2026-12-30T02:41:31.112Z",
+ "updated_at": "2026-12-30T02:52:20.813Z",
  "through": "2026-12-29",
  "games_in_data": 1486,
  "eye": "NBA · Tonight&rsquo;s games",
@@ -421,16 +421,34 @@
    "start": "2026-12-30T03:30:00.000Z",
    "away": "HOU",
    "home": "LAL",
-   "line": -1.5,
+   "line": 1.5,
    "leo": -0.3,
    "final": false,
    "playoff": false,
-   "trends": [],
+   "trends": [
+    {
+     "id": "nba-dog-after-win-10",
+     "title": "Underdogs after a 10+ point win",
+     "toHome": true,
+     "found_on": {
+      "w": 168,
+      "l": 133,
+      "p": 0
+     },
+     "since": {
+      "w": 5,
+      "l": 7,
+      "p": 0,
+      "units": -2.45
+     },
+     "hash": "#m=ats&role=dog&prevmin=10"
+    }
+   ],
    "status": {
-    "key": "none",
-    "text": "No trend fits this game",
-    "side": null,
-    "gap": 1.8
+    "key": "agree",
+    "text": "Leo and the trend both lean Lakers",
+    "side": "home",
+    "gap": 1.2
    },
    "teams": [
     {
@@ -439,6 +457,10 @@
       {
        "rec": "17-14",
        "label": "this season"
+      },
+      {
+       "rec": "7-6",
+       "label": "as a road favorite"
       }
      ]
     },
@@ -448,10 +470,6 @@
       {
        "rec": "20-12",
        "label": "this season"
-      },
-      {
-       "rec": "7-9",
-       "label": "as a home favorite"
       }
      ]
     }
