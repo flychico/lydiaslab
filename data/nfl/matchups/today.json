@@ -14,8 +14,8 @@
     "roof": "outdoors",
     "surface": "fieldturf",
     "div_game": true,
-    "away_moneyline": 435,
-    "home_moneyline": -582,
+    "away_moneyline": 439,
+    "home_moneyline": -588,
     "spread_line": 11.5,
     "total_line": 51.5,
     "away_qb_name": "Jacoby Brissett",
@@ -1136,11 +1136,76 @@
     },
     "pregame_through_week": 16,
     "leo": {
-      "early": false,
+      "early": true,
       "props_early": true,
-      "captured_at": null,
+      "captured_at": "2026-12-30T19:56:59.278Z",
       "minutes_before_kickoff": null,
-      "game": null,
+      "game": {
+        "pick": "CIN",
+        "prob": 0.691,
+        "market_prob": 0.809,
+        "price": -530,
+        "call": "leo_pick",
+        "calls": {
+          "ml": {
+            "call": null,
+            "team": "CIN",
+            "prob": 0.691,
+            "price": -530,
+            "ref_alignment": "neutral",
+            "pass": "CIN -530, below call bar",
+            "short": "below call bar"
+          },
+          "spread": {
+            "call": null,
+            "gap": -1.5,
+            "pass": "No Tuesday spread call",
+            "short": "no Tuesday call"
+          },
+          "total": {
+            "call": null,
+            "info": true,
+            "proj": 49.5,
+            "line": 51.5,
+            "gap": -2,
+            "pass": "Leo's total is shown for information, not called",
+            "short": "information only"
+          },
+          "count": 0
+        },
+        "proj_total": 49.5,
+        "total_line": 51.5,
+        "total_side": null,
+        "proj_spread": 7,
+        "spread_line": 10.5,
+        "spread_side": null,
+        "exp_margin": 7,
+        "models": {
+          "ens_model": "leo-nfl-ens-v1",
+          "single": {
+            "home_prob": 0.691,
+            "margin": 7
+          },
+          "elo": {
+            "home_prob": 0.754,
+            "margin": 8.5
+          },
+          "eff": {
+            "home_prob": 0.733,
+            "margin": 8.2
+          },
+          "ensemble": {
+            "home_prob": 0.726,
+            "margin": 7.9
+          }
+        },
+        "cover_prob": 0.607,
+        "cover_side": "away",
+        "spread_diff": 3.5,
+        "over_prob": 0.44,
+        "under_prob": 0.56,
+        "market_p_home": 0.8216
+      },
       "props": [
         {
           "player": "Jacoby Brissett",
@@ -1274,7 +1339,13 @@
           "adj": 1.0270000000000001,
           "games_played": 5
         }
-      ]
+      ],
+      "reliability": {
+        "level": "Medium",
+        "reason": "final injury report not out yet"
+      },
+      "model_at": "2026-12-30T19:56:59.278Z",
+      "lines_at": "2026-12-30T19:56:59.278Z"
     },
     "final_report": null,
     "td_props": {
@@ -1322,7 +1393,7 @@
     "td_props_early": true,
     "injuries": {
       "week": 17,
-      "captured_at": "2026-12-31T10:51:53.436Z",
+      "captured_at": "2026-12-31T12:48:30.365Z",
       "away": {
         "team": "BAL",
         "final": false,

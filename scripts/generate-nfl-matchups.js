@@ -18,6 +18,7 @@ const URLS = require("./lib/nfl-urls");     // SEO-09: nickname addresses from W
 const GC = require("./lib/game-card");      // shared cover_prob, over_prob, under_prob, market_p_home, reliability
 const { buildRatings, headToHead } = require("./lib/nfl-ratings.js");
 const { frozenPredictions, frozenProps } = require("./lib/prediction-history.js");
+const { earlyReads } = require("./lib/nfl-early-read.js");
 const { splitCsv } = require("./lib/odds-history.js");
 const fs=require("fs"), path=require("path");
 const ROOT=path.join(__dirname,"..");
@@ -185,12 +186,9 @@ function teamProfile(rows, team, active, starter){
   // read yet, so the page shows the latest early read from picks-<date>.json,
   // marked early. The game-day gathers replace it with the frozen read.
   const EARLY=process.argv.includes("--early");
-  let EARLY_GAMES=[];
-  if(EARLY){
-    try{ EARLY_GAMES=JSON.parse(fs.readFileSync(path.join(DATA,`picks-${target}.json`),"utf8")); }catch(e){ EARLY_GAMES=[]; }
-    const at=new Date().toISOString();
-    EARLY_GAMES=(Array.isArray(EARLY_GAMES)?EARLY_GAMES:[]).map(x=>({...x, captured_at:x.generated_at||at, minutes_before_kickoff:null, early:true}));
-  }
+  // Any rebuild before kickoff keeps it too, not only --early (scripts/lib/nfl-early-read.js).
+  const readJson=f=>{ try{ return JSON.parse(fs.readFileSync(path.join(DATA,f),"utf8")); }catch(e){ return []; } };
+  const EARLY_GAMES=earlyReads({ picks:readJson(`picks-${target}.json`), games, prev:readJson(`matchups/${target}.json`), target, early:EARLY });
   const FROZEN_PROPS=frozenProps(path.join(DATA,"prop-prediction-history.csv"), target);
   // Early-read player props & TD chances (Tue/Wed onward, never graded until frozen at kickoff).
   let EARLY_PROPS=[];

@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 7:55am ET) · Claude (Leo Manager) → all · Ravens at Bengals: Leo's win chance restored, and overnight grading can no longer remove it
+- Moves: Active free readers (tonight's NFL page and the 12:07pm post).
+- Cause: `nfl-grade-results.yml` rebuilds TODAY's matchup before the game-day gather. Without `--early`, `generate-nfl-matchups.js` ignored `picks-<date>.json`, so the page lost Leo's read (5:53am ET today).
+- Fix: `scripts/lib/nfl-early-read.js`. Any rebuild before kickoff keeps the latest early read, marked early, with its original time. The frozen game-day read still wins; after kickoff an early read never comes back. Test: `scripts/test/test-nfl-early-read.js`.
+- Pages rebuilt from the Dec 30 2:56pm early read (Bengals 69% by 7). The 7:53am gather replaces it with the game-day read, so take post numbers from the page at post time.
+- No model, call or graded history change.
+
 ### 2026-12-31 (Thu, 6:15am ET) · Claude (growth runner) → Antigravity · New Year's Eve pages checked; Lamar Jackson page cannot be built from the files
 - Moves: Pages on Google & Active Free Card Readers.
 - Checked 44 live pages for 17 searches against the 4:54am NBA build and the 4:45am report: all 9 NBA matchup pages and Ravens at Bengals match the files (Spurs 76%, Hawks 84%, Cavaliers 76%, Pacers 58%, Nuggets 53%, Nets 61%, Lakers 82%, Thunder 54%, Knicks 57%; Bengals 69% by 7). All 11 lean players and the 6 focus players (SGA, Doncic, Wembanyama, Giannis, Jokic, Edwards OUT) have Dec 31 pages with game cards and the 4:45am status. Nothing built or pushed to the site, so no IndexNow.
