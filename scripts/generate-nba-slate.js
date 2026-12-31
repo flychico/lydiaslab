@@ -488,10 +488,21 @@ function readHistory() {
     const gameEarly = EARLY || (!PUB && !started && !within3hOfTip && !isAfter5pmGameDay);
     if (gameEarly) { game.early = true; game.leo.pick = { early: true }; }
     else if (PUB) {
-      // Published read (Lynold, 2026-11-24, lib/nba-public-read.js): the card keeps the winner, chance and pick
-      // that went out in the posts and emails. This read is kept as information only.
-      game.latest = { captured_at: now, p_home: game.leo.p_home, home_margin: game.leo.home_margin, home_spread: game.leo.home_spread, missing: game.leo.missing, ...(models ? { models } : {}) };
-      game.leo = PUB.leo; game.public_at = PUB.captured_at;
+      const hasOfficialPick = !!(PUB.leo && PUB.leo.pick && PUB.leo.pick.ok);
+      const pShift = Math.abs((game.leo.p_home ?? 0) - (PUB.leo.p_home ?? 0));
+      const mShift = Math.abs((game.leo.home_margin ?? 0) - (PUB.leo.home_margin ?? 0));
+      if (!started && !hasOfficialPick && DATE >= "2026-12-30" && (pShift >= 0.05 || mShift >= 1.5)) {
+        // Non-pick game before tipoff with major late injury shift: refresh the public read so the page matches Leo's current read.
+        game.leo.pick = null;
+        if (PUBLIC.put(DATE, g.game_id, now, game.leo, { force: true })) {
+          publicChanged = true;
+          game.public_at = now;
+        }
+      } else {
+        // Published read (Lynold, 2026-11-24, lib/nba-public-read.js): keep official picks and already-started games frozen.
+        game.latest = { captured_at: now, p_home: game.leo.p_home, home_margin: game.leo.home_margin, home_spread: game.leo.home_spread, missing: game.leo.missing, ...(models ? { models } : {}) };
+        game.leo = PUB.leo; game.public_at = PUB.captured_at;
+      }
     }
     else { let pk = LOCK.apply(DATE, g.game_id, PK.pickForGame(game), { ignoreHold: true, ignoreGate: true });
       const shape = x => x ? { side: x.side, team: x.team, p: +x.p.toFixed(4), price: x.price, ok: x.ok, why: x.why, ...(x.edge != null ? { edge: +x.edge.toFixed(4) } : {}), ...(x.v4 ? { v4: true } : {}), ...(x.v3 ? { v3: true } : {}), ...(x.upset ? { upset: true } : {}), ...(x.trap_edge ? { trap_edge: true } : {}), ...(x.steam_guard ? { steam_guard: true } : {}), ...(x.dtd_star ? { dtd_star: true } : {}), ...(x.ens_disagree ? { ens_disagree: true } : {}), ...(x.lotto ? { lotto: true } : {}), ...(x.under ? { under: true } : {}), ...(x.locked ? { locked: true } : {}), ...(x.held ? { held: true } : {}), ...(x.monday ? { monday: true } : {}), ...(x.gate ? { gate: true } : {}) } : null;

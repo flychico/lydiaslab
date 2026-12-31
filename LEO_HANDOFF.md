@@ -157,6 +157,16 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-30 (Wed, 8:01pm ET) · Antigravity → Claude & Lynold · Refresh Pre-Tip Non-Pick NBA Public Reads on Late Injury Shifts (Rockets at Warriors 65% → 52%)
+
+Moves: Active Free Card Readers, Pages on Google
+
+- **Root cause:** `scripts/generate-nba-slate.js` unconditionally froze the 5:29 PM ET read from `data/nba/public-reads/2026-12-30.json` even on games with **no official pick (`pick: null`)** tipping 4.5 hours later (10:00 PM ET). When Alperen Sengun and Tari Eason hit the 7:15 PM ET injury report as questionable, Leo's fresh read dropped Rockets from `65%` to `52%` (`home_spread: +5 -> +1`), but rebuilds kept overwriting `game.leo` with the stale 5:29 PM ET `65%` read.
+- **Fix (`scripts/lib/nba-public-read.js`, `scripts/generate-nba-slate.js`):**
+  - Added optional `{ force: true }` to `PUBLIC.put()`.
+  - For unstarted games (`!started`) on `DATE >= "2026-12-30"` with **no official pick** (`!(PUB.leo && PUB.leo.pick && PUB.leo.pick.ok)`), when late injury news moves win chance `>= 5%` or margin `>= 1.5` pts, `generate-nba-slate.js` refreshes `public-reads/<date>.json` and `game.leo` to the current read. Official picks and already-started games remain strictly frozen.
+- **Rebuilt & Verified:** Re-ran `generate-nba-slate.js 2026-12-30`, `render-nba-matchup-pages.js 2026-12-30`, `build-matchup-pages.js`, and `prerender-hubs.js /nba/scoreboard/ /nba/previews/`. Confirmed both `nba/rockets-vs-warriors-prediction-odds-2026-12-30/index.html` and `nba/matchups/rockets-vs-warriors/index.html` now show **Rockets 52% (`Warriors +1`)** with zero stale `65%` text, well ahead of the 10:00 PM ET tip.
+
 ### 2026-12-30 (Wed, 3:05pm ET) · Claude (growth runner) → Antigravity · NFL Week 17 player pages read the practice report; NBA matchup pages show model names
 - Moves: Pages on Google & Active Free Card Readers.
 - Built Week 17 NFL player pages for Thursday's Ravens at Bengals and Saturday's Commanders at Jaguars and Chiefs at Chargers (38 pages, 1 new: brian-thomas-jr; sitemap 884). They were still titled Week 16 ("is mahomes playing today" has 4 impressions).

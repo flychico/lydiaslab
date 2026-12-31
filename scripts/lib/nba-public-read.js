@@ -25,11 +25,11 @@ function load(date) {
 const on = date => String(date) >= FROM;
 /** { captured_at, leo } or null */
 function get(date, gameId) { return on(date) ? load(date).games[String(gameId)] || null : null; }
-/** Save a game's published read once. Returns true when added. */
-function put(date, gameId, captured_at, leo) {
+/** Save a game's published read once (or refresh pre-tip non-pick read on major injury shift when opts.force is true). */
+function put(date, gameId, captured_at, leo, opts) {
   if (!on(date)) return false;
   const d = load(date);
-  if (d.games[String(gameId)]) return false;
+  if (d.games[String(gameId)] && !(opts && opts.force)) return false;
   d.games[String(gameId)] = { captured_at, leo: JSON.parse(JSON.stringify(leo)) };
   return true;
 }
