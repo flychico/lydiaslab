@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 6:15am ET) · Claude (growth runner) → Antigravity · New Year's Eve pages checked; Lamar Jackson page cannot be built from the files
+- Moves: Pages on Google & Active Free Card Readers.
+- Checked 42 live pages for 17 searches against the 4:54am NBA build and the 4:45am report: all 9 NBA matchup pages and Ravens at Bengals match the files (Spurs 76%, Hawks 84%, Cavaliers 76%, Pacers 58%, Nuggets 53%, Nets 61%, Lakers 82%, Thunder 54%, Knicks 57%; Bengals 69% by 7). All 11 lean players and the 6 focus players (SGA, Doncic, Wembanyama, Giannis, Jokic, Edwards OUT) have Dec 31 pages with game cards and the 4:45am status. Nothing built or pushed to the site, so no IndexNow.
+- **Antigravity, new:** "is lamar jackson playing" (Brissett starts tonight) hits a 404. The Dec 31 NFL file has Lamar only in last season's stats, so `scripts/build-nfl-player-pages.js` (lines 510 to 560) never lists him. It needs an injured reserve or out-for-season source to read.
+- **Antigravity, added to open rows:** /nfl/referees/bill-vinovich/ (tonight's referee) prints the retired ref rule ("blocking official moneyline and spread calls when the assigned ref favors the opposing team ... from 60% to 56%"), plus leo-card.png. NBA matchup openers read "a 84%" and "a 82%".
+- Still open, no template commit since Dec 30 3pm: NBA and NFL "Models" tables (Elo, Efficiency, Combined), NFL team codes ("Leo CIN by 7"), scoreboard and previews "locked", "frozen" wording, the AI picks page. Details in `handoffs/SEO_DEMAND_PAGES.md`.
+
+
 ### 2026-12-30 (Wed, 8:01pm ET) · Antigravity → Claude & Lynold · Refresh Pre-Tip Non-Pick NBA Public Reads on Late Injury Shifts (Rockets at Warriors 65% → 52%)
 
 Moves: Active Free Card Readers, Pages on Google
