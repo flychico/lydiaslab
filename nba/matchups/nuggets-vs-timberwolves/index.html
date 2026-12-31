@@ -304,15 +304,15 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
         <span class="vl-mkt">PTS · STEP UP</span>
         <span class="vl-badge" style="background:rgba(26,37,53,.09);color:#1A2535;border-color:rgba(26,37,53,.28)">PROJECTS UNDER</span>
       </div>
-      <h3 class="vl-title"><a href="/nba/players/nikola-jokic/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Nikola Jokic</a> Under 26.5 PTS</h3>
+      <h3 class="vl-title"><a href="/nba/players/nikola-jokic/" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(201,168,76,.65);text-underline-offset:2px">Nikola Jokic</a> Under 25.5 PTS</h3>
       <div class="vl-sub">Nuggets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>22.1</b></div>
-        <div class="vl-num"><small>Line</small><b>26.5 (-122)</b></div>
-        <div class="vl-num gap"><small>Gap</small><b>-4.4</b></div>
+        <div class="vl-num"><small>Line</small><b>25.5 (-105)</b></div>
+        <div class="vl-num gap"><small>Gap</small><b>-3.4</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="nikolajokic|pts" style="margin-top:8px"></div>
-      <p class="vl-note">Leo projects 22.1 PTS against a 26.5 line (last 5 avg 21).</p>
+      <p class="vl-note">Leo projects 22.1 PTS against a 25.5 line (last 5 avg 21).</p>
     </article><article class="vl-item">
       <div class="vl-top">
         <span class="vl-mkt">PRA · STEP UP</span>
@@ -322,7 +322,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Nuggets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>16.5</b></div>
-        <div class="vl-num"><small>Line</small><b>19.5 (-127)</b></div>
+        <div class="vl-num"><small>Line</small><b>19.5 (-126)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="christianbraun|pra" style="margin-top:8px"></div>
@@ -336,7 +336,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Nuggets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>15.5</b></div>
-        <div class="vl-num"><small>Line</small><b>18.5 (-118)</b></div>
+        <div class="vl-num"><small>Line</small><b>18.5 (-109)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="cameronjohnson|pra" style="margin-top:8px"></div>
@@ -817,7 +817,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Nikola Jokic","market":"pts","side":"under","line":26.5,"price":-122},{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Christian Braun","market":"pra","side":"under","line":19.5,"price":-127},{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Cameron Johnson","market":"pra","side":"under","line":18.5,"price":-118},{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Ayo Dosunmu","market":"ast","side":"over","line":3.5,"price":-152}];
+  const leanCalls = [{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Nikola Jokic","market":"pts","side":"under","line":25.5,"price":-105},{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Christian Braun","market":"pra","side":"under","line":19.5,"price":-126},{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Cameron Johnson","market":"pra","side":"under","line":18.5,"price":-109},{"game_id":"401910230","tip_utc":"2026-12-31T21:00:00.000Z","player":"Ayo Dosunmu","market":"ast","side":"over","line":3.5,"price":-152}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {

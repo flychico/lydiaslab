@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Pelicans</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>4.6</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-148)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-147)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-0.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="jeremiahfears|ast" style="margin-top:8px"></div>
@@ -322,7 +322,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Lakers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>7.6</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-110)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-106)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.1</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="ziairewilliams|pts" style="margin-top:8px"></div>
@@ -336,7 +336,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Lakers</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>20</b></div>
-        <div class="vl-num"><small>Line</small><b>17.5 (-119)</b></div>
+        <div class="vl-num"><small>Line</small><b>17.5 (-121)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.5</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="quentingrimes|pra" style="margin-top:8px"></div>
@@ -748,7 +748,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910232","tip_utc":"2027-01-01T01:00:00.000Z","player":"Jeremiah Fears","market":"ast","side":"under","line":5.5,"price":-148},{"game_id":"401910232","tip_utc":"2027-01-01T01:00:00.000Z","player":"Ziaire Williams","market":"pts","side":"over","line":5.5,"price":-110},{"game_id":"401910232","tip_utc":"2027-01-01T01:00:00.000Z","player":"Quentin Grimes","market":"pra","side":"over","line":17.5,"price":-119}];
+  const leanCalls = [{"game_id":"401910232","tip_utc":"2027-01-01T01:00:00.000Z","player":"Jeremiah Fears","market":"ast","side":"under","line":5.5,"price":-147},{"game_id":"401910232","tip_utc":"2027-01-01T01:00:00.000Z","player":"Ziaire Williams","market":"pts","side":"over","line":5.5,"price":-106},{"game_id":"401910232","tip_utc":"2027-01-01T01:00:00.000Z","player":"Quentin Grimes","market":"pra","side":"over","line":17.5,"price":-121}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
