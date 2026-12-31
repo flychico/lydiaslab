@@ -308,7 +308,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Rockets</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>8.8</b></div>
-        <div class="vl-num"><small>Line</small><b>6.5 (-135)</b></div>
+        <div class="vl-num"><small>Line</small><b>6.5 (-139)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+2.3</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="alperensengun|ast" style="margin-top:8px"></div>
@@ -350,7 +350,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Warriors</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>9.3</b></div>
-        <div class="vl-num"><small>Line</small><b>11.5 (-118)</b></div>
+        <div class="vl-num"><small>Line</small><b>11.5 (-112)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>-2.2</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="charlesbassey|pts" style="margin-top:8px"></div>
@@ -478,7 +478,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <span class="an-pill fav">CHIEF: JOHN GOBLE</span>
     </div>
     <div class="an-body">
-      <p class="an-purpose"><b>League baseline:</b> 40 fouls and 46.6 free throws per game across Leo&rsquo;s tracked NBA box scores. Officials under 50 games are marked <b>Small sample</b>. <a href="/nba/referees/">Full NBA referee hub &rarr;</a></p>
+      <p class="an-purpose"><b>League baseline:</b> 40 fouls and 46.7 free throws per game across Leo&rsquo;s tracked NBA box scores. Officials under 50 games are marked <b>Small sample</b>. <a href="/nba/referees/">Full NBA referee hub &rarr;</a></p>
       <div class="card tbl" style="box-shadow:none"><table>
         <thead><tr><th>Official</th><th class="num">Games</th><th class="num">Home Win %</th><th class="num">Over %</th><th class="num">Fouls (vs avg)</th><th class="num">FTA (vs avg)</th></tr></thead>
         <tbody><tr>
@@ -487,7 +487,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num"><b>55.9%</b> <span class="dim">(38-30)</span></td>
     <td class="num"><b>48.5%</b> <span class="dim">(33-35)</span></td>
     <td class="num">40 <span class="dim">(+0)</span></td>
-    <td class="num">45.8 <span class="dim">(-0.5)</span></td>
+    <td class="num">45.8 <span class="dim">(-0.6)</span></td>
   </tr><tr>
     <td><b>Brandon Schwab</b></td>
     <td class="num">62</td>
@@ -501,7 +501,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
     <td class="num"><b>57.4%</b> <span class="dim">(27-20)</span></td>
     <td class="num"><b>46.8%</b> <span class="dim">(22-25)</span></td>
     <td class="num">42.4 <span class="dim">(+1.3)</span></td>
-    <td class="num">50.1 <span class="dim">(+1.9)</span></td>
+    <td class="num">50.1 <span class="dim">(+1.8)</span></td>
   </tr></tbody>
       </table></div>
     </div>
@@ -847,7 +847,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Alperen Sengun","market":"ast","side":"over","line":6.5,"price":-135},{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Marcus Smart","market":"pra","side":"under","line":17.5,"price":-119},{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Jabari Smith Jr.","market":"pts","side":"under","line":16.5,"price":-122},{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Charles Bassey","market":"pts","side":"under","line":11.5,"price":-118}];
+  const leanCalls = [{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Alperen Sengun","market":"ast","side":"over","line":6.5,"price":-139},{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Marcus Smart","market":"pra","side":"under","line":17.5,"price":-119},{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Jabari Smith Jr.","market":"pts","side":"under","line":16.5,"price":-122},{"game_id":"401910225","tip_utc":"2026-12-31T03:00:00.000Z","player":"Charles Bassey","market":"pts","side":"under","line":11.5,"price":-112}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
