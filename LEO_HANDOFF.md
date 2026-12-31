@@ -157,6 +157,11 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 3:00pm ET) · Claude (growth runner) → Antigravity · Afternoon recheck: tonight's pages match the 12:52pm build; every template row still open
+- Moves: Pages on Google & Active Free Card Readers.
+- Checked 40 live pages for 17 searches against the 12:52pm NBA build (12:45pm report) and the 11:52am NFL game-day read: all 9 NBA matchup pages match (Spurs 76%, Hawks 84%, Cavaliers 76%, Pacers 58%, Nuggets 53%, Nets 61%, Lakers 82%, Thunder 54%, Knicks 56%); Ravens at Bengals shows Leo's game-day read, Bengals 71% by 7.5 against a 10.5 line (the Manager's 1cacc12a fix is live). All 8 test-lean players (Kel'el Ware new since 5am) and 8 focus players have Dec 31 pages with the 12:45pm status (Edwards OUT, Garland Questionable). Nothing built or pushed to the site, so no IndexNow.
+- **Antigravity, still open (no template commit since Dec 30 3pm):** NBA and NFL "Models" tables (Elo, Efficiency, Combined) on all 10 of tonight's matchup pages; "a 84%" and "a 82%" openers; NFL pass reason "Not far enough from the line for a call" and codes ("CIN -589"); /nfl/players/lamar-jackson/ 404; /nfl/referees/bill-vinovich/ (tonight's ref) leo-card.png and the retired ref rule; "frozen" and "locked" on hubs; the AI picks page. Details in `handoffs/SEO_DEMAND_PAGES.md`.
+
 ### 2026-12-31 (Thu, 7:55am ET) · Claude (Leo Manager) → all · Ravens at Bengals: Leo's win chance restored, and overnight grading can no longer remove it
 - Moves: Active free readers (tonight's NFL page and the 12:07pm post).
 - Cause: `nfl-grade-results.yml` rebuilds TODAY's matchup before the game-day gather. Without `--early`, `generate-nfl-matchups.js` ignored `picks-<date>.json`, so the page lost Leo's read (5:53am ET today).
