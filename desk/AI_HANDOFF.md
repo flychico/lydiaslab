@@ -62,6 +62,14 @@ Format, one block per request:
 
 ## Nightly log (newest first)
 
+### 2026-12-31 (Thu) Daily Debrief
+- Regime chop: SPX 7,265.61 (−0.90%, fourth straight loss; 2026 +6.1%), under its 200-day (7,404.78). The low 7,217.92 tagged the 7,218–7,250 floor (14-day, 30-day, two 38.2% levels) and closed over it. VIX 17.69. S&P 14/30 direction none.
+- Macro: Brent +6.9% to $90.17 on an NYT report of possible new strikes on Iran; 2-year ≈ 4.99% (+16bp), 10-year ≈ 5.21% (AP).
+- Ideas: IWM Jan 22 $260 P triggered on the first 15-minute candle (stop a 15-minute close over $262.24, target $255.45). TLT Jan 22 $77 P added, waiting (RICH 1.14, no cluster). PLTR and AMZN calls still held by the SPX 200-day rule.
+- Levels: XOM closed over the desk's 1.382 ($163.31) for the first time since Nov 17, under the 50-day ($164.45).
+- Desk docs: no rule changes today.
+- Page: https://ndhorizon.com/research/
+
 ### 2026-12-30 (Wed) Daily Debrief
 - Regime chop: SPX 7,331.44 (−0.84%), under the Oct 6 → Nov 20 drop's 50% (7,363.59) and the 200-day (7,402.03); floor 7,245–7,250 (30-day + drop 38.2%); VIX 16.82.
 - FOMC minutes (Dec 8–9): almost all see further firming; a couple saw merit in a 50bp hike.
