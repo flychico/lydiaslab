@@ -260,6 +260,21 @@ function main() {
     for (const p of playersMap.values()) if (outIds.has(String(p.id))) p.status = "out";
   }
 
+  // A player traded away (data/nba/roster-moves.json) whose new team is not in his saved game is not
+  // in this game at all; an older row can still place him on his old team (2027-01-01: Anthony Davis,
+  // traded to the Warriors, still showed for the Wizards vs the Spurs). Drop him from the feed.
+  const movesDoc = readJson(path.join(NBA, "roster-moves.json"));
+  const normMv = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  const movesByName = new Map(((movesDoc && movesDoc.moves) || [])
+    .filter(mv => mv && mv.name && mv.from && mv.to && !(mv.effective && mv.effective > date))
+    .map(mv => [normMv(mv.name), mv]));
+  for (const [k, p] of [...playersMap.entries()]) {
+    const mv = movesByName.get(normMv(p.player));
+    if (!mv || mv.from !== p.team) continue;
+    const g = gameById.get(String(p.game_id));
+    if (!g || (g.home !== mv.to && g.away !== mv.to)) playersMap.delete(k);
+  }
+
   const CALLS = require("./lib/nba-prop-calls");
   const { leansPublic } = require("./lib/lean-cutover");
   const playersOut = [...playersMap.values()]
