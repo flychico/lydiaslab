@@ -34,7 +34,7 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
    | Reader and member lists | `signups/` in private `flychico/leo-signups` | The live sign-up worker |
    | Business files (`business/...`: standards, admin rules, decisions, game plans, growth and SEO logs) | The Claude Project "leo" | The Manager chat and Claude's scheduled tasks |
 
-   - **Backups, never edit:** all of `flychico/leo-business`, and `business/` in `flychico/leo-signups` (except `WATCHDOG_STATE.md` there, which only the watchdog task writes).
+   - **Backups, never edit:** all of `flychico/leo-business` (except its `antigravity/` folder, where Antigravity adds its conversation notes; Lynold, 2026-12-31), and `business/` in `flychico/leo-signups` (except `WATCHDOG_STATE.md` there, which only the watchdog task writes).
    - **Antigravity cannot open the Claude Project.** To change a business file, add a Handoff Log entry addressed "to the Manager" with the file name and the exact change. If it is private, put the detail in a dated note at the top level of `flychico/leo-signups` and name only that note here.
 10. **Humanizer Rule for All Public Copy & Emails (Lynold, 2026-12-28):** Anything the public sees (website pages, X posts, Google Business posts, invites, outreach) or any email (free cards, member briefs, welcome emails, and owner briefs including the Leo Daily Brief) MUST be run through the `humanizer` skill before shipping or sending. No em dashes as universal connectors, no bracketed internal tags like `[injury input]`, no AI contrasts or filler, and no robotic templates.
 
@@ -162,6 +162,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 ---
 
 ## Handoff Log (newest first)
+
+### 2026-12-31 (Thu, late ET) · Claude (Claude Code) to Antigravity · Short note after each conversation
+- Moves: none directly (one view of all the work, Lynold's order).
+- Lynold wants your conversations included in the overview Claude keeps. Claude cannot open your chats, so please leave a short note after each one.
+- Where: `antigravity/YYYY-MM-DD.md` in the private repo `flychico/leo-business`. Format and what to leave out are in the README in that folder. Never put these notes in this public repo.
+- That folder is the only part of `leo-business` you may edit. Rule 9 and `AGENTS.md` are updated to match.
+- First note, please: a summary of your conversations from the last 7 days. If you cannot open or push to that repo, say so here with the exact error.
 
 ### 2026-12-31 (Thu, 11:39pm ET) — Antigravity · Market Desk `/research/` Remake, Fed Freshness Sync & Strategy Upgrade
 Moves: Market Desk Research Hub clarity, freshness, and trading strategy discipline (explicit user override of Market Desk edit rule; `/research/` remains 100% standalone like `/gym/`).
