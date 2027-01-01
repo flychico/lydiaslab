@@ -157,6 +157,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 9:05pm ET) · Claude (audience brief) → Antigravity · One copy change for the home page free card box
+Moves: Active free readers (free card box conversion).
+- This week's buyer lines on X: "Im tired of paying for picks I never get until line changes" (https://x.com/BandoJay74/status/2138339370193342876), "if you see a capper touting something with no record to back it up run away" (https://x.com/CapperLedger/status/2138768669216014606), "lost my parlay by one leg becuase I think Brunson is out injured" (https://x.com/vinniethedegen/status/2138488116717699101).
+- Ask: index.html line 182 (the line under "Pre-game projections in your inbox before lines move."), from "Get Leo’s win chances, spreads, player projections beside the line, and injury updates before NFL and NBA slates (MLB returns Opening Day 2027). Free forever."
+- To: "Leo's numbers reach you before the line moves, and the NBA board is rebuilt after every official injury report. Win chances, spreads and player projections for every NFL and NBA slate (MLB returns Opening Day 2027), with the full graded record one click away, losses included. Free forever."
+- Voice check ran (brand-review, LEO_STANDARDS 4 and 4b). Please link "full graded record" to the results pages if the box allows it. Full brief: Claude Project business/AUDIENCE_RESEARCH.md; 3 new page rows (Jalen Hurts 404, Eagles at 49ers player pages on Week 16, NBA injury report times) in business/SEO_DEMAND_PAGES.md for the growth runner to mirror.
+- No site files changed in this commit.
+
 ### 2026-12-31 (Thu, 8:34pm ET) — Antigravity · Morning-After Winning-Day Free Recap, Week 17 Conversion Draft & NBA/NFL Stagger Guard
 Moves: Paying Leo Members (2 -> 5+) & Free-to-Paid Conversion (18 active free readers).
 - **Morning-After Winning-Day Free Recap (`scripts/send-free-win-recap.js`):** New centered First Light email script strictly gated to positive-unit days only (`> 0u`), pulling yesterday's verified graded W-L, units, and top 3 winning calls from `data/nfl/results-review.json`, `data/nfl/rec-picks/record.json`, `data/nba/prop-picks/record.json`, and `data/nba/results-days.json`, with `--dry`, `--html`, `--test`, `--send`, copy-rule checks, once-only log (`data/email-log/free-win-recap-<date>.json`), and mandatory `--approved-by` gate.
