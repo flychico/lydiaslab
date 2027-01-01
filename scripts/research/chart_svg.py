@@ -19,8 +19,8 @@ Market Desk renderer passes it through; keep it as one block with no blank lines
 from html import escape
 
 W, H = 760, 400
-PAD_L, PAD_R, PAD_T, PAD_B = 8, 150, 34, 26
-COLORS = {"white": "#20242C", "gold": "#B8912F", "cyan": "#1B8FA8", "green": "#2F6E4A", "red": "#A63A2E", "dim": "#6B6152"}
+PAD_L, PAD_R, PAD_T, PAD_B = 8, 156, 34, 26
+COLORS = {"white": "#1A2535", "gold": "#9A7418", "cyan": "#4A6478", "green": "#2F6E4A", "red": "#A63A2E", "dim": "#675D4F"}
 
 
 def _fmt(p):
@@ -47,12 +47,12 @@ def chart_svg(sym, bars, levels, title=None, now=None):
     slots = n + max(8, round(n * 0.18))
     step = pw / slots
     bw = max(1.2, step * 0.62)
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" data-ticker="{escape(sym)}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(title or sym)} chart" font-family="Arial, sans-serif">']
-    out.append(f'<text x="{PAD_L}" y="18" font-size="13" font-weight="700" fill="#20242C" class="c-ink">{escape(title or sym)}</text>')
-    # light grid: 4 price rules
-    for k in range(5):
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" data-ticker="{escape(sym)}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(title or sym)} chart" font-family="Onest, -apple-system, BlinkMacSystemFont, sans-serif">']
+    out.append(f'<text x="{PAD_L}" y="18" font-size="13" font-weight="700" fill="#1A2535" class="c-ink">{escape(title or sym)}</text>')
+    # light dashed reference grid: 3 interior price rules (zero heavy box borders)
+    for k in range(1, 4):
         p = ymin + (ymax - ymin) * k / 4
-        out.append(f'<line x1="{PAD_L}" x2="{PAD_L + pw}" y1="{y(p):.1f}" y2="{y(p):.1f}" stroke="#E3DACB" stroke-width="1" class="c-grid"/>')
+        out.append(f'<line x1="{PAD_L}" x2="{PAD_L + pw}" y1="{y(p):.1f}" y2="{y(p):.1f}" stroke="#DED4C2" stroke-opacity="0.55" stroke-dasharray="2 4" stroke-width="1" class="c-grid"/>')
     # candles
     for i, (d, o, h, l, c) in enumerate(bars):
         o = o if o is not None else c

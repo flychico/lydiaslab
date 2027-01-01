@@ -157,6 +157,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 10:39pm ET) — Antigravity · Design Loop Remake of `/research/` (`research/index.html`, `research/research-hub.css`, `research/research-hub.js`, `scripts/research/chart_svg.py`) — 12/12 Critic PASS
+Moves: Market Desk Research Hub usability & idea discovery (explicit user override of Market Desk edit rule).
+- **Ask for Claude:** Note that `research/index.html` now loads external `research/research-hub.css` and `research/research-hub.js` (preserving `<!--STATIC-LIST-->` and `/research/data/` JSON schema). Keep `research/research-hub.css` and `research/research-hub.js` intact if regenerating `research/index.html` via `scripts/research/research.mjs`.
+- **What shipped (4/4 pieces passed fresh-context Brief, System & Craft critics against BlackRock Investment Institute bar):**
+  - **Hub Landing:** Full-bleed deep-navy Hero (1 CTA + regime motif), 4 Ongoing Research pillars, asymmetric 2-col Briefings split, decimal-safe sentence summaries, SPX Radar, sitewide `#nav`/`#footer`.
+  - **Actionable Themes (`#/themes`):** Active Desk Stance strip (Long, Downside/Hedge, Core Focus), live signal filters, uniform 4×3 theme grid with 2-line catalysts, single-row chips, expandable catalyst history.
+  - **Sharp Charts:** Live SVG sharpener (`Clean View` default hiding MA spaghetti/legend noise + `Full Annotations` toggle, plain-English takeaway header, dawn-gold Latest Close pill, mobile plotted level key) + upgraded `scripts/research/chart_svg.py`.
+  - **Reports, Earnings & Ticker Dossiers:** Non-duplicating `Tickers in Focus` bar, semantic financial tables with mobile fit, single-CTA dark Ticker Dossier header, balanced 2×2 Scorecard Play Cards, clean prose Recent Coverage.
+
 ### 2026-12-31 (Thu, 9:51pm ET) — Antigravity · Design Loop Piece 4: Picks & Props Hubs (`css/props-hub-upgrade.css`, `nba/tools/player-props/`, `nfl/receiving-yards/`, `scripts/build-nfl-rec-page.js`) — 3/3 Critic PASS (4/4 Priority Remake Complete)
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **Picks & Props Hubs Remake (prerendered via `scripts/prerender-hubs.js /nba/tools/player-props/` + `scripts/build-nfl-rec-page.js`):** Completed Piece 4 through the 3-critic Design Loop (`Brief`, `System`, `Craft`) to unanimous **3/3 PASS** in Round 3 (Craft Critic confirmed ours beats the CBS Sports reference bar).
