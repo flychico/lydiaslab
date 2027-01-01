@@ -751,7 +751,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 55; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 56; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -4258,6 +4258,7 @@ async function syncNow(manual){
     else if (manual === true) { toast("Synced ✓"); if (tab === "settings") render(); }
   } catch (e) {
     syncErr = e.status === 401 ? "token" : e.status === 404 ? "gone" : "net";
+    coachSync(manual === true); // its own token: a broken device sync must not stop it
     if (manual) toast(syncErr === "token" ? "GitHub token rejected — reconnect in Settings" : syncErr === "gone" ? "Sync gist not found — reconnect in Settings" : "Couldn't reach GitHub — will retry");
   } finally {
     syncBusy = false;
@@ -5237,9 +5238,28 @@ async function coachSync(force){
     if (lb && lb.content) { try { const L = JSON.parse(unb64(lb.content)); if (L && L.updated && (!S.labs || S.labs.updated !== L.updated)) { S.labs = L; save(); render(); toast("🩸 Blood work updated"); } } catch (e) {} }
     const rv = await repoGet("coach/review.json");
     if (rv && rv.content) { let r = null; try { r = JSON.parse(unb64(rv.content)); } catch (e) {} if (r && r.id && (!S.review || S.review.id !== r.id)) { applyReview(r); toast("🗿 New weekly review from your coach"); render(); } }
-    coachCfg.at = Date.now(); coachCfg.err = ""; saveCoachCfg();
+    coachCfg.at = S.coachSentAt = Date.now(); coachCfg.err = ""; saveCoachCfg();
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   } catch (e) { coachCfg.err = e.status === 401 || e.status === 403 ? "token" : e.status === 404 ? "repo" : "net"; saveCoachCfg(); }
-  finally { coachBusy = false; }
+  finally { coachBusy = false; coachAlert(); }
+}
+/* "Send now": say what really happened, never "sent" after a failure. */
+async function coachSendNow(){
+  await coachSync(true); render();
+  const e = coachCfg && coachCfg.err;
+  toast(!navigator.onLine ? "Offline. Not sent yet" : e === "token" ? "Not sent. GitHub rejected the token" : e ? "Not sent. Couldn't reach your data repo" : "Sent to coach ✓");
+}
+/* A stopped data link used to show only in Settings. Say it at the top of every tab,
+   when this device has newer data and nothing was sent for a day. */
+function coachAlert(){
+  const old = document.getElementById("coach-alert"); if (old) old.remove();
+  if (!hasCoach()) return;
+  const at = Math.max((coachCfg && coachCfg.at) || 0, S.coachSentAt || 0);
+  const rejected = coachCfg && (coachCfg.err === "token" || coachCfg.err === "repo");
+  if (!rejected && (Date.now() - at < 864e5 || (S.updatedAt || 0) <= at)) return;
+  const why = !coachCfg ? "The coach link is not set up on this device." : coachCfg.err === "token" ? "GitHub rejected the token. It likely expired." : coachCfg.err === "repo" ? "The data repo was not found." : "It has not gone through yet.";
+  const v = document.getElementById("view"); if (!v || S.active) return;
+  v.insertAdjacentHTML("beforebegin", `<div class="card" id="coach-alert" role="status" style="margin:0 0 14px"><b>Your data is not reaching your coach</b><p class="dim small" style="margin:4px 0 10px;line-height:1.5">${at ? "Last sent " + agoText(at) + ". " : ""}${why} Your log is safe on this device.</p><button class="btn small-btn" onclick="tab='settings';syncTabs();render();const c=document.getElementById('set-coach');if(c){const d=c.closest('details');if(d)d.open=true;c.scrollIntoView({block:'center'})}">Fix it</button></div>`);
 }
 /* Blood work: the latest draw from coach/labs.json, with goals and the retest plan.
    The Sunday coach uses the same file as the foundation for food advice. */
@@ -5454,7 +5474,7 @@ function coachFactsHTML(){
     <button class="btn small-btn" style="margin-top:6px" onclick="saveCoachNote()">Send to coach</button>${n && n.text ? ` <span class="dim small">sent ${new Date(n.at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>` : ""}
   </div>`;
 }
-function saveCoachNote(){ const t = (document.getElementById("coach-note").value || "").trim().slice(0, 600); S.coachNote = t ? { text: t, at: Date.now() } : null; save(); render(); toast(t ? "Sent. Your coach reads it at the next check-in." : "Note cleared"); if (coachCfg) coachSync(true); }
+function saveCoachNote(){ const t = (document.getElementById("coach-note").value || "").trim().slice(0, 600); S.coachNote = t ? { text: t, at: Date.now() } : null; save(); render(); toast(t ? "Saved. Your coach reads it once your data is sent." : "Note cleared"); if (coachCfg) coachSync(true); }
 function coachSettingsHTML(){
   if (!coachCfg) return `<div class="card" id="set-coach"><h3>AI coach <span class="dim small">· weekly review</span></h3>
     <p class="dim small" style="margin:6px 0 10px;line-height:1.55">For people who run their own AI assistant: the app can mirror your data to a <b>private GitHub repo you own</b>, where your assistant can read your week and write back a review, plan changes and logged meals. You set up the assistant yourself; nothing is included or sent anywhere else.</p>
@@ -5464,7 +5484,7 @@ function coachSettingsHTML(){
   const warn = coachCfg.err === "token" ? "Token rejected or expired — disconnect and connect with a new one." : coachCfg.err === "repo" ? "Repo not found." : coachCfg.err === "net" ? "Couldn't reach GitHub last try." : "";
   return `<div class="card" id="set-coach"><h3>AI coach <span class="dim small">· weekly review</span></h3>
     <div class="dim small" style="margin-top:6px">${esc(coachCfg.repo)} · data sent ${agoText(coachCfg.at)}${S.review ? ` · last review ${esc(S.review.date || "")}` : " · no review yet"}${warn ? `<br><span class="red">${warn}</span>` : ""}</div>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small-btn" onclick="coachSync(true).then(()=>{render();toast('Sent to coach ✓')})">Send now</button><button class="btn ghost small-btn" onclick="if(confirm('Disconnect the AI coach on this device?')){coachCfg=null;saveCoachCfg();render()}">Disconnect</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn small-btn" onclick="coachSendNow()">Send now</button><button class="btn ghost small-btn" onclick="if(confirm('Disconnect the AI coach on this device?')){coachCfg=null;saveCoachCfg();render()}">Disconnect</button></div>
     ${S.review ? reviewCard(true) : ""}</div>`;
 }
 
@@ -6803,6 +6823,7 @@ syncTabs();
 render();
 syncNow();
 if (!syncCfg) coachSync();
+coachAlert();
 // Send the latest to the coach when you leave the app, so the evening check-in sees it.
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && coachCfg && (S.updatedAt || 0) > (coachCfg.at || 0)) coachSync(true); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/gym/sw.js").catch(() => {});

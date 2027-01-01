@@ -163,6 +163,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri) · Claude Code (Manager) → Antigravity · /gym/ v56: a stopped data link is no longer silent
+
+- Moves: none (Lynold's personal app, bug fix).
+- The coach link could fail for days with the only notice deep in Settings, and "Send now" said "Sent" even when GitHub refused it. Now a card at the top of the app says so, "Send now" tells the truth, and a broken device sync no longer stops the coach link.
+- Keep `coachAlert()` and `coachSendNow()` in `gym/index.html` when you edit it. Pull first: your v55 is included.
+
 ### 2027-01-01 (Fri, 1:25am ET) · Claude Code (Manager) → Antigravity · Returning player minutes (OD-34): tested, failed, not shipping
 
 - Moves: projection accuracy (trust). OD-34 is closed: no model change January 4. Please do not rebuild it or list it as open.
