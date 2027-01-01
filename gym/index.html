@@ -314,6 +314,16 @@ details.more summary::-webkit-details-marker{display:none}
 .goal-track{height:10px;background:var(--card);border:1px solid var(--border);border-radius:999px;overflow:hidden;position:relative}
 .goal-fill{height:100%;background:linear-gradient(90deg,var(--fill),var(--green));border-radius:999px;transition:width .4s ease}
 .goal-ends{display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim);margin-top:5px;font-variant-numeric:tabular-nums}
+/* ---- Smart Game Plan & Smart Fuel cards ---- */
+.smart-card{border-color:var(--blue);background:linear-gradient(180deg,var(--card),rgba(61,90,115,.045))}
+.smart-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+.smart-row:first-of-type{border-top:none;padding-top:4px}
+.smart-badge{display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--bg2);color:var(--blue);border:1px solid var(--border);margin-bottom:3px}
+.smart-badge.gold{color:var(--gold);border-color:rgba(201,168,76,.5);background:rgba(201,168,76,.1)}
+.smart-badge.green{color:var(--green);border-color:rgba(38,104,67,.45);background:rgba(38,104,67,.09)}
+.fuel-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+.fuel-item:first-of-type{border-top:none}
+.fuel-why{font-size:.73rem;color:var(--blue);font-weight:600;margin-top:2px}
 </style>
 </head>
 <body>
@@ -741,7 +751,7 @@ function load(){
   try { const f = JSON.parse(localStorage.getItem("forge-v1")); if (f && f.v === 1) { f.profile = null; return f; } } catch(e){}
   return { v:1, profile:null, plan:null, logs:[], weights:[], active:null, theme:"auto" };
 }
-const APP_V = 54; // written into the saved data so the coach can see which version a device runs before sending it something new
+const APP_V = 55; // written into the saved data so the coach can see which version a device runs before sending it something new
 const IG_HANDLE = "lift_with_lynold";
 const IG_URL = "https://instagram.com/" + IG_HANDLE;
 const GYM_URL = "https://ndhorizon.com/gym/";
@@ -1878,6 +1888,7 @@ function renderToday(){
   ${reviewCard()}
   ${coachCard()}
   ${doneToday ? "" : readinessCard()}
+  ${smartGamePlanCard()}
   ${anyToday.length ? workoutSummaryCard(anyToday) : ""}
   ${S.tune && S.tune.msgs && S.tune.msgs.length ? `<div class="card" style="border-color:var(--blue)"><b class="blue">Plan updated from your last session</b><div class="dim small" style="margin-top:5px;line-height:1.6">${S.tune.msgs.map(esc).join("<br>")}</div><button class="btn ghost small-btn" style="margin-top:10px" onclick="S.tune=null;save();render()">Got it</button></div>` : ""}
   ${(() => { const stalledNow = [...new Set(S.plan.days.flatMap(d => d.exercises.map(e => e.ex)))].filter(id => EXBY[id] && EXBY[id].inc > 0 && stalled(id)); return stalledNow.length >= 3 ? `<div class="card" style="border-color:var(--gold)"><b class="gold">Deload week suggested</b><div class="dim small">${stalledNow.length} lifts have stalled for 3 straight sessions (${stalledNow.slice(0, 3).map(id => EXBY[id].n).join(", ")}${stalledNow.length > 3 ? "…" : ""}). Run them 10% lighter this week to recover, then build back up. Lighter targets are already filled in.</div></div>` : ""; })()}
@@ -3299,6 +3310,295 @@ function menuLog(i){
   logFood(it); render(); toast("Logged " + m.slot.toLowerCase() + ": " + it.n);
 }
 function menuSwap(i){ const m = theMenu().meals[i]; menuPick[m.slot] = ((menuPick[m.slot] || 0) + 1) % m.opts.length; render(); }
+
+/* ---- Smart Workout & Smart Fuel Recommendation Engine ---- */
+const SMART_FUELS = [
+  { n: "Whey protein shake + banana", cal: 265, p: 32, c: 30, f: 2, fib: 3, fv: 1, slots: ["morning","afternoon","night"], tags: ["lean","pre","post","recovery"] },
+  { n: "Greek yogurt (1.5 cups) + berries + honey", cal: 310, p: 34, c: 36, f: 2, fib: 5, fv: 1, slots: ["morning","afternoon","night"], tags: ["lean","recovery","post"] },
+  { n: "Egg whites (1 cup) + 2 whole eggs + whole-grain toast", cal: 390, p: 40, c: 30, f: 11, fib: 4, fv: 0, slots: ["morning","midday"], tags: ["lean","recovery"] },
+  { n: "Overnight oats + 1 scoop whey + berries", cal: 420, p: 35, c: 54, f: 7, fib: 8, fv: 1, slots: ["morning","afternoon"], tags: ["pre","post","recovery"] },
+  { n: "Grilled chicken breast (7 oz) + rice (1 cup) + broccoli", cal: 540, p: 62, c: 52, f: 7, fib: 5, fv: 2, slots: ["midday","evening"], tags: ["lean","post","recovery"] },
+  { n: "Grilled chicken salad (6 oz) + avocado + light dressing", cal: 410, p: 52, c: 16, f: 15, fib: 8, fv: 2.5, slots: ["midday","evening"], tags: ["lean"] },
+  { n: "Turkey & spinach wrap (high-fiber tortilla) + apple", cal: 430, p: 38, c: 48, f: 9, fib: 12, fv: 2, slots: ["midday","afternoon"], tags: ["lean","pre"] },
+  { n: "Salmon (6 oz) + sweet potato + asparagus", cal: 560, p: 44, c: 42, f: 22, fib: 7, fv: 2, slots: ["midday","evening"], tags: ["recovery","post"] },
+  { n: "93% lean ground beef (6 oz) + jasmine rice + peppers", cal: 550, p: 46, c: 52, f: 16, fib: 4, fv: 1.5, slots: ["midday","evening"], tags: ["post","recovery"] },
+  { n: "Tuna pouch (2 packs) + whole-grain crackers + cucumber", cal: 310, p: 42, c: 24, f: 4, fib: 4, fv: 1, slots: ["midday","afternoon"], tags: ["lean"] },
+  { n: "Shrimp (7 oz) stir-fry + mixed veggies + rice (1/2 cup)", cal: 370, p: 48, c: 34, f: 4, fib: 5, fv: 2, slots: ["midday","evening"], tags: ["lean","post"] },
+  { n: "Cottage cheese (1.5 cups, 2%) + pineapple or berries", cal: 300, p: 36, c: 26, f: 6, fib: 2, fv: 1, slots: ["morning","afternoon","night"], tags: ["lean","recovery"] },
+  { n: "Double whey isolate shake (water)", cal: 220, p: 48, c: 4, f: 1, fib: 0, fv: 0, slots: ["morning","midday","afternoon","evening","night"], tags: ["lean","post"] },
+  { n: "Protein bar + apple", cal: 305, p: 21, c: 44, f: 7, fib: 8, fv: 1, slots: ["morning","afternoon","night"], tags: ["pre"] },
+  { n: "2 rice cakes + 1 tbsp honey + whey shake", cal: 290, p: 28, c: 40, f: 2, fib: 1, fv: 0, slots: ["morning","afternoon"], tags: ["pre","post"] },
+  { n: "Edamame (1.5 cups) + side berry bowl", cal: 290, p: 26, c: 28, f: 9, fib: 13, fv: 2, slots: ["afternoon","evening","night"], tags: ["lean","recovery"] },
+  { n: "Big green salad + 2 hard-boiled eggs + balsamic", cal: 240, p: 16, c: 14, f: 12, fib: 6, fv: 2.5, slots: ["midday","afternoon","evening"], tags: ["light"] },
+  { n: "Mixed berries (1.5 cups) + 1/2 cup nonfat Greek yogurt", cal: 165, p: 13, c: 26, f: 1, fib: 6, fv: 1.5, slots: ["afternoon","evening","night"], tags: ["light","lean"] }
+];
+let smartFuelCache = [];
+function timeSlotNow(){
+  const h = new Date().getHours();
+  if (h < 11) return "morning";
+  if (h < 15) return "midday";
+  if (h < 18) return "afternoon";
+  if (h < 21) return "evening";
+  return "night";
+}
+function recentHitMuscles(daysBack){
+  const cut = shiftDate(today(), -(daysBack || 2)), hit = new Set();
+  for (const l of trainLogs()) {
+    if (l.date < cut || l.date > today()) continue;
+    for (const en of l.entries) {
+      const m = musclesFor(en.ex)[0];
+      if (m) hit.add(m[0]);
+    }
+  }
+  return hit;
+}
+function smartWorkoutRec(){
+  const plan = S.plan; if (!plan || !plan.days.length) return null;
+  const rd = readiness(), draft = getTodayDraft(), td = today();
+  const doneToday = trainLogs().some(l => l.date === td);
+  if (doneToday) return { badge: "Done for today", badgeCls: "green", title: "Session complete — shift focus to recovery & protein", reason: "Hit your remaining protein and carbs today, keep steps moving, and protect tonight's sleep.", actionLabel: null };
+  if (isRest(td)) return { badge: "Rest day", badgeCls: "green", title: "Active recovery day", reason: "Keep protein at target and aim for a 20–30 min easy walk so you come back stronger tomorrow.", actionLabel: null };
+
+  const ws0 = weekStartOf(td), ws = S.fresh && S.fresh > ws0 ? S.fresh : ws0;
+  const doneWk = sessionsBetween(ws, td), goalWk = (S.profile && S.profile.days) || 4;
+  const restsLeft = Math.max(0, restAllowed() - restsInWeek(shiftDate(td, -1)));
+  const acc7 = setsByMuscle7(), hit48 = recentHitMuscles(2);
+
+  // Score each plan day by muscle freshness (higher = fresher & better to train today)
+  const dayScores = plan.days.map((d, idx) => {
+    const dm = dayMuscles(d);
+    const prim = dm.primary;
+    let fresh = 100, overlap = [], highVol = [];
+    prim.forEach(m => {
+      if (hit48.has(m)) { fresh -= 32; overlap.push(m); }
+      const s7 = acc7[m] || 0;
+      if (s7 >= 18) { fresh -= 22; highVol.push(m); }
+      else if (s7 < 8) fresh += 10; // under-trained this week -> bonus
+    });
+    return { idx, name: d.name, fresh, overlap, highVol, prim };
+  });
+
+  const cur = dayScores[draft.dayIdx] || dayScores[0];
+  const freshest = dayScores.slice().sort((a, b) => b.fresh - a.fresh)[0];
+
+  // Case 1: Very low recovery + rest day available
+  if (rd.low && rd.score < 48 && restsLeft > 0 && doneWk < goalWk) {
+    return {
+      badge: "Rest or Express", badgeCls: "gold",
+      title: `Recovery is very low (${rd.score}/100) — consider a rest day or Express`,
+      reason: `You still have ${restsLeft} rest day${restsLeft === 1 ? "" : "s"} left this week. Rest + hit your protein today, or do the 25-min Express session to keep momentum.`,
+      actionLabel: "🌙 Make today a rest day", actionFn: "toggleRest()",
+      altLabel: draft.mode !== "light" ? "Switch to Express" : null, altFn: "setTodayMode('light')"
+    };
+  }
+  // Case 2: Scheduled day's muscles were just hit in last 48h & another day is clearly fresher
+  if (cur.overlap.length && freshest && freshest.idx !== cur.idx && freshest.fresh >= cur.fresh + 25) {
+    return {
+      badge: "Smarter split order", badgeCls: "gold",
+      title: `Swap to ${freshest.name} today`,
+      reason: `${cur.name} hits ${cur.overlap.join(" & ")} (trained in the last 48h). ${freshest.name} targets fresh muscles so you can lift better and recover faster.`,
+      actionLabel: `Switch to ${freshest.name}`, actionFn: `selectTodayDay(${freshest.idx})`
+    };
+  }
+  // Case 3: Low recovery (already auto-adapted)
+  if (rd.low) {
+    return {
+      badge: "Recovery-aligned", badgeCls: "gold",
+      title: `Do ${cur.name} in Recovery mode (${draft.exercises.length} moves)`,
+      reason: `Your body is under-recovered (${rd.flags.slice(0, 2).join(", ")}). Lighter sets and RPE 7.5 protect your streak without digging a deeper hole.`,
+      actionLabel: draft.mode !== "recovery" ? "Apply Recovery mode" : null,
+      actionFn: "setTodayMode('recovery')"
+    };
+  }
+  // Case 4: Strong recovery
+  if (rd.strong) {
+    return {
+      badge: "Prime day", badgeCls: "green",
+      title: `Push ${cur.name} at Full intensity`,
+      reason: `Readiness is strong (${rd.score}/100) and target muscles are ready. Great day to chase top-set reps or add weight.`,
+      actionLabel: draft.mode !== "full" ? "Switch to Full Plan" : null,
+      actionFn: "setTodayMode('full')"
+    };
+  }
+  // Case 5: Normal steady day
+  return {
+    badge: "On track", badgeCls: "",
+    title: `${cur.name} · ${draft.mode === "full" ? "Full Plan" : draft.mode === "recovery" ? "Recovery mode" : "Express"}`,
+    reason: cur.highVol.length
+      ? `${cur.highVol.join(" & ")} already near weekly volume cap — focus on clean quality sets.`
+      : `Target muscles (${cur.prim.slice(0, 3).join(", ") || "full body"}) are fresh. Stay consistent to hit ${goalWk} sessions this week.`,
+    actionLabel: null
+  };
+}
+function smartMealRecs(date){
+  const dt = date || today();
+  const t = effTargets(), dc = dayCal(dt), d = dayNutrition(dt);
+  const pLeft = Math.max(0, Math.round(t.protein - d.p));
+  const calLeft = Math.round(dc.cal - d.cal);
+  const fvLeft = Math.max(0, Math.round((COACH.fv - dayFV(dt)) * 10) / 10);
+  const fibLeft = Math.max(0, Math.round(30 - d.fib));
+  const slot = timeSlotNow();
+  const rd = readiness();
+  const trained = trainedOn(dt).length > 0;
+  const restDay = isRest(dt);
+  const densityNeeded = calLeft > 80 ? (pLeft / (calLeft / 100)) : (pLeft > 0 ? 20 : 0);
+
+  // Build crisp, context-aware strategy headline
+  let headline = "", sub = "";
+  if (pLeft <= 8 && calLeft >= -100) {
+    headline = "Protein target hit ✓";
+    sub = calLeft > 150
+      ? `You have ~${calLeft} kcal left if you're hungry${fvLeft >= 1 ? ` — great spot for ${Math.ceil(fvLeft)} more fruit/veg serving${fvLeft > 1.5 ? "s" : ""}` : ""}.`
+      : "Macros are dialed in for today. Stay hydrated and prioritize sleep.";
+  } else if (calLeft <= 120 && pLeft > 10) {
+    headline = `Tight calorie budget · need ${pLeft}g lean protein`;
+    sub = "Calories are nearly capped — pick ultra-lean protein (whey isolate, egg whites, shrimp, or nonfat Greek yogurt) to close the gap cleanly.";
+  } else if (densityNeeded >= 9.5) {
+    headline = `Go high-protein, lower-cal (${pLeft}g protein in ${calLeft} kcal left)`;
+    sub = "Every ~100 kcal left needs ~10g+ protein. Lean meats, Greek yogurt, cottage cheese, or a shake will keep you on goal.";
+  } else if (trained && pLeft >= 25) {
+    headline = `Post-workout recovery · aim for 35–50g protein + carbs`;
+    sub = `${pLeft}g protein & ${calLeft} kcal left today. Pairing protein with rice, potatoes, oats, or fruit speeds recovery for your next session.`;
+  } else if (rd.low && pLeft >= 25) {
+    headline = `Recovery fueling · hit your full ${t.protein}g protein & carbs`;
+    sub = `Recovery is low today — don't skip meals. Easy-to-digest protein + carbs + produce will bounce your readiness back tomorrow.`;
+  } else if (!trained && !restDay && pLeft >= 25 && (slot === "morning" || slot === "midday" || slot === "afternoon")) {
+    headline = `Pre-workout fuel · ${pLeft}g protein & ${calLeft} kcal left`;
+    sub = "Eat 30–45g protein with moderate carbs 1–3 hours before lifting for better energy and strength.";
+  } else {
+    headline = `${pLeft}g protein & ${Math.max(0, calLeft)} kcal left today`;
+    sub = fvLeft >= 2 ? `Aim for 35–45g protein next meal + add ${Math.ceil(fvLeft)} fruit/veg servings.` : "Aim for 35–45g protein in your next meal to stay right on pace.";
+  }
+
+  // Build candidate pool: user's saved meals + recent foods + SMART_FUELS
+  const alreadyToday = new Set((S.nutrition || []).filter(x => x.date === dt).map(x => x.n.toLowerCase()));
+  const pool = [];
+  (S.foods || []).forEach(m => {
+    if (m.cal > 0 || m.p > 0) pool.push({ item: m, isSaved: true, slots: [slot], tags: [] });
+  });
+  SMART_FUELS.forEach(f => pool.push({ item: f, isSaved: false, slots: f.slots, tags: f.tags || [] }));
+
+  // Score each candidate against live macro gaps, timing, and recovery
+  const scored = pool.map(c => {
+    const it = c.item;
+    if (alreadyToday.has(String(it.n).slice(0, 60).toLowerCase())) return { ...c, score: -999, why: "" };
+    const density = it.cal > 0 ? (it.p / (it.cal / 100)) : 0;
+    let sc = 0;
+    const reasons = [];
+
+    if (pLeft <= 8) {
+      // Protein already hit -> prefer light, high-produce/fiber snacks within calLeft
+      if (it.cal <= Math.max(220, calLeft + 50)) sc += 30; else sc -= 40;
+      if ((it.fv || 0) >= 1) { sc += 25; reasons.push("adds fruit/veg"); }
+      if ((it.fib || 0) >= 5) { sc += 15; reasons.push("high fiber"); }
+      if (c.tags.includes("light")) sc += 20;
+    } else {
+      // Fit within remaining calories
+      if (calLeft > 0) {
+        if (it.cal <= calLeft + 40) sc += 28;
+        else if (it.cal <= calLeft + 160) sc += 5;
+        else sc -= 38;
+      } else {
+        // Already at/over calories -> only ultra-lean high-protein options
+        sc += density >= 12 ? 35 : -40;
+      }
+      // Protein usefulness (sweet spot: 25–60g or closes remaining gap)
+      const pMatch = Math.min(it.p, pLeft);
+      sc += pMatch * 0.9;
+      if (densityNeeded >= 9 && density >= 10) { sc += 28; reasons.push("lean protein"); }
+      else if (it.p >= 35) reasons.push(`${Math.round(it.p)}g protein`);
+      // Workout & recovery timing bonuses
+      if (trained && c.tags.includes("post")) { sc += 18; reasons.push("post-workout"); }
+      else if (!trained && !restDay && c.tags.includes("pre")) { sc += 14; reasons.push("pre-workout"); }
+      if (rd.low && c.tags.includes("recovery")) { sc += 14; if (!reasons.includes("post-workout")) reasons.push("recovery fuel"); }
+      // Produce & fiber gap bonuses
+      if (fvLeft >= 1.5 && (it.fv || 0) >= 1) { sc += 14; reasons.push(`+${it.fv} fruit/veg`); }
+      if (fibLeft >= 10 && (it.fib || 0) >= 6) { sc += 10; reasons.push(`${Math.round(it.fib)}g fiber`); }
+    }
+
+    // Time-of-day fit & personal saved-meal bonus
+    if (c.slots && c.slots.includes(slot)) sc += 12;
+    if (c.isSaved) { sc += 16; reasons.unshift("your saved meal"); }
+
+    const why = reasons.slice(0, 2).join(" · ") || (it.cal <= calLeft ? "fits remaining macros" : "high protein");
+    return { ...c, score: sc, why };
+  }).filter(x => x.score > -500).sort((a, b) => b.score - a.score);
+
+  // Deduplicate by name and take top 3
+  const seen = new Set(), picks = [];
+  for (const x of scored) {
+    const k = x.item.n.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k); picks.push(x);
+    if (picks.length >= 3) break;
+  }
+  smartFuelCache = picks.map(x => x.item);
+  return { headline, sub, pLeft, calLeft, fvLeft, fibLeft, picks };
+}
+function logSmartFuel(idx, date){
+  const it = smartFuelCache[idx]; if (!it) return;
+  const prevFoodDate = foodDate;
+  if (date === today()) foodDate = null;
+  logFood(it);
+  foodDate = prevFoodDate;
+  render();
+  toast("Logged " + it.n + " (+" + Math.round(it.p) + "g protein)");
+}
+function smartFuelCard(date){
+  const dt = date || today();
+  if (dt !== today()) return "";
+  const rec = smartMealRecs(dt);
+  return `<div class="card smart-card" id="fd-smart">
+    <div class="exhead" style="margin-bottom:4px">
+      <h3>✨ What to eat next</h3>
+      <span class="small ${rec.pLeft <= 8 ? "green" : "gold"}" style="font-weight:700">${rec.pLeft <= 8 ? "Protein hit ✓" : `${rec.pLeft}g P · ${Math.max(0, rec.calLeft)} kcal left`}</span>
+    </div>
+    <div class="small" style="font-weight:700;margin-bottom:2px">${esc(rec.headline)}</div>
+    <div class="dim small" style="line-height:1.45;margin-bottom:8px">${esc(rec.sub)}</div>
+    ${rec.picks.map((p, idx) => `<div class="fuel-item">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:.9rem;line-height:1.3">${esc(p.item.n)}</div>
+        <div class="dim small">${Math.round(p.item.p)}g P · ${Math.round(p.item.cal)} kcal${p.item.c ? ` · ${Math.round(p.item.c)}c` : ""}${p.item.f ? ` ${Math.round(p.item.f)}f` : ""}</div>
+        <div class="fuel-why">${esc(p.why)}</div>
+      </div>
+      <button class="btn small-btn blue-btn" style="white-space:nowrap" onclick="logSmartFuel(${idx},'${dt}')">＋ Log</button>
+    </div>`).join("")}
+  </div>`;
+}
+function smartGamePlanCard(){
+  const wRec = smartWorkoutRec();
+  const mRec = smartMealRecs(today());
+  if (!wRec && !mRec) return "";
+  const topMeal = mRec && mRec.picks[0];
+  return `<div class="card smart-card" id="today-smart-plan">
+    <div class="exhead" style="margin-bottom:4px">
+      <h3>✨ Smart game plan</h3>
+      <span class="dim small">workout · recovery · fuel</span>
+    </div>
+    ${wRec ? `<div class="smart-row">
+      <div style="flex:1;min-width:0">
+        <span class="smart-badge ${wRec.badgeCls || ""}">🏋️ ${esc(wRec.badge)}</span>
+        <div style="font-weight:700;font-size:.92rem;line-height:1.3">${esc(wRec.title)}</div>
+        <div class="dim small" style="margin-top:2px;line-height:1.4">${esc(wRec.reason)}</div>
+        ${wRec.actionLabel || wRec.altLabel ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+          ${wRec.actionLabel ? `<button class="btn small-btn blue-btn" onclick="${wRec.actionFn}">${esc(wRec.actionLabel)}</button>` : ""}
+          ${wRec.altLabel ? `<button class="btn ghost small-btn" onclick="${wRec.altFn}">${esc(wRec.altLabel)}</button>` : ""}
+        </div>` : ""}
+      </div>
+    </div>` : ""}
+    ${mRec ? `<div class="smart-row">
+      <div style="flex:1;min-width:0">
+        <span class="smart-badge ${mRec.pLeft <= 8 ? "green" : ""}">🍽 Next meal</span>
+        <div style="font-weight:700;font-size:.92rem;line-height:1.3">${esc(mRec.headline)}</div>
+        ${topMeal ? `<div class="dim small" style="margin-top:3px;line-height:1.4">Top pick: <b style="color:var(--text)">${esc(topMeal.item.n)}</b> (${Math.round(topMeal.item.p)}g P · ${Math.round(topMeal.item.cal)} kcal · ${esc(topMeal.why)})</div>` : ""}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+          ${topMeal ? `<button class="btn small-btn" onclick="logSmartFuel(0,'${today()}')">＋ Log top pick</button>` : ""}
+          <button class="btn ghost small-btn" onclick="tab='food';foodDate=null;syncTabs();render()">See all ${mRec.picks.length} ideas →</button>
+        </div>
+      </div>
+    </div>` : ""}
+  </div>`;
+}
 function menuCard(date){
   const M = theMenu(), picks = M.meals.map(m => { const done = m.opts.find(o => menuLogged(date, o.n)); return done || m.opts[(menuPick[m.slot] || 0) % m.opts.length]; });
   const tot = picks.reduce((a, o) => ({ cal: a.cal + o.cal, p: a.p + o.p }), { cal: 0, p: 0 });
@@ -3767,6 +4067,7 @@ function renderNutrition(){
     <div class="small" style="margin-top:6px"><span class="${d.sug > 50 ? "gold" : "dim"}">Sugars <b>${Math.round(d.sug)}</b> g</span> <span class="dim">· sodium and sugars from ${d.xn} of ${d.n} item${d.n === 1 ? "" : "s"}</span></div>` : ""}
   </div>
 
+  ${smartFuelCard(date)}
   ${menuCard(date)}
   <div class="card"><h3>What did you eat?</h3>
     <p class="dim small" style="margin:2px 0 8px">Type it naturally: <i>3 eggs, 2 slices toast, black coffee</i> · <i>6oz chicken and a cup of rice</i></p>
