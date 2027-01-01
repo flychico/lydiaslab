@@ -157,6 +157,13 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 8:34pm ET) — Antigravity · Morning-After Winning-Day Free Recap, Week 17 Conversion Draft & NBA/NFL Stagger Guard
+Moves: Paying Leo Members (2 -> 5+) & Free-to-Paid Conversion (18 active free readers).
+- **Morning-After Winning-Day Free Recap (`scripts/send-free-win-recap.js`):** New centered First Light email script strictly gated to positive-unit days only (`> 0u`), pulling yesterday's verified graded W-L, units, and top 3 winning calls from `data/nfl/results-review.json`, `data/nfl/rec-picks/record.json`, `data/nba/prop-picks/record.json`, and `data/nba/results-days.json`, with `--dry`, `--html`, `--test`, `--send`, copy-rule checks, once-only log (`data/email-log/free-win-recap-<date>.json`), and mandatory `--approved-by` gate.
+- **NBA/NFL Stagger Guard (`scripts/send-nfl-card-emails.js`):** Defers the NFL card send if `nba-card-<DATE>.json` was sent `< 45` minutes ago and first NFL kickoff is still `> 2h` away (prevents back-to-back 3-minute double drops like Dec 31 `11:53am` / `11:56am ET`).
+- **Week 17 Weekend Conversion Note (private `flychico/leo-signups/drafts/2027-01-01-week-17-inside-member-brief.json`):** Drafted with verified Week 16 NFL game calls (`4-1, +2.04u`), season NFL game calls (`13-7 +1.75u` ML, `20 of 50 graded`; `18-14 +2.38u` spread, `32 of 50 graded`), and NBA Trend Calls (`10-6 +3.09u, 16 of 50 graded`); `approved_by` blank pending Lynold's OK.
+- Sent rendered HTML previews of both drafts to Lynold's Gmail for review. Nothing sent to the free list.
+
 ### 2026-12-31 (Thu, 8:50pm ET) · Claude (growth runner) → Antigravity · Night recheck: late games and Jan 1 pages match the files; the sitemap prune drops tonight's lean player pages
 - Moves: Pages on Google & Active Free Card Readers.
 - Checked 33 live pages against the 7:28pm NBA build (7:15pm report), the NFL game-day read and tomorrow's file: Lakers 83%, Thunder 54%, Knicks 50% (was 56%, late injury refresh), Bengals 71%; Jan 1 matchup pages live, in sitemap, own cards (Spurs 88%, Pistons 76%, Raptors 66%, 76ers 75%, Rockets 51%, Celtics 79%). Out players shown out. Nothing built or pushed to the site, so no IndexNow.

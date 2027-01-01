@@ -325,6 +325,17 @@ async function main() {
   if (fs.existsSync(LOG)) { console.log(`NFL card for ${DATE} already sent (${path.relative(ROOT, LOG)}).`); return; }
   const first = kickoffDate(DATE, games[0].kickoff);
   if (Date.now() >= first.getTime()) { console.log(`NFL card: first kickoff (${games[0].kickoff} ET) has passed, not sending.`); return; }
+  // Stagger guard (2026-12-31): avoid dropping NFL and NBA cards 3 minutes apart when NBA has an early matinee.
+  const nbaLog = path.join(ROOT, "data/email-log", `nba-card-${DATE}.json`);
+  if (fs.existsSync(nbaLog) && first.getTime() - Date.now() > 2 * 36e5) {
+    try {
+      const sentAt = Date.parse(JSON.parse(fs.readFileSync(nbaLog, "utf8")).sent_at || "");
+      if (Number.isFinite(sentAt) && Date.now() - sentAt < 45 * 60 * 1000) {
+        console.log("NFL card: NBA card sent less than 45 minutes ago and kickoff is >2h away; deferring to next run.");
+        return;
+      }
+    } catch (_) {}
+  }
   if (!RESEND_API_KEY || !EMAIL_FROM) { console.log("NFL card: RESEND_API_KEY or EMAIL_FROM not set, skipped."); return; }
 
   const { getList, personalize } = require("./lib/subscribers");
