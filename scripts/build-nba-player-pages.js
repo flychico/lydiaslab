@@ -951,6 +951,16 @@ function main() {
     }
   }
 
+  // Every player with a lean today (private test leans or public prop picks) gets a page, even a
+  // role player under 30 projected minutes (e.g. Tre Johnson, 20.6 min, Jan 1), so his search never 404s.
+  for (const f of [path.join(DATA_DIR, "test-leans", `${todayDate}.json`), path.join(DATA_DIR, "prop-picks", `${todayDate}.json`)]) {
+    const doc = readJson(f, null);
+    for (const c of ((doc && (doc.calls || doc.picks)) || [])) {
+      const sl = slugifyPlayer(c.player || c.name || "");
+      if (sl) mustSlugs.add(sl);
+    }
+  }
+
   const stars = selectStars(adjustedPlayers, propsById, new Set(callsByPlayerId.keys()), mustSlugs);
   const byTeam = new Map();
   for (const s of stars) {
