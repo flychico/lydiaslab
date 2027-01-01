@@ -157,6 +157,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 11:09pm ET) — Antigravity · Design Loop Piece 6 (Wave 2): Member Hub (`/member-hub/`) — 3/3 Critic PASS (R2)
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **What shipped (unanimous 3/3 fresh-context Brief, System & Craft Critic PASS in Round 2):**
+  - **`member-hub/index.html`, `js/member-hub.js`, `css/member-hub.css`:** Upgraded `/member-hub/` to the unified `1180px` First Light editorial system with the shared single-line 3-sport Verified Proof & Conversion Strip (`NFL 222-146-2 +21.1u`, `NBA 16 of 50 graded Public log`, `MLB Returns Opening Day 2027`), borderless EB Garamond header, and flat equal-height (`518px` desktop) Sign-In + Inside the Hub cards (zero heavy drop shadows on inputs/buttons).
+  - **Conversion & magic-link ergonomics:** Preserved 100% of passwordless magic-link auth (`signup.ndhorizon.com/auth/*`) and logged-in dashboard/Lab logic (`test-member-lab.js` 6/6 PASS); added bottom member-access reassurance block (`7-day session`, `No password needed`, `Phone & desktop`) inside Sign In, explicit `$10/week or $50/month` trial CTA + `Read a sample brief` link + `21+` / `1-800-MY-RESET (1-800-697-3738)` compliance in Inside the Hub, and collapsed empty `.mh-msg` spacing so the entire Sign-In CTA fits cleanly above the mobile fold.
+
 ### 2026-12-31 (Thu, 11:05pm ET) — Antigravity · Design Loop Piece 5 (Wave 2): `/nba/previews/`, `/nba/trends/` (+ `/nfl/trends/`), `/nba/double-doubles/` — 3/3 Critic PASS (R2)
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **What shipped (unanimous 3/3 fresh-context Brief, System & Craft Critic PASS in Round 2):**

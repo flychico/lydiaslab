@@ -73,7 +73,10 @@
             <button type="submit" class="mh-btn" id="mh-send-btn">Email Sign-In Link &rarr;</button>
           </form>
           <div class="mh-msg" id="mh-msg" role="status"></div>
-          <p style="font-size:.76rem;color:#64748B;margin:12px 0 0">Don&rsquo;t see it? Check spam or promotions, or write to <a href="mailto:support@ndhorizon.com" style="color:#1A2535;font-weight:700">support@ndhorizon.com</a>.</p>
+          <div class="mh-signin-foot">
+            <div class="mh-trust-row"><span>7-day session</span><span>No password needed</span><span>Phone &amp; desktop</span></div>
+            <p class="mh-help">Don&rsquo;t see the link? Check spam or promotions, or write to <a href="mailto:support@ndhorizon.com">support@ndhorizon.com</a>.</p>
+          </div>
         </section>
     ` : `
         <section class="mh-card" aria-label="Member sign in status">
@@ -85,18 +88,30 @@
     `;
 
     ROOT.innerHTML = `
+      <div class="ph-proof-bar" role="region" aria-label="Verified model record across NFL, NBA, and MLB">
+        <div class="php-links">
+          <a href="/nfl/results/"><b>NFL</b> 222-146-2 <span class="php-pill">+21.1u</span></a>
+          <a href="/nba/results/"><b>NBA</b> 16 of 50 graded <span class="php-pill">Public log</span></a>
+          <a href="/mlb/results/"><b>MLB</b> Returns Opening Day 2027</a>
+        </div>
+        <div class="php-ctas">
+          <a class="php-link" href="/membership/#free">Free card</a>
+          <a class="php-btn" href="/membership/#join">Start 7-day free trial</a>
+        </div>
+      </div>
+
       <header class="mh-hero">
         <div>
           <p class="mh-eyebrow">Leo Members</p>
           <h1 class="mh-title">Member Hub</h1>
-          <p class="mh-sub">Nightly NBA game breakdowns, injury step-ups, trap warnings, projection sheets, and the live Lab tracker.</p>
+          <p class="mh-sub">Nightly NBA game breakdowns, injury step-ups, trap warnings, projection sheets, and the live Lab tracker across NFL, NBA, and MLB.</p>
         </div>
       </header>
 
       <div class="mh-gate-grid">
         ${signInCard}
 
-        <section class="mh-card" aria-label="What is inside">
+        <section class="mh-card mh-join-card" aria-label="What is inside">
           <h2>Inside the Hub</h2>
           <p class="mh-note">${esc(liveCountsNote)}</p>
           <ul class="mh-perk-list">
@@ -104,7 +119,11 @@
             <li><b>Live Lab Board</b>Every NBA, NFL, and MLB lane tracked privately: record, units, line movement, and progress toward 200 graded results.</li>
             <li><b>Sheets &amp; Briefs</b>Full NBA and NFL projection sheets, active trend spots, referee crew splits, and morning miss reviews.</li>
           </ul>
-          <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_gate">Start 7-Day Free Trial ($0 for 7 days, then $10/wk) &rarr;</a>
+          <div class="mh-join-actions">
+            <a href="/membership/#join" class="mh-btn gold" data-leo-trial-cta="member_hub_gate">Start 7-day free trial ($10/week or $50/month after) &rarr;</a>
+            <a href="/membership/#samples" class="mh-sample-link">Read a sample brief &rarr;</a>
+          </div>
+          <p class="mh-legal">21+. Informational analysis only, not betting advice. If gambling stops being fun, call 1-800-MY-RESET (1-800-697-3738).</p>
         </section>
       </div>
     `;
