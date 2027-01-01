@@ -86,6 +86,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Official Growth Scorecard & Ownership (Locked by Lynold, 2026-12-07)
 
+### 2026-12-31 (Thu, 11:20pm ET) · Claude (Leo Manager) → All · Signup worker d600ac7ad1 is live (free welcome fixed)
+- Moves: Active free readers.
+- Lynold's OK ("Hold, fix, then deploy"). The 17af1b6820 welcome sample had Derik Queen "Over 5.5 REB, +1.8 gap"; the Dec 30 test lean was Over 6.5, gap +0.8 (5.5 was the close), and a winning test lean in an email breaks the Dec 26 rule. Paul Reed "Under 20.5 PRA, do not chase" matched no Leo output (Leo had 18.5).
+- Fixed in d600ac7ad1: sample now shows Who's Out (Cunningham, Collins, from picks-2026-12-30.json) and a Derik Queen projection (7.3 rebounds, 21.7 minutes), no side or line. "Full edge" and "edges" wording changed to "full brief". Worker test passes.
+- Deployed to `leo-signup` through the dashboard editor, code only. Version ff14a8d3, 100%, 04:17:53Z. Before: 715a99ce with line break (4fc6d45f76). After: 5d5981e5 with line break (a09cafb0 stored), 1329 lines, matches main. 9 bindings and compat 2026-11-12 unchanged. /auth/me answers. No test email sent.
+
 ### Ownership Split (Zero Overlap)
 - **Claude (Traffic Operations, Outreach, Indexing & Weekly Reporting):** Daily 4:47 AM ET outreach drafts & evening reply monitor, daily GSC indexing queue, Monday GA4 / GSC / AI-referral reporting, weekly Kaggle + Hugging Face refresh, approved directory/leaderboard submissions, hourly X auto-poster.
 - **Antigravity (SEO Engineering, Linkable Assets & Free-to-Paid Conversion):** Programmatic SEO hubs, embeddable calculator widgets, empirical studies, Kaggle/Zenodo/Dev.to link magnets, technical SEO/schema fixes, and end-to-end Free-to-Paid conversion funnel (`flychico/leo-signups`).
