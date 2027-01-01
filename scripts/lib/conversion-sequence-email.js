@@ -387,4 +387,121 @@ function buildAll(opts = {}) {
   return STEPS.map(s => buildStep(s.id, opts));
 }
 
-module.exports = { STEPS, buildStep, buildAll, copyCheck, loadLiveProof };
+const crypto = require("crypto");
+const TRIAL_PLANS = new Set(["P-9V0708598B332941FNMLRRZY"]);
+const normEmail = e => String(e || "").trim().toLowerCase();
+const isEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normEmail(e));
+const hashEmail = e => crypto.createHash("sha256").update(`leo-seq-v1:${normEmail(e)}`).digest("hex").slice(0, 16);
+
+const FREE_WINDOWS = [
+  { id: "free-day-2", min: 2, max: 3 },
+  { id: "free-day-4", min: 4, max: 5 },
+  { id: "free-day-6", min: 6, max: 9 },
+  { id: "free-day-10", min: 10, max: 21 }
+];
+const TRIAL_WINDOWS = [
+  { id: "trial-day-1", min: 1, max: 3 },
+  { id: "trial-day-4", min: 4, max: 5 },
+  { id: "trial-day-6", min: 6, max: 7 }
+];
+
+function parseStartMs(row, fields) {
+  for (const k of fields) {
+    const raw = row && row[k];
+    if (!raw) continue;
+    const ms = Date.parse(raw);
+    if (Number.isFinite(ms)) return ms;
+  }
+  return NaN;
+}
+
+/**
+ * Pure cohort planner for automated daily conversion sequence sends.
+ * Auto-exits free readers once they appear in active members, auto-exits
+ * trial users once they cancel or pass Day 7, suppresses unsubscribed emails,
+ * and deduplicates via opaque hashed IDs in state.sent.
+ */
+function planDueSends({ freeRows = [], memberRows = [], membersRows = [], unsubRows = [], state = {}, nowMs = Date.now() }) {
+  const unsubSet = new Set(unsubRows.map(r => normEmail(r.email)).filter(isEmail));
+  const typedBySub = new Map(memberRows.filter(r => r.subscription_id).map(r => [r.subscription_id, r]));
+  const sentMap = (state && state.sent && typeof state.sent === "object") ? state.sent : {};
+  const memberSet = new Set();
+  const queue = [];
+  const queuedHash = new Set();
+
+  // 1. Active members & Sequence B (Active 7-Day Trial -> Paid)
+  for (const m of membersRows) {
+    const typed = typedBySub.get(m.subscription_id);
+    const email = normEmail(typed ? typed.email : m.email);
+    if (!isEmail(email)) continue;
+    if (m.status === "active") memberSet.add(email);
+    if (m.status !== "active" || unsubSet.has(email) || !TRIAL_PLANS.has(m.plan_id)) continue;
+    const startMs = parseStartMs(m, ["welcomed_at", "updated_at"]) || parseStartMs(typed, ["created_at", "timestamp", "updated_at"]);
+    if (!Number.isFinite(startMs)) continue;
+    const days = Math.floor((nowMs - startMs) / 864e5);
+    const h = hashEmail(email);
+    if (queuedHash.has(h)) continue;
+    const already = sentMap[h] || {};
+    const due = TRIAL_WINDOWS.find(w => days >= w.min && days <= w.max && !already[w.id]);
+    if (due) {
+      queuedHash.add(h);
+      queue.push({
+        stepId: due.id,
+        sequence: "trial-to-paid",
+        email,
+        hash: h,
+        firstName: (typed && typed.name) || m.name || "",
+        unsubToken: (typed && typed.unsub_token) || m.unsub_token || "",
+        daysSince: days
+      });
+    }
+  }
+
+  // 2. Sequence A (Free Reader -> 7-Day Trial), auto-exiting anyone in memberSet or unsubSet
+  for (const r of freeRows) {
+    const email = normEmail(r.email);
+    if (!isEmail(email) || unsubSet.has(email) || memberSet.has(email)) continue;
+    const startMs = parseStartMs(r, ["welcomed_at", "created_at", "timestamp", "date", "updated_at"]);
+    if (!Number.isFinite(startMs)) continue;
+    const days = Math.floor((nowMs - startMs) / 864e5);
+    const h = hashEmail(email);
+    if (queuedHash.has(h)) continue;
+    const already = sentMap[h] || {};
+    const due = FREE_WINDOWS.find(w => days >= w.min && days <= w.max && !already[w.id]);
+    if (due) {
+      queuedHash.add(h);
+      queue.push({
+        stepId: due.id,
+        sequence: "free-to-trial",
+        email,
+        hash: h,
+        firstName: r.name || "",
+        unsubToken: r.unsub_token || "",
+        daysSince: days
+      });
+    }
+  }
+
+  return queue;
+}
+
+function loadState(filePath) {
+  try {
+    const doc = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return { sent: (doc && doc.sent && typeof doc.sent === "object") ? doc.sent : {}, history: Array.isArray(doc && doc.history) ? doc.history : [] };
+  } catch (_) {
+    return { sent: {}, history: [] };
+  }
+}
+
+function saveState(filePath, state) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  const clean = {
+    updated_utc: new Date().toISOString(),
+    sent: state.sent || {},
+    history: (state.history || []).slice(-60)
+  };
+  fs.writeFileSync(filePath, JSON.stringify(clean, null, 2) + "\n");
+}
+
+module.exports = { STEPS, buildStep, buildAll, copyCheck, loadLiveProof, hashEmail, planDueSends, loadState, saveState };

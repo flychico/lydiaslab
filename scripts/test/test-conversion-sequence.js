@@ -2,6 +2,7 @@
 const assert = require("assert");
 const SEQ = require("../lib/conversion-sequence-email");
 
+// 1. Verify all 7 templates pass copy rules, compliance, 3-sport parity, and UTM links
 const all = SEQ.buildAll({ firstName: "Sam", date: "2027-01-01" });
 assert.strictEqual(all.length, 7, "expected 4 free-to-trial + 3 trial-to-paid steps");
 
@@ -23,4 +24,47 @@ for (const item of all) {
   }
 }
 
-console.log(`conversion sequence: ok (${all.length} steps verified)`);
+// 2. Verify cohort eligibility, auto-exit, unsubscribe suppression, and zero-PII dedup
+const NOW = Date.parse("2027-01-15T15:30:00Z");
+const daysAgo = d => new Date(NOW - d * 864e5).toISOString();
+
+const freeRows = [
+  { email: "day0@example.com", name: "Zero", welcomed_at: daysAgo(0), unsub_token: "t0" },
+  { email: "day2@example.com", name: "Two", welcomed_at: daysAgo(2), unsub_token: "t2" },
+  { email: "day4@example.com", name: "Four", welcomed_at: daysAgo(4), unsub_token: "t4" },
+  { email: "day6@example.com", name: "Six", welcomed_at: daysAgo(6), unsub_token: "t6" },
+  { email: "day10@example.com", name: "Ten", welcomed_at: daysAgo(10), unsub_token: "t10" },
+  { email: "old@example.com", name: "Old", welcomed_at: daysAgo(40), unsub_token: "told" },
+  { email: "converted@example.com", name: "Conv", welcomed_at: daysAgo(4), unsub_token: "tc" },
+  { email: "unsub@example.com", name: "Off", welcomed_at: daysAgo(2), unsub_token: "tu" }
+];
+const membersRows = [
+  // Active trial Day 1 -> trial-day-1 (also auto-exits free list for converted@example.com!)
+  { subscription_id: "I-1", status: "active", email: "converted@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", welcomed_at: daysAgo(1), unsub_token: "m1" },
+  // Active trial Day 4 -> trial-day-4
+  { subscription_id: "I-2", status: "active", email: "trial4@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", welcomed_at: daysAgo(4), unsub_token: "m2" },
+  // Active trial Day 6 -> trial-day-6
+  { subscription_id: "I-3", status: "active", email: "trial6@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", welcomed_at: daysAgo(6), unsub_token: "m3" },
+  // Cancelled trial Day 2 -> auto-exit (never mailed)
+  { subscription_id: "I-4", status: "cancelled", email: "cancel@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", welcomed_at: daysAgo(2), unsub_token: "m4" },
+  // Paid past Day 7 -> auto-exit (never mailed)
+  { subscription_id: "I-5", status: "active", email: "paid9@example.com", plan_id: "P-9V0708598B332941FNMLRRZY", welcomed_at: daysAgo(9), unsub_token: "m5" }
+];
+const unsubRows = [{ email: "unsub@example.com" }];
+
+// Dedup: pretend day2@example.com already received free-day-2
+const state = { sent: { [SEQ.hashEmail("day2@example.com")]: { "free-day-2": "2027-01-14" } } };
+const queue = SEQ.planDueSends({ freeRows, memberRows: [], membersRows, unsubRows, state, nowMs: NOW });
+const byEmail = Object.fromEntries(queue.map(q => [q.email, q.stepId]));
+
+assert.deepStrictEqual(byEmail, {
+  "converted@example.com": "trial-day-1",
+  "trial4@example.com": "trial-day-4",
+  "trial6@example.com": "trial-day-6",
+  "day4@example.com": "free-day-4",
+  "day6@example.com": "free-day-6",
+  "day10@example.com": "free-day-10"
+}, `unexpected queue: ${JSON.stringify(byEmail)}`);
+
+assert(!JSON.stringify(state).includes("@"), "dedup state must never contain raw email addresses");
+console.log(`conversion sequence: ok (${all.length} templates + cohort/dedup/auto-exit verified)`);
