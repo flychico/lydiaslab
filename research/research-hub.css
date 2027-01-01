@@ -25,11 +25,11 @@ main#view {
   padding: 0 !important;
 }
 
-/* ── Research Hub Sub-Navigation (sits cleanly beneath sitewide #nav) ── */
+/* ── Standalone Market Desk Navigation (independent of Leo sports, like /gym/) ── */
 .md-header {
   position: sticky;
-  top: 60px;
-  z-index: 40;
+  top: 0;
+  z-index: 60;
   background: rgba(253, 251, 247, 0.96);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -38,7 +38,7 @@ main#view {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 var(--pad-x);
-  height: 52px;
+  height: 58px;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -780,7 +780,7 @@ main#view {
   border-bottom: 1px solid var(--border);
 }
 .doc-meta a { font-weight: 700; }
-.styled-wrap { margin: 8px 0 0; max-width: 840px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-card); }
+.styled-wrap { margin: 8px 0 0; max-width: 960px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-card); }
 iframe.styled { display: block; width: 100%; border: 0; min-height: 60vh; background: transparent; }
 details.plain { margin-top: 28px; border-top: 1px solid var(--border); padding-top: 14px; }
 details.plain > summary { cursor: pointer; font-weight: 700; color: var(--text-dim); }

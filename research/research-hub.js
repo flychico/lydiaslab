@@ -574,15 +574,48 @@
   function showStyled(html) {
     const f = document.querySelector('iframe.styled');
     if (!f) return;
+    let ro = null;
     const fit = () => {
       try {
         const d = f.contentDocument;
-        if (d && d.documentElement) f.style.height = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0) + 'px';
+        if (!d || !d.documentElement) return;
+        // Measure true content height accurately even when <details> collapses or expands
+        const prev = f.style.height;
+        f.style.height = '0px';
+        const h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+        f.style.height = (h > 100 ? h + 24 : 600) + 'px';
+        if (!h && prev) f.style.height = prev;
       } catch {}
     };
-    f.addEventListener('load', () => { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); try { f.contentDocument.fonts.ready.then(fit); } catch {} });
+    f.addEventListener('load', () => {
+      try {
+        const d = f.contentDocument;
+        if (d) {
+          // Wrap wide tables inside iframe so they scroll horizontally cleanly without slicing columns
+          d.querySelectorAll('table').forEach((tbl) => {
+            if (tbl.parentElement && tbl.parentElement.classList.contains('md-tbl-scroll')) return;
+            const wrap = d.createElement('div');
+            wrap.className = 'md-tbl-scroll';
+            wrap.style.cssText = 'overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%';
+            tbl.parentNode.insertBefore(wrap, tbl);
+            wrap.appendChild(tbl);
+          });
+          // Refit height immediately whenever any <details> (like "The full watchlist") opens or closes
+          d.addEventListener('toggle', () => { fit(); setTimeout(fit, 60); }, true);
+          d.addEventListener('click', () => { setTimeout(fit, 80); }, true);
+          if (typeof ResizeObserver === 'function' && d.body) {
+            ro = new ResizeObserver(() => fit());
+            ro.observe(d.body);
+          }
+          if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+        }
+      } catch {}
+      fit();
+      setTimeout(fit, 350);
+      setTimeout(fit, 1200);
+    });
     window.addEventListener('resize', fit);
-    const extra = '<base target="_blank"><style>html,body{overflow:hidden!important}</style>';
+    const extra = '<base target="_blank"><style>html,body{overflow-y:hidden!important;overflow-x:hidden!important;max-width:100%!important}body{margin:0 auto!important;box-sizing:border-box!important}.md-tbl-scroll{overflow-x:auto!important;max-width:100%!important}</style>';
     f.srcdoc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + extra) : extra + html;
   }
 
@@ -957,8 +990,6 @@
   }
 
   async function boot() {
-    if (typeof window.renderNav === 'function') window.renderNav('research');
-    if (typeof window.renderFooter === 'function') window.renderFooter();
     try { IDX = await getJSON(DATA + 'index.json'); }
     catch { $('#view').innerHTML = '<div class="sub-wrap"><p class="empty">The research could not be loaded. Try again in a minute.</p></div>'; return; }
     route();
