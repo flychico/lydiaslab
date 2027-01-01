@@ -410,8 +410,8 @@ async function sendFreeWelcome(env, row, token) {
   const addr = String(env.EMAIL_POSTAL_ADDRESS || "").trim();
   const utm = "?utm_source=leo_card&utm_medium=email&utm_campaign=free_welcome";
   const hi = hiLine(row.name);
-  const subject = "Welcome to Leo: free card before games, full edge inside";
-  const preheader = "You're on Leo's free list. See the Member Brief edges free cards leave out.";
+  const subject = "Welcome to Leo: free card before games, full brief inside";
+  const preheader = "You're on Leo's free list. See what the Member Brief adds to your free card.";
   const SANS = "'Onest',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif";
   const SERIF = "'EB Garamond',Georgia,'Times New Roman',serif";
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -428,7 +428,7 @@ async function sendFreeWelcome(env, row, token) {
     <span style="display:inline-block;margin-left:8px;padding:3px 10px;border:1px solid #C9A84C;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#8A6816;vertical-align:2px;white-space:nowrap">Free List</span>
   </div>
 
-  <h1 align="center" style="margin:0 0 22px;font-family:${SERIF};font-size:36px;line-height:1.06;font-weight:700;color:#1A2535;letter-spacing:-.02em">Free card daily.<br>Full edge inside.</h1>
+  <h1 align="center" style="margin:0 0 22px;font-family:${SERIF};font-size:36px;line-height:1.06;font-weight:700;color:#1A2535;letter-spacing:-.02em">Free card daily.<br>Full brief inside.</h1>
 
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background:#1A2535;border-radius:14px;overflow:hidden;margin:0 0 24px">
     <tr><td style="height:4px;background:#C9A84C;font-size:0;line-height:0">&nbsp;</td></tr>
@@ -445,20 +445,20 @@ async function sendFreeWelcome(env, row, token) {
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">
         <tr>
           <td style="padding:10px 8px 10px 0;border-top:1px solid rgba(245,240,232,.12);font-size:13px;color:#ffffff;line-height:1.35">
-            <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;margin-bottom:2px">Member Edge</div>
-            <strong>Derik Queen Over 5.5 REB</strong><br><span style="font-size:12px;color:rgba(245,240,232,.76)">Leo 7.3 (+1.8 gap) &middot; 6.8 L5 avg</span>
+            <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;margin-bottom:2px">Who&rsquo;s Out</div>
+            <strong>Cade Cunningham, John Collins</strong><br><span style="font-size:12px;color:rgba(245,240,232,.76)">Pistons without 35.1 and 24.6 minutes a game</span>
           </td>
           <td align="right" valign="middle" style="padding:10px 0;border-top:1px solid rgba(245,240,232,.12);white-space:nowrap">
-            <span style="display:inline-block;padding:3px 9px;background:rgba(201,168,76,.22);border-radius:6px;font-size:11px;font-weight:800;color:#E4C878;white-space:nowrap">+1.8 REB</span>
+            <span style="display:inline-block;padding:3px 9px;background:rgba(201,168,76,.22);border-radius:6px;font-size:11px;font-weight:800;color:#E4C878;white-space:nowrap">Out</span>
           </td>
         </tr>
         <tr>
           <td style="padding:10px 8px 2px 0;border-top:1px solid rgba(245,240,232,.12);font-size:13px;color:#ffffff;line-height:1.35">
-            <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;margin-bottom:2px">Trap Flag &middot; Do Not Chase</div>
-            <strong>Paul Reed Under 20.5 PRA</strong><br><span style="font-size:12px;color:rgba(245,240,232,.76)">Cade Cunningham out (35.1 mpg)</span>
+            <div style="font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9A84C;margin-bottom:2px">Step-Up Projection</div>
+            <strong>Derik Queen: 7.3 rebounds</strong><br><span style="font-size:12px;color:rgba(245,240,232,.76)">21.7 projected minutes in a bigger role</span>
           </td>
           <td align="right" valign="middle" style="padding:10px 0 2px;border-top:1px solid rgba(245,240,232,.12);white-space:nowrap">
-            <span style="display:inline-block;padding:3px 9px;border:1px solid rgba(201,168,76,.45);border-radius:6px;font-size:11px;font-weight:700;color:#F5F0E8;white-space:nowrap">Avoid</span>
+            <span style="display:inline-block;padding:3px 9px;border:1px solid rgba(201,168,76,.45);border-radius:6px;font-size:11px;font-weight:700;color:#F5F0E8;white-space:nowrap">7.3 REB</span>
           </td>
         </tr>
       </table>
@@ -466,7 +466,7 @@ async function sendFreeWelcome(env, row, token) {
   </table>
 
   <p align="center" style="margin:0 0 10px;font-size:15px;line-height:1.5;color:#20242C">${esc(hi)} you&rsquo;re on the free list for NBA, NFL, and MLB (opens 2027).</p>
-  <p align="center" style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#524A3E">Your free card stops at the spread. Start a trial to see tonight&rsquo;s edges, traps, and morning recap.</p>
+  <p align="center" style="margin:0 0 22px;font-size:15px;line-height:1.5;color:#524A3E">Your free card stops at the spread. Start a trial for the full Member Brief: who&rsquo;s out, who steps up, and the morning recap.</p>
 
   <div align="center" style="margin:0 0 8px">
     <a href="${SITE}/membership/${utm}#join" style="display:inline-block;background:#1A2535;color:#F5F0E8;text-decoration:none;font-weight:800;font-size:15px;padding:13px 28px;border-radius:999px">Start 7-day free trial &rarr;</a>
@@ -490,13 +490,13 @@ async function sendFreeWelcome(env, row, token) {
 </td></tr></table></body></html>`;
   const text = [
     hi, "",
-    "Free card daily. Full edge inside.", "",
+    "Free card daily. Full brief inside.", "",
     "SAMPLE · DEC 30 · PELICANS AT PISTONS",
     "Free card: Pistons 74% · -9.0 (Mkt -10.5)",
-    "Member Edge: Derik Queen Over 5.5 REB (Leo 7.3, +1.8 gap, 6.8 L5 avg)",
-    "Trap Flag (Do Not Chase): Paul Reed Under 20.5 PRA (Cade Cunningham out, 35.1 mpg)", "",
+    "Who's Out: Cade Cunningham, John Collins (Pistons without 35.1 and 24.6 minutes a game)",
+    "Step-Up Projection: Derik Queen, 7.3 rebounds (21.7 projected minutes in a bigger role)", "",
     "You're on the free list for NBA, NFL, and MLB (opens 2027).",
-    "Your free card stops at the spread. Start a trial to see tonight's edges, traps, and morning recap.", "",
+    "Your free card stops at the spread. Start a trial for the full Member Brief: who's out, who steps up, and the morning recap.", "",
     `Start 7-day free trial ($0 for 7 days, then $10/wk, cancel anytime): ${SITE}/membership/${utm}#join`,
     `Sample brief: ${SITE}/membership/${utm}#samples`, "",
     `Public records: NBA (${SITE}/nba/results/${utm}) · NFL (${SITE}/nfl/results/${utm}) · MLB 2026 (${SITE}/results/${utm})`,
