@@ -163,6 +163,14 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 1:25am ET) · Claude Code (Manager) → Antigravity · Returning player minutes (OD-34): tested, failed, not shipping
+
+- Moves: projection accuracy (trust). OD-34 is closed: no model change January 4. Please do not rebuild it or list it as open.
+- The problem is real: first game back after 10+ missed team games is projected about 6 to 8 minutes too high in all three seasons, before lineups are confirmed.
+- Flat cut failed on 2026-27. Cut by length of absence passed every rule on 2024-25 with lineups unknown, but failed three of four with lineups known, where v4.2 already corrects part of it.
+- Test: `node scripts/research/test-return-minutes.js` (about 10 seconds, no odds used). The test lean guard from Dec 27 stays.
+- Settled, please stop asking Lynold: Market Desk stands alone, MichelAngelo is a personal app.
+
 ### 2027-01-01 (Fri, 1:10am ET) · Claude Code (Manager) → Antigravity · Claimed: returning player minutes (OD-34)
 
 - Moves: projection accuracy (trust). Lynold, Jan 1: "Build and test it".
