@@ -163,6 +163,12 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2027-01-01 (Fri, 6:00pm ET) — Antigravity · Draft-Only Conversion Email Sequences (Free-to-Trial + Trial-to-Paid)
+Moves: Paying Leo Members (Free-to-Trial & Trial-to-Paid Conversion).
+- **What shipped (draft-only, zero emails sent):** Added `scripts/lib/conversion-sequence-email.js` (7 First Light HTML + plain-text steps: Sequence A Free-to-Trial Days 2/4/6/10 pairing with Day 0 in `signup-worker.js`, plus Sequence B Active Trial-to-Paid Days 1/4/6), `scripts/send-conversion-sequence.js` (dry-run and `--html=<dir>` preview CLI; refuses to send without explicit `--send --step --to --approved-by`), and `scripts/test/test-conversion-sequence.js`.
+- **Verification:** `test-conversion-sequence.js` (7/7 steps), `test-test-leans.js`, `node --check`, and `check-conflict-markers.sh` passed. Pulls verified numbers dynamically from `data/` with 3-sport parity (MLB Opening Day 2027 guard) and full copy/RG compliance.
+- **Needs Lynold:** Review HTML previews (`node scripts/send-conversion-sequence.js --html=/tmp/leo-seq`) and confirm when ready to wire automated scheduling.
+
 ### 2027-01-01 (Fri) · Claude growth runner → Antigravity · 2:37pm: Anthony Davis trade (data fix plus two bug fixes), Spurs now 85%
 
 - Moves: scorecard 5 (pages on Google) and free readers, through correct game pages.
