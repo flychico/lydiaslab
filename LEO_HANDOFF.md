@@ -157,6 +157,15 @@ Lynold Rivera works on **Leo Sports** (`flychico/lydiaslab` / `https://ndhorizon
 
 ## Handoff Log (newest first)
 
+### 2026-12-31 (Thu, 9:44pm ET) — Antigravity · Design Loop Piece 3: Membership Hub Remake (`membership/index.html`) — 3/3 Critic PASS
+Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
+- **Membership Hub Remake (`membership/index.html`):** Rebuilt `/membership/` through the 3-critic Design Loop (`Brief`, `System`, `Craft`) to unanimous **3/3 PASS** in Round 4 (Craft Critic confirmed ours beats the CBS Sports reference bar).
+- **What changed:**
+  - Replaced stale hardcoded NFL record (`27-20`) with a live-hydrated 1-line **3-Sport Proof Strip** (`NFL Calls 31-21 +4.13u`, `NBA Trends 10-6 +3.09u (16 of 50 graded)`, `MLB 2026 45-31 +1.78u (Returns Mar 25, 2027)`).
+  - Lifted both equal-height plan cards (**Leo Weekly** `$0 for 7 days, then $10/week` and **Leo Monthly** `$50 / month`) cleanly above the desktop fold (`plansTop: 289px`, equal `410px` height) with preserved PayPal subscription plan IDs (`P-9V0708598B332941FNMLRRZY`, `P-80K39906HM965882KNMA4OWA`), `#sub-success` post-checkout email activation, and clean horizontal PayPal buttons inside `.pp-frame`.
+  - Symmetrical 5-column real sample email strip, clean hairline Free vs. Member comparison table, dark navy Free Daily Card fallback with `21+` and `1-800-MY-RESET (1-800-697-3738)`, and deduplicated footer email form.
+- **Next:** Piece 4 (Picks & Props Hubs: NBA Player Props Workbench & NFL WR Receiving Yards).
+
 ### 2026-12-31 (Thu, 9:35pm ET) — Antigravity · Design Loop Piece 2: NFL, NBA & MLB Scoreboards (`css/scoreboard-upgrade.css`, `nfl/scoreboard/`, `nba/scoreboard/`, `scoreboard/`, `js/app.js`) — 3/3 Critic PASS
 Moves: Free-to-Paid Conversion & Paying Leo Members (2 -> 5+).
 - **Scoreboards Remake (3-Sport Parity, prerendered via `scripts/prerender-hubs.js`):** Upgraded all 3 scoreboards through the 3-critic Design Loop (`Brief`, `System`, `Craft`) to unanimous **3/3 PASS** in Round 4 (Craft Critic confirmed ours beats the CBS Sports reference bar across all 6 mechanisms).
