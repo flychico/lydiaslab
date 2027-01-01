@@ -336,7 +336,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
       <div class="vl-sub">Raptors</div>
       <div class="vl-nums">
         <div class="vl-num"><small>Leo</small><b>6.4</b></div>
-        <div class="vl-num"><small>Line</small><b>5.5 (-122)</b></div>
+        <div class="vl-num"><small>Line</small><b>5.5 (-117)</b></div>
         <div class="vl-num gap"><small>Gap</small><b>+0.9</b></div>
       </div>
       <div class="vl-live" data-nba-vl-live="rjbarrett|reb" style="margin-top:8px"></div>
@@ -861,7 +861,7 @@ ul.inj,ul.last5{margin:6px 0 0;padding-left:18px;font-size:.86rem;line-height:1.
 (function(){
   const propCalls = [];
   const fadeCalls = [];
-  const leanCalls = [{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"Kobe Sanders","market":"pra","side":"under","line":13.5,"price":-125},{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"Ja'Kobe Walter","market":"pra","side":"under","line":18.5,"price":-105},{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"RJ Barrett","market":"reb","side":"over","line":5.5,"price":-122},{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"Collin Murray-Boyles","market":"pra","side":"under","line":25.5,"price":-106}];
+  const leanCalls = [{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"Kobe Sanders","market":"pra","side":"under","line":13.5,"price":-125},{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"Ja'Kobe Walter","market":"pra","side":"under","line":18.5,"price":-105},{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"RJ Barrett","market":"reb","side":"over","line":5.5,"price":-117},{"game_id":"401910237","tip_utc":"2027-01-02T00:30:00.000Z","player":"Collin Murray-Boyles","market":"pra","side":"under","line":25.5,"price":-106}];
   if (!window.LeoLiveProps || (!propCalls.length && !fadeCalls.length && !leanCalls.length)) return;
   if (propCalls.length) {
     LeoLiveProps.watchNba(propCalls, ({ byKey, summary }) => {
